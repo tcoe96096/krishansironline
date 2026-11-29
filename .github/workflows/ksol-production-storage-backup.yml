@@ -56,4 +56,4 @@ jobs:
           unset RCLONE_CONFIG_B64
           chmod 600 "$RCLONE_CONFIG"
           node scripts/recovery/backup-production-storage.mjs
-          echo 'Storage bytes and encrypted manifest readback verified. Full platform restore remains NOT VERIFIED.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Storage bytes, manifest and independent exact-archive readback verified. Full platform restore remains NOT VERIFIED.' >> "$GITHUB_STEP_SUMMARY"
