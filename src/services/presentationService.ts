@@ -6,7 +6,7 @@ export const PPT_CLASSES = ['6','7','8','9','10','11','12'];
 export type Presentation = {
   id: string; class_level: string; subject: string; chapter: string; title: string;
   status: 'queued'|'processing'|'ready'|'error'|'deleting'; slide_count: number; published: boolean;
-  allow_download: boolean; created_at: string; updated_at: string;
+  allow_download: boolean; auto_publish?: boolean; created_at: string; updated_at: string;
 };
 export type PresentationDetails = Pick<Presentation,'class_level'|'subject'|'chapter'|'title'>;
 const originals = 'ksol-ppt-originals', slides = 'ksol-ppt-slides';
@@ -37,18 +37,23 @@ export async function requestConversion(id:string): Promise<void> {
   }
   if(data?.dispatched!==true && !['processing','ready'].includes(data?.status)) throw new Error('Conversion worker did not accept the request.');
 }
-export async function uploadPresentation(details: PresentationDetails, file: File) {
+export async function supportsAutoPublish(): Promise<boolean> {
+  const {error}=await requireSupabase().from(table).select('auto_publish').limit(1);
+  return !error;
+}
+export async function uploadPresentation(details: PresentationDetails, file: File, autoPublish=false) {
   if (!/\.pptx$/i.test(file.name) || !file.size || file.size > 50*1024*1024) throw new Error('Select a PPTX file up to 50 MB.');
   if (!details.title.trim() || !details.chapter.trim()) throw new Error('Title and chapter are required.');
+  if(autoPublish && !await supportsAutoPublish()) throw new Error('Automatic publishing is not available yet. Upload as draft instead.');
   const client = requireSupabase(), id = crypto.randomUUID(), path = id+'/source.pptx';
   const {error:uploadError} = await client.storage.from(originals).upload(path,file,{contentType:PPT_MIME,upsert:false,cacheControl:'0'});
   if(uploadError) throw uploadError;
-  const {error} = await client.from(table).insert({...details,title:details.title.trim(),chapter:details.chapter.trim(),id});
+  const {error} = await client.from(table).insert({...details,title:details.title.trim(),chapter:details.chapter.trim(),id,...(autoPublish?{auto_publish:true}:{})});
   // Do not delete the original on an ambiguous network failure: the row may have committed.
   if(error) throw new Error('Metadata save failed; refresh before retrying. '+error.message);
   try { await requestConversion(id); return null; } catch(e) { return presentationError(e); }
 }
-export async function updatePresentation(id: string, patch: Partial<Pick<Presentation,'title'|'chapter'|'subject'|'class_level'|'published'|'allow_download'|'status'>>) {
+export async function updatePresentation(id: string, patch: Partial<Pick<Presentation,'title'|'chapter'|'subject'|'class_level'|'published'|'allow_download'|'status'|'auto_publish'>>) {
   const {data,error} = await requireSupabase().from(table).update({...patch,updated_at:new Date().toISOString()}).eq('id',id).select('id').single();
   if(error || !data) throw error || new Error('Update not authorized.');
   if(patch.status==='queued') await requestConversion(id);

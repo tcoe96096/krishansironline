@@ -111,8 +111,18 @@ def main():
             continue
         try:
             count = convert(pid)
-            result = patch({"id":"eq."+pid,"status":"eq.processing"},
-                           {"status":"ready","slide_count":count,"published":False,"updated_at":now()})
+            # Only publish when the persisted, explicit admin opt-in is still true.
+            # Conditional update consumes the intent atomically; cancellation wins
+            # if committed before the publication update. Older schemas stay draft-only.
+            filters = {"id":"eq."+pid,"status":"eq.processing"}
+            fields = {"status":"ready","slide_count":count,"published":False,"updated_at":now()}
+            if "auto_publish" in claimed[0]:
+                result = patch({**filters,"auto_publish":"eq.true"},
+                               {**fields,"published":True,"auto_publish":False,"allow_download":False})
+                if not result:
+                    result = patch({**filters,"auto_publish":"eq.false"}, fields)
+            else:
+                result = patch(filters, fields)
             if not result:
                 raise ValueError("Claim lost")
             print("Presentation converted successfully.")
