@@ -4,8 +4,8 @@
 
 - [Production Storage export run 46035189511](https://github.com/tcoe96096/krishansironline/actions/runs/46035189511): success; 63 objects; readback verified.
 - [Independent Storage archive verification run 46036752643](https://github.com/tcoe96096/krishansironline/actions/runs/46036752643): success; 63 objects; service restore not verified.
-- Administrator confirmed manual DB archive and disposable DB restore success. Storage metadata reconciliation run ID is still needed to verify its specific log marker.
-- Weekly database and storage workflows are merged (#190 and #191); administrator reports opt-in variables enabled. Actual scheduled runs have not yet been observed.
+- [Production DB backup 46031244830](https://github.com/tcoe96096/krishansironline/actions/runs/46031244830) and [isolated DB restore 46031959811](https://github.com/tcoe96096/krishansironline/actions/runs/46031959811) succeeded. Independent review of [second restore 46037580653](https://github.com/tcoe96096/krishansironline/actions/runs/46037580653), job 140636790495, verified `KSOL_RECONCILE_STORAGE: true`, `PRODUCTION_STORAGE_METADATA_RECONCILIATION=VERIFIED`, and `PRODUCTION_ISOLATED_DATABASE_RESTORE=VERIFIED`. Logs also explicitly state `KSOL_EFFECTIVE_GRANTS_AUTH_STORAGE_BYTES=NOT_VERIFIED` and `FULL_SUPABASE_RESTORE=NOT_VERIFIED`. Exact archive pair identities are not established by those logs; real service recovery remains outstanding.
+- Weekly scheduled [DB backup 46193364063](https://github.com/tcoe96096/krishansironline/actions/runs/46193364063) succeeded; [Storage backup 46198304282](https://github.com/tcoe96096/krishansironline/actions/runs/46198304282) failed with generic `PRODUCTION_STORAGE_BACKUP_NOT_VERIFIED`. No specific failure phase was logged. The safe phase diagnostic change does not raise quotas, expose secrets, delete archives or claim the next backup succeeds.
 
 ## Local Storage payload restore (review-only until local target is verified)
 
