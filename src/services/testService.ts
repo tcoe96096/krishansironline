@@ -120,9 +120,13 @@ export async function submitTestAttempt(
 
 /** RLS limits this query to the current student's own attempt history. */
 export async function getMyTestAttempts(): Promise<TestAttempt[]> {
-  const { data, error } = await requireSupabase()
+  const client = requireSupabase();
+  const {data:identity,error:identityError}=await client.auth.getUser();
+  if(identityError||!identity.user)throw new Error('Student session required.');
+  const { data, error } = await client
     .from('test_attempts')
     .select('id, student_id, test_id, attempt_number, status, started_at, expires_at, submitted_at, score, total_marks, percentage, correct_count, attempted_count')
+    .eq('student_id',identity.user.id)
     .order('started_at', { ascending: false });
 
   if (error) throw error;
