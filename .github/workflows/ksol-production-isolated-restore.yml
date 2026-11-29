@@ -15,7 +15,7 @@ on:
         required: false
         type: string
       reconcile_storage:
-        description: 'Compare restored DB Storage metadata with the selected encrypted Storage manifest'
+        description: 'Verify selected Storage archive bytes and compare its manifest with restored DB metadata'
         required: false
         type: boolean
         default: false
@@ -65,4 +65,4 @@ jobs:
           unset RCLONE_CONFIG_B64
           chmod 600 "$RCLONE_CONFIG"
           node scripts/recovery/restore-verified-production.mjs
-          echo 'Production database isolated restore and digest verified. Auth runtime, Storage bytes and full recovery remain NOT VERIFIED.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Production database isolated restore and digest verified. With reconciliation enabled, exact Storage archive bytes and DB metadata are checked in the same run. Auth runtime, Storage service restoration and full recovery remain NOT VERIFIED.' >> "$GITHUB_STEP_SUMMARY"
