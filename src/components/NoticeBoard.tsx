@@ -198,17 +198,17 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
       @keyframes ksolCoverOutLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}
       @keyframes ksolCoverInLeft{from{transform:translateX(-100%)}to{transform:translateX(0)}}
       @keyframes ksolCoverOutRight{from{transform:translateX(0)}to{transform:translateX(100%)}}
-      .ksol-cover-forward .ksol-cover-enter{animation:ksolCoverInRight 700ms cubic-bezier(.22,.61,.36,1) both}
-      .ksol-cover-forward .ksol-cover-exit{animation:ksolCoverOutLeft 700ms cubic-bezier(.22,.61,.36,1) both}
-      .ksol-cover-backward .ksol-cover-enter{animation:ksolCoverInLeft 700ms cubic-bezier(.22,.61,.36,1) both}
-      .ksol-cover-backward .ksol-cover-exit{animation:ksolCoverOutRight 700ms cubic-bezier(.22,.61,.36,1) both}
+      .ksol-cover-forward .ksol-cover-enter{animation:ksolCoverInRight 850ms cubic-bezier(.22,.8,.24,1) both}
+      .ksol-cover-forward .ksol-cover-exit{animation:ksolCoverOutLeft 850ms cubic-bezier(.22,.8,.24,1) both}
+      .ksol-cover-backward .ksol-cover-enter{animation:ksolCoverInLeft 850ms cubic-bezier(.22,.8,.24,1) both}
+      .ksol-cover-backward .ksol-cover-exit{animation:ksolCoverOutRight 850ms cubic-bezier(.22,.8,.24,1) both}
       @media(prefers-reduced-motion:reduce){.ksol-cover-enter,.ksol-cover-exit{animation:none!important}.ksol-cover-exit{visibility:hidden}}
     `}</style>
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
       <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><PresentationIcon className="h-5 w-5 text-sky-800"/>{en?'Latest Study Materials':'नवीनतम अध्ययन सामग्री'}</h2>
       <button type="button" onClick={()=>onNavigate('materials')} className="text-xs font-bold text-sky-800 hover:underline">{en?'All study materials':'सभी अध्ययन सामग्री'} ›</button>
     </div>
-    <div className="group relative isolate aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-white" aria-roledescription="carousel">
+    <div className="ksol-v3-cover-stage group relative isolate aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-white" aria-roledescription="carousel">
     <button type="button" disabled={!preview} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={()=>{touchOrigin.current=null;}} onClick={()=>{if(preview&&Date.now()>=suppressTapUntil.current)setActiveId(preview.id);}} aria-label={preview?(en?'Open material: ':'सामग्री खोलें: ')+preview.title:(en?'Study material preview':'अध्ययन सामग्री पूर्वावलोकन')} className="absolute inset-0 block h-full w-full touch-pan-y overflow-hidden bg-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600">
       {current?<div className={'absolute inset-0 overflow-hidden '+(animated?motion:'')}>
         {animated&&previous&&<div key={'out:'+coverKey(previous)+':'+currentKey} aria-hidden="true" className="ksol-cover-exit absolute inset-0 bg-white"><img src={covers[coverKey(previous)]} alt="" draggable={false} className="h-full w-full object-contain"/></div>}
