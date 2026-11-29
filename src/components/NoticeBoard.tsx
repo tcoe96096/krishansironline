@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { requireSupabase } from '../lib/supabase';
 import { Bell, Calendar, ExternalLink, Presentation as PresentationIcon, Play, ChevronLeft, ChevronRight } from 'lucide-react';
-import { fetchSlide, type Presentation } from '../services/presentationService';
+import { fetchSlide, materialFormat, type Presentation } from '../services/presentationService';
 import { PresentationViewer } from './PresentationLibrary';
 
 interface NoticeBoardProps {
@@ -136,22 +136,22 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   const move = (direction: number) => setSelected(i => (i + direction + items.length) % items.length);
   return <aside aria-label={en ? 'Latest presentations' : 'नवीनतम प्रस्तुतियाँ'} className="min-w-0 rounded-2xl border border-sky-200 bg-slate-50 p-4 sm:p-5 shadow-sm">
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><PresentationIcon className="h-5 w-5 text-sky-800" />{en ? 'Latest PPTs' : 'नवीनतम PPT'}</h2>
+      <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><PresentationIcon className="h-5 w-5 text-sky-800" />{en ? 'Latest Study Materials' : 'नवीनतम अध्ययन सामग्री'}</h2>
       <button type="button" onClick={() => onNavigate('materials')} className="text-xs font-bold text-sky-800 hover:underline">{en ? 'All study materials' : 'सभी अध्ययन सामग्री'} ›</button>
     </div>
     {item ? <>
       <button type="button" onClick={() => setActiveId(item.id)} className="relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-white focus-visible:ring-2 focus-visible:ring-sky-600" aria-label={(en ? 'Open presentation: ' : 'प्रस्तुति खोलें: ') + item.title}>
         {cover?.id === item.id ? <img src={cover.url} alt={item.title} className="block h-auto w-full" draggable={false}/> : <span className="flex aspect-video items-center justify-center px-4 text-center text-sm text-slate-600">{coverFailed ? item.title : (en ? 'Loading cover…' : 'कवर लोड हो रहा है…')}</span>}
-        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-900/90 px-3 py-2 text-xs font-bold text-white"><Play size={15}/>{en ? 'View PPT' : 'PPT देखें'}</span>
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-900/90 px-3 py-2 text-xs font-bold text-white"><Play size={15}/>{en ? 'Open material' : 'सामग्री देखें'}</span>
       </button>
-      <div className="mt-3 flex items-start justify-between gap-3"><div className="min-w-0"><h3 className="break-words text-base font-extrabold text-slate-900">{item.title}</h3><p className="mt-1 text-xs text-slate-600">{en ? 'Class' : 'कक्षा'} {item.class_level} · {item.subject} · {item.slide_count} {en ? 'slides' : 'स्लाइड'}</p></div><span className="shrink-0 text-xs font-bold text-slate-500">{selected % items.length + 1} / {items.length}</span></div>
+      <div className="mt-3 flex items-start justify-between gap-3"><div className="min-w-0"><h3 className="break-words text-base font-extrabold text-slate-900">{item.title}</h3><p className="mt-1 text-xs text-slate-600">{en ? 'Class' : 'कक्षा'} {item.class_level} · {item.subject} · {materialFormat(item).toUpperCase()} · {item.slide_count} {materialFormat(item)==='pptx'?(en?'slides':'स्लाइड'):(en?'pages':'पृष्ठ')}</p></div><span className="shrink-0 text-xs font-bold text-slate-500">{selected % items.length + 1} / {items.length}</span></div>
       {items.length > 1 && <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
         <button type="button" onClick={() => move(-1)} aria-label={en ? 'Previous cover' : 'पिछला कवर'} className="rounded-lg border bg-white p-2"><ChevronLeft size={18}/></button>
         {items.map((p, i) => <button type="button" key={p.id} onClick={() => setSelected(i)} aria-label={p.title} aria-pressed={i === selected % items.length} className={'h-8 w-8 rounded-full text-xs font-bold ' + (i === selected % items.length ? 'bg-sky-900 text-white' : 'border bg-white text-slate-700')}>{i + 1}</button>)}
         <button type="button" onClick={() => move(1)} aria-label={en ? 'Next cover' : 'अगला कवर'} className="rounded-lg border bg-white p-2"><ChevronRight size={18}/></button>
         <button type="button" onClick={() => setPaused(p => !p)} className="rounded-lg border bg-white px-3 py-2 text-xs font-semibold">{paused ? (en ? 'Resume' : 'चलाएँ') : (en ? 'Pause' : 'रोकें')}</button>
       </div>}
-    </> : <div className="flex aspect-video items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-sm text-slate-500">{loading ? (en ? 'Loading presentations…' : 'प्रस्तुतियाँ लोड हो रही हैं…') : (en ? 'New published presentations will appear here.' : 'नई प्रकाशित PPT यहाँ दिखाई देंगी।')}</div>}
+    </> : <div className="flex aspect-video items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-sm text-slate-500">{loading ? (en ? 'Loading presentations…' : 'प्रस्तुतियाँ लोड हो रही हैं…') : (en ? 'New published study materials will appear here.' : 'नई प्रकाशित अध्ययन सामग्री यहाँ दिखाई देगी।')}</div>}
     {active && <PresentationViewer key={active.id} item={active} en={en} onClose={() => setActiveId(null)}/>}
   </aside>;
 };

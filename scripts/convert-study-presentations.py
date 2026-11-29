@@ -39,15 +39,16 @@ def patch(filters, fields):
 def now():
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
-def validate_pptx(source):
+def validate_office(source, format):
     with zipfile.ZipFile(source) as archive:
         files = archive.infolist()
         if len(files) > 10000 or sum(x.file_size for x in files) > 300 * 1024 * 1024:
             raise ValueError("Presentation exceeds safe unpacking limits")
         names = set(archive.namelist())
-        if "ppt/presentation.xml" not in names or "[Content_Types].xml" not in names:
-            raise ValueError("Invalid PPTX document")
-        if any("vbaproject" in name.lower() or name.lower().endswith(".bin") and "/embeddings/" in name.lower()
+        required = "ppt/presentation.xml" if format == "pptx" else "word/document.xml"
+        if required not in names or "[Content_Types].xml" not in names:
+            raise ValueError("Invalid Office document")
+        if any("vbaproject" in name.lower() or "/embeddings/" in name.lower() or "/activex/" in name.lower()
                for name in names):
             raise ValueError("Macros or embedded binary packages are not accepted")
 
@@ -58,21 +59,29 @@ def isolated(args, folder, timeout=120):
     return subprocess.run(cmd, cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                           check=True, timeout=timeout)
 
-def convert(presentation_id):
+def convert(presentation_id, format="pptx"):
+    if format not in ("pptx", "pdf", "docx"):
+        raise ValueError("Unsupported study document format")
     if not re.fullmatch(r"[0-9a-f-]{36}", presentation_id):
         raise ValueError("Invalid presentation id")
     tmp = tempfile.mkdtemp(prefix="ksol-ppt-")
     try:
         folder = pathlib.Path(tmp)
         folder.chmod(0o777)
-        source = folder / "source.pptx"
-        source.write_bytes(request("/storage/v1/object/authenticated/ksol-ppt-originals/" + presentation_id + "/source.pptx"))
+        source = folder / ("source." + format)
+        source.write_bytes(request("/storage/v1/object/authenticated/ksol-ppt-originals/" + presentation_id + "/source." + format))
         source.chmod(0o644)
-        validate_pptx(source)
-        isolated(["libreoffice", "-env:UserInstallation=" + (folder / "profile").as_uri(),
-                  "--headless", "--nologo", "--nodefault", "--norestore", "--convert-to", "pdf",
-                  "--outdir", str(folder), str(source)], folder, 150)
-        pdf = folder / "source.pdf"
+        if format == "pdf":
+            with source.open("rb") as stream:
+                if stream.read(5) != b"%PDF-":
+                    raise ValueError("Invalid PDF document")
+            pdf = source
+        else:
+            validate_office(source, format)
+            isolated(["libreoffice", "-env:UserInstallation=" + (folder / "profile").as_uri(),
+                      "--headless", "--nologo", "--nodefault", "--norestore", "--convert-to", "pdf",
+                      "--outdir", str(folder), str(source)], folder, 150)
+            pdf = folder / "source.pdf"
         if not pdf.is_file():
             raise ValueError("No rendered document")
         info = isolated(["pdfinfo", str(pdf)], folder).stdout.decode("utf-8", "replace")
@@ -110,7 +119,7 @@ def main():
         if not claimed:
             continue
         try:
-            count = convert(pid)
+            count = convert(pid, claimed[0].get("source_format", "pptx"))
             # Only publish when the persisted, explicit admin opt-in is still true.
             # Conditional update consumes the intent atomically; cancellation wins
             # if committed before the publication update. Older schemas stay draft-only.

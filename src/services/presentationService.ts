@@ -1,12 +1,15 @@
 import { requireSupabase } from '../lib/supabase';
 
 export const PPT_MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+export type StudyFormat='pptx'|'pdf'|'docx';
+const MIME:Record<StudyFormat,string>={pptx:PPT_MIME,pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
+export const materialFormat=(p:Pick<Presentation,'source_format'>):StudyFormat=>p.source_format??'pptx';
 export const PPT_SUBJECTS = ['History','Political Science','Geography','Economics'];
 export const PPT_CLASSES = ['6','7','8','9','10','11','12'];
 export type Presentation = {
   id: string; class_level: string; subject: string; chapter: string; title: string;
   status: 'queued'|'processing'|'ready'|'error'|'deleting'; slide_count: number; published: boolean;
-  allow_download: boolean; auto_publish?: boolean; created_at: string; updated_at: string;
+  allow_download: boolean; auto_publish?: boolean; source_format?: StudyFormat; created_at: string; updated_at: string;
 };
 export type PresentationDetails = Pick<Presentation,'class_level'|'subject'|'chapter'|'title'>;
 const originals = 'ksol-ppt-originals', slides = 'ksol-ppt-slides';
@@ -41,14 +44,20 @@ export async function supportsAutoPublish(): Promise<boolean> {
   const {error}=await requireSupabase().from(table).select('auto_publish').limit(1);
   return !error;
 }
+export async function supportsDocumentUpload():Promise<boolean>{
+  const {error}=await requireSupabase().from(table).select('source_format').limit(1);
+  return !error;
+}
 export async function uploadPresentation(details: PresentationDetails, file: File, autoPublish=false) {
-  if (!/\.pptx$/i.test(file.name) || !file.size || file.size > 50*1024*1024) throw new Error('Select a PPTX file up to 50 MB.');
+  const format=file.name.split('.').pop()?.toLowerCase() as StudyFormat;
+  if (!Object.prototype.hasOwnProperty.call(MIME,format)||!file.size||file.size>50*1024*1024) throw new Error('Select a PPTX, PDF or DOCX file up to 50 MB.');
+  if(format!=='pptx'&&!await supportsDocumentUpload())throw new Error('PDF and Word upload are not enabled yet.');
   if (!details.title.trim() || !details.chapter.trim()) throw new Error('Title and chapter are required.');
   if(autoPublish && !await supportsAutoPublish()) throw new Error('Automatic publishing is not available yet. Upload as draft instead.');
-  const client = requireSupabase(), id = crypto.randomUUID(), path = id+'/source.pptx';
-  const {error:uploadError} = await client.storage.from(originals).upload(path,file,{contentType:PPT_MIME,upsert:false,cacheControl:'0'});
+  const client = requireSupabase(), id = crypto.randomUUID(), path = id+'/source.'+format;
+  const {error:uploadError} = await client.storage.from(originals).upload(path,file,{contentType:MIME[format],upsert:false,cacheControl:'0'});
   if(uploadError) throw uploadError;
-  const {error} = await client.from(table).insert({...details,title:details.title.trim(),chapter:details.chapter.trim(),id,...(autoPublish?{auto_publish:true}:{})});
+  const {error} = await client.from(table).insert({...details,title:details.title.trim(),chapter:details.chapter.trim(),id,...(format!=='pptx'?{source_format:format}:{}),...(autoPublish?{auto_publish:true}:{})});
   // Do not delete the original on an ambiguous network failure: the row may have committed.
   if(error) throw new Error('Metadata save failed; refresh before retrying. '+error.message);
   try { await requestConversion(id); return null; } catch(e) { return presentationError(e); }
@@ -66,7 +75,7 @@ export async function archivePresentation(p: Presentation) {
   const {data:files,error:listError}=await client.storage.from(slides).list(p.id,{limit:1000});
   if(listError) throw listError;
   if(files?.length){const {error}=await client.storage.from(slides).remove(files.map(f=>p.id+'/'+f.name));if(error)throw error;}
-  const {error:removeError}=await client.storage.from(originals).remove([p.id+'/source.pptx']);
+  const {error:removeError}=await client.storage.from(originals).remove([p.id+'/source.'+materialFormat(p)]);
   if(removeError)throw removeError;
   const {error}=await client.from(table).delete().eq('id',p.id);
   if(error)throw error;
@@ -77,9 +86,9 @@ export async function fetchSlide(id:string, index:number) {
   return data;
 }
 export async function downloadPresentation(p:Presentation) {
-  const {data,error}=await requireSupabase().storage.from(originals).download(p.id+'/source.pptx');
+  const {data,error}=await requireSupabase().storage.from(originals).download(p.id+'/source.'+materialFormat(p));
   if(error||!data)throw error||new Error('Download unavailable.');
   const url=URL.createObjectURL(data), a=document.createElement('a');
-  a.href=url;a.download=p.title.replace(/[\\/:*?"<>|]/g,'_')+'.pptx';document.body.append(a);a.click();a.remove();
+  a.href=url;a.download=p.title.replace(/[\\/:*?"<>|]/g,'_')+'.'+materialFormat(p);document.body.append(a);a.click();a.remove();
   window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
