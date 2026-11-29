@@ -15,6 +15,7 @@ BEGIN
   -- Use only the joined server records, never a browser-supplied student or score.
   SELECT pg_catalog.jsonb_build_object(
     'attemptId',a.id,'studentId',a.student_id,'studentName',s.student_name,
+    'templateVersion',d.version,
     'rollNo',s.roll_no,'classLevel',s.class_level,'schoolName',s.school_name,
     'testId',a.test_id,'testTitle',t.title,'subject',t.subject,'testClass',t.class_level,
     'score',a.score,'totalMarks',a.total_marks,'percentage',a.percentage,
@@ -23,6 +24,7 @@ BEGIN
   FROM public.test_attempts a
   JOIN public.student_profiles s ON s.user_id=a.student_id
   JOIN public.tests t ON t.id=a.test_id
+  JOIN public.result_card_templates d ON d.template_key='default' AND d.is_published
   WHERE a.id=p_attempt_id AND a.status='submitted'
     AND public.student_account_is_eligible(a.student_id) IS TRUE
     AND a.submitted_at IS NOT NULL
