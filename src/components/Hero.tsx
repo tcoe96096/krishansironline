@@ -30,10 +30,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   return (
     <section className="ksol-signature-hero relative isolate overflow-hidden border-b border-[#dce7f2]" style={{ backgroundColor: palette.soft }}>
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white via-white to-orange-50" />
-      <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[52%] opacity-55 bg-no-repeat bg-right bg-contain pointer-events-none" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-background.webp)` }} aria-hidden="true" />
+      <div className="ksol-v3-backdrop absolute inset-y-0 right-0 -z-10 w-full lg:w-[52%] opacity-55 bg-no-repeat bg-right bg-contain pointer-events-none" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-background.webp)` }} aria-hidden="true" />
       <div className="absolute -top-24 -right-20 -z-10 h-72 w-72 rounded-full bg-orange-200/30 blur-3xl" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-7 lg:px-8 py-[10px] sm:py-[14px] lg:py-[18px] grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div className="ksol-hero-copy lg:col-span-7 relative z-10">
+      <div className="ksol-v3-hero-grid relative max-w-7xl mx-auto px-4 sm:px-7 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="ksol-hero-copy ksol-v3-copy lg:col-span-7 relative z-10">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#c9dced] bg-white/80 px-3 py-1.5 text-[11px] sm:text-xs font-bold shadow-sm" style={{ color: palette.primary }}>
             <Sparkles className="w-4 h-4 text-amber-500" />
             {copy(en ? 'eyebrowEn' : 'eyebrowHi', en ? 'FREE ONLINE LEARNING' : 'निःशुल्क ऑनलाइन शिक्षा')}
@@ -47,7 +47,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <p className="pt-1 text-[12px] sm:text-sm font-semibold text-[#9f1239]">{copy(en ? 'taglineEn' : 'taglineHi', en ? 'Learn with Confidence. Prepare with Purpose. Achieve with Excellence.' : 'आत्मविश्वास से सीखें। उद्देश्य के साथ तैयारी करें। उत्कृष्टता के साथ सफलता पाएँ।')}</p>
           </div>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">{benefits.map((item) => <span key={item} className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700"><CheckCircle2 className="w-4 h-4 text-emerald-600" />{item}</span>)}</div>
-          <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl">
+          <div className="ksol-v3-actions mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl">
             {heroButtons.map(({label, section, hint}, index) => (
               <button key={section} onClick={() => onNavigate(section)} className={`group min-h-[86px] w-full rounded-2xl border px-4 py-4 text-left shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70 ${index === 0 ? 'border-[#b91c35] bg-[#b91c35] text-white' : 'border-[#d7e3ef] bg-white/95 text-[#831843] hover:border-[#8eb8d8]'}`}>
                 <span className="flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold">{label}<ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
@@ -58,8 +58,8 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         </div>
 
         <div className="ksol-hero-portrait lg:col-span-5 relative z-10 flex justify-center lg:justify-end">
-          <div className="w-full max-w-[350px]">
-            <div className="rounded-[1.55rem] border border-white/80 bg-white/90 p-1 sm:p-1.5 shadow-[0_22px_60px_rgba(15,48,87,.16)] backdrop-blur-sm">
+          <div className="ksol-v3-portrait-shell w-full max-w-[420px]">
+            <div className="ksol-v3-portrait-card rounded-[1.55rem] border border-white/80 bg-white/90 p-1 sm:p-1.5 shadow-[0_22px_60px_rgba(15,48,87,.16)] backdrop-blur-sm">
               <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-[1.1rem] overflow-hidden bg-slate-200 shadow-sm">
                 <img src={`${import.meta.env.BASE_URL}images/krishan-sir.png`} alt={en ? 'Krishan Kumar – TGT Social Science' : 'कृष्ण कुमार – टीजीटी सामाजिक विज्ञान'} className="w-full h-full object-cover object-[24%_28%]" loading="eager" referrerPolicy="no-referrer" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071d3e]/90 via-transparent to-transparent" />
