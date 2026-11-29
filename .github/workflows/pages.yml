@@ -22,6 +22,13 @@ jobs:
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       # Opt in only after the matching Production SQL and recovery checks are verified.
       VITE_EXAM_SERVER_AUTOSAVE_ENABLED: ${{ vars.VITE_EXAM_SERVER_AUTOSAVE_ENABLED == 'true' && 'true' || 'false' }}
+      # Result release uses a dedicated owner-controlled gate. Leave unset until
+      # verified recovery, reviewed SQL and hosted authenticated runtime pass.
+      VITE_RESULT_TEMPLATE_ENABLED: ${{ vars.KSOL_RESULT_RELEASE_APPROVAL == 'VERIFIED_RESULT_RELEASE_V1' && vars.VITE_RESULT_TEMPLATE_ENABLED == 'true' && 'true' || 'false' }}
+      VITE_RESULT_CARD_BACKEND_ENABLED: ${{ vars.KSOL_RESULT_RELEASE_APPROVAL == 'VERIFIED_RESULT_RELEASE_V1' && vars.VITE_RESULT_TEMPLATE_ENABLED == 'true' && vars.VITE_RESULT_CARD_BACKEND_ENABLED == 'true' && 'true' || 'false' }}
+      VITE_RESULT_AUTOMATIC_GENERATION_ENABLED: ${{ vars.KSOL_RESULT_RELEASE_APPROVAL == 'VERIFIED_RESULT_RELEASE_V1' && vars.VITE_RESULT_TEMPLATE_ENABLED == 'true' && vars.VITE_RESULT_CARD_BACKEND_ENABLED == 'true' && vars.VITE_RESULT_AUTOMATIC_GENERATION_ENABLED == 'true' && 'true' || 'false' }}
+      # Uploaded PDFs are not eligible for activation until recipient-content validation.
+      VITE_RESULT_MANUAL_UPLOAD_ENABLED: 'false'
       # Core registration and private teacher profile photos enabled; all advanced and resume features remain OFF.
       # SQL feature capabilities and RBAC are independently enforced server-side.
       VITE_TEACHER_BETA_ENABLED: 'true'
