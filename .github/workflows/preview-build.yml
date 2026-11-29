@@ -8,6 +8,7 @@ on:
       - "feature/student-dashboard-supabase-integration"
       - "test-module-finalization"
       - "release/all-nov11-work"
+      - "preview/ksol-signature-ui-2026"
       - "integration/**"
       - "recovery/**"
       - "feature/full-website-builder-live-editor"
