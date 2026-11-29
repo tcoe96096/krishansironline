@@ -168,3 +168,20 @@ body.exam-mode-active .sticky[aria-label="Live examination status"] { top: 0 !im
 }
 @keyframes signature-copy-in {from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
 @keyframes signature-portrait-in {from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Signature presentation: preserve carousel geometry and form behavior. */
+.ksol-signature-notices {background:linear-gradient(160deg,#fff,#fff7f2);}
+.ksol-signature-feed,.ksol-signature-material {border-color:#f3c6bf;background:#fff;box-shadow:0 10px 30px #8813370b;}
+.ksol-signature-notice {border-left:3px solid #e11d48;transition:background-color .2s ease,box-shadow .2s ease;}
+.ksol-signature-notice:hover {background:#fff8f5;box-shadow:0 6px 20px #88133712;}
+.ksol-signature-auth input:focus-visible,.ksol-signature-auth select:focus-visible,.ksol-signature-auth textarea:focus-visible {outline:2px solid #be123c;outline-offset:2px;box-shadow:0 0 0 5px #ffe4e6;}
+@media(prefers-reduced-motion:no-preference){
+.ksol-signature-auth {animation:signature-auth-in .28s ease-out both;}
+@supports(animation-timeline:view()){
+.ksol-signature-feed {animation:signature-feed-in linear both;animation-timeline:view();animation-range:entry 0% entry 80%;}
+.ksol-signature-material {animation:signature-material-in linear both;animation-timeline:view();animation-range:entry 0% entry 80%;}
+.ksol-signature-notice {animation:signature-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 70%;}
+}}
+@keyframes signature-feed-in {from{opacity:.6;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes signature-material-in {from{opacity:.6;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes signature-auth-in {from{opacity:.5;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
