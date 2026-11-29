@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { requireSupabase } from '../lib/supabase';
 import { Bell, Calendar, ExternalLink, Presentation as PresentationIcon, Play, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -76,96 +76,141 @@ const LatestTestLaunches: React.FC = () => {
 };
 
 
+// A fixed preview frame preserves the document aspect ratio and page boundaries.
+const coverKey=(item:Presentation)=>item.id+':'+item.updated_at;
 const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void }> = ({ onNavigate }) => {
-  const { language } = useLanguage();
-  const en = language === 'en';
-  const [items, setItems] = useState<Presentation[]>([]);
-  const [selected, setSelected] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const [cover, setCover] = useState<{ id: string; version: string; url: string } | null>(null);
-  const [coverFailed, setCoverFailed] = useState(false);
+  const {language}=useLanguage();
+  const en=language==='en';
+  const [items,setItems]=useState<Presentation[]>([]);
+  const [covers,setCovers]=useState<Record<string,string>>({});
+  const cache=useRef(new Map<string,string>());
+  const [position,setPosition]=useState<{current:string;previous:string;direction:1|-1}>({current:'',previous:'',direction:1});
+  const [paused,setPaused]=useState(false);
+  const [loading,setLoading]=useState(true);
   const [catalogueFailed,setCatalogueFailed]=useState(false);
-  const [coverRetry,setCoverRetry]=useState(0);
-  useEffect(() => {
-    let alive = true, request = 0, inFlight=false;
-    const refresh = async () => {
+  const [coverFailed,setCoverFailed]=useState(false);
+  const [activeId,setActiveId]=useState<string|null>(null);
+  useEffect(()=>{
+    let alive=true,inFlight=false;
+    const refresh=async()=>{
       if(!alive||inFlight)return;
       inFlight=true;
-      const current = ++request;
-      try {
-        const { data, error } = await requireSupabase().from('ksol_presentations')
-          .select('*').eq('published', true).eq('status', 'ready')
-          .order('created_at', { ascending: false }).order('id', { ascending: false }).limit(4);
-        if (error) throw error;
-        if (alive && current === request) {setItems((data ?? []) as Presentation[]);setCatalogueFailed(false);}
-      } catch {
-        if (alive && current === request) {setItems([]);setCatalogueFailed(true);}
-      } finally {
-        inFlight=false;
-        if (alive && current === request) setLoading(false);
-      }
+      try{
+        const {data,error}=await requireSupabase().from('ksol_presentations')
+          .select('*').eq('published',true).eq('status','ready')
+          .order('created_at',{ascending:false}).order('id',{ascending:false}).limit(4);
+        if(error)throw error;
+        if(alive){setItems((data??[]) as Presentation[]);setCatalogueFailed(false);}
+      }catch{if(alive)setCatalogueFailed(true);}
+      finally{inFlight=false;if(alive)setLoading(false);}
     };
-    const visibleRefresh = () => { if (document.visibilityState === 'visible') void refresh(); };
+    const visibleRefresh=()=>{if(document.visibilityState==='visible')void refresh();};
     void refresh();
-    const timer = window.setInterval(visibleRefresh, 15000);
-    window.addEventListener('focus', visibleRefresh);
-    document.addEventListener('visibilitychange', visibleRefresh);
-    return () => { alive = false; window.clearInterval(timer); window.removeEventListener('focus', visibleRefresh); document.removeEventListener('visibilitychange', visibleRefresh); };
-  }, []);
-  const catalogueKey = items.map(item => item.id).join(',');
-  useEffect(() => { setSelected(0); }, [catalogueKey]);
-  const item = items[selected % Math.max(items.length, 1)];
-  const coverId = item?.id;
-  const coverVersion=item?.updated_at;
-  const active = items.find(p => p.id === activeId);
-  useEffect(() => {
-    if (!coverId||!coverVersion) { setCover(null);setCoverFailed(false); return; }
-    let cancelled = false, url = '';
-    setCover(null); setCoverFailed(false);
-    void fetchSlide(coverId, 1).then(blob => {
-      if (cancelled) return;
-      url = URL.createObjectURL(blob);
-      setCover({ id: coverId, version:coverVersion, url });
-    }).catch(() => { if (!cancelled) setCoverFailed(true); });
-    return () => { cancelled = true; if (url) URL.revokeObjectURL(url); };
-  }, [coverId,coverVersion,coverRetry]);
+    const timer=window.setInterval(visibleRefresh,15000);
+    window.addEventListener('focus',visibleRefresh);
+    document.addEventListener('visibilitychange',visibleRefresh);
+    return()=>{alive=false;window.clearInterval(timer);window.removeEventListener('focus',visibleRefresh);document.removeEventListener('visibilitychange',visibleRefresh);};
+  },[]);
+  const catalogueKey=items.map(coverKey).join('|');
   useEffect(()=>{
-    if(!coverFailed)return;
-    const timer=window.setTimeout(()=>{if(document.visibilityState==='visible')setCoverRetry(n=>n+1);},10000);
-    const retryVisible=()=>{if(document.visibilityState==='visible')setCoverRetry(n=>n+1);};
-    document.addEventListener('visibilitychange',retryVisible);
-    return()=>{window.clearTimeout(timer);document.removeEventListener('visibilitychange',retryVisible);};
-  },[coverFailed,coverId,coverVersion]);
-  useEffect(() => {
-    if (paused || activeId || items.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible') setSelected(i => (i + 1) % items.length);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [paused, activeId, items.length, catalogueKey]);
-  useEffect(() => { if (activeId && !active) setActiveId(null); }, [activeId, active]);
-  const move = (direction: number) => setSelected(i => (i + direction + items.length) % items.length);
-  return <aside aria-label={en ? 'Latest presentations' : 'नवीनतम प्रस्तुतियाँ'} className="min-w-0 rounded-2xl border border-sky-200 bg-slate-50 p-4 sm:p-5 shadow-sm">
+    let alive=true,inFlight=false;
+    const allowed=new Set(items.map(coverKey));
+    for(const [key,url] of cache.current){
+      if(!allowed.has(key)){URL.revokeObjectURL(url);cache.current.delete(key);}
+    }
+    setCovers(Object.fromEntries(cache.current));
+    setCoverFailed(false);
+    const preload=async()=>{
+      if(!alive||inFlight)return;
+      inFlight=true;
+      let failed=false;
+      try{
+        await Promise.all(items.filter(p=>!cache.current.has(coverKey(p))).map(async p=>{
+          let url='';
+          try{
+            const blob=await fetchSlide(p.id,1);
+            if(!alive)return;
+            url=URL.createObjectURL(blob);
+            const image=new Image();
+            image.src=url;
+            await image.decode();
+            if(!alive){URL.revokeObjectURL(url);return;}
+            cache.current.set(coverKey(p),url);
+            setCovers(Object.fromEntries(cache.current));
+          }catch{if(url)URL.revokeObjectURL(url);failed=true;}
+        }));
+      }finally{inFlight=false;if(alive)setCoverFailed(failed);}
+    };
+    void preload();
+    const retry=()=>{if(document.visibilityState==='visible')void preload();};
+    const timer=window.setInterval(retry,10000);
+    document.addEventListener('visibilitychange',retry);
+    return()=>{alive=false;window.clearInterval(timer);document.removeEventListener('visibilitychange',retry);};
+  },[catalogueKey]);
+  useEffect(()=>()=>{for(const url of cache.current.values())URL.revokeObjectURL(url);cache.current.clear();},[]);
+  const ready=items.filter(p=>Boolean(covers[coverKey(p)]));
+  const readyKey=ready.map(coverKey).join('|');
+  const current=ready.find(p=>coverKey(p)===position.current)??ready[0];
+  const previous=ready.find(p=>coverKey(p)===position.previous);
+  const currentKey=current?coverKey(current):'';
+  const currentIndex=ready.findIndex(p=>coverKey(p)===currentKey);
+  const active=items.find(p=>p.id===activeId);
+  useEffect(()=>{
+    if(position.current!==currentKey)setPosition({current:currentKey,previous:'',direction:1});
+  },[position.current,currentKey]);
+  const select=(key:string,direction:1|-1)=>{
+    if(key===currentKey||!ready.some(p=>coverKey(p)===key))return;
+    setPosition({current:key,previous:currentKey,direction});
+  };
+  const move=(direction:1|-1)=>{
+    if(ready.length>1)select(coverKey(ready[(currentIndex+direction+ready.length)%ready.length]),direction);
+  };
+  // Interval scheduling resumes after a tab becomes visible, without animating in the background.
+  useEffect(()=>{
+    if(paused||activeId||ready.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const timer=window.setInterval(()=>{if(document.visibilityState==='visible')setPosition(p=>{
+      const i=ready.findIndex(item=>coverKey(item)===p.current);
+      if(i<0)return p;
+      return {current:coverKey(ready[(i+1)%ready.length]),previous:p.current,direction:1};
+    });},6000);
+    return()=>window.clearInterval(timer);
+  },[paused,activeId,readyKey,currentKey]);
+  useEffect(()=>{if(activeId&&!active)setActiveId(null);},[activeId,active]);
+  const animated=Boolean(previous&&current&&position.current===currentKey&&position.previous!==currentKey);
+  const motion=position.direction===1?'ksol-cover-forward':'ksol-cover-backward';
+  const preview=current??items[0];
+  return <aside aria-label={en?'Latest study materials':'नवीनतम अध्ययन सामग्री'} className="min-w-0 rounded-2xl border border-sky-200 bg-slate-50 p-4 sm:p-5 shadow-sm">
+    <style>{`
+      @keyframes ksolCoverInRight{from{transform:translateX(100%)}to{transform:translateX(0)}}
+      @keyframes ksolCoverOutLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+      @keyframes ksolCoverInLeft{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+      @keyframes ksolCoverOutRight{from{transform:translateX(0)}to{transform:translateX(100%)}}
+      .ksol-cover-forward .ksol-cover-enter{animation:ksolCoverInRight 700ms cubic-bezier(.22,.61,.36,1) both}
+      .ksol-cover-forward .ksol-cover-exit{animation:ksolCoverOutLeft 700ms cubic-bezier(.22,.61,.36,1) both}
+      .ksol-cover-backward .ksol-cover-enter{animation:ksolCoverInLeft 700ms cubic-bezier(.22,.61,.36,1) both}
+      .ksol-cover-backward .ksol-cover-exit{animation:ksolCoverOutRight 700ms cubic-bezier(.22,.61,.36,1) both}
+      @media(prefers-reduced-motion:reduce){.ksol-cover-enter,.ksol-cover-exit{animation:none!important}.ksol-cover-exit{visibility:hidden}}
+    `}</style>
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><PresentationIcon className="h-5 w-5 text-sky-800" />{en ? 'Latest Study Materials' : 'नवीनतम अध्ययन सामग्री'}</h2>
-      <button type="button" onClick={() => onNavigate('materials')} className="text-xs font-bold text-sky-800 hover:underline">{en ? 'All study materials' : 'सभी अध्ययन सामग्री'} ›</button>
+      <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><PresentationIcon className="h-5 w-5 text-sky-800"/>{en?'Latest Study Materials':'नवीनतम अध्ययन सामग्री'}</h2>
+      <button type="button" onClick={()=>onNavigate('materials')} className="text-xs font-bold text-sky-800 hover:underline">{en?'All study materials':'सभी अध्ययन सामग्री'} ›</button>
     </div>
-    {item ? <>
-      <button type="button" onClick={() => setActiveId(item.id)} className="relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-white focus-visible:ring-2 focus-visible:ring-sky-600" aria-label={(en ? 'Open presentation: ' : 'प्रस्तुति खोलें: ') + item.title}>
-        {cover?.id === item.id && cover.version===item.updated_at ? <img src={cover.url} alt={item.title} className="block h-auto w-full" draggable={false}/> : <span className="flex aspect-video items-center justify-center px-4 text-center text-sm text-slate-600">{coverFailed ? (en?'Cover temporarily unavailable. Open material to read.':'कवर अभी उपलब्ध नहीं है। पढ़ने के लिए सामग्री खोलें।') : (en ? 'Loading cover…' : 'कवर लोड हो रहा है…')}</span>}
-        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-900/90 px-3 py-2 text-xs font-bold text-white"><Play size={15}/>{en ? 'Open material' : 'सामग्री देखें'}</span>
-      </button>
-      <div className="mt-3 flex items-start justify-between gap-3"><div className="min-w-0"><h3 className="break-words text-base font-extrabold text-slate-900">{item.title}</h3><p className="mt-1 text-xs text-slate-600">{en ? 'Class' : 'कक्षा'} {item.class_level} · {item.subject} · {materialFormat(item).toUpperCase()} · {item.slide_count} {materialFormat(item)==='pptx'?(en?'slides':'स्लाइड'):(en?'pages':'पृष्ठ')}</p></div><span className="shrink-0 text-xs font-bold text-slate-500">{selected % items.length + 1} / {items.length}</span></div>
-      {items.length > 1 && <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-        <button type="button" onClick={() => move(-1)} aria-label={en ? 'Previous cover' : 'पिछला कवर'} className="rounded-lg border bg-white p-2"><ChevronLeft size={18}/></button>
-        {items.map((p, i) => <button type="button" key={p.id} onClick={() => setSelected(i)} aria-label={p.title} aria-pressed={i === selected % items.length} className={'h-8 w-8 rounded-full text-xs font-bold ' + (i === selected % items.length ? 'bg-sky-900 text-white' : 'border bg-white text-slate-700')}>{i + 1}</button>)}
-        <button type="button" onClick={() => move(1)} aria-label={en ? 'Next cover' : 'अगला कवर'} className="rounded-lg border bg-white p-2"><ChevronRight size={18}/></button>
-        <button type="button" onClick={() => setPaused(p => !p)} className="rounded-lg border bg-white px-3 py-2 text-xs font-semibold">{paused ? (en ? 'Resume' : 'चलाएँ') : (en ? 'Pause' : 'रोकें')}</button>
-      </div>}
-    </> : <div className="flex aspect-video items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-sm text-slate-500">{loading ? (en ? 'Loading presentations…' : 'प्रस्तुतियाँ लोड हो रही हैं…') : catalogueFailed ? (en?'Study material updates temporarily unavailable. Retrying automatically.':'अध्ययन सामग्री अपडेट अभी उपलब्ध नहीं है। स्वतः पुनः प्रयास होगा।') : (en ? 'New published study materials will appear here.' : 'नई प्रकाशित अध्ययन सामग्री यहाँ दिखाई देगी।')}</div>}
-    {active && <PresentationViewer key={active.id+':'+active.updated_at} item={active} en={en} onClose={() => setActiveId(null)}/>}
+    <button type="button" disabled={!preview} onClick={()=>preview&&setActiveId(preview.id)} aria-label={preview?(en?'Open material: ':'सामग्री खोलें: ')+preview.title:(en?'Study material preview':'अध्ययन सामग्री पूर्वावलोकन')} className="relative block aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-white focus-visible:ring-2 focus-visible:ring-sky-600">
+      {current?<div className={'absolute inset-0 overflow-hidden '+(animated?motion:'')}>
+        {animated&&previous&&<div key={'out:'+coverKey(previous)+':'+currentKey} aria-hidden="true" className="ksol-cover-exit absolute inset-0 bg-white"><img src={covers[coverKey(previous)]} alt="" draggable={false} className="h-full w-full object-contain"/></div>}
+        <div key={'in:'+currentKey} className={'absolute inset-0 bg-white '+(animated?'ksol-cover-enter':'')}><img src={covers[currentKey]} alt={current.title} draggable={false} className="h-full w-full object-contain"/></div>
+      </div>:<span className="absolute inset-0 flex items-center justify-center px-4 text-center text-sm text-slate-600">{loading?(en?'Loading study materials…':'अध्ययन सामग्री लोड हो रही है…'):catalogueFailed?(en?'Study materials temporarily unavailable. Retrying automatically.':'अध्ययन सामग्री अभी उपलब्ध नहीं है। पुनः प्रयास जारी है।'):items.length?(coverFailed?(en?'Cover temporarily unavailable. Retrying automatically.':'कवर अभी उपलब्ध नहीं है। पुनः प्रयास जारी है।'):(en?'Preparing preview…':'पूर्वावलोकन तैयार हो रहा है…')):(en?'New published study materials will appear here.':'नई प्रकाशित अध्ययन सामग्री यहाँ दिखाई देगी।')}</span>}
+      {preview&&<span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-900/90 px-3 py-2 text-xs font-bold text-white"><Play size={15}/>{en?'Open material':'सामग्री देखें'}</span>}
+    </button>
+    {preview&&<div className="mt-3 flex min-h-[64px] items-start justify-between gap-3"><div className="min-w-0"><h3 className="line-clamp-2 break-words text-base font-extrabold text-slate-900" title={preview.title}>{preview.title}</h3><p className="mt-1 truncate text-xs text-slate-600">{en?'Class':'कक्षा'} {preview.class_level} · {preview.subject} · {materialFormat(preview).toUpperCase()} · {preview.slide_count} {materialFormat(preview)==='pptx'?(en?'slides':'स्लाइड'):(en?'pages':'पृष्ठ')}</p></div>{current&&<span className="shrink-0 text-xs font-bold text-slate-500">{currentIndex+1} / {ready.length}</span>}</div>}
+    {items.length>1&&<div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+      <button type="button" onClick={()=>move(-1)} disabled={ready.length<2} aria-label={en?'Previous cover':'पिछला कवर'} className="rounded-lg border bg-white p-2 disabled:opacity-40"><ChevronLeft size={18}/></button>
+      {items.map((p,i)=><button type="button" key={p.id} disabled={!covers[coverKey(p)]} onClick={()=>select(coverKey(p),ready.findIndex(x=>x.id===p.id)>currentIndex?1:-1)} aria-label={p.title} aria-pressed={coverKey(p)===currentKey} className={'h-8 w-8 rounded-full text-xs font-bold disabled:opacity-40 '+(coverKey(p)===currentKey?'bg-sky-900 text-white':'border bg-white text-slate-700')}>{i+1}</button>)}
+      <button type="button" onClick={()=>move(1)} disabled={ready.length<2} aria-label={en?'Next cover':'अगला कवर'} className="rounded-lg border bg-white p-2 disabled:opacity-40"><ChevronRight size={18}/></button>
+      <button type="button" onClick={()=>setPaused(p=>!p)} className="rounded-lg border bg-white px-3 py-2 text-xs font-semibold">{paused?(en?'Resume':'चलाएँ'):(en?'Pause':'रोकें')}</button>
+    </div>}
+    {catalogueFailed&&current&&<p className="mt-2 text-xs text-slate-500" role="status">{en?'Updates temporarily unavailable.':'नए अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
+    {active&&<PresentationViewer key={active.id+':'+active.updated_at} item={active} en={en} onClose={()=>setActiveId(null)}/>}
   </aside>;
 };
 
