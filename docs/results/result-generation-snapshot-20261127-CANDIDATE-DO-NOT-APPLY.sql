@@ -2,6 +2,11 @@
 -- Requires current Production-compatible tests, test_attempts, student_profiles,
 -- user_roles and student_account_is_eligible(uuid). Never apply automatically.
 BEGIN;
+-- The trusted PDF adapter reads only published design columns via service_role.
+-- BYPASSRLS does not itself grant SELECT privileges. Applies to both fresh
+-- Production and existing Preview templates, without granting audit access.
+GRANT SELECT(template_key,theme,options,version,is_published)
+  ON public.result_card_templates TO service_role;
 CREATE FUNCTION public.ksol_result_generation_snapshot(p_actor_id uuid,p_attempt_id uuid)
 RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=''
 AS $$

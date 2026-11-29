@@ -59,6 +59,8 @@ RESET ROLE;
 SET ROLE service_role;
 DO $isolation$
 BEGIN
+ IF NOT EXISTS (SELECT 1 FROM public.result_card_templates WHERE template_key='default' AND is_published AND version>0 AND theme IS NOT NULL AND options IS NOT NULL) THEN RAISE EXCEPTION 'Server published design read failed'; END IF;
+ IF has_column_privilege(current_user,'public.result_card_templates','updated_by','SELECT') OR has_table_privilege(current_user,'public.result_card_template_audit','SELECT') THEN RAISE EXCEPTION 'Unnecessary template audit privileges'; END IF;
  IF NOT EXISTS (SELECT 1 FROM storage.objects WHERE bucket_id='result-cards-private') THEN RAISE EXCEPTION 'Server access unexpectedly blocked'; END IF;
 END;
 $isolation$;
