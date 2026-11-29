@@ -107,7 +107,10 @@ const csvCell = (value: unknown) => {
 
 export const AdminStudentManagement: React.FC = () => {
   const [students, setStudents] = useState<StudentRecord[]>([]);
-  const [totalStudents, setTotalStudents] = useState(0);
+  const [totalStudents, setTotalStudents] = useState<number|null>(null);
+  const [matchingTotal,setMatchingTotal]=useState(0);
+  const [loadedKey,setLoadedKey]=useState('');
+  const [knownDistricts,setKnownDistricts]=useState<string[]>([]);
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
   const [tests, setTests] = useState<TestInfo[]>([]);
   const [loading, setLoading] = useState(true);
@@ -126,41 +129,60 @@ export const AdminStudentManagement: React.FC = () => {
   const [form, setForm] = useState<ProfileForm | null>(null);
   const [saving, setSaving] = useState(false);
   const detailRequest=useRef(0);
+  const directoryRequest=useRef(0);
+  const term=search.trim();
+  const queryKey=JSON.stringify([term,classFilter,districtFilter]);
   const closeStudent=()=>{detailRequest.current++;setSelectedStudent(null);setForm(null);setStudentAttempts([]);setLearningProgress([]);setDetailError('');setDetailLoading(false);setSaving(false);setEditing(false);};
   useEffect(()=>()=>{detailRequest.current++;},[]);
 
   const loadStudents = useCallback(async (offset = 0) => {
-    if (offset === 0) setLoading(true);
+    const request=++directoryRequest.current;
+    if(offset===0){setLoading(true);setLoadingMore(false);setLoadedKey('');}
     else setLoadingMore(true);
     setError('');
     try {
-      const client = requireSupabase();
-      const { data, error: queryError, count } = await client
-        .from('student_profiles')
-        .select('user_id,student_name,class_level,roll_no,school_name,created_at,updated_at,country,state,district,area_type,locality_name,pin_code', { count: 'exact' })
-        .order('created_at', { ascending: false }).order('user_id', {ascending:true})
-        .range(offset, offset + PAGE_SIZE - 1);
-      if (queryError) throw queryError;
-      const rows = (data ?? []) as StudentRecord[];
-      setStudents(current => offset === 0 ? rows : [...new Map([...current,...rows].map(row=>[row.user_id,row])).values()]);
-      setTotalStudents(count ?? rows.length);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'विद्यार्थियों का डेटा लोड नहीं हो सका।');
-    } finally {
-      setLoading(false);
-      setLoadingMore(false);
+      const client=requireSupabase();
+      let query=client.from('student_profiles')
+        .select('user_id,student_name,class_level,roll_no,school_name,created_at,updated_at,country,state,district,area_type,locality_name,pin_code',{count:'exact'});
+      if(classFilter!=='all')query=query.eq('class_level',classFilter);
+      if(districtFilter==='Not provided')query=query.or('district.is.null,district.eq.""');
+      else if(districtFilter!=='all')query=query.eq('district',districtFilter);
+      if(term){
+        // Restrict raw PostgREST filter syntax to ordinary name/roll/school characters.
+        // UUIDs use typed equality rather than attempting ILIKE on a uuid column.
+        if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(term))query=query.eq('user_id',term);
+        else {
+          if(term.length>100||!/^[\p{L}\p{M}\p{N} .'-]+$/u.test(term))throw new Error('Search using letters, numbers, spaces, periods, apostrophes or hyphens.');
+          const pattern='"%'+term+'%"';
+          query=query.or(['student_name','roll_no','school_name','district','state','locality_name','pin_code'].map(field=>field+'.ilike.'+pattern).join(','));
+        }
+      }
+      const {data,error:queryError,count}=await query.order('created_at',{ascending:false}).order('user_id',{ascending:true}).range(offset,offset+PAGE_SIZE-1);
+      if(request!==directoryRequest.current)return;
+      if(queryError)throw queryError;
+      const rows=(data??[]) as StudentRecord[];
+      setStudents(current=>offset===0?rows:[...new Map([...current,...rows].map(row=>[row.user_id,row])).values()]);
+      setMatchingTotal(count??rows.length);
+      setKnownDistricts(current=>[...new Set([...current,...rows.map(s=>s.district||'Not provided')])].sort());
+      setLoadedKey(queryKey);
+    }catch(cause){
+      if(request===directoryRequest.current)setError(cause instanceof Error?cause.message:'विद्यार्थियों का डेटा लोड नहीं हो सका।');
+    }finally{
+      if(request===directoryRequest.current){setLoading(false);setLoadingMore(false);}
     }
-  }, []);
+  },[queryKey,term,classFilter,districtFilter]);
 
   const loadInsights = useCallback(async () => {
     try {
       const client = requireSupabase();
-      const [attemptResult, testResult] = await Promise.all([
+      const [attemptResult, testResult, totalResult] = await Promise.all([
         client.from('test_attempts')
           .select('id,student_id,test_id,attempt_number,status,started_at,submitted_at,score,total_marks,percentage,correct_count,attempted_count')
           .order('started_at', { ascending: false }).limit(1000),
         client.from('tests').select('id,title,class_level,subject,chapter').order('updated_at', { ascending: false }),
+        client.from('student_profiles').select('user_id',{count:'exact',head:true}),
       ]);
+      if(!totalResult.error)setTotalStudents(totalResult.count);
       if (attemptResult.error) throw attemptResult.error;
       if (testResult.error) throw testResult.error;
       setAttempts((attemptResult.data ?? []) as TestAttempt[]);
@@ -170,27 +192,19 @@ export const AdminStudentManagement: React.FC = () => {
     }
   }, []);
 
-  useEffect(() => {
-    void loadStudents(0);
-    void loadInsights();
-  }, [loadStudents, loadInsights]);
+  useEffect(()=>{
+    setLoading(true);
+    const timer=window.setTimeout(()=>void loadStudents(0),250);
+    return()=>{window.clearTimeout(timer);directoryRequest.current++;};
+  },[loadStudents]);
+  useEffect(()=>{void loadInsights();},[loadInsights]);
 
-  const filteredStudents = useMemo(() => students.filter(student => {
-    const matchesClass = classFilter === 'all' || student.class_level === classFilter;
-    const matchesDistrict = districtFilter === 'all' || (student.district || 'Not provided') === districtFilter;
-    const term = search.trim().toLowerCase();
-    const haystack = [
-      student.student_name, student.roll_no, student.school_name, student.user_id,
-      student.district, student.state, student.locality_name, student.pin_code,
-    ].filter(Boolean).join(' ').toLowerCase();
-    return matchesClass && matchesDistrict && (!term || haystack.includes(term));
-  }), [students, classFilter, districtFilter, search]);
-
-  const districts = useMemo(() => [...new Set(students.map(s => s.district || 'Not provided'))].sort(), [students]);
-  const classCounts = useMemo(() => students.reduce<Record<string, number>>((counts, student) => {
-    counts[student.class_level] = (counts[student.class_level] ?? 0) + 1;
+  const filteredStudents=loadedKey===queryKey?students:[];
+  const districts=knownDistricts;
+  const classCounts=useMemo(()=>filteredStudents.reduce<Record<string,number>>((counts,student)=>{
+    counts[student.class_level]=(counts[student.class_level]??0)+1;
     return counts;
-  }, {}), [students]);
+  },{}),[filteredStudents]);
   const completedAttempts = attempts.filter(item => item.status === 'submitted');
   const averageScore = completedAttempts.length
     ? Math.round(completedAttempts.reduce((sum, item) => sum + Number(item.percentage || 0), 0) / completedAttempts.length)
@@ -319,7 +333,7 @@ export const AdminStudentManagement: React.FC = () => {
         </div>
         <div className="relative mt-7 grid grid-cols-2 gap-3 xl:grid-cols-4">
           {[
-            { label: 'कुल विद्यार्थी', value: totalStudents, note: 'Registered profiles', icon: Users },
+            { label: 'कुल विद्यार्थी', value: totalStudents??'—', note: 'Registered profiles', icon: Users },
             { label: 'कुल टेस्ट प्रयास', value: attempts.length, note: 'Latest 1,000 attempts', icon: ClipboardList },
             { label: 'पूर्ण टेस्ट', value: completedAttempts.length, note: 'Submitted attempts', icon: Trophy },
             { label: 'औसत प्रदर्शन', value: averageScore + '%', note: 'Submitted test average', icon: Activity },
@@ -341,7 +355,7 @@ export const AdminStudentManagement: React.FC = () => {
       <div className="grid gap-4 xl:grid-cols-[1.4fr_.8fr]">
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex items-center justify-between gap-3">
-            <div><h3 className="text-sm font-extrabold text-slate-900">Class Intelligence</h3><p className="mt-1 text-xs text-slate-500">लोड किए गए रिकॉर्ड के अनुसार कक्षा-वार संख्या</p></div>
+            <div><h3 className="text-sm font-extrabold text-slate-900">Class Intelligence</h3><p className="mt-1 text-xs text-slate-500">वर्तमान लोड किए गए परिणामों की कक्षा-वार संख्या</p></div>
             <GraduationCap className="h-5 w-5 text-sky-800" />
           </div>
           <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-7">
@@ -353,7 +367,7 @@ export const AdminStudentManagement: React.FC = () => {
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex items-center gap-2"><MapPin className="h-5 w-5 text-sky-800" /><h3 className="text-sm font-extrabold text-slate-900">Student Location Insights</h3></div>
           <p className="mt-1 text-xs text-slate-500">विद्यार्थियों के उपलब्ध पते के अनुसार</p>
-          <div className="mt-4 flex items-end justify-between"><div><p className="text-2xl font-extrabold text-slate-900">{districts.filter(d => d !== 'Not provided').length}</p><p className="text-[10px] text-slate-500">Districts represented in loaded records</p></div><div className="rounded-xl bg-sky-50 p-3 text-sky-900"><MapPin className="h-5 w-5" /></div></div>
+          <div className="mt-4 flex items-end justify-between"><div><p className="text-2xl font-extrabold text-slate-900">{districts.filter(d => d !== 'Not provided').length}</p><p className="text-[10px] text-slate-500">Districts encountered in directory results</p></div><div className="rounded-xl bg-sky-50 p-3 text-sky-900"><MapPin className="h-5 w-5" /></div></div>
         </div>
       </div>
 
@@ -362,10 +376,10 @@ export const AdminStudentManagement: React.FC = () => {
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
           <div><h3 className="text-sm font-extrabold text-slate-900">Student Directory</h3><p className="mt-1 text-xs text-slate-500">प्रोफाइल, टेस्ट प्रदर्शन और अध्ययन प्रगति देखने के लिए View Details चुनें।</p></div>
-          <div className="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-500"><span className="rounded-lg bg-slate-100 px-3 py-2">{filteredStudents.length} shown</span><span className="rounded-lg bg-slate-100 px-3 py-2">{students.length} loaded / {totalStudents} total</span></div>
+          <div className="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-500"><span className="rounded-lg bg-slate-100 px-3 py-2">{filteredStudents.length} shown</span><span className="rounded-lg bg-slate-100 px-3 py-2">{filteredStudents.length} loaded / {loadedKey===queryKey?matchingTotal:'…'} matching</span></div>
         </div>
         <div className="mt-4 grid gap-2 md:grid-cols-[1fr_170px_190px]">
-          <label className="relative block"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="नाम, रोल नंबर, स्कूल, जिला या Student ID खोजें" className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100" /></label>
+          <label className="relative block"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={search} maxLength={100} onChange={event => setSearch(event.target.value)} placeholder="नाम, रोल नंबर, स्कूल, जिला या पूर्ण Student ID खोजें" className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100" /></label>
           <label className="relative"><select value={classFilter} onChange={event => setClassFilter(event.target.value)} className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3 py-3 pr-9 text-sm font-semibold text-slate-700"><option value="all">सभी कक्षाएँ</option>{CLASSES.map(level => <option key={level} value={level}>Class {level}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /></label>
           <label className="relative"><select value={districtFilter} onChange={event => setDistrictFilter(event.target.value)} className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3 py-3 pr-9 text-sm font-semibold text-slate-700"><option value="all">सभी जिले</option>{districts.map(district => <option key={district} value={district}>{district}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /></label>
         </div>
@@ -383,7 +397,7 @@ export const AdminStudentManagement: React.FC = () => {
                 <td className="px-4 py-3 text-right"><button type="button" onClick={() => void openStudent(student)} className="inline-flex items-center gap-1.5 rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-[10px] font-extrabold text-sky-900 transition hover:border-sky-300 hover:bg-sky-100"><Eye className="h-3.5 w-3.5" /> View Details <ArrowUpRight className="h-3 w-3" /></button></td>
               </tr>)}</tbody>
             </table></div>}
-          {!loading && students.length < totalStudents && <div className="border-t border-slate-100 p-4 text-center"><button type="button" onClick={() => void loadStudents(students.length)} disabled={loadingMore} className="inline-flex items-center gap-2 rounded-xl bg-[#082d65] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-sky-900 disabled:opacity-50">{loadingMore && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{loadingMore ? 'Loading…' : 'Load More Students'}</button></div>}
+          {!loading && loadedKey===queryKey && students.length < matchingTotal && <div className="border-t border-slate-100 p-4 text-center"><button type="button" onClick={() => void loadStudents(students.length)} disabled={loadingMore||loading} className="inline-flex items-center gap-2 rounded-xl bg-[#082d65] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-sky-900 disabled:opacity-50">{loadingMore && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{loadingMore ? 'Loading…' : 'Load More Students'}</button></div>}
         </div>
       </div>
 
