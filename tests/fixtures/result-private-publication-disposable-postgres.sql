@@ -25,6 +25,12 @@ INSERT INTO public.student_profiles VALUES('00000000-0000-0000-0000-000000000002
 INSERT INTO public.tests VALUES('synthetic-test','{"en":"Synthetic Test"}','Social Science','10');
 \i docs/results/result-generation-snapshot-20261127-CANDIDATE-DO-NOT-APPLY.sql
 \i docs/results/result-private-publication-20261127-CANDIDATE-DO-NOT-APPLY.sql
+-- Seed only a fresh synthetic installation; preserve the existing Preview template.
+SET ROLE authenticated;
+SELECT set_config('test.actor','00000000-0000-0000-0000-000000000001',false);
+SELECT public.publish_result_card_template('modern','{}','Synthetic initial template')
+ WHERE NOT EXISTS (SELECT 1 FROM public.result_card_templates WHERE template_key='default');
+RESET ROLE;
 INSERT INTO storage.objects VALUES('result-cards-private','00000000-0000-0000-0000-000000000010/v1/'||repeat('a',64)||'.pdf',false,NULL,'{"mimetype":"application/pdf","size":128}');
 SET ROLE service_role;
 SELECT set_config('test.actor','00000000-0000-0000-0000-000000000001',false);
@@ -34,6 +40,10 @@ BEGIN
  BEGIN
   PERFORM public.ksol_result_approve_pdf('00000000-0000-0000-0000-000000000001',a,1,repeat('a',64),k,'{"score":999}'::jsonb);
   RAISE EXCEPTION 'Stale snapshot accepted';
+ EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+ BEGIN
+  PERFORM public.ksol_result_approve_pdf('00000000-0000-0000-0000-000000000001',a,1,repeat('a',64),k,public.ksol_result_generation_snapshot('00000000-0000-0000-0000-000000000001',a)||'{"templateVersion":999}'::jsonb);
+  RAISE EXCEPTION 'Stale template version accepted';
  EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
  IF public.ksol_result_approve_pdf('00000000-0000-0000-0000-000000000001',a,1,repeat('a',64),k,public.ksol_result_generation_snapshot('00000000-0000-0000-0000-000000000001',a)) IS DISTINCT FROM 'approved' THEN RAISE EXCEPTION 'Approval failed'; END IF;
  IF public.ksol_result_approve_pdf('00000000-0000-0000-0000-000000000001',a,1,repeat('a',64),k,public.ksol_result_generation_snapshot('00000000-0000-0000-0000-000000000001',a)) IS DISTINCT FROM 'approved' THEN RAISE EXCEPTION 'Replay failed'; END IF;

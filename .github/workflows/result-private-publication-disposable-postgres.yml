@@ -51,7 +51,7 @@ jobs:
           setup = template[template.index('CREATE TABLE auth.users'):template.index('CREATE FUNCTION auth.uid')]
           bundle = Path('/tmp/result-atomic-package.sql').read_text()
           combined = fixture.replace(generation, setup+'\n'+bundle).replace(publication,'')
-          combined += '\nRESET ROLE;\n'+template.split(style,1)[1]
+          combined += '\nRESET ROLE;\nTRUNCATE public.result_card_templates, public.result_card_template_audit RESTART IDENTITY;\n'+template.split(style,1)[1]
           combined += "\nSELECT 'RESULT_ATOMIC_PACKAGE_SYNTHETIC_ASSERTIONS_PASSED' AS status;\n"
           Path('/tmp/result-private-publication-synthetic.sql').write_text(combined)
           PY

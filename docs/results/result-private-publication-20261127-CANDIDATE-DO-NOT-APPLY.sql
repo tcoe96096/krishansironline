@@ -229,6 +229,11 @@ BEGIN
     OR public.student_account_is_eligible(v_student) IS DISTINCT FROM TRUE THEN
     RAISE EXCEPTION 'Attempt is not eligible' USING ERRCODE='22023';
   END IF;
+  -- Hold the published template row until approval commits. Concurrent template
+  -- updates must wait; a stale snapshot is rejected by the comparison below.
+  PERFORM 1 FROM public.result_card_templates d
+    WHERE d.template_key='default' AND d.is_published FOR SHARE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Published template unavailable' USING ERRCODE='22023'; END IF;
   IF public.ksol_result_generation_snapshot(v_actor,p_attempt_id) IS DISTINCT FROM p_expected_snapshot THEN
     RAISE EXCEPTION 'Result changed after preparation; regenerate or review PDF' USING ERRCODE='22023';
   END IF;
