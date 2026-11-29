@@ -1,36 +1,70 @@
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {Presentation as PresentationIcon, Play, Download, X, ChevronLeft, ChevronRight} from 'lucide-react';
 import {downloadPresentation,fetchSlide,listPresentations,materialFormat,presentationError,type Presentation} from '../services/presentationService';
 
-export function PresentationViewer({item,onClose,en=true,admin=false}:{item:Presentation;onClose:()=>void;en?:boolean;admin?:boolean}) {
+import {getMyLearningProgressForMaterial,saveMyLearningProgress} from '../services/learningProgressService';
+
+export function PresentationViewer({item,onClose,en=true,admin=false,studentOwnerId,onProgressSaved}:{item:Presentation;onClose:()=>void;en?:boolean;admin?:boolean;studentOwnerId?:string;onProgressSaved?:()=>void}) {
   const [index,setIndex]=useState(1),[url,setUrl]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[fitWidth,setFitWidth]=useState(true);
+  const owner=!admin?studentOwnerId:undefined;
+  const materialId='presentation:'+item.id;
+  const [resumeReady,setResumeReady]=useState(!owner),[progressMessage,setProgressMessage]=useState('');
+  const furthest=useRef(0),pending=useRef(Promise.resolve()),active=useRef(true);
+  const callbackRef=useRef(onProgressSaved);callbackRef.current=onProgressSaved;
+  useEffect(()=>{active.current=true;return()=>{active.current=false;};},[]);
   useEffect(()=>{
+    if(!owner)return;
+    let live=true;
+    void getMyLearningProgressForMaterial(materialId,owner).then(saved=>{
+      if(!live)return;
+      const page=Number(saved?.last_position?.page);
+      if(saved?.last_position?.version===item.updated_at){
+        if(Number.isInteger(page)&&page>=1&&page<=item.slide_count)setIndex(page);
+        furthest.current=Math.max(0,Math.min(100,Number(saved?.progress_percent)||0));
+      }
+    }).catch(()=>{if(live)setProgressMessage(en?'Saved position unavailable.':'सेव किया गया पेज उपलब्ध नहीं है।');}).finally(()=>{if(live)setResumeReady(true);});
+    return()=>{live=false;};
+  },[owner,materialId]);
+  const recordPage=()=>{
+    if(!owner||!resumeReady||!url||item.slide_count<1)return;
+    const page=index,version=item.updated_at;
+    furthest.current=Math.max(furthest.current,Math.round(100*page/item.slide_count));
+    const percent=furthest.current;
+    pending.current=pending.current.catch(()=>{}).then(async()=>{
+      if(!active.current)return;
+      await saveMyLearningProgress({materialId,classLevel:item.class_level,subject:item.subject,chapterTitle:item.title,progressPercent:percent,lastPosition:{page,version},expectedStudentId:owner});
+      if(active.current){setProgressMessage('');callbackRef.current?.();}
+    }).catch(()=>{if(active.current)setProgressMessage(en?'Reading position could not be saved.':'पढ़ने की स्थिति सेव नहीं हुई।');});
+  };
+  useEffect(()=>{
+    if(!resumeReady)return;
     let cancelled=false, objectUrl='';
     setUrl('');setError('');
     void fetchSlide(item.id,index).then(blob=>{if(!cancelled){objectUrl=URL.createObjectURL(blob);setUrl(objectUrl);}}).catch(e=>{if(!cancelled)setError(presentationError(e));});
     return()=>{cancelled=true;if(objectUrl)URL.revokeObjectURL(objectUrl);};
-  },[item.id,index,item.updated_at]);
+  },[item.id,index,item.updated_at,resumeReady]);
   useEffect(()=>{setIndex(i=>Math.min(Math.max(i,1),Math.max(1,item.slide_count)));},[item.slide_count]);
   useEffect(()=>{
-    const handler=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose();if(e.key==='ArrowLeft'){e.preventDefault();setIndex(i=>Math.max(1,i-1));}if(e.key==='ArrowRight'){e.preventDefault();setIndex(i=>Math.min(item.slide_count,i+1));}};
+    const handler=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose();if(!resumeReady)return;if(e.key==='ArrowLeft'){e.preventDefault();setIndex(i=>Math.max(1,i-1));}if(e.key==='ArrowRight'){e.preventDefault();setIndex(i=>Math.min(item.slide_count,i+1));}};
     window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler);
-  },[item.slide_count,onClose]);
+  },[item.slide_count,onClose,resumeReady]);
   const download=async()=>{setBusy(true);try{await downloadPresentation(item);}catch(e){setError(presentationError(e));}finally{setBusy(false);}};
   return <div role="dialog" aria-modal="true" aria-label={item.title} className="fixed inset-0 z-[100] flex flex-col bg-slate-950 text-white">
     <header className="flex items-center justify-between gap-3 bg-slate-900 p-3"><h3 className="min-w-0 truncate font-bold">{item.title}</h3><div className="flex items-center gap-2"><button type="button" onClick={()=>setFitWidth(v=>!v)} aria-pressed={fitWidth} className="rounded-lg bg-slate-700 px-3 py-2 text-xs font-bold">{fitWidth?(en?'Fit page':'पूरा पेज'):(en?'Fit width':'पूरी चौड़ाई')}</button>{(admin||item.allow_download)&&<button type="button" disabled={busy} onClick={()=>void download()} aria-label={en?'Download original':'मूल फ़ाइल डाउनलोड करें'} className="rounded-lg bg-slate-700 p-2"><Download size={20}/></button>}<button type="button" autoFocus onClick={onClose} aria-label={en?'Close player':'बंद करें'} className="rounded-lg bg-slate-700 p-2"><X size={20}/></button></div></header>
     <div className={fitWidth?"relative min-h-0 flex-1 overflow-auto bg-white":"relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-white"}>
-      {url?<img className={fitWidth?"block h-auto w-full":"block max-h-full max-w-full object-contain"} src={url} alt={(en?'Slide ':'स्लाइड ')+index} draggable={false}/>:<p role="status" className="p-4 text-center text-slate-900">{error||(en?'Loading slide…':'स्लाइड खुल रही है…')}</p>}
+      {url?<img className={fitWidth?"block h-auto w-full":"block max-h-full max-w-full object-contain"} src={url} onLoad={recordPage} alt={(en?'Slide ':'स्लाइड ')+index} draggable={false}/>:<p role="status" className="p-4 text-center text-slate-900">{error||(en?'Loading slide…':'स्लाइड खुल रही है…')}</p>}
     </div>
     {error&&url&&<p role="alert" className="p-2 text-center text-red-200">{error}</p>}
+    {progressMessage&&<p role="status" className="px-3 py-1 text-center text-xs text-amber-100">{progressMessage}</p>}
     <footer className="flex items-center justify-center gap-6 bg-slate-900 p-3">
-      <button type="button" disabled={index===1} onClick={()=>setIndex(i=>i-1)} aria-label={en?'Previous slide':'पिछली स्लाइड'} className="rounded-lg bg-slate-700 p-2 disabled:opacity-30"><ChevronLeft/></button>
+      <button type="button" disabled={!resumeReady||index===1} onClick={()=>setIndex(i=>i-1)} aria-label={en?'Previous slide':'पिछली स्लाइड'} className="rounded-lg bg-slate-700 p-2 disabled:opacity-30"><ChevronLeft/></button>
       <span aria-live="polite">{index} / {item.slide_count}</span>
-      <button type="button" disabled={index===item.slide_count} onClick={()=>setIndex(i=>i+1)} aria-label={en?'Next slide':'अगली स्लाइड'} className="rounded-lg bg-slate-700 p-2 disabled:opacity-30"><ChevronRight/></button>
+      <button type="button" disabled={!resumeReady||index===item.slide_count} onClick={()=>setIndex(i=>i+1)} aria-label={en?'Next slide':'अगली स्लाइड'} className="rounded-lg bg-slate-700 p-2 disabled:opacity-30"><ChevronRight/></button>
     </footer>
   </div>;
 }
 
-export function PresentationLibrary({classLevel,subject,search,language}:{classLevel:string;subject:string;search:string;language:string}) {
+export function PresentationLibrary({classLevel,subject,search,language,studentOwnerId,onProgressSaved}:{classLevel:string;subject:string;search:string;language:string;studentOwnerId?:string;onProgressSaved?:()=>void}) {
   const en=language==='en';
   const [items,setItems]=useState<Presentation[]>([]),[active,setActive]=useState<Presentation|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true);
   useEffect(()=>{
@@ -65,6 +99,6 @@ export function PresentationLibrary({classLevel,subject,search,language}:{classL
       <p className="text-xs font-semibold text-sky-800">{p.subject} · {p.chapter}</p><h4 className="mt-2 font-bold text-slate-900">{p.title}</h4><p className="mt-1 text-xs text-slate-500">{materialFormat(p).toUpperCase()} · {p.slide_count} {materialFormat(p)==='pptx'?(en?'slides':'स्लाइड'):(en?'pages':'पृष्ठ')}</p>
       <button type="button" onClick={()=>setActive(p)} className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-sky-900 p-2.5 text-sm font-bold text-white"><Play size={16}/>{en?'Open material':'सामग्री खोलें'}</button>
     </article>)}</div>
-    {active&&<PresentationViewer key={active.id} item={active} en={en} onClose={()=>setActive(null)}/>}
+    {active&&<PresentationViewer key={active.id} item={active} en={en} studentOwnerId={studentOwnerId} onProgressSaved={onProgressSaved} onClose={()=>setActive(null)}/>}
   </section>;
 }
