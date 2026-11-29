@@ -4,6 +4,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
@@ -81,6 +82,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [profileLoading, setProfileLoading] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [adminLoading, setAdminLoading] = useState(false);
+  const [adminOwner,setAdminOwner]=useState<string|null>(null);
+  const [profileOwner,setProfileOwner]=useState<string|null>(null);
+  const profileRequest=useRef(0);
+  const currentUserId=session?.user?.id??null;
+  const currentOwner=useRef<string|null>(null);
+  currentOwner.current=currentUserId;
 
   useEffect(() => {
     let active = true;
@@ -151,63 +158,45 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // answers locally and retries auto-submission when the connection returns.
 
   const refreshProfile = useCallback(async () => {
-    if (!session?.user) {
-      setProfile(null);
-      return;
-    }
+    const owner=currentUserId;
+    const request=++profileRequest.current;
+    if(!owner){setProfile(null);setProfileOwner(null);setProfileLoading(false);return;}
     setProfileLoading(true);
     try {
-      const { data, error } = await requireSupabase()
-        .from('student_profiles')
+      const {data,error}=await requireSupabase().from('student_profiles')
         .select('user_id, student_name, class_level, roll_no, school_name, country, state, district, area_type, locality_name, pin_code, created_at, updated_at, approval_status, account_status, deleted_at')
-        .eq('user_id', session.user.id)
-        .maybeSingle();
-      if (error) throw error;
-      setProfile(data as StudentProfile | null);
-    } finally {
-      setProfileLoading(false);
-    }
-  }, [session?.user?.id]);
-
-  useEffect(() => {
-    let active = true;
-    if (!session?.user) {
-      setProfile(null);
-      setProfileLoading(false);
-      return;
-    }
-
-    setProfileLoading(true);
-    void (async () => {
-      try {
-        const { data, error } = await requireSupabase()
-          .from('student_profiles')
-          .select('user_id, student_name, class_level, roll_no, school_name, country, state, district, area_type, locality_name, pin_code, created_at, updated_at')
-          .eq('user_id', session.user.id)
-          .maybeSingle();
-        if (!active) return;
-        if (error) {
-          console.error('Unable to load student profile:', error.message);
-          setProfile(null);
-        } else {
-          setProfile(data as StudentProfile | null);
-        }
-      } finally {
-        if (active) setProfileLoading(false);
+        .eq('user_id',owner).maybeSingle();
+      if(request!==profileRequest.current||currentOwner.current!==owner)return;
+      if(error)throw error;
+      setProfile(data as StudentProfile|null);
+      setProfileOwner(owner);
+    }catch(error){
+      if(request===profileRequest.current&&currentOwner.current===owner){
+        setProfile(null);setProfileOwner(owner);
       }
-    })();
+      throw error;
+    }finally{
+      if(request===profileRequest.current&&currentOwner.current===owner)setProfileLoading(false);
+    }
+  },[currentUserId]);
 
-    return () => { active = false; };
-  }, [session?.user?.id]);
+  useEffect(()=>{
+    void refreshProfile().catch(()=>{});
+    return()=>{profileRequest.current++;};
+  },[refreshProfile]);
 
   useEffect(() => {
     let active = true;
     if (!session?.user) {
       setIsAdmin(false);
+      setAdminOwner(null);
       setAdminLoading(false);
       return;
     }
+    const owner=session.user.id;
     setAdminLoading(true);
+    setAdminOwner(null);
+    setIsAdmin(false);
     void (async () => {
       try {
         const { data, error } = await requireSupabase()
@@ -217,15 +206,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           .in('role', ['admin', 'super_admin'])
           .limit(1)
           .maybeSingle();
-        if (!active) return;
+        if (!active||currentOwner.current!==owner) return;
         if (error) {
           console.error('Unable to verify admin role:', error.message);
           setIsAdmin(false);
         } else {
           setIsAdmin(Boolean(data));
         }
+        setAdminOwner(owner);
+      } catch {
+        if(active&&currentOwner.current===owner){setIsAdmin(false);setAdminOwner(owner);}
       } finally {
-        if (active) setAdminLoading(false);
+        if (active&&currentOwner.current===owner) setAdminLoading(false);
       }
     })();
     return () => { active = false; };
@@ -333,11 +325,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const value = useMemo<AuthContextValue>(() => ({
     user: session?.user ?? null,
     session,
-    profile,
+    profile:currentUserId&&profileOwner===currentUserId&&profile?.user_id===currentUserId?profile:null,
     loading,
-    profileLoading,
-    isAdmin,
-    adminLoading,
+    profileLoading:!!currentUserId&&(profileLoading||profileOwner!==currentUserId),
+    isAdmin:!!currentUserId&&adminOwner===currentUserId&&isAdmin,
+    adminLoading:!!currentUserId&&(adminLoading||adminOwner!==currentUserId),
     signInWithGoogle,
     configured: (() => {
       try { requireSupabase(); return true; } catch { return false; }
@@ -346,7 +338,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     signInWithMobile,
     registerStudent,
     signOut,
-  }), [session, profile, loading, profileLoading, isAdmin, adminLoading, signInWithGoogle, refreshProfile, signInWithMobile, registerStudent, signOut]);
+  }), [session, profile, loading, profileLoading, isAdmin, adminLoading, currentUserId, profileOwner, adminOwner, signInWithGoogle, refreshProfile, signInWithMobile, registerStudent, signOut]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
