@@ -9,9 +9,10 @@ export function PresentationViewer({item,onClose,en=true,admin=false}:{item:Pres
     setUrl('');setError('');
     void fetchSlide(item.id,index).then(blob=>{if(!cancelled){objectUrl=URL.createObjectURL(blob);setUrl(objectUrl);}}).catch(e=>{if(!cancelled)setError(presentationError(e));});
     return()=>{cancelled=true;if(objectUrl)URL.revokeObjectURL(objectUrl);};
-  },[item.id,index]);
+  },[item.id,index,item.updated_at]);
+  useEffect(()=>{setIndex(i=>Math.min(Math.max(i,1),Math.max(1,item.slide_count)));},[item.slide_count]);
   useEffect(()=>{
-    const handler=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose();if(e.key==='ArrowLeft')setIndex(i=>Math.max(1,i-1));if(e.key==='ArrowRight')setIndex(i=>Math.min(item.slide_count,i+1));};
+    const handler=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose();if(e.key==='ArrowLeft'){e.preventDefault();setIndex(i=>Math.max(1,i-1));}if(e.key==='ArrowRight'){e.preventDefault();setIndex(i=>Math.min(item.slide_count,i+1));}};
     window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler);
   },[item.slide_count,onClose]);
   const download=async()=>{setBusy(true);try{await downloadPresentation(item);}catch(e){setError(presentationError(e));}finally{setBusy(false);}};
@@ -32,7 +33,28 @@ export function PresentationViewer({item,onClose,en=true,admin=false}:{item:Pres
 export function PresentationLibrary({classLevel,subject,search,language}:{classLevel:string;subject:string;search:string;language:string}) {
   const en=language==='en';
   const [items,setItems]=useState<Presentation[]>([]),[active,setActive]=useState<Presentation|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true);
-  useEffect(()=>{let cancelled=false;void listPresentations().then(data=>{if(!cancelled)setItems(data);}).catch(()=>{if(!cancelled)setError(en?'Presentations are currently unavailable.':'प्रस्तुतियाँ अभी उपलब्ध नहीं हैं।');}).finally(()=>{if(!cancelled)setLoading(false);});return()=>{cancelled=true;};},[en]);
+  useEffect(()=>{
+    let alive=true,inFlight=false;
+    const refresh=async()=>{
+      if(!alive||inFlight)return;
+      inFlight=true;
+      try{
+        const data=await listPresentations();
+        if(!alive)return;
+        setItems(data);setError('');
+        // Close an open presentation if it is no longer publicly available.
+        setActive(current=>current?data.find(p=>p.id===current.id)||null:null);
+      }catch{
+        if(alive)setError(en?'Unable to refresh study materials. Please try again shortly.':'अध्ययन सामग्री अपडेट नहीं हो सकी। थोड़ी देर में पुनः प्रयास करें।');
+      }finally{inFlight=false;if(alive)setLoading(false);}
+    };
+    const refreshVisible=()=>{if(document.visibilityState==='visible')void refresh();};
+    void refresh();
+    const timer=window.setInterval(refreshVisible,15000);
+    window.addEventListener('focus',refreshVisible);
+    document.addEventListener('visibilitychange',refreshVisible);
+    return()=>{alive=false;window.clearInterval(timer);window.removeEventListener('focus',refreshVisible);document.removeEventListener('visibilitychange',refreshVisible);};
+  },[en]);
   const filtered=items.filter(p=>p.class_level===classLevel&&(subject==='all'||p.subject===subject)&&(!search.trim()||(p.title+' '+p.chapter).toLowerCase().includes(search.trim().toLowerCase())));
   if(!filtered.length&&!loading&&!error)return null;
   return <section className="rounded-2xl border border-sky-200 bg-sky-50 p-4 sm:p-6">
