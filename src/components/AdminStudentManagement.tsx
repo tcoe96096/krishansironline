@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity, AlertCircle, ArrowUpRight, BookOpen, CalendarDays, ChevronDown,
   ClipboardList, Download, Eye, GraduationCap, Loader2, MapPin, Pencil,
@@ -98,7 +98,12 @@ const testTitle = (test?: TestInfo) => {
   return typeof test.title === 'string' ? test.title : test.title.hi || test.title.en || test.id;
 };
 
-const csvCell = (value: unknown) => '"' + String(value ?? '').replace(/"/g, '""') + '"';
+const csvCell = (value: unknown) => {
+  const raw=String(value ?? '');
+  // Spreadsheet applications may evaluate formulas even in quoted CSV cells.
+  const safe=/^[\s\u0000-\u001f]*[=+\-@]/.test(raw)||/^[\t\r\n]/.test(raw)?"'"+raw:raw;
+  return '"'+safe.replace(/"/g,'""')+'"';
+};
 
 export const AdminStudentManagement: React.FC = () => {
   const [students, setStudents] = useState<StudentRecord[]>([]);
@@ -120,6 +125,9 @@ export const AdminStudentManagement: React.FC = () => {
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<ProfileForm | null>(null);
   const [saving, setSaving] = useState(false);
+  const detailRequest=useRef(0);
+  const closeStudent=()=>{detailRequest.current++;setSelectedStudent(null);setForm(null);setStudentAttempts([]);setLearningProgress([]);setDetailError('');setDetailLoading(false);setSaving(false);setEditing(false);};
+  useEffect(()=>()=>{detailRequest.current++;},[]);
 
   const loadStudents = useCallback(async (offset = 0) => {
     if (offset === 0) setLoading(true);
@@ -130,11 +138,11 @@ export const AdminStudentManagement: React.FC = () => {
       const { data, error: queryError, count } = await client
         .from('student_profiles')
         .select('user_id,student_name,class_level,roll_no,school_name,created_at,updated_at,country,state,district,area_type,locality_name,pin_code', { count: 'exact' })
-        .order('created_at', { ascending: false })
+        .order('created_at', { ascending: false }).order('user_id', {ascending:true})
         .range(offset, offset + PAGE_SIZE - 1);
       if (queryError) throw queryError;
       const rows = (data ?? []) as StudentRecord[];
-      setStudents(current => offset === 0 ? rows : [...current, ...rows]);
+      setStudents(current => offset === 0 ? rows : [...new Map([...current,...rows].map(row=>[row.user_id,row])).values()]);
       setTotalStudents(count ?? rows.length);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'विद्यार्थियों का डेटा लोड नहीं हो सका।');
@@ -190,6 +198,7 @@ export const AdminStudentManagement: React.FC = () => {
   const testById = useMemo(() => new Map(tests.map(test => [test.id, test])), [tests]);
 
   const exportCsv = () => {
+    if(!window.confirm('Export only the currently loaded, filtered student records? Keep this file private.'))return;
     const header = ['Student Name', 'Class', 'Roll Number', 'School', 'District', 'State', 'Locality', 'PIN Code', 'Registered At', 'Student ID'];
     const rows = filteredStudents.map(student => [
       student.student_name, student.class_level, student.roll_no, student.school_name,
@@ -206,6 +215,8 @@ export const AdminStudentManagement: React.FC = () => {
   };
 
   const openStudent = async (student: StudentRecord) => {
+    const request=++detailRequest.current;
+    setSaving(false);
     setSelectedStudent(student);
     setForm(profileToForm(student));
     setDetailTab('overview');
@@ -226,19 +237,21 @@ export const AdminStudentManagement: React.FC = () => {
           .eq('student_id', student.user_id)
           .order('last_opened_at', { ascending: false }).limit(200),
       ]);
+      if(request!==detailRequest.current)return;
       if (attemptResult.error) throw attemptResult.error;
       if (progressResult.error) throw progressResult.error;
       setStudentAttempts((attemptResult.data ?? []) as TestAttempt[]);
       setLearningProgress((progressResult.data ?? []) as LearningProgress[]);
     } catch (cause) {
-      setDetailError(cause instanceof Error ? cause.message : 'विद्यार्थी की गतिविधि लोड नहीं हो सकी।');
+      if(request===detailRequest.current)setDetailError(cause instanceof Error ? cause.message : 'विद्यार्थी की गतिविधि लोड नहीं हो सकी।');
     } finally {
-      setDetailLoading(false);
+      if(request===detailRequest.current)setDetailLoading(false);
     }
   };
 
   const saveProfile = async () => {
-    if (!selectedStudent || !form) return;
+    if (!selectedStudent || !form || saving) return;
+    const request=detailRequest.current;
     if (!form.student_name.trim() || !form.roll_no.trim() || !form.school_name.trim()) {
       setDetailError('नाम, रोल नंबर और स्कूल का नाम आवश्यक है।');
       return;
@@ -270,13 +283,11 @@ export const AdminStudentManagement: React.FC = () => {
       if (updateError) throw updateError;
       const updated = data as StudentRecord;
       setStudents(current => current.map(item => item.user_id === updated.user_id ? updated : item));
-      setSelectedStudent(updated);
-      setForm(profileToForm(updated));
-      setEditing(false);
+      if(request===detailRequest.current){setSelectedStudent(updated);setForm(profileToForm(updated));setEditing(false);}
     } catch (cause) {
-      setDetailError(cause instanceof Error ? cause.message : 'प्रोफाइल अपडेट नहीं हो सकी।');
+      if(request===detailRequest.current)setDetailError(cause instanceof Error ? cause.message : 'प्रोफाइल अपडेट नहीं हो सकी।');
     } finally {
-      setSaving(false);
+      if(request===detailRequest.current)setSaving(false);
     }
   };
 
@@ -302,7 +313,7 @@ export const AdminStudentManagement: React.FC = () => {
               <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /> Refresh Data
             </button>
             <button type="button" onClick={exportCsv} disabled={!filteredStudents.length} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-[#082d65] transition hover:bg-cyan-50 disabled:opacity-50">
-              <Download className="h-4 w-4" /> Export CSV
+              <Download className="h-4 w-4" /> Export loaded CSV
             </button>
           </div>
         </div>
@@ -376,10 +387,10 @@ export const AdminStudentManagement: React.FC = () => {
         </div>
       </div>
 
-      {selectedStudent && <div className="fixed inset-0 z-[80] flex justify-end bg-slate-950/50 backdrop-blur-[2px]" onMouseDown={event => { if (event.target === event.currentTarget) setSelectedStudent(null); }}>
+      {selectedStudent && <div className="fixed inset-0 z-[80] flex justify-end bg-slate-950/50 backdrop-blur-[2px]" onMouseDown={event => { if (event.target === event.currentTarget) closeStudent(); }}>
         <aside className="flex h-full w-full max-w-2xl flex-col overflow-hidden bg-[#f7f9fc] shadow-2xl">
           <div className="relative shrink-0 bg-gradient-to-r from-[#082d65] to-[#0e668d] px-5 py-5 text-white sm:px-7">
-            <button type="button" onClick={() => setSelectedStudent(null)} aria-label="Close student details" className="absolute right-4 top-4 rounded-lg p-2 text-white/80 transition hover:bg-white/15 hover:text-white"><X className="h-5 w-5" /></button>
+            <button type="button" onClick={closeStudent} aria-label="Close student details" className="absolute right-4 top-4 rounded-lg p-2 text-white/80 transition hover:bg-white/15 hover:text-white"><X className="h-5 w-5" /></button>
             <p className="text-[10px] font-bold uppercase tracking-[.18em] text-cyan-100">Student Profile</p>
             <h3 className="mt-2 pr-10 text-xl font-extrabold">{selectedStudent.student_name}</h3>
             <p className="mt-1 text-xs text-blue-100">Class {selectedStudent.class_level} · Roll No. {selectedStudent.roll_no}</p>
