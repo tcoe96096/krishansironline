@@ -84,21 +84,26 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   const [paused, setPaused] = useState(false);
   const [loading, setLoading] = useState(true);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [cover, setCover] = useState<{ id: string; url: string } | null>(null);
+  const [cover, setCover] = useState<{ id: string; version: string; url: string } | null>(null);
   const [coverFailed, setCoverFailed] = useState(false);
+  const [catalogueFailed,setCatalogueFailed]=useState(false);
+  const [coverRetry,setCoverRetry]=useState(0);
   useEffect(() => {
-    let alive = true, request = 0;
+    let alive = true, request = 0, inFlight=false;
     const refresh = async () => {
+      if(!alive||inFlight)return;
+      inFlight=true;
       const current = ++request;
       try {
         const { data, error } = await requireSupabase().from('ksol_presentations')
           .select('*').eq('published', true).eq('status', 'ready')
           .order('created_at', { ascending: false }).order('id', { ascending: false }).limit(4);
         if (error) throw error;
-        if (alive && current === request) setItems((data ?? []) as Presentation[]);
+        if (alive && current === request) {setItems((data ?? []) as Presentation[]);setCatalogueFailed(false);}
       } catch {
-        if (alive && current === request) setItems([]);
+        if (alive && current === request) {setItems([]);setCatalogueFailed(true);}
       } finally {
+        inFlight=false;
         if (alive && current === request) setLoading(false);
       }
     };
@@ -113,18 +118,26 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   useEffect(() => { setSelected(0); }, [catalogueKey]);
   const item = items[selected % Math.max(items.length, 1)];
   const coverId = item?.id;
+  const coverVersion=item?.updated_at;
   const active = items.find(p => p.id === activeId);
   useEffect(() => {
-    if (!coverId) { setCover(null); return; }
+    if (!coverId||!coverVersion) { setCover(null);setCoverFailed(false); return; }
     let cancelled = false, url = '';
     setCover(null); setCoverFailed(false);
     void fetchSlide(coverId, 1).then(blob => {
       if (cancelled) return;
       url = URL.createObjectURL(blob);
-      setCover({ id: coverId, url });
+      setCover({ id: coverId, version:coverVersion, url });
     }).catch(() => { if (!cancelled) setCoverFailed(true); });
     return () => { cancelled = true; if (url) URL.revokeObjectURL(url); };
-  }, [coverId]);
+  }, [coverId,coverVersion,coverRetry]);
+  useEffect(()=>{
+    if(!coverFailed)return;
+    const timer=window.setTimeout(()=>{if(document.visibilityState==='visible')setCoverRetry(n=>n+1);},10000);
+    const retryVisible=()=>{if(document.visibilityState==='visible')setCoverRetry(n=>n+1);};
+    document.addEventListener('visibilitychange',retryVisible);
+    return()=>{window.clearTimeout(timer);document.removeEventListener('visibilitychange',retryVisible);};
+  },[coverFailed,coverId,coverVersion]);
   useEffect(() => {
     if (paused || activeId || items.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
@@ -141,7 +154,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
     </div>
     {item ? <>
       <button type="button" onClick={() => setActiveId(item.id)} className="relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-white focus-visible:ring-2 focus-visible:ring-sky-600" aria-label={(en ? 'Open presentation: ' : 'प्रस्तुति खोलें: ') + item.title}>
-        {cover?.id === item.id ? <img src={cover.url} alt={item.title} className="block h-auto w-full" draggable={false}/> : <span className="flex aspect-video items-center justify-center px-4 text-center text-sm text-slate-600">{coverFailed ? item.title : (en ? 'Loading cover…' : 'कवर लोड हो रहा है…')}</span>}
+        {cover?.id === item.id && cover.version===item.updated_at ? <img src={cover.url} alt={item.title} className="block h-auto w-full" draggable={false}/> : <span className="flex aspect-video items-center justify-center px-4 text-center text-sm text-slate-600">{coverFailed ? (en?'Cover temporarily unavailable. Open material to read.':'कवर अभी उपलब्ध नहीं है। पढ़ने के लिए सामग्री खोलें।') : (en ? 'Loading cover…' : 'कवर लोड हो रहा है…')}</span>}
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-slate-900/90 px-3 py-2 text-xs font-bold text-white"><Play size={15}/>{en ? 'Open material' : 'सामग्री देखें'}</span>
       </button>
       <div className="mt-3 flex items-start justify-between gap-3"><div className="min-w-0"><h3 className="break-words text-base font-extrabold text-slate-900">{item.title}</h3><p className="mt-1 text-xs text-slate-600">{en ? 'Class' : 'कक्षा'} {item.class_level} · {item.subject} · {materialFormat(item).toUpperCase()} · {item.slide_count} {materialFormat(item)==='pptx'?(en?'slides':'स्लाइड'):(en?'pages':'पृष्ठ')}</p></div><span className="shrink-0 text-xs font-bold text-slate-500">{selected % items.length + 1} / {items.length}</span></div>
@@ -151,8 +164,8 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
         <button type="button" onClick={() => move(1)} aria-label={en ? 'Next cover' : 'अगला कवर'} className="rounded-lg border bg-white p-2"><ChevronRight size={18}/></button>
         <button type="button" onClick={() => setPaused(p => !p)} className="rounded-lg border bg-white px-3 py-2 text-xs font-semibold">{paused ? (en ? 'Resume' : 'चलाएँ') : (en ? 'Pause' : 'रोकें')}</button>
       </div>}
-    </> : <div className="flex aspect-video items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-sm text-slate-500">{loading ? (en ? 'Loading presentations…' : 'प्रस्तुतियाँ लोड हो रही हैं…') : (en ? 'New published study materials will appear here.' : 'नई प्रकाशित अध्ययन सामग्री यहाँ दिखाई देगी।')}</div>}
-    {active && <PresentationViewer key={active.id} item={active} en={en} onClose={() => setActiveId(null)}/>}
+    </> : <div className="flex aspect-video items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-sm text-slate-500">{loading ? (en ? 'Loading presentations…' : 'प्रस्तुतियाँ लोड हो रही हैं…') : catalogueFailed ? (en?'Study material updates temporarily unavailable. Retrying automatically.':'अध्ययन सामग्री अपडेट अभी उपलब्ध नहीं है। स्वतः पुनः प्रयास होगा।') : (en ? 'New published study materials will appear here.' : 'नई प्रकाशित अध्ययन सामग्री यहाँ दिखाई देगी।')}</div>}
+    {active && <PresentationViewer key={active.id+':'+active.updated_at} item={active} en={en} onClose={() => setActiveId(null)}/>}
   </aside>;
 };
 
