@@ -192,7 +192,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   const animated=Boolean(previous&&current&&position.current===currentKey&&position.previous!==currentKey);
   const motion=position.direction===1?'ksol-cover-forward':'ksol-cover-backward';
   const preview=current??items[0];
-  return <aside aria-label={en?'Latest study materials':'नवीनतम अध्ययन सामग्री'} className="min-w-0 rounded-2xl border border-sky-200 bg-slate-50 p-4 sm:p-5 shadow-sm">
+  return <aside aria-label={en?'Latest study materials':'नवीनतम अध्ययन सामग्री'} className="ksol-signature-material min-w-0 rounded-2xl border border-sky-200 bg-slate-50 p-4 sm:p-5 shadow-sm">
     <style>{`
       @keyframes ksolCoverInRight{from{transform:translateX(100%)}to{transform:translateX(0)}}
       @keyframes ksolCoverOutLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}
@@ -346,10 +346,10 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
   };
 
   return (
-    <section className="py-10 bg-white border-b border-slate-200/80">
+    <section className="ksol-signature-notices py-10 bg-white border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-stretch gap-6">
-        <div className="flex min-h-[340px] min-w-0 flex-col rounded-2xl border border-sky-200 bg-slate-50 p-3 shadow-sm sm:p-4 lg:min-h-0">
-        <div className="mb-3 rounded-xl border border-sky-900 bg-gradient-to-br from-slate-900 via-sky-900 to-slate-800 px-3 py-4 text-center shadow-md">
+        <div className="ksol-signature-feed flex min-h-[340px] min-w-0 flex-col rounded-2xl border border-sky-200 bg-slate-50 p-3 shadow-sm sm:p-4 lg:min-h-0">
+        <div className="mb-3 rounded-xl border border-sky-900 bg-gradient-to-br from-rose-900 via-red-800 to-orange-700 px-3 py-4 text-center shadow-md">
           <div className="flex items-center justify-center gap-2">
             <Bell className="h-6 w-6 shrink-0 text-amber-300" aria-hidden="true" />
             <h2 className="text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl">
@@ -371,7 +371,7 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
               const title = localized(notice.title, language);
               const details = localized(notice.details, language);
               return (
-                <article key={notice.id} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md">
+                <article key={notice.id} className="ksol-signature-notice rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md">
                   <div className="flex items-center gap-2 text-xs mb-2">
                     <span className={`px-2 py-0.5 rounded-sm font-semibold border text-[11px] ${categoryClass(notice.category)}`}>{notice.category}</span>
                     {notice.isPinned && <span className="rounded-sm border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">{language === 'en' ? 'FEATURED' : 'प्रमुख सूचना'}</span>}
