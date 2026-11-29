@@ -146,3 +146,11 @@ body.exam-mode-active header.sticky { display: none !important; }
 body.exam-mode-active .sticky[aria-label="Live examination status"] { top: 0 !important; z-index: 36 !important; }
 .exam-large-text .exam-question-text { font-size: 1.4rem; line-height: 1.6; }
 .exam-large-text .exam-option-text { font-size: 1.15rem; line-height: 1.55; }
+
+/* Signature preview — public learning cards only */
+.ksol-signature-section {background:linear-gradient(150deg,#fff,#fff3ed);}
+.ksol-signature-card {transition:translate .24s ease,box-shadow .24s ease;}
+.ksol-signature-card:focus-visible {outline:3px solid #9f1239;outline-offset:4px;}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.ksol-signature-card:hover {translate:0 -5px;box-shadow:0 18px 32px #be123c36;} .ksol-signature-card svg {transition:scale .24s ease;} .ksol-signature-card:hover svg {scale:1.08;}}
+@supports (animation-timeline:view()) {@media(prefers-reduced-motion:no-preference){.ksol-signature-card {animation:signature-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 85%;}}}
+@keyframes signature-reveal {from{opacity:.55;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
