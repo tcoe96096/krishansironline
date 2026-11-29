@@ -15,20 +15,29 @@ export interface StudentLearningProgress {
 }
 
 /** Reads only the signed-in student's learning history; RLS is the authority. */
+async function verifiedStudentId(expected?:string):Promise<string>{
+  const {data,error}=await requireSupabase().auth.getUser();
+  if(error||!data.user||(expected&&data.user.id!==expected))throw new Error('Student session changed.');
+  return data.user.id;
+}
 export async function getMyLearningProgress(): Promise<StudentLearningProgress[]> {
+  const studentId=await verifiedStudentId();
   const { data, error } = await requireSupabase()
     .from('student_learning_progress')
     .select('id, student_id, material_id, class_level, subject, chapter_title, progress_percent, last_position, last_opened_at, completed_at, updated_at')
+    .eq('student_id',studentId)
     .order('last_opened_at', { ascending: false });
   if (error) throw error;
   return (data ?? []) as StudentLearningProgress[];
 }
 
 /** Reads the signed-in student's saved position for one material. */
-export async function getMyLearningProgressForMaterial(materialId: string): Promise<StudentLearningProgress | null> {
+export async function getMyLearningProgressForMaterial(materialId: string,expectedStudentId?:string): Promise<StudentLearningProgress | null> {
+  const studentId=await verifiedStudentId(expectedStudentId);
   const { data, error } = await requireSupabase()
     .from('student_learning_progress')
     .select('id, student_id, material_id, class_level, subject, chapter_title, progress_percent, last_position, last_opened_at, completed_at, updated_at')
+    .eq('student_id',studentId)
     .eq('material_id', materialId)
     .maybeSingle();
   if (error) throw error;
@@ -43,16 +52,15 @@ export async function saveMyLearningProgress(input: {
   chapterTitle: string;
   progressPercent: number;
   lastPosition?: Record<string, unknown>;
+  expectedStudentId?:string;
 }): Promise<void> {
-  const { data: authData, error: authError } = await requireSupabase().auth.getUser();
-  if (authError) throw authError;
-  if (!authData.user) throw new Error('विद्यार्थी लॉगिन आवश्यक है।');
+  const studentId=await verifiedStudentId(input.expectedStudentId);
 
   const progressPercent = Math.max(0, Math.min(100, Math.round(input.progressPercent)));
   const { error } = await requireSupabase()
     .from('student_learning_progress')
     .upsert({
-      student_id: authData.user.id,
+      student_id: studentId,
       material_id: input.materialId,
       class_level: input.classLevel,
       subject: input.subject,

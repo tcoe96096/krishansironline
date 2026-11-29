@@ -53,7 +53,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
         console.warn('Learning progress is temporarily unavailable:', progressError);
         return [] as StudentLearningProgress[];
       });
-      setLearningProgress(progress);
+      setLearningProgress(progress.filter(row=>row.student_id===ownerId));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'डैशबोर्ड डेटा लोड नहीं हो सका।');
     } finally { setLoading(false); }
@@ -97,7 +97,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     {!profile && !profileLoading && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">विद्यार्थी प्रोफाइल उपलब्ध नहीं है। Admin से संपर्क करें।</p>}
     {profile&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}>
       <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-lg font-extrabold text-slate-900">{language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}</h4><a href={`${import.meta.env.BASE_URL}study-materials/`} className="text-xs font-bold text-sky-800 hover:underline">{language==='en'?'All study materials':'सभी अध्ययन सामग्री'} ›</a></div>
-      <PresentationLibrary key={String(profile.class_level)} classLevel={String(profile.class_level)} subject="all" search="" language={language}/>
+      <PresentationLibrary key={String(profile.class_level)} classLevel={String(profile.class_level)} subject="all" search="" language={language} studentOwnerId={ownerId} onProgressSaved={()=>{void getMyLearningProgress().then(rows=>setLearningProgress(rows.filter(row=>row.student_id===ownerId))).catch(()=>{});}}/>
     </section>}
     <StudentNotificationCenter />
     <StudentProLearningTools classLevel={profile?.class_level} />
