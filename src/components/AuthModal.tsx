@@ -121,10 +121,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4" role="dialog" aria-modal="true" aria-label={en ? 'Student account' : 'विद्यार्थी खाता'}>
-      <div className="relative flex max-h-[100dvh] min-h-[100dvh] w-full max-w-6xl flex-col overflow-hidden bg-white shadow-2xl sm:min-h-0 sm:max-h-[92vh] sm:flex-row sm:rounded-[1.5rem]">
+      <div className="ksol-signature-auth relative flex max-h-[100dvh] min-h-[100dvh] w-full max-w-6xl flex-col overflow-hidden bg-white shadow-2xl sm:min-h-0 sm:max-h-[92vh] sm:flex-row sm:rounded-[1.5rem]">
         <button onClick={() => onClose('cancel')} className="absolute right-3 top-3 z-30 rounded-full bg-white/15 p-2.5 text-white ring-1 ring-white/30 transition hover:bg-white/25" aria-label="Close"><X className="h-5 w-5" /></button>
 
-        {!user && <aside className="relative hidden w-[30%] shrink-0 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#102b50] via-[#123f68] to-[#087f89] p-6 text-white lg:flex">
+        {!user && <aside className="relative hidden w-[30%] shrink-0 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#9f1239] via-[#be123c] to-[#c2410c] p-6 text-white lg:flex">
           <div className="absolute -right-20 -top-16 h-64 w-64 rounded-full border-[36px] border-white/5" />
           <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full border-[42px] border-white/5" />
           <div className="relative">
@@ -142,7 +142,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         </aside>}
 
         <main className="flex min-h-0 min-w-0 flex-1 flex-col bg-[#f7fafc]">
-          <header className="shrink-0 bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 pb-3 pt-3 text-white sm:bg-white sm:px-7 sm:pb-2 sm:pt-5 sm:text-slate-900">
+          <header className="shrink-0 bg-gradient-to-r from-[#9f1239] to-[#c2410c] px-4 pb-3 pt-3 text-white sm:bg-white sm:px-7 sm:pb-2 sm:pt-5 sm:text-slate-900">
             <div className="flex items-center gap-3 sm:hidden">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15"><GraduationCap className="h-6 w-6" /></div>
               <div><p className="text-[9px] font-bold tracking-[.18em] text-teal-100">KRISHAN SIR</p><p className="text-sm font-extrabold">ONLINE LEARNING</p></div>
@@ -166,8 +166,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               <div className="mx-auto w-full max-w-3xl">
                 <div className="mb-3 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
                   <div className="grid grid-cols-2 gap-1">
-                    <button type="button" onClick={() => switchMode('login')} className={`rounded-xl px-3 py-3 text-sm font-bold transition ${mode === 'login' ? 'bg-[#102b50] text-white shadow' : 'text-slate-500 hover:bg-slate-50'}`}>{en ? 'Student Login' : 'विद्यार्थी लॉगिन'}</button>
-                    <button type="button" onClick={() => switchMode('register')} className={`rounded-xl px-3 py-3 text-sm font-bold transition ${mode === 'register' ? 'bg-[#102b50] text-white shadow' : 'text-slate-500 hover:bg-slate-50'}`}>{en ? 'New Registration' : 'नया पंजीकरण'}</button>
+                    <button type="button" onClick={() => switchMode('login')} className={`rounded-xl px-3 py-3 text-sm font-bold transition ${mode === 'login' ? 'bg-[#9f1239] text-white shadow' : 'text-slate-500 hover:bg-slate-50'}`}>{en ? 'Student Login' : 'विद्यार्थी लॉगिन'}</button>
+                    <button type="button" onClick={() => switchMode('register')} className={`rounded-xl px-3 py-3 text-sm font-bold transition ${mode === 'register' ? 'bg-[#9f1239] text-white shadow' : 'text-slate-500 hover:bg-slate-50'}`}>{en ? 'New Registration' : 'नया पंजीकरण'}</button>
                   </div>
                 </div>
 
@@ -178,7 +178,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     <input required type="text" autoComplete="username" value={identifier} onChange={e=>setIdentifier(e.target.value)} placeholder={en ? 'Enter mobile number or email' : 'मोबाइल नंबर या Email ID लिखें'} className={inputClass} />
                     <label className={`${labelClass} mt-4`}>{en ? 'Password' : 'पासवर्ड'}</label>
                     <div className="relative"><input required type={showPassword ? 'text' : 'password'} minLength={8} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder={en ? 'Enter your password' : 'अपना पासवर्ड लिखें'} className={inputClass + ' pr-12'} /><button type="button" onClick={()=>setShowPassword(value=>!value)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-3 text-slate-500">{showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}</button></div>
-                    <button disabled={!configured || busy} className="mt-6 w-full rounded-xl bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Please wait…' : 'कृपया प्रतीक्षा करें…') : (en ? 'Sign in securely' : 'सुरक्षित लॉगिन करें')}</button>
+                    <button disabled={!configured || busy} className="mt-6 w-full rounded-xl bg-gradient-to-r from-[#9f1239] to-[#c2410c] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Please wait…' : 'कृपया प्रतीक्षा करें…') : (en ? 'Sign in securely' : 'सुरक्षित लॉगिन करें')}</button>
                     <p className="mt-4 text-center text-xs text-slate-500">{en ? 'New to the portal?' : 'पोर्टल पर नए हैं?'} <button type="button" onClick={()=>switchMode('register')} className="font-bold text-teal-700 hover:underline">{en ? 'Create an account' : 'नया खाता बनाएँ'}</button></p>
                   </form>
                 ) : (
@@ -189,9 +189,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     </div>
                     <div className="mb-4">
                       <div className="mb-2 flex items-center justify-between gap-2">
-                        {stepTitles.map((title, index) => <div key={title} className={`flex min-w-0 items-center gap-1.5 text-[10px] font-bold sm:text-xs ${registrationStep >= index + 1 ? 'text-teal-700' : 'text-slate-400'}`}><span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${registrationStep > index + 1 ? 'bg-teal-600 text-white' : registrationStep === index + 1 ? 'bg-[#102b50] text-white' : 'bg-slate-100 text-slate-400'}`}>{registrationStep > index + 1 ? <CheckCircle2 className="h-4 w-4"/> : index + 1}</span><span className="hidden truncate sm:inline">{title}</span></div>)}
+                        {stepTitles.map((title, index) => <div key={title} className={`flex min-w-0 items-center gap-1.5 text-[10px] font-bold sm:text-xs ${registrationStep >= index + 1 ? 'text-teal-700' : 'text-slate-400'}`}><span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${registrationStep > index + 1 ? 'bg-teal-600 text-white' : registrationStep === index + 1 ? 'bg-[#9f1239] text-white' : 'bg-slate-100 text-slate-400'}`}>{registrationStep > index + 1 ? <CheckCircle2 className="h-4 w-4"/> : index + 1}</span><span className="hidden truncate sm:inline">{title}</span></div>)}
                       </div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-gradient-to-r from-[#102b50] to-teal-500 transition-all duration-300" style={{ width: `${registrationStep / 3 * 100}%` }} /></div>
+                      <div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-gradient-to-r from-[#9f1239] to-teal-500 transition-all duration-300" style={{ width: `${registrationStep / 3 * 100}%` }} /></div>
                     </div>
 
                     <aside className="mb-3 rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-sky-950">
@@ -232,7 +232,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
                     <div className="mt-4 flex gap-2 sm:mt-3">
                       {registrationStep > 1 && <button type="button" onClick={()=>{setError('');setRegistrationStep(step=>step-1);}} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"><ArrowLeft className="h-4 w-4"/>{en ? 'Back' : 'वापस'}</button>}
-                      {registrationStep < 3 ? <button type="button" onClick={nextRegistrationStep} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 hover:brightness-110">{en ? 'Continue' : 'आगे बढ़ें'}<ArrowRight className="h-4 w-4"/></button> : <button type="submit" disabled={!configured || busy} className="flex-1 rounded-xl bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Creating account…' : 'खाता बनाया जा रहा है…') : (en ? 'Create student account' : 'विद्यार्थी खाता बनाएँ')}</button>}
+                      {registrationStep < 3 ? <button type="button" onClick={nextRegistrationStep} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#9f1239] to-[#c2410c] px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 hover:brightness-110">{en ? 'Continue' : 'आगे बढ़ें'}<ArrowRight className="h-4 w-4"/></button> : <button type="submit" disabled={!configured || busy} className="flex-1 rounded-xl bg-gradient-to-r from-[#9f1239] to-[#c2410c] px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Creating account…' : 'खाता बनाया जा रहा है…') : (en ? 'Create student account' : 'विद्यार्थी खाता बनाएँ')}</button>}
                     </div>
                   </form>
                 )}
