@@ -53,7 +53,7 @@ export async function uploadPresentation(details: PresentationDetails, file: Fil
   if(error) throw new Error('Metadata save failed; refresh before retrying. '+error.message);
   try { await requestConversion(id); return null; } catch(e) { return presentationError(e); }
 }
-export async function updatePresentation(id: string, patch: Partial<Pick<Presentation,'title'|'chapter'|'subject'|'class_level'|'published'|'allow_download'|'status'>>) {
+export async function updatePresentation(id: string, patch: Partial<Pick<Presentation,'title'|'chapter'|'subject'|'class_level'|'published'|'allow_download'|'status'|'auto_publish'>>) {
   const {data,error} = await requireSupabase().from(table).update({...patch,updated_at:new Date().toISOString()}).eq('id',id).select('id').single();
   if(error || !data) throw error || new Error('Update not authorized.');
   if(patch.status==='queued') await requestConversion(id);
