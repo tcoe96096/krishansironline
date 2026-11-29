@@ -11,6 +11,12 @@ import { StudentMockTestSeries } from './StudentMockTestSeries';
 import { getMyBookmarks, saveBookmark } from '../services/proLearningService';
 
 export const StudentDashboard: React.FC = () => {
+  const {user,profile,profileLoading}=useAuth();
+  if(!user)return <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Please sign in to open your student dashboard.</p>;
+  if(profileLoading||(profile&&profile.user_id!==user.id))return <p role="status" className="p-4 text-sm text-slate-500">विद्यार्थी प्रोफाइल लोड हो रही है…</p>;
+  return <StudentDashboardAccount key={user.id} ownerId={user.id}/>;
+};
+const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const { profile, profileLoading } = useAuth();
   const {language}=useLanguage();
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
@@ -35,7 +41,7 @@ export const StudentDashboard: React.FC = () => {
     setLoading(true); setError('');
     try {
       const [history, catalogue] = await Promise.all([getMyTestAttempts(), getPublishedTests()]);
-      setAttempts(history); setTests(catalogue);
+      setAttempts(history.filter(a=>a.student_id===ownerId)); setTests(catalogue);
       // Bookmarks are optional: a missing Pro Learning table must not hide published exams.
       const saved = await getMyBookmarks().catch((bookmarkError) => {
         console.warn('Bookmarks are temporarily unavailable:', bookmarkError);
@@ -55,7 +61,7 @@ export const StudentDashboard: React.FC = () => {
   useEffect(() => { void loadDashboard(); }, []);
 
   const completed = attempts.filter(x => x.status === 'submitted');
-  const inProgress = attempts.filter(x => x.status === 'in_progress');
+  const inProgress = attempts.filter(x => x.status === 'in_progress' && Number.isFinite(Date.parse(x.expires_at)) && Date.parse(x.expires_at)>Date.now());
   const available = profile ? tests.filter(x => x.class_level === String(profile.class_level)) : [];
   const average = completed.length ? Math.round(completed.reduce((s,x) => s + Number(x.percentage || 0),0) / completed.length) : 0;
   // Attempts are fetched newest-first; retain the newest status for each test.
@@ -136,7 +142,7 @@ export const StudentDashboard: React.FC = () => {
           <div className="flex items-start justify-between gap-2"><span className="rounded-full bg-sky-50 px-2.5 py-1 text-[10px] font-bold text-sky-800">कक्षा {test.class_level}</span>{attempt?.status==='submitted' && <span className="text-xs font-bold text-emerald-700">पूर्ण</span>}</div>
           <h5 className="mt-3 font-extrabold text-slate-900">{title}</h5><p className="mt-1 text-xs text-slate-500">{test.subject} · {test.questions.length} प्रश्न · {test.total_marks} अंक · {test.duration_minutes} मिनट</p>
           <button type="button" onClick={() => void bookmarkTest(test,title)} disabled={savingTest===test.id || savedTests.includes(test.id)} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50 px-4 py-2.5 text-xs font-bold text-indigo-800 disabled:opacity-60"><Bookmark className="h-4 w-4"/>{savedTests.includes(test.id) ? 'बुकमार्क सेव है' : savingTest===test.id ? 'सेव हो रहा है…' : 'टेस्ट सेव करें'}</button>
-          <a href={`${import.meta.env.BASE_URL}online-tests/?testId=${encodeURIComponent(test.id)}`} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0b3979] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#124887]"><PlayCircle className="h-4 w-4"/>{attempt?.status==='in_progress'?'टेस्ट जारी रखें':attempt?.status==='submitted'?'टेस्ट विवरण देखें':'टेस्ट शुरू करें'}</a>
+          <a href={`${import.meta.env.BASE_URL}online-tests/?testId=${encodeURIComponent(test.id)}`} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0b3979] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#124887]"><PlayCircle className="h-4 w-4"/>{attempt&&inProgress.some(a=>a.id===attempt.id)?'टेस्ट जारी रखें':attempt?.status==='submitted'?'टेस्ट विवरण देखें':attempt?.status==='in_progress'||attempt?.status==='expired'?'टेस्ट की स्थिति देखें':'टेस्ट शुरू करें'}</a>
         </article>;
       })}</div>}
     <div><div className="mb-3"><h4 className="text-lg font-extrabold text-slate-900">मेरी पढ़ाई की प्रगति</h4><p className="text-xs text-slate-500">अध्याय पढ़ते समय आपकी स्थिति अपने आप सेव होती है।</p></div>{loading?<p className="text-sm text-slate-500">प्रगति लोड हो रही है…</p>:learningProgress.length===0?<p className="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">अभी पढ़ाई की प्रगति उपलब्ध नहीं है। अध्ययन सामग्री खोलने पर आपकी प्रगति यहां दिखाई देगी।</p>:<div className="grid gap-3 md:grid-cols-2">{learningProgress.slice(0,6).map(item=><article key={item.id} className="rounded-xl border border-slate-200 bg-white p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="font-bold text-slate-800">{item.chapter_title}</p><p className="mt-1 text-xs text-slate-500">कक्षा {item.class_level} · {item.subject}</p></div><span className="shrink-0 text-sm font-extrabold text-sky-800">{item.progress_percent}%</span></div><div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-sky-700" style={{width:item.progress_percent+'%'}}/></div><p className="mt-2 text-[11px] text-slate-500">अंतिम बार खोला: {new Date(item.last_opened_at).toLocaleDateString('hi-IN')}</p></article>)}</div>}</div>
