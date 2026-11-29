@@ -45,15 +45,24 @@ async function digest(path,size){
  if(!success||tooLarge||count!==size)throw Error('Archive byte count mismatch');
  return hash.digest('hex');
 }
+export function selectArchiveRun(runs,requested){
+ const valid=runs.filter(n=>runPattern.test(n)).sort();
+ if(requested!==undefined){
+  if(!runPattern.test(requested)||!valid.includes(requested))throw Error('Selected archive unavailable');
+  return requested;
+ }
+ const latest=valid.at(-1);
+ if(!latest)throw Error('No archive run found');
+ return latest;
+}
 async function main(){
  if(process.env.KSOL_STORAGE_VERIFY_ACK!=='VERIFY_PRODUCTION_STORAGE_ARCHIVE_ONLY')
   throw Error('Explicit acknowledgment required');
  if(!isCryptRemote(read(['config','show','ksolcrypt']),'ksolcrypt'))throw Error('Crypt remote required');
- const runs=read(['lsf',root,'--dirs-only']).split(/\r?\n/).filter(n=>runPattern.test(n)).sort();
- const latest=runs.at(-1);
- if(!latest)throw Error('No archive run found');
- const prefix=root+latest;
- // Fail closed on an incomplete newest run, rather than silently using an older backup.
+ const runs=read(['lsf',root,'--dirs-only']).split(/\r?\n/);
+ const selected=selectArchiveRun(runs,process.env.KSOL_STORAGE_VERIFY_ARCHIVE_RUN);
+ const prefix=root+selected;
+ // Fail closed on an incomplete selected run; never substitute another archive.
  const manifest=JSON.parse(read(['cat',prefix+'manifest.json']));
  const ids=validateManifest(manifest);
  if(ids.size){
