@@ -2,13 +2,31 @@
 // Production-only encrypted archive restore. No live DB credentials or writes.
 import {spawn,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
 import {PROJECT_REFS,isCryptRemote} from './cloud-stream-backup.mjs';
 import {storageMetadataMatches} from './reconcile-production-storage-metadata.mjs';
-import {verifyStorageArchive} from './verify-production-storage-archive.mjs';
+import {verifyStorageArchive,selectArchiveRun} from './verify-production-storage-archive.mjs';
 
 const remote='ksolcrypt';
 const root=remote+':production/';
 const pattern=/^ksol-production-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-\d+\.dump\.verified\.json$/;
+export function selectDatabaseMarker(markers,requested){
+ const valid=markers.filter(n=>pattern.test(n)).sort();
+ if(requested==='AUTO_LATEST'){
+  if(!valid.length)throw new Error('No verified database marker found');
+  return valid.at(-1);
+ }
+ if(typeof requested!=='string'||!pattern.test(requested)||!valid.includes(requested))
+  throw new Error('Explicit verified database archive marker required');
+ return requested;
+}
+export function pairedAutoMode(db,storage,reconcile){
+ const auto=db==='AUTO_LATEST'||storage==='AUTO_LATEST';
+ if(auto&&!(db==='AUTO_LATEST'&&storage==='AUTO_LATEST'&&reconcile))
+  throw new Error('Automatic mode requires both AUTO_LATEST inputs and reconciliation');
+ return auto;
+}
 function safeRead(args,maxBuffer=1024*1024){
  const p=spawnSync('rclone',args,{encoding:'utf8',timeout:60000,maxBuffer});
  if(p.error||p.status!==0)throw new Error('Encrypted remote read failed');
@@ -26,9 +44,12 @@ async function run(){
  if(!isCryptRemote(safeRead(['config','show',remote]),remote))
   throw new Error('Encrypted remote validation failed');
  const markers=safeRead(['lsf',root,'--files-only']).split(/\r?\n/).filter(n=>pattern.test(n)).sort();
- const latest=process.env.KSOL_PRODUCTION_DB_ARCHIVE_MARKER;
- if(typeof latest!=='string'||!pattern.test(latest)||!markers.includes(latest))
-  throw new Error('Explicit verified database archive marker required');
+ const reconcile=process.env.KSOL_RECONCILE_STORAGE==='true';
+ const requestedDb=process.env.KSOL_PRODUCTION_DB_ARCHIVE_MARKER;
+ const requestedStorage=process.env.KSOL_LOCAL_STORAGE_ARCHIVE_RUN;
+ const auto=pairedAutoMode(requestedDb,requestedStorage,reconcile);
+ const latest=selectDatabaseMarker(markers,requestedDb);
+ if(auto)console.log('PRODUCTION_ARCHIVE_SELECTION=AUTO_LATEST_PAIR_CANDIDATE');
  const marker=JSON.parse(safeRead(['cat',root+latest],131072));
  const archive=latest.slice(0,-'.verified.json'.length);
  if(marker.version!==1||marker.source!=='production'||marker.ref!==PROJECT_REFS.production||
@@ -38,10 +59,9 @@ async function run(){
   throw new Error('Production marker invalid');
  // Hash every byte in the same stream sent to the networkless temporary DB.
  // A partial stream, failed restore, or checksum mismatch never passes.
- const reconcile=process.env.KSOL_RECONCILE_STORAGE==='true';
  let manifest;
  if(reconcile){
-  const selected=process.env.KSOL_LOCAL_STORAGE_ARCHIVE_RUN;
+  const selected=auto?selectArchiveRun(safeRead(['lsf',remote+':production-storage/','--dirs-only']).split(/\r?\n/),undefined):requestedStorage;
   if(!selected)throw new Error('Explicit verified Storage archive run required');
   // Verify the exact selected archive bytes; reconcile the SAME validated manifest.
   // No source or target Supabase credentials and no private values in logs.
@@ -82,4 +102,5 @@ async function run(){
  console.log('FULL_SUPABASE_RESTORE=NOT_VERIFIED');
  console.log('RELEASE_GATE=NO_GO');
 }
-run().catch(()=>{console.error('PRODUCTION_ISOLATED_RESTORE_NOT_VERIFIED');process.exitCode=2});
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))
+ run().catch(()=>{console.error('PRODUCTION_ISOLATED_RESTORE_NOT_VERIFIED');process.exitCode=2});
