@@ -55,15 +55,14 @@ export function selectArchiveRun(runs,requested){
  if(!latest)throw Error('No archive run found');
  return latest;
 }
-async function main(){
- if(process.env.KSOL_STORAGE_VERIFY_ACK!=='VERIFY_PRODUCTION_STORAGE_ARCHIVE_ONLY')
-  throw Error('Explicit acknowledgment required');
+export async function verifyStorageArchive(requested){
  if(!isCryptRemote(read(['config','show','ksolcrypt']),'ksolcrypt'))throw Error('Crypt remote required');
  const runs=read(['lsf',root,'--dirs-only']).split(/\r?\n/);
- const selected=selectArchiveRun(runs,process.env.KSOL_STORAGE_VERIFY_ARCHIVE_RUN);
+ const selected=selectArchiveRun(runs,requested);
  const prefix=root+selected;
  // Fail closed on an incomplete selected run; never substitute another archive.
- const manifest=JSON.parse(read(['cat',prefix+'manifest.json']));
+ const manifestText=read(['cat',prefix+'manifest.json']);
+ const manifest=JSON.parse(manifestText);
  const ids=validateManifest(manifest);
  if(ids.size){
   const names=read(['lsf',prefix+'objects/','--files-only']).split(/\r?\n/).filter(Boolean);
@@ -73,8 +72,15 @@ async function main(){
  for(const obj of manifest.objects)
   if(await digest(prefix+'objects/'+obj.id,obj.size)!==obj.sha256)
    throw Error('Archive object checksum mismatch');
+ if(read(['cat',prefix+'manifest.json'])!==manifestText)throw Error('Archive manifest changed during verification');
+ return manifest;
+}
+async function main(){
+ if(process.env.KSOL_STORAGE_VERIFY_ACK!=='VERIFY_PRODUCTION_STORAGE_ARCHIVE_ONLY')
+  throw Error('Explicit acknowledgment required');
+ const manifest=await verifyStorageArchive(process.env.KSOL_STORAGE_VERIFY_ARCHIVE_RUN);
  console.log('PRODUCTION_STORAGE_ARCHIVE_READBACK=VERIFIED');
- console.log('STORAGE_OBJECT_COUNT='+ids.size);
+ console.log('STORAGE_OBJECT_COUNT='+manifest.objects.length);
  console.log('STORAGE_SERVICE_RESTORE=NOT_VERIFIED');
  console.log('FULL_SUPABASE_RESTORE=NOT_VERIFIED');
  console.log('RELEASE_GATE=NO_GO');
