@@ -172,13 +172,22 @@ VALUES (
   10485760,
   ARRAY['application/pdf']::text[]
 );
--- No storage.objects policies are added here. A private bucket does NOT
--- automatically guarantee safe service-role access or safe signed URLs.
--- No authenticated/anon direct object SELECT, INSERT, UPDATE, DELETE grants.
--- Upload and download must be implemented through an authenticated server
--- endpoint that checks immutable result version, ownership, release state
--- and current revocation immediately before creating a short-lived URL.
--- Never reuse teacher-profile, teacher-resume or Studio buckets.
+-- Protect only the result bucket even if a future permissive Storage policy
+-- accidentally grants broad access. Other buckets are unaffected.
+DO $storage_rls_guard$
+BEGIN
+ IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='storage' AND c.relname='objects' AND c.relrowsecurity)
+ OR NOT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname='service_role' AND rolbypassrls) THEN
+   RAISE EXCEPTION 'Storage RLS or server role incompatible; stop';
+ END IF;
+END;
+$storage_rls_guard$;
+CREATE POLICY ksol_result_server_only_objects ON storage.objects
+ AS RESTRICTIVE FOR ALL TO anon,authenticated
+ USING (bucket_id IS DISTINCT FROM 'result-cards-private')
+ WITH CHECK (bucket_id IS DISTINCT FROM 'result-cards-private');
+-- Server-only service role bypasses RLS. No client direct access or signed URLs.
+-- No other bucket grants or policies are modified.
 
 -- MODULE 3 docs/results/ksol-result-approve-pdf-CANDIDATE-DO-NOT-APPLY.sql
 CREATE FUNCTION public.ksol_result_approve_pdf(

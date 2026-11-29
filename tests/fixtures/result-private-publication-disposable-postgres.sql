@@ -1,7 +1,7 @@
 -- Synthetic PostgreSQL ONLY; never use a real connection.
 CREATE ROLE anon NOLOGIN;
 CREATE ROLE authenticated NOLOGIN;
-CREATE ROLE service_role NOLOGIN;
+CREATE ROLE service_role NOLOGIN BYPASSRLS;
 CREATE SCHEMA auth;
 CREATE SCHEMA storage;
 CREATE SCHEMA private;
@@ -10,6 +10,10 @@ INSERT INTO public.user_roles VALUES('00000000-0000-0000-0000-000000000001','sup
 CREATE TABLE public.test_attempts(id uuid PRIMARY KEY,student_id uuid NOT NULL,status text NOT NULL);
 CREATE TABLE storage.buckets(id text PRIMARY KEY,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
 CREATE TABLE storage.objects(bucket_id text,name text,is_delete_marker boolean,archived_at timestamptz,metadata jsonb);
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+GRANT USAGE ON SCHEMA storage TO anon,authenticated,service_role;
+GRANT SELECT,INSERT,UPDATE,DELETE ON storage.objects TO anon,authenticated,service_role;
+CREATE POLICY synthetic_broad_allow ON storage.objects FOR ALL TO anon,authenticated USING (true) WITH CHECK (true);
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('test.actor',true),'')::uuid $$;
 CREATE FUNCTION public.is_super_admin() RETURNS boolean LANGUAGE sql STABLE AS $$ SELECT auth.uid()='00000000-0000-0000-0000-000000000001'::uuid $$;
 CREATE FUNCTION public.student_account_is_eligible(p_student_id uuid) RETURNS boolean LANGUAGE sql STABLE AS $$ SELECT p_student_id='00000000-0000-0000-0000-000000000002'::uuid $$;
@@ -32,7 +36,32 @@ SELECT public.publish_result_card_template('modern','{}','Synthetic initial temp
  WHERE NOT EXISTS (SELECT 1 FROM public.result_card_templates WHERE template_key='default');
 RESET ROLE;
 INSERT INTO storage.objects VALUES('result-cards-private','00000000-0000-0000-0000-000000000010/v1/'||repeat('a',64)||'.pdf',false,NULL,'{"mimetype":"application/pdf","size":128}');
+INSERT INTO storage.objects VALUES('other-synthetic-bucket','other.pdf',false,NULL,'{}');
+SET ROLE authenticated;
+DO $isolation$
+BEGIN
+ IF EXISTS (SELECT 1 FROM storage.objects WHERE bucket_id='result-cards-private') THEN RAISE EXCEPTION 'Private result object leaked through broad policy'; END IF;
+ IF NOT EXISTS (SELECT 1 FROM storage.objects WHERE bucket_id='other-synthetic-bucket') THEN RAISE EXCEPTION 'Unrelated bucket unexpectedly blocked'; END IF;
+ BEGIN
+   INSERT INTO storage.objects VALUES('result-cards-private','unauthorized.pdf',false,NULL,'{}');
+   RAISE EXCEPTION 'Private upload allowed';
+ EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END;
+$isolation$;
+RESET ROLE;
+SET ROLE anon;
+DO $isolation$
+BEGIN
+ IF EXISTS (SELECT 1 FROM storage.objects WHERE bucket_id='result-cards-private') THEN RAISE EXCEPTION 'Anonymous result object leaked'; END IF;
+END;
+$isolation$;
+RESET ROLE;
 SET ROLE service_role;
+DO $isolation$
+BEGIN
+ IF NOT EXISTS (SELECT 1 FROM storage.objects WHERE bucket_id='result-cards-private') THEN RAISE EXCEPTION 'Server access unexpectedly blocked'; END IF;
+END;
+$isolation$;
 SELECT set_config('test.actor','00000000-0000-0000-0000-000000000001',false);
 DO $test$
 DECLARE a uuid:='00000000-0000-0000-0000-000000000010'; k uuid:='00000000-0000-0000-0000-000000000011'; r uuid:='00000000-0000-0000-0000-000000000012';
