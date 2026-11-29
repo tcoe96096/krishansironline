@@ -261,3 +261,17 @@ test('Independent Storage verification selects the exact archive or fails closed
  assert.throws(()=>selectArchiveRun([newer],''));
  assert.throws(()=>selectArchiveRun([],undefined));
 });
+
+test('Paired cloud restore checks exact Storage archive payload before DB metadata comparison',()=>{
+ const restore=readFileSync('scripts/recovery/restore-verified-production.mjs','utf8');
+ const verifier=readFileSync('scripts/recovery/verify-production-storage-archive.mjs','utf8');
+ assert.match(restore,/if\(!selected\)throw new Error/);
+ assert.match(restore,/manifest=await verifyStorageArchive\(selected\)/);
+ assert.match(restore,/storageMetadataMatches\(manifest,JSON.parse/);
+ assert.ok(restore.indexOf('manifest=await verifyStorageArchive(selected)')<restore.indexOf("const read=spawn('rclone'"));
+ assert.match(verifier,/if\(read\(\['cat',prefix\+'manifest.json'\]\)!==manifestText\)throw Error/);
+ assert.match(verifier,/await digest\(prefix\+'objects\/'\+obj.id,obj.size\)!==obj.sha256/);
+ assert.match(restore,/PRODUCTION_PAIRED_DB_RESTORE_AND_STORAGE_ARCHIVE_INTEGRITY=VERIFIED/);
+ assert.match(restore,/FULL_SUPABASE_RESTORE=NOT_VERIFIED/);
+ assert.match(restore,/RELEASE_GATE=NO_GO/);
+});

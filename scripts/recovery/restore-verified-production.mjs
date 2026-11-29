@@ -4,6 +4,7 @@ import {spawn,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {PROJECT_REFS,isCryptRemote} from './cloud-stream-backup.mjs';
 import {storageMetadataMatches} from './reconcile-production-storage-metadata.mjs';
+import {verifyStorageArchive} from './verify-production-storage-archive.mjs';
 
 const remote='ksolcrypt';
 const root=remote+':production/';
@@ -40,11 +41,11 @@ async function run(){
  const reconcile=process.env.KSOL_RECONCILE_STORAGE==='true';
  let manifest;
  if(reconcile){
-  const storageRoot=remote+':production-storage/';
-  const runs=safeRead(['lsf',storageRoot,'--dirs-only']).split(/\r?\n/).filter(n=>/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-[a-f0-9-]{36}\/$/.test(n)).sort();
   const selected=process.env.KSOL_LOCAL_STORAGE_ARCHIVE_RUN;
-  if(typeof selected!=='string'||!runs.includes(selected))throw new Error('Explicit verified Storage archive run required');
-  manifest=JSON.parse(safeRead(['cat',storageRoot+selected+'manifest.json'],16*1024*1024));
+  if(!selected)throw new Error('Explicit verified Storage archive run required');
+  // Verify the exact selected archive bytes; reconcile the SAME validated manifest.
+  // No source or target Supabase credentials and no private values in logs.
+  manifest=await verifyStorageArchive(selected);
  }
  const childEnv={...process.env};
  for(const key of Object.keys(childEnv))
@@ -75,6 +76,7 @@ async function run(){
  if(reconcile){
   if(metadataFailed||!storageMetadataMatches(manifest,JSON.parse(Buffer.concat(metadataChunks).toString('utf8'))))throw new Error('Storage metadata reconciliation failed');
   console.log('PRODUCTION_STORAGE_METADATA_RECONCILIATION=VERIFIED');
+  console.log('PRODUCTION_PAIRED_DB_RESTORE_AND_STORAGE_ARCHIVE_INTEGRITY=VERIFIED');
  }
  console.log('PRODUCTION_ISOLATED_DATABASE_RESTORE=VERIFIED');
  console.log('FULL_SUPABASE_RESTORE=NOT_VERIFIED');
