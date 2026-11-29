@@ -275,3 +275,19 @@ test('Paired cloud restore checks exact Storage archive payload before DB metada
  assert.match(restore,/FULL_SUPABASE_RESTORE=NOT_VERIFIED/);
  assert.match(restore,/RELEASE_GATE=NO_GO/);
 });
+
+test('Explicit paired AUTO_LATEST mode never accepts mixed or unverified archive choices',async()=>{
+ const {selectDatabaseMarker,pairedAutoMode}=await import('../scripts/recovery/restore-verified-production.mjs');
+ const older='ksol-production-2026-11-27T00-00-00-000Z-1.dump.verified.json';
+ const newer='ksol-production-2026-11-29T00-00-00-000Z-2.dump.verified.json';
+ assert.equal(selectDatabaseMarker([newer,older,'unverified.dump'],'AUTO_LATEST'),newer);
+ assert.equal(selectDatabaseMarker([newer,older],older),older);
+ assert.throws(()=>selectDatabaseMarker(['unverified.dump'],'AUTO_LATEST'));
+ assert.throws(()=>selectDatabaseMarker([newer],older));
+ assert.throws(()=>selectDatabaseMarker([newer],''));
+ assert.equal(pairedAutoMode('AUTO_LATEST','AUTO_LATEST',true),true);
+ assert.equal(pairedAutoMode(older,'explicit',true),false);
+ assert.throws(()=>pairedAutoMode('AUTO_LATEST','explicit',true));
+ assert.throws(()=>pairedAutoMode(older,'AUTO_LATEST',true));
+ assert.throws(()=>pairedAutoMode('AUTO_LATEST','AUTO_LATEST',false));
+});
