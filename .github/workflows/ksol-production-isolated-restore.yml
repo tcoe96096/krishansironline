@@ -7,18 +7,20 @@ on:
         required: true
         type: string
       database_archive_marker:
-        description: 'Exact verified database archive marker filename (not a credential)'
+        description: 'AUTO_LATEST or exact verified database archive marker filename'
         required: true
+        default: 'AUTO_LATEST'
         type: string
       storage_archive_run:
-        description: 'Exact independently verified Storage archive directory, trailing slash required for reconciliation'
+        description: 'AUTO_LATEST or exact Storage archive directory with trailing slash'
         required: false
+        default: 'AUTO_LATEST'
         type: string
       reconcile_storage:
         description: 'Verify selected Storage archive bytes and compare its manifest with restored DB metadata'
         required: false
         type: boolean
-        default: false
+        default: true
 permissions:
   contents: read
 concurrency:
