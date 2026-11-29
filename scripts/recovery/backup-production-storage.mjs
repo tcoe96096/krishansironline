@@ -3,6 +3,7 @@
 // Streams through memory to a separate encrypted Drive namespace.
 import {spawn,spawnSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
 import {PROJECT_REFS,isCryptRemote} from './cloud-stream-backup.mjs';
 
 const source='ksolprodstorage:';
@@ -125,7 +126,8 @@ async function main(){
  const first=inventory();
  if(scheduled){phase='SCHEDULED_QUOTA_PREFLIGHT';scheduledQuotaPreflight(drive,first.bytes);}
  // A unique immutable run namespace; no delete/sync/overwrite of prior backups.
- const root=crypt+'production-storage/'+new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID()+'/';
+ const archiveRun=new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID()+'/';
+ const root=crypt+'production-storage/'+archiveRun;
  const records=[];
  for(const obj of first.objects){
   // Object keys only in encrypted manifest; opaque names for archived bytes.
@@ -153,6 +155,13 @@ async function main(){
  // No full or point-in-time snapshot claim: separate DB/auth and restore checks needed.
  console.log('PRODUCTION_STORAGE_OBJECT_BYTES=READBACK_VERIFIED');
  console.log('STORAGE_OBJECT_COUNT='+records.length);
+ // Separate verifier receives only encrypted-cloud credentials and the exact
+ // archive identity, not the source S3 credentials or any object names.
+ phase='INDEPENDENT_ARCHIVE_VERIFICATION';
+ const verification=spawnSync(process.execPath,[fileURLToPath(new URL('./verify-production-storage-archive.mjs',import.meta.url))],{
+  env:{...cloudEnv,KSOL_STORAGE_VERIFY_ACK:'VERIFY_PRODUCTION_STORAGE_ARCHIVE_ONLY',KSOL_STORAGE_VERIFY_ARCHIVE_RUN:archiveRun},
+  stdio:'inherit',timeout:15*60*1000});
+ if(verification.error||verification.status!==0)throw Error('Independent Storage archive verification failed');
  console.log('FULL_SUPABASE_RESTORE=NOT_VERIFIED');
  console.log('RELEASE_GATE=NO_GO');
 }
