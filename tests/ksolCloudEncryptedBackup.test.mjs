@@ -162,6 +162,10 @@ test('Production storage export is explicitly opt-in, fixed-source and encrypted
  assert.match(code,/phase='SOURCE_INVENTORY_AND_RUN_CAP'/);
  assert.match(code,/phase='ENCRYPTED_READBACK'/);
  assert.match(code,/phase='MANIFEST_WRITE_READBACK'/);
+ assert.match(code,/phase='INDEPENDENT_ARCHIVE_VERIFICATION'/);
+ assert.match(code,/KSOL_STORAGE_VERIFY_ARCHIVE_RUN:archiveRun/);
+ assert.match(code,/env:\{\.\.\.cloudEnv,KSOL_STORAGE_VERIFY_ACK:/);
+ assert.match(code,/verification\.error\|\|verification\.status!==0/);
  assert.match(code,/main\(\)\.catch\(\(\)=>\{console\.error\('PRODUCTION_STORAGE_BACKUP_FAILURE_PHASE='\+phase\);console\.error\('PRODUCTION_STORAGE_BACKUP_NOT_VERIFIED'\);process\.exitCode=2\}\)/);
  assert.match(code,/capacity\.free<reserve\+estimated/);
  assert.match(code,/usage\.bytes\+estimated>reserve/);
@@ -244,4 +248,16 @@ test('local Storage payload restore is restricted to a fresh loopback target and
  assert.ok(code.includes("'x-upsert':'false'"));
  assert.ok(code.includes("FULL_SUPABASE_RESTORE=NOT_VERIFIED"));
  assert.doesNotMatch(code,/supabase\.co|secrets\.KSOL_PRODUCTION/);
+});
+
+test('Independent Storage verification selects the exact archive or fails closed',async()=>{
+ const {selectArchiveRun}=await import('../scripts/recovery/verify-production-storage-archive.mjs');
+ const older='2026-11-28T00-00-00-000Z-00000000-0000-0000-0000-000000000001/';
+ const newer='2026-11-29T00-00-00-000Z-00000000-0000-0000-0000-000000000002/';
+ assert.equal(selectArchiveRun([newer,older],older),older);
+ assert.equal(selectArchiveRun([older,newer],undefined),newer);
+ assert.throws(()=>selectArchiveRun([newer],older));
+ assert.throws(()=>selectArchiveRun([newer],'../other/'));
+ assert.throws(()=>selectArchiveRun([newer],''));
+ assert.throws(()=>selectArchiveRun([],undefined));
 });
