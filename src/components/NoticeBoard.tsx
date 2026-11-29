@@ -172,11 +172,11 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   // Interval scheduling resumes after a tab becomes visible, without animating in the background.
   useEffect(()=>{
     if(paused||activeId||ready.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const timer=window.setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()>=transitionUntil.current)setPosition(p=>{
+    const timer=window.setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()>=transitionUntil.current){transitionUntil.current=Date.now()+700;setPosition(p=>{
       const i=ready.findIndex(item=>coverKey(item)===p.current);
       if(i<0)return p;
       return {current:coverKey(ready[(i+1)%ready.length]),previous:p.current,direction:1};
-    });},6000);
+    });}},6000);
     return()=>window.clearInterval(timer);
   },[paused,activeId,readyKey,currentKey]);
   useEffect(()=>{if(activeId&&!active)setActiveId(null);},[activeId,active]);
@@ -192,7 +192,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   const animated=Boolean(previous&&current&&position.current===currentKey&&position.previous!==currentKey);
   const motion=position.direction===1?'ksol-cover-forward':'ksol-cover-backward';
   const preview=current??items[0];
-  return <aside aria-label={en?'Latest study materials':'नवीनतम अध्ययन सामग्री'} className="min-w-0 rounded-2xl border border-sky-200 bg-slate-50 p-4 sm:p-5 shadow-sm">
+  return <aside aria-label={en?'Latest study materials':'नवीनतम अध्ययन सामग्री'} className="min-w-0 self-start overflow-hidden rounded-xl border border-sky-200 bg-white shadow-sm">
     <style>{`
       @keyframes ksolCoverInRight{from{transform:translateX(100%)}to{transform:translateX(0)}}
       @keyframes ksolCoverOutLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}
@@ -204,11 +204,11 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
       .ksol-cover-backward .ksol-cover-exit{animation:ksolCoverOutRight 700ms cubic-bezier(.22,.61,.36,1) both}
       @media(prefers-reduced-motion:reduce){.ksol-cover-enter,.ksol-cover-exit{animation:none!important}.ksol-cover-exit{visibility:hidden}}
     `}</style>
-    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2.5 py-2 sm:px-3">
       <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><PresentationIcon className="h-5 w-5 text-sky-800"/>{en?'Latest Study Materials':'नवीनतम अध्ययन सामग्री'}</h2>
       <button type="button" onClick={()=>onNavigate('materials')} className="text-xs font-bold text-sky-800 hover:underline">{en?'All study materials':'सभी अध्ययन सामग्री'} ›</button>
     </div>
-    <div className="group relative isolate aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-white" aria-roledescription="carousel">
+    <div className="group relative isolate aspect-video w-full overflow-hidden border-y border-slate-100 bg-white" aria-roledescription="carousel">
     <button type="button" disabled={!preview} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={()=>{touchOrigin.current=null;}} onClick={()=>{if(preview&&Date.now()>=suppressTapUntil.current)setActiveId(preview.id);}} aria-label={preview?(en?'Open material: ':'सामग्री खोलें: ')+preview.title:(en?'Study material preview':'अध्ययन सामग्री पूर्वावलोकन')} className="absolute inset-0 block h-full w-full touch-pan-y overflow-hidden bg-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600">
       {current?<div className={'absolute inset-0 overflow-hidden '+(animated?motion:'')}>
         {animated&&previous&&<div key={'out:'+coverKey(previous)+':'+currentKey} aria-hidden="true" className="ksol-cover-exit absolute inset-0 bg-white"><img src={covers[coverKey(previous)]} alt="" draggable={false} className="h-full w-full object-contain"/></div>}
@@ -227,8 +227,8 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
       </div>
     </>}
     </div>
-    {preview&&<div className="mt-3 min-h-[64px]"><h3 className="line-clamp-2 break-words text-base font-extrabold text-slate-900" title={preview.title}>{preview.title}</h3><p className="mt-1 truncate text-xs text-slate-600">{en?'Class':'कक्षा'} {preview.class_level} · {preview.subject} · {materialFormat(preview).toUpperCase()} · {preview.slide_count} {materialFormat(preview)==='pptx'?(en?'slides':'स्लाइड'):(en?'pages':'पृष्ठ')}</p></div>}
-    {catalogueFailed&&current&&<p className="mt-2 text-xs text-slate-500" role="status">{en?'Updates temporarily unavailable.':'नए अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
+    {preview&&<div className="min-h-[48px] px-2.5 py-1.5 sm:px-3"><h3 className="truncate text-sm font-bold leading-5 text-slate-900" title={preview.title}>{preview.title}</h3><p className="truncate text-[11px] leading-4 text-slate-600">{en?'Class':'कक्षा'} {preview.class_level} · {preview.subject} · {materialFormat(preview).toUpperCase()} · {preview.slide_count} {materialFormat(preview)==='pptx'?(en?'slides':'स्लाइड'):(en?'pages':'पृष्ठ')}</p></div>}
+    {catalogueFailed&&current&&<p className="px-3 pb-2 text-xs text-slate-500" role="status">{en?'Updates temporarily unavailable.':'नए अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
     {active&&<PresentationViewer key={active.id+':'+active.updated_at} item={active} en={en} onClose={()=>setActiveId(null)}/>}
   </aside>;
 };
@@ -346,8 +346,8 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
   };
 
   return (
-    <section className="py-10 bg-white border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-stretch gap-6">
+    <section className="py-5 sm:py-6 bg-white border-b border-slate-200/80">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-start gap-3 sm:gap-4">
         <div className="flex min-h-[340px] min-w-0 flex-col rounded-2xl border border-sky-200 bg-slate-50 p-3 shadow-sm sm:p-4 lg:min-h-0">
         <div className="mb-3 rounded-xl border border-sky-900 bg-gradient-to-br from-slate-900 via-sky-900 to-slate-800 px-3 py-4 text-center shadow-md">
           <div className="flex items-center justify-center gap-2">
