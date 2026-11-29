@@ -157,7 +157,12 @@ test('Production storage export is explicitly opt-in, fixed-source and encrypted
  assert.ok(workflow.includes("github.event_name == 'workflow_dispatch'"));
  assert.ok(workflow.includes("github.event_name == 'schedule'"));
  assert.match(code,/scheduled\?128:512/);
- assert.match(code,/if\(scheduled\)scheduledQuotaPreflight\(drive,first.bytes\)/);
+ assert.match(code,/if\(scheduled\)\{phase='SCHEDULED_QUOTA_PREFLIGHT';scheduledQuotaPreflight\(drive,first\.bytes\);\}/);
+ assert.match(code,/PRODUCTION_STORAGE_BACKUP_FAILURE_PHASE='\+phase/);
+ assert.match(code,/phase='SOURCE_INVENTORY_AND_RUN_CAP'/);
+ assert.match(code,/phase='ENCRYPTED_READBACK'/);
+ assert.match(code,/phase='MANIFEST_WRITE_READBACK'/);
+ assert.match(code,/main\(\)\.catch\(\(\)=>\{console\.error\('PRODUCTION_STORAGE_BACKUP_FAILURE_PHASE='\+phase\);console\.error\('PRODUCTION_STORAGE_BACKUP_NOT_VERIFIED'\);process\.exitCode=2\}\)/);
  assert.match(code,/capacity\.free<reserve\+estimated/);
  assert.match(code,/usage\.bytes\+estimated>reserve/);
  assert.ok(workflow.includes("github.ref == 'refs/heads/main'"));

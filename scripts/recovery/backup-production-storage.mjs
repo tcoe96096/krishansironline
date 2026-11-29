@@ -11,6 +11,8 @@ const scheduled=process.env.GITHUB_EVENT_NAME==='schedule';
 const limit=(scheduled?128:512)*1024*1024; // scheduled runs have stricter source-byte cap
 const maxObjects=10000;
 const timeout=120000;
+// Log only fixed phase labels, never source object names, paths or credentials.
+let phase='ACKNOWLEDGMENT';
 const cloudEnv=Object.fromEntries(Object.entries(process.env).filter(([k])=>
  !k.startsWith('KSOL_PRODUCTION_S3_')&&!k.startsWith('RCLONE_CONFIG_')));
 if(process.env.RCLONE_CONFIG_PASS)cloudEnv.RCLONE_CONFIG_PASS=process.env.RCLONE_CONFIG_PASS;
@@ -117,9 +119,11 @@ async function main(){
     !sourceEnv.RCLONE_CONFIG_KSOLPRODSTORAGE_SECRET_ACCESS_KEY||
     !/^[a-z0-9-]{2,40}$/.test(sourceEnv.RCLONE_CONFIG_KSOLPRODSTORAGE_REGION))
   throw Error('Production S3 configuration required');
+ phase='DESTINATION_VALIDATION';
  const drive=validateDestination();
+ phase='SOURCE_INVENTORY_AND_RUN_CAP';
  const first=inventory();
- if(scheduled)scheduledQuotaPreflight(drive,first.bytes);
+ if(scheduled){phase='SCHEDULED_QUOTA_PREFLIGHT';scheduledQuotaPreflight(drive,first.bytes);}
  // A unique immutable run namespace; no delete/sync/overwrite of prior backups.
  const root=crypt+'production-storage/'+new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID()+'/';
  const records=[];
@@ -128,16 +132,21 @@ async function main(){
   const id=createHash('sha256').update(JSON.stringify([obj.bucket,obj.key])).digest('hex');
   const destination=root+'objects/'+id;
   const origin=source+obj.bucket+'/'+obj.key;
+  phase='SOURCE_EXPORT';
   const digest=await streamDigest(origin,sourceEnv,obj.size,destination);
+  phase='ENCRYPTED_READBACK';
   const readback=await streamDigest(destination,cloudEnv,obj.size);
   if(digest!==readback)throw Error('Encrypted object checksum mismatch');
+  phase='SOURCE_RECHECK';
   const reread=await streamDigest(origin,sourceEnv,obj.size);
   if(digest!==reread)throw Error('Source object changed during backup');
   records.push({...obj,id,sha256:digest});
  }
+ phase='FINAL_INVENTORY';
  if(JSON.stringify(first)!==JSON.stringify(inventory()))throw Error('Source listing changed');
  const manifest=JSON.stringify({version:1,project:PROJECT_REFS.production,
   scope:'STORAGE_OBJECT_BYTES_ONLY',buckets:first.buckets,objects:records,bytes:first.bytes})+'\n';
+ phase='MANIFEST_WRITE_READBACK';
  const path=root+'manifest.json';
  cmd(['rcat',path,'--size',String(Buffer.byteLength(manifest))],cloudEnv,manifest);
  if(cmd(['cat',path])!==manifest)throw Error('Manifest readback mismatch');
@@ -147,4 +156,4 @@ async function main(){
  console.log('FULL_SUPABASE_RESTORE=NOT_VERIFIED');
  console.log('RELEASE_GATE=NO_GO');
 }
-main().catch(()=>{console.error('PRODUCTION_STORAGE_BACKUP_NOT_VERIFIED');process.exitCode=2});
+main().catch(()=>{console.error('PRODUCTION_STORAGE_BACKUP_FAILURE_PHASE='+phase);console.error('PRODUCTION_STORAGE_BACKUP_NOT_VERIFIED');process.exitCode=2});
