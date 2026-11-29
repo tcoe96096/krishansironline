@@ -1,6 +1,6 @@
 // REVIEW ONLY: private worker composition. No HTTP listener, secrets, or live deployment.
 import type {renderPrivateResultDraft} from './result-generation-private-renderer-20261127-CANDIDATE-DO-NOT-DEPLOY.ts';
-type Snapshot=Parameters<typeof renderPrivateResultDraft>[0]&{studentId:string};
+type Snapshot=Parameters<typeof renderPrivateResultDraft>[0]&{studentId:string;templateVersion:number};
 type Design=Parameters<typeof renderPrivateResultDraft>[1];
 type Draft={bytes:Uint8Array;sha256:string;templateVersion:number;attemptId:string};
 type Request={attemptId:string;expectedVersion:number;requestKey:string};
@@ -35,6 +35,7 @@ export async function generateAndApprovePrivateResult(
   if(!uuid.test(actorId))throw new Error('Authorization unavailable');
   const snapshot=await backend.getSnapshot(actorId,attemptId);
   const design=await backend.getPublishedDesign();
+  if(snapshot.templateVersion!==design.version)throw new Error('Template changed; regenerate');
   if(snapshot.attemptId!==attemptId||!uuid.test(snapshot.studentId))throw new Error('Snapshot identity mismatch');
   const artifact=await renderer(snapshot,design);
   if(artifact.attemptId!==attemptId||artifact.templateVersion!==design.version||
