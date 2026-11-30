@@ -11,7 +11,7 @@ export const QuickAccessCards: React.FC<QuickAccessCardsProps> = ({ onNavigate }
     { id:'classes', title: language === 'en' ? 'Classes' : 'कक्षाएं', desc: language === 'en' ? 'Class-wise Study Resources' : 'कक्षावार अध्ययन सामग्री', Icon:BookOpen, color:'from-teal-500 to-emerald-800' },
     { id:'tests', title: language === 'en' ? 'Tests' : 'टेस्ट', desc: language === 'en' ? 'Online Practice & Mock Tests' : 'ऑनलाइन अभ्यास एवं मॉक टेस्ट', Icon:Laptop, color:'from-amber-500 to-orange-700' },
     { id:'affairs', title: language === 'en' ? 'Current Affairs' : 'करेंट अफेयर्स', desc: language === 'en' ? 'National & International Updates' : 'राष्ट्रीय एवं अंतरराष्ट्रीय अपडेट', Icon:Newspaper, color:'from-rose-500 to-pink-800' },
-    { id:'materials', title: language === 'en' ? 'Study Materials' : 'अध्ययन सामग्री', desc: language === 'en' ? 'Notes, MCQs, PYQs & PDFs' : 'नोट्स, MCQs, PYQs एवं PDF', Icon:GraduationCap, color:'from-sky-600 to-blue-900' },
+    { id:'materials', title: language === 'en' ? 'Study Materials & NCERT' : 'अध्ययन सामग्री एवं NCERT', desc: language === 'en' ? 'NCERT books (Classes 1–12), notes & PDFs' : 'NCERT पुस्तकें (कक्षा 1–12), नोट्स एवं PDF', Icon:GraduationCap, color:'from-sky-600 to-blue-900' },
   ];
   return (
     <section className="relative py-8 sm:py-10 bg-white">
