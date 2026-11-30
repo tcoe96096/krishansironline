@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -251,4 +252,16 @@ test('access and release/revoke deny malformed envelopes', () => {
   }
   assert.equal(permit({}), false);
   assert.equal(transition({}), 'DENY');
+});
+
+
+ // Static safety gate: review SQL must never contain executable lines.
+test('both review-only SQL proposals contain only line comments or whitespace', () => {
+  for (const name of ['result-card-release-revoke-atomic-SQL-CANDIDATE-REVIEW_ONLY.sql','result-card-rpc-rls-REVIEW_ONLY.sql']) {
+    const source = readFileSync(new URL('../docs/results/'+name, import.meta.url), 'utf8');
+    assert.ok(source.trim().length > 0, name);
+    for (const [i,line] of source.split(/\r?\n/).entries()) {
+      assert.ok(/^\s*(?:--.*)?$/.test(line), name+': executable line '+(i+1));
+    }
+  }
 });
