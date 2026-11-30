@@ -142,6 +142,36 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({ initialC
           </div>
         </div>
 
+        {/* Official textbook access guide: no third-party textbook hosting or deep links. */}
+        <section aria-labelledby="ncert-library-heading" className="mb-8 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 sm:p-6">
+          <div className="flex items-start gap-3">
+            <div className="rounded-xl bg-sky-900 p-3 text-white"><BookOpen className="h-5 w-5" aria-hidden="true" /></div>
+            <div className="min-w-0">
+              <h3 id="ncert-library-heading" className="text-lg font-extrabold text-sky-950">{language === 'en' ? 'NCERT Digital Library — Classes 1–12' : 'NCERT डिजिटल पुस्तकालय — कक्षा 1–12'}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-slate-700">{language === 'en' ? 'Find official textbooks in the available languages and subjects on NCERT’s own portals. Access is free and no KSOL login is required.' : 'उपलब्ध भाषाओं और विषयों की आधिकारिक पाठ्यपुस्तकें NCERT के अपने पोर्टल पर खोजें। प्रवेश निःशुल्क है और KSOL लॉगिन आवश्यक नहीं है।'}</p>
+            </div>
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {[
+              { range: '1–2', en: 'Foundational', hi: 'आधारभूत' },
+              { range: '3–5', en: 'Preparatory', hi: 'प्रारंभिक' },
+              { range: '6–8', en: 'Middle', hi: 'मध्य' },
+              { range: '9–12', en: 'Secondary', hi: 'माध्यमिक' },
+            ].map(stage => (
+              <div key={stage.range} className="rounded-xl border border-sky-100 bg-white p-3">
+                <p className="text-xs font-semibold text-slate-600">{language === 'en' ? stage.en : stage.hi}</p>
+                <p className="mt-1 text-sm font-extrabold text-sky-900">{language === 'en' ? 'Classes' : 'कक्षा'} {stage.range}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-slate-700">{language === 'en' ? 'Open ePathshala or the NCERT homepage, locate the textbook section, then choose your class, subject and book. Read or download on the official portal where available.' : 'ई-पाठशाला या NCERT का मुख्य पृष्ठ खोलें, पाठ्यपुस्तक अनुभाग में जाएँ और अपनी कक्षा, विषय तथा पुस्तक चुनें। उपलब्ध होने पर आधिकारिक पोर्टल से पढ़ें या डाउनलोड करें।'}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a href="https://www.epathshala.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-sky-900 px-4 py-2 text-sm font-bold text-white hover:bg-sky-800 focus-visible:ring-2 focus-visible:ring-sky-600">{language === 'en' ? 'Open ePathshala portal' : 'ई-पाठशाला पोर्टल खोलें'} <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
+            <a href="https://www.ncert.nic.in/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-300 bg-white px-4 py-2 text-sm font-bold text-sky-900 hover:bg-sky-100 focus-visible:ring-2 focus-visible:ring-sky-600">{language === 'en' ? 'NCERT official homepage' : 'NCERT का आधिकारिक मुख्य पृष्ठ'} <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-slate-600">{language === 'en' ? 'Independent access guide. Textbook copyright belongs to NCERT. KSOL does not host, embed or reproduce NCERT textbooks; individual textbook links require the relevant permission.' : 'यह स्वतंत्र पहुँच मार्गदर्शिका है। पाठ्यपुस्तकों का कॉपीराइट NCERT के पास है। KSOL पुस्तकों को होस्ट, एम्बेड या पुनर्प्रकाशित नहीं करता; व्यक्तिगत पुस्तक लिंक के लिए संबंधित अनुमति आवश्यक है।'}</p>
+        </section>
+
         {/* Class Level Selector Tabs */}
         <div className="flex items-center gap-1 overflow-x-auto pb-2 border-b border-slate-200 mb-6 scrollbar-none">
           {(['6', '7', '8', '9', '10', '11', '12'] as ClassLevel[]).map((lvl) => {
