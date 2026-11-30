@@ -80,66 +80,66 @@
 
 
 -- REVIEW_ONLY: isolated proposed schema, NOT a migration.
--- Deliberate execution guard. Remove only in separately approved migration.
-DO $$ BEGIN RAISE EXCEPTION 'REVIEW_ONLY: execution prohibited'; END $$;
-BEGIN;
-CREATE SCHEMA result_review_private;
-REVOKE ALL ON SCHEMA result_review_private FROM PUBLIC, anon, authenticated;
-CREATE TABLE result_review_private.release_state (
- attempt_id uuid PRIMARY KEY,
- recipient_id uuid NOT NULL,
- version integer NOT NULL CHECK (version > 0),
- state text NOT NULL CHECK (state IN ('approved','released','revoked')),
- updated_at timestamptz NOT NULL DEFAULT now()
-);
-CREATE TABLE result_review_private.publisher_scope (
- actor_id uuid NOT NULL,
- attempt_id uuid NOT NULL REFERENCES result_review_private.release_state(attempt_id),
- PRIMARY KEY(actor_id,attempt_id)
-);
-CREATE TABLE result_review_private.transition_audit (
- event_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
- attempt_id uuid NOT NULL,
- actor_id uuid NOT NULL,
- version integer NOT NULL,
- previous_state text NOT NULL,
- next_state text NOT NULL,
- happened_at timestamptz NOT NULL DEFAULT now()
-);
-ALTER TABLE result_review_private.release_state ENABLE ROW LEVEL SECURITY;
-ALTER TABLE result_review_private.publisher_scope ENABLE ROW LEVEL SECURITY;
-ALTER TABLE result_review_private.transition_audit ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON ALL TABLES IN SCHEMA result_review_private FROM PUBLIC, anon, authenticated;
+-- Historical illustrative SQL below is inert; not an approved migration.
+-- DO $$ BEGIN RAISE EXCEPTION 'REVIEW_ONLY: execution prohibited'; END $$;
+-- BEGIN;
+-- CREATE SCHEMA result_review_private;
+-- REVOKE ALL ON SCHEMA result_review_private FROM PUBLIC, anon, authenticated;
+-- CREATE TABLE result_review_private.release_state (
+--  attempt_id uuid PRIMARY KEY,
+--  recipient_id uuid NOT NULL,
+--  version integer NOT NULL CHECK (version > 0),
+--  state text NOT NULL CHECK (state IN ('approved','released','revoked')),
+--  updated_at timestamptz NOT NULL DEFAULT now()
+-- );
+-- CREATE TABLE result_review_private.publisher_scope (
+--  actor_id uuid NOT NULL,
+--  attempt_id uuid NOT NULL REFERENCES result_review_private.release_state(attempt_id),
+--  PRIMARY KEY(actor_id,attempt_id)
+-- );
+-- CREATE TABLE result_review_private.transition_audit (
+--  event_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+--  attempt_id uuid NOT NULL,
+--  actor_id uuid NOT NULL,
+--  version integer NOT NULL,
+--  previous_state text NOT NULL,
+--  next_state text NOT NULL,
+--  happened_at timestamptz NOT NULL DEFAULT now()
+-- );
+-- ALTER TABLE result_review_private.release_state ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE result_review_private.publisher_scope ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE result_review_private.transition_audit ENABLE ROW LEVEL SECURITY;
+-- REVOKE ALL ON ALL TABLES IN SCHEMA result_review_private FROM PUBLIC, anon, authenticated;
 -- No client policies: default deny. No public RPC or EXECUTE grant yet.
 -- Proposed internal transaction primitive; invoker must have trusted privileges.
-CREATE FUNCTION result_review_private.transition(p_attempt uuid,p_version integer,p_action text)
-RETURNS void LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $fn$
-DECLARE
- actor uuid := auth.uid();
- old_state text;
- next_state text;
-BEGIN
- IF actor IS NULL OR p_attempt IS NULL OR p_version IS NULL OR p_version <= 0
- OR p_action IS NULL OR p_action NOT IN ('release','revoke') THEN
- RAISE EXCEPTION 'denied' USING ERRCODE='42501';
- END IF;
- PERFORM 1 FROM result_review_private.publisher_scope
- WHERE actor_id=actor AND attempt_id=p_attempt FOR SHARE;
- IF NOT FOUND THEN RAISE EXCEPTION 'denied' USING ERRCODE='42501'; END IF;
- SELECT state INTO old_state FROM result_review_private.release_state
- WHERE attempt_id=p_attempt AND version=p_version FOR UPDATE;
- IF NOT FOUND THEN RAISE EXCEPTION 'denied' USING ERRCODE='42501'; END IF;
- next_state := CASE WHEN p_action='release' AND old_state='approved' THEN 'released'
- WHEN p_action='revoke' AND old_state='released' THEN 'revoked' ELSE NULL END;
- IF next_state IS NULL THEN RAISE EXCEPTION 'denied' USING ERRCODE='42501'; END IF;
- UPDATE result_review_private.release_state SET state=next_state,updated_at=now()
- WHERE attempt_id=p_attempt;
- INSERT INTO result_review_private.transition_audit(attempt_id,actor_id,version,previous_state,next_state)
- VALUES(p_attempt,actor,p_version,old_state,next_state);
-END;
-$fn$;
-REVOKE ALL ON FUNCTION result_review_private.transition(uuid,integer,text) FROM PUBLIC, anon, authenticated;
+-- CREATE FUNCTION result_review_private.transition(p_attempt uuid,p_version integer,p_action text)
+-- RETURNS void LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $fn$
+-- DECLARE
+--  actor uuid := auth.uid();
+--  old_state text;
+--  next_state text;
+-- BEGIN
+--  IF actor IS NULL OR p_attempt IS NULL OR p_version IS NULL OR p_version <= 0
+--  OR p_action IS NULL OR p_action NOT IN ('release','revoke') THEN
+--  RAISE EXCEPTION 'denied' USING ERRCODE='42501';
+--  END IF;
+--  PERFORM 1 FROM result_review_private.publisher_scope
+--  WHERE actor_id=actor AND attempt_id=p_attempt FOR SHARE;
+--  IF NOT FOUND THEN RAISE EXCEPTION 'denied' USING ERRCODE='42501'; END IF;
+--  SELECT state INTO old_state FROM result_review_private.release_state
+--  WHERE attempt_id=p_attempt AND version=p_version FOR UPDATE;
+--  IF NOT FOUND THEN RAISE EXCEPTION 'denied' USING ERRCODE='42501'; END IF;
+--  next_state := CASE WHEN p_action='release' AND old_state='approved' THEN 'released'
+--  WHEN p_action='revoke' AND old_state='released' THEN 'revoked' ELSE NULL END;
+--  IF next_state IS NULL THEN RAISE EXCEPTION 'denied' USING ERRCODE='42501'; END IF;
+--  UPDATE result_review_private.release_state SET state=next_state,updated_at=now()
+--  WHERE attempt_id=p_attempt;
+--  INSERT INTO result_review_private.transition_audit(attempt_id,actor_id,version,previous_state,next_state)
+--  VALUES(p_attempt,actor,p_version,old_state,next_state);
+-- END;
+-- $fn$;
+-- REVOKE ALL ON FUNCTION result_review_private.transition(uuid,integer,text) FROM PUBLIC, anon, authenticated;
 -- Deliberately no grants or external entry point.
 -- Pending: canonical FK and eligibility, immutable object manifest, idempotency,
 -- restricted owner, authenticated gateway, actual catalog reconciliation and tests.
-ROLLBACK;
+-- ROLLBACK;
