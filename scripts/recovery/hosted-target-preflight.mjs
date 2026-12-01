@@ -23,11 +23,27 @@ const sql=`select json_build_object('major',current_setting('server_version_num'
  'objects',(select count(*) from storage.objects),
  'public_tables',(select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'),
  'outbound_extensions',(select count(*) from pg_extension where extname in ('pg_cron','pg_net','wrappers')));`;
+function failureKind(r){
+ const e=String(r.stderr||'');
+ if(r.error?.code==='ENOENT')return 'PSQL_NOT_INSTALLED';
+ if(r.error?.code==='ETIMEDOUT'||/timeout|timed out/i.test(e))return 'TIMEOUT';
+ if(/certificate|SSL error|TLS/i.test(e))return 'TLS_CERTIFICATE';
+ if(/password authentication failed|authentication failed|invalid password|sasl/i.test(e))return 'DATABASE_AUTH';
+ if(/tenant or user not found|tenant not found/i.test(e))return 'POOLER_PROJECT_ROUTING';
+ if(/startup parameter|unsupported.*options/i.test(e))return 'POOLER_STARTUP_OPTIONS';
+ if(/could not translate host|name or service not known/i.test(e))return 'DNS';
+ if(/connection refused|network is unreachable|no route to host/i.test(e))return 'NETWORK';
+ if(/permission denied/i.test(e))return 'CATALOG_PERMISSION';
+ return 'DATABASE_CONNECTION_OR_QUERY';
+}
 function run(){
  const t=recoveryTarget(process.env);
- if(!t||!process.env.KSOL_RECOVERY_DB_PASSWORD)throw Error('Recovery-only target identity and credential required');
- const r=spawnSync('psql',['--no-password','--no-psqlrc','--tuples-only','--no-align','--host',t.host,'--port','5432','--username',t.user,'--dbname','postgres','--set','ON_ERROR_STOP=1','--command',sql],{env:{PATH:process.env.PATH,PGPASSWORD:process.env.KSOL_RECOVERY_DB_PASSWORD,PGSSLMODE:'verify-full',PGSSLROOTCERT:'/etc/ssl/certs/ca-certificates.crt',PGCONNECT_TIMEOUT:'15',PGOPTIONS:'-c default_transaction_read_only=on'},encoding:'utf8',timeout:30000,maxBuffer:65536});
- if(r.error||r.status!==0||!cleanCatalog(JSON.parse(r.stdout.trim())))throw Error('Fresh isolated cloud target not verified');
+ if(!t||!process.env.KSOL_RECOVERY_DB_PASSWORD){console.error('RECOVERY_PREFLIGHT_PHASE=TARGET_IDENTITY_OR_CREDENTIAL');throw Error('Invalid target');}
+ console.log('RECOVERY_PREFLIGHT_PHASE=TARGET_IDENTITY_OK');
+ const r=spawnSync('psql',['--no-password','--no-psqlrc','--quiet','--tuples-only','--no-align','--host',t.host,'--port','5432','--username',t.user,'--dbname','postgres','--set','ON_ERROR_STOP=1','--command','BEGIN READ ONLY; '+sql+' ROLLBACK;'],{env:{PATH:process.env.PATH,PGPASSWORD:process.env.KSOL_RECOVERY_DB_PASSWORD,PGSSLMODE:'verify-full',PGSSLROOTCERT:'/etc/ssl/certs/ca-certificates.crt',PGCONNECT_TIMEOUT:'15'},encoding:'utf8',timeout:30000,maxBuffer:65536});
+ if(r.error||r.status!==0){console.error('RECOVERY_PREFLIGHT_PHASE='+failureKind(r));throw Error('Database preflight failed');}
+ let catalog;try{catalog=JSON.parse(r.stdout.trim())}catch{console.error('RECOVERY_PREFLIGHT_PHASE=CATALOG_RESPONSE_INVALID');throw Error('Catalog response invalid');}
+ if(!cleanCatalog(catalog)){console.error('RECOVERY_PREFLIGHT_PHASE=TARGET_NOT_EMPTY_OR_INCOMPATIBLE');throw Error('Catalog rejected');}
  console.log('HOSTED_RECOVERY_TARGET_EMPTY=VERIFIED');
  console.log('FULL_SUPABASE_RESTORE=NOT_VERIFIED');
  console.log('RELEASE_GATE=NO_GO');
