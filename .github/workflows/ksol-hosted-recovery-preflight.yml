@@ -1,5 +1,9 @@
 name: KSOL hosted recovery target preflight (read only)
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ksol-hosted-recovery-preflight.yml'
   workflow_dispatch:
     inputs:
       acknowledgment:
@@ -16,7 +20,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       github.repository == 'tcoe96096/krishansironline' &&
-      inputs.acknowledgment == 'VERIFY_EMPTY_CLOUD_RECOVERY_ONLY'
+      (github.event_name == 'push' || inputs.acknowledgment == 'VERIFY_EMPTY_CLOUD_RECOVERY_ONLY')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -26,6 +30,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check recovery settings presence without revealing values
+        env:
+          RECOVERY_PASSWORD: ${{ secrets.KSOL_RECOVERY_DB_PASSWORD }}
+          RECOVERY_POOLER: ${{ vars.KSOL_RECOVERY_POOLER_HOST }}
+        shell: bash
+        run: |
+          set +x
+          missing=0
+          if [ -n "$RECOVERY_PASSWORD" ]; then
+            echo "RECOVERY_PASSWORD=PRESENT"
+          else
+            echo "RECOVERY_PASSWORD=MISSING"
+            missing=1
+          fi
+          if [ -n "$RECOVERY_POOLER" ]; then
+            echo "RECOVERY_POOLER=PRESENT"
+          else
+            echo "RECOVERY_POOLER=MISSING"
+            missing=1
+          fi
+          exit "$missing"
       - name: Verify isolated target identity and empty catalog
         env:
           KSOL_RESTORE_TARGET_PROJECT_REF: qcsvtsiarufmlnqkzddp
