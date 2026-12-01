@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Operator-run ONLY, on an encrypted disposable local Supabase stack.
-// No Production or Preview connection, no GitHub workflow, no source writes.
+// Cloud CI synthetic-only helper. Loopback is inside the disposable cloud runner.
+// No operator PC restore, production archives, or production/Preview connection.
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
@@ -28,9 +28,22 @@ function cloudRead(args,maxBuffer=16*1024*1024){
  if(r.error||r.status!==0)throw Error('Archive read failed');
  return r.stdout;
 }
+export function cloudSyntheticContext(env){
+ return env.GITHUB_ACTIONS==='true' && env.RUNNER_OS==='Linux' &&
+  env.KSOL_SYNTHETIC_REHEARSAL==='true' && !!env.RUNNER_TEMP &&
+  env.RCLONE_CONFIG===env.RUNNER_TEMP+'/ksol-synthetic-rclone.conf';
+}
 async function run(){
+ if(!cloudSyntheticContext(process.env))throw Error('Owner PC restore retired; cloud synthetic CI only');
  if(process.env.KSOL_LOCAL_STORAGE_RESTORE_ACK!=='RESTORE_TO_FRESH_ENCRYPTED_LOCAL_STACK_ONLY')
-  throw Error('Local-only acknowledgment required');
+  throw Error('Synthetic isolated acknowledgment required');
+ const config=cloudRead(['config','show']).toString();
+ const sections=[...config.matchAll(/^\[([^\]]+)\]$/gm)].map(m=>m[1]).sort();
+ const remote=config.split(/\r?\n/).find(line=>/^\s*remote\s*=/.test(line))?.split('=')[1]?.trim();
+ if(sections.join(',')!=='ksolcrypt,ksolsyntheticlocal'||
+    !/^\s*type\s*=\s*local\s*$/m.test(config)||
+    remote!=='ksolsyntheticlocal:'+process.env.RUNNER_TEMP+'/ksol-synthetic-encrypted')
+  throw Error('Only disposable synthetic cloud fixture config permitted');
  const key=process.env.KSOL_LOCAL_STORAGE_SERVICE_KEY;
  const anon=process.env.KSOL_LOCAL_ANON_KEY;
  if(!key||!anon||key===anon)throw Error('Distinct local service and anonymous keys required');
@@ -48,12 +61,13 @@ async function run(){
  const runs=cloudRead(['lsf',ROOT,'--dirs-only']).toString().split(/\r?\n/).filter(n=>runPattern.test(n)).sort();
  if(!runs.length)throw Error('No archive found');
  const selected=process.env.KSOL_LOCAL_STORAGE_ARCHIVE_RUN;
- if(typeof selected!=='string'||!runPattern.test(selected)||!runs.includes(selected))
+ if(selected!=='2026-11-27T00-00-00-000Z-00000000-0000-4000-8000-000000000000/'||!runPattern.test(selected)||!runs.includes(selected))
   throw Error('Explicit verified Storage archive run required');
  const prefix=ROOT+selected;
  const manifestText=cloudRead(['cat',prefix+'manifest.json']).toString();
  const manifest=JSON.parse(manifestText);
  const ids=validateManifest(manifest);
+ if(manifest.buckets.length!==1||manifest.buckets[0]!=='ksol-synthetic-recovery'||manifest.objects.length!==1||manifest.objects[0].key!=='folder/sample.txt')throw Error('Only fixed synthetic fixture permitted');
  if(manifest.objects.some(o=>o.size>MAX_OBJECT))throw Error('Local per-object memory bound exceeded');
  const names=ids.size?cloudRead(['lsf',prefix+'objects/','--files-only']).toString().split(/\r?\n/).filter(Boolean):[];
  if(names.length!==ids.size||new Set(names).size!==ids.size||names.some(n=>!ids.has(n)))throw Error('Archive inventory mismatch');
