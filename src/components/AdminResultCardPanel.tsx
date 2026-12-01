@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {useAuth} from '../context/AuthContext';
-import {getAdminResultCardStatus,transitionResultCard,uploadAndApproveResultCardPdf,isResultCardBackendEnabled,isResultAutomaticGenerationEnabled,generateAndApproveResultCard,type AdminResultCardStatus} from '../services/resultCardBackend';
+import {getAdminResultCardStatus,transitionResultCard,uploadAndApproveResultCardPdf,isResultCardBackendEnabled,isResultAdminPreparationEnabled,isResultAutomaticGenerationEnabled,generateAndApproveResultCard,type AdminResultCardStatus} from '../services/resultCardBackend';
 
 type Target={attemptId:string;studentName:string;rollNo:string;classLevel:string;testTitle:string;submitted:boolean};
 function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:string;onClose:()=>void}){
@@ -84,14 +84,14 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
     {canGenerate&&<button type="button" disabled={busy} onClick={()=>void generate()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Generate and Approve PDF</button>}
     {awaitingPdf&&!canUpload&&!canGenerate&&<p className="text-sm text-slate-600">Automatic report generation is awaiting server activation. Manual PDF upload is disabled.</p>}
     {canUpload&&<div className="space-y-3"><label className="block text-xs font-semibold">Version {nextVersion} · PDF (max 10 MB)<input type="file" accept="application/pdf" disabled={busy} className="mt-2 block max-w-full text-xs" onChange={e=>{setFile(e.target.files?.[0]??null);setChecked(false);uploadRetry.current=null;}}/></label><label className="flex items-start gap-2 text-xs"><input type="checkbox" disabled={busy||!file} checked={checked} onChange={e=>setChecked(e.target.checked)}/>I have checked the complete PDF against this student's identity, test and marks.</label><button type="button" disabled={busy||!file||!checked} onClick={()=>void approve()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Upload and Approve</button></div>}
-    {loaded&&current?.state==='approved'&&<button type="button" disabled={busy} onClick={()=>void transition('release')} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Release to student</button>}
-    {loaded&&current?.state==='released'&&<button type="button" disabled={busy} onClick={()=>void transition('revoke')} className="rounded-lg border border-rose-300 px-3 py-2 text-xs font-bold text-rose-800 disabled:opacity-40">Revoke</button>}
-    {message&&<p role="status" className="text-xs text-slate-700">{message}</p>}
+    {isResultCardBackendEnabled()&&loaded&&current?.state==='approved'&&<button type="button" disabled={busy} onClick={()=>void transition('release')} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Release to student</button>}
+    {isResultCardBackendEnabled()&&loaded&&current?.state==='released'&&<button type="button" disabled={busy} onClick={()=>void transition('revoke')} className="rounded-lg border border-rose-300 px-3 py-2 text-xs font-bold text-rose-800 disabled:opacity-40">Revoke</button>}
+    {loaded&&current?.state==='approved'&&!isResultCardBackendEnabled()&&<p className="text-sm text-slate-600">Private PDF prepared and approved. Student publication is not enabled yet.</p>}{message&&<p role="status" className="text-xs text-slate-700">{message}</p>}
     <button type="button" disabled={busy} onClick={()=>void refresh()} className="block text-xs font-semibold underline disabled:opacity-40">{busy?'Checking…':'Refresh server status'}</button>
   </section>;
 }
 export function AdminResultCardPanel({target,onClose}:{target:Target;onClose:()=>void}){
   const {user}=useAuth();
-  if(!isResultCardBackendEnabled()||!user?.id||!target.submitted||!target.studentName.trim()||!target.rollNo.trim())return null;
+  if(!isResultAdminPreparationEnabled()||!user?.id||!target.submitted||!target.studentName.trim()||!target.rollNo.trim())return null;
   return <ApprovalWorkspace key={user.id+':'+target.attemptId} target={target} ownerId={user.id} onClose={onClose}/>;
 }
