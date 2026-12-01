@@ -17,7 +17,22 @@ export function recoveryTarget(env){
 export function cleanCatalog(value){
  return value?.major===17&&['auth_users','buckets','objects','public_tables','outbound_extensions'].every(k=>value[k]===0);
 }
-const sql=`select json_build_object('major',current_setting('server_version_num')::integer/10000,
+// Read-only catalog signatures from the 1 December production compatibility audit.
+// This is a baseline, not proof that the selected archived schema is identical.
+export function managedCatalogMatches(value){
+ return value?.auth_columns===275&&value?.storage_columns===91&&
+ value?.auth_signature==='40acad0d886f68a09d268bd674b43dbf'&&
+ value?.storage_signature==='ff346f06e5b967a2064d755fc2377399';
+}
+const sql=`with managed as (
+ select table_schema,count(*) as columns,
+ md5(string_agg(concat_ws('|',table_name,column_name,ordinal_position::text,data_type,udt_schema,udt_name,is_nullable),chr(10) order by table_name,ordinal_position)) as signature
+ from information_schema.columns where table_schema in ('auth','storage') group by table_schema
+ ) select json_build_object('major',current_setting('server_version_num')::integer/10000,
+ 'auth_columns',(select columns from managed where table_schema='auth'),
+ 'storage_columns',(select columns from managed where table_schema='storage'),
+ 'auth_signature',(select signature from managed where table_schema='auth'),
+ 'storage_signature',(select signature from managed where table_schema='storage'),
  'auth_users',(select count(*) from auth.users),
  'buckets',(select count(*) from storage.buckets),
  'objects',(select count(*) from storage.objects),
@@ -44,6 +59,8 @@ function run(){
  if(r.error||r.status!==0){console.error('RECOVERY_PREFLIGHT_PHASE='+failureKind(r));throw Error('Database preflight failed');}
  let catalog;try{catalog=JSON.parse(r.stdout.trim())}catch{console.error('RECOVERY_PREFLIGHT_PHASE=CATALOG_RESPONSE_INVALID');throw Error('Catalog response invalid');}
  if(!cleanCatalog(catalog)){console.error('RECOVERY_PREFLIGHT_PHASE=TARGET_NOT_EMPTY_OR_INCOMPATIBLE');throw Error('Catalog rejected');}
+ if(!managedCatalogMatches(catalog)){console.error('RECOVERY_PREFLIGHT_PHASE=MANAGED_CATALOG_BASELINE_MISMATCH');throw Error('Managed schema compatibility requires review');}
+ console.log('HOSTED_MANAGED_CATALOG_BASELINE=VERIFIED');
  console.log('HOSTED_RECOVERY_TARGET_EMPTY=VERIFIED');
  console.log('FULL_SUPABASE_RESTORE=NOT_VERIFIED');
  console.log('RELEASE_GATE=NO_GO');
