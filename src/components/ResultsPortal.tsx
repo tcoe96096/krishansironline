@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
-import { getMyTestAttempts, getPublishedTests, type TestAttempt, type PublishedTest } from '../services/testService';
+import { getMyTestAttempts, type TestAttempt, type PublishedTest } from '../services/testService';
+import { requireSupabase } from '../lib/supabase';
 import { GraduationCap, ShieldCheck, Clock, RefreshCw, Award } from 'lucide-react';
 import { isResumableAttempt } from '../services/testAttemptStatus';
 import { publicHref } from '../data/publicInfo';
@@ -19,9 +20,10 @@ export const ResultsPortal: React.FC = () => {
   const testFilter = new URLSearchParams(window.location.search).get('testId');
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
   const visibleAttempts = attempts.filter(row=>row.student_id===user?.id && (!testFilter || row.test_id===testFilter));
-  const [tests, setTests] = useState<PublishedTest[]>([]);
+  const [tests, setTests] = useState<Pick<PublishedTest,'id'|'title'>[]>([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(false);
+  const [catalogueFailed, setCatalogueFailed] = useState(false);
   const [resultTemplate, setResultTemplate] = useState<ResultTemplate | null>(null);
   useEffect(() => {
     let active = true;
@@ -38,33 +40,40 @@ export const ResultsPortal: React.FC = () => {
       setAttempts([]);
       setTests([]);
       setLoading(false);
-      setError('');
+      setError(false);
+      setCatalogueFailed(false);
       return;
     }
 
     setLoading(true);
     setAttempts([]);
     setTests([]);
-    setError('');
-    void Promise.all([getMyTestAttempts(), getPublishedTests()])
-      .then(([history, catalogue]) => {
-        if (!active) return;
-        setAttempts(history.filter(row=>row.student_id===user.id));
-        setTests(catalogue);
+    setError(false);
+      setCatalogueFailed(false);
+    // Private history is authoritative; optional public titles must not block it.
+    void getMyTestAttempts()
+      .then(history => {
+        if (active) setAttempts(history.filter(row=>row.student_id===user.id));
       })
-      .catch((cause) => {
-        if (active) setError(isEnglish?'Results could not be loaded. Please refresh.':'परिणाम लोड नहीं हो सके। कृपया रिफ्रेश करें।');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
+      .catch(() => { if (active) setError(true); })
+      .finally(() => { if (active) setLoading(false); });
+    void (async () => {
+      try {
+        const {data,error:catalogueError} = await requireSupabase().from('tests')
+          .select('id,title').eq('is_published',true);
+        if (catalogueError) throw catalogueError;
+        if (active) setTests((data??[]) as Pick<PublishedTest,'id'|'title'>[]);
+      } catch {
+        if (active) setCatalogueFailed(true);
+      }
+    })();
 
     return () => { active = false; };
   }, [user?.id]);
 
   const testTitle = (testId: string) => {
     const test = tests.find((item) => item.id === testId);
-    return isEnglish ? (test?.title.en || testId) : (test?.title.hi || testId);
+    return isEnglish ? (test?.title?.en || test?.title?.hi || 'Test result') : (test?.title?.hi || test?.title?.en || 'टेस्ट परिणाम');
   };
 
   const formatDate = (value: string | null) => value
@@ -115,7 +124,8 @@ export const ResultsPortal: React.FC = () => {
               </div>
             </div>
 
-            {error && <p role="alert" className="mb-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
+            {error && <p role="alert" className="mb-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{isEnglish?'Results could not be loaded. Please refresh.':'परिणाम लोड नहीं हो सके। कृपया रिफ्रेश करें।'}</p>}
+            {!error && !loading && catalogueFailed && visibleAttempts.length>0 && <p role="status" className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{isEnglish?'Test titles are temporarily unavailable. Your saved scores are shown below.':'टेस्ट के शीर्षक अभी उपलब्ध नहीं हैं। आपके सुरक्षित अंक नीचे दिए गए हैं।'}</p>}
             {loading ? (
               <p role="status" className="py-8 text-center text-sm text-slate-500">{isEnglish ? 'Loading your results…' : 'आपके परिणाम लोड हो रहे हैं…'}</p>
             ) : error ? null : visibleAttempts.length === 0 ? (
