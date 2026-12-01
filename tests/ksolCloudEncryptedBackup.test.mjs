@@ -231,8 +231,13 @@ test('backup subprocesses receive only their own service credentials',async()=>{
  assert.deepEqual(tocEnv,{PATH:'/synthetic'});
 });
 
-test('local Storage payload restore is restricted to a fresh loopback target and verifies bytes',async()=>{
- const {objectPath,exactBytes}=await import('../scripts/recovery/restore-storage-to-local-supabase.mjs');
+test('cloud synthetic Storage helper rejects owner-PC context and verifies isolated loopback bytes',async()=>{
+ const {objectPath,exactBytes,cloudSyntheticContext}=await import('../scripts/recovery/restore-storage-to-local-supabase.mjs');
+ assert.equal(cloudSyntheticContext({}),false);
+ const ci={GITHUB_ACTIONS:'true',RUNNER_OS:'Linux',KSOL_SYNTHETIC_REHEARSAL:'true',RUNNER_TEMP:'/tmp/runner',RCLONE_CONFIG:'/tmp/runner/ksol-synthetic-rclone.conf'};
+ assert.equal(cloudSyntheticContext(ci),true);
+ assert.equal(cloudSyntheticContext({...ci,GITHUB_ACTIONS:'false'}),false);
+ assert.equal(cloudSyntheticContext({...ci,RCLONE_CONFIG:'/tmp/real-config'}),false);
  const {createHash}=await import('node:crypto');
  const bytes=Buffer.from('synthetic fixture');
  const record={size:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
