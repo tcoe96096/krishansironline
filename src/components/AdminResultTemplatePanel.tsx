@@ -1,5 +1,6 @@
 import React, {useEffect,useState,useRef} from 'react';
 import {useAuth} from '../context/AuthContext';
+import {requireSupabase} from '../lib/supabase';
 import {canPublishResultTemplate,getPublishedResultTemplate,publishResultTemplate,type ResultTemplateTheme,type ResultTemplateOptions} from '../services/resultTemplateService';
 
 export function AdminResultTemplatePanel(){
@@ -32,6 +33,17 @@ export function AdminResultTemplatePanel(){
     })();
     return()=>{alive=false;};
   },[user?.id]);
+  const checkPdf=async()=>{
+    if(!allowed||!user||readyOwner!==user.id||busy)return;
+    const actor=user.id;
+    setBusy(true);setStatus('Checking live PDF engine with sample data…');
+    try{
+      const {data,error}=await requireSupabase().functions.invoke('ksol-result-pdf-generate/health',{body:{}});
+      if(error||data?.status!=='HOSTED_SYNTHETIC_PDF_OK'||!Number.isSafeInteger(data.bytes)||data.bytes<8||data.bytes>10485760)throw new Error('Unconfirmed PDF check');
+      if(owner.current===actor)setStatus('Live PDF engine passed with synthetic data. No student results were generated or published.');
+    }catch{if(owner.current===actor)setStatus('Live PDF check was not confirmed. No student results were published.');}
+    finally{if(owner.current===actor)setBusy(false);}
+  };
   const save=async()=>{
     if(!allowed||!user||readyOwner!==user.id||busy||reason.trim().length<12)return;
     const actor=user.id;
@@ -58,6 +70,6 @@ export function AdminResultTemplatePanel(){
       <label className="block text-xs font-semibold">Reason for publication (12–1000 characters)<textarea className="mt-1 block w-full rounded-lg border p-2" value={reason} maxLength={1000} disabled={busy} onChange={e=>setReason(e.target.value)}/></label>
       </div><div aria-label="Design sample with no student data" className={'rounded-xl border p-5 text-center '+(theme==='modern'?'border-sky-700 bg-sky-50':theme==='classic'?'border-amber-800 bg-amber-50':'border-slate-300 bg-white')}>
       <p className="text-xs uppercase tracking-wider">Design sample · No student data</p>{options.showLogo!==false&&<img src={`${import.meta.env.BASE_URL}images/file_0000000037ec8208af2a0ed280e2faf8.png`} alt="KSOL logo" className="mx-auto mt-3 h-12 w-12 rounded-full object-contain"/>}<h4 className="mt-3 text-xl font-bold">{options.brandTitle||'KRISHAN SIR ONLINE LEARNING'}</h4><p className="text-xs">{options.tagline}</p><div className="relative my-4 overflow-hidden rounded border bg-white p-4 text-left text-xs"><span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center text-4xl font-extrabold text-slate-700" style={{opacity:(options.watermarkOpacity??6)/100,transform:'rotate(-25deg)'}}>KSOL</span><p className="relative text-center font-bold">REPORT CARD / अंकपत्र</p><dl className="relative mt-3 space-y-2"><div>Student: Sample Student</div><div>Roll: SYN-01 · Class: 10</div>{options.showInstitution!==false&&<div>School: Sample School</div>}<div>Subject: Social Science</div><div className="font-bold">Marks: 8/10 · 80%</div>{options.showMetrics!==false&&<div>Correct answers: 8</div>}</dl></div><p className="text-xs">{options.footerNote}</p></div>
-      </div><div className="flex flex-wrap items-center gap-3"><button type="button" disabled={busy||reason.trim().length<12} onClick={()=>void save()} className="rounded-xl bg-sky-900 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{busy?'Publishing…':'Publish Design'}</button><span className="text-xs text-slate-500">Published version: {version??'Not yet published'}</span></div></>}
+      </div><div className="flex flex-wrap items-center gap-3"><button type="button" disabled={busy||reason.trim().length<12} onClick={()=>void save()} className="rounded-xl bg-sky-900 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{busy?'Publishing…':'Publish Design'}</button><button type="button" disabled={busy} onClick={()=>void checkPdf()} className="rounded-xl border border-sky-900 px-4 py-2 text-sm font-bold text-sky-900 disabled:opacity-50">Check Live PDF Engine</button><span className="text-xs text-slate-500">Published version: {version??'Not yet published'}</span></div></>}
   </section>;
 }
