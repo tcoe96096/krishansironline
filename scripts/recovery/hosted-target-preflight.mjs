@@ -24,6 +24,9 @@ export function managedCatalogMatches(value){
  value?.auth_signature==='40acad0d886f68a09d268bd674b43dbf'&&
  value?.storage_signature==='ff346f06e5b967a2064d755fc2377399';
 }
+export function quarantineVerified(value){
+ return value?.quarantine_policies===2&&value?.storage_rls_tables===2;
+}
 const sql=`with managed as (
  select table_schema,count(*) as columns,
  md5(string_agg(concat_ws('|',table_name,column_name,ordinal_position::text,data_type,udt_schema,udt_name,is_nullable),chr(10) order by table_name,ordinal_position)) as signature
@@ -37,7 +40,9 @@ const sql=`with managed as (
  'buckets',(select count(*) from storage.buckets),
  'objects',(select count(*) from storage.objects),
  'public_tables',(select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE'),
- 'outbound_extensions',(select count(*) from pg_extension where extname in ('pg_cron','pg_net','wrappers')));`;
+ 'outbound_extensions',(select count(*) from pg_extension where extname in ('pg_cron','pg_net','wrappers')),
+ 'storage_rls_tables',(select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='storage' and c.relname in ('objects','buckets') and c.relrowsecurity),
+ 'quarantine_policies',(select count(*) from pg_policies where schemaname='storage' and ((tablename='objects' and policyname='ksol_recovery_quarantine_objects') or (tablename='buckets' and policyname='ksol_recovery_quarantine_buckets')) and permissive='RESTRICTIVE' and cmd='ALL' and roles @> array['anon','authenticated']::name[] and qual='false' and with_check='false'));`;
 function failureKind(r){
  const e=String(r.stderr||'');
  if(r.error?.code==='ENOENT')return 'PSQL_NOT_INSTALLED';
@@ -60,6 +65,8 @@ function run(){
  let catalog;try{catalog=JSON.parse(r.stdout.trim())}catch{console.error('RECOVERY_PREFLIGHT_PHASE=CATALOG_RESPONSE_INVALID');throw Error('Catalog response invalid');}
  if(!cleanCatalog(catalog)){console.error('RECOVERY_PREFLIGHT_PHASE=TARGET_NOT_EMPTY_OR_INCOMPATIBLE');throw Error('Catalog rejected');}
  if(!managedCatalogMatches(catalog)){console.error('RECOVERY_PREFLIGHT_PHASE=MANAGED_CATALOG_BASELINE_MISMATCH');throw Error('Managed schema compatibility requires review');}
+ if(!quarantineVerified(catalog)){console.error('RECOVERY_PREFLIGHT_PHASE=STORAGE_QUARANTINE_MISSING');throw Error('Storage quarantine required');}
+ console.log('HOSTED_STORAGE_QUARANTINE=VERIFIED');
  console.log('HOSTED_MANAGED_CATALOG_BASELINE=VERIFIED');
  console.log('HOSTED_RECOVERY_TARGET_EMPTY=VERIFIED');
  console.log('FULL_SUPABASE_RESTORE=NOT_VERIFIED');
