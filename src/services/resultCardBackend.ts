@@ -14,6 +14,13 @@ export type ResultState = 'released' | 'revoked';
 export const isResultCardBackendEnabled = (): boolean =>
   import.meta.env.VITE_RESULT_CARD_BACKEND_ENABLED === 'true';
 
+export const isResultAdminPreparationEnabled = (): boolean =>
+  isResultCardBackendEnabled() || import.meta.env.VITE_RESULT_PREPARATION_ENABLED === 'true';
+
+function requireAdminPreparation() {
+  if (!isResultAdminPreparationEnabled()) throw new Error('Admin report preparation is disabled.');
+}
+
 function requireResultFeature() {
   if (!isResultCardBackendEnabled()) {
     throw new Error('Result Card Backend is not active for this deployment.');
@@ -37,7 +44,7 @@ export type AdminResultCardStatus =
 export async function getAdminResultCardStatus(
   attemptId: string,
 ): Promise<AdminResultCardStatus | null> {
-  requireResultFeature();
+  requireAdminPreparation();
   if (!UUID_RE.test(attemptId)) throw new Error('Invalid result attempt.');
   const { data, error } = await requireSupabase().rpc('ksol_result_admin_status', {
     p_attempt_id: attemptId,
@@ -163,10 +170,10 @@ export async function getMyResultCardPdfDownload(
 
 /** Independent opt-in; both client and server must be enabled. */
 export const isResultAutomaticGenerationEnabled=():boolean =>
-  isResultCardBackendEnabled() && import.meta.env.VITE_RESULT_AUTOMATIC_GENERATION_ENABLED==='true';
+  isResultAdminPreparationEnabled() && (import.meta.env.VITE_RESULT_PREPARATION_ENABLED==='true' || import.meta.env.VITE_RESULT_AUTOMATIC_GENERATION_ENABLED==='true');
 
 export async function generateAndApproveResultCard(attemptId:string,expectedVersion:number,requestKey:string):Promise<AdminResultCardStatus>{
-  requireResultFeature();
+  requireAdminPreparation();
   if(!isResultAutomaticGenerationEnabled())throw new Error('Automatic PDF generation is disabled.');
   assertVersionedAttempt(attemptId,expectedVersion);
   if(!UUID_RE.test(requestKey)||expectedVersion>2147483647)throw new Error('Invalid generation request.');
