@@ -1,0 +1,43 @@
+name: KSOL result font release assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ksol-result-font-release-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify pinned upstream Noto font assets and prepare disabled release
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          stage="$(mktemp -d)"
+          trap 'rm -rf "$stage"' EXIT
+          ref=ffebf8c1ee449e544955a7e813c54f9b73848eac
+          base="https://raw.githubusercontent.com/notofonts/noto-fonts/$ref"
+          curl -fsSL --proto '=https' --max-time 30 "$base/hinted/ttf/NotoSans/NotoSans-Regular.ttf" -o "$stage/latin.ttf"
+          curl -fsSL --proto '=https' --max-time 30 "$base/hinted/ttf/NotoSansDevanagari/NotoSansDevanagari-Regular.ttf" -o "$stage/hindi.ttf"
+          test "$(git hash-object "$stage/latin.ttf")" = d55220958aa51eeeb85048d746eabe43d2cd9f14
+          test "$(git hash-object "$stage/hindi.ttf")" = d9167f632b699b82eb81e0e0ad1ddb89bcdbd6c3
+          test "$(wc -c < "$stage/latin.ttf")" -eq 569208
+          test "$(wc -c < "$stage/hindi.ttf")" -eq 219212
+          latin_sha="$(sha256sum "$stage/latin.ttf" | cut -d ' ' -f1)"
+          hindi_sha="$(sha256sum "$stage/hindi.ttf" | cut -d ' ' -f1)"
+          echo "KSOL_LATIN_FONT_SHA256=$latin_sha"
+          echo "KSOL_HINDI_FONT_SHA256=$hindi_sha"
+          node scripts/results/package-edge-fonts-20261128.mjs "$stage/latin.ttf" "$stage/hindi.ttf" "$latin_sha" "$hindi_sha" "$stage/fonts.ts"
+          node scripts/results/package-result-edge-20261128.mjs "$stage/fonts.ts" "$stage/function"
+          node -e 'const fs=require("fs");const m=JSON.parse(fs.readFileSync(process.argv[1]));if(m.status!=="REVIEW_ONLY_DISABLED")process.exit(1)' "$stage/function/manifest.json"
+          echo KSOL_PINNED_FONT_PACKAGE_STAGED
