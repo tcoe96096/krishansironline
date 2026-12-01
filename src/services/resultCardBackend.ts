@@ -181,3 +181,12 @@ export async function generateAndApproveResultCard(attemptId:string,expectedVers
   if(error||data?.state!=='approved'||data.version!==expectedVersion)throw new Error('Generation not confirmed.');
   return {state:'approved',version:expectedVersion};
 }
+
+export type ResultPreparationEligibility='eligible'|'not_submitted'|'profile_missing'|'account_ineligible'|'record_incomplete'|'template_missing'|'not_available';
+export async function getResultPreparationEligibility(attemptId:string):Promise<ResultPreparationEligibility>{
+  requireAdminPreparation();
+  if(!UUID_RE.test(attemptId))throw new Error('Invalid result attempt.');
+  const {data,error}=await requireSupabase().rpc('ksol_result_preparation_eligibility',{p_attempt_id:attemptId});
+  if(error||!['eligible','not_submitted','profile_missing','account_ineligible','record_incomplete','template_missing','not_available'].includes(data))throw new Error('Eligibility not confirmed.');
+  return data as ResultPreparationEligibility;
+}
