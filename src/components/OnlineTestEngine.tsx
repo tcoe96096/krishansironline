@@ -533,7 +533,16 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     const interval = window.setInterval(() => void flush(), 1500);
     const onFocus = () => void flush();
     window.addEventListener('focus', onFocus);
-    return () => { cancelled = true; window.clearTimeout(first); window.clearInterval(interval); window.removeEventListener('focus', onFocus); };
+    // Best-effort sync on tab visibility changes; the deadline and server revision
+    // checks still govern every write. A closing browser cannot guarantee delivery.
+    document.addEventListener('visibilitychange', onFocus);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(first);
+      window.clearInterval(interval);
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onFocus);
+    };
   }, [examFocusActive, activeAttempt?.id, isOnline, timeLeftSeconds <= 0]);
 
   useEffect(() => {
@@ -1215,8 +1224,17 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               <div className="mt-1 flex items-center justify-between gap-2 text-[11px] font-medium text-slate-600"><span className={isOnline ? 'text-emerald-700' : 'text-amber-800'}>{isOnline ? (questionLang === 'hi' ? 'ऑनलाइन' : 'Online') : (questionLang === 'hi' ? 'ऑफलाइन' : 'Offline')}</span><span role="status">{examServerAutosaveEnabled ? (serverDraftStatus === 'conflict' ? (questionLang === 'hi' ? 'सर्वर पर अलग उत्तर हैं; पुनः खोलें' : 'Different server answers; reopen test') : serverDraftStatus === 'saved' && isOnline ? (questionLang === 'hi' ? 'उत्तर सर्वर पर सुरक्षित' : 'Answers saved on server') : localAnswersSaved ? (questionLang === 'hi' ? 'इस डिवाइस पर सुरक्षित; सर्वर पुष्टि बाकी' : 'Saved locally; server sync pending') : (questionLang === 'hi' ? 'सेव पुष्टि बाकी' : 'Save not confirmed')) : localAnswersSaved ? (questionLang === 'hi' ? 'उत्तर इस ब्राउज़र में सुरक्षित' : 'Answers saved on this device') : (questionLang === 'hi' ? 'उत्तर सुरक्षित होने की पुष्टि नहीं' : 'Local save not confirmed')}</span></div>
               {!isOnline && (
                 <div role="status" aria-live="polite" className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-900">
-                  इंटरनेट कनेक्शन उपलब्ध नहीं है। आपका टेस्ट और टाइमर जारी है; उत्तर इस ब्राउज़र में सुरक्षित हो रहे हैं। नेटवर्क लौटने पर सबमिशन फिर प्रयास होगा।
-                  <span className="block mt-0.5 text-amber-800">No internet connection. Your timer continues and answers are saved locally; submission will retry when you reconnect.</span>
+                  {localAnswersSaved
+                    ? 'इंटरनेट उपलब्ध नहीं है। टाइमर जारी है; उत्तर इस डिवाइस पर सुरक्षित हैं।'
+                    : 'इंटरनेट उपलब्ध नहीं है। टाइमर जारी है; इस डिवाइस पर उत्तर सुरक्षित होने की पुष्टि नहीं है।'}
+                  <span className="block mt-0.5 text-amber-800">{localAnswersSaved
+                    ? 'Offline. Your timer continues; answers are saved on this device.'
+                    : 'Offline. Your timer continues; local answer saving is not confirmed.'}</span>
+                  {examServerAutosaveEnabled && (
+                    <span className="block mt-0.5">{questionLang === 'hi'
+                      ? 'समय समाप्त होने से पहले इंटरनेट से जुड़ें। स्वतः जमा होने वाले परिणाम में केवल समय सीमा के भीतर सर्वर द्वारा सुरक्षित उत्तर शामिल होंगे।'
+                      : 'Reconnect before the deadline. Automatic submission includes only answers saved on the server before time expires.'}</span>
+                  )}
                 </div>
               )}
               {autoSubmitPending && (
