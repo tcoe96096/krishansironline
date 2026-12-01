@@ -36,6 +36,7 @@ async function main(){
  command('rclone',['rcat',prefix+'manifest.json'],Buffer.from(JSON.stringify(manifest)));
  phase='STORAGE_RESTORE';
  const restore=command(process.execPath,['scripts/recovery/restore-storage-to-local-supabase.mjs'],undefined,{
+  GITHUB_ACTIONS:process.env.GITHUB_ACTIONS,RUNNER_OS:process.env.RUNNER_OS,RUNNER_TEMP:process.env.RUNNER_TEMP,KSOL_SYNTHETIC_REHEARSAL:'true',
   KSOL_LOCAL_STORAGE_RESTORE_ACK:'RESTORE_TO_FRESH_ENCRYPTED_LOCAL_STACK_ONLY',KSOL_LOCAL_STORAGE_SERVICE_KEY:service,KSOL_LOCAL_ANON_KEY:anon,
   KSOL_LOCAL_STORAGE_ARCHIVE_RUN:prefix.slice('ksolcrypt:production-storage/'.length)});
  if(!restore.toString().includes('LOCAL_STORAGE_PAYLOAD_RESTORE=VERIFIED')||!restore.toString().includes('LOCAL_RESTORED_OBJECT_ANON_DENIAL=VERIFIED'))throw Error('Synthetic restore marker missing');
