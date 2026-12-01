@@ -1,4 +1,6 @@
-# KSOL Recovery Automation — Phase 1: safely automated local inventory
+# KSOL Recovery Automation — historical local inventory (retired)
+
+> Superseded on 1 December 2026: [Cloud-only recovery policy](production-local-storage-auth-rehearsal-2026-11-27.md). The Windows/local instructions below are retained for history only. Do not execute them for current KSOL recovery. Existing private backups must not be deleted; existing owner-PC scheduled tasks are not remotely modified by this repository change.
 
 **Status:** Code-only automation. NO cloud database writes, deployment, live merge, backup exports, actual restore, or release approval.
 
