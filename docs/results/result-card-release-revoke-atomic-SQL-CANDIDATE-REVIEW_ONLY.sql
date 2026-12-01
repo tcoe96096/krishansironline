@@ -17,13 +17,20 @@
 --   operation TEXT CHECK in ('release','revoke')
 --   request_key UUID NOT NULL
 --   attempt_id UUID NOT NULL
---   expected_version INTEGER CHECK > 0
+--   result_id UUID NOT NULL (distinct from attempt_id until catalog proof)
+--   recipient_id UUID NOT NULL (server-resolved active recipient)
+--   object_digest CHAR(64) NOT NULL with exact lowercase hex validation
+--   expected_version INTEGER NOT NULL CHECK > 0
 --   payload_digest CHAR(64) NOT NULL with exact lowercase hex validation
 --   outcome JSONB NOT NULL (canonical persisted response; redact secrets)
 --   UNIQUE (actor_id, operation, request_key)
---   For same actor/action/key: identical canonical payload, attempt, version
---   and digest -> return stored outcome; any mismatch -> conflict, no mutation.
---   Digest must bind operation, target, version and all meaningful payload fields.
+--   For same actor/action/key: identical attempt_id, result_id, recipient_id,
+--   expected_version, object_digest and canonical payload_digest -> stored outcome
+--   only after current authorization; any mismatch -> conflict, no mutation.
+--   Compute payload_digest server-side from a versioned canonical encoding of
+--   operation, attempt_id, result_id, recipient_id, expected_version, object_digest
+--   and all meaningful payload fields. Never trust a client-supplied digest alone.
+--   Normalize UUIDs to database UUID identity before comparison.
 --
 -- Proposed append-only private audit (NOT confirmed to exist):
 -- private.result_release_audit:
@@ -47,7 +54,9 @@
 --     conflict serialization and rechecking the existing committed row.
 --     Never interpret unique violation as successful replay by itself.
 --  6. For existing key: compare ALL canonical fields and return stored
---     outcome only on exact match; otherwise fail with conflict.
+--     outcome only on exact match and current actor/scope authorization;
+--     otherwise fail closed. Stored outcome is historical, not a new access grant,
+--     and must never contain PDF bytes, signed URLs or delivery credentials.
 --  7. For new key: reject missing target, stale version, inactive recipient,
 --     invalid assignment or state transition. Allowed: approved -> released;
 --     released -> revoked. No automatic resend or rollback of audit.
@@ -80,7 +89,8 @@
 
 
 -- REVIEW_ONLY: isolated proposed schema, NOT a migration.
--- Historical illustrative SQL below is inert; not an approved migration.
+-- Historical illustrative SQL below is inert, incomplete and superseded by
+-- the logical contract above; it is not an approved implementation.
 -- DO $$ BEGIN RAISE EXCEPTION 'REVIEW_ONLY: execution prohibited'; END $$;
 -- BEGIN;
 -- CREATE SCHEMA result_review_private;
