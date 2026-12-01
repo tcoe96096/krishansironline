@@ -32,8 +32,9 @@ function respond(status: number, payload: unknown, origin: string | null) {
 }
 
 async function callJson(url: string, options: RequestInit) {
-  const res = await fetch(url, { ...options, redirect: "error" });
-  const data = await res.json().catch(() => null);
+  const res = await fetch(url, { ...options, redirect: "error", cache: "no-store", signal: AbortSignal.timeout(10000) });
+  const raw = await boundedBody(res.body, 65536);
+  const data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(raw));
   return { ok: res.ok, data };
 }
 
@@ -147,6 +148,8 @@ Deno.serve(async (req: Request) => {
   const stored = await fetch(`${base}/storage/v1/object/authenticated/${BUCKET}/${encodedPath}`, {
     method: "GET",
     redirect: "error",
+    cache: "no-store",
+    signal: AbortSignal.timeout(20000),
     headers: {
       apikey: serviceKey,
       Authorization: `Bearer ${serviceKey}`,
