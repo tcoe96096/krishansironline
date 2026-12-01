@@ -128,14 +128,16 @@ test('fail closed on missing or untrusted publisher authorization', () => {
 const strictReplay = (prior, request) => {
   if (!request || !validActor(request.actor) ||
       !['release','revoke'].includes(request.action) ||
-      !validKey(request.key) || !validKey(request.attemptId) ||
+      !validKey(request.key) || !validKey(request.attemptId) || !validKey(request.resultId) ||
+      !validKey(request.recipientId) || !validDigest(request.objectDigest) ||
       !Number.isSafeInteger(request.expectedVersion) ||
       request.expectedVersion <= 0 || !validDigest(request.digest)) {
     return 'DENY_INVALID';
   }
   if (!prior) return 'NEW';
   if (!validActor(prior.actor) || !['release','revoke'].includes(prior.action) ||
-      !validKey(prior.key) || !validKey(prior.attemptId) ||
+      !validKey(prior.key) || !validKey(prior.attemptId) || !validKey(prior.resultId) ||
+      !validKey(prior.recipientId) || !validDigest(prior.objectDigest) ||
       !Number.isSafeInteger(prior.expectedVersion) ||
       prior.expectedVersion <= 0 || !validDigest(prior.digest)) {
     return 'DENY_INVALID';
@@ -144,6 +146,9 @@ const strictReplay = (prior, request) => {
       prior.key !== request.key) return 'NEW';
   return prior.digest === request.digest &&
     prior.attemptId === request.attemptId &&
+    prior.resultId === request.resultId &&
+    prior.recipientId === request.recipientId &&
+    prior.objectDigest === request.objectDigest &&
     prior.expectedVersion === request.expectedVersion
     ? 'SAME_OUTCOME' : 'DENY_CONFLICT';
 };
@@ -151,9 +156,18 @@ test('replay never accepts same digest with changed attempt or version', () => {
   const p = {
     actor, action:'release', key,
     attemptId:'44444444-4444-4444-8444-444444444444',
+    resultId:'77777777-7777-4777-8777-777777777777', recipientId:'66666666-6666-4666-8666-666666666666', objectDigest:digestA,
     expectedVersion:3, digest:digestA
   };
   assert.equal(strictReplay(p,{...p}), 'SAME_OUTCOME');
+  for (const field of ['resultId','recipientId','objectDigest']) {
+    const changed = field === 'objectDigest' ? digestB : actor;
+    assert.equal(strictReplay(p,{...p,[field]:changed}), 'DENY_CONFLICT');
+    for (const invalid of [undefined,null,'',{},'invalid']) {
+      assert.equal(strictReplay(p,{...p,[field]:invalid}), 'DENY_INVALID');
+      assert.equal(strictReplay({...p,[field]:invalid},p), 'DENY_INVALID');
+    }
+  }
   assert.equal(strictReplay(p,{...p,attemptId:'55555555-5555-4555-8555-555555555555'}), 'DENY_CONFLICT');
   assert.equal(strictReplay(p,{...p,expectedVersion:4}), 'DENY_CONFLICT');
   assert.equal(strictReplay(p,{...p,digest:digestB}), 'DENY_CONFLICT');
@@ -172,6 +186,7 @@ test('canonical SHA-256 rejects uppercase, mixed-case and whitespace', () => {
     assert.equal(strictReplay(null,{
       actor,action:'release',key,
       attemptId:'44444444-4444-4444-8444-444444444444',
+    resultId:'77777777-7777-4777-8777-777777777777', recipientId:'66666666-6666-4666-8666-666666666666', objectDigest:digestA,
       expectedVersion:3,digest:invalid
     }),'DENY_INVALID');
   }
