@@ -5,6 +5,10 @@ BEGIN;
 -- The trusted PDF adapter reads only published design columns via service_role.
 -- BYPASSRLS does not itself grant SELECT privileges. Applies to both fresh
 -- Production and existing Preview templates, without granting audit access.
+-- Hosted Supabase default privileges can grant service_role full table access.
+-- Remove table-level grants before allowing the renderer's exact public columns.
+REVOKE ALL ON public.result_card_templates,public.result_card_template_audit FROM service_role;
+REVOKE ALL (change_reason,updated_by,updated_at) ON public.result_card_templates FROM service_role;
 GRANT SELECT(template_key,theme,options,version,is_published)
   ON public.result_card_templates TO service_role;
 CREATE FUNCTION public.ksol_result_generation_snapshot(p_actor_id uuid,p_attempt_id uuid)
