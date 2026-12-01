@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/ksol-result-font-release-assets.yml'
+      - 'scripts/results/verify-edge-deno-renderer-20261128.ts'
+      - 'docs/results/result-generation-edge-renderer-20261127-CANDIDATE-DO-NOT-DEPLOY.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +20,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.4.5
       - name: Verify pinned upstream Noto font assets and prepare disabled release
         shell: bash
         run: |
@@ -41,3 +46,18 @@ jobs:
           node scripts/results/package-result-edge-20261128.mjs "$stage/fonts.ts" "$stage/function"
           node -e 'const fs=require("fs");const m=JSON.parse(fs.readFileSync(process.argv[1]));if(m.status!=="REVIEW_ONLY_DISABLED")process.exit(1)' "$stage/function/manifest.json"
           echo KSOL_PINNED_FONT_PACKAGE_STAGED
+          test "$latin_sha" = b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5
+          test "$hindi_sha" = 385e78e6359a9d88a0f243d53b1209d7548361ba2194e2b9ec779bcaa7e8949d
+          logo="$PWD/public/images/file_0000000037ec8208af2a0ed280e2faf8.png"
+          portrait="$PWD/public/images/krishan-sir.png"
+          test "$(git hash-object "$logo")" = c869db6353a58b8d28e3ec8291e88ceb962a666c
+          test "$(git hash-object "$portrait")" = f719a462f06e1b6fabf8c7e2cc08587387da0d5b
+          mkdir -p /tmp/ksol-result-render
+          deno run --node-modules-dir=none --no-check --no-prompt --allow-read="$stage/latin.ttf,$stage/hindi.ttf,$logo,$portrait" --allow-write=/tmp/ksol-result-render/deno-portable.pdf scripts/results/verify-edge-deno-renderer-20261128.ts "$stage/latin.ttf" "$stage/hindi.ttf" "$logo" "$portrait"
+          pdfinfo /tmp/ksol-result-render/deno-portable.pdf | grep -E 'Pages: +1$'
+          pdftotext -layout /tmp/ksol-result-render/deno-portable.pdf "$stage/text.txt"
+          grep -F 'SYN-01' "$stage/text.txt"
+          grep -F '80%' "$stage/text.txt"
+          grep -F 'krishansir.online' "$stage/text.txt"
+          pdfimages -list /tmp/ksol-result-render/deno-portable.pdf | awk '$3 == "image" {n++} END {exit !(n >= 2)}'
+          echo KSOL_ORIGINAL_REPORT_RENDER_VERIFIED
