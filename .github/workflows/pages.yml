@@ -27,6 +27,8 @@ jobs:
       # The additive template-only SQL is installed in Production; independent of PDF publication.
       # Explicit false is a rollback switch. No student result generation or release is enabled here.
       VITE_RESULT_TEMPLATE_ENABLED: ${{ vars.VITE_RESULT_TEMPLATE_ENABLED != 'false' && 'true' || 'false' }}
+      # Independent admin-only PDF preparation; student release remains on its own gate.
+      VITE_RESULT_PREPARATION_ENABLED: ${{ vars.VITE_RESULT_PREPARATION_ENABLED != 'false' && 'true' || 'false' }}
       VITE_RESULT_CARD_BACKEND_ENABLED: ${{ vars.KSOL_RESULT_RELEASE_APPROVAL == 'VERIFIED_RESULT_RELEASE_V1' && vars.VITE_RESULT_TEMPLATE_ENABLED == 'true' && vars.VITE_RESULT_CARD_BACKEND_ENABLED == 'true' && 'true' || 'false' }}
       VITE_RESULT_AUTOMATIC_GENERATION_ENABLED: ${{ vars.KSOL_RESULT_RELEASE_APPROVAL == 'VERIFIED_RESULT_RELEASE_V1' && vars.VITE_RESULT_TEMPLATE_ENABLED == 'true' && vars.VITE_RESULT_CARD_BACKEND_ENABLED == 'true' && vars.VITE_RESULT_AUTOMATIC_GENERATION_ENABLED == 'true' && 'true' || 'false' }}
       # Uploaded PDFs are not eligible for activation until recipient-content validation.
