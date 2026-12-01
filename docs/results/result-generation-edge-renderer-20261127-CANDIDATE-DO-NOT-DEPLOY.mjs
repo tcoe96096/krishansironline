@@ -3,7 +3,7 @@
 // Draft only. Supabase Edge compatibility, glyph shaping and CPU limits are unverified.
 import {renderResultDocument} from './result-generation-html-20261127-CANDIDATE-DO-NOT-DEPLOY.ts';
 const MAX=10485760;
-export async function renderEdgeResultDraft(snapshot,design,{PDFDocument,latinFont,hindiFont,logo,purpose='preview'}){
+export async function renderEdgeResultDraft(snapshot,design,{PDFDocument,latinFont,hindiFont,logo,portrait,purpose='preview'}){
   // Reuse the validated report input contract before rendering any content.
   renderResultDocument(snapshot,design);
   if(typeof PDFDocument!=='function'||![latinFont,hindiFont].every(x=>x instanceof Uint8Array&&x.length>0&&x.length<2_000_000))throw new Error('Invalid PDF engine or fonts');
@@ -92,6 +92,12 @@ export async function renderEdgeResultDraft(snapshot,design,{PDFDocument,latinFo
       band('Result Report Card / परीक्षा अंकपत्र',L+44,137,W-88,30,navy);
       label(design.options.tagline||'Examination Report Card',L,176,W,10,red,'center');
       box(L,201,W,154,'#ffffff');
+      if(opacity>0&&design.options.showPortrait!==false&&portrait){
+        if(!(portrait instanceof Uint8Array)||portrait.length<33||portrait.length>4*1024*1024)throw Error('Invalid portrait asset');
+        doc.save();
+        try{doc.fillOpacity(opacity);doc.image(portrait,doc.page.width/2-112,216,{fit:[224,246],align:'center',valign:'center'});}
+        finally{doc.restore();}
+      }
       const half=(W-16)/2;
       const fields=[['Student / विद्यार्थी',snapshot.studentName],['Roll No. / रोल नंबर',snapshot.rollNo],['Class / कक्षा',snapshot.classLevel],['Test / परीक्षा',snapshot.testTitle.hi||snapshot.testTitle.en],...(design.options.showInstitution===false?[]:[['School / विद्यालय',snapshot.schoolName||'-']]),['Submitted (UTC)',new Date(snapshot.submittedAt).toISOString()]];
       let bottom=211;
@@ -105,7 +111,7 @@ export async function renderEdgeResultDraft(snapshot,design,{PDFDocument,latinFo
       if(bottom>350)throw Error('Report identity overflow');
       // A watermark is intentionally typographic until the original portrait asset
       // is separately available and authorized; never use student photographs here.
-      if(opacity>0){doc.save();try{doc.fillOpacity(opacity).font('Latin').fontSize(68).fillColor(navy);doc.rotate(-24,{origin:[doc.page.width/2,430]}).text('KSOL',doc.page.width/2-90,400,{lineBreak:false});}finally{doc.restore();}}
+      if(opacity>0&&(!portrait||design.options.showPortrait===false)){doc.save();try{doc.fillOpacity(opacity).font('Latin').fontSize(68).fillColor(navy);doc.rotate(-24,{origin:[doc.page.width/2,430]}).text('KSOL',doc.page.width/2-90,400,{lineBreak:false});}finally{doc.restore();}}
       const widths=[W*.42,W*.19,W*.19,W*.20];const captions=['Subject / विषय','Max Marks','Obtained','Percentage'];
       let x=L;
       for(let i=0;i<widths.length;i++){band(captions[i],x,371,widths[i],34,i===0?navy:red);x+=widths[i];}
