@@ -28,7 +28,7 @@ export async function renderEdgeResultDraft(snapshot,design,{PDFDocument,latinFo
       for(const {segment} of segmenter.segment(value)){
         const hindi=/[\u0900-\u097f]/u.test(segment);
         const font=hindi?'Hindi':'Latin';
-        if(hindi?!/^[\u0900-\u097f\u200c\u200d]+$/u.test(segment):!/^[\x20-\x7e]+$/u.test(segment))throw new Error('Unsupported draft text');
+        if(hindi?!/^[\u0900-\u097f\u200c\u200d]+$/u.test(segment):!/^[\x20-\x7e\u00a0\u2010-\u2015\u2018-\u201f\u2022\u2026\u2212]+$/u.test(segment))throw new Error('Unsupported draft text');
         if(out.at(-1)?.font===font)out.at(-1).text+=segment;
         else out.push({font,text:segment});
       }
