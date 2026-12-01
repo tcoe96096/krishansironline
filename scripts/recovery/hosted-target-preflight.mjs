@@ -40,7 +40,7 @@ function run(){
  const t=recoveryTarget(process.env);
  if(!t||!process.env.KSOL_RECOVERY_DB_PASSWORD){console.error('RECOVERY_PREFLIGHT_PHASE=TARGET_IDENTITY_OR_CREDENTIAL');throw Error('Invalid target');}
  console.log('RECOVERY_PREFLIGHT_PHASE=TARGET_IDENTITY_OK');
- const r=spawnSync('psql',['--no-password','--no-psqlrc','--quiet','--tuples-only','--no-align','--host',t.host,'--port','5432','--username',t.user,'--dbname','postgres','--set','ON_ERROR_STOP=1','--command','BEGIN READ ONLY; '+sql+' ROLLBACK;'],{env:{PATH:process.env.PATH,PGPASSWORD:process.env.KSOL_RECOVERY_DB_PASSWORD,PGSSLMODE:'verify-full',PGSSLROOTCERT:'/etc/ssl/certs/ca-certificates.crt',PGCONNECT_TIMEOUT:'15'},encoding:'utf8',timeout:30000,maxBuffer:65536});
+ const r=spawnSync('psql',['--no-password','--no-psqlrc','--quiet','--tuples-only','--no-align','--host',t.host,'--port','5432','--username',t.user,'--dbname','postgres','--set','ON_ERROR_STOP=1','--command','BEGIN READ ONLY; '+sql+' ROLLBACK;'],{env:{PATH:process.env.PATH,PGPASSWORD:process.env.KSOL_RECOVERY_DB_PASSWORD,PGSSLMODE:'verify-full',PGSSLROOTCERT:process.env.KSOL_RECOVERY_CA_FILE||'/etc/ssl/certs/ca-certificates.crt',PGCONNECT_TIMEOUT:'15'},encoding:'utf8',timeout:30000,maxBuffer:65536});
  if(r.error||r.status!==0){console.error('RECOVERY_PREFLIGHT_PHASE='+failureKind(r));throw Error('Database preflight failed');}
  let catalog;try{catalog=JSON.parse(r.stdout.trim())}catch{console.error('RECOVERY_PREFLIGHT_PHASE=CATALOG_RESPONSE_INVALID');throw Error('Catalog response invalid');}
  if(!cleanCatalog(catalog)){console.error('RECOVERY_PREFLIGHT_PHASE=TARGET_NOT_EMPTY_OR_INCOMPATIBLE');throw Error('Catalog rejected');}
