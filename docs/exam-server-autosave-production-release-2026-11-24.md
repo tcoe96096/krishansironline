@@ -5,6 +5,36 @@ Frontend PR #185 is merged into main (7abc7a2b3c30bd5c78f877d19bd8fe7f2a9ae54c).
 
 Production read-only preflight found 2 published tests, both with aligned questions/keys and matching configured marks, 13 submitted attempts, and no currently running attempts at the check time. Existing attempt limits are deliberately unchanged. Recheck before release. Production legacy submission uses equal weighting and lacks the explicit eligibility check; the guard candidate preserves its scoring formula and hardens eligibility/deadline boundaries. Preview rollback-only tests passed for draft bypass rejection and both new and legacy submission. No production rows were modified.
 
+## 1 December 2026 — refreshed hosted preflight (read only)
+
+Both hosted projects reported ACTIVE_HEALTHY. Production had no `ksol_exam_private` schema, draft table, or three public draft RPCs; pg_cron was available. Preview had the schema/table and all three RPCs, with EXECUTE allowed for authenticated and denied to anon. This is catalog evidence, not a runtime authorization test.
+
+Production had 13 submitted attempts and nine rows still marked in_progress; all nine had already passed their deadlines. Zero had a future deadline, and zero had missing deadlines. These rows must not be deleted, silently graded, or treated as live attempts. Preserve historical records and reconcile them using the reviewed legacy/expiry flow only after recovery and release approval. Recheck immediately before migration; this snapshot is not an authorization to write.
+
+Earlier isolated database restore and encrypted Storage backup succeeded independently (runs [46037580653](https://github.com/tcoe96096/krishansironline/actions/runs/46037580653) and [46271687236](https://github.com/tcoe96096/krishansironline/actions/runs/46271687236)). The combined archive recovery and full isolated Auth/Storage service recovery still need evidence; release remains NO_GO. No production data, SQL definitions, cron or build flags were changed during this check.
+
+### Repeatable non-sensitive production preflight
+
+Run these read-only statements on the confirmed production target, then compare with Preview. Do not query or export student identities or answer payloads.
+
+```sql
+select to_regnamespace('ksol_exam_private') is not null as private_schema,
+       to_regclass('ksol_exam_private.attempt_drafts') is not null as draft_table,
+       exists(select 1 from pg_extension where extname = 'pg_cron') as pg_cron;
+select p.proname, has_function_privilege('anon', p.oid, 'EXECUTE') as anon_execute,
+       has_function_privilege('authenticated', p.oid, 'EXECUTE') as authenticated_execute
+from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public' and p.proname in
+ ('read_test_attempt_draft', 'save_test_attempt_draft', 'finish_test_attempt_draft');
+select count(*) filter (where status='in_progress' and expires_at > clock_timestamp()) as live_attempts,
+       count(*) filter (where status='in_progress' and expires_at <= clock_timestamp()) as overdue_attempts,
+       count(*) filter (where status='in_progress' and expires_at is null) as missing_deadline,
+       count(*) filter (where status='submitted') as submitted_attempts
+from public.test_attempts;
+```
+
+Require zero live attempts and zero missing deadlines; separately assess overdue rows and preserve them. Verify exact function signatures, grants, RLS, trigger and scheduler before activation. The aggregate checks alone cannot authorize release.
+
 ## Mandatory sequence
 1. Obtain fresh verified recovery evidence for the authorized isolated restore, including application-level checks; require the recovery gate to be GO. Do not substitute archive readability or synthetic restore.
 2. Confirm production project identity, fresh backup and no active attempts. Capture non-sensitive aggregate inventory; securely retain exact current RPC definitions and column defaults for rollback outside public logs.
