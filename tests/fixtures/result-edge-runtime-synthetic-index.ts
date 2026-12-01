@@ -12,7 +12,7 @@ if(!/^http:\/\/(?:kong|supabase_kong_ksol-synthetic-stack):8000\/?$/.test(local)
 const anon=Deno.env.get('SUPABASE_ANON_KEY')||'';
 if(!anon)throw new Error('Missing local fixture credential');
 const actor='00000000-0000-0000-0000-000000000001';
-const snapshot={studentId:'00000000-0000-0000-0000-000000000002',attemptId:'00000000-0000-0000-0000-000000000010',studentName:'काल्पनिक विद्यार्थी (Synthetic Student)',rollNo:'SYN-01',classLevel:'10',schoolName:'नमूना विद्यालय',testTitle:{hi:'सामाजिक विज्ञान'},subject:'सामाजिक विज्ञान',score:8,totalMarks:10,percentage:80,submittedAt:'2026-01-01T00:00:00Z'};
+const snapshot={templateVersion:1,studentId:'00000000-0000-0000-0000-000000000002',attemptId:'00000000-0000-0000-0000-000000000010',studentName:'काल्पनिक विद्यार्थी (Synthetic Student)',rollNo:'SYN-01',classLevel:'10',schoolName:'नमूना विद्यालय',testTitle:{hi:'सामाजिक विज्ञान'},subject:'सामाजिक विज्ञान',score:8,totalMarks:10,percentage:80,submittedAt:'2026-01-01T00:00:00Z'};
 const design={theme:'modern',version:1,options:{brandTitle:'KRISHAN SIR ONLINE LEARNING',tagline:'शिक्षा और ज्ञान',footerNote:'Synthetic data only'}} as const;
 const digest=async(bytes:Uint8Array)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new Uint8Array(bytes))),b=>b.toString(16).padStart(2,'0')).join('');
 const decode=async(value:string,sha:string)=>{const b=Buffer.from(value,'base64');if(await digest(b)!==sha)throw new Error('Synthetic font mismatch');return b;};
