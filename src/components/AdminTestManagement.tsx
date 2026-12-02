@@ -11,7 +11,7 @@ type DraftQuestion = { question: Bilingual; options: { en: string[]; hi: string[
 type BankSet = { id: string; title: Bilingual; class_level: string; subject: string; chapter: string; questions: DraftQuestion[]; answer_key: number[]; updated_at: string };
 type TestRow = { id: string; title: Bilingual; class_level: string; subject: string; chapter: string; duration_minutes: number; total_marks: number; attempt_limit: number; is_published: boolean; questions: DraftQuestion[] };
 
-// Only public catalogue metadata is included in a share message.
+// Public test metadata only: never include answers or student information.
 const buildTestShare = (test: TestRow) => {
   const url = new URL(import.meta.env.BASE_URL + 'online-tests/', window.location.origin);
   url.searchParams.set('testId', test.id);
@@ -19,7 +19,10 @@ const buildTestShare = (test: TestRow) => {
   const titleHi = test.title?.hi || test.title?.en || test.id;
   const titleEn = test.title?.en && test.title.en !== titleHi ? ' / ' + test.title.en : '';
   const message = [
-    '*KSOL | ऑनलाइन टेस्ट / Online Test*',
+    '🎓 *KRISHAN SIR ONLINE LEARNING*',
+    '📚 *निःशुल्क शिक्षा – सभी के लिए | Free Education for All*',
+    '',
+    '📝 *ONLINE TEST | ऑनलाइन टेस्ट*',
     '*' + titleHi + titleEn + '*',
     'कक्षा / Class: ' + test.class_level,
     'विषय / Subject: ' + test.subject,
@@ -28,22 +31,164 @@ const buildTestShare = (test: TestRow) => {
     'कुल अंक / Marks: ' + test.total_marks,
     'समय / Duration: ' + test.duration_minutes + ' min',
     'प्रयास / Attempts: ' + test.attempt_limit,
-    'टेस्ट देने के लिए अपनी कक्षा के Student Account में लॉगिन करें।',
-    'Open test / टेस्ट लिंक:',
-    url.href
+    'भाषा / Language: हिंदी + English',
+    '',
+    '🔗 *सीधे टेस्ट दें / Open this test:*',
+    url.href,
+    'अपनी कक्षा के Student Account में लॉगिन करें।',
+    '',
+    '🌟 *Free learning resources | निःशुल्क अध्ययन संसाधन*',
+    '• Online tests & mock test series',
+    '• Study material, PPT, PDF & practice questions',
+    '• Bilingual learning & online results',
+    '',
+    '🌐 Visit: https://krishansir.online',
+    '📢 अपने सहपाठियों के साथ साझा करें।',
+    '*Learn • Practice • Revise • Achieve*'
   ].join('\n');
   return { url: url.href, message };
 };
 
+const loadPosterImage = (name: string): Promise<HTMLImageElement> => new Promise((resolve, reject) => {
+  const image = new Image();
+  image.onload = () => resolve(image);
+  image.onerror = () => reject(new Error('Brand image could not be loaded: ' + name));
+  image.src = import.meta.env.BASE_URL + 'images/' + name;
+});
+
+const createTestPoster = async (test: TestRow): Promise<Blob> => {
+  const [logo, portrait] = await Promise.all([
+    loadPosterImage('krishan-sir-approved-logo.webp'),
+    loadPosterImage('krishan-sir.png')
+  ]);
+  await document.fonts.ready;
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080; canvas.height = 1350;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Poster rendering is unavailable.');
+  const W = canvas.width, H = canvas.height;
+  const navy = '#08274b', blue = '#105892', gold = '#f5bc37';
+  const font = 'system-ui, "Noto Sans Devanagari", "Nirmala UI", sans-serif';
+  const text = (value: string, x: number, y: number, maxWidth: number, size: number, color: string, weight = 700) => {
+    ctx.fillStyle = color;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    let n = size;
+    ctx.font = weight + ' ' + n + 'px ' + font;
+    while (ctx.measureText(value).width > maxWidth && n > 22) {
+      n--; ctx.font = weight + ' ' + n + 'px ' + font;
+    }
+    // The full untruncated metadata remains in the accompanying text message.
+    let fitted = value;
+    if (ctx.measureText(fitted).width > maxWidth) {
+      const chars = Array.from(fitted);
+      while (chars.length && ctx.measureText(chars.join('') + '…').width > maxWidth) chars.pop();
+      fitted = chars.join('') + '…';
+    }
+    ctx.fillText(fitted, x, y, maxWidth);
+  };
+  const contain = (im: HTMLImageElement, x: number, y: number, w: number, h: number) => {
+    const scale = Math.min(w / im.naturalWidth, h / im.naturalHeight);
+    const iw = im.naturalWidth * scale, ih = im.naturalHeight * scale;
+    ctx.drawImage(im, x+(w-iw)/2, y+(h-ih)/2, iw, ih);
+  };
+  const cover = (im: HTMLImageElement, x: number, y: number, w: number, h: number) => {
+    const scale = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+    const sw = w/scale, sh = h/scale;
+    ctx.drawImage(im, (im.naturalWidth-sw)/2, (im.naturalHeight-sh)/2, sw, sh, x,y,w,h);
+  };
+  const bg = ctx.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#ffffff'); bg.addColorStop(1,'#dcebf8');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  ctx.save(); ctx.globalAlpha=.055; contain(logo,160,300,760,760); ctx.restore();
+  ctx.fillStyle=navy; ctx.fillRect(0,0,W,220);
+  ctx.fillStyle=gold; ctx.fillRect(0,220,W,8);
+  contain(logo,30,22,170,170);
+  text('KRISHAN SIR ONLINE',220,65,820,55,'#fff',800);
+  text('LEARNING PLATFORM',220,123,820,36,gold,800);
+  text('निःशुल्क शिक्षा • FREE EDUCATION FOR ALL',220,177,820,31,'#fff');
+  // Use the existing approved public portrait, not a generated likeness.
+  ctx.save(); ctx.beginPath(); ctx.rect(738,244,302,330); ctx.clip();
+  cover(portrait,738,244,302,330); ctx.restore();
+  ctx.fillStyle=gold; ctx.fillRect(738,574,302,54);
+  text('KRISHAN SIR',760,601,258,30,navy,800);
+  ctx.fillStyle='#b42318'; ctx.fillRect(40,254,660,66);
+  text('ONLINE TEST  |  ऑनलाइन टेस्ट',60,287,620,36,'#fff',800);
+  text(test.title?.hi || test.title?.en || test.id,40,375,670,56,navy,800);
+  if(test.title?.en && test.title.en!==test.title.hi) text(test.title.en,40,446,670,42,blue,750);
+  text('Class / कक्षा: '+test.class_level,40,510,670,38,navy);
+  text(test.subject,40,568,670,33,blue);
+  text('Chapter / अध्याय: '+test.chapter,40,647,1000,31,navy);
+  const facts = [
+    [String(test.questions?.length||0),'Questions / प्रश्न'],
+    [String(test.total_marks),'Marks / अंक'],
+    [String(test.duration_minutes)+' min','Time / समय'],
+    [String(test.attempt_limit),'Attempts / प्रयास']
+  ];
+  facts.forEach(([value,label],i)=>{
+    const x=40+i*252;
+    ctx.fillStyle='#fff';ctx.fillRect(x,688,244,140);
+    ctx.fillStyle=gold;ctx.fillRect(x,688,244,6);
+    text(value,x+16,744,212,48,navy,800);
+    text(label,x+16,797,212,25,blue);
+  });
+  text('हिंदी + ENGLISH  |  BILINGUAL LEARNING',40,864,1000,31,navy,800);
+  ctx.fillStyle=navy;ctx.fillRect(40,904,1000,56);
+  text('FREE LEARNING RESOURCES  |  निःशुल्क अध्ययन',60,932,960,32,'#fff',800);
+  text('✓ Online Tests & Mock Tests',60,1000,960,32,navy);
+  text('✓ Study Material • PPT • PDF',60,1054,960,32,navy);
+  text('✓ Bilingual Learning • Online Results',60,1108,960,32,navy);
+  ctx.fillStyle=gold;ctx.fillRect(0,1155,W,8);
+  ctx.fillStyle=navy;ctx.fillRect(0,1163,W,H-1163);
+  text('अभी टेस्ट दें  |  OPEN THE LINK IN THE MESSAGE',40,1202,1000,32,gold,800);
+  text('krishansir.online',40,1257,1000,55,'#fff',800);
+  text('Learn • Practice • Revise • Achieve',40,1310,1000,30,'#fff');
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Poster export failed.')),'image/png'));
+};
+
 const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const [feedback, setFeedback] = useState('');
+  const [poster, setPoster] = useState<File|null>(null);
+  const [posterUrl, setPosterUrl] = useState('');
+  const [busy, setBusy] = useState(false);
   const {url, message} = buildTestShare(test);
+  useEffect(()=>{
+    setPoster(null); setPosterUrl(''); setFeedback('');
+  },[test.id,test.title?.hi,test.title?.en,test.class_level,test.subject,test.chapter,test.duration_minutes,test.total_marks,test.attempt_limit,test.questions?.length]);
+  useEffect(()=>{
+    if (!poster) {setPosterUrl('');return;}
+    const objectUrl=URL.createObjectURL(poster);setPosterUrl(objectUrl);
+    return ()=>URL.revokeObjectURL(objectUrl);
+  },[poster]);
   const copy = async (value: string, label: string) => {
     try {
       await navigator.clipboard.writeText(value);
       setFeedback(label + ' copied / कॉपी हो गया।');
     } catch {
       setFeedback('Copy उपलब्ध नहीं है। नीचे से लिंक या संदेश चुनकर कॉपी करें।');
+    }
+  };
+  const generate = async () => {
+    setBusy(true);setFeedback('');
+    try {
+      const blob=await createTestPoster(test);
+      setPoster(new File([blob],'KSOL-'+test.id.replace(/[^a-zA-Z0-9_-]/g,'-')+'.png',{type:'image/png'}));
+      setFeedback('Poster तैयार है। Share Poster + Link या Download Poster चुनें।');
+    }catch(e){setFeedback(e instanceof Error?e.message:'Poster तैयार नहीं हुआ।');}
+    finally{setBusy(false);}
+  };
+  const sharePoster = async () => {
+    if (!poster) return;
+    const data: ShareData = {files:[poster],text:message};
+    try {
+      if (!navigator.share || !navigator.canShare?.(data)) {
+        setFeedback('इस ब्राउज़र में फोटो और टेक्स्ट का साथ शेयर समर्थित नहीं है। Download Poster और Copy Details से WhatsApp में भेजें।');return;
+      }
+      await navigator.share(data);
+      setFeedback('Share विकल्प खोला गया। यदि संदेश शामिल न हो तो Copy Details से लिंक भेजें।');
+    } catch(e) {
+      if (e instanceof Error && e.name==='AbortError') return;
+      setFeedback('Share उपलब्ध नहीं है। Download Poster और Copy Details का उपयोग करें।');
     }
   };
   const actionClass = 'inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100';
@@ -54,9 +199,18 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
       <button type="button" onClick={()=>void copy(url,'Link')} className={actionClass}>Copy Link</button>
       <button type="button" onClick={()=>void copy(message,'Details')} className={actionClass}>Copy Details</button>
       <a href={url} target="_blank" rel="noopener noreferrer" className={actionClass}>Open Test</a>
-      <a href={'https://wa.me/?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800">WhatsApp Share</a>
+      <a href={'https://wa.me/?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800">WhatsApp Text Share</a>
+      <button type="button" disabled={busy} onClick={()=>void generate()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{busy?'Generating…':'Generate Branded Poster'}</button>
     </div>
-    <details className="mt-2 text-xs text-slate-600"><summary className="cursor-pointer font-semibold">Message preview / संदेश देखें</summary><textarea readOnly aria-label="Share message" value={message} onFocus={e=>e.currentTarget.select()} rows={9} className="mt-2 w-full rounded-lg border border-emerald-200 bg-white p-2 text-xs"/></details>
+    {poster && posterUrl && <div className="mt-3 rounded-lg border border-sky-200 bg-white p-3">
+      <img src={posterUrl} alt="Branded online test promotion poster" className="mx-auto max-h-[420px] max-w-full rounded-lg object-contain"/>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <button type="button" onClick={()=>void sharePoster()} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white">Share Poster + Link</button>
+        <a href={posterUrl} download={poster.name} className={actionClass}>Download Poster</a>
+      </div>
+      <p className="mt-2 text-xs text-slate-600">Choose WhatsApp in the device share menu. If unavailable, download the poster and paste the copied details as the caption.</p>
+    </div>}
+    <details className="mt-2 text-xs text-slate-600"><summary className="cursor-pointer font-semibold">Message preview / संदेश देखें</summary><textarea readOnly aria-label="Share message" value={message} onFocus={e=>e.currentTarget.select()} rows={12} className="mt-2 w-full rounded-lg border border-emerald-200 bg-white p-2 text-xs"/></details>
     {feedback && <p role="status" className="mt-2 text-xs text-emerald-900">{feedback}</p>}
   </div>;
 };
