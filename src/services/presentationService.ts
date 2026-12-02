@@ -4,7 +4,12 @@ export const PPT_MIME = 'application/vnd.openxmlformats-officedocument.presentat
 export type StudyFormat='pptx'|'pdf'|'docx';
 const MIME:Record<StudyFormat,string>={pptx:PPT_MIME,pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
 export const materialFormat=(p:Pick<Presentation,'source_format'>):StudyFormat=>p.source_format??'pptx';
-export const PPT_SUBJECTS = ['History','Political Science','Geography','Economics'];
+export const PPT_SUBJECTS = ["Accountancy","Agriculture","Applied Mathematics","Biology","Business Studies","Chemistry","Civics","Computer Science","Economics","Education","English","Entrepreneurship","Environmental Science","Fine Arts","General Knowledge","General Science","Geography","Hindi","History","Home Science","Indian Constitution","Informatics Practices","Information Technology","Mathematics","Music","Philosophy","Physical Education","Physics","Political Science","Psychology","Punjabi","Sanskrit","Science","Social Science","Sociology","Urdu","Vocational Subjects"];
+function normalizeSubject(value:string):string {
+  const subject=value.trim();
+  if(!subject || subject.length>100 || /[\u0000-\u001f\u007f]/.test(subject) || subject.toLowerCase()==='all') throw new Error('Enter a valid subject (1–100 characters).');
+  return PPT_SUBJECTS.find(s=>s.toLowerCase()===subject.toLowerCase()) ?? subject;
+}
 export const PPT_CLASSES = ['6','7','8','9','10','11','12'];
 export type Presentation = {
   id: string; class_level: string; subject: string; chapter: string; title: string;
@@ -54,16 +59,17 @@ export async function uploadPresentation(details: PresentationDetails, file: Fil
   if(format!=='pptx'&&!await supportsDocumentUpload())throw new Error('PDF and Word upload are not enabled yet.');
   if (!details.title.trim() || !details.chapter.trim()) throw new Error('Title and chapter are required.');
   if(autoPublish && !await supportsAutoPublish()) throw new Error('Automatic publishing is not available yet. Upload as draft instead.');
+  const subject=normalizeSubject(details.subject);
   const client = requireSupabase(), id = crypto.randomUUID(), path = id+'/source.'+format;
   const {error:uploadError} = await client.storage.from(originals).upload(path,file,{contentType:MIME[format],upsert:false,cacheControl:'0'});
   if(uploadError) throw uploadError;
-  const {error} = await client.from(table).insert({...details,title:details.title.trim(),chapter:details.chapter.trim(),id,...(format!=='pptx'?{source_format:format}:{}),...(autoPublish?{auto_publish:true}:{})});
+  const {error} = await client.from(table).insert({...details,subject,title:details.title.trim(),chapter:details.chapter.trim(),id,...(format!=='pptx'?{source_format:format}:{}),...(autoPublish?{auto_publish:true}:{})});
   // Do not delete the original on an ambiguous network failure: the row may have committed.
   if(error) throw new Error('Metadata save failed; refresh before retrying. '+error.message);
   try { await requestConversion(id); return null; } catch(e) { return presentationError(e); }
 }
 export async function updatePresentation(id: string, patch: Partial<Pick<Presentation,'title'|'chapter'|'subject'|'class_level'|'published'|'allow_download'|'status'|'auto_publish'>>) {
-  const {data,error} = await requireSupabase().from(table).update({...patch,updated_at:new Date().toISOString()}).eq('id',id).select('id').single();
+  const {data,error} = await requireSupabase().from(table).update({...patch,...(patch.subject!==undefined?{subject:normalizeSubject(patch.subject)}:{}),updated_at:new Date().toISOString()}).eq('id',id).select('id').single();
   if(error || !data) throw error || new Error('Update not authorized.');
   if(patch.status==='queued') await requestConversion(id);
 }
