@@ -29,7 +29,7 @@ function localized(value: PublicNotice['title'] | PublicNotice['details'], langu
 
 type LaunchTest = { id: string; title: PublicNotice['title']; class_level: string; subject: string; duration_minutes: number; total_marks: number };
 
-const LatestTestLaunches: React.FC<React.PropsWithChildren> = ({children}) => {
+const LatestTestLaunches: React.FC = () => {
   const { language } = useLanguage();
   const [tests, setTests] = useState<LaunchTest[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -57,21 +57,20 @@ const LatestTestLaunches: React.FC<React.PropsWithChildren> = ({children}) => {
     return () => { active = false; window.clearInterval(timer); window.removeEventListener('focus', refreshVisible); document.removeEventListener('visibilitychange', refreshVisible); };
   }, []);
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  return <div className="mb-5 rounded-xl border border-sky-100 bg-sky-50/50 p-3 sm:p-4" aria-labelledby="new-test-launch-heading">
+  return <div className="min-w-0 rounded-2xl border border-sky-200 bg-slate-50 p-3 shadow-sm" aria-labelledby="new-test-launch-heading">
     <style>{`@keyframes ksolLaunchNewPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } } @media (prefers-reduced-motion: no-preference) { .ksol-launch-new { animation: ksolLaunchNewPulse 1.4s ease-in-out infinite; } }`}</style>
-    <div className="mb-2 flex items-center justify-between gap-2">
-      <h3 id="new-test-launch-heading" className="text-sm font-extrabold text-sky-900">{language === 'en' ? 'New Launch · Latest Tests' : 'नए लॉन्च · नवीनतम टेस्ट'}</h3>
-      <a href={base + '/online-tests/'} className="shrink-0 text-xs font-semibold text-sky-800 hover:underline">{language === 'en' ? 'All tests' : 'सभी टेस्ट'}</a>
+    <div className="mb-3 flex items-center justify-between gap-2 rounded-xl bg-sky-950 px-3 py-3 text-white">
+      <h3 id="new-test-launch-heading" className="text-base font-extrabold">{language === 'en' ? 'Latest Test Updates' : 'नवीनतम टेस्ट अपडेट्स'}</h3>
+      <a href={base + '/online-tests/'} className="shrink-0 text-xs font-semibold text-white hover:underline">{language === 'en' ? 'All tests' : 'सभी टेस्ट'}</a>
     </div>
     {status === 'loading' && <p role="status" className="text-xs text-slate-500">{language === 'en' ? 'Loading tests…' : 'टेस्ट लोड हो रहे हैं…'}</p>}
     {status === 'error' && <p role="status" className="text-xs text-slate-600">{language === 'en' ? 'Test updates temporarily unavailable.' : 'टेस्ट अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
     {status === 'ready' && !tests.length && <p className="text-xs text-slate-500">{language === 'en' ? 'No published tests yet.' : 'अभी कोई प्रकाशित टेस्ट नहीं है।'}</p>}
-    <div className="grid grid-cols-1 gap-2">
+    <div tabIndex={0} role="region" aria-label={language==='en'?'Scrollable test updates':'स्क्रॉल करने योग्य टेस्ट अपडेट्स'} className="grid max-h-[300px] grid-cols-1 gap-2 overflow-y-auto overscroll-y-contain pr-1 focus-visible:ring-2 focus-visible:ring-sky-600 sm:max-h-[340px]">
       {tests.slice(0,4).map((test,index) => <a key={test.id} href={base + '/online-tests/?testId=' + encodeURIComponent(test.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-600">
         <div className="min-w-0">{index<4&&<span className="ksol-launch-new mb-1 inline-block text-sm font-black leading-tight tracking-wide" style={{ color: '#dc2626' }}>NEW</span>}<div className="text-xs font-semibold text-sky-700">Class {test.class_level} · {test.subject}</div><div className="break-words text-base font-bold text-slate-900">{localized(test.title, language)}</div><div className="text-xs text-slate-600">{test.total_marks} Marks · {test.duration_minutes} min</div></div>
         <span className="shrink-0 text-[11px] font-bold text-sky-800">{language === 'en' ? 'View test' : 'टेस्ट देखें'} ›</span>
       </a>)}
-      {children}
       {tests.length>4&&<h4 className="mt-2 border-t border-sky-200 pt-3 text-xs font-extrabold text-slate-600">{language==='en'?'Previous Tests':'पूर्ववर्ती टेस्ट'}</h4>}
       {tests.slice(4,14).map(test => <a key={test.id} href={base + '/online-tests/?testId=' + encodeURIComponent(test.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-600">
         <div className="min-w-0"><div className="text-xs font-semibold text-sky-700">Class {test.class_level} · {test.subject}</div><div className="break-words text-base font-bold text-slate-900">{localized(test.title, language)}</div><div className="text-xs text-slate-600">{test.total_marks} Marks · {test.duration_minutes} min</div></div>
@@ -328,6 +327,8 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
 
   const visibleNotices = notices
     .filter((notice) => {
+      // Test launch notices duplicate the live published-test feed. Keep their database records intact.
+      if (notice.category.trim().toLowerCase() === 'test update') return false;
       const now = Date.now();
       const hasStarted = !notice.startsAt || new Date(notice.startsAt).getTime() <= now;
       const hasNotExpired = !notice.expiresAt || new Date(notice.expiresAt).getTime() > now;
@@ -357,25 +358,18 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
   return (
     <section className="py-5 sm:py-6 bg-white border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-start gap-3 sm:gap-4">
-        <div className="flex min-h-[340px] min-w-0 flex-col rounded-2xl border border-sky-200 bg-slate-50 p-3 shadow-sm sm:p-4 lg:min-h-0">
-        <div className="mb-3 rounded-xl border border-sky-900 bg-gradient-to-br from-slate-900 via-sky-900 to-slate-800 px-3 py-4 text-center shadow-md">
-          <div className="flex items-center justify-center gap-2">
-            <Bell className="h-6 w-6 shrink-0 text-amber-300" aria-hidden="true" />
-            <h2 className="text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl">
-              {language === 'en' ? 'Latest Updates' : 'नवीनतम अपडेट्स'}
-            </h2>
-          </div>
-          <p className="mt-1 text-sm font-medium leading-snug text-sky-100">
-            {language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}
-          </p>
-        </div>
-
-        <div tabIndex={0} role="region" aria-label={language === 'en' ? 'Scrollable announcements and updates' : 'स्क्रॉल करने योग्य सूचनाएँ और अपडेट'} className="relative min-h-0 max-h-[520px] flex-1 overflow-y-auto overscroll-y-contain pr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 lg:max-h-[560px]">
-        <LatestTestLaunches>
+        <div className="min-w-0 space-y-3">
+          <LatestTestLaunches />
+          <section aria-labelledby="announcements-heading" className="min-w-0 rounded-2xl border border-sky-200 bg-slate-50 p-3 shadow-sm">
+            <header className="mb-3 flex items-center gap-2 rounded-xl bg-sky-950 px-3 py-3 text-white">
+              <Bell className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true"/>
+              <h2 id="announcements-heading" className="text-base font-extrabold">{language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}</h2>
+            </header>
+            <div tabIndex={0} role="region" aria-label={language==='en'?'Scrollable announcements and notices':'स्क्रॉल करने योग्य सूचनाएँ'} className="max-h-[280px] overflow-y-auto overscroll-y-contain pr-1 focus-visible:ring-2 focus-visible:ring-sky-600">
         {loading && <p className="py-5 text-sm text-slate-500">{language === 'en' ? 'Loading announcements…' : 'सूचनाएँ लोड हो रही हैं…'}</p>}
         {error && <p role="status" className="py-2 text-xs text-slate-600">{language === 'en' ? 'Announcements temporarily unavailable. Retrying automatically.' : 'सूचनाएँ अभी उपलब्ध नहीं हैं। पुनः प्रयास जारी है।'}</p>}
         {visibleNotices.length > 0 && (
-          <div className="my-3 grid grid-cols-1 gap-3"><h3 className="text-sm font-extrabold text-sky-900">{language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}</h3>
+          <div className="grid grid-cols-1 gap-3">
             {visibleNotices.map((notice) => {
               const title = localized(notice.title, language);
               const details = localized(notice.details, language);
@@ -399,8 +393,8 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
             })}
           </div>
         )}
-        </LatestTestLaunches>
-        </div>
+            </div>
+          </section>
         </div>
         <LatestPresentationCovers onNavigate={onNavigate} />
       </div>
