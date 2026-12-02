@@ -11,6 +11,56 @@ type DraftQuestion = { question: Bilingual; options: { en: string[]; hi: string[
 type BankSet = { id: string; title: Bilingual; class_level: string; subject: string; chapter: string; questions: DraftQuestion[]; answer_key: number[]; updated_at: string };
 type TestRow = { id: string; title: Bilingual; class_level: string; subject: string; chapter: string; duration_minutes: number; total_marks: number; attempt_limit: number; is_published: boolean; questions: DraftQuestion[] };
 
+// Only public catalogue metadata is included in a share message.
+const buildTestShare = (test: TestRow) => {
+  const url = new URL(import.meta.env.BASE_URL + 'online-tests/', window.location.origin);
+  url.searchParams.set('testId', test.id);
+  url.searchParams.set('class', String(test.class_level));
+  const titleHi = test.title?.hi || test.title?.en || test.id;
+  const titleEn = test.title?.en && test.title.en !== titleHi ? ' / ' + test.title.en : '';
+  const message = [
+    '*KSOL | ऑनलाइन टेस्ट / Online Test*',
+    '*' + titleHi + titleEn + '*',
+    'कक्षा / Class: ' + test.class_level,
+    'विषय / Subject: ' + test.subject,
+    'अध्याय / Chapter: ' + test.chapter,
+    'प्रश्न / Questions: ' + (test.questions?.length || 0),
+    'कुल अंक / Marks: ' + test.total_marks,
+    'समय / Duration: ' + test.duration_minutes + ' min',
+    'प्रयास / Attempts: ' + test.attempt_limit,
+    'टेस्ट देने के लिए अपनी कक्षा के Student Account में लॉगिन करें।',
+    'Open test / टेस्ट लिंक:',
+    url.href
+  ].join('\n');
+  return { url: url.href, message };
+};
+
+const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
+  const [feedback, setFeedback] = useState('');
+  const {url, message} = buildTestShare(test);
+  const copy = async (value: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setFeedback(label + ' copied / कॉपी हो गया।');
+    } catch {
+      setFeedback('Copy उपलब्ध नहीं है। नीचे से लिंक या संदेश चुनकर कॉपी करें।');
+    }
+  };
+  const actionClass = 'inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100';
+  return <div className="w-full min-w-0 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
+    <p className="mb-2 text-xs font-bold text-emerald-900">Share published test / प्रकाशित टेस्ट साझा करें</p>
+    <input readOnly aria-label="Published test link" value={url} onFocus={e=>e.currentTarget.select()} className="w-full min-w-0 rounded-lg border border-emerald-200 bg-white px-2.5 py-2 text-xs text-slate-700" />
+    <div className="mt-2 flex flex-wrap gap-2">
+      <button type="button" onClick={()=>void copy(url,'Link')} className={actionClass}>Copy Link</button>
+      <button type="button" onClick={()=>void copy(message,'Details')} className={actionClass}>Copy Details</button>
+      <a href={url} target="_blank" rel="noopener noreferrer" className={actionClass}>Open Test</a>
+      <a href={'https://wa.me/?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800">WhatsApp Share</a>
+    </div>
+    <details className="mt-2 text-xs text-slate-600"><summary className="cursor-pointer font-semibold">Message preview / संदेश देखें</summary><textarea readOnly aria-label="Share message" value={message} onFocus={e=>e.currentTarget.select()} rows={9} className="mt-2 w-full rounded-lg border border-emerald-200 bg-white p-2 text-xs"/></details>
+    {feedback && <p role="status" className="mt-2 text-xs text-emerald-900">{feedback}</p>}
+  </div>;
+};
+
 const blankQuestion = (): DraftQuestion => ({ question: { en: '', hi: '' }, options: { en: ['', '', '', ''], hi: ['', '', '', ''] }, explanation: { en: '', hi: '' }, marks: 1, category: 'factual' });
 
 export const AdminTestManagement: React.FC = () => {
@@ -497,7 +547,7 @@ export const AdminTestManagement: React.FC = () => {
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4"><p className="text-xs text-slate-500">{questions.length} questions · {questions.reduce((n,q)=>n+Number(q.marks||0),0)} marks · Saves are always Drafts</p><div className="flex flex-wrap gap-2">{editingTestId && <button type="button" onClick={cancelEdit} className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700">Cancel Edit</button>}<button disabled={saving} onClick={()=>void saveDraft()} className="inline-flex items-center gap-2 rounded-xl bg-sky-900 px-5 py-3 text-sm font-bold text-white disabled:opacity-50"><Save className="h-4 w-4"/>{saving?'Saving…':editingTestId?'Update Draft':'Save Draft'}</button></div></div>
     </section>
     <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><div className="mb-4 flex items-center gap-2"><ClipboardList className="h-5 w-5 text-sky-800"/><h3 className="font-extrabold text-slate-900">Saved Tests</h3></div>
-      {loading?<p className="text-sm text-slate-500">Loading tests…</p>:tests.length===0?<p className="rounded-xl bg-slate-50 p-5 text-sm text-slate-500">अभी कोई Test उपलब्ध नहीं है। ऊपर से पहला Draft बनाएँ।</p>:<div className="space-y-3">{tests.map(test=><div key={test.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-4"><div className="min-w-0"><p className="font-bold text-slate-900">{test.title?.hi || test.title?.en || test.id}</p><p className="mt-1 text-xs text-slate-500">Class {test.class_level} · {test.subject} · {test.chapter} · {test.questions?.length||0} questions</p><span className={'mt-2 inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold '+(test.is_published?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700')}>{test.is_published?'Published':'Draft'}</span></div>{!test.is_published && <button disabled={saving} onClick={()=>void editDraft(test)} className="inline-flex items-center gap-2 rounded-lg border border-sky-300 px-3 py-2 text-xs font-bold text-sky-800 disabled:opacity-50">Edit Draft</button>}<button disabled={saving} onClick={()=>void togglePublish(test)} className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 disabled:opacity-50">{test.is_published?<><EyeOff className="h-4 w-4"/>Unpublish</>:<><Send className="h-4 w-4"/>Publish</>}</button></div>)}</div>}
+      {loading?<p className="text-sm text-slate-500">Loading tests…</p>:tests.length===0?<p className="rounded-xl bg-slate-50 p-5 text-sm text-slate-500">अभी कोई Test उपलब्ध नहीं है। ऊपर से पहला Draft बनाएँ।</p>:<div className="space-y-3">{tests.map(test=><div key={test.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-4"><div className="min-w-0"><p className="font-bold text-slate-900">{test.title?.hi || test.title?.en || test.id}</p><p className="mt-1 text-xs text-slate-500">Class {test.class_level} · {test.subject} · {test.chapter} · {test.questions?.length||0} questions</p><span className={'mt-2 inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold '+(test.is_published?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700')}>{test.is_published?'Published':'Draft'}</span></div>{!test.is_published && <button disabled={saving} onClick={()=>void editDraft(test)} className="inline-flex items-center gap-2 rounded-lg border border-sky-300 px-3 py-2 text-xs font-bold text-sky-800 disabled:opacity-50">Edit Draft</button>}<button disabled={saving} onClick={()=>void togglePublish(test)} className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 disabled:opacity-50">{test.is_published?<><EyeOff className="h-4 w-4"/>Unpublish</>:<><Send className="h-4 w-4"/>Publish</>}</button>{test.is_published && <PublishedTestShare test={test}/>}</div>)}</div>}
     </section>
     <p className="text-xs leading-5 text-slate-500">सुरक्षा: सही उत्तर अलग private answer-key table में सेव होता है; Student catalogue में सही उत्तर नहीं भेजा जाता। Publish केवल Admin action है। Scan/OCR PDF import अभी उपलब्ध नहीं है।</p>
   </div>;
