@@ -16,7 +16,8 @@
 -- result_transition_audit(event_id PK, result_id, version, actor_user_id,
 --                         action, decision, happened_at, request_key_hash)
 -- result_request_idempotency(actor_user_id, action, request_key_hash,
---                            payload_digest, result_id, outcome,
+--                            payload_digest, attempt_id, result_id, recipient_id,
+--                            expected_version, object_digest, outcome,
 --                            UNIQUE(actor_user_id,action,request_key_hash))
 --
 -- Proposed access invariant:
@@ -35,10 +36,19 @@
 -- 1. Require verified auth context and independently checked publisher grant.
 -- 2. Reject invalid input; bind actor to auth context (never client actor ID).
 -- 3. Begin transaction; lock target result FOR UPDATE.
--- 4. Check assignment, expected version, legal state transition, recipient.
--- 5. Check (actor, action, idempotency-key-hash) uniqueness. Identical
---    payload replay returns same outcome; conflicting digest denies.
--- 6. Update state/revocation and insert private audit atomically.
+-- 4. Recheck current publisher permission and target scope under transaction;
+--    defer new-transition state/version checks until after replay classification.
+-- 5. Serialize on (actor, action, idempotency-key-hash) uniqueness; re-read
+--    the committed ledger on conflict. Recheck current actor/scope authorization
+--    before replay. Compare canonical attempt/result/recipient IDs, expected
+--    version, immutable PDF digest and server-computed canonical payload digest.
+--    Exact replay returns only the historical redacted outcome, never access
+--    credentials or a new grant; any mismatch denies without mutation.
+--    For a new key require current version, active recipient and legal state.
+-- 6. Update state/revocation, insert private append-only audit and persist
+--    ledger outcome in the same transaction; any failure rolls back all three.
+--    Deny direct browser access to ledger/audit, including TRUNCATE; prohibit
+--    cascade deletion of audit history.
 -- 7. Commit; never dispatch result delivery as part of this candidate.
 --
 -- RPC recipient read algorithm:
