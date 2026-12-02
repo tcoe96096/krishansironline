@@ -1,0 +1,1 @@
+alter table public.ksol_presentations drop constraint ksol_presentations_subject_check, add constraint ksol_presentations_subject_check check (subject = btrim(subject) and char_length(subject) between 1 and 100 and subject !~ '[[:cntrl:]]' and lower(subject) <> 'all');
