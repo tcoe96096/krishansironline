@@ -51,7 +51,7 @@ const buildTestShare = (test: TestRow) => {
   return { url: url.href, message };
 };
 
-const POSTER_TEMPLATE_KEY = 'ksol-approved-original-poster-v2';
+const POSTER_TEMPLATE_KEY = 'ksol-approved-qr-poster-v3';
 const loadPosterImage = (src: string): Promise<HTMLImageElement> => new Promise((resolve, reject) => {
   const image=new Image(); image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Approved poster image could not be loaded.'));image.src=src;
 });
@@ -61,27 +61,28 @@ const storePosterTemplate=async(file:File)=>{
   const url=URL.createObjectURL(file);
   try{
     const img=await loadPosterImage(url);
-    if(Math.abs(img.naturalWidth/img.naturalHeight-1199/1312)>.025)throw new Error('Please select the original approved chat poster (1199 × 1312), not a screenshot.');
-    const reader=new FileReader();
-    const data=await new Promise<string>((resolve,reject)=>{reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Could not read poster.'));reader.readAsDataURL(file);});
-    try{localStorage.setItem(POSTER_TEMPLATE_KEY,data);}catch{
-      const canvas=document.createElement('canvas');canvas.width=1199;canvas.height=1312;
-      const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Image processing unavailable.');
-      ctx.drawImage(img,0,0,1199,1312);localStorage.setItem(POSTER_TEMPLATE_KEY,canvas.toDataURL('image/jpeg',.96));
-    }
+    if(Math.abs(img.naturalWidth/img.naturalHeight-1024/1536)>.025)throw new Error('Select the latest approved portrait poster (1024 × 1536), with contact and QR section.');
+    const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=1536;
+    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Image processing unavailable.');
+    ctx.drawImage(img,0,0,1024,1536);
+    try{localStorage.setItem(POSTER_TEMPLATE_KEY,canvas.toDataURL('image/png'));}catch{localStorage.setItem(POSTER_TEMPLATE_KEY,canvas.toDataURL('image/jpeg',.96));}
   }finally{URL.revokeObjectURL(url);}
 };
 
 const createTestPoster=async(test:TestRow):Promise<Blob>=>{
+  const {url}=buildTestShare(test);
   let artwork:HTMLImageElement;
-  try{artwork=await loadPosterImage(readPosterTemplate()||import.meta.env.BASE_URL+'images/ksol-approved-test-poster.png');}
-  catch{throw new Error('पहले Original Chat Poster अपलोड करें। अलग डिजाइन अपने आप नहीं बनाया जाएगा।');}
+  try{artwork=await loadPosterImage(readPosterTemplate()||import.meta.env.BASE_URL+'images/ksol-approved-qr-poster.png');}
+  catch{throw new Error('पहले नया Original Chat Poster (QR वाला) अपलोड करें।');}
+  const QRCode=await import('qrcode');
+  // Render the actual test URL locally, including testId and class. Never retain
+  // the decorative QR in the reference artwork or call an external QR service.
+  const qr=document.createElement('canvas');
+  await QRCode.toCanvas(qr,url,{errorCorrectionLevel:'M',margin:4,scale:8,color:{dark:'#000000',light:'#ffffff'}});
   await document.fonts.ready;
-  const canvas=document.createElement('canvas');canvas.width=1199;canvas.height=1312;
+  const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=1536;
   const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Poster rendering unavailable.');
-  // The approved image is the actual full-size background: no recreated header,
-  // logo, photograph, resource illustrations, borders or footer.
-  ctx.drawImage(artwork,0,0,1199,1312);
+  ctx.drawImage(artwork,0,0,1024,1536);
   const navy='#071c51',red='#a8000b',font='system-ui, "Noto Sans Devanagari", "Nirmala UI", sans-serif';
   const paint=(x:number,y:number,w:number,h:number,top:string,bottom:string)=>{
     const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
@@ -94,28 +95,34 @@ const createTestPoster=async(test:TestRow):Promise<Blob>=>{
     if(ctx.measureText(v).width>w){const ch=Array.from(v);while(ch.length&&ctx.measureText(ch.join('')+'…').width>w)ch.pop();v=ch.join('')+'…';}
     ctx.fillText(v,x,y,w);
   };
-  // Replace only the sample's two title lines. Keep adjacent graphics.
-  paint(229,410,460,120,'#fffcef','#fff9d7');
-  label(test.title?.hi||test.title?.en||test.id,459,444,446,55,red);
-  label(test.title?.en||'',459,502,446,42,navy);
-  // Retain original icons, labels and separators; replace the values.
+  // Preserve the original brand artwork, icons, portrait, CTA and borders.
+  paint(205,389,362,99,'#fffef5','#fff9e3');
+  label(test.title?.hi||test.title?.en||test.id,386,415,356,47,red);
+  label(test.title?.en||'',386,469,356,37,navy);
   const cells=[
-    {x:45,w:183,v:String(test.class_level),size:43},
-    {x:253,w:224,v:test.subject,size:34},
-    {x:501,w:180,v:String(test.questions?.length||0),size:48},
-    {x:706,w:177,v:String(test.total_marks),size:48},
-    {x:923,w:222,v:String(test.duration_minutes)+' मिनट',size:39}
+    {x:25,w:172,v:String(test.class_level),size:44},
+    {x:213,w:218,v:test.subject,size:30},
+    {x:443,w:164,v:String(test.questions?.length||0),size:47},
+    {x:620,w:168,v:String(test.total_marks),size:47},
+    {x:803,w:197,v:String(test.duration_minutes)+' मिनट',size:40}
   ];
-  cells.forEach(({x,w,v,size},i)=>{
-    paint(x,620,w,54,i===4?'#f0f8ff':'#fffdf4',i===4?'#e8f3fe':'#fffdf2');
-    label(v,x+w/2,647,w-8,size,red);
+  cells.forEach(({x,w,v,size})=>{
+    paint(x,581,w,57,'#fffdf6','#fffdf3');
+    label(v,x+w/2,610,w-8,size,red);
   });
-  // The decorative sample QR is not a verified QR code. Replace that small
-  // box with the requested public contact information; real test URL is in text.
-  ctx.beginPath();ctx.roundRect(858,996,284,132,15);ctx.fillStyle='#f5fbff';ctx.fill();ctx.strokeStyle='#9bbfe0';ctx.lineWidth=2;ctx.stroke();
-  label('CONTACT / संपर्क',1000,1019,265,24,navy);
-  label('9812534934',1000,1054,265,31,red);
-  label('krishansir.online@gmail.com',1000,1094,267,20,navy);
+  // Replace the entire sample QR including its quiet zone. Use integer-sized
+  // QR modules, centered on white, so scanners can reliably decode the symbol.
+  ctx.fillStyle='#fff';ctx.fillRect(692,1128,149,145);
+  const modules=qr.width/8;
+  const scale=Math.floor(145/modules);
+  if(scale<2)throw new Error('Test URL is too long for the poster QR area.');
+  const side=modules*scale;
+  ctx.save();ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(qr,692+Math.floor((149-side)/2),1128+Math.floor((145-side)/2),side,side);
+  ctx.restore();
+  // Keep public contact information correct and readable on every export.
+  paint(125,1334,268,44,'#fff','#fff');label('9812534934',259,1356,260,35,red);
+  paint(535,1334,447,44,'#fff','#fff');label('krishansir.online@gmail.com',758,1356,438,29,red);
   return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Poster export failed.')),'image/png'));
 };
 
@@ -124,7 +131,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const [poster, setPoster] = useState<File|null>(null);
   const [posterUrl, setPosterUrl] = useState('');
   const [busy, setBusy] = useState(false);
-  const [templateName,setTemplateName]=useState(()=>readPosterTemplate()?'Original chat poster saved':'Original chat poster required');
+  const [templateName,setTemplateName]=useState(()=>readPosterTemplate()?'Latest QR poster saved':'Latest QR poster required');
   const {url, message} = buildTestShare(test);
   useEffect(()=>{
     setPoster(null); setPosterUrl(''); setFeedback('');
@@ -178,7 +185,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
     </div>
     <details open={!readPosterTemplate()} className="mt-2 min-w-0 rounded-lg border border-sky-200 bg-white p-2 text-xs text-slate-600">
       <summary className="cursor-pointer font-bold text-sky-900">Original Chat Poster / मूल स्वीकृत पोस्टर</summary>
-      <p className="mt-2">मूल चैट पोस्टर (1199 × 1312 PNG) एक बार चुनें। उसी तस्वीर पर केवल टेस्ट का शीर्षक, कक्षा, विषय, प्रश्न, अंक, समय और संपर्क बदलेंगे। अलग डिजाइन नहीं बनेगा।</p>
+      <p className="mt-2">नवीनतम QR वाला मूल चैट पोस्टर (1024 × 1536 PNG) एक बार चुनें। उसी डिजाइन में वास्तविक टेस्ट विवरण और स्कैन करने योग्य QR कोड स्वतः बनेंगे।</p>
       <input type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block w-full text-xs" onChange={async e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(!f)return;try{await storePosterTemplate(f);setTemplateName(f.name);setPoster(null);setFeedback('Approved template saved. Generate Branded Poster फिर दबाएँ।');}catch(err){setFeedback(err instanceof Error?err.message:'Template save failed.');}}}/>
       <p className="mt-1">{templateName}</p>
       <button type="button" className="mt-2 text-xs font-bold text-sky-800 underline" onClick={()=>{try{localStorage.removeItem(POSTER_TEMPLATE_KEY);setTemplateName('Original chat poster required');setPoster(null);setFeedback('Original poster हटाया गया। फिर से चुनें।');}catch{setFeedback('Template reset failed.');}}}>Remove saved template</button>
