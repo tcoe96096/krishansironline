@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { requireSupabase } from '../lib/supabase';
-import { Bell, Calendar, ExternalLink, Presentation as PresentationIcon, Play, Pause, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Bell, Calendar, ExternalLink, Presentation as PresentationIcon, Play, Pause, ChevronLeft, ChevronRight, Maximize } from 'lucide-react';
 import { fetchSlide, materialFormat, type Presentation } from '../services/presentationService';
 import { PresentationViewer } from './PresentationLibrary';
 
@@ -215,6 +215,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
         <div key={'in:'+currentKey} className={'absolute inset-0 bg-white '+(animated?'ksol-cover-enter':'')}><img src={covers[currentKey]} alt={current.title} draggable={false} className="h-full w-full object-contain"/></div>
       </div>:<span className="absolute inset-0 flex items-center justify-center px-4 text-center text-sm text-slate-600">{loading?(en?'Loading study materials…':'अध्ययन सामग्री लोड हो रही है…'):catalogueFailed?(en?'Study materials temporarily unavailable. Retrying automatically.':'अध्ययन सामग्री अभी उपलब्ध नहीं है। पुनः प्रयास जारी है।'):items.length?(coverFailed?(en?'Cover temporarily unavailable. Retrying automatically.':'कवर अभी उपलब्ध नहीं है। पुनः प्रयास जारी है।'):(en?'Preparing preview…':'पूर्वावलोकन तैयार हो रहा है…')):(en?'New published study materials will appear here.':'नई प्रकाशित अध्ययन सामग्री यहाँ दिखाई देगी।')}</span>}
     </button>
+    {preview&&<button type="button" onClick={()=>setActiveId(preview.id)} aria-label={en?'Open full view':'पूरा दृश्य खोलें'} className="absolute left-2 top-2 z-20 flex items-center gap-1 rounded-lg bg-slate-950/85 px-2.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-sky-900 focus-visible:ring-2 focus-visible:ring-white"><Maximize size={15}/>{en?'Full View':'पूरा दृश्य'}</button>}
     {items.length>1&&<>
       <div className="pointer-events-none absolute right-2 top-2 z-10 flex items-center gap-1.5 sm:right-3 sm:top-3">
         {current&&<span className="rounded-full bg-slate-950/65 px-2 py-1 text-[10px] font-semibold tabular-nums text-white shadow-sm sm:text-xs" aria-label={en?'Current slide':'वर्तमान स्लाइड'}>{items.findIndex(p=>p.id===current.id)+1}/{items.length}</span>}
