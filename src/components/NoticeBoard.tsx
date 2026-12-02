@@ -29,7 +29,7 @@ function localized(value: PublicNotice['title'] | PublicNotice['details'], langu
 
 type LaunchTest = { id: string; title: PublicNotice['title']; class_level: string; subject: string; duration_minutes: number; total_marks: number };
 
-const LatestTestLaunches: React.FC = () => {
+const LatestTestLaunches: React.FC<React.PropsWithChildren> = ({children}) => {
   const { language } = useLanguage();
   const [tests, setTests] = useState<LaunchTest[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -67,10 +67,16 @@ const LatestTestLaunches: React.FC = () => {
     {status === 'error' && <p role="status" className="text-xs text-slate-600">{language === 'en' ? 'Test updates temporarily unavailable.' : 'टेस्ट अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
     {status === 'ready' && !tests.length && <p className="text-xs text-slate-500">{language === 'en' ? 'No published tests yet.' : 'अभी कोई प्रकाशित टेस्ट नहीं है।'}</p>}
     <div className="grid grid-cols-1 gap-2">
-      {tests.map((test,index) => <React.Fragment key={test.id}>{index===4&&<h4 className="mt-2 border-t border-sky-200 pt-3 text-xs font-extrabold text-slate-600">{language==='en'?'Previous Tests':'पूर्ववर्ती टेस्ट'}</h4>}<a href={base + '/online-tests/?testId=' + encodeURIComponent(test.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-600">
+      {tests.slice(0,4).map((test,index) => <a key={test.id} href={base + '/online-tests/?testId=' + encodeURIComponent(test.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-600">
         <div className="min-w-0">{index<4&&<span className="ksol-launch-new mb-1 inline-block text-sm font-black leading-tight tracking-wide" style={{ color: '#dc2626' }}>NEW</span>}<div className="text-xs font-semibold text-sky-700">Class {test.class_level} · {test.subject}</div><div className="break-words text-base font-bold text-slate-900">{localized(test.title, language)}</div><div className="text-xs text-slate-600">{test.total_marks} Marks · {test.duration_minutes} min</div></div>
         <span className="shrink-0 text-[11px] font-bold text-sky-800">{language === 'en' ? 'View test' : 'टेस्ट देखें'} ›</span>
-      </a></React.Fragment>)}
+      </a>)}
+      {children}
+      {tests.length>4&&<h4 className="mt-2 border-t border-sky-200 pt-3 text-xs font-extrabold text-slate-600">{language==='en'?'Previous Tests':'पूर्ववर्ती टेस्ट'}</h4>}
+      {tests.slice(4,14).map(test => <a key={test.id} href={base + '/online-tests/?testId=' + encodeURIComponent(test.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-600">
+        <div className="min-w-0"><div className="text-xs font-semibold text-sky-700">Class {test.class_level} · {test.subject}</div><div className="break-words text-base font-bold text-slate-900">{localized(test.title, language)}</div><div className="text-xs text-slate-600">{test.total_marks} Marks · {test.duration_minutes} min</div></div>
+        <span className="shrink-0 text-[11px] font-bold text-sky-800">{language === 'en' ? 'View test' : 'टेस्ट देखें'} ›</span>
+      </a>)}
     </div>
   </div>;
 };
@@ -292,9 +298,11 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
       const refreshWhenVisible = () => {
         if (document.visibilityState === 'visible') setRefreshKey((key) => key + 1);
       };
+      const noticeTimer = window.setInterval(refreshWhenVisible, 30000);
       window.addEventListener('focus', refreshWhenVisible);
       document.addEventListener('visibilitychange', refreshWhenVisible);
       return () => {
+        window.clearInterval(noticeTimer);
         window.removeEventListener('focus', refreshWhenVisible);
         document.removeEventListener('visibilitychange', refreshWhenVisible);
         void client.removeChannel(channel);
@@ -362,12 +370,12 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
           </p>
         </div>
 
-        <div tabIndex={0} role="region" aria-label={language === 'en' ? 'Scrollable announcements and updates' : 'स्क्रॉल करने योग्य सूचनाएँ और अपडेट'} className="relative min-h-0 max-h-[520px] flex-1 overflow-y-auto overscroll-y-contain pr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 lg:max-h-none lg:contain-size">
-        <LatestTestLaunches />
-
+        <div tabIndex={0} role="region" aria-label={language === 'en' ? 'Scrollable announcements and updates' : 'स्क्रॉल करने योग्य सूचनाएँ और अपडेट'} className="relative min-h-0 max-h-[520px] flex-1 overflow-y-auto overscroll-y-contain pr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 lg:max-h-[560px]">
+        <LatestTestLaunches>
         {loading && <p className="py-5 text-sm text-slate-500">{language === 'en' ? 'Loading announcements…' : 'सूचनाएँ लोड हो रही हैं…'}</p>}
-        {!loading && !error && visibleNotices.length > 0 && (
-          <div className="grid grid-cols-1 gap-4">
+        {error && <p role="status" className="py-2 text-xs text-slate-600">{language === 'en' ? 'Announcements temporarily unavailable. Retrying automatically.' : 'सूचनाएँ अभी उपलब्ध नहीं हैं। पुनः प्रयास जारी है।'}</p>}
+        {visibleNotices.length > 0 && (
+          <div className="my-3 grid grid-cols-1 gap-3"><h3 className="text-sm font-extrabold text-sky-900">{language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}</h3>
             {visibleNotices.map((notice) => {
               const title = localized(notice.title, language);
               const details = localized(notice.details, language);
@@ -391,6 +399,7 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
             })}
           </div>
         )}
+        </LatestTestLaunches>
         </div>
         </div>
         <LatestPresentationCovers onNavigate={onNavigate} />
