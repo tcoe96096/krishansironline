@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { PresentationLibrary } from './PresentationLibrary';
+import { PPT_SUBJECTS } from '../services/presentationService';
 import { StudyVideoPlayer } from './StudyVideoPlayer';
 import { STUDY_CHAPTERS, CLASSES_METADATA } from '../data/portalData';
 import { ClassLevel, StudyChapter, Subject } from '../types';
@@ -22,6 +23,8 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({ initialC
   const [restoreScrollTop, setRestoreScrollTop] = useState<number | null>(null);
   const [selectedClass, setSelectedClass] = useState<ClassLevel>(initialClass);
   const [selectedSubject, setSelectedSubject] = useState<string>('all');
+  const [publishedSubjects,setPublishedSubjects]=useState<string[]>([]);
+  const subjectOptions=[...new Set([...PPT_SUBJECTS,...publishedSubjects])].sort((a,b)=>a.localeCompare(b));
   const [activeChapter, setActiveChapter] = useState<StudyChapter | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -199,21 +202,28 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({ initialC
                   </span>
                 )}
                 {meta?.status === 'coming-soon' && (
-                  <span className="text-[10px] text-slate-400">Soon</span>
+                  <span className="text-[10px] text-slate-400">Notes soon</span>
                 )}
               </button>
             );
           })}
         </div>
 
+        <label className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
+          {language === 'en' ? 'Subject' : 'विषय'}
+          <select aria-label={language === 'en' ? 'Filter by subject' : 'विषय चुनें'} className="w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" value={selectedSubject} onChange={e=>setSelectedSubject(e.target.value)}>
+            <option value="all">{language === 'en' ? 'All Subjects' : 'सभी विषय'}</option>
+            {subjectOptions.map(sub=><option key={sub} value={sub}>{sub}</option>)}
+          </select>
+        </label>
         {/* Coming Soon Notice if selected class is pending */}
         {isClassComingSoon ? (
-          <><PresentationLibrary classLevel={selectedClass} subject="all" search={searchQuery} language={language} /><div className="bg-slate-50 border border-slate-200 rounded-2xl p-10 text-center max-w-xl mx-auto my-8">
+          <><PresentationLibrary classLevel={selectedClass} subject={selectedSubject} search={searchQuery} language={language} onSubjectsChange={setPublishedSubjects} /><div className="bg-slate-50 border border-slate-200 rounded-2xl p-10 text-center max-w-xl mx-auto my-8">
             <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-700 mx-auto flex items-center justify-center mb-4">
               <Clock className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-bold text-slate-900 mb-2">
-              {language === 'en' ? 'Class 12 Resources Coming Soon' : 'कक्षा 12 की अध्ययन सामग्री शीघ्र उपलब्ध होगी'}
+              {language === 'en' ? 'Class 12 Text Notes Coming Soon' : 'कक्षा 12 के लिखित नोट्स शीघ्र उपलब्ध होंगे'}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
               {language === 'en'
@@ -230,29 +240,7 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({ initialC
         ) : (
           <div className="space-y-6">
             
-            {/* Subject Filter Pills (interactive button filters) */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-slate-500 mr-1">Subject:</span>
-              {['all', 'Political Science', 'History', 'Geography', 'Economics'].map((sub) => (
-                <button
-                  key={sub}
-                  onClick={() => setSelectedSubject(sub)}
-                  className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
-                    selectedSubject === sub
-                      ? 'bg-slate-900 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {sub === 'all'
-                    ? language === 'en'
-                      ? 'All Subjects'
-                      : 'सभी विषय'
-                    : sub}
-                </button>
-              ))}
-            </div>
-
-            <PresentationLibrary classLevel={selectedClass} subject={selectedSubject} search={searchQuery} language={language} />
+            <PresentationLibrary classLevel={selectedClass} subject={selectedSubject} search={searchQuery} language={language} onSubjectsChange={setPublishedSubjects} />
 
             {/* Chapters Grid */}
             {chaptersForClass.length === 0 ? (
