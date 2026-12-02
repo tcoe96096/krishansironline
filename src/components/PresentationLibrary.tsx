@@ -71,7 +71,7 @@ export function PresentationViewer({item,onClose,en=true,admin=false,studentOwne
   </div>;
 }
 
-export function PresentationLibrary({classLevel,subject,search,language,studentOwnerId,onProgressSaved}:{classLevel:string;subject:string;search:string;language:string;studentOwnerId?:string;onProgressSaved?:()=>void}) {
+export function PresentationLibrary({classLevel,subject,search,language,studentOwnerId,onProgressSaved,onSubjectsChange}:{classLevel:string;subject:string;search:string;language:string;studentOwnerId?:string;onProgressSaved?:()=>void;onSubjectsChange?:(subjects:string[])=>void}) {
   const en=language==='en';
   const [items,setItems]=useState<Presentation[]>([]),[active,setActive]=useState<Presentation|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true);
   useEffect(()=>{
@@ -96,6 +96,7 @@ export function PresentationLibrary({classLevel,subject,search,language,studentO
     document.addEventListener('visibilitychange',refreshVisible);
     return()=>{alive=false;window.clearInterval(timer);window.removeEventListener('focus',refreshVisible);document.removeEventListener('visibilitychange',refreshVisible);};
   },[en]);
+  useEffect(()=>{onSubjectsChange?.([...new Set(items.filter(p=>p.class_level===classLevel).map(p=>p.subject))]);},[items,classLevel,onSubjectsChange]);
   const filtered=items.filter(p=>p.class_level===classLevel&&(subject==='all'||p.subject===subject)&&(!search.trim()||(p.title+' '+p.chapter).toLowerCase().includes(search.trim().toLowerCase())));
   if(!filtered.length&&!loading&&!error)return null;
   return <section className="rounded-2xl border border-sky-200 bg-sky-50 p-4 sm:p-6">
