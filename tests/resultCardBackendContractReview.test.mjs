@@ -280,3 +280,31 @@ test('both review-only SQL proposals contain only line comments or whitespace', 
     }
   }
 });
+
+// Current authorization is mandatory even for a previously committed replay.
+// Synthetic only: these flags represent trusted server decisions, not request JSON.
+const authorizedReplay = (prior, request, context) => {
+  if (!context || context.sessionValid !== true ||
+      context.publisherAuthorized !== true || context.targetInScope !== true ||
+      context.actor !== request?.actor) return 'DENY_AUTH';
+  return strictReplay(prior, request);
+};
+test('historical replay cannot bypass current publisher authorization or scope', () => {
+  const request = {actor, action:'release', key,
+    attemptId:'44444444-4444-4444-8444-444444444444',
+    resultId:'77777777-7777-4777-8777-777777777777',
+    recipientId:'66666666-6666-4666-8666-666666666666',
+    objectDigest:digestA, expectedVersion:3, digest:digestA};
+  const context = {actor, sessionValid:true, publisherAuthorized:true, targetInScope:true};
+  assert.equal(authorizedReplay(request, request, context), 'SAME_OUTCOME');
+  assert.equal(authorizedReplay(null, request, context), 'NEW');
+  for (const field of ['sessionValid','publisherAuthorized','targetInScope']) {
+    for (const value of [false, null, undefined, 'true', 1]) {
+      assert.equal(authorizedReplay(request, request, {...context,[field]:value}), 'DENY_AUTH');
+      assert.equal(authorizedReplay(null, request, {...context,[field]:value}), 'DENY_AUTH');
+    }
+  }
+  assert.equal(authorizedReplay(request, request, {...context,actor:key}), 'DENY_AUTH');
+  assert.equal(authorizedReplay(request, request, null), 'DENY_AUTH');
+  assert.equal(authorizedReplay(request, {...request,objectDigest:digestB}, context), 'DENY_CONFLICT');
+});
