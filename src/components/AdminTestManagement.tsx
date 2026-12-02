@@ -49,100 +49,105 @@ const buildTestShare = (test: TestRow) => {
   return { url: url.href, message };
 };
 
-const loadPosterImage = (name: string): Promise<HTMLImageElement> => new Promise((resolve, reject) => {
+const POSTER_TEMPLATE_KEY = 'ksol-approved-poster-template-v1';
+const loadPosterImage = (src: string): Promise<HTMLImageElement> => new Promise((resolve, reject) => {
   const image = new Image();
   image.onload = () => resolve(image);
-  image.onerror = () => reject(new Error('Brand image could not be loaded: ' + name));
-  image.src = import.meta.env.BASE_URL + 'images/' + name;
+  image.onerror = () => reject(new Error('Poster image could not be loaded.'));
+  image.src = src;
 });
+const readPosterTemplate = () => { try { return localStorage.getItem(POSTER_TEMPLATE_KEY) || ''; } catch { return ''; } };
+const storePosterTemplate = async (file: File) => {
+  if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 10*1024*1024) throw new Error('PNG, JPG or WebP image up to 10 MB required.');
+  const objectUrl=URL.createObjectURL(file);
+  try {
+    const img=await loadPosterImage(objectUrl);
+    const canvas=document.createElement('canvas');
+    const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+    canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);
+    const c=canvas.getContext('2d');if(!c)throw new Error('Image processing is unavailable.');
+    c.drawImage(img,0,0,canvas.width,canvas.height);
+    localStorage.setItem(POSTER_TEMPLATE_KEY,canvas.toDataURL('image/jpeg',.91));
+  } finally { URL.revokeObjectURL(objectUrl); }
+};
 
 const createTestPoster = async (test: TestRow): Promise<Blob> => {
-  const [logo, portrait] = await Promise.all([
-    loadPosterImage('krishan-sir-approved-logo.webp'),
-    loadPosterImage('krishan-sir.png')
+  const template=readPosterTemplate();
+  const root=import.meta.env.BASE_URL+'images/';
+  const [logo, portrait, reference] = await Promise.all([
+    loadPosterImage(root+'krishan-sir-logo.svg'),
+    loadPosterImage(root+'krishan-sir.png'),
+    template ? loadPosterImage(template) : Promise.resolve(null)
   ]);
   await document.fonts.ready;
-  const canvas = document.createElement('canvas');
-  canvas.width = 1080; canvas.height = 1350;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Poster rendering is unavailable.');
-  const W = canvas.width, H = canvas.height;
-  const navy = '#08274b', blue = '#105892', gold = '#f5bc37';
-  const font = 'system-ui, "Noto Sans Devanagari", "Nirmala UI", sans-serif';
-  const text = (value: string, x: number, y: number, maxWidth: number, size: number, color: string, weight = 700) => {
-    ctx.fillStyle = color;
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'left';
-    let n = size;
-    ctx.font = weight + ' ' + n + 'px ' + font;
-    while (ctx.measureText(value).width > maxWidth && n > 22) {
-      n--; ctx.font = weight + ' ' + n + 'px ' + font;
-    }
-    // The full untruncated metadata remains in the accompanying text message.
-    let fitted = value;
-    if (ctx.measureText(fitted).width > maxWidth) {
-      const chars = Array.from(fitted);
-      while (chars.length && ctx.measureText(chars.join('') + '…').width > maxWidth) chars.pop();
-      fitted = chars.join('') + '…';
-    }
-    ctx.fillText(fitted, x, y, maxWidth);
-  };
-  const contain = (im: HTMLImageElement, x: number, y: number, w: number, h: number) => {
-    const scale = Math.min(w / im.naturalWidth, h / im.naturalHeight);
-    const iw = im.naturalWidth * scale, ih = im.naturalHeight * scale;
-    ctx.drawImage(im, x+(w-iw)/2, y+(h-ih)/2, iw, ih);
-  };
-  const cover = (im: HTMLImageElement, x: number, y: number, w: number, h: number) => {
-    const scale = Math.max(w / im.naturalWidth, h / im.naturalHeight);
-    const sw = w/scale, sh = h/scale;
-    ctx.drawImage(im, (im.naturalWidth-sw)/2, (im.naturalHeight-sh)/2, sw, sh, x,y,w,h);
-  };
-  const bg = ctx.createLinearGradient(0,0,W,H);
-  bg.addColorStop(0,'#ffffff'); bg.addColorStop(1,'#dcebf8');
-  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-  ctx.save(); ctx.globalAlpha=.055; contain(logo,160,300,760,760); ctx.restore();
-  ctx.fillStyle=navy; ctx.fillRect(0,0,W,220);
-  ctx.fillStyle=gold; ctx.fillRect(0,220,W,8);
-  contain(logo,30,22,170,170);
-  text('KRISHAN SIR ONLINE',220,65,820,55,'#fff',800);
-  text('LEARNING PLATFORM',220,123,820,36,gold,800);
-  text('निःशुल्क शिक्षा • FREE EDUCATION FOR ALL',220,177,820,31,'#fff');
-  // Use the existing approved public portrait, not a generated likeness.
-  ctx.save(); ctx.beginPath(); ctx.rect(738,244,302,330); ctx.clip();
-  cover(portrait,738,244,302,330); ctx.restore();
-  ctx.fillStyle=gold; ctx.fillRect(738,574,302,54);
-  text('KRISHAN SIR',760,601,258,30,navy,800);
-  ctx.fillStyle='#b42318'; ctx.fillRect(40,254,660,66);
-  text('ONLINE TEST  |  ऑनलाइन टेस्ट',60,287,620,36,'#fff',800);
-  text(test.title?.hi || test.title?.en || test.id,40,375,670,56,navy,800);
-  if(test.title?.en && test.title.en!==test.title.hi) text(test.title.en,40,446,670,42,blue,750);
-  text('Class / कक्षा: '+test.class_level,40,510,670,38,navy);
-  text(test.subject,40,568,670,33,blue);
-  text('Chapter / अध्याय: '+test.chapter,40,647,1000,31,navy);
-  const facts = [
-    [String(test.questions?.length||0),'Questions / प्रश्न'],
-    [String(test.total_marks),'Marks / अंक'],
-    [String(test.duration_minutes)+' min','Time / समय'],
-    [String(test.attempt_limit),'Attempts / प्रयास']
-  ];
-  facts.forEach(([value,label],i)=>{
-    const x=40+i*252;
-    ctx.fillStyle='#fff';ctx.fillRect(x,688,244,140);
-    ctx.fillStyle=gold;ctx.fillRect(x,688,244,6);
-    text(value,x+16,744,212,48,navy,800);
-    text(label,x+16,797,212,25,blue);
-  });
-  text('हिंदी + ENGLISH  |  BILINGUAL LEARNING',40,864,1000,31,navy,800);
-  ctx.fillStyle=navy;ctx.fillRect(40,904,1000,56);
-  text('FREE LEARNING RESOURCES  |  निःशुल्क अध्ययन',60,932,960,32,'#fff',800);
-  text('✓ Online Tests & Mock Tests',60,1000,960,32,navy);
-  text('✓ Study Material • PPT • PDF',60,1054,960,32,navy);
-  text('✓ Bilingual Learning • Online Results',60,1108,960,32,navy);
-  ctx.fillStyle=gold;ctx.fillRect(0,1155,W,8);
-  ctx.fillStyle=navy;ctx.fillRect(0,1163,W,H-1163);
-  text('अभी टेस्ट दें  |  OPEN THE LINK IN THE MESSAGE',40,1202,1000,32,gold,800);
-  text('krishansir.online',40,1257,1000,55,'#fff',800);
-  text('Learn • Practice • Revise • Achieve',40,1310,1000,30,'#fff');
+  const canvas=document.createElement('canvas');canvas.width=1170;canvas.height=1280;
+  const c=canvas.getContext('2d');if(!c)throw new Error('Poster rendering unavailable.');
+  const W=1170,H=1280,navy='#062c66',gold='#ffce34',red='#bc0814',blue='#0065a9';
+  const font='system-ui, "Noto Sans Devanagari", "Nirmala UI", sans-serif';
+  function panel(x:number,y:number,w:number,h:number,r:number,fill:string|CanvasGradient,stroke?:string) {
+    c!.beginPath();c!.roundRect(x,y,w,h,r);c!.fillStyle=fill;c!.fill();
+    if(stroke){c!.strokeStyle=stroke;c!.lineWidth=3;c!.stroke();}
+  }
+  function grad(x:number,y:number,w:number,h:number,colors:string[]) {
+    const g=c!.createLinearGradient(x,y,x+w,y+h);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g;
+  }
+  function label(v:string,x:number,y:number,w:number,size:number,color:string,weight=800,align:CanvasTextAlign='left') {
+    c!.fillStyle=color;c!.textBaseline='middle';c!.textAlign=align;
+    let n=size;c!.font=weight+' '+n+'px '+font;
+    while(c!.measureText(v).width>w && n>20){n--;c!.font=weight+' '+n+'px '+font;}
+    let fitted=v;if(c!.measureText(v).width>w){const chars=Array.from(v);while(chars.length&&c!.measureText(chars.join('')+'…').width>w)chars.pop();fitted=chars.join('')+'…';}
+    c!.fillText(fitted,x,y,w);
+  }
+  function contain(im:HTMLImageElement,x:number,y:number,w:number,h:number) {
+    const scale=Math.min(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*scale,ih=im.naturalHeight*scale;
+    c!.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);
+  }
+  if(reference) {
+    // Approved landscape-ish poster artwork, preserving static artwork. Replace ALL
+    // sample-specific content and any nonfunctional QR code with real test metadata.
+    c.drawImage(reference,0,0,W,H);
+  } else {
+    c.fillStyle=grad(0,0,W,H,['#00579b','#b6e4ff','#fff','#d9edff']);c.fillRect(0,0,W,H);
+    c.save();c.globalAlpha=.055;contain(logo,250,390,670,670);c.restore();
+    panel(0,0,W,270,0,grad(0,0,W,260,['#062c66','#075c9e','#0096c7']));
+    // Preserve the whole existing portrait, never center-crop the face.
+    panel(838,8,316,380,23,'#e6f3ff',gold);
+    contain(portrait,841,11,310,374);
+    panel(12,12,250,250,125,'#fff',gold);contain(logo,20,20,234,234);
+    label('KRISHAN SIR',552,51,560,66,'#fff',900,'center');
+    panel(282,87,548,62,28,grad(282,87,548,62,['#e60018','#9e000c']), '#fff');
+    label('ONLINE LEARNING',556,117,510,43,'#fff',900,'center');
+    label('निःशुल्क डिजिटल शिक्षा मंच',552,183,550,40,gold,900,'center');
+    panel(282,213,548,45,19,'#fff');
+    label('FREE EDUCATION FOR ALL',556,235,520,31,navy,900,'center');
+    panel(20,280,795,96,18,grad(20,280,795,96,['#ce0016','#7c000a']),gold);
+    label('NEW  ONLINE TEST',415,328,760,65,'#fff',900,'center');
+    panel(837,390,317,57,14,gold);
+    label('KRISHAN SIR',995,419,290,36,navy,900,'center');
+    // Decorative educational icon strip and free resources.
+    panel(15,685,1140,51,23,grad(15,685,1140,51,[navy,blue]),gold);
+    label('हमारी वेबसाइट की प्रमुख सुविधाएँ  •  निःशुल्क',585,710,1100,35,'#fff',900,'center');
+    const items=[['✓','Online Tests','अध्यायवार एवं मॉक टेस्ट'],['▤','Study Material','PPT • PDF • Notes'],['✓','Online Results','परिणाम एवं अभ्यास'],['◎','Bilingual Learning','हिंदी एवं अंग्रेजी'],['▣','NCERT Resources','पाठ्यक्रम आधारित'],['✓','Practice Sets','MCQ अभ्यास'],['★','Latest Updates','नए टेस्ट एवं घोषणाएँ'],['◎','Learning Platform','निःशुल्क अध्ययन']];
+    items.forEach(([icon,title,sub],i)=>{const x=22+(i%4)*283,y=749+Math.floor(i/4)*94;panel(x,y,273,85,14,'#fff','#b9d7ed');panel(x+9,y+17,48,48,12,i%2?gold:'#d6edff');label(icon,x+33,y+41,44,30,navy,800,'center');label(title,x+66,y+28,196,27,navy);label(sub,x+66,y+60,196,22,blue,650);});
+    panel(15,1197,1140,75,25,grad(15,1197,1140,75,[navy,blue]),gold);
+    label('Learn • Practice • Revise • Achieve',585,1234,1090,36,gold,900,'center');
+  }
+  // Replace sample-specific portions on both layouts, retaining the approved
+  // template's header, brand imagery, background, and resource illustrations.
+  panel(13,391,810,139,20,grad(13,391,810,139,['#fff','#fef3cd']),'#fff');
+  label(test.title?.hi||test.title?.en||test.id,418,436,775,60,red,900,'center');
+  label(test.title?.en||'',418,490,775,45,navy,900,'center');
+  panel(14,550,1142,124,23,grad(14,550,1142,124,['#fff','#fff4d4','#edf8ff']),'#a8cce8');
+  const facts=[['कक्षा / Class',String(test.class_level)],['विषय / Subject',test.subject],['प्रश्न / Questions',String(test.questions?.length||0)],['कुल अंक / Marks',String(test.total_marks)],['समय / Time',String(test.duration_minutes)+' min']];
+  facts.forEach(([title,value],i)=>{const x=24+i*226;if(i){c.strokeStyle='#d6b7a3';c.lineWidth=2;c.beginPath();c.moveTo(x,563);c.lineTo(x,659);c.stroke();}label(title,x+108,580,208,27,navy,800,'center');label(value,x+108,628,207,43,red,900,'center');});
+  // The source image may contain a decorative QR; never distribute it as a real code.
+  panel(13,962,1144,229,22,grad(13,962,1144,229,['#e9f5ff','#fff','#fff0cb']),'#a8cce8');
+  label('हिंदी + ENGLISH  •  प्रयास / Attempts: '+test.attempt_limit,585,991,1090,30,navy,850,'center');
+  panel(132,1022,906,65,30,grad(132,1022,906,65,['#f42a22','#b3000c']),gold);
+  label('अभी ऑनलाइन टेस्ट दें  |  ATTEMPT ONLINE TEST',585,1054,850,40,'#fff',900,'center');
+  panel(130,1101,910,62,27,grad(130,1101,910,62,['#fff','#e9f3ff']),gold);
+  label('https://krishansir.online',585,1132,850,44,navy,900,'center');
+  label('सीधा टेस्ट लिंक साथ भेजे गए संदेश में है।',585,1177,1090,26,navy,750,'center');
   return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Poster export failed.')),'image/png'));
 };
 
@@ -151,6 +156,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const [poster, setPoster] = useState<File|null>(null);
   const [posterUrl, setPosterUrl] = useState('');
   const [busy, setBusy] = useState(false);
+  const [templateName,setTemplateName]=useState(()=>readPosterTemplate()?'Approved template saved':'Default colorful layout');
   const {url, message} = buildTestShare(test);
   useEffect(()=>{
     setPoster(null); setPosterUrl(''); setFeedback('');
@@ -202,6 +208,13 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
       <a href={'https://wa.me/?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800">WhatsApp Text Share</a>
       <button type="button" disabled={busy} onClick={()=>void generate()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{busy?'Generating…':'Generate Branded Poster'}</button>
     </div>
+    <details className="mt-2 rounded-lg border border-sky-200 bg-white p-2 text-xs text-slate-600">
+      <summary className="cursor-pointer font-bold text-sky-900">Poster design / स्वीकृत चैट पोस्टर</summary>
+      <p className="mt-2">चैट में स्वीकृत रंगीन पोस्टर की PNG/JPG चुनें। यह इसी ब्राउज़र में सभी टेस्टों के लिए सुरक्षित रहेगी। टेस्ट शीर्षक, अंक, समय और लिंक अपने आप बदलेंगे।</p>
+      <input type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block w-full text-xs" onChange={async e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(!f)return;try{await storePosterTemplate(f);setTemplateName(f.name);setPoster(null);setFeedback('Approved template saved. Generate Branded Poster फिर दबाएँ।');}catch(err){setFeedback(err instanceof Error?err.message:'Template save failed.');}}}/>
+      <p className="mt-1">{templateName}</p>
+      <button type="button" className="mt-2 text-xs font-bold text-sky-800 underline" onClick={()=>{try{localStorage.removeItem(POSTER_TEMPLATE_KEY);setTemplateName('Default colorful layout');setPoster(null);setFeedback('Default layout restored.');}catch{setFeedback('Template reset failed.');}}}>Use default design</button>
+    </details>
     {poster && posterUrl && <div className="mt-3 rounded-lg border border-sky-200 bg-white p-3">
       <img src={posterUrl} alt="Branded online test promotion poster" className="mx-auto max-h-[420px] max-w-full rounded-lg object-contain"/>
       <div className="mt-2 flex flex-wrap gap-2">
