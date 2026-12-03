@@ -223,6 +223,7 @@ export const AdminTestManagement: React.FC = () => {
   const [questions, setQuestions] = useState<DraftQuestion[]>([blankQuestion()]);
   const [answers, setAnswers] = useState<number[]>([-1]);
   const [editingTestId, setEditingTestId] = useState<string | null>(null);
+  const [revisionSourceId, setRevisionSourceId] = useState<string | null>(null);
   const [bulkJson, setBulkJson] = useState('');
   const [bankSets, setBankSets] = useState<BankSet[]>([]);
   const [bankSearch, setBankSearch] = useState('');
@@ -529,7 +530,7 @@ export const AdminTestManagement: React.FC = () => {
       const test = {
         id, title, class_level: audience==='school'?classLevel:null, audience_type:audience,target_exam:audience==='competitive'?targetExam.trim():null,subject: subject.trim(), chapter: chapter.trim(),
         duration_minutes: duration, total_marks: totalMarks, attempt_limit: attemptLimit,
-        questions: questions.map((q, i) => ({ id: 'q' + (i + 1), chapter: chapter.trim(), question: q.question, options: q.options, ...(q.explanation.en.trim() && q.explanation.hi.trim() ? { explanation: q.explanation } : {}), marks: q.marks, category: q.category, type: 'mcq' }))
+        questions: questions.map((q, i) => { const { explanation, ...rest } = q; return { ...rest, id: 'q' + (i + 1), chapter: chapter.trim(), question: q.question, options: q.options, ...(explanation.en.trim() && explanation.hi.trim() ? { explanation } : {}), marks: q.marks, category: q.category, type: 'mcq' }; })
       };
       if(audience==='competitive'){
         const {data,error}=await requireSupabase().rpc('admin_save_test',{p_test:test,p_answer_key:answers});
@@ -539,7 +540,8 @@ export const AdminTestManagement: React.FC = () => {
         if (invokeError) throw invokeError;
         if (data?.ok !== true || data?.test_id !== id || data?.status !== 'draft_saved') throw new Error(data?.error || 'Draft save की पुष्टि नहीं हुई। सूची Refresh करके जाँचें।');
       }
-      setNotice('Test Draft सुरक्षित रूप से सेव हो गया। Publish करने से पहले सूची में जाँचें।');
+      setNotice(revisionSourceId ? 'Revised Draft saved. Original published test and its attempts are unchanged. Review and publish the new draft separately.' : 'Test Draft सुरक्षित रूप से सेव हो गया। Publish करने से पहले सूची में जाँचें।');
+      setRevisionSourceId(null);
       setTitle({ en: '', hi: '' }); setChapter(''); setQuestions([blankQuestion()]); setAnswers([-1]); setEditingTestId(null); setAttemptLimit(1); setAiAnswerSuggestions({}); setAiReviewStatus('');
       await loadTests();
     } catch (e) { setError(e instanceof Error ? e.message : 'Test save नहीं हुआ।'); }
@@ -547,7 +549,10 @@ export const AdminTestManagement: React.FC = () => {
   };
 
   const editDraft = async (test: TestRow) => {
-    setError(''); setNotice('');
+    if (saving || documentImportBusy || aiAssistBusy) return;
+    if (editingTestId && !window.confirm('Discard current unsaved edits and open another test?')) return;
+    if (test.is_published && !window.confirm('Edit as a new revised draft? The original published test, link and attempts stay unchanged. Publishing the revision creates a separate test and link.')) return;
+    setSaving(true); setError(''); setNotice('');
     try {
       const { data, error: fetchError } = await requireSupabase()
         .rpc('admin_get_test_for_edit', { p_test_id: test.id });
@@ -555,7 +560,11 @@ export const AdminTestManagement: React.FC = () => {
       const payload = data as { test: TestRow; answer_key: number[] } | null;
       if (!payload?.test || !Array.isArray(payload.answer_key)) throw new Error('Draft और private answer key उपलब्ध नहीं हैं।');
       const row = payload.test;
-      setEditingTestId(row.id);
+      if (row.is_published !== test.is_published) throw new Error('Publish status changed. Refresh the list and try again.');
+      if (!Array.isArray(row.questions) || !row.questions.length || row.questions.some(q => !q.question || !q.options || !Array.isArray(q.options.en) || !Array.isArray(q.options.hi) || !q.options.en.length || q.options.en.length !== q.options.hi.length)) throw new Error('This test uses a format not supported by the bilingual MCQ editor.');
+      setRevisionSourceId(row.is_published ? row.id : null);
+      setEditingTestId(row.is_published ? 'test-' + crypto.randomUUID() : row.id);
+      setAiAnswerSuggestions({}); setAiReviewStatus('');
       setTitle(row.title);
       setClassLevel(row.class_level||'10');setAudience(row.audience_type==='competitive'?'competitive':'school');setTargetExam(row.target_exam||'');
       setSubject(row.subject);
@@ -564,15 +573,15 @@ export const AdminTestManagement: React.FC = () => {
       setAttemptLimit(row.attempt_limit);
       setQuestions((row.questions || []).map(q => ({...q, explanation: q.explanation || { en: '', hi: '' }, marks: Number(q.marks || 1), category: q.category === 'conceptual' ? 'conceptual' : 'factual'})));
       setAnswers(payload.answer_key);
-      setNotice('Draft editing mode: बदलाव सेव करने पर Test दोबारा Draft होगा।');
+      setNotice(row.is_published ? 'Published test revision: save a separate draft; the original test remains published and its results are unchanged.' : 'Draft editing mode: बदलाव सेव करने पर Test दोबारा Draft होगा।');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Draft खोलना संभव नहीं हुआ।');
-    }
+      setError(e instanceof Error ? e.message : 'Test खोलना संभव नहीं हुआ।');
+    } finally { setSaving(false); }
   };
 
   const cancelEdit = () => {
-    setEditingTestId(null); setTitle({en:'',hi:''}); setChapter(''); setAttemptLimit(1);
+    setRevisionSourceId(null); setEditingTestId(null); setTitle({en:'',hi:''}); setChapter(''); setAttemptLimit(1);
     setQuestions([blankQuestion()]); setAnswers([-1]); setAiAnswerSuggestions({}); setAiReviewStatus('');
     setNotice('Editing रद्द कर दी गई।');
   };
@@ -653,7 +662,8 @@ export const AdminTestManagement: React.FC = () => {
       <p className="mt-3 text-[10px] text-slate-500">सुरक्षा: Question Bank admin-only RLS के अंतर्गत है; सही उत्तर Student catalogue में उपलब्ध नहीं होते।</p>
     </section>
     <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-      <h3 className="mb-4 flex items-center gap-2 font-extrabold text-slate-900"><Plus className="h-5 w-5 text-sky-700"/>{editingTestId ? 'Edit Test Draft' : 'Create New Test'}</h3>
+      <h3 className="mb-4 flex items-center gap-2 font-extrabold text-slate-900"><Plus className="h-5 w-5 text-sky-700"/>{revisionSourceId ? 'Edit Published Test · New Revision' : editingTestId ? 'Edit Test Draft' : 'Create New Test'}</h3>
+      {revisionSourceId && <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">Original test remains published. Saving creates a separate draft and publishing it creates a new link and attempt history. पुराने टेस्ट और परिणाम में कोई बदलाव नहीं होगा।</p>}
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-xs font-semibold text-slate-600">Test Title (English)<input value={title.en} onChange={e=>setTitle(v=>({...v,en:e.target.value}))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
         <label className="text-xs font-semibold text-slate-600">टेस्ट शीर्षक (हिंदी)<input value={title.hi} onChange={e=>setTitle(v=>({...v,hi:e.target.value}))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
@@ -698,10 +708,10 @@ export const AdminTestManagement: React.FC = () => {
         </div>)}
         <button onClick={addQuestion} className="inline-flex items-center gap-2 rounded-lg border border-dashed border-sky-300 px-4 py-2.5 text-sm font-bold text-sky-800"><Plus className="h-4 w-4"/>Add Question</button>
       </div>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4"><p className="text-xs text-slate-500">{questions.length} questions · {questions.reduce((n,q)=>n+Number(q.marks||0),0)} marks · Saves are always Drafts</p><div className="flex flex-wrap gap-2">{editingTestId && <button type="button" onClick={cancelEdit} className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700">Cancel Edit</button>}<button disabled={saving} onClick={()=>void saveDraft()} className="inline-flex items-center gap-2 rounded-xl bg-sky-900 px-5 py-3 text-sm font-bold text-white disabled:opacity-50"><Save className="h-4 w-4"/>{saving?'Saving…':editingTestId?'Update Draft':'Save Draft'}</button></div></div>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4"><p className="text-xs text-slate-500">{questions.length} questions · {questions.reduce((n,q)=>n+Number(q.marks||0),0)} marks · Saves are always Drafts</p><div className="flex flex-wrap gap-2">{editingTestId && <button type="button" onClick={cancelEdit} className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700">Cancel Edit</button>}<button disabled={saving} onClick={()=>void saveDraft()} className="inline-flex items-center gap-2 rounded-xl bg-sky-900 px-5 py-3 text-sm font-bold text-white disabled:opacity-50"><Save className="h-4 w-4"/>{saving?'Saving…':revisionSourceId?'Save Revised Draft':editingTestId?'Update Draft':'Save Draft'}</button></div></div>
     </section>
     <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><div className="mb-4 flex items-center gap-2"><ClipboardList className="h-5 w-5 text-sky-800"/><h3 className="font-extrabold text-slate-900">Saved Tests</h3></div>
-      {loading?<p className="text-sm text-slate-500">Loading tests…</p>:tests.length===0?<p className="rounded-xl bg-slate-50 p-5 text-sm text-slate-500">अभी कोई Test उपलब्ध नहीं है। ऊपर से पहला Draft बनाएँ।</p>:<div className="space-y-3">{tests.map(test=><div key={test.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-4"><div className="min-w-0"><p className="font-bold text-slate-900">{test.title?.hi || test.title?.en || test.id}</p><p className="mt-1 text-xs text-slate-500">{test.audience_type==='competitive'?test.target_exam:'Class '+test.class_level} · {test.subject} · {test.chapter} · {test.questions?.length||0} questions</p><span className={'mt-2 inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold '+(test.is_published?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700')}>{test.is_published?'Published':'Draft'}</span></div>{!test.is_published && <button disabled={saving} onClick={()=>void editDraft(test)} className="inline-flex items-center gap-2 rounded-lg border border-sky-300 px-3 py-2 text-xs font-bold text-sky-800 disabled:opacity-50">Edit Draft</button>}<button disabled={saving} onClick={()=>void togglePublish(test)} className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 disabled:opacity-50">{test.is_published?<><EyeOff className="h-4 w-4"/>Unpublish</>:<><Send className="h-4 w-4"/>Publish</>}</button>{test.is_published && <PublishedTestShare test={test}/>}</div>)}</div>}
+      {loading?<p className="text-sm text-slate-500">Loading tests…</p>:tests.length===0?<p className="rounded-xl bg-slate-50 p-5 text-sm text-slate-500">अभी कोई Test उपलब्ध नहीं है। ऊपर से पहला Draft बनाएँ।</p>:<div className="space-y-3">{tests.map(test=><div key={test.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-4"><div className="min-w-0"><p className="font-bold text-slate-900">{test.title?.hi || test.title?.en || test.id}</p><p className="mt-1 text-xs text-slate-500">{test.audience_type==='competitive'?test.target_exam:'Class '+test.class_level} · {test.subject} · {test.chapter} · {test.questions?.length||0} questions</p><span className={'mt-2 inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold '+(test.is_published?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700')}>{test.is_published?'Published':'Draft'}</span></div><button type="button" disabled={saving || documentImportBusy || aiAssistBusy} onClick={()=>void editDraft(test)} className="inline-flex items-center gap-2 rounded-lg border border-sky-300 px-3 py-2 text-xs font-bold text-sky-800 disabled:opacity-50">{test.is_published?'Edit Published Test':'Edit Draft'}</button><button disabled={saving} onClick={()=>void togglePublish(test)} className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 disabled:opacity-50">{test.is_published?<><EyeOff className="h-4 w-4"/>Unpublish</>:<><Send className="h-4 w-4"/>Publish</>}</button>{test.is_published && <PublishedTestShare test={test}/>}</div>)}</div>}
     </section>
     <p className="text-xs leading-5 text-slate-500">सुरक्षा: सही उत्तर अलग private answer-key table में सेव होता है; Student catalogue में सही उत्तर नहीं भेजा जाता। Publish केवल Admin action है। Scan/OCR PDF import अभी उपलब्ध नहीं है।</p>
   </div>;
