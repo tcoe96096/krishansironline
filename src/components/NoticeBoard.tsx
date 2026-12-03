@@ -57,6 +57,12 @@ const LatestTestLaunches: React.FC = () => {
     return () => { active = false; window.clearInterval(timer); window.removeEventListener('focus', refreshVisible); document.removeEventListener('visibilitychange', refreshVisible); };
   }, []);
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const testHref = (test: LaunchTest) => {
+    const params = new URLSearchParams({testId:test.id});
+    if (test.audience_type === 'competitive' && test.target_exam) params.set('exam',test.target_exam);
+    else if (test.class_level) params.set('class',String(test.class_level));
+    return base+'/online-tests/?'+params.toString();
+  };
   return <div className="min-w-0 rounded-2xl border border-sky-200 bg-slate-50 p-3 shadow-sm" aria-labelledby="new-test-launch-heading">
     <style>{`@keyframes ksolLaunchNewPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } } @media (prefers-reduced-motion: no-preference) { .ksol-launch-new { animation: ksolLaunchNewPulse 1.4s ease-in-out infinite; } }`}</style>
     <div className="mb-3 flex items-center justify-between gap-2 rounded-xl bg-sky-950 px-3 py-3 text-white">
@@ -67,12 +73,12 @@ const LatestTestLaunches: React.FC = () => {
     {status === 'error' && <p role="status" className="text-xs text-slate-600">{language === 'en' ? 'Test updates temporarily unavailable.' : 'टेस्ट अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
     {status === 'ready' && !tests.length && <p className="text-xs text-slate-500">{language === 'en' ? 'No published tests yet.' : 'अभी कोई प्रकाशित टेस्ट नहीं है।'}</p>}
     <div tabIndex={0} role="region" aria-label={language==='en'?'Scrollable test updates':'स्क्रॉल करने योग्य टेस्ट अपडेट्स'} className="grid max-h-[300px] grid-cols-1 gap-2 overflow-y-auto overscroll-y-contain pr-1 focus-visible:ring-2 focus-visible:ring-sky-600 sm:max-h-[340px]">
-      {tests.slice(0,4).map((test,index) => <a key={test.id} href={base + '/online-tests/?testId=' + encodeURIComponent(test.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-600">
+      {tests.slice(0,4).map((test,index) => <a key={test.id} href={testHref(test)} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-600">
         <div className="min-w-0">{index<4&&<span className="ksol-launch-new mb-1 inline-block text-sm font-black leading-tight tracking-wide" style={{ color: '#dc2626' }}>NEW</span>}<div className="text-xs font-semibold text-sky-700">{test.audience_type==='competitive'?test.target_exam:'Class '+test.class_level} · {test.subject}</div><div className="break-words text-base font-bold text-slate-900">{localized(test.title, language)}</div><div className="text-xs text-slate-600">{test.total_marks} Marks · {test.duration_minutes} min</div></div>
         <span className="shrink-0 text-[11px] font-bold text-sky-800">{language === 'en' ? 'View test' : 'टेस्ट देखें'} ›</span>
       </a>)}
       {tests.length>4&&<h4 className="mt-2 border-t border-sky-200 pt-3 text-xs font-extrabold text-slate-600">{language==='en'?'Previous Tests':'पूर्ववर्ती टेस्ट'}</h4>}
-      {tests.slice(4,14).map(test => <a key={test.id} href={base + '/online-tests/?testId=' + encodeURIComponent(test.id)} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-600">
+      {tests.slice(4,14).map(test => <a key={test.id} href={testHref(test)} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-600">
         <div className="min-w-0"><div className="text-xs font-semibold text-sky-700">{test.audience_type==='competitive'?test.target_exam:'Class '+test.class_level} · {test.subject}</div><div className="break-words text-base font-bold text-slate-900">{localized(test.title, language)}</div><div className="text-xs text-slate-600">{test.total_marks} Marks · {test.duration_minutes} min</div></div>
         <span className="shrink-0 text-[11px] font-bold text-sky-800">{language === 'en' ? 'View test' : 'टेस्ट देखें'} ›</span>
       </a>)}
