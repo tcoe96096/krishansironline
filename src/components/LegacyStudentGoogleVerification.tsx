@@ -51,6 +51,18 @@ export function LegacyStudentGoogleVerification({en,onDone}:{en:boolean;onDone:(
       if(linkError)throw linkError;
     }catch{clearLegacyLink();setError(en?'Google account could not be linked. If it is already used, contact support.':'Google खाता नहीं जुड़ सका। यदि पहले से उपयोग में है तो सहायता से संपर्क करें।');setBusy(false);}
   };
+  // Refresh the current authenticated session after linking, rather than trusting
+  // a locally cached identity or changing the student's account identifier.
+  const finish=async()=>{
+    if(!verified||!eligible||!user||busy)return;
+    setBusy(true);setError('');
+    try{
+      const {data,error:failure}=await requireSupabase().auth.refreshSession();
+      if(failure||data.user?.id!==user.id||!hasVerifiedGoogle(data.user))throw new Error('Verification not confirmed');
+      clearLegacyLink();onDone();
+    }catch{setError(en?'Could not confirm Google verification. Please try again.':'Google सत्यापन की पुष्टि नहीं हो सकी। दोबारा प्रयास करें।');}
+    finally{setBusy(false);}
+  };
   if(!legacyGoogleVerificationEnabled)return null;
   if(profileLoading||adminLoading)return <p role="status">{en?'Checking student account…':'विद्यार्थी खाते की जाँच हो रही है…'}</p>;
   if(!eligible)return <p role="alert">{en?'An active student account is required. Contact support.':'सक्रिय विद्यार्थी खाता आवश्यक है। सहायता से संपर्क करें।'}</p>;
@@ -59,7 +71,7 @@ export function LegacyStudentGoogleVerification({en,onDone}:{en:boolean;onDone:(
     <p className="text-sm text-slate-600">{en?'Link your own Google account to your existing student account. Your tests, results and learning progress stay with the same account. This does not verify school or mobile identity.':'अपना Google खाता मौजूदा विद्यार्थी खाते से जोड़ें। टेस्ट, परिणाम और अध्ययन प्रगति उसी खाते में रहेंगे। इससे मोबाइल या स्कूल की पहचान सत्यापित नहीं होती।'}</p>
     <p className="text-xs text-slate-500">{en?'If under 18, review the privacy notice with a parent or guardian.':'18 वर्ष से कम होने पर अभिभावक के साथ गोपनीयता सूचना पढ़ें।'} <a className="underline" href={publicHref('privacy-policy')} target="_blank" rel="noopener noreferrer">{en?'Privacy policy':'गोपनीयता नीति'}</a></p>
     {error&&<p role="alert" className="text-sm text-rose-700">{error}</p>}
-    {verified?<button type="button" onClick={onDone} className="w-full rounded-lg bg-teal-800 px-4 py-3 font-bold text-white">{en?'Verified · Continue':'सत्यापित · आगे बढ़ें'}</button>:<button type="button" disabled={busy} onClick={()=>void link()} className="w-full rounded-lg bg-teal-800 px-4 py-3 font-bold text-white disabled:opacity-50">{en?'Verify with Google':'Google से सत्यापन करें'}</button>}
+    {verified?<button type="button" disabled={busy} onClick={()=>void finish()} className="w-full rounded-lg bg-teal-800 px-4 py-3 font-bold text-white">{en?'Verified · Continue':'सत्यापित · आगे बढ़ें'}</button>:<button type="button" disabled={busy} onClick={()=>void link()} className="w-full rounded-lg bg-teal-800 px-4 py-3 font-bold text-white disabled:opacity-50">{en?'Verify with Google':'Google से सत्यापन करें'}</button>}
     {!legacyGoogleVerificationRequired&&!verified&&<button type="button" onClick={()=>{clearLegacyLink();onDone();}} className="rounded-lg border px-4 py-2">{en?"Verify later":"बाद में सत्यापन करें"}</button>}
     <button type="button" onClick={()=>{clearLegacyLink();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button>
   </section>;
