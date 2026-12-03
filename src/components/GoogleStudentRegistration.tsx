@@ -27,7 +27,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const {user,profile,profileLoading,isAdmin,adminLoading,refreshProfile,signOut}=useAuth();
   const [name,setName]=useState(''),[grade,setGrade]=useState('10'),[roll,setRoll]=useState(''),[school,setSchool]=useState('');
   const [category,setCategory]=useState<'school'|'competitive'|'higher'|'general'>('school');
-  const [exam,setExam]=useState(''),[board,setBoard]=useState(''),[course,setCourse]=useState(''),[institution,setInstitution]=useState(''),[interest,setInterest]=useState('');
+  const [exams,setExams]=useState<string[]>([]),[board,setBoard]=useState(''),[course,setCourse]=useState(''),[institution,setInstitution]=useState(''),[interest,setInterest]=useState('');
   const universalEnabled=import.meta.env.VITE_UNIVERSAL_LEARNER_REGISTRATION_ENABLED==='true';
   const [consent,setConsent]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const [enabledCategories,setEnabledCategories]=useState<string[]>([]);
@@ -42,7 +42,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     update();query.addEventListener('change',update);
     return()=>query.removeEventListener('change',update);
   },[]);
-  useEffect(()=>{setStep(1);},[user?.id]);
+  useEffect(()=>{setStep(1);setExams([]);},[user?.id]);
   useEffect(()=>{
     if(!universalEnabled||!user?.id||profileLoading||profile)return;
     let cancelled=false;
@@ -70,7 +70,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     try{
       const client=requireSupabase();
       const {error:failure}=universalEnabled
-        ? await client.rpc('ksol_register_google_learner',{p_name:name.trim(),p_category:category,p_class:category==='school'?grade:null,p_roll:category==='school'?roll.trim():null,p_school:category==='school'?school.trim():null,p_exam:exam.trim()||null,p_board:board.trim()||null,p_course:course.trim()||null,p_institution:institution.trim()||null,p_interest:interest.trim()||null,p_consent:consent})
+        ? await client.rpc('ksol_register_google_learner_multi',{p_name:name.trim(),p_category:category,p_class:category==='school'?grade:null,p_roll:category==='school'?roll.trim():null,p_school:category==='school'?school.trim():null,p_exams:category==='competitive'?exams:[],p_board:board.trim()||null,p_course:course.trim()||null,p_institution:institution.trim()||null,p_interest:interest.trim()||null,p_consent:consent})
         : await client.rpc('ksol_register_google_student',{p_name:name.trim(),p_class:grade,p_roll:roll.trim(),p_school:school.trim(),p_consent:consent});
       if(failure)throw failure;
       await refreshProfile();clearStudentGoogleCallback();onDone();
@@ -91,7 +91,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   ] as const;
   const field='block min-w-0 text-sm font-semibold leading-relaxed text-slate-800';
   const schoolMode=!universalEnabled||category==='school';
-  const valid=!!name.trim()&&(!universalEnabled?!!roll.trim()&&!!school.trim():enabledCategories.includes(category)&&(category!=='competitive'||!!exam.trim())&&(category!=='higher'||!!course.trim()));
+  const valid=!!name.trim()&&(!universalEnabled?!!roll.trim()&&!!school.trim():enabledCategories.includes(category)&&(category!=='competitive'||exams.length>0)&&(category!=='higher'||!!course.trim()));
   const stepOneValid=!!name.trim()&&(!universalEnabled||enabledCategories.includes(category));
   const next=()=>{if(step===1&&!stepOneValid||step===2&&!valid)return;setError('');setStep(x=>Math.min(3,x+1));};
   const back=()=>{setError('');setStep(x=>Math.max(1,x-1));};
@@ -114,12 +114,12 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
       <label className={field}>{en?(universalEnabled?'School (optional)':'School'):(universalEnabled?'विद्यालय (वैकल्पिक)':'विद्यालय')}<input className={input} required={!universalEnabled} maxLength={160} placeholder={en?'Enter school name':'विद्यालय का नाम'} value={school} onChange={e=>setSchool(e.target.value)}/></label>
       <label className={field}>{en?(universalEnabled?'Roll number (optional)':'Roll number'):(universalEnabled?'रोल नंबर (वैकल्पिक)':'रोल नंबर')}<input className={input} required={!universalEnabled} maxLength={40} placeholder={en?'Enter roll number':'रोल नंबर दर्ज करें'} value={roll} onChange={e=>setRoll(e.target.value)}/></label>
     </div>}
-    {universalEnabled&&category==='competitive'&&<label className={field}>{en?'Target examination':'लक्षित परीक्षा'} *<select required className={input} value={exam} onChange={e=>setExam(e.target.value)}><option value="">{en?'Select your examination':'अपनी परीक्षा चुनें'}</option>{['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'].map(x=><option key={x}>{x}</option>)}</select></label>}
+    {universalEnabled&&category==='competitive'&&<fieldset className="min-w-0 space-y-2"><legend className="text-sm font-semibold text-slate-800">{en?'Target examinations':'लक्षित परीक्षाएँ'} <span className="text-rose-600" aria-hidden="true">*</span></legend><div className="flex items-center justify-between gap-2 text-xs text-slate-600"><span>{en?'Choose one or more':'एक या अधिक परीक्षाएँ चुनें'}</span><span aria-live="polite" className="font-semibold text-teal-800">{exams.length} {en?'selected':'चयनित'}</span></div><div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">{['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'].map(x=><label key={x} className={'flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-medium leading-tight text-slate-900 '+(exams.includes(x)?'border-teal-600 bg-teal-50':'border-slate-200 bg-white')}><input type="checkbox" className="h-4 w-4 shrink-0 accent-teal-800" checked={exams.includes(x)} onChange={e=>{setExams(current=>e.target.checked?[...current,x]:current.filter(item=>item!==x));setError('');}}/><span className="break-words">{x}</span></label>)}</div><p className="text-xs leading-relaxed text-slate-600">{en?'The first selected exam is your primary exam. All selected exams appear in your test catalogue.':'पहली चुनी गई परीक्षा मुख्य परीक्षा होगी। सभी चयनित परीक्षाओं के टेस्ट उपलब्ध होंगे।'}</p></fieldset>}
     {universalEnabled&&category==='higher'&&<div className="grid gap-3 sm:grid-cols-2"><label className={field}>{en?'Course':'पाठ्यक्रम'} *<input required maxLength={120} className={input} value={course} onChange={e=>setCourse(e.target.value)}/></label><label className={field}>{en?'College / University (optional)':'कॉलेज / विश्वविद्यालय (वैकल्पिक)'}<input maxLength={160} className={input} value={institution} onChange={e=>setInstitution(e.target.value)}/></label></div>}
     {universalEnabled&&category==='general'&&<label className={field}>{en?'Learning interest (optional)':'अध्ययन रुचि (वैकल्पिक)'}<input maxLength={160} className={input} value={interest} onChange={e=>setInterest(e.target.value)}/></label>}
     </>}
     {(!compact||step===3)&&<>
-    {compact&&<div className="rounded-lg bg-slate-50 p-3 text-sm leading-relaxed"><p className="font-bold text-slate-900">{name}</p><p className="text-slate-700">{categories.find(item=>item.id===category)?.title}{category==='competitive'?' · '+exam:category==='school'?' · '+(en?'Class ':'कक्षा ')+grade:category==='higher'?' · '+course:''}</p></div>}
+    {compact&&<div className="rounded-lg bg-slate-50 p-3 text-sm leading-relaxed"><p className="font-bold text-slate-900">{name}</p><p className="text-slate-700">{categories.find(item=>item.id===category)?.title}{category==='competitive'?' · '+exams.join(', '):category==='school'?' · '+(en?'Class ':'कक्षा ')+grade:category==='higher'?' · '+course:''}</p></div>}
     <div className="space-y-2 border-t border-slate-200 pt-2">
       <p className="text-[13px] font-semibold leading-relaxed text-teal-800"><a className="underline underline-offset-2" href={publicHref('privacy-policy')} target="_blank" rel="noopener noreferrer">{en?'Privacy policy':'गोपनीयता नीति'}</a> · <a className="underline underline-offset-2" href={publicHref('terms-and-conditions')} target="_blank" rel="noopener noreferrer">{en?'Terms':'नियम'}</a> · <a className="underline underline-offset-2" href={publicHref('child-safety')} target="_blank" rel="noopener noreferrer">{en?'Child safety':'बाल सुरक्षा'}</a></p>
       <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-slate-700"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-teal-800" required checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>{en?'I have reviewed the privacy notice and terms. If under 18, I have reviewed them with my parent or guardian.':'मैंने गोपनीयता सूचना और नियम पढ़े हैं। 18 वर्ष से कम होने पर अभिभावक के साथ पढ़े हैं।'}</span></label>
