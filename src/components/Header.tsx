@@ -37,9 +37,9 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     setHeaderHiddenOnScroll(false);
     const handleScroll=()=>{
       const y=Math.max(0,window.scrollY),delta=y-lastScrollY.current;
-      const focused=headerRef.current?.contains(document.activeElement);
-      if(y<32||openMenu||focused){setHeaderHiddenOnScroll(false);lastScrollY.current=y;return;}
-      if(Math.abs(delta)>=8){setHeaderHiddenOnScroll(delta>0&&y>(headerRef.current?.offsetHeight||100));lastScrollY.current=y;}
+      const focused=headerRef.current?.contains(document.activeElement)&&document.activeElement?.matches(':focus-visible');
+      if(y<=6||openMenu||focused){setHeaderHiddenOnScroll(false);lastScrollY.current=y;return;}
+      if(Math.abs(delta)>=3){setHeaderHiddenOnScroll(delta>0);lastScrollY.current=y;}
     };
     window.addEventListener('scroll',handleScroll,{passive:true});
     return()=>window.removeEventListener('scroll',handleScroll);
@@ -64,21 +64,21 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     {id:'contact',label:en?'Contact':'संपर्क',short:en?'Contact':'संपर्क',icon:Phone}
   ];
   const handleNavClick=(id:string,panel?:string)=>{closeMenus();setAccountMenuError('');onNavigate(id,panel);};
-  const menuItem='flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-[#e3effa] focus-visible:ring-2 focus-visible:ring-[#245a92]';
-  const toolButton='inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#c5d9ed] bg-white px-2 text-[#245a92] hover:bg-[#e3effa] focus-visible:ring-2 focus-visible:ring-[#245a92] lg:h-9 lg:px-3';
-  const navClass=(id:string)=>'flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-[#245a92] '+(activeSection===id?'bg-[#245a92] text-white':'text-[#245a92] hover:bg-[#d3e5f5]');
-  return <header ref={headerRef} onFocusCapture={()=>setHeaderHiddenOnScroll(false)} className={'sticky top-0 z-40 bg-white shadow-sm transition-transform duration-[250ms] ease-out motion-reduce:transition-none '+(headerHiddenOnScroll&&!openMenu?'-translate-y-full':'translate-y-0')}>
-    <div className="bg-[#e3effa] px-2 py-0.5 text-center text-[10px] font-semibold leading-4 text-[#c1121f] sm:text-xs">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-1.5"><span className="font-extrabold text-[#c1121f] motion-safe:animate-pulse">{en?'WELCOME FREE ONLINE EDUCATION':'स्वागत है • निःशुल्क ऑनलाइन शिक्षा'}</span><span className="font-semibold text-[#245a92]">{en?'• Classes 6–12 • Competitive Exams':'• कक्षा 6–12 • प्रतियोगी परीक्षाएँ'}</span></div>
+  const menuItem='flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-[#d6e6f6] focus-visible:ring-2 focus-visible:ring-[#1c487b]';
+  const toolButton='inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#b5cde4] bg-white px-2 text-[#1c487b] hover:bg-[#d6e6f6] focus-visible:ring-2 focus-visible:ring-[#1c487b] lg:h-9 lg:px-3';
+  const navClass=(id:string)=>'flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-[#1c487b] '+(activeSection===id?'bg-[#1c487b] text-white':'text-[#1c487b] hover:bg-[#c4d9ef]');
+  return <header ref={headerRef} onFocusCapture={()=>setHeaderHiddenOnScroll(false)} className={'sticky top-0 z-40 bg-white shadow-sm transition-transform duration-[150ms] ease-out motion-reduce:transition-none '+(headerHiddenOnScroll&&!openMenu?'-translate-y-full':'translate-y-0')}>
+    <div className="bg-[#d6e6f6] px-2 py-0.5 text-center text-[10px] font-semibold leading-4 text-[#c1121f] sm:text-xs">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-1.5"><span className="font-extrabold text-[#c1121f] motion-safe:animate-pulse">{en?'WELCOME FREE ONLINE EDUCATION':'स्वागत है • निःशुल्क ऑनलाइन शिक्षा'}</span><span className="font-semibold text-[#1c487b]">{en?'• Classes 6–12 • Competitive Exams':'• कक्षा 6–12 • प्रतियोगी परीक्षाएँ'}</span></div>
     </div>
     <div className="relative isolate overflow-visible bg-[#f5f9ff]">
       <div className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-[.18]" style={{backgroundImage:'url('+import.meta.env.BASE_URL+'images/file_00000000eb6482108586a0d9a2d631c8.png)'}} aria-hidden="true"/>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-white/95 via-white/85 to-[#e9f4ff]/90" aria-hidden="true"/>
       <div className="mx-auto flex min-w-0 max-w-7xl items-center justify-between gap-1.5 px-2 py-1 sm:gap-3 sm:px-5">
         <a href={import.meta.env.BASE_URL} onClick={e=>{e.preventDefault();handleNavClick('home');}} aria-label={en?'Krishan Sir home':'मुख्य पृष्ठ'} className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-          <img src={import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png'} alt="Krishan Sir Online Learning logo" className="h-9 w-9 shrink-0 rounded-full border-2 border-white bg-white object-contain shadow-md ring-2 ring-[#245a92]/70 min-[400px]:h-11 min-[400px]:w-11 sm:h-[58px] sm:w-[58px]" onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src=import.meta.env.BASE_URL+'images/krishan-sir-logo.svg';}}/>
+          <img src={import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png'} alt="Krishan Sir Online Learning logo" className="h-9 w-9 shrink-0 rounded-full border-2 border-white bg-white object-contain shadow-md ring-2 ring-[#1c487b]/70 min-[400px]:h-11 min-[400px]:w-11 sm:h-[58px] sm:w-[58px]" onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src=import.meta.env.BASE_URL+'images/krishan-sir-logo.svg';}}/>
           <span className="min-w-0">
-            <span className="block text-[clamp(1rem,3.2vw,2rem)] font-extrabold leading-[1.02] tracking-[-.04em] text-[#245a92]">{siteHeader.brand||'Krishan Sir'}</span>
+            <span className="block text-[clamp(1rem,3.2vw,2rem)] font-extrabold leading-[1.02] tracking-[-.04em] text-[#1c487b]">{siteHeader.brand||'Krishan Sir'}</span>
             <span className="mt-0.5 inline-flex max-w-full items-center gap-1 rounded-md bg-[#087f8c] px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-white shadow-sm sm:gap-1.5 sm:px-3 sm:text-xs"><GraduationCap className="h-3 w-3 shrink-0"/><span className="truncate">{siteHeader.subBrand||'Online Learning'}</span></span>
             <span className="mt-0.5 block text-[6px] font-semibold uppercase leading-tight tracking-[.08em] text-[#24466f] sm:text-[7px]">{siteHeader.footer||'Learn • Practice • Improve • Succeed'}</span>
           </span>
@@ -86,18 +86,18 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
         <div className="flex shrink-0 items-center gap-1 sm:gap-2" aria-label={en?'Header tools':'हेडर विकल्प'}>
           <button type="button" onClick={()=>{closeMenus();onOpenSearch();}} aria-label={en?'Search':'खोजें'} className={toolButton+' w-10 lg:w-40 lg:justify-start'}><Search className="h-4 w-4 shrink-0"/><span className="hidden text-xs font-medium lg:inline">{en?'Search…':'खोजें…'}</span></button>
           <button type="button" onClick={toggleLanguage} aria-label={en?'Switch to Hindi':'Switch to English'} className={toolButton+' lg:hidden'}><Globe className="hidden h-4 w-4 min-[400px]:block"/><span className="text-xs font-bold">{en?'HI':'EN'}</span></button>
-          <div role="group" aria-label="Select language" className="hidden h-9 items-center rounded-lg border border-[#c5d9ed] bg-[#e3effa] p-0.5 lg:inline-flex">
-            {([['hi','हिन्दी'],['en','English']] as const).map(([code,label])=><button key={code} type="button" onClick={()=>{if(language!==code)toggleLanguage();}} aria-pressed={language===code} className={'h-full rounded-md px-2.5 text-xs font-bold '+(language===code?'bg-[#245a92] text-white':'text-[#245a92] hover:bg-white')}>{label}</button>)}
+          <div role="group" aria-label="Select language" className="hidden h-9 items-center rounded-lg border border-[#b5cde4] bg-[#d6e6f6] p-0.5 lg:inline-flex">
+            {([['hi','हिन्दी'],['en','English']] as const).map(([code,label])=><button key={code} type="button" onClick={()=>{if(language!==code)toggleLanguage();}} aria-pressed={language===code} className={'h-full rounded-md px-2.5 text-xs font-bold '+(language===code?'bg-[#1c487b] text-white':'text-[#1c487b] hover:bg-white')}>{label}</button>)}
           </div>
-          <button type="button" onClick={()=>handleNavClick('teacher')} className="hidden h-9 items-center gap-1.5 rounded-lg bg-[#245a92] px-3 text-xs font-bold text-white hover:bg-[#1d4b7c] lg:inline-flex"><GraduationCap className="h-4 w-4"/>{en?'Teacher':'शिक्षक'}</button>
+          <button type="button" onClick={()=>handleNavClick('teacher')} className="hidden h-9 items-center gap-1.5 rounded-lg bg-[#1c487b] px-3 text-xs font-bold text-white hover:bg-[#173c68] lg:inline-flex"><GraduationCap className="h-4 w-4"/>{en?'Teacher':'शिक्षक'}</button>
           <div className="relative">
-            <button ref={accountButton} type="button" onClick={()=>{if(!user){closeMenus();onOpenAuth();return;}setAccountMenuOpen(v=>!v);setMobileMenuOpen(false);setAccountMenuError('');}} aria-haspopup={user?'true':undefined} aria-expanded={user?accountMenuOpen:undefined} aria-label={user?(en?'Open student account':'विद्यार्थी खाता खोलें'):(en?'Student Login':'विद्यार्थी लॉगिन')} title={user?studentDisplayName:'Student Login'} className="inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-lg bg-[#087f8c] px-2 text-xs font-bold text-white hover:bg-[#076975] focus-visible:ring-2 focus-visible:ring-[#245a92] lg:h-9 lg:px-3"><UserRound className="h-4 w-4 shrink-0"/><span className="hidden max-w-[140px] truncate lg:inline">{user?studentDisplayName:en?'Student Login':'विद्यार्थी लॉगिन'}</span>{user&&<ChevronDown className={'h-3 w-3 '+(accountMenuOpen?'rotate-180':'')}/>}</button>
-            {user&&accountMenuOpen&&<div aria-label={en?'Student account options':'विद्यार्थी खाता विकल्प'} className="absolute right-0 top-full z-50 mt-1.5 max-h-[70dvh] w-56 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border border-[#c5d9ed] bg-white p-1.5 text-slate-800 shadow-xl">
+            <button ref={accountButton} type="button" onClick={()=>{if(!user){closeMenus();onOpenAuth();return;}setAccountMenuOpen(v=>!v);setMobileMenuOpen(false);setAccountMenuError('');}} aria-haspopup={user?'true':undefined} aria-expanded={user?accountMenuOpen:undefined} aria-label={user?(en?'Open student account':'विद्यार्थी खाता खोलें'):(en?'Student Login':'विद्यार्थी लॉगिन')} title={user?studentDisplayName:'Student Login'} className="inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-lg bg-[#087f8c] px-2 text-xs font-bold text-white hover:bg-[#076975] focus-visible:ring-2 focus-visible:ring-[#1c487b] lg:h-9 lg:px-3"><UserRound className="h-4 w-4 shrink-0"/><span className="hidden max-w-[140px] truncate lg:inline">{user?studentDisplayName:en?'Student Login':'विद्यार्थी लॉगिन'}</span>{user&&<ChevronDown className={'h-3 w-3 '+(accountMenuOpen?'rotate-180':'')}/>}</button>
+            {user&&accountMenuOpen&&<div aria-label={en?'Student account options':'विद्यार्थी खाता विकल्प'} className="absolute right-0 top-full z-50 mt-1.5 max-h-[70dvh] w-56 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border border-[#b5cde4] bg-white p-1.5 text-slate-800 shadow-xl">
               <div className="border-b border-slate-100 px-3 py-2"><p className="truncate text-sm font-bold">{studentDisplayName}</p><p className="text-xs text-slate-500">{en?'Student Account':'विद्यार्थी खाता'}</p></div>
-              <button type="button" className={menuItem} onClick={()=>handleNavClick('studentDashboard','overview')}><LayoutDashboard className="h-4 w-4 text-[#245a92]"/>{en?'My Dashboard':'मेरा डैशबोर्ड'}</button>
-              <button type="button" className={menuItem} onClick={()=>handleNavClick('studentDashboard','profile')}><UserRound className="h-4 w-4 text-[#245a92]"/>{en?'My Profile':'मेरी प्रोफाइल'}</button>
-              <button type="button" className={menuItem} onClick={()=>profile&&(!profile.learner_type||profile.learner_type==='school')?handleNavClick('studentDashboard','results'):handleNavClick('results')}><FileText className="h-4 w-4 text-[#245a92]"/>{en?'My Results':'मेरे परिणाम'}</button>
-              <button type="button" className={menuItem} onClick={()=>handleNavClick('studentDashboard','settings')}><Settings className="h-4 w-4 text-[#245a92]"/>{en?'Account Settings':'खाता सेटिंग्स'}</button>
+              <button type="button" className={menuItem} onClick={()=>handleNavClick('studentDashboard','overview')}><LayoutDashboard className="h-4 w-4 text-[#1c487b]"/>{en?'My Dashboard':'मेरा डैशबोर्ड'}</button>
+              <button type="button" className={menuItem} onClick={()=>handleNavClick('studentDashboard','profile')}><UserRound className="h-4 w-4 text-[#1c487b]"/>{en?'My Profile':'मेरी प्रोफाइल'}</button>
+              <button type="button" className={menuItem} onClick={()=>profile&&(!profile.learner_type||profile.learner_type==='school')?handleNavClick('studentDashboard','results'):handleNavClick('results')}><FileText className="h-4 w-4 text-[#1c487b]"/>{en?'My Results':'मेरे परिणाम'}</button>
+              <button type="button" className={menuItem} onClick={()=>handleNavClick('studentDashboard','settings')}><Settings className="h-4 w-4 text-[#1c487b]"/>{en?'Account Settings':'खाता सेटिंग्स'}</button>
               <div className="my-1 border-t border-slate-100"/>
               <button type="button" className={menuItem+' !text-rose-700'} onClick={async()=>{setAccountMenuError('');try{await signOut();closeMenus();}catch(error){setAccountMenuError(error instanceof Error?error.message:'Sign out failed.');}}}><LogOut className="h-4 w-4"/>{en?'Sign Out':'लॉगआउट'}</button>
               {accountMenuError&&<p role="alert" className="px-3 py-2 text-xs text-rose-700">{accountMenuError}</p>}
@@ -107,12 +107,12 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
         </div>
       </div>
     </div>
-    <nav aria-label="Main navigation" className="border-y border-[#c5d9ed] bg-[#e3effa]">
+    <nav aria-label="Main navigation" className="border-y border-[#b5cde4] bg-[#d6e6f6]">
       <div className="mx-auto hidden max-w-7xl items-center justify-between gap-1 px-5 py-0.5 lg:flex">
         {navLinks.map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' whitespace-nowrap !px-1.5 xl:!px-3'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}
       </div>
       <div className="mx-auto grid max-w-4xl grid-cols-4 gap-0.5 px-1 py-0.5 sm:grid-cols-8 lg:hidden">{navLinks.map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' flex-col !gap-0.5 !px-0.5 !text-[11px] leading-tight'}><item.icon className="h-4 w-4 shrink-0"/>{item.short}</button>)}</div>
-      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#c5d9ed] bg-[#f5f9ff] p-2 lg:hidden">{navLinks.map(item=><button key={item.id} type="button" onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' justify-start bg-white'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}<button type="button" onClick={()=>handleNavClick('teacher')} className="flex min-h-10 items-center gap-2 rounded-md bg-[#245a92] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</button></div>}
+      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#b5cde4] bg-[#f5f9ff] p-2 lg:hidden">{navLinks.map(item=><button key={item.id} type="button" onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' justify-start bg-white'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}<button type="button" onClick={()=>handleNavClick('teacher')} className="flex min-h-10 items-center gap-2 rounded-md bg-[#1c487b] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</button></div>}
     </nav>
   </header>;
 };
