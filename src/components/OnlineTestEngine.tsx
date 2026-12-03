@@ -1005,9 +1005,38 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   };
 
   const currentQ = questionsList[currentQuestionIndex] || questionsList[0];
+  // Passage-based imports use the existing bilingual question fields, so no
+  // schema changes are needed. Only complete, explicitly labelled groups opt in.
+  const readingPassages = new Map<string, { en: string; hi: string }>();
+  const parseReadingQuestion = (value: string, lang: 'en' | 'hi') => {
+    const text = value || '';
+    const blocks = text.split(/\r?\n[ \t]*\r?\n/);
+    const heading = blocks[0].match(lang === 'en' ? /^Passage (\d+):\s*\S/i : /^गद्यांश (\d+):\s*\S/);
+    if (heading && blocks.length >= 3 && blocks.slice(1).every(block => block.trim())) {
+      return { id: heading[1], passage: blocks.slice(0, -1).join('\n\n'), question: blocks[blocks.length - 1] };
+    }
+    const reference = text.match(lang === 'en' ? /^Based on Passage (\d+):\s*([\s\S]+)$/i : /^गद्यांश (\d+) के आधार पर:\s*([\s\S]+)$/);
+    return reference ? { id: reference[1], passage: '', question: reference[2] } : null;
+  };
+  for (const q of questionsList) {
+    const en = parseReadingQuestion(q.question.en, 'en');
+    const hi = parseReadingQuestion(q.question.hi, 'hi');
+    if (en?.passage && hi?.passage && en.id === hi.id && !readingPassages.has(en.id)) {
+      readingPassages.set(en.id, { en: en.passage, hi: hi.passage });
+    }
+  }
+  const currentReadingEn = parseReadingQuestion(currentQ?.question.en || '', 'en');
+  const currentReadingHi = parseReadingQuestion(currentQ?.question.hi || '', 'hi');
+  const activePassage = currentReadingEn && currentReadingHi && currentReadingEn.id === currentReadingHi.id
+    ? readingPassages.get(currentReadingEn.id) : undefined;
+  const activeQuestionText = activePassage
+    ? { en: currentReadingEn!.question, hi: currentReadingHi!.question }
+    : currentQ?.question;
+  // Comprehension exams are sequential; ordinary MCQ-only exams retain both layouts.
+  const effectiveViewLayout = readingPassages.size ? 'cbt' : viewLayout;
   // Optional keyboard navigation; never capture input, radio or dialog controls.
   useEffect(() => {
-    if (!examFocusActive || viewLayout !== 'cbt' || showAttemptSummaryModal || timeLeftSeconds <= 0) return;
+    if (!examFocusActive || effectiveViewLayout !== 'cbt' || showAttemptSummaryModal || timeLeftSeconds <= 0) return;
     const handleQuestionKey = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
       if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, button, a, [contenteditable], [role="dialog"]')) return;
@@ -1017,7 +1046,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     };
     window.addEventListener('keydown', handleQuestionKey);
     return () => window.removeEventListener('keydown', handleQuestionKey);
-  }, [examFocusActive, viewLayout, showAttemptSummaryModal, timeLeftSeconds <= 0, totalQuestions]);
+  }, [examFocusActive, effectiveViewLayout, showAttemptSummaryModal, timeLeftSeconds <= 0, totalQuestions]);
 
 
   return (
@@ -1156,14 +1185,14 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
             <div className="flex flex-wrap items-center gap-2 sm:justify-end">
               {typeof document !== 'undefined' && document.fullscreenEnabled && <button type="button" onClick={() => void toggleExamFullscreen()} className="min-h-9 rounded-lg border border-slate-200 px-2 text-xs font-semibold text-sky-900">{questionLang === 'hi' ? 'पूर्ण स्क्रीन' : 'Full screen'}</button>}
               <button type="button" onClick={() => setLargeExamText(v => !v)} aria-pressed={largeExamText} aria-label={questionLang === 'hi' ? 'प्रश्नों का बड़ा अक्षर आकार' : 'Larger question text'} className="min-h-9 rounded-lg border border-slate-200 px-2 text-xs font-semibold text-sky-900">{largeExamText ? 'A−' : 'A+'}</button>
-              <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1 text-[11px] font-semibold">
-                <button type="button" onClick={() => setViewLayout('cbt')} aria-pressed={viewLayout === 'cbt'} className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 transition-colors ${viewLayout === 'cbt' ? 'bg-white text-sky-950 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
+              {readingPassages.size === 0 && (<div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1 text-[11px] font-semibold">
+                <button type="button" onClick={() => setViewLayout('cbt')} aria-pressed={effectiveViewLayout === 'cbt'} className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 transition-colors ${effectiveViewLayout === 'cbt' ? 'bg-white text-sky-950 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
                   <Layers className="h-3.5 w-3.5" /><span>CBT Mode</span>
                 </button>
-                <button type="button" onClick={() => setViewLayout('all')} aria-pressed={viewLayout === 'all'} className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 transition-colors ${viewLayout === 'all' ? 'bg-white text-sky-950 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
+                <button type="button" onClick={() => setViewLayout('all')} aria-pressed={effectiveViewLayout === 'all'} className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 transition-colors ${effectiveViewLayout === 'all' ? 'bg-white text-sky-950 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
                   <Eye className="h-3.5 w-3.5" /><span>All Questions</span>
                 </button>
-              </div>
+              </div>)}
               <button
                 type="button"
                 onClick={handleLogoutStudent}
@@ -1294,7 +1323,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                           onClick={() => {
                             setCurrentQuestionIndex(idx);
                             setShowMobilePalette(false);
-                            if (viewLayout === 'all') {
+                            if (effectiveViewLayout === 'all') {
                               setTimeout(() => document.getElementById(`q-${idx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
                             } else {
                               document.getElementById('cbt-test-workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1324,7 +1353,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
             {/* LEFT AREA: CURRENT QUESTION (OR ALL QUESTIONS LIST) - 8 COLS */}
             <div className="lg:col-span-8 space-y-4">
 
-              {viewLayout === 'cbt' ? (
+              {effectiveViewLayout === 'cbt' ? (
                 /* Single Question Interactive CBT Card */
                 <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-8 transition-all">
                   
@@ -1346,14 +1375,23 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                     </div>
                   </div>
 
+                  {activePassage && (
+                    <section key={currentReadingEn!.id} aria-label={questionLang === 'hi' ? 'गद्यांश' : 'Reading passage'} className="mb-4 rounded-xl border border-sky-200 bg-sky-50 p-3 sm:p-4">
+                      <div className="space-y-2 break-words text-sm leading-relaxed text-slate-800 sm:text-base">
+                        {activePassage[questionLang].split('\n\n').map((paragraph, index) =>
+                          index === 0 ? <h3 key={index} className="font-bold text-sky-950">{paragraph}</h3> : <p key={index}>{paragraph}</p>
+                        )}
+                      </div>
+                    </section>
+                  )}
                   {/* Question Text */}
                   <div className="mb-6">
                     <h3 className="exam-question-text break-words text-lg sm:text-xl font-bold text-slate-900 leading-relaxed tracking-normal">
-                      {currentQuestionIndex + 1}. {questionLang === 'hi' ? currentQ.question.hi : currentQ.question.en}
+                      {currentQuestionIndex + 1}. {questionLang === 'hi' ? activeQuestionText?.hi : activeQuestionText?.en}
                     </h3>
-                    {questionLang === 'hi' && currentQ.question.en && (
+                    {questionLang === 'hi' && activeQuestionText?.en && (
                       <p className="mt-1 text-xs text-slate-500 italic">
-                        {currentQ.question.en}
+                        {activeQuestionText?.en}
                       </p>
                     )}
                   </div>
@@ -1518,9 +1556,9 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
             {/* MOBILE FIXED CONTROLS: always reachable while answering */}
             <div className="sm:hidden fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.12)] backdrop-blur">
               <div className="mx-auto flex max-w-xl items-center gap-2">
-                <button type="button" onClick={() => { const next = Math.max(0, currentQuestionIndex - 1); setCurrentQuestionIndex(next); if (viewLayout === "all") setTimeout(() => document.getElementById(`q-${next}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 40); }} disabled={currentQuestionIndex === 0} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 disabled:opacity-35" aria-label="Previous question"><ChevronLeft className="h-5 w-5" /></button>
+                <button type="button" onClick={() => { const next = Math.max(0, currentQuestionIndex - 1); setCurrentQuestionIndex(next); if (effectiveViewLayout === "all") setTimeout(() => document.getElementById(`q-${next}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 40); }} disabled={currentQuestionIndex === 0} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 disabled:opacity-35" aria-label="Previous question"><ChevronLeft className="h-5 w-5" /></button>
                 <button type="button" onClick={() => handleToggleReview(currentQuestionIndex)} className={"flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl border px-2 text-[11px] font-bold " + (markedForReview[currentQuestionIndex] ? "border-purple-600 bg-purple-600 text-white" : "border-purple-200 bg-purple-50 text-purple-800")}><Bookmark className="h-4 w-4 shrink-0" /><span>Review</span></button>
-                {currentQuestionIndex < totalQuestions - 1 ? <button type="button" onClick={() => { const next = Math.min(totalQuestions - 1, currentQuestionIndex + 1); setCurrentQuestionIndex(next); if (viewLayout === "all") setTimeout(() => document.getElementById(`q-${next}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 40); }} className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-sky-900 px-2 text-[11px] font-bold text-white"><span>Next</span><ChevronRight className="h-4 w-4" /></button> : <button type="button" onClick={() => handleSubmitQuiz()} disabled={submissionStatus.loading} className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-emerald-600 px-2 text-[11px] font-bold text-white disabled:opacity-50"><CheckCircle2 className="h-4 w-4" /><span>Submit Test</span></button>}
+                {currentQuestionIndex < totalQuestions - 1 ? <button type="button" onClick={() => { const next = Math.min(totalQuestions - 1, currentQuestionIndex + 1); setCurrentQuestionIndex(next); if (effectiveViewLayout === "all") setTimeout(() => document.getElementById(`q-${next}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 40); }} className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-sky-900 px-2 text-[11px] font-bold text-white"><span>Next</span><ChevronRight className="h-4 w-4" /></button> : <button type="button" onClick={() => handleSubmitQuiz()} disabled={submissionStatus.loading} className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl bg-emerald-600 px-2 text-[11px] font-bold text-white disabled:opacity-50"><CheckCircle2 className="h-4 w-4" /><span>Submit Test</span></button>}
                 <button type="button" onClick={() => handleSubmitQuiz()} disabled={submissionStatus.loading} className="flex h-11 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-[11px] font-bold text-emerald-800 disabled:opacity-50">Submit</button>
               </div>
             </div>
@@ -1565,7 +1603,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                         type="button"
                         onClick={() => {
                           setCurrentQuestionIndex(idx);
-                          if (viewLayout === 'all') {
+                          if (effectiveViewLayout === 'all') {
                             document.getElementById(`q-${idx}`)?.scrollIntoView({ behavior: 'smooth' });
                           }
                         }}
@@ -1721,7 +1759,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                         onClick={() => {
                           setCurrentQuestionIndex(idx);
                           setShowAttemptSummaryModal(false);
-                          if (viewLayout === 'all') {
+                          if (effectiveViewLayout === 'all') {
                             document.getElementById(`q-${idx}`)?.scrollIntoView({ behavior: 'smooth' });
                           }
                         }}
