@@ -3,6 +3,7 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
 import { FloatingStudentLogin } from './components/FloatingStudentLogin';
 import { AuthModal } from './components/AuthModal';
+import {studentGoogleCallbackPending} from './components/GoogleStudentRegistration';
 import { StudentDashboard } from './components/StudentDashboard';
 import { useAuth } from './context/AuthContext';
 import { Hero } from './components/Hero';
@@ -153,7 +154,7 @@ const MainApp: React.FC = () => {
       .find(page => page.slug === customSlug && Boolean(customSlug)) : undefined;
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [isAuthOpen, setIsAuthOpen] = useState(()=>activePage==='studentDashboard'&&studentGoogleCallbackPending());
   const [testLoginOutcome, setTestLoginOutcome] = useState<{ sequence: number; outcome: 'success' | 'cancel' }>({ sequence: 0, outcome: 'cancel' });
   const [selectedClassForMaterials, setSelectedClassForMaterials] = useState<ClassLevel>('9');
   const readTestClassFilter = (): ClassLevel | undefined => {
