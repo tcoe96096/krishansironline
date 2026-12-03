@@ -45,6 +45,8 @@ export interface Question {
 }
 
 export interface OnlineTest {
+  audienceType?: 'school'|'competitive';
+  targetExam?: string|null;
   id: string;
   title: {
     en: string;
