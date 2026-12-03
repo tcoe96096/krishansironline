@@ -68,8 +68,8 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
   const toolButton='inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#c5d9ed] bg-white px-2 text-[#245a92] hover:bg-[#e3effa] focus-visible:ring-2 focus-visible:ring-[#245a92] lg:h-9 lg:px-3';
   const navClass=(id:string)=>'flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-[#245a92] '+(activeSection===id?'bg-[#245a92] text-white':'text-[#245a92] hover:bg-[#d3e5f5]');
   return <header ref={headerRef} onFocusCapture={()=>setHeaderHiddenOnScroll(false)} className={'sticky top-0 z-40 bg-white shadow-sm transition-transform duration-[250ms] ease-out motion-reduce:transition-none '+(headerHiddenOnScroll&&!openMenu?'-translate-y-full':'translate-y-0')}>
-    <div className="bg-[#245a92] px-2 py-0.5 text-center text-[10px] font-semibold leading-4 text-white sm:text-xs">
-      <div className="mx-auto flex max-w-7xl items-center justify-center gap-1.5"><span className="shrink-0 rounded-sm bg-white px-1.5 font-extrabold text-[#c1121f] motion-safe:animate-pulse">{en?'WELCOME':'स्वागत है'}</span><span className="min-w-0 truncate">{siteHeader.ticker||(en?'FREE ONLINE EDUCATION • Classes 6–12 • Competitive Exams':'निःशुल्क ऑनलाइन शिक्षा • कक्षा 6–12 • प्रतियोगी परीक्षाएँ')}</span></div>
+    <div className="bg-[#e3effa] px-2 py-0.5 text-center text-[10px] font-semibold leading-4 text-[#c1121f] sm:text-xs">
+      <div className="mx-auto max-w-7xl truncate font-extrabold text-[#c1121f] motion-safe:animate-pulse">{en?'WELCOME':'स्वागत है'} • {siteHeader.ticker||(en?'FREE ONLINE EDUCATION • Classes 6–12 • Competitive Exams':'निःशुल्क ऑनलाइन शिक्षा • कक्षा 6–12 • प्रतियोगी परीक्षाएँ')}</div>
     </div>
     <div className="relative isolate overflow-visible bg-[#f5f9ff]">
       <div className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-[.18]" style={{backgroundImage:'url('+import.meta.env.BASE_URL+'images/file_00000000eb6482108586a0d9a2d631c8.png)'}} aria-hidden="true"/>
