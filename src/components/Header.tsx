@@ -66,10 +66,10 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
   const handleNavClick=(id:string,panel?:string)=>{closeMenus();setAccountMenuError('');onNavigate(id,panel);};
   const menuItem='flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-[#d6e6f6] focus-visible:ring-2 focus-visible:ring-[#1c487b]';
   const toolButton='inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#b5cde4] bg-white px-2 text-[#1c487b] hover:bg-[#d6e6f6] focus-visible:ring-2 focus-visible:ring-[#1c487b] lg:h-9 lg:px-3';
-  const navClass=(id:string)=>'flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-[#1c487b] '+(activeSection===id?'bg-[#1c487b] text-white':'text-[#1c487b] hover:bg-[#c4d9ef]');
+  const navClass=(id:string)=>'flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-[#1c487b] '+(activeSection===id?'bg-[#1c487b] text-white':'text-[#1c487b] hover:bg-[#a9c5e1]');
   return <header ref={headerRef} onFocusCapture={()=>setHeaderHiddenOnScroll(false)} className={'sticky top-0 z-40 bg-white shadow-sm transition-transform duration-[150ms] ease-out motion-reduce:transition-none '+(headerHiddenOnScroll&&!openMenu?'-translate-y-full':'translate-y-0')}>
-    <div className="bg-[#d6e6f6] px-2 py-0.5 text-center text-[10px] font-semibold leading-4 text-[#c1121f] sm:text-xs">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-1.5"><span className="font-extrabold text-[#c1121f] motion-safe:animate-pulse">{en?'WELCOME FREE ONLINE EDUCATION':'स्वागत है • निःशुल्क ऑनलाइन शिक्षा'}</span><span className="font-semibold text-[#1c487b]">{en?'• Classes 6–12 • Competitive Exams':'• कक्षा 6–12 • प्रतियोगी परीक्षाएँ'}</span></div>
+    <div className="bg-[#090d14] px-2 py-0.5 text-center text-[10px] font-semibold leading-4 text-white sm:text-xs">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-1.5"><span className="font-extrabold text-[#ff5c5c] motion-safe:animate-pulse">{en?'WELCOME FREE ONLINE EDUCATION':'स्वागत है • निःशुल्क ऑनलाइन शिक्षा'}</span><span className="font-semibold text-white">{en?'• Classes 6–12 • Competitive Exams':'• कक्षा 6–12 • प्रतियोगी परीक्षाएँ'}</span></div>
     </div>
     <div className="relative isolate overflow-visible bg-[#f5f9ff]">
       <div className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-[.18]" style={{backgroundImage:'url('+import.meta.env.BASE_URL+'images/file_00000000eb6482108586a0d9a2d631c8.png)'}} aria-hidden="true"/>
@@ -107,11 +107,11 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
         </div>
       </div>
     </div>
-    <nav id="ksol-main-navigation" aria-label="Main navigation" className={'border-y border-[#b5cde4] bg-[#d6e6f6] '+(mobileMenuOpen?'block':'hidden lg:block')}>
+    <nav id="ksol-main-navigation" aria-label="Main navigation" className={'border-y border-[#9fbcd9] bg-[#bcd3ea] '+(mobileMenuOpen?'block':'hidden lg:block')}>
       <div className="mx-auto hidden max-w-7xl items-center justify-between gap-1 px-5 py-0.5 lg:flex">
         {navLinks.map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' whitespace-nowrap !px-1.5 xl:!px-3'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}
       </div>
-      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#b5cde4] bg-[#f5f9ff] p-2 lg:hidden">{navLinks.map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' justify-start '+(activeSection===item.id?'':'bg-white')}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}<button type="button" onClick={()=>handleNavClick('teacher')} className="flex min-h-10 items-center gap-2 rounded-md bg-[#1c487b] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</button></div>}
+      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#9fbcd9] bg-[#bcd3ea] p-2 lg:hidden">{navLinks.map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' justify-start '+(activeSection===item.id?'':'bg-white')}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}<button type="button" onClick={()=>handleNavClick('teacher')} className="flex min-h-10 items-center gap-2 rounded-md bg-[#1c487b] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</button></div>}
     </nav>
   </header>;
 };
