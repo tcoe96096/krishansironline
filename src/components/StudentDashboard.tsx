@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ClipboardCheck, RefreshCw, UserRound, MapPin, Trophy, PlayCircle, Clock3, GraduationCap, Sparkles, ArrowRight, Target, Bookmark, Brain, CalendarCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { requireSupabase } from '../lib/supabase';
 import { useLanguage } from '../context/LanguageContext';
 import { PresentationLibrary } from './PresentationLibrary';
 import { getMyTestAttempts, getPublishedTests, type TestAttempt, type PublishedTest } from '../services/testService';
@@ -17,7 +18,7 @@ export const StudentDashboard: React.FC = () => {
   return <StudentDashboardAccount key={user.id} ownerId={user.id}/>;
 };
 const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
-  const { profile, profileLoading } = useAuth();
+  const { profile, profileLoading, refreshProfile } = useAuth();
   const {language}=useLanguage();
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
   const [tests, setTests] = useState<PublishedTest[]>([]);
@@ -26,6 +27,35 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const [error, setError] = useState('');
   const [savedTests, setSavedTests] = useState<string[]>([]);
   const [savingTest, setSavingTest] = useState<string | null>(null);
+  const [examEditor,setExamEditor]=useState<{choices:string[];version:string}|null>(null);
+  const [examBusy,setExamBusy]=useState(false);
+  const [examMessage,setExamMessage]=useState('');
+  const [examError,setExamError]=useState(false);
+  const examOptions=['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'];
+  const openExamEditor=()=>{
+    if(!profile||profile.user_id!==ownerId||profile.learner_type!=='competitive')return;
+    const choices=Array.from(new Set([profile.target_exam,...(profile.additional_target_exams||[])].filter((x):x is string=>typeof x==='string'&&examOptions.includes(x))));
+    setExamEditor({choices,version:profile.updated_at});setExamMessage('');setExamError(false);
+  };
+  const saveExamTargets=async()=>{
+    if(!examEditor||!examEditor.choices.length||examBusy||profile?.user_id!==ownerId)return;
+    setExamBusy(true);setExamMessage('');setExamError(false);
+    try{
+      const client=requireSupabase();
+      const {data:identity,error:identityError}=await client.auth.getUser();
+      if(identityError||identity.user?.id!==ownerId)throw new Error('Session changed');
+      const {data,error}=await client.rpc('ksol_update_my_target_exams',{p_exams:examEditor.choices,p_expected_updated_at:examEditor.version});
+      if(error)throw error;
+      if(!Array.isArray(data)||JSON.stringify(data)!==JSON.stringify(examEditor.choices))throw new Error('Save not confirmed');
+      await refreshProfile();
+      setExamEditor(null);setExamMessage(language==='en'?'Exam choices saved. Your previous attempts and results are retained.':'परीक्षाओं का चयन सुरक्षित हो गया। पुराने प्रयास और परिणाम सुरक्षित हैं।');
+    }catch(cause){
+      const code=(cause as {code?:string})?.code;
+      setExamError(true);
+      setExamMessage(code==='55000'?(language==='en'?'Finish your active test before removing its exam.':'जारी टेस्ट पूरा करने के बाद उसकी परीक्षा हटाएँ।'):code==='40001'?(language==='en'?'Profile changed. Cancel, refresh and reopen the editor.':'प्रोफाइल बदल गई है। रद्द करके रिफ्रेश करें और दोबारा खोलें।'):(language==='en'?'Could not confirm the update. Refresh your profile before retrying.':'बदलाव की पुष्टि नहीं हुई। दोबारा प्रयास से पहले प्रोफाइल रिफ्रेश करें।'));
+      if(code==='40001')await refreshProfile().catch(()=>{});
+    }finally{setExamBusy(false);}
+  };
 
   const bookmarkTest = async (test: PublishedTest, title: string) => {
     setSavingTest(test.id);
@@ -97,6 +127,14 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
       {profile && <div className="mt-5 flex flex-wrap gap-2 text-xs">{[isSchool?`Class ${profile.class_level}`:profile.learner_type==='competitive'?'Competitive Exams':profile.learner_type==='higher'?'College / University':'General Learner',isSchool&&profile.roll_no?`Roll ${profile.roll_no}`:null,isSchool?profile.school_name:profile.target_exam||profile.course||profile.learning_interest,...(profile.learner_type==='competitive'?(profile.additional_target_exams||[]):[]),profile.institution_name].filter(Boolean).map((value,index)=><span key={index} className="rounded-full bg-white/15 px-3 py-1.5">{value}</span>)}</div>}
       {profile && <p className="mt-3 flex items-center gap-1.5 text-xs text-cyan-100"><MapPin className="h-3.5 w-3.5"/>{[profile.locality_name,profile.district,profile.state].filter(Boolean).join(', ')}</p>}
     </div>
+    {profile?.learner_type==='competitive'&&profile.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&<section className="rounded-xl border border-slate-200 bg-white p-4 space-y-3" aria-label={language==='en'?'My exam preferences':'मेरी लक्षित परीक्षाएँ'}>
+      <div className="flex flex-wrap items-center justify-between gap-2"><div><h4 className="font-bold text-slate-900">{language==='en'?'My Target Exams':'मेरी लक्षित परीक्षाएँ'}</h4><p className="text-xs text-slate-600">{language==='en'?'Add or remove exams without changing your account.':'खाता बदले बिना परीक्षाएँ जोड़ें या हटाएँ।'}</p></div>{!examEditor&&<button type="button" onClick={openExamEditor} className="rounded-lg border border-teal-700 px-3 py-2 text-sm font-bold text-teal-800">{language==='en'?'Edit Target Exams':'परीक्षाएँ बदलें'}</button>}</div>
+      {!examEditor?<div className="flex flex-wrap gap-1.5">{[profile.target_exam,...(profile.additional_target_exams||[])].filter(Boolean).map((x,i)=><span key={String(x)} className="rounded-lg bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-900">{x}{i===0?' · '+(language==='en'?'Primary':'मुख्य'):''}</span>)}</div>:<>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">{examOptions.map(x=><label key={x} className={'flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-2 text-xs font-semibold text-slate-900 '+(examEditor.choices.includes(x)?'border-teal-600 bg-teal-50':'border-slate-200')}><input type="checkbox" disabled={examBusy} className="h-4 w-4 shrink-0 accent-teal-800" checked={examEditor.choices.includes(x)} onChange={e=>setExamEditor(current=>current?{...current,choices:e.target.checked?[...current.choices,x]:current.choices.filter(item=>item!==x)}:null)}/>{x}</label>)}</div>
+      <label className="block text-sm font-semibold text-slate-700">{language==='en'?'Primary exam':'मुख्य परीक्षा'}<select disabled={examBusy||!examEditor.choices.length} value={examEditor.choices[0]||''} onChange={e=>setExamEditor(current=>current?{...current,choices:[e.target.value,...current.choices.filter(x=>x!==e.target.value)]}:null)} className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base">{!examEditor.choices.length&&<option value="">—</option>}{examEditor.choices.map(x=><option key={x}>{x}</option>)}</select></label>
+      <div className="flex items-center justify-between gap-2"><span className="text-xs text-slate-600">{examEditor.choices.length} {language==='en'?'selected':'चयनित'}</span><div className="flex gap-2"><button type="button" disabled={examBusy} onClick={()=>{setExamEditor(null);setExamMessage('');}} className="rounded-lg border px-3 py-2 text-sm font-semibold">{language==='en'?'Cancel':'रद्द करें'}</button><button type="button" disabled={examBusy||!examEditor.choices.length} onClick={()=>void saveExamTargets()} className="rounded-lg bg-teal-800 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{examBusy?(language==='en'?'Saving…':'सेव हो रहा है…'):(language==='en'?'Save Exams':'परीक्षाएँ सेव करें')}</button></div></div></>}
+      {examMessage&&<p role={examError?'alert':'status'} className={'text-sm '+(examError?'text-rose-800':'text-teal-800')}>{examMessage}</p>}
+    </section>}
     {profileLoading && <p className="text-sm text-slate-500">प्रोफाइल लोड हो रही है…</p>}
     {!profile && !profileLoading && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">विद्यार्थी प्रोफाइल उपलब्ध नहीं है। Admin से संपर्क करें।</p>}
     {profile&&isSchool&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}>
