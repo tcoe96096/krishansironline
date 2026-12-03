@@ -1,5 +1,5 @@
-import React,{useEffect,useState} from 'react';
-import {ArrowRight,BookOpen,CheckCircle2,Circle,GraduationCap,School,ShieldCheck,Trophy,Phone,UserRound} from 'lucide-react';
+import React,{useEffect,useRef,useState} from 'react';
+import {ArrowRight,ShieldCheck,Phone} from 'lucide-react';
 import {useAuth} from '../context/AuthContext';
 import {requireSupabase} from '../lib/supabase';
 import {publicHref} from '../data/publicInfo';
@@ -46,6 +46,17 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const [categoryError,setCategoryError]=useState(false);
   const [categoryRefresh,setCategoryRefresh]=useState(0);
   const [step,setStep]=useState(1);
+  const formRef=useRef<HTMLFormElement>(null);
+  // Conservative height threshold; never clip fields or disable accessible overflow.
+  const singleQuery='(min-height: 1100px) and (min-width: 360px)';
+  const [singlePage,setSinglePage]=useState(()=>typeof window!=='undefined'&&window.matchMedia(singleQuery).matches);
+  useEffect(()=>{
+    const media=window.matchMedia(singleQuery);
+    const update=()=>{setSinglePage(media.matches);if(!media.matches)setStep(1);};
+    media.addEventListener('change',update);
+    return()=>media.removeEventListener('change',update);
+  },[]);
+  const showProfile=singlePage||step===1,showContact=singlePage||step===2;
   useEffect(()=>{setStep(1);setExams([]);},[user?.id]);
   useEffect(()=>{
     if(!universalEnabled||!user?.id||profileLoading||profile)return;
@@ -68,8 +79,8 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const verifiedGoogle=user.identities?.some(i=>i.provider==='google'&&(i.identity_data?.email_verified===true||i.identity_data?.email_verified==='true'))===true;
   const eligible=profile?.approval_status==='approved'&&profile?.account_status==='active'&&!profile?.deleted_at;
   const submit=async(e:React.FormEvent)=>{
-    e.preventDefault();if(step!==2)return;
-    if(busy||!consent||!contactValid||!regionValid||profile||isAdmin||adminLoading||profileLoading||!verifiedGoogle||(universalEnabled&&(categoryLoading||categoryError||!enabledCategories.includes(category))))return;
+    e.preventDefault();if(!singlePage&&step!==2)return;
+    if(busy||!valid||!consent||!contactValid||!regionValid||profile||isAdmin||adminLoading||profileLoading||!verifiedGoogle||(universalEnabled&&(categoryLoading||categoryError||!enabledCategories.includes(category))))return;
     setBusy(true);setError('');
     try{
       const client=requireSupabase();
@@ -81,60 +92,61 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     }catch{setError(en?'Registration could not be completed. Please contact support.':'पंजीकरण पूरा नहीं हो सका। कृपया सहायता से संपर्क करें।');}
     finally{setBusy(false);}
   };
-  const input='mt-1 block min-h-10 w-full min-w-0 rounded-lg border border-sky-200 bg-white px-2.5 py-1.5 text-base font-normal text-[#102b50] outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20';
+  const input='mt-0.5 block min-h-10 w-full min-w-0 rounded-lg border border-sky-200 bg-white px-2.5 py-1.5 text-base font-normal text-[#102b50] outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20';
   if(profileLoading||adminLoading)return <p role="status">{en?'Checking account…':'खाते की जाँच हो रही है…'}</p>;
   if(eligible&&!isAdmin)return <button type="button" onClick={()=>{clearStudentGoogleCallback();onDone();}} className="rounded-lg bg-teal-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button>;
   if(profile||isAdmin||!verifiedGoogle)return <div className="space-y-3"><p role="alert">{en?'This account is not eligible for new student registration. Use the appropriate portal or contact support.':'यह खाता नए विद्यार्थी पंजीकरण के लिए पात्र नहीं है। संबंधित पोर्टल या सहायता से संपर्क करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
   if(universalEnabled&&categoryLoading)return <p role="status">{en?'Loading registration categories…':'पंजीकरण श्रेणियाँ लोड हो रही हैं…'}</p>;
   if(universalEnabled&&categoryError)return <div role="alert" className="space-y-2"><p>{en?'Registration settings could not be loaded.':'पंजीकरण सेटिंग लोड नहीं हो सकी।'}</p><button type="button" className="rounded-lg border px-4 py-2" onClick={()=>setCategoryRefresh(x=>x+1)}>{en?'Retry':'दोबारा प्रयास करें'}</button></div>;
   const categories=[
-    {id:'school',icon:School,title:en?'School Student':'स्कूली विद्यार्थी',description:en?'Classes 6–12':'कक्षा 6–12'},
-    {id:'competitive',icon:Trophy,title:en?'Competitive Exams':'प्रतियोगी परीक्षाएँ',description:en?'UPSC, SSC, HPSC & more':'UPSC, SSC, HPSC आदि'},
-    {id:'higher',icon:GraduationCap,title:en?'College / University':'कॉलेज / विश्वविद्यालय',description:en?'Higher education':'उच्च शिक्षा'},
-    {id:'general',icon:BookOpen,title:en?'General Learner':'सामान्य शिक्षार्थी',description:en?'Explore your interests':'रुचि के अनुसार अध्ययन'}
+    {id:'school',title:en?'School Student':'स्कूली विद्यार्थी',description:en?'Classes 6–12':'कक्षा 6–12'},
+    {id:'competitive',title:en?'Competitive Exams':'प्रतियोगी परीक्षाएँ',description:en?'UPSC, SSC, HPSC & more':'UPSC, SSC, HPSC आदि'},
+    {id:'higher',title:en?'College / University':'कॉलेज / विश्वविद्यालय',description:en?'Higher education':'उच्च शिक्षा'},
+    {id:'general',title:en?'General Learner':'सामान्य शिक्षार्थी',description:en?'Explore your interests':'रुचि के अनुसार अध्ययन'}
   ] as const;
   const field='block min-w-0 text-[13px] font-semibold leading-snug text-[#102b50]';
   const schoolMode=!universalEnabled||category==='school';
   const valid=!!name.trim()&&(!universalEnabled?!!roll.trim()&&!!school.trim():enabledCategories.includes(category)&&(category!=='competitive'||exams.length>0)&&(category!=='higher'||!!course.trim()));
   const stepOneValid=valid;
-  const next=()=>{if(!stepOneValid)return;setError('');setStep(2);};
-  const back=()=>{setError('');setStep(x=>Math.max(1,x-1));};
-  return <form data-testid="ksol-learner-registration" onSubmit={submit} className="mx-auto w-full max-w-[680px] space-y-2 rounded-xl border border-sky-100 bg-gradient-to-b from-white to-[#f3f8fd] p-2.5 text-[#102b50] sm:p-3">
-    <div className="grid grid-cols-2 gap-1.5 text-xs font-bold" aria-live="polite">{(en?['Profile & learning','Contact & consent']:['प्रोफाइल व अध्ययन','संपर्क व सहमति']).map((label,i)=><div key={i} aria-current={step===i+1?'step':undefined} className={'flex items-center gap-1.5 rounded-lg px-2 py-1.5 '+(step===i+1?'bg-teal-100 text-teal-900':'bg-slate-100 text-slate-600')}><span className={'grid h-5 w-5 shrink-0 place-items-center rounded-full '+(step>=i+1?'bg-teal-800 text-white':'bg-white text-slate-600')}>{i+1}</span>{label}</div>)}</div>
-    {step===1&&<>
-    <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2">
+  const next=()=>{if(!stepOneValid)return;setError('');setStep(2);formRef.current?.scrollIntoView({block:'start'});};
+  const back=()=>{setError('');setStep(1);formRef.current?.scrollIntoView({block:'start'});};
+  return <form ref={formRef} data-testid="ksol-learner-registration" data-layout={singlePage?"single-page":"two-step"} onSubmit={submit} className="mx-auto w-full max-w-[480px] space-y-1.5 rounded-xl border border-sky-100 bg-gradient-to-b from-white to-[#f3f8fd] p-2.5 text-[#102b50]">
+    {!singlePage&&<div className="grid grid-cols-2 gap-1.5 text-xs font-bold" aria-live="polite">{(en?['Profile & learning','Contact & consent']:['प्रोफाइल व अध्ययन','संपर्क व सहमति']).map((label,i)=><div key={i} aria-current={step===i+1?'step':undefined} className={'flex items-center gap-1.5 rounded-lg px-2 py-1.5 '+(step===i+1?'bg-teal-100 text-teal-900':'bg-slate-100 text-slate-600')}><span className={'grid h-5 w-5 shrink-0 place-items-center rounded-full '+(step>=i+1?'bg-teal-800 text-white':'bg-white text-slate-600')}>{i+1}</span>{label}</div>)}</div>}
+    {showProfile&&<>
+    <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1.5">
       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-white"><GoogleMark/></span>
       <div className="min-w-0"><p className="flex items-center gap-1 text-[13px] font-bold text-emerald-900"><ShieldCheck className="h-4 w-4"/>{en?'Google account verified':'Google खाता सत्यापित'}</p><p className="text-xs text-slate-700">{en?'School identity is not verified. Enter your own details.':'विद्यालय पहचान सत्यापित नहीं है। अपना विवरण भरें।'}</p></div>
     </div>
-    <div className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-100 text-[#0a4d88]"><UserRound className="h-5 w-5" aria-hidden="true"/></span><p className="text-sm font-bold text-[#102b50]">{en?'Tell us about yourself':'अपने बारे में बताएँ'}</p></div>
     <label className={field}>{en?'Full name':'पूरा नाम'} <span aria-hidden="true" className="text-rose-600">*</span><input className={input} required maxLength={120} autoComplete="name" placeholder={en?'Enter your full name':'अपना पूरा नाम दर्ज करें'} value={name} onChange={e=>setName(e.target.value)}/></label>
-    {universalEnabled&&<fieldset className="min-w-0"><legend className="mb-1 text-[13px] font-semibold text-slate-800">{en?'Select learning category':'अध्ययन श्रेणी चुनें'} <span aria-hidden="true" className="text-rose-600">*</span></legend><div className="grid grid-cols-2 gap-1.5">
-      {categories.filter(item=>enabledCategories.includes(item.id)).map(item=>{const Icon=item.icon,selected=category===item.id;return <label key={item.id} className={'relative flex min-w-0 cursor-pointer flex-col gap-0.5 rounded-lg border p-1.5 transition focus-within:ring-2 focus-within:ring-teal-500 focus-within:ring-offset-2 '+(selected?'border-[#087f8c] bg-gradient-to-br from-[#e8fbf5] to-[#f0fdfb] shadow-sm':'border-sky-200 bg-[#f5faff] hover:border-teal-400')}><input type="radio" name="learner-category" value={item.id} checked={selected} onChange={()=>{setCategory(item.id);setError('');}} className="sr-only"/><div className="flex items-center justify-between gap-1"><Icon className={'h-4 w-4 shrink-0 '+(selected?'text-teal-800':'text-slate-500')} aria-hidden="true"/>{selected?<CheckCircle2 className="h-5 w-5 text-teal-800" aria-hidden="true"/>:<Circle className="h-5 w-5 text-slate-400" aria-hidden="true"/>}</div><span className="break-words text-[13px] font-bold leading-snug text-slate-900">{item.title}</span><span className="text-[11px] leading-tight text-slate-600">{item.description}</span></label>;})}
-    </div></fieldset>}
-
-    {schoolMode&&<div className="grid min-w-0 gap-2 min-[360px]:grid-cols-2">
+    {universalEnabled&&<label className={field}>{en?'Learning category':'अध्ययन श्रेणी'} <span className="text-rose-600">*</span><select className={input} required value={category} onChange={e=>{setCategory(e.target.value as typeof category);setError('');}}>{categories.filter(item=>enabledCategories.includes(item.id)).map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label>}
+    {schoolMode&&<div className="flex min-w-0 flex-col gap-1.5">
       <label className={field}>{en?'Class':'कक्षा'} *<select className={input} value={grade} onChange={e=>setGrade(e.target.value)}>{['6','7','8','9','10','11','12'].map(g=><option key={g} value={g}>{en?'Class ':'कक्षा '}{g}</option>)}</select></label>
+      {universalEnabled?<details className="rounded-lg border border-sky-100 bg-white px-2 py-1.5"><summary className="cursor-pointer text-[13px] font-semibold text-teal-800">{en?'School, board & roll number (optional)':'विद्यालय, बोर्ड व रोल नंबर (वैकल्पिक)'}</summary><div className="mt-1.5 flex flex-col gap-1.5">
       {universalEnabled&&<label className={field}>{en?'Education board (optional)':'शिक्षा बोर्ड (वैकल्पिक)'}<select className={input} value={board} onChange={e=>setBoard(e.target.value)}><option value="">{en?'Select board':'बोर्ड चुनें'}</option>{['HBSE','CBSE','ICSE','NIOS','Other'].map(x=><option key={x}>{x}</option>)}</select></label>}
       <label className={field}>{en?(universalEnabled?'School (optional)':'School'):(universalEnabled?'विद्यालय (वैकल्पिक)':'विद्यालय')}<input className={input} required={!universalEnabled} maxLength={160} placeholder={en?'Enter school name':'विद्यालय का नाम'} value={school} onChange={e=>setSchool(e.target.value)}/></label>
       <label className={field}>{en?(universalEnabled?'Roll number (optional)':'Roll number'):(universalEnabled?'रोल नंबर (वैकल्पिक)':'रोल नंबर')}<input className={input} required={!universalEnabled} maxLength={40} placeholder={en?'Enter roll number':'रोल नंबर दर्ज करें'} value={roll} onChange={e=>setRoll(e.target.value)}/></label>
+      </div></details>:<div className="flex flex-col gap-1.5">
+      <label className={field}>{en?(universalEnabled?'School (optional)':'School'):(universalEnabled?'विद्यालय (वैकल्पिक)':'विद्यालय')}<input className={input} required={!universalEnabled} maxLength={160} placeholder={en?'Enter school name':'विद्यालय का नाम'} value={school} onChange={e=>setSchool(e.target.value)}/></label>
+      <label className={field}>{en?(universalEnabled?'Roll number (optional)':'Roll number'):(universalEnabled?'रोल नंबर (वैकल्पिक)':'रोल नंबर')}<input className={input} required={!universalEnabled} maxLength={40} placeholder={en?'Enter roll number':'रोल नंबर दर्ज करें'} value={roll} onChange={e=>setRoll(e.target.value)}/></label>
+      </div>}
     </div>}
-    {universalEnabled&&category==='competitive'&&<fieldset className="min-w-0 space-y-2"><legend className="text-sm font-semibold text-slate-800">{en?'Target examinations':'लक्षित परीक्षाएँ'} <span className="text-rose-600" aria-hidden="true">*</span></legend><div className="flex items-center justify-between gap-2 text-xs text-slate-600"><span>{en?'Choose one or more':'एक या अधिक परीक्षाएँ चुनें'}</span><span aria-live="polite" className="font-semibold text-teal-800">{exams.length} {en?'selected':'चयनित'}</span></div><div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">{['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'].map(x=><label key={x} className={'flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-medium leading-tight text-slate-900 '+(exams.includes(x)?'border-teal-600 bg-teal-50':'border-slate-200 bg-white')}><input type="checkbox" className="h-4 w-4 shrink-0 accent-teal-800" checked={exams.includes(x)} onChange={e=>{setExams(current=>e.target.checked?[...current,x]:current.filter(item=>item!==x));setError('');}}/><span className="break-words">{x}</span></label>)}</div><p className="text-xs leading-relaxed text-slate-600">{en?'The first selected exam is your primary exam. All selected exams appear in your test catalogue.':'पहली चुनी गई परीक्षा मुख्य परीक्षा होगी। सभी चयनित परीक्षाओं के टेस्ट उपलब्ध होंगे।'}</p></fieldset>}
-    {universalEnabled&&category==='higher'&&<div className="grid gap-3 sm:grid-cols-2"><label className={field}>{en?'Course':'पाठ्यक्रम'} *<input required maxLength={120} className={input} value={course} onChange={e=>setCourse(e.target.value)}/></label><label className={field}>{en?'College / University (optional)':'कॉलेज / विश्वविद्यालय (वैकल्पिक)'}<input maxLength={160} className={input} value={institution} onChange={e=>setInstitution(e.target.value)}/></label></div>}
+    {universalEnabled&&category==='competitive'&&<fieldset className="min-w-0 space-y-2"><legend className="text-sm font-semibold text-slate-800">{en?'Target examinations':'लक्षित परीक्षाएँ'} <span className="text-rose-600" aria-hidden="true">*</span></legend><div className="flex items-center justify-between gap-2 text-xs text-slate-600"><span>{en?'Choose one or more':'एक या अधिक परीक्षाएँ चुनें'}</span><span aria-live="polite" className="font-semibold text-teal-800">{exams.length} {en?'selected':'चयनित'}</span></div><details className="rounded-lg border border-sky-200 bg-white px-2 py-1.5"><summary className="cursor-pointer text-[13px] font-semibold text-teal-800">{exams.length?exams.join(", "):(en?"Choose examinations":"परीक्षाएँ चुनें")}</summary><div className="mt-1.5 grid grid-cols-1 gap-1">{['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'].map(x=><label key={x} className={'flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-medium leading-tight text-slate-900 '+(exams.includes(x)?'border-teal-600 bg-teal-50':'border-slate-200 bg-white')}><input type="checkbox" className="h-4 w-4 shrink-0 accent-teal-800" checked={exams.includes(x)} onChange={e=>{setExams(current=>e.target.checked?[...current,x]:current.filter(item=>item!==x));setError('');}}/><span className="break-words">{x}</span></label>)}</div></details><p className="text-xs leading-relaxed text-slate-600">{en?'The first selected exam is your primary exam. All selected exams appear in your test catalogue.':'पहली चुनी गई परीक्षा मुख्य परीक्षा होगी। सभी चयनित परीक्षाओं के टेस्ट उपलब्ध होंगे।'}</p></fieldset>}
+    {universalEnabled&&category==='higher'&&<div className="flex flex-col gap-1.5"><label className={field}>{en?'Course':'पाठ्यक्रम'} *<input required maxLength={120} className={input} value={course} onChange={e=>setCourse(e.target.value)}/></label><label className={field}>{en?'College / University (optional)':'कॉलेज / विश्वविद्यालय (वैकल्पिक)'}<input maxLength={160} className={input} value={institution} onChange={e=>setInstitution(e.target.value)}/></label></div>}
     {universalEnabled&&category==='general'&&<label className={field}>{en?'Learning interest (optional)':'अध्ययन रुचि (वैकल्पिक)'}<input maxLength={160} className={input} value={interest} onChange={e=>setInterest(e.target.value)}/></label>}
     </>}
-    {step===2&&<>
-    <div className="rounded-lg bg-slate-50 px-2 py-1.5 text-xs leading-snug"><p className="font-bold text-slate-900">{name}</p><p className="text-slate-700">{categories.find(item=>item.id===category)?.title}{category==='competitive'?' · '+exams.join(', '):category==='school'?' · '+(en?'Class ':'कक्षा ')+grade:category==='higher'?' · '+course:''}</p></div>
-    {universalEnabled&&<div className="grid gap-2 min-[360px]:grid-cols-2">
+    {showContact&&<>
+    {!singlePage&&<div className="rounded-lg bg-slate-50 px-2 py-1.5 text-xs leading-snug"><p className="font-bold text-slate-900">{name}</p><p className="text-slate-700">{categories.find(item=>item.id===category)?.title}{category==='competitive'?' · '+exams.join(', '):category==='school'?' · '+(en?'Class ':'कक्षा ')+grade:category==='higher'?' · '+course:''}</p></div>}
+    {universalEnabled&&<div className="flex flex-col gap-1.5">
       <label className={field}>{en?'State / UT (optional)':'राज्य / केंद्रशासित प्रदेश (वैकल्पिक)'}<select className={input} value={state} onChange={e=>{setState(e.target.value);setDistrict('');setDistrictMode('list');}}><option value="">{en?'Select state / UT':'राज्य चुनें'}</option>{indiaStates.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
       <label className={field}>{en?'District (optional)':'जिला (वैकल्पिक)'}<select className={input} disabled={!state} value={district&&!(indiaDistricts[state]||[]).includes(district)?'__other':districtMode==='other'?'__other':district} onChange={e=>{setDistrictMode(e.target.value==='__other'?'other':'list');setDistrict(e.target.value==='__other'?'':e.target.value);}}><option value="">{en?'Select district':'जिला चुनें'}</option>{(indiaDistricts[state]||[]).map(x=><option key={x} value={x}>{x}</option>)}<option value="__other">{en?'Other / not listed':'अन्य / सूची में नहीं'}</option></select>{districtMode==='other'&&<input className={input} maxLength={80} value={district} onChange={e=>setDistrict(e.target.value)} placeholder={en?'District name only':'केवल जिले का नाम'}/>}</label>
-      <p className="text-xs text-slate-600 min-[360px]:col-span-2">{en?'For regional study resources. No street address or GPS location is needed.':'क्षेत्रीय अध्ययन सामग्री के लिए। पूरा पता या GPS स्थान आवश्यक नहीं है।'}</p>
-      {!regionValid&&<p role="alert" className="text-xs text-rose-700 min-[360px]:col-span-2">{en?'Enter the district name only, without numbers or address details.':'केवल जिले का नाम लिखें, नंबर या पूरा पता नहीं।'}</p>}
+      <p className="text-xs text-slate-600">{en?'For regional study resources. No street address or GPS location is needed.':'क्षेत्रीय अध्ययन सामग्री के लिए। पूरा पता या GPS स्थान आवश्यक नहीं है।'}</p>
+      {!regionValid&&<p role="alert" className="text-xs text-rose-700">{en?'Enter the district name only, without numbers or address details.':'केवल जिले का नाम लिखें, नंबर या पूरा पता नहीं।'}</p>}
     </div>}
 
     {universalEnabled&&<fieldset className="space-y-1.5 rounded-lg border border-sky-200 bg-white p-2">
       <legend className="px-1 text-sm font-bold text-[#102b50]">{en?'Required educational contact':'आवश्यक शैक्षणिक संपर्क'}</legend>
-      <div className="grid gap-2 min-[360px]:grid-cols-2">
-      <label className={field}>{en?'Mobile number':'मोबाइल नंबर'} <span className="text-rose-600">*</span><div className="mt-1 flex items-center gap-2"><span className="flex items-center gap-1 rounded-lg bg-sky-100 px-2 py-2.5 text-sm font-bold text-[#102b50]"><Phone className="h-4 w-4" aria-hidden="true"/>+91</span><input type="tel" inputMode="numeric" autoComplete="off" required pattern="[6-9][0-9]{9}" maxLength={10} className={input.replace('mt-1 ','')} value={mobile} onChange={e=>{setMobile(e.target.value.replace(/\D/g,'').slice(0,10));setAdultAuthorized(false);setWhatsappConsent(false);}} placeholder={en?'10-digit number':'10 अंकों का नंबर'}/></div></label>
+      <div className="flex flex-col gap-1.5">
+      <label className={field}>{en?'Mobile number':'मोबाइल नंबर'} <span className="text-rose-600">*</span><div className="mt-1 flex items-center gap-2"><span className="flex items-center gap-1 rounded-lg bg-sky-100 px-2 py-2.5 text-sm font-bold text-[#102b50]"><Phone className="h-4 w-4" aria-hidden="true"/>+91</span><input type="tel" inputMode="numeric" autoComplete="off" required pattern="[6-9][0-9]{9}" maxLength={10} className={input.replace('mt-0.5 ','')} value={mobile} onChange={e=>{setMobile(e.target.value.replace(/\D/g,'').slice(0,10));setAdultAuthorized(false);setWhatsappConsent(false);}} placeholder={en?'10-digit number':'10 अंकों का नंबर'}/></div></label>
       <label className={field}>{en?'Number belongs to':'नंबर का स्वामी'} <span className="text-rose-600">*</span><select className={input} required value={contactKind} onChange={e=>{setContactKind(e.target.value as typeof contactKind);setAdultAuthorized(false);setWhatsappConsent(false);}}><option value="">{en?'Select owner':'स्वामी चुनें'}</option><option value="guardian">{en?'Parent / guardian':'अभिभावक'}</option>{category!=='school'&&<option value="adult_self">{en?'My own number (18+)':'मेरा नंबर (18+)'}</option>}</select></label></div>
       <label className="flex items-start gap-2 text-xs leading-relaxed text-slate-700"><input type="checkbox" required checked={adultAuthorized} onChange={e=>{setAdultAuthorized(e.target.checked);if(!e.target.checked)setWhatsappConsent(false);}} className="mt-0.5 h-4 w-4 shrink-0 accent-teal-800"/><span>{en?'I am the adult owner of this number and authorize its use for essential educational account contact.':'मैं इस नंबर का वयस्क स्वामी हूँ और आवश्यक शैक्षणिक खाता संपर्क के लिए इसके उपयोग की अनुमति देता/देती हूँ।'}</span></label>
       <p className="text-xs text-slate-600">{en?'Do not enter a child’s number. This number is not OTP-verified and cannot be used as verified account recovery. WhatsApp consent is separate.':'बच्चे का नंबर दर्ज न करें। नंबर OTP सत्यापित नहीं है और सत्यापित खाता रिकवरी के लिए उपयोग नहीं होगा। WhatsApp सहमति अलग है।'}</p>
@@ -150,8 +162,8 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     </>}
     {error&&<p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
     <div className="flex items-center gap-2">
-    {step>1&&<button type="button" disabled={busy} onClick={back} className="min-h-11 shrink-0 rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700">{en?'Back':'पीछे'}</button>}
-    {step===1?<button type="button" disabled={!stepOneValid} onClick={next} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-2.5 text-base font-bold text-white disabled:opacity-60">{en?'Continue':'आगे बढ़ें'}<ArrowRight className="h-5 w-5" aria-hidden="true"/></button>:<button type="submit" disabled={busy||!consent||!valid||!contactValid||!regionValid} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-3 text-base font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">{busy?(en?'Submitting…':'जमा हो रहा है…'):(en?'Complete registration':'पंजीकरण पूरा करें')}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true"/></button>}
+    {!singlePage&&step>1&&<button type="button" disabled={busy} onClick={back} className="min-h-11 shrink-0 rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700">{en?'Back':'पीछे'}</button>}
+    {!singlePage&&step===1?<button type="button" disabled={!stepOneValid} onClick={next} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-2.5 text-base font-bold text-white disabled:opacity-60">{en?'Continue':'आगे बढ़ें'}<ArrowRight className="h-5 w-5" aria-hidden="true"/></button>:<button type="submit" disabled={busy||!consent||!valid||!contactValid||!regionValid} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-3 text-base font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">{busy?(en?'Submitting…':'जमा हो रहा है…'):(en?'Complete registration':'पंजीकरण पूरा करें')}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true"/></button>}
     </div>
   </form>;
 }
