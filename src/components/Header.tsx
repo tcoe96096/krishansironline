@@ -73,11 +73,17 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     <div className="bg-[#245a92] px-2 py-0.5 text-center text-[10px] font-semibold leading-4 text-white sm:text-xs">
       <span className="block truncate">{siteHeader.ticker||(en?'FREE ONLINE EDUCATION • Classes 6–12 • Competitive Exams':'निःशुल्क ऑनलाइन शिक्षा • कक्षा 6–12 • प्रतियोगी परीक्षाएँ')}</span>
     </div>
-    <div className="bg-[#f5f9ff]">
-      <div className="mx-auto flex min-w-0 max-w-7xl items-center justify-between gap-1.5 px-2 py-1.5 sm:gap-3 sm:px-5">
+    <div className="relative isolate overflow-visible bg-[#f5f9ff]">
+      <div className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-[.18]" style={{backgroundImage:'url('+import.meta.env.BASE_URL+'images/file_00000000eb6482108586a0d9a2d631c8.png)'}} aria-hidden="true"/>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-white/95 via-white/85 to-[#e9f4ff]/90" aria-hidden="true"/>
+      <div className="mx-auto flex min-w-0 max-w-7xl items-center justify-between gap-1.5 px-2 py-1 sm:gap-3 sm:px-5">
         <a href={import.meta.env.BASE_URL} onClick={e=>{e.preventDefault();handleNavClick('home');}} aria-label={en?'Krishan Sir home':'मुख्य पृष्ठ'} className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-          <img src={import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png'} alt="Krishan Sir Online Learning logo" className="h-9 w-9 shrink-0 rounded-full border border-[#c5d9ed] bg-white object-contain sm:h-11 sm:w-11" onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src=import.meta.env.BASE_URL+'images/krishan-sir-logo.svg';}}/>
-          <span className="min-w-0"><span className="block truncate text-base font-extrabold leading-tight tracking-tight text-[#245a92] sm:text-2xl">{siteHeader.brand||'Krishan Sir'}</span><span className="block truncate text-[10px] font-bold uppercase leading-tight tracking-wide text-[#087f8c] sm:text-xs">{siteHeader.subBrand||'Online Learning'}</span></span>
+          <img src={import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png'} alt="Krishan Sir Online Learning logo" className="h-9 w-9 shrink-0 rounded-full border-2 border-white bg-white object-contain shadow-md ring-2 ring-[#245a92]/70 min-[400px]:h-11 min-[400px]:w-11 sm:h-[58px] sm:w-[58px]" onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src=import.meta.env.BASE_URL+'images/krishan-sir-logo.svg';}}/>
+          <span className="min-w-0">
+            <span className="block text-[clamp(1rem,3.2vw,2rem)] font-extrabold leading-[1.02] tracking-[-.04em] text-[#245a92]">{siteHeader.brand||'Krishan Sir'}</span>
+            <span className="mt-0.5 inline-flex max-w-full items-center gap-1 rounded-md bg-[#087f8c] px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-white shadow-sm sm:gap-1.5 sm:px-3 sm:text-xs"><GraduationCap className="h-3 w-3 shrink-0"/><span className="truncate">{siteHeader.subBrand||'Online Learning'}</span></span>
+            <span className="mt-0.5 block text-[6px] font-semibold uppercase leading-tight tracking-[.08em] text-[#24466f] sm:text-[7px]">{siteHeader.footer||'Learn • Practice • Improve • Succeed'}</span>
+          </span>
         </a>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2" aria-label={en?'Header tools':'हेडर विकल्प'}>
           <button type="button" onClick={()=>{closeMenus();onOpenSearch();}} aria-label={en?'Search':'खोजें'} className={toolButton+' w-10 lg:w-40 lg:justify-start'}><Search className="h-4 w-4 shrink-0"/><span className="hidden text-xs font-medium lg:inline">{en?'Search…':'खोजें…'}</span></button>
