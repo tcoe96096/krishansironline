@@ -135,6 +135,26 @@ export const AdminStudentManagement: React.FC = () => {
   const [search, setSearch] = useState('');
   const [classFilter, setClassFilter] = useState('all');
   const [categoryFilter,setCategoryFilter]=useState('all');
+  const [categorySettings,setCategorySettings]=useState<Record<string,boolean>>({});
+  const [categorySettingsBusy,setCategorySettingsBusy]=useState(false);
+  const [categorySettingsMessage,setCategorySettingsMessage]=useState('');
+  const loadCategorySettings=useCallback(async()=>{
+    const {data,error}=await requireSupabase().rpc('ksol_registration_categories');
+    if(error||!Array.isArray(data))throw error||new Error('Invalid settings');
+    setCategorySettings(Object.fromEntries(data.map(row=>[String(row.category),row.enabled===true])));
+  },[]);
+  useEffect(()=>{void loadCategorySettings().catch(()=>setCategorySettingsMessage('Registration settings could not be loaded.'));},[loadCategorySettings]);
+  const changeCategory=async(category:'higher'|'general',enabled:boolean)=>{
+    if(categorySettingsBusy)return;
+    if(!window.confirm((enabled?'Show':'Hide')+' this category for NEW registrations? Existing learner accounts will remain unchanged.'))return;
+    setCategorySettingsBusy(true);setCategorySettingsMessage('');
+    try{
+      const {error}=await requireSupabase().rpc('ksol_set_registration_category',{p_category:category,p_enabled:enabled});
+      if(error)throw error;
+      await loadCategorySettings();setCategorySettingsMessage('Registration visibility updated.');
+    }catch{setCategorySettingsMessage('Could not confirm changes. Refresh settings and try again.');}
+    finally{setCategorySettingsBusy(false);}
+  };
   const [districtFilter, setDistrictFilter] = useState('all');
   const [selectedStudent, setSelectedStudent] = useState<StudentRecord | null>(null);
   const [detailTab, setDetailTab] = useState<DetailTab>('overview');
@@ -451,6 +471,7 @@ export const AdminStudentManagement: React.FC = () => {
         </div>
       </div>
 
+      <section className="rounded-2xl border bg-white p-4 shadow-sm space-y-3" aria-label="Registration category visibility"><div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="text-base font-extrabold">Registration Category Control</h3><p className="text-xs text-slate-600">Show or hide optional categories for new learners. Existing accounts are unaffected.</p></div><button type="button" disabled={categorySettingsBusy} onClick={()=>void loadCategorySettings().catch(()=>setCategorySettingsMessage('Could not refresh settings.'))} className="rounded-lg border px-3 py-2 text-xs font-bold">Refresh</button></div><div className="grid gap-2 sm:grid-cols-2">{([{id:'school',label:'School Student'},{id:'competitive',label:'Competitive Exam Aspirant'},{id:'higher',label:'College / University Student'},{id:'general',label:'General Learner'}] as const).map(item=><div key={item.id} className="flex items-center justify-between gap-2 rounded-xl border p-3"><div><p className="text-sm font-bold">{item.label}</p><p className="text-xs text-slate-500">{item.id==='school'||item.id==='competitive'?'Core category · Always visible':categorySettings[item.id]===true?'Visible':'Hidden'}</p></div>{item.id==='higher'||item.id==='general'?<button type="button" role="switch" aria-checked={categorySettings[item.id]===true} aria-label={item.label+' registration visibility'} disabled={categorySettingsBusy||typeof categorySettings[item.id]!=='boolean'} onClick={()=>void changeCategory(item.id,!categorySettings[item.id])} className={'rounded-full px-4 py-2 text-xs font-bold '+(categorySettings[item.id]===true?'bg-teal-700 text-white':'bg-slate-200 text-slate-700')}>{typeof categorySettings[item.id]!=='boolean'?'—':categorySettings[item.id]?'ON':'OFF'}</button>:<span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">ON</span>}</div>)}</div>{categorySettingsMessage&&<p role="status" className="text-xs text-slate-700">{categorySettingsMessage}</p>}</section>
       <AdminProAnalytics />
 
       <AdminStudentGovernance />
