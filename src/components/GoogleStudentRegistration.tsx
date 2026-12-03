@@ -25,6 +25,9 @@ export async function startStudentGoogle(){
 export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>void}){
   const {user,profile,profileLoading,isAdmin,adminLoading,refreshProfile,signOut}=useAuth();
   const [name,setName]=useState(''),[grade,setGrade]=useState('10'),[roll,setRoll]=useState(''),[school,setSchool]=useState('');
+  const [category,setCategory]=useState<'school'|'competitive'|'higher'|'general'>('school');
+  const [exam,setExam]=useState(''),[board,setBoard]=useState(''),[course,setCourse]=useState(''),[institution,setInstitution]=useState(''),[interest,setInterest]=useState('');
+  const universalEnabled=import.meta.env.VITE_UNIVERSAL_LEARNER_REGISTRATION_ENABLED==='true';
   const [consent,setConsent]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
   if(!googleStudentEnabled||!user)return null;
   const verifiedGoogle=user.identities?.some(i=>i.provider==='google'&&(i.identity_data?.email_verified===true||i.identity_data?.email_verified==='true'))===true;
@@ -33,7 +36,10 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     e.preventDefault();if(busy||!consent||profile||isAdmin||adminLoading||profileLoading||!verifiedGoogle)return;
     setBusy(true);setError('');
     try{
-      const {error:failure}=await requireSupabase().rpc('ksol_register_google_student',{p_name:name.trim(),p_class:grade,p_roll:roll.trim(),p_school:school.trim(),p_consent:consent});
+      const client=requireSupabase();
+      const {error:failure}=universalEnabled
+        ? await client.rpc('ksol_register_google_learner',{p_name:name.trim(),p_category:category,p_class:category==='school'?grade:null,p_roll:category==='school'?roll.trim():null,p_school:category==='school'?school.trim():null,p_exam:exam.trim()||null,p_board:board.trim()||null,p_course:course.trim()||null,p_institution:institution.trim()||null,p_interest:interest.trim()||null,p_consent:consent})
+        : await client.rpc('ksol_register_google_student',{p_name:name.trim(),p_class:grade,p_roll:roll.trim(),p_school:school.trim(),p_consent:consent});
       if(failure)throw failure;
       await refreshProfile();clearStudentGoogleCallback();onDone();
     }catch{setError(en?'Registration could not be completed. Please contact support.':'पंजीकरण पूरा नहीं हो सका। कृपया सहायता से संपर्क करें।');}
@@ -47,9 +53,15 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     <h3 className="text-lg font-bold">{en?'Complete your student profile':'विद्यार्थी प्रोफाइल पूरी करें'}</h3>
     <p className="text-xs text-slate-600">{en?'Google verifies your account, not your school identity. Enter only your own details.':'Google आपके खाते की पुष्टि करता है, स्कूल की पहचान की नहीं। केवल अपना विवरण भरें।'}</p>
     <label className="block text-sm">{en?'Student name':'विद्यार्थी का नाम'}<input className={input} required maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
+    {universalEnabled&&<label className="block text-sm">{en?'Learning category':'अध्ययन श्रेणी'}<select className={input} value={category} onChange={e=>setCategory(e.target.value as typeof category)}><option value="school">{en?'School Student (Classes 6–12)':'स्कूली विद्यार्थी (कक्षा 6–12)'}</option><option value="competitive">{en?'Competitive Exam Aspirant':'प्रतियोगी परीक्षा अभ्यर्थी'}</option><option value="higher">{en?'College / University Student':'कॉलेज / विश्वविद्यालय विद्यार्थी'}</option><option value="general">{en?'General Learner':'सामान्य शिक्षार्थी'}</option></select></label>}
+    {(!universalEnabled||category==='school')&&<>
     <label className="block text-sm">{en?'Class':'कक्षा'}<select className={input} value={grade} onChange={e=>setGrade(e.target.value)}>{['6','7','8','9','10','11','12'].map(g=><option key={g}>{g}</option>)}</select></label>
-    <label className="block text-sm">{en?'Roll number':'रोल नंबर'}<input className={input} required maxLength={40} value={roll} onChange={e=>setRoll(e.target.value)}/></label>
-    <label className="block text-sm">{en?'School':'विद्यालय'}<input className={input} required maxLength={160} value={school} onChange={e=>setSchool(e.target.value)}/></label>
+    <label className="block text-sm">{en?'Roll number':'रोल नंबर'}<input className={input} required={!universalEnabled} maxLength={40} value={roll} onChange={e=>setRoll(e.target.value)}/></label>
+    <label className="block text-sm">{en?'School':'विद्यालय'}<input className={input} required={!universalEnabled} maxLength={160} value={school} onChange={e=>setSchool(e.target.value)}/></label>
+    {universalEnabled&&<label className="block text-sm">{en?'Education board (optional)':'शिक्षा बोर्ड (वैकल्पिक)'}<select className={input} value={board} onChange={e=>setBoard(e.target.value)}><option value="">—</option>{['HBSE','CBSE','ICSE','NIOS','Other'].map(x=><option key={x}>{x}</option>)}</select></label>}</>}
+    {universalEnabled&&category==='competitive'&&<label className="block text-sm">{en?'Target examination':'लक्षित परीक्षा'}<select required className={input} value={exam} onChange={e=>setExam(e.target.value)}><option value="">—</option>{['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'].map(x=><option key={x}>{x}</option>)}</select></label>}
+    {universalEnabled&&category==='higher'&&<><label className="block text-sm">{en?'Course':'पाठ्यक्रम'}<input required maxLength={120} className={input} value={course} onChange={e=>setCourse(e.target.value)}/></label><label className="block text-sm">{en?'College / University (optional)':'कॉलेज / विश्वविद्यालय (वैकल्पिक)'}<input maxLength={160} className={input} value={institution} onChange={e=>setInstitution(e.target.value)}/></label></>}
+    {universalEnabled&&category==='general'&&<label className="block text-sm">{en?'Learning interest (optional)':'अध्ययन रुचि (वैकल्पिक)'}<input maxLength={160} className={input} value={interest} onChange={e=>setInterest(e.target.value)}/></label>}
     <p className="text-xs"><a className="underline" href={publicHref('privacy-policy')} target="_blank" rel="noopener noreferrer">{en?'Privacy policy':'गोपनीयता नीति'}</a> · <a className="underline" href={publicHref('terms-and-conditions')} target="_blank" rel="noopener noreferrer">{en?'Terms':'नियम'}</a></p>
     <label className="flex gap-2 text-xs"><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)}/>{en?'I have reviewed the privacy notice and terms. If under 18, I have reviewed them with my parent or guardian.':'मैंने गोपनीयता सूचना और नियम पढ़े हैं। 18 वर्ष से कम होने पर अभिभावक के साथ पढ़े हैं।'}</label>
     {error&&<p role="alert" className="text-sm text-rose-700">{error}</p>}
