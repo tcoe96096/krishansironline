@@ -11,12 +11,18 @@ const readingWrites=new Map<string,Promise<void>>();
 export function PresentationViewer({item,onClose,en=true,admin=false,studentOwnerId,onProgressSaved}:{item:Presentation;onClose:()=>void;en?:boolean;admin?:boolean;studentOwnerId?:string;onProgressSaved?:()=>void}) {
   const [index,setIndex]=useState(1),[rendered,setRendered]=useState<{url:string;page:number;version:string}|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[fitWidth,setFitWidth]=useState(()=>materialFormat(item)!=='pptx');
   const viewerRef=useRef<HTMLDivElement>(null);
+  const touchStart=useRef<{x:number;y:number}|null>(null);
+  const [controlsVisible,setControlsVisible]=useState(true);
+  const hideTimer=useRef<number|undefined>(undefined);
+  const revealControls=()=>{setControlsVisible(true);window.clearTimeout(hideTimer.current);hideTimer.current=window.setTimeout(()=>setControlsVisible(false),3500);};
+  useEffect(()=>{revealControls();return()=>window.clearTimeout(hideTimer.current);},[]);
+  const fullscreenExitAt=useRef(0);
   const [fullscreen,setFullscreen]=useState(false),[fullscreenNotice,setFullscreenNotice]=useState('');
   useEffect(()=>{
     const previousOverflow=document.body.style.overflow;
     document.body.style.overflow='hidden';
     const viewer=viewerRef.current;
-    const sync=()=>setFullscreen(document.fullscreenElement===viewer);
+    const sync=()=>{const now=document.fullscreenElement===viewer;if(!now)fullscreenExitAt.current=Date.now();setFullscreen(now);revealControls();};
     document.addEventListener('fullscreenchange',sync);
     return()=>{document.body.style.overflow=previousOverflow;document.removeEventListener('fullscreenchange',sync);if(viewer&&document.fullscreenElement===viewer&&document.exitFullscreen)void document.exitFullscreen().catch(()=>{});};
   },[]);
@@ -68,23 +74,25 @@ export function PresentationViewer({item,onClose,en=true,admin=false,studentOwne
   },[item.id,index,item.updated_at,resumeReady]);
   useEffect(()=>{setIndex(i=>Math.min(Math.max(i,1),Math.max(1,item.slide_count)));},[item.slide_count]);
   useEffect(()=>{
-    const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){if(!document.fullscreenElement)onClose();return;}if(!resumeReady)return;if(e.key==='ArrowLeft'){e.preventDefault();setIndex(i=>Math.max(1,i-1));}if(e.key==='ArrowRight'){e.preventDefault();setIndex(i=>Math.min(item.slide_count,i+1));}};
+    const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){if(document.fullscreenElement===viewerRef.current){void document.exitFullscreen().catch(()=>{});}else if(Date.now()-fullscreenExitAt.current>500){onClose();}return;}if(!resumeReady)return;if(e.key==='ArrowLeft'){e.preventDefault();setIndex(i=>Math.max(1,i-1));}if(e.key==='ArrowRight'){e.preventDefault();setIndex(i=>Math.min(item.slide_count,i+1));}};
     window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler);
   },[item.slide_count,onClose,resumeReady]);
   const download=async()=>{setBusy(true);try{await downloadPresentation(item,admin);}catch(e){setError(presentationError(e));}finally{setBusy(false);}};
-  return createPortal(<div ref={viewerRef} role="dialog" aria-modal="true" aria-label={item.title} className="fixed inset-0 z-[2147483000] flex h-[100dvh] w-full flex-col bg-slate-950 text-white">
-    <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 bg-slate-900 px-3 py-2"><h3 className="min-w-0 truncate font-bold">{item.title}</h3><div className="flex flex-wrap items-center gap-2"><button type="button" onClick={()=>void toggleFullscreen()} aria-label={fullscreen?(en?'Exit full screen':'फुल स्क्रीन बंद करें'):(en?'Full screen':'फुल स्क्रीन')} aria-pressed={fullscreen} className="flex items-center gap-1 rounded-lg bg-sky-700 px-3 py-2 text-xs font-bold">{fullscreen?<Minimize size={16}/>:<Maximize size={16}/>}<span>{fullscreen?(en?'Exit full screen':'फुल स्क्रीन बंद करें'):(en?'Full screen':'फुल स्क्रीन')}</span></button><button type="button" onClick={()=>setFitWidth(v=>!v)} aria-pressed={fitWidth} className="rounded-lg bg-slate-700 px-3 py-2 text-xs font-bold">{fitWidth?(en?'Fit page':'पूरा पेज'):(en?'Fit width':'पूरी चौड़ाई')}</button>{(admin||item.allow_download===true)&&<button type="button" disabled={busy} onClick={()=>void download()} aria-label={en?'Download original':'मूल फ़ाइल डाउनलोड करें'} className="rounded-lg bg-slate-700 p-2"><Download size={20}/></button>}<button type="button" autoFocus onClick={onClose} aria-label={en?'Close player':'बंद करें'} className="rounded-lg bg-slate-700 p-2"><X size={20}/></button></div></header>
-    <div className={fitWidth?"relative min-h-0 flex-1 overflow-auto bg-white":"relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-white"}>
-      {url?<img key={url} className={fitWidth?"block h-auto w-full":"block max-h-full max-w-full object-contain"} src={url} onLoad={recordPage} alt={(en?'Slide ':'स्लाइड ')+index} draggable={false}/>:<p role="status" className="p-4 text-center text-slate-900">{error||(en?'Loading slide…':'स्लाइड खुल रही है…')}</p>}
+  return createPortal(<div ref={viewerRef} role="dialog" aria-modal="true" aria-label={item.title} onPointerMove={revealControls} onPointerDown={revealControls} className="fixed inset-0 z-[2147483000] flex h-[100dvh] w-full flex-col bg-slate-950 text-white">
+    <header className={`${fullscreen?`absolute inset-x-0 top-0 z-20 transition-opacity ${controlsVisible?"opacity-100":"opacity-0 pointer-events-none focus-within:opacity-100 focus-within:pointer-events-auto"}`:"shrink-0"} flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 px-3 py-2`}><h3 className="min-w-0 truncate font-bold">{item.title}</h3><div className="flex flex-wrap items-center gap-2"><button type="button" onClick={()=>void toggleFullscreen()} aria-label={fullscreen?(en?'Exit full screen':'फुल स्क्रीन बंद करें'):(en?'Full screen':'फुल स्क्रीन')} aria-pressed={fullscreen} className="flex items-center gap-1 rounded-lg bg-sky-700 px-3 py-2 text-xs font-bold">{fullscreen?<Minimize size={16}/>:<Maximize size={16}/>}<span>{fullscreen?(en?'Exit full screen':'फुल स्क्रीन बंद करें'):(en?'Full screen':'फुल स्क्रीन')}</span></button><button type="button" onClick={()=>setFitWidth(v=>!v)} aria-pressed={fitWidth} className="rounded-lg bg-slate-700 px-3 py-2 text-xs font-bold">{fitWidth?(en?'Fit page':'पूरा पेज'):(en?'Fit width':'पूरी चौड़ाई')}</button>{(admin||item.allow_download===true)&&<button type="button" disabled={busy} onClick={()=>void download()} aria-label={en?'Download original':'मूल फ़ाइल डाउनलोड करें'} className="rounded-lg bg-slate-700 p-2"><Download size={20}/></button>}<button type="button" autoFocus onClick={()=>{if(document.fullscreenElement===viewerRef.current){void toggleFullscreen();}else onClose();}} aria-label={en?'Close player':'बंद करें'} className="rounded-lg bg-slate-700 p-2"><X size={20}/></button></div></header>
+    <div className="relative flex min-h-0 flex-1 flex-col">
+    <div style={{touchAction:'pan-y pinch-zoom'}} onTouchStart={e=>{touchStart.current=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;}} onTouchMove={e=>{if(e.touches.length!==1)touchStart.current=null;}} onTouchCancel={()=>{touchStart.current=null;}} onTouchEnd={e=>{const start=touchStart.current;touchStart.current=null;if(!start||!resumeReady||!e.changedTouches.length||e.touches.length)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){setIndex(i=>Math.max(1,Math.min(item.slide_count,i+(dx<0?1:-1))));revealControls();}}} className={fitWidth&&!fullscreen?"relative min-h-0 flex-1 overflow-auto bg-white":"relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-white"}>
+      {url?<img key={url} className={fitWidth&&!fullscreen?"block h-auto w-full":"block max-h-full max-w-full object-contain"} src={url} onLoad={recordPage} alt={(en?'Slide ':'स्लाइड ')+index} draggable={false}/>:<p role="status" className="p-4 text-center text-slate-900">{error||(en?'Loading slide…':'स्लाइड खुल रही है…')}</p>}
     </div>
+    <div className={`pointer-events-none absolute inset-0 z-10 transition-opacity ${controlsVisible?"opacity-100":"opacity-0 focus-within:opacity-100"}`}>
+      <button type="button" disabled={!resumeReady||index<=1} onClick={()=>setIndex(i=>Math.max(1,i-1))} aria-label={en?"Previous slide":"पिछली स्लाइड"} className={`${controlsVisible?"pointer-events-auto":"pointer-events-none focus:pointer-events-auto"} absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-slate-900/75 p-3 text-white disabled:opacity-30`}><ChevronLeft/></button>
+      <button type="button" disabled={!resumeReady||index>=item.slide_count} onClick={()=>setIndex(i=>Math.min(item.slide_count,i+1))} aria-label={en?"Next slide":"अगली स्लाइड"} className={`${controlsVisible?"pointer-events-auto":"pointer-events-none focus:pointer-events-auto"} absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-slate-900/75 p-3 text-white disabled:opacity-30`}><ChevronRight/></button>
+      <span aria-live="polite" className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-slate-900/75 px-3 py-1 text-xs text-white">{index} / {item.slide_count}</span>
+    </div></div>
     {fullscreenNotice&&<p role="status" className="px-3 py-1 text-center text-xs text-amber-100">{fullscreenNotice}</p>}
     {error&&url&&<p role="alert" className="p-2 text-center text-red-200">{error}</p>}
     {progressMessage&&<p role="status" className="px-3 py-1 text-center text-xs text-amber-100">{progressMessage}</p>}
-    <footer className="flex shrink-0 items-center justify-center gap-6 bg-slate-900 px-3 py-2">
-      <button type="button" disabled={!resumeReady||index===1} onClick={()=>setIndex(i=>i-1)} aria-label={en?'Previous slide':'पिछली स्लाइड'} className="rounded-lg bg-slate-700 p-2 disabled:opacity-30"><ChevronLeft/></button>
-      <span aria-live="polite">{index} / {item.slide_count}</span>
-      <button type="button" disabled={!resumeReady||index===item.slide_count} onClick={()=>setIndex(i=>i+1)} aria-label={en?'Next slide':'अगली स्लाइड'} className="rounded-lg bg-slate-700 p-2 disabled:opacity-30"><ChevronRight/></button>
-    </footer>
+
   </div>,document.body);
 }
 
