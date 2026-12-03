@@ -28,6 +28,13 @@ type StudentRegistration = {
 export type StudentProfile = {
   user_id: string;
   student_name: string;
+  learner_type?: 'school' | 'competitive' | 'higher' | 'general';
+  target_exam?: string | null;
+  education_board?: string | null;
+  course?: string | null;
+  institution_name?: string | null;
+  learning_interest?: string | null;
+  additional_target_exams?: string[];
   class_level: string;
   roll_no: string;
   school_name: string;
@@ -182,7 +189,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setProfileLoading(true);
     try {
       const {data,error}=await requireSupabase().from('student_profiles')
-        .select('user_id, student_name, class_level, roll_no, school_name, country, state, district, area_type, locality_name, pin_code, created_at, updated_at, approval_status, account_status, deleted_at')
+        .select('user_id, student_name, class_level, roll_no, school_name, country, state, district, area_type, locality_name, pin_code, created_at, updated_at, approval_status, account_status, deleted_at, learner_type, target_exam, education_board, course, institution_name, learning_interest, additional_target_exams')
         .eq('user_id',owner).maybeSingle();
       if(request!==profileRequest.current||currentOwner.current!==owner)return;
       if(error)throw error;
