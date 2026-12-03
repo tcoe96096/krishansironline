@@ -31,6 +31,24 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const [examBusy,setExamBusy]=useState(false);
   const [examMessage,setExamMessage]=useState('');
   const [examError,setExamError]=useState(false);
+  const [contact,setContact]=useState<{opted_in:boolean;masked_mobile:string;contact_kind:string}|null>(null);
+  const [contactBusy,setContactBusy]=useState(false);
+  const [contactMessage,setContactMessage]=useState('');
+  useEffect(()=>{
+    let current=true;
+    if(!profile||profile.user_id!==ownerId||profile.account_status!=='active'||profile.approval_status!=='approved')return;
+    void requireSupabase().rpc('ksol_whatsapp_contact_status',{p_student_id:ownerId}).then(({data,error})=>{if(current&&!error&&Array.isArray(data))setContact(data[0]||null);});
+    return()=>{current=false;};
+  },[ownerId,profile?.user_id,profile?.account_status,profile?.approval_status]);
+  const withdrawContact=async()=>{
+    if(contactBusy||!window.confirm(language==='en'?'Withdraw WhatsApp consent and remove the stored contact number?':'WhatsApp सहमति वापस लें और सहेजा नंबर हटाएँ?'))return;
+    setContactBusy(true);setContactMessage('');
+    try{
+      const client=requireSupabase();const {data,error}=await client.auth.getUser();if(error||data.user?.id!==ownerId)throw new Error('Session changed');
+      const {error:failure}=await client.rpc('ksol_set_my_whatsapp_contact',{p_mobile:null,p_kind:null,p_consent:false});if(failure)throw failure;
+      setContact(null);setContactMessage(language==='en'?'Consent withdrawn and stored number removed. Leave any joined group separately.':'सहमति वापस ली गई और सहेजा नंबर हट गया। किसी जुड़े समूह से अलग से निकलें।');
+    }catch{setContactMessage(language==='en'?'Could not confirm removal. Please retry.':'नंबर हटाने की पुष्टि नहीं हुई। फिर प्रयास करें।');}finally{setContactBusy(false);}
+  };
   const examOptions=['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'];
   const openExamEditor=()=>{
     if(!profile||profile.user_id!==ownerId||profile.learner_type!=='competitive')return;
@@ -135,6 +153,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
       <div className="flex items-center justify-between gap-2"><span className="text-xs text-slate-600">{examEditor.choices.length} {language==='en'?'selected':'चयनित'}</span><div className="flex gap-2"><button type="button" disabled={examBusy} onClick={()=>{setExamEditor(null);setExamMessage('');}} className="rounded-lg border px-3 py-2 text-sm font-semibold">{language==='en'?'Cancel':'रद्द करें'}</button><button type="button" disabled={examBusy||!examEditor.choices.length} onClick={()=>void saveExamTargets()} className="rounded-lg bg-teal-800 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{examBusy?(language==='en'?'Saving…':'सेव हो रहा है…'):(language==='en'?'Save Exams':'परीक्षाएँ सेव करें')}</button></div></div></>}
       {examMessage&&<p role={examError?'alert':'status'} className={'text-sm '+(examError?'text-rose-800':'text-teal-800')}>{examMessage}</p>}
     </section>}
+    {(contact||contactMessage)&&<section className="rounded-xl border border-slate-200 bg-white p-4 space-y-2"><h4 className="font-bold text-slate-900">{language==='en'?'WhatsApp update preferences':'WhatsApp अपडेट की सहमति'}</h4>{contact&&<div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-slate-600">{contact.masked_mobile} · {contact.contact_kind==='guardian'?(language==='en'?'Guardian':'अभिभावक'):(language==='en'?'Adult contact':'वयस्क संपर्क')}</p><button type="button" disabled={contactBusy} onClick={()=>void withdrawContact()} className="rounded-lg border border-rose-200 px-3 py-2 text-sm font-semibold text-rose-800">{contactBusy?(language==='en'?'Removing…':'हटा रहे हैं…'):(language==='en'?'Withdraw consent':'सहमति वापस लें')}</button></div>}{contactMessage&&<p role="status" className="text-sm text-slate-700">{contactMessage}</p>}</section>}
     {profileLoading && <p className="text-sm text-slate-500">प्रोफाइल लोड हो रही है…</p>}
     {!profile && !profileLoading && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">विद्यार्थी प्रोफाइल उपलब्ध नहीं है। Admin से संपर्क करें।</p>}
     {profile&&isSchool&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}>
