@@ -34,6 +34,15 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const [categoryLoading,setCategoryLoading]=useState(true);
   const [categoryError,setCategoryError]=useState(false);
   const [categoryRefresh,setCategoryRefresh]=useState(0);
+  const [compact,setCompact]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(max-width: 639px), (max-height: 760px)').matches);
+  const [step,setStep]=useState(1);
+  useEffect(()=>{
+    const query=window.matchMedia('(max-width: 639px), (max-height: 760px)');
+    const update=()=>setCompact(query.matches);
+    update();query.addEventListener('change',update);
+    return()=>query.removeEventListener('change',update);
+  },[]);
+  useEffect(()=>{setStep(1);},[user?.id]);
   useEffect(()=>{
     if(!universalEnabled||!user?.id||profileLoading||profile)return;
     let cancelled=false;
@@ -55,7 +64,8 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const verifiedGoogle=user.identities?.some(i=>i.provider==='google'&&(i.identity_data?.email_verified===true||i.identity_data?.email_verified==='true'))===true;
   const eligible=profile?.approval_status==='approved'&&profile?.account_status==='active'&&!profile?.deleted_at;
   const submit=async(e:React.FormEvent)=>{
-    e.preventDefault();if(busy||!consent||profile||isAdmin||adminLoading||profileLoading||!verifiedGoogle||(universalEnabled&&(categoryLoading||categoryError||!enabledCategories.includes(category))))return;
+    e.preventDefault();if(compact&&step!==3)return;
+    if(busy||!consent||profile||isAdmin||adminLoading||profileLoading||!verifiedGoogle||(universalEnabled&&(categoryLoading||categoryError||!enabledCategories.includes(category))))return;
     setBusy(true);setError('');
     try{
       const client=requireSupabase();
@@ -67,7 +77,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     }catch{setError(en?'Registration could not be completed. Please contact support.':'पंजीकरण पूरा नहीं हो सका। कृपया सहायता से संपर्क करें।');}
     finally{setBusy(false);}
   };
-  const input='mt-1.5 block min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20';
+  const input='mt-1 block min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20';
   if(profileLoading||adminLoading)return <p role="status">{en?'Checking account…':'खाते की जाँच हो रही है…'}</p>;
   if(eligible&&!isAdmin)return <button type="button" onClick={()=>{clearStudentGoogleCallback();onDone();}} className="rounded-lg bg-teal-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button>;
   if(profile||isAdmin||!verifiedGoogle)return <div className="space-y-3"><p role="alert">{en?'This account is not eligible for new student registration. Use the appropriate portal or contact support.':'यह खाता नए विद्यार्थी पंजीकरण के लिए पात्र नहीं है। संबंधित पोर्टल या सहायता से संपर्क करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
@@ -82,16 +92,23 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const field='block min-w-0 text-sm font-semibold leading-relaxed text-slate-800';
   const schoolMode=!universalEnabled||category==='school';
   const valid=!!name.trim()&&(!universalEnabled?!!roll.trim()&&!!school.trim():enabledCategories.includes(category)&&(category!=='competitive'||!!exam.trim())&&(category!=='higher'||!!course.trim()));
-  return <form data-testid="ksol-learner-registration" onSubmit={submit} className="mx-auto w-full max-w-[620px] space-y-4 rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm sm:p-6">
-    <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+  const stepOneValid=!!name.trim()&&(!universalEnabled||enabledCategories.includes(category));
+  const next=()=>{if(step===1&&!stepOneValid||step===2&&!valid)return;setError('');setStep(x=>Math.min(3,x+1));};
+  const back=()=>{setError('');setStep(x=>Math.max(1,x-1));};
+  return <form data-testid="ksol-learner-registration" onSubmit={submit} className="mx-auto w-full max-w-[620px] space-y-3 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-sm sm:p-4">
+    {compact&&<div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600"><span aria-live="polite">{en?'Step':'चरण'} {step}/3 · {en?['Your profile','Learning details','Review & confirm'][step-1]:['आपकी प्रोफाइल','अध्ययन विवरण','समीक्षा और पुष्टि'][step-1]}</span><div className="flex gap-1" aria-hidden="true">{[1,2,3].map(n=><span key={n} className={'h-1.5 w-8 rounded-full '+(n<=step?'bg-teal-700':'bg-slate-200')}/>)}</div></div>}
+    {(!compact||step===1)&&<>
+    <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2">
       <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true"/>
       <div><p className="text-sm font-bold text-emerald-900">{en?'Google account verified':'Google खाता सत्यापित'}</p><p className="mt-1 text-xs leading-relaxed text-slate-700">{en?'Your Google account is verified, not your school identity. Enter only your own details.':'आपका Google खाता सत्यापित है, विद्यालय की पहचान नहीं। केवल अपना विवरण भरें।'}</p></div>
     </div>
     <label className={field}>{en?'Full name':'पूरा नाम'} <span aria-hidden="true" className="text-rose-600">*</span><input className={input} required maxLength={120} autoComplete="name" placeholder={en?'Enter your full name':'अपना पूरा नाम दर्ज करें'} value={name} onChange={e=>setName(e.target.value)}/></label>
-    {universalEnabled&&<fieldset className="min-w-0"><legend className="mb-2 text-sm font-semibold text-slate-800">{en?'Select learning category':'अध्ययन श्रेणी चुनें'} <span aria-hidden="true" className="text-rose-600">*</span></legend><div className="grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2">
-      {categories.filter(item=>enabledCategories.includes(item.id)).map(item=>{const Icon=item.icon,selected=category===item.id;return <label key={item.id} className={'relative flex min-w-0 cursor-pointer flex-col gap-2 rounded-xl border-2 p-3 transition focus-within:ring-2 focus-within:ring-teal-500 focus-within:ring-offset-2 '+(selected?'border-[#087f8c] bg-teal-50':'border-slate-200 bg-white hover:border-teal-300')}><input type="radio" name="learner-category" value={item.id} checked={selected} onChange={()=>{setCategory(item.id);setError('');}} className="sr-only"/><div className="flex items-center justify-between gap-1"><Icon className={'h-6 w-6 shrink-0 '+(selected?'text-teal-800':'text-slate-500')} aria-hidden="true"/>{selected?<CheckCircle2 className="h-5 w-5 text-teal-800" aria-hidden="true"/>:<Circle className="h-5 w-5 text-slate-400" aria-hidden="true"/>}</div><span className="break-words text-[15px] font-bold leading-snug text-slate-900">{item.title}</span><span className="text-xs leading-relaxed text-slate-600">{item.description}</span></label>;})}
+    {universalEnabled&&<fieldset className="min-w-0"><legend className="mb-2 text-sm font-semibold text-slate-800">{en?'Select learning category':'अध्ययन श्रेणी चुनें'} <span aria-hidden="true" className="text-rose-600">*</span></legend><div className="grid grid-cols-2 gap-2">
+      {categories.filter(item=>enabledCategories.includes(item.id)).map(item=>{const Icon=item.icon,selected=category===item.id;return <label key={item.id} className={'relative flex min-w-0 cursor-pointer flex-col gap-1 rounded-xl border-2 p-2.5 transition focus-within:ring-2 focus-within:ring-teal-500 focus-within:ring-offset-2 '+(selected?'border-[#087f8c] bg-teal-50':'border-slate-200 bg-white hover:border-teal-300')}><input type="radio" name="learner-category" value={item.id} checked={selected} onChange={()=>{setCategory(item.id);setError('');}} className="sr-only"/><div className="flex items-center justify-between gap-1"><Icon className={'h-5 w-5 shrink-0 '+(selected?'text-teal-800':'text-slate-500')} aria-hidden="true"/>{selected?<CheckCircle2 className="h-5 w-5 text-teal-800" aria-hidden="true"/>:<Circle className="h-5 w-5 text-slate-400" aria-hidden="true"/>}</div><span className="break-words text-sm font-bold leading-snug text-slate-900">{item.title}</span><span className="text-xs leading-relaxed text-slate-600">{item.description}</span></label>;})}
     </div></fieldset>}
-    {schoolMode&&<div className="grid min-w-0 gap-3 sm:grid-cols-2">
+    </>}
+    {(!compact||step===2)&&<>
+    {schoolMode&&<div className="grid min-w-0 gap-2.5 sm:grid-cols-2">
       <label className={field}>{en?'Class':'कक्षा'} *<select className={input} value={grade} onChange={e=>setGrade(e.target.value)}>{['6','7','8','9','10','11','12'].map(g=><option key={g} value={g}>{en?'Class ':'कक्षा '}{g}</option>)}</select></label>
       {universalEnabled&&<label className={field}>{en?'Education board (optional)':'शिक्षा बोर्ड (वैकल्पिक)'}<select className={input} value={board} onChange={e=>setBoard(e.target.value)}><option value="">{en?'Select board':'बोर्ड चुनें'}</option>{['HBSE','CBSE','ICSE','NIOS','Other'].map(x=><option key={x}>{x}</option>)}</select></label>}
       <label className={field}>{en?(universalEnabled?'School (optional)':'School'):(universalEnabled?'विद्यालय (वैकल्पिक)':'विद्यालय')}<input className={input} required={!universalEnabled} maxLength={160} placeholder={en?'Enter school name':'विद्यालय का नाम'} value={school} onChange={e=>setSchool(e.target.value)}/></label>
@@ -100,12 +117,19 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     {universalEnabled&&category==='competitive'&&<label className={field}>{en?'Target examination':'लक्षित परीक्षा'} *<select required className={input} value={exam} onChange={e=>setExam(e.target.value)}><option value="">{en?'Select your examination':'अपनी परीक्षा चुनें'}</option>{['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'].map(x=><option key={x}>{x}</option>)}</select></label>}
     {universalEnabled&&category==='higher'&&<div className="grid gap-3 sm:grid-cols-2"><label className={field}>{en?'Course':'पाठ्यक्रम'} *<input required maxLength={120} className={input} value={course} onChange={e=>setCourse(e.target.value)}/></label><label className={field}>{en?'College / University (optional)':'कॉलेज / विश्वविद्यालय (वैकल्पिक)'}<input maxLength={160} className={input} value={institution} onChange={e=>setInstitution(e.target.value)}/></label></div>}
     {universalEnabled&&category==='general'&&<label className={field}>{en?'Learning interest (optional)':'अध्ययन रुचि (वैकल्पिक)'}<input maxLength={160} className={input} value={interest} onChange={e=>setInterest(e.target.value)}/></label>}
-    <div className="space-y-2.5 border-t border-slate-200 pt-3">
-      <p className="text-[13px] font-semibold leading-relaxed text-teal-800"><a className="underline underline-offset-2" href={publicHref('privacy-policy')} target="_blank" rel="noopener noreferrer">{en?'Privacy policy':'गोपनीयता नीति'}</a> · <a className="underline underline-offset-2" href={publicHref('terms-and-conditions')} target="_blank" rel="noopener noreferrer">{en?'Terms':'नियम'}</a></p>
+    </>}
+    {(!compact||step===3)&&<>
+    {compact&&<div className="rounded-lg bg-slate-50 p-3 text-sm leading-relaxed"><p className="font-bold text-slate-900">{name}</p><p className="text-slate-700">{categories.find(item=>item.id===category)?.title}{category==='competitive'?' · '+exam:category==='school'?' · '+(en?'Class ':'कक्षा ')+grade:category==='higher'?' · '+course:''}</p></div>}
+    <div className="space-y-2 border-t border-slate-200 pt-2">
+      <p className="text-[13px] font-semibold leading-relaxed text-teal-800"><a className="underline underline-offset-2" href={publicHref('privacy-policy')} target="_blank" rel="noopener noreferrer">{en?'Privacy policy':'गोपनीयता नीति'}</a> · <a className="underline underline-offset-2" href={publicHref('terms-and-conditions')} target="_blank" rel="noopener noreferrer">{en?'Terms':'नियम'}</a> · <a className="underline underline-offset-2" href={publicHref('child-safety')} target="_blank" rel="noopener noreferrer">{en?'Child safety':'बाल सुरक्षा'}</a></p>
       <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-slate-700"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-teal-800" required checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>{en?'I have reviewed the privacy notice and terms. If under 18, I have reviewed them with my parent or guardian.':'मैंने गोपनीयता सूचना और नियम पढ़े हैं। 18 वर्ष से कम होने पर अभिभावक के साथ पढ़े हैं।'}</span></label>
     </div>
+    </>}
     {error&&<p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
-    <button disabled={busy||!consent||!valid} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-3 text-base font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">{busy?(en?'Submitting…':'जमा हो रहा है…'):(en?'Complete registration':'पंजीकरण पूरा करें')}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true"/></button>
-    <p className="text-center text-xs font-medium leading-relaxed text-slate-600">{en?'Free education for all · Secure registration':'सभी के लिए निःशुल्क शिक्षा · सुरक्षित पंजीकरण'}</p>
+    <div className="flex items-center gap-2">
+    {compact&&step>1&&<button type="button" disabled={busy} onClick={back} className="min-h-11 shrink-0 rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700">{en?'Back':'पीछे'}</button>}
+    {compact&&step<3?<button type="button" disabled={step===1?!stepOneValid:!valid} onClick={next} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-2.5 text-base font-bold text-white disabled:opacity-60">{en?'Continue':'आगे बढ़ें'}<ArrowRight className="h-5 w-5" aria-hidden="true"/></button>:<button type="submit" disabled={busy||!consent||!valid} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-3 text-base font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">{busy?(en?'Submitting…':'जमा हो रहा है…'):(en?'Complete registration':'पंजीकरण पूरा करें')}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true"/></button>}
+    </div>
+    {!compact&&<p className="text-center text-xs font-medium leading-relaxed text-slate-600">{en?'Free education for all · Secure registration':'सभी के लिए निःशुल्क शिक्षा · सुरक्षित पंजीकरण'}</p>}
   </form>;
 }
