@@ -15,7 +15,8 @@ type TestRow = { id: string; title: Bilingual; class_level: string | null; audie
 const buildTestShare = (test: TestRow) => {
   const url = new URL(import.meta.env.BASE_URL + 'online-tests/', window.location.origin);
   url.searchParams.set('testId', test.id);
-  url.searchParams.set('class', String(test.class_level));
+  if(test.audience_type==='competitive')url.searchParams.set('exam',test.target_exam||'');
+  else if(test.class_level)url.searchParams.set('class',String(test.class_level));
   const titleHi = test.title?.hi || test.title?.en || test.id;
   const titleEn = test.title?.en && test.title.en !== titleHi ? ' / ' + test.title.en : '';
   const message = [
@@ -24,7 +25,7 @@ const buildTestShare = (test: TestRow) => {
     '',
     '📝 *ONLINE TEST | ऑनलाइन टेस्ट*',
     '*' + titleHi + titleEn + '*',
-    'कक्षा / Class: ' + test.class_level,
+    (test.audience_type==='competitive'?'परीक्षा / Exam: '+test.target_exam:'कक्षा / Class: '+test.class_level),
     'विषय / Subject: ' + test.subject,
     'अध्याय / Chapter: ' + test.chapter,
     'प्रश्न / Questions: ' + (test.questions?.length || 0),
@@ -35,7 +36,7 @@ const buildTestShare = (test: TestRow) => {
     '',
     '🔗 *सीधे टेस्ट दें / Open this test:*',
     url.href,
-    'अपनी कक्षा के Student Account में लॉगिन करें।',
+    'अपनी कक्षा या लक्षित परीक्षा के Learner Account में लॉगिन करें।',
     '',
     '🌟 *Free learning resources | निःशुल्क अध्ययन संसाधन*',
     '• Online tests & mock test series',
@@ -100,7 +101,7 @@ const createTestPoster=async(test:TestRow):Promise<Blob>=>{
   label(test.title?.hi||test.title?.en||test.id,386,415,356,47,red);
   label(test.title?.en||'',386,469,356,37,navy);
   const cells=[
-    {x:25,w:172,v:String(test.class_level),size:44},
+    {x:25,w:172,v:test.audience_type==='competitive'?(test.target_exam||'Exam'):String(test.class_level),size:44},
     {x:213,w:218,v:test.subject,size:30},
     {x:443,w:164,v:String(test.questions?.length||0),size:47},
     {x:620,w:168,v:String(test.total_marks),size:47},
@@ -135,7 +136,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const {url, message} = buildTestShare(test);
   useEffect(()=>{
     setPoster(null); setPosterUrl(''); setFeedback('');
-  },[test.id,test.title?.hi,test.title?.en,test.class_level,test.subject,test.chapter,test.duration_minutes,test.total_marks,test.attempt_limit,test.questions?.length]);
+  },[test.id,test.title?.hi,test.title?.en,test.class_level,test.audience_type,test.target_exam,test.subject,test.chapter,test.duration_minutes,test.total_marks,test.attempt_limit,test.questions?.length]);
   useEffect(()=>{
     if (!poster) {setPosterUrl('');return;}
     const objectUrl=URL.createObjectURL(poster);setPosterUrl(objectUrl);
