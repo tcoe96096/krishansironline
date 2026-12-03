@@ -261,6 +261,7 @@ export const indiaDistricts: Record<string,string[]> = {
     "Faridabad",
     "Fatehabad",
     "Gurugram",
+    "Hansi",
     "Hisar",
     "Jhajjar",
     "Jind",
