@@ -28,6 +28,8 @@ export interface PublishedTestQuestion {
 }
 
 export interface PublishedTest {
+  audience_type?: 'school'|'competitive';
+  target_exam?: string|null;
   id: string;
   title: { en: string; hi: string };
   class_level: string;
@@ -46,7 +48,7 @@ export interface PublishedTest {
 export async function getPublishedTests(classLevel?: string): Promise<PublishedTest[]> {
   let query = requireSupabase()
     .from('tests')
-    .select('id, title, class_level, subject, chapter, duration_minutes, total_marks, attempt_limit, questions')
+    .select('id, title, class_level, audience_type, target_exam, subject, chapter, duration_minutes, total_marks, attempt_limit, questions')
     .eq('is_published', true)
     .order('class_level', { ascending: true });
 
