@@ -108,6 +108,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
         let restoredSession = data.session;
         const restoredStudent = restoredSession?.user.user_metadata?.account_type === 'student';
+        // OAuth return for an existing student may start in a fresh tab session.
+        // Only an Auth-server-confirmed Google identity can initialize the tab marker.
+        // This marker never grants a database role or changes lifecycle status.
+        if (restoredSession && restoredStudent && !hasStudentTabSession(restoredSession.user.id)) {
+          let googleCallback=false;
+          try {
+            googleCallback=import.meta.env.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED==='true' &&
+              window.sessionStorage.getItem('ksol.student-google.callback')==='1';
+          } catch { /* Fail closed. */ }
+          if(googleCallback){
+            const {data:confirmed,error:confirmationError}=await client.auth.getUser();
+            const verified=confirmed.user?.identities?.some(identity=>identity.provider==='google' &&
+              (identity.identity_data?.email_verified===true||identity.identity_data?.email_verified==='true'));
+            if(!confirmationError&&confirmed.user?.id===restoredSession.user.id&&verified){
+              setStudentTabSession(restoredSession.user.id);
+            }
+          }
+        }
         if (restoredSession && restoredStudent && !hasStudentTabSession(restoredSession.user.id)) {
           clearStudentTabSession();
           await client.auth.signOut({ scope: 'local' });
