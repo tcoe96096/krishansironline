@@ -202,8 +202,10 @@ const MainApp: React.FC = () => {
     const targetPath = `${basePath}${pageToPath[targetPage]}`;
     const testClass = targetPage === 'tests' && filterClass && ['6', '7', '8', '9', '10', '11', '12'].includes(filterClass) ? filterClass as ClassLevel : undefined;
     if (targetPage === 'tests') setSelectedClassForTests(testClass);
-    const destination = testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : targetPath;
-    if (targetPage === 'tests' ? window.location.pathname + window.location.search !== destination : window.location.pathname !== targetPath) window.history.pushState(null, '', destination);
+    const studentPanel=targetPage==='studentDashboard'&&filterClass&&['overview','study','tests','results','updates','profile','settings'].includes(filterClass)?filterClass:undefined;
+    const destination = testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPath;
+    if (targetPage==='tests'||targetPage==='studentDashboard' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
+    if(targetPage==='studentDashboard')window.dispatchEvent(new Event('ksol:student-panel'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
