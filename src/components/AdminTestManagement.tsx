@@ -150,7 +150,6 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const [original,setOriginal]=useState<SavedTestPoster|null>(null);
   const [originalUrl,setOriginalUrl]=useState('');
   const [storageBusy,setStorageBusy]=useState(true);
-  const [shareFallback,setShareFallback]=useState(false);
   const [renderVersion,setRenderVersion]=useState(0);
   useEffect(()=>{
     let active=true;setOriginal(null);setStorageBusy(true);
@@ -203,7 +202,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   // Restore a share-ready poster after upload, QR placement, refresh or test-link changes.
   useEffect(()=>{
     let active=true;
-    setPoster(null);setShareFallback(false);
+    setPoster(null);
     if(!original?.area||original.testId!==test.id||storageBusy){setBusy(false);return;}
     setBusy(true);
     void createTestPoster(test,original).then(blob=>{
@@ -214,33 +213,43 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
     .finally(()=>{if(active)setBusy(false);});
     return()=>{active=false;};
   },[original,storageBusy,url,renderVersion]);
+  const copyCaption=async():Promise<boolean>=>{
+    try{await navigator.clipboard.writeText(message);return true;}
+    catch{
+      // Older desktop browsers can still copy plain text in a direct click.
+      const field=document.createElement('textarea');field.value=message;
+      field.style.position='fixed';field.style.left='-9999px';document.body.appendChild(field);
+      try{field.focus();field.select();return document.execCommand('copy');}
+      catch{return false;}finally{field.remove();}
+    }
+  };
   const sharePoster = async () => {
     if(!poster)return;
     const data:ShareData={files:[poster],text:message};
+    // Start clipboard copying while the click still has user activation.
+    // Do not await it before navigator.share, which also needs activation.
+    const captionCopy=copyCaption();
     try{
       if(!navigator.share||(navigator.canShare&&!navigator.canShare(data))){
-        setShareFallback(true);
-        setFeedback('यह ब्राउज़र फोटो और विवरण एक साथ भेजने की सुविधा नहीं देता। नीचे Download Poster और Copy Details से WhatsApp में फोटो के साथ विवरण भेजें।');
+        const copied=await captionCopy;
+        setFeedback(copied?'पूरा विवरण कॉपी हो गया। Download Poster से फोटो सेव करें, WhatsApp में फोटो लगाएँ और कैप्शन पेस्ट करें।':'इस ब्राउज़र में संयुक्त शेयरिंग उपलब्ध नहीं है। नीचे संदेश कॉपी करके पोस्टर के साथ भेजें।');
         return;
       }
       await navigator.share(data);
-      setFeedback('Share menu opened. Choose WhatsApp; check the full details in the caption before sending.');
+      const copied=await captionCopy;
+      setFeedback(copied?'Share menu opened. विवरण भी कॉपी है। यदि WhatsApp में कैप्शन खाली है, फोटो भेजने से पहले Paste करें।':'Share menu opened. यदि WhatsApp में विवरण नहीं दिखे तो नीचे Copy Caption दबाकर फोटो के कैप्शन में पेस्ट करें।');
     }catch(e){
       if(e instanceof Error&&e.name==='AbortError')return;
-      setShareFallback(true);
-      setFeedback('Combined sharing is unavailable. Use Download Poster and Copy Details below.');
+      const copied=await captionCopy;
+      setFeedback(copied?'संयुक्त शेयर उपलब्ध नहीं है। विवरण कॉपी है; पोस्टर डाउनलोड करके WhatsApp में कैप्शन पेस्ट करें।':'संयुक्त शेयर उपलब्ध नहीं है। Download Poster और Copy Caption का उपयोग करें।');
     }
   };
   const prepareWhatsApp=()=>{
     if(!poster||!posterUrl)return;
-    // Browser file attachment requires user interaction; prepare the image and caption
-    // without sending anything or claiming that WhatsApp has attached the file.
+    const copied=copyCaption();
     const link=document.createElement('a');link.href=posterUrl;link.download=poster.name;
     document.body.appendChild(link);link.click();link.remove();
-    void (async()=>{
-      try{await navigator.clipboard.writeText(message);setFeedback('Poster download requested and full test details copied. Open WhatsApp, attach the poster and paste the details as caption.');}
-      catch{setFeedback('Poster download requested. Copy the full details using Copy Details or the message preview.');}
-    })();
+    void copied.then(ok=>setFeedback(ok?'Poster download requested. पूरा विवरण कॉपी है। WhatsApp में फोटो लगाकर कैप्शन पेस्ट करें।':'Poster download requested. नीचे दिए कैप्शन को चुनकर कॉपी करें।'));
   };
   const actionClass = 'inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100';
   return <div className="w-full min-w-0 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
@@ -273,15 +282,17 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
         <button type="button" onClick={()=>void sharePoster()} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white">Share Poster + Details</button>
         <a href={posterUrl} download={poster.name} className={actionClass}>Download Poster</a>
       </div>
-      <p className="mt-2 text-xs text-slate-600">Share includes the poster, complete bilingual test details, direct test link and website promotion. Choose WhatsApp in the device share menu.</p>
-      {shareFallback&&<div className="mt-2 space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-2">
-        <p className="text-xs text-amber-900">Desktop / unsupported browser: prepare the poster and caption, then attach the image in WhatsApp and paste the caption. Websites cannot automatically attach an image through a WhatsApp text link.</p>
+      <p className="mt-2 text-xs text-slate-600">Share Poster + Details sends both to the device share menu and copies the caption. WhatsApp may ignore shared text; check the caption before sending.</p>
+      <div className="mt-2 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-2">
+        <p className="text-xs font-semibold text-slate-800">WhatsApp caption / पूरा टेस्ट संदेश</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={prepareWhatsApp} className={actionClass}>Download Poster + Copy Details</button>
-          <button type="button" onClick={()=>void copy(message,'Details')} className={actionClass}>Copy Details</button>
+          <button type="button" onClick={()=>void copyCaption().then(ok=>setFeedback(ok?'Caption copied. Paste it with the poster in WhatsApp.':'Select and copy the caption below.'))} className={actionClass}>Copy Caption</button>
           <a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" className={actionClass}>Open WhatsApp Web</a>
         </div>
-      </div>}
+        <textarea readOnly aria-label="Full WhatsApp poster caption" value={message} onFocus={e=>e.currentTarget.select()} rows={5} className="block w-full rounded-lg border border-slate-200 bg-white p-2 text-xs"/>
+        <p className="text-xs text-slate-600">Desktop: attach the downloaded poster, paste the caption and send. Mobile: if the caption is missing after sharing, paste the copied message.</p>
+      </div>
     </div>}
     <details className="mt-2 text-xs text-slate-600"><summary className="cursor-pointer font-semibold">Message preview / संदेश देखें</summary><textarea readOnly aria-label="Share message" value={message} onFocus={e=>e.currentTarget.select()} rows={12} className="mt-2 w-full rounded-lg border border-emerald-200 bg-white p-2 text-xs"/></details>
     {feedback && <p role="status" className="mt-2 text-xs text-emerald-900">{feedback}</p>}
