@@ -52,164 +52,137 @@ const buildTestShare = (test: TestRow) => {
   return { url: url.href, message };
 };
 
-const POSTER_TEMPLATE_KEY = 'ksol-approved-qr-poster-v3';
-const loadPosterImage = (src: string): Promise<HTMLImageElement> => new Promise((resolve, reject) => {
-  const image=new Image(); image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Approved poster image could not be loaded.'));image.src=src;
+// Store the original image separately for each test; no shared poster or automatic rewriting.
+type PosterArea = {x:number;y:number;size:number};
+type SavedTestPoster = {testId:string;file:Blob;name:string;area:PosterArea|null};
+const POSTER_DB='ksol-per-test-posters-v1';
+const openPosterDB=():Promise<IDBDatabase>=>new Promise((resolve,reject)=>{
+  const request=indexedDB.open(POSTER_DB,1);
+  request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('posters'))request.result.createObjectStore('posters',{keyPath:'testId'});};
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error||new Error('Poster storage unavailable.'));
 });
-const readPosterTemplate=()=>{try{return localStorage.getItem(POSTER_TEMPLATE_KEY)||'';}catch{return '';}};
-const storePosterTemplate=async(file:File)=>{
-  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>10*1024*1024)throw new Error('PNG/JPG/WebP up to 10 MB required.');
+async function readTestPoster(testId:string):Promise<SavedTestPoster|null>{
+  const db=await openPosterDB();
+  try{return await new Promise((resolve,reject)=>{
+    const req=db.transaction('posters','readonly').objectStore('posters').get(testId);
+    req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
+  });}finally{db.close();}
+}
+async function writeTestPoster(testId:string,poster:SavedTestPoster|null):Promise<void>{
+  const db=await openPosterDB();
+  try{await new Promise<void>((resolve,reject)=>{
+    const tx=db.transaction('posters','readwrite');
+    const store=tx.objectStore('posters');
+    if(poster)store.put(poster);else store.delete(testId);
+    tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Poster save aborted.'));
+  });}finally{db.close();}
+}
+const loadPosterImage = (src:string):Promise<HTMLImageElement>=>new Promise((resolve,reject)=>{
+  const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Poster image could not be loaded.'));img.src=src;
+});
+async function withPosterImage<T>(file:Blob,fn:(image:HTMLImageElement)=>Promise<T>):Promise<T>{
   const url=URL.createObjectURL(file);
+  try{return await fn(await loadPosterImage(url));}finally{URL.revokeObjectURL(url);}
+}
+function squareArea(cx:number,cy:number,size:number,w:number,h:number):PosterArea{
+  const side=Math.max(1,Math.min(Math.round(size),w,h));
+  return {x:Math.max(0,Math.min(w-side,Math.round(cx-side/2))),y:Math.max(0,Math.min(h-side,Math.round(cy-side/2))),size:side};
+}
+async function detectPosterQR(image:HTMLImageElement):Promise<PosterArea|null>{
+  // Automatic detection when supported by the browser; never guess an arbitrary image layout.
+  type QRDetector={detect:(image:HTMLImageElement)=>Promise<Array<{boundingBox:{x:number;y:number;width:number;height:number}}>>};
+  const Detector=(window as unknown as {BarcodeDetector?:new(options:{formats:string[]})=>QRDetector}).BarcodeDetector;
+  if(!Detector)return null;
   try{
-    const img=await loadPosterImage(url);
-    if(!img.naturalWidth||!img.naturalHeight)throw new Error('Invalid image dimensions.');
-    const fit=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
-    const canvas=document.createElement('canvas');
-    canvas.width=Math.max(1,Math.round(img.naturalWidth*fit));
-    canvas.height=Math.max(1,Math.round(img.naturalHeight*fit));
-    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Image processing unavailable.');
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    try{localStorage.setItem(POSTER_TEMPLATE_KEY,canvas.toDataURL('image/png'));}catch{localStorage.setItem(POSTER_TEMPLATE_KEY,canvas.toDataURL('image/jpeg',.96));}
-  }finally{URL.revokeObjectURL(url);}
-};
-
-const createTestPoster=async(test:TestRow):Promise<Blob>=>{
-  const {url}=buildTestShare(test);
-  let artwork:HTMLImageElement|null=null;
-  const saved=readPosterTemplate();
-  try{artwork=await loadPosterImage(saved||import.meta.env.BASE_URL+'images/ksol-approved-qr-poster.png');}
-  catch{if(saved)throw new Error('Saved poster could not be opened. Choose another image or remove the saved template.');}
-  const QRCode=await import('qrcode');
-  // Render the actual test URL locally, including testId and class. Never retain
-  // the decorative QR in the reference artwork or call an external QR service.
-  const qr=document.createElement('canvas');
-  await QRCode.toCanvas(qr,url,{errorCorrectionLevel:'M',margin:4,scale:8,color:{dark:'#000000',light:'#ffffff'}});
-  await document.fonts.ready;
-  const ratio=artwork?artwork.naturalWidth/artwork.naturalHeight:0;
-  const modern=!!artwork&&Math.abs(ratio-4/5)<=.025;
-  const legacy=!!artwork&&Math.abs(ratio-2/3)<=.025;
-  const generic=!modern&&!legacy;
-  const canvas=document.createElement('canvas');
-  // Keep arbitrary artwork proportional and add a separate readable information area.
-  const fit=artwork?Math.min(1,1600/Math.max(artwork.naturalWidth,artwork.naturalHeight)):1;
-  const artworkWidth=artwork?Math.max(1,Math.round(artwork.naturalWidth*fit)):0;
-  const artworkHeight=artwork?Math.max(1,Math.round(artwork.naturalHeight*fit)):0;
-  const genericWidth=Math.max(1024,artworkWidth);
-  canvas.width=generic?genericWidth:1024;
-  canvas.height=generic?(artworkHeight+600):modern?1280:1536;
-  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Poster rendering unavailable.');
-  if(generic){ctx.fillStyle='#071c51';ctx.fillRect(0,0,canvas.width,canvas.height);if(artwork)ctx.drawImage(artwork,Math.floor((canvas.width-artworkWidth)/2),0,artworkWidth,artworkHeight);}
-  else if(artwork)ctx.drawImage(artwork,0,0,canvas.width,canvas.height);
-  const navy='#071c51',red='#a8000b',font='system-ui, "Noto Sans Devanagari", "Nirmala UI", sans-serif';
-  const paint=(x:number,y:number,w:number,h:number,top:string,bottom:string)=>{
-    const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
-  };
-  const label=(value:string,x:number,y:number,w:number,size:number,color:string)=>{
-    ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle=color;
-    let n=size;ctx.font='800 '+n+'px '+font;
-    while(ctx.measureText(value).width>w&&n>17){n--;ctx.font='800 '+n+'px '+font;}
-    let v=value;
-    if(ctx.measureText(v).width>w){const ch=Array.from(v);while(ch.length&&ctx.measureText(ch.join('')+'…').width>w)ch.pop();v=ch.join('')+'…';}
-    ctx.fillText(v,x,y,w);
-  };
-  if(generic){
-    const y=artworkHeight,w=canvas.width;
-    const group=test.audience_type==='competitive'?(test.target_exam||'Competitive Exam'):'CLASS '+String(test.class_level||'');
-    paint(0,y,w,600,'#071c51','#153d78');
-    paint(0,y,w,7,'#ffda6a','#e4aa23');
-    label('KRISHAN SIR ONLINE LEARNING',w/2,y+44,w-44,34,'#ffffff');
-    label('FREE ONLINE EDUCATION',w/2,y+85,w-44,26,'#ffda6a');
-    label(group+' • ONLINE TEST',w/2,y+133,w-44,38,'#ffffff');
-    label(test.title?.en||test.title?.hi||test.id,w/2,y+185,w-44,36,'#ffffff');
-    if(test.title?.hi&&test.title.hi!==test.title.en)label(test.title.hi,w/2,y+227,w-44,30,'#ffffff');
-    const qrSize=232, qrX=w-qrSize-35, leftW=qrX-52, leftX=26+leftW/2;
-    paint(24,y+256,leftW,64,'#fff5cf','#f4c344');
-    label(test.subject||group,leftX,y+288,leftW-16,32,navy);
-    label(String(test.questions?.length||0)+' Questions  •  '+String(test.total_marks)+' Marks',leftX,y+353,leftW-12,28,'#ffffff');
-    label(String(test.duration_minutes)+' Minutes • Online Practice',leftX,y+398,leftW-12,28,'#ffffff');
-    label('Free Study Material • Syllabus • Online Tests',leftX,y+446,leftW-12,25,'#ffffff');
-    label('krishansir.online',leftX,y+493,leftW-12,33,'#ffda6a');
-    const modules=qr.width/8,scale=Math.floor(qrSize/modules);
-    if(scale<2)throw new Error('Test URL too long for QR.');
-    const side=modules*scale;
-    ctx.fillStyle='#fff';ctx.fillRect(qrX,y+256,qrSize,qrSize);
-    ctx.save();ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(qr,qrX+Math.floor((qrSize-side)/2),y+256+Math.floor((qrSize-side)/2),side,side);
-    ctx.restore();
-    label('Scan to open test',qrX+qrSize/2,y+510,qrSize,22,'#ffda6a');
-    label('START YOUR PREPARATION TODAY',w/2,y+565,w-44,30,'#ffffff');
-    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Poster export failed.')),'image/png'));
-  }
-  if(modern){
-    // Approved 4:5 HTET poster layout: preserve the portrait, brand and website promotion.
-    // Replace the entire fixed HTET headline/details area so other tests never retain stale labels.
-    paint(16,240,574,554,'#f6faff','#dcecff');
-    ctx.strokeStyle='#d6a62a';ctx.lineWidth=3;ctx.strokeRect(19,243,568,548);
-    const group=test.audience_type==='competitive'?(test.target_exam||'Competitive Exam'):'CLASS '+String(test.class_level||'');
-    label(group,303,297,538,72,navy);
-    paint(28,343,550,58,'#ffdc57','#efb61e');label('ONLINE PRACTICE TEST',303,372,532,35,navy);
-    const wrapped=(value:string,y:number,size:number,color:string,maxLines:number)=>{
-      ctx.font='800 '+size+'px '+font;
-      const lines:string[]=[];let line='';
-      for(const word of value.split(/\s+/)){const next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>532){lines.push(line);line=word;}else line=next;}
-      if(line)lines.push(line);
-      const visible=lines.slice(0,maxLines);
-      if(lines.length>maxLines)visible[maxLines-1]+='…';
-      visible.forEach((v,i)=>label(v,303,y+i*(size+7),532,size,color));
-    };
-    wrapped(test.title?.en||test.title?.hi||test.id,438,29,navy,2);
-    wrapped(test.title?.hi||'',516,27,red,2);
-    label(test.subject||'',303,584,532,28,navy);
-    const details=[[String(test.questions?.length||0),'QUESTIONS'],[String(test.total_marks),'MARKS'],[String(test.duration_minutes),'MINUTES']];
-    details.forEach(([v,t],i)=>{const x=30+i*183;paint(x,615,176,112,'#ffffff','#eaf3ff');ctx.strokeStyle='#d5ac39';ctx.lineWidth=2;ctx.strokeRect(x,615,176,112);label(v,x+88,653,166,40,navy);label(t,x+88,699,166,19,navy);});
-    label('FREE ONLINE EDUCATION',303,759,534,30,navy);
-    // Replace the decorative QR in this approved layout with the actual test URL.
-    const modules=qr.width/8;const scale=Math.floor(211/modules);
-    if(scale<2)throw new Error('Test URL is too long for the poster QR area.');
-    const side=modules*scale;
-    ctx.fillStyle='#fff';ctx.fillRect(69,823,232,211);
-    ctx.save();ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(qr,69+Math.floor((232-side)/2),823+Math.floor((211-side)/2),side,side);
-    ctx.restore();
-    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Poster export failed.')),'image/png'));
-  }
-  // Preserve the original brand artwork, icons, portrait, CTA and borders.
-  paint(205,389,362,99,'#fffef5','#fff9e3');
-  label(test.title?.hi||test.title?.en||test.id,386,415,356,47,red);
-  label(test.title?.en||'',386,469,356,37,navy);
-  const cells=[
-    {x:25,w:172,v:test.audience_type==='competitive'?(test.target_exam||'Exam'):String(test.class_level),size:44},
-    {x:213,w:218,v:test.subject,size:30},
-    {x:443,w:164,v:String(test.questions?.length||0),size:47},
-    {x:620,w:168,v:String(test.total_marks),size:47},
-    {x:803,w:197,v:String(test.duration_minutes)+' मिनट',size:40}
-  ];
-  cells.forEach(({x,w,v,size})=>{
-    paint(x,581,w,57,'#fffdf6','#fffdf3');
-    label(v,x+w/2,610,w-8,size,red);
+    const codes=await new Detector({formats:['qr_code']}).detect(image);
+    if(codes.length!==1)return null;
+    const b=codes[0].boundingBox;
+    if(!b.width||!b.height)return null;
+    return squareArea(b.x+b.width/2,b.y+b.height/2,Math.max(b.width,b.height)*1.26,image.naturalWidth,image.naturalHeight);
+  }catch{return null;}
+}
+async function prepareTestPoster(testId:string,file:File):Promise<SavedTestPoster>{
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>10*1024*1024)throw new Error('PNG/JPG/WebP up to 10 MB required.');
+  return withPosterImage(file,async image=>{
+    if(!image.naturalWidth||!image.naturalHeight)throw new Error('Invalid image dimensions.');
+    const record={testId,file,name:file.name,area:await detectPosterQR(image)};
+    await writeTestPoster(testId,record);return record;
   });
-  // Replace the entire sample QR including its quiet zone. Use integer-sized
-  // QR modules, centered on white, so scanners can reliably decode the symbol.
-  ctx.fillStyle='#fff';ctx.fillRect(692,1128,149,145);
-  const modules=qr.width/8;
-  const scale=Math.floor(145/modules);
-  if(scale<2)throw new Error('Test URL is too long for the poster QR area.');
-  const side=modules*scale;
-  ctx.save();ctx.imageSmoothingEnabled=false;
-  ctx.drawImage(qr,692+Math.floor((149-side)/2),1128+Math.floor((145-side)/2),side,side);
-  ctx.restore();
-  // Keep public contact information correct and readable on every export.
-  paint(125,1334,268,44,'#fff','#fff');label('9812534934',259,1356,260,35,red);
-  paint(535,1334,447,44,'#fff','#fff');label('krishansir.online@gmail.com',758,1356,438,29,red);
-  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Poster export failed.')),'image/png'));
-};
+}
+async function createTestPoster(test:TestRow,record:SavedTestPoster):Promise<Blob>{
+  if(record.testId!==test.id)throw new Error('Poster belongs to another test.');
+  if(!record.area)throw new Error('Tap the QR space on the uploaded poster first.');
+  const area=record.area;
+  const {url}=buildTestShare(test);
+  return withPosterImage(record.file,async artwork=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=artwork.naturalWidth;canvas.height=artwork.naturalHeight;
+    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Poster rendering unavailable.');
+    // Exactly the original image dimensions and artwork. Only the QR square is changed.
+    ctx.drawImage(artwork,0,0);
+    const QRCode=await import('qrcode');
+    const qr=document.createElement('canvas');
+    await QRCode.toCanvas(qr,url,{errorCorrectionLevel:'M',margin:4,scale:8,color:{dark:'#000000',light:'#ffffff'}});
+    const modules=qr.width/8;
+    const scale=Math.floor(area.size/modules);
+    if(scale<2)throw new Error('QR space is too small to scan. Use a larger QR space on the original poster.');
+    const side=modules*scale;
+    ctx.fillStyle='#fff';ctx.fillRect(area.x,area.y,area.size,area.size);
+    ctx.save();ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(qr,area.x+Math.floor((area.size-side)/2),area.y+Math.floor((area.size-side)/2),side,side);
+    ctx.restore();
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Poster export failed.')),'image/png'));
+  });
+}
 
+const PosterAreaOutline:React.FC<{area:PosterArea;imageUrl:string}>=({area,imageUrl})=>{
+  const [dims,setDims]=useState<{w:number;h:number}|null>(null);
+  useEffect(()=>{let active=true;setDims(null);void loadPosterImage(imageUrl).then(img=>{if(active)setDims({w:img.naturalWidth,h:img.naturalHeight});}).catch(()=>{});return()=>{active=false;};},[imageUrl]);
+  if(!dims)return null;
+  return <span aria-hidden="true" className="pointer-events-none absolute border-2 border-dashed border-emerald-500 bg-white/10" style={{left:100*area.x/dims.w+'%',top:100*area.y/dims.h+'%',width:100*area.size/dims.w+'%',height:100*area.size/dims.h+'%'}}/>;
+};
 const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const [feedback, setFeedback] = useState('');
   const [poster, setPoster] = useState<File|null>(null);
   const [posterUrl, setPosterUrl] = useState('');
   const [busy, setBusy] = useState(false);
-  const [templateName,setTemplateName]=useState(()=>readPosterTemplate()?'Latest QR poster saved':'Optional template — default poster available');
+  const [original,setOriginal]=useState<SavedTestPoster|null>(null);
+  const [originalUrl,setOriginalUrl]=useState('');
+  const [storageBusy,setStorageBusy]=useState(true);
+  useEffect(()=>{
+    let active=true;setOriginal(null);setStorageBusy(true);
+    void readTestPoster(test.id).then(value=>{if(active)setOriginal(value);}).catch(()=>{if(active)setFeedback('Saved poster storage unavailable.');}).finally(()=>{if(active)setStorageBusy(false);});
+    return()=>{active=false;};
+  },[test.id]);
+  useEffect(()=>{
+    if(!original){setOriginalUrl('');return;}
+    const src=URL.createObjectURL(original.file);setOriginalUrl(src);
+    return()=>URL.revokeObjectURL(src);
+  },[original?.file]);
+  const uploadOriginal=async(file:File)=>{
+    setStorageBusy(true);setFeedback('');
+    try{const record=await prepareTestPoster(test.id,file);setOriginal(record);setPoster(null);setFeedback(record.area?'Poster saved. QR location detected automatically.':'Poster saved. Tap the empty QR space on the image below once.');}
+    catch(e){setFeedback(e instanceof Error?e.message:'Poster upload failed.');}
+    finally{setStorageBusy(false);}
+  };
+  const placeQR=async(event:React.MouseEvent<HTMLImageElement>)=>{
+    if(!original||storageBusy||busy)return;
+    const img=event.currentTarget,rect=img.getBoundingClientRect();
+    const x=(event.clientX-rect.left)/rect.width*img.naturalWidth,y=(event.clientY-rect.top)/rect.height*img.naturalHeight;
+    const size=original.area?.size||Math.round(Math.min(img.naturalWidth,img.naturalHeight)*.23);
+    const updated={...original,area:squareArea(x,y,size,img.naturalWidth,img.naturalHeight)};
+    setStorageBusy(true);
+    try{await writeTestPoster(test.id,updated);setOriginal(updated);setPoster(null);setFeedback('QR location saved. Generate Poster QR दबाएँ।');}
+    catch(e){setFeedback(e instanceof Error?e.message:'Could not save QR location.');}
+    finally{setStorageBusy(false);}
+  };
+  const removeOriginal=async()=>{
+    setStorageBusy(true);
+    try{await writeTestPoster(test.id,null);setOriginal(null);setPoster(null);setFeedback('Only this test’s poster was removed.');}
+    catch(e){setFeedback(e instanceof Error?e.message:'Could not remove poster.');}
+    finally{setStorageBusy(false);}
+  };
   const {url, message} = buildTestShare(test);
   useEffect(()=>{
     setPoster(null); setPosterUrl(''); setFeedback('');
@@ -230,7 +203,8 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const generate = async () => {
     setBusy(true);setFeedback('');
     try {
-      const blob=await createTestPoster(test);
+      if(!original)throw new Error('Upload the poster for this test first.');
+      const blob=await createTestPoster(test,original);
       setPoster(new File([blob],'KSOL-'+test.id.replace(/[^a-zA-Z0-9_-]/g,'-')+'.png',{type:'image/png'}));
       setFeedback('Poster तैयार है। Share Poster + Link या Download Poster चुनें।');
     }catch(e){setFeedback(e instanceof Error?e.message:'Poster तैयार नहीं हुआ।');}
@@ -259,15 +233,22 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
       <button type="button" onClick={()=>void copy(message,'Details')} className={actionClass}>Copy Details</button>
       <a href={url} target="_blank" rel="noopener noreferrer" className={actionClass}>Open Test</a>
       <a href={'https://wa.me/?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800">WhatsApp Text Share</a>
-      <button type="button" disabled={busy} onClick={()=>void generate()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{busy?'Generating…':'Generate Branded Poster'}</button>
+      <button type="button" disabled={busy||storageBusy||!original?.area} onClick={()=>void generate()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{busy?'Generating…':'Generate Poster QR'}</button>
     </div>
-    <details open={!readPosterTemplate()} className="mt-2 min-w-0 rounded-lg border border-sky-200 bg-white p-2 text-xs text-slate-600">
-      <summary className="cursor-pointer font-bold text-sky-900">Original Chat Poster / मूल स्वीकृत पोस्टर</summary>
-      <p className="mt-2">किसी भी आकार का PNG/JPG/WebP (10 MB तक) चुनें। आकार स्वतः पहचाना जाएगा। स्वीकृत 4:5 और 2:3 चैट डिजाइन में निर्धारित स्थान पर टेस्ट विवरण और QR बदले जाएँगे; अन्य आकारों में मूल चित्र के नीचे विवरण और QR जुड़ेंगे। ऐसे चित्र में पुराना QR या गलत टेस्ट विवरण न रखें। बिना अपलोड भी सामान्य पोस्टर उपलब्ध है।</p>
-      <input type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block w-full text-xs" onChange={async e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(!f)return;try{await storePosterTemplate(f);setTemplateName(f.name);setPoster(null);setFeedback('Template saved — image size detected automatically. Generate Branded Poster दबाएँ।');}catch(err){setFeedback(err instanceof Error?err.message:'Template save failed.');}}}/>
-      <p className="mt-1">{templateName}</p>
-      <button type="button" className="mt-2 text-xs font-bold text-sky-800 underline" onClick={()=>{try{localStorage.removeItem(POSTER_TEMPLATE_KEY);localStorage.removeItem('ksol-approved-qr-poster-layout-v1');setTemplateName('Optional template — default poster available');setPoster(null);setFeedback('Original poster हटाया गया। फिर से चुनें।');}catch{setFeedback('Template reset failed.');}}}>Remove saved template</button>
-    </details>
+    <div className="mt-2 min-w-0 rounded-lg border border-sky-200 bg-white p-2 text-xs text-slate-600">
+      <p className="font-bold text-sky-900">Poster for this test / इस टेस्ट का पोस्टर</p>
+      <p className="mt-1">किसी भी आकार का PNG/JPG/WebP (10 MB तक) अपलोड करें। केवल QR बदलेगा। बाकी डिजाइन, फोटो, टेक्स्ट और आकार बिल्कुल वही रहेंगे। इस ब्राउज़र में हर टेस्ट का पोस्टर अलग सुरक्षित रहेगा।</p>
+      <input type="file" accept="image/png,image/jpeg,image/webp" disabled={storageBusy||busy} className="mt-2 block w-full text-xs" onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void uploadOriginal(file);}}/>
+      {storageBusy&&<p className="mt-1">Loading / saving poster…</p>}
+      {original&&originalUrl&&<div className="mt-2 space-y-2"><p className="break-all font-semibold">{original.name}</p>
+        <p>{original.area?'QR position saved. Tap another empty space only if needed.':'QR स्थान अपने आप नहीं मिला। पोस्टर में खाली QR वाले स्थान पर एक बार क्लिक करें।'}</p>
+        <div className="relative mx-auto w-fit max-w-full">
+          <img src={originalUrl} alt="Original uploaded poster; tap QR space" onClick={e=>void placeQR(e)} className="block max-h-[420px] max-w-full cursor-crosshair rounded-lg"/>
+          {original.area&&<PosterAreaOutline area={original.area} imageUrl={originalUrl}/>}
+        </div>
+        <button type="button" disabled={storageBusy||busy} onClick={()=>void removeOriginal()} className="text-xs font-bold text-sky-800 underline disabled:opacity-50">Remove this test’s poster</button>
+      </div>}
+    </div>
     {poster && posterUrl && <div className="mt-3 rounded-lg border border-sky-200 bg-white p-3">
       <img src={posterUrl} alt="Branded online test promotion poster" className="mx-auto max-h-[420px] max-w-full rounded-lg object-contain"/>
       <div className="mt-2 flex flex-wrap gap-2">
