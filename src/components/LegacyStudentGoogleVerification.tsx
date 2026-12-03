@@ -59,6 +59,8 @@ export function LegacyStudentGoogleVerification({en,onDone}:{en:boolean;onDone:(
     try{
       const {data,error:failure}=await requireSupabase().auth.refreshSession();
       if(failure||data.user?.id!==user.id||!hasVerifiedGoogle(data.user))throw new Error('Verification not confirmed');
+      const {data:serverVerified,error:statusError}=await requireSupabase().rpc('ksol_my_google_verification');
+      if(statusError||serverVerified!==true)throw new Error('Server verification not confirmed');
       clearLegacyLink();onDone();
     }catch{setError(en?'Could not confirm Google verification. Please try again.':'Google सत्यापन की पुष्टि नहीं हो सकी। दोबारा प्रयास करें।');}
     finally{setBusy(false);}
