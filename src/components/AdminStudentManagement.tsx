@@ -135,6 +135,7 @@ export const AdminStudentManagement: React.FC = () => {
   const [demoIds,setDemoIds]=useState<Set<string>>(new Set());
   const [canMarkDemo,setCanMarkDemo]=useState(false);
   const [demoBusy,setDemoBusy]=useState(false);
+  const [deleteReview,setDeleteReview]=useState<{student:StudentRecord;eligible:boolean;blockers:string[];counts:Record<string,number>;auth_identity_exists:boolean}|null>(null);
   const [actionMessage,setActionMessage]=useState('');
   const detailRequest=useRef(0);
   const directoryRequest=useRef(0);
@@ -201,6 +202,16 @@ export const AdminStudentManagement: React.FC = () => {
       await loadDemoMarks();
       setActionMessage(next?'Demo account marked. No data has been deleted.':'Demo designation removed.');
     }catch(cause){setError(cause instanceof Error?cause.message:'Demo designation failed.');}
+    finally{setDemoBusy(false);}
+  };
+  const reviewDemoDelete=async(student:StudentRecord)=>{
+    if(!canMarkDemo||demoBusy||!demoIds.has(student.user_id))return;
+    setDemoBusy(true);setError('');setDeleteReview(null);
+    try{
+      const {data,error:failure}=await requireSupabase().rpc('ksol_admin_demo_delete_preflight',{p_student_id:student.user_id});
+      if(failure||!data||typeof data.eligible!=='boolean')throw new Error('Could not check demo account deletion.');
+      setDeleteReview({student,eligible:data.eligible,blockers:data.blockers??[],counts:data.counts??{},auth_identity_exists:data.auth_identity_exists===true});
+    }catch(cause){setError(cause instanceof Error?cause.message:'Deletion check failed.');}
     finally{setDemoBusy(false);}
   };
   const loadInsights = useCallback(async () => {
@@ -450,13 +461,14 @@ export const AdminStudentManagement: React.FC = () => {
                 <td className="max-w-[190px] truncate px-4 py-3 font-medium text-slate-700" title={student.school_name}>{student.school_name}</td>
                 <td className="px-4 py-3 text-slate-600">{[student.district, student.state].filter(Boolean).join(', ') || '—'}<p className="mt-1 text-[10px] text-slate-400">{student.locality_name || 'Location not provided'}</p></td>
                 <td className="px-4 py-3 text-slate-500">{dateLabel(student.created_at)}</td>
-                <td className="px-4 py-3 text-right"><div className="flex flex-wrap items-center justify-end gap-1.5"><button type="button" onClick={() => void openStudent(student)} className="inline-flex items-center gap-1.5 rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-[10px] font-extrabold text-sky-900 transition hover:border-sky-300 hover:bg-sky-100"><Eye className="h-3.5 w-3.5" /> View Details <ArrowUpRight className="h-3 w-3" /></button><button type="button" disabled={student.account_status==='deleted'||!!deletingId} onClick={()=>void openStudent(student,true)} className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 font-bold text-slate-700 disabled:opacity-50"><Pencil className="h-3.5 w-3.5"/>Edit</button>{student.account_status==='deleted'?<span className="rounded-lg bg-slate-100 px-2 py-1 font-bold text-slate-600">In Trash</span>:<button type="button" disabled={!!deletingId} onClick={()=>void quickDelete(student)} className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-2 font-bold text-rose-700 disabled:opacity-50"><Trash2 className="h-3.5 w-3.5"/>{deletingId===student.user_id?'Moving…':'Quick Delete'}</button>}{canMarkDemo&&<button type="button" disabled={demoBusy} onClick={()=>void toggleDemo(student)} className="rounded-lg border border-amber-200 px-2.5 py-2 text-[10px] font-bold text-amber-800 disabled:opacity-50">{demoIds.has(student.user_id)?'Remove Demo tag':'Mark Demo'}</button>}</div></td>
+                <td className="px-4 py-3 text-right"><div className="flex flex-wrap items-center justify-end gap-1.5"><button type="button" onClick={() => void openStudent(student)} className="inline-flex items-center gap-1.5 rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-[10px] font-extrabold text-sky-900 transition hover:border-sky-300 hover:bg-sky-100"><Eye className="h-3.5 w-3.5" /> View Details <ArrowUpRight className="h-3 w-3" /></button><button type="button" disabled={student.account_status==='deleted'||!!deletingId} onClick={()=>void openStudent(student,true)} className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 font-bold text-slate-700 disabled:opacity-50"><Pencil className="h-3.5 w-3.5"/>Edit</button>{student.account_status==='deleted'?<span className="rounded-lg bg-slate-100 px-2 py-1 font-bold text-slate-600">In Trash</span>:<button type="button" disabled={!!deletingId} onClick={()=>void quickDelete(student)} className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-2 font-bold text-rose-700 disabled:opacity-50"><Trash2 className="h-3.5 w-3.5"/>{deletingId===student.user_id?'Moving…':'Quick Delete'}</button>}{canMarkDemo&&<button type="button" disabled={demoBusy} onClick={()=>void toggleDemo(student)} className="rounded-lg border border-amber-200 px-2.5 py-2 text-[10px] font-bold text-amber-800 disabled:opacity-50">{demoIds.has(student.user_id)?'Remove Demo tag':'Mark Demo'}</button>}{canMarkDemo&&demoIds.has(student.user_id)&&<button type="button" disabled={demoBusy} onClick={()=>void reviewDemoDelete(student)} className="rounded-lg border border-rose-200 px-2.5 py-2 text-[10px] font-bold text-rose-700 disabled:opacity-50">Review Permanent Delete</button>}</div></td>
               </tr>)}</tbody>
             </table></div>}
           {!loading && loadedKey===queryKey && students.length < matchingTotal && <div className="border-t border-slate-100 p-4 text-center"><button type="button" onClick={() => void loadStudents(students.length)} disabled={loadingMore||loading} className="inline-flex items-center gap-2 rounded-xl bg-[#082d65] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-sky-900 disabled:opacity-50">{loadingMore && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{loadingMore ? 'Loading…' : 'Load More Students'}</button></div>}
         </div>
       </div>
 
+      {deleteReview&&<div role="dialog" aria-modal="true" aria-label="Review demo deletion" className="fixed inset-0 z-[90] grid place-items-center bg-slate-950/50 p-4"><div className="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-xl space-y-3"><h3 className="font-extrabold text-slate-900">Permanent Delete — Review</h3><p className="text-sm font-bold">{deleteReview.student.student_name} · Class {deleteReview.student.class_level} · Roll {deleteReview.student.roll_no}</p><p className="text-xs text-slate-600">Account data checked by the server. No data has been deleted.</p><dl className="grid grid-cols-2 gap-2 text-xs">{Object.entries(deleteReview.counts).map(([key,value])=><div key={key} className="rounded-lg bg-slate-50 p-2"><dt>{key.replaceAll('_',' ')}</dt><dd className="font-extrabold">{value}</dd></div>)}</dl><p className="text-xs">Login identity: {deleteReview.auth_identity_exists?'Present':'Absent'}</p>{deleteReview.blockers.length>0?<div className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900"><strong>Blocked:</strong> {deleteReview.blockers.map(b=>b.replaceAll('_',' ')).join(', ')}</div>:<p className="text-xs font-bold text-emerald-800">Preflight checks passed.</p>}<p className="text-xs text-slate-500">Permanent deletion execution is not enabled yet.</p><button type="button" onClick={()=>setDeleteReview(null)} className="w-full rounded-lg bg-slate-800 py-2 text-sm font-bold text-white">Close</button></div></div>}
       {selectedStudent && <div className="fixed inset-0 z-[80] flex justify-end bg-slate-950/50 backdrop-blur-[2px]" onMouseDown={event => { if (event.target === event.currentTarget) closeStudent(); }}>
         <aside className="flex h-full w-full max-w-2xl flex-col overflow-hidden bg-[#f7f9fc] shadow-2xl">
           <div className="relative shrink-0 bg-gradient-to-r from-[#082d65] to-[#0e668d] px-5 py-5 text-white sm:px-7">
