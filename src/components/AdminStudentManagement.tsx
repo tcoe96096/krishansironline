@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Activity, AlertCircle, ArrowUpRight, BookOpen, CalendarDays, ChevronDown,
   ClipboardList, Download, Eye, GraduationCap, Loader2, MapPin, Pencil,
-  RefreshCw, Save, Search, Trophy, Users, X,
+  RefreshCw, Save, Search, Trophy, Users, X, Trash2,
 } from 'lucide-react';
 import { requireSupabase } from '../lib/supabase';
 import { AdminProAnalytics } from './AdminProAnalytics';
@@ -16,6 +16,9 @@ type StudentRecord = {
   school_name: string;
   created_at: string;
   updated_at?: string;
+  account_status?: 'active'|'suspended'|'deleted';
+  approval_status?: 'pending'|'approved'|'rejected';
+  purge_after?: string|null;
   country?: string | null;
   state?: string | null;
   district?: string | null;
@@ -128,6 +131,8 @@ export const AdminStudentManagement: React.FC = () => {
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<ProfileForm | null>(null);
   const [saving, setSaving] = useState(false);
+  const [deletingId,setDeletingId]=useState<string|null>(null);
+  const [actionMessage,setActionMessage]=useState('');
   const detailRequest=useRef(0);
   const directoryRequest=useRef(0);
   const term=search.trim();
@@ -143,7 +148,7 @@ export const AdminStudentManagement: React.FC = () => {
     try {
       const client=requireSupabase();
       let query=client.from('student_profiles')
-        .select('user_id,student_name,class_level,roll_no,school_name,created_at,updated_at,country,state,district,area_type,locality_name,pin_code',{count:'exact'});
+        .select('user_id,student_name,class_level,roll_no,school_name,created_at,updated_at,country,state,district,area_type,locality_name,pin_code,account_status,approval_status,purge_after',{count:'exact'});
       if(classFilter!=='all')query=query.eq('class_level',classFilter);
       if(districtFilter==='Not provided')query=query.or('district.is.null,district.eq.""');
       else if(districtFilter!=='all')query=query.eq('district',districtFilter);
@@ -228,13 +233,13 @@ export const AdminStudentManagement: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
-  const openStudent = async (student: StudentRecord) => {
+  const openStudent = async (student: StudentRecord, editNow=false) => {
     const request=++detailRequest.current;
     setSaving(false);
     setSelectedStudent(student);
     setForm(profileToForm(student));
     setDetailTab('overview');
-    setEditing(false);
+    setEditing(editNow);
     setDetailLoading(true);
     setDetailError('');
     setStudentAttempts([]);
@@ -261,6 +266,30 @@ export const AdminStudentManagement: React.FC = () => {
     } finally {
       if(request===detailRequest.current)setDetailLoading(false);
     }
+  };
+
+  // Quick delete is the existing audited, recoverable lifecycle transition.
+  // It never deletes Auth identities, test attempts or other academic records.
+  const quickDelete=async(student:StudentRecord)=>{
+    if(deletingId||student.account_status==='deleted')return;
+    const reason=window.prompt('Quick Delete reason for '+student.student_name+' (e.g. Demo account):','');
+    if(!reason?.trim())return;
+    if(reason.trim().length>240){setError('Deletion reason must be 240 characters or fewer.');return;}
+    if(!window.confirm('Move '+student.student_name+' · Class '+student.class_level+' · Roll '+student.roll_no+' to Trash? Login will be blocked. Academic records are retained for recovery.'))return;
+    setDeletingId(student.user_id);setError('');setActionMessage('');
+    try{
+      const client=requireSupabase();
+      const {data:auth,error:authError}=await client.auth.getUser();
+      if(authError||!auth.user||auth.user.id===student.user_id)throw new Error('A different authorized administrator is required.');
+      const {data:admin,error:roleError}=await client.rpc('is_admin');
+      if(roleError||admin!==true)throw new Error('Admin permission required.');
+      const {data:updated,error:failure}=await client.from('student_profiles').update({account_status:'deleted',deleted_by:auth.user.id,deletion_reason:reason.trim()}).eq('user_id',student.user_id).eq('account_status',student.account_status||'active').eq('updated_at',student.updated_at||'').select('user_id,account_status,purge_after').single();
+      if(failure||updated?.account_status!=='deleted')throw new Error('Record changed or deletion failed. Refresh and retry.');
+      if(selectedStudent?.user_id===student.user_id)closeStudent();
+      setActionMessage('Account moved to Trash. Restore it from Student Governance → Account Lifecycle if needed.');
+      await loadStudents(0);await loadInsights();
+    }catch(cause){setError(cause instanceof Error?cause.message:'Quick Delete failed. No permanent deletion was requested.');}
+    finally{setDeletingId(null);}
   };
 
   const saveProfile = async () => {
@@ -291,8 +320,8 @@ export const AdminStudentManagement: React.FC = () => {
         pin_code: form.pin_code.trim() || null,
       };
       const { data, error: updateError } = await client.from('student_profiles')
-        .update(updates).eq('user_id', selectedStudent.user_id)
-        .select('user_id,student_name,class_level,roll_no,school_name,created_at,updated_at,country,state,district,area_type,locality_name,pin_code')
+        .update(updates).eq('user_id', selectedStudent.user_id).eq('updated_at',selectedStudent.updated_at||'').neq('account_status','deleted')
+        .select('user_id,student_name,class_level,roll_no,school_name,created_at,updated_at,country,state,district,area_type,locality_name,pin_code,account_status,approval_status,purge_after')
         .single();
       if (updateError) throw updateError;
       const updated = data as StudentRecord;
@@ -371,11 +400,12 @@ export const AdminStudentManagement: React.FC = () => {
         </div>
       </div>
 
+      {actionMessage&&<p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">{actionMessage}</p>}
       {error && <div role="alert" className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /><span>{error}</span></div>}
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
-          <div><h3 className="text-sm font-extrabold text-slate-900">Student Directory</h3><p className="mt-1 text-xs text-slate-500">प्रोफाइल, टेस्ट प्रदर्शन और अध्ययन प्रगति देखने के लिए View Details चुनें।</p></div>
+          <div><h3 className="text-sm font-extrabold text-slate-900">Student Directory</h3><p className="mt-1 text-xs text-slate-500">View Details, Edit और Quick Delete सीधे प्रत्येक विद्यार्थी के सामने उपलब्ध हैं। Quick Delete से खाता Trash में जाता है; डेटा स्थायी रूप से नहीं मिटता।</p></div>
           <div className="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-500"><span className="rounded-lg bg-slate-100 px-3 py-2">{filteredStudents.length} shown</span><span className="rounded-lg bg-slate-100 px-3 py-2">{filteredStudents.length} loaded / {loadedKey===queryKey?matchingTotal:'…'} matching</span></div>
         </div>
         <div className="mt-4 grid gap-2 md:grid-cols-[1fr_170px_190px]">
@@ -394,7 +424,7 @@ export const AdminStudentManagement: React.FC = () => {
                 <td className="max-w-[190px] truncate px-4 py-3 font-medium text-slate-700" title={student.school_name}>{student.school_name}</td>
                 <td className="px-4 py-3 text-slate-600">{[student.district, student.state].filter(Boolean).join(', ') || '—'}<p className="mt-1 text-[10px] text-slate-400">{student.locality_name || 'Location not provided'}</p></td>
                 <td className="px-4 py-3 text-slate-500">{dateLabel(student.created_at)}</td>
-                <td className="px-4 py-3 text-right"><button type="button" onClick={() => void openStudent(student)} className="inline-flex items-center gap-1.5 rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-[10px] font-extrabold text-sky-900 transition hover:border-sky-300 hover:bg-sky-100"><Eye className="h-3.5 w-3.5" /> View Details <ArrowUpRight className="h-3 w-3" /></button></td>
+                <td className="px-4 py-3 text-right"><div className="flex flex-wrap items-center justify-end gap-1.5"><button type="button" onClick={() => void openStudent(student)} className="inline-flex items-center gap-1.5 rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-[10px] font-extrabold text-sky-900 transition hover:border-sky-300 hover:bg-sky-100"><Eye className="h-3.5 w-3.5" /> View Details <ArrowUpRight className="h-3 w-3" /></button><button type="button" disabled={student.account_status==='deleted'||!!deletingId} onClick={()=>void openStudent(student,true)} className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 font-bold text-slate-700 disabled:opacity-50"><Pencil className="h-3.5 w-3.5"/>Edit</button>{student.account_status==='deleted'?<span className="rounded-lg bg-slate-100 px-2 py-1 font-bold text-slate-600">In Trash</span>:<button type="button" disabled={!!deletingId} onClick={()=>void quickDelete(student)} className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-2 font-bold text-rose-700 disabled:opacity-50"><Trash2 className="h-3.5 w-3.5"/>{deletingId===student.user_id?'Moving…':'Quick Delete'}</button>}</div></td>
               </tr>)}</tbody>
             </table></div>}
           {!loading && loadedKey===queryKey && students.length < matchingTotal && <div className="border-t border-slate-100 p-4 text-center"><button type="button" onClick={() => void loadStudents(students.length)} disabled={loadingMore||loading} className="inline-flex items-center gap-2 rounded-xl bg-[#082d65] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-sky-900 disabled:opacity-50">{loadingMore && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{loadingMore ? 'Loading…' : 'Load More Students'}</button></div>}
