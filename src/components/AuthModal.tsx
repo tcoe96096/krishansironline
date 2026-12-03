@@ -39,6 +39,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const en = language === 'en';
 
   if (!isOpen) return null;
+  const completingRegistration=googleStudentEnabled&&!!user&&!profile&&!isAdmin&&!legacyCheck&&!legacyLinkPending();
 
   const googleLogin=async()=>{setBusy(true);setError('');try{await startStudentGoogle();}catch{setError(en?'Google sign-in unavailable. Try again.':'Google लॉगिन उपलब्ध नहीं है। फिर प्रयास करें।');setBusy(false);}};
   const switchMode = (nextMode: 'login' | 'register') => {
@@ -138,7 +139,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4" role="dialog" aria-modal="true" aria-label={en ? 'Student account' : 'विद्यार्थी खाता'}>
-      <div className="relative flex max-h-[100dvh] min-h-[100dvh] w-full max-w-6xl flex-col overflow-hidden bg-white shadow-2xl sm:min-h-0 sm:max-h-[92vh] sm:flex-row sm:rounded-[1.5rem]">
+      <div className={"relative flex max-h-[100dvh] w-full flex-col overflow-hidden bg-white shadow-2xl sm:min-h-0 sm:max-h-[92dvh] sm:flex-row sm:rounded-[1.5rem] "+(completingRegistration?"min-h-[100dvh] max-w-[650px]":"min-h-[100dvh] max-w-6xl")}>
         <button onClick={() => {clearStudentGoogleCallback();onClose('cancel');}} className="absolute right-3 top-3 z-30 rounded-full bg-white/15 p-2.5 text-white ring-1 ring-white/30 transition hover:bg-white/25" aria-label="Close"><X className="h-5 w-5" /></button>
 
         {!user && <aside className="relative hidden w-[30%] shrink-0 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#102b50] via-[#123f68] to-[#087f89] p-6 text-white lg:flex">
@@ -159,17 +160,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         </aside>}
 
         <main className="flex min-h-0 min-w-0 flex-1 flex-col bg-[#f7fafc]">
-          <header className="shrink-0 bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 pb-3 pt-3 text-white sm:bg-white sm:px-7 sm:pb-2 sm:pt-5 sm:text-slate-900">
-            <div className="flex items-center gap-3 sm:hidden">
+          <header className="shrink-0 bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 pb-4 pt-4 pr-16 text-white sm:px-7 sm:pb-5 sm:pt-5 sm:pr-16">
+            <div className={"flex items-center gap-3 "+(completingRegistration?"":"sm:hidden")}>
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15"><GraduationCap className="h-6 w-6" /></div>
               <div><p className="text-[9px] font-bold tracking-[.18em] text-teal-100">KRISHAN SIR</p><p className="text-sm font-extrabold">ONLINE LEARNING</p></div>
             </div>
-            <p className="mt-3 text-xs font-bold uppercase tracking-[.16em] text-teal-300 sm:text-teal-700">{user ? (en ? 'Student Portal' : 'विद्यार्थी पोर्टल') : (en ? 'Your learning space' : 'आपका अध्ययन पोर्टल')}</p>
-            <h2 className="mt-1 text-2xl font-black sm:text-3xl">{user ? (en ? 'Student Dashboard' : 'विद्यार्थी डैशबोर्ड') : mode === 'login' ? (en ? 'Sign in to continue' : 'लॉगिन करके आगे बढ़ें') : (en ? 'Create student account' : 'विद्यार्थी खाता बनाएँ')}</h2>
-            <p className="mt-1 text-xs text-blue-100 sm:text-slate-500">{user ? (en ? 'Your learning, progress and results in one place.' : 'आपकी पढ़ाई, प्रगति और परिणाम एक ही जगह।') : mode === 'login' ? (en ? 'Access your classes, tests and learning progress.' : 'अपनी कक्षाओं, टेस्ट और अध्ययन प्रगति तक पहुँचें।') : (en ? 'A few simple steps to set up your account.' : 'अपना खाता बनाने के लिए कुछ आसान चरण।')}</p>
+            <p className="mt-3 text-xs font-bold uppercase tracking-[.16em] text-teal-200">{completingRegistration ? (en ? 'ACCOUNT REGISTRATION' : 'खाता पंजीकरण') : user ? (en ? 'Student Portal' : 'विद्यार्थी पोर्टल') : (en ? 'Your learning space' : 'आपका अध्ययन पोर्टल')}</p>
+            <h2 className="mt-1 text-[26px] font-bold leading-tight !text-white">{completingRegistration ? (en ? 'Create Your Account' : 'अपना खाता बनाएँ') : user ? (en ? 'Student Dashboard' : 'विद्यार्थी डैशबोर्ड') : mode === 'login' ? (en ? 'Sign in to continue' : 'लॉगिन करके आगे बढ़ें') : (en ? 'Create student account' : 'विद्यार्थी खाता बनाएँ')}</h2>
+            <p className="mt-1 text-sm leading-relaxed !text-blue-100">{completingRegistration ? (en ? 'Learn • Practice • Achieve' : 'सीखें • अभ्यास करें • आगे बढ़ें') : user ? (en ? 'Your learning, progress and results in one place.' : 'आपकी पढ़ाई, प्रगति और परिणाम एक ही जगह।') : mode === 'login' ? (en ? 'Access your classes, tests and learning progress.' : 'अपनी कक्षाओं, टेस्ट और अध्ययन प्रगति तक पहुँचें।') : (en ? 'A few simple steps to set up your account.' : 'अपना खाता बनाने के लिए कुछ आसान चरण।')}</p>
           </header>
 
-          <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-3 sm:px-6 sm:pb-5 sm:pt-3">
+          <div className={"min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-3 sm:px-6 sm:pb-5 sm:pt-3 "+(completingRegistration?"bg-slate-100":"")}>
             {!configured && <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{en ? 'Supabase environment variables are not configured for this deployment yet.' : 'इस deployment में Supabase environment variables अभी configure नहीं हैं।'}</p>}
 
             {legacyGoogleVerificationEnabled&&(legacyLinkPending()||legacyCheck)&&(loading||profileLoading||adminLoading)? <p role="status">{en?'Checking student account…':'विद्यार्थी खाते की जाँच हो रही है…'}</p> : legacyGoogleVerificationEnabled&&user&&(legacyLinkPending()||legacyCheck||(!isAdmin&&profile?.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user))) ? <LegacyStudentGoogleVerification en={en} onDone={()=>{clearLegacyLink();setLegacyCheck(false);onClose('success');}}/> : googleStudentEnabled&&studentGoogleCallbackPending()&&loading ? <p role="status">{en?'Checking sign-in…':'लॉगिन की जाँच हो रही है…'}</p> : googleStudentEnabled&&user&&(!profile||studentGoogleCallbackPending()) ? <GoogleStudentRegistration en={en} onDone={()=>{clearStudentGoogleCallback();onClose('success');}}/> : user ? (
@@ -259,7 +260,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
             {error && <p role="alert" className="mx-auto mt-4 max-w-2xl rounded-xl border border-rose-100 bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
             {message && <p role="status" className="mx-auto mt-4 max-w-2xl rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}
-            <p className="mx-auto mt-5 flex max-w-2xl items-start gap-2 border-t border-slate-200 pt-4 text-[11px] leading-relaxed text-slate-500"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />{en ? 'Your session is stored by Supabase Auth on this device. Student data access is controlled separately by database security policies.' : 'आपका session इस डिवाइस पर Supabase Auth द्वारा सुरक्षित रखा जाता है। विद्यार्थी डेटा की पहुँच अलग database security policies से नियंत्रित होगी।'}</p>
+            <p className="mx-auto mt-5 flex max-w-2xl items-start gap-2 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-600"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />{en ? 'Your session is stored by Supabase Auth on this device. Student data access is controlled separately by database security policies.' : 'आपका session इस डिवाइस पर Supabase Auth द्वारा सुरक्षित रखा जाता है। विद्यार्थी डेटा की पहुँच अलग database security policies से नियंत्रित होगी।'}</p>
           </div>
         </main>
       </div>
