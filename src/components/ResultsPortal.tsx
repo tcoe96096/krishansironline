@@ -116,7 +116,7 @@ export const ResultsPortal: React.FC = () => {
             <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
               <div>
                 <p className="font-bold text-slate-900">{profile?.student_name || (isEnglish ? 'Student account' : 'विद्यार्थी खाता')}</p>
-                {profile && <p className="text-xs text-slate-600">{isEnglish ? 'Class' : 'कक्षा'} {profile.class_level}</p>}
+                {profile && <p className="text-xs text-slate-600">{profile.learner_type==='competitive'?(profile.target_exam||'Competitive Exams'):profile.class_level?(isEnglish?'Class ':'कक्षा ')+profile.class_level:profile.course||profile.learning_interest||'Learner'}</p>}
               </div>
               <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-800">
                 <ShieldCheck className="w-4 h-4" />
