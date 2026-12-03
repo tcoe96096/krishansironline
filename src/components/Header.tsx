@@ -69,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
   const navClass=(id:string)=>'flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-[#245a92] '+(activeSection===id?'bg-[#245a92] text-white':'text-[#245a92] hover:bg-[#d3e5f5]');
   return <header ref={headerRef} onFocusCapture={()=>setHeaderHiddenOnScroll(false)} className={'sticky top-0 z-40 bg-white shadow-sm transition-transform duration-[250ms] ease-out motion-reduce:transition-none '+(headerHiddenOnScroll&&!openMenu?'-translate-y-full':'translate-y-0')}>
     <div className="bg-[#e3effa] px-2 py-0.5 text-center text-[10px] font-semibold leading-4 text-[#c1121f] sm:text-xs">
-      <div className="mx-auto max-w-7xl truncate font-extrabold text-[#c1121f] motion-safe:animate-pulse">{en?'WELCOME FREE ONLINE EDUCATION':'स्वागत है • निःशुल्क ऑनलाइन शिक्षा'}</div>
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-1.5"><span className="font-extrabold text-[#c1121f] motion-safe:animate-pulse">{en?'WELCOME FREE ONLINE EDUCATION':'स्वागत है • निःशुल्क ऑनलाइन शिक्षा'}</span><span className="font-semibold text-[#245a92]">{en?'• Classes 6–12 • Competitive Exams':'• कक्षा 6–12 • प्रतियोगी परीक्षाएँ'}</span></div>
     </div>
     <div className="relative isolate overflow-visible bg-[#f5f9ff]">
       <div className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-[.18]" style={{backgroundImage:'url('+import.meta.env.BASE_URL+'images/file_00000000eb6482108586a0d9a2d631c8.png)'}} aria-hidden="true"/>
