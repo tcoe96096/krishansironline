@@ -5,6 +5,7 @@ import {requireSupabase} from '../lib/supabase';
 import {publicHref} from '../data/publicInfo';
 
 export const googleStudentEnabled=import.meta.env.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED==='true';
+const indiaStates=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
 const callbackKey='ksol.student-google.callback';
 export function studentGoogleCallbackPending(){
   try{return googleStudentEnabled&&sessionStorage.getItem(callbackKey)==='1';}catch{return false;}
@@ -26,6 +27,9 @@ export async function startStudentGoogle(){
 export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>void}){
   const {user,profile,profileLoading,isAdmin,adminLoading,refreshProfile,signOut}=useAuth();
   const [name,setName]=useState(''),[grade,setGrade]=useState('10'),[roll,setRoll]=useState(''),[school,setSchool]=useState('');
+  const [state,setState]=useState(''),[district,setDistrict]=useState('');
+  useEffect(()=>{setState('');setDistrict('');},[user?.id]);
+  const regionValid=!district.trim()||(!!state&&district.trim().length<=80&&!/[0-9@/\\\u0000-\u001f\u007f]/.test(district));
   const [category,setCategory]=useState<'school'|'competitive'|'higher'|'general'>('school');
   const [exams,setExams]=useState<string[]>([]),[board,setBoard]=useState(''),[course,setCourse]=useState(''),[institution,setInstitution]=useState(''),[interest,setInterest]=useState('');
   const universalEnabled=import.meta.env.VITE_UNIVERSAL_LEARNER_REGISTRATION_ENABLED==='true';
@@ -69,12 +73,12 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const eligible=profile?.approval_status==='approved'&&profile?.account_status==='active'&&!profile?.deleted_at;
   const submit=async(e:React.FormEvent)=>{
     e.preventDefault();if(compact&&step!==3)return;
-    if(busy||!consent||!contactValid||profile||isAdmin||adminLoading||profileLoading||!verifiedGoogle||(universalEnabled&&(categoryLoading||categoryError||!enabledCategories.includes(category))))return;
+    if(busy||!consent||!contactValid||!regionValid||profile||isAdmin||adminLoading||profileLoading||!verifiedGoogle||(universalEnabled&&(categoryLoading||categoryError||!enabledCategories.includes(category))))return;
     setBusy(true);setError('');
     try{
       const client=requireSupabase();
       const {error:failure}=universalEnabled
-        ? await client.rpc('ksol_register_google_learner_required_contact',{p_name:name.trim(),p_category:category,p_class:category==='school'?grade:null,p_roll:category==='school'?roll.trim():null,p_school:category==='school'?school.trim():null,p_exams:category==='competitive'?exams:[],p_board:board.trim()||null,p_course:course.trim()||null,p_institution:institution.trim()||null,p_interest:interest.trim()||null,p_consent:consent,p_mobile:'+91'+mobile,p_contact_kind:contactKind,p_whatsapp_consent:whatsappConsent,p_adult_authorized:adultAuthorized})
+        ? await client.rpc('ksol_register_google_learner_region',{p_name:name.trim(),p_category:category,p_class:category==='school'?grade:null,p_roll:category==='school'?roll.trim():null,p_school:category==='school'?school.trim():null,p_exams:category==='competitive'?exams:[],p_board:board.trim()||null,p_course:course.trim()||null,p_institution:institution.trim()||null,p_interest:interest.trim()||null,p_consent:consent,p_mobile:'+91'+mobile,p_contact_kind:contactKind,p_whatsapp_consent:whatsappConsent,p_adult_authorized:adultAuthorized,p_state:state||null,p_district:district.trim()||null})
         : await client.rpc('ksol_register_google_student',{p_name:name.trim(),p_class:grade,p_roll:roll.trim(),p_school:school.trim(),p_consent:consent});
       if(failure)throw failure;
       await refreshProfile();clearStudentGoogleCallback();onDone();
@@ -96,7 +100,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const field='block min-w-0 text-sm font-bold leading-relaxed text-[#102b50]';
   const schoolMode=!universalEnabled||category==='school';
   const valid=!!name.trim()&&(!universalEnabled?!!roll.trim()&&!!school.trim():enabledCategories.includes(category)&&(category!=='competitive'||exams.length>0)&&(category!=='higher'||!!course.trim()));
-  const stepOneValid=!!name.trim()&&(!universalEnabled||enabledCategories.includes(category));
+  const stepOneValid=regionValid&&!!name.trim()&&(!universalEnabled||enabledCategories.includes(category));
   const next=()=>{if(step===1&&!stepOneValid||step===2&&!valid)return;setError('');setStep(x=>Math.min(3,x+1));};
   const back=()=>{setError('');setStep(x=>Math.max(1,x-1));};
   return <form data-testid="ksol-learner-registration" onSubmit={submit} className="mx-auto w-full max-w-[620px] space-y-3 rounded-2xl border border-sky-100 bg-gradient-to-b from-white to-[#f3f8fd] p-3 text-[#102b50] shadow-sm sm:p-4">
@@ -108,6 +112,12 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     </div>
     <div className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-100 text-[#0a4d88]"><UserRound className="h-5 w-5" aria-hidden="true"/></span><p className="text-sm font-bold text-[#102b50]">{en?'Tell us about yourself':'अपने बारे में बताएँ'}</p></div>
     <label className={field}>{en?'Full name':'पूरा नाम'} <span aria-hidden="true" className="text-rose-600">*</span><input className={input} required maxLength={120} autoComplete="name" placeholder={en?'Enter your full name':'अपना पूरा नाम दर्ज करें'} value={name} onChange={e=>setName(e.target.value)}/></label>
+    {universalEnabled&&<div className="grid gap-2 sm:grid-cols-2">
+      <label className={field}>{en?'State / UT (optional)':'राज्य / केंद्रशासित प्रदेश (वैकल्पिक)'}<select className={input} value={state} onChange={e=>{setState(e.target.value);setDistrict('');}}><option value="">{en?'Select state / UT':'राज्य चुनें'}</option>{indiaStates.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
+      <label className={field}>{en?'District (optional)':'जिला (वैकल्पिक)'}<input className={input} disabled={!state} maxLength={80} value={district} onChange={e=>setDistrict(e.target.value)} placeholder={en?'District name only':'केवल जिले का नाम'} /></label>
+      <p className="text-xs text-slate-600 sm:col-span-2">{en?'For regional study resources. No street address or GPS location is needed.':'क्षेत्रीय अध्ययन सामग्री के लिए। पूरा पता या GPS स्थान आवश्यक नहीं है।'}</p>
+      {!regionValid&&<p role="alert" className="text-xs text-rose-700 sm:col-span-2">{en?'Enter the district name only, without numbers or address details.':'केवल जिले का नाम लिखें, नंबर या पूरा पता नहीं।'}</p>}
+    </div>}
     {universalEnabled&&<fieldset className="min-w-0"><legend className="mb-2 text-sm font-semibold text-slate-800">{en?'Select learning category':'अध्ययन श्रेणी चुनें'} <span aria-hidden="true" className="text-rose-600">*</span></legend><div className="grid grid-cols-2 gap-2">
       {categories.filter(item=>enabledCategories.includes(item.id)).map(item=>{const Icon=item.icon,selected=category===item.id;return <label key={item.id} className={'relative flex min-w-0 cursor-pointer flex-col gap-1 rounded-xl border-2 p-2.5 transition focus-within:ring-2 focus-within:ring-teal-500 focus-within:ring-offset-2 '+(selected?'border-[#087f8c] bg-gradient-to-br from-[#e8fbf5] to-[#f0fdfb] shadow-sm':'border-sky-200 bg-[#f5faff] hover:border-teal-400')}><input type="radio" name="learner-category" value={item.id} checked={selected} onChange={()=>{setCategory(item.id);setError('');}} className="sr-only"/><div className="flex items-center justify-between gap-1"><Icon className={'h-5 w-5 shrink-0 '+(selected?'text-teal-800':'text-slate-500')} aria-hidden="true"/>{selected?<CheckCircle2 className="h-5 w-5 text-teal-800" aria-hidden="true"/>:<Circle className="h-5 w-5 text-slate-400" aria-hidden="true"/>}</div><span className="break-words text-sm font-bold leading-snug text-slate-900">{item.title}</span><span className="text-xs leading-relaxed text-slate-600">{item.description}</span></label>;})}
     </div></fieldset>}
@@ -145,7 +155,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     {error&&<p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
     <div className="flex items-center gap-2">
     {compact&&step>1&&<button type="button" disabled={busy} onClick={back} className="min-h-11 shrink-0 rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700">{en?'Back':'पीछे'}</button>}
-    {compact&&step<3?<button type="button" disabled={step===1?!stepOneValid:!valid} onClick={next} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-2.5 text-base font-bold text-white disabled:opacity-60">{en?'Continue':'आगे बढ़ें'}<ArrowRight className="h-5 w-5" aria-hidden="true"/></button>:<button type="submit" disabled={busy||!consent||!valid||!contactValid} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-3 text-base font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">{busy?(en?'Submitting…':'जमा हो रहा है…'):(en?'Complete registration':'पंजीकरण पूरा करें')}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true"/></button>}
+    {compact&&step<3?<button type="button" disabled={step===1?!stepOneValid:!valid} onClick={next} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-2.5 text-base font-bold text-white disabled:opacity-60">{en?'Continue':'आगे बढ़ें'}<ArrowRight className="h-5 w-5" aria-hidden="true"/></button>:<button type="submit" disabled={busy||!consent||!valid||!contactValid||!regionValid} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-3 text-base font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">{busy?(en?'Submitting…':'जमा हो रहा है…'):(en?'Complete registration':'पंजीकरण पूरा करें')}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true"/></button>}
     </div>
     {!compact&&<p className="text-center text-xs font-medium leading-relaxed text-slate-600">{en?'Free education for all · Secure registration':'सभी के लिए निःशुल्क शिक्षा · सुरक्षित पंजीकरण'}</p>}
   </form>;
