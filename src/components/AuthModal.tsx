@@ -4,12 +4,13 @@ import { useLanguage } from '../context/LanguageContext';
 import { X, UserRound, LogOut, ShieldCheck, GraduationCap, School, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle2, MapPin, LockKeyhole, BookOpen } from 'lucide-react';
 import { StudentDashboard } from './StudentDashboard';
 import { publicHref } from '../data/publicInfo';
+import {GoogleStudentRegistration,googleStudentEnabled,startStudentGoogle,clearStudentGoogleCallback,studentGoogleCallbackPending} from './GoogleStudentRegistration';
 
 type AuthModalProps = { isOpen: boolean; onClose: (outcome?: 'success' | 'cancel') => void };
 
 export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const { language } = useLanguage();
-  const { user, profile, configured, isAdmin, adminLoading, signInWithMobile, registerStudent, signOut } = useAuth();
+  const { user, profile, configured, isAdmin, adminLoading, loading, signInWithMobile, registerStudent, signOut } = useAuth();
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [registrationStep, setRegistrationStep] = useState(1);
   const [identifier, setIdentifier] = useState('');
@@ -36,6 +37,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
+  const googleLogin=async()=>{setBusy(true);setError('');try{await startStudentGoogle();}catch{setError(en?'Google sign-in unavailable. Try again.':'Google लॉगिन उपलब्ध नहीं है। फिर प्रयास करें।');setBusy(false);}};
   const switchMode = (nextMode: 'login' | 'register') => {
     setMode(nextMode);
     setRegistrationStep(1);
@@ -122,7 +124,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4" role="dialog" aria-modal="true" aria-label={en ? 'Student account' : 'विद्यार्थी खाता'}>
       <div className="relative flex max-h-[100dvh] min-h-[100dvh] w-full max-w-6xl flex-col overflow-hidden bg-white shadow-2xl sm:min-h-0 sm:max-h-[92vh] sm:flex-row sm:rounded-[1.5rem]">
-        <button onClick={() => onClose('cancel')} className="absolute right-3 top-3 z-30 rounded-full bg-white/15 p-2.5 text-white ring-1 ring-white/30 transition hover:bg-white/25" aria-label="Close"><X className="h-5 w-5" /></button>
+        <button onClick={() => {clearStudentGoogleCallback();onClose('cancel');}} className="absolute right-3 top-3 z-30 rounded-full bg-white/15 p-2.5 text-white ring-1 ring-white/30 transition hover:bg-white/25" aria-label="Close"><X className="h-5 w-5" /></button>
 
         {!user && <aside className="relative hidden w-[30%] shrink-0 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#102b50] via-[#123f68] to-[#087f89] p-6 text-white lg:flex">
           <div className="absolute -right-20 -top-16 h-64 w-64 rounded-full border-[36px] border-white/5" />
@@ -155,7 +157,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-3 sm:px-6 sm:pb-5 sm:pt-3">
             {!configured && <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{en ? 'Supabase environment variables are not configured for this deployment yet.' : 'इस deployment में Supabase environment variables अभी configure नहीं हैं।'}</p>}
 
-            {user ? (
+            {googleStudentEnabled&&studentGoogleCallbackPending()&&loading ? <p role="status">{en?'Checking sign-in…':'लॉगिन की जाँच हो रही है…'}</p> : googleStudentEnabled&&user&&(!profile||studentGoogleCallbackPending()) ? <GoogleStudentRegistration en={en} onDone={()=>{clearStudentGoogleCallback();onClose('success');}}/> : user ? (
               <div className="space-y-5">
                 {adminLoading ? <p className="rounded-xl bg-slate-100 p-3 text-xs text-slate-500">Admin role जाँचा जा रहा है…</p> : isAdmin ? <p className="rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">Admin access verified / एडमिन अनुमति सत्यापित</p> : null}
                 <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-teal-700">{en ? 'Your learning overview' : 'आपकी पढ़ाई का संक्षिप्त विवरण'}</p><h3 className="mt-1 text-lg font-extrabold text-slate-900">{en ? 'Keep learning, keep improving!' : 'सीखते रहें, आगे बढ़ते रहें!'}</h3><p className="mt-1 text-sm text-slate-500">{en ? 'Your tests, progress and results in one place.' : 'आपके टेस्ट, प्रगति और परिणाम एक ही स्थान पर।'}</p></div><div className="inline-flex w-fit items-center gap-2 rounded-xl border border-sky-100 bg-white px-3 py-2 text-xs font-semibold text-sky-900 shadow-sm"><School className="h-4 w-4" />{profile?.school_name || (en ? 'Student Portal' : 'विद्यार्थी पोर्टल')}</div></div>
@@ -171,6 +173,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   </div>
                 </div>
 
+                {googleStudentEnabled&&<div className="mb-3 rounded-xl border bg-white p-4"><button type="button" disabled={!configured||busy} onClick={()=>void googleLogin()} className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm font-bold text-slate-900 disabled:opacity-50">{en?'Continue with Google':'Google से आगे बढ़ें'}</button><p className="mt-2 text-center text-xs text-slate-500">{en?'For new student registration and Google account login.':'नए विद्यार्थी पंजीकरण और Google खाते से लॉगिन के लिए।'}</p></div>}
                 {mode === 'login' ? (
                   <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_12px_36px_-24px_rgba(15,45,80,.35)] sm:p-7">
                     <div className="mb-6 flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700"><LockKeyhole className="h-5 w-5" /></div><div><h3 className="font-extrabold text-slate-900">{en ? 'Welcome back, Student' : 'स्वागत है विद्यार्थी!'}</h3><p className="text-xs text-slate-500">{en ? 'Enter your account details below.' : 'नीचे अपने खाते का विवरण भरें।'}</p></div></div>
@@ -181,7 +184,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     <button disabled={!configured || busy} className="mt-6 w-full rounded-xl bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Please wait…' : 'कृपया प्रतीक्षा करें…') : (en ? 'Sign in securely' : 'सुरक्षित लॉगिन करें')}</button>
                     <p className="mt-4 text-center text-xs text-slate-500">{en ? 'New to the portal?' : 'पोर्टल पर नए हैं?'} <button type="button" onClick={()=>switchMode('register')} className="font-bold text-teal-700 hover:underline">{en ? 'Create an account' : 'नया खाता बनाएँ'}</button></p>
                   </form>
-                ) : (
+                ) : googleStudentEnabled ? <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-900">{en?'Choose Continue with Google above to create your student account.':'नया विद्यार्थी खाता बनाने के लिए ऊपर Google से आगे बढ़ें चुनें।'}</p> : (
                   <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_12px_36px_-24px_rgba(15,45,80,.35)] sm:p-6">
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <div><h3 className="font-extrabold text-slate-900">{stepTitles[registrationStep - 1]}</h3><p className="mt-1 text-xs text-slate-500">{en ? `Step ${registrationStep} of 3` : `चरण ${registrationStep} / 3`}</p></div>
