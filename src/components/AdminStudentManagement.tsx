@@ -329,6 +329,23 @@ export const AdminStudentManagement: React.FC = () => {
     finally{setDeletingId(null);}
   };
 
+  const executeDemoDelete=async()=>{
+    if(!deleteReview||!deleteReview.eligible||!canMarkDemo||demoBusy)return;
+    const target=deleteReview.student;
+    if(!demoIds.has(target.user_id)||target.account_status!=='deleted')return;
+    const typed=window.prompt('Permanently delete '+target.student_name+' · Class '+target.class_level+' · Roll '+target.roll_no+' and their eligible demo data? This cannot be undone. Type DELETE DEMO to confirm.','');
+    if(typed!=='DELETE DEMO')return;
+    setDemoBusy(true);setError('');
+    try{
+      const {data,error:failure}=await requireSupabase().rpc('ksol_admin_delete_demo_student',{p_student_id:target.user_id,p_confirmation:'DELETE DEMO '+target.user_id});
+      if(failure||data?.deleted!==true)throw new Error('Deletion blocked or could not be confirmed. Refresh and review again.');
+      setDeleteReview(null);if(selectedStudent?.user_id===target.user_id)closeStudent();
+      setActionMessage('Demo account and eligible associated data permanently deleted. Audit receipt: '+data.audit_id);
+      await Promise.all([loadStudents(0),loadInsights(),loadDemoMarks()]);
+    }catch(cause){setDeleteReview(null);setError(cause instanceof Error?cause.message:'Permanent deletion not confirmed.');}
+    finally{setDemoBusy(false);}
+  };
+
   const saveProfile = async () => {
     if (!selectedStudent || !form || saving) return;
     const request=detailRequest.current;
@@ -468,7 +485,7 @@ export const AdminStudentManagement: React.FC = () => {
         </div>
       </div>
 
-      {deleteReview&&<div role="dialog" aria-modal="true" aria-label="Review demo deletion" className="fixed inset-0 z-[90] grid place-items-center bg-slate-950/50 p-4"><div className="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-xl space-y-3"><h3 className="font-extrabold text-slate-900">Permanent Delete — Review</h3><p className="text-sm font-bold">{deleteReview.student.student_name} · Class {deleteReview.student.class_level} · Roll {deleteReview.student.roll_no}</p><p className="text-xs text-slate-600">Account data checked by the server. No data has been deleted.</p><dl className="grid grid-cols-2 gap-2 text-xs">{Object.entries(deleteReview.counts).map(([key,value])=><div key={key} className="rounded-lg bg-slate-50 p-2"><dt>{key.replaceAll('_',' ')}</dt><dd className="font-extrabold">{value}</dd></div>)}</dl><p className="text-xs">Login identity: {deleteReview.auth_identity_exists?'Present':'Absent'}</p>{deleteReview.blockers.length>0?<div className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900"><strong>Blocked:</strong> {deleteReview.blockers.map(b=>b.replaceAll('_',' ')).join(', ')}</div>:<p className="text-xs font-bold text-emerald-800">Preflight checks passed.</p>}<p className="text-xs text-slate-500">Permanent deletion execution is not enabled yet.</p><button type="button" onClick={()=>setDeleteReview(null)} className="w-full rounded-lg bg-slate-800 py-2 text-sm font-bold text-white">Close</button></div></div>}
+      {deleteReview&&<div role="dialog" aria-modal="true" aria-label="Review demo deletion" className="fixed inset-0 z-[90] grid place-items-center bg-slate-950/50 p-4"><div className="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-xl space-y-3"><h3 className="font-extrabold text-slate-900">Permanent Delete — Review</h3><p className="text-sm font-bold">{deleteReview.student.student_name} · Class {deleteReview.student.class_level} · Roll {deleteReview.student.roll_no}</p><p className="text-xs text-slate-600">Account data checked by the server. No data has been deleted.</p><dl className="grid grid-cols-2 gap-2 text-xs">{Object.entries(deleteReview.counts).map(([key,value])=><div key={key} className="rounded-lg bg-slate-50 p-2"><dt>{key.replaceAll('_',' ')}</dt><dd className="font-extrabold">{value}</dd></div>)}</dl><p className="text-xs">Login identity: {deleteReview.auth_identity_exists?'Present':'Absent'}</p>{deleteReview.blockers.length>0?<div className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900"><strong>Blocked:</strong> {deleteReview.blockers.map(b=>b.replaceAll('_',' ')).join(', ')}</div>:<p className="text-xs font-bold text-emerald-800">Preflight checks passed.</p>}<p className="text-xs text-slate-500">Permanent deletion removes eligible demo records and login identity. Protected records are blocked. Backups and audit retention are separate.</p>{deleteReview.eligible&&<button type="button" disabled={demoBusy||!canMarkDemo} onClick={()=>void executeDemoDelete()} className="w-full rounded-lg bg-rose-700 py-2 text-sm font-bold text-white disabled:opacity-50">{demoBusy?'Deleting…':'Permanently Delete Demo Account'}</button>}<button type="button" disabled={demoBusy} onClick={()=>setDeleteReview(null)} className="w-full rounded-lg bg-slate-800 py-2 text-sm font-bold text-white disabled:opacity-50">Close</button></div></div>}
       {selectedStudent && <div className="fixed inset-0 z-[80] flex justify-end bg-slate-950/50 backdrop-blur-[2px]" onMouseDown={event => { if (event.target === event.currentTarget) closeStudent(); }}>
         <aside className="flex h-full w-full max-w-2xl flex-col overflow-hidden bg-[#f7f9fc] shadow-2xl">
           <div className="relative shrink-0 bg-gradient-to-r from-[#082d65] to-[#0e668d] px-5 py-5 text-white sm:px-7">
