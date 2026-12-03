@@ -150,6 +150,8 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const [original,setOriginal]=useState<SavedTestPoster|null>(null);
   const [originalUrl,setOriginalUrl]=useState('');
   const [storageBusy,setStorageBusy]=useState(true);
+  const [shareFallback,setShareFallback]=useState(false);
+  const [renderVersion,setRenderVersion]=useState(0);
   useEffect(()=>{
     let active=true;setOriginal(null);setStorageBusy(true);
     void readTestPoster(test.id).then(value=>{if(active)setOriginal(value);}).catch(()=>{if(active)setFeedback('Saved poster storage unavailable.');}).finally(()=>{if(active)setStorageBusy(false);});
@@ -162,7 +164,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   },[original?.file]);
   const uploadOriginal=async(file:File)=>{
     setStorageBusy(true);setFeedback('');
-    try{const record=await prepareTestPoster(test.id,file);setOriginal(record);setPoster(null);setFeedback(record.area?'Poster saved. QR location detected automatically.':'Poster saved. Tap the empty QR space on the image below once.');}
+    try{const record=await prepareTestPoster(test.id,file);setOriginal(record);setPoster(null);setFeedback(record.area?'Poster saved. Preparing test QR automatically…':'Poster saved. Tap the empty QR space on the image below once.');}
     catch(e){setFeedback(e instanceof Error?e.message:'Poster upload failed.');}
     finally{setStorageBusy(false);}
   };
@@ -173,7 +175,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
     const size=original.area?.size||Math.round(Math.min(img.naturalWidth,img.naturalHeight)*.23);
     const updated={...original,area:squareArea(x,y,size,img.naturalWidth,img.naturalHeight)};
     setStorageBusy(true);
-    try{await writeTestPoster(test.id,updated);setOriginal(updated);setPoster(null);setFeedback('QR location saved. Generate Poster QR दबाएँ।');}
+    try{await writeTestPoster(test.id,updated);setOriginal(updated);setPoster(null);setFeedback('QR location saved. Preparing poster automatically…');}
     catch(e){setFeedback(e instanceof Error?e.message:'Could not save QR location.');}
     finally{setStorageBusy(false);}
   };
@@ -200,29 +202,47 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
       setFeedback('Copy उपलब्ध नहीं है। नीचे से लिंक या संदेश चुनकर कॉपी करें।');
     }
   };
-  const generate = async () => {
-    setBusy(true);setFeedback('');
-    try {
-      if(!original)throw new Error('Upload the poster for this test first.');
-      const blob=await createTestPoster(test,original);
+  // Restore a share-ready poster after upload, QR placement, refresh or test-link changes.
+  useEffect(()=>{
+    let active=true;
+    setPoster(null);setShareFallback(false);
+    if(!original?.area||original.testId!==test.id||storageBusy){setBusy(false);return;}
+    setBusy(true);
+    void createTestPoster(test,original).then(blob=>{
+      if(!active)return;
       setPoster(new File([blob],'KSOL-'+test.id.replace(/[^a-zA-Z0-9_-]/g,'-')+'.png',{type:'image/png'}));
-      setFeedback('Poster तैयार है। Share Poster + Link या Download Poster चुनें।');
-    }catch(e){setFeedback(e instanceof Error?e.message:'Poster तैयार नहीं हुआ।');}
-    finally{setBusy(false);}
-  };
+      setFeedback('Poster + test details ready. Share Poster + Details दबाएँ।');
+    }).catch(e=>{if(active)setFeedback(e instanceof Error?e.message:'Poster तैयार नहीं हुआ।');})
+    .finally(()=>{if(active)setBusy(false);});
+    return()=>{active=false;};
+  },[original,storageBusy,url,renderVersion]);
   const sharePoster = async () => {
-    if (!poster) return;
-    const data: ShareData = {files:[poster],text:message};
-    try {
-      if (!navigator.share || !navigator.canShare?.(data)) {
-        setFeedback('इस ब्राउज़र में फोटो और टेक्स्ट का साथ शेयर समर्थित नहीं है। Download Poster और Copy Details से WhatsApp में भेजें।');return;
+    if(!poster)return;
+    const data:ShareData={files:[poster],text:message};
+    try{
+      if(!navigator.share||(navigator.canShare&&!navigator.canShare(data))){
+        setShareFallback(true);
+        setFeedback('यह ब्राउज़र फोटो और विवरण एक साथ भेजने की सुविधा नहीं देता। नीचे Download Poster और Copy Details से WhatsApp में फोटो के साथ विवरण भेजें।');
+        return;
       }
       await navigator.share(data);
-      setFeedback('Share विकल्प खोला गया। यदि संदेश शामिल न हो तो Copy Details से लिंक भेजें।');
-    } catch(e) {
-      if (e instanceof Error && e.name==='AbortError') return;
-      setFeedback('Share उपलब्ध नहीं है। Download Poster और Copy Details का उपयोग करें।');
+      setFeedback('Share menu opened. Choose WhatsApp; check the full details in the caption before sending.');
+    }catch(e){
+      if(e instanceof Error&&e.name==='AbortError')return;
+      setShareFallback(true);
+      setFeedback('Combined sharing is unavailable. Use Download Poster and Copy Details below.');
     }
+  };
+  const prepareWhatsApp=()=>{
+    if(!poster||!posterUrl)return;
+    // Browser file attachment requires user interaction; prepare the image and caption
+    // without sending anything or claiming that WhatsApp has attached the file.
+    const link=document.createElement('a');link.href=posterUrl;link.download=poster.name;
+    document.body.appendChild(link);link.click();link.remove();
+    void (async()=>{
+      try{await navigator.clipboard.writeText(message);setFeedback('Poster download requested and full test details copied. Open WhatsApp, attach the poster and paste the details as caption.');}
+      catch{setFeedback('Poster download requested. Copy the full details using Copy Details or the message preview.');}
+    })();
   };
   const actionClass = 'inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100';
   return <div className="w-full min-w-0 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
@@ -233,7 +253,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
       <button type="button" onClick={()=>void copy(message,'Details')} className={actionClass}>Copy Details</button>
       <a href={url} target="_blank" rel="noopener noreferrer" className={actionClass}>Open Test</a>
       <a href={'https://wa.me/?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800">WhatsApp Text Share</a>
-      <button type="button" disabled={busy||storageBusy||!original?.area} onClick={()=>void generate()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{busy?'Generating…':'Generate Poster QR'}</button>
+      <button type="button" disabled={busy||storageBusy||!original?.area} onClick={()=>setRenderVersion(v=>v+1)} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{busy?'Generating…':'Generate Poster QR'}</button>
     </div>
     <div className="mt-2 min-w-0 rounded-lg border border-sky-200 bg-white p-2 text-xs text-slate-600">
       <p className="font-bold text-sky-900">Poster for this test / इस टेस्ट का पोस्टर</p>
@@ -252,10 +272,18 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
     {poster && posterUrl && <div className="mt-3 rounded-lg border border-sky-200 bg-white p-3">
       <img src={posterUrl} alt="Branded online test promotion poster" className="mx-auto max-h-[420px] max-w-full rounded-lg object-contain"/>
       <div className="mt-2 flex flex-wrap gap-2">
-        <button type="button" onClick={()=>void sharePoster()} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white">Share Poster + Link</button>
+        <button type="button" onClick={()=>void sharePoster()} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white">Share Poster + Details</button>
         <a href={posterUrl} download={poster.name} className={actionClass}>Download Poster</a>
       </div>
-      <p className="mt-2 text-xs text-slate-600">Choose WhatsApp in the device share menu. If unavailable, download the poster and paste the copied details as the caption.</p>
+      <p className="mt-2 text-xs text-slate-600">Share includes the poster, complete bilingual test details, direct test link and website promotion. Choose WhatsApp in the device share menu.</p>
+      {shareFallback&&<div className="mt-2 space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-2">
+        <p className="text-xs text-amber-900">Desktop / unsupported browser: prepare the poster and caption, then attach the image in WhatsApp and paste the caption. Websites cannot automatically attach an image through a WhatsApp text link.</p>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={prepareWhatsApp} className={actionClass}>Download Poster + Copy Details</button>
+          <button type="button" onClick={()=>void copy(message,'Details')} className={actionClass}>Copy Details</button>
+          <a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" className={actionClass}>Open WhatsApp Web</a>
+        </div>
+      </div>}
     </div>}
     <details className="mt-2 text-xs text-slate-600"><summary className="cursor-pointer font-semibold">Message preview / संदेश देखें</summary><textarea readOnly aria-label="Share message" value={message} onFocus={e=>e.currentTarget.select()} rows={12} className="mt-2 w-full rounded-lg border border-emerald-200 bg-white p-2 text-xs"/></details>
     {feedback && <p role="status" className="mt-2 text-xs text-emerald-900">{feedback}</p>}
