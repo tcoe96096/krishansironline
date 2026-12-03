@@ -23,17 +23,15 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
   }, []);
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
   const [accountMenuOpen,setAccountMenuOpen]=useState(false);
-  const [moreOpen,setMoreOpen]=useState(false);
   const [accountMenuError,setAccountMenuError]=useState('');
   const [headerHiddenOnScroll,setHeaderHiddenOnScroll]=useState(false);
   const headerRef=useRef<HTMLElement>(null);
   const lastScrollY=useRef(0);
   const accountButton=useRef<HTMLButtonElement>(null);
-  const moreButton=useRef<HTMLButtonElement>(null);
   const mobileButton=useRef<HTMLButtonElement>(null);
-  const openMenu=mobileMenuOpen||accountMenuOpen||moreOpen;
+  const openMenu=mobileMenuOpen||accountMenuOpen;
   const en=language==='en';
-  const closeMenus=()=>{setMobileMenuOpen(false);setAccountMenuOpen(false);setMoreOpen(false);};
+  const closeMenus=()=>{setMobileMenuOpen(false);setAccountMenuOpen(false);};
   useEffect(()=>{
     lastScrollY.current=Math.max(0,window.scrollY);
     setHeaderHiddenOnScroll(false);
@@ -49,11 +47,11 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
   useEffect(()=>{
     if(!openMenu)return;
     const outside=(event:PointerEvent)=>{if(event.target instanceof Node&&!headerRef.current?.contains(event.target))closeMenus();};
-    const key=(event:KeyboardEvent)=>{if(event.key==='Escape'){closeMenus();(accountMenuOpen?accountButton.current:moreOpen?moreButton.current:mobileButton.current)?.focus();}};
+    const key=(event:KeyboardEvent)=>{if(event.key==='Escape'){closeMenus();(accountMenuOpen?accountButton.current:mobileButton.current)?.focus();}};
     document.addEventListener('pointerdown',outside);
     document.addEventListener('keydown',key);
     return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',key);};
-  },[openMenu,accountMenuOpen,moreOpen]);
+  },[openMenu,accountMenuOpen]);
   useEffect(()=>{closeMenus();setHeaderHiddenOnScroll(false);},[activeSection,user?.id]);
   const navLinks=[
     {id:'home',label:en?'Home':'होम',short:en?'Home':'होम',icon:Home},
@@ -61,7 +59,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     {id:'materials',label:en?'Study Materials':'अध्ययन सामग्री',short:en?'Study':'अध्ययन',icon:Layers},
     {id:'tests',label:en?'Online Tests':'ऑनलाइन टेस्ट',short:en?'Tests':'टेस्ट',icon:Laptop},
     {id:'exams',label:en?'All Exams':'सभी परीक्षाएँ',short:en?'Exams':'परीक्षाएँ',icon:GraduationCap},
-    {id:'affairs',label:en?'Current Affairs':'करेंट अफेयर्स',short:en?'Current Affairs':'करेंट अफेयर्स',icon:Newspaper},
+    {id:'affairs',label:en?'Current Affairs':'करेंट अफेयर्स',short:en?'Affairs':'समसामयिकी',icon:Newspaper},
     {id:'about',label:en?'About':'परिचय',short:en?'About':'परिचय',icon:Info},
     {id:'contact',label:en?'Contact':'संपर्क',short:en?'Contact':'संपर्क',icon:Phone}
   ];
@@ -71,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
   const navClass=(id:string)=>'flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-[#245a92] '+(activeSection===id?'bg-[#245a92] text-white':'text-[#245a92] hover:bg-[#d3e5f5]');
   return <header ref={headerRef} onFocusCapture={()=>setHeaderHiddenOnScroll(false)} className={'sticky top-0 z-40 bg-white shadow-sm transition-transform duration-[250ms] ease-out motion-reduce:transition-none '+(headerHiddenOnScroll&&!openMenu?'-translate-y-full':'translate-y-0')}>
     <div className="bg-[#245a92] px-2 py-0.5 text-center text-[10px] font-semibold leading-4 text-white sm:text-xs">
-      <span className="block truncate">{siteHeader.ticker||(en?'FREE ONLINE EDUCATION • Classes 6–12 • Competitive Exams':'निःशुल्क ऑनलाइन शिक्षा • कक्षा 6–12 • प्रतियोगी परीक्षाएँ')}</span>
+      <div className="mx-auto flex max-w-7xl items-center justify-center gap-1.5"><span className="shrink-0 rounded-sm bg-white px-1.5 font-extrabold text-[#c1121f] motion-safe:animate-pulse">{en?'WELCOME':'स्वागत है'}</span><span className="min-w-0 truncate">{siteHeader.ticker||(en?'FREE ONLINE EDUCATION • Classes 6–12 • Competitive Exams':'निःशुल्क ऑनलाइन शिक्षा • कक्षा 6–12 • प्रतियोगी परीक्षाएँ')}</span></div>
     </div>
     <div className="relative isolate overflow-visible bg-[#f5f9ff]">
       <div className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-[.18]" style={{backgroundImage:'url('+import.meta.env.BASE_URL+'images/file_00000000eb6482108586a0d9a2d631c8.png)'}} aria-hidden="true"/>
@@ -93,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
           </div>
           <button type="button" onClick={()=>handleNavClick('teacher')} className="hidden h-9 items-center gap-1.5 rounded-lg bg-[#245a92] px-3 text-xs font-bold text-white hover:bg-[#1d4b7c] lg:inline-flex"><GraduationCap className="h-4 w-4"/>{en?'Teacher':'शिक्षक'}</button>
           <div className="relative">
-            <button ref={accountButton} type="button" onClick={()=>{if(!user){closeMenus();onOpenAuth();return;}setAccountMenuOpen(v=>!v);setMobileMenuOpen(false);setMoreOpen(false);setAccountMenuError('');}} aria-haspopup={user?'true':undefined} aria-expanded={user?accountMenuOpen:undefined} aria-label={user?(en?'Open student account':'विद्यार्थी खाता खोलें'):(en?'Student Login':'विद्यार्थी लॉगिन')} title={user?studentDisplayName:'Student Login'} className="inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-lg bg-[#087f8c] px-2 text-xs font-bold text-white hover:bg-[#076975] focus-visible:ring-2 focus-visible:ring-[#245a92] lg:h-9 lg:px-3"><UserRound className="h-4 w-4 shrink-0"/><span className="hidden max-w-[140px] truncate lg:inline">{user?studentDisplayName:en?'Student Login':'विद्यार्थी लॉगिन'}</span>{user&&<ChevronDown className={'h-3 w-3 '+(accountMenuOpen?'rotate-180':'')}/>}</button>
+            <button ref={accountButton} type="button" onClick={()=>{if(!user){closeMenus();onOpenAuth();return;}setAccountMenuOpen(v=>!v);setMobileMenuOpen(false);setAccountMenuError('');}} aria-haspopup={user?'true':undefined} aria-expanded={user?accountMenuOpen:undefined} aria-label={user?(en?'Open student account':'विद्यार्थी खाता खोलें'):(en?'Student Login':'विद्यार्थी लॉगिन')} title={user?studentDisplayName:'Student Login'} className="inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-lg bg-[#087f8c] px-2 text-xs font-bold text-white hover:bg-[#076975] focus-visible:ring-2 focus-visible:ring-[#245a92] lg:h-9 lg:px-3"><UserRound className="h-4 w-4 shrink-0"/><span className="hidden max-w-[140px] truncate lg:inline">{user?studentDisplayName:en?'Student Login':'विद्यार्थी लॉगिन'}</span>{user&&<ChevronDown className={'h-3 w-3 '+(accountMenuOpen?'rotate-180':'')}/>}</button>
             {user&&accountMenuOpen&&<div aria-label={en?'Student account options':'विद्यार्थी खाता विकल्प'} className="absolute right-0 top-full z-50 mt-1.5 max-h-[70dvh] w-56 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-xl border border-[#c5d9ed] bg-white p-1.5 text-slate-800 shadow-xl">
               <div className="border-b border-slate-100 px-3 py-2"><p className="truncate text-sm font-bold">{studentDisplayName}</p><p className="text-xs text-slate-500">{en?'Student Account':'विद्यार्थी खाता'}</p></div>
               <button type="button" className={menuItem} onClick={()=>handleNavClick('studentDashboard','overview')}><LayoutDashboard className="h-4 w-4 text-[#245a92]"/>{en?'My Dashboard':'मेरा डैशबोर्ड'}</button>
@@ -105,18 +103,15 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
               {accountMenuError&&<p role="alert" className="px-3 py-2 text-xs text-rose-700">{accountMenuError}</p>}
             </div>}
           </div>
-          <button ref={mobileButton} type="button" aria-label={en?'Navigation menu':'नेविगेशन मेन्यू'} aria-expanded={mobileMenuOpen} className={toolButton+' w-10 lg:hidden'} onClick={()=>{setMobileMenuOpen(v=>!v);setAccountMenuOpen(false);setMoreOpen(false);}}>{mobileMenuOpen?<X className="h-5 w-5"/>:<Menu className="h-5 w-5"/>}</button>
+          <button ref={mobileButton} type="button" aria-label={en?'Navigation menu':'नेविगेशन मेन्यू'} aria-expanded={mobileMenuOpen} className={toolButton+' w-10 lg:hidden'} onClick={()=>{setMobileMenuOpen(v=>!v);setAccountMenuOpen(false);}}>{mobileMenuOpen?<X className="h-5 w-5"/>:<Menu className="h-5 w-5"/>}</button>
         </div>
       </div>
     </div>
     <nav aria-label="Main navigation" className="border-y border-[#c5d9ed] bg-[#e3effa]">
       <div className="mx-auto hidden max-w-7xl items-center justify-between gap-1 px-5 py-0.5 lg:flex">
-        {navLinks.slice(0,6).map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' whitespace-nowrap'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}
-        <div className="relative"><button ref={moreButton} type="button" aria-expanded={moreOpen} onClick={()=>{setMoreOpen(v=>!v);setAccountMenuOpen(false);setMobileMenuOpen(false);}} className={navClass(['about','contact'].includes(activeSection)?activeSection:'more')}>{en?'More':'और'}<ChevronDown className={'h-4 w-4 '+(moreOpen?'rotate-180':'')}/></button>
-          {moreOpen&&<div className="absolute right-0 top-full z-50 mt-1 w-48 rounded-lg border border-[#c5d9ed] bg-white p-1 shadow-xl">{navLinks.slice(6).map(item=><button key={item.id} type="button" onClick={()=>handleNavClick(item.id)} className={menuItem}><item.icon className="h-4 w-4"/>{item.label}</button>)}</div>}
-        </div>
+        {navLinks.map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' whitespace-nowrap !px-1.5 xl:!px-3'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}
       </div>
-      <div className="mx-auto grid max-w-2xl grid-cols-5 gap-0.5 px-1 py-0.5 lg:hidden">{navLinks.slice(0,5).map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' flex-col !gap-0.5 !px-0.5 !text-[11px] leading-tight'}><item.icon className="h-4 w-4 shrink-0"/>{item.short}</button>)}</div>
+      <div className="mx-auto grid max-w-4xl grid-cols-4 gap-0.5 px-1 py-0.5 sm:grid-cols-8 lg:hidden">{navLinks.map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' flex-col !gap-0.5 !px-0.5 !text-[11px] leading-tight'}><item.icon className="h-4 w-4 shrink-0"/>{item.short}</button>)}</div>
       {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#c5d9ed] bg-[#f5f9ff] p-2 lg:hidden">{navLinks.map(item=><button key={item.id} type="button" onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' justify-start bg-white'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}<button type="button" onClick={()=>handleNavClick('teacher')} className="flex min-h-10 items-center gap-2 rounded-md bg-[#245a92] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</button></div>}
     </nav>
   </header>;
