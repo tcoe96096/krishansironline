@@ -96,9 +96,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
       if (mode === 'login') {
         await signInWithMobile(identifier, password);
         if(legacyGoogleVerificationEnabled){
-          const {data,error:identityError}=await requireSupabase().auth.getUser();
-          if(identityError||!data.user)throw new Error(en?'Unable to verify account.':'खाते की पुष्टि नहीं हुई।');
-          if(!hasVerifiedGoogle(data.user)){setLegacyCheck(true);return;}
+          // Optional rollout: a verification-service error must not lock out a valid student.
+          try{
+            const client=requireSupabase();
+            const {data,error:identityError}=await client.auth.getUser();
+            if(!identityError&&data.user&&!hasVerifiedGoogle(data.user)){
+              const {data:ownProfile,error:profileError}=await client.from('student_profiles').select('user_id,approval_status,account_status,deleted_at').eq('user_id',data.user.id).maybeSingle();
+              const {data:staff,error:staffError}=await client.from('user_roles').select('role').eq('user_id',data.user.id).in('role',['admin','super_admin','teacher']).limit(1).maybeSingle();
+              if(!profileError&&!staffError&&!staff&&ownProfile?.approval_status==='approved'&&ownProfile.account_status==='active'&&!ownProfile.deleted_at){setLegacyCheck(true);return;}
+            }
+          }catch{/* Existing successful sign-in remains usable during optional rollout. */}
         }
         onClose('success');
       } else {
