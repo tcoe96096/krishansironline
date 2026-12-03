@@ -613,8 +613,14 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
       setLoginError('आपका विद्यार्थी प्रोफाइल database में उपलब्ध नहीं है। कृपया स्कूल प्रशासन से संपर्क करें।');
       return;
     }
+    if (profile.learner_type && profile.learner_type!=='school') {
+      setStudentDetails(null);
+      setIsTestActive(false);
+      setLoginError('यह School Test है। Competitive / College परीक्षा के लिए अलग catalogue उपलब्ध होने पर उसका उपयोग करें।');
+      return;
+    }
     const studentClass = `${profile.class_level}th`;
-    if (!profile.student_name.trim() || !profile.roll_no.trim() || !profile.school_name.trim() || !['6th', '7th', '8th', '9th', '10th', '11th', '12th'].includes(studentClass)) {
+    if (!profile.student_name.trim() || !['6th', '7th', '8th', '9th', '10th', '11th', '12th'].includes(studentClass)) {
       setStudentDetails(null);
       setIsTestActive(false);
       setLoginError('आपके विद्यार्थी प्रोफाइल का विवरण अधूरा है। कृपया स्कूल प्रशासन से संपर्क करें।');
@@ -624,8 +630,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
       mobile: user.phone || String(user.user_metadata?.mobile_number || ''),
       studentName: profile.student_name,
       studentClass,
-      rollNo: profile.roll_no,
-      school: profile.school_name,
+      rollNo: profile.roll_no || '',
+      school: profile.school_name || '',
       otherSchool: '',
     };
     setStudentDetails(details);
@@ -761,7 +767,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     if (!pendingGuestTest || loginOutcome.sequence <= pendingGuestTest.requestedAt) return;
     if (loginOutcome.outcome === 'cancel') { setPendingGuestTest(null); return; }
     if (!user || authLoading || profileLoading || catalogueLoading || !profile || profile.user_id !== user.id) return;
-    if (!studentDetails && profile.student_name?.trim() && profile.roll_no?.trim() && profile.school_name?.trim() && ['6','7','8','9','10','11','12'].includes(String(profile.class_level))) return;
+    if (!studentDetails && profile.student_name?.trim() && (!profile.learner_type || profile.learner_type==='school') && ['6','7','8','9','10','11','12'].includes(String(profile.class_level))) return;
     const test = databaseTests.find(row => row.id === pendingGuestTest.id);
     setPendingGuestTest(null);
     if (test && !catalogueError) openCatalogueStart(test);
