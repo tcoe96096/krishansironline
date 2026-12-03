@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
+import { CompetitiveExamPage, EXAM_CATALOG, DEFAULT_EXAM } from './components/CompetitiveExamPage';
 import { FloatingStudentLogin } from './components/FloatingStudentLogin';
 import { AuthModal } from './components/AuthModal';
 import {studentGoogleCallbackPending} from './components/GoogleStudentRegistration';
@@ -165,8 +166,8 @@ const MainApp: React.FC = () => {
     return value && ['6', '7', '8', '9', '10', '11', '12'].includes(value) ? value as ClassLevel : undefined;
   };
   const [selectedClassForTests, setSelectedClassForTests] = useState<ClassLevel | undefined>(readTestClassFilter);
-  const examIds = ["ugc-net-political-science","ugc-net-education","htet","ctet","upsc-hpsc","tgt-social-science"];
-  const readExamFilter = () => { const value = new URLSearchParams(window.location.search).get('exam'); return value && examIds.includes(value) ? value : 'all'; };
+  const examIds: readonly string[] = EXAM_CATALOG.map(e=>e.id);
+  const readExamFilter = () => { const value = new URLSearchParams(window.location.search).get('exam'); return value && examIds.includes(value) ? value : DEFAULT_EXAM; };
   const [selectedExam, setSelectedExam] = useState(readExamFilter);
 
 
@@ -207,9 +208,9 @@ const MainApp: React.FC = () => {
     const testClass = targetPage === 'tests' && filterClass && ['6', '7', '8', '9', '10', '11', '12'].includes(filterClass) ? filterClass as ClassLevel : undefined;
     if (targetPage === 'tests') setSelectedClassForTests(testClass);
     const studentPanel=targetPage==='studentDashboard'&&filterClass&&['overview','study','tests','results','updates','profile','settings'].includes(filterClass)?filterClass:undefined;
-    const examFilter = targetPage === 'exams' && filterClass && examIds.includes(filterClass) ? filterClass : 'all';
+    const examFilter = targetPage === 'exams' && filterClass && examIds.includes(filterClass) ? filterClass : DEFAULT_EXAM;
     if (targetPage === 'exams') setSelectedExam(examFilter);
-    const destination = testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams'&&examFilter!=='all' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPath;
+    const destination = testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPath;
     if (targetPage==='tests'||targetPage==='studentDashboard'||targetPage==='exams' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
     if(targetPage==='studentDashboard')window.dispatchEvent(new Event('ksol:student-panel'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -410,7 +411,7 @@ const MainApp: React.FC = () => {
                     <div><div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-900 text-xs font-bold border border-amber-200 mb-3"><GraduationCap className="w-3.5 h-3.5" /><span>{language === 'en' ? 'Learning Hub 02' : 'अध्ययन केंद्र 02'}</span></div>
                     <h3 className="text-xl font-extrabold text-slate-900 mb-2 font-display">{language === 'en' ? 'Competitive Exam Preparation' : 'प्रतियोगी परीक्षा तैयारी'}</h3>
                     <p className="text-sm text-slate-600 leading-relaxed">{language === 'en' ? 'Focused preparation for UGC NET Political Science, UGC NET Education, HTET, CTET, and teacher recruitment examinations through study resources and practice tests.' : 'यूजीसी नेट राजनीति विज्ञान, यूजीसी नेट शिक्षा, एचटेट, सीटीईटी और शिक्षक भर्ती परीक्षाओं के लिए अध्ययन सामग्री एवं अभ्यास टेस्ट।'}</p></div>
-                    <button onClick={() => navigateTo('exams')} className="mt-6 pt-4 border-t border-slate-100 inline-flex items-center gap-2 text-xs font-bold text-sky-900 hover:text-sky-700"><span>{language === 'en' ? 'Explore All Exams' : 'सभी परीक्षाएँ देखें'}</span><ArrowRight className="w-3.5 h-3.5" /></button>
+                    <button onClick={() => navigateTo('exams')} className="mt-6 pt-4 border-t border-slate-100 inline-flex items-center gap-2 text-xs font-bold text-sky-900 hover:text-sky-700"><span>{language === 'en' ? 'Explore Competitive Exams' : 'सभी परीक्षाएँ देखें'}</span><ArrowRight className="w-3.5 h-3.5" /></button>
                   </div>
                 </div>
               </div>
@@ -523,56 +524,7 @@ const MainApp: React.FC = () => {
         )}
 
         {/* ==================== PAGE 3: ONLINE TESTS (ऑनलाइन टेस्ट) ==================== */}
-        {activePage === 'exams' && (
-          <div>
-            <PageHeaderBanner
-              titleEn="All Competitive Exams & Preparation Hub"
-              titleHi="सभी प्रतियोगी परीक्षाएँ एवं तैयारी केंद्र"
-              subtitleEn="Explore exam-wise preparation pathways, core syllabus areas and study resources for teaching and competitive examinations."
-              subtitleHi="शिक्षक भर्ती एवं प्रतियोगी परीक्षाओं के लिए परीक्षा-वार तैयारी, प्रमुख पाठ्यक्रम और अध्ययन सामग्री।"
-              badgeEn="All Exams"
-              badgeHi="सभी परीक्षाएँ"
-              icon={GraduationCap}
-              onBackHome={() => navigateTo('home')}
-            />
-
-            <section className="bg-[#f4f8fc] py-8 sm:py-10 border-b border-slate-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="max-w-3xl mb-6">
-                  <p className="text-[10px] sm:text-xs font-extrabold tracking-[.16em] uppercase text-[#087d9b]">{language === 'en' ? 'Exam-wise learning tracks' : 'परीक्षा-वार अध्ययन सामग्री'}</p>
-                  <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-[#102f63]">{language === 'en' ? 'Choose Your Examination' : 'अपनी परीक्षा चुनें'}</h2>
-                  <label className="mt-3 flex max-w-sm flex-col gap-1 text-xs font-semibold text-[#102f63]">{language === 'en' ? 'Select exam' : 'परीक्षा चुनें'}<select value={selectedExam} onChange={e=>navigateTo('exams',e.target.value)} className="min-h-10 rounded-lg border border-[#9fbcd9] bg-white px-3 text-sm text-slate-900"><option value="all">{language==='en'?'All Exams':'सभी परीक्षाएँ'}</option>{([["ugc-net-political-science","UGC NET – Political Science","UGC NET – राजनीति विज्ञान"],["ugc-net-education","UGC NET – Education","UGC NET – शिक्षा"],["htet","HTET – PRT / TGT / PGT","HTET – PRT / TGT / PGT"],["ctet","CTET – Paper I & II","CTET – पेपर I एवं II"],["upsc-hpsc","UPSC / HPSC – General Studies","UPSC / HPSC – सामान्य अध्ययन"],["tgt-social-science","TGT Social Science Recruitment","TGT सामाजिक विज्ञान भर्ती"]]).map(([id,en,hi])=><option key={id} value={id}>{language==='en'?en:hi}</option>)}</select></label>
-                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600">{language === 'en' ? 'Start with the syllabus areas below, then use the study-material library and online test simulator for structured practice.' : 'नीचे दिए गए पाठ्यक्रम क्षेत्रों से तैयारी शुरू करें और व्यवस्थित अभ्यास के लिए अध्ययन सामग्री तथा ऑनलाइन टेस्ट का उपयोग करें।'}</p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                  {[
-                    { id: 'ugc-net-political-science', title: 'UGC NET – Political Science', hi: 'UGC NET – राजनीति विज्ञान', topics: 'Political Theory • Indian Government • Comparative Politics • International Relations • Public Administration • Political Thought', topicsHi: 'राजनीतिक सिद्धांत • भारतीय शासन • तुलनात्मक राजनीति • अंतरराष्ट्रीय संबंध • लोक प्रशासन • राजनीतिक चिंतन' },
-                    { id: 'ugc-net-education', title: 'UGC NET – Education', hi: 'UGC NET – शिक्षा', topics: 'Educational Philosophy • Psychology • Research & Statistics • Curriculum • Teacher Education • Educational Management', topicsHi: 'शिक्षा दर्शन • मनोविज्ञान • शोध एवं सांख्यिकी • पाठ्यचर्या • शिक्षक शिक्षा • शैक्षिक प्रबंधन' },
-                    { id: 'htet', title: 'HTET – PRT / TGT / PGT', hi: 'HTET – PRT / TGT / PGT', topics: 'Child Development • Pedagogy • Hindi & English • Reasoning • Haryana GK • Subject Knowledge', topicsHi: 'बाल विकास • शिक्षाशास्त्र • हिंदी एवं अंग्रेज़ी • तर्कशक्ति • हरियाणा सामान्य ज्ञान • विषय ज्ञान' },
-                    { id: 'ctet', title: 'CTET – Paper I & II', hi: 'CTET – पेपर I एवं II', topics: 'Child Development • Learning & Pedagogy • Language I & II • Mathematics • Environmental Studies • Social Studies', topicsHi: 'बाल विकास • अधिगम एवं शिक्षाशास्त्र • भाषा I एवं II • गणित • पर्यावरण अध्ययन • सामाजिक अध्ययन' },
-                    { id: 'upsc-hpsc', title: 'UPSC / HPSC – General Studies', hi: 'UPSC / HPSC – सामान्य अध्ययन', topics: 'Indian History • Geography • Constitution • Economy • Environment • Science & Technology • Current Affairs', topicsHi: 'भारतीय इतिहास • भूगोल • संविधान • अर्थव्यवस्था • पर्यावरण • विज्ञान एवं प्रौद्योगिकी • समसामयिकी' },
-                    { id: 'tgt-social-science', title: 'TGT Social Science Recruitment', hi: 'TGT सामाजिक विज्ञान भर्ती', topics: 'History • Geography • Political Science • Economics • Haryana GK • Teaching Aptitude • School Pedagogy', topicsHi: 'इतिहास • भूगोल • राजनीति विज्ञान • अर्थशास्त्र • हरियाणा सामान्य ज्ञान • शिक्षण अभिरुचि • विद्यालयी शिक्षाशास्त्र' },
-                  ].filter(exam => selectedExam === 'all' || exam.id === selectedExam).map((exam, index) => (
-                    <article key={exam.title} className="rounded-2xl border border-[#dce7f2] bg-white p-5 shadow-sm hover:shadow-md transition-shadow">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf4fb] text-[#0b3979]"><GraduationCap className="h-5 w-5" /></div>
-                        <span className="rounded-full bg-[#f1f6fb] px-2.5 py-1 text-[10px] font-bold text-[#315779]">0{index + 1}</span>
-                      </div>
-                      <h3 className="mt-3 text-base font-extrabold leading-snug text-[#12396f]">{language === 'en' ? exam.title : exam.hi}</h3>
-                      <p className="mt-2 text-[11px] sm:text-xs leading-relaxed text-slate-600">{language === 'en' ? exam.topics : exam.topicsHi}</p>
-                      <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
-                        {exam.id === 'htet' && <a href={import.meta.env.BASE_URL+'competitive-exams/htet/'} className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-[#087f8c] px-3 py-2 text-xs font-bold text-white hover:bg-[#076975]"><FileText className="h-3.5 w-3.5" />{language === 'en' ? 'HTET 2026 Syllabus' : 'HTET 2026 पाठ्यक्रम'}</a>}
-                        <button onClick={() => navigateTo('materials')} className="inline-flex items-center gap-1 rounded-lg bg-[#0b3979] px-3 py-2 text-[10px] font-bold text-white hover:bg-[#124887]"><FileText className="h-3.5 w-3.5" />{language === 'en' ? 'Study Material' : 'अध्ययन सामग्री'}</button>
-                        <button onClick={() => navigateTo('tests')} className="inline-flex items-center gap-1 rounded-lg border border-[#d5e2ee] px-3 py-2 text-[10px] font-bold text-[#12396f] hover:bg-slate-50"><Laptop className="h-3.5 w-3.5" />{language === 'en' ? 'Practice Tests' : 'अभ्यास टेस्ट'}</button>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-          </div>
-        )}
+        {activePage === 'exams' && <CompetitiveExamPage key={selectedExam} examId={selectedExam} language={language} onNavigate={navigateTo} />}
 
         {activePage === 'tests' && (
           <div>
@@ -738,7 +690,7 @@ const MainApp: React.FC = () => {
                       activePage === 'exams' ? 'bg-sky-900 text-white border-sky-900' : 'bg-white hover:bg-slate-200 text-slate-800 border-slate-200'
                     }`}
                   >
-                    {language === 'en' ? 'All Exams' : 'सभी परीक्षाएं'}
+                    {language === 'en' ? 'Competitive Exams' : 'प्रतियोगी परीक्षाएँ'}
                   </button>
                   <button
                     onClick={() => navigateTo('affairs')}
