@@ -27,13 +27,13 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const [name,setName]=useState(''),[grade,setGrade]=useState('10'),[roll,setRoll]=useState(''),[school,setSchool]=useState('');
   const [consent,setConsent]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
   if(!googleStudentEnabled||!user)return null;
-  const verifiedGoogle=user.identities?.some(i=>i.provider==='google')===true;
+  const verifiedGoogle=user.identities?.some(i=>i.provider==='google'&&(i.identity_data?.email_verified===true||i.identity_data?.email_verified==='true'))===true;
   const eligible=profile?.approval_status==='approved'&&profile?.account_status==='active'&&!profile?.deleted_at;
   const submit=async(e:React.FormEvent)=>{
     e.preventDefault();if(busy||!consent||profile||isAdmin||adminLoading||profileLoading||!verifiedGoogle)return;
     setBusy(true);setError('');
     try{
-      const {error:failure}=await requireSupabase().rpc('ksol_register_google_student',{p_name:name.trim(),p_class:grade,p_roll:roll.trim(),p_school:school.trim()});
+      const {error:failure}=await requireSupabase().rpc('ksol_register_google_student',{p_name:name.trim(),p_class:grade,p_roll:roll.trim(),p_school:school.trim(),p_consent:consent});
       if(failure)throw failure;
       await refreshProfile();clearStudentGoogleCallback();onDone();
     }catch{setError(en?'Registration could not be completed. Please contact support.':'पंजीकरण पूरा नहीं हो सका। कृपया सहायता से संपर्क करें।');}
