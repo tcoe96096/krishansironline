@@ -147,7 +147,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     : databaseTests;
   const myClassScope = !!user && !!profile && catalogueScope === 'my';
   const catalogueBase = myClassScope ? availableTests : databaseTests;
-  const effectiveClassFilter = myClassScope ? 'all' : testClassFilter;
+  const myExamScope=myClassScope&&profile?.learner_type==='competitive';
+  const effectiveClassFilter = myClassScope&&!myExamScope ? 'all' : testClassFilter;
   const classTests = catalogueBase.filter(test => effectiveClassFilter === 'all' || catalogueGroup(test) === effectiveClassFilter);
   const subjectTests = classTests.filter(test => testSubjectFilter === 'all' || test.subject === testSubjectFilter);
   const filteredTests = subjectTests.filter(test => {
@@ -160,7 +161,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     if (catalogueSort === 'title') return (catalogueEn ? a.title.en : a.title.hi).localeCompare(catalogueEn ? b.title.en : b.title.hi, catalogueEn ? 'en' : 'hi');
     return String(a.classLevel).localeCompare(String(b.classLevel), undefined, { numeric: true });
   });
-  const testClassOptions = [...new Set(databaseTests.map(catalogueGroup))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const testClassOptions = [...new Set(catalogueBase.map(catalogueGroup))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const testSubjectOptions = [...new Set(classTests.map(test => test.subject))].sort();
   const testChapterOptions = [...new Set(subjectTests.map(test => test.chapter).filter(Boolean))].sort();
   const cataloguePageCount = Math.max(1, Math.ceil(filteredTests.length / cataloguePageSize));
@@ -1073,7 +1074,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
           </div>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={catalogueEn ? 'Test library scope' : 'टेस्ट सूची'}>
-              {user && profile && <button type="button" aria-pressed={myClassScope} onClick={() => { resetCatalogueFilters(); setCatalogueScope('my'); }} className={`rounded-lg px-3 py-2 text-xs font-bold ${myClassScope ? 'bg-sky-900 text-white' : 'bg-slate-100 text-slate-700'}`}>{profile.learner_type==='competitive'?(catalogueEn?'My Exam':'मेरी परीक्षा'):(catalogueEn?'My Class':'मेरी कक्षा')} · {profile.learner_type==='competitive'?profile.target_exam:profile.class_level}</button>}
+              {user && profile && <button type="button" aria-pressed={myClassScope} onClick={() => { resetCatalogueFilters(); setCatalogueScope('my'); }} className={`rounded-lg px-3 py-2 text-xs font-bold ${myClassScope ? 'bg-sky-900 text-white' : 'bg-slate-100 text-slate-700'}`}>{profile.learner_type==='competitive'?(catalogueEn?'My Exams':'मेरी परीक्षाएँ'):(catalogueEn?'My Class':'मेरी कक्षा')} · {profile.learner_type==='competitive'?new Set([profile.target_exam,...(profile.additional_target_exams||[])].filter(Boolean)).size:profile.class_level}</button>}
               <button type="button" aria-pressed={!myClassScope} onClick={() => { resetCatalogueFilters(); setCatalogueScope('all'); }} className={`rounded-lg px-3 py-2 text-xs font-bold ${!myClassScope ? 'bg-sky-900 text-white' : 'bg-slate-100 text-slate-700'}`}>{catalogueEn ? 'All Tests' : 'सभी टेस्ट'}</button>
               <button type="button" onClick={() => setCatalogueRetry(n => n + 1)} disabled={catalogueLoading} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-sky-900 disabled:opacity-50">{catalogueEn ? 'Refresh' : 'रिफ्रेश'}</button>
             </div>
@@ -1089,8 +1090,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
             </label>
             <button type="button" onClick={resetCatalogueFilters} aria-label={catalogueEn ? 'Clear filters' : 'फ़िल्टर हटाएँ'} title={catalogueEn ? 'Clear filters' : 'फ़िल्टर हटाएँ'} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-sky-900 hover:bg-sky-50"><RotateCcw className="h-4 w-4" aria-hidden="true"/></button>
             </div>
-            <select value={effectiveClassFilter} disabled={myClassScope} onChange={event => { setTestClassFilter(event.target.value); setTestSubjectFilter('all'); setTestChapterFilter('all'); }} aria-label={catalogueEn ? 'Filter by class' : 'कक्षा फ़िल्टर'} className="h-11 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-700 disabled:opacity-70">
-              <option value="all">{catalogueEn ? 'All Classes / Exams' : 'सभी कक्षाएँ / परीक्षाएँ'}</option>
+            <select value={effectiveClassFilter} disabled={myClassScope&&!myExamScope} onChange={event => { setTestClassFilter(event.target.value); setTestSubjectFilter('all'); setTestChapterFilter('all'); }} aria-label={catalogueEn ? 'Filter by class or exam' : 'कक्षा या परीक्षा फ़िल्टर'} className="h-11 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-700 disabled:opacity-70">
+              <option value="all">{myExamScope?(catalogueEn?'All my exams':'मेरी सभी परीक्षाएँ'):(catalogueEn?'All Classes / Exams':'सभी कक्षाएँ / परीक्षाएँ')}</option>
               {[...new Set([...testClassOptions, ...(effectiveClassFilter === 'all' ? [] : [effectiveClassFilter])])].map(classLevel => <option key={classLevel} value={classLevel}>{classLevel.startsWith('Exam: ')?classLevel:(catalogueEn?'Class ':'कक्षा ')+classLevel}</option>)}
             </select>
             <select value={testSubjectFilter} onChange={event => { setTestSubjectFilter(event.target.value); setTestChapterFilter('all'); }} aria-label={catalogueEn ? 'Filter by subject' : 'विषय फ़िल्टर'} className="h-11 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-700"><option value="all">{catalogueEn ? 'All Subjects' : 'सभी विषय'}</option>{testSubjectOptions.map(subject => <option key={subject} value={subject}>{subject}</option>)}</select>
@@ -1188,7 +1189,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="truncate text-sm font-bold text-slate-900">{studentDetails.studentName}</span>
-                  <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-800">{profile?.learner_type==='competitive'?(catalogueEn?'Exam ':'परीक्षा '):'Class '}{studentDetails.studentClass}</span>
+                  <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-800">{profile?.learner_type==='competitive'?(catalogueEn?'Exam ':'परीक्षा '):'Class '}{selectedTest.audienceType==='competitive'?(selectedTest.targetExam||studentDetails.studentClass):studentDetails.studentClass}</span>
                   <span className="text-[11px] font-medium text-slate-500">Roll No. <span className="font-mono font-bold text-slate-700">{studentDetails.rollNo}</span></span>
                 </div>
                 <p className="mt-0.5 text-xs font-semibold text-slate-600 break-words">{questionLang === 'en' ? selectedTest.title.en : selectedTest.title.hi}</p>
@@ -1832,7 +1833,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               {/* Student details line */}
               <div className="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1">
                 <p>
-                  <b>विद्यार्थी:</b> {studentDetails.studentName} | <b>{profile?.learner_type==='competitive'?'परीक्षा:':'कक्षा:'}</b> {studentDetails.studentClass} | <b>रोल नंबर:</b> {studentDetails.rollNo}
+                  <b>विद्यार्थी:</b> {studentDetails.studentName} | <b>{profile?.learner_type==='competitive'?'परीक्षा:':'कक्षा:'}</b> {selectedTest.audienceType==='competitive'?(selectedTest.targetExam||studentDetails.studentClass):studentDetails.studentClass}{selectedTest.audienceType!=='competitive'&&<> | <b>रोल नंबर:</b> {studentDetails.rollNo}</>}
                 </p>
                 <p>
                   <b>मोबाइल:</b> {studentDetails.mobile} | <b>विद्यालय:</b> {studentDetails.school}
