@@ -91,8 +91,14 @@ export async function fetchSlide(id:string, index:number) {
   if(error||!data)throw error||new Error('Slide unavailable.');
   return data;
 }
-export async function downloadPresentation(p:Presentation) {
-  const {data,error}=await requireSupabase().storage.from(originals).download(p.id+'/source.'+materialFormat(p));
+export async function downloadPresentation(p:Presentation, admin=false) {
+  const client=requireSupabase();
+  if(!admin){
+    const {data:permission,error:permissionError}=await client.from(table).select('allow_download').eq('id',p.id).eq('published',true).eq('status','ready').maybeSingle();
+    if(permissionError||permission?.allow_download!==true)throw new Error('Download is disabled by the administrator. You can view this material online.');
+  }
+  // Storage RLS remains the final authority even if permission changes after the check.
+  const {data,error}=await client.storage.from(originals).download(p.id+'/source.'+materialFormat(p));
   if(error||!data)throw error||new Error('Download unavailable.');
   const url=URL.createObjectURL(data), a=document.createElement('a');
   a.href=url;a.download=p.title.replace(/[\\/:*?"<>|]/g,'_')+'.'+materialFormat(p);document.body.append(a);a.click();a.remove();
