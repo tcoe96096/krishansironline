@@ -9,6 +9,12 @@ import { AdminProAnalytics } from './AdminProAnalytics';
 import { AdminStudentGovernance } from './AdminStudentGovernance';
 
 type StudentRecord = {
+  learner_type?: string;
+  target_exam?: string|null;
+  course?: string|null;
+  education_board?: string|null;
+  institution_name?: string|null;
+  learning_interest?: string|null;
   user_id: string;
   student_name: string;
   class_level: string;
@@ -62,6 +68,11 @@ type LearningProgress = {
 };
 
 type ProfileForm = {
+  target_exam:string;
+  course:string;
+  education_board:string;
+  institution_name:string;
+  learning_interest:string;
   student_name: string;
   class_level: string;
   roll_no: string;
@@ -77,6 +88,7 @@ type ProfileForm = {
 type DetailTab = 'overview' | 'tests' | 'learning';
 
 const PAGE_SIZE = 50;
+const learnerLabel=(s:StudentRecord)=>({school:'School Student',competitive:'Competitive Aspirant',higher:'College / University',general:'General Learner'}[s.learner_type||'school']||'Learner');
 const CLASSES = ['6', '7', '8', '9', '10', '11', '12'];
 
 const dateLabel = (value?: string | null) => value
@@ -85,6 +97,7 @@ const dateLabel = (value?: string | null) => value
 
 const profileToForm = (student: StudentRecord): ProfileForm => ({
   student_name: student.student_name || '',
+  target_exam:student.target_exam||'',course:student.course||'',education_board:student.education_board||'',institution_name:student.institution_name||'',learning_interest:student.learning_interest||'',
   class_level: student.class_level || '6',
   roll_no: student.roll_no || '',
   school_name: student.school_name || '',
@@ -121,6 +134,7 @@ export const AdminStudentManagement: React.FC = () => {
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [classFilter, setClassFilter] = useState('all');
+  const [categoryFilter,setCategoryFilter]=useState('all');
   const [districtFilter, setDistrictFilter] = useState('all');
   const [selectedStudent, setSelectedStudent] = useState<StudentRecord | null>(null);
   const [detailTab, setDetailTab] = useState<DetailTab>('overview');
@@ -140,7 +154,7 @@ export const AdminStudentManagement: React.FC = () => {
   const detailRequest=useRef(0);
   const directoryRequest=useRef(0);
   const term=search.trim();
-  const queryKey=JSON.stringify([term,classFilter,districtFilter]);
+  const queryKey=JSON.stringify([term,classFilter,districtFilter,categoryFilter]);
   const closeStudent=()=>{detailRequest.current++;setSelectedStudent(null);setForm(null);setStudentAttempts([]);setLearningProgress([]);setDetailError('');setDetailLoading(false);setSaving(false);setEditing(false);};
   useEffect(()=>()=>{detailRequest.current++;},[]);
 
@@ -152,7 +166,8 @@ export const AdminStudentManagement: React.FC = () => {
     try {
       const client=requireSupabase();
       let query=client.from('student_profiles')
-        .select('user_id,student_name,class_level,roll_no,school_name,created_at,updated_at,country,state,district,area_type,locality_name,pin_code,account_status,approval_status,purge_after',{count:'exact'});
+        .select('user_id,student_name,class_level,roll_no,school_name,created_at,updated_at,country,state,district,area_type,locality_name,pin_code,account_status,approval_status,purge_after,learner_type,target_exam,course,education_board,institution_name,learning_interest',{count:'exact'});
+      if(categoryFilter!=='all')query=query.eq('learner_type',categoryFilter);
       if(classFilter!=='all')query=query.eq('class_level',classFilter);
       if(districtFilter==='Not provided')query=query.or('district.is.null,district.eq.""');
       else if(districtFilter!=='all')query=query.eq('district',districtFilter);
@@ -163,7 +178,7 @@ export const AdminStudentManagement: React.FC = () => {
         else {
           if(term.length>100||!/^[\p{L}\p{M}\p{N} .'-]+$/u.test(term))throw new Error('Search using letters, numbers, spaces, periods, apostrophes or hyphens.');
           const pattern='"%'+term+'%"';
-          query=query.or(['student_name','roll_no','school_name','district','state','locality_name','pin_code'].map(field=>field+'.ilike.'+pattern).join(','));
+          query=query.or(['student_name','roll_no','school_name','district','state','locality_name','pin_code','target_exam','course','institution_name'].map(field=>field+'.ilike.'+pattern).join(','));
         }
       }
       const {data,error:queryError,count}=await query.order('created_at',{ascending:false}).order('user_id',{ascending:true}).range(offset,offset+PAGE_SIZE-1);
@@ -179,7 +194,7 @@ export const AdminStudentManagement: React.FC = () => {
     }finally{
       if(request===directoryRequest.current){setLoading(false);setLoadingMore(false);}
     }
-  },[queryKey,term,classFilter,districtFilter]);
+  },[queryKey,term,classFilter,districtFilter,categoryFilter]);
 
   const loadDemoMarks=useCallback(async()=>{
     try{
@@ -244,7 +259,7 @@ export const AdminStudentManagement: React.FC = () => {
   const filteredStudents=loadedKey===queryKey?students:[];
   const districts=knownDistricts;
   const classCounts=useMemo(()=>filteredStudents.reduce<Record<string,number>>((counts,student)=>{
-    counts[student.class_level]=(counts[student.class_level]??0)+1;
+    if(student.class_level)counts[student.class_level]=(counts[student.class_level]??0)+1;
     return counts;
   },{}),[filteredStudents]);
   const completedAttempts = attempts.filter(item => item.status === 'submitted');
@@ -349,8 +364,8 @@ export const AdminStudentManagement: React.FC = () => {
   const saveProfile = async () => {
     if (!selectedStudent || !form || saving) return;
     const request=detailRequest.current;
-    if (!form.student_name.trim() || !form.roll_no.trim() || !form.school_name.trim()) {
-      setDetailError('नाम, रोल नंबर और स्कूल का नाम आवश्यक है।');
+    if (!form.student_name.trim()) {
+      setDetailError('नाम आवश्यक है।');
       return;
     }
     if (form.pin_code && !/^\d{6}$/.test(form.pin_code)) {
@@ -363,9 +378,14 @@ export const AdminStudentManagement: React.FC = () => {
       const client = requireSupabase();
       const updates = {
         student_name: form.student_name.trim(),
-        class_level: form.class_level,
-        roll_no: form.roll_no.trim(),
-        school_name: form.school_name.trim(),
+        class_level: (!selectedStudent.learner_type||selectedStudent.learner_type==='school')?form.class_level:null,
+        roll_no: (!selectedStudent.learner_type||selectedStudent.learner_type==='school')?form.roll_no.trim()||null:null,
+        school_name: (!selectedStudent.learner_type||selectedStudent.learner_type==='school')?form.school_name.trim()||null:null,
+        target_exam: selectedStudent.learner_type==='competitive'?form.target_exam.trim()||null:null,
+        course: selectedStudent.learner_type==='higher'?form.course.trim()||null:null,
+        education_board: (!selectedStudent.learner_type||selectedStudent.learner_type==='school')?form.education_board.trim()||null:null,
+        institution_name: selectedStudent.learner_type==='higher'?form.institution_name.trim()||null:null,
+        learning_interest: selectedStudent.learner_type==='general'?form.learning_interest.trim()||null:null,
         country: form.country.trim() || 'India',
         state: form.state.trim() || null,
         district: form.district.trim() || null,
@@ -375,7 +395,7 @@ export const AdminStudentManagement: React.FC = () => {
       };
       const { data, error: updateError } = await client.from('student_profiles')
         .update(updates).eq('user_id', selectedStudent.user_id).eq('updated_at',selectedStudent.updated_at||'').neq('account_status','deleted')
-        .select('user_id,student_name,class_level,roll_no,school_name,created_at,updated_at,country,state,district,area_type,locality_name,pin_code,account_status,approval_status,purge_after')
+        .select('user_id,student_name,class_level,roll_no,school_name,created_at,updated_at,country,state,district,area_type,locality_name,pin_code,account_status,approval_status,purge_after,learner_type,target_exam,course,education_board,institution_name,learning_interest')
         .single();
       if (updateError) throw updateError;
       const updated = data as StudentRecord;
@@ -462,8 +482,9 @@ export const AdminStudentManagement: React.FC = () => {
           <div><h3 className="text-sm font-extrabold text-slate-900">Student Directory</h3><p className="mt-1 text-xs text-slate-500">View Details, Edit और Quick Delete सीधे प्रत्येक विद्यार्थी के सामने उपलब्ध हैं। Quick Delete से खाता Trash में जाता है; डेटा स्थायी रूप से नहीं मिटता।</p></div>
           <div className="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-500"><span className="rounded-lg bg-slate-100 px-3 py-2">{filteredStudents.length} shown</span><span className="rounded-lg bg-slate-100 px-3 py-2">{filteredStudents.length} loaded / {loadedKey===queryKey?matchingTotal:'…'} matching</span></div>
         </div>
-        <div className="mt-4 grid gap-2 md:grid-cols-[1fr_170px_190px]">
+        <div className="mt-4 grid gap-2 md:grid-cols-[1fr_170px_160px_160px]">
           <label className="relative block"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={search} maxLength={100} onChange={event => setSearch(event.target.value)} placeholder="नाम, रोल नंबर, स्कूल, जिला या पूर्ण Student ID खोजें" className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100" /></label>
+          <label><select value={categoryFilter} onChange={e=>{setCategoryFilter(e.target.value);setClassFilter('all');}} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-semibold"><option value="all">All learners</option><option value="school">School</option><option value="competitive">Competitive</option><option value="higher">College</option><option value="general">General</option></select></label>
           <label className="relative"><select value={classFilter} onChange={event => setClassFilter(event.target.value)} className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3 py-3 pr-9 text-sm font-semibold text-slate-700"><option value="all">सभी कक्षाएँ</option>{CLASSES.map(level => <option key={level} value={level}>Class {level}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /></label>
           <label className="relative"><select value={districtFilter} onChange={event => setDistrictFilter(event.target.value)} className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3 py-3 pr-9 text-sm font-semibold text-slate-700"><option value="all">सभी जिले</option>{districts.map(district => <option key={district} value={district}>{district}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /></label>
         </div>
@@ -471,11 +492,11 @@ export const AdminStudentManagement: React.FC = () => {
           {loading ? <div className="p-12 text-center text-sm text-slate-500"><Loader2 className="mx-auto mb-3 h-6 w-6 animate-spin text-sky-700" />विद्यार्थियों का रिकॉर्ड लोड हो रहा है…</div>
             : filteredStudents.length === 0 ? <div className="p-12 text-center"><Users className="mx-auto h-9 w-9 text-slate-300" /><p className="mt-3 text-sm font-bold text-slate-700">कोई विद्यार्थी रिकॉर्ड नहीं मिला</p><p className="mt-1 text-xs text-slate-500">Search या filters बदलकर देखें।</p></div>
             : <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-left text-xs">
-              <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr><th className="px-4 py-3 font-bold">Student</th><th className="px-4 py-3 font-bold">Class / Roll</th><th className="px-4 py-3 font-bold">School</th><th className="px-4 py-3 font-bold">Location</th><th className="px-4 py-3 font-bold">Registered</th><th className="px-4 py-3 text-right font-bold">Action</th></tr></thead>
+              <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr><th className="px-4 py-3 font-bold">Student</th><th className="px-4 py-3 font-bold">Category / Class</th><th className="px-4 py-3 font-bold">School / Exam / Course</th><th className="px-4 py-3 font-bold">Location</th><th className="px-4 py-3 font-bold">Registered</th><th className="px-4 py-3 text-right font-bold">Action</th></tr></thead>
               <tbody className="divide-y divide-slate-100">{filteredStudents.map(student => <tr key={student.user_id} className="transition hover:bg-sky-50/50">
                 <td className="px-4 py-3"><div className="flex items-center gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-100 to-indigo-100 text-xs font-extrabold text-sky-900">{student.student_name.split(/\s+/).map(part => part[0]).slice(0, 2).join('').toUpperCase()}</span><span className="min-w-0"><span className="block max-w-[210px] truncate font-bold text-slate-800">{student.student_name}</span>{demoIds.has(student.user_id)&&<span className="mt-1 inline-block rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">DEMO</span>}<span className="mt-1 block max-w-[190px] truncate font-mono text-[9px] text-slate-400">{student.user_id}</span></span></div></td>
-                <td className="px-4 py-3"><span className="rounded-lg bg-sky-50 px-2 py-1 font-bold text-sky-900">Class {student.class_level}</span><p className="mt-2 text-[10px] text-slate-500">Roll: {student.roll_no}</p></td>
-                <td className="max-w-[190px] truncate px-4 py-3 font-medium text-slate-700" title={student.school_name}>{student.school_name}</td>
+                <td className="px-4 py-3"><span className="rounded-lg bg-sky-50 px-2 py-1 font-bold text-sky-900">{learnerLabel(student)}{student.class_level?` · Class ${student.class_level}`:''}</span>{student.roll_no&&<p className="mt-2 text-[10px] text-slate-500">Roll: {student.roll_no}</p>}</td>
+                <td className="max-w-[190px] truncate px-4 py-3 font-medium text-slate-700" title={student.school_name||student.target_exam||student.course||student.learning_interest||''}>{student.school_name||student.target_exam||student.course||student.learning_interest||'—'}</td>
                 <td className="px-4 py-3 text-slate-600">{[student.district, student.state].filter(Boolean).join(', ') || '—'}<p className="mt-1 text-[10px] text-slate-400">{student.locality_name || 'Location not provided'}</p></td>
                 <td className="px-4 py-3 text-slate-500">{dateLabel(student.created_at)}</td>
                 <td className="px-4 py-3 text-right"><div className="flex flex-wrap items-center justify-end gap-1.5"><button type="button" onClick={() => void openStudent(student)} className="inline-flex items-center gap-1.5 rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-[10px] font-extrabold text-sky-900 transition hover:border-sky-300 hover:bg-sky-100"><Eye className="h-3.5 w-3.5" /> View Details <ArrowUpRight className="h-3 w-3" /></button><button type="button" disabled={student.account_status==='deleted'||!!deletingId} onClick={()=>void openStudent(student,true)} className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 font-bold text-slate-700 disabled:opacity-50"><Pencil className="h-3.5 w-3.5"/>Edit</button>{student.account_status==='deleted'?<span className="rounded-lg bg-slate-100 px-2 py-1 font-bold text-slate-600">In Trash</span>:<button type="button" disabled={!!deletingId} onClick={()=>void quickDelete(student)} className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-2 font-bold text-rose-700 disabled:opacity-50"><Trash2 className="h-3.5 w-3.5"/>{deletingId===student.user_id?'Moving…':'Quick Delete'}</button>}{canMarkDemo&&<button type="button" disabled={demoBusy} onClick={()=>void toggleDemo(student)} className="rounded-lg border border-amber-200 px-2.5 py-2 text-[10px] font-bold text-amber-800 disabled:opacity-50">{demoIds.has(student.user_id)?'Remove Demo tag':'Mark Demo'}</button>}{canMarkDemo&&demoIds.has(student.user_id)&&<button type="button" disabled={demoBusy} onClick={()=>void reviewDemoDelete(student)} className="rounded-lg border border-rose-200 px-2.5 py-2 text-[10px] font-bold text-rose-700 disabled:opacity-50">Review Permanent Delete</button>}</div></td>
@@ -492,7 +513,7 @@ export const AdminStudentManagement: React.FC = () => {
             <button type="button" onClick={closeStudent} aria-label="Close student details" className="absolute right-4 top-4 rounded-lg p-2 text-white/80 transition hover:bg-white/15 hover:text-white"><X className="h-5 w-5" /></button>
             <p className="text-[10px] font-bold uppercase tracking-[.18em] text-cyan-100">Student Profile</p>
             <h3 className="mt-2 pr-10 text-xl font-extrabold">{selectedStudent.student_name}</h3>
-            <p className="mt-1 text-xs text-blue-100">Class {selectedStudent.class_level} · Roll No. {selectedStudent.roll_no}</p>
+            <p className="mt-1 text-xs text-blue-100">{learnerLabel(selectedStudent)}{selectedStudent.class_level?` · Class ${selectedStudent.class_level}`:''}{selectedStudent.roll_no?` · Roll ${selectedStudent.roll_no}`:''}</p>
             <div className="mt-4 flex flex-wrap gap-2"><span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold">{selectedStudent.school_name}</span><span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold">Registered {dateLabel(selectedStudent.created_at)}</span></div>
           </div>
           <div className="flex shrink-0 gap-1 overflow-x-auto border-b border-slate-200 bg-white px-4 pt-2 sm:px-6">
@@ -504,12 +525,12 @@ export const AdminStudentManagement: React.FC = () => {
               : detailTab === 'overview' ? <div className="space-y-4">
                 <div className="flex items-center justify-between"><div><h4 className="text-sm font-extrabold text-slate-900">Personal & Academic Details</h4><p className="mt-1 text-xs text-slate-500">मौजूदा Student Profile रिकॉर्ड</p></div><button type="button" onClick={() => { setEditing(value => !value); setDetailError(''); setForm(profileToForm(selectedStudent)); }} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><Pencil className="h-3.5 w-3.5" />{editing ? 'Cancel Edit' : 'Edit Profile'}</button></div>
                 {editing && form ? <div className="grid gap-3 rounded-2xl border border-sky-100 bg-white p-4 sm:grid-cols-2">
-                  {([{key:'student_name',label:'Student Name'},{key:'roll_no',label:'Roll Number'},{key:'school_name',label:'School Name'},{key:'country',label:'Country'},{key:'state',label:'State'},{key:'district',label:'District'},{key:'locality_name',label:'Village / City / Locality'},{key:'pin_code',label:'PIN Code'}] as const).map(field => <label key={field.key} className="block"><span className="mb-1.5 block text-[10px] font-bold text-slate-600">{field.label}</span><input value={form[field.key]} onChange={event => updateForm(field.key, event.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-xs outline-none focus:border-sky-500" /></label>)}
+                  {([{key:'student_name',label:'Student Name'},{key:'roll_no',label:'Roll Number'},{key:'school_name',label:'School Name'},{key:'target_exam',label:'Target Exam'},{key:'course',label:'Course'},{key:'education_board',label:'Board'},{key:'institution_name',label:'Institution'},{key:'learning_interest',label:'Learning Interest'},{key:'country',label:'Country'},{key:'state',label:'State'},{key:'district',label:'District'},{key:'locality_name',label:'Village / City / Locality'},{key:'pin_code',label:'PIN Code'}] as const).map(field => <label key={field.key} className="block"><span className="mb-1.5 block text-[10px] font-bold text-slate-600">{field.label}</span><input value={form[field.key]} onChange={event => updateForm(field.key, event.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-xs outline-none focus:border-sky-500" /></label>)}
                   <label className="block"><span className="mb-1.5 block text-[10px] font-bold text-slate-600">Class</span><select value={form.class_level} onChange={event => updateForm('class_level', event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs">{CLASSES.map(level => <option key={level} value={level}>Class {level}</option>)}</select></label>
                   <label className="block"><span className="mb-1.5 block text-[10px] font-bold text-slate-600">Area Type</span><select value={form.area_type} onChange={event => updateForm('area_type', event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs"><option value="">Not specified</option><option value="village">Village</option><option value="city">City</option><option value="town">Town</option><option value="other">Other</option></select></label>
                   <div className="flex flex-wrap gap-2 pt-2 sm:col-span-2"><button type="button" onClick={() => void saveProfile()} disabled={saving} className="inline-flex items-center gap-2 rounded-lg bg-[#082d65] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Save Profile</button><button type="button" onClick={() => { setEditing(false); setForm(profileToForm(selectedStudent)); }} className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-600">Cancel</button></div>
                 </div> : <div className="grid gap-3 sm:grid-cols-2">
-                  {[{label:'Student Name',value:selectedStudent.student_name},{label:'Class',value:'Class '+selectedStudent.class_level},{label:'Roll Number',value:selectedStudent.roll_no},{label:'School',value:selectedStudent.school_name},{label:'Country',value:selectedStudent.country},{label:'State',value:selectedStudent.state},{label:'District',value:selectedStudent.district},{label:'Area Type',value:selectedStudent.area_type},{label:'Locality',value:selectedStudent.locality_name},{label:'PIN Code',value:selectedStudent.pin_code},{label:'Registered On',value:dateLabel(selectedStudent.created_at)},{label:'Last Profile Update',value:dateLabel(selectedStudent.updated_at)}].map(item => <div key={item.label} className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[10px] font-semibold text-slate-400">{item.label}</p><p className="mt-1 break-words text-xs font-bold text-slate-800">{item.value || 'Not provided'}</p></div>)}
+                  {[{label:'Student Name',value:selectedStudent.student_name},{label:'Category',value:learnerLabel(selectedStudent)},{label:'Class',value:selectedStudent.class_level?'Class '+selectedStudent.class_level:'—'},{label:'Target Exam',value:selectedStudent.target_exam},{label:'Course',value:selectedStudent.course},{label:'Board',value:selectedStudent.education_board},{label:'Institution',value:selectedStudent.institution_name},{label:'Learning Interest',value:selectedStudent.learning_interest},{label:'Roll Number',value:selectedStudent.roll_no},{label:'School',value:selectedStudent.school_name},{label:'Country',value:selectedStudent.country},{label:'State',value:selectedStudent.state},{label:'District',value:selectedStudent.district},{label:'Area Type',value:selectedStudent.area_type},{label:'Locality',value:selectedStudent.locality_name},{label:'PIN Code',value:selectedStudent.pin_code},{label:'Registered On',value:dateLabel(selectedStudent.created_at)},{label:'Last Profile Update',value:dateLabel(selectedStudent.updated_at)}].map(item => <div key={item.label} className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[10px] font-semibold text-slate-400">{item.label}</p><p className="mt-1 break-words text-xs font-bold text-slate-800">{item.value || 'Not provided'}</p></div>)}
                 </div>}
                 <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Student ID</p><p className="mt-2 break-all font-mono text-[10px] text-slate-600">{selectedStudent.user_id}</p></div>
               </div>
