@@ -20,6 +20,9 @@ jobs:
     env:
       VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      # Keep both Google student features independently disabled until their backend and OAuth acceptance checks pass.
+      VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED: ${{ vars.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED == 'true' && 'true' || 'false' }}
+      VITE_LEGACY_STUDENT_GOOGLE_VERIFICATION_ENABLED: ${{ vars.VITE_LEGACY_STUDENT_GOOGLE_VERIFICATION_ENABLED == 'true' && 'true' || 'false' }}
       # Opt in only after the matching Production SQL and recovery checks are verified.
       VITE_EXAM_SERVER_AUTOSAVE_ENABLED: ${{ vars.VITE_EXAM_SERVER_AUTOSAVE_ENABLED == 'true' && 'true' || 'false' }}
       # Result release uses a dedicated owner-controlled gate. Leave unset until
