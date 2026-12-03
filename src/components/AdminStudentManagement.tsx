@@ -132,6 +132,9 @@ export const AdminStudentManagement: React.FC = () => {
   const [form, setForm] = useState<ProfileForm | null>(null);
   const [saving, setSaving] = useState(false);
   const [deletingId,setDeletingId]=useState<string|null>(null);
+  const [demoIds,setDemoIds]=useState<Set<string>>(new Set());
+  const [canMarkDemo,setCanMarkDemo]=useState(false);
+  const [demoBusy,setDemoBusy]=useState(false);
   const [actionMessage,setActionMessage]=useState('');
   const detailRequest=useRef(0);
   const directoryRequest=useRef(0);
@@ -177,6 +180,29 @@ export const AdminStudentManagement: React.FC = () => {
     }
   },[queryKey,term,classFilter,districtFilter]);
 
+  const loadDemoMarks=useCallback(async()=>{
+    try{
+      const client=requireSupabase();
+      const [marks,permission]=await Promise.all([client.rpc('ksol_admin_demo_students'),client.rpc('is_super_admin')]);
+      if(marks.error)throw marks.error;
+      setDemoIds(new Set((marks.data??[]).map((row:{student_id:string})=>row.student_id)));
+      setCanMarkDemo(!permission.error&&permission.data===true);
+    }catch{setDemoIds(new Set());setCanMarkDemo(false);}
+  },[]);
+  useEffect(()=>{void loadDemoMarks();},[loadDemoMarks]);
+  const toggleDemo=async(student:StudentRecord)=>{
+    if(!canMarkDemo||demoBusy)return;
+    const next=!demoIds.has(student.user_id);
+    if(!window.confirm(next?'Mark '+student.student_name+' as a DEMO account? Only mark accounts created for testing. No data will be deleted.':'Remove DEMO designation from '+student.student_name+'?'))return;
+    setDemoBusy(true);setError('');
+    try{
+      const {data,error:failure}=await requireSupabase().rpc('ksol_admin_demo_student_mark',{p_student_id:student.user_id,p_is_demo:next});
+      if(failure||data!==next)throw new Error('Could not change Demo designation.');
+      await loadDemoMarks();
+      setActionMessage(next?'Demo account marked. No data has been deleted.':'Demo designation removed.');
+    }catch(cause){setError(cause instanceof Error?cause.message:'Demo designation failed.');}
+    finally{setDemoBusy(false);}
+  };
   const loadInsights = useCallback(async () => {
     try {
       const client = requireSupabase();
@@ -352,7 +378,7 @@ export const AdminStudentManagement: React.FC = () => {
             <p className="mt-2 max-w-xl text-sm leading-6 text-blue-100">विद्यार्थियों की प्रोफाइल, कक्षा-वार आँकड़े, परीक्षा प्रदर्शन और अध्ययन प्रगति — एकीकृत Pro Workspace में।</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => { void loadStudents(0); void loadInsights(); }} disabled={loading} className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/20 disabled:opacity-50">
+            <button type="button" onClick={() => { void loadStudents(0); void loadInsights(); void loadDemoMarks(); }} disabled={loading} className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/20 disabled:opacity-50">
               <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /> Refresh Data
             </button>
             <button type="button" onClick={exportCsv} disabled={!filteredStudents.length} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-[#082d65] transition hover:bg-cyan-50 disabled:opacity-50">
@@ -419,12 +445,12 @@ export const AdminStudentManagement: React.FC = () => {
             : <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-left text-xs">
               <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr><th className="px-4 py-3 font-bold">Student</th><th className="px-4 py-3 font-bold">Class / Roll</th><th className="px-4 py-3 font-bold">School</th><th className="px-4 py-3 font-bold">Location</th><th className="px-4 py-3 font-bold">Registered</th><th className="px-4 py-3 text-right font-bold">Action</th></tr></thead>
               <tbody className="divide-y divide-slate-100">{filteredStudents.map(student => <tr key={student.user_id} className="transition hover:bg-sky-50/50">
-                <td className="px-4 py-3"><div className="flex items-center gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-100 to-indigo-100 text-xs font-extrabold text-sky-900">{student.student_name.split(/\s+/).map(part => part[0]).slice(0, 2).join('').toUpperCase()}</span><span className="min-w-0"><span className="block max-w-[210px] truncate font-bold text-slate-800">{student.student_name}</span><span className="mt-1 block max-w-[190px] truncate font-mono text-[9px] text-slate-400">{student.user_id}</span></span></div></td>
+                <td className="px-4 py-3"><div className="flex items-center gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-100 to-indigo-100 text-xs font-extrabold text-sky-900">{student.student_name.split(/\s+/).map(part => part[0]).slice(0, 2).join('').toUpperCase()}</span><span className="min-w-0"><span className="block max-w-[210px] truncate font-bold text-slate-800">{student.student_name}</span>{demoIds.has(student.user_id)&&<span className="mt-1 inline-block rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">DEMO</span>}<span className="mt-1 block max-w-[190px] truncate font-mono text-[9px] text-slate-400">{student.user_id}</span></span></div></td>
                 <td className="px-4 py-3"><span className="rounded-lg bg-sky-50 px-2 py-1 font-bold text-sky-900">Class {student.class_level}</span><p className="mt-2 text-[10px] text-slate-500">Roll: {student.roll_no}</p></td>
                 <td className="max-w-[190px] truncate px-4 py-3 font-medium text-slate-700" title={student.school_name}>{student.school_name}</td>
                 <td className="px-4 py-3 text-slate-600">{[student.district, student.state].filter(Boolean).join(', ') || '—'}<p className="mt-1 text-[10px] text-slate-400">{student.locality_name || 'Location not provided'}</p></td>
                 <td className="px-4 py-3 text-slate-500">{dateLabel(student.created_at)}</td>
-                <td className="px-4 py-3 text-right"><div className="flex flex-wrap items-center justify-end gap-1.5"><button type="button" onClick={() => void openStudent(student)} className="inline-flex items-center gap-1.5 rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-[10px] font-extrabold text-sky-900 transition hover:border-sky-300 hover:bg-sky-100"><Eye className="h-3.5 w-3.5" /> View Details <ArrowUpRight className="h-3 w-3" /></button><button type="button" disabled={student.account_status==='deleted'||!!deletingId} onClick={()=>void openStudent(student,true)} className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 font-bold text-slate-700 disabled:opacity-50"><Pencil className="h-3.5 w-3.5"/>Edit</button>{student.account_status==='deleted'?<span className="rounded-lg bg-slate-100 px-2 py-1 font-bold text-slate-600">In Trash</span>:<button type="button" disabled={!!deletingId} onClick={()=>void quickDelete(student)} className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-2 font-bold text-rose-700 disabled:opacity-50"><Trash2 className="h-3.5 w-3.5"/>{deletingId===student.user_id?'Moving…':'Quick Delete'}</button>}</div></td>
+                <td className="px-4 py-3 text-right"><div className="flex flex-wrap items-center justify-end gap-1.5"><button type="button" onClick={() => void openStudent(student)} className="inline-flex items-center gap-1.5 rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-[10px] font-extrabold text-sky-900 transition hover:border-sky-300 hover:bg-sky-100"><Eye className="h-3.5 w-3.5" /> View Details <ArrowUpRight className="h-3 w-3" /></button><button type="button" disabled={student.account_status==='deleted'||!!deletingId} onClick={()=>void openStudent(student,true)} className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 font-bold text-slate-700 disabled:opacity-50"><Pencil className="h-3.5 w-3.5"/>Edit</button>{student.account_status==='deleted'?<span className="rounded-lg bg-slate-100 px-2 py-1 font-bold text-slate-600">In Trash</span>:<button type="button" disabled={!!deletingId} onClick={()=>void quickDelete(student)} className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-2 font-bold text-rose-700 disabled:opacity-50"><Trash2 className="h-3.5 w-3.5"/>{deletingId===student.user_id?'Moving…':'Quick Delete'}</button>}{canMarkDemo&&<button type="button" disabled={demoBusy} onClick={()=>void toggleDemo(student)} className="rounded-lg border border-amber-200 px-2.5 py-2 text-[10px] font-bold text-amber-800 disabled:opacity-50">{demoIds.has(student.user_id)?'Remove Demo tag':'Mark Demo'}</button>}</div></td>
               </tr>)}</tbody>
             </table></div>}
           {!loading && loadedKey===queryKey && students.length < matchingTotal && <div className="border-t border-slate-100 p-4 text-center"><button type="button" onClick={() => void loadStudents(students.length)} disabled={loadingMore||loading} className="inline-flex items-center gap-2 rounded-xl bg-[#082d65] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-sky-900 disabled:opacity-50">{loadingMore && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{loadingMore ? 'Loading…' : 'Load More Students'}</button></div>}
