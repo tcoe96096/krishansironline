@@ -218,7 +218,9 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   );
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [autoSubmitPending, setAutoSubmitPending] = useState(false);
-  const [questionLang, setQuestionLang] = useState<'en' | 'hi'>(() => restoredSession?.questionLang || 'hi');
+  const [preferredQuestionLang, setQuestionLang] = useState<'en' | 'hi'>(() => restoredSession?.questionLang || 'hi');
+  const englishOnlyTest = String(selectedTest?.subject || '').trim().toLowerCase() === 'english';
+  const questionLang: 'en' | 'hi' = englishOnlyTest ? 'en' : preferredQuestionLang;
   const allowedAttempts = Math.max(1, Number(selectedTest.attemptLimit || 1));
   const attemptLimitMessageHi = `आप इस परीक्षा के सभी निर्धारित प्रयास पूरे कर चुके हैं। इस टेस्ट के लिए अधिकतम ${allowedAttempts} प्रयास अनुमत हैं।`;
   const attemptLimitMessageEn = `You have used all allowed attempts for this test. A maximum of ${allowedAttempts} attempts are permitted.`;
@@ -1020,13 +1022,13 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   };
   for (const q of questionsList) {
     const en = parseReadingQuestion(q.question.en, 'en');
-    const hi = parseReadingQuestion(q.question.hi, 'hi');
+    const hi = englishOnlyTest ? en : parseReadingQuestion(q.question.hi, 'hi');
     if (en?.passage && hi?.passage && en.id === hi.id && !readingPassages.has(en.id)) {
       readingPassages.set(en.id, { en: en.passage, hi: hi.passage });
     }
   }
   const currentReadingEn = parseReadingQuestion(currentQ?.question.en || '', 'en');
-  const currentReadingHi = parseReadingQuestion(currentQ?.question.hi || '', 'hi');
+  const currentReadingHi = englishOnlyTest ? currentReadingEn : parseReadingQuestion(currentQ?.question.hi || '', 'hi');
   const activePassage = currentReadingEn && currentReadingHi && currentReadingEn.id === currentReadingHi.id
     ? readingPassages.get(currentReadingEn.id) : undefined;
   const activeQuestionText = activePassage
@@ -1213,7 +1215,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                     <div className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold" role="group" aria-label="Select test language">
-                      <button type="button" onClick={() => setQuestionLang('hi')} aria-pressed={questionLang === 'hi'} className={`min-h-8 rounded px-2 transition-colors ${questionLang === 'hi' ? 'bg-sky-800 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}>हिंदी</button>
+                      {!englishOnlyTest && (<button type="button" onClick={() => setQuestionLang('hi')} aria-pressed={questionLang === 'hi'} className={`min-h-8 rounded px-2 transition-colors ${questionLang === 'hi' ? 'bg-sky-800 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}>हिंदी</button>)}
                       <button type="button" onClick={() => setQuestionLang('en')} aria-pressed={questionLang === 'en'} className={`min-h-8 rounded px-2 transition-colors ${questionLang === 'en' ? 'bg-sky-800 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}>English</button>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold tabular-nums text-slate-600 sm:text-xs">
