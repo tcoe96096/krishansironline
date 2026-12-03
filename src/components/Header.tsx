@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { Search, Menu, X, Home, Layers, BookOpen, Laptop, Newspaper, Info, Phone, Shield, UserRound, GraduationCap, ChevronDown, FileText, Globe } from 'lucide-react';
+import { Search, Menu, X, Home, Layers, BookOpen, Laptop, Newspaper, Info, Phone, Shield, UserRound, GraduationCap, ChevronDown, FileText, Globe, LayoutDashboard, Settings } from 'lucide-react';
 import { getPublishedWebsiteConfig } from '../services/siteConfigService';
 
 interface HeaderProps {
   activeSection: string;
-  onNavigate: (section: string) => void;
+  onNavigate: (section: string, panel?: string) => void;
   onOpenSearch: () => void;
   onOpenAuth: () => void;
 }
@@ -53,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     { id: 'contact', label: language === 'en' ? 'Contact' : 'संपर्क', icon: Phone },
   ];
   // Teacher access is routed inside the existing KSOL website, not a separate demo URL.
-  const handleNavClick = (id: string) => { onNavigate(id); setMobileMenuOpen(false); };
+  const handleNavClick = (id: string, panel?:string) => { onNavigate(id,panel); setMobileMenuOpen(false); setAccountMenuOpen(false); };
   return (
     <header className={`sticky top-0 z-40 bg-white/95 shadow-[0_8px_30px_rgba(10,35,75,.12)] backdrop-blur-xl transition-transform duration-300 ${headerHiddenOnScroll ? "-translate-y-full" : "translate-y-0"}`}>
       <div className="bg-[#090d14] text-white border-b border-white/10">
@@ -95,9 +95,10 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
               <button type="button" onClick={() => { if (user) setAccountMenuOpen(open => !open); else onOpenAuth(); }} aria-haspopup={user ? 'menu' : undefined} aria-expanded={user ? accountMenuOpen : undefined} aria-label={user ? "Open student account" : "Student Login"} title={user ? studentDisplayName : "Student Login"} className="h-10 w-10 sm:min-h-7 sm:h-7 sm:w-auto sm:max-w-none inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#092f68] text-white px-0 sm:px-3 py-1 text-[11px] sm:text-sm font-extrabold shadow-sm transition hover:-translate-y-0.5 hover:bg-[#124887] hover:shadow-md"><UserRound className="w-4 h-4 shrink-0" /><span className="hidden sm:inline max-w-[180px] truncate">{user ? studentDisplayName : "Student Login"}</span>{user && <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform ${accountMenuOpen ? 'rotate-180' : ''}`} />}</button>
               {user && accountMenuOpen && <div role="menu" aria-label="Student account options" className="absolute right-0 top-full z-[80] mt-2 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white py-1.5 text-slate-800 shadow-[0_16px_40px_rgba(15,23,42,.22)]">
                 <div className="border-b border-slate-100 px-4 py-2.5"><p className="truncate text-sm font-bold text-slate-900">{studentDisplayName}</p><p className="text-[11px] text-slate-500">{language === 'en' ? 'Student Account' : 'विद्यार्थी खाता'}</p></div>
-                <button role="menuitem" type="button" onClick={() => { setAccountMenuOpen(false); setAccountMenuError(''); handleNavClick('studentDashboard'); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-semibold hover:bg-sky-50"><UserRound className="h-4 w-4 text-sky-800" />{language === 'en' ? 'My Dashboard' : 'मेरा डैशबोर्ड'}</button>
-                <button role="menuitem" type="button" onClick={() => { setAccountMenuOpen(false); setAccountMenuError(''); handleNavClick('results'); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-semibold hover:bg-sky-50"><FileText className="h-4 w-4 text-sky-800" />{language === 'en' ? 'My Results' : 'मेरे परिणाम'}</button>
-                <button role="menuitem" type="button" onClick={() => { setAccountMenuOpen(false); setAccountMenuError(''); handleNavClick('studentDashboard'); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-semibold hover:bg-sky-50"><UserRound className="h-4 w-4 text-sky-800" />{language === 'en' ? 'My Profile' : 'मेरी प्रोफाइल'}</button>
+                <button role="menuitem" type="button" onClick={() => { setAccountMenuOpen(false); setAccountMenuError(''); handleNavClick('studentDashboard','overview'); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-semibold hover:bg-sky-50"><LayoutDashboard className="h-4 w-4 text-sky-800" />{language === 'en' ? 'My Dashboard' : 'मेरा डैशबोर्ड'}</button>
+                <button role="menuitem" type="button" onClick={() => { setAccountMenuOpen(false); setAccountMenuError(''); profile&&(!profile.learner_type||profile.learner_type==='school')?handleNavClick('studentDashboard','results'):handleNavClick('results'); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-semibold hover:bg-sky-50"><FileText className="h-4 w-4 text-sky-800" />{language === 'en' ? 'My Results' : 'मेरे परिणाम'}</button>
+                <button role="menuitem" type="button" onClick={() => { setAccountMenuOpen(false); setAccountMenuError(''); handleNavClick('studentDashboard','profile'); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-semibold hover:bg-sky-50"><UserRound className="h-4 w-4 text-sky-800" />{language === 'en' ? 'My Profile' : 'मेरी प्रोफाइल'}</button>
+                <button role="menuitem" type="button" onClick={() => { setAccountMenuOpen(false); setAccountMenuError(''); handleNavClick('studentDashboard','settings'); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-semibold hover:bg-sky-50"><Settings className="h-4 w-4 text-sky-800" />{language === 'en' ? 'Account Settings' : 'खाता सेटिंग्स'}</button>
                 <div className="my-1 border-t border-slate-100" />
                 <button role="menuitem" type="button" onClick={async () => { setAccountMenuError(''); try { await signOut(); setAccountMenuOpen(false); } catch (error) { setAccountMenuError(error instanceof Error ? error.message : 'Sign out failed.'); } }} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-semibold text-rose-700 hover:bg-rose-50"><Shield className="h-4 w-4" />{language === 'en' ? 'Sign Out' : 'लॉगआउट'}</button>
                 {accountMenuError && <p role="alert" className="px-4 py-2 text-xs text-rose-700">{accountMenuError}</p>}
