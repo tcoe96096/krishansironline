@@ -79,6 +79,7 @@ export function LegacyStudentGoogleVerification({en,onDone}:{en:boolean;onDone:(
         const {error:contactError}=await requireSupabase().rpc('ksol_set_my_whatsapp_contact',{p_mobile:'+91'+mobile,p_kind:contactKind,p_consent:true});
         if(contactError){setError(en?'Could not save optional WhatsApp consent. Retry or continue without WhatsApp.':'वैकल्पिक WhatsApp सहमति सेव नहीं हुई। फिर प्रयास करें या WhatsApp के बिना आगे बढ़ें।');return;}
       }
+      await requireSupabase().rpc('ksol_dismiss_my_whatsapp_prompt').catch(()=>{});
       clearLegacyLink();onDone();
     }catch{setError(en?'Could not confirm Google verification. Please try again.':'Google सत्यापन की पुष्टि नहीं हो सकी। दोबारा प्रयास करें।');}
     finally{setBusy(false);}
