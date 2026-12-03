@@ -53,9 +53,6 @@ const buildTestShare = (test: TestRow) => {
 };
 
 const POSTER_TEMPLATE_KEY = 'ksol-approved-qr-poster-v3';
-const POSTER_LAYOUT_KEY = 'ksol-approved-qr-poster-layout-v1';
-type PosterLayout = 'generic'|'modern'|'legacy';
-const readPosterLayout=():PosterLayout=>{try{const value=localStorage.getItem(POSTER_LAYOUT_KEY);return value==='modern'||value==='legacy'?value:'generic';}catch{return 'generic';}};
 const loadPosterImage = (src: string): Promise<HTMLImageElement> => new Promise((resolve, reject) => {
   const image=new Image(); image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Approved poster image could not be loaded.'));image.src=src;
 });
@@ -76,7 +73,7 @@ const storePosterTemplate=async(file:File)=>{
   }finally{URL.revokeObjectURL(url);}
 };
 
-const createTestPoster=async(test:TestRow,layout:PosterLayout):Promise<Blob>=>{
+const createTestPoster=async(test:TestRow):Promise<Blob>=>{
   const {url}=buildTestShare(test);
   let artwork:HTMLImageElement|null=null;
   const saved=readPosterTemplate();
@@ -89,9 +86,8 @@ const createTestPoster=async(test:TestRow,layout:PosterLayout):Promise<Blob>=>{
   await QRCode.toCanvas(qr,url,{errorCorrectionLevel:'M',margin:4,scale:8,color:{dark:'#000000',light:'#ffffff'}});
   await document.fonts.ready;
   const ratio=artwork?artwork.naturalWidth/artwork.naturalHeight:0;
-  const modern=layout==='modern'&&!!artwork&&Math.abs(ratio-4/5)<=.025;
-  const legacy=layout==='legacy'&&!!artwork&&Math.abs(ratio-2/3)<=.025;
-  if(artwork&&layout!=='generic'&&!modern&&!legacy)throw new Error('Selected layout does not match the image aspect ratio. Choose Any size / Custom layout.');
+  const modern=!!artwork&&Math.abs(ratio-4/5)<=.025;
+  const legacy=!!artwork&&Math.abs(ratio-2/3)<=.025;
   const generic=!modern&&!legacy;
   const canvas=document.createElement('canvas');
   // Keep arbitrary artwork proportional and add a separate readable information area.
@@ -214,8 +210,6 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const [posterUrl, setPosterUrl] = useState('');
   const [busy, setBusy] = useState(false);
   const [templateName,setTemplateName]=useState(()=>readPosterTemplate()?'Latest QR poster saved':'Optional template — default poster available');
-  const [posterLayout,setPosterLayout]=useState<PosterLayout>(readPosterLayout);
-  const changePosterLayout=(value:PosterLayout)=>{setPosterLayout(value);setPoster(null);try{localStorage.setItem(POSTER_LAYOUT_KEY,value);}catch{/* current selection remains usable */}};
   const {url, message} = buildTestShare(test);
   useEffect(()=>{
     setPoster(null); setPosterUrl(''); setFeedback('');
@@ -236,7 +230,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const generate = async () => {
     setBusy(true);setFeedback('');
     try {
-      const blob=await createTestPoster(test,posterLayout);
+      const blob=await createTestPoster(test);
       setPoster(new File([blob],'KSOL-'+test.id.replace(/[^a-zA-Z0-9_-]/g,'-')+'.png',{type:'image/png'}));
       setFeedback('Poster तैयार है। Share Poster + Link या Download Poster चुनें।');
     }catch(e){setFeedback(e instanceof Error?e.message:'Poster तैयार नहीं हुआ।');}
@@ -269,11 +263,10 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
     </div>
     <details open={!readPosterTemplate()} className="mt-2 min-w-0 rounded-lg border border-sky-200 bg-white p-2 text-xs text-slate-600">
       <summary className="cursor-pointer font-bold text-sky-900">Original Chat Poster / मूल स्वीकृत पोस्टर</summary>
-      <p className="mt-2">किसी भी आकार का PNG/JPG/WebP (10 MB तक) चुनें। सही लेआउट चुनें: Custom में चित्र का अनुपात सुरक्षित रहेगा और नीचे नया टेस्ट विवरण व QR जुड़ेगा। केवल उसी स्वीकृत चैट डिजाइन के लिए 4:5 या 2:3 विकल्प चुनें, क्योंकि उनमें विवरण निर्धारित स्थान पर बदले जाते हैं। Custom चित्र में पुराना QR या गलत टेस्ट विवरण न रखें। बिना अपलोड भी सामान्य ब्रांडेड पोस्टर उपलब्ध है।</p>
-      <input type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block w-full text-xs" onChange={async e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(!f)return;try{await storePosterTemplate(f);setTemplateName(f.name);setPoster(null);setFeedback('Approved template saved. Generate Branded Poster फिर दबाएँ।');}catch(err){setFeedback(err instanceof Error?err.message:'Template save failed.');}}}/>
-      <label className="mt-2 block font-semibold text-slate-700">Poster layout / पोस्टर लेआउट<select value={posterLayout} onChange={e=>changePosterLayout(e.target.value as PosterLayout)} className="mt-1 block min-h-9 w-full max-w-sm rounded-lg border border-slate-300 bg-white px-2 text-xs"><option value="generic">Any size / Custom — preserve artwork</option><option value="modern">Approved HTET chat poster (4:5)</option><option value="legacy">Original approved chat poster (2:3)</option></select></label>
+      <p className="mt-2">किसी भी आकार का PNG/JPG/WebP (10 MB तक) चुनें। आकार स्वतः पहचाना जाएगा। स्वीकृत 4:5 और 2:3 चैट डिजाइन में निर्धारित स्थान पर टेस्ट विवरण और QR बदले जाएँगे; अन्य आकारों में मूल चित्र के नीचे विवरण और QR जुड़ेंगे। ऐसे चित्र में पुराना QR या गलत टेस्ट विवरण न रखें। बिना अपलोड भी सामान्य पोस्टर उपलब्ध है।</p>
+      <input type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block w-full text-xs" onChange={async e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(!f)return;try{await storePosterTemplate(f);setTemplateName(f.name);setPoster(null);setFeedback('Template saved — image size detected automatically. Generate Branded Poster दबाएँ।');}catch(err){setFeedback(err instanceof Error?err.message:'Template save failed.');}}}/>
       <p className="mt-1">{templateName}</p>
-      <button type="button" className="mt-2 text-xs font-bold text-sky-800 underline" onClick={()=>{try{localStorage.removeItem(POSTER_TEMPLATE_KEY);changePosterLayout('generic');setTemplateName('Optional template — default poster available');setPoster(null);setFeedback('Original poster हटाया गया। फिर से चुनें।');}catch{setFeedback('Template reset failed.');}}}>Remove saved template</button>
+      <button type="button" className="mt-2 text-xs font-bold text-sky-800 underline" onClick={()=>{try{localStorage.removeItem(POSTER_TEMPLATE_KEY);localStorage.removeItem('ksol-approved-qr-poster-layout-v1');setTemplateName('Optional template — default poster available');setPoster(null);setFeedback('Original poster हटाया गया। फिर से चुनें।');}catch{setFeedback('Template reset failed.');}}}>Remove saved template</button>
     </details>
     {poster && posterUrl && <div className="mt-3 rounded-lg border border-sky-200 bg-white p-3">
       <img src={posterUrl} alt="Branded online test promotion poster" className="mx-auto max-h-[420px] max-w-full rounded-lg object-contain"/>
