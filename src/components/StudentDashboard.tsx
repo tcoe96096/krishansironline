@@ -62,7 +62,8 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
 
   const completed = attempts.filter(x => x.status === 'submitted');
   const inProgress = attempts.filter(x => x.status === 'in_progress' && Number.isFinite(Date.parse(x.expires_at)) && Date.parse(x.expires_at)>Date.now());
-  const available = profile ? tests.filter(x => x.class_level === String(profile.class_level)) : [];
+  const isSchool=!!profile&&(!profile.learner_type||profile.learner_type==='school');
+  const available = profile && isSchool ? tests.filter(x => x.class_level === String(profile.class_level)) : [];
   const average = completed.length ? Math.round(completed.reduce((s,x) => s + Number(x.percentage || 0),0) / completed.length) : 0;
   // Attempts are fetched newest-first; retain the newest status for each test.
   const weakestProgress = useMemo(() => learningProgress
@@ -90,18 +91,17 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   return <section className="space-y-5" aria-label="Student dashboard">
     <div className="overflow-hidden rounded-2xl bg-gradient-to-r from-[#082d65] via-[#104b83] to-[#087d9b] p-5 text-white shadow-lg sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-cyan-100">KRISHAN SIR • STUDENT SPACE</p><h3 className="mt-2 text-2xl font-extrabold sm:text-3xl">नमस्ते, {profile?.student_name || 'विद्यार्थी'}!</h3><p className="mt-1 text-sm text-blue-100">आपकी पढ़ाई, टेस्ट और परिणाम—एक ही स्थान पर।</p></div><div className="rounded-2xl bg-white/10 p-3 ring-1 ring-white/20"><GraduationCap className="h-8 w-8"/></div></div>
-      {profile && <div className="mt-5 flex flex-wrap gap-2 text-xs"><span className="rounded-full bg-white/15 px-3 py-1.5">कक्षा {profile.class_level}</span><span className="rounded-full bg-white/15 px-3 py-1.5">रोल नं. {profile.roll_no}</span><span className="rounded-full bg-white/15 px-3 py-1.5">{profile.school_name}</span></div>}
+      {profile && <div className="mt-5 flex flex-wrap gap-2 text-xs">{[isSchool?`Class ${profile.class_level}`:profile.learner_type==='competitive'?'Competitive Exams':profile.learner_type==='higher'?'College / University':'General Learner',isSchool&&profile.roll_no?`Roll ${profile.roll_no}`:null,isSchool?profile.school_name:profile.target_exam||profile.course||profile.learning_interest,profile.institution_name].filter(Boolean).map((value,index)=><span key={index} className="rounded-full bg-white/15 px-3 py-1.5">{value}</span>)}</div>}
       {profile && <p className="mt-3 flex items-center gap-1.5 text-xs text-cyan-100"><MapPin className="h-3.5 w-3.5"/>{[profile.locality_name,profile.district,profile.state].filter(Boolean).join(', ')}</p>}
     </div>
     {profileLoading && <p className="text-sm text-slate-500">प्रोफाइल लोड हो रही है…</p>}
     {!profile && !profileLoading && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">विद्यार्थी प्रोफाइल उपलब्ध नहीं है। Admin से संपर्क करें।</p>}
-    {profile&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}>
+    {profile&&isSchool&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}>
       <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-lg font-extrabold text-slate-900">{language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}</h4><a href={`${import.meta.env.BASE_URL}study-materials/`} className="text-xs font-bold text-sky-800 hover:underline">{language==='en'?'All study materials':'सभी अध्ययन सामग्री'} ›</a></div>
       <PresentationLibrary key={String(profile.class_level)} classLevel={String(profile.class_level)} subject="all" search="" language={language} studentOwnerId={ownerId} onProgressSaved={()=>{void getMyLearningProgress().then(rows=>setLearningProgress(rows.filter(row=>row.student_id===ownerId))).catch(()=>{});}}/>
     </section>}
     <StudentNotificationCenter />
-    <StudentProLearningTools classLevel={profile?.class_level} />
-    <StudentMockTestSeries classLevel={profile?.class_level} />
+    {isSchool?<><StudentProLearningTools classLevel={profile?.class_level} /><StudentMockTestSeries classLevel={profile?.class_level} /></>:profile&&<section className="rounded-2xl border bg-white p-4 space-y-3"><h4 className="font-extrabold">{language==='en'?'Your learning resources':'आपके अध्ययन संसाधन'}</h4><p className="text-sm text-slate-600">{language==='en'?'Explore available public resources. Exam-specific online tests will be listed when published.':'उपलब्ध सार्वजनिक अध्ययन संसाधन देखें। परीक्षा-विशेष ऑनलाइन टेस्ट प्रकाशित होने पर उपलब्ध होंगे।'}</p><div className="flex flex-wrap gap-2">{[['all-exams/','Explore exams','परीक्षाएँ देखें'],['current-affairs/','Current affairs','समसामयिकी'],['constitution/','Constitution','संविधान'],['study-materials/','Study materials','अध्ययन सामग्री']].map(([href,en,hi])=><a key={href} href={import.meta.env.BASE_URL+href} className="rounded-lg bg-sky-50 px-3 py-2 text-sm font-bold text-sky-800">{language==='en'?en:hi}</a>)}</div></section>}
     <section className="overflow-hidden rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-sky-50 p-4 shadow-sm sm:p-5" aria-labelledby="smart-actions-heading">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
