@@ -186,9 +186,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
     finally{setStorageBusy(false);}
   };
   const {url, message} = buildTestShare(test);
-  useEffect(()=>{
-    setPoster(null); setPosterUrl(''); setFeedback('');
-  },[test.id,test.title?.hi,test.title?.en,test.class_level,test.audience_type,test.target_exam,test.subject,test.chapter,test.duration_minutes,test.total_marks,test.attempt_limit,test.questions?.length]);
+  // The image changes only with the original poster or test URL. Caption details are always rebuilt from current test metadata.
   useEffect(()=>{
     if (!poster) {setPosterUrl('');return;}
     const objectUrl=URL.createObjectURL(poster);setPosterUrl(objectUrl);
