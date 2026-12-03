@@ -161,11 +161,16 @@ const MainApp: React.FC = () => {
   const requiresStudentGoogleVerification=legacyGoogleVerificationRequired&&!!user&&!profileLoading&&!adminLoading&&!isAdmin&&profile?.user_id===user.id&&profile.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user);
   const [testLoginOutcome, setTestLoginOutcome] = useState<{ sequence: number; outcome: 'success' | 'cancel' }>({ sequence: 0, outcome: 'cancel' });
   const [selectedClassForMaterials, setSelectedClassForMaterials] = useState<ClassLevel>('9');
-  const readTestClassFilter = (): ClassLevel | undefined => {
-    const value = new URLSearchParams(window.location.search).get('class');
-    return value && ['6', '7', '8', '9', '10', '11', '12'].includes(value) ? value as ClassLevel : undefined;
+  const testExamTargets = ["UPSC","HPSC","SSC","UGC NET / JRF","HTET","CTET","Haryana CET","Teaching Recruitment","Banking","Railway","Other"];
+  const readTestClassFilter = (): string | undefined => {
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get('exam');
+    const canonical = testExamTargets.find(exam => exam.toLowerCase() === target?.trim().toLowerCase());
+    if (canonical) return 'Exam: '+canonical;
+    const value = params.get('class');
+    return value && ['6', '7', '8', '9', '10', '11', '12'].includes(value) ? value : undefined;
   };
-  const [selectedClassForTests, setSelectedClassForTests] = useState<ClassLevel | undefined>(readTestClassFilter);
+  const [selectedClassForTests, setSelectedClassForTests] = useState<string | undefined>(readTestClassFilter);
   const examIds: readonly string[] = EXAM_CATALOG.map(e=>e.id);
   const readExamFilter = () => { const value = new URLSearchParams(window.location.search).get('exam'); return value && examIds.includes(value) ? value : DEFAULT_EXAM; };
   const [selectedExam, setSelectedExam] = useState(readExamFilter);
@@ -206,11 +211,12 @@ const MainApp: React.FC = () => {
     setActivePage(targetPage);
     const targetPath = `${basePath}${pageToPath[targetPage]}`;
     const testClass = targetPage === 'tests' && filterClass && ['6', '7', '8', '9', '10', '11', '12'].includes(filterClass) ? filterClass as ClassLevel : undefined;
-    if (targetPage === 'tests') setSelectedClassForTests(testClass);
+    const testExam = targetPage === 'tests' && filterClass && testExamTargets.includes(filterClass) ? filterClass : undefined;
+    if (targetPage === 'tests') setSelectedClassForTests(testExam ? 'Exam: '+testExam : testClass);
     const studentPanel=targetPage==='studentDashboard'&&filterClass&&['overview','study','tests','results','updates','profile','settings'].includes(filterClass)?filterClass:undefined;
     const examFilter = targetPage === 'exams' && filterClass && examIds.includes(filterClass) ? filterClass : DEFAULT_EXAM;
     if (targetPage === 'exams') setSelectedExam(examFilter);
-    const destination = testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPath;
+    const destination = testExam ? targetPath + '?exam=' + encodeURIComponent(testExam) : testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPath;
     if (targetPage==='tests'||targetPage==='studentDashboard'||targetPage==='exams' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
     if(targetPage==='studentDashboard')window.dispatchEvent(new Event('ksol:student-panel'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
