@@ -65,8 +65,11 @@ const storePosterTemplate=async(file:File)=>{
     const ratio=img.naturalWidth/img.naturalHeight;
     const modern=Math.abs(ratio-4/5)<=.025;
     const legacy=Math.abs(ratio-2/3)<=.025;
-    if(!modern&&!legacy)throw new Error('Select an approved 4:5 or 2:3 portrait poster.');
-    const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=modern?1280:1536;
+    if(!img.naturalWidth||!img.naturalHeight)throw new Error('Invalid image dimensions.');
+    const fit=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+    const canvas=document.createElement('canvas');
+    canvas.width=modern||legacy?1024:Math.max(1,Math.round(img.naturalWidth*fit));
+    canvas.height=modern?1280:legacy?1536:Math.max(1,Math.round(img.naturalHeight*fit));
     const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Image processing unavailable.');
     ctx.drawImage(img,0,0,canvas.width,canvas.height);
     try{localStorage.setItem(POSTER_TEMPLATE_KEY,canvas.toDataURL('image/png'));}catch{localStorage.setItem(POSTER_TEMPLATE_KEY,canvas.toDataURL('image/jpeg',.96));}
@@ -75,19 +78,31 @@ const storePosterTemplate=async(file:File)=>{
 
 const createTestPoster=async(test:TestRow):Promise<Blob>=>{
   const {url}=buildTestShare(test);
-  let artwork:HTMLImageElement;
-  try{artwork=await loadPosterImage(readPosterTemplate()||import.meta.env.BASE_URL+'images/ksol-approved-qr-poster.png');}
-  catch{throw new Error('पहले नया Original Chat Poster (QR वाला) अपलोड करें।');}
+  let artwork:HTMLImageElement|null=null;
+  const saved=readPosterTemplate();
+  try{artwork=await loadPosterImage(saved||import.meta.env.BASE_URL+'images/ksol-approved-qr-poster.png');}
+  catch{if(saved)throw new Error('Saved poster could not be opened. Choose another image or remove the saved template.');}
   const QRCode=await import('qrcode');
   // Render the actual test URL locally, including testId and class. Never retain
   // the decorative QR in the reference artwork or call an external QR service.
   const qr=document.createElement('canvas');
   await QRCode.toCanvas(qr,url,{errorCorrectionLevel:'M',margin:4,scale:8,color:{dark:'#000000',light:'#ffffff'}});
   await document.fonts.ready;
-  const modern=Math.abs(artwork.naturalWidth/artwork.naturalHeight-4/5)<=.025;
-  const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=modern?1280:1536;
+  const ratio=artwork?artwork.naturalWidth/artwork.naturalHeight:0;
+  const modern=!!artwork&&Math.abs(ratio-4/5)<=.025;
+  const legacy=!!artwork&&Math.abs(ratio-2/3)<=.025;
+  const generic=!modern&&!legacy;
+  const canvas=document.createElement('canvas');
+  // Keep arbitrary artwork proportional and add a separate readable information area.
+  const fit=artwork?Math.min(1,1600/Math.max(artwork.naturalWidth,artwork.naturalHeight)):1;
+  const artworkWidth=artwork?Math.max(1,Math.round(artwork.naturalWidth*fit)):0;
+  const artworkHeight=artwork?Math.max(1,Math.round(artwork.naturalHeight*fit)):0;
+  const genericWidth=Math.max(1024,artworkWidth);
+  canvas.width=generic?genericWidth:1024;
+  canvas.height=generic?(artworkHeight+600):modern?1280:1536;
   const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Poster rendering unavailable.');
-  ctx.drawImage(artwork,0,0,canvas.width,canvas.height);
+  if(generic){ctx.fillStyle='#071c51';ctx.fillRect(0,0,canvas.width,canvas.height);if(artwork)ctx.drawImage(artwork,Math.floor((canvas.width-artworkWidth)/2),0,artworkWidth,artworkHeight);}
+  else if(artwork)ctx.drawImage(artwork,0,0,canvas.width,canvas.height);
   const navy='#071c51',red='#a8000b',font='system-ui, "Noto Sans Devanagari", "Nirmala UI", sans-serif';
   const paint=(x:number,y:number,w:number,h:number,top:string,bottom:string)=>{
     const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
@@ -100,6 +115,34 @@ const createTestPoster=async(test:TestRow):Promise<Blob>=>{
     if(ctx.measureText(v).width>w){const ch=Array.from(v);while(ch.length&&ctx.measureText(ch.join('')+'…').width>w)ch.pop();v=ch.join('')+'…';}
     ctx.fillText(v,x,y,w);
   };
+  if(generic){
+    const y=artworkHeight,w=canvas.width;
+    const group=test.audience_type==='competitive'?(test.target_exam||'Competitive Exam'):'CLASS '+String(test.class_level||'');
+    paint(0,y,w,600,'#071c51','#153d78');
+    paint(0,y,w,7,'#ffda6a','#e4aa23');
+    label('KRISHAN SIR ONLINE LEARNING',w/2,y+44,w-44,34,'#ffffff');
+    label('FREE ONLINE EDUCATION',w/2,y+85,w-44,26,'#ffda6a');
+    label(group+' • ONLINE TEST',w/2,y+133,w-44,38,'#ffffff');
+    label(test.title?.en||test.title?.hi||test.id,w/2,y+185,w-44,36,'#ffffff');
+    if(test.title?.hi&&test.title.hi!==test.title.en)label(test.title.hi,w/2,y+227,w-44,30,'#ffffff');
+    const qrSize=232, qrX=w-qrSize-35, leftW=qrX-52, leftX=26+leftW/2;
+    paint(24,y+256,leftW,64,'#fff5cf','#f4c344');
+    label(test.subject||group,leftX,y+288,leftW-16,32,navy);
+    label(String(test.questions?.length||0)+' Questions  •  '+String(test.total_marks)+' Marks',leftX,y+353,leftW-12,28,'#ffffff');
+    label(String(test.duration_minutes)+' Minutes • Online Practice',leftX,y+398,leftW-12,28,'#ffffff');
+    label('Free Study Material • Syllabus • Online Tests',leftX,y+446,leftW-12,25,'#ffffff');
+    label('krishansir.online',leftX,y+493,leftW-12,33,'#ffda6a');
+    const modules=qr.width/8,scale=Math.floor(qrSize/modules);
+    if(scale<2)throw new Error('Test URL too long for QR.');
+    const side=modules*scale;
+    ctx.fillStyle='#fff';ctx.fillRect(qrX,y+256,qrSize,qrSize);
+    ctx.save();ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(qr,qrX+Math.floor((qrSize-side)/2),y+256+Math.floor((qrSize-side)/2),side,side);
+    ctx.restore();
+    label('Scan to open test',qrX+qrSize/2,y+510,qrSize,22,'#ffda6a');
+    label('START YOUR PREPARATION TODAY',w/2,y+565,w-44,30,'#ffffff');
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Poster export failed.')),'image/png'));
+  }
   if(modern){
     // Approved 4:5 HTET poster layout: preserve the portrait, brand and website promotion.
     // Replace the entire fixed HTET headline/details area so other tests never retain stale labels.
@@ -169,7 +212,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const [poster, setPoster] = useState<File|null>(null);
   const [posterUrl, setPosterUrl] = useState('');
   const [busy, setBusy] = useState(false);
-  const [templateName,setTemplateName]=useState(()=>readPosterTemplate()?'Latest QR poster saved':'Latest QR poster required');
+  const [templateName,setTemplateName]=useState(()=>readPosterTemplate()?'Latest QR poster saved':'Optional template — default poster available');
   const {url, message} = buildTestShare(test);
   useEffect(()=>{
     setPoster(null); setPosterUrl(''); setFeedback('');
@@ -223,10 +266,10 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
     </div>
     <details open={!readPosterTemplate()} className="mt-2 min-w-0 rounded-lg border border-sky-200 bg-white p-2 text-xs text-slate-600">
       <summary className="cursor-pointer font-bold text-sky-900">Original Chat Poster / मूल स्वीकृत पोस्टर</summary>
-      <p className="mt-2">नवीनतम स्वीकृत QR वाला चैट पोस्टर (4:5 या 2:3 PNG/JPG/WebP) एक बार चुनें। उसी लेआउट में वास्तविक टेस्ट विवरण और स्कैन करने योग्य टेस्ट QR स्वतः बनेंगे।</p>
+      <p className="mt-2">किसी भी आकार का PNG/JPG/WebP (10 MB तक) चुनें। स्वीकृत 4:5 और 2:3 डिजाइन में जानकारी उसी स्थान पर बदलेगी; अन्य आकारों में मूल चित्र सुरक्षित रखते हुए नीचे नया टेस्ट विवरण और QR जुड़ेंगे। अन्य आकार के टेम्पलेट में पुराना QR या गलत टेस्ट विवरण न रखें। बिना अपलोड भी सामान्य ब्रांडेड पोस्टर बन सकता है।</p>
       <input type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block w-full text-xs" onChange={async e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(!f)return;try{await storePosterTemplate(f);setTemplateName(f.name);setPoster(null);setFeedback('Approved template saved. Generate Branded Poster फिर दबाएँ।');}catch(err){setFeedback(err instanceof Error?err.message:'Template save failed.');}}}/>
       <p className="mt-1">{templateName}</p>
-      <button type="button" className="mt-2 text-xs font-bold text-sky-800 underline" onClick={()=>{try{localStorage.removeItem(POSTER_TEMPLATE_KEY);setTemplateName('Original chat poster required');setPoster(null);setFeedback('Original poster हटाया गया। फिर से चुनें।');}catch{setFeedback('Template reset failed.');}}}>Remove saved template</button>
+      <button type="button" className="mt-2 text-xs font-bold text-sky-800 underline" onClick={()=>{try{localStorage.removeItem(POSTER_TEMPLATE_KEY);setTemplateName('Optional template — default poster available');setPoster(null);setFeedback('Original poster हटाया गया। फिर से चुनें।');}catch{setFeedback('Template reset failed.');}}}>Remove saved template</button>
     </details>
     {poster && posterUrl && <div className="mt-3 rounded-lg border border-sky-200 bg-white p-3">
       <img src={posterUrl} alt="Branded online test promotion poster" className="mx-auto max-h-[420px] max-w-full rounded-lg object-contain"/>
