@@ -3,6 +3,7 @@ import {ArrowRight,BookOpen,CheckCircle2,Circle,GraduationCap,School,ShieldCheck
 import {useAuth} from '../context/AuthContext';
 import {requireSupabase} from '../lib/supabase';
 import {publicHref} from '../data/publicInfo';
+import {indiaDistricts} from '../data/indiaDistricts';
 
 export const googleStudentEnabled=import.meta.env.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED==='true';
 const indiaStates=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
@@ -28,7 +29,8 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const {user,profile,profileLoading,isAdmin,adminLoading,refreshProfile,signOut}=useAuth();
   const [name,setName]=useState(''),[grade,setGrade]=useState('10'),[roll,setRoll]=useState(''),[school,setSchool]=useState('');
   const [state,setState]=useState(''),[district,setDistrict]=useState('');
-  useEffect(()=>{setState('');setDistrict('');},[user?.id]);
+  const [districtMode,setDistrictMode]=useState<'list'|'other'>('list');
+  useEffect(()=>{setState('');setDistrict('');setDistrictMode('list');},[user?.id]);
   const regionValid=!district.trim()||(!!state&&district.trim().length<=80&&!/[0-9@/\\\u0000-\u001f\u007f]/.test(district));
   const [category,setCategory]=useState<'school'|'competitive'|'higher'|'general'>('school');
   const [exams,setExams]=useState<string[]>([]),[board,setBoard]=useState(''),[course,setCourse]=useState(''),[institution,setInstitution]=useState(''),[interest,setInterest]=useState('');
@@ -113,8 +115,8 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     <div className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-100 text-[#0a4d88]"><UserRound className="h-5 w-5" aria-hidden="true"/></span><p className="text-sm font-bold text-[#102b50]">{en?'Tell us about yourself':'अपने बारे में बताएँ'}</p></div>
     <label className={field}>{en?'Full name':'पूरा नाम'} <span aria-hidden="true" className="text-rose-600">*</span><input className={input} required maxLength={120} autoComplete="name" placeholder={en?'Enter your full name':'अपना पूरा नाम दर्ज करें'} value={name} onChange={e=>setName(e.target.value)}/></label>
     {universalEnabled&&<div className="grid gap-2 sm:grid-cols-2">
-      <label className={field}>{en?'State / UT (optional)':'राज्य / केंद्रशासित प्रदेश (वैकल्पिक)'}<select className={input} value={state} onChange={e=>{setState(e.target.value);setDistrict('');}}><option value="">{en?'Select state / UT':'राज्य चुनें'}</option>{indiaStates.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
-      <label className={field}>{en?'District (optional)':'जिला (वैकल्पिक)'}<input className={input} disabled={!state} maxLength={80} value={district} onChange={e=>setDistrict(e.target.value)} placeholder={en?'District name only':'केवल जिले का नाम'} /></label>
+      <label className={field}>{en?'State / UT (optional)':'राज्य / केंद्रशासित प्रदेश (वैकल्पिक)'}<select className={input} value={state} onChange={e=>{setState(e.target.value);setDistrict('');setDistrictMode('list');}}><option value="">{en?'Select state / UT':'राज्य चुनें'}</option>{indiaStates.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
+      <label className={field}>{en?'District (optional)':'जिला (वैकल्पिक)'}<select className={input} disabled={!state} value={district&&!(indiaDistricts[state]||[]).includes(district)?'__other':districtMode==='other'?'__other':district} onChange={e=>{setDistrictMode(e.target.value==='__other'?'other':'list');setDistrict(e.target.value==='__other'?'':e.target.value);}}><option value="">{en?'Select district':'जिला चुनें'}</option>{(indiaDistricts[state]||[]).map(x=><option key={x} value={x}>{x}</option>)}<option value="__other">{en?'Other / not listed':'अन्य / सूची में नहीं'}</option></select>{districtMode==='other'&&<input className={input} maxLength={80} value={district} onChange={e=>setDistrict(e.target.value)} placeholder={en?'District name only':'केवल जिले का नाम'}/>}</label>
       <p className="text-xs text-slate-600 sm:col-span-2">{en?'For regional study resources. No street address or GPS location is needed.':'क्षेत्रीय अध्ययन सामग्री के लिए। पूरा पता या GPS स्थान आवश्यक नहीं है।'}</p>
       {!regionValid&&<p role="alert" className="text-xs text-rose-700 sm:col-span-2">{en?'Enter the district name only, without numbers or address details.':'केवल जिले का नाम लिखें, नंबर या पूरा पता नहीं।'}</p>}
     </div>}
