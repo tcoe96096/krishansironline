@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ClipboardCheck, RefreshCw, UserRound, MapPin, Trophy, PlayCircle, Clock3, GraduationCap, Sparkles, ArrowRight, Target, Bookmark, Brain, CalendarCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import {indiaDistricts} from '../data/indiaDistricts';
+import {hasVerifiedGoogle} from './LegacyStudentGoogleVerification';
 import { requireSupabase } from '../lib/supabase';
 import { useLanguage } from '../context/LanguageContext';
 import { PresentationLibrary } from './PresentationLibrary';
@@ -18,7 +20,7 @@ export const StudentDashboard: React.FC = () => {
   return <StudentDashboardAccount key={user.id} ownerId={user.id}/>;
 };
 const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
-  const { profile, profileLoading, refreshProfile } = useAuth();
+  const { user, profile, profileLoading, refreshProfile, isAdmin } = useAuth();
   const {language}=useLanguage();
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
   const [tests, setTests] = useState<PublishedTest[]>([]);
@@ -27,6 +29,30 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const [error, setError] = useState('');
   const [savedTests, setSavedTests] = useState<string[]>([]);
   const [savingTest, setSavingTest] = useState<string | null>(null);
+  const [regionEditor,setRegionEditor]=useState<{state:string;district:string;other:boolean;version:string}|null>(null);
+  const [regionBusy,setRegionBusy]=useState(false);
+  const [regionMessage,setRegionMessage]=useState('');
+  const [regionError,setRegionError]=useState(false);
+  const regionEligible=!!profile&&profile.user_id===ownerId&&profile.account_status==='active'&&profile.approval_status==='approved'&&!profile.deleted_at&&!isAdmin&&hasVerifiedGoogle(user);
+  const regionValid=!!regionEditor&&(!regionEditor.state?(!regionEditor.district.trim()):Object.prototype.hasOwnProperty.call(indiaDistricts,regionEditor.state))&&regionEditor.district.trim().length<=80&&!/[0-9@/\\\u0000-\u001f\u007f]/.test(regionEditor.district);
+  const openRegionEditor=()=>{
+    if(!regionEligible||!profile)return;
+    const state=profile.state||'',district=profile.district||'';
+    setRegionEditor({state,district,other:!!district&&!(indiaDistricts[state]||[]).includes(district),version:profile.updated_at});setRegionMessage('');setRegionError(false);
+  };
+  const saveRegion=async()=>{
+    if(!regionEditor||!regionValid||regionBusy||!regionEligible)return;
+    setRegionBusy(true);setRegionMessage('');setRegionError(false);
+    try{
+      const client=requireSupabase();const {data:identity,error:identityError}=await client.auth.getUser();
+      if(identityError||identity.user?.id!==ownerId)throw new Error('Session changed');
+      const state=regionEditor.state||null,district=regionEditor.district.trim()||null;
+      const {data,error}=await client.rpc('ksol_update_my_region',{p_state:state,p_district:district,p_expected_updated_at:regionEditor.version});
+      if(error)throw error;if(data?.state!==state||data?.district!==district)throw new Error('Save not confirmed');
+      await refreshProfile();setRegionEditor(null);setRegionMessage(language==='en'?'Regional details saved.':'क्षेत्रीय विवरण सेव हो गए।');
+    }catch(cause){setRegionError(true);setRegionMessage((cause as {code?:string})?.code==='40001'?(language==='en'?'Profile changed. Cancel and reopen the editor.':'प्रोफाइल बदल गई। रद्द करके दोबारा खोलें।'):(language==='en'?'Could not confirm the update. Please retry.':'अपडेट की पुष्टि नहीं हुई। फिर प्रयास करें।'));if((cause as {code?:string})?.code==='40001')await refreshProfile().catch(()=>{});}
+    finally{setRegionBusy(false);}
+  };
   const [examEditor,setExamEditor]=useState<{choices:string[];version:string}|null>(null);
   const [examBusy,setExamBusy]=useState(false);
   const [examMessage,setExamMessage]=useState('');
@@ -193,6 +219,13 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
       <label className="block text-sm font-semibold text-slate-700">{language==='en'?'Primary exam':'मुख्य परीक्षा'}<select disabled={examBusy||!examEditor.choices.length} value={examEditor.choices[0]||''} onChange={e=>setExamEditor(current=>current?{...current,choices:[e.target.value,...current.choices.filter(x=>x!==e.target.value)]}:null)} className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base">{!examEditor.choices.length&&<option value="">—</option>}{examEditor.choices.map(x=><option key={x}>{x}</option>)}</select></label>
       <div className="flex items-center justify-between gap-2"><span className="text-xs text-slate-600">{examEditor.choices.length} {language==='en'?'selected':'चयनित'}</span><div className="flex gap-2"><button type="button" disabled={examBusy} onClick={()=>{setExamEditor(null);setExamMessage('');}} className="rounded-lg border px-3 py-2 text-sm font-semibold">{language==='en'?'Cancel':'रद्द करें'}</button><button type="button" disabled={examBusy||!examEditor.choices.length} onClick={()=>void saveExamTargets()} className="rounded-lg bg-teal-800 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{examBusy?(language==='en'?'Saving…':'सेव हो रहा है…'):(language==='en'?'Save Exams':'परीक्षाएँ सेव करें')}</button></div></div></>}
       {examMessage&&<p role={examError?'alert':'status'} className={'text-sm '+(examError?'text-rose-800':'text-teal-800')}>{examMessage}</p>}
+    </section>}
+    {regionEligible&&<section className="space-y-2 rounded-xl border border-sky-200 bg-white p-3" aria-label={language==='en'?'Optional regional details':'वैकल्पिक क्षेत्रीय विवरण'}>
+      <div className="flex flex-wrap items-center justify-between gap-2"><div className="flex items-center gap-2"><MapPin className="h-5 w-5 text-teal-800"/><div><h4 className="text-sm font-bold text-slate-900">{language==='en'?'State and district':'राज्य और जिला'}</h4><p className="text-xs text-slate-600">{[profile?.state,profile?.district].filter(Boolean).join(' · ')||(language==='en'?'Not provided (optional)':'दर्ज नहीं (वैकल्पिक)')}</p></div></div>{!regionEditor&&<button type="button" onClick={openRegionEditor} className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-bold text-sky-800">{language==='en'?'Edit regional details':'क्षेत्रीय विवरण बदलें'}</button>}</div>
+      {regionEditor&&<><p className="text-xs text-slate-600">{language==='en'?'Optional. Choose only your state and district, not your address. Clear both fields to remove these details.':'वैकल्पिक। केवल राज्य और जिला चुनें, पूरा पता नहीं। विवरण हटाने के लिए दोनों खाली रखें।'}</p><div className="grid gap-2 sm:grid-cols-2">
+      <label className="text-sm font-semibold">{language==='en'?'State / UT':'राज्य / केंद्रशासित प्रदेश'}<select disabled={regionBusy} value={regionEditor.state} onChange={e=>setRegionEditor({...regionEditor,state:e.target.value,district:'',other:false})} className="mt-1 block w-full rounded-lg border border-sky-200 bg-white p-2 text-base"><option value="">{language==='en'?'Select state':'राज्य चुनें'}</option>{Object.keys(indiaDistricts).map(x=><option key={x}>{x}</option>)}</select></label>
+      <label className="text-sm font-semibold">{language==='en'?'District':'जिला'}<select disabled={regionBusy||!regionEditor.state} value={regionEditor.other?'__other':regionEditor.district} onChange={e=>setRegionEditor({...regionEditor,district:e.target.value==='__other'?'':e.target.value,other:e.target.value==='__other'})} className="mt-1 block w-full rounded-lg border border-sky-200 bg-white p-2 text-base"><option value="">{language==='en'?'Select district':'जिला चुनें'}</option>{(indiaDistricts[regionEditor.state]||[]).map(x=><option key={x}>{x}</option>)}<option value="__other">{language==='en'?'Other / not listed':'अन्य / सूची में नहीं'}</option></select>{regionEditor.other&&<input disabled={regionBusy||!regionEditor.state} value={regionEditor.district} onChange={e=>setRegionEditor({...regionEditor,district:e.target.value})} maxLength={80} className="mt-1 block w-full rounded-lg border border-sky-200 bg-white p-2 text-base" placeholder={language==='en'?'District name only':'केवल जिले का नाम'}/>}</label></div><div className="flex gap-2"><button type="button" disabled={regionBusy||!regionValid} onClick={()=>void saveRegion()} className="rounded-lg bg-teal-800 px-3 py-2 text-sm font-bold text-white disabled:opacity-50">{language==='en'?'Save':'सेव करें'}</button><button type="button" disabled={regionBusy} onClick={()=>{setRegionEditor(null);setRegionMessage('');}} className="rounded-lg border px-3 py-2 text-sm">{language==='en'?'Cancel':'रद्द करें'}</button></div></>}
+      {regionMessage&&<p role={regionError?'alert':'status'} className={'text-xs '+(regionError?'text-rose-700':'text-teal-800')}>{regionMessage}</p>}
     </section>}
     {consentPrompt&&!contact&&<section className="space-y-3 rounded-xl border border-emerald-200 bg-[#effcf3] p-4" aria-label={language==='en'?'Optional WhatsApp updates':'वैकल्पिक WhatsApp अपडेट'}>
       <div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#128c7e] text-white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" className="h-7 w-7"><path d="M4 20l1.1-4.1A8.8 8.8 0 1 1 8.2 19L4 20Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M8.2 7.9c.3-.3.8-.2 1 .2l1 2.1c.1.3 0 .5-.5 1 .7 1.4 1.6 2.3 3.2 2.9.4-.5.7-.9 1-.8l2.1 1c.4.2.4.6.2 1-.6 1.1-1.5 1.3-2.6 1-3.4-1-6.2-3.8-6.4-6.6 0-.8.3-1.4 1-1.8Z" fill="currentColor"/></svg></span><div><h4 className="font-bold text-[#075e36]">{language==='en'?'WhatsApp Study Group Updates':'WhatsApp अध्ययन समूह अपडेट'}</h4><p className="text-xs text-slate-700">{language==='en'?'Optional. Your Google verification and access are unchanged.':'वैकल्पिक। Google सत्यापन और डैशबोर्ड की सुविधा यथावत है।'}</p></div></div>
