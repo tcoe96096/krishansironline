@@ -159,6 +159,28 @@ export const AdminStudentManagement: React.FC = () => {
     finally{setCategorySettingsBusy(false);}
   };
   const [districtFilter, setDistrictFilter] = useState('all');
+  const [inviteOpen,setInviteOpen]=useState(false);
+  const [inviteRows,setInviteRows]=useState<{scope:string;invite_url:string;enabled:boolean}[]>([]);
+  const [inviteScope,setInviteScope]=useState('class:6');
+  const [inviteURL,setInviteURL]=useState('');
+  const [inviteEnabled,setInviteEnabled]=useState(false);
+  const [inviteBusy,setInviteBusy]=useState(false);
+  const [inviteMessage,setInviteMessage]=useState('');
+  const inviteOptions=[...Array.from({length:7},(_,i)=>({scope:'class:'+(i+6),label:'Class '+(i+6)})),...['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'].map(x=>({scope:'exam:'+x,label:x})),{scope:'higher',label:'College / University'},{scope:'general',label:'General Learner'}];
+  const refreshInvites=async()=>{
+    const {data,error}=await requireSupabase().rpc('ksol_admin_whatsapp_invitations');if(error)throw error;
+    const rows=Array.isArray(data)?data:[];setInviteRows(rows);return rows;
+  };
+  const loadInvites=async()=>{
+    setInviteBusy(true);setInviteMessage('');
+    try{const rows=await refreshInvites();const row=rows.find(x=>x.scope===inviteScope);setInviteURL(row?.invite_url||'');setInviteEnabled(row?.enabled===true);setInviteOpen(true);}catch{setInviteMessage('Could not load invitation settings.');}finally{setInviteBusy(false);}
+  };
+  const selectInvite=(scope:string)=>{setInviteScope(scope);const row=inviteRows.find(x=>x.scope===scope);setInviteURL(row?.invite_url||'');setInviteEnabled(row?.enabled===true);setInviteMessage('');};
+  const saveInvite=async()=>{
+    if(inviteBusy||!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{16,64}$/.test(inviteURL.trim()))return;
+    setInviteBusy(true);setInviteMessage('');
+    try{const {error}=await requireSupabase().rpc('ksol_admin_save_whatsapp_invitation',{p_scope:inviteScope,p_url:inviteURL.trim(),p_enabled:inviteEnabled});if(error)throw error;await refreshInvites();setInviteMessage('Invitation settings saved. Links remain administrator-only; verify the adult or guardian separately before sharing.');}catch{setInviteMessage('Save could not be confirmed. Refresh and retry.');}finally{setInviteBusy(false);}
+  };
   const [selectedStudent, setSelectedStudent] = useState<StudentRecord | null>(null);
   const [contactStatus,setContactStatus]=useState<{id:string;state:'loading'|'none'|'opted_in'|'error';masked?:string;kind?:string}|null>(null);
   useEffect(()=>{
@@ -486,6 +508,7 @@ export const AdminStudentManagement: React.FC = () => {
         </div>
       </div>
 
+      <section className="rounded-2xl border bg-white p-4 shadow-sm space-y-3" aria-label="WhatsApp invitation management"><div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="text-base font-extrabold">WhatsApp Group Invitation Management</h3><p className="text-xs text-slate-600">Class and exam-specific invitations. Share only with independently verified adults or guardians; no automatic joining.</p></div><button type="button" disabled={inviteBusy} onClick={()=>inviteOpen?setInviteOpen(false):void loadInvites()} className="rounded-lg border px-3 py-2 text-xs font-bold">{inviteOpen?'Close':'Manage invitations'}</button></div>{inviteOpen&&<div className="grid gap-3 sm:grid-cols-2"><label className="text-sm font-semibold">Audience<select disabled={inviteBusy} className="mt-1 w-full rounded-lg border p-2" value={inviteScope} onChange={e=>selectInvite(e.target.value)}>{inviteOptions.map(x=><option key={x.scope} value={x.scope}>{x.label}</option>)}</select></label><label className="text-sm font-semibold">Group invite URL<input disabled={inviteBusy} className="mt-1 w-full rounded-lg border p-2" type="url" placeholder="https://chat.whatsapp.com/…" value={inviteURL} onChange={e=>setInviteURL(e.target.value)}/></label><label className="flex items-center gap-2 text-sm"><input type="checkbox" disabled={inviteBusy} checked={inviteEnabled} onChange={e=>setInviteEnabled(e.target.checked)}/>Invitation available</label><button type="button" disabled={inviteBusy||!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{16,64}$/.test(inviteURL.trim())} onClick={()=>void saveInvite()} className="rounded-lg bg-teal-800 p-2 text-sm font-bold text-white disabled:opacity-50">Save settings</button><p className="text-xs text-slate-600 sm:col-span-2">Disable a topic to hide availability. Revoking a previously shared link requires resetting it in WhatsApp itself.</p></div>}{inviteMessage&&<p role="status" className="text-xs text-slate-700">{inviteMessage}</p>}</section>
       <section className="rounded-2xl border bg-white p-4 shadow-sm space-y-3" aria-label="Registration category visibility"><div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="text-base font-extrabold">Registration Category Control</h3><p className="text-xs text-slate-600">Show or hide optional categories for new learners. Existing accounts are unaffected.</p></div><button type="button" disabled={categorySettingsBusy} onClick={()=>void loadCategorySettings().catch(()=>setCategorySettingsMessage('Could not refresh settings.'))} className="rounded-lg border px-3 py-2 text-xs font-bold">Refresh</button></div><div className="grid gap-2 sm:grid-cols-2">{([{id:'school',label:'School Student'},{id:'competitive',label:'Competitive Exam Aspirant'},{id:'higher',label:'College / University Student'},{id:'general',label:'General Learner'}] as const).map(item=><div key={item.id} className="flex items-center justify-between gap-2 rounded-xl border p-3"><div><p className="text-sm font-bold">{item.label}</p><p className="text-xs text-slate-500">{item.id==='school'||item.id==='competitive'?'Core category · Always visible':categorySettings[item.id]===true?'Visible':'Hidden'}</p></div>{item.id==='higher'||item.id==='general'?<button type="button" role="switch" aria-checked={categorySettings[item.id]===true} aria-label={item.label+' registration visibility'} disabled={categorySettingsBusy||typeof categorySettings[item.id]!=='boolean'} onClick={()=>void changeCategory(item.id,!categorySettings[item.id])} className={'rounded-full px-4 py-2 text-xs font-bold '+(categorySettings[item.id]===true?'bg-teal-700 text-white':'bg-slate-200 text-slate-700')}>{typeof categorySettings[item.id]!=='boolean'?'—':categorySettings[item.id]?'ON':'OFF'}</button>:<span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">ON</span>}</div>)}</div>{categorySettingsMessage&&<p role="status" className="text-xs text-slate-700">{categorySettingsMessage}</p>}</section>
       <AdminProAnalytics />
 
