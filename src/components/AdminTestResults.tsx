@@ -10,8 +10,8 @@ import { useAuth } from '../context/AuthContext';
 import { escapeResultsCsvCell } from '../lib/resultsCsvSafety';
 import { isResumableAttempt } from '../services/testAttemptStatus';
 
-type TestInfo = { id: string; title: { en?: string; hi?: string } | string; class_level: string; subject: string };
-type StudentInfo = { user_id: string; student_name: string; roll_no: string; class_level: string; school_name: string };
+type TestInfo = { audience_type?: 'school'|'competitive'; target_exam?: string|null; id: string; title: { en?: string; hi?: string } | string; class_level: string; subject: string };
+type StudentInfo = { learner_type?: string; target_exam?: string|null; user_id: string; student_name: string; roll_no: string; class_level: string; school_name: string };
 
 export const AdminTestResults: React.FC<{ demoMode?: boolean }> = ({ demoMode = false }) => {
   const {user,isAdmin} = useAuth();
@@ -46,8 +46,8 @@ export const AdminTestResults: React.FC<{ demoMode?: boolean }> = ({ demoMode = 
       const client = requireSupabase();
       const [attemptResult, testResult, studentResult] = await Promise.all([
         client.from('test_attempts').select('id,student_id,test_id,attempt_number,status,started_at,expires_at,submitted_at,score,total_marks,percentage,correct_count,attempted_count').order('started_at', { ascending: false }).limit(1000),
-        client.from('tests').select('id,title,class_level,subject').order('updated_at', { ascending: false }),
-        client.from('student_profiles').select('user_id,student_name,roll_no,class_level,school_name'),
+        client.from('tests').select('id,title,class_level,audience_type,target_exam,subject').order('updated_at', { ascending: false }),
+        client.from('student_profiles').select('user_id,student_name,roll_no,class_level,school_name,learner_type,target_exam'),
       ]);
       if (current!==requestId.current) return;
       if (attemptResult.error) throw attemptResult.error;
@@ -69,7 +69,7 @@ export const AdminTestResults: React.FC<{ demoMode?: boolean }> = ({ demoMode = 
   const filtered = useMemo(() => attempts.filter(attempt => {
     const test = testById.get(attempt.test_id);
     const student = studentById.get(attempt.student_id);
-    const text = [student?.student_name, student?.roll_no, student?.school_name, test?.subject, test?.class_level, test?.title && typeof test.title === 'object' ? test.title.hi : test?.title, test?.title && typeof test.title === 'object' ? test.title.en : ''].filter(Boolean).join(' ').toLowerCase();
+    const text = [student?.student_name, student?.roll_no, student?.school_name, student?.target_exam, test?.target_exam, test?.subject, test?.class_level, test?.title && typeof test.title === 'object' ? test.title.hi : test?.title, test?.title && typeof test.title === 'object' ? test.title.en : ''].filter(Boolean).join(' ').toLowerCase();
     return (status === 'all' || displayStatus(attempt) === status) && (testFilter === 'all' || attempt.test_id === testFilter) && (!query.trim() || text.includes(query.trim().toLowerCase()));
   }), [attempts, testById, studentById, status, testFilter, query, now]);
 
@@ -84,7 +84,7 @@ export const AdminTestResults: React.FC<{ demoMode?: boolean }> = ({ demoMode = 
       ...filtered.map(item => {
         const student = studentById.get(item.student_id);
         const test = testById.get(item.test_id);
-        return [student?.student_name,student?.roll_no,student?.class_level,student?.school_name,titleOf(test),test?.subject,item.attempt_number,displayStatus(item),item.score,item.total_marks,item.percentage,item.started_at,item.submitted_at].map(escapeResultsCsvCell);
+        return [student?.student_name,student?.roll_no,student?.target_exam||student?.class_level,student?.school_name,titleOf(test),test?.subject,item.attempt_number,displayStatus(item),item.score,item.total_marks,item.percentage,item.started_at,item.submitted_at].map(escapeResultsCsvCell);
       })
     ];
     const csv = '\uFEFF' + rows.map(row => row.join(',')).join('\r\n');
@@ -99,7 +99,7 @@ export const AdminTestResults: React.FC<{ demoMode?: boolean }> = ({ demoMode = 
     const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char] || char));
     const body = filtered.map(item => {
       const student = studentById.get(item.student_id); const test = testById.get(item.test_id);
-      return '<tr><td>'+escapeHtml(student?.student_name)+'</td><td>'+escapeHtml(student?.roll_no)+'</td><td>'+escapeHtml(student?.class_level)+'</td><td>'+escapeHtml(titleOf(test))+'</td><td>'+escapeHtml(item.attempt_number)+'</td><td>'+escapeHtml(displayStatus(item))+'</td><td>'+escapeHtml(item.score)+' / '+escapeHtml(item.total_marks)+'</td><td>'+escapeHtml(item.percentage)+'%</td><td>'+escapeHtml(item.started_at ? new Date(item.started_at).toLocaleString('en-IN') : '')+'</td></tr>';
+      return '<tr><td>'+escapeHtml(student?.student_name)+'</td><td>'+escapeHtml(student?.roll_no)+'</td><td>'+escapeHtml(student?.target_exam||student?.class_level)+'</td><td>'+escapeHtml(titleOf(test))+'</td><td>'+escapeHtml(item.attempt_number)+'</td><td>'+escapeHtml(displayStatus(item))+'</td><td>'+escapeHtml(item.score)+' / '+escapeHtml(item.total_marks)+'</td><td>'+escapeHtml(item.percentage)+'%</td><td>'+escapeHtml(item.started_at ? new Date(item.started_at).toLocaleString('en-IN') : '')+'</td></tr>';
     }).join('');
     const popup = window.open('', '_blank', 'width=1100,height=800');
     if (!popup) { setError('Print window blocked. कृपया browser में pop-ups allow करें।'); return; }
@@ -132,7 +132,7 @@ export const AdminTestResults: React.FC<{ demoMode?: boolean }> = ({ demoMode = 
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
       <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3"><div><h3 className="text-sm font-extrabold text-slate-900">Test Attempt Records</h3><p className="text-xs text-slate-500">अधिकतम नवीनतम 1,000 प्रयास · समय समाप्ति की स्थिति निर्धारित समय के अनुसार</p></div><span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800">{filtered.length} रिकॉर्ड</span></div>
       {loading ? <p className="p-8 text-center text-sm text-slate-500">परिणाम लोड हो रहे हैं…</p> : filtered.length === 0 ? <div className="p-9 text-center"><ClipboardList className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-3 text-sm font-bold text-slate-700">अभी कोई परिणाम रिकॉर्ड उपलब्ध नहीं है</p><p className="mt-1 text-xs text-slate-500">टेस्ट प्रयास जमा होने के बाद रिपोर्ट यहाँ दिखाई देगी।</p></div> :
-      <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-left text-xs"><thead className="bg-slate-50 text-slate-500"><tr>{['विद्यार्थी','टेस्ट','प्रयास','स्थिति','स्कोर','तिथि'].map(label=><th key={label} className="px-4 py-3 font-bold">{label}</th>)}</tr></thead><tbody className="divide-y divide-slate-100">{filtered.map(item=>{const student=studentById.get(item.student_id);const test=testById.get(item.test_id);return <tr key={item.id} className="hover:bg-slate-50/70"><td className="px-4 py-3"><p className="font-bold text-slate-800">{student?.student_name || 'विद्यार्थी विवरण उपलब्ध नहीं'}</p><p className="mt-1 text-[10px] text-slate-500">रोल: {student?.roll_no || '—'} · कक्षा {student?.class_level || '—'}</p></td><td className="px-4 py-3"><p className="font-semibold text-slate-800">{titleOf(test)}</p><p className="mt-1 text-[10px] text-slate-500">{test?.subject || '—'}</p>{cardEnabled && user && item.status==='submitted' && student?.student_name && student.roll_no && test && <button type="button" onClick={()=>setSelectedCard({attemptId:item.id,ownerId:user.id})} className="mt-2 rounded-md border border-sky-200 px-2 py-1 font-semibold text-sky-900">Prepare Report Card</button>}</td><td className="px-4 py-3">{item.attempt_number}</td><td className="px-4 py-3"><span className={'rounded-full px-2.5 py-1 text-[10px] font-bold '+(item.status==='submitted'?'bg-emerald-50 text-emerald-700':displayStatus(item)==='in_progress'?'bg-amber-50 text-amber-700':'bg-slate-100 text-slate-600')}>{item.status==='submitted'?'पूर्ण':displayStatus(item)==='in_progress'?'जारी':'समय समाप्त'}</span></td><td className="px-4 py-3 font-extrabold text-slate-800">{item.status==='submitted'?<>{item.score ?? 0}/{item.total_marks ?? 0}<span className="ml-1 text-[10px] font-medium text-slate-500">({item.percentage ?? 0}%)</span></>:'—'}</td><td className="px-4 py-3 text-slate-600">{new Date(item.started_at).toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'})}</td></tr>;})}</tbody></table></div>}
+      <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-left text-xs"><thead className="bg-slate-50 text-slate-500"><tr>{['विद्यार्थी','टेस्ट','प्रयास','स्थिति','स्कोर','तिथि'].map(label=><th key={label} className="px-4 py-3 font-bold">{label}</th>)}</tr></thead><tbody className="divide-y divide-slate-100">{filtered.map(item=>{const student=studentById.get(item.student_id);const test=testById.get(item.test_id);return <tr key={item.id} className="hover:bg-slate-50/70"><td className="px-4 py-3"><p className="font-bold text-slate-800">{student?.student_name || 'विद्यार्थी विवरण उपलब्ध नहीं'}</p><p className="mt-1 text-[10px] text-slate-500">{student?.learner_type==='competitive'?'परीक्षा: '+(student.target_exam||'—'):'रोल: '+(student?.roll_no||'—')+' · कक्षा '+(student?.class_level||'—')}</p></td><td className="px-4 py-3"><p className="font-semibold text-slate-800">{titleOf(test)}</p><p className="mt-1 text-[10px] text-slate-500">{test?.subject || '—'}</p>{cardEnabled && user && item.status==='submitted' && student?.student_name && student.roll_no && student.class_level && test && test.audience_type!=='competitive' && <button type="button" onClick={()=>setSelectedCard({attemptId:item.id,ownerId:user.id})} className="mt-2 rounded-md border border-sky-200 px-2 py-1 font-semibold text-sky-900">Prepare Report Card</button>}</td><td className="px-4 py-3">{item.attempt_number}</td><td className="px-4 py-3"><span className={'rounded-full px-2.5 py-1 text-[10px] font-bold '+(item.status==='submitted'?'bg-emerald-50 text-emerald-700':displayStatus(item)==='in_progress'?'bg-amber-50 text-amber-700':'bg-slate-100 text-slate-600')}>{item.status==='submitted'?'पूर्ण':displayStatus(item)==='in_progress'?'जारी':'समय समाप्त'}</span></td><td className="px-4 py-3 font-extrabold text-slate-800">{item.status==='submitted'?<>{item.score ?? 0}/{item.total_marks ?? 0}<span className="ml-1 text-[10px] font-medium text-slate-500">({item.percentage ?? 0}%)</span></>:'—'}</td><td className="px-4 py-3 text-slate-600">{new Date(item.started_at).toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'})}</td></tr>;})}</tbody></table></div>}
     </div>
   </section>;
 };
