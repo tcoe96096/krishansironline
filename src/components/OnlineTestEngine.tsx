@@ -119,6 +119,9 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const [databaseTests, setDatabaseTests] = useState<OnlineTest[]>([]);
   const [isOnline, setIsOnline] = useState<boolean>(() => typeof navigator === 'undefined' ? true : navigator.onLine);
   const [testSearch, setTestSearch] = useState('');
+  const [dismissedLink, setDismissedLink] = useState<string | undefined>();
+  const focusedTestId = initialTestId && dismissedLink !== initialTestId ? initialTestId : undefined;
+  useEffect(() => { setDismissedLink(undefined); }, [initialTestId]);
   const [testClassFilter, setTestClassFilter] = useState(initialClassFilter || 'all');
   const [catalogueScope, setCatalogueScope] = useState<'my' | 'all'>('my');
   const [testChapterFilter, setTestChapterFilter] = useState('all');
@@ -146,15 +149,15 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     ? databaseTests.filter(eligibleForTest)
     : databaseTests;
   const myClassScope = !!user && !!profile && catalogueScope === 'my';
-  const catalogueBase = myClassScope ? availableTests : databaseTests;
+  const catalogueBase = focusedTestId ? databaseTests.filter(test => test.id === focusedTestId) : myClassScope ? availableTests : databaseTests;
   const myExamScope=myClassScope&&profile?.learner_type==='competitive';
-  const effectiveClassFilter = myClassScope&&!myExamScope ? 'all' : testClassFilter;
+  const effectiveClassFilter = focusedTestId || (myClassScope&&!myExamScope) ? 'all' : testClassFilter;
   const classTests = catalogueBase.filter(test => effectiveClassFilter === 'all' || catalogueGroup(test) === effectiveClassFilter);
-  const subjectTests = classTests.filter(test => testSubjectFilter === 'all' || test.subject === testSubjectFilter);
+  const subjectTests = classTests.filter(test => focusedTestId || testSubjectFilter === 'all' || test.subject === testSubjectFilter);
   const filteredTests = subjectTests.filter(test => {
     const query = testSearch.trim().toLowerCase();
     const matchesQuery = !query || [test.title.hi, test.title.en, test.subject, test.chapter, catalogueGroup(test)].join(' ').toLowerCase().includes(query);
-    return matchesQuery && (testChapterFilter === 'all' || test.chapter === testChapterFilter);
+    return !!focusedTestId || (matchesQuery && (testChapterFilter === 'all' || test.chapter === testChapterFilter));
   }).sort((a, b) => {
     if (catalogueSort === 'duration') return a.durationMinutes - b.durationMinutes;
     if (catalogueSort === 'marks') return b.totalMarks - a.totalMarks;
@@ -397,10 +400,10 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
 
   // Select the first published database test for visitors when no class filter is supplied.
   useEffect(() => {
-    if (!catalogueLoading && !user && !initialClassFilter && !selectedTest.id && databaseTests.length > 0) {
+    if (!catalogueLoading && !user && !initialClassFilter && !initialTestId && !selectedTest.id && databaseTests.length > 0) {
       setSelectedTest(databaseTests[0]);
     }
-  }, [catalogueLoading, user?.id, initialClassFilter, databaseTests, selectedTest.id]);
+  }, [catalogueLoading, user?.id, initialClassFilter, initialTestId, databaseTests, selectedTest.id]);
 
   // Preserve a saved session while the published database catalogue is loading.
   // A matching authenticated database attempt is still required before answers are restored.
@@ -1072,7 +1075,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
           <div className="mb-2 flex items-center justify-between gap-2 rounded-lg bg-sky-950 px-3 py-2.5 text-white sm:px-5 sm:py-3">
             <h2 className="text-lg font-extrabold sm:text-xl">{catalogueEn ? 'Online Test Centre' : 'ऑनलाइन टेस्ट केंद्र'}</h2>
           </div>
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          {focusedTestId && <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-sky-200 bg-sky-50 p-3"><p className="text-sm font-bold text-sky-900">{catalogueEn ? 'Selected test' : 'चयनित टेस्ट'}</p><button type="button" onClick={()=>{setDismissedLink(initialTestId);resetCatalogueFilters();setCatalogueScope('all');}} className="rounded-lg border border-sky-200 bg-white px-3 py-2 text-xs font-bold text-sky-900">{catalogueEn?'Browse all tests':'सभी टेस्ट देखें'}</button></div>}
+          <div className={'mb-3 flex flex-wrap items-center justify-between gap-2 '+(focusedTestId?'hidden':'')}>
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={catalogueEn ? 'Test library scope' : 'टेस्ट सूची'}>
               {user && profile && <button type="button" aria-pressed={myClassScope} onClick={() => { resetCatalogueFilters(); setCatalogueScope('my'); }} className={`rounded-lg px-3 py-2 text-xs font-bold ${myClassScope ? 'bg-sky-900 text-white' : 'bg-slate-100 text-slate-700'}`}>{profile.learner_type==='competitive'?(catalogueEn?'My Exams':'मेरी परीक्षाएँ'):(catalogueEn?'My Class':'मेरी कक्षा')} · {profile.learner_type==='competitive'?new Set([profile.target_exam,...(profile.additional_target_exams||[])].filter(Boolean)).size:profile.class_level}</button>}
               <button type="button" aria-pressed={!myClassScope} onClick={() => { resetCatalogueFilters(); setCatalogueScope('all'); }} className={`rounded-lg px-3 py-2 text-xs font-bold ${!myClassScope ? 'bg-sky-900 text-white' : 'bg-slate-100 text-slate-700'}`}>{catalogueEn ? 'All Tests' : 'सभी टेस्ट'}</button>
@@ -1082,7 +1086,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
           </div>
           {catalogueLoading && <p role="status" className="mb-3 text-sm text-sky-800">{catalogueEn ? 'Loading published tests…' : 'प्रकाशित टेस्ट लोड हो रहे हैं…'}</p>}
           {catalogueError && <div role="alert" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900"><span>{catalogueEn ? 'Could not refresh the test library. Please try again.' : 'टेस्ट सूची लोड नहीं हो सकी। पुनः प्रयास करें।'}</span><button type="button" onClick={() => setCatalogueRetry(n => n + 1)} disabled={catalogueLoading} className="rounded-md border border-amber-300 px-3 py-2 text-xs font-bold disabled:opacity-50">{catalogueEn ? 'Retry' : 'पुनः प्रयास'}</button></div>}
-          <div className="mb-3 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
+          <div className={'mb-3 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6 '+(focusedTestId?'hidden':'')}>
             <div className="col-span-2 flex min-w-0 items-center gap-1.5 sm:col-span-3 lg:col-span-2">
             <label className="relative block min-w-0 flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -1101,7 +1105,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
             </select>
           </div>
           {catalogueActionMessage && <p role="alert" className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-900">{catalogueActionMessage}</p>}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+          <div className={'grid grid-cols-1 gap-3 '+(focusedTestId?'max-w-xl':'sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4')}>
             {pageTests.map((test) => {
               const isSelected = selectedTest.id === test.id;
               const eligible = !user || eligibleForTest(test);
@@ -1165,7 +1169,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               );
             })}
           </div>
-          {!catalogueLoading && !catalogueError && filteredTests.length === 0 && (
+          {!catalogueLoading && !catalogueError && focusedTestId && !filteredTests.length && <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{catalogueEn?'This linked test is unavailable or no longer published. Use Browse all tests to choose another test.':'इस लिंक का टेस्ट उपलब्ध नहीं है या अब प्रकाशित नहीं है। अन्य टेस्ट के लिए सभी टेस्ट देखें चुनें।'}</div>}
+          {!catalogueLoading && !catalogueError && !focusedTestId && filteredTests.length === 0 && (
             <div className="mt-4 rounded-2xl border border-dashed border-sky-200 bg-sky-50 px-5 py-7 text-center">
               <h3 className="text-lg font-extrabold text-slate-900">{catalogueBase.length ? (catalogueEn ? 'No matching tests' : 'फ़िल्टर से कोई टेस्ट नहीं मिला') : (catalogueEn ? 'No published tests available' : 'अभी कोई प्रकाशित टेस्ट उपलब्ध नहीं है')}</h3>
               <p className="mt-2 text-sm text-slate-600">{catalogueBase.length ? (catalogueEn ? 'Change your search or filters.' : 'खोज या फ़िल्टर बदलकर देखें।') : (catalogueEn ? 'New published tests will appear here.' : 'नए प्रकाशित टेस्ट यहाँ दिखाई देंगे।')}</p>
