@@ -21,7 +21,8 @@ jobs:
       VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       # Keep both Google student features independently disabled until their backend and OAuth acceptance checks pass.
-      VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED: ${{ vars.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED == 'true' && 'true' || 'false' }}
+      # Production registration RPC enabled; explicit false remains the frontend rollback switch.
+      VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED: ${{ vars.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED != 'false' && 'true' || 'false' }}
       # Optional linking pilot after operator enabled manual linking; explicit false rolls it back.
       VITE_LEGACY_STUDENT_GOOGLE_VERIFICATION_ENABLED: ${{ vars.VITE_LEGACY_STUDENT_GOOGLE_VERIFICATION_ENABLED != 'false' && 'true' || 'false' }}
       # Manual linking has passed the hosted pilot. Explicit false is the UI rollback switch.
