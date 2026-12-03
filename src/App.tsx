@@ -561,6 +561,7 @@ const MainApp: React.FC = () => {
                       <h3 className="mt-3 text-base font-extrabold leading-snug text-[#12396f]">{language === 'en' ? exam.title : exam.hi}</h3>
                       <p className="mt-2 text-[11px] sm:text-xs leading-relaxed text-slate-600">{language === 'en' ? exam.topics : exam.topicsHi}</p>
                       <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                        {exam.id === 'htet' && <a href={import.meta.env.BASE_URL+'competitive-exams/htet/'} className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-[#087f8c] px-3 py-2 text-xs font-bold text-white hover:bg-[#076975]"><FileText className="h-3.5 w-3.5" />{language === 'en' ? 'HTET 2026 Syllabus' : 'HTET 2026 पाठ्यक्रम'}</a>}
                         <button onClick={() => navigateTo('materials')} className="inline-flex items-center gap-1 rounded-lg bg-[#0b3979] px-3 py-2 text-[10px] font-bold text-white hover:bg-[#124887]"><FileText className="h-3.5 w-3.5" />{language === 'en' ? 'Study Material' : 'अध्ययन सामग्री'}</button>
                         <button onClick={() => navigateTo('tests')} className="inline-flex items-center gap-1 rounded-lg border border-[#d5e2ee] px-3 py-2 text-[10px] font-bold text-[#12396f] hover:bg-slate-50"><Laptop className="h-3.5 w-3.5" />{language === 'en' ? 'Practice Tests' : 'अभ्यास टेस्ट'}</button>
                       </div>
