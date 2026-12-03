@@ -140,7 +140,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4" role="dialog" aria-modal="true" aria-label={en ? 'Student account' : 'विद्यार्थी खाता'}>
       <div className={"relative flex max-h-[100dvh] w-full flex-col overflow-hidden bg-white shadow-2xl sm:min-h-0 sm:max-h-[92dvh] sm:flex-row sm:rounded-[1.5rem] "+(completingRegistration?"min-h-[100dvh] max-w-[650px]":"min-h-[100dvh] max-w-6xl")}>
-        <button onClick={() => {clearStudentGoogleCallback();onClose('cancel');}} className="absolute right-3 top-3 z-30 rounded-full bg-white/15 p-2.5 text-white ring-1 ring-white/30 transition hover:bg-white/25" aria-label="Close"><X className="h-5 w-5" /></button>
+        <button onClick={() => {clearStudentGoogleCallback();onClose('cancel');}} className={"absolute right-3 top-3 z-30 rounded-full p-2.5 ring-1 transition "+(completingRegistration?"bg-white/80 text-[#123f68] ring-sky-200 hover:bg-white":"bg-white/15 text-white ring-white/30 hover:bg-white/25")} aria-label="Close"><X className="h-5 w-5" /></button>
 
         {!user && <aside className="relative hidden w-[30%] shrink-0 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#102b50] via-[#123f68] to-[#087f89] p-6 text-white lg:flex">
           <div className="absolute -right-20 -top-16 h-64 w-64 rounded-full border-[36px] border-white/5" />
@@ -160,8 +160,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         </aside>}
 
         <main className="flex min-h-0 min-w-0 flex-1 flex-col bg-[#f7fafc]">
-          {completingRegistration?<header data-testid="ksol-compact-registration-header" className="shrink-0 bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 py-2.5 pr-16 text-white sm:px-5 sm:py-3 sm:pr-16">
-            <div className="flex items-center gap-3"><div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/15"><GraduationCap className="h-6 w-6" aria-hidden="true"/></div><div className="min-w-0"><p className="text-[10px] font-bold tracking-wide !text-teal-100">KRISHAN SIR ONLINE LEARNING</p><h2 className="mt-0.5 text-xl font-bold leading-tight !text-white sm:text-[22px]">{en?'Create Your Account':'अपना खाता बनाएँ'}</h2></div></div>
+          {completingRegistration?<header data-testid="ksol-compact-registration-header" className="shrink-0 border-b border-sky-200 bg-gradient-to-r from-[#e3f2ff] via-[#e8f7fc] to-[#d5f5ec] px-4 py-2.5 pr-16 text-[#102b50] sm:px-5 sm:py-3 sm:pr-16">
+            <div className="flex items-center gap-3"><div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/85 text-[#087f8c] ring-1 ring-teal-200"><GraduationCap className="h-6 w-6" aria-hidden="true"/></div><div className="min-w-0"><p className="text-[10px] font-bold tracking-wide !text-[#096879]">KRISHAN SIR ONLINE LEARNING</p><h2 className="mt-0.5 text-xl font-bold leading-tight !text-[#102b50] sm:text-[22px]">{en?'Create Your Account':'अपना खाता बनाएँ'}</h2></div></div>
           </header>:<header className="shrink-0 bg-gradient-to-r from-[#082d65] to-[#087f8c] px-4 pb-4 pt-4 pr-16 text-white sm:px-7 sm:pb-5 sm:pt-5 sm:pr-16">
             <div className={"flex items-center gap-3 "+(completingRegistration?"":"sm:hidden")}>
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15"><GraduationCap className="h-6 w-6" /></div>
