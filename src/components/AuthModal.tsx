@@ -140,8 +140,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const stepTitles = en ? ['Personal & Academic', 'Location Details', 'Account Security'] : ['व्यक्तिगत व शैक्षणिक', 'स्थान विवरण', 'खाता सुरक्षा'];
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4" role="dialog" aria-modal="true" aria-label={en ? 'Student account' : 'विद्यार्थी खाता'}>
-      <div className={"relative flex max-h-[100dvh] w-full flex-col overflow-hidden bg-white shadow-2xl sm:min-h-0 sm:max-h-[92dvh] sm:flex-row sm:rounded-[1.5rem] "+(compactAuth?"min-h-[100dvh] sm:min-h-0 max-w-[720px]":"min-h-[100dvh] max-w-6xl")}>
+    <div className={"fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm "+(compactAuth?"p-2 sm:p-4":"p-0 sm:p-4")} role="dialog" aria-modal="true" aria-label={en ? 'Student account' : 'विद्यार्थी खाता'}>
+      <div className={"relative flex w-full flex-col overflow-hidden bg-white shadow-2xl sm:min-h-0 sm:max-h-[92dvh] sm:flex-row sm:rounded-[1.5rem] "+(compactAuth?"max-h-[calc(100dvh-1rem)] min-h-0 max-w-[520px] rounded-xl sm:max-h-[92dvh]":"min-h-[100dvh] max-h-[100dvh] sm:max-h-[92dvh] max-w-6xl")}>
         <button onClick={() => {clearStudentGoogleCallback();onClose('cancel');}} className={"absolute right-3 top-3 z-30 rounded-full p-2.5 ring-1 transition "+(compactAuth?"bg-white/80 text-[#123f68] ring-sky-200 hover:bg-white":"bg-white/15 text-white ring-white/30 hover:bg-white/25")} aria-label="Close"><X className="h-5 w-5" /></button>
 
         {!user && !compactAuth && <aside className="relative hidden w-[30%] shrink-0 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#102b50] via-[#123f68] to-[#087f89] p-6 text-white lg:flex">
@@ -174,7 +174,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             <p className="mt-1 text-sm leading-relaxed !text-blue-100">{completingRegistration ? (en ? 'Learn • Practice • Achieve' : 'सीखें • अभ्यास करें • आगे बढ़ें') : user ? (en ? 'Your learning, progress and results in one place.' : 'आपकी पढ़ाई, प्रगति और परिणाम एक ही जगह।') : mode === 'login' ? (en ? 'Access your classes, tests and learning progress.' : 'अपनी कक्षाओं, टेस्ट और अध्ययन प्रगति तक पहुँचें।') : (en ? 'A few simple steps to set up your account.' : 'अपना खाता बनाने के लिए कुछ आसान चरण।')}</p>
           </header>}
 
-          <div className={"min-h-0 flex-1 overflow-y-auto overscroll-contain "+(compactAuth?"bg-slate-100 p-2 sm:p-3":"px-3 pb-4 pt-3 sm:px-6 sm:pb-5 sm:pt-3")}>
+          <div className={"min-h-0 overflow-y-auto overscroll-contain "+(compactAuth?"flex-auto bg-slate-100 p-2":"flex-1 px-3 pb-4 pt-3 sm:px-6 sm:pb-5 sm:pt-3")}>
             {!configured && <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{en ? 'Supabase environment variables are not configured for this deployment yet.' : 'इस deployment में Supabase environment variables अभी configure नहीं हैं।'}</p>}
 
             {legacyGoogleVerificationEnabled&&(legacyLinkPending()||legacyCheck)&&(loading||profileLoading||adminLoading)? <p role="status">{en?'Checking student account…':'विद्यार्थी खाते की जाँच हो रही है…'}</p> : legacyGoogleVerificationEnabled&&user&&(legacyLinkPending()||legacyCheck||(!isAdmin&&profile?.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user))) ? <LegacyStudentGoogleVerification en={en} onDone={()=>{clearLegacyLink();setLegacyCheck(false);onClose('success');}}/> : googleStudentEnabled&&studentGoogleCallbackPending()&&loading ? <p role="status">{en?'Checking sign-in…':'लॉगिन की जाँच हो रही है…'}</p> : googleStudentEnabled&&user&&(!profile||studentGoogleCallbackPending()) ? <GoogleStudentRegistration en={en} onDone={()=>{clearStudentGoogleCallback();onClose('success');}}/> : user ? (
