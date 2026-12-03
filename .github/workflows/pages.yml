@@ -24,8 +24,8 @@ jobs:
       VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED: ${{ vars.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED == 'true' && 'true' || 'false' }}
       # Optional linking pilot after operator enabled manual linking; explicit false rolls it back.
       VITE_LEGACY_STUDENT_GOOGLE_VERIFICATION_ENABLED: ${{ vars.VITE_LEGACY_STUDENT_GOOGLE_VERIFICATION_ENABLED != 'false' && 'true' || 'false' }}
-      # Do not force students through an untested OAuth callback or block existing access.
-      VITE_LEGACY_STUDENT_GOOGLE_VERIFICATION_REQUIRED: 'false'
+      # Manual linking has passed the hosted pilot. Explicit false is the UI rollback switch.
+      VITE_LEGACY_STUDENT_GOOGLE_VERIFICATION_REQUIRED: ${{ vars.VITE_LEGACY_STUDENT_GOOGLE_VERIFICATION_REQUIRED != 'false' && 'true' || 'false' }}
       # Opt in only after the matching Production SQL and recovery checks are verified.
       VITE_EXAM_SERVER_AUTOSAVE_ENABLED: ${{ vars.VITE_EXAM_SERVER_AUTOSAVE_ENABLED == 'true' && 'true' || 'false' }}
       # Result release uses a dedicated owner-controlled gate. Leave unset until
