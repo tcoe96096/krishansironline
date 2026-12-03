@@ -51,12 +51,12 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     return()=>{current=false;};
   },[ownerId,profile?.user_id,profile?.account_status,profile?.approval_status]);
   const withdrawContact=async()=>{
-    if(contactBusy||!window.confirm(language==='en'?'Withdraw WhatsApp consent and remove the stored contact number?':'WhatsApp सहमति वापस लें और सहेजा नंबर हटाएँ?'))return;
+    if(contactBusy||!window.confirm(language==='en'?'Withdraw WhatsApp consent and remove its separate contact record?':'WhatsApp सहमति वापस लें और उसका अलग संपर्क रिकॉर्ड हटाएँ?'))return;
     setContactBusy(true);setContactMessage('');
     try{
       const client=requireSupabase();const {data,error}=await client.auth.getUser();if(error||data.user?.id!==ownerId)throw new Error('Session changed');
       const {error:failure}=await client.rpc('ksol_set_my_whatsapp_contact',{p_mobile:null,p_kind:null,p_consent:false});if(failure)throw failure;
-      setContact(null);setContactMessage(language==='en'?'Consent withdrawn and stored number removed. Leave any joined group separately.':'सहमति वापस ली गई और सहेजा नंबर हट गया। किसी जुड़े समूह से अलग से निकलें।');
+      setContact(null);setContactMessage(language==='en'?'WhatsApp consent withdrawn and its separate contact record removed. Essential registration contact remains. Leave any joined group separately.':'WhatsApp सहमति वापस ली गई और उसका अलग रिकॉर्ड हट गया। आवश्यक पंजीकरण संपर्क बरकरार है। जुड़े समूह से अलग से निकलें।');
     }catch{setContactMessage(language==='en'?'Could not confirm removal. Please retry.':'नंबर हटाने की पुष्टि नहीं हुई। फिर प्रयास करें।');}finally{setContactBusy(false);}
   };
   const examOptions=['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'];
