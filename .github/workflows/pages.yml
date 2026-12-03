@@ -62,6 +62,13 @@ jobs:
       - name: Build Vite website
         run: npm run build
 
+      - name: Verify Google student registration is included
+        if: env.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED == 'true'
+        run: |
+          grep -R -F -q --include='*.js' 'ksol-google-student-entry' dist/assets
+          grep -R -F -q --include='*.js' 'Register with Google' dist/assets
+          echo "Google student registration entry is present in the production bundle."
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
