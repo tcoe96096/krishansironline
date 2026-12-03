@@ -103,16 +103,15 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
               {accountMenuError&&<p role="alert" className="px-3 py-2 text-xs text-rose-700">{accountMenuError}</p>}
             </div>}
           </div>
-          <button ref={mobileButton} type="button" aria-label={en?'Navigation menu':'नेविगेशन मेन्यू'} aria-expanded={mobileMenuOpen} className={toolButton+' w-10 lg:hidden'} onClick={()=>{setMobileMenuOpen(v=>!v);setAccountMenuOpen(false);}}>{mobileMenuOpen?<X className="h-5 w-5"/>:<Menu className="h-5 w-5"/>}</button>
+          <button ref={mobileButton} type="button" aria-label={en?'Navigation menu':'नेविगेशन मेन्यू'} aria-expanded={mobileMenuOpen} aria-controls="ksol-main-navigation" className={toolButton+' w-10 lg:hidden'} onClick={()=>{setMobileMenuOpen(v=>!v);setAccountMenuOpen(false);}}>{mobileMenuOpen?<X className="h-5 w-5"/>:<Menu className="h-5 w-5"/>}</button>
         </div>
       </div>
     </div>
-    <nav aria-label="Main navigation" className="border-y border-[#b5cde4] bg-[#d6e6f6]">
+    <nav id="ksol-main-navigation" aria-label="Main navigation" className={'border-y border-[#b5cde4] bg-[#d6e6f6] '+(mobileMenuOpen?'block':'hidden lg:block')}>
       <div className="mx-auto hidden max-w-7xl items-center justify-between gap-1 px-5 py-0.5 lg:flex">
         {navLinks.map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' whitespace-nowrap !px-1.5 xl:!px-3'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}
       </div>
-      <div className="mx-auto grid max-w-4xl grid-cols-4 gap-0.5 px-1 py-0.5 sm:grid-cols-8 lg:hidden">{navLinks.map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' flex-col !gap-0.5 !px-0.5 !text-[11px] leading-tight'}><item.icon className="h-4 w-4 shrink-0"/>{item.short}</button>)}</div>
-      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#b5cde4] bg-[#f5f9ff] p-2 lg:hidden">{navLinks.map(item=><button key={item.id} type="button" onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' justify-start bg-white'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}<button type="button" onClick={()=>handleNavClick('teacher')} className="flex min-h-10 items-center gap-2 rounded-md bg-[#1c487b] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</button></div>}
+      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#b5cde4] bg-[#f5f9ff] p-2 lg:hidden">{navLinks.map(item=><button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' justify-start '+(activeSection===item.id?'':'bg-white')}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}<button type="button" onClick={()=>handleNavClick('teacher')} className="flex min-h-10 items-center gap-2 rounded-md bg-[#1c487b] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</button></div>}
     </nav>
   </header>;
 };
