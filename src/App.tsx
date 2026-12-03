@@ -4,7 +4,7 @@ import { Header } from './components/Header';
 import { FloatingStudentLogin } from './components/FloatingStudentLogin';
 import { AuthModal } from './components/AuthModal';
 import {studentGoogleCallbackPending} from './components/GoogleStudentRegistration';
-import {legacyLinkPending,legacyGoogleVerificationEnabled,hasVerifiedGoogle} from './components/LegacyStudentGoogleVerification';
+import {legacyLinkPending,legacyGoogleVerificationRequired,hasVerifiedGoogle} from './components/LegacyStudentGoogleVerification';
 import { StudentDashboard } from './components/StudentDashboard';
 import { useAuth } from './context/AuthContext';
 import { Hero } from './components/Hero';
@@ -157,7 +157,7 @@ const MainApp: React.FC = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(()=>activePage==='studentDashboard'&&(studentGoogleCallbackPending()||legacyLinkPending()));
   // Presentation-layer gate only; server-side authorization remains independent.
-  const requiresStudentGoogleVerification=legacyGoogleVerificationEnabled&&!!user&&!profileLoading&&!adminLoading&&!isAdmin&&profile?.user_id===user.id&&profile.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user);
+  const requiresStudentGoogleVerification=legacyGoogleVerificationRequired&&!!user&&!profileLoading&&!adminLoading&&!isAdmin&&profile?.user_id===user.id&&profile.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user);
   const [testLoginOutcome, setTestLoginOutcome] = useState<{ sequence: number; outcome: 'success' | 'cancel' }>({ sequence: 0, outcome: 'cancel' });
   const [selectedClassForMaterials, setSelectedClassForMaterials] = useState<ClassLevel>('9');
   const readTestClassFilter = (): ClassLevel | undefined => {
