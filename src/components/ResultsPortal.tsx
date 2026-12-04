@@ -42,12 +42,28 @@ export const ResultsPortal: React.FC = () => {
     setError(false);
       setCatalogueFailed(false);
     // Private history is authoritative; optional public titles must not block it.
-    void getMyTestAttempts()
-      .then(history => {
-        if (active) setAttempts(history.filter(row=>row.student_id===user.id));
-      })
-      .catch(() => { if (active) setError(true); })
-      .finally(() => { if (active) setLoading(false); });
+    let refreshing = false;
+    const refreshHistory = async () => {
+      if (!active || refreshing || document.visibilityState === 'hidden') return;
+      refreshing = true;
+      try {
+        const history = await getMyTestAttempts();
+        if (active) {
+          setAttempts(history.filter(row=>row.student_id===user.id));
+          setError(false);
+        }
+      } catch {
+        if (active) setError(true);
+      } finally {
+        refreshing = false;
+        if (active) setLoading(false);
+      }
+    };
+    void refreshHistory();
+    const onReturn = () => { void refreshHistory(); };
+    window.addEventListener('focus', onReturn);
+    window.addEventListener('pageshow', onReturn);
+    document.addEventListener('visibilitychange', onReturn);
     void (async () => {
       try {
         const {data,error:catalogueError} = await requireSupabase().from('tests')
@@ -59,7 +75,12 @@ export const ResultsPortal: React.FC = () => {
       }
     })();
 
-    return () => { active = false; };
+    return () => {
+      active = false;
+      window.removeEventListener('focus', onReturn);
+      window.removeEventListener('pageshow', onReturn);
+      document.removeEventListener('visibilitychange', onReturn);
+    };
   }, [user?.id]);
 
   const testTitle = (testId: string) => {
