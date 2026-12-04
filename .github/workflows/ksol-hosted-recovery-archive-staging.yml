@@ -33,9 +33,17 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y -qq rclone postgresql-client
-          command -v pg_restore >/dev/null
-          command -v psql >/dev/null
+          sudo apt-get install -y -qq ca-certificates curl gnupg postgresql-common rclone
+          sudo install -d -m 0755 /usr/share/postgresql-common/pgdg
+          curl --fail --silent --show-error --location https://www.postgresql.org/media/keys/ACCC4CF8.asc |
+            sudo gpg --dearmor --yes -o /usr/share/postgresql-common/pgdg/postgres.gpg
+          . /etc/os-release
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/postgres.gpg] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" |
+            sudo tee /etc/apt/sources.list.d/ksol-pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-18
+          /usr/lib/postgresql/18/bin/pg_restore --version
+          echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
       - name: Obtain verified public Supabase root CA
         shell: bash
         run: |
