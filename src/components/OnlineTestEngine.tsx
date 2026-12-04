@@ -246,6 +246,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const [serverDraftRevision, setServerDraftRevision] = useState<number | undefined>();
   const [serverDraftStatus, setServerDraftStatus] = useState<'pending' | 'saved' | 'conflict'>('pending');
   const draftSync = useRef<{ attemptId: string; revision: number | undefined; acknowledged: string | null; busy: boolean; blocked: boolean } | null>(null);
+  const flushDraftRef = useRef<(() => Promise<void>) | null>(null);
   const latestDraftAnswers = useRef(selectedAnswers);
   latestDraftAnswers.current = selectedAnswers;
   const [largeExamText, setLargeExamText] = useState(false);
@@ -545,6 +546,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
       } catch { if (!cancelled && draftSync.current === context) setServerDraftStatus('pending'); }
       finally { context.busy = false; }
     };
+    // Save each changed answer promptly; the interval is a fallback for busy/offline saves.
+    flushDraftRef.current = flush;
     const first = window.setTimeout(() => void flush(), 120);
     const interval = window.setInterval(() => void flush(), 1500);
     const onFocus = () => void flush();
@@ -554,6 +557,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     document.addEventListener('visibilitychange', onFocus);
     return () => {
       cancelled = true;
+      if (flushDraftRef.current === flush) flushDraftRef.current = null;
       window.clearTimeout(first);
       window.clearInterval(interval);
       window.removeEventListener('focus', onFocus);
@@ -563,7 +567,10 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
 
   useEffect(() => {
     if (!examServerAutosaveEnabled || !examFocusActive || draftSync.current?.blocked) return;
-    if (draftSync.current?.acknowledged !== JSON.stringify(selectedAnswers)) setServerDraftStatus('pending');
+    if (draftSync.current?.acknowledged !== JSON.stringify(selectedAnswers)) {
+      setServerDraftStatus('pending');
+      void flushDraftRef.current?.();
+    }
   }, [examFocusActive, selectedAnswers]);
 
   // Reconcile with the database-issued deadline, including after a backgrounded tab.
