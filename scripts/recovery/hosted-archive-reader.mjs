@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {isCryptRemote} from './cloud-stream-backup.mjs';
 import {validateManifest,selectArchiveRun} from './verify-production-storage-archive.mjs';
-const MAX_BYTES=6*1024*1024;
+import {verifiedObjectLimit} from './hosted-storage-transfer.mjs';
 const ROOT='ksolcrypt:production-storage/';
 function fail(){throw Error('Private archive read refused or failed')}
 export function archiveEnvironment(env){
@@ -12,13 +12,14 @@ export function archiveEnvironment(env){
   ['PATH','HOME','TMPDIR','TEMP','SYSTEMROOT','WINDIR'].includes(key)||
   /^RCLONE_(CONFIG|CONFIG_PASS)$/.test(key)));
 }
-export function createHostedArchiveReader({archiveRun,manifest,env=process.env,execute=spawnSync}){
+export function createHostedArchiveReader({archiveRun,manifest,env=process.env,execute=spawnSync,maxObjectBytes}){
+ const limit=verifiedObjectLimit(maxObjectBytes);
  validateManifest(manifest);
  if(typeof archiveRun!=='string'||!archiveRun)fail();
  const childEnv=archiveEnvironment(env);
  if(!childEnv.RCLONE_CONFIG)fail();
  function read(args,maxBuffer){
-  const r=execute('rclone',args,{env:childEnv,timeout:60000,maxBuffer,windowsHide:true,stdio:['ignore','pipe','pipe']});
+  const r=execute('rclone',args,{env:childEnv,timeout:180000,maxBuffer,windowsHide:true,stdio:['ignore','pipe','pipe']});
   if(r.error||r.status!==0||!Buffer.isBuffer(r.stdout)||r.stdout.length>maxBuffer)fail();
   return r.stdout;
  }
@@ -34,7 +35,7 @@ export function createHostedArchiveReader({archiveRun,manifest,env=process.env,e
  const objects=new Map(actual.objects.map(o=>[o.id,{size:o.size,sha256:o.sha256}]));
  return async function readArchive(id,size){
   const record=objects.get(id);
-  if(!record||size!==record.size||size>MAX_BYTES)fail();
+  if(!record||size!==record.size||size>limit)fail();
   if(!read(['cat',prefix+'manifest.json'],16*1024*1024).equals(pinned))fail();
   const bytes=read(['cat',prefix+'objects/'+id],Math.max(1,size));
   if(bytes.length!==size||createHash('sha256').update(bytes).digest('hex')!==record.sha256)fail();
