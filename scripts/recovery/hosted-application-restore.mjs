@@ -77,6 +77,7 @@ export function restoreQuarantinedApplication({bytes,toc,env=process.env,execute
  env.KSOL_HOSTED_FREE_CAPACITY_CONFIRMED!=='true')fail('TARGET_OR_APPROVAL');
  if(!Buffer.isBuffer(bytes)||bytes.length>32*1024*1024||bytes.subarray(0,5).toString('ascii')!=='PGDMP')fail('ARCHIVE_INVALID');
  const plan=selectApplicationEntries(toc);
+ if(env.KSOL_HOSTED_EXPECTED_TABLES&&String(plan.tables.length)!==env.KSOL_HOSTED_EXPECTED_TABLES)fail('ARCHIVE_TABLE_COUNT_MISMATCH');
  // No archive bytes or SQL are written to files. Only non-data TOC metadata
  // is stored in a short-lived private directory; never upload it as artifact.
  const dir=mkdtempSync(join(env.RUNNER_TEMP||'/tmp','ksol-toc-'));
@@ -90,7 +91,11 @@ export function restoreQuarantinedApplication({bytes,toc,env=process.env,execute
   input=Buffer.concat([Buffer.from(pre),sql,Buffer.from('\n'+post(plan.tables))]);
   const r=execute('psql',['--no-password','--no-psqlrc','--quiet','--single-transaction','--set','ON_ERROR_STOP=1','--host',target.host,'--port','5432','--username',target.user,'--dbname','postgres','--file=-'],{
    env:{PATH:env.PATH,PGPASSWORD:env.KSOL_RECOVERY_DB_PASSWORD,PGSSLMODE:'verify-full',PGSSLROOTCERT:env.KSOL_RECOVERY_CA_FILE,PGCONNECT_TIMEOUT:'15'},input,timeout:180000,maxBuffer:1024*1024,stdio:['pipe','ignore','pipe']});
-  if(r.error||r.status!==0)fail('TRANSACTION_NOT_CONFIRMED');
+  if(r.error||r.status!==0){
+   const diagnostic=String(r.stderr||'');
+   const phase=/permission denied|must be owner/i.test(diagnostic)?'PERMISSION':/already exists/i.test(diagnostic)?'EXISTING_OBJECT':/does not exist|undefined/i.test(diagnostic)?'DEPENDENCY':/syntax error/i.test(diagnostic)?'SQL_COMPATIBILITY':/quarantine or capacity/i.test(diagnostic)?'QUARANTINE_OR_CAPACITY':/recovery target rejected/i.test(diagnostic)?'TARGET_REJECTED':'TRANSACTION_NOT_CONFIRMED';
+   fail(phase);
+  }
   return {tables:plan.tables.length,scope:'QUARANTINED_APPLICATION_TABLES_ONLY',fullSupabaseRestore:'NOT_VERIFIED',releaseGate:'NO_GO'};
  }finally{if(Buffer.isBuffer(sql))sql.fill(0);if(Buffer.isBuffer(input))input.fill(0);rmSync(dir,{recursive:true,force:true});}
 }
