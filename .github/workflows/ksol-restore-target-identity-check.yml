@@ -16,6 +16,8 @@ on:
       - 'scripts/recovery/hosted-catalog-inspector.test.mjs'
       - 'scripts/recovery/hosted-storage-orchestrator.mjs'
       - 'scripts/recovery/hosted-storage-orchestrator.test.mjs'
+      - 'scripts/recovery/hosted-database-archive.mjs'
+      - 'scripts/recovery/hosted-database-archive.test.mjs'
       - 'scripts/recovery/hosted-database-plan.mjs'
       - 'scripts/recovery/hosted-database-plan.test.mjs'
       - 'scripts/recovery/hosted-authorization-verifier.mjs'
@@ -36,7 +38,7 @@ jobs:
         with:
           node-version: '22'
       - name: Check protected database destination identity rules
-        run: node --test scripts/recovery/validate-isolated-restore-target.test.mjs scripts/recovery/hosted-target-preflight.test.mjs scripts/recovery/hosted-storage-transfer.test.mjs scripts/recovery/hosted-archive-reader.test.mjs scripts/recovery/hosted-storage-api.test.mjs scripts/recovery/hosted-catalog-inspector.test.mjs scripts/recovery/hosted-storage-orchestrator.test.mjs scripts/recovery/hosted-database-plan.test.mjs scripts/recovery/hosted-authorization-verifier.test.mjs
+        run: node --test scripts/recovery/validate-isolated-restore-target.test.mjs scripts/recovery/hosted-target-preflight.test.mjs scripts/recovery/hosted-storage-transfer.test.mjs scripts/recovery/hosted-archive-reader.test.mjs scripts/recovery/hosted-storage-api.test.mjs scripts/recovery/hosted-catalog-inspector.test.mjs scripts/recovery/hosted-storage-orchestrator.test.mjs scripts/recovery/hosted-database-plan.test.mjs scripts/recovery/hosted-database-archive.test.mjs scripts/recovery/hosted-authorization-verifier.test.mjs
       - name: Confirm fail-closed behavior without credentials
         run: |
           if node scripts/recovery/validate-isolated-restore-target.mjs; then
