@@ -8,7 +8,6 @@ import { isResumableAttempt } from '../services/testAttemptStatus';
 import { publicHref } from '../data/publicInfo';
 import { StudentResultPdfDownload } from './StudentResultPdfDownload';
 import { FixedArtworkResultCard } from './FixedArtworkResultCard';
-import { getPublishedResultTemplate, isResultTemplateEnabled, type ResultTemplate } from '../services/resultTemplateService';
 
 /**
  * Student results are private: this view reads only the signed-in user's
@@ -25,15 +24,6 @@ export const ResultsPortal: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [catalogueFailed, setCatalogueFailed] = useState(false);
-  const [resultTemplate, setResultTemplate] = useState<ResultTemplate | null>(null);
-  useEffect(() => {
-    let active = true;
-    setResultTemplate(null);
-    if (user?.id && isResultTemplateEnabled()) void getPublishedResultTemplate().then(value => { if (active) setResultTemplate(value); }).catch(() => { /* Optional styling: existing results remain available. */ });
-    return () => { active = false; };
-  }, [user?.id]);
-  const templateStyle = resultTemplate?.theme === 'modern' ? 'border-sky-300 bg-sky-50/30' : resultTemplate?.theme === 'classic' ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200 bg-white';
-  const designText = (key: 'brandTitle' | 'tagline' | 'footerNote') => typeof resultTemplate?.options[key] === 'string' ? resultTemplate.options[key] : '';
 
   useEffect(() => {
     let active = true;
@@ -138,12 +128,12 @@ export const ResultsPortal: React.FC = () => {
             ) : (
               <div className="space-y-3">
                 {profile?.user_id===user.id&&<FixedArtworkResultCard key={user.id} studentId={user.id} profile={profile} email={user.email} phone={user.phone} attempts={visibleAttempts} testTitle={testTitle}/>}
+                <h3 className="pt-3 text-sm font-semibold text-slate-700">{isEnglish?'Attempt history':'परीक्षा प्रयास इतिहास'}</h3>
                 {visibleAttempts.map((attempt) => {
                   const submitted = attempt.status === 'submitted';
                   const inProgress = isResumableAttempt(attempt);
                   return (
-                    <article key={attempt.id} className={'rounded-xl border p-4 shadow-sm ' + (submitted ? templateStyle : 'border-slate-200 bg-white')}>
-                      {submitted && resultTemplate && <header className="mb-4 border-b border-slate-200 pb-3 text-center">{resultTemplate.options.showLogo!==false&&<img src={`${import.meta.env.BASE_URL}images/file_0000000037ec8208af2a0ed280e2faf8.png`} alt="KSOL logo" className="mx-auto mb-2 h-10 w-10 rounded-full object-contain"/>}<p className="text-sm font-bold tracking-wide text-slate-900">{designText('brandTitle') || 'KRISHAN SIR ONLINE LEARNING'}</p>{designText('tagline') && <p className="mt-1 text-xs text-slate-600">{designText('tagline')}</p>}<p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">{isEnglish ? 'Personal examination scorecard' : 'व्यक्तिगत परीक्षा अंकपत्र'}</p></header>}
+                    <article key={attempt.id} className="rounded-xl border border-slate-200 bg-white p-4">
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                         <div className="min-w-0">
                           <h3 className="font-bold text-slate-900">{testTitle(attempt.test_id)}</h3>
@@ -156,10 +146,10 @@ export const ResultsPortal: React.FC = () => {
                         </span>
                       </div>
                       {submitted ? (
-                        <div className={'mt-4 grid gap-2 border-t border-slate-100 pt-3 text-center '+(resultTemplate?.options.showMetrics===false?'grid-cols-2':'grid-cols-3')}>
+                        <div className="mt-4 grid grid-cols-3 gap-2 border-t border-slate-100 pt-3 text-center">
                           <div><Award className="mx-auto mb-1 h-4 w-4 text-sky-800" /><strong className="block text-lg text-slate-900">{attempt.score ?? '—'}/{attempt.total_marks ?? '—'}</strong><span className="text-[11px] text-slate-500">{isEnglish ? 'Score' : 'अंक'}</span></div>
                           <div><strong className="block text-lg text-slate-900">{attempt.percentage===null?'—':Number(attempt.percentage).toFixed(1)+'%'}</strong><span className="text-[11px] text-slate-500">{isEnglish ? 'Percentage' : 'प्रतिशत'}</span></div>
-                          {resultTemplate?.options.showMetrics!==false&&<div><strong className="block text-lg text-slate-900">{attempt.correct_count ?? '—'}</strong><span className="text-[11px] text-slate-500">{isEnglish ? 'Correct' : 'सही उत्तर'}</span></div>}
+                          <div><strong className="block text-lg text-slate-900">{attempt.correct_count ?? '—'}</strong><span className="text-[11px] text-slate-500">{isEnglish ? 'Correct' : 'सही उत्तर'}</span></div>
                         </div>
                       ) : (
                         <p className="mt-3 text-xs text-slate-600">
@@ -168,7 +158,6 @@ export const ResultsPortal: React.FC = () => {
                             : (isEnglish ? 'The allowed time for this attempt has ended.' : 'इस प्रयास का निर्धारित समय समाप्त हो गया है।')}
                         </p>
                       )}
-                      {submitted && resultTemplate && designText('footerNote') && <p className="mt-4 border-t border-slate-200 pt-3 text-center text-xs text-slate-600">{designText('footerNote')}</p>}
                       <StudentResultPdfDownload attemptId={attempt.id} studentId={attempt.student_id} submitted={submitted}/>
                     </article>
                   );
