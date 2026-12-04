@@ -28,6 +28,11 @@ export const AdminTestResults: React.FC<{ demoMode?: boolean }> = ({ demoMode = 
   const [now,setNow] = useState(Date.now);
   useEffect(()=>{const timer=window.setInterval(()=>setNow(Date.now()),15000);return()=>window.clearInterval(timer);},[]);
   const displayStatus=(attempt:TestAttempt)=>attempt.status==='in_progress'&&!isResumableAttempt(attempt,now)?'expired':attempt.status;
+  const statusLabel=(attempt:TestAttempt)=>{
+    if(attempt.status==='submitted') return attempt.submitted_at && Date.parse(attempt.submitted_at)>=Date.parse(attempt.expires_at) ? 'स्वतः जमा' : 'पूर्ण';
+    if(attempt.status==='expired') return 'समय समाप्त · परिणाम नहीं';
+    return displayStatus(attempt)==='in_progress' ? 'जारी' : 'समय समाप्त · परिणाम लंबित';
+  };
   const [testFilter, setTestFilter] = useState('all');
   const authorized=Boolean(accountId && recordsOwner===accountId);
   const attempts=useMemo(()=>authorized?storedAttempts:[],[authorized,storedAttempts]);
@@ -63,6 +68,27 @@ export const AdminTestResults: React.FC<{ demoMode?: boolean }> = ({ demoMode = 
   }, [accountId]);
 
   useEffect(() => { void load(); return ()=>{requestId.current++;}; }, [load]);
+
+  // Refresh attempt records without reloading student profiles or interrupting report preparation.
+  useEffect(()=>{
+    if(!authorized || !accountId || loading || error) return;
+    let disposed=false, busy=false;
+    const refresh=async()=>{
+      if(disposed || busy || document.visibilityState==='hidden') return;
+      busy=true;
+      const current=requestId.current;
+      try {
+        const {data,error:attemptError}=await requireSupabase().from('test_attempts').select('id,student_id,test_id,attempt_number,status,started_at,expires_at,submitted_at,score,total_marks,percentage,correct_count,attempted_count').order('started_at',{ascending:false}).limit(1000);
+        if(!disposed && current===requestId.current && !attemptError) setAttempts((data??[]) as TestAttempt[]);
+      } catch { /* Keep last confirmed results; manual refresh remains available. */ }
+      finally { busy=false; }
+    };
+    const timer=window.setInterval(()=>void refresh(),20000);
+    const onFocus=()=>void refresh();
+    window.addEventListener('focus',onFocus);
+    document.addEventListener('visibilitychange',onFocus);
+    return ()=>{disposed=true;window.clearInterval(timer);window.removeEventListener('focus',onFocus);document.removeEventListener('visibilitychange',onFocus);};
+  },[authorized,accountId,loading,error]);
 
   const testById = useMemo(() => new Map(tests.map(test => [test.id, test])), [tests]);
   const studentById = useMemo(() => new Map(students.map(student => [student.user_id, student])), [students]);
@@ -130,9 +156,9 @@ export const AdminTestResults: React.FC<{ demoMode?: boolean }> = ({ demoMode = 
       <select value={testFilter} onChange={event=>setTestFilter(event.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="all">सभी टेस्ट</option>{tests.map(test=><option key={test.id} value={test.id}>{titleOf(test)}</option>)}</select>
     </div>
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3"><div><h3 className="text-sm font-extrabold text-slate-900">Test Attempt Records</h3><p className="text-xs text-slate-500">अधिकतम नवीनतम 1,000 प्रयास · समय समाप्ति की स्थिति निर्धारित समय के अनुसार</p></div><span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800">{filtered.length} रिकॉर्ड</span></div>
+      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3"><div><h3 className="text-sm font-extrabold text-slate-900">Test Attempt Records</h3><p className="text-xs text-slate-500">अधिकतम नवीनतम 1,000 प्रयास · परिणाम स्वतः रिफ्रेश होते हैं · समय समाप्त होना रिजल्ट बनने की पुष्टि नहीं है</p></div><span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800">{filtered.length} रिकॉर्ड</span></div>
       {loading ? <p className="p-8 text-center text-sm text-slate-500">परिणाम लोड हो रहे हैं…</p> : filtered.length === 0 ? <div className="p-9 text-center"><ClipboardList className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-3 text-sm font-bold text-slate-700">अभी कोई परिणाम रिकॉर्ड उपलब्ध नहीं है</p><p className="mt-1 text-xs text-slate-500">टेस्ट प्रयास जमा होने के बाद रिपोर्ट यहाँ दिखाई देगी।</p></div> :
-      <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-left text-xs"><thead className="bg-slate-50 text-slate-500"><tr>{['विद्यार्थी','टेस्ट','प्रयास','स्थिति','स्कोर','तिथि'].map(label=><th key={label} className="px-4 py-3 font-bold">{label}</th>)}</tr></thead><tbody className="divide-y divide-slate-100">{filtered.map(item=>{const student=studentById.get(item.student_id);const test=testById.get(item.test_id);return <tr key={item.id} className="hover:bg-slate-50/70"><td className="px-4 py-3"><p className="font-bold text-slate-800">{student?.student_name || 'विद्यार्थी विवरण उपलब्ध नहीं'}</p><p className="mt-1 text-[10px] text-slate-500">{student?.learner_type==='competitive'?'परीक्षा: '+(student.target_exam||'—'):'रोल: '+(student?.roll_no||'—')+' · कक्षा '+(student?.class_level||'—')}</p></td><td className="px-4 py-3"><p className="font-semibold text-slate-800">{titleOf(test)}</p><p className="mt-1 text-[10px] text-slate-500">{test?.subject || '—'}</p>{cardEnabled && user && item.status==='submitted' && student?.student_name && student.roll_no && student.class_level && test && test.audience_type!=='competitive' && <button type="button" onClick={()=>setSelectedCard({attemptId:item.id,ownerId:user.id})} className="mt-2 rounded-md border border-sky-200 px-2 py-1 font-semibold text-sky-900">Prepare Report Card</button>}</td><td className="px-4 py-3">{item.attempt_number}</td><td className="px-4 py-3"><span className={'rounded-full px-2.5 py-1 text-[10px] font-bold '+(item.status==='submitted'?'bg-emerald-50 text-emerald-700':displayStatus(item)==='in_progress'?'bg-amber-50 text-amber-700':'bg-slate-100 text-slate-600')}>{item.status==='submitted'?'पूर्ण':displayStatus(item)==='in_progress'?'जारी':'समय समाप्त'}</span></td><td className="px-4 py-3 font-extrabold text-slate-800">{item.status==='submitted'?<>{item.score ?? 0}/{item.total_marks ?? 0}<span className="ml-1 text-[10px] font-medium text-slate-500">({item.percentage ?? 0}%)</span></>:'—'}</td><td className="px-4 py-3 text-slate-600">{new Date(item.started_at).toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'})}</td></tr>;})}</tbody></table></div>}
+      <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-left text-xs"><thead className="bg-slate-50 text-slate-500"><tr>{['विद्यार्थी','टेस्ट','प्रयास','स्थिति','स्कोर','तिथि'].map(label=><th key={label} className="px-4 py-3 font-bold">{label}</th>)}</tr></thead><tbody className="divide-y divide-slate-100">{filtered.map(item=>{const student=studentById.get(item.student_id);const test=testById.get(item.test_id);return <tr key={item.id} className="hover:bg-slate-50/70"><td className="px-4 py-3"><p className="font-bold text-slate-800">{student?.student_name || 'विद्यार्थी विवरण उपलब्ध नहीं'}</p><p className="mt-1 text-[10px] text-slate-500">{student?.learner_type==='competitive'?'परीक्षा: '+(student.target_exam||'—'):'रोल: '+(student?.roll_no||'—')+' · कक्षा '+(student?.class_level||'—')}</p></td><td className="px-4 py-3"><p className="font-semibold text-slate-800">{titleOf(test)}</p><p className="mt-1 text-[10px] text-slate-500">{test?.subject || '—'}</p>{cardEnabled && user && item.status==='submitted' && student?.student_name && student.roll_no && student.class_level && test && test.audience_type!=='competitive' && <button type="button" onClick={()=>setSelectedCard({attemptId:item.id,ownerId:user.id})} className="mt-2 rounded-md border border-sky-200 px-2 py-1 font-semibold text-sky-900">Prepare Report Card</button>}</td><td className="px-4 py-3">{item.attempt_number}</td><td className="px-4 py-3"><span className={'rounded-full px-2.5 py-1 text-[10px] font-bold '+(item.status==='submitted'?'bg-emerald-50 text-emerald-700':displayStatus(item)==='in_progress'?'bg-amber-50 text-amber-700':'bg-slate-100 text-slate-600')}>{statusLabel(item)}</span></td><td className="px-4 py-3 font-extrabold text-slate-800">{item.status==='submitted'?<>{item.score ?? '—'}/{item.total_marks ?? '—'}<span className="ml-1 text-[10px] font-medium text-slate-500">{item.percentage==null?'—':`(${item.percentage}%)`}</span></>:'—'}</td><td className="px-4 py-3 text-slate-600">{new Date(item.started_at).toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'})}</td></tr>;})}</tbody></table></div>}
     </div>
   </section>;
 };
