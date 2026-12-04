@@ -91,8 +91,9 @@ jobs:
               console.log("PUBLIC_TABLE_DATA_ENTRIES="+report.publicTableDataCount);
               console.log("HOSTED_DATABASE_RESTORE=NOT_RUN");
               console.log("RELEASE_GATE=NO_GO");
-            } catch {
-              console.error("HOSTED_ARCHIVE_STAGING_FAILED");
+            } catch (error) {
+              const phase=String(error?.message||"");
+              console.error(/^HOSTED_ARCHIVE_PHASE=[A-Z_]+$/.test(phase)?phase:"HOSTED_ARCHIVE_STAGING_FAILED");
               process.exitCode=2;
             }
           '
