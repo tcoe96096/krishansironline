@@ -46,14 +46,14 @@ export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,la
   }
   field('DRAFT - NOT ISSUED',840,254,175,19,true);
   field(snapshot.studentName,112,328,250,29);
-  field(snapshot.classLevel,480,328,225,25);field(snapshot.rollNo,820,328,195,25);
-  field('-',106,393,149,23);field('-',348,393,245,22);
-  field('-',675,393,130,24);field('-',889,393,125,24);
+  field(snapshot.courseLabel||snapshot.classLevel,480,328,225,25);field(snapshot.rollNo,820,328,195,25);
+  field(snapshot.phone,106,393,149,23);field(snapshot.email,348,393,245,22);
+  field(snapshot.state,675,393,130,24);field(snapshot.district,889,393,125,24);
   field(snapshot.schoolName,112,455,890,25);
   rows.forEach((r,i)=>{const y=602+i*30;field(i+1,35,y,85,20,true);field(r.testTitle.hi||r.testTitle.en,140,y,315,20);field(r.totalMarks,466,y,160,20,true);field(r.score,635,y,190,20,true);field((100*r.score/r.totalMarks).toFixed(1)+'%',835,y,190,20,true);});
   field(rows.length,163,828,175,49);field(score+' / '+total,493,828,180,45);field((100*score/total).toFixed(1)+'%',826,828,190,45);
   field('Draft only - not an official issued PDF',243,1215,770,23);
-  // Contact fields, current branding and barcode require a separately bound server snapshot.
+  // Current branding and barcode still require a separately bound server snapshot.
   if(pages!==1)throw Error('Report overflow');
   doc.end();const bytes=await output;
   if(new TextDecoder().decode(bytes.subarray(0,5))!=='%PDF-')throw Error('Invalid output');
