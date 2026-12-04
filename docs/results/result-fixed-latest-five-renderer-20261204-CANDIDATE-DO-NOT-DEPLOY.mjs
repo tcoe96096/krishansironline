@@ -7,6 +7,7 @@ export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,la
  const rows=snapshot.examinations;
  if(!uuid.test(snapshot.attemptId)||!uuid.test(snapshot.studentId)||!Number.isSafeInteger(design.version)||design.version<1||snapshot.templateVersion!==design.version||!Array.isArray(rows)||rows.length<1||rows.length>5||snapshot.examCount!==rows.length)throw Error('Invalid snapshot');
  if(new Set(rows.map(r=>r.attemptId)).size!==rows.length||rows.some(r=>!uuid.test(r.attemptId)||(typeof r.testId!=='string'||!r.testId.trim()||r.testId.length>256||/[\x00-\x1f\x7f]/.test(r.testId))||!Number.isFinite(r.score)||!Number.isFinite(r.totalMarks)||r.totalMarks<=0||r.score<0||r.score>r.totalMarks||!Number.isFinite(Date.parse(r.submittedAt))||typeof(r.testTitle?.hi||r.testTitle?.en)!=='string'))throw Error('Invalid exam');
+ if(rows[0].attemptId!==snapshot.attemptId)throw Error('Snapshot anchor mismatch');
  const total=rows.reduce((n,r)=>n+r.totalMarks,0),score=rows.reduce((n,r)=>n+r.score,0);
  if(![snapshot.aggregateTotalMarks,snapshot.aggregateScore,snapshot.aggregatePercentage].every(Number.isFinite)||Math.abs(total-snapshot.aggregateTotalMarks)>1e-6||Math.abs(score-snapshot.aggregateScore)>1e-6||Math.abs(Number((100*score/total).toFixed(1))-snapshot.aggregatePercentage)>1e-6)throw Error('Invalid totals');
  if(!(artwork instanceof Uint8Array)||artwork.length<33||artwork.length>8*1024*1024||!/^[a-f0-9]{64}$/.test(artworkSha256)||await hash(artwork)!==artworkSha256)throw Error('Artwork integrity failure');
@@ -109,6 +110,7 @@ export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,la
   // Real verification requires a separate server-issued version and release check.
   if(pages!==1)throw Error('Report overflow');
   doc.end();const bytes=await output;
+  if(pages!==1)throw Error('Report overflow');
   if(new TextDecoder().decode(bytes.subarray(0,5))!=='%PDF-')throw Error('Invalid output');
   return {bytes,sha256:await hash(bytes),templateVersion:design.version,attemptId:snapshot.attemptId};
  }catch(e){doc.destroy();throw e;}
