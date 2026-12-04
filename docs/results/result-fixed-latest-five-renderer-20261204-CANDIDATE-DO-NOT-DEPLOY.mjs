@@ -1,0 +1,62 @@
+// REVIEW ONLY: standalone fixed-artwork cumulative PDF renderer.
+// Server snapshot and independently pinned PNG/font bytes only. No network or storage.
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new Uint8Array(bytes))),b=>b.toString(16).padStart(2,'0')).join('');
+const clean=v=>String(v??'').trim()||'-';
+export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,latinFont,hindiFont,artwork,artworkSha256}){
+ const rows=snapshot.examinations;
+ if(!uuid.test(snapshot.attemptId)||!uuid.test(snapshot.studentId)||!Number.isSafeInteger(design.version)||design.version<1||snapshot.templateVersion!==design.version||!Array.isArray(rows)||rows.length<1||rows.length>5||snapshot.examCount!==rows.length)throw Error('Invalid snapshot');
+ if(new Set(rows.map(r=>r.attemptId)).size!==rows.length||rows.some(r=>!uuid.test(r.attemptId)||!uuid.test(r.testId)||!Number.isFinite(r.score)||!Number.isFinite(r.totalMarks)||r.totalMarks<=0||r.score<0||r.score>r.totalMarks||!Number.isFinite(Date.parse(r.submittedAt))||typeof(r.testTitle?.hi||r.testTitle?.en)!=='string'))throw Error('Invalid exam');
+ const total=rows.reduce((n,r)=>n+r.totalMarks,0),score=rows.reduce((n,r)=>n+r.score,0);
+ if(![snapshot.aggregateTotalMarks,snapshot.aggregateScore,snapshot.aggregatePercentage].every(Number.isFinite)||Math.abs(total-snapshot.aggregateTotalMarks)>1e-6||Math.abs(score-snapshot.aggregateScore)>1e-6||Math.abs(Number((100*score/total).toFixed(1))-snapshot.aggregatePercentage)>1e-6)throw Error('Invalid totals');
+ if(!(artwork instanceof Uint8Array)||artwork.length<33||artwork.length>8*1024*1024||!/^[a-f0-9]{64}$/.test(artworkSha256)||await hash(artwork)!==artworkSha256)throw Error('Artwork integrity failure');
+ const png=new DataView(artwork.buffer,artwork.byteOffset,artwork.byteLength);
+ if(png.getUint32(0)!==0x89504e47||png.getUint32(4)!==0x0d0a1a0a||png.getUint32(16)!==1086||png.getUint32(20)!==1514)throw Error('Unexpected artwork dimensions');
+ if(typeof PDFDocument!=='function'||![latinFont,hindiFont].every(f=>f instanceof Uint8Array&&f.length>0&&f.length<2000000))throw Error('Invalid renderer');
+ const doc=new PDFDocument({size:'A4',margin:0,font:latinFont,compress:true,info:{Title:'KSOL cumulative results DRAFT',Author:'KSOL'}});
+ const chunks=[];let size=0,pages=1;
+ doc.on('pageAdded',()=>pages++);
+ const output=new Promise((resolve,reject)=>{
+  doc.on('data',c=>{size+=c.length;if(size>10485760){doc.destroy(Error('PDF limit exceeded'));return;}chunks.push(new Uint8Array(c));});
+  doc.on('error',reject);
+  doc.on('end',()=>{const b=new Uint8Array(size);let off=0;for(const c of chunks){b.set(c,off);off+=c.length;}resolve(b);});
+ });output.catch(()=>{});
+ try{
+  doc.registerFont('Latin',latinFont);doc.registerFont('Hindi',hindiFont);
+  const sx=doc.page.width/1056,sy=doc.page.height/1472;
+  doc.image(artwork,0,0,{width:doc.page.width,height:doc.page.height});
+  const segmenter=new Intl.Segmenter('hi',{granularity:'grapheme'});
+  function field(value,x,y,w,size,center=false){
+   const s=clean(value);
+   if(s.length>300||/[\x00-\x1f\x7f]/u.test(s))throw Error('Invalid field');
+   const runs=[];
+   for(const {segment} of segmenter.segment(s)){
+    const f=/[\u0900-\u097f]/u.test(segment)?'Hindi':'Latin';
+    if(runs.at(-1)?.f===f)runs.at(-1).s+=segment;else runs.push({f,s:segment});
+   }
+   let fs=size*sy;
+   const measure=()=>runs.map(r=>doc.font(r.f).fontSize(fs).widthOfString(r.s));
+   let widths=measure(),sum=widths.reduce((a,b)=>a+b,0);
+   if(sum>w*sx){fs*=w*sx/sum;widths=measure();sum=widths.reduce((a,b)=>a+b,0);}
+   if(fs<5)throw Error('Field cannot fit');
+   let dx=x*sx+(center?(w*sx-sum)/2:0);
+   doc.markContent('Span',{actual:s,lang:runs.some(r=>r.f==='Hindi')?'hi-IN':'en'});
+   try{runs.forEach((r,i)=>{doc.font(r.f).fontSize(fs).fillColor('#11134f').text(r.s,dx,y*sy-fs,{lineBreak:false});dx+=widths[i];});}
+   finally{doc.endMarkedContent();}
+  }
+  field('DRAFT - NOT ISSUED',840,254,175,19,true);
+  field(snapshot.studentName,112,328,250,29);
+  field(snapshot.classLevel,480,328,225,25);field(snapshot.rollNo,820,328,195,25);
+  field('-',106,393,149,23);field('-',348,393,245,22);
+  field('-',675,393,130,24);field('-',889,393,125,24);
+  field(snapshot.schoolName,112,455,890,25);
+  rows.forEach((r,i)=>{const y=602+i*30;field(i+1,35,y,85,20,true);field(r.testTitle.hi||r.testTitle.en,140,y,315,20);field(r.totalMarks,466,y,160,20,true);field(r.score,635,y,190,20,true);field((100*r.score/r.totalMarks).toFixed(1)+'%',835,y,190,20,true);});
+  field(rows.length,163,828,175,49);field(score+' / '+total,493,828,180,45);field((100*score/total).toFixed(1)+'%',826,828,190,45);
+  field('Draft only - not an official issued PDF',243,1215,770,23);
+  // Contact fields, current branding and barcode require a separately bound server snapshot.
+  if(pages!==1)throw Error('Report overflow');
+  doc.end();const bytes=await output;
+  if(new TextDecoder().decode(bytes.subarray(0,5))!=='%PDF-')throw Error('Invalid output');
+  return {bytes,sha256:await hash(bytes),templateVersion:design.version,attemptId:snapshot.attemptId};
+ }catch(e){doc.destroy();throw e;}
+}
