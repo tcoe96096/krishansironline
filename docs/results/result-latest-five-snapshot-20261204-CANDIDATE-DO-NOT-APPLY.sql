@@ -1,5 +1,5 @@
 -- REVIEW ONLY. Additive candidate; not an automatic migration.
--- Requires original trusted snapshot and both branding tables.
+-- Requires existing eligibility, published template and both branding tables.
 BEGIN;
 CREATE FUNCTION public.ksol_result_latest_five_snapshot(p_actor_id uuid,p_attempt_id uuid)
 RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=''
@@ -14,7 +14,26 @@ DECLARE
   v_score numeric;
   v_max numeric;
 BEGIN
-  v_anchor := public.ksol_result_generation_snapshot(p_actor_id,p_attempt_id);
+  -- Cumulative reports also support competitive learners without school roll numbers.
+  IF p_actor_id IS NULL OR NOT EXISTS (
+    SELECT 1 FROM public.user_roles ur
+    WHERE ur.user_id=p_actor_id AND lower(ur.role)='super_admin'
+  ) THEN RAISE EXCEPTION 'Not authorized' USING ERRCODE='42501'; END IF;
+  IF p_attempt_id IS NULL THEN
+    RAISE EXCEPTION 'Invalid attempt' USING ERRCODE='22023';
+  END IF;
+  SELECT pg_catalog.jsonb_build_object(
+    'attemptId',a.id,'studentId',a.student_id,'studentName',s.student_name,
+    'templateVersion',d.version,'rollNo',s.roll_no,'classLevel',s.class_level
+  ) INTO STRICT v_anchor
+  FROM public.test_attempts a
+  JOIN public.student_profiles s ON s.user_id=a.student_id
+  JOIN public.result_card_templates d ON d.template_key='default' AND d.is_published
+  WHERE a.id=p_attempt_id AND a.status='submitted'
+    AND public.student_account_is_eligible(a.student_id) IS TRUE
+    AND a.submitted_at IS NOT NULL AND a.total_marks>0
+    AND a.score>=0 AND a.score<=a.total_marks
+    AND nullif(btrim(s.student_name),'') IS NOT NULL;
   v_student := (v_anchor->>'studentId')::uuid;
   IF v_student IS NULL THEN
     RAISE EXCEPTION 'Result unavailable' USING ERRCODE='22023';
