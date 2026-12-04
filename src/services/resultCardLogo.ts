@@ -1,0 +1,29 @@
+import {requireSupabase} from '../lib/supabase';
+export const defaultResultLogo=import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png';
+const valid=(s:unknown):s is string=>typeof s==='string'&&s.length<=120000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(s);
+export async function prepareResultLogo(file:File):Promise<string>{
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024||file.size===0)throw new Error('Choose PNG, JPG or WebP up to 5 MB.');
+ const bitmap=await createImageBitmap(file);
+ try{
+  if(!bitmap.width||!bitmap.height||bitmap.width*bitmap.height>20000000)throw new Error('Image dimensions exceed the limit.');
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=320;
+  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Image processing unavailable.');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,320,320);
+  const scale=320/Math.max(bitmap.width,bitmap.height);
+  const w=bitmap.width*scale,h=bitmap.height*scale;
+  ctx.drawImage(bitmap,(320-w)/2,(320-h)/2,w,h);
+  for(const quality of [.9,.75,.6,.45]){
+   const data=canvas.toDataURL('image/jpeg',quality);if(valid(data))return data;
+  }
+  throw new Error('Logo is too large after compression.');
+ }finally{bitmap.close();}
+}
+export async function getResultLogo():Promise<string|null>{
+ const {data,error}=await requireSupabase().from('result_card_brand_logo').select('image_data').eq('id',1).maybeSingle();
+ if(error)throw error;return valid(data?.image_data)?data.image_data:null;
+}
+export async function saveResultLogo(data:string|null,actor:string):Promise<void>{
+ if(data!==null&&!valid(data))throw new Error('Invalid logo.');
+ const {data:row,error}=await requireSupabase().from('result_card_brand_logo').upsert({id:1,image_data:data,updated_by:actor},{onConflict:'id'}).select('image_data').single();
+ if(error||row?.image_data!==data)throw new Error('Logo save not confirmed.');
+}
