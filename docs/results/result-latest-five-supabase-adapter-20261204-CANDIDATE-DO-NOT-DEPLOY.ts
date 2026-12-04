@@ -1,4 +1,4 @@
-// Cumulative adapter candidate: official writes and approval deliberately disabled.
+// Cumulative adapter candidate: writes require explicit server-only prepared-artifact gate.
 // REVIEW ONLY. No listener, deployment, credentials or live database calls at import.
 import type {generateAndApprovePrivateResult} from './result-generation-orchestrator-20261127-CANDIDATE-DO-NOT-DEPLOY.ts';
 type Backend=Parameters<typeof generateAndApprovePrivateResult>[0];
@@ -13,7 +13,7 @@ async function bounded(res:Response,max:number){
   finally{reader.releaseLock();}
   const out=new Uint8Array(size);let offset=0;for(const chunk of chunks){out.set(chunk,offset);offset+=chunk.byteLength;}return out;
 }
-export function createPrivateLatestFiveResultBackend(config:{enabled:boolean;supabaseUrl:string;anonKey:string;serviceKey:string}):Backend{
+export function createPrivateLatestFiveResultBackend(config:{enabled:boolean;supabaseUrl:string;anonKey:string;serviceKey:string;allowPreparedWrites?:boolean}):Backend{
   if(!config.enabled)throw new Error('Private generation disabled');
   const url=new URL(config.supabaseUrl);
   if(url.protocol!=='https:'||! /^[a-z0-9]+\.supabase\.co$/.test(url.hostname)||url.username||url.password||url.port||url.pathname!=='/'||url.search||url.hash||!config.anonKey||!config.serviceKey)throw new Error('Invalid private backend configuration');
@@ -26,6 +26,9 @@ export function createPrivateLatestFiveResultBackend(config:{enabled:boolean;sup
     return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await bounded(res,path==='/rest/v1/rpc/ksol_result_latest_five_snapshot'?600000:65536)));
   }
   const objectPath=(key:string)=>{if(!KEY.test(key))throw new Error('Invalid private artifact key');return key.split('/').map(encodeURIComponent).join('/');};
+  // Per-request adapter: only its own successfully read-back artifact may be approved.
+  let written:{key:string;digest:string;length:number;verified:boolean}|undefined;
+  const digest=async(bytes:Uint8Array)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new Uint8Array(bytes))),b=>b.toString(16).padStart(2,'0')).join('');
   return {
     async verifySuperAdmin(bearer){
       if(!/^Bearer\s+\S+$/i.test(bearer))throw new Error('Sign in required');
@@ -47,26 +50,40 @@ export function createPrivateLatestFiveResultBackend(config:{enabled:boolean;sup
       return value[0] as Design;
     },
     async putPrivatePdf(key,bytes){
-      void key;
-      if(bytes.length<8||bytes.length>MAX_PDF)throw new Error('Invalid PDF size');
-      // No draft output may enter the official private bucket during review.
-      throw new Error('Cumulative official storage disabled');
+      if(config.allowPreparedWrites!==true)throw new Error('Cumulative official storage disabled');
+      if(written||bytes.length<8||bytes.length>MAX_PDF||new TextDecoder().decode(bytes.subarray(0,5))!=='%PDF-')throw new Error('Invalid prepared PDF');
+      const path=objectPath(key),sha=await digest(bytes);
+      if(!key.endsWith('/'+sha+'.pdf'))throw new Error('Artifact key mismatch');
+      const res=await request('/storage/v1/object/result-cards-private/'+path,{method:'POST',headers:{...serviceAuth,'Content-Type':'application/pdf','x-upsert':'false'},body:new Uint8Array(bytes)});
+      if(!res.ok)throw new Error('Private PDF create failed');
+      written={key,digest:sha,length:bytes.length,verified:false};
 
     },
     async readPrivatePdf(key,maxBytes){
       if(!Number.isSafeInteger(maxBytes)||maxBytes<8||maxBytes>MAX_PDF)throw new Error('Invalid read limit');
       const res=await request('/storage/v1/object/authenticated/result-cards-private/'+objectPath(key),{method:'GET',headers:serviceAuth});
       if(!res.ok||res.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/pdf')throw new Error('Private PDF unavailable');
-      return bounded(res,maxBytes);
+      const bytes=await bounded(res,maxBytes);
+      if(written?.key===key){
+        written.verified=bytes.length===written.length&&await digest(bytes)===written.digest;
+        if(!written.verified)throw new Error('Private PDF readback mismatch');
+      }
+      return bytes;
     },
     async approve(input){
-      // Draft renderer is not authorized to issue official documents.
-      // Future reviewed endpoint: ksol_result_approve_latest_five_pdf.
-      void input;
-      throw new Error('Cumulative official approval disabled');
+      if(config.allowPreparedWrites!==true)throw new Error('Cumulative official approval disabled');
+      const key=input.attemptId+'/v'+input.expectedVersion+'/'+input.sha256+'.pdf';
+      if(!written?.verified||written.key!==key||written.digest!==input.sha256)throw new Error('Unverified prepared artifact');
+      const value=await json('/rest/v1/rpc/ksol_result_approve_latest_five_pdf',serviceAuth,{
+        p_actor_id:input.actorId,p_attempt_id:input.attemptId,p_expected_version:input.expectedVersion,
+        p_artifact_sha256:input.sha256,p_request_key:input.requestKey,p_expected_snapshot:input.expectedSnapshot,
+      });
+      if(value!=='approved')throw new Error('Approval not confirmed');
+      written=undefined;
+      return 'approved';
     },
   };
 }
 // Call only from a reviewed private server, with secrets in server environment.
 // Never expose this adapter to Vite or publish service credentials.
-// No actual endpoint or private runtime is provisioned by this candidate.
+// The packaged entrypoint keeps both gates hard disabled; never pair writes with a draft renderer.
