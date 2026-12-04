@@ -1277,6 +1277,9 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                 <div className="h-full rounded-full bg-gradient-to-r from-sky-700 to-emerald-500 transition-all" style={{width: `${(attemptedCount / Math.max(1,totalQuestions)) * 100}%`}} />
               </div>
               <div className="mt-1 flex items-center justify-between gap-2 text-[11px] font-medium text-slate-600"><span className={isOnline ? 'text-emerald-700' : 'text-amber-800'}>{isOnline ? (questionLang === 'hi' ? 'ऑनलाइन' : 'Online') : (questionLang === 'hi' ? 'ऑफलाइन' : 'Offline')}</span><span role="status">{examServerAutosaveEnabled ? (serverDraftStatus === 'conflict' ? (questionLang === 'hi' ? 'सर्वर पर अलग उत्तर हैं; पुनः खोलें' : 'Different server answers; reopen test') : serverDraftStatus === 'saved' && isOnline ? (questionLang === 'hi' ? 'उत्तर सर्वर पर सुरक्षित' : 'Answers saved on server') : localAnswersSaved ? (questionLang === 'hi' ? 'इस डिवाइस पर सुरक्षित; सर्वर पुष्टि बाकी' : 'Saved locally; server sync pending') : (questionLang === 'hi' ? 'सेव पुष्टि बाकी' : 'Save not confirmed')) : localAnswersSaved ? (questionLang === 'hi' ? 'उत्तर इस ब्राउज़र में सुरक्षित' : 'Answers saved on this device') : (questionLang === 'hi' ? 'उत्तर सुरक्षित होने की पुष्टि नहीं' : 'Local save not confirmed')}</span></div>
+              {!examServerAutosaveEnabled && timeLeftSeconds > 0 && (
+                <p className="mt-1 text-[11px] font-medium text-amber-800" role="status">{questionLang === 'hi' ? 'सर्वर ऑटो-सेव अभी उपलब्ध नहीं है। परिणाम सुरक्षित करने के लिए समय समाप्त होने से पहले Submit करें।' : 'Server autosave is not available yet. Submit before time expires to save your result.'}</p>
+              )}
               {!isOnline && (
                 <div role="status" aria-live="polite" className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-900">
                   {localAnswersSaved
