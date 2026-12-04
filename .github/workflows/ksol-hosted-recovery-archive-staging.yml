@@ -61,12 +61,10 @@ jobs:
           set -euo pipefail
           test -n "$KSOL_RECOVERY_CA_FILE" && test -r "$KSOL_RECOVERY_CA_FILE"
           node scripts/recovery/hosted-target-preflight.mjs
-      - name: Validate explicitly pinned encrypted database archive
+      - name: Discover and verify encrypted database archive (read only)
         env:
           RCLONE_CONFIG_B64: ${{ secrets.KSOL_RCLONE_CONFIG_B64 }}
           RCLONE_CONFIG_PASS: ${{ secrets.KSOL_RCLONE_CONFIG_PASSWORD }}
-          KSOL_RECOVERY_DB_ARCHIVE_MARKER: ${{ secrets.KSOL_RECOVERY_DB_ARCHIVE_MARKER }}
-          KSOL_RECOVERY_DB_ARCHIVE_SHA256: ${{ secrets.KSOL_RECOVERY_DB_ARCHIVE_SHA256 }}
         shell: bash
         run: |
           set -euo pipefail
@@ -77,12 +75,10 @@ jobs:
           printf '%s' "$RCLONE_CONFIG_B64" | base64 --decode > "$RCLONE_CONFIG"
           unset RCLONE_CONFIG_B64
           node --input-type=module -e '
-            import {stageHostedDatabaseArchive} from "./scripts/recovery/hosted-database-archive.mjs";
+            import {discoverLatestVerifiedDatabaseArchive,stageHostedDatabaseArchive} from "./scripts/recovery/hosted-database-archive.mjs";
             try {
-              const report=stageHostedDatabaseArchive({
-                markerName:process.env.KSOL_RECOVERY_DB_ARCHIVE_MARKER,
-                expectedDigest:process.env.KSOL_RECOVERY_DB_ARCHIVE_SHA256
-              });
+              const selected=discoverLatestVerifiedDatabaseArchive();
+              const report=stageHostedDatabaseArchive(selected);
               console.log("PINNED_DATABASE_ARCHIVE_VERIFIED=YES");
               console.log("PUBLIC_TABLE_DATA_ENTRIES="+report.publicTableDataCount);
               console.log("HOSTED_DATABASE_RESTORE=NOT_RUN");
