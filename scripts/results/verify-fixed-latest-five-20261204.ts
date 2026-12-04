@@ -2,7 +2,7 @@
 import PDFDocument from 'npm:pdfkit@0.17.2';
 import QRCode from 'npm:qrcode@1.5.4';
 import {Buffer} from 'node:buffer';
-import {renderFixedLatestFiveDraft} from '../../docs/results/result-fixed-latest-five-renderer-20261204-CANDIDATE-DO-NOT-DEPLOY.mjs';
+import {renderFixedLatestFiveDraft,renderFixedLatestFivePrepared} from '../../docs/results/result-fixed-latest-five-renderer-20261204-CANDIDATE-DO-NOT-DEPLOY.mjs';
 const [latin,hindi,artwork,out]=Deno.args;
 if(!latin||!hindi||!artwork||!out)throw Error('Fixture paths required');
 const png=Buffer.from(await Deno.readFile(artwork));
@@ -15,6 +15,9 @@ const design={version:1};
 const result=await renderFixedLatestFiveDraft(snapshot,design,deps);
 if(result.sha256!==await digest(result.bytes)||result.attemptId!==snapshot.attemptId)throw Error('Artifact mismatch');
 await Deno.writeFile(out,result.bytes);
+const prepared=await renderFixedLatestFivePrepared(snapshot,design,deps);
+if(prepared.sha256===result.sha256||prepared.sha256!==await digest(prepared.bytes)||prepared.attemptId!==result.attemptId||prepared.templateVersion!==result.templateVersion)throw Error('Prepared report artifact mismatch');
+await Deno.writeFile(out+'.prepared.pdf',prepared.bytes);
 for(const bad of [{...snapshot,attemptId:id(99)},{...snapshot,aggregateScore:99},{...snapshot,examinations:[...examinations,examinations[0]]},{...snapshot,branding:null}]){
  let rejected=false;
  try{await renderFixedLatestFiveDraft(bad,design,deps);}catch{rejected=true;}
