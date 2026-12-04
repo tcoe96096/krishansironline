@@ -3,7 +3,7 @@
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new Uint8Array(bytes))),b=>b.toString(16).padStart(2,'0')).join('');
 const clean=v=>String(v??'').trim()||'-';
-export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,latinFont,hindiFont,artwork,artworkSha256}){
+export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,latinFont,hindiFont,artwork,artworkSha256,QRCode}){
  const rows=snapshot.examinations;
  if(!uuid.test(snapshot.attemptId)||!uuid.test(snapshot.studentId)||!Number.isSafeInteger(design.version)||design.version<1||snapshot.templateVersion!==design.version||!Array.isArray(rows)||rows.length<1||rows.length>5||snapshot.examCount!==rows.length)throw Error('Invalid snapshot');
  if(new Set(rows.map(r=>r.attemptId)).size!==rows.length||rows.some(r=>!uuid.test(r.attemptId)||!uuid.test(r.testId)||!Number.isFinite(r.score)||!Number.isFinite(r.totalMarks)||r.totalMarks<=0||r.score<0||r.score>r.totalMarks||!Number.isFinite(Date.parse(r.submittedAt))||typeof(r.testTitle?.hi||r.testTitle?.en)!=='string'))throw Error('Invalid exam');
@@ -85,7 +85,28 @@ export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,la
   rows.forEach((r,i)=>{const y=602+i*30;field(i+1,35,y,85,20,true);field(r.testTitle.hi||r.testTitle.en,140,y,315,20);field(r.totalMarks,466,y,160,20,true);field(r.score,635,y,190,20,true);field((100*r.score/r.totalMarks).toFixed(1)+'%',835,y,190,20,true);});
   field(rows.length,163,828,175,49);field(score+' / '+total,493,828,180,45);field((100*score/total).toFixed(1)+'%',826,828,190,45);
   field('Draft only - not an official issued PDF',243,1215,770,23);
-  // Barcode and QR verification still require a server-bound reference.
+  // Draft reference only: not a credential or proof of publication.
+  const hex=rows[0].attemptId.replace(/-/g,'').slice(0,16);
+  const reference=parseInt(hex.slice(0,8),16).toString().padStart(10,'0')+parseInt(hex.slice(8),16).toString().padStart(10,'0');
+  const pairs=reference.match(/\d{2}/g).map(Number);
+  const checksum=(105+pairs.reduce((n,p,i)=>n+p*(i+1),0))%103;
+  const patterns='BaBbBb BbBaBb BbBbBa AbAbBc AbAcBb AcAbBb AbBbAc AbBcAb AcBbAb BbAbAc BbAcAb BcAbAb AaBbCb AbBaCb AbBbCa AaCbBb AbCaBb AbCbBa BbCbAa BbAaCb BbAbCa BaCbAb BbCaAb CaBaCa CaAbBb CbAaBb CbAbBa CaBbAb CbBaAb CbBbAa BaBaBc BaBcBa BcBaBa AaAcBc AcAaBc AcAcBa AaBcAc AcBaAc AcBcAa BaAcAc BcAaAc BcAcAa AaBaCc AaBcCa AcBaCa AaCaBc AaCcBa AcCaBa CaCaBa BaAcCa BcAaCa BaCaAc BaCcAa BaCaCa CaAaBc CaAcBa CcAaBa CaBaAc CaBcAa CcBaAa CaDaAa BbAdAa DcAaAa AaAbBd AaAdBb AbAaBd AbAdBa AdAaBb AdAbBa AaBbAd AaBdAb AbBaAd AbBdAa AdBaAb AdBbAa BdAbAa BbAaAd DaCaAa BdAaAb AcDaAa AaAbDb AbAaDb AbAbDa AaDbAb AbDaAb AbDbAa DaAbAb DbAaAb DbAbAa BaBaDa BaDaBa DaBaBa AaAaDc AaAcDa AcAaDa AaDaAc AaDcAa DaAaAc DaAcAa AaCaDa AaDaCa CaAaDa DaAaCa BaAdAb BaAbAd BaAbCb BcCaAaB'.split(' ');
+  const widths=[105,...pairs,checksum,106].flatMap(n=>Array.from(patterns[n],c=>c.charCodeAt(0)%32));
+  const modules=widths.reduce((n,w)=>n+w,0)+20;
+  const unit=168*sx/modules;
+  let bx=601*sx+10*unit;
+  doc.rect(601*sx,1275*sy,168*sx,45*sy).fill('#ffffff');
+  widths.forEach((w,i)=>{if(i%2===0)doc.rect(bx,1275*sy,w*unit,45*sy).fill('#000000');bx+=w*unit;});
+  field(reference,604,1334,162,12,true);
+  // QR opens only the login-protected results page, never encodes student PII.
+  const matrix=QRCode?.create('https://krishansir.online/results/',{errorCorrectionLevel:'M'})?.modules;
+  if(!matrix||!Number.isInteger(matrix.size)||matrix.size<21||matrix.size>177||matrix.data?.length!==matrix.size*matrix.size)throw Error('QR encoder unavailable');
+  const qsize=108*Math.min(sx,sy),cell=qsize/(matrix.size+8),qx=296*sx,qy=1252*sy;
+  doc.rect(qx,qy,qsize,qsize).fill('#ffffff');
+  for(let r=0;r<matrix.size;r++)for(let c=0;c<matrix.size;c++)if(matrix.data[r*matrix.size+c])doc.rect(qx+(c+4)*cell,qy+(r+4)*cell,cell,cell).fill('#000000');
+  field('Private results',446,1309,123,17);
+  field('Login required',446,1330,123,15);
+  // Real verification requires a separate server-issued version and release check.
   if(pages!==1)throw Error('Report overflow');
   doc.end();const bytes=await output;
   if(new TextDecoder().decode(bytes.subarray(0,5))!=='%PDF-')throw Error('Invalid output');
