@@ -38,7 +38,7 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
   const canGenerate=awaitingPdf&&eligibility==='eligible'&&isResultAutomaticGenerationEnabled();
   async function generate(){
     if(!valid()||lock.current||!canGenerate)return;
-    if(!window.confirm('Generate and approve the selected result from the verified server record? Release is separate.'))return;
+    if(!window.confirm('Generate and approve the latest five examinations for this student? Release is separate.'))return;
     const version=nextVersion;
     if(!generationRetry.current||generationRetry.current.version!==version)generationRetry.current={version,key:crypto.randomUUID()};
     lock.current=true;setBusy(true);setLoaded(false);setMessage('');
@@ -79,10 +79,10 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
     finally{lock.current=false;if(valid())setBusy(false);}
   }
   return <section className="space-y-3 rounded-2xl border border-sky-200 bg-white p-4">
-    <div className="flex flex-wrap justify-between gap-2"><h3 className="font-bold">Private Report Card — Approval and Publication</h3><button type="button" onClick={onClose} disabled={busy} className="text-xs underline">Close</button></div>
-    <dl className="grid gap-2 rounded-xl bg-slate-50 p-3 text-sm sm:grid-cols-2"><div><dt>Student</dt><dd className="font-semibold">{target.studentName}</dd></div><div><dt>Roll / Class</dt><dd>{target.rollNo} / {target.classLevel}</dd></div><div><dt>Test</dt><dd>{target.testTitle}</dd></div><div className="break-all"><dt>Attempt</dt><dd>{target.attemptId}</dd></div></dl>
+    <div className="flex flex-wrap justify-between gap-2"><h3 className="font-bold">Cumulative Report Card — Approval and Publication</h3><button type="button" onClick={onClose} disabled={busy} className="text-xs underline">Close</button></div>
+    <dl className="grid gap-2 rounded-xl bg-slate-50 p-3 text-sm sm:grid-cols-2"><div><dt>Student</dt><dd className="font-semibold">{target.studentName}</dd></div><div><dt>Roll / Class</dt><dd>{target.rollNo||'—'} / {target.classLevel||'—'}</dd></div><div><dt>Test</dt><dd>{target.testTitle}</dd></div><div className="break-all"><dt>Attempt</dt><dd>{target.attemptId}</dd></div></dl>
     <p className="text-sm">Status: {loaded?(current?current.state+' · v'+current.version:'No approved PDF'):'Not verified'}</p>
-    {canGenerate&&<button type="button" disabled={busy} onClick={()=>void generate()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Generate and Approve PDF</button>}
+    {canGenerate&&<button type="button" disabled={busy} onClick={()=>void generate()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Prepare Latest 5 Exam PDF</button>}
     {awaitingPdf&&eligibility!=='eligible'&&<p role="status" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{eligibility==='account_ineligible'?'Student account is not active or eligible. Select an active, approved student record.':eligibility==='template_missing'?'Published report card template is required.':eligibility==='record_incomplete'||eligibility==='profile_missing'?'Student or result record is incomplete. Review the original record before preparing a PDF.':'This result is not eligible for PDF preparation.'}</p>}{awaitingPdf&&eligibility==='eligible'&&!canUpload&&!canGenerate&&<p className="text-sm text-slate-600">Automatic report generation is awaiting server activation. Manual PDF upload is disabled.</p>}
     {canUpload&&<div className="space-y-3"><label className="block text-xs font-semibold">Version {nextVersion} · PDF (max 10 MB)<input type="file" accept="application/pdf" disabled={busy} className="mt-2 block max-w-full text-xs" onChange={e=>{setFile(e.target.files?.[0]??null);setChecked(false);uploadRetry.current=null;}}/></label><label className="flex items-start gap-2 text-xs"><input type="checkbox" disabled={busy||!file} checked={checked} onChange={e=>setChecked(e.target.checked)}/>I have checked the complete PDF against this student's identity, test and marks.</label><button type="button" disabled={busy||!file||!checked} onClick={()=>void approve()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Upload and Approve</button></div>}
     {isResultCardBackendEnabled()&&loaded&&current?.state==='approved'&&<button type="button" disabled={busy} onClick={()=>void transition('release')} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Release to student</button>}
@@ -93,6 +93,6 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
 }
 export function AdminResultCardPanel({target,onClose}:{target:Target;onClose:()=>void}){
   const {user}=useAuth();
-  if(!isResultAdminPreparationEnabled()||!user?.id||!target.submitted||!target.studentName.trim()||!target.rollNo.trim())return null;
+  if(!isResultAdminPreparationEnabled()||!user?.id||!target.submitted||!target.studentName.trim())return null;
   return <ApprovalWorkspace key={user.id+':'+target.attemptId} target={target} ownerId={user.id} onClose={onClose}/>;
 }
