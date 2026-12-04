@@ -31,10 +31,16 @@ jobs:
           hindi="$(fc-match -f '%{file}' 'Noto Sans Devanagari')"
           artwork="$PWD/public/images/ksol-result-report-template-final.png"
           out="/tmp/ksol-fixed-synthetic.pdf"
-          deno run --node-modules-dir=none --no-check --no-prompt --allow-read="$latin,$hindi,$artwork" --allow-write="$out" scripts/results/verify-fixed-latest-five-20261204.ts "$latin" "$hindi" "$artwork" "$out"
+          deno run --node-modules-dir=none --no-check --no-prompt --allow-read="$latin,$hindi,$artwork" --allow-write="$out,$out.prepared.pdf" scripts/results/verify-fixed-latest-five-20261204.ts "$latin" "$hindi" "$artwork" "$out"
           pdfinfo "$out" | grep -E 'Pages: +1$'
           pdftotext -layout "$out" /tmp/ksol-fixed-text.txt
           grep -F 'SYN-01' /tmp/ksol-fixed-text.txt
           grep -F 'Synthetic Exam 5' /tmp/ksol-fixed-text.txt
           grep -F '60.0%' /tmp/ksol-fixed-text.txt
+          pdfinfo "$out.prepared.pdf" | grep -E 'Pages: +1
+
+          pdftotext -layout "$out.prepared.pdf" /tmp/ksol-fixed-prepared-text.txt
+          grep -F 'Valid only when released and verified in your account.' /tmp/ksol-fixed-prepared-text.txt
+          grep -F 'DRAFT - NOT ISSUED' /tmp/ksol-fixed-text.txt
+          ! grep -F 'DRAFT - NOT ISSUED' /tmp/ksol-fixed-prepared-text.txt
           echo FIXED_LATEST_FIVE_PDF_OUTPUT_VERIFIED
