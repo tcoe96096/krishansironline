@@ -156,8 +156,9 @@ test('Production storage export is explicitly opt-in, fixed-source and encrypted
  assert.ok(workflow.includes("vars.KSOL_PRODUCTION_STORAGE_AUTO_BACKUP_ENABLED == 'true'"));
  assert.ok(workflow.includes("github.event_name == 'workflow_dispatch'"));
  assert.ok(workflow.includes("github.event_name == 'schedule'"));
- assert.match(code,/scheduled\?128:512/);
- assert.match(code,/if\(scheduled\)\{phase='SCHEDULED_QUOTA_PREFLIGHT';scheduledQuotaPreflight\(drive,first\.bytes\);\}/);
+ assert.match(code,/const limit=512\*1024\*1024;/);
+ assert.match(code,/phase='BACKUP_QUOTA_PREFLIGHT';\s*backupQuotaPreflight\(drive,first\.bytes\);/);
+ assert.doesNotMatch(code,/if\s*\(scheduled\)/);
  assert.match(code,/PRODUCTION_STORAGE_BACKUP_FAILURE_PHASE='\+phase/);
  assert.match(code,/phase='SOURCE_INVENTORY_AND_RUN_CAP'/);
  assert.match(code,/phase='ENCRYPTED_READBACK'/);
