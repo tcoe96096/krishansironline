@@ -7,6 +7,7 @@ import { GraduationCap, ShieldCheck, Clock, RefreshCw, Award } from 'lucide-reac
 import { isResumableAttempt } from '../services/testAttemptStatus';
 import { publicHref } from '../data/publicInfo';
 import { StudentResultPdfDownload } from './StudentResultPdfDownload';
+import { FixedArtworkResultCard } from './FixedArtworkResultCard';
 import { getPublishedResultTemplate, isResultTemplateEnabled, type ResultTemplate } from '../services/resultTemplateService';
 
 /**
@@ -136,6 +137,7 @@ export const ResultsPortal: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-3">
+                {profile?.user_id===user.id&&<FixedArtworkResultCard key={user.id} studentId={user.id} profile={profile} email={user.email} phone={user.phone} attempts={visibleAttempts} testTitle={testTitle}/>}
                 {visibleAttempts.map((attempt) => {
                   const submitted = attempt.status === 'submitted';
                   const inProgress = isResumableAttempt(attempt);
