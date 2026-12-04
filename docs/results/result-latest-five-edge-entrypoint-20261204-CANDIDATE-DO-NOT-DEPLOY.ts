@@ -1,10 +1,10 @@
 // @ts-nocheck -- Deno-only candidate, never an automatic deployment.
 // Cumulative fixed artwork worker. Disabled regardless of environment flags.
-// The adapter also rejects writes/approval, so draft PDFs cannot be issued.
+// Prepared renderer only; the adapter and endpoint remain disabled by independent gates.
 import PDFDocument from 'npm:pdfkit@0.17.2';
 import QRCode from 'npm:qrcode@1.5.4';
 import {Buffer} from 'node:buffer';
-import {renderFixedLatestFiveDraft} from './result-fixed-latest-five-renderer-20261204-CANDIDATE-DO-NOT-DEPLOY.mjs';
+import {renderFixedLatestFivePrepared} from './result-fixed-latest-five-renderer-20261204-CANDIDATE-DO-NOT-DEPLOY.mjs';
 import {createPrivateLatestFiveResultBackend} from './result-latest-five-supabase-adapter-20261204-CANDIDATE-DO-NOT-DEPLOY.ts';
 import {createResultGenerationHandler} from './result-generation-edge-handler-20261128-CANDIDATE-DO-NOT-DEPLOY.ts';
 import {latinBase64,hindiBase64,latinSha256,hindiSha256} from './generated-verified-fonts.ts';
@@ -18,8 +18,8 @@ async function asset(encoded:string,expected:string,min:number,max:number){
  if(actual!==expected)throw Error('Packaged asset digest mismatch');
  return bytes;
 }
-const config={enabled:false,supabaseUrl:env('SUPABASE_URL'),anonKey:env('SUPABASE_ANON_KEY'),serviceKey:env('SUPABASE_SERVICE_ROLE_KEY')};
-const renderer=async(snapshot,design)=>renderFixedLatestFiveDraft(snapshot,design,{
+const config={enabled:false,allowPreparedWrites:false,supabaseUrl:env('SUPABASE_URL'),anonKey:env('SUPABASE_ANON_KEY'),serviceKey:env('SUPABASE_SERVICE_ROLE_KEY')};
+const renderer=async(snapshot,design)=>renderFixedLatestFivePrepared(snapshot,design,{
  PDFDocument,QRCode,
  latinFont:await asset(latinBase64,latinSha256,1024,1999999),
  hindiFont:await asset(hindiBase64,hindiSha256,1024,1999999),
