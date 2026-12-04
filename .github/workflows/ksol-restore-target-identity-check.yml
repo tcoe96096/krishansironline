@@ -12,6 +12,8 @@ on:
       - 'scripts/recovery/hosted-archive-reader.test.mjs'
       - 'scripts/recovery/hosted-storage-api.mjs'
       - 'scripts/recovery/hosted-storage-api.test.mjs'
+      - 'scripts/recovery/hosted-catalog-inspector.mjs'
+      - 'scripts/recovery/hosted-catalog-inspector.test.mjs'
       - '.github/workflows/ksol-restore-target-identity-check.yml'
   workflow_dispatch:
 
@@ -28,7 +30,7 @@ jobs:
         with:
           node-version: '22'
       - name: Check protected database destination identity rules
-        run: node --test scripts/recovery/validate-isolated-restore-target.test.mjs scripts/recovery/hosted-target-preflight.test.mjs scripts/recovery/hosted-storage-transfer.test.mjs scripts/recovery/hosted-archive-reader.test.mjs scripts/recovery/hosted-storage-api.test.mjs
+        run: node --test scripts/recovery/validate-isolated-restore-target.test.mjs scripts/recovery/hosted-target-preflight.test.mjs scripts/recovery/hosted-storage-transfer.test.mjs scripts/recovery/hosted-archive-reader.test.mjs scripts/recovery/hosted-storage-api.test.mjs scripts/recovery/hosted-catalog-inspector.test.mjs
       - name: Confirm fail-closed behavior without credentials
         run: |
           if node scripts/recovery/validate-isolated-restore-target.mjs; then
