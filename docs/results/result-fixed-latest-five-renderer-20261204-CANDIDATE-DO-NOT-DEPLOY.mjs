@@ -3,7 +3,15 @@
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new Uint8Array(bytes))),b=>b.toString(16).padStart(2,'0')).join('');
 const clean=v=>String(v??'').trim()||'-';
-export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,latinFont,hindiFont,artwork,artworkSha256,QRCode}){
+// Separate server-only rendering purpose. Neither renderer publishes a result.
+export function renderFixedLatestFiveDraft(snapshot,design,deps){
+ return renderFixedLatestFive(snapshot,design,deps,'draft');
+}
+export function renderFixedLatestFivePrepared(snapshot,design,deps){
+ return renderFixedLatestFive(snapshot,design,deps,'prepared');
+}
+async function renderFixedLatestFive(snapshot,design,{PDFDocument,latinFont,hindiFont,artwork,artworkSha256,QRCode},purpose){
+ const prepared=purpose==='prepared';
  const rows=snapshot.examinations;
  if(!uuid.test(snapshot.attemptId)||!uuid.test(snapshot.studentId)||!Number.isSafeInteger(design.version)||design.version<1||snapshot.templateVersion!==design.version||!Array.isArray(rows)||rows.length<1||rows.length>5||snapshot.examCount!==rows.length)throw Error('Invalid snapshot');
  if(new Set(rows.map(r=>r.attemptId)).size!==rows.length||rows.some(r=>!uuid.test(r.attemptId)||(typeof r.testId!=='string'||!r.testId.trim()||r.testId.length>256||/[\x00-\x1f\x7f]/.test(r.testId))||!Number.isFinite(r.score)||!Number.isFinite(r.totalMarks)||r.totalMarks<=0||r.score<0||r.score>r.totalMarks||!Number.isFinite(Date.parse(r.submittedAt))||typeof(r.testTitle?.hi||r.testTitle?.en)!=='string'))throw Error('Invalid exam');
@@ -14,7 +22,7 @@ export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,la
  const png=new DataView(artwork.buffer,artwork.byteOffset,artwork.byteLength);
  if(png.getUint32(0)!==0x89504e47||png.getUint32(4)!==0x0d0a1a0a||png.getUint32(16)!==1086||png.getUint32(20)!==1514)throw Error('Unexpected artwork dimensions');
  if(typeof PDFDocument!=='function'||![latinFont,hindiFont].every(f=>f instanceof Uint8Array&&f.length>0&&f.length<2000000))throw Error('Invalid renderer');
- const doc=new PDFDocument({size:'A4',margin:0,font:latinFont,compress:true,info:{Title:'KSOL cumulative results DRAFT',Author:'KSOL'}});
+ const doc=new PDFDocument({size:'A4',margin:0,font:latinFont,compress:true,info:{Title:prepared?'KSOL cumulative report card':'KSOL cumulative results DRAFT',Author:'KSOL'}});
  const chunks=[];let size=0,pages=1;
  doc.on('pageAdded',()=>pages++);
  const output=new Promise((resolve,reject)=>{
@@ -77,7 +85,7 @@ export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,la
    try{runs.forEach((r,i)=>{doc.font(r.f).fontSize(fs).fillColor('#11134f').text(r.s,dx,y*sy-fs,{lineBreak:false});dx+=widths[i];});}
    finally{doc.endMarkedContent();}
   }
-  field('DRAFT - NOT ISSUED',840,254,175,19,true);
+  field(prepared?'REPORT CARD':'DRAFT - NOT ISSUED',840,254,175,19,true);
   field(snapshot.studentName,112,328,250,29);
   field(snapshot.courseLabel||snapshot.classLevel,480,328,225,25);field(snapshot.rollNo,820,328,195,25);
   field(snapshot.phone,106,393,149,23);field(snapshot.email,348,393,245,22);
@@ -85,8 +93,8 @@ export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,la
   field(snapshot.schoolName,112,455,890,25);
   rows.forEach((r,i)=>{const y=602+i*30;field(i+1,35,y,85,20,true);field(r.testTitle.hi||r.testTitle.en,140,y,315,20);field(r.totalMarks,466,y,160,20,true);field(r.score,635,y,190,20,true);field((100*r.score/r.totalMarks).toFixed(1)+'%',835,y,190,20,true);});
   field(rows.length,163,828,175,49);field(score+' / '+total,493,828,180,45);field((100*score/total).toFixed(1)+'%',826,828,190,45);
-  field('Draft only - not an official issued PDF',243,1215,770,23);
-  // Draft reference only: not a credential or proof of publication.
+  field(prepared?'Valid only when released and verified in your account.':'Draft only - not an official issued PDF',243,1215,770,23);
+  // The barcode is a reference only; authenticity requires a released version and digest.
   const hex=rows[0].attemptId.replace(/-/g,'').slice(0,16);
   const reference=parseInt(hex.slice(0,8),16).toString().padStart(10,'0')+parseInt(hex.slice(8),16).toString().padStart(10,'0');
   const pairs=reference.match(/\d{2}/g).map(Number);
