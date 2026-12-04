@@ -15,7 +15,7 @@ const design={version:1};
 const result=await renderFixedLatestFiveDraft(snapshot,design,deps);
 if(result.sha256!==await digest(result.bytes)||result.attemptId!==snapshot.attemptId)throw Error('Artifact mismatch');
 await Deno.writeFile(out,result.bytes);
-for(const bad of [{...snapshot,aggregateScore:99},{...snapshot,examinations:[...examinations,examinations[0]]},{...snapshot,branding:null}]){
+for(const bad of [{...snapshot,attemptId:id(99)},{...snapshot,aggregateScore:99},{...snapshot,examinations:[...examinations,examinations[0]]},{...snapshot,branding:null}]){
  let rejected=false;
  try{await renderFixedLatestFiveDraft(bad,design,deps);}catch{rejected=true;}
  if(!rejected)throw Error('Invalid snapshot accepted');
