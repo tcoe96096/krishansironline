@@ -32,7 +32,7 @@ export function discoverLatestVerifiedDatabaseArchive({env=process.env,execute=s
  !/^[a-f0-9]{64}$/.test(marker.sha256||'')||!Number.isSafeInteger(marker.bytes)||marker.bytes<=5||marker.bytes>MAX_ARCHIVE)refuse();
  return {markerName,expectedDigest:marker.sha256};
 }
-export function stageHostedDatabaseArchive({markerName,expectedDigest,env=process.env,execute=spawnSync}){
+export function stageHostedDatabaseArchive({markerName,expectedDigest,env=process.env,execute=spawnSync,consume}){
  if(typeof markerName!=='string'||!MARKER.test(markerName)||
  typeof expectedDigest!=='string'||!/^[a-f0-9]{64}$/.test(expectedDigest))refuse();
  const remoteEnv=archiveEnvironment(env);
@@ -59,6 +59,14 @@ export function stageHostedDatabaseArchive({markerName,expectedDigest,env=proces
   if(toc.error||toc.status!==0||!Buffer.isBuffer(toc.stdout)||toc.stdout.length>MAX_TOC)refuse();
   const inventory=inventoryPublicTableData(toc.stdout.toString('utf8'));
   if(!inventory.candidates.length||!read(['cat',ROOT+markerName],131072).equals(rawMarker))refuse();
+  // A synchronous recovery-only consumer can use the verified bytes before wiping.
+  // Default staging behavior stays read-only. No raw bytes in return value.
+  if(consume!==undefined){
+   if(typeof consume!=='function')refuse();
+   const result=consume({bytes,toc:toc.stdout.toString('utf8')});
+   if(!result||result.scope!=='QUARANTINED_APPLICATION_TABLES_ONLY'||result.releaseGate!=='NO_GO')refuse();
+   return result;
+  }
   // Return inventory and digest only. No decrypted dump, SQL, row data or credentials.
   return {archiveDigest:expectedDigest,archiveBytes:marker.bytes,
    publicTableDataCount:inventory.candidates.length,excludedCount:inventory.excludedCount,
