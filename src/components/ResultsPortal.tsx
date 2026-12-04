@@ -148,7 +148,7 @@ export const ResultsPortal: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-3">
-                {profile?.user_id===user.id&&<FixedArtworkResultCard key={user.id} studentId={user.id} profile={profile} email={user.email} phone={user.phone} attempts={visibleAttempts} testTitle={testTitle}/>}
+                {profile?.user_id===user.id&&<FixedArtworkResultCard key={user.id} studentId={user.id} profile={profile} email={user.email} phone={user.phone} attempts={attempts} testTitle={testTitle}/>}
                 <h3 className="pt-3 text-sm font-semibold text-slate-700">{isEnglish?'Attempt history':'परीक्षा प्रयास इतिहास'}</h3>
                 {visibleAttempts.map((attempt) => {
                   const submitted = attempt.status === 'submitted';
