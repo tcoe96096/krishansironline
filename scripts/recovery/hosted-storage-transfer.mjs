@@ -44,7 +44,9 @@ export async function restoreHostedStorage({manifest,evidence,readArchive,inspec
   const bytes=await readArchive(object.id,object.size);
   if(!Buffer.isBuffer(bytes)||bytes.length!==object.size||sha256(bytes)!==object.sha256)
    throw Error('Archive integrity mismatch; no upload');
-  await upload({bucket:object.bucket,key:object.key,bytes,upsert:false});
+  // Byte-only archives may lack MIME; a separately verified source catalog is
+  // required for metadata-aware restoration. Never claim ownership parity here.
+  await upload({bucket:object.bucket,key:object.key,bytes,upsert:false,...(object.contentType!==undefined?{contentType:object.contentType}:{})});
   const restored=await download(object.bucket,object.key,object.size);
   if(!Buffer.isBuffer(restored)||restored.length!==object.size||sha256(restored)!==object.sha256)
    throw Error('Readback failed; stop and review partial restore');
