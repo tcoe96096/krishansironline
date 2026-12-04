@@ -27,3 +27,15 @@ export async function saveResultLogo(data:string|null,actor:string):Promise<void
  const {data:row,error}=await requireSupabase().from('result_card_brand_logo').upsert({id:1,image_data:data,updated_by:actor},{onConflict:'id'}).select('image_data').single();
  if(error||row?.image_data!==data)throw new Error('Logo save not confirmed.');
 }
+
+export type ResultBrandSlot='right_logo'|'watermark'|'signature';
+export async function getResultBrandAsset(slot:ResultBrandSlot):Promise<string|null>{
+ const {data,error}=await requireSupabase().from('result_card_brand_assets').select('image_data').eq('slot',slot).maybeSingle();
+ if(error)throw error;
+ return valid(data?.image_data)?data.image_data:null;
+}
+export async function saveResultBrandAsset(slot:ResultBrandSlot,data:string|null,actor:string):Promise<void>{
+ if(data!==null&&!valid(data))throw new Error('Invalid branding image.');
+ const {data:row,error}=await requireSupabase().from('result_card_brand_assets').upsert({slot,image_data:data,updated_by:actor},{onConflict:'slot'}).select('image_data').single();
+ if(error||row?.image_data!==data)throw new Error('Branding image save not confirmed.');
+}
