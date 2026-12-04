@@ -53,13 +53,13 @@ export function createHostedStorageApi({projectRef,confirmationRef,secretKey,ins
    if(verified?.projectRef!==RECOVERY_REF||verified?.quarantineVerified!==true||
       verified?.privateBucket!==true||verified?.objectAbsent!==true)throw Error('Private bucket readback failed');
   },
-  async upload({bucket,key,bytes,upsert}){
+  async upload({bucket,key,bytes,upsert,contentType='application/octet-stream'}){
    const path=objectPath(bucket,key);
-   if(upsert!==false||!Buffer.isBuffer(bytes)||bytes.length>limit)throw Error('Upload refused');
+   if(upsert!==false||!Buffer.isBuffer(bytes)||bytes.length>limit||typeof contentType!=='string'||contentType.length>127||! /^[a-zA-Z0-9][a-zA-Z0-9!#if(upsert!==false||!Buffer.isBuffer(bytes)||bytes.length>limit)^_.+-]*\/[a-zA-Z0-9][a-zA-Z0-9!#if(upsert!==false||!Buffer.isBuffer(bytes)||bytes.length>limit)^_.+-]*$/.test(contentType))throw Error('Upload refused');
    const state=await inspectTarget(bucket,key);
    if(state?.projectRef!==RECOVERY_REF||state?.quarantineVerified!==true||
       state?.privateBucket!==true||state?.objectAbsent!==true)throw Error('Destination refused');
-   const result=await call(ROOT+path,{method:'POST',headers:{'content-type':'application/octet-stream','x-upsert':'false'},body:bytes});
+   const result=await call(ROOT+path,{method:'POST',headers:{'content-type':contentType,'x-upsert':'false'},body:bytes});
    if(!result.ok){await result.body?.cancel().catch(()=>{});throw Error('Recovery Storage upload failed');}
    await result.body?.cancel().catch(()=>{});
   },
