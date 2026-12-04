@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import QRCode from 'qrcode';
 import {getResultLogo} from '../services/resultCardLogo';
 import type {StudentProfile} from '../context/AuthContext';
@@ -37,6 +37,44 @@ function Barcode({reference}:{reference:string}){
 
 /** Private account overview, not an official PDF or public verification endpoint. */
 export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,testTitle}:Props){
+ const reportRef=useRef<HTMLElement>(null);
+ const [printBusy,setPrintBusy]=useState(false);
+ const [printStatus,setPrintStatus]=useState('');
+ const printReport=async()=>{
+  if(printBusy||!reportRef.current||profile.user_id!==studentId)return;
+  setPrintBusy(true);setPrintStatus('');
+  let frame:HTMLIFrameElement|null=null;
+  try{
+   const source=reportRef.current;
+   const response=await fetch(artwork,{credentials:'same-origin'});
+   if(!response.ok)throw new Error('Artwork unavailable');
+   const blob=await response.blob();
+   const embedded=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(blob);});
+   if(!source.isConnected||reportRef.current!==source)return;
+   const cards=Array.from(source.querySelectorAll('figure > svg')).map(svg=>{
+    const copy=svg.cloneNode(true) as SVGElement;
+    copy.querySelector('image')?.setAttribute('href',embedded);
+    return copy;
+   });
+   if(!cards.length)throw new Error('No report pages');
+   frame=document.createElement('iframe');
+   frame.title='Private KSOL report print';
+   frame.style.cssText='position:fixed;width:1px;height:1px;left:-10000px;top:0;border:0';
+   document.body.appendChild(frame);
+   const doc=frame.contentDocument,win=frame.contentWindow;
+   if(!doc||!win)throw new Error('Print unavailable');
+   doc.title='KSOL Personal Result Report';
+   const style=doc.createElement('style');
+   style.textContent='@page{size:A4 portrait;margin:6mm}body{margin:0;font-family:Arial,sans-serif}section{break-after:page;page-break-after:always;text-align:center}section:last-child{break-after:auto;page-break-after:auto}svg{width:100%;height:auto;max-height:274mm;display:block}p{font-size:9pt;margin:2mm 0;color:#444}';
+   doc.head.appendChild(style);
+   for(const card of cards){const page=doc.createElement('section');page.appendChild(doc.importNode(card,true));const note=doc.createElement('p');note.textContent='Personal results overview — not an official issued PDF.';page.appendChild(note);doc.body.appendChild(page);}
+   const cleanup=()=>frame?.remove();
+   win.addEventListener('afterprint',cleanup,{once:true});
+   win.focus();win.print();
+   setPrintStatus('Choose Save as PDF in the print dialog.');
+  }catch{frame?.remove();setPrintStatus('Could not open print. Please retry.');}
+  finally{setPrintBusy(false);}
+ };
  const [ready,setReady]=useState(false);
  const [qr,setQr]=useState('');
  const [logo,setLogo]=useState<string|null>(null);
@@ -58,8 +96,8 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  const course=profile.learner_type==='competitive'?profile.target_exam:profile.class_level?'Class '+profile.class_level:profile.course;
  const school=profile.learner_type&&profile.learner_type!=='school'?'—':safe(profile.school_name);
  const pages=Array.from({length:Math.ceil(rows.length/5)},(_,i)=>rows.slice(i*5,i*5+5));
- return <section className="mb-5 space-y-4" aria-label="Private result report card">
- <p className="text-xs text-slate-600">Personal results overview • Official released PDFs remain available separately.</p>
+ return <section ref={reportRef} className="mb-5 space-y-4" aria-label="Private result report card">
+ <p className="text-xs text-slate-600">Personal results overview • Official released PDFs remain available separately.</p><button type="button" disabled={printBusy} onClick={()=>void printReport()} className="rounded-lg bg-sky-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{printBusy?"Preparing…":"Print / Save report as PDF"}</button>{printStatus&&<p role="status" className="text-xs text-slate-600">{printStatus}</p>}
  {pages.map((page,p)=><figure key={page[0].id} className="mx-auto max-w-3xl">
  <svg viewBox="0 0 1056 1472" width="100%" role="img" aria-label={'Private results report, page '+(p+1)+' of '+pages.length} xmlns="http://www.w3.org/2000/svg">
  <image href={artwork} width="1056" height="1472" preserveAspectRatio="none"/>
