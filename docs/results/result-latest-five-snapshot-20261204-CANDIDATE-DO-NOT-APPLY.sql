@@ -77,6 +77,11 @@ BEGIN
   IF v_count<1 OR v_max<=0 THEN
     RAISE EXCEPTION 'Result unavailable' USING ERRCODE='22023';
   END IF;
+  -- The newest examination anchors the cumulative PDF and its barcode.
+  -- Do not return a misleading snapshot for an older attempt.
+  IF v_rows->0->>'attemptId' IS DISTINCT FROM p_attempt_id::text THEN
+    RAISE EXCEPTION 'Newest submitted attempt required' USING ERRCODE='22023';
+  END IF;
   RETURN v_anchor || v_identity || pg_catalog.jsonb_build_object(
     'branding',v_branding,'examinations',v_rows,'examCount',v_count,
     'aggregateScore',v_score,'aggregateTotalMarks',v_max,
