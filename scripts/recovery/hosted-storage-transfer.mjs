@@ -3,7 +3,14 @@ import {createHash} from 'node:crypto';
 import {validateManifest} from './verify-production-storage-archive.mjs';
 import {RECOVERY_REF} from './hosted-target-preflight.mjs';
 
-const MAX_OBJECT_BYTES=6*1024*1024;
+export const DEFAULT_OBJECT_BYTES=6*1024*1024;
+// The actual provider limit must be independently verified; 50 MiB is only
+// an absolute local safety ceiling, not a claim about the project's quota.
+export function verifiedObjectLimit(value=DEFAULT_OBJECT_BYTES){
+ if(!Number.isSafeInteger(value)||value<0||value>50*1024*1024)
+  throw Error('Invalid verified upload limit');
+ return value;
+}
 const MAX_BATCH_BYTES=512*1024*1024;
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 
@@ -15,11 +22,12 @@ export function planHostedStorage(manifest, evidence){
     evidence?.ownerApproved!==true)
   throw Error('Recovery prerequisites missing');
  const {remainingStorageBytes,remainingEgressBytes}=evidence;
+ const maxObjectBytes=verifiedObjectLimit(evidence.objectLimitVerified===true?evidence.maxObjectBytes:DEFAULT_OBJECT_BYTES);
  if(!Number.isSafeInteger(remainingStorageBytes)||!Number.isSafeInteger(remainingEgressBytes)||
     remainingStorageBytes<manifest.bytes||remainingEgressBytes<manifest.bytes||
-    manifest.bytes>MAX_BATCH_BYTES||manifest.objects.some(o=>o.size>MAX_OBJECT_BYTES))
+    manifest.bytes>MAX_BATCH_BYTES||manifest.objects.some(o=>o.size>maxObjectBytes))
   throw Error('Recovery capacity or upload bound not verified');
- return {objects:manifest.objects.length,bytes:manifest.bytes};
+ return {objects:manifest.objects.length,bytes:manifest.bytes,maxObjectBytes};
 }
 
 // The trusted private runner must supply archive and catalog adapters. Recheck
