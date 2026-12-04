@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/ksol-synthetic-cloud-service-rehearsal.yml'
       - 'tests/fixtures/result-edge-runtime-synthetic-index.ts'
+      - 'tests/fixtures/result-cumulative-edge-render-check.ts'
       - 'scripts/results/package-result-edge-20261128.mjs'
       - 'docs/results/result-latest-five-*-CANDIDATE-DO-NOT-DEPLOY.ts'
   pull_request:
@@ -15,6 +16,7 @@ on:
       - 'scripts/results/package-result-edge-20261128.mjs'
       - 'scripts/results/package-edge-fonts-20261128.mjs'
       - 'tests/fixtures/result-edge-runtime-synthetic-index.ts'
+      - 'tests/fixtures/result-cumulative-edge-render-check.ts'
       - 'docs/results/result-generation-edge-*-CANDIDATE-DO-NOT-DEPLOY.*'
       - 'docs/results/result-latest-five-*-CANDIDATE-DO-NOT-DEPLOY.ts'
   workflow_dispatch:
@@ -50,6 +52,18 @@ jobs:
           node scripts/results/package-edge-fonts-20261128.mjs "$latin" "$hindi" "$(sha256sum "$latin" | cut -d ' ' -f1)" "$(sha256sum "$hindi" | cut -d ' ' -f1)" "$RUNNER_TEMP/ksol-synthetic-fonts.ts"
           node scripts/results/package-result-edge-20261128.mjs "$RUNNER_TEMP/ksol-synthetic-fonts.ts" "$RUNNER_TEMP/ksol-synthetic-stack/supabase/functions/ksol-result-pdf-generate"
           node scripts/results/package-result-edge-20261128.mjs "$RUNNER_TEMP/ksol-synthetic-fonts.ts" "$RUNNER_TEMP/ksol-synthetic-stack/supabase/functions/ksol-cumulative-disabled" latest-five
+          cumulative="$RUNNER_TEMP/ksol-synthetic-stack/supabase/functions/ksol-cumulative-render-check"
+          cp -a "$RUNNER_TEMP/ksol-synthetic-stack/supabase/functions/ksol-cumulative-disabled" "$cumulative"
+          cp tests/fixtures/result-cumulative-edge-render-check.ts "$cumulative/synthetic-check.ts"
+          python3 - "$cumulative/index.ts" <<'PY'
+          from pathlib import Path
+          import sys
+          path=Path(sys.argv[1])
+          source=path.read_text()
+          tail='Deno.serve(createResultGenerationHandler(config,renderer,createPrivateLatestFiveResultBackend));'
+          assert source.count(tail)==1 and 'enabled:false' in source
+          path.write_text(source.replace(tail,"import {serveSyntheticCumulativeRenderer} from './synthetic-check.ts';\nserveSyntheticCumulativeRenderer(renderer);"))
+          PY
           cp -a "$RUNNER_TEMP/ksol-synthetic-stack/supabase/functions/ksol-result-pdf-generate" "$RUNNER_TEMP/ksol-synthetic-stack/supabase/functions/ksol-synthetic-result-generation"
           cp tests/fixtures/result-edge-runtime-synthetic-index.ts "$RUNNER_TEMP/ksol-synthetic-stack/supabase/functions/ksol-synthetic-result-generation/index.ts"
           cd "$RUNNER_TEMP/ksol-synthetic-stack"
@@ -126,6 +140,25 @@ jobs:
           PY
           rm -f "$response"
           echo CUMULATIVE_EDGE_DISABLED_RUNTIME_VERIFIED
+      - name: Render fixed cumulative synthetic PDF inside disposable Edge
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP/ksol-synthetic-stack"
+          status="$(supabase status -o env 2>/dev/null)"
+          anon="$(printf '%s\n' "$status" | sed -n 's/^ANON_KEY="\([^"]*\)"$/\1/p')"
+          unset status
+          test -n "$anon"
+          response="$RUNNER_TEMP/ksol-synthetic-edge-response.json"
+          code="$(curl -sS --max-time 60 -o "$response" -w '%{http_code}' -X POST 'http://127.0.0.1:54321/functions/v1/ksol-cumulative-render-check' -H "Authorization: Bearer $anon" -H 'Content-Type: application/json' -d '{}')"
+          test "$code" = 200 || { echo "Synthetic cumulative render failed (HTTP $code)"; exit 2; }
+          python3 - "$response" <<'PY'
+          import json,sys
+          assert json.load(open(sys.argv[1]))=={'synthetic':True,'rendered':True,'examCount':5}
+          PY
+          rm -f "$response"
+          echo CUMULATIVE_EDGE_SYNTHETIC_RENDER_VERIFIED
       - name: Generate actual synthetic PDF inside local Edge worker
         shell: bash
         run: |
