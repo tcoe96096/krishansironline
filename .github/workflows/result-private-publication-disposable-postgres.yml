@@ -130,6 +130,10 @@ jobs:
           DO $test$
           DECLARE s jsonb; actor uuid:='00000000-0000-0000-0000-000000000001'; a uuid:='00000000-0000-0000-0000-000000000106';
           BEGIN
+            BEGIN
+              PERFORM public.ksol_result_latest_five_snapshot(actor,'00000000-0000-0000-0000-000000000105');
+              RAISE EXCEPTION 'Older cumulative anchor accepted';
+            EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
             s:=public.ksol_result_latest_five_snapshot(actor,a);
             IF s->>'examCount' IS DISTINCT FROM '5' OR (s->>'aggregateScore')::numeric IS DISTINCT FROM 20::numeric
               OR s->>'courseLabel' IS DISTINCT FROM 'Synthetic Exam' OR s->>'rollNo' IS NOT NULL
