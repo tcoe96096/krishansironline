@@ -2,7 +2,7 @@
 // Secret API key stays in closure; never forward it to a redirect or caller-supplied host.
 import {RECOVERY_REF} from './hosted-target-preflight.mjs';
 const ROOT='https://'+RECOVERY_REF+'.supabase.co/storage/v1/object/';
-const LIMIT=6*1024*1024;
+import {verifiedObjectLimit} from './hosted-storage-transfer.mjs';
 function pathPart(value){
  if(typeof value!=='string'||!value||value==='.'||value==='..'||/[\x00-\x1f\x7f\\/%]/.test(value))throw Error('Unsafe Storage path');
  return encodeURIComponent(value);
@@ -23,19 +23,20 @@ async function bounded(response,size){
  if(total!==size)throw Error('Storage readback size mismatch');
  return Buffer.concat(chunks,total);
 }
-export function createHostedStorageApi({projectRef,confirmationRef,secretKey,inspectTarget,request=fetch}){
+export function createHostedStorageApi({projectRef,confirmationRef,secretKey,inspectTarget,request=fetch,maxObjectBytes}){
+ const limit=verifiedObjectLimit(maxObjectBytes);
  if(projectRef!==RECOVERY_REF||confirmationRef!==RECOVERY_REF||
     typeof secretKey!=='string'||!/^sb_secret_[A-Za-z0-9_-]{10,}$/.test(secretKey)||
     typeof inspectTarget!=='function')throw Error('Recovery-only API configuration required');
  async function call(url,options){
   try{return await request(url,{...options,headers:{apikey:secretKey,...options.headers},
-    redirect:'error',signal:AbortSignal.timeout(60000),cache:'no-store'});}
+    redirect:'error',signal:AbortSignal.timeout(180000),cache:'no-store'});}
   catch{throw Error('Recovery Storage request failed');}
  }
  return {
   async upload({bucket,key,bytes,upsert}){
    const path=objectPath(bucket,key);
-   if(upsert!==false||!Buffer.isBuffer(bytes)||bytes.length>LIMIT)throw Error('Upload refused');
+   if(upsert!==false||!Buffer.isBuffer(bytes)||bytes.length>limit)throw Error('Upload refused');
    const state=await inspectTarget(bucket,key);
    if(state?.projectRef!==RECOVERY_REF||state?.quarantineVerified!==true||
       state?.privateBucket!==true||state?.objectAbsent!==true)throw Error('Destination refused');
@@ -44,7 +45,7 @@ export function createHostedStorageApi({projectRef,confirmationRef,secretKey,ins
    await result.body?.cancel().catch(()=>{});
   },
   async download(bucket,key,size){
-   if(!Number.isSafeInteger(size)||size<0||size>LIMIT)throw Error('Readback bound invalid');
+   if(!Number.isSafeInteger(size)||size<0||size>limit)throw Error('Readback bound invalid');
    const path=objectPath(bucket,key);
    const state=await inspectTarget(bucket,key);
    if(state?.projectRef!==RECOVERY_REF||state?.quarantineVerified!==true||state?.privateBucket!==true||
