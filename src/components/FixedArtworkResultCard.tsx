@@ -86,11 +86,23 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
   img.onload=()=>{if(live&&img.naturalWidth===1086&&img.naturalHeight===1514)setReady(true);};
   img.onerror=()=>{if(live)setReady(false);};img.src=artwork;
   void QRCode.toDataURL(new URL(publicHref('results'),window.location.origin).href,{errorCorrectionLevel:'M',margin:4,width:240}).then(value=>{if(live)setQr(value);}).catch(()=>{});
-  void getResultLogo().then(value=>{if(live)setLogo(value);}).catch(()=>{});
-  void getResultBrandAsset('right_logo').then(value=>{if(live)setRightLogo(value);}).catch(()=>{});
-  void getResultBrandAsset('signature').then(value=>{if(live)setSignature(value);}).catch(()=>{});
-  void getResultBrandAsset('watermark').then(value=>{if(live)setWatermark(value);}).catch(()=>{});
-  return()=>{live=false;};
+  let refreshing=false;
+  const refreshBranding=async()=>{
+   if(!live||refreshing||document.visibilityState==='hidden')return;
+   refreshing=true;
+   try{
+    const results=await Promise.allSettled([getResultLogo(),getResultBrandAsset('right_logo'),getResultBrandAsset('signature'),getResultBrandAsset('watermark')]);
+    if(!live)return;
+    const setters=[setLogo,setRightLogo,setSignature,setWatermark];
+    results.forEach((result,i)=>{if(result.status==='fulfilled')setters[i](result.value);});
+   }finally{refreshing=false;}
+  };
+  void refreshBranding();
+  const refresh=()=>{void refreshBranding();};
+  window.addEventListener('focus',refresh);
+  window.addEventListener('pageshow',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  return()=>{live=false;window.removeEventListener('focus',refresh);window.removeEventListener('pageshow',refresh);document.removeEventListener('visibilitychange',refresh);};
  },[]);
  if(!ready||profile.user_id!==studentId)return null;
  const rows=attempts.filter(a=>a.student_id===studentId&&valid(a)).sort((a,b)=>(Date.parse(b.submitted_at||b.started_at)||0)-(Date.parse(a.submitted_at||a.started_at)||0)||a.id.localeCompare(b.id)).slice(0,5);
