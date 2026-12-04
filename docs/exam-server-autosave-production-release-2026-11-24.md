@@ -13,6 +13,12 @@ Production had 13 submitted attempts and nine rows still marked in_progress; all
 
 Earlier isolated database restore and encrypted Storage backup succeeded independently (runs [46037580653](https://github.com/tcoe96096/krishansironline/actions/runs/46037580653) and [46271687236](https://github.com/tcoe96096/krishansironline/actions/runs/46271687236)). The combined archive recovery and full isolated Auth/Storage service recovery still need evidence; release remains NO_GO. No production data, SQL definitions, cron or build flags were changed during this check.
 
+## 4 December 2026 — activation checkpoint (read only)
+
+Production recheck: 14 submitted, 5 expired, 6 overdue in-progress, and zero currently active attempts. None of the 11 overdue/expired attempts has a nonempty saved answer object in the attempt record. Do not invent marks or label these records submitted. All 8 published tests passed question/key count and total-mark consistency checks; pg_cron and the student eligibility function are present, with no missing active deadlines. The private draft table and draft RPCs are not installed. Recheck active attempts immediately before any approved activation, not just at this checkpoint.
+
+The Admin Results refresh/status clarification and immediate answer-change draft flush are merged; latest Pages deployment [47340624724](https://github.com/tcoe96096/krishansironline/actions/runs/47340624724) succeeded. Server autosave remains disabled. The recovery readiness job [47329278284](https://github.com/tcoe96096/krishansironline/actions/runs/47329278284) explicitly reports full isolated restore NOT VERIFIED and release NO-GO despite green static checks. Recovery PR [#238](https://github.com/tcoe96096/krishansironline/pull/238) remains draft. Resume at Mandatory sequence step 1; no additional UI work is required for activation. No production writes, scheduler changes, flag changes, or synthetic student records were made during this checkpoint.
+
 ### Repeatable non-sensitive production preflight
 
 Run these read-only statements on the confirmed production target, then compare with Preview. Do not query or export student identities or answer payloads.
