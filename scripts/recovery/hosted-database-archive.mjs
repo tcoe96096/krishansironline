@@ -65,7 +65,7 @@ export function stageHostedDatabaseArchive({markerName,expectedDigest,env=proces
   if(consume!==undefined){
    if(typeof consume!=='function')refuse();
    const result=consume({bytes,toc:toc.stdout.toString('utf8')});
-   if(!result||result.scope!=='QUARANTINED_APPLICATION_TABLES_ONLY'||result.releaseGate!=='NO_GO')refuse();
+   if(!result||!['QUARANTINED_APPLICATION_TABLES_ONLY','QUARANTINED_AUTH_ACCOUNTS_ONLY'].includes(result.scope)||result.releaseGate!=='NO_GO')refuse();
    return result;
   }
   // Return inventory and digest only. No decrypted dump, SQL, row data or credentials.

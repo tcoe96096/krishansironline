@@ -1,0 +1,99 @@
+name: KSOL hosted disabled Auth account restore (manual only)
+on:
+  workflow_dispatch:
+    inputs:
+      acknowledgment:
+        description: 'Type RESTORE_DISABLED_AUTH_ACCOUNTS_ONLY'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: ksol-private-production-cloud-backup
+  cancel-in-progress: false
+jobs:
+  restore:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.repository == 'tcoe96096/krishansironline' &&
+      vars.KSOL_PRIVATE_CLOUD_RECOVERY_ENABLED == 'true' &&
+      inputs.acknowledgment == 'RESTORE_DISABLED_AUTH_ACCOUNTS_ONLY'
+    runs-on: ubuntu-24.04
+    environment: ksol-cloud-recovery
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install cloud runner tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ca-certificates curl gnupg postgresql-common rclone
+          sudo install -d -m 0755 /usr/share/postgresql-common/pgdg
+          curl --fail --silent --show-error --location https://www.postgresql.org/media/keys/ACCC4CF8.asc |
+            sudo gpg --dearmor --yes -o /usr/share/postgresql-common/pgdg/postgres.gpg
+          . /etc/os-release
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/postgres.gpg] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" |
+            sudo tee /etc/apt/sources.list.d/ksol-pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-18
+          /usr/lib/postgresql/18/bin/pg_restore --version
+          echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
+      - name: Obtain verified public Supabase root CA
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          ca="$RUNNER_TEMP/ksol-supabase-root-ca.crt"
+          curl --fail --silent --show-error --proto '=https' --tlsv1.2 --max-time 30 --output "$ca" 'https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt'
+          openssl x509 -in "$ca" -noout -checkend 86400 >/dev/null
+          openssl x509 -in "$ca" -noout -subject | grep -F 'Supabase Root 2021 CA' >/dev/null
+          openssl x509 -in "$ca" -noout -text | grep -F 'CA:TRUE' >/dev/null
+          echo "KSOL_RECOVERY_CA_FILE=$ca" >> "$GITHUB_ENV"
+      - name: Verify synthetic restore boundaries (no credentials)
+        run: node --test scripts/recovery/hosted-auth-restore.test.mjs scripts/recovery/hosted-database-archive.test.mjs
+      - name: Restore disabled Auth account identities from approved archive
+        env:
+          RCLONE_CONFIG_B64: ${{ secrets.KSOL_RCLONE_CONFIG_B64 }}
+          RCLONE_CONFIG_PASS: ${{ secrets.KSOL_RCLONE_CONFIG_PASSWORD }}
+          KSOL_RESTORE_TARGET_PROJECT_REF: qcsvtsiarufmlnqkzddp
+          KSOL_RESTORE_CONFIRM_PROJECT_REF: qcsvtsiarufmlnqkzddp
+          KSOL_RESTORE_TARGET_HOST: ${{ vars.KSOL_RECOVERY_POOLER_HOST }}
+          KSOL_RESTORE_TARGET_USER: postgres.qcsvtsiarufmlnqkzddp
+          KSOL_RESTORE_TARGET_PORT: '5432'
+          KSOL_RESTORE_TARGET_DB: postgres
+          KSOL_RECOVERY_DB_PASSWORD: ${{ secrets.KSOL_RECOVERY_DB_PASSWORD }}
+          KSOL_HOSTED_AUTH_RESTORE_ACK: ${{ inputs.acknowledgment }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$RCLONE_CONFIG_B64"
+          export RCLONE_CONFIG="$(mktemp "$RUNNER_TEMP/ksol-restore.XXXXXXXX")"
+          trap 'rm -f "$RCLONE_CONFIG"' EXIT
+          printf '%s' "$RCLONE_CONFIG_B64" | base64 --decode > "$RCLONE_CONFIG"
+          unset RCLONE_CONFIG_B64
+          node --input-type=module -e '
+            import {discoverLatestVerifiedDatabaseArchive,stageHostedDatabaseArchive} from "./scripts/recovery/hosted-database-archive.mjs";
+            import {restoreQuarantinedAuth} from "./scripts/recovery/hosted-auth-restore.mjs";
+            try {
+              const selected=discoverLatestVerifiedDatabaseArchive();
+              if(!/^ksol-production-2026-12-04T14-3[789]-/.test(selected.markerName)) throw Error("HOSTED_AUTH_RESTORE_PHASE=APPROVED_BACKUP_NOT_LATEST");
+              const report=stageHostedDatabaseArchive({...selected,consume:restoreQuarantinedAuth});
+              console.log("HOSTED_DISABLED_AUTH_ACCOUNTS=VERIFIED");
+              console.log("DISABLED_AUTH_USER_COUNT="+report.users);
+              console.log("AUTH_IDENTITY_COUNT="+report.identities);
+              console.log("FULL_SUPABASE_RESTORE=NOT_VERIFIED");
+              console.log("RELEASE_GATE=NO_GO");
+            } catch(error) {
+              const phase=String(error?.message||"");
+              console.error(/^HOSTED_(ARCHIVE|AUTH_RESTORE)_PHASE=[A-Z_]+$/.test(phase)?phase:"HOSTED_AUTH_RESTORE_FAILED");
+              process.exitCode=2;
+            }
+          '
+          echo 'Disabled account identities restored only; passwords, sessions and login runtime remain inactive; full recovery NOT VERIFIED.' >> "$GITHUB_STEP_SUMMARY"
