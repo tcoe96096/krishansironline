@@ -91,7 +91,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
   return()=>{live=false;};
  },[]);
  if(!ready||profile.user_id!==studentId)return null;
- const rows=attempts.filter(a=>a.student_id===studentId&&valid(a)).sort((a,b)=>(Date.parse(b.submitted_at||b.started_at)||0)-(Date.parse(a.submitted_at||a.started_at)||0)||a.id.localeCompare(b.id));
+ const rows=attempts.filter(a=>a.student_id===studentId&&valid(a)).sort((a,b)=>(Date.parse(b.submitted_at||b.started_at)||0)-(Date.parse(a.submitted_at||a.started_at)||0)||a.id.localeCompare(b.id)).slice(0,5);
  if(!rows.length)return null;
  const score=rows.reduce((n,a)=>n+Number(a.score),0),max=rows.reduce((n,a)=>n+Number(a.total_marks),0);
  const alias=/^student\.(\d+)@login\.krishansir\.online$/i.exec(email??'');
@@ -122,6 +122,6 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  {qr&&<image href={qr} x="296" y="1252" width="108" height="108"/>}
  {qr&&<g>{text('Scan to open',446,1286,123,17)}{text('private results',446,1309,123,17)}{text('Login required',446,1330,123,15)}</g>}
  <Barcode reference={reportReference(page[0].id)}/>
- </svg><figcaption className="text-center text-xs text-slate-600">Page {p+1} / {pages.length} • Newest examinations first • Up to five per page • Totals cover all listed submitted attempts.</figcaption></figure>)}
+ </svg><figcaption className="text-center text-xs text-slate-600">Page {p+1} / {pages.length} • Latest five submitted examinations • Totals cover only the examinations shown.</figcaption></figure>)}
  </section>;
 }
