@@ -1,0 +1,40 @@
+name: Fixed cumulative result PDF check
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/results/result-fixed-latest-five-renderer-20261204-CANDIDATE-DO-NOT-DEPLOY.mjs'
+      - 'scripts/results/verify-fixed-latest-five-20261204.ts'
+      - '.github/workflows/result-fixed-latest-five-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.4.5
+      - name: Prepare free fonts and inspect PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-core poppler-utils
+      - name: Render and inspect synthetic cumulative report
+        run: |
+          set -euo pipefail
+          latin="$(fc-match -f '%{file}' 'Noto Sans')"
+          hindi="$(fc-match -f '%{file}' 'Noto Sans Devanagari')"
+          artwork="$PWD/public/images/ksol-result-report-template-final.png"
+          out="/tmp/ksol-fixed-synthetic.pdf"
+          deno run --node-modules-dir=none --no-check --no-prompt --allow-read="$latin,$hindi,$artwork" --allow-write="$out" scripts/results/verify-fixed-latest-five-20261204.ts "$latin" "$hindi" "$artwork" "$out"
+          pdfinfo "$out" | grep -E 'Pages: +1$'
+          pdftotext -layout "$out" /tmp/ksol-fixed-text.txt
+          grep -F 'SYN-01' /tmp/ksol-fixed-text.txt
+          grep -F 'Synthetic Exam 5' /tmp/ksol-fixed-text.txt
+          grep -F '60.0%' /tmp/ksol-fixed-text.txt
+          echo FIXED_LATEST_FIVE_PDF_OUTPUT_VERIFIED
