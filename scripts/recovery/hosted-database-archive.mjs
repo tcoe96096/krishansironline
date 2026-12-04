@@ -11,7 +11,7 @@ const MARKER=/^ksol-production-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-\d+\.d
 const MAX_ARCHIVE=128*1024*1024;
 const MAX_TOC=16*1024*1024;
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-function refuse(){throw Error('Verified database archive staging failed')}
+function refuse(phase='VALIDATION'){throw Error('HOSTED_ARCHIVE_PHASE='+phase)}
 // Discovery is for read-only staging only; a future write must use a separately
 // approved exact marker and digest. Never log marker names or cloud paths.
 export function discoverLatestVerifiedDatabaseArchive({env=process.env,execute=spawnSync}={}){
@@ -19,12 +19,12 @@ export function discoverLatestVerifiedDatabaseArchive({env=process.env,execute=s
  if(!remoteEnv.RCLONE_CONFIG)refuse();
  function read(args,maxBuffer){
   const r=execute('rclone',args,{env:remoteEnv,timeout:60000,maxBuffer,stdio:['ignore','pipe','pipe']});
-  if(r.error||r.status!==0||!Buffer.isBuffer(r.stdout)||r.stdout.length>maxBuffer)refuse();
+  if(r.error||r.status!==0||!Buffer.isBuffer(r.stdout)||r.stdout.length>maxBuffer)refuse(args[0]==='config'?'CRYPT_CONFIG_READ':args[0]==='lsf'?'CLOUD_LIST':args[1]?.endsWith('.verified.json')?'MARKER_READ':'ARCHIVE_READ');
   return r.stdout.toString('utf8');
  }
  if(!isCryptRemote(read(['config','show','ksolcrypt'],1024*1024),'ksolcrypt'))refuse();
  const names=read(['lsf',ROOT,'--files-only'],1024*1024).split(/\r?\n/).filter(n=>MARKER.test(n)).sort();
- if(!names.length)refuse();
+ if(!names.length)refuse('NO_VERIFIED_MARKER');
  const markerName=names.at(-1);
  let marker;try{marker=JSON.parse(read(['cat',ROOT+markerName],131072))}catch{refuse();}
  if(marker?.version!==1||marker.source!=='production'||marker.ref!==PROJECT_REFS.production||
@@ -39,7 +39,7 @@ export function stageHostedDatabaseArchive({markerName,expectedDigest,env=proces
  if(!remoteEnv.RCLONE_CONFIG)refuse();
  function read(args,maxBuffer){
   const r=execute('rclone',args,{env:remoteEnv,timeout:120000,maxBuffer,stdio:['ignore','pipe','pipe']});
-  if(r.error||r.status!==0||!Buffer.isBuffer(r.stdout)||r.stdout.length>maxBuffer)refuse();
+  if(r.error||r.status!==0||!Buffer.isBuffer(r.stdout)||r.stdout.length>maxBuffer)refuse(args[0]==='config'?'CRYPT_CONFIG_READ':args[0]==='lsf'?'CLOUD_LIST':args[1]?.endsWith('.verified.json')?'MARKER_READ':'ARCHIVE_READ');
   return r.stdout;
  }
  if(!isCryptRemote(read(['config','show','ksolcrypt'],1024*1024).toString('utf8'),'ksolcrypt'))refuse();
@@ -56,11 +56,12 @@ export function stageHostedDatabaseArchive({markerName,expectedDigest,env=proces
   // pg_restore --list only. No SQL execution, database address, or inherited credentials.
   const toc=execute('pg_restore',['--list'],{env:{PATH:env.PATH},input:bytes,
    timeout:60000,maxBuffer:MAX_TOC,stdio:['pipe','pipe','pipe']});
-  if(toc.error||toc.status!==0||!Buffer.isBuffer(toc.stdout)||toc.stdout.length>MAX_TOC)refuse();
+  // pg_restore --list may exit successfully before consuming the complete stdin.
+  // Full bytes were already SHA-256 checked above; tolerate only that closed pipe.
+  if((toc.error&&toc.error.code!=='EPIPE')||toc.status!==0||!Buffer.isBuffer(toc.stdout)||toc.stdout.length>MAX_TOC)refuse('PG_RESTORE_LIST');
   const inventory=inventoryPublicTableData(toc.stdout.toString('utf8'));
-  if(!inventory.candidates.length||!read(['cat',ROOT+markerName],131072).equals(rawMarker))refuse();
-  // A synchronous recovery-only consumer can use the verified bytes before wiping.
-  // Default staging behavior stays read-only. No raw bytes in return value.
+  if(!inventory.candidates.length)refuse('EMPTY_PUBLIC_INVENTORY');
+  if(!read(['cat',ROOT+markerName],131072).equals(rawMarker))refuse('MARKER_CHANGED');
   if(consume!==undefined){
    if(typeof consume!=='function')refuse();
    const result=consume({bytes,toc:toc.stdout.toString('utf8')});
