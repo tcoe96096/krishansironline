@@ -12,6 +12,26 @@ const MAX_ARCHIVE=128*1024*1024;
 const MAX_TOC=16*1024*1024;
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 function refuse(){throw Error('Verified database archive staging failed')}
+// Discovery is for read-only staging only; a future write must use a separately
+// approved exact marker and digest. Never log marker names or cloud paths.
+export function discoverLatestVerifiedDatabaseArchive({env=process.env,execute=spawnSync}={}){
+ const remoteEnv=archiveEnvironment(env);
+ if(!remoteEnv.RCLONE_CONFIG)refuse();
+ function read(args,maxBuffer){
+  const r=execute('rclone',args,{env:remoteEnv,timeout:60000,maxBuffer,stdio:['ignore','pipe','pipe']});
+  if(r.error||r.status!==0||!Buffer.isBuffer(r.stdout)||r.stdout.length>maxBuffer)refuse();
+  return r.stdout.toString('utf8');
+ }
+ if(!isCryptRemote(read(['config','show','ksolcrypt'],1024*1024),'ksolcrypt'))refuse();
+ const names=read(['lsf',ROOT,'--files-only'],1024*1024).split(/\r?\n/).filter(n=>MARKER.test(n)).sort();
+ if(!names.length)refuse();
+ const markerName=names.at(-1);
+ let marker;try{marker=JSON.parse(read(['cat',ROOT+markerName],131072))}catch{refuse();}
+ if(marker?.version!==1||marker.source!=='production'||marker.ref!==PROJECT_REFS.production||
+ marker.archive!==markerName.slice(0,-'.verified.json'.length)||marker.scope!=='READABLE_ARCHIVE_ONLY'||
+ !/^[a-f0-9]{64}$/.test(marker.sha256||'')||!Number.isSafeInteger(marker.bytes)||marker.bytes<=5||marker.bytes>MAX_ARCHIVE)refuse();
+ return {markerName,expectedDigest:marker.sha256};
+}
 export function stageHostedDatabaseArchive({markerName,expectedDigest,env=process.env,execute=spawnSync}){
  if(typeof markerName!=='string'||!MARKER.test(markerName)||
  typeof expectedDigest!=='string'||!/^[a-f0-9]{64}$/.test(expectedDigest))refuse();
