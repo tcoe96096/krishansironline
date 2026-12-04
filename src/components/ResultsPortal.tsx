@@ -138,6 +138,7 @@ export const ResultsPortal: React.FC = () => {
 
             {error && <p role="alert" className="mb-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{isEnglish?'Results could not be loaded. Please refresh.':'परिणाम लोड नहीं हो सके। कृपया रिफ्रेश करें।'}</p>}
             {!error && !loading && catalogueFailed && visibleAttempts.length>0 && <p role="status" className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{isEnglish?'Test titles are temporarily unavailable. Your saved scores are shown below.':'टेस्ट के शीर्षक अभी उपलब्ध नहीं हैं। आपके सुरक्षित अंक नीचे दिए गए हैं।'}</p>}
+            {!loading && !error && profile?.user_id===user.id && <FixedArtworkResultCard key={user.id} studentId={user.id} profile={profile} email={user.email} phone={user.phone} attempts={attempts} testTitle={testTitle}/>}
             {loading ? (
               <p role="status" className="py-8 text-center text-sm text-slate-500">{isEnglish ? 'Loading your results…' : 'आपके परिणाम लोड हो रहे हैं…'}</p>
             ) : error ? null : visibleAttempts.length === 0 ? (
@@ -148,7 +149,6 @@ export const ResultsPortal: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-3">
-                {profile?.user_id===user.id&&<FixedArtworkResultCard key={user.id} studentId={user.id} profile={profile} email={user.email} phone={user.phone} attempts={attempts} testTitle={testTitle}/>}
                 <h3 className="pt-3 text-sm font-semibold text-slate-700">{isEnglish?'Attempt history':'परीक्षा प्रयास इतिहास'}</h3>
                 {visibleAttempts.map((attempt) => {
                   const submitted = attempt.status === 'submitted';
