@@ -149,6 +149,30 @@ jobs:
           END;
           $test$;
           SELECT 'CUMULATIVE_SNAPSHOT_SYNTHETIC_ASSERTIONS_PASSED';
+          -- Synthetic approval exercise, not a live PDF or release.
+          INSERT INTO storage.objects VALUES('result-cards-private','00000000-0000-0000-0000-000000000106/v1/'||repeat('c',64)||'.pdf',false,NULL,'{"mimetype":"application/pdf","size":128}');
+          SET ROLE service_role;
+          DO $approval$
+          DECLARE actor uuid:='00000000-0000-0000-0000-000000000001'; a uuid:='00000000-0000-0000-0000-000000000106'; k uuid:='00000000-0000-0000-0000-000000000201'; s jsonb;
+          BEGIN
+            s:=public.ksol_result_latest_five_snapshot(actor,a);
+            BEGIN
+              PERFORM public.ksol_result_approve_latest_five_pdf(actor,a,1,repeat('c',64),k,s||'{"aggregateScore":999}'::jsonb);
+              RAISE EXCEPTION 'Stale cumulative approval accepted';
+            EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+            IF public.ksol_result_approve_latest_five_pdf(actor,a,1,repeat('c',64),k,s) IS DISTINCT FROM 'approved' THEN RAISE EXCEPTION 'Cumulative approval failed'; END IF;
+            IF public.ksol_result_approve_latest_five_pdf(actor,a,1,repeat('c',64),k,s) IS DISTINCT FROM 'approved' THEN RAISE EXCEPTION 'Cumulative retry failed'; END IF;
+          END;
+          $approval$;
+          RESET ROLE;
+          DO $test$
+          BEGIN
+            IF (SELECT count(*) FROM private.ksol_result_release WHERE attempt_id='00000000-0000-0000-0000-000000000106' AND state='approved')<>1
+              OR (SELECT count(*) FROM private.ksol_result_audit WHERE attempt_id='00000000-0000-0000-0000-000000000106' AND operation='approve')<>1
+            THEN RAISE EXCEPTION 'Cumulative publication state or audit incorrect'; END IF;
+          END;
+          $test$;
+          SELECT 'CUMULATIVE_APPROVAL_SYNTHETIC_ASSERTIONS_PASSED';
           SQL
           } > /tmp/ksol-cumulative.sql
           docker exec -i "$CONTAINER" psql -X -U postgres -d preview_fixture -v ON_ERROR_STOP=1 < /tmp/ksol-cumulative.sql
