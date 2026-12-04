@@ -4,7 +4,7 @@ import type {StudentProfile} from '../context/AuthContext';
 import type {TestAttempt} from '../services/testService';
 import {publicHref} from '../data/publicInfo';
 
-const artwork=import.meta.env.BASE_URL+'images/ksol-result-report-template-v2.png';
+const artwork=import.meta.env.BASE_URL+'images/ksol-result-report-template-final.png';
 type Props={studentId:string;profile:StudentProfile;email?:string;phone?:string;attempts:TestAttempt[];testTitle:(id:string)=>string};
 const safe=(value:unknown)=>typeof value==='string'&&value.trim()?value.trim():'—';
 const valid=(a:TestAttempt)=>a.status==='submitted'&&a.score!==null&&a.total_marks!==null&&Number.isFinite(a.score)&&Number.isFinite(a.total_marks)&&a.total_marks>0&&a.score>=0&&a.score<=a.total_marks;
@@ -72,7 +72,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  {text(rows.length,163,828,175,49)}{text(score+' / '+max,493,828,180,45)}{text((100*score/max).toFixed(1)+'%',826,828,190,45)}
  {text('Keep learning and practising.',243,1215,770,23)}
  {qr&&<image href={qr} x="296" y="1252" width="108" height="108"/>}
- {text('Scan to open',446,1286,123,17)}{text('private results',446,1309,123,17)}{text('Login required',446,1330,123,15)}
+ {qr&&<g>{text('Scan to open',446,1286,123,17)}{text('private results',446,1309,123,17)}{text('Login required',446,1330,123,15)}</g>}
  <Barcode reference={reportReference(page[0].id)}/>
  </svg><figcaption className="text-center text-xs text-slate-600">Page {p+1} / {pages.length} • Newest examinations first • Up to five per page • Totals cover all listed submitted attempts.</figcaption></figure>)}
  </section>;
