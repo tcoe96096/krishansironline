@@ -1,0 +1,82 @@
+name: KSOL hosted recovery archive staging (manual only)
+on:
+  workflow_dispatch:
+    inputs:
+      acknowledgment:
+        description: 'Type STAGE_VERIFIED_BACKUP_ON_PRIVATE_CLOUD_ONLY'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: ksol-hosted-recovery-private
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.repository == 'tcoe96096/krishansironline' &&
+      vars.KSOL_PRIVATE_CLOUD_RECOVERY_ENABLED == 'true' &&
+      inputs.acknowledgment == 'STAGE_VERIFIED_BACKUP_ON_PRIVATE_CLOUD_ONLY'
+    runs-on: [self-hosted, linux, ksol-private-cloud-recovery]
+    environment: ksol-cloud-recovery
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require preinstalled private cloud runner tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v node >/dev/null
+          command -v rclone >/dev/null
+          command -v pg_restore >/dev/null
+          command -v psql >/dev/null
+      - name: Verify recovery target only
+        env:
+          KSOL_RESTORE_TARGET_PROJECT_REF: qcsvtsiarufmlnqkzddp
+          KSOL_RESTORE_CONFIRM_PROJECT_REF: qcsvtsiarufmlnqkzddp
+          KSOL_RESTORE_TARGET_HOST: ${{ vars.KSOL_RECOVERY_POOLER_HOST }}
+          KSOL_RESTORE_TARGET_USER: postgres.qcsvtsiarufmlnqkzddp
+          KSOL_RESTORE_TARGET_PORT: '5432'
+          KSOL_RESTORE_TARGET_DB: postgres
+          KSOL_RECOVERY_DB_PASSWORD: ${{ secrets.KSOL_RECOVERY_DB_PASSWORD }}
+          KSOL_RECOVERY_CA_FILE: ${{ vars.KSOL_RECOVERY_CA_FILE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$KSOL_RECOVERY_CA_FILE" && test -r "$KSOL_RECOVERY_CA_FILE"
+          node scripts/recovery/hosted-target-preflight.mjs
+      - name: Validate explicitly pinned encrypted database archive
+        env:
+          RCLONE_CONFIG_B64: ${{ secrets.KSOL_RCLONE_CONFIG_B64 }}
+          RCLONE_CONFIG_PASS: ${{ secrets.KSOL_RCLONE_CONFIG_PASSWORD }}
+          KSOL_RECOVERY_DB_ARCHIVE_MARKER: ${{ secrets.KSOL_RECOVERY_DB_ARCHIVE_MARKER }}
+          KSOL_RECOVERY_DB_ARCHIVE_SHA256: ${{ secrets.KSOL_RECOVERY_DB_ARCHIVE_SHA256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$RCLONE_CONFIG_B64"
+          export RCLONE_CONFIG="$(mktemp "$RUNNER_TEMP/ksol-recovery.XXXXXXXX")"
+          trap 'rm -f "$RCLONE_CONFIG"' EXIT
+          printf '%s' "$RCLONE_CONFIG_B64" | base64 --decode > "$RCLONE_CONFIG"
+          unset RCLONE_CONFIG_B64
+          node --input-type=module -e '
+            import {stageHostedDatabaseArchive} from "./scripts/recovery/hosted-database-archive.mjs";
+            try {
+              const report=stageHostedDatabaseArchive({
+                markerName:process.env.KSOL_RECOVERY_DB_ARCHIVE_MARKER,
+                expectedDigest:process.env.KSOL_RECOVERY_DB_ARCHIVE_SHA256
+              });
+              console.log("PINNED_DATABASE_ARCHIVE_VERIFIED=YES");
+              console.log("PUBLIC_TABLE_DATA_ENTRIES="+report.publicTableDataCount);
+              console.log("HOSTED_DATABASE_RESTORE=NOT_RUN");
+              console.log("RELEASE_GATE=NO_GO");
+            } catch {
+              console.error("HOSTED_ARCHIVE_STAGING_FAILED");
+              process.exitCode=2;
+            }
+          '
+          echo 'Pinned archive inventory verified; no hosted database writes. Full restore NOT VERIFIED.' >> "$GITHUB_STEP_SUMMARY"
