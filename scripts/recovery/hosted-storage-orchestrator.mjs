@@ -20,8 +20,8 @@ export async function runHostedStorageRecovery({
  const approved=Object.freeze({...evidence});
  const inspectTarget=createHostedCatalogInspector({env,execute:executeCatalog});
  const api=createHostedStorageApi({projectRef:RECOVERY_REF,confirmationRef:RECOVERY_REF,
-   secretKey,inspectTarget,request});
- const readArchive=createHostedArchiveReader({archiveRun,manifest:pinned,env,execute:executeArchive});
+   secretKey,inspectTarget,request,maxObjectBytes:plan.maxObjectBytes});
+ const readArchive=createHostedArchiveReader({archiveRun,manifest:pinned,env,execute:executeArchive,maxObjectBytes:plan.maxObjectBytes});
  // Fail before the first upload if any required destination object/bucket is
  // already inconsistent. The engine and API repeat this check per object.
  for(const object of pinned.objects){
