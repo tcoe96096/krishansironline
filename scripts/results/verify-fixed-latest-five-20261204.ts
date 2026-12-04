@@ -24,3 +24,59 @@ for(const bad of [{...snapshot,attemptId:id(99)},{...snapshot,aggregateScore:99}
  if(!rejected)throw Error('Invalid snapshot accepted');
 }
 console.log('FIXED_LATEST_FIVE_SYNTHETIC_RENDER_PASSED');
+
+// Exercise the exact prepared artifact against the server adapter, with a
+// synthetic HTTP transport only. Never contact a live database or Storage.
+import assert from 'node:assert/strict';
+import {createPrivateLatestFiveResultBackend} from '../../docs/results/result-latest-five-supabase-adapter-20261204-CANDIDATE-DO-NOT-DEPLOY.ts';
+import {generateAndApprovePrivateResult} from '../../docs/results/result-generation-orchestrator-20261127-CANDIDATE-DO-NOT-DEPLOY.ts';
+const actor=id(99),requestKey=id(98),origin='https://syntheticonly.supabase.co';
+const config={enabled:true,allowPreparedWrites:true,supabaseUrl:origin,anonKey:'synthetic-anon',serviceKey:'synthetic-service'};
+const key=snapshot.attemptId+'/v1/'+prepared.sha256+'.pdf';
+const approval={actorId:actor,attemptId:snapshot.attemptId,expectedVersion:1,requestKey,sha256:prepared.sha256,expectedSnapshot:snapshot};
+let stored=false,corrupt=false,authorized=true,approvals=0;
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async(input,init)=>{
+ const url=new URL(String(input));assert.equal(url.origin,origin);
+ const headers=new Headers(init?.headers);
+ if(url.pathname==='/auth/v1/user'||url.pathname==='/rest/v1/rpc/is_super_admin'){
+  assert.equal(headers.get('authorization'),'Bearer synthetic-user');
+  assert.equal(headers.get('apikey'),'synthetic-anon');
+  return Response.json(url.pathname==='/auth/v1/user'?{id:actor}:authorized);
+ }
+ assert.equal(headers.get('authorization'),'Bearer synthetic-service');
+ if(url.pathname==='/rest/v1/rpc/ksol_result_latest_five_snapshot')return Response.json(snapshot);
+ if(url.pathname==='/rest/v1/result_card_templates')return Response.json([{version:1,theme:'modern',options:{}}]);
+ if(url.pathname==='/storage/v1/object/result-cards-private/'+key){
+  assert.equal(headers.get('x-upsert'),'false');assert.equal(init?.method,'POST');
+  assert.deepEqual(new Uint8Array(init.body),new Uint8Array(prepared.bytes));
+  stored=true;return Response.json({});
+ }
+ if(url.pathname==='/storage/v1/object/authenticated/result-cards-private/'+key){
+  assert.equal(stored,true);
+  return new Response(corrupt?new TextEncoder().encode('%PDF-corrupt'):new Uint8Array(prepared.bytes),{headers:{'Content-Type':'application/pdf'}});
+ }
+ if(url.pathname==='/rest/v1/rpc/ksol_result_approve_latest_five_pdf'){
+  const body=JSON.parse(String(init.body));assert.equal(body.p_actor_id,actor);
+  assert.equal(body.p_attempt_id,snapshot.attemptId);assert.equal(body.p_expected_version,1);
+  assert.equal(body.p_artifact_sha256,prepared.sha256);assert.equal(body.p_request_key,requestKey);
+  assert.deepEqual(body.p_expected_snapshot,snapshot);approvals++;return Response.json('approved');
+ }
+ throw Error('Unexpected synthetic request');
+};
+try{
+ const disabled=createPrivateLatestFiveResultBackend({...config,allowPreparedWrites:false});
+ await assert.rejects(()=>disabled.putPrivatePdf(key,prepared.bytes),/disabled/);
+ await assert.rejects(()=>disabled.approve(approval),/disabled/);
+ assert.equal(stored,false);
+ const unverified=createPrivateLatestFiveResultBackend(config);
+ await assert.rejects(()=>unverified.approve(approval),/Unverified/);
+ const generate=()=>generateAndApprovePrivateResult(createPrivateLatestFiveResultBackend(config),'Bearer synthetic-user',{attemptId:snapshot.attemptId,expectedVersion:1,requestKey},async()=>prepared);
+ assert.deepEqual(await generate(),{state:'approved',version:1,sha256:prepared.sha256});
+ assert.equal(approvals,1);
+ stored=false;corrupt=true;
+ await assert.rejects(generate,/readback mismatch/);assert.equal(approvals,1);
+ stored=false;corrupt=false;authorized=false;
+ await assert.rejects(generate);assert.equal(stored,false);assert.equal(approvals,1);
+ console.log('CUMULATIVE_PREPARED_ADAPTER_SYNTHETIC_ASSERTIONS_PASSED');
+}finally{globalThis.fetch=originalFetch;}
