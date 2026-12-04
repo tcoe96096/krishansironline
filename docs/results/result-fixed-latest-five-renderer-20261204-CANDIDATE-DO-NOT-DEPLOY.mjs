@@ -25,6 +25,38 @@ export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,la
   doc.registerFont('Latin',latinFont);doc.registerFont('Hindi',hindiFont);
   const sx=doc.page.width/1056,sy=doc.page.height/1472;
   doc.image(artwork,0,0,{width:doc.page.width,height:doc.page.height});
+  // Images come only from the trusted cumulative snapshot, never client input.
+  function brandImage(value){
+   if(value===null||value===undefined)return null;
+   if(typeof value!=='string'||value.length>120000||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value))throw Error('Invalid branding image');
+   return value;
+  }
+  const brand=snapshot.branding;
+  if(!brand||typeof brand!=='object'||Array.isArray(brand))throw Error('Missing branding snapshot');
+  const leftLogo=brandImage(brand.leftLogo),rightLogo=brandImage(brand.rightLogo);
+  const watermark=brandImage(brand.watermark),signature=brandImage(brand.signature);
+  function circularLogo(image,cx,cy,r){
+   if(!image)return;
+   doc.save();
+   try{
+    doc.circle(cx*sx,cy*sy,(r+2)*sx).fillAndStroke('#ffffff','#eab308');
+    doc.circle(cx*sx,cy*sy,r*sx).clip();
+    doc.image(image,(cx-r)*sx,(cy-r)*sy,{fit:[2*r*sx,2*r*sy],align:'center',valign:'center'});
+   }finally{doc.restore();}
+  }
+  if(watermark){
+   doc.save();
+   try{doc.opacity(0.10);doc.image(watermark,248*sx,465*sy,{fit:[560*sx,560*sy],align:'center',valign:'center'});}
+   finally{doc.restore();}
+  }
+  circularLogo(leftLogo,136,108,99);
+  circularLogo(rightLogo,970,174,38);
+  if(signature){
+   doc.save();
+   try{doc.rect(820*sx,1239*sy,184*sx,71*sy).fill('#ffffff');
+    doc.image(signature,820*sx,1239*sy,{fit:[184*sx,71*sy],align:'center',valign:'center'});}
+   finally{doc.restore();}
+  }
   const segmenter=new Intl.Segmenter('hi',{granularity:'grapheme'});
   function field(value,x,y,w,size,center=false){
    const s=clean(value);
@@ -53,7 +85,7 @@ export async function renderFixedLatestFiveDraft(snapshot,design,{PDFDocument,la
   rows.forEach((r,i)=>{const y=602+i*30;field(i+1,35,y,85,20,true);field(r.testTitle.hi||r.testTitle.en,140,y,315,20);field(r.totalMarks,466,y,160,20,true);field(r.score,635,y,190,20,true);field((100*r.score/r.totalMarks).toFixed(1)+'%',835,y,190,20,true);});
   field(rows.length,163,828,175,49);field(score+' / '+total,493,828,180,45);field((100*score/total).toFixed(1)+'%',826,828,190,45);
   field('Draft only - not an official issued PDF',243,1215,770,23);
-  // Current branding and barcode still require a separately bound server snapshot.
+  // Barcode and QR verification still require a server-bound reference.
   if(pages!==1)throw Error('Report overflow');
   doc.end();const bytes=await output;
   if(new TextDecoder().decode(bytes.subarray(0,5))!=='%PDF-')throw Error('Invalid output');
