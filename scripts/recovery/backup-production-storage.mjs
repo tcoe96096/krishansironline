@@ -8,8 +8,9 @@ import {PROJECT_REFS,isCryptRemote} from './cloud-stream-backup.mjs';
 
 const source='ksolprodstorage:';
 const crypt='ksolcrypt:';
-const scheduled=process.env.GITHUB_EVENT_NAME==='schedule';
-const limit=(scheduled?128:512)*1024*1024; // scheduled runs have stricter source-byte cap
+// Current source inventory is already above 128 MiB. Both paths must
+// satisfy the encrypted Drive capacity and bounded archive retention check.
+const limit=512*1024*1024;
 const maxObjects=10000;
 const timeout=120000;
 // Log only fixed phase labels, never source object names, paths or credentials.
@@ -42,7 +43,7 @@ function validateDestination(){
   throw Error('Encrypted Google Drive destination required');
  return base;
 }
-function scheduledQuotaPreflight(base,bytes){
+function backupQuotaPreflight(base,bytes){
  const capacity=JSON.parse(cmd(['about',base+':','--json']));
  const usage=JSON.parse(cmd(['size',crypt+'production-storage/','--json']));
  const reserve=1024*1024*1024;
@@ -50,8 +51,8 @@ function scheduledQuotaPreflight(base,bytes){
  const estimated=bytes+16*1024*1024;
  if(!Number.isSafeInteger(capacity.free)||capacity.free<reserve+estimated||
     !Number.isSafeInteger(usage.bytes)||usage.bytes<0||usage.bytes+estimated>reserve)
-  throw Error('Scheduled Storage quota preflight failed');
- console.log('STORAGE_SCHEDULED_QUOTA_PREFLIGHT=PASSED');
+  throw Error('Storage backup quota preflight failed');
+ console.log('STORAGE_BACKUP_QUOTA_PREFLIGHT=PASSED');
 }
 function validKey(key){
  return typeof key==='string'&&key.length>0&&key.length<=2048&&
@@ -124,7 +125,8 @@ async function main(){
  const drive=validateDestination();
  phase='SOURCE_INVENTORY_AND_RUN_CAP';
  const first=inventory();
- if(scheduled){phase='SCHEDULED_QUOTA_PREFLIGHT';scheduledQuotaPreflight(drive,first.bytes);}
+ phase='BACKUP_QUOTA_PREFLIGHT';
+ backupQuotaPreflight(drive,first.bytes);
  // A unique immutable run namespace; no delete/sync/overwrite of prior backups.
  const archiveRun=new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID()+'/';
  const root=crypt+'production-storage/'+archiveRun;
