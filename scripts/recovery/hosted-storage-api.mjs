@@ -34,6 +34,25 @@ export function createHostedStorageApi({projectRef,confirmationRef,secretKey,ins
   catch{throw Error('Recovery Storage request failed');}
  }
  return {
+  // Provision only an explicitly approved empty private bucket, using the
+  // destination Storage API (never write storage.buckets directly).
+  async createPrivateBucket({bucket,approvedBuckets,quarantineVerified}){
+   if(!Array.isArray(approvedBuckets)||!approvedBuckets.includes(bucket)||
+      quarantineVerified!==true||! /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$/.test(bucket))
+    throw Error('Bucket provisioning refused');
+   const state=await inspectTarget(bucket,'__ksol_recovery_bucket_probe__');
+   if(state?.projectRef!==RECOVERY_REF||state?.quarantineVerified!==true||
+      state?.privateBucket===true||state?.objectAbsent!==true)throw Error('Bucket provisioning refused');
+   // Existing public bucket returns an error; never change an existing bucket.
+   const response=await call('https://'+RECOVERY_REF+'.supabase.co/storage/v1/bucket',{
+    method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({id:bucket,name:bucket,public:false,file_size_limit:limit})});
+   if(!response.ok){await response.body?.cancel().catch(()=>{});throw Error('Private bucket creation failed');}
+   await response.body?.cancel().catch(()=>{});
+   const verified=await inspectTarget(bucket,'__ksol_recovery_bucket_probe__');
+   if(verified?.projectRef!==RECOVERY_REF||verified?.quarantineVerified!==true||
+      verified?.privateBucket!==true||verified?.objectAbsent!==true)throw Error('Private bucket readback failed');
+  },
   async upload({bucket,key,bytes,upsert}){
    const path=objectPath(bucket,key);
    if(upsert!==false||!Buffer.isBuffer(bytes)||bytes.length>limit)throw Error('Upload refused');
