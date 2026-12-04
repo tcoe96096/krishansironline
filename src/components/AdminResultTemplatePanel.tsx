@@ -1,4 +1,5 @@
 import React, {useEffect,useState,useRef} from 'react';
+import {AdminResultLogo} from './AdminResultLogo';
 import {useAuth} from '../context/AuthContext';
 import {requireSupabase} from '../lib/supabase';
 import {canPublishResultTemplate,getPublishedResultTemplate,publishResultTemplate,type ResultTemplateTheme,type ResultTemplateOptions} from '../services/resultTemplateService';
@@ -83,7 +84,7 @@ export function AdminResultTemplatePanel(){
     <h3 className="font-bold text-slate-900">Report Card Template</h3>
     <p className="text-xs text-slate-600">Shared design only. Individual approved result PDFs and student publication are separate.</p>
     {status&&<p role="status" className="text-sm text-slate-600">{status}</p>}
-    {allowed&&readyOwner===user?.id&&<><div className="grid gap-4 md:grid-cols-2">
+    {allowed&&user&&readyOwner===user.id&&<><AdminResultLogo key={user.id} actor={user.id}/><div className="grid gap-4 md:grid-cols-2">
       <div className="space-y-3"><label className="block text-xs font-semibold">Theme<select value={theme} disabled={busy} onChange={e=>setTheme(e.target.value as ResultTemplateTheme)} className="mt-1 block w-full rounded-lg border p-2"><option value="modern">Original KSOL Red–Navy</option><option value="classic">Classic</option><option value="minimal">Minimal</option></select></label>
       {field('brandTitle','Institution heading',80)}{field('tagline','Tagline',110)}{field('footerNote','Footer note',180)}
       {toggle('showLogo','Show KSOL logo')}{theme==='modern'&&toggle('showPortrait','Show portrait watermark')}{toggle('showInstitution','Show school name')}{toggle('showMetrics','Show additional correct-answer count')}

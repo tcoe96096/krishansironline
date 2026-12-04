@@ -82,7 +82,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   useEffect(()=>{
     let current=true;
     if(!profile||profile.user_id!==ownerId||profile.account_status!=='active'||profile.approval_status!=='approved'||profile.deleted_at)return;
-    void requireSupabase().rpc('ksol_my_whatsapp_prompt_pending').then(({data,error})=>{if(current&&!error)setConsentPrompt(data===true);}).catch(()=>{});
+    void Promise.resolve(requireSupabase().rpc('ksol_my_whatsapp_prompt_pending')).then(({data,error})=>{if(current&&!error)setConsentPrompt(data===true);}).catch(()=>{});
     return()=>{current=false;};
   },[ownerId,profile?.user_id,profile?.account_status,profile?.approval_status,profile?.deleted_at]);
   const finishConsentPrompt=async(save:boolean)=>{
@@ -107,7 +107,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     setInvitationTopics([]);
     if(!contact?.opted_in||profile?.user_id!==ownerId)return;
     let current=true;
-    void requireSupabase().rpc('ksol_my_whatsapp_invitation_topics').then(({data,error})=>{
+    void Promise.resolve(requireSupabase().rpc('ksol_my_whatsapp_invitation_topics')).then(({data,error})=>{
       if(current&&!error&&Array.isArray(data))setInvitationTopics(data.map(x=>String(x.scope)));
     }).catch(()=>{});
     return()=>{current=false;};
