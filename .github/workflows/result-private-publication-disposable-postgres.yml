@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'docs/results/result-latest-five-*-20261204-CANDIDATE-DO-NOT-APPLY.sql'
+      - 'scripts/results/package-result-sql-20261128.mjs'
       - 'docs/results/result-barcode-verification-20261204-CANDIDATE-DO-NOT-APPLY.sql'
       - '.github/workflows/result-private-publication-disposable-postgres.yml'
   pull_request:
@@ -123,8 +124,8 @@ jobs:
             '00000000-0000-0000-0000-000000000002'::uuid,'submitted','synthetic-test',i,10,i*10,i,
             '2026-01-02'::timestamptz+i*interval '1 day' FROM generate_series(1,6) i;
           SQL
-            cat docs/results/result-latest-five-snapshot-20261204-CANDIDATE-DO-NOT-APPLY.sql
-            cat docs/results/result-latest-five-approval-20261204-CANDIDATE-DO-NOT-APPLY.sql
+            node scripts/results/package-result-sql-20261128.mjs /tmp/ksol-latest-five-atomic.sql latest-five >&2
+            cat /tmp/ksol-latest-five-atomic.sql
             cat <<'SQL'
           SET ROLE service_role;
           DO $test$
@@ -189,7 +190,6 @@ jobs:
         run: |
           set -euo pipefail
           {
-            cat docs/results/result-barcode-verification-20261204-CANDIDATE-DO-NOT-APPLY.sql
             cat <<'SQL'
           DO $test$
           BEGIN
