@@ -37,8 +37,7 @@ jobs:
           grep -F 'SYN-01' /tmp/ksol-fixed-text.txt
           grep -F 'Synthetic Exam 5' /tmp/ksol-fixed-text.txt
           grep -F '60.0%' /tmp/ksol-fixed-text.txt
-          pdfinfo "$out.prepared.pdf" | grep -E 'Pages: +1
-
+          pdfinfo "$out.prepared.pdf" | grep -E 'Pages: +1$'
           pdftotext -layout "$out.prepared.pdf" /tmp/ksol-fixed-prepared-text.txt
           grep -F 'Valid only when released and verified in your account.' /tmp/ksol-fixed-prepared-text.txt
           grep -F 'DRAFT - NOT ISSUED' /tmp/ksol-fixed-text.txt
