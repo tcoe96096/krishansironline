@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import QRCode from 'qrcode';
+import {getResultLogo} from '../services/resultCardLogo';
 import type {StudentProfile} from '../context/AuthContext';
 import type {TestAttempt} from '../services/testService';
 import {publicHref} from '../data/publicInfo';
@@ -38,11 +39,13 @@ function Barcode({reference}:{reference:string}){
 export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,testTitle}:Props){
  const [ready,setReady]=useState(false);
  const [qr,setQr]=useState('');
+ const [logo,setLogo]=useState<string|null>(null);
  useEffect(()=>{
   let live=true;const img=new Image();
   img.onload=()=>{if(live&&img.naturalWidth===1086&&img.naturalHeight===1514)setReady(true);};
   img.onerror=()=>{if(live)setReady(false);};img.src=artwork;
   void QRCode.toDataURL(new URL(publicHref('results'),window.location.origin).href,{errorCorrectionLevel:'M',margin:4,width:240}).then(value=>{if(live)setQr(value);}).catch(()=>{});
+  void getResultLogo().then(value=>{if(live)setLogo(value);}).catch(()=>{});
   return()=>{live=false;};
  },[]);
  if(!ready||profile.user_id!==studentId)return null;
@@ -60,6 +63,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  {pages.map((page,p)=><figure key={page[0].id} className="mx-auto max-w-3xl">
  <svg viewBox="0 0 1056 1472" width="100%" role="img" aria-label={'Private results report, page '+(p+1)+' of '+pages.length} xmlns="http://www.w3.org/2000/svg">
  <image href={artwork} width="1056" height="1472" preserveAspectRatio="none"/>
+ {logo&&<g><defs><clipPath id={'report-logo-'+page[0].id}><circle cx="136" cy="108" r="99"/></clipPath></defs><circle cx="136" cy="108" r="101" fill="#fff" stroke="#eab308" strokeWidth="3"/><image href={logo} x="37" y="9" width="198" height="198" preserveAspectRatio="xMidYMid meet" clipPath={'url(#report-logo-'+page[0].id+')'}/></g>}
  {text('STUDENT RECORD',840,254,175,19,true,800)}
  {text(profile.student_name,112,328,250,29)}
  {text(course,480,328,225,25)}{text(profile.roll_no,820,328,195,25)}
