@@ -98,7 +98,7 @@ jobs:
               console.log("RELEASE_GATE=NO_GO");
             }catch(error){
               const phase=String(error?.message||"");
-              console.error(/^HOSTED_(STORAGE_RESTORE|ARCHIVE)_PHASE=[A-Z_]+$/.test(phase)?phase:"HOSTED_STORAGE_RESTORE_FAILED");
+              console.error(/^HOSTED_(STORAGE_RESTORE|ARCHIVE)_PHASE=[A-Z_0-9]+$/.test(phase)?phase:"HOSTED_STORAGE_RESTORE_FAILED");
               process.exitCode=2;
             }
           '

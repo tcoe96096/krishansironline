@@ -60,7 +60,7 @@ export function createHostedStorageApi({projectRef,confirmationRef,secretKey,ins
    if(state?.projectRef!==RECOVERY_REF||state?.quarantineVerified!==true||
       state?.privateBucket!==true||state?.objectAbsent!==true)throw Error('Destination refused');
    const result=await call(ROOT+path,{method:'POST',headers:{'content-type':'application/octet-stream','x-upsert':'false'},body:bytes});
-   if(!result.ok){await result.body?.cancel().catch(()=>{});throw Error('Recovery Storage upload failed');}
+   if(!result.ok){await result.body?.cancel().catch(()=>{});throw Error('Recovery Storage upload failed HTTP_'+Number(result.status));}
    await result.body?.cancel().catch(()=>{});
   },
   async download(bucket,key,size){

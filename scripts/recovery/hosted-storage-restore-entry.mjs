@@ -88,20 +88,57 @@ export async function restoreStorage({env=process.env,execute=spawnSync,request=
   if(state.projectRef!==RECOVERY_REF||state.quarantineVerified!==true||!state.objectAbsent)fail('BUCKET_QUARANTINE');
   if(!state.privateBucket)await api.createPrivateBucket({bucket,approvedBuckets:manifest.buckets,quarantineVerified:true});
  }
+ // Read-only inventory first; prioritize only objects still absent.
+ const ordered=[];
+ async function checked(label,fn,retry=true){
+  for(let i=0;i<(retry?3:1);i++){
+   try{return await fn();}catch(e){
+    if(i===(retry?2:0))fail(label);
+    await new Promise(resolve=>setTimeout(resolve,1000*(i+1)));
+   }
+  }
+ }
+ for(const o of manifest.objects){
+  const state=await checked('CATALOG_READ',()=>inspectTarget(o.bucket,o.key));
+  if(state.projectRef!==RECOVERY_REF||!state.quarantineVerified||!state.privateBucket)fail('DESTINATION_QUARANTINE');
+  ordered.push({o,missing:state.objectAbsent});
+ }
+ console.log('RECOVERY_PRESENT_OBJECTS='+ordered.filter(x=>!x.missing).length);
+ console.log('RECOVERY_MISSING_OBJECTS='+ordered.filter(x=>x.missing).length);
+ ordered.sort((a,b)=>Number(b.missing)-Number(a.missing)||b.o.size-a.o.size);
  let count=0,bytes=0;
- for(const o of [...manifest.objects].sort((a,b)=>b.size-a.size)){
+ for(const {o} of ordered){
   let source,restored;
   try{
-   const state=await inspectTarget(o.bucket,o.key);
+   const state=await checked('CATALOG_READ',()=>inspectTarget(o.bucket,o.key));
    if(state.projectRef!==RECOVERY_REF||!state.quarantineVerified||!state.privateBucket)fail('DESTINATION_QUARANTINE');
    if(state.objectAbsent){
-    source=await readArchive(o.id,o.size);
+    source=await checked('SOURCE_ARCHIVE_READ',()=>readArchive(o.id,o.size));
     if(source.length!==o.size||digest(source)!==o.sha256)fail('SOURCE_CHECKSUM');
-    await api.upload({bucket:o.bucket,key:o.key,bytes:source,upsert:false});
+    // Never retry a write blindly. A lost response may follow a completed upload.
+    let uploaded=false;
+    for(let attempt=0;attempt<3;attempt++){
+     const current=await checked('CATALOG_BEFORE_UPLOAD',()=>inspectTarget(o.bucket,o.key));
+     if(current.projectRef!==RECOVERY_REF||!current.quarantineVerified||!current.privateBucket)fail('DESTINATION_QUARANTINE');
+     if(!current.objectAbsent){uploaded=true;break;}
+     try{await api.upload({bucket:o.bucket,key:o.key,bytes:source,upsert:false});uploaded=true;break;}
+     catch(e){
+      const message=String(e?.message||'');
+      if(/HTTP_(400|401|403|413|422)$/.test(message))fail('UPLOAD_'+message.match(/HTTP_(\d+)$/)[1]);
+      if(attempt===2){
+       const final=await checked('CATALOG_AFTER_UPLOAD',()=>inspectTarget(o.bucket,o.key));
+       if(final.projectRef!==RECOVERY_REF||!final.quarantineVerified||!final.privateBucket||final.objectAbsent)fail('UPLOAD_NOT_CONFIRMED');
+       uploaded=true;break;
+      }
+      await new Promise(resolve=>setTimeout(resolve,2000*(attempt+1)));
+     }
+    }
+    if(!uploaded)fail('UPLOAD_NOT_CONFIRMED');
    }
-   restored=await api.download(o.bucket,o.key,o.size);
+   restored=await checked('DESTINATION_READBACK',()=>api.download(o.bucket,o.key,o.size));
    if(restored.length!==o.size||digest(restored)!==o.sha256)fail('DESTINATION_CHECKSUM');
    count++;bytes+=o.size;
+   if(count<=3||count%10===0||count===manifest.objects.length)console.log('RECOVERY_CHECKSUM_VERIFIED_COUNT='+count);
   }finally{if(Buffer.isBuffer(source))source.fill(0);if(Buffer.isBuffer(restored))restored.fill(0);}
  }
  if(count!==82||bytes!==318623041||!raw.equals(read(['cat',ROOT+archiveRun+'manifest.json'])))fail('FINAL_INVENTORY');
