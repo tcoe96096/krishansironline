@@ -190,3 +190,24 @@ export async function getResultPreparationEligibility(attemptId:string):Promise<
   if(error||!['eligible','not_submitted','profile_missing','account_ineligible','record_incomplete','template_missing','not_available'].includes(data))throw new Error('Eligibility not confirmed.');
   return data as ResultPreparationEligibility;
 }
+
+/** Recipient-only verification: hash the selected PDF locally; send only the
+ * reference, current released version and digest. No PDF bytes are uploaded. */
+export async function verifyMyResultCardBarcode(
+  reference: string, expectedVersion: number, pdf: Blob,
+): Promise<boolean> {
+  requireResultFeature();
+  if (!/^\d{20}$/.test(reference) ||
+      !Number.isSafeInteger(expectedVersion) || expectedVersion < 1 || expectedVersion > 2147483647 ||
+      !(pdf instanceof Blob) || pdf.size < 8 || pdf.size > 10485760 ||
+      await pdf.slice(0,5).text() !== '%PDF-') {
+    throw new Error('Invalid barcode or PDF.');
+  }
+  const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', await pdf.arrayBuffer())),
+    b => b.toString(16).padStart(2,'0')).join('');
+  const {data,error} = await requireSupabase().rpc('ksol_verify_my_result_barcode',{
+    p_reference:reference,p_expected_version:expectedVersion,p_pdf_sha256:digest,
+  });
+  if(error || typeof data !== 'boolean')throw new Error('Barcode verification unavailable.');
+  return data;
+}
