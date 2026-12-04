@@ -4,9 +4,11 @@ on:
     branches: [main]
     paths:
       - 'docs/results/result-latest-five-*-20261204-CANDIDATE-DO-NOT-APPLY.sql'
+      - 'docs/results/result-barcode-verification-20261204-CANDIDATE-DO-NOT-APPLY.sql'
       - '.github/workflows/result-private-publication-disposable-postgres.yml'
   pull_request:
     paths:
+      - 'docs/results/result-barcode-verification-20261204-CANDIDATE-DO-NOT-APPLY.sql'
       - 'docs/results/result-private-publication-20261127-CANDIDATE-DO-NOT-APPLY.sql'
       - 'docs/results/result-generation-snapshot-20261127-CANDIDATE-DO-NOT-APPLY.sql'
       - 'tests/fixtures/result-private-publication-disposable-postgres.sql'
@@ -176,3 +178,73 @@ jobs:
           SQL
           } > /tmp/ksol-cumulative.sql
           docker exec -i "$CONTAINER" psql -X -U postgres -d preview_fixture -v ON_ERROR_STOP=1 < /tmp/ksol-cumulative.sql
+
+      - name: Verify recipient barcode integrity
+        env:
+          CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          {
+            cat docs/results/result-barcode-verification-20261204-CANDIDATE-DO-NOT-APPLY.sql
+            cat <<'SQL'
+          DO $test$
+          BEGIN
+            IF has_function_privilege('anon','public.ksol_verify_my_result_barcode(text,integer,text)','EXECUTE')
+              OR NOT has_function_privilege('authenticated','public.ksol_verify_my_result_barcode(text,integer,text)','EXECUTE')
+            THEN RAISE EXCEPTION 'Incorrect barcode RPC grant'; END IF;
+          END;
+          $test$;
+          SET ROLE authenticated;
+          SELECT set_config('test.actor','00000000-0000-0000-0000-000000000002',false);
+          DO $test$
+          BEGIN
+            IF public.ksol_verify_my_result_barcode(repeat('0',20),1,repeat('c',64)) IS DISTINCT FROM false THEN RAISE EXCEPTION 'Unreleased PDF accepted'; END IF;
+          END;
+          $test$;
+          SELECT set_config('test.actor','00000000-0000-0000-0000-000000000001',false);
+          SELECT public.ksol_result_transition('00000000-0000-0000-0000-000000000106',1,'release','00000000-0000-0000-0000-000000000202');
+          SELECT set_config('test.actor','00000000-0000-0000-0000-000000000002',false);
+          DO $test$
+          BEGIN
+            IF public.ksol_verify_my_result_barcode(repeat('0',20),1,repeat('c',64)) IS DISTINCT FROM true THEN RAISE EXCEPTION 'Valid released PDF denied'; END IF;
+            IF public.ksol_verify_my_result_barcode(repeat('0',20),2,repeat('c',64)) IS DISTINCT FROM false
+              OR public.ksol_verify_my_result_barcode(repeat('0',20),1,repeat('d',64)) IS DISTINCT FROM false
+              OR public.ksol_verify_my_result_barcode(repeat('9',20),1,repeat('c',64)) IS DISTINCT FROM false
+              OR public.ksol_verify_my_result_barcode('invalid',1,repeat('c',64)) IS DISTINCT FROM false
+              OR public.ksol_verify_my_result_barcode(NULL,1,repeat('c',64)) IS DISTINCT FROM false
+            THEN RAISE EXCEPTION 'Invalid barcode, version or digest accepted'; END IF;
+          END;
+          $test$;
+          SELECT set_config('test.actor','00000000-0000-0000-0000-000000000003',false);
+          DO $test$
+          BEGIN
+            IF public.ksol_verify_my_result_barcode(repeat('0',20),1,repeat('c',64)) IS DISTINCT FROM false THEN RAISE EXCEPTION 'Foreign account verification allowed'; END IF;
+          END;
+          $test$;
+          RESET ROLE;
+          BEGIN;
+          -- Temporarily simulate two released references sharing the same 64-bit prefix.
+          UPDATE private.ksol_result_release SET state='released',released_at=now(),revoked_at=NULL
+            WHERE attempt_id='00000000-0000-0000-0000-000000000010';
+          SET LOCAL ROLE authenticated;
+          SELECT set_config('test.actor','00000000-0000-0000-0000-000000000002',true);
+          DO $test$
+          BEGIN
+            IF public.ksol_verify_my_result_barcode(repeat('0',20),1,repeat('c',64)) IS DISTINCT FROM false THEN RAISE EXCEPTION 'Ambiguous reference accepted'; END IF;
+          END;
+          $test$;
+          ROLLBACK;
+          SET ROLE authenticated;
+          SELECT set_config('test.actor','00000000-0000-0000-0000-000000000001',false);
+          SELECT public.ksol_result_transition('00000000-0000-0000-0000-000000000106',1,'revoke','00000000-0000-0000-0000-000000000203');
+          SELECT set_config('test.actor','00000000-0000-0000-0000-000000000002',false);
+          DO $test$
+          BEGIN
+            IF public.ksol_verify_my_result_barcode(repeat('0',20),1,repeat('c',64)) IS DISTINCT FROM false THEN RAISE EXCEPTION 'Revoked PDF verified'; END IF;
+          END;
+          $test$;
+          RESET ROLE;
+          SELECT 'BARCODE_RECIPIENT_INTEGRITY_SYNTHETIC_ASSERTIONS_PASSED';
+          SQL
+          } > /tmp/ksol-barcode.sql
+          docker exec -i "$CONTAINER" psql -X -U postgres -d preview_fixture -v ON_ERROR_STOP=1 < /tmp/ksol-barcode.sql
