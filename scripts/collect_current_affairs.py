@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Collect official PIB RSS headlines, never invent facts or translations."""
+import argparse
+import html
+import json
+import re
+import sys
+import unicodedata
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "src/data/automaticCurrentAffairs.ts"
+CURATED = ROOT / "src/data/dailyCurrentAffairs.ts"
+PREFIX = "import type { DailyAffair } from './dailyCurrentAffairs';\n\nexport const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = "
+IST = timezone(timedelta(hours=5, minutes=30))
+FEEDS = {lang: f"https://pib.gov.in/RssMain.aspx?ModId=6&Lang={number}&Regid=3" for lang, number in (("en",1),("hi",2))}
+RULES = [
+ ("Haryana State", r"\bharyana\b|\bkurukshetra\b|\bchandigarh\b|हरियाणा|कुरुक्षेत्र"),
+ ("Awards & Honours", r"\baward(s)?\b|\bhonou?r(s|ed)?\b|पुरस्कार|सम्मान"),
+ ("Appointments & Obituaries", r"\bappointed\b|\bappointment\b|\bpasses away\b|\bcondolences\b|नियुक्ति|निधन"),
+ ("Reports & Indices", r"\bindex\b|\branking\b|\breport\b|\bsurvey\b|सूचकांक|रिपोर्ट|सर्वेक्षण"),
+ ("Government Schemes", r"\bscheme\b|\byojana\b|\bmission\b|योजना|मिशन"),
+ ("Sports", r"\bsport(s)?\b|\bchampionship\b|\bmedal(s)?\b|\bolympic(s)?\b|खेल|पदक|चैंपियनशिप"),
+ ("Important Days", r"\bworld .{1,35} day\b|\binternational .{1,35} day\b|विश्व.{1,35}दिवस|अंतरराष्ट्रीय.{1,35}दिवस"),
+ ("Environment", r"\bclimate\b|\benvironment\b|\bbiodiversity\b|\bforest\b|\bwildlife\b|जलवायु|पर्यावरण|वन्यजीव"),
+ ("Culture", r"\bheritage\b|\bculture\b|\bfestival\b|\bunesco\b|विरासत|संस्कृति|महोत्सव"),
+ ("Economy", r"\beconomy\b|\bbank(ing)?\b|\bgdp\b|\bbudget\b|\btrade\b|\bfinance\b|अर्थव्यवस्था|बैंक|बजट|व्यापार"),
+ ("Education & Science", r"\beducation\b|\bscience\b|\btechnology\b|\bisro\b|\bresearch\b|शिक्षा|विज्ञान|प्रौद्योगिकी|इसरो"),
+ ("Constitution & Polity", r"\bconstitution\b|\bparliament\b|\belection\b|\bsupreme court\b|संविधान|संसद|निर्वाचन"),
+ ("International", r"\bbilateral\b|\binternational\b|\bforeign\b|\bunited nations\b|द्विपक्षीय|अंतरराष्ट्रीय|विदेश"),
+]
+def plain(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", s or ""))).strip()
+
+def official_url(raw):
+    u = urllib.parse.urlsplit(raw.strip())
+    if u.scheme not in ("https","http") or u.hostname not in ("pib.gov.in","www.pib.gov.in") or u.username or u.password or u.port not in (None,443,80):
+        return None
+    q = urllib.parse.parse_qs(u.query)
+    prids = [v for k, values in q.items() if k.lower()=="prid" for v in values]
+    if len(prids)!=1 or not re.fullmatch(r"\d{4,12}",prids[0]):
+        return None
+    return "pib-"+prids[0], urllib.parse.urlunsplit(("https",u.hostname,u.path,u.query,""))
+
+def day(raw):
+    try:
+        dt=parsedate_to_datetime(raw)
+    except (ValueError,TypeError,OverflowError):
+        try: dt=datetime.fromisoformat(raw.replace("Z","+00:00"))
+        except (ValueError,TypeError): return None
+    if not dt: return None
+    if dt.tzinfo is None: dt=dt.replace(tzinfo=IST)
+    return dt.astimezone(IST).date().isoformat()
+
+def parse(data,lang,now):
+    root=ET.fromstring(data)
+    result={}
+    for item in root.findall(".//item"):
+        title=plain(item.findtext("title"))
+        link=official_url(item.findtext("link") or "")
+        date=day(item.findtext("pubDate") or "")
+        if not title or len(title)>500 or not link or not date or not (now-timedelta(days=7)).isoformat() <= date <= now.isoformat():
+            continue
+        if lang=="hi" and not re.search(r"[\u0900-\u097f]",title): continue
+        if lang=="en" and not re.search(r"[A-Za-z]",title): continue
+        key,url=link
+        result[key]={"date":date,"title":title,"url":url}
+    return result
+
+def load(path,marker):
+    text=path.read_text(encoding="utf-8")
+    match=re.search(marker+r"\s*(\[[\s\S]*\]);\s*$",text)
+    if not match: raise ValueError("Unexpected archive format: "+str(path))
+    rows=json.loads(match.group(1))
+    if not isinstance(rows,list) or any(not isinstance(x,dict) or not x.get("id") for x in rows): raise ValueError("Invalid archive")
+    return rows
+
+def norm(s):
+    return re.sub(r"[\W_]+","",unicodedata.normalize("NFKC",s).casefold())
+
+def category(titles):
+    for name,pattern in RULES:
+        if re.search(pattern,titles,re.IGNORECASE): return name
+    return "National"
+
+def collect():
+    today=datetime.now(IST).date()
+    feeds={}
+    for lang,url in FEEDS.items():
+        try:
+            req=urllib.request.Request(url,headers={"User-Agent":"KSOL-Education-RSS/1.0","Accept":"application/rss+xml,application/xml,text/xml"})
+            with urllib.request.urlopen(req,timeout=30) as response:
+                if urllib.parse.urlsplit(response.geturl()).hostname not in ("pib.gov.in","www.pib.gov.in"): raise ValueError("Unexpected feed host")
+                data=response.read(3_000_001)
+            if len(data)>3_000_000 or b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper(): raise ValueError("Unsafe or oversized XML")
+            feeds[lang]=parse(data,lang,today)
+            if not feeds[lang]: raise ValueError("No eligible dated entries")
+            print(f"{lang}: {len(feeds[lang])} eligible releases")
+        except Exception as exc:
+            print(f"{lang} feed unavailable: {exc}",file=sys.stderr)
+            feeds[lang]={}
+    if not any(feeds.values()): raise RuntimeError("No eligible official RSS releases; existing archive unchanged")
+    old=load(OUTPUT,r"export const AUTOMATIC_AFFAIRS: [^\n]+ =")
+    curated=load(CURATED,r"export const DAILY_AFFAIRS: DailyAffair\[\] =")
+    curated_ids={x["id"] for x in curated}
+    for x in curated:
+        link=official_url(x.get("sourceUrl",""))
+        if link: curated_ids.add(link[0])
+    curated_titles={norm(v) for x in curated for v in x.get("title",{}).values()}
+    rows={x["id"]:x for x in old}
+    changed=0
+    for key in sorted(set(feeds["en"])|set(feeds["hi"])):
+        if key in curated_ids: continue
+        pair={lang:feed[key] for lang,feed in feeds.items() if key in feed}
+        if any(norm(x["title"]) in curated_titles for x in pair.values()): continue
+        prior=rows.get(key)
+        if prior:
+            for lang in prior["languages"]:
+                if lang not in pair:
+                    pair[lang]={"date":prior["date"],"title":prior["title"][lang],"url":prior["sourceLinks"][lang]}
+        if len({x["date"] for x in pair.values()})!=1:
+            print("Conflicting source dates; skipping",key)
+            continue
+        first=pair.get("en") or pair["hi"]
+        title={lang:(pair[lang]["title"] if lang in pair else first["title"]) for lang in FEEDS}
+        row={"id":key,"date":first["date"],"category":category(" ".join(x["title"] for x in pair.values())),
+             "title":title,"summary":{"en":"Read the original official release for details.","hi":"विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"},
+             "relevance":{"en":"Automatically collected official headline; topic classification is rule-based.","hi":"स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"},
+             "source":"PIB — official RSS","sourceUrl":first["url"],"automatic":True,
+             "languages":sorted(pair),"sourceLinks":{lang:pair[lang]["url"] for lang in sorted(pair)}}
+        if prior!=row:
+            rows[key]=row
+            changed+=1
+    allrows=sorted(rows.values(),key=lambda x:(x["date"],x["id"]),reverse=True)
+    if changed:
+        temp=OUTPUT.with_suffix(".tmp")
+        temp.write_text(PREFIX+json.dumps(allrows,ensure_ascii=False,indent=2)+";\n",encoding="utf-8")
+        temp.replace(OUTPUT)
+    print(f"Changed {changed}; archive contains {len(allrows)} automatic headlines; curated archive untouched.")
+    return changed
+
+def self_test():
+    from datetime import date
+    fixture=b'<rss><channel><item><title>Science award</title><link>https://pib.gov.in/PressReleasePage.aspx?PRID=1234567</link><pubDate>Sat, 05 Dec 2026 07:00:00 +0530</pubDate></item><item><title>Bad</title><link>https://example.com/?PRID=1234568</link><pubDate>Sat, 05 Dec 2026 07:00:00 +0530</pubDate></item></channel></rss>'
+    rows=parse(fixture,"en",date(2026,12,5))
+    assert list(rows)==["pib-1234567"]
+    assert rows["pib-1234567"]["date"]=="2026-12-05"
+    assert category("Science award")=="Awards & Honours"
+    assert not parse(fixture,"hi",date(2026,12,5))
+    assert not parse(fixture,"en",date(2026,12,4))
+    assert official_url("https://pib.gov.in.evil.example/?PRID=1234567") is None
+    assert official_url("https://pib.gov.in/?PRID=1234567&PRID=1234568") is None
+    print("RSS parser, dates, domain validation and classification tests passed.")
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--self-test",action="store_true")
+    args=parser.parse_args()
+    if args.self_test: self_test()
+    else: collect()
