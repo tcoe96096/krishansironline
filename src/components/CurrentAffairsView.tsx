@@ -70,16 +70,18 @@ const periodLabel = (key: string, edition: Edition, en: boolean) => {
 };
 type StudyMode = 'news'|'gk'|'one'|'mcq'|'exam'|'notes';
 // Device-local study state; no identity, contact information or server writes.
-type StudyProgress={savedNews:string[];savedQuestions:string[];readNews:string[];attempts:Record<string,boolean>};
+type StudyProgress={savedNews:string[];savedQuestions:string[];readNews:string[];attempts:Record<string,boolean>;dailyTarget:number;dailyDate:string;dailyQuestions:string[]};
+const studyDay=()=>new Date(Date.now()+330*60000).toISOString().slice(0,10);
+const dailyTargets=[10,20,30,50,100];
 const STUDY_KEY='ksol-current-affairs-study-v1';
-const emptyProgress=():StudyProgress=>({savedNews:[],savedQuestions:[],readNews:[],attempts:{}});
+const emptyProgress=():StudyProgress=>({savedNews:[],savedQuestions:[],readNews:[],attempts:{},dailyTarget:20,dailyDate:studyDay(),dailyQuestions:[]});
 function loadStudyProgress():StudyProgress{
   try{
     const raw=JSON.parse(window.localStorage.getItem(STUDY_KEY)||'null');
     if(!raw||typeof raw!=='object')return emptyProgress();
     const ids=(value:unknown):string[]=>Array.isArray(value)?[...new Set(value.filter((v):v is string=>typeof v==='string'&&v.length<=250))].slice(0,20000):[];
     const attempts=raw.attempts&&typeof raw.attempts==='object'&&!Array.isArray(raw.attempts)?Object.fromEntries(Object.entries(raw.attempts).filter(([key,value])=>key.length<=250&&typeof value==='boolean').slice(0,20000)) as Record<string,boolean>:{};
-    return {savedNews:ids(raw.savedNews),savedQuestions:ids(raw.savedQuestions),readNews:ids(raw.readNews),attempts};
+    return {savedNews:ids(raw.savedNews),savedQuestions:ids(raw.savedQuestions),readNews:ids(raw.readNews),attempts,dailyTarget:dailyTargets.includes(raw.dailyTarget)?raw.dailyTarget:20,dailyDate:raw.dailyDate===studyDay()?raw.dailyDate:studyDay(),dailyQuestions:raw.dailyDate===studyDay()?ids(raw.dailyQuestions):[]};
   }catch{return emptyProgress();}
 }
 
@@ -90,6 +92,9 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
   const [progress,setProgress]=useState<StudyProgress>(loadStudyProgress);
   const [storageUnavailable,setStorageUnavailable]=useState(false);
   const [savedOnly,setSavedOnly]=useState(false);
+  const [mistakeSession,setMistakeSession]=useState<Set<string>|null>(null);
+  const [today,setToday]=useState(studyDay);
+  useEffect(()=>{const timer=window.setInterval(()=>setToday(studyDay()),30000);return()=>window.clearInterval(timer);},[]);
   useEffect(()=>{
     try{window.localStorage.setItem(STUDY_KEY,JSON.stringify(progress));setStorageUnavailable(false);}
     catch{setStorageUnavailable(true);}
@@ -99,7 +104,11 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
   const readIds=useMemo(()=>new Set(progress.readNews),[progress.readNews]);
   const toggleSaved=(kind:'savedNews'|'savedQuestions',id:string)=>setProgress(prev=>({...prev,[kind]:prev[kind].includes(id)?prev[kind].filter(value=>value!==id):[...prev[kind],id]}));
   const toggleRead=(id:string)=>setProgress(prev=>({...prev,readNews:prev.readNews.includes(id)?prev.readNews.filter(value=>value!==id):[...prev.readNews,id]}));
-  const recordAttempt=(id:string,correct:boolean)=>setProgress(prev=>({...prev,attempts:{...prev.attempts,[id]:correct}}));
+  const recordAttempts=(completed:Record<string,boolean>)=>{
+    const day=studyDay();setToday(day);
+    setProgress(prev=>({...prev,attempts:{...prev.attempts,...completed},dailyDate:day,dailyQuestions:[...new Set([...(prev.dailyDate===day?prev.dailyQuestions:[]),...Object.keys(completed)])]}));
+  };
+  const recordAttempt=(id:string,correct:boolean)=>recordAttempts({[id]:correct});
   const [category, setCategory] = useState('all');
   const [mode,setMode] = useState<StudyMode>(()=>section&&(['gk','one','mcq','exam','notes'] as string[]).includes(section)?section as StudyMode:'news');
   const [exam,setExam] = useState('all');
@@ -123,7 +132,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
   const [date, setDate] = useState('latest');
   const chooseMode=(next:StudyMode)=>{
     if(onSectionChange){onSectionChange(next==='news'?edition:next);return;}
-    setMode(next);setQuiz(null);setSavedOnly(false);setCategory('all');setSearch('');setLimit(30);
+    setMode(next);setQuiz(null);setSavedOnly(false);setMistakeSession(null);setCategory('all');setSearch('');setLimit(30);
   };
   const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(30);
@@ -196,7 +205,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
     ? [...(practiceKind!=='current'?staticBank:[]),...(practiceKind!=='static'?periodPractice:[])]
     : staticBank,[interactivePractice,practiceKind,staticBank,periodPractice]);
   const gkItems=useMemo(()=>practiceBank.filter(item=>!interactivePractice||exam==='all'||('automatic' in item?includeGeneralCurrent:item.exams.includes(exam))),[practiceBank,interactivePractice,exam,includeGeneralCurrent]);
-  const visibleGK=useMemo(()=>gkItems.filter(item=>(!savedOnly||savedQuestionIds.has(item.id))&&(category==='all'||item.category===category)&&(!query||[item.question.en,item.question.hi,item.explanation.en,item.explanation.hi,item.category].join(' ').toLowerCase().includes(query))),[gkItems,category,query,savedOnly,savedQuestionIds]);
+  const visibleGK=useMemo(()=>gkItems.filter(item=>(!savedOnly||savedQuestionIds.has(item.id))&&(!mistakeSession||mistakeSession.has(item.id))&&(category==='all'||item.category===category)&&(!query||[item.question.en,item.question.hi,item.explanation.en,item.explanation.hi,item.category].join(' ').toLowerCase().includes(query))),[gkItems,category,query,savedOnly,savedQuestionIds,mistakeSession]);
   const startQuiz = () => {
     if(!visibleGK.length)return;
     const candidates=[...visibleGK];
@@ -222,8 +231,13 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
     (!query||[item.title.en,item.title.hi,item.summary.en,item.summary.hi,item.category].join(' ').toLowerCase().includes(query))
   ),[editionItems,category,query,savedOnly,savedNewsIds]);
   const showSaved=()=>{
-    setSavedOnly(value=>!value);setCategory('all');setSearch('');setLimit(30);setQuiz(null);
+    setSavedOnly(value=>!value);setMistakeSession(null);setCategory('all');setSearch('');setLimit(30);setQuiz(null);
     if(!savedOnly){setDate('all');setDetailOnly(false);setPracticeKind('all');setPracticeDate('all');setExam('all');}
+  };
+  const showMistakes=()=>{
+    const wrong=new Set(Object.entries(progress.attempts).filter(([,correct])=>!correct).map(([id])=>id));
+    setMistakeSession(mistakeSession?null:wrong);setSavedOnly(false);setCategory('all');setSearch('');setLimit(30);setQuiz(null);setAnswers({});
+    setPracticeKind('all');setPracticeDate('all');setExam('all');
   };
   const answerPractice=(item:GKEntry|AutomaticQuestion,index:number)=>{
     if(answers[item.id]!==undefined)return;
@@ -235,12 +249,14 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
     if(last){
       const completed:Record<string,boolean>={};
       for(const question of activeQuiz.questions)if(activeQuiz.responses[question.id]!==undefined)completed[question.id]=activeQuiz.responses[question.id]===question.correct;
-      setProgress(prev=>({...prev,attempts:{...prev.attempts,...completed}}));
+      recordAttempts(completed);
     }
     setQuiz(prev=>prev?{...prev,index:Math.min(prev.index+1,prev.questions.length-1),finished:last}:prev);
   };
   const attemptCount=Object.keys(progress.attempts).length;
   const correctCount=Object.values(progress.attempts).filter(Boolean).length;
+  const dailyCount=progress.dailyDate===today?progress.dailyQuestions.length:0;
+  const availableMistakes=[...staticBank,...sourcePractice].filter(q=>progress.attempts[q.id]===false).length;
   const printNotes = () => {
     const win = window.open('', '_blank');
     if (!win) { window.alert(en?'Allow pop-ups to print or save notes.':'नोट्स के लिए पॉप-अप की अनुमति दें।'); return; }
@@ -288,7 +304,10 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
         </div>}
         <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-sky-100 bg-white p-2.5 text-xs">
           <button type="button" aria-pressed={savedOnly} onClick={showSaved} className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 font-bold ${savedOnly?'bg-sky-900 text-white':'bg-sky-50 text-sky-900'}`}><Bookmark aria-hidden="true" className="h-4 w-4" fill={savedOnly?'currentColor':'none'}/>{en?'Saved':'सहेजे हुए'} ({isGK?progress.savedQuestions.length:progress.savedNews.length})</button>
+          {interactivePractice&&<button type="button" aria-pressed={!!mistakeSession} onClick={showMistakes} className={`inline-flex min-h-9 items-center rounded-lg px-3 font-bold ${mistakeSession?'bg-rose-800 text-white':'bg-rose-50 text-rose-800'}`}>{en?'Mistake notebook':'गलत प्रश्नों की कॉपी'} ({availableMistakes})</button>}
           <details className="min-w-0 flex-1"><summary className="cursor-pointer font-semibold text-sky-900">{en?'My study progress':'मेरी अध्ययन प्रगति'}</summary><div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-slate-600"><span>{en?'Read':'पढ़े'}: {progress.readNews.length}</span><span>{en?'Practised':'अभ्यास'}: {attemptCount}</span><span>{en?'Latest correct':'अंतिम सही'}: {correctCount}/{attemptCount}</span><span>{en?'Latest accuracy':'अंतिम शुद्धता'}: {attemptCount?Math.round(correctCount*100/attemptCount):0}%</span></div><p className="mt-1 text-slate-500">{en?'Saved on this browser only; shared-device users share this record. No account sync.':'केवल इस ब्राउज़र में सुरक्षित; साझा डिवाइस पर रिकॉर्ड भी साझा है। खाते से सिंक नहीं होता।'}</p></details>
+          <div className="w-full rounded-lg bg-slate-50 p-2.5"><div className="flex flex-wrap items-center justify-between gap-2"><span className="font-bold text-sky-900">{en?'Daily question target':'दैनिक प्रश्न लक्ष्य'} · {dailyCount}/{progress.dailyTarget}</span><label className="flex items-center gap-1 text-slate-600">{en?'Target':'लक्ष्य'} <select value={progress.dailyTarget} onChange={e=>setProgress(prev=>({...prev,dailyTarget:Number(e.target.value)}))} className="rounded border border-slate-300 bg-white px-2 py-1.5">{dailyTargets.map(n=><option key={n} value={n}>{n}</option>)}</select></label></div><progress aria-label={en?'Daily question target progress':'दैनिक प्रश्न लक्ष्य प्रगति'} value={Math.min(dailyCount,progress.dailyTarget)} max={progress.dailyTarget} className="mt-2 h-2 w-full accent-sky-900"/><p className="mt-1 text-slate-600">{dailyCount>=progress.dailyTarget?(en?'Daily target completed!':'दैनिक लक्ष्य पूरा हुआ!'):(en?'Unique questions answered today · India time':'आज हल किए अलग-अलग प्रश्न · भारतीय समय')}</p></div>
+          {mistakeSession&&<p className="w-full text-rose-800">{en?'Review the questions that were wrong when you opened this notebook. Correct answers clear them from the next review.':'इस कॉपी को खोलते समय गलत रहे प्रश्नों का अभ्यास करें। सही उत्तर देने पर अगली समीक्षा से हटेंगे।'}</p>}
           {savedOnly&&<p className="w-full text-slate-500">{en?'Saved items matching this study mode, language and filters.':'इस अध्ययन विकल्प, भाषा और फ़िल्टर में उपलब्ध सहेजी सामग्री।'}</p>}
           {storageUnavailable&&<p role="status" className="w-full text-amber-800">{en?'Browser storage unavailable; changes may be lost after leaving this page.':'ब्राउज़र स्टोरेज उपलब्ध नहीं; पेज छोड़ने पर बदलाव खो सकते हैं।'}</p>}
         </div>
@@ -327,7 +346,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
             </select>}
             {interactivePractice && <select aria-label={en?'Select exam':'परीक्षा चुनें'} value={exam} onChange={e=>{setExam(e.target.value);setQuiz(null);setLimit(30);}} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">{['all','HSSC','HPSC','CET','HTET','SSC','UPSC'].map(x=><option key={x} value={x}>{x==='all'?(en?'All exams':'सभी परीक्षाएँ'):x}</option>)}</select>}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"><span aria-live="polite">{isGK?visibleGK.length:filtered.length} {en?(isGK?'matching questions':'matching updates'):(isGK?'मिलते प्रश्न':'मिलते समाचार')}</span><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{setSavedOnly(false);setCategory('all');setSearch('');setDate('latest');setDetailOnly(false);setExam('all');setPracticeKind('all');setPracticeDate('all');setQuiz(null);setLimit(30);}}>{en?'Reset filters':'फ़िल्टर रीसेट'}</button></div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"><span aria-live="polite">{isGK?visibleGK.length:filtered.length} {en?(isGK?'matching questions':'matching updates'):(isGK?'मिलते प्रश्न':'मिलते समाचार')}</span><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{setSavedOnly(false);setMistakeSession(null);setCategory('all');setSearch('');setDate('latest');setDetailOnly(false);setExam('all');setPracticeKind('all');setPracticeDate('all');setQuiz(null);setLimit(30);}}>{en?'Reset filters':'फ़िल्टर रीसेट'}</button></div>
         </div>
         {isGK ? <div className="space-y-3">
           {interactivePractice && <div className="flex flex-wrap gap-2 items-center bg-white border rounded-lg p-3 text-xs">
