@@ -2,7 +2,7 @@
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {archiveEnvironment,createHostedArchiveReader} from './hosted-archive-reader.mjs';
-import {discoverLatestVerifiedDatabaseArchive,stageHostedDatabaseArchive} from './hosted-database-archive.mjs';
+import {stageHostedDatabaseArchive} from './hosted-database-archive.mjs';
 import {validateManifest,selectArchiveRun} from './verify-production-storage-archive.mjs';
 import {storageMetadataMatches} from './reconcile-production-storage-metadata.mjs';
 import {createHostedCatalogInspector} from './hosted-catalog-inspector.mjs';
@@ -53,22 +53,25 @@ export async function restoreStorage({env=process.env,execute=spawnSync,request=
   if(r.error||r.status!==0||!Buffer.isBuffer(r.stdout)||r.stdout.length>maxBuffer)fail('ARCHIVE_READ');
   return r.stdout;
  }
- // Only the independently verified 4 December 16:14 UTC backup run.
- // Never silently select a different archive if more than one candidate exists.
+ // Explicit independent approval pins the exact backup pair; never select latest for a write.
+ const approvedRun=env.KSOL_HOSTED_STORAGE_ARCHIVE_RUN;
+ const manifestDigest=env.KSOL_HOSTED_STORAGE_MANIFEST_SHA256;
+ const markerName=env.KSOL_HOSTED_DATABASE_MARKER;
+ const expectedDigest=env.KSOL_HOSTED_DATABASE_SHA256;
+ const expectedCount=env.KSOL_HOSTED_STORAGE_OBJECT_COUNT;
+ if(!approvedRun||!markerName||!/^\d{1,5}$/.test(expectedCount||'')||
+    !/^[a-f0-9]{64}$/.test(manifestDigest||'')||!/^[a-f0-9]{64}$/.test(expectedDigest||''))fail('EXACT_PAIR_APPROVAL');
  const runs=read(['lsf',ROOT,'--dirs-only'],1024*1024).toString('utf8').split(/\r?\n/);
- const approved=runs.filter(s=>/^2026-12-04T16-1[4-9]-/.test(s));
- if(approved.length!==1)fail('APPROVED_STORAGE_ARCHIVE');
- const archiveRun=selectArchiveRun(runs,approved[0]);
+ const archiveRun=selectArchiveRun(runs,approvedRun);
  const raw=read(['cat',ROOT+archiveRun+'manifest.json']);
+ if(digest(raw)!==manifestDigest)fail('MANIFEST_DIGEST');
  const manifest=JSON.parse(raw.toString('utf8'));
  const ids=validateManifest(manifest);
- if(manifest.buckets.length!==6||manifest.objects.length!==82||manifest.bytes!==318623041||manifest.objects.some(o=>o.size>LIMIT))fail('STORAGE_INVENTORY');
+ if(String(manifest.objects.length)!==expectedCount||manifest.objects.some(o=>o.size>LIMIT))fail('STORAGE_INVENTORY');
  const files=read(['lsf',ROOT+archiveRun+'objects/','--files-only'],1024*1024).toString('utf8').split(/\r?\n/).filter(Boolean);
  if(files.length!==ids.size||new Set(files).size!==ids.size||files.some(n=>!ids.has(n)))fail('ARCHIVE_INVENTORY');
  // Compare the actual archived DB storage rows, not current source counts.
- const selected=discoverLatestVerifiedDatabaseArchive({env,execute});
- if(!/^ksol-production-2026-12-04T14-3[789]-/.test(selected.markerName))fail('APPROVED_DATABASE_ARCHIVE');
- const pair=stageHostedDatabaseArchive({...selected,env,execute,consume:({bytes})=>{
+ const pair=stageHostedDatabaseArchive({markerName,expectedDigest,env,execute,consumeScope:'VERIFIED_STORAGE_PAIR_ONLY',consume:({bytes})=>{
   const metadata={};
   for(const table of ['buckets','objects']){
    const r=execute('pg_restore',['--data-only','--schema=storage','--table='+table,'--no-owner','--no-acl','--file=-'],{env:{PATH:env.PATH},input:bytes,timeout:120000,maxBuffer:16*1024*1024,stdio:['pipe','pipe','pipe']});
@@ -104,6 +107,6 @@ export async function restoreStorage({env=process.env,execute=spawnSync,request=
    count++;bytes+=o.size;
   }finally{if(Buffer.isBuffer(source))source.fill(0);if(Buffer.isBuffer(restored))restored.fill(0);}
  }
- if(count!==82||bytes!==318623041||!raw.equals(read(['cat',ROOT+archiveRun+'manifest.json'])))fail('FINAL_INVENTORY');
+ if(count!==manifest.objects.length||bytes!==manifest.bytes||!raw.equals(read(['cat',ROOT+archiveRun+'manifest.json'])))fail('FINAL_INVENTORY');
  return {verifiedObjects:count,verifiedBytes:bytes,scope:'PRIVATE_STORAGE_BYTES_ONLY',releaseGate:'NO_GO'};
 }
