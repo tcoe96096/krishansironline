@@ -85,8 +85,8 @@ function loadStudyProgress():StudyProgress{
   }catch{return emptyProgress();}
 }
 
-interface CurrentAffairsProps { section?:string; onSectionChange?:(section:string)=>void }
-export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSectionChange}) => {
+interface CurrentAffairsProps { section?:string; siteLogo?:string|null; onSectionChange?:(section:string)=>void }
+export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteLogo,onSectionChange}) => {
   const { language } = useLanguage();
   const en = language === 'en';
   const [progress,setProgress]=useState<StudyProgress>(loadStudyProgress);
@@ -319,7 +319,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
     const topic=categories.find(c=>c[0]===category)?.[en?1:2]||category;
     const groups=categories.filter(c=>c[0]!=='all').map(c=>({label:c[en?1:2],items:filtered.filter(item=>item.category===c[0])})).filter(g=>g.items.length);
     const cover=add('section','',doc.body,'cover');
-    const logo=doc.createElement('img');logo.src=new URL(import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png',window.location.origin).href;logo.alt='KSOL';logo.onerror=()=>{logo.style.display='none';};cover.appendChild(logo);
+    if(siteLogo){const logo=doc.createElement('img');logo.src=new URL(siteLogo,window.location.origin).href;logo.alt='KSOL';logo.onerror=()=>{logo.style.display='none';};cover.appendChild(logo);}
     add('div','Krishan Sir Online Learning',cover,'brand');
     add('div','',cover,'rule');
     add('h1',en?'Current Affairs & General Awareness':'करेंट अफेयर्स एवं सामान्य जागरूकता',cover);
