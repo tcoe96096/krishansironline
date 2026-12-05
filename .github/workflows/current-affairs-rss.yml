@@ -10,6 +10,7 @@ on:
       - 'scripts/collect_current_affairs.py'
       - 'scripts/merge_automatic_affairs.py'
       - 'scripts/backfill_current_affairs.py'
+      - 'scripts/link_current_affairs_languages.py'
 permissions:
   contents: write
   actions: write
@@ -20,7 +21,7 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main' && vars.KSOL_RSS_ENABLED != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout latest main
         uses: actions/checkout@v4
@@ -37,6 +38,10 @@ jobs:
         timeout-minutes: 8
         continue-on-error: true
         run: python3 scripts/backfill_current_affairs.py
+      - name: Match official bilingual releases
+        timeout-minutes: 4
+        continue-on-error: true
+        run: python3 scripts/link_current_affairs_languages.py
       - name: Save only independent current affairs archive
         run: |
           set -euo pipefail
