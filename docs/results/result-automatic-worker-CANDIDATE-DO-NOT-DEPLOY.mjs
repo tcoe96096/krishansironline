@@ -11,7 +11,7 @@ export async function prepareNextResult(backend,render){
  let uploadStarted=false;
  try{
   const snapshot=await backend.snapshot(job);
-  const design=await backend.design();
+  const design=await backend.design(snapshot);
   if(snapshot?.attemptId!==job.attemptId||!UUID.test(snapshot.studentId)||!Number.isSafeInteger(design?.version)||design.version<1||snapshot.templateVersion!==design.version||snapshot.examinations?.[0]?.attemptId!==job.attemptId)throw Error('Invalid snapshot');
   const artifact=await render(snapshot,design);
   if(artifact?.attemptId!==job.attemptId||artifact.templateVersion!==design.version||!pdf(artifact.bytes)||!SHA.test(artifact.sha256)||await hash(artifact.bytes)!==artifact.sha256)throw Error('Invalid PDF');
