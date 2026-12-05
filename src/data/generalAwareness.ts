@@ -2719,5 +2719,661 @@ export const GK_ENTRIES: GKEntry[] = [
       "CET",
       "HTET"
     ]
+  },
+  {
+    "id": "gk-geo-area-rank",
+    "category": "National",
+    "question": {
+      "en": "What is India's world rank by area?",
+      "hi": "क्षेत्रफल के आधार पर भारत का विश्व में कौन-सा स्थान है?"
+    },
+    "options": [
+      {
+        "en": "7th",
+        "hi": "सातवाँ"
+      },
+      {
+        "en": "5th",
+        "hi": "पाँचवाँ"
+      },
+      {
+        "en": "6th",
+        "hi": "छठा"
+      },
+      {
+        "en": "8th",
+        "hi": "आठवाँ"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "India ranks seventh by geographical area.",
+      "hi": "भारत क्षेत्रफल में सातवें स्थान पर है।"
+    },
+    "source": "Government of India — India Fact Sheet",
+    "sourceUrl": "https://www.hcicolombo.gov.in/page.php?id=fact-sheet-india",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-geo-mainland-lat",
+    "category": "National",
+    "question": {
+      "en": "What is the latitudinal extent of mainland India?",
+      "hi": "भारत की मुख्य भूमि का अक्षांशीय विस्तार क्या है?"
+    },
+    "options": [
+      {
+        "en": "6°4′ N–37°6′ N",
+        "hi": "6°4′ उ.–37°6′ उ."
+      },
+      {
+        "en": "8°4′ S–37°6′ N",
+        "hi": "8°4′ द.–37°6′ उ."
+      },
+      {
+        "en": "10°4′ N–40°6′ N",
+        "hi": "10°4′ उ.–40°6′ उ."
+      },
+      {
+        "en": "8°4′ N–37°6′ N",
+        "hi": "8°4′ उ.–37°6′ उ."
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "The mainland spans 8°4′ N to 37°6′ N.",
+      "hi": "मुख्य भूमि 8°4′ उत्तरी से 37°6′ उत्तरी अक्षांश तक है।"
+    },
+    "source": "Government of India — India Fact Sheet",
+    "sourceUrl": "https://www.hcicolombo.gov.in/page.php?id=fact-sheet-india",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-geo-long",
+    "category": "National",
+    "question": {
+      "en": "What is India's longitudinal extent?",
+      "hi": "भारत का देशांतरीय विस्तार क्या है?"
+    },
+    "options": [
+      {
+        "en": "68°7′ W–97°25′ W",
+        "hi": "68°7′ प.–97°25′ प."
+      },
+      {
+        "en": "70°7′ E–100°25′ E",
+        "hi": "70°7′ पू.–100°25′ पू."
+      },
+      {
+        "en": "68°7′ E–97°25′ E",
+        "hi": "68°7′ पू.–97°25′ पू."
+      },
+      {
+        "en": "60°7′ E–90°25′ E",
+        "hi": "60°7′ पू.–90°25′ पू."
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "India extends between 68°7′ E and 97°25′ E.",
+      "hi": "भारत 68°7′ पूर्वी से 97°25′ पूर्वी देशांतर तक है।"
+    },
+    "source": "Government of India — India Fact Sheet",
+    "sourceUrl": "https://www.hcicolombo.gov.in/page.php?id=fact-sheet-india",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-geo-hemisphere",
+    "category": "National",
+    "question": {
+      "en": "In which hemisphere is India entirely situated relative to the equator?",
+      "hi": "भूमध्य रेखा के सापेक्ष भारत पूरी तरह किस गोलार्ध में स्थित है?"
+    },
+    "options": [
+      {
+        "en": "Neither",
+        "hi": "कोई नहीं"
+      },
+      {
+        "en": "Northern",
+        "hi": "उत्तरी"
+      },
+      {
+        "en": "Southern",
+        "hi": "दक्षिणी"
+      },
+      {
+        "en": "Both",
+        "hi": "दोनों"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "India lies north of the equator.",
+      "hi": "भारत भूमध्य रेखा के उत्तर में है।"
+    },
+    "source": "Government of India — India Fact Sheet",
+    "sourceUrl": "https://www.hcicolombo.gov.in/page.php?id=fact-sheet-india",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-geo-ns",
+    "category": "National",
+    "question": {
+      "en": "Approximately how far does mainland India extend north to south?",
+      "hi": "भारत की मुख्य भूमि का उत्तर-दक्षिण विस्तार लगभग कितना है?"
+    },
+    "options": [
+      {
+        "en": "3,214 km",
+        "hi": "3,214 किमी"
+      },
+      {
+        "en": "2,933 km",
+        "hi": "2,933 किमी"
+      },
+      {
+        "en": "2,000 km",
+        "hi": "2,000 किमी"
+      },
+      {
+        "en": "4,500 km",
+        "hi": "4,500 किमी"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "The north–south extent is about 3,214 km.",
+      "hi": "उत्तर-दक्षिण विस्तार लगभग 3,214 किमी है।"
+    },
+    "source": "Government of India — India Fact Sheet",
+    "sourceUrl": "https://www.hcicolombo.gov.in/page.php?id=fact-sheet-india",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-geo-ew",
+    "category": "National",
+    "question": {
+      "en": "Approximately how far does India extend east to west?",
+      "hi": "भारत का पूर्व-पश्चिम विस्तार लगभग कितना है?"
+    },
+    "options": [
+      {
+        "en": "3,214 km",
+        "hi": "3,214 किमी"
+      },
+      {
+        "en": "1,500 km",
+        "hi": "1,500 किमी"
+      },
+      {
+        "en": "4,000 km",
+        "hi": "4,000 किमी"
+      },
+      {
+        "en": "2,933 km",
+        "hi": "2,933 किमी"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "The east–west extent is about 2,933 km.",
+      "hi": "पूर्व-पश्चिम विस्तार लगभग 2,933 किमी है।"
+    },
+    "source": "Government of India — India Fact Sheet",
+    "sourceUrl": "https://www.hcicolombo.gov.in/page.php?id=fact-sheet-india",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-wetlands-purpose",
+    "category": "Environment",
+    "question": {
+      "en": "Which ecosystems are the focus of the Ramsar Convention?",
+      "hi": "रामसर अभिसमय किन पारिस्थितिक तंत्रों पर केंद्रित है?"
+    },
+    "options": [
+      {
+        "en": "Alpine glaciers",
+        "hi": "पर्वतीय हिमनद"
+      },
+      {
+        "en": "Dry grasslands only",
+        "hi": "केवल शुष्क घासभूमि"
+      },
+      {
+        "en": "Wetlands",
+        "hi": "आर्द्रभूमि"
+      },
+      {
+        "en": "Deserts",
+        "hi": "मरुस्थल"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "The treaty supports wetland conservation and wise use.",
+      "hi": "यह संधि आर्द्रभूमि संरक्षण और विवेकपूर्ण उपयोग पर केंद्रित है।"
+    },
+    "source": "Convention on Wetlands",
+    "sourceUrl": "https://www.ramsar.org/about-convention-wetlands",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-wetlands-adopt",
+    "category": "Environment",
+    "question": {
+      "en": "In which year was the Ramsar Convention adopted?",
+      "hi": "रामसर अभिसमय किस वर्ष अपनाया गया?"
+    },
+    "options": [
+      {
+        "en": "2015",
+        "hi": "2015"
+      },
+      {
+        "en": "1971",
+        "hi": "1971"
+      },
+      {
+        "en": "1975",
+        "hi": "1975"
+      },
+      {
+        "en": "1992",
+        "hi": "1992"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "The convention was adopted in 1971.",
+      "hi": "अभिसमय 1971 में अपनाया गया।"
+    },
+    "source": "Convention on Wetlands",
+    "sourceUrl": "https://www.ramsar.org/about-convention-wetlands",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-wetlands-country",
+    "category": "Environment",
+    "question": {
+      "en": "In which country was the Ramsar Convention adopted?",
+      "hi": "रामसर अभिसमय किस देश में अपनाया गया?"
+    },
+    "options": [
+      {
+        "en": "Iran",
+        "hi": "ईरान"
+      },
+      {
+        "en": "India",
+        "hi": "भारत"
+      },
+      {
+        "en": "France",
+        "hi": "फ्रांस"
+      },
+      {
+        "en": "Brazil",
+        "hi": "ब्राजील"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Ramsar is a city in Iran.",
+      "hi": "रामसर ईरान का नगर है।"
+    },
+    "source": "Convention on Wetlands",
+    "sourceUrl": "https://www.ramsar.org/about-convention-wetlands",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-wetlands-force",
+    "category": "Environment",
+    "question": {
+      "en": "In which year did the Ramsar Convention enter into force?",
+      "hi": "रामसर अभिसमय किस वर्ष प्रभावी हुआ?"
+    },
+    "options": [
+      {
+        "en": "1971",
+        "hi": "1971"
+      },
+      {
+        "en": "1985",
+        "hi": "1985"
+      },
+      {
+        "en": "1993",
+        "hi": "1993"
+      },
+      {
+        "en": "1975",
+        "hi": "1975"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "The convention entered into force in 1975.",
+      "hi": "अभिसमय 1975 में प्रभावी हुआ।"
+    },
+    "source": "Convention on Wetlands",
+    "sourceUrl": "https://www.ramsar.org/about-convention-wetlands",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-cbd-force",
+    "category": "Environment",
+    "question": {
+      "en": "In which year did the Convention on Biological Diversity enter into force?",
+      "hi": "जैव विविधता अभिसमय किस वर्ष प्रभावी हुआ?"
+    },
+    "options": [
+      {
+        "en": "1987",
+        "hi": "1987"
+      },
+      {
+        "en": "2016",
+        "hi": "2016"
+      },
+      {
+        "en": "1993",
+        "hi": "1993"
+      },
+      {
+        "en": "1971",
+        "hi": "1971"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "The CBD became effective on 29 December 1993.",
+      "hi": "जैव विविधता अभिसमय 29 दिसंबर 1993 को प्रभावी हुआ।"
+    },
+    "source": "Convention on Biological Diversity",
+    "sourceUrl": "https://www.cbd.int/intro/default.shtml",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-cbd-objectives",
+    "category": "Environment",
+    "question": {
+      "en": "How many main objectives does the Convention on Biological Diversity have?",
+      "hi": "जैव विविधता अभिसमय के कितने प्रमुख उद्देश्य हैं?"
+    },
+    "options": [
+      {
+        "en": "Five",
+        "hi": "पाँच"
+      },
+      {
+        "en": "Three",
+        "hi": "तीन"
+      },
+      {
+        "en": "One",
+        "hi": "एक"
+      },
+      {
+        "en": "Two",
+        "hi": "दो"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Its aims concern conservation, sustainable use, and equitable benefit-sharing.",
+      "hi": "इसके उद्देश्य संरक्षण, सतत उपयोग और लाभों के न्यायसंगत बंटवारे से संबंधित हैं।"
+    },
+    "source": "Convention on Biological Diversity",
+    "sourceUrl": "https://www.cbd.int/intro/default.shtml",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-paris-year",
+    "category": "Environment",
+    "question": {
+      "en": "When was the Paris Agreement adopted?",
+      "hi": "पेरिस समझौता कब अपनाया गया?"
+    },
+    "options": [
+      {
+        "en": "2015",
+        "hi": "2015"
+      },
+      {
+        "en": "1997",
+        "hi": "1997"
+      },
+      {
+        "en": "1992",
+        "hi": "1992"
+      },
+      {
+        "en": "2022",
+        "hi": "2022"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "The agreement was adopted in December 2015.",
+      "hi": "समझौता दिसंबर 2015 में अपनाया गया।"
+    },
+    "source": "UNFCCC",
+    "sourceUrl": "https://unfccc.int/essential-information",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-paris-cop",
+    "category": "Environment",
+    "question": {
+      "en": "At which COP was the Paris Agreement adopted?",
+      "hi": "पेरिस समझौता किस COP में अपनाया गया?"
+    },
+    "options": [
+      {
+        "en": "COP15",
+        "hi": "COP15"
+      },
+      {
+        "en": "COP26",
+        "hi": "COP26"
+      },
+      {
+        "en": "COP28",
+        "hi": "COP28"
+      },
+      {
+        "en": "COP21",
+        "hi": "COP21"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "The adoption took place at COP21.",
+      "hi": "इसे COP21 में अपनाया गया।"
+    },
+    "source": "UNFCCC",
+    "sourceUrl": "https://unfccc.int/essential-information",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-paris-force",
+    "category": "Environment",
+    "question": {
+      "en": "When did the Paris Agreement enter into force?",
+      "hi": "पेरिस समझौता कब प्रभावी हुआ?"
+    },
+    "options": [
+      {
+        "en": "5 June 1992",
+        "hi": "5 जून 1992"
+      },
+      {
+        "en": "1 January 2020",
+        "hi": "1 जनवरी 2020"
+      },
+      {
+        "en": "4 November 2016",
+        "hi": "4 नवंबर 2016"
+      },
+      {
+        "en": "12 December 2015",
+        "hi": "12 दिसंबर 2015"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "The agreement became effective on 4 November 2016.",
+      "hi": "समझौता 4 नवंबर 2016 को प्रभावी हुआ।"
+    },
+    "source": "UNFCCC",
+    "sourceUrl": "https://unfccc.int/process/the-paris-agreement/status-of-ratification",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-paris-issue",
+    "category": "Environment",
+    "question": {
+      "en": "What issue is addressed by the Paris Agreement?",
+      "hi": "पेरिस समझौता किस समस्या से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Nuclear disarmament",
+        "hi": "परमाणु निरस्त्रीकरण"
+      },
+      {
+        "en": "Climate change",
+        "hi": "जलवायु परिवर्तन"
+      },
+      {
+        "en": "International postal services",
+        "hi": "अंतरराष्ट्रीय डाक सेवाएं"
+      },
+      {
+        "en": "Maritime piracy",
+        "hi": "समुद्री डकैती"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "The agreement concerns the global response to climate change.",
+      "hi": "समझौता जलवायु परिवर्तन के विरुद्ध वैश्विक प्रयासों से संबंधित है।"
+    },
+    "source": "UNFCCC",
+    "sourceUrl": "https://unfccc.int/essential-information",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
   }
 ];
