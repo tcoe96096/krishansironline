@@ -102,25 +102,41 @@ def main():
     def read(key):
         url,lang,date=key
         source=official_url(url)
-        if not source: return None
+        if not source: return (None,"invalid_source")
+        expected_id=source[0][4:]
+        # Archive listing links often omit language and use the older desktop
+        # template. Request the exact release ID on the explicit language page
+        # already used by the daily collector; still verify date, ID and text.
+        number=1 if lang=="en" else 2
+        direct=f"https://www.pib.gov.in/PressReleseDetailm.aspx?PRID={expected_id}&lang={number}&reg=48"
         page=Release()
-        page.feed(fetch_page(url))
-        return excerpt(page,lang,date,source[0][4:])
+        page.feed(fetch_page(direct))
+        result=excerpt(page,lang,date,expected_id)
+        if result: return (result,"verified")
+        alltext=plain(" ".join(page.parts))
+        if posted_date(alltext)!=date: return (None,"date_mismatch_or_missing")
+        ids=re.findall(r"(?:Release\s*ID|रिलीज़?\s*आईडी|विज्ञप्ति\s*आईडी)\s*[:：]\s*(\d+)",alltext,re.I)
+        if expected_id not in ids: return (None,"release_id_missing")
+        return (None,"no_eligible_sentence")
     count=0
+    outcomes={}
     # Only three simultaneous public source requests; writes stay serial.
     with ThreadPoolExecutor(max_workers=3) as pool:
         futures={pool.submit(read,key):key for key in candidates}
         for future in as_completed(futures):
             key=futures[future]
             try:
-                result=future.result()
+                result,reason=future.result()
+                outcomes[reason]=outcomes.get(reason,0)+1
                 if not result: continue
                 for item in groups[key]:
                     item["summary"][key[1]]=result
                     count+=1
                 save(rows)
             except Exception as exc:
+                outcomes["request_error"]=outcomes.get("request_error",0)+1
                 print(f"Excerpt skipped: {key[0]}: {exc}",flush=True)
+    print("Excerpt outcomes: "+json.dumps(outcomes,sort_keys=True),flush=True)
     print(f"Added {count} short official source excerpts.",flush=True)
 
 def self_test():
