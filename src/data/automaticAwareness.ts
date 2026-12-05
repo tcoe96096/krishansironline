@@ -19,6 +19,17 @@ const pools:Word[][]=[
  [word('Pickleball','पिकलबॉल'),word('Badminton','बैडमिंटन'),word('Table Tennis','टेबल टेनिस'),word('Squash','स्क्वैश')],
  [word('Ayurveda','आयुर्वेद'),word('Yoga','योग'),word('Unani','यूनानी'),word('Siddha','सिद्ध')],
  [word('National Book Trust','राष्ट्रीय पुस्तक न्यास'),word('Sahitya Akademi','साहित्य अकादमी'),word('National Archives of India','राष्ट्रीय अभिलेखागार'),word('National Library','राष्ट्रीय पुस्तकालय')],
+ [word('Haryana','हरियाणा'),word('Punjab','पंजाब'),word('Himachal Pradesh','हिमाचल प्रदेश'),word('Uttarakhand','उत्तराखंड')],
+ [word('Assam','असम'),word('Tripura','त्रिपुरा'),word('Manipur','मणिपुर'),word('Mizoram','मिजोरम')],
+ [word('Odisha','ओडिशा'),word('Jharkhand','झारखंड'),word('Bihar','बिहार'),word('West Bengal','पश्चिम बंगाल')],
+ [word('Japan','जापान'),word('South Korea','दक्षिण कोरिया'),word('Vietnam','वियतनाम'),word('Thailand','थाईलैंड')],
+ [word('Nepal','नेपाल'),word('Bhutan','भूटान'),word('Sri Lanka','श्रीलंका'),word('Bangladesh','बांग्लादेश')],
+ [word('Australia','ऑस्ट्रेलिया'),word('New Zealand','न्यूजीलैंड'),word('Canada','कनाडा'),word('France','फ्रांस')],
+ [word('ISRO','इसरो'),word('DRDO','डीआरडीओ'),word('CSIR','सीएसआईआर'),word('ICMR','आईसीएमआर')],
+ [word('RBI','आरबीआई'),word('SEBI','सेबी'),word('NABARD','नाबार्ड'),word('SIDBI','सिडबी')],
+ [word('UNESCO','यूनेस्को'),word('UNICEF','यूनिसेफ'),word('WHO','डब्ल्यूएचओ'),word('FAO','एफएओ')],
+ [word('Football','फुटबॉल'),word('Hockey','हॉकी'),word('Cricket','क्रिकेट'),word('Volleyball','वॉलीबॉल')],
+ [word('Archery','तीरंदाजी'),word('Wrestling','कुश्ती'),word('Boxing','मुक्केबाजी'),word('Weightlifting','भारोत्तोलन')],
 ];
 const esc=(v:string)=>v.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&');
 const pattern=(v:string)=>new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+esc(v)+'(?![\\p{L}\\p{M}\\p{N}])','giu');
@@ -26,9 +37,13 @@ const pair=(v:string):Word=>({en:v,hi:v});
 const hash=(v:string)=>Array.from(v).reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))>>>0,0);
 export function buildAutomaticQuestions():AutomaticQuestion[]{
  const out:AutomaticQuestion[]=[];
+ const seen=new Set<string>();
  for(const item of AUTOMATIC_AFFAIRS){
   for(const language of item.languages){
    const title=item.title[language];
+   const source=item.sourceLinks[language]||item.sourceUrl;
+   const signature=language+'|'+source;
+   if(seen.has(signature))continue;
    if(title.length<24||title.length>240||/…|\.{3}/.test(title))continue;
    for(const pool of pools){
     const matches=pool.filter(w=>pattern(w[language]).test(title));
@@ -43,8 +58,32 @@ export function buildAutomaticQuestions():AutomaticQuestion[]{
     out.push({id,category:item.category,language,date:item.date,automatic:true,
       question:pair((language==='en'?'Complete the official headline: ':'सरकारी समाचार शीर्षक का रिक्त स्थान भरें: ')+masked),
       options:options.map(w=>pair(w[language])),correct:options.indexOf(correctWord),
-      explanation:pair(title),source:'PIB — official release',sourceUrl:item.sourceLinks[language]||item.sourceUrl,exams:[]});
+      explanation:pair(title),source:'PIB — official release',sourceUrl:source,exams:[]});
+    seen.add(signature);
     break; // At most one question per release and language.
+   }
+   // If the headline itself cannot yield a unique answer, try one validated
+   // short sentence taken verbatim from the official release. Never infer facts.
+   if(!seen.has(signature)){
+    const label=language==='en'?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ';
+    const excerpt=item.summary[language];
+    if(excerpt.startsWith(label)){
+     const sentence=excerpt.slice(label.length);
+     for(const pool of pools){
+      const matches=pool.filter(w=>pattern(w[language]).test(sentence));
+      if(matches.length!==1)continue;
+      const correctWord=matches[0],re=pattern(correctWord[language]);
+      if(Array.from(sentence.matchAll(re)).length!==1)continue;
+      const id='auto-fact-'+item.id+'-'+language,shift=hash(id)%pool.length;
+      const options=[...pool.slice(shift),...pool.slice(0,shift)];
+      out.push({id,category:item.category,language,date:item.date,automatic:true,
+       question:pair((language==='en'?'Complete the official source excerpt: ':'मूल सरकारी विज्ञप्ति का रिक्त स्थान भरें: ')+sentence.replace(re,'_____')),
+       options:options.map(w=>pair(w[language])),correct:options.indexOf(correctWord),
+       explanation:pair(sentence),source:'PIB — official release excerpt',sourceUrl:source,exams:[]});
+      seen.add(signature);
+      break;
+     }
+    }
    }
   }
  }
