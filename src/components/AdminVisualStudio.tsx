@@ -3,7 +3,7 @@ import { CalendarClock, FilePlus2, Monitor, Send, Smartphone } from 'lucide-reac
 import { useAuth } from '../context/AuthContext';
 import { AdminSiteWideLiveEditor } from './AdminSiteWideLiveEditor';
 import { getVisualDesignPreviewPages } from '../visual-editor/registry';
-import { getWebsiteConfigVersions, saveWebsiteConfigDraft, publishWebsiteConfig,
+import { getWebsiteConfigVersions, saveWebsiteConfigDraft, publishWebsiteConfig, prepareSiteLogo, resolveSiteLogo,
   scheduleStudioPublish, cancelStudioPublish, getStudioPublishSchedules, type WebsiteConfig, type StudioPublishSchedule
 } from '../services/siteConfigService';
 import {
@@ -33,6 +33,11 @@ export const AdminVisualStudio: React.FC = () => {
   const [scheduleAt, setScheduleAt] = useState('');
   const [recentSchedules, setRecentSchedules] = useState<StudioPublishSchedule[]>([]);
   const [publishedVersion, setPublishedVersion] = useState<number | null>(null);
+  const [logoPreview,setLogoPreview]=useState<string|null>(null);
+  const [logoDraft,setLogoDraft]=useState<string|null>(null);
+  const [logoBusy,setLogoBusy]=useState(false);
+  const [logoStatus,setLogoStatus]=useState('');
+  const [logoPanel,setLogoPanel]=useState(false);
 
   useEffect(() => {
     let active = true;
@@ -40,6 +45,8 @@ export const AdminVisualStudio: React.FC = () => {
     void getWebsiteConfigVersions().then(history => {
       if (!active) return;
       const current = history.find(item => item.status === 'draft') || history.find(item => item.status === 'published');
+      setLogoPreview(resolveSiteLogo(history.find(item=>item.status==='published')?.config||null));
+      setLogoDraft(current?.config.header?.logoImage||null);
       const visual = current?.config.visualEditor as { customPages?: unknown } | undefined;
       setCustomPages(parseStudioPages(visual?.customPages));
       setDraftId(history.find(item => item.status === 'draft')?.id || null);
@@ -114,11 +121,24 @@ export const AdminVisualStudio: React.FC = () => {
     }
   };
 
+  const saveLogoDraft=async()=>{
+    if(!user||!isAdmin||!logoDraft||logoBusy)return;
+    setLogoBusy(true);setLogoStatus('');
+    try{
+      const history=await getWebsiteConfigVersions();
+      const current=history.find(v=>v.status==='draft')||history.find(v=>v.status==='published');
+      const config:WebsiteConfig=current?.config||{hero:{},header:{},sections:{},palette:'navy'};
+      const id=await saveWebsiteConfigDraft({...config,header:{...config.header,logoImage:logoDraft}});
+      setDraftId(id);setLogoStatus('Logo saved to the existing draft. Use Publish & Schedule to publish it. Current live logo is unchanged until publication.');
+    }catch(error){setLogoStatus(error instanceof Error?error.message:'Logo draft save failed.');}
+    finally{setLogoBusy(false);}
+  };
   const refreshPublishing = async () => {
     if (!user || !isAdmin) return;
     const [versions, plans] = await Promise.all([getWebsiteConfigVersions(), getStudioPublishSchedules()]);
     setDraftId(versions.find(version => version.status === 'draft')?.id || null);
     setPublishedVersion(versions.find(version => version.status === 'published')?.version_number || null);
+    setLogoPreview(resolveSiteLogo(versions.find(version=>version.status==='published')?.config||null));
     setRecentSchedules(plans);
   };
   const publishNow = async () => {
@@ -200,6 +220,7 @@ export const AdminVisualStudio: React.FC = () => {
         aria-expanded={publishPanelOpen} className="inline-flex items-center gap-2 rounded-lg border border-emerald-500 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900">
         <CalendarClock className="h-4 w-4"/> Publish & Schedule
       </button>
+      {user&&isAdmin&&<button type="button" aria-expanded={logoPanel} onClick={()=>setLogoPanel(v=>!v)} className="rounded-lg border border-sky-300 bg-sky-50 px-3 py-2 text-xs font-bold text-sky-900">Website Logo</button>}
       {designOnly && <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">
         Design-only mode: authentication, test submissions, results and admin actions cannot be edited.
       </p>}
@@ -214,6 +235,13 @@ export const AdminVisualStudio: React.FC = () => {
         </button>
       </div>
     </div>
+    {logoPanel&&user&&isAdmin&&<section className="rounded-xl border border-sky-200 bg-white p-4 space-y-3">
+      <h3 className="text-sm font-bold text-sky-900">Permanent Website Logo</h3>
+      <p className="text-xs text-slate-600">The last published logo is used on the public header, browser icon and new revision PDFs until a replacement is published. No old-logo reset button.</p>
+      <div className="flex flex-wrap gap-4">{logoPreview&&<figure><img src={logoPreview} alt="Currently published logo" className="h-20 w-20 object-contain rounded-lg border"/><figcaption className="text-xs text-slate-600">Published logo</figcaption></figure>}{logoDraft&&<figure><img src={logoDraft} alt="Draft logo" className="h-20 w-20 object-contain rounded-lg border"/><figcaption className="text-xs text-slate-600">Draft logo</figcaption></figure>}</div>
+      <label className="block text-xs font-semibold">Choose PNG, JPG or WebP (up to 5 MB)<input type="file" accept="image/png,image/jpeg,image/webp" disabled={logoBusy} className="block max-w-full mt-2" onChange={async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;setLogoBusy(true);try{setLogoDraft(await prepareSiteLogo(file));setLogoStatus('Preview ready. Save logo draft before publishing.');}catch(error){setLogoStatus(error instanceof Error?error.message:'Invalid logo.');}finally{setLogoBusy(false);}}}/></label>
+      <button type="button" disabled={!logoDraft||logoBusy} onClick={()=>void saveLogoDraft()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Save Logo Draft</button><p role="status" className="text-xs text-slate-600">{logoStatus}</p>
+    </section>}
     {newPageOpen && <form data-testid="new-page-form" onSubmit={event => void createDraftPage(event)}
       className="grid gap-3 rounded-xl border border-sky-200 bg-white p-4 sm:grid-cols-2">
       <label className="text-xs font-bold text-slate-700">Page Title
