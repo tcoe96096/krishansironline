@@ -28,7 +28,7 @@ import { PublicInfoPage } from './components/PublicInfoPage';
 import { publicInfoPages, type InfoPageId } from './data/publicInfo';
 import { ClassLevel } from './types';
 import { TEACHER_INFO } from './data/portalData';
-import { getPublishedWebsiteConfig, subscribeToWebsiteConfigChanges, type WebsiteConfig } from './services/siteConfigService';
+import { getPublishedWebsiteConfig, subscribeToWebsiteConfigChanges, resolveSiteLogo, type WebsiteConfig } from './services/siteConfigService';
 import { PublishedStudioRuntime } from './visual-editor/PublishedStudioRuntime';
 import { parseStudioPages } from './visual-editor/studioBuilder';
 import {
@@ -84,11 +84,12 @@ const MainApp: React.FC = () => {
   const { user, profile, profileLoading, isAdmin, adminLoading } = useAuth();
   const [homeSections, setHomeSections] = useState<Record<string, boolean>>({});
   const [publishedConfig, setPublishedConfig] = useState<WebsiteConfig | null>(null);
+  const [siteLogo,setSiteLogo]=useState<string|null>(null);
   useEffect(() => {
     let active = true;
     const refreshPublishedSections = () => {
       void getPublishedWebsiteConfig().then((config) => {
-        if (active) { setPublishedConfig(config); if (config?.sections) setHomeSections(config.sections); }
+        if (active) { setPublishedConfig(config); setSiteLogo(resolveSiteLogo(config)); if (config?.sections) setHomeSections(config.sections); }
       }).catch((error) => console.warn('Published homepage section settings unavailable:', error));
     };
     refreshPublishedSections();
@@ -108,6 +109,7 @@ const MainApp: React.FC = () => {
     };
   }, []);
 
+  useEffect(()=>{if(!siteLogo)return;for(const link of document.querySelectorAll<HTMLLinkElement>('link[rel="icon"],link[rel="apple-touch-icon"]')){link.href=siteLogo;if(siteLogo.startsWith('data:image/jpeg'))link.type='image/jpeg';}},[siteLogo]);
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
   
   // Support clean SEO URLs and legacy hash links.
@@ -245,6 +247,7 @@ const MainApp: React.FC = () => {
       {/* Top Header with navigation to all pages */}
       {activePage !== 'admin' && activePage !== 'adminPreview' && <Header
         activeSection={activePage}
+        siteLogo={siteLogo}
         onNavigate={navigateTo}
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenAuth={() => setIsAuthOpen(true)}
@@ -593,7 +596,7 @@ const MainApp: React.FC = () => {
               onBackHome={() => navigateTo('home')}
             />
             <ConstitutionCorner onStartQuiz={() => navigateTo('tests')} />
-            <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView /></Suspense>
+            <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView siteLogo={siteLogo} /></Suspense>
           </div>
         )}
 
@@ -610,7 +613,7 @@ const MainApp: React.FC = () => {
               icon={Sparkles}
               onBackHome={() => navigateTo('home')}
             />
-            <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView key={selectedAffairsSection+affairsRoute} section={selectedAffairsSection} onSectionChange={section=>navigateTo('affairs',section)} /></Suspense>
+            <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView key={selectedAffairsSection+affairsRoute} section={selectedAffairsSection} siteLogo={siteLogo} onSectionChange={section=>navigateTo('affairs',section)} /></Suspense>
           </div>
         )}
 
