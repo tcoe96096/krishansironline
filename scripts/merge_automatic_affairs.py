@@ -25,6 +25,13 @@ def merge(candidate, target):
             if lang not in prior["languages"]:
                 result["title"][lang]=item["title"][lang]
                 result["sourceLinks"][lang]=item["sourceLinks"][lang]
+        result["summary"]=dict(prior["summary"])
+        defaults={"en":"Read the original official release for details.","hi":"विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"}
+        labels={"en":"Official source excerpt: ","hi":"मूल सरकारी विज्ञप्ति का अंश: "}
+        for lang in item["languages"]:
+            candidate=item["summary"].get(lang,"")
+            if result["summary"].get(lang)==defaults[lang] and candidate.startswith(labels[lang]) and result["sourceLinks"].get(lang)==item["sourceLinks"].get(lang):
+                result["summary"][lang]=candidate
         result["languages"]=sorted(set(prior["languages"])|set(item["languages"]))
         rows[item["id"]]=result
     result=sorted(rows.values(),key=lambda x:(x["date"],x["id"]),reverse=True)
