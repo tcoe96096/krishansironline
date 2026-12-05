@@ -635,5 +635,645 @@ export const GK_ENTRIES: GKEntry[] = [
       "CET",
       "HTET"
     ]
+  },
+  {
+    "id": "gk-un-organs",
+    "category": "International",
+    "question": {
+      "en": "How many principal organs does the UN Charter establish?",
+      "hi": "संयुक्त राष्ट्र चार्टर कितने प्रमुख अंग स्थापित करता है?"
+    },
+    "options": [
+      {
+        "en": "6",
+        "hi": "6"
+      },
+      {
+        "en": "4",
+        "hi": "4"
+      },
+      {
+        "en": "5",
+        "hi": "5"
+      },
+      {
+        "en": "7",
+        "hi": "7"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Article 7 establishes six principal organs.",
+      "hi": "अनुच्छेद 7 छह प्रमुख अंग स्थापित करता है।"
+    },
+    "source": "United Nations Charter — Article 7",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-members",
+    "category": "International",
+    "question": {
+      "en": "Which UN organ includes all member states?",
+      "hi": "संयुक्त राष्ट्र के किस अंग में सभी सदस्य देश शामिल हैं?"
+    },
+    "options": [
+      {
+        "en": "Security Council",
+        "hi": "सुरक्षा परिषद"
+      },
+      {
+        "en": "ECOSOC",
+        "hi": "आर्थिक एवं सामाजिक परिषद"
+      },
+      {
+        "en": "International Court of Justice",
+        "hi": "अंतरराष्ट्रीय न्यायालय"
+      },
+      {
+        "en": "General Assembly",
+        "hi": "महासभा"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Article 9 provides for representation of every member in the General Assembly.",
+      "hi": "अनुच्छेद 9 के अनुसार महासभा में सभी सदस्य शामिल होते हैं।"
+    },
+    "source": "United Nations Charter — Article 9",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-vote",
+    "category": "International",
+    "question": {
+      "en": "How many votes does each member have in the General Assembly?",
+      "hi": "महासभा में प्रत्येक सदस्य के कितने मत होते हैं?"
+    },
+    "options": [
+      {
+        "en": "Three",
+        "hi": "तीन"
+      },
+      {
+        "en": "Five",
+        "hi": "पाँच"
+      },
+      {
+        "en": "One",
+        "hi": "एक"
+      },
+      {
+        "en": "Two",
+        "hi": "दो"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Article 18 gives each member one vote.",
+      "hi": "अनुच्छेद 18 प्रत्येक सदस्य को एक मत देता है।"
+    },
+    "source": "United Nations Charter — Article 18",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-important",
+    "category": "International",
+    "question": {
+      "en": "What majority is needed for important questions in the General Assembly?",
+      "hi": "महासभा में महत्वपूर्ण प्रश्नों के लिए किस बहुमत की आवश्यकता होती है?"
+    },
+    "options": [
+      {
+        "en": "Three-fourths of total membership",
+        "hi": "कुल सदस्यता का तीन-चौथाई"
+      },
+      {
+        "en": "Two-thirds of members present and voting",
+        "hi": "उपस्थित और मतदान करने वाले सदस्यों का दो-तिहाई"
+      },
+      {
+        "en": "Simple majority",
+        "hi": "साधारण बहुमत"
+      },
+      {
+        "en": "Unanimity",
+        "hi": "सर्वसम्मति"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Article 18(2) specifies a two-thirds majority of members present and voting.",
+      "hi": "अनुच्छेद 18(2) उपस्थित और मतदान करने वाले सदस्यों के दो-तिहाई बहुमत का प्रावधान करता है।"
+    },
+    "source": "United Nations Charter — Article 18",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-sc-size",
+    "category": "International",
+    "question": {
+      "en": "How many members constitute the Security Council?",
+      "hi": "सुरक्षा परिषद में कितने सदस्य होते हैं?"
+    },
+    "options": [
+      {
+        "en": "15",
+        "hi": "15"
+      },
+      {
+        "en": "10",
+        "hi": "10"
+      },
+      {
+        "en": "20",
+        "hi": "20"
+      },
+      {
+        "en": "25",
+        "hi": "25"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Article 23 sets the Council's membership at 15.",
+      "hi": "अनुच्छेद 23 परिषद की सदस्य संख्या 15 निर्धारित करता है।"
+    },
+    "source": "United Nations Charter — Article 23",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-sc-term",
+    "category": "International",
+    "question": {
+      "en": "What is the term of elected non-permanent Security Council members?",
+      "hi": "सुरक्षा परिषद के निर्वाचित अस्थायी सदस्यों का कार्यकाल कितना है?"
+    },
+    "options": [
+      {
+        "en": "One year",
+        "hi": "एक वर्ष"
+      },
+      {
+        "en": "Three years",
+        "hi": "तीन वर्ष"
+      },
+      {
+        "en": "Five years",
+        "hi": "पाँच वर्ष"
+      },
+      {
+        "en": "Two years",
+        "hi": "दो वर्ष"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Article 23(2) specifies a two-year term.",
+      "hi": "अनुच्छेद 23(2) दो वर्ष का कार्यकाल निर्धारित करता है।"
+    },
+    "source": "United Nations Charter — Article 23",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-peace",
+    "category": "International",
+    "question": {
+      "en": "Which organ bears primary responsibility for international peace and security?",
+      "hi": "अंतरराष्ट्रीय शांति और सुरक्षा का प्राथमिक उत्तरदायित्व किस अंग का है?"
+    },
+    "options": [
+      {
+        "en": "Secretariat",
+        "hi": "सचिवालय"
+      },
+      {
+        "en": "ECOSOC",
+        "hi": "आर्थिक एवं सामाजिक परिषद"
+      },
+      {
+        "en": "Security Council",
+        "hi": "सुरक्षा परिषद"
+      },
+      {
+        "en": "General Assembly",
+        "hi": "महासभा"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Article 24 assigns this responsibility to the Security Council.",
+      "hi": "अनुच्छेद 24 यह उत्तरदायित्व सुरक्षा परिषद को देता है।"
+    },
+    "source": "United Nations Charter — Article 24",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-ecosoc",
+    "category": "International",
+    "question": {
+      "en": "How many members does ECOSOC have under the Charter?",
+      "hi": "चार्टर के अनुसार आर्थिक एवं सामाजिक परिषद में कितने सदस्य हैं?"
+    },
+    "options": [
+      {
+        "en": "45",
+        "hi": "45"
+      },
+      {
+        "en": "54",
+        "hi": "54"
+      },
+      {
+        "en": "15",
+        "hi": "15"
+      },
+      {
+        "en": "36",
+        "hi": "36"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Article 61 provides for 54 members elected by the General Assembly.",
+      "hi": "अनुच्छेद 61 महासभा द्वारा निर्वाचित 54 सदस्यों का प्रावधान करता है।"
+    },
+    "source": "United Nations Charter — Article 61",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-icj",
+    "category": "International",
+    "question": {
+      "en": "Which organ is the principal judicial organ of the UN?",
+      "hi": "संयुक्त राष्ट्र का प्रमुख न्यायिक अंग कौन-सा है?"
+    },
+    "options": [
+      {
+        "en": "International Court of Justice",
+        "hi": "अंतरराष्ट्रीय न्यायालय"
+      },
+      {
+        "en": "International Criminal Court",
+        "hi": "अंतरराष्ट्रीय आपराधिक न्यायालय"
+      },
+      {
+        "en": "Security Council",
+        "hi": "सुरक्षा परिषद"
+      },
+      {
+        "en": "General Assembly",
+        "hi": "महासभा"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Article 92 identifies the ICJ as the principal judicial organ.",
+      "hi": "अनुच्छेद 92 अंतरराष्ट्रीय न्यायालय को प्रमुख न्यायिक अंग बताता है।"
+    },
+    "source": "United Nations Charter — Article 92",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-sg",
+    "category": "International",
+    "question": {
+      "en": "Who appoints the UN Secretary-General on the recommendation of the Security Council?",
+      "hi": "सुरक्षा परिषद की सिफारिश पर संयुक्त राष्ट्र महासचिव की नियुक्ति कौन करता है?"
+    },
+    "options": [
+      {
+        "en": "ECOSOC",
+        "hi": "आर्थिक एवं सामाजिक परिषद"
+      },
+      {
+        "en": "International Court of Justice",
+        "hi": "अंतरराष्ट्रीय न्यायालय"
+      },
+      {
+        "en": "Trusteeship Council",
+        "hi": "न्यास परिषद"
+      },
+      {
+        "en": "General Assembly",
+        "hi": "महासभा"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Article 97 assigns the appointment to the General Assembly.",
+      "hi": "अनुच्छेद 97 नियुक्ति का अधिकार महासभा को देता है।"
+    },
+    "source": "United Nations Charter — Article 97",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-sovereign",
+    "category": "International",
+    "question": {
+      "en": "Which principle underlies the UN according to Article 2(1)?",
+      "hi": "अनुच्छेद 2(1) के अनुसार संयुक्त राष्ट्र किस सिद्धांत पर आधारित है?"
+    },
+    "options": [
+      {
+        "en": "Economic uniformity",
+        "hi": "आर्थिक एकरूपता"
+      },
+      {
+        "en": "Territorial expansion",
+        "hi": "क्षेत्रीय विस्तार"
+      },
+      {
+        "en": "Sovereign equality of members",
+        "hi": "सदस्यों की संप्रभु समानता"
+      },
+      {
+        "en": "Military supremacy",
+        "hi": "सैन्य सर्वोच्चता"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Article 2(1) recognizes sovereign equality.",
+      "hi": "अनुच्छेद 2(1) संप्रभु समानता को मान्यता देता है।"
+    },
+    "source": "United Nations Charter — Article 2",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-admission",
+    "category": "International",
+    "question": {
+      "en": "Which organ admits new UN members upon the Security Council's recommendation?",
+      "hi": "सुरक्षा परिषद की सिफारिश पर संयुक्त राष्ट्र के नए सदस्यों को कौन प्रवेश देता है?"
+    },
+    "options": [
+      {
+        "en": "ICJ",
+        "hi": "अंतरराष्ट्रीय न्यायालय"
+      },
+      {
+        "en": "General Assembly",
+        "hi": "महासभा"
+      },
+      {
+        "en": "Secretariat",
+        "hi": "सचिवालय"
+      },
+      {
+        "en": "ECOSOC",
+        "hi": "आर्थिक एवं सामाजिक परिषद"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Article 4(2) sets out this admission process.",
+      "hi": "अनुच्छेद 4(2) प्रवेश की इस प्रक्रिया का प्रावधान करता है।"
+    },
+    "source": "United Nations Charter — Article 4",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-chief-admin",
+    "category": "International",
+    "question": {
+      "en": "Who is the chief administrative officer of the UN?",
+      "hi": "संयुक्त राष्ट्र का मुख्य प्रशासनिक अधिकारी कौन है?"
+    },
+    "options": [
+      {
+        "en": "Secretary-General",
+        "hi": "महासचिव"
+      },
+      {
+        "en": "President of the General Assembly",
+        "hi": "महासभा का अध्यक्ष"
+      },
+      {
+        "en": "President of the ICJ",
+        "hi": "अंतरराष्ट्रीय न्यायालय का अध्यक्ष"
+      },
+      {
+        "en": "President of ECOSOC",
+        "hi": "आर्थिक एवं सामाजिक परिषद का अध्यक्ष"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Article 97 assigns the administrative role to the Secretary-General.",
+      "hi": "अनुच्छेद 97 महासचिव को मुख्य प्रशासनिक भूमिका देता है।"
+    },
+    "source": "United Nations Charter — Article 97",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-council-vote",
+    "category": "International",
+    "question": {
+      "en": "How many votes does each Security Council member have?",
+      "hi": "सुरक्षा परिषद के प्रत्येक सदस्य के कितने मत होते हैं?"
+    },
+    "options": [
+      {
+        "en": "Two",
+        "hi": "दो"
+      },
+      {
+        "en": "Four",
+        "hi": "चार"
+      },
+      {
+        "en": "Five",
+        "hi": "पाँच"
+      },
+      {
+        "en": "One",
+        "hi": "एक"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Article 27(1) assigns one vote to each Council member.",
+      "hi": "अनुच्छेद 27(1) प्रत्येक परिषद सदस्य को एक मत देता है।"
+    },
+    "source": "United Nations Charter — Article 27",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-self-defense",
+    "category": "International",
+    "question": {
+      "en": "Which Charter article recognizes the inherent right of self-defence?",
+      "hi": "चार्टर का कौन-सा अनुच्छेद आत्मरक्षा के अंतर्निहित अधिकार को मान्यता देता है?"
+    },
+    "options": [
+      {
+        "en": "7",
+        "hi": "7"
+      },
+      {
+        "en": "97",
+        "hi": "97"
+      },
+      {
+        "en": "51",
+        "hi": "51"
+      },
+      {
+        "en": "24",
+        "hi": "24"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Article 51 recognizes individual or collective self-defence subject to its conditions.",
+      "hi": "अनुच्छेद 51 अपनी शर्तों के अधीन व्यक्तिगत या सामूहिक आत्मरक्षा को मान्यता देता है।"
+    },
+    "source": "United Nations Charter — Article 51",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
+  },
+  {
+    "id": "gk-un-charter-priority",
+    "category": "International",
+    "question": {
+      "en": "Which article gives Charter obligations priority over conflicting obligations under other international agreements?",
+      "hi": "कौन-सा अनुच्छेद अन्य अंतरराष्ट्रीय समझौतों से टकराव होने पर चार्टर के दायित्वों को प्राथमिकता देता है?"
+    },
+    "options": [
+      {
+        "en": "18",
+        "hi": "18"
+      },
+      {
+        "en": "103",
+        "hi": "103"
+      },
+      {
+        "en": "51",
+        "hi": "51"
+      },
+      {
+        "en": "92",
+        "hi": "92"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Article 103 establishes the priority rule.",
+      "hi": "अनुच्छेद 103 प्राथमिकता का नियम स्थापित करता है।"
+    },
+    "source": "United Nations Charter — Article 103",
+    "sourceUrl": "https://www.un.org/en/about-us/un-charter/full-text",
+    "exams": [
+      "UPSC",
+      "HPSC",
+      "SSC",
+      "HSSC",
+      "CET"
+    ]
   }
 ];
