@@ -5,7 +5,7 @@ import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
 import { GK_ENTRIES, type GKEntry } from '../data/generalAwareness';
 import { AUTOMATIC_QUESTIONS, officialReleaseLink, type AutomaticQuestion } from '../data/automaticAwareness';
 import { OBSERVANCE_GK } from '../data/observanceGK';
-import { Calendar, Globe, Sparkles } from 'lucide-react';
+import { Calendar, Globe, Search, ExternalLink } from 'lucide-react';
 
 const categories = [
   ['all','All Updates','सभी'],
@@ -219,17 +219,17 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
     win.focus();
   };
   return (
-    <section id="affairs" className="py-8 sm:py-10 scroll-mt-28 bg-slate-50 border-b border-slate-200">
+    <section id="affairs" className="py-4 sm:py-6 scroll-mt-28 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="mb-5">
+        <div className="mb-3">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-sky-800">
             <Globe className="w-4 h-4" />
             <span>{en ? 'Current Affairs & GK Hub' : 'करेंट अफेयर्स एवं जीके हब'}</span>
             <span className="text-slate-500">{en?'Official source records: ':'सरकारी स्रोत रिकॉर्ड: '}{AUTOMATIC_AFFAIRS.length}</span>
             {dates[0] && <span className="text-slate-500">{en ? 'Latest source date: ' : 'नवीनतम स्रोत तिथि: '}{dates[0]}</span>}
           </div>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">{en ? 'Current Affairs & General Awareness' : 'करेंट अफेयर्स एवं सामान्य जागरूकता'}</h2>
-          <p className="mt-1 text-sm text-slate-600">{en ? 'Source-linked educational updates for school assemblies and competitive examinations.' : 'विद्यालयी प्रार्थना सभा एवं प्रतियोगी परीक्षाओं के लिए स्रोत सहित उपयोगी समाचार।'}</p>
+          {!onSectionChange&&<><h2 className="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-display">{en ? 'Current Affairs & General Awareness' : 'करेंट अफेयर्स एवं सामान्य जागरूकता'}</h2>
+          <p className="mt-1 text-sm text-slate-600">{en ? 'Source-linked educational updates for school assemblies and competitive examinations.' : 'विद्यालयी प्रार्थना सभा एवं प्रतियोगी परीक्षाओं के लिए स्रोत सहित उपयोगी समाचार।'}</p></>}
         </div>
         {onSectionChange?<div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-bold text-sky-900">{en?modes.find(m=>m.key===mode)?.en:modes.find(m=>m.key===mode)?.hi}</h3>
@@ -261,18 +261,20 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
         </details>}
         {isGK && <p className="text-xs font-bold text-slate-600 mb-3">{activeCount} {en?'available study questions':'उपलब्ध अध्ययन प्रश्न'}</p>}
         <div className="bg-white rounded-xl border border-slate-200 p-2 sm:p-3 mb-4 space-y-2">
-          <div className="flex flex-wrap gap-1.5">
+          <label className="flex items-center gap-2 md:hidden"><span className="shrink-0 text-xs font-bold text-sky-900">{en?'Topic':'विषय'}</span><select value={category} onChange={e=>{setCategory(e.target.value);setLimit(30);}} className="min-h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 text-sm">{categories.map(([key,english,hindi])=><option key={key} value={key}>{en?english:hindi} ({key==='all'?activeCount:counts.get(key)||0})</option>)}</select></label>
+          <div className="hidden flex-wrap gap-1.5 md:flex">
             {categories.map(([key,english,hindi]) => <button key={key} type="button" aria-pressed={category === key} onClick={() => { setCategory(key); setLimit(30); }} className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold ${category === key ? 'bg-sky-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-sky-100'}`}>{en ? english : hindi} <span className="opacity-75 tabular-nums">({key==='all'?activeCount:counts.get(key)||0})</span></button>)}
           </div>
           <div className="flex flex-col sm:flex-row gap-2">
-            <input type="search" aria-label={en ? 'Search current affairs' : 'समाचार खोजें'} value={search} onChange={e => {setSearch(e.target.value);setLimit(30);}} placeholder={en ? 'Search current affairs...' : 'समाचार खोजें...'} className="flex-1 min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"/>
-            {!isGK && <select aria-label={en ? 'Select period' : 'अवधि चुनें'} value={date} onChange={e => {setDate(e.target.value);setLimit(30);}} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+            <label className="relative flex-1 min-w-0"><Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"/><input type="search" aria-label={isGK?(en?'Search questions':'प्रश्न खोजें'):(en?'Search current affairs':'समाचार खोजें')} value={search} onChange={e=>{setSearch(e.target.value);setLimit(30);}} placeholder={isGK?(en?'Search questions…':'प्रश्न खोजें…'):(en?'Search selected period…':'चुनी अवधि में खोजें…')} className="min-h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm"/></label>
+            {!isGK && <select aria-label={en ? 'Select period' : 'अवधि चुनें'} value={date!=='latest'&&date!=='all'&&!periods.includes(date)?'latest':date} onChange={e => {setDate(e.target.value);setLimit(30);}} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
               <option value="latest">{en?'Latest available edition':'नवीनतम उपलब्ध संस्करण'}</option>
               <option value="all">{en?'Full archive':'पूरा संग्रह'}</option>
               {periods.map(p => <option key={p} value={p}>{periodLabel(p,edition,en)}</option>)}
             </select>}
             {interactivePractice && <select aria-label={en?'Select exam':'परीक्षा चुनें'} value={exam} onChange={e=>{setExam(e.target.value);setQuiz(null);setLimit(30);}} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">{['all','HSSC','HPSC','CET','HTET','SSC','UPSC'].map(x=><option key={x} value={x}>{x==='all'?(en?'All exams':'सभी परीक्षाएँ'):x}</option>)}</select>}
           </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"><span aria-live="polite">{isGK?visibleGK.length:filtered.length} {en?(isGK?'matching questions':'matching updates'):(isGK?'मिलते प्रश्न':'मिलते समाचार')}</span><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{setCategory('all');setSearch('');setDate('latest');setDetailOnly(false);setExam('all');setPracticeKind('all');setPracticeDate('all');setQuiz(null);setLimit(30);}}>{en?'Reset filters':'फ़िल्टर रीसेट'}</button></div>
         </div>
         {isGK ? <div className="space-y-3">
           {interactivePractice && <div className="flex flex-wrap gap-2 items-center bg-white border rounded-lg p-3 text-xs">
@@ -336,20 +338,20 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
           {filtered.slice(0,limit).map(item => {
             const label = categories.find(c=>c[0]===item.category);
             const lang=sourceLanguage(item);
-            return <article lang={lang} key={item.id} className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col gap-3">
+            return <article lang={lang} key={item.id} className="min-w-0 bg-white rounded-xl border border-slate-200 border-l-[3px] border-l-sky-700 p-3 sm:p-3.5 flex flex-col gap-2">
               <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-500">
                 <span className="px-2 py-1 rounded bg-sky-50 text-sky-800 font-semibold">{label ? label[en ? 1 : 2] : item.category}</span>
                 <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{item.date}</span>
               </div>
               {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{hasDetails(item)?(en?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(en?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक')}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
-              <h3 className="font-bold text-slate-900 leading-snug">{item.title[lang]}</h3>
-              <p className="text-sm text-slate-700 leading-relaxed">{item.summary[lang]}</p>
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug break-words">{item.title[lang]}</h3>
+              {(!item.automatic||hasDetails(item))&&<p className="text-sm text-slate-700 leading-relaxed break-words">{item.automatic?item.summary[lang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''):item.summary[lang]}</p>}
               {item.eventDate && item.eventDate !== item.date && <p className="text-xs text-slate-500">{en ? 'Event date: ' : 'घटना की तारीख: '}{item.eventDate}</p>}
-              <div className="mt-auto rounded-lg bg-amber-50 p-3 text-xs text-amber-950">
-                <div className="flex items-center gap-1 font-bold mb-1"><Sparkles className="w-3.5 h-3.5"/>{en ? 'Exam relevance' : 'परीक्षा उपयोगिता'}</div>
-                {en ? item.relevance.en : item.relevance.hi}
+              {!item.automatic&&<details className="rounded-lg bg-amber-50 px-2.5 py-2 text-xs text-amber-950"><summary className="cursor-pointer font-bold">{en?'Exam relevance':'परीक्षा उपयोगिता'}</summary><p className="mt-1">{en?item.relevance.en:item.relevance.hi}</p></details>}
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2">
+                <span className="text-[11px] text-slate-500 break-words">{item.source}</span>
+                <a className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-sky-50 px-2.5 text-xs text-sky-900 font-bold hover:bg-sky-100" href={sourceLink(item)} target="_blank" rel="noopener noreferrer">{en?'Read original':'मूल समाचार पढ़ें'} <ExternalLink aria-hidden="true" className="h-3.5 w-3.5"/></a>
               </div>
-              <a className="text-xs text-sky-800 font-semibold underline break-words" href={sourceLink(item)} target="_blank" rel="noopener noreferrer">{en ? 'Source: ' : 'स्रोत: '}{item.source}</a>
             </article>;
           })}
         </div>
