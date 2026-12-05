@@ -94,7 +94,14 @@ export const CurrentAffairsView: React.FC = () => {
   // PIB uses different release IDs for different language versions. Prefer the selected
   // official language; do not claim unverified cross-language matches or translations.
   const currentSourceLanguage = en?'en':'hi';
-  const automaticItems = AUTOMATIC_AFFAIRS.filter(item=>!curatedIds.has(item.id) && (allSourceLanguages||item.languages.includes(currentSourceLanguage)));
+  const seenOfficialLinks = new Set<string>();
+  const automaticItems = AUTOMATIC_AFFAIRS.filter(item=>{
+    if(curatedIds.has(item.id)||(!allSourceLanguages&&!item.languages.includes(currentSourceLanguage)))return false;
+    const key = item.sourceLinks.en || item.sourceLinks.hi || item.sourceUrl;
+    if(seenOfficialLinks.has(key))return false;
+    seenOfficialLinks.add(key);
+    return true;
+  });
   const items: DisplayAffair[] = [...DAILY_AFFAIRS,...automaticItems].sort((a,b) => b.date.localeCompare(a.date));
   const dates = [...new Set(items.map(item => item.date))];
   const periods = [...new Set(items.map(item => periodKey(item.date, edition)))];
@@ -105,7 +112,12 @@ export const CurrentAffairsView: React.FC = () => {
   for (const item of editionItems) categoryCounts.set(item.category,(categoryCounts.get(item.category) || 0)+1);
   const query = search.trim().toLowerCase();
   const isGK = mode==='gk'||mode==='one'||mode==='mcq'||mode==='exam';
-  const sourcePractice = AUTOMATIC_QUESTIONS.filter(item=>item.language===currentSourceLanguage);
+  const seenPracticeLinks = new Set<string>();
+  const sourcePractice = AUTOMATIC_QUESTIONS.filter(item=>{
+    if(item.language!==currentSourceLanguage||seenPracticeLinks.has(item.sourceUrl))return false;
+    seenPracticeLinks.add(item.sourceUrl);
+    return true;
+  });
   const staticBank = [...GK_ENTRIES,...OBSERVANCE_GK];
   const practiceBank: (GKEntry|AutomaticQuestion)[] = mode==='mcq'
     ? [...(practiceKind!=='current'?staticBank:[]),...(practiceKind!=='static'?sourcePractice:[])]
