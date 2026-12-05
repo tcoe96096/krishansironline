@@ -181,6 +181,8 @@ const MainApp: React.FC = () => {
   const affairsSections=['daily','weekly','monthly','quarterly','halfyearly','yearly','gk','one','mcq','exam','notes'];
   const readAffairsSection=()=>{const value=new URLSearchParams(window.location.search).get('section');return value&&affairsSections.includes(value)?value:'daily';};
   const [selectedAffairsSection,setSelectedAffairsSection]=useState(readAffairsSection);
+  // Include query-only navigation: two shared articles can use the same daily section.
+  const [affairsRoute,setAffairsRoute]=useState(()=>window.location.search);
 
 
   // Handle browser back/forward navigation for clean page URLs.
@@ -190,6 +192,7 @@ const MainApp: React.FC = () => {
       setSelectedClassForTests(readTestClassFilter());
       setSelectedExam(readExamFilter());
       setSelectedAffairsSection(readAffairsSection());
+      setAffairsRoute(window.location.search);
     };
     window.addEventListener('popstate', handleLocationChange);
     window.addEventListener('hashchange', handleLocationChange);
@@ -228,6 +231,7 @@ const MainApp: React.FC = () => {
     if(targetPage==='affairs')setSelectedAffairsSection(affairsFilter);
     const destination = testExam ? targetPath + '?exam=' + encodeURIComponent(testExam) : testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPage==='affairs'?targetPath+'?section='+encodeURIComponent(affairsFilter):targetPath;
     if (targetPage==='tests'||targetPage==='studentDashboard'||targetPage==='exams'||targetPage==='affairs' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
+    if(targetPage==='affairs')setAffairsRoute(window.location.search);
     if(targetPage==='studentDashboard')window.dispatchEvent(new Event('ksol:student-panel'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -606,7 +610,7 @@ const MainApp: React.FC = () => {
               icon={Sparkles}
               onBackHome={() => navigateTo('home')}
             />
-            <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView key={selectedAffairsSection+window.location.search} section={selectedAffairsSection} onSectionChange={section=>navigateTo('affairs',section)} /></Suspense>
+            <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView key={selectedAffairsSection+affairsRoute} section={selectedAffairsSection} onSectionChange={section=>navigateTo('affairs',section)} /></Suspense>
           </div>
         )}
 
