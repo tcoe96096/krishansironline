@@ -12,6 +12,7 @@ on:
       - 'scripts/backfill_current_affairs.py'
       - 'scripts/link_current_affairs_languages.py'
       - 'scripts/enrich_current_affairs.py'
+      - 'scripts/publish_current_affairs.sh'
 permissions:
   contents: write
   actions: write
@@ -35,7 +36,18 @@ jobs:
           python3 scripts/backfill_current_affairs.py --self-test
           python3 scripts/enrich_current_affairs.py --self-test
       - name: Collect official releases
+        id: daily
+        continue-on-error: true
         run: python3 scripts/collect_current_affairs.py
+      - name: Save daily releases immediately
+        id: daily_save
+        if: steps.daily.outcome == 'success'
+        run: bash scripts/publish_current_affairs.sh
+      - name: Publish fresh daily releases before historical work
+        if: steps.daily_save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
       - name: Backfill June to December 2026 official archive
         timeout-minutes: 8
         continue-on-error: true
@@ -48,32 +60,16 @@ jobs:
         timeout-minutes: 4
         continue-on-error: true
         run: python3 scripts/enrich_current_affairs.py
-      - name: Save only independent current affairs archive
-        run: |
-          set -euo pipefail
-          path=src/data/automaticCurrentAffairs.ts
-          candidate="$(mktemp)"
-          cp "$path" "$candidate"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3 4 5; do
-            git fetch --depth=1 origin main
-            git checkout --detach --force FETCH_HEAD
-            python3 scripts/merge_automatic_affairs.py "$candidate" "$path"
-            if git diff --quiet -- "$path"; then
-              echo "Archive already current."
-              exit 0
-            fi
-            git add -- "$path"
-            git commit -m "Update independent current affairs RSS archive"
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            sleep "$((attempt * 2))"
-          done
-          echo "Concurrent updates prevented a safe archive push." >&2
-          exit 1
+      - name: Save historical and enriched records
+        id: archive_save
+        run: bash scripts/publish_current_affairs.sh
       - name: Request existing GitHub Pages deployment
+        if: steps.archive_save.outputs.changed == 'true' || steps.daily_save.outputs.changed != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
+      - name: Report daily source failure explicitly
+        if: steps.daily.outcome == 'failure'
+        run: |
+          echo "Daily official source collection failed; preserved archive and attempted optional historical enrichment." >&2
+          exit 1
