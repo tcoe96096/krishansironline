@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {useAuth} from '../context/AuthContext';
-import {getAdminResultCardStatus,transitionResultCard,uploadAndApproveResultCardPdf,isResultCardBackendEnabled,isResultAdminPreparationEnabled,isResultAutomaticGenerationEnabled,generateAndApproveResultCard,getResultPreparationEligibility,type ResultPreparationEligibility,type AdminResultCardStatus} from '../services/resultCardBackend';
+import {getAdminResultCardStatus,transitionResultCard,uploadAndApproveResultCardPdf,isResultCardBackendEnabled,isResultAdminPreparationEnabled,isResultAutomaticGenerationEnabled,generateAndApproveResultCard,getResultPreparationEligibility,type ResultPreparationEligibility,type AdminResultCardStatus,isAutoPreparedReviewEnabled,getAutoPreparedStatus,previewAutoPreparedPdf,approveAutoPreparedPdf,type AutoPreparedStatus} from '../services/resultCardBackend';
 
 type Target={attemptId:string;studentName:string;rollNo:string;classLevel:string;testTitle:string;submitted:boolean};
 function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:string;onClose:()=>void}){
@@ -10,6 +10,12 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
   const lock=useRef(false);
   const [current,setCurrent]=useState<AdminResultCardStatus|null>(null);
   const [loaded,setLoaded]=useState(false);
+  const [autoStatus,setAutoStatus]=useState<AutoPreparedStatus|null>(null);
+  const [reviewedDigest,setReviewedDigest]=useState('');
+  const [reviewUrl,setReviewUrl]=useState('');
+  const [reviewConfirmed,setReviewConfirmed]=useState(false);
+  const autoEnabled=isAutoPreparedReviewEnabled();
+  useEffect(()=>()=>{if(reviewUrl)URL.revokeObjectURL(reviewUrl);},[reviewUrl]);
   const [eligibility,setEligibility]=useState<ResultPreparationEligibility|null>(null);
   const [busy,setBusy]=useState(false);
   const [file,setFile]=useState<File|null>(null);
@@ -20,9 +26,9 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
   const transitionRetry=useRef<{version:number;operation:'release'|'revoke';key:string}|null>(null);
   const valid=()=>active.current&&identity.current===ownerId;
   async function reconcile(){
-    const [next,eligible]=await Promise.all([getAdminResultCardStatus(target.attemptId),getResultPreparationEligibility(target.attemptId)]);
+    const [next,eligible,prepared]=await Promise.all([getAdminResultCardStatus(target.attemptId),getResultPreparationEligibility(target.attemptId),autoEnabled?getAutoPreparedStatus(target.attemptId):Promise.resolve(null)]);
     if(!valid())return;
-    setCurrent(next);setEligibility(eligible);setLoaded(true);
+    setCurrent(next);setEligibility(eligible);setAutoStatus(prepared);setReviewedDigest('');setReviewUrl('');setReviewConfirmed(false);setLoaded(true);
   }
   async function refresh(){
     if(lock.current||!valid())return;
@@ -35,7 +41,27 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
   const nextVersion=current?.state==='revoked'?current.version+1:1;
   const awaitingPdf=loaded&&(!current||current.state==='revoked');
   const canUpload=import.meta.env.VITE_RESULT_MANUAL_UPLOAD_ENABLED==='true'&&awaitingPdf;
-  const canGenerate=awaitingPdf&&eligibility==='eligible'&&isResultAutomaticGenerationEnabled();
+  const autoInFlight=autoEnabled&&!current&&['queued','claimed','prepared'].includes(autoStatus||'');
+  const canReview=autoEnabled&&loaded&&!current&&autoStatus==='prepared'&&eligibility==='eligible';
+  const canGenerate=awaitingPdf&&!autoInFlight&&eligibility==='eligible'&&isResultAutomaticGenerationEnabled();
+  async function previewPrepared(){
+    if(!valid()||lock.current||!canReview)return;
+    lock.current=true;setBusy(true);setReviewedDigest('');setReviewUrl('');setReviewConfirmed(false);setMessage('');
+    try{
+      const pdf=await previewAutoPreparedPdf(target.attemptId);
+      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await pdf.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+      if(valid()){setReviewedDigest(digest);setReviewUrl(URL.createObjectURL(pdf));}
+    }catch{if(valid())setMessage('Prepared PDF preview unavailable. Refresh status.');}
+    finally{lock.current=false;if(valid())setBusy(false);}
+  }
+  async function approvePrepared(){
+    if(!valid()||lock.current||!canReview||!reviewedDigest||!reviewConfirmed)return;
+    if(!window.confirm('Approve the exact reviewed PDF? Student release remains separate.'))return;
+    lock.current=true;setBusy(true);setLoaded(false);setMessage('');
+    try{await approveAutoPreparedPdf(target.attemptId,reviewedDigest);if(valid()){await reconcile();setMessage('PDF approved. Release is a separate action.');}}
+    catch{if(valid())setMessage('Approval not confirmed. Refresh and review the current PDF.');}
+    finally{lock.current=false;if(valid())setBusy(false);}
+  }
   async function generate(){
     if(!valid()||lock.current||!canGenerate)return;
     if(!window.confirm('Generate and approve the latest five examinations for this student? Release is separate.'))return;
@@ -82,8 +108,10 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
     <div className="flex flex-wrap justify-between gap-2"><h3 className="font-bold">Cumulative Report Card — Approval and Publication</h3><button type="button" onClick={onClose} disabled={busy} className="text-xs underline">Close</button></div>
     <dl className="grid gap-2 rounded-xl bg-slate-50 p-3 text-sm sm:grid-cols-2"><div><dt>Student</dt><dd className="font-semibold">{target.studentName}</dd></div><div><dt>Roll / Class</dt><dd>{target.rollNo||'—'} / {target.classLevel||'—'}</dd></div><div><dt>Test</dt><dd>{target.testTitle}</dd></div><div className="break-all"><dt>Attempt</dt><dd>{target.attemptId}</dd></div></dl>
     <p className="text-sm">Status: {loaded?(current?current.state+' · v'+current.version:'No approved PDF'):'Not verified'}</p>
+    {autoEnabled&&loaded&&!current&&autoStatus&&<p className="rounded-lg bg-slate-50 p-2 text-xs">Automatic PDF: {autoStatus==='claimed'?'Preparing':autoStatus==='prepared'?'Ready for review':autoStatus==='needs_review'?'Needs manual review':autoStatus==='superseded'?'Superseded': 'Queued'}</p>}
+    {canReview&&<div className="space-y-2 rounded-xl border border-sky-200 p-3"><button type="button" disabled={busy} onClick={()=>void previewPrepared()} className="rounded-lg border px-3 py-2 text-xs font-semibold">Preview automatically prepared PDF</button>{reviewUrl&&<><iframe title="Private prepared PDF preview" src={reviewUrl} className="h-[480px] w-full rounded border"/><label className="flex items-start gap-2 text-xs"><input type="checkbox" checked={reviewConfirmed} disabled={busy} onChange={e=>setReviewConfirmed(e.target.checked)}/>I reviewed the student identity, examination marks and complete PDF.</label><button type="button" disabled={busy||!reviewConfirmed||!reviewedDigest} onClick={()=>void approvePrepared()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Approve reviewed PDF</button></>}</div>}
     {canGenerate&&<button type="button" disabled={busy} onClick={()=>void generate()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Prepare Latest 5 Exam PDF</button>}
-    {awaitingPdf&&eligibility!=='eligible'&&<p role="status" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{eligibility==='account_ineligible'?'Student account is not active or eligible. Select an active, approved student record.':eligibility==='template_missing'?'Published report card template is required.':eligibility==='record_incomplete'||eligibility==='profile_missing'?'Student or result record is incomplete. Review the original record before preparing a PDF.':'This result is not eligible for PDF preparation.'}</p>}{awaitingPdf&&eligibility==='eligible'&&!canUpload&&!canGenerate&&<p className="text-sm text-slate-600">Automatic report generation is awaiting server activation. Manual PDF upload is disabled.</p>}
+    {awaitingPdf&&eligibility!=='eligible'&&<p role="status" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{eligibility==='account_ineligible'?'Student account is not active or eligible. Select an active, approved student record.':eligibility==='template_missing'?'Published report card template is required.':eligibility==='record_incomplete'||eligibility==='profile_missing'?'Student or result record is incomplete. Review the original record before preparing a PDF.':'This result is not eligible for PDF preparation.'}</p>}{awaitingPdf&&eligibility==='eligible'&&!canUpload&&!canGenerate&&!autoInFlight&&<p className="text-sm text-slate-600">Automatic report generation is awaiting server activation. Manual PDF upload is disabled.</p>}
     {canUpload&&<div className="space-y-3"><label className="block text-xs font-semibold">Version {nextVersion} · PDF (max 10 MB)<input type="file" accept="application/pdf" disabled={busy} className="mt-2 block max-w-full text-xs" onChange={e=>{setFile(e.target.files?.[0]??null);setChecked(false);uploadRetry.current=null;}}/></label><label className="flex items-start gap-2 text-xs"><input type="checkbox" disabled={busy||!file} checked={checked} onChange={e=>setChecked(e.target.checked)}/>I have checked the complete PDF against this student's identity, test and marks.</label><button type="button" disabled={busy||!file||!checked} onClick={()=>void approve()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Upload and Approve</button></div>}
     {isResultCardBackendEnabled()&&loaded&&current?.state==='approved'&&<button type="button" disabled={busy} onClick={()=>void transition('release')} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Release to student</button>}
     {isResultCardBackendEnabled()&&loaded&&current?.state==='released'&&<button type="button" disabled={busy} onClick={()=>void transition('revoke')} className="rounded-lg border border-rose-300 px-3 py-2 text-xs font-bold text-rose-800 disabled:opacity-40">Revoke</button>}
