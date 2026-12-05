@@ -1,11 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { DAILY_AFFAIRS, type DailyAffair } from '../data/dailyCurrentAffairs';
 import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
 import { GK_ENTRIES, type GKEntry } from '../data/generalAwareness';
 import { AUTOMATIC_QUESTIONS, officialReleaseLink, type AutomaticQuestion } from '../data/automaticAwareness';
 import { OBSERVANCE_GK } from '../data/observanceGK';
-import { Calendar, Globe, Search, ExternalLink } from 'lucide-react';
+import { Calendar, Globe, Search, ExternalLink, Bookmark, CheckCircle2 } from 'lucide-react';
 
 const categories = [
   ['all','All Updates','सभी'],
@@ -69,10 +69,37 @@ const periodLabel = (key: string, edition: Edition, en: boolean) => {
   return format(key);
 };
 type StudyMode = 'news'|'gk'|'one'|'mcq'|'exam'|'notes';
+// Device-local study state; no identity, contact information or server writes.
+type StudyProgress={savedNews:string[];savedQuestions:string[];readNews:string[];attempts:Record<string,boolean>};
+const STUDY_KEY='ksol-current-affairs-study-v1';
+const emptyProgress=():StudyProgress=>({savedNews:[],savedQuestions:[],readNews:[],attempts:{}});
+function loadStudyProgress():StudyProgress{
+  try{
+    const raw=JSON.parse(window.localStorage.getItem(STUDY_KEY)||'null');
+    if(!raw||typeof raw!=='object')return emptyProgress();
+    const ids=(value:unknown):string[]=>Array.isArray(value)?[...new Set(value.filter((v):v is string=>typeof v==='string'&&v.length<=250))].slice(0,20000):[];
+    const attempts=raw.attempts&&typeof raw.attempts==='object'&&!Array.isArray(raw.attempts)?Object.fromEntries(Object.entries(raw.attempts).filter(([key,value])=>key.length<=250&&typeof value==='boolean').slice(0,20000)) as Record<string,boolean>:{};
+    return {savedNews:ids(raw.savedNews),savedQuestions:ids(raw.savedQuestions),readNews:ids(raw.readNews),attempts};
+  }catch{return emptyProgress();}
+}
+
 interface CurrentAffairsProps { section?:string; onSectionChange?:(section:string)=>void }
 export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSectionChange}) => {
   const { language } = useLanguage();
   const en = language === 'en';
+  const [progress,setProgress]=useState<StudyProgress>(loadStudyProgress);
+  const [storageUnavailable,setStorageUnavailable]=useState(false);
+  const [savedOnly,setSavedOnly]=useState(false);
+  useEffect(()=>{
+    try{window.localStorage.setItem(STUDY_KEY,JSON.stringify(progress));setStorageUnavailable(false);}
+    catch{setStorageUnavailable(true);}
+  },[progress]);
+  const savedNewsIds=useMemo(()=>new Set(progress.savedNews),[progress.savedNews]);
+  const savedQuestionIds=useMemo(()=>new Set(progress.savedQuestions),[progress.savedQuestions]);
+  const readIds=useMemo(()=>new Set(progress.readNews),[progress.readNews]);
+  const toggleSaved=(kind:'savedNews'|'savedQuestions',id:string)=>setProgress(prev=>({...prev,[kind]:prev[kind].includes(id)?prev[kind].filter(value=>value!==id):[...prev[kind],id]}));
+  const toggleRead=(id:string)=>setProgress(prev=>({...prev,readNews:prev.readNews.includes(id)?prev.readNews.filter(value=>value!==id):[...prev.readNews,id]}));
+  const recordAttempt=(id:string,correct:boolean)=>setProgress(prev=>({...prev,attempts:{...prev.attempts,[id]:correct}}));
   const [category, setCategory] = useState('all');
   const [mode,setMode] = useState<StudyMode>(()=>section&&(['gk','one','mcq','exam','notes'] as string[]).includes(section)?section as StudyMode:'news');
   const [exam,setExam] = useState('all');
@@ -96,7 +123,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
   const [date, setDate] = useState('latest');
   const chooseMode=(next:StudyMode)=>{
     if(onSectionChange){onSectionChange(next==='news'?edition:next);return;}
-    setMode(next);setQuiz(null);setCategory('all');setSearch('');setLimit(30);
+    setMode(next);setQuiz(null);setSavedOnly(false);setCategory('all');setSearch('');setLimit(30);
   };
   const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(30);
@@ -169,7 +196,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
     ? [...(practiceKind!=='current'?staticBank:[]),...(practiceKind!=='static'?periodPractice:[])]
     : staticBank,[interactivePractice,practiceKind,staticBank,periodPractice]);
   const gkItems=useMemo(()=>practiceBank.filter(item=>!interactivePractice||exam==='all'||('automatic' in item?includeGeneralCurrent:item.exams.includes(exam))),[practiceBank,interactivePractice,exam,includeGeneralCurrent]);
-  const visibleGK=useMemo(()=>gkItems.filter(item=>(category==='all'||item.category===category)&&(!query||[item.question.en,item.question.hi,item.explanation.en,item.explanation.hi,item.category].join(' ').toLowerCase().includes(query))),[gkItems,category,query]);
+  const visibleGK=useMemo(()=>gkItems.filter(item=>(!savedOnly||savedQuestionIds.has(item.id))&&(category==='all'||item.category===category)&&(!query||[item.question.en,item.question.hi,item.explanation.en,item.explanation.hi,item.category].join(' ').toLowerCase().includes(query))),[gkItems,category,query,savedOnly,savedQuestionIds]);
   const startQuiz = () => {
     if(!visibleGK.length)return;
     const candidates=[...visibleGK];
@@ -191,9 +218,29 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
   },[gkItems]);
   const counts=isGK?gkCounts:categoryCounts;
   const filtered=useMemo(()=>editionItems.filter(item=>
-    (category==='all'||item.category===category)&&
+    (!savedOnly||savedNewsIds.has(item.id))&&(category==='all'||item.category===category)&&
     (!query||[item.title.en,item.title.hi,item.summary.en,item.summary.hi,item.category].join(' ').toLowerCase().includes(query))
-  ),[editionItems,category,query]);
+  ),[editionItems,category,query,savedOnly,savedNewsIds]);
+  const showSaved=()=>{
+    setSavedOnly(value=>!value);setCategory('all');setSearch('');setLimit(30);setQuiz(null);
+    if(!savedOnly){setDate('all');setDetailOnly(false);setPracticeKind('all');setPracticeDate('all');setExam('all');}
+  };
+  const answerPractice=(item:GKEntry|AutomaticQuestion,index:number)=>{
+    if(answers[item.id]!==undefined)return;
+    setAnswers(prev=>({...prev,[item.id]:index}));recordAttempt(item.id,index===item.correct);
+  };
+  const nextQuiz=()=>{
+    if(!activeQuiz||activeQuiz.finished)return;
+    const last=activeQuiz.index===activeQuiz.questions.length-1;
+    if(last){
+      const completed:Record<string,boolean>={};
+      for(const question of activeQuiz.questions)if(activeQuiz.responses[question.id]!==undefined)completed[question.id]=activeQuiz.responses[question.id]===question.correct;
+      setProgress(prev=>({...prev,attempts:{...prev.attempts,...completed}}));
+    }
+    setQuiz(prev=>prev?{...prev,index:Math.min(prev.index+1,prev.questions.length-1),finished:last}:prev);
+  };
+  const attemptCount=Object.keys(progress.attempts).length;
+  const correctCount=Object.values(progress.attempts).filter(Boolean).length;
   const printNotes = () => {
     const win = window.open('', '_blank');
     if (!win) { window.alert(en?'Allow pop-ups to print or save notes.':'नोट्स के लिए पॉप-अप की अनुमति दें।'); return; }
@@ -239,6 +286,12 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
         </div>:<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4" role="group" aria-label={en?'Study mode':'अध्ययन विकल्प'}>
           {modes.map(m=><button key={m.key} type="button" aria-pressed={mode===m.key} onClick={()=>chooseMode(m.key)} className={`rounded-lg border px-2 py-2 text-xs sm:text-sm font-bold ${mode===m.key?'bg-sky-900 border-sky-900 text-white':'bg-white border-slate-200 text-slate-700'}`}>{en?m.en:m.hi}</button>)}
         </div>}
+        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-sky-100 bg-white p-2.5 text-xs">
+          <button type="button" aria-pressed={savedOnly} onClick={showSaved} className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 font-bold ${savedOnly?'bg-sky-900 text-white':'bg-sky-50 text-sky-900'}`}><Bookmark aria-hidden="true" className="h-4 w-4" fill={savedOnly?'currentColor':'none'}/>{en?'Saved':'सहेजे हुए'} ({isGK?progress.savedQuestions.length:progress.savedNews.length})</button>
+          <details className="min-w-0 flex-1"><summary className="cursor-pointer font-semibold text-sky-900">{en?'My study progress':'मेरी अध्ययन प्रगति'}</summary><div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-slate-600"><span>{en?'Read':'पढ़े'}: {progress.readNews.length}</span><span>{en?'Practised':'अभ्यास'}: {attemptCount}</span><span>{en?'Latest correct':'अंतिम सही'}: {correctCount}/{attemptCount}</span><span>{en?'Latest accuracy':'अंतिम शुद्धता'}: {attemptCount?Math.round(correctCount*100/attemptCount):0}%</span></div><p className="mt-1 text-slate-500">{en?'Saved on this browser only; shared-device users share this record. No account sync.':'केवल इस ब्राउज़र में सुरक्षित; साझा डिवाइस पर रिकॉर्ड भी साझा है। खाते से सिंक नहीं होता।'}</p></details>
+          {savedOnly&&<p className="w-full text-slate-500">{en?'Saved items matching this study mode, language and filters.':'इस अध्ययन विकल्प, भाषा और फ़िल्टर में उपलब्ध सहेजी सामग्री।'}</p>}
+          {storageUnavailable&&<p role="status" className="w-full text-amber-800">{en?'Browser storage unavailable; changes may be lost after leaving this page.':'ब्राउज़र स्टोरेज उपलब्ध नहीं; पेज छोड़ने पर बदलाव खो सकते हैं।'}</p>}
+        </div>
         {!isGK && <label className="flex items-center gap-2 text-xs text-slate-600 mb-2">
           <input type="checkbox" checked={allSourceLanguages} onChange={e=>{setAllSourceLanguages(e.target.checked);setDate('latest');setLimit(30);}}/>
           {en?'Include official headlines in other languages':'अन्य भाषा के सरकारी समाचार भी दिखाएं'}
@@ -274,7 +327,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
             </select>}
             {interactivePractice && <select aria-label={en?'Select exam':'परीक्षा चुनें'} value={exam} onChange={e=>{setExam(e.target.value);setQuiz(null);setLimit(30);}} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">{['all','HSSC','HPSC','CET','HTET','SSC','UPSC'].map(x=><option key={x} value={x}>{x==='all'?(en?'All exams':'सभी परीक्षाएँ'):x}</option>)}</select>}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"><span aria-live="polite">{isGK?visibleGK.length:filtered.length} {en?(isGK?'matching questions':'matching updates'):(isGK?'मिलते प्रश्न':'मिलते समाचार')}</span><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{setCategory('all');setSearch('');setDate('latest');setDetailOnly(false);setExam('all');setPracticeKind('all');setPracticeDate('all');setQuiz(null);setLimit(30);}}>{en?'Reset filters':'फ़िल्टर रीसेट'}</button></div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"><span aria-live="polite">{isGK?visibleGK.length:filtered.length} {en?(isGK?'matching questions':'matching updates'):(isGK?'मिलते प्रश्न':'मिलते समाचार')}</span><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{setSavedOnly(false);setCategory('all');setSearch('');setDate('latest');setDetailOnly(false);setExam('all');setPracticeKind('all');setPracticeDate('all');setQuiz(null);setLimit(30);}}>{en?'Reset filters':'फ़िल्टर रीसेट'}</button></div>
         </div>
         {isGK ? <div className="space-y-3">
           {interactivePractice && <div className="flex flex-wrap gap-2 items-center bg-white border rounded-lg p-3 text-xs">
@@ -311,7 +364,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
               <progress className="w-full h-2 accent-sky-900" value={activeQuiz.index+1} max={activeQuiz.questions.length}/>
               <h3 className="font-bold">{en?quizQuestion.question.en:quizQuestion.question.hi}</h3>
               <div className="space-y-2">{quizQuestion.options.map((o,i)=><button type="button" key={i} aria-pressed={activeQuiz.responses[quizQuestion.id]===i} onClick={()=>setQuiz(prev=>prev?{...prev,responses:{...prev.responses,[quizQuestion.id]:i}}:prev)} className={`w-full text-left text-sm p-3 border rounded-lg ${activeQuiz.responses[quizQuestion.id]===i?'bg-sky-100 border-sky-600':'bg-white border-slate-200'}`}>{String.fromCharCode(65+i)}. {en?o.en:o.hi}</button>)}</div>
-              <div className="flex justify-between gap-2"><button type="button" disabled={activeQuiz.index===0} onClick={()=>setQuiz(prev=>prev?{...prev,index:Math.max(0,prev.index-1)}:prev)} className="border rounded-lg px-3 py-2 text-sm disabled:opacity-40">{en?'Previous':'पिछला'}</button><button type="button" onClick={()=>setQuiz(prev=>prev?{...prev,index:Math.min(prev.index+1,prev.questions.length-1),finished:prev.index===prev.questions.length-1}:prev)} className="bg-sky-900 text-white rounded-lg px-4 py-2 text-sm font-bold">{activeQuiz.index===activeQuiz.questions.length-1?(en?'Finish quiz':'क्विज समाप्त करें'):(en?'Next':'अगला')}</button></div>
+              <div className="flex justify-between gap-2"><button type="button" disabled={activeQuiz.index===0} onClick={()=>setQuiz(prev=>prev?{...prev,index:Math.max(0,prev.index-1)}:prev)} className="border rounded-lg px-3 py-2 text-sm disabled:opacity-40">{en?'Previous':'पिछला'}</button><button type="button" onClick={nextQuiz} className="bg-sky-900 text-white rounded-lg px-4 py-2 text-sm font-bold">{activeQuiz.index===activeQuiz.questions.length-1?(en?'Finish quiz':'क्विज समाप्त करें'):(en?'Next':'अगला')}</button></div>
             </>}
           </section>}
           {!activeQuiz&&<>
@@ -319,10 +372,10 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
           {!visibleGK.length && <p className="text-sm text-slate-600 bg-white p-4 rounded-lg border">{en?'No questions in this selection yet.':'इस चयन में अभी प्रश्न उपलब्ध नहीं हैं।'}</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {visibleGK.slice(0,limit).map(item=><article key={item.id} className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
-            <div className="text-xs font-bold text-sky-800">{categories.find(c=>c[0]===item.category)?.[en?1:2]||item.category}</div>
+            <div className="flex items-center justify-between gap-2"><span className="text-xs font-bold text-sky-800">{categories.find(c=>c[0]===item.category)?.[en?1:2]||item.category}</span><button type="button" aria-label={savedQuestionIds.has(item.id)?(en?'Remove saved question':'सहेजा प्रश्न हटाएँ'):(en?'Save question':'प्रश्न सहेजें')} aria-pressed={savedQuestionIds.has(item.id)} onClick={()=>toggleSaved('savedQuestions',item.id)} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sky-800 hover:bg-sky-50"><Bookmark aria-hidden="true" className="h-4 w-4" fill={savedQuestionIds.has(item.id)?'currentColor':'none'}/></button></div>
             {'automatic' in item && <p className="text-[11px] text-sky-800 font-semibold">{en?'Official source practice · ':'सरकारी स्रोत अभ्यास · '}{item.date}</p>}
             {mode!=='one' && <h3 className="font-bold text-sm">{en?item.question.en:item.question.hi}</h3>}
-            {interactivePractice ? <div className="space-y-1.5">{item.options.map((o,i)=><button type="button" key={i} disabled={answers[item.id]!==undefined} onClick={()=>setAnswers(prev=>({...prev,[item.id]:i}))} className={`block w-full text-left text-sm rounded-lg border p-2 ${answers[item.id]!==undefined&&i===item.correct?'bg-emerald-50 border-emerald-500':answers[item.id]===i?'bg-rose-50 border-rose-400':'bg-slate-50 border-slate-200'}`}>{String.fromCharCode(65+i)}. {en?o.en:o.hi}</button>)}{answers[item.id]!==undefined&&<p className="text-xs font-bold">{answers[item.id]===item.correct?(en?'Correct':'सही उत्तर'):(en?'Incorrect':'गलत उत्तर')}</p>}</div>:null}
+            {interactivePractice ? <div className="space-y-1.5">{item.options.map((o,i)=><button type="button" key={i} disabled={answers[item.id]!==undefined} onClick={()=>answerPractice(item,i)} className={`block w-full text-left text-sm rounded-lg border p-2 ${answers[item.id]!==undefined&&i===item.correct?'bg-emerald-50 border-emerald-500':answers[item.id]===i?'bg-rose-50 border-rose-400':'bg-slate-50 border-slate-200'}`}>{String.fromCharCode(65+i)}. {en?o.en:o.hi}</button>)}{answers[item.id]!==undefined&&<p className="text-xs font-bold">{answers[item.id]===item.correct?(en?'Correct':'सही उत्तर'):(en?'Incorrect':'गलत उत्तर')}</p>}</div>:null}
             {(!interactivePractice||answers[item.id]!==undefined)&&<><p className="text-sm text-slate-700">{en?item.explanation.en:item.explanation.hi}</p><a className="text-xs text-sky-800 underline" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.source}</a></>}
             {interactivePractice&&<p className="text-xs text-slate-500">{'automatic' in item?(en?'General current affairs practice':'सामान्य करेंट अफेयर्स अभ्यास'):item.exams.join(' · ')}</p>}
           </article>)}
@@ -341,7 +394,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
             return <article lang={lang} key={item.id} className="min-w-0 bg-white rounded-xl border border-slate-200 border-l-[3px] border-l-sky-700 p-3 sm:p-3.5 flex flex-col gap-2">
               <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-500">
                 <span className="px-2 py-1 rounded bg-sky-50 text-sky-800 font-semibold">{label ? label[en ? 1 : 2] : item.category}</span>
-                <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{item.date}</span>
+                <div className="flex items-center gap-1"><span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{item.date}</span><button type="button" aria-label={savedNewsIds.has(item.id)?(en?'Remove saved news':'सहेजा समाचार हटाएँ'):(en?'Save news':'समाचार सहेजें')} aria-pressed={savedNewsIds.has(item.id)} onClick={()=>toggleSaved('savedNews',item.id)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-sky-800 hover:bg-sky-50"><Bookmark aria-hidden="true" className="h-4 w-4" fill={savedNewsIds.has(item.id)?'currentColor':'none'}/></button></div>
               </div>
               {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{hasDetails(item)?(en?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(en?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक')}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
               <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug break-words">{item.title[lang]}</h3>
@@ -349,6 +402,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
               {item.eventDate && item.eventDate !== item.date && <p className="text-xs text-slate-500">{en ? 'Event date: ' : 'घटना की तारीख: '}{item.eventDate}</p>}
               {!item.automatic&&<details className="rounded-lg bg-amber-50 px-2.5 py-2 text-xs text-amber-950"><summary className="cursor-pointer font-bold">{en?'Exam relevance':'परीक्षा उपयोगिता'}</summary><p className="mt-1">{en?item.relevance.en:item.relevance.hi}</p></details>}
               <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2">
+                <button type="button" aria-pressed={readIds.has(item.id)} onClick={()=>toggleRead(item.id)} className={`inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-xs font-semibold ${readIds.has(item.id)?'bg-emerald-50 text-emerald-800':'text-slate-600 hover:bg-slate-100'}`}><CheckCircle2 aria-hidden="true" className="h-4 w-4"/>{readIds.has(item.id)?(en?'Read':'पढ़ लिया'):(en?'Mark read':'पढ़ा चिह्नित करें')}</button>
                 <span className="text-[11px] text-slate-500 break-words">{item.source}</span>
                 <a className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-sky-50 px-2.5 text-xs text-sky-900 font-bold hover:bg-sky-100" href={sourceLink(item)} target="_blank" rel="noopener noreferrer">{en?'Read original':'मूल समाचार पढ़ें'} <ExternalLink aria-hidden="true" className="h-3.5 w-3.5"/></a>
               </div>
