@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { DAILY_AFFAIRS, type DailyAffair } from '../data/dailyCurrentAffairs';
 import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
-import { GK_ENTRIES } from '../data/generalAwareness';
+import { GK_ENTRIES, type GKEntry } from '../data/generalAwareness';
+import { AUTOMATIC_QUESTIONS, type AutomaticQuestion } from '../data/automaticAwareness';
 import { Calendar, Globe, Sparkles } from 'lucide-react';
 
 const categories = [
@@ -72,6 +73,7 @@ export const CurrentAffairsView: React.FC = () => {
   const [category, setCategory] = useState('all');
   const [mode,setMode] = useState<'news'|'gk'|'one'|'mcq'|'exam'|'notes'>('news');
   const [exam,setExam] = useState('all');
+  const [practiceKind,setPracticeKind] = useState<'all'|'static'|'current'>('all');
   const [answers,setAnswers] = useState<Record<string,number>>({});
   const modes = [
     {key:'news',en:'Current Affairs',hi:'करेंट अफेयर्स'},
@@ -102,7 +104,11 @@ export const CurrentAffairsView: React.FC = () => {
   for (const item of editionItems) categoryCounts.set(item.category,(categoryCounts.get(item.category) || 0)+1);
   const query = search.trim().toLowerCase();
   const isGK = mode==='gk'||mode==='one'||mode==='mcq'||mode==='exam';
-  const gkItems = GK_ENTRIES.filter(item => (mode!=='exam'||exam==='all'||item.exams.includes(exam)));
+  const sourcePractice = AUTOMATIC_QUESTIONS.filter(item=>item.language===currentSourceLanguage);
+  const practiceBank: (GKEntry|AutomaticQuestion)[] = mode==='mcq'
+    ? [...(practiceKind!=='current'?GK_ENTRIES:[]),...(practiceKind!=='static'?sourcePractice:[])]
+    : GK_ENTRIES;
+  const gkItems = practiceBank.filter(item => (mode!=='exam'||exam==='all'||item.exams.includes(exam)));
   const visibleGK = gkItems.filter(item => (category==='all'||item.category===category) && (!query||[item.question.en,item.question.hi,item.explanation.en,item.explanation.hi,item.category].join(' ').toLowerCase().includes(query)));
   const activeCount = isGK ? gkItems.length : editionItems.length;
   const counts = isGK ? new Map(categories.map(([key])=>[key,gkItems.filter(x=>x.category===key).length])) : categoryCounts;
@@ -170,11 +176,21 @@ export const CurrentAffairsView: React.FC = () => {
           </div>
         </div>
         {isGK ? <div className="space-y-3">
+          {mode==='mcq' && <div className="flex flex-wrap gap-2 items-center bg-white border rounded-lg p-3 text-xs">
+            <label htmlFor="ksol-practice-kind" className="font-bold">{en?'Question bank':'प्रश्न संग्रह'}</label>
+            <select id="ksol-practice-kind" value={practiceKind} onChange={e=>{setPracticeKind(e.target.value as 'all'|'static'|'current');setLimit(30);}} className="rounded border p-1.5">
+              <option value="all">{en?'All practice':'सभी अभ्यास'}</option>
+              <option value="static">{en?'Static GK':'स्थायी सामान्य ज्ञान'}</option>
+              <option value="current">{en?'Current affairs — source practice':'करेंट अफेयर्स — स्रोत आधारित अभ्यास'}</option>
+            </select>
+            <span>{sourcePractice.length} {en?'automatic source questions':'स्वतः तैयार स्रोत प्रश्न'}</span>
+          </div>}
           {mode==='mcq' && <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-white border rounded-lg p-3"><span>{en?'Correct / answered':'सही / उत्तर दिए'}: {visibleGK.filter(x=>answers[x.id]===x.correct).length} / {visibleGK.filter(x=>answers[x.id]!==undefined).length}</span><button type="button" className="text-sky-800 font-bold underline" onClick={()=>setAnswers({})}>{en?'Reset practice':'फिर अभ्यास करें'}</button></div>}
           {!visibleGK.length && <p className="text-sm text-slate-600 bg-white p-4 rounded-lg border">{en?'No questions in this selection yet.':'इस चयन में अभी प्रश्न उपलब्ध नहीं हैं।'}</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {visibleGK.slice(0,limit).map(item=><article key={item.id} className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
             <div className="text-xs font-bold text-sky-800">{categories.find(c=>c[0]===item.category)?.[en?1:2]||item.category}</div>
+            {'automatic' in item && <p className="text-[11px] text-sky-800 font-semibold">{en?'Official headline practice · ':'सरकारी समाचार अभ्यास · '}{item.date}</p>}
             {mode!=='one' && <h3 className="font-bold text-sm">{en?item.question.en:item.question.hi}</h3>}
             {mode==='mcq' ? <div className="space-y-1.5">{item.options.map((o,i)=><button type="button" key={i} disabled={answers[item.id]!==undefined} onClick={()=>setAnswers(prev=>({...prev,[item.id]:i}))} className={`block w-full text-left text-sm rounded-lg border p-2 ${answers[item.id]!==undefined&&i===item.correct?'bg-emerald-50 border-emerald-500':answers[item.id]===i?'bg-rose-50 border-rose-400':'bg-slate-50 border-slate-200'}`}>{String.fromCharCode(65+i)}. {en?o.en:o.hi}</button>)}{answers[item.id]!==undefined&&<p className="text-xs font-bold">{answers[item.id]===item.correct?(en?'Correct':'सही उत्तर'):(en?'Incorrect':'गलत उत्तर')}</p>}</div>:null}
             {(mode!=='mcq'||answers[item.id]!==undefined)&&<><p className="text-sm text-slate-700">{en?item.explanation.en:item.explanation.hi}</p><a className="text-xs text-sky-800 underline" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.source}</a></>}
