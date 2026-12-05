@@ -4,6 +4,7 @@ import { DAILY_AFFAIRS, type DailyAffair } from '../data/dailyCurrentAffairs';
 import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
 import { GK_ENTRIES, type GKEntry } from '../data/generalAwareness';
 import { AUTOMATIC_QUESTIONS, type AutomaticQuestion } from '../data/automaticAwareness';
+import { OBSERVANCE_GK } from '../data/observanceGK';
 import { Calendar, Globe, Sparkles } from 'lucide-react';
 
 const categories = [
@@ -105,9 +106,10 @@ export const CurrentAffairsView: React.FC = () => {
   const query = search.trim().toLowerCase();
   const isGK = mode==='gk'||mode==='one'||mode==='mcq'||mode==='exam';
   const sourcePractice = AUTOMATIC_QUESTIONS.filter(item=>item.language===currentSourceLanguage);
+  const staticBank = [...GK_ENTRIES,...OBSERVANCE_GK];
   const practiceBank: (GKEntry|AutomaticQuestion)[] = mode==='mcq'
-    ? [...(practiceKind!=='current'?GK_ENTRIES:[]),...(practiceKind!=='static'?sourcePractice:[])]
-    : GK_ENTRIES;
+    ? [...(practiceKind!=='current'?staticBank:[]),...(practiceKind!=='static'?sourcePractice:[])]
+    : staticBank;
   const gkItems = practiceBank.filter(item => (mode!=='exam'||exam==='all'||item.exams.includes(exam)));
   const visibleGK = gkItems.filter(item => (category==='all'||item.category===category) && (!query||[item.question.en,item.question.hi,item.explanation.en,item.explanation.hi,item.category].join(' ').toLowerCase().includes(query)));
   const activeCount = isGK ? gkItems.length : editionItems.length;
