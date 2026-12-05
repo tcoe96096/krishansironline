@@ -87,10 +87,15 @@ export const CurrentAffairsView: React.FC = () => {
   const [limit, setLimit] = useState(30);
   type DisplayAffair = DailyAffair & {automatic?: true;languages?: ('en'|'hi')[];sourceLinks?: {en?: string;hi?: string}};
   const curatedIds = new Set(DAILY_AFFAIRS.map(item=>item.id));
-  const items: DisplayAffair[] = [...DAILY_AFFAIRS,...AUTOMATIC_AFFAIRS.filter(item=>!curatedIds.has(item.id))].sort((a,b) => b.date.localeCompare(a.date));
+  const [allSourceLanguages,setAllSourceLanguages] = useState(false);
+  // PIB uses different release IDs for different language versions. Prefer the selected
+  // official language; do not claim unverified cross-language matches or translations.
+  const currentSourceLanguage = en?'en':'hi';
+  const automaticItems = AUTOMATIC_AFFAIRS.filter(item=>!curatedIds.has(item.id) && (allSourceLanguages||item.languages.includes(currentSourceLanguage)));
+  const items: DisplayAffair[] = [...DAILY_AFFAIRS,...automaticItems].sort((a,b) => b.date.localeCompare(a.date));
   const dates = [...new Set(items.map(item => item.date))];
   const periods = [...new Set(items.map(item => periodKey(item.date, edition)))];
-  const activePeriod = date === 'latest' ? periods[0] : date;
+  const activePeriod = date === 'latest' || (date!=='all'&&!periods.includes(date)) ? periods[0] : date;
   const editionItems = items.filter(item => date === 'all' || periodKey(item.date,edition) === activePeriod);
   const currentEdition = editions.find(e => e.key === edition)!;
   const categoryCounts = new Map<string,number>();
@@ -138,6 +143,10 @@ export const CurrentAffairsView: React.FC = () => {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4" role="group" aria-label={en?'Study mode':'अध्ययन विकल्प'}>
           {modes.map(m=><button key={m.key} type="button" aria-pressed={mode===m.key} onClick={()=>{setMode(m.key);setCategory('all');setSearch('');setLimit(30);}} className={`rounded-lg border px-2 py-2 text-xs sm:text-sm font-bold ${mode===m.key?'bg-sky-900 border-sky-900 text-white':'bg-white border-slate-200 text-slate-700'}`}>{en?m.en:m.hi}</button>)}
         </div>
+        {!isGK && <label className="flex items-center gap-2 text-xs text-slate-600 mb-2">
+          <input type="checkbox" checked={allSourceLanguages} onChange={e=>{setAllSourceLanguages(e.target.checked);setDate('latest');setLimit(30);}}/>
+          {en?'Include official headlines in other languages':'अन्य भाषा के सरकारी समाचार भी दिखाएं'}
+        </label>}
         {!isGK && <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-slate-200/70 rounded-xl p-1 mb-3" role="group" aria-label={en ? 'Select edition' : 'संस्करण चुनें'}>
           {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg min-h-10 py-2 px-1 text-xs sm:text-sm font-bold break-words ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
         </div>}
