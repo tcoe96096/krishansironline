@@ -25,9 +25,9 @@ export function createAutomaticPreparationBackend({enabled,supabaseUrl,serviceKe
  return {
   claim:()=>rpc('ksol_claim_result_preparation',{}),
   snapshot:j=>rpc('ksol_worker_result_snapshot',lease(j),600000),
-  async design(){
-   const d=await json('/rest/v1/result_card_templates?select=theme,options,version&template_key=eq.default&is_published=eq.true');
-   if(!Array.isArray(d)||d.length!==1||!d[0]?.options||typeof d[0].options!=='object'||Array.isArray(d[0].options))throw Error('Published design unavailable');return d[0];
+  async design(snapshot){
+   if(!Number.isSafeInteger(snapshot?.templateVersion)||snapshot.templateVersion<1)throw Error('Published design unavailable');
+   return {version:snapshot.templateVersion};
   },
   async putImmutable(key,bytes){
    if(!(bytes instanceof Uint8Array)||bytes.length<8||bytes.length>LIMIT)throw Error('Invalid PDF bytes');
