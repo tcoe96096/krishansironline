@@ -4687,5 +4687,497 @@ export const GK_ENTRIES: GKEntry[] = [
       "SSC",
       "UPSC"
     ]
+  },
+  {
+    "id": "gk-culture-dholavira-civilisation",
+    "category": "Culture",
+    "question": {
+      "en": "Which civilisation is associated with Dholavira?",
+      "hi": "धोलावीरा किस सभ्यता से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Harappan",
+        "hi": "हड़प्पा"
+      },
+      {
+        "en": "Mauryan",
+        "hi": "मौर्य"
+      },
+      {
+        "en": "Gupta",
+        "hi": "गुप्त"
+      },
+      {
+        "en": "Chola",
+        "hi": "चोल"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Dholavira is an archaeological site of the Harappan civilisation.",
+      "hi": "धोलावीरा हड़प्पा सभ्यता का पुरातात्विक स्थल है।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/1645/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-culture-dholavira-state",
+    "category": "Culture",
+    "question": {
+      "en": "In which state is Dholavira situated?",
+      "hi": "धोलावीरा किस राज्य में स्थित है?"
+    },
+    "options": [
+      {
+        "en": "Haryana",
+        "hi": "हरियाणा"
+      },
+      {
+        "en": "Punjab",
+        "hi": "पंजाब"
+      },
+      {
+        "en": "Bihar",
+        "hi": "बिहार"
+      },
+      {
+        "en": "Gujarat",
+        "hi": "गुजरात"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Dholavira is in Gujarat's Kachchh region.",
+      "hi": "धोलावीरा गुजरात के कच्छ क्षेत्र में है।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/1645/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-culture-dholavira-island",
+    "category": "Culture",
+    "question": {
+      "en": "On which island in the Rann of Kachchh is Dholavira located?",
+      "hi": "कच्छ के रण में धोलावीरा किस द्वीप पर है?"
+    },
+    "options": [
+      {
+        "en": "Elephanta",
+        "hi": "एलीफेंटा"
+      },
+      {
+        "en": "Diu",
+        "hi": "दीव"
+      },
+      {
+        "en": "Khadir",
+        "hi": "खादिर"
+      },
+      {
+        "en": "Majuli",
+        "hi": "माजुली"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "The ancient settlement is on Khadir island.",
+      "hi": "प्राचीन बस्ती खादिर द्वीप पर स्थित है।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/1645/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-culture-dholavira-period",
+    "category": "Culture",
+    "question": {
+      "en": "Which period broadly corresponds to ancient Dholavira's occupation?",
+      "hi": "प्राचीन धोलावीरा की बसावट मुख्यतः किस काल की है?"
+    },
+    "options": [
+      {
+        "en": "1200–1500 CE",
+        "hi": "1200–1500 ईस्वी"
+      },
+      {
+        "en": "3000–1500 BCE",
+        "hi": "3000–1500 ईसा पूर्व"
+      },
+      {
+        "en": "600–300 BCE",
+        "hi": "600–300 ईसा पूर्व"
+      },
+      {
+        "en": "300–600 CE",
+        "hi": "300–600 ईस्वी"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Its archaeological occupation spans roughly 3000 to 1500 BCE.",
+      "hi": "इसकी पुरातात्विक बसावट लगभग 3000 से 1500 ईसा पूर्व की है।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/1645/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-culture-ajanta-faith",
+    "category": "Culture",
+    "question": {
+      "en": "Ajanta's early cave monuments are associated with which religious tradition?",
+      "hi": "अजंता के प्रारंभिक गुफा स्मारक किस धार्मिक परंपरा से जुड़े हैं?"
+    },
+    "options": [
+      {
+        "en": "Buddhism",
+        "hi": "बौद्ध धर्म"
+      },
+      {
+        "en": "Sikhism",
+        "hi": "सिख धर्म"
+      },
+      {
+        "en": "Christianity",
+        "hi": "ईसाई धर्म"
+      },
+      {
+        "en": "Zoroastrianism",
+        "hi": "पारसी धर्म"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Ajanta preserves Buddhist religious art and architecture.",
+      "hi": "अजंता बौद्ध धार्मिक कला और स्थापत्य को संरक्षित करती है।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/242/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-culture-ajanta-early-date",
+    "category": "Culture",
+    "question": {
+      "en": "To which centuries BCE do the earliest Ajanta cave monuments date?",
+      "hi": "अजंता के सबसे पुराने गुफा स्मारक ईसा पूर्व की किन शताब्दियों के हैं?"
+    },
+    "options": [
+      {
+        "en": "8th and 7th",
+        "hi": "आठवीं और सातवीं"
+      },
+      {
+        "en": "6th and 5th",
+        "hi": "छठी और पाँचवीं"
+      },
+      {
+        "en": "4th and 3rd",
+        "hi": "चौथी और तीसरी"
+      },
+      {
+        "en": "2nd and 1st",
+        "hi": "दूसरी और पहली"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "The earliest Buddhist monuments there date to the second and first centuries BCE.",
+      "hi": "वहाँ के सबसे पुराने बौद्ध स्मारक दूसरी और पहली शताब्दी ईसा पूर्व के हैं।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/242/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-culture-ellora-religions",
+    "category": "Culture",
+    "question": {
+      "en": "Which three religious traditions are represented at Ellora?",
+      "hi": "एलोरा में किन तीन धार्मिक परंपराओं का प्रतिनिधित्व है?"
+    },
+    "options": [
+      {
+        "en": "Jainism, Christianity and Islam",
+        "hi": "जैन, ईसाई और इस्लाम"
+      },
+      {
+        "en": "Buddhism, Sikhism and Christianity",
+        "hi": "बौद्ध, सिख और ईसाई धर्म"
+      },
+      {
+        "en": "Buddhism, Hinduism and Jainism",
+        "hi": "बौद्ध, हिंदू और जैन धर्म"
+      },
+      {
+        "en": "Hinduism, Sikhism and Islam",
+        "hi": "हिंदू, सिख और इस्लाम"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Ellora contains Buddhist, Hindu and Jain sanctuaries.",
+      "hi": "एलोरा में बौद्ध, हिंदू और जैन धार्मिक स्थल हैं।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/243/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-culture-ellora-kailasa",
+    "category": "Culture",
+    "question": {
+      "en": "Which cave at Ellora contains the Kailasa temple?",
+      "hi": "एलोरा की किस गुफा में कैलास मंदिर है?"
+    },
+    "options": [
+      {
+        "en": "29",
+        "hi": "29"
+      },
+      {
+        "en": "16",
+        "hi": "16"
+      },
+      {
+        "en": "1",
+        "hi": "1"
+      },
+      {
+        "en": "10",
+        "hi": "10"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Cave 16 contains the monolithic Kailasa temple.",
+      "hi": "गुफा 16 में एकाश्म कैलास मंदिर है।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/243/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-culture-chola-dynasty",
+    "category": "Culture",
+    "question": {
+      "en": "Which dynasty built the Great Living Chola Temples?",
+      "hi": "ग्रेट लिविंग चोल मंदिर किस राजवंश द्वारा निर्मित हैं?"
+    },
+    "options": [
+      {
+        "en": "Chola",
+        "hi": "चोल"
+      },
+      {
+        "en": "Maurya",
+        "hi": "मौर्य"
+      },
+      {
+        "en": "Gupta",
+        "hi": "गुप्त"
+      },
+      {
+        "en": "Lodi",
+        "hi": "लोदी"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "The group represents the architectural achievements of Chola rulers.",
+      "hi": "यह समूह चोल शासकों की स्थापत्य उपलब्धियों का उदाहरण है।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/250/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-culture-chola-thanjavur",
+    "category": "Culture",
+    "question": {
+      "en": "Where is the Brihadisvara temple included in the Chola temple group located?",
+      "hi": "चोल मंदिर समूह का प्रसिद्ध बृहदीश्वर मंदिर कहाँ है?"
+    },
+    "options": [
+      {
+        "en": "Delhi",
+        "hi": "दिल्ली"
+      },
+      {
+        "en": "Sanchi",
+        "hi": "सांची"
+      },
+      {
+        "en": "Ajmer",
+        "hi": "अजमेर"
+      },
+      {
+        "en": "Thanjavur",
+        "hi": "तंजावुर"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "The Brihadisvara complex at Thanjavur is one of the three listed Chola temple complexes.",
+      "hi": "तंजावुर का बृहदीश्वर मंदिर सूचीबद्ध तीन चोल मंदिर परिसरों में से एक है।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/250/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-culture-chola-darasuram",
+    "category": "Culture",
+    "question": {
+      "en": "Which temple at Darasuram forms part of the Great Living Chola Temples?",
+      "hi": "दारासुरम का कौन-सा मंदिर ग्रेट लिविंग चोल मंदिरों का हिस्सा है?"
+    },
+    "options": [
+      {
+        "en": "Mahabodhi",
+        "hi": "महाबोधि"
+      },
+      {
+        "en": "Virupaksha",
+        "hi": "विरुपाक्ष"
+      },
+      {
+        "en": "Airavatesvara",
+        "hi": "ऐरावतेश्वर"
+      },
+      {
+        "en": "Kailasa",
+        "hi": "कैलास"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "The Airavatesvara temple at Darasuram forms part of the heritage group.",
+      "hi": "दारासुरम का ऐरावतेश्वर मंदिर इस विरासत समूह का हिस्सा है।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/250/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-culture-chola-count",
+    "category": "Culture",
+    "question": {
+      "en": "How many temple complexes form the listed Great Living Chola Temples?",
+      "hi": "सूचीबद्ध ग्रेट लिविंग चोल मंदिरों में कितने मंदिर परिसर हैं?"
+    },
+    "options": [
+      {
+        "en": "Five",
+        "hi": "पाँच"
+      },
+      {
+        "en": "Three",
+        "hi": "तीन"
+      },
+      {
+        "en": "Two",
+        "hi": "दो"
+      },
+      {
+        "en": "Four",
+        "hi": "चार"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "The property includes complexes at Thanjavur, Gangaikondacholapuram and Darasuram.",
+      "hi": "इसमें तंजावुर, गंगैकोंडचोलपुरम और दारासुरम के मंदिर परिसर शामिल हैं।"
+    },
+    "source": "UNESCO World Heritage Centre",
+    "sourceUrl": "https://whc.unesco.org/en/list/250/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
   }
 ];
