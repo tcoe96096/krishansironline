@@ -2,7 +2,7 @@ export {};
 // Review-only Deno server runtime declarations; not browser runtime code.
 declare const Deno: { env: { get(name: string): string | undefined }; serve(handler: (req: Request) => Response | Promise<Response>): unknown };
 // STAGED ONLY / DO NOT DEPLOY OR ACTIVATE WITHOUT APPROVED RECOVERY.
-// Candidate super-admin-only proxy for the exact issued PDF. Separate activation required.
+// Candidate super-admin-only proxy for the exact issued PDF. Requires scoped deployment and existing result activation; admin-specific false switch disables access.
 // Requires: private bucket + release SQL + student gate + manifest RPC,
 // JWT tests, independently proven restore, and owner approval.
 // No third-party imports; credentials remain in server environment only.
@@ -59,7 +59,7 @@ async function boundedBody(body: ReadableStream<Uint8Array> | null, limit: numbe
 }
 
 Deno.serve(async (req: Request) => {
-  if (Deno.env.get("KSOL_ADMIN_ISSUED_PDF_ENABLED") !== "true") {
+  if (Deno.env.get("KSOL_RESULT_CARD_FUNCTIONS_ENABLED") !== "true" || Deno.env.get("KSOL_ADMIN_ISSUED_PDF_ENABLED") === "false") {
     return respond(423, { error: "Result Card backend is not activated" }, req.headers.get("origin"));
   }
   const origin = req.headers.get("origin");
