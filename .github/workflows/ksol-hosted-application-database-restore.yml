@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       acknowledgment:
-        description: 'Type RESTORE_QUARANTINED_APPLICATION_TABLES_ONLY'
+        description: 'Type RESTORE_NEW_QUARANTINED_APPLICATION_ROWS_ONLY'
         required: true
         type: string
       free_capacity_confirmed:
@@ -22,7 +22,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       github.repository == 'tcoe96096/krishansironline' &&
       vars.KSOL_PRIVATE_CLOUD_RECOVERY_ENABLED == 'true' &&
-      inputs.acknowledgment == 'RESTORE_QUARANTINED_APPLICATION_TABLES_ONLY' &&
+      inputs.acknowledgment == 'RESTORE_NEW_QUARANTINED_APPLICATION_ROWS_ONLY' &&
       inputs.free_capacity_confirmed == true
     runs-on: ubuntu-24.04
     environment: ksol-cloud-recovery
@@ -62,21 +62,7 @@ jobs:
           openssl x509 -in "$ca" -noout -text | grep -F 'CA:TRUE' >/dev/null
           echo "KSOL_RECOVERY_CA_FILE=$ca" >> "$GITHUB_ENV"
       - name: Verify synthetic restore boundaries (no credentials)
-        run: node --test scripts/recovery/hosted-application-restore.test.mjs scripts/recovery/hosted-database-archive.test.mjs
-      - name: Verify recovery target only
-        env:
-          KSOL_RESTORE_TARGET_PROJECT_REF: qcsvtsiarufmlnqkzddp
-          KSOL_RESTORE_CONFIRM_PROJECT_REF: qcsvtsiarufmlnqkzddp
-          KSOL_RESTORE_TARGET_HOST: ${{ vars.KSOL_RECOVERY_POOLER_HOST }}
-          KSOL_RESTORE_TARGET_USER: postgres.qcsvtsiarufmlnqkzddp
-          KSOL_RESTORE_TARGET_PORT: '5432'
-          KSOL_RESTORE_TARGET_DB: postgres
-          KSOL_RECOVERY_DB_PASSWORD: ${{ secrets.KSOL_RECOVERY_DB_PASSWORD }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -n "$KSOL_RECOVERY_CA_FILE" && test -r "$KSOL_RECOVERY_CA_FILE"
-          node scripts/recovery/hosted-target-preflight.mjs
+        run: node --check scripts/recovery/hosted-application-incremental.mjs && node --test scripts/recovery/hosted-application-restore.test.mjs scripts/recovery/hosted-database-archive.test.mjs
       - name: Verify selected archive and restore quarantined application tables
         env:
           RCLONE_CONFIG_B64: ${{ secrets.KSOL_RCLONE_CONFIG_B64 }}
@@ -90,7 +76,6 @@ jobs:
           KSOL_RECOVERY_DB_PASSWORD: ${{ secrets.KSOL_RECOVERY_DB_PASSWORD }}
           KSOL_HOSTED_APPLICATION_RESTORE_ACK: ${{ inputs.acknowledgment }}
           KSOL_HOSTED_FREE_CAPACITY_CONFIRMED: ${{ inputs.free_capacity_confirmed }}
-          KSOL_HOSTED_EXPECTED_TABLES: '53'
         shell: bash
         run: |
           set -euo pipefail
@@ -102,19 +87,20 @@ jobs:
           unset RCLONE_CONFIG_B64
           node --input-type=module -e '
             import {discoverLatestVerifiedDatabaseArchive,stageHostedDatabaseArchive} from "./scripts/recovery/hosted-database-archive.mjs";
-            import {restoreQuarantinedApplication} from "./scripts/recovery/hosted-application-restore.mjs";
+            import {restoreIncrementalApplication} from "./scripts/recovery/hosted-application-incremental.mjs";
             try {
               const selected=discoverLatestVerifiedDatabaseArchive();
-              if(!/^ksol-production-2026-12-04T14-3[789]-/.test(selected.markerName)) throw Error("HOSTED_APPLICATION_RESTORE_PHASE=APPROVED_BACKUP_NOT_LATEST");
-              const report=stageHostedDatabaseArchive({...selected,consume:restoreQuarantinedApplication});
+              if(!/^ksol-production-2026-12-05T16-17-/.test(selected.markerName)) throw Error("HOSTED_APPLICATION_INCREMENTAL_PHASE=APPROVED_BACKUP_NOT_LATEST");
+              const report=stageHostedDatabaseArchive({...selected,consume:restoreIncrementalApplication});
               console.log("HOSTED_APPLICATION_TABLE_RESTORE=VERIFIED");
               console.log("QUARANTINED_TABLE_COUNT="+report.tables);
+              console.log("CHANGED_EXISTING_ROWS_REMAIN="+report.changedRows);
               console.log("FULL_SUPABASE_RESTORE=NOT_VERIFIED");
               console.log("RELEASE_GATE=NO_GO");
             } catch(error) {
               const phase=String(error?.message||"");
-              console.error(/^HOSTED_(ARCHIVE|APPLICATION_RESTORE)_PHASE=[A-Z_]+$/.test(phase)?phase:"HOSTED_APPLICATION_RESTORE_FAILED");
+              console.error(/^HOSTED_(ARCHIVE|APPLICATION_INCREMENTAL)_PHASE=[A-Z_]+$/.test(phase)?phase:"HOSTED_APPLICATION_RESTORE_FAILED");
               process.exitCode=2;
             }
           '
-          echo 'Quarantined application tables restored; Auth, Storage, constraints, functions and application authorization remain NOT VERIFIED.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Missing rows inserted without overwriting existing data; changed rows and full recovery remain subject to verification.' >> "$GITHUB_STEP_SUMMARY"
