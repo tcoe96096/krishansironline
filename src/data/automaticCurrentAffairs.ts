@@ -535,7 +535,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत अप्रैल-नवंबर 2026 में मात्रा के हिसाब से तैयार इस्पात का सकल आयातक था।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -560,8 +560,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "श्रम एवं रोजगार मंत्रालय भारत के 50 करोड़ नागरिकों को गरीबी से उबरने के ऐतिहासिक लक्ष्य में प्रमुख हितधारकों के योगदान का उत्सव मनाएगा"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Union Minister for Labour & Employment and Youth Affairs & Sports, Dr.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: श्रम एवं रोजगार मंत्रालय सोमवार, 7 दिसंबर 2026 को एक खास प्रोग्राम कर रही है।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -589,7 +589,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत के उपराष्ट्रपति और पंजाब विश्वविद्यालय के कुलाधिपति श्री सी."
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -614,8 +614,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "राष्ट्रीय मानवाधिकार आयोग (एनएचआरसी), भारत ने उज्बेकिस्तान में फंसे एक निर्माण कंपनी के 71 भारतीय श्रमिकों की कथित दुर्दशा का स्वतः संज्ञान लिया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Reportedly, they went to Uzbekistan about eight months ago to work for a construction company.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: कथित तौर पर, वे लगभग आठ महीने पहले एक निर्माण कंपनी के लिए काम करने के लिए उज्बेकिस्तान गए थे।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -670,8 +670,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "भारतीय रेलवे ने नवंबर 2026 में 140.63 मीट्रिक टन माल ढुलाई का रिकॉर्ड बनाया, जो नवंबर 2025 के मुकाबले 3.63 प्रतिशत अधिक है"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Indian Railways continued its strong operational performance during November 2026 amid an increase in passenger traffic.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: नवंबर 2026 के दौरान यात्री यातायात में वृद्धि के बीच भारतीय रेल ने अपना बेहतर परिचालन प्रदर्शन जारी रखा।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -698,8 +698,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "केंद्रीय पेट्रोकेमिकल्‍स इंजीनियरिंग एवं तकनीकी संस्थान (सिपेट) और भारतीय प्रौद्योगिकी संस्‍थान, जम्मू ने अनुसंधान, नवाचार और कौशल विकास में सहयोग को मजबूत करने के लिए समझौता ज्ञापन पर हस्ताक्षर किए"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: The collaboration will cover advanced polymeric materials, nanocomposites, additive manufacturing, smart manufacturing, sustainable and circular plastics, recycling technologies, biodegradable polymers and medical-grade polymer products.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: सिपेट : आईपीटी, जयपुर में एपीएम-2026 पर आयोजित 17वें अंतर्राष्ट्रीय सम्मेलन के दौरान, सिपेट के महानिदेशक प्रो."
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -726,7 +726,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "श्रम संवाद: पुणे में श्रम संहिताओं और प्रधानमंत्री विकसित भारत रोजगार योजना (पीएम-वीबीआरवाई) पर जिला स्तरीय क्षमता-विकास सत्र"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The programme aimed at enhancing awareness among employers, HR, Legal and Finance professionals regarding the Labour Codes and rules made thereunder.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -838,8 +838,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "श्रम एवं रोजगार मंत्रालय भारत के 50 करोड़ नागरिकों को गरीबी से उबरने के ऐतिहासिक लक्ष्य में प्रमुख हितधारकों के योगदान का उत्सव मनाएगा"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Union Minister for Labour & Employment and Youth Affairs & Sports, Dr.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: श्रम एवं रोजगार मंत्रालय सोमवार, 7 दिसंबर 2026 को एक खास प्रोग्राम कर रही है।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -894,8 +894,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "राष्ट्रीय मानवाधिकार आयोग (एनएचआरसी), भारत ने उज्बेकिस्तान में फंसे एक निर्माण कंपनी के 71 भारतीय श्रमिकों की कथित दुर्दशा का स्वतः संज्ञान लिया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Reportedly, they went to Uzbekistan about eight months ago to work for a construction company.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: कथित तौर पर, वे लगभग आठ महीने पहले एक निर्माण कंपनी के लिए काम करने के लिए उज्बेकिस्तान गए थे।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -1034,8 +1034,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "केंद्रीय पेट्रोकेमिकल्‍स इंजीनियरिंग एवं तकनीकी संस्थान (सिपेट) और भारतीय प्रौद्योगिकी संस्‍थान, जम्मू ने अनुसंधान, नवाचार और कौशल विकास में सहयोग को मजबूत करने के लिए समझौता ज्ञापन पर हस्ताक्षर किए"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: The collaboration will cover advanced polymeric materials, nanocomposites, additive manufacturing, smart manufacturing, sustainable and circular plastics, recycling technologies, biodegradable polymers and medical-grade polymer products.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: सिपेट : आईपीटी, जयपुर में एपीएम-2026 पर आयोजित 17वें अंतर्राष्ट्रीय सम्मेलन के दौरान, सिपेट के महानिदेशक प्रो."
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -1062,8 +1062,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "भारतीय रेलवे ने नवंबर 2026 में 140.63 मीट्रिक टन माल ढुलाई का रिकॉर्ड बनाया, जो नवंबर 2025 के मुकाबले 3.63 प्रतिशत अधिक है"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Indian Railways continued its strong operational performance during November 2026 amid an increase in passenger traffic.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: नवंबर 2026 के दौरान यात्री यातायात में वृद्धि के बीच भारतीय रेल ने अपना बेहतर परिचालन प्रदर्शन जारी रखा।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -1090,7 +1090,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "श्रम संवाद: पुणे में श्रम संहिताओं और प्रधानमंत्री विकसित भारत रोजगार योजना (पीएम-वीबीआरवाई) पर जिला स्तरीय क्षमता-विकास सत्र"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The programme aimed at enhancing awareness among employers, HR, Legal and Finance professionals regarding the Labour Codes and rules made thereunder.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
