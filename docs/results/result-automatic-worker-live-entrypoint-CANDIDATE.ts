@@ -27,12 +27,14 @@ Deno.serve(async req=>{
  }
  // A push may only exercise authentication. No data access or mutation.
  if(verified.event==='push')return reply(200,{state:'authenticated_only',worker_enabled:false});
+ const slot=req.headers.get('x-ksol-worker-slot')||'1';
+ if(!/^[1-7]$/.test(slot))return reply(400,{error:'Invalid dispatch slot'});
  try{
   const serviceKey=env('SUPABASE_SERVICE_ROLE_KEY');
   if(!serviceKey)return reply(503,{error:'Worker configuration unavailable'});
-  const r=await fetch(URL_BASE+'/rest/v1/rpc/ksol_dispatch_automatic_result',{
+  const r=await fetch(URL_BASE+'/rest/v1/rpc/ksol_dispatch_automatic_result_slot',{
    method:'POST',headers:{apikey:serviceKey,Authorization:'Bearer '+serviceKey,'Content-Type':'application/json'},
-   body:JSON.stringify({p_run_id:verified.runId,p_run_attempt:verified.runAttempt}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)
+   body:JSON.stringify({p_run_id:verified.runId,p_run_attempt:verified.runAttempt,p_slot:Number(slot)}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)
   });
   if(!r.ok)throw Error('Dispatch unavailable');
   const accepted=await r.json();
