@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       free_capacity_confirmed:
-        description: 'Confirm at least 320 MB additional Storage and 320 MB egress available within free quotas; no paid upgrade'
+        description: 'Confirm at least 370 MB additional Storage and 400 MB readback egress available within free quotas; no paid upgrade'
         required: true
         type: boolean
         default: false
