@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "src/data/automaticCurrentAffairs.ts"
@@ -38,7 +39,7 @@ def plain(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", s or ""))).strip()
 
 def official_url(raw):
-    u = urllib.parse.urlsplit(raw.strip())
+    u = urllib.parse.urlsplit(urllib.parse.urljoin("https://www.pib.gov.in/", html.unescape(raw.strip())))
     if u.scheme not in ("https","http") or u.hostname not in ("pib.gov.in","www.pib.gov.in") or u.username or u.password or u.port not in (None,443,80):
         return None
     q = urllib.parse.parse_qs(u.query)
@@ -59,11 +60,15 @@ def day(raw):
 
 def parse(data,lang,now):
     root=ET.fromstring(data)
+    for node in root.iter():
+        node.tag=node.tag.rsplit("}",1)[-1]
     result={}
-    for item in root.findall(".//item"):
+    entries=root.findall(".//item")
+    print(f"{lang} RSS items: {len(entries)}")
+    for item in entries:
         title=plain(item.findtext("title"))
         link=official_url(item.findtext("link") or "")
-        date=day(item.findtext("pubDate") or "")
+        date=day(item.findtext("pubDate") or item.findtext("date") or item.findtext("published") or "")
         if not title or len(title)>500 or not link or not date or not (now-timedelta(days=7)).isoformat() <= date <= now.isoformat():
             continue
         if lang=="hi" and not re.search(r"[\u0900-\u097f]",title): continue
@@ -88,6 +93,73 @@ def category(titles):
         if re.search(pattern,titles,re.IGNORECASE): return name
     return "National"
 
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.text=[]
+        self.links=[]
+        self.href=None
+        self.anchor=[]
+        self.skip=0
+    def handle_starttag(self,tag,attrs):
+        if tag in ("script","style"): self.skip+=1
+        if tag=="a":
+            self.href=dict(attrs).get("href")
+            self.anchor=[]
+    def handle_endtag(self,tag):
+        if tag in ("script","style") and self.skip: self.skip-=1
+        if tag=="a" and self.href:
+            self.links.append((self.href,plain(" ".join(self.anchor))))
+            self.href=None
+    def handle_data(self,data):
+        if self.skip: return
+        self.text.append(data)
+        if self.href: self.anchor.append(data)
+
+def fetch_page(url):
+    req=urllib.request.Request(url,headers={"User-Agent":"KSOL-Education-RSS/1.0","Accept":"text/html"})
+    with urllib.request.urlopen(req,timeout=12) as response:
+        if urllib.parse.urlsplit(response.geturl()).hostname not in ("pib.gov.in","www.pib.gov.in"):
+            raise ValueError("Unexpected official page host")
+        data=response.read(3_000_001)
+        if len(data)>3_000_000: raise ValueError("Oversized official page")
+        return data.decode(response.headers.get_content_charset() or "utf-8",errors="replace")
+
+def posted_date(text):
+    text=plain(text)
+    match=re.search(r"(?:Posted\s+On|प्रविष्टि\s+तिथि|प्रकाशन\s+तिथि|जारी\s+करने\s+की\s+तिथि)\s*[:：]?\s*(\d{1,2})[\s/-]+([A-Za-z]+|\d{1,2})[\s/-]+(\d{4})",text,re.I)
+    if not match: return None
+    for fmt in ("%d %b %Y","%d %B %Y","%d %m %Y"):
+        try: return datetime.strptime(" ".join(match.groups()),fmt).date().isoformat()
+        except ValueError: pass
+    return None
+
+def list_fallback(lang,today):
+    number=1 if lang=="en" else 2
+    page=Page()
+    page.feed(fetch_page(f"https://www.pib.gov.in/allRel.aspx?reg=48&lang={number}"))
+    candidates={}
+    for href,title in page.links:
+        link=official_url(href)
+        if not link or not (12<=len(title)<=500): continue
+        if lang=="hi" and not re.search(r"[\u0900-\u097f]",title): continue
+        if lang=="en" and not re.search(r"[A-Za-z]",title): continue
+        candidates.setdefault(link[0],(link[1],title))
+    result={}
+    print(f"{lang} listing candidates: {len(candidates)}")
+    for key,(url,title) in list(candidates.items())[:30]:
+        try:
+            direct=f"https://www.pib.gov.in/PressReleseDetailm.aspx?PRID={key[4:]}&lang={number}&reg=48"
+            article=Page()
+            article.feed(fetch_page(direct))
+            date=posted_date(" ".join(article.text))
+            if not date or not (today-timedelta(days=7)).isoformat()<=date<=today.isoformat(): continue
+            result[key]={"date":date,"title":title,"url":direct}
+        except Exception as exc:
+            print(f"Release {key} skipped: {exc}",file=sys.stderr)
+    print(f"{lang} official list: {len(result)} dated releases")
+    return result
+
 def collect():
     today=datetime.now(IST).date()
     feeds={}
@@ -104,6 +176,9 @@ def collect():
         except Exception as exc:
             print(f"{lang} feed unavailable: {exc}",file=sys.stderr)
             feeds[lang]={}
+        if not feeds[lang]:
+            try: feeds[lang]=list_fallback(lang,today)
+            except Exception as exc: print(f"{lang} official listing unavailable: {exc}",file=sys.stderr)
     if not any(feeds.values()): raise RuntimeError("No eligible official RSS releases; existing archive unchanged")
     old=load(OUTPUT,r"export const AUTOMATIC_AFFAIRS: [^\n]+ =")
     curated=load(CURATED,r"export const DAILY_AFFAIRS: DailyAffair\[\] =")
@@ -155,6 +230,8 @@ def self_test():
     assert not parse(fixture,"en",date(2026,12,4))
     assert official_url("https://pib.gov.in.evil.example/?PRID=1234567") is None
     assert official_url("https://pib.gov.in/?PRID=1234567&PRID=1234568") is None
+    assert posted_date("Posted On: 05 DEC 2026 5:30PM by PIB Delhi")=="2026-12-05"
+    assert posted_date("प्रविष्टि तिथि: 05 DEC 2026")=="2026-12-05"
     print("RSS parser, dates, domain validation and classification tests passed.")
 
 if __name__=="__main__":
