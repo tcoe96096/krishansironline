@@ -9,6 +9,7 @@ on:
       - '.github/workflows/current-affairs-rss.yml'
       - 'scripts/collect_current_affairs.py'
       - 'scripts/merge_automatic_affairs.py'
+      - 'scripts/backfill_current_affairs.py'
 permissions:
   contents: write
   actions: write
@@ -19,7 +20,7 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main' && vars.KSOL_RSS_ENABLED != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout latest main
         uses: actions/checkout@v4
@@ -30,6 +31,10 @@ jobs:
         run: python3 scripts/collect_current_affairs.py --self-test
       - name: Collect official releases
         run: python3 scripts/collect_current_affairs.py
+      - name: Backfill June to December 2026 official archive
+        timeout-minutes: 8
+        continue-on-error: true
+        run: python3 scripts/backfill_current_affairs.py
       - name: Save only independent current affairs archive
         run: |
           set -euo pipefail
