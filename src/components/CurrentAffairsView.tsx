@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { DAILY_AFFAIRS } from '../data/dailyCurrentAffairs';
+import { GK_ENTRIES } from '../data/generalAwareness';
 import { Calendar, Globe, Sparkles } from 'lucide-react';
 
 const categories = [
@@ -15,6 +16,10 @@ const categories = [
   ['Sports','Sports','खेल'],
   ['Culture','Culture','संस्कृति'],
   ['Important Days','Important Days','महत्वपूर्ण दिवस'],
+  ['Awards & Honours','Awards & Honours','पुरस्कार एवं सम्मान'],
+  ['Appointments & Obituaries','Appointments & Obituaries','नियुक्तियाँ एवं निधन'],
+  ['Government Schemes','Government Schemes','सरकारी योजनाएँ'],
+  ['Reports & Indices','Reports & Indices','रिपोर्ट एवं सूचकांक'],
 ];
 type Edition = 'daily' | 'weekly' | 'monthly' | 'quarterly' | 'halfyearly' | 'yearly';
 const editions: {key: Edition; en: string; hi: string}[] = [
@@ -64,6 +69,17 @@ export const CurrentAffairsView: React.FC = () => {
   const { language } = useLanguage();
   const en = language === 'en';
   const [category, setCategory] = useState('all');
+  const [mode,setMode] = useState<'news'|'gk'|'one'|'mcq'|'exam'|'notes'>('news');
+  const [exam,setExam] = useState('all');
+  const [answers,setAnswers] = useState<Record<string,number>>({});
+  const modes = [
+    {key:'news',en:'Current Affairs',hi:'करेंट अफेयर्स'},
+    {key:'gk',en:'Static GK',hi:'सामान्य ज्ञान'},
+    {key:'one',en:'One Liner',hi:'एक पंक्ति'},
+    {key:'mcq',en:'MCQ Practice',hi:'अभ्यास प्रश्न'},
+    {key:'exam',en:'Exam-wise GK',hi:'परीक्षावार GK'},
+    {key:'notes',en:'Revision / PDF',hi:'रिवीजन / PDF'},
+  ] as const;
   const [edition, setEdition] = useState<Edition>('daily');
   const [date, setDate] = useState('latest');
   const [search, setSearch] = useState('');
@@ -77,10 +93,32 @@ export const CurrentAffairsView: React.FC = () => {
   const categoryCounts = new Map<string,number>();
   for (const item of editionItems) categoryCounts.set(item.category,(categoryCounts.get(item.category) || 0)+1);
   const query = search.trim().toLowerCase();
+  const isGK = mode==='gk'||mode==='one'||mode==='mcq'||mode==='exam';
+  const gkItems = GK_ENTRIES.filter(item => (mode!=='exam'||exam==='all'||item.exams.includes(exam)));
+  const visibleGK = gkItems.filter(item => (category==='all'||item.category===category) && (!query||[item.question.en,item.question.hi,item.explanation.en,item.explanation.hi,item.category].join(' ').toLowerCase().includes(query)));
+  const activeCount = isGK ? gkItems.length : editionItems.length;
+  const counts = isGK ? new Map(categories.map(([key])=>[key,gkItems.filter(x=>x.category===key).length])) : categoryCounts;
   const filtered = editionItems.filter(item =>
     (category === 'all' || item.category === category) &&
     (!query || [item.title.en,item.title.hi,item.summary.en,item.summary.hi,item.category].join(' ').toLowerCase().includes(query))
   );
+  const printNotes = () => {
+    const win = window.open('', '_blank');
+    if (!win) { window.alert(en?'Allow pop-ups to print or save notes.':'नोट्स के लिए पॉप-अप की अनुमति दें।'); return; }
+    const doc = win.document;
+    doc.title = 'KSOL Current Affairs & General Awareness';
+    doc.documentElement.lang = en?'en':'hi';
+    const style=doc.createElement('style');
+    style.textContent='body{font-family:Arial,sans-serif;line-height:1.6;padding:22px;max-width:900px;margin:auto}h1{font-size:22px;color:#123e65}h2{font-size:16px;margin-bottom:4px}article{break-inside:avoid;border-bottom:1px solid #ddd;padding:8px 0}p{margin:4px 0}a{font-size:12px;overflow-wrap:anywhere}@media print{body{padding:0}button{display:none}}';
+    doc.head.appendChild(style);
+    const add=(tag:string,value:string,parent:HTMLElement=doc.body)=>{const el=doc.createElement(tag);el.textContent=value;parent.appendChild(el);return el;};
+    add('h1','KSOL — Current Affairs & General Awareness');
+    add('p',(en?'Revision notes: ':'रिवीजन नोट्स: ')+(date==='all'?(en?'Full archive':'पूरा संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):''));
+    add('p','krishansir.online');
+    for(const item of filtered){const el=doc.createElement('article');doc.body.appendChild(el);add('h2',(en?item.title.en:item.title.hi)+' — '+item.date,el);add('p',en?item.summary.en:item.summary.hi,el);const link=doc.createElement('a');link.href=item.sourceUrl;link.textContent=item.source;el.appendChild(link);}
+    const btn=doc.createElement('button');btn.textContent=en?'Print / Save as PDF':'प्रिंट / PDF सहेजें';btn.onclick=()=>win.print();doc.body.prepend(btn);
+    win.focus();
+  };
   return (
     <section id="affairs" className="py-8 sm:py-10 scroll-mt-28 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -93,26 +131,46 @@ export const CurrentAffairsView: React.FC = () => {
           <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">{en ? 'Current Affairs & General Awareness' : 'करेंट अफेयर्स एवं सामान्य जागरूकता'}</h2>
           <p className="mt-1 text-sm text-slate-600">{en ? 'Source-linked educational updates for school assemblies and competitive examinations.' : 'विद्यालयी प्रार्थना सभा एवं प्रतियोगी परीक्षाओं के लिए स्रोत सहित उपयोगी समाचार।'}</p>
         </div>
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-slate-200/70 rounded-xl p-1 mb-3" role="group" aria-label={en ? 'Select edition' : 'संस्करण चुनें'}>
-          {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg min-h-10 py-2 px-1 text-xs sm:text-sm font-bold break-words ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4" role="group" aria-label={en?'Study mode':'अध्ययन विकल्प'}>
+          {modes.map(m=><button key={m.key} type="button" aria-pressed={mode===m.key} onClick={()=>{setMode(m.key);setCategory('all');setSearch('');setLimit(30);}} className={`rounded-lg border px-2 py-2 text-xs sm:text-sm font-bold ${mode===m.key?'bg-sky-900 border-sky-900 text-white':'bg-white border-slate-200 text-slate-700'}`}>{en?m.en:m.hi}</button>)}
         </div>
-        <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-600 mb-3">
+        {!isGK && <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-slate-200/70 rounded-xl p-1 mb-3" role="group" aria-label={en ? 'Select edition' : 'संस्करण चुनें'}>
+          {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg min-h-10 py-2 px-1 text-xs sm:text-sm font-bold break-words ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
+        </div>}
+        {!isGK && <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-600 mb-3">
           <span className="font-bold text-sky-900">{en ? currentEdition.en+' edition' : currentEdition.hi+' संस्करण'} · {activePeriod && date!=='all' ? periodLabel(activePeriod,edition,en) : (en?'All archived periods':'सभी संग्रहित अवधियाँ')}</span>
           <span>{editionItems.length} {en?'updates':'समाचार'}</span>
-        </div>
+        </div>}
+        {isGK && <p className="text-xs font-bold text-slate-600 mb-3">{activeCount} {en?'available study questions':'उपलब्ध अध्ययन प्रश्न'}</p>}
         <div className="bg-white rounded-xl border border-slate-200 p-2 sm:p-3 mb-4 space-y-2">
           <div className="flex flex-wrap gap-1.5">
-            {categories.map(([key,english,hindi]) => <button key={key} type="button" aria-pressed={category === key} onClick={() => { setCategory(key); setLimit(30); }} className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold ${category === key ? 'bg-sky-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-sky-100'}`}>{en ? english : hindi} <span className="opacity-75 tabular-nums">({key==='all'?editionItems.length:categoryCounts.get(key)||0})</span></button>)}
+            {categories.map(([key,english,hindi]) => <button key={key} type="button" aria-pressed={category === key} onClick={() => { setCategory(key); setLimit(30); }} className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold ${category === key ? 'bg-sky-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-sky-100'}`}>{en ? english : hindi} <span className="opacity-75 tabular-nums">({key==='all'?activeCount:counts.get(key)||0})</span></button>)}
           </div>
           <div className="flex flex-col sm:flex-row gap-2">
             <input type="search" aria-label={en ? 'Search current affairs' : 'समाचार खोजें'} value={search} onChange={e => {setSearch(e.target.value);setLimit(30);}} placeholder={en ? 'Search current affairs...' : 'समाचार खोजें...'} className="flex-1 min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"/>
-            <select aria-label={en ? 'Select period' : 'अवधि चुनें'} value={date} onChange={e => {setDate(e.target.value);setLimit(30);}} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+            {!isGK && <select aria-label={en ? 'Select period' : 'अवधि चुनें'} value={date} onChange={e => {setDate(e.target.value);setLimit(30);}} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
               <option value="latest">{en?'Latest available edition':'नवीनतम उपलब्ध संस्करण'}</option>
               <option value="all">{en?'Full archive':'पूरा संग्रह'}</option>
               {periods.map(p => <option key={p} value={p}>{periodLabel(p,edition,en)}</option>)}
-            </select>
+            </select>}
+            {mode==='exam' && <select aria-label={en?'Select exam':'परीक्षा चुनें'} value={exam} onChange={e=>{setExam(e.target.value);setLimit(30);}} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">{['all','HSSC','HPSC','CET','HTET','SSC','UPSC'].map(x=><option key={x} value={x}>{x==='all'?(en?'All exams':'सभी परीक्षाएँ'):x}</option>)}</select>}
           </div>
         </div>
+        {isGK ? <div className="space-y-3">
+          {mode==='mcq' && <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-white border rounded-lg p-3"><span>{en?'Correct / answered':'सही / उत्तर दिए'}: {visibleGK.filter(x=>answers[x.id]===x.correct).length} / {visibleGK.filter(x=>answers[x.id]!==undefined).length}</span><button type="button" className="text-sky-800 font-bold underline" onClick={()=>setAnswers({})}>{en?'Reset practice':'फिर अभ्यास करें'}</button></div>}
+          {!visibleGK.length && <p className="text-sm text-slate-600 bg-white p-4 rounded-lg border">{en?'No questions in this selection yet.':'इस चयन में अभी प्रश्न उपलब्ध नहीं हैं।'}</p>}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {visibleGK.slice(0,limit).map(item=><article key={item.id} className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+            <div className="text-xs font-bold text-sky-800">{categories.find(c=>c[0]===item.category)?.[en?1:2]||item.category}</div>
+            {mode!=='one' && <h3 className="font-bold text-sm">{en?item.question.en:item.question.hi}</h3>}
+            {mode==='mcq' ? <div className="space-y-1.5">{item.options.map((o,i)=><button type="button" key={i} disabled={answers[item.id]!==undefined} onClick={()=>setAnswers(prev=>({...prev,[item.id]:i}))} className={`block w-full text-left text-sm rounded-lg border p-2 ${answers[item.id]!==undefined&&i===item.correct?'bg-emerald-50 border-emerald-500':answers[item.id]===i?'bg-rose-50 border-rose-400':'bg-slate-50 border-slate-200'}`}>{String.fromCharCode(65+i)}. {en?o.en:o.hi}</button>)}{answers[item.id]!==undefined&&<p className="text-xs font-bold">{answers[item.id]===item.correct?(en?'Correct':'सही उत्तर'):(en?'Incorrect':'गलत उत्तर')}</p>}</div>:null}
+            {(mode!=='mcq'||answers[item.id]!==undefined)&&<><p className="text-sm text-slate-700">{en?item.explanation.en:item.explanation.hi}</p><a className="text-xs text-sky-800 underline" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.source}</a></>}
+            {mode==='exam'&&<p className="text-xs text-slate-500">{item.exams.join(' · ')}</p>}
+          </article>)}
+          </div>
+          {visibleGK.length>limit&&<button type="button" onClick={()=>setLimit(v=>v+30)} className="block mx-auto bg-sky-900 text-white text-sm font-bold rounded-lg px-4 py-2">{en?'Load more':'और देखें'}</button>}
+        </div> : <>
+        {mode==='notes' && <div className="flex items-center gap-3 bg-sky-50 border border-sky-200 rounded-lg p-3 mb-3"><p className="flex-1 text-xs">{en?'Save selected period and category as printable notes (all matching entries).':'चुनी गई अवधि और श्रेणी के सभी उपलब्ध समाचार PDF में सहेजें।'}</p><button type="button" onClick={printNotes} className="bg-sky-900 text-white font-bold text-xs px-3 py-2 rounded-lg">{en?'Print / Save PDF':'प्रिंट / PDF'}</button></div>}
         {(['quarterly','halfyearly','yearly'] as Edition[]).includes(edition) && <p className="text-xs text-slate-600 mb-2">{en ? 'Calendar-period compilation of available published updates. Earlier dates without archived news are not yet covered.' : 'निर्धारित कैलेंडर अवधि के उपलब्ध प्रकाशित समाचारों का संकलन। जिन पुरानी तारीखों का संग्रह नहीं है, वे अभी शामिल नहीं हैं।'}</p>}
         <p className="text-xs text-slate-500 mb-3">{en?'Editions compile published source-linked updates; coverage grows as verified news is added.':'संस्करणों में प्रकाशित स्रोत-सहित समाचार संकलित होते हैं; सत्यापित समाचार जुड़ने पर संग्रह बढ़ता है।'}</p>
         {!filtered.length && <p className="text-sm text-slate-600 p-4 bg-white rounded-xl border">{en ? 'No matching updates yet.' : 'इस चयन में अभी कोई समाचार उपलब्ध नहीं है।'}</p>}
@@ -136,6 +194,7 @@ export const CurrentAffairsView: React.FC = () => {
           })}
         </div>
         {filtered.length > limit && <button type="button" onClick={() => setLimit(v=>v+30)} className="block mx-auto mt-5 rounded-lg bg-sky-900 px-5 py-2 text-white text-sm font-bold">{en ? 'Load older updates' : 'पुराने समाचार देखें'}</button>}
+        </>}
       </div>
     </section>
   );
