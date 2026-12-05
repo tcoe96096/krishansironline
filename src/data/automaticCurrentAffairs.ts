@@ -342,8 +342,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "वैश्विक शांति तभी संभव है, जब प्रत्येक व्यक्ति के विचारों और आचरण में परिवर्तन आए: लोक सभा अध्यक्ष"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: He further underlined that the philosophy of nonviolence must extend beyond human beings to every living being.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: उन्होंने आगे कहा कि विश्व के विभिन्न क्षेत्रों में युद्ध , संघर्ष और बढ़ती वैमनस्यता की स्थिति चिंताजनक है।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -396,8 +396,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "राष्ट्रीय आयुर्वेद संस्थान जयपुर को केरल के अष्टावैद्यन पुलमंथोल मूस्स परिवार से आयुर्वेद की 79 दुर्लभ पांडुलिपियां प्राप्त हुई"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Sreeraman Moos, Director, Ashtavaidyan Pulamanthole Mooss Ayurveda Hospital, Malappuram, Kerala.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: यह परिवार देश के प्रतिष्ठित अष्टावैद्य वंशों में से एक है।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -425,7 +425,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: जितेंद्र सिंह ने आज ' राष्ट्रीय क्वांटम मिशन ' के तहत 23 और अंडरग्रेजुएट \"क्वांटम\" शिक्षण प्रयोगशालाओं की शुरुआत की।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -450,8 +450,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "आईआईटी रोपड़ में 6–7 दिसंबर, 2026 को आयोजित होगा तीसरा राष्ट्रीय कल्याण सम्मेलन (नेशनल वेलबीइंग कॉन्क्लेव)"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Focus will also be on themes like healthy lifestyles, impact of social media addiction and substance use prevention.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: तीसरा राष्ट्रीय कल्याण सम्मेलन (नेशनल वेलबीइंग कॉन्क्लेव), ‘ समरस्यम् 2026’ , 6–7 दिसंबर, 2026 को आईआईटी रोपड़ में आयोजित किया जाएगा।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -478,8 +478,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "किम्बर्ली प्रक्रिया पूर्ण सत्र ने सचिवालय को सुदृढ़ करने और नेतृत्व की निरंतरता सुनिश्चित करने के लिए चार प्रशासनिक निर्णय अपनाए"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: A total of 51 Participants, 2 Observers and 2 Independent Observers took part in the Plenary, held in hybrid format.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इन निर्णयों का उद्देश्य किम्बर्ली प्रक्रिया की संस्थागत और परिचालन व्यवस्था को और मजबूत करना है।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -506,8 +506,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री ने हनुक्का के अवसर पर इजराइल के लोगों और दुनिया भर के यहूदी समुदाय को शुभकामनाएं दीं"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: He wished that this festival of lights brings renewed hope, enduring strength, and happiness to all.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने हनुक्का के पावन अवसर पर इजराइल के लोगों और दुनिया भर के यहूदी समुदाय को हार्दिक शुभकामनाएं दी हैं।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -642,8 +642,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "आईआईटी रोपड़ में 6–7 दिसंबर, 2026 को आयोजित होगा तीसरा राष्ट्रीय कल्याण सम्मेलन (नेशनल वेलबीइंग कॉन्क्लेव)"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Focus will also be on themes like healthy lifestyles, impact of social media addiction and substance use prevention.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: तीसरा राष्ट्रीय कल्याण सम्मेलन (नेशनल वेलबीइंग कॉन्क्लेव), ‘ समरस्यम् 2026’ , 6–7 दिसंबर, 2026 को आईआईटी रोपड़ में आयोजित किया जाएगा।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -754,8 +754,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "राष्ट्रीय आयुर्वेद संस्थान जयपुर को केरल के अष्टावैद्यन पुलमंथोल मूस्स परिवार से आयुर्वेद की 79 दुर्लभ पांडुलिपियां प्राप्त हुई"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Sreeraman Moos, Director, Ashtavaidyan Pulamanthole Mooss Ayurveda Hospital, Malappuram, Kerala.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: यह परिवार देश के प्रतिष्ठित अष्टावैद्य वंशों में से एक है।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
