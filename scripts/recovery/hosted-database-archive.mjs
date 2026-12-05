@@ -32,7 +32,7 @@ export function discoverLatestVerifiedDatabaseArchive({env=process.env,execute=s
  !/^[a-f0-9]{64}$/.test(marker.sha256||'')||!Number.isSafeInteger(marker.bytes)||marker.bytes<=5||marker.bytes>MAX_ARCHIVE)refuse();
  return {markerName,expectedDigest:marker.sha256};
 }
-export function stageHostedDatabaseArchive({markerName,expectedDigest,env=process.env,execute=spawnSync,consume}){
+export function stageHostedDatabaseArchive({markerName,expectedDigest,env=process.env,execute=spawnSync,consume,consumeScope='QUARANTINED_APPLICATION_TABLES_ONLY'}){
  if(typeof markerName!=='string'||!MARKER.test(markerName)||
  typeof expectedDigest!=='string'||!/^[a-f0-9]{64}$/.test(expectedDigest))refuse();
  const remoteEnv=archiveEnvironment(env);
@@ -63,9 +63,9 @@ export function stageHostedDatabaseArchive({markerName,expectedDigest,env=proces
   if(!inventory.candidates.length)refuse('EMPTY_PUBLIC_INVENTORY');
   if(!read(['cat',ROOT+markerName],131072).equals(rawMarker))refuse('MARKER_CHANGED');
   if(consume!==undefined){
-   if(typeof consume!=='function')refuse();
+   if(typeof consume!=='function'||!['QUARANTINED_APPLICATION_TABLES_ONLY','VERIFIED_STORAGE_PAIR_ONLY'].includes(consumeScope))refuse();
    const result=consume({bytes,toc:toc.stdout.toString('utf8')});
-   if(!result||result.scope!=='QUARANTINED_APPLICATION_TABLES_ONLY'||result.releaseGate!=='NO_GO')refuse();
+   if(!result||result.scope!==consumeScope||result.releaseGate!=='NO_GO')refuse();
    return result;
   }
   // Return inventory and digest only. No decrypted dump, SQL, row data or credentials.
