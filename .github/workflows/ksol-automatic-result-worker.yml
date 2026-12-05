@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/ksol-automatic-result-worker.yml'
+  schedule:
+    - cron: '3/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,11 +15,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   invoke:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'schedule')
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
-      - name: Verify immutable repository identity (no PDF or queue writes)
+      - name: Invoke signed automatic result worker (push only verifies identity)
         shell: bash
         run: |
           set -euo pipefail
@@ -26,6 +28,12 @@ jobs:
           token="$(jq -er '.value' <<<"$response")"
           echo "OIDC_TOKEN_ACQUIRED=true"
           echo "::add-mask::$token"
-          result="$(curl --silent --show-error --fail --max-time 30 -X POST -H "x-ksol-worker-oidc: $token" "$endpoint")"
-          jq -e '.state == "authenticated_only" and .worker_enabled == false' <<<"$result" >/dev/null
-          echo 'GITHUB_OIDC_HOSTED_WORKER_AUTHENTICATION=VERIFIED'
+          result="$(curl --silent --show-error --fail --max-time 120 -X POST -H "x-ksol-worker-oidc: $token" "$endpoint")"
+          if [[ "$GITHUB_EVENT_NAME" == 'push' ]]; then
+            jq -e '.state == "authenticated_only" and .worker_enabled == false' <<<"$result" >/dev/null
+            echo 'GITHUB_OIDC_HOSTED_WORKER_AUTHENTICATION=VERIFIED'
+          else
+            state="$(jq -er '.state | select(.=="idle" or .=="prepared" or .=="queued" or .=="needs_review" or .=="disabled_or_duplicate")' <<<"$result")"
+            echo "AUTOMATIC_RESULT_WORKER_STATE=$state"
+            [[ "$state" == 'idle' || "$state" == 'prepared' ]]
+          fi
