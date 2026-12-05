@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
 import { CompetitiveExamPage, EXAM_CATALOG, DEFAULT_EXAM } from './components/CompetitiveExamPage';
@@ -15,7 +15,7 @@ import { ClassSelector } from './components/ClassSelector';
 import { OnlineTestEngine } from './components/OnlineTestEngine';
 import { StudyMaterialsView } from './components/StudyMaterialsView';
 import { ConstitutionCorner } from './components/ConstitutionCorner';
-import { CurrentAffairsView } from './components/CurrentAffairsView';
+
 import { AboutTeacher } from './components/AboutTeacher';
 import { ContactSection } from './components/ContactSection';
 import { ResultsPortal } from './components/ResultsPortal';
@@ -51,6 +51,10 @@ import {
   MessageSquare,
   Laptop,
 } from 'lucide-react';
+
+// Load the large historical news archive only on a learning hub that needs it.
+const CurrentAffairsView = lazy(()=>import('./components/CurrentAffairsView').then(m=>({default:m.CurrentAffairsView})));
+const AffairsLoading=({en}:{en:boolean})=><div role="status" className="mx-auto max-w-7xl px-4 py-8 text-center text-sm font-semibold text-sky-900"><span className="mr-2 inline-block h-4 w-4 rounded-full border-2 border-sky-200 border-t-sky-800 motion-safe:animate-spin" aria-hidden="true"/>{en?'Loading study hub…':'अध्ययन केंद्र लोड हो रहा है…'}</div>;
 
 type PageId = 'home' | 'classes' | 'exams' | 'tests' | 'materials' | 'polity' | 'affairs' | 'results' | 'about' | 'contact' | 'studentDashboard' | 'teacher' | 'teacherRegistration' | 'teacherLogin' | 'teacherDashboard' | 'admin' | 'adminPreview' | InfoPageId;
 
@@ -585,7 +589,7 @@ const MainApp: React.FC = () => {
               onBackHome={() => navigateTo('home')}
             />
             <ConstitutionCorner onStartQuiz={() => navigateTo('tests')} />
-            <CurrentAffairsView />
+            <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView /></Suspense>
           </div>
         )}
 
@@ -602,7 +606,7 @@ const MainApp: React.FC = () => {
               icon={Sparkles}
               onBackHome={() => navigateTo('home')}
             />
-            <CurrentAffairsView key={selectedAffairsSection} section={selectedAffairsSection} onSectionChange={section=>navigateTo('affairs',section)} />
+            <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView key={selectedAffairsSection+window.location.search} section={selectedAffairsSection} onSectionChange={section=>navigateTo('affairs',section)} /></Suspense>
           </div>
         )}
 
