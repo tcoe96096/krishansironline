@@ -7,15 +7,18 @@ import { EXAM_CATALOG } from './CompetitiveExamPage';
 
 interface HeaderProps {
   activeSection: string;
+  siteLogo?:string|null;
   onNavigate: (section: string, panel?: string) => void;
   onOpenSearch: () => void;
   onOpenAuth: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpenSearch, onOpenAuth }) => {
+export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpenSearch, onOpenAuth, siteLogo }) => {
   const { language, toggleLanguage } = useLanguage();
   const { user, profile, profileLoading, signOut } = useAuth();
   const studentDisplayName = profile?.student_name || user?.user_metadata?.full_name || user?.user_metadata?.name || (profileLoading ? (language === 'en' ? 'Loading…' : 'लोड हो रहा है…') : (language === 'en' ? 'Student' : 'विद्यार्थी'));
+  const [logoFailed,setLogoFailed]=useState(false);
+  useEffect(()=>setLogoFailed(false),[siteLogo]);
   const [siteHeader, setSiteHeader] = useState<Record<string, string>>({});
   useEffect(() => {
     let active = true;
@@ -110,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-white/95 via-white/85 to-[#e9f4ff]/90" aria-hidden="true"/>
       <div className="mx-auto flex min-w-0 max-w-7xl items-center justify-between gap-1.5 px-2 py-1 sm:gap-3 sm:px-5">
         <a href={import.meta.env.BASE_URL} onClick={e=>{e.preventDefault();handleNavClick('home');}} aria-label={en?'Krishan Sir home':'मुख्य पृष्ठ'} className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-          <img src={import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png'} alt="Krishan Sir Online Learning logo" className="h-9 w-9 shrink-0 rounded-full border-2 border-white bg-white object-contain shadow-md ring-2 ring-[#1c487b]/70 min-[400px]:h-11 min-[400px]:w-11 sm:h-[58px] sm:w-[58px]" onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src=import.meta.env.BASE_URL+'images/krishan-sir-logo.svg';}}/>
+          {siteLogo&&!logoFailed?<img key={siteLogo} src={siteLogo} alt="Krishan Sir Online Learning logo" className="h-9 w-9 shrink-0 rounded-full border-2 border-white bg-white object-contain shadow-md ring-2 ring-[#1c487b]/70 min-[400px]:h-11 min-[400px]:w-11 sm:h-[58px] sm:w-[58px]" onError={()=>setLogoFailed(true)}/>:<span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-sky-200 bg-white text-[10px] font-bold text-sky-900 sm:h-[58px] sm:w-[58px]">KSOL</span>}
           <span className="min-w-0">
             <span className="block text-[clamp(1rem,3.2vw,2rem)] font-extrabold leading-[1.02] tracking-[-.04em] text-[#1c487b]">{siteHeader.brand||'Krishan Sir'}</span>
             <span className="mt-0.5 inline-flex max-w-full items-center gap-1 rounded-md bg-[#087f8c] px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-white shadow-sm sm:gap-1.5 sm:px-3 sm:text-xs"><GraduationCap className="h-3 w-3 shrink-0"/><span className="truncate">{siteHeader.subBrand||'Online Learning'}</span></span>
