@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   invoke:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
@@ -24,7 +24,8 @@ jobs:
           endpoint='https://vsqwlkqqsxcehvdsdbna.supabase.co/functions/v1/ksol-result-auto-worker'
           response="$(curl --silent --show-error --fail --max-time 20 -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=$(jq -rn --arg v "$endpoint" '$v|@uri')")"
           token="$(jq -er '.value' <<<"$response")"
+          echo "OIDC_TOKEN_ACQUIRED=true"
           echo "::add-mask::$token"
-          result="$(curl --silent --show-error --fail --max-time 30 -X POST -H "Authorization: Bearer $token" "$endpoint")"
+          result="$(curl --silent --show-error --fail --max-time 30 -X POST -H "x-ksol-worker-oidc: $token" "$endpoint")"
           jq -e '.state == "authenticated_only" and .worker_enabled == false' <<<"$result" >/dev/null
           echo 'GITHUB_OIDC_HOSTED_WORKER_AUTHENTICATION=VERIFIED'
