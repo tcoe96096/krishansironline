@@ -241,3 +241,12 @@ export async function approveAutoPreparedPdf(attemptId:string,expectedDigest:str
   if(error||data?.state!=='approved'||data.version!==1)throw new Error('Prepared PDF approval not confirmed.');
   return {state:'approved',version:1};
 }
+
+/** Retrieves the exact released PDF through the separately authorized admin proxy. */
+export async function previewAdminIssuedResultPdf(attemptId:string,expectedVersion:number):Promise<Blob>{
+  requireResultFeature();
+  assertVersionedAttempt(attemptId,expectedVersion);
+  const {data,error}=await requireSupabase().functions.invoke('ksol-admin-issued-pdf',{body:{attemptId,expectedVersion}});
+  if(error||!(data instanceof Blob)||data.type!=='application/pdf'||data.size<8||data.size>10485760||await data.slice(0,5).text()!=='%PDF-')throw new Error('Issued PDF preview unavailable.');
+  return data;
+}
