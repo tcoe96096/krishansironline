@@ -3,6 +3,7 @@ import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
 import { AUTOMATIC_QUESTIONS } from '../data/automaticAwareness';
 import { DAILY_AFFAIRS } from '../data/dailyCurrentAffairs';
 import { GK_ENTRIES } from '../data/generalAwareness';
+import { OBSERVANCE_GK } from '../data/observanceGK';
 const repo='https://github.com/tcoe96096/krishansironline';
 const workflow=repo+'/actions/workflows/current-affairs-rss.yml';
 const variables=repo+'/settings/variables/actions';
@@ -12,7 +13,7 @@ export function AdminCurrentAffairsAutomation({demoMode=false}:{demoMode?:boolea
   ['Independent official records',AUTOMATIC_AFFAIRS.length],
   ['Reviewed current affairs',DAILY_AFFAIRS.length],
   ['Automatic practice questions',AUTOMATIC_QUESTIONS.length],
-  ['Static GK questions',GK_ENTRIES.length],
+  ['Static GK questions',GK_ENTRIES.length+OBSERVANCE_GK.length],
  ];
  const linkClass='rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm font-bold text-sky-900 hover:bg-sky-100';
  return <section className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 space-y-4" aria-label="Current Affairs & General Awareness automation">
