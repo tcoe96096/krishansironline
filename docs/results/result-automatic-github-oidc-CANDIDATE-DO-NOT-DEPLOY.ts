@@ -10,7 +10,9 @@ export async function verifyScheduledWorker(token:string,rehearsal=false){
  try{
   const {payload}=await jwtVerify(token,keys,{issuer:ISSUER,audience:AUDIENCE,algorithms:['RS256'],maxTokenAge:'5m',clockTolerance:5});
   const checks={
-   subject:payload.sub==='repo:'+REPO+':ref:refs/heads/main',
+   subject:payload.sub==='repo:tcoe96096@349922709/krishansironline@1441522191:ref:refs/heads/main',
+   immutableRepositoryId:String(payload.repository_id)==='1441522191',
+   immutableOwnerId:String(payload.repository_owner_id)==='349922709',
    repository:payload.repository===REPO,
    ref:payload.ref==='refs/heads/main',
    workflow:payload.workflow_ref===WORKFLOW,
