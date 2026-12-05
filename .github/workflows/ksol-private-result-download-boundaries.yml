@@ -1,0 +1,23 @@
+name: KSOL private result PDF download boundary checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ksol-private-result-download-boundaries.yml'
+      - 'scripts/results/verify-private-download-boundaries.mjs'
+      - 'docs/results/ksol-result-pdf-download-20261127-CANDIDATE-DO-NOT-DEPLOY.ts'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --experimental-strip-types scripts/results/verify-private-download-boundaries.mjs
