@@ -150,6 +150,14 @@ def main():
     known={x["id"] for x in old+load(CURATED)}
     rows={x["id"]:x for x in old}
     titles={(x["date"],lang,norm(x["title"][lang])) for x in old for lang in x["languages"]}
+    # The initial six-month volume target has already been met. Keep the
+    # historical archive bounded by default; explicitly opt in to expansion.
+    import os
+    target=3240
+    historical_count=sum("2026-06-05"<=x["date"]<="2026-12-05" for x in old)
+    if historical_count>=target and os.environ.get("KSOL_EXPAND_HISTORICAL_ARCHIVE","").lower()!="true":
+        print(f"Historical target met ({historical_count} records); prioritizing enrichment.")
+        return
     added=0
     # Persist each completed batch before the next network operation.
     def checkpoint():
