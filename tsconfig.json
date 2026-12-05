@@ -24,5 +24,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "exclude": ["dist", "supabase/functions/**"]
+  "exclude": ["dist", "supabase/functions/**", "docs/results/result-automatic-github-oidc-CANDIDATE-DO-NOT-DEPLOY.ts", "docs/results/result-automatic-worker-live-entrypoint-CANDIDATE.ts", "docs/results/result-fixed-hosted-health-20261204.ts"]
 }
