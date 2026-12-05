@@ -114,8 +114,9 @@ export const CurrentAffairsView: React.FC = () => {
   const newsPeriods = useMemo(()=>new Map(dates.map(d=>[d,periodKey(d,edition)])),[dates,edition]);
   const periods = useMemo(()=>[...new Set(newsPeriods.values())],[newsPeriods]);
   const activePeriod = date === 'latest' || (date!=='all'&&!periods.includes(date)) ? periods[0] : date;
-  const hasDetails=(item:DisplayAffair)=>!item.automatic||item.summary[currentSourceLanguage].startsWith(en?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ');
-  const editionItems = useMemo(()=>items.filter(item=>(date==='all'||newsPeriods.get(item.date)===activePeriod)&&(!detailOnly||!item.automatic||item.summary[currentSourceLanguage].startsWith(en?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: '))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage,en]);
+  const sourceLanguage=(item:DisplayAffair): 'en'|'hi'=>item.automatic&&!item.languages?.includes(currentSourceLanguage)?(item.languages?.[0]||currentSourceLanguage):currentSourceLanguage;
+  const hasDetails=(item:DisplayAffair)=>!item.automatic||item.summary[sourceLanguage(item)].startsWith(sourceLanguage(item)==='en'?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ');
+  const editionItems = useMemo(()=>items.filter(item=>(date==='all'||newsPeriods.get(item.date)===activePeriod)&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage]);
   const currentEdition = editions.find(e => e.key === edition)!;
   const categoryCounts = useMemo(()=>{
     const counts=new Map<string,number>();
@@ -179,7 +180,14 @@ export const CurrentAffairsView: React.FC = () => {
     add('h1','KSOL — Current Affairs & General Awareness');
     add('p',(en?'Revision notes: ':'रिवीजन नोट्स: ')+(date==='all'?(en?'Full archive':'पूरा संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):''));
     add('p','krishansir.online');
-    for(const item of filtered){const el=doc.createElement('article');doc.body.appendChild(el);add('h2',(en?item.title.en:item.title.hi)+' — '+item.date,el);add('p',en?item.summary.en:item.summary.hi,el);const link=doc.createElement('a');link.href=item.sourceLinks?.[currentSourceLanguage]||item.sourceUrl;link.textContent=item.source;el.appendChild(link);}
+    for(const item of filtered){
+      const lang=sourceLanguage(item);
+      const el=doc.createElement('article');el.lang=lang;doc.body.appendChild(el);
+      add('h2',item.title[lang]+' — '+item.date,el);
+      if(item.automatic)add('p',hasDetails(item)?(lang==='en'?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(lang==='en'?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक'),el);
+      add('p',item.summary[lang],el);
+      const link=doc.createElement('a');link.href=item.sourceLinks?.[lang]||item.sourceUrl;link.textContent=item.source;el.appendChild(link);
+    }
     const btn=doc.createElement('button');btn.textContent=en?'Print / Save as PDF':'प्रिंट / PDF सहेजें';btn.onclick=()=>win.print();doc.body.prepend(btn);
     win.focus();
   };
@@ -286,20 +294,21 @@ export const CurrentAffairsView: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {filtered.slice(0,limit).map(item => {
             const label = categories.find(c=>c[0]===item.category);
-            return <article key={item.id} className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col gap-3">
+            const lang=sourceLanguage(item);
+            return <article lang={lang} key={item.id} className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col gap-3">
               <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-500">
                 <span className="px-2 py-1 rounded bg-sky-50 text-sky-800 font-semibold">{label ? label[en ? 1 : 2] : item.category}</span>
                 <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{item.date}</span>
               </div>
               {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{hasDetails(item)?(en?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(en?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक')}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
-              <h3 className="font-bold text-slate-900 leading-snug">{en ? item.title.en : item.title.hi}</h3>
-              <p className="text-sm text-slate-700 leading-relaxed">{en ? item.summary.en : item.summary.hi}</p>
+              <h3 className="font-bold text-slate-900 leading-snug">{item.title[lang]}</h3>
+              <p className="text-sm text-slate-700 leading-relaxed">{item.summary[lang]}</p>
               {item.eventDate && item.eventDate !== item.date && <p className="text-xs text-slate-500">{en ? 'Event date: ' : 'घटना की तारीख: '}{item.eventDate}</p>}
               <div className="mt-auto rounded-lg bg-amber-50 p-3 text-xs text-amber-950">
                 <div className="flex items-center gap-1 font-bold mb-1"><Sparkles className="w-3.5 h-3.5"/>{en ? 'Exam relevance' : 'परीक्षा उपयोगिता'}</div>
                 {en ? item.relevance.en : item.relevance.hi}
               </div>
-              <a className="text-xs text-sky-800 font-semibold underline break-words" href={item.sourceLinks?.[en?'en':'hi']||item.sourceUrl} target="_blank" rel="noopener noreferrer">{en ? 'Source: ' : 'स्रोत: '}{item.source}</a>
+              <a className="text-xs text-sky-800 font-semibold underline break-words" href={item.sourceLinks?.[lang]||item.sourceUrl} target="_blank" rel="noopener noreferrer">{en ? 'Source: ' : 'स्रोत: '}{item.source}</a>
             </article>;
           })}
         </div>
