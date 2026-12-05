@@ -75,6 +75,8 @@ export const CurrentAffairsView: React.FC = () => {
   const [mode,setMode] = useState<'news'|'gk'|'one'|'mcq'|'exam'|'notes'>('news');
   const [exam,setExam] = useState('all');
   const [practiceKind,setPracticeKind] = useState<'all'|'static'|'current'>('all');
+  const [practiceEdition,setPracticeEdition] = useState<Edition>('weekly');
+  const [practiceDate,setPracticeDate] = useState('all');
   const [answers,setAnswers] = useState<Record<string,number>>({});
   const modes = [
     {key:'news',en:'Current Affairs',hi:'करेंट अफेयर्स'},
@@ -118,9 +120,12 @@ export const CurrentAffairsView: React.FC = () => {
     seenPracticeLinks.add(item.sourceUrl);
     return true;
   });
+  const practicePeriods=[...new Set(sourcePractice.map(item=>periodKey(item.date,practiceEdition)))];
+  const practiceActive=practiceDate==='latest'||(practiceDate!=='all'&&!practicePeriods.includes(practiceDate))?practicePeriods[0]:practiceDate;
+  const periodPractice=sourcePractice.filter(item=>practiceDate==='all'||periodKey(item.date,practiceEdition)===practiceActive);
   const staticBank = [...GK_ENTRIES,...OBSERVANCE_GK];
   const practiceBank: (GKEntry|AutomaticQuestion)[] = mode==='mcq'
-    ? [...(practiceKind!=='current'?staticBank:[]),...(practiceKind!=='static'?sourcePractice:[])]
+    ? [...(practiceKind!=='current'?staticBank:[]),...(practiceKind!=='static'?periodPractice:[])]
     : staticBank;
   const gkItems = practiceBank.filter(item => (mode!=='exam'||exam==='all'||item.exams.includes(exam)));
   const visibleGK = gkItems.filter(item => (category==='all'||item.category===category) && (!query||[item.question.en,item.question.hi,item.explanation.en,item.explanation.hi,item.category].join(' ').toLowerCase().includes(query)));
@@ -143,7 +148,7 @@ export const CurrentAffairsView: React.FC = () => {
     add('h1','KSOL — Current Affairs & General Awareness');
     add('p',(en?'Revision notes: ':'रिवीजन नोट्स: ')+(date==='all'?(en?'Full archive':'पूरा संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):''));
     add('p','krishansir.online');
-    for(const item of filtered){const el=doc.createElement('article');doc.body.appendChild(el);add('h2',(en?item.title.en:item.title.hi)+' — '+item.date,el);add('p',en?item.summary.en:item.summary.hi,el);const link=doc.createElement('a');link.href=item.sourceUrl;link.textContent=item.source;el.appendChild(link);}
+    for(const item of filtered){const el=doc.createElement('article');doc.body.appendChild(el);add('h2',(en?item.title.en:item.title.hi)+' — '+item.date,el);add('p',en?item.summary.en:item.summary.hi,el);const link=doc.createElement('a');link.href=item.sourceLinks?.[currentSourceLanguage]||item.sourceUrl;link.textContent=item.source;el.appendChild(link);}
     const btn=doc.createElement('button');btn.textContent=en?'Print / Save as PDF':'प्रिंट / PDF सहेजें';btn.onclick=()=>win.print();doc.body.prepend(btn);
     win.focus();
   };
@@ -197,14 +202,21 @@ export const CurrentAffairsView: React.FC = () => {
               <option value="static">{en?'Static GK':'स्थायी सामान्य ज्ञान'}</option>
               <option value="current">{en?'Current affairs — source practice':'करेंट अफेयर्स — स्रोत आधारित अभ्यास'}</option>
             </select>
-            <span>{sourcePractice.length} {en?'automatic source questions':'स्वतः तैयार स्रोत प्रश्न'}</span>
+            <span>{periodPractice.length} / {sourcePractice.length} {en?'source questions':'स्रोत आधारित प्रश्न'}</span>
+            {practiceKind!=='static'&&<div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1"><span className="font-semibold">{en?'Current affairs practice edition':'करेंट अफेयर्स अभ्यास संस्करण'}</span>
+              <select value={practiceEdition} onChange={e=>{setPracticeEdition(e.target.value as Edition);setPracticeDate('latest');setLimit(30);}} className="rounded border bg-white p-2">{editions.map(e=><option key={e.key} value={e.key}>{en?e.en:e.hi}</option>)}</select></label>
+              <label className="flex flex-col gap-1"><span className="font-semibold">{en?'Practice period':'अभ्यास अवधि'}</span>
+              <select value={practiceDate!=='latest'&&practiceDate!=='all'&&!practicePeriods.includes(practiceDate)?'latest':practiceDate} onChange={e=>{setPracticeDate(e.target.value);setLimit(30);}} className="rounded border bg-white p-2"><option value="latest">{en?'Latest available':'नवीनतम उपलब्ध'}</option><option value="all">{en?'All periods':'सभी अवधियाँ'}</option>{practicePeriods.map(p=><option key={p} value={p}>{periodLabel(p,practiceEdition,en)}</option>)}</select></label>
+              <p className="sm:col-span-2 text-slate-500">{en?'Period filter applies to dated current affairs questions only. Static GK is not date-bound.':'अवधि केवल दिनांकित करेंट अफेयर्स प्रश्नों पर लागू होती है। स्थायी सामान्य ज्ञान पर नहीं।'}</p>
+            </div>}
           </div>}
           {mode==='mcq' && <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-white border rounded-lg p-3"><span>{en?'Correct / answered':'सही / उत्तर दिए'}: {visibleGK.filter(x=>answers[x.id]===x.correct).length} / {visibleGK.filter(x=>answers[x.id]!==undefined).length}</span><button type="button" className="text-sky-800 font-bold underline" onClick={()=>setAnswers({})}>{en?'Reset practice':'फिर अभ्यास करें'}</button></div>}
           {!visibleGK.length && <p className="text-sm text-slate-600 bg-white p-4 rounded-lg border">{en?'No questions in this selection yet.':'इस चयन में अभी प्रश्न उपलब्ध नहीं हैं।'}</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {visibleGK.slice(0,limit).map(item=><article key={item.id} className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
             <div className="text-xs font-bold text-sky-800">{categories.find(c=>c[0]===item.category)?.[en?1:2]||item.category}</div>
-            {'automatic' in item && <p className="text-[11px] text-sky-800 font-semibold">{en?'Official headline practice · ':'सरकारी समाचार अभ्यास · '}{item.date}</p>}
+            {'automatic' in item && <p className="text-[11px] text-sky-800 font-semibold">{en?'Official source practice · ':'सरकारी स्रोत अभ्यास · '}{item.date}</p>}
             {mode!=='one' && <h3 className="font-bold text-sm">{en?item.question.en:item.question.hi}</h3>}
             {mode==='mcq' ? <div className="space-y-1.5">{item.options.map((o,i)=><button type="button" key={i} disabled={answers[item.id]!==undefined} onClick={()=>setAnswers(prev=>({...prev,[item.id]:i}))} className={`block w-full text-left text-sm rounded-lg border p-2 ${answers[item.id]!==undefined&&i===item.correct?'bg-emerald-50 border-emerald-500':answers[item.id]===i?'bg-rose-50 border-rose-400':'bg-slate-50 border-slate-200'}`}>{String.fromCharCode(65+i)}. {en?o.en:o.hi}</button>)}{answers[item.id]!==undefined&&<p className="text-xs font-bold">{answers[item.id]===item.correct?(en?'Correct':'सही उत्तर'):(en?'Incorrect':'गलत उत्तर')}</p>}</div>:null}
             {(mode!=='mcq'||answers[item.id]!==undefined)&&<><p className="text-sm text-slate-700">{en?item.explanation.en:item.explanation.hi}</p><a className="text-xs text-sky-800 underline" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.source}</a></>}
