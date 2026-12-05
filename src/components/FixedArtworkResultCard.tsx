@@ -46,6 +46,9 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
   let frame:HTMLIFrameElement|null=null;
   try{
    const source=reportRef.current;
+   const publishedLogo=await getResultLogo();
+   if(!publishedLogo){setPrintStatus('Main result logo not published. Please contact the administrator.');return;}
+   const logoImage=new Image();logoImage.src=publishedLogo;await logoImage.decode();
    const response=await fetch(artwork,{credentials:'same-origin'});
    if(!response.ok)throw new Error('Artwork unavailable');
    const blob=await response.blob();
@@ -54,6 +57,9 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
    const cards=Array.from(source.querySelectorAll('figure > svg')).map(svg=>{
     const copy=svg.cloneNode(true) as SVGElement;
     copy.querySelector('image')?.setAttribute('href',embedded);
+    const mainLogo=copy.querySelector('[data-result-main-logo]');
+    if(!mainLogo)throw new Error('Main logo unavailable');
+    mainLogo.setAttribute('href',publishedLogo);
     return copy;
    });
    if(!cards.length)throw new Error('No report pages');
@@ -78,6 +84,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  const [ready,setReady]=useState(false);
  const [qr,setQr]=useState('');
  const [logo,setLogo]=useState<string|null>(null);
+ const [logoLoaded,setLogoLoaded]=useState(false);
  const [rightLogo,setRightLogo]=useState<string|null>(null);
  const [signature,setSignature]=useState<string|null>(null);
  const [watermark,setWatermark]=useState<string|null>(null);
@@ -95,6 +102,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
     if(!live)return;
     const setters=[setLogo,setRightLogo,setSignature,setWatermark];
     results.forEach((result,i)=>{if(result.status==='fulfilled')setters[i](result.value);});
+    if(results[0].status==='fulfilled')setLogoLoaded(true);
    }finally{refreshing=false;}
   };
   void refreshBranding();
@@ -115,12 +123,12 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  const school=profile.learner_type&&profile.learner_type!=='school'?'—':safe(profile.school_name);
  const pages=Array.from({length:Math.ceil(rows.length/5)},(_,i)=>rows.slice(i*5,i*5+5));
  return <section ref={reportRef} className="mb-5 space-y-4" aria-label="Private result report card">
- <p className="text-xs text-slate-600">Personal results overview • Official released PDFs remain available separately.</p><button type="button" disabled={printBusy} onClick={()=>void printReport()} className="rounded-lg bg-sky-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{printBusy?"Preparing…":"Print / Save report as PDF"}</button>{printStatus&&<p role="status" className="text-xs text-slate-600">{printStatus}</p>}
+ <p className="text-xs text-slate-600">Personal results overview • Official released PDFs remain available separately.</p><button type="button" disabled={printBusy||!logoLoaded||!logo} onClick={()=>void printReport()} className="rounded-lg bg-sky-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{printBusy?"Preparing…":"Print / Save report as PDF"}</button>{!logoLoaded&&<p role="status" className="text-xs text-slate-600">Loading published report logo…</p>}{logoLoaded&&!logo&&<p role="status" className="text-xs text-slate-600">Main report logo not published.</p>}{printStatus&&<p role="status" className="text-xs text-slate-600">{printStatus}</p>}
  {pages.map((page,p)=><figure key={page[0].id} className="mx-auto max-w-3xl">
  <svg viewBox="0 0 1056 1472" width="100%" role="img" aria-label={'Private results report, page '+(p+1)+' of '+pages.length} xmlns="http://www.w3.org/2000/svg">
  <image href={artwork} width="1056" height="1472" preserveAspectRatio="none"/>
  {watermark&&<image href={watermark} x="248" y="465" width="560" height="560" opacity="0.10" preserveAspectRatio="xMidYMid meet" pointerEvents="none"/>}
- {logo&&<g><defs><clipPath id={'report-logo-'+page[0].id}><circle cx="136" cy="108" r="99"/></clipPath></defs><circle cx="136" cy="108" r="101" fill="#fff" stroke="#eab308" strokeWidth="3"/><image href={logo} x="37" y="9" width="198" height="198" preserveAspectRatio="xMidYMid meet" clipPath={'url(#report-logo-'+page[0].id+')'}/></g>}
+ <g><defs><clipPath id={'report-logo-'+page[0].id}><circle cx="136" cy="108" r="99"/></clipPath></defs><circle cx="136" cy="108" r="101" fill="#fff" stroke="#eab308" strokeWidth="3"/>{logo?<image data-result-main-logo="true" href={logo} x="37" y="9" width="198" height="198" preserveAspectRatio="xMidYMid meet" clipPath={'url(#report-logo-'+page[0].id+')'}/>:<text x="136" y="115" textAnchor="middle" fontSize="24" fill="#123e65">KSOL</text>}</g>
  {rightLogo&&<g><circle cx="970" cy="174" r="40" fill="white" stroke="#eab308" strokeWidth="2"/><defs><clipPath id={'right-logo-'+page[0].id}><circle cx="970" cy="174" r="38"/></clipPath></defs><image href={rightLogo} x="932" y="136" width="76" height="76" preserveAspectRatio="xMidYMid meet" clipPath={'url(#right-logo-'+page[0].id+')'}/></g>}
  {signature&&<g><rect x="820" y="1239" width="184" height="71" fill="white"/><image href={signature} x="820" y="1239" width="184" height="71" preserveAspectRatio="xMidYMid meet"/></g>}
  {text('STUDENT RECORD',840,254,175,19,true,800)}
