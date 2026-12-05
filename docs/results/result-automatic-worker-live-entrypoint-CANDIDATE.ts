@@ -16,7 +16,15 @@ Deno.serve(async req=>{
  const token=req.headers.get('x-ksol-worker-oidc')||'';
  const verified=await verifyScheduledWorker(token,true);
  if(!verified.ok)return reply(403,{error:'Not authorized'});
- if(req.body){await req.body.cancel();return reply(400,{error:'Empty body required'});}
+ // Edge gateway may represent a zero-byte POST as a non-null stream.
+ // Check actual bytes rather than the existence of a body object.
+ if(req.body){
+  const reader=req.body.getReader();
+  try{
+   for(;;){const {done,value}=await reader.read();if(done)break;if(value?.byteLength){await reader.cancel();return reply(400,{error:'Empty body required'});}}
+  }catch{return reply(400,{error:'Invalid request body'});}
+  finally{reader.releaseLock();}
+ }
  // A push may only exercise authentication. No data access or mutation.
  if(verified.event==='push')return reply(200,{state:'authenticated_only',worker_enabled:false});
  try{
