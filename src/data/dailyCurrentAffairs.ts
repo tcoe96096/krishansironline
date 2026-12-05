@@ -10,6 +10,66 @@ export type DailyAffair = Omit<CurrentAffairItem, 'category'> & {
 // Verified source-linked educational summaries. Preserve earlier items and deduplicate by id/source URL.
 export const DAILY_AFFAIRS: DailyAffair[] = [
   {
+    "id": "pib-2346017",
+    "date": "2026-12-05",
+    "eventDate": "2026-12-05",
+    "category": "Environment",
+    "title": {
+      "en": "Soil Health Entrepreneurs initiative launched",
+      "hi": "मृदा स्वास्थ्य उद्यमी पहल शुरू"
+    },
+    "summary": {
+      "en": "On World Soil Day, the Union Agriculture Minister launched an initiative in Vidisha, Madhya Pradesh, aimed at developing 100,000 soil health entrepreneurs.",
+      "hi": "विश्व मृदा दिवस पर केंद्रीय कृषि मंत्री ने मध्य प्रदेश के विदिशा में एक लाख मृदा स्वास्थ्य उद्यमी विकसित करने के उद्देश्य से पहल शुरू की।"
+    },
+    "relevance": {
+      "en": "Soil conservation, sustainable agriculture and World Soil Day.",
+      "hi": "मृदा संरक्षण, सतत कृषि एवं विश्व मृदा दिवस।"
+    },
+    "source": "PIB — Ministry of Agriculture",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2346017&lang=2&reg=48"
+  },
+  {
+    "id": "pib-2345795",
+    "date": "2026-12-04",
+    "eventDate": "2026-12-04",
+    "category": "Environment",
+    "title": {
+      "en": "Project Cheetah population reaches 66",
+      "hi": "प्रोजेक्ट चीता के अंतर्गत चीतों की संख्या 66 हुई"
+    },
+    "summary": {
+      "en": "At the national workshop in New Delhi on International Cheetah Day, the environment ministry reported 66 cheetahs in India and discussed a long-term conservation plan.",
+      "hi": "अंतरराष्ट्रीय चीता दिवस पर नई दिल्ली में आयोजित राष्ट्रीय कार्यशाला में पर्यावरण मंत्रालय ने भारत में 66 चीतों की जानकारी दी और दीर्घकालीन संरक्षण योजना पर चर्चा की।"
+    },
+    "relevance": {
+      "en": "Biodiversity, wildlife reintroduction and protected areas.",
+      "hi": "जैव विविधता, वन्यजीव पुनर्स्थापन एवं संरक्षित क्षेत्र।"
+    },
+    "source": "PIB — Ministry of Environment",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2345795&reg=48&lang=2"
+  },
+  {
+    "id": "pib-2345854",
+    "date": "2026-12-04",
+    "eventDate": "2026-12-04",
+    "category": "Culture",
+    "title": {
+      "en": "National Gandhi Shilp Bazaar in Navi Mumbai",
+      "hi": "नवी मुंबई में राष्ट्रीय गांधी शिल्प बाजार"
+    },
+    "summary": {
+      "en": "A national handicrafts exhibition under the National Handicrafts Development Programme is scheduled for 4–13 December, with over 150 artisans expected to participate.",
+      "hi": "राष्ट्रीय हस्तशिल्प विकास कार्यक्रम के अंतर्गत 4 से 13 दिसंबर तक राष्ट्रीय हस्तशिल्प प्रदर्शनी निर्धारित है, जिसमें 150 से अधिक शिल्पकारों की भागीदारी अपेक्षित है।"
+    },
+    "relevance": {
+      "en": "Traditional crafts, artisan livelihoods and government programmes.",
+      "hi": "पारंपरिक शिल्प, शिल्पकारों की आजीविका एवं सरकारी कार्यक्रम।"
+    },
+    "source": "PIB — Ministry of Textiles",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2345854&reg=48&lang=2"
+  },
+  {
     "id": "pib-2345493",
     "date": "2026-12-04",
     "eventDate": "2026-12-03",
