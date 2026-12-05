@@ -1,7 +1,7 @@
 import type { CurrentAffairItem } from '../types';
 
 export type DailyAffair = Omit<CurrentAffairItem, 'category'> & {
-  category: CurrentAffairItem['category'] | 'International' | 'Economy' | 'Environment' | 'Sports' | 'Culture' | 'Important Days';
+  category: CurrentAffairItem['category'] | 'International' | 'Economy' | 'Environment' | 'Sports' | 'Culture' | 'Important Days' | 'Awards & Honours' | 'Appointments & Obituaries' | 'Government Schemes' | 'Reports & Indices';
   eventDate?: string;
   source: string;
   sourceUrl: string;
