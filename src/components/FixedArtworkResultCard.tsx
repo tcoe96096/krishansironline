@@ -47,7 +47,8 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
   let frame:HTMLIFrameElement|null=null;
   try{
    const source=reportRef.current;
-   const publishedLogo=(await getResultLogo())??defaultResultLogo;
+   const [mainAsset,rightAsset,mentorAsset,academicAsset]=await Promise.all([getResultLogo(),getResultBrandAsset('right_logo'),getResultBrandAsset('signature'),getResultBrandAsset('academic_signature')]);
+   const publishedLogo=mainAsset??defaultResultLogo;
    const logoImage=new Image();logoImage.src=publishedLogo;await logoImage.decode();
    const response=await fetch(artwork,{credentials:'same-origin'});
    if(!response.ok)throw new Error('Artwork unavailable');
@@ -60,6 +61,11 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
     const mainLogo=copy.querySelector('[data-result-main-logo]');
     if(!mainLogo)throw new Error('Main logo unavailable');
     mainLogo.setAttribute('href',publishedLogo);
+    copy.querySelector('[data-result-right-logo]')?.setAttribute('href',rightAsset??publishedLogo);
+    for(const [slot,asset] of [['signature',mentorAsset],['academic_signature',academicAsset]] as const){
+     const node=copy.querySelector('[data-result-signature="'+slot+'"]');
+     if(node){if(asset){node.setAttribute('href',asset);node.setAttribute('visibility','visible');}else{node.removeAttribute('href');node.setAttribute('visibility','hidden');}}
+    }
     return copy;
    });
    if(!cards.length)throw new Error('No report pages');
@@ -87,6 +93,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  const [logoLoaded,setLogoLoaded]=useState(false);
  const [rightLogo,setRightLogo]=useState<string|null>(null);
  const [signature,setSignature]=useState<string|null>(null);
+ const [academicSignature,setAcademicSignature]=useState<string|null>(null);
  const [watermark,setWatermark]=useState<string|null>(null);
  useEffect(()=>{
   let live=true;const img=new Image();
@@ -98,12 +105,13 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
    if(!live||refreshing||document.visibilityState==='hidden')return;
    refreshing=true;
    try{
-    const results=await Promise.allSettled([getResultLogo(),getResultBrandAsset('right_logo'),getResultBrandAsset('signature'),getResultBrandAsset('watermark')]);
+    const results=await Promise.allSettled([getResultLogo(),getResultBrandAsset('right_logo'),getResultBrandAsset('signature'),getResultBrandAsset('watermark'),getResultBrandAsset('academic_signature')]);
     if(!live)return;
     if(results[0].status==='fulfilled'){setLogo(results[0].value??defaultResultLogo);setLogoLoaded(true);}
     if(results[1].status==='fulfilled')setRightLogo(results[1].value);
     if(results[2].status==='fulfilled')setSignature(results[2].value);
     if(results[3].status==='fulfilled')setWatermark(results[3].value);
+    if(results[4].status==='fulfilled')setAcademicSignature(results[4].value);
    }finally{refreshing=false;}
   };
   void refreshBranding();
@@ -131,8 +139,8 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  <image href={artwork} width="1056" height="1472" preserveAspectRatio="none"/>
  <ResultWatermarkLayer watermark={watermark}/>
  <g><defs><clipPath id={'report-logo-'+page[0].id}><circle cx="136" cy="108" r="99"/></clipPath></defs><circle cx="136" cy="108" r="101" fill="#fff" stroke="#eab308" strokeWidth="3"/>{logo?<image data-result-main-logo="true" href={logo} x="37" y="9" width="198" height="198" preserveAspectRatio="xMidYMid meet" clipPath={'url(#report-logo-'+page[0].id+')'}/>:<text x="136" y="115" textAnchor="middle" fontSize="24" fill="#123e65">KSOL</text>}</g>
- {rightLogo&&<g><circle cx="970" cy="174" r="40" fill="white" stroke="#eab308" strokeWidth="2"/><defs><clipPath id={'right-logo-'+page[0].id}><circle cx="970" cy="174" r="38"/></clipPath></defs><image href={rightLogo} x="932" y="136" width="76" height="76" preserveAspectRatio="xMidYMid meet" clipPath={'url(#right-logo-'+page[0].id+')'}/></g>}
- {signature&&<g><rect x="820" y="1239" width="184" height="71" fill="white"/><image href={signature} x="820" y="1239" width="184" height="71" preserveAspectRatio="xMidYMid meet"/></g>}
+ {<g><circle cx="970" cy="174" r="40" fill="white" stroke="#eab308" strokeWidth="2"/><defs><clipPath id={'right-logo-'+page[0].id}><circle cx="970" cy="174" r="38"/></clipPath></defs><image data-result-right-logo="true" href={rightLogo??logo} x="932" y="136" width="76" height="76" preserveAspectRatio="xMidYMid meet" clipPath={'url(#right-logo-'+page[0].id+')'}/></g>}
+ {[[50,academicSignature,'academic_signature'],[819,signature,'signature']].map(([x,value,slot])=><g key={String(slot)}><rect x={Number(x)} y="1239" width="194" height="75" fill="white"/><image data-result-signature={String(slot)} href={value??undefined} visibility={value?'visible':'hidden'} x={Number(x)} y="1239" width="194" height="70" preserveAspectRatio="xMidYMid meet"/><line x1={Number(x)} x2={Number(x)+194} y1="1312" y2="1312" stroke="#526078"/></g>)}
  {text('STUDENT RECORD',840,254,175,19,true,800)}
  {text(profile.student_name,112,328,250,29)}
  {text(course,480,328,225,25)}{text(profile.roll_no,820,328,195,25)}
