@@ -782,8 +782,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने गुजरात के कच्छ में वेल्सपन की होम टेक्सटाइल इकाई के उद्घाटन के अवसर पर जनसभा को संबोधित किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Prime Minister Shri Narendra Modi today addressed a gathering during the inauguration of Welspun's home textile unit in Kutch, Gujarat, via video conferencing.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: उन्होंने कहा कि 20 से 21 वर्ष बाद वह बीज आज एक विशाल बरगद के पेड़ के रूप में खड़ा है।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
