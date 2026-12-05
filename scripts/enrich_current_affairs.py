@@ -60,29 +60,42 @@ def save(rows):
 
 def main():
     rows=load(OUTPUT,MARKER)
-    todo=[(item,lang) for item in rows for lang in item["languages"] if item["summary"][lang]==DEFAULT[lang]]
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    from collect_current_affairs import official_url
+    # Group by original source URL and language; reuse only the same verified
+    # release and date for both records of an official bilingual pair.
+    groups={}
+    for item in rows:
+        for lang in item["languages"]:
+            url=item["sourceLinks"].get(lang)
+            if not url or item["summary"][lang]!=DEFAULT[lang]: continue
+            groups.setdefault((url,lang,item["date"]),[]).append(item)
+    todo=list(groups)
     if not todo: return
-    offset=(datetime.now(IST).date().toordinal()*20)%len(todo)
-    # New releases first, then a rotating historical batch.
-    candidates=todo[:10]+(todo[offset:]+todo[:offset])[:20]
-    seen=set()
+    offset=(datetime.now(IST).date().toordinal()*48)%len(todo)
+    candidates=list(dict.fromkeys(todo[:12]+(todo[offset:]+todo[:offset])[:48]))
+    def read(key):
+        url,lang,date=key
+        source=official_url(url)
+        if not source: return None
+        page=Release()
+        page.feed(fetch_page(url))
+        return excerpt(page,lang,date,source[0][4:])
     count=0
-    for item,lang in candidates:
-        url=item["sourceLinks"].get(lang)
-        if not url or url in seen: continue
-        seen.add(url)
-        try:
-            from collect_current_affairs import official_url
-            source=official_url(url)
-            if not source: continue
-            page=Release()
-            page.feed(fetch_page(url))
-            result=excerpt(page,lang,item["date"],source[0][4:])
-            if not result: continue
-            item["summary"][lang]=result
-            count+=1
-            save(rows)
-        except Exception as exc: print(f"Excerpt skipped {item['id']}: {exc}",flush=True)
+    # Only three simultaneous public source requests; writes stay serial.
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures={pool.submit(read,key):key for key in candidates}
+        for future in as_completed(futures):
+            key=futures[future]
+            try:
+                result=future.result()
+                if not result: continue
+                for item in groups[key]:
+                    item["summary"][key[1]]=result
+                    count+=1
+                save(rows)
+            except Exception as exc:
+                print(f"Excerpt skipped: {key[0]}: {exc}",flush=True)
     print(f"Added {count} short official source excerpts.",flush=True)
 
 def self_test():
