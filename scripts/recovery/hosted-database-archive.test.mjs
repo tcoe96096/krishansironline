@@ -53,3 +53,13 @@ test('wrong source, implicit latest and missing config cannot stage an archive',
   const g=fixture();assert.throws(()=>stageHostedDatabaseArchive({...g.args,...override}));assert.equal(g.calls.length,0);
  }
 });
+
+test('storage metadata pairing requires explicit scope and retains NO_GO',()=>{
+ const consume=()=>({scope:'VERIFIED_STORAGE_PAIR_ONLY',releaseGate:'NO_GO'});
+ const a=fixture();assert.throws(()=>stageHostedDatabaseArchive({...a.args,consume}));
+ assert.ok(a.staged().every(b=>b===0));
+ const b=fixture();assert.deepEqual(stageHostedDatabaseArchive({...b.args,consume,consumeScope:'VERIFIED_STORAGE_PAIR_ONLY'}),consume());
+ assert.ok(b.staged().every(b=>b===0));
+ const c=fixture();assert.throws(()=>stageHostedDatabaseArchive({...c.args,consume:()=>({scope:'VERIFIED_STORAGE_PAIR_ONLY',releaseGate:'GO'}),consumeScope:'VERIFIED_STORAGE_PAIR_ONLY'}));
+ assert.ok(c.staged().every(b=>b===0));
+});
