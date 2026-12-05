@@ -1,0 +1,48 @@
+name: Independent Current Affairs RSS
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/current-affairs-rss.yml'
+      - 'scripts/collect_current_affairs.py'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ksol-current-affairs-rss
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && vars.KSOL_RSS_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Test parser and date validation
+        run: python3 scripts/collect_current_affairs.py --self-test
+      - name: Collect official releases
+        run: python3 scripts/collect_current_affairs.py
+      - name: Save only independent current affairs archive
+        run: |
+          set -euo pipefail
+          path=src/data/automaticCurrentAffairs.ts
+          if ! git diff --quiet -- "$path"; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- "$path"
+            git commit -m "Update independent current affairs RSS archive"
+            git push origin HEAD:main
+          else
+            echo "No new or changed releases."
+          fi
+      - name: Request existing GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
