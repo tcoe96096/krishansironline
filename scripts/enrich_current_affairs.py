@@ -4,6 +4,7 @@ Never generate or infer a factual summary from an unavailable source.
 """
 import json
 import re
+import time
 from html.parser import HTMLParser
 from datetime import datetime
 from collect_current_affairs import OUTPUT,PREFIX,IST,fetch_page,posted_date,plain,load
@@ -58,7 +59,7 @@ def save(rows):
     tmp.write_text(PREFIX+json.dumps(rows,ensure_ascii=False,indent=2)+";\n",encoding="utf-8")
     tmp.replace(OUTPUT)
 
-def select_candidates(groups,now,limit=60):
+def select_candidates(groups,now,limit=180):
     """Give recent releases priority, then rotate across month, language and topic."""
     if limit<=0: return []
     todo=sorted(groups,key=lambda k:(k[2],k[1],k[0]),reverse=True)
@@ -120,22 +121,29 @@ def main():
         return (None,"no_eligible_sentence")
     count=0
     outcomes={}
-    # Only three simultaneous public source requests; writes stay serial.
+    # Keep only three concurrent requests; checkpoint each small batch.
+    # Leave headroom under the workflow's four-minute step timeout.
+    deadline=time.monotonic()+170
     with ThreadPoolExecutor(max_workers=3) as pool:
-        futures={pool.submit(read,key):key for key in candidates}
-        for future in as_completed(futures):
-            key=futures[future]
-            try:
-                result,reason=future.result()
-                outcomes[reason]=outcomes.get(reason,0)+1
-                if not result: continue
-                for item in groups[key]:
-                    item["summary"][key[1]]=result
-                    count+=1
-                save(rows)
-            except Exception as exc:
-                outcomes["request_error"]=outcomes.get("request_error",0)+1
-                print(f"Excerpt skipped: {key[0]}: {exc}",flush=True)
+        for start in range(0,len(candidates),9):
+            if time.monotonic()>=deadline:
+                print("Time budget reached; remaining sources deferred.",flush=True)
+                break
+            previous=count
+            futures={pool.submit(read,key):key for key in candidates[start:start+9]}
+            for future in as_completed(futures):
+                key=futures[future]
+                try:
+                    result,reason=future.result()
+                    outcomes[reason]=outcomes.get(reason,0)+1
+                    if not result: continue
+                    for item in groups[key]:
+                        item["summary"][key[1]]=result
+                        count+=1
+                except Exception as exc:
+                    outcomes["request_error"]=outcomes.get("request_error",0)+1
+                    print(f"Excerpt skipped: {key[0]}: {exc}",flush=True)
+            if count>previous: save(rows)
     print("Excerpt outcomes: "+json.dumps(outcomes,sort_keys=True),flush=True)
     print(f"Added {count} short official source excerpts.",flush=True)
 
