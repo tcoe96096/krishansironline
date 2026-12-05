@@ -17,9 +17,9 @@ jobs:
   invoke:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'schedule')
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
+    timeout-minutes: 12
     steps:
-      - name: Invoke signed result worker (verify zero-byte POST on push)
+      - name: Prepare up to seven private reports sequentially
         shell: bash
         run: |
           set -euo pipefail
@@ -28,12 +28,28 @@ jobs:
           token="$(jq -er '.value' <<<"$response")"
           echo "OIDC_TOKEN_ACQUIRED=true"
           echo "::add-mask::$token"
-          result="$(curl --silent --show-error --fail --max-time 120 -X POST -H "x-ksol-worker-oidc: $token" "$endpoint")"
           if [[ "$GITHUB_EVENT_NAME" == 'push' ]]; then
+            result="$(curl --silent --show-error --fail --max-time 30 -X POST -H "x-ksol-worker-oidc: $token" "$endpoint")"
             jq -e '.state == "authenticated_only" and .worker_enabled == false' <<<"$result" >/dev/null
             echo 'GITHUB_OIDC_HOSTED_WORKER_AUTHENTICATION=VERIFIED'
-          else
-            state="$(jq -er '.state | select(.=="idle" or .=="prepared" or .=="queued" or .=="needs_review" or .=="disabled_or_duplicate")' <<<"$result")"
-            echo "AUTOMATIC_RESULT_WORKER_STATE=$state"
-            [[ "$state" == 'idle' || "$state" == 'prepared' ]]
+            exit 0
           fi
+          prepared=0
+          for slot in 1 2 3 4 5 6 7; do
+            # Request a fresh signed identity for each independent bounded invocation.
+            response="$(curl --silent --show-error --fail --max-time 20 -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=$(jq -rn --arg v "$endpoint" '$v|@uri')")"
+            token="$(jq -er '.value' <<<"$response")"
+            echo "::add-mask::$token"
+            result="$(curl --silent --show-error --fail --max-time 120 -X POST -H "x-ksol-worker-oidc: $token" -H "x-ksol-worker-slot: $slot" "$endpoint")"
+            state="$(jq -er '.state | select(.=="idle" or .=="prepared" or .=="queued" or .=="needs_review" or .=="disabled_or_duplicate")' <<<"$result")"
+            echo "AUTOMATIC_RESULT_WORKER_SLOT=${slot} STATE=${state}"
+            if [[ "$state" == 'prepared' ]]; then
+              prepared=$((prepared+1))
+            elif [[ "$state" == 'idle' ]]; then
+              break
+            else
+              echo "AUTOMATIC_RESULT_BATCH_PREPARED=$prepared"
+              exit 1
+            fi
+          done
+          echo "AUTOMATIC_RESULT_BATCH_PREPARED=$prepared"
