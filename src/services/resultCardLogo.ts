@@ -1,5 +1,6 @@
 import {requireSupabase} from '../lib/supabase';
-export const defaultResultLogo=import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png';
+import {publishedResultLogoDefault} from '../data/publishedResultLogoDefault';
+export const defaultResultLogo=publishedResultLogoDefault;
 const valid=(s:unknown):s is string=>typeof s==='string'&&s.length<=120000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(s);
 export async function prepareResultLogo(file:File):Promise<string>{
  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024||file.size===0)throw new Error('Choose PNG, JPG or WebP up to 5 MB.');
