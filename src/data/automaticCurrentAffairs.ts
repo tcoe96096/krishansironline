@@ -727,7 +727,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: The programme aimed at enhancing awareness among employers, HR, Legal and Finance professionals regarding the Labour Codes and rules made thereunder.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इस कार्यक्रम की अध्यक्षता श्रम और रोजगार मंत्रालय की अपर सचिव और वित्तीय सलाहकार सुश्री मधुमिता दास ने की।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -810,8 +810,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "वीडियो कॉन्फ्रेंसिंग के माध्यम से गुजरात के कच्छ में वेलस्पन की होम टेक्सटाइल यूनिट के उद्घाटन के अवसर पर प्रधानमंत्री के संबोधन का मूल पाठ"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: When I come there next time, all of you take care of your health!",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: हाणे कच्छ मे ता सी चालु थई व्यो हुंधो,सी मे आई मडे तबीयत सांचविजा!"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -866,8 +866,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "वीडियो कॉन्फ्रेंसिंग के माध्यम से गुजरात के कच्छ में वेलस्पन की होम टेक्सटाइल यूनिट के उद्घाटन के अवसर पर प्रधानमंत्री के संबोधन का मूल पाठ"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: When I come there next time, all of you take care of your health!",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: हाणे कच्छ मे ता सी चालु थई व्यो हुंधो,सी मे आई मडे तबीयत सांचविजा!"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -922,8 +922,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "एमएनआरई ने वार्षिक सांस्कृतिक महोत्सव ‘नवोन्मेष 2026’ का तीसरा संस्करण मनाया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: The Ministry of New and Renewable Energy (MNRE) celebrated the third edition of its Annual Cultural Festival, ‘Navonmesh 2026’, at Dr.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इस महोत्सव में मंत्रालय के अधिकारियों, कर्मचारियों और उनके परिजनों ने उत्साहपूर्वक भाग लिया।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -950,8 +950,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "भारतीय वायु सेना ने लखनऊ में आठ उद्योग संपर्क कार्यक्रम आयोजित किए"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: As a precursor to the main programme, a virtual orientation session was also conducted on 02 December 2026.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: लखनऊ के वायु सेना स्टेशन बक्‍शी का तालाब ने भारतीय वायु सेना की आवश्‍यकताओं के स्वदेशी समाधान खोजने के लिए एक कार्यक्रम का आयोजन किया।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -978,8 +978,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी जी के भारतीय खेलों के विकास के विजन को आगे बढ़ाते हुए प्रत्येक युवा खिलाड़ी को विश्वस्तरीय अवसर उपलब्ध कराना जरूरी: केंद्रीय राज्य मंत्री श्रीमती रक्षा खडसे ने दीमापुर में साई प्रशिक्षण के..."
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: The programme was attended by Shri Neiphiu Rio, Hon’ble Chief Minister of Nagaland; Shri S.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इस कार्यक्रम में नागालैंड के माननीय मुख्यमंत्री श्री नेफ्यू रियो; नागालैंड सरकार में युवा संसाधन एवं खेल सलाहकार श्री एस."
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -1006,8 +1006,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "नवंबर 2026 तक छह वंदे भारत स्लीपर सेवाओं में 112 प्रतिशत ऑक्यूपेंसी दर्ज की गई"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: The six services are operating on the Howrah-Guwahati (Kamakhya), Banaras-Delhi and Mumbai-Bengaluru routes.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: भारतीय रेल की वंदे भारत स्लीपर सेवाओं को यात्रियों की ओर से अच्छी प्रतिक्रिया मिल रही है।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -1091,7 +1091,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: The programme aimed at enhancing awareness among employers, HR, Legal and Finance professionals regarding the Labour Codes and rules made thereunder.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इस कार्यक्रम की अध्यक्षता श्रम और रोजगार मंत्रालय की अपर सचिव और वित्तीय सलाहकार सुश्री मधुमिता दास ने की।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -1118,8 +1118,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "भारतीय वायु सेना ने लखनऊ में आठ उद्योग संपर्क कार्यक्रम आयोजित किए"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: As a precursor to the main programme, a virtual orientation session was also conducted on 02 December 2026.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: लखनऊ के वायु सेना स्टेशन बक्‍शी का तालाब ने भारतीय वायु सेना की आवश्‍यकताओं के स्वदेशी समाधान खोजने के लिए एक कार्यक्रम का आयोजन किया।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -1146,8 +1146,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी जी के भारतीय खेलों के विकास के विजन को आगे बढ़ाते हुए प्रत्येक युवा खिलाड़ी को विश्वस्तरीय अवसर उपलब्ध कराना जरूरी: केंद्रीय राज्य मंत्री श्रीमती रक्षा खडसे ने दीमापुर में साई प्रशिक्षण के..."
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: The programme was attended by Shri Neiphiu Rio, Hon’ble Chief Minister of Nagaland; Shri S.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इस कार्यक्रम में नागालैंड के माननीय मुख्यमंत्री श्री नेफ्यू रियो; नागालैंड सरकार में युवा संसाधन एवं खेल सलाहकार श्री एस."
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -1174,8 +1174,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "एमएनआरई ने वार्षिक सांस्कृतिक महोत्सव ‘नवोन्मेष 2026’ का तीसरा संस्करण मनाया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: The Ministry of New and Renewable Energy (MNRE) celebrated the third edition of its Annual Cultural Festival, ‘Navonmesh 2026’, at Dr.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इस महोत्सव में मंत्रालय के अधिकारियों, कर्मचारियों और उनके परिजनों ने उत्साहपूर्वक भाग लिया।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -1258,8 +1258,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "नवंबर 2026 तक छह वंदे भारत स्लीपर सेवाओं में 112 प्रतिशत ऑक्यूपेंसी दर्ज की गई"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: The six services are operating on the Howrah-Guwahati (Kamakhya), Banaras-Delhi and Mumbai-Bengaluru routes.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: भारतीय रेल की वंदे भारत स्लीपर सेवाओं को यात्रियों की ओर से अच्छी प्रतिक्रिया मिल रही है।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
