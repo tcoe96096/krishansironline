@@ -93,7 +93,7 @@ export async function getMyStudentProfile(): Promise<StudentProfile | null> {
 /** Starts or resumes an attempt; the database enforces class and attempt limits atomically. */
 export async function startTestAttempt(testId: string): Promise<TestAttempt> {
   const { data, error } = await requireSupabase()
-    .rpc('start_test_attempt', { p_test_id: testId });
+    .rpc(examServerAutosaveEnabled ? 'start_test_attempt_with_draft' : 'start_test_attempt', { p_test_id: testId });
 
   if (error) throw error;
   return data as TestAttempt;
