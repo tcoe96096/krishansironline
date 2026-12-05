@@ -28,7 +28,7 @@ import { PublicInfoPage } from './components/PublicInfoPage';
 import { publicInfoPages, type InfoPageId } from './data/publicInfo';
 import { ClassLevel } from './types';
 import { TEACHER_INFO } from './data/portalData';
-import { getPublishedWebsiteConfig, subscribeToWebsiteConfigChanges, resolveSiteLogo, type WebsiteConfig } from './services/siteConfigService';
+import { getPublishedWebsiteConfig, subscribeToWebsiteConfigChanges, readCachedSiteLogo, rememberPublishedSiteLogo, type WebsiteConfig } from './services/siteConfigService';
 import { PublishedStudioRuntime } from './visual-editor/PublishedStudioRuntime';
 import { parseStudioPages } from './visual-editor/studioBuilder';
 import {
@@ -84,12 +84,12 @@ const MainApp: React.FC = () => {
   const { user, profile, profileLoading, isAdmin, adminLoading } = useAuth();
   const [homeSections, setHomeSections] = useState<Record<string, boolean>>({});
   const [publishedConfig, setPublishedConfig] = useState<WebsiteConfig | null>(null);
-  const [siteLogo,setSiteLogo]=useState<string|null>(null);
+  const [siteLogo,setSiteLogo]=useState<string|null>(readCachedSiteLogo);
   useEffect(() => {
     let active = true;
     const refreshPublishedSections = () => {
       void getPublishedWebsiteConfig().then((config) => {
-        if (active) { setPublishedConfig(config); setSiteLogo(resolveSiteLogo(config)); if (config?.sections) setHomeSections(config.sections); }
+        if (active) { setPublishedConfig(config); setSiteLogo(rememberPublishedSiteLogo(config)); if (config?.sections) setHomeSections(config.sections); }
       }).catch((error) => console.warn('Published homepage section settings unavailable:', error));
     };
     refreshPublishedSections();
