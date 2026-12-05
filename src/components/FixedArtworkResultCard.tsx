@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import QRCode from 'qrcode';
-import {getResultLogo,getResultBrandAsset} from '../services/resultCardLogo';
+import {getResultLogo,getResultBrandAsset,defaultResultLogo} from '../services/resultCardLogo';
 import type {StudentProfile} from '../context/AuthContext';
 import type {TestAttempt} from '../services/testService';
 import {publicHref} from '../data/publicInfo';
@@ -46,8 +46,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
   let frame:HTMLIFrameElement|null=null;
   try{
    const source=reportRef.current;
-   const publishedLogo=await getResultLogo();
-   if(!publishedLogo){setPrintStatus('Main result logo not published. Please contact the administrator.');return;}
+   const publishedLogo=(await getResultLogo())??defaultResultLogo;
    const logoImage=new Image();logoImage.src=publishedLogo;await logoImage.decode();
    const response=await fetch(artwork,{credentials:'same-origin'});
    if(!response.ok)throw new Error('Artwork unavailable');
@@ -83,7 +82,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  };
  const [ready,setReady]=useState(false);
  const [qr,setQr]=useState('');
- const [logo,setLogo]=useState<string|null>(null);
+ const [logo,setLogo]=useState<string>(defaultResultLogo);
  const [logoLoaded,setLogoLoaded]=useState(false);
  const [rightLogo,setRightLogo]=useState<string|null>(null);
  const [signature,setSignature]=useState<string|null>(null);
@@ -100,9 +99,10 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
    try{
     const results=await Promise.allSettled([getResultLogo(),getResultBrandAsset('right_logo'),getResultBrandAsset('signature'),getResultBrandAsset('watermark')]);
     if(!live)return;
-    const setters=[setLogo,setRightLogo,setSignature,setWatermark];
-    results.forEach((result,i)=>{if(result.status==='fulfilled')setters[i](result.value);});
-    if(results[0].status==='fulfilled')setLogoLoaded(true);
+    if(results[0].status==='fulfilled'){setLogo(results[0].value??defaultResultLogo);setLogoLoaded(true);}
+    if(results[1].status==='fulfilled')setRightLogo(results[1].value);
+    if(results[2].status==='fulfilled')setSignature(results[2].value);
+    if(results[3].status==='fulfilled')setWatermark(results[3].value);
    }finally{refreshing=false;}
   };
   void refreshBranding();
@@ -110,8 +110,9 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
   window.addEventListener('focus',refresh);
   window.addEventListener('pageshow',refresh);
   document.addEventListener('visibilitychange',refresh);
-  return()=>{live=false;window.removeEventListener('focus',refresh);window.removeEventListener('pageshow',refresh);document.removeEventListener('visibilitychange',refresh);};
- },[]);
+  const refreshTimer=window.setInterval(refresh,15000);
+  return()=>{live=false;window.clearInterval(refreshTimer);window.removeEventListener('focus',refresh);window.removeEventListener('pageshow',refresh);document.removeEventListener('visibilitychange',refresh);};
+ },[studentId]);
  if(!ready||profile.user_id!==studentId)return null;
  const rows=attempts.filter(a=>a.student_id===studentId&&valid(a)).sort((a,b)=>(Date.parse(b.submitted_at||b.started_at)||0)-(Date.parse(a.submitted_at||a.started_at)||0)||a.id.localeCompare(b.id)).slice(0,5);
  if(!rows.length)return null;
@@ -123,7 +124,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  const school=profile.learner_type&&profile.learner_type!=='school'?'—':safe(profile.school_name);
  const pages=Array.from({length:Math.ceil(rows.length/5)},(_,i)=>rows.slice(i*5,i*5+5));
  return <section ref={reportRef} className="mb-5 space-y-4" aria-label="Private result report card">
- <p className="text-xs text-slate-600">Personal results overview • Official released PDFs remain available separately.</p><button type="button" disabled={printBusy||!logoLoaded||!logo} onClick={()=>void printReport()} className="rounded-lg bg-sky-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{printBusy?"Preparing…":"Print / Save report as PDF"}</button>{!logoLoaded&&<p role="status" className="text-xs text-slate-600">Loading published report logo…</p>}{logoLoaded&&!logo&&<p role="status" className="text-xs text-slate-600">Main report logo not published.</p>}{printStatus&&<p role="status" className="text-xs text-slate-600">{printStatus}</p>}
+ <p className="text-xs text-slate-600">Personal results overview • Official released PDFs remain available separately.</p><button type="button" disabled={printBusy||!logoLoaded||!logo} onClick={()=>void printReport()} className="rounded-lg bg-sky-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{printBusy?"Preparing…":"Print / Save report as PDF"}</button>{!logoLoaded&&<p role="status" className="text-xs text-slate-600">Checking latest published logo…</p>}{logoLoaded&&!logo&&<p role="status" className="text-xs text-slate-600">Main report logo not published.</p>}{printStatus&&<p role="status" className="text-xs text-slate-600">{printStatus}</p>}
  {pages.map((page,p)=><figure key={page[0].id} className="mx-auto max-w-3xl">
  <svg viewBox="0 0 1056 1472" width="100%" role="img" aria-label={'Private results report, page '+(p+1)+' of '+pages.length} xmlns="http://www.w3.org/2000/svg">
  <image href={artwork} width="1056" height="1472" preserveAspectRatio="none"/>
