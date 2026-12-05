@@ -211,3 +211,33 @@ export async function verifyMyResultCardBarcode(
   if(error || typeof data !== 'boolean')throw new Error('Barcode verification unavailable.');
   return data;
 }
+
+export type AutoPreparedStatus='queued'|'claimed'|'prepared'|'needs_review'|'superseded';
+export const isAutoPreparedReviewEnabled=():boolean =>
+  isResultCardBackendEnabled() && import.meta.env.VITE_RESULT_AUTO_PREPARED_REVIEW_ENABLED==='true';
+
+function requireAutoReview(attemptId:string){
+  if(!isAutoPreparedReviewEnabled()||!UUID_RE.test(attemptId))throw new Error('Automatic preparation review is unavailable.');
+}
+
+export async function getAutoPreparedStatus(attemptId:string):Promise<AutoPreparedStatus|null>{
+  requireAutoReview(attemptId);
+  const {data,error}=await requireSupabase().rpc('ksol_admin_prepared_result_status',{p_attempt_id:attemptId});
+  if(error || (data!==null&&!['queued','claimed','prepared','needs_review','superseded'].includes(data)))throw new Error('Automatic preparation status unavailable.');
+  return data as AutoPreparedStatus|null;
+}
+
+export async function previewAutoPreparedPdf(attemptId:string):Promise<Blob>{
+  requireAutoReview(attemptId);
+  const {data,error}=await requireSupabase().functions.invoke('ksol-result-prepared-review',{body:{attemptId,operation:'preview'}});
+  if(error||!(data instanceof Blob)||data.type!=='application/pdf'||data.size<8||data.size>10485760||await data.slice(0,5).text()!=='%PDF-')throw new Error('Prepared PDF could not be verified.');
+  return data;
+}
+
+export async function approveAutoPreparedPdf(attemptId:string,expectedDigest:string):Promise<AdminResultCardStatus>{
+  requireAutoReview(attemptId);
+  if(!/^[a-f0-9]{64}$/.test(expectedDigest))throw new Error('Preview verification required.');
+  const {data,error}=await requireSupabase().functions.invoke('ksol-result-prepared-review',{body:{attemptId,operation:'approve',expectedDigest}});
+  if(error||data?.state!=='approved'||data.version!==1)throw new Error('Prepared PDF approval not confirmed.');
+  return {state:'approved',version:1};
+}
