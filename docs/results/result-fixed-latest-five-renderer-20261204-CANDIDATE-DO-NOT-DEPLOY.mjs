@@ -42,8 +42,8 @@ async function renderFixedLatestFive(snapshot,design,{PDFDocument,latinFont,hind
   }
   const brand=snapshot.branding;
   if(!brand||typeof brand!=='object'||Array.isArray(brand))throw Error('Missing branding snapshot');
-  const leftLogo=brandImage(brand.leftLogo),rightLogo=brandImage(brand.rightLogo);
-  const watermark=brandImage(brand.watermark),signature=brandImage(brand.signature);
+  const leftLogo=brandImage(brand.leftLogo),rightLogo=brandImage(brand.rightLogo)??leftLogo;
+  const watermark=brandImage(brand.watermark),signature=brandImage(brand.signature),academicSignature=brandImage(brand.academicSignature);
   function circularLogo(image,cx,cy,r){
    if(!image)return;
    doc.save();
@@ -92,12 +92,18 @@ async function renderFixedLatestFive(snapshot,design,{PDFDocument,latinFont,hind
   }
   circularLogo(leftLogo,136,108,99);
   circularLogo(rightLogo,970,174,38);
-  if(signature){
+  // The raster contained duplicate signatures. Mask each independent slot, then
+  // draw only the administrator-published signature for that role.
+  function signatureSlot(image,x,w){
    doc.save();
-   try{doc.rect(820*sx,1239*sy,184*sx,71*sy).fill('#ffffff');
-    doc.image(signature,820*sx,1239*sy,{fit:[184*sx,71*sy],align:'center',valign:'center'});}
-   finally{doc.restore();}
+   try{
+    doc.rect(x*sx,1239*sy,w*sx,75*sy).fill('#ffffff');
+    if(image)doc.image(image,x*sx,1239*sy,{fit:[w*sx,70*sy],align:'center',valign:'center'});
+    doc.moveTo(x*sx,1312*sy).lineTo((x+w)*sx,1312*sy).lineWidth(1*sx).strokeColor('#526078').stroke();
+   }finally{doc.restore();}
   }
+  signatureSlot(academicSignature,50,194);
+  signatureSlot(signature,819,194);
   const segmenter=new Intl.Segmenter('hi',{granularity:'grapheme'});
   function field(value,x,y,w,size,center=false){
    const s=clean(value);
