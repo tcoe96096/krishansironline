@@ -16,6 +16,25 @@ export type WebsiteConfig = {
 export const INITIAL_SITE_LOGO=import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png';
 export const isSiteLogo=(value:unknown):value is string=>typeof value==='string'&&value.length<=120000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value);
 export const resolveSiteLogo=(config:WebsiteConfig|null):string=>isSiteLogo(config?.header?.logoImage)?config!.header.logoImage:INITIAL_SITE_LOGO;
+
+// Only the dedicated logo editor may replace the current logo. Normal content
+// saves carry forward the newest existing logo instead of a stale UI snapshot.
+const logoRevision=(config:WebsiteConfig|null|undefined)=>Number(config?.header?.logoRevision)||0;
+function preserveLogo(config:WebsiteConfig,published?:WebsiteConfig,draft?:WebsiteConfig):WebsiteConfig{
+  const candidates=[published,draft].filter((v):v is WebsiteConfig=>!!v&&isSiteLogo(v.header?.logoImage));
+  const latest=candidates.sort((a,b)=>logoRevision(b)-logoRevision(a))[0];
+  if(!latest)return config;
+  return {...config,header:{...config.header,logoImage:latest.header.logoImage,logoRevision:latest.header.logoRevision||'0'}};
+}
+const SITE_LOGO_CACHE='ksol-published-site-logo-v1';
+export function readCachedSiteLogo():string|null{
+  try{const value=localStorage.getItem(SITE_LOGO_CACHE);return isSiteLogo(value)?value:null;}catch{return null;}
+}
+export function rememberPublishedSiteLogo(config:WebsiteConfig|null):string{
+  const value=config?.header?.logoImage;
+  if(isSiteLogo(value)){try{localStorage.setItem(SITE_LOGO_CACHE,value);}catch{/* storage is optional */}return value;}
+  return readCachedSiteLogo()||INITIAL_SITE_LOGO;
+}
 export async function prepareSiteLogo(file:File):Promise<string>{
   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||!file.size||file.size>5*1024*1024)throw new Error('Choose PNG, JPG or WebP up to 5 MB.');
   const image=await createImageBitmap(file);
@@ -71,13 +90,33 @@ export function subscribeToWebsiteConfigChanges(onChange: () => void): () => voi
   };
 }
 
-export async function saveWebsiteConfigDraft(config: WebsiteConfig): Promise<string> {
+export async function saveWebsiteConfigDraft(config: WebsiteConfig, replaceLogo=false): Promise<string> {
+  const versions=await getWebsiteConfigVersions();
+  const published=versions.find(v=>v.status==='published')?.config;
+  const draft=versions.find(v=>v.status==='draft')?.config;
+  if(replaceLogo){
+    if(!isSiteLogo(config.header?.logoImage))throw new Error('Invalid website logo.');
+    config={...config,header:{...config.header,logoRevision:String(Math.max(Date.now(),logoRevision(published)+1,logoRevision(draft)+1))}};
+  }else{
+    config=preserveLogo(config,published,draft);
+  }
   const { data, error } = await requireSupabase().rpc('admin_save_site_config', { p_config: config });
   if (error) throw error;
   return data as string;
 }
 
+async function refreshDraftLogo(versionId:string):Promise<string>{
+  const versions=await getWebsiteConfigVersions();
+  const draft=versions.find(v=>v.id===versionId&&v.status==='draft');
+  if(!draft)throw new Error('Draft version not found.');
+  const published=versions.find(v=>v.status==='published')?.config;
+  const config=preserveLogo(draft.config,published,draft.config);
+  if(config.header?.logoImage===draft.config.header?.logoImage&&config.header?.logoRevision===draft.config.header?.logoRevision)return versionId;
+  return saveWebsiteConfigDraft(config);
+}
+
 export async function publishWebsiteConfig(versionId: string): Promise<number> {
+  versionId=await refreshDraftLogo(versionId);
   const { data, error } = await requireSupabase().rpc('admin_publish_site_config', { p_version_id: versionId });
   if (error) throw error;
   return Number(data);
@@ -104,6 +143,7 @@ export async function getStudioPublishSchedules(): Promise<StudioPublishSchedule
 }
 
 export async function scheduleStudioPublish(draftId: string, isoTime: string): Promise<string> {
+  draftId=await refreshDraftLogo(draftId);
   const { data, error } = await requireSupabase().rpc('admin_schedule_studio_publish', {
     p_draft_id: draftId, p_publish_at: isoTime,
   });
