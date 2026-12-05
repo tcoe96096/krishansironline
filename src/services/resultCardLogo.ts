@@ -23,7 +23,8 @@ export async function getResultLogo():Promise<string|null>{
  if(error)throw error;return valid(data?.image_data)?data.image_data:null;
 }
 export async function saveResultLogo(data:string|null,actor:string):Promise<void>{
- if(data!==null&&!valid(data))throw new Error('Invalid logo.');
+ // A published main logo can only be replaced with another valid image.
+ if(!valid(data))throw new Error('Choose a replacement logo. The published logo cannot be reset to the old artwork.');
  const {data:row,error}=await requireSupabase().from('result_card_brand_logo').upsert({id:1,image_data:data,updated_by:actor},{onConflict:'id'}).select('image_data').single();
  if(error||row?.image_data!==data)throw new Error('Logo save not confirmed.');
 }
