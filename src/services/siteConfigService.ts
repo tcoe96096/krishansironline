@@ -9,6 +9,28 @@ export type WebsiteConfig = {
   visualEditor?: Record<string, unknown>;
 };
 
+
+// Single public website-brand source. The repository-approved image is only the
+// initial logo before a custom logo has been published. Never fall back to the
+// retired SVG when a published image cannot load.
+export const INITIAL_SITE_LOGO=import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png';
+export const isSiteLogo=(value:unknown):value is string=>typeof value==='string'&&value.length<=120000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value);
+export const resolveSiteLogo=(config:WebsiteConfig|null):string=>isSiteLogo(config?.header?.logoImage)?config!.header.logoImage:INITIAL_SITE_LOGO;
+export async function prepareSiteLogo(file:File):Promise<string>{
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||!file.size||file.size>5*1024*1024)throw new Error('Choose PNG, JPG or WebP up to 5 MB.');
+  const image=await createImageBitmap(file);
+  try{
+    if(!image.width||!image.height||image.width*image.height>20000000)throw new Error('Image dimensions exceed the limit.');
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=400;
+    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Image processing unavailable.');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,400,400);
+    const scale=400/Math.max(image.width,image.height),w=image.width*scale,h=image.height*scale;
+    ctx.drawImage(image,(400-w)/2,(400-h)/2,w,h);
+    for(const quality of [.9,.75,.6,.45]){const value=canvas.toDataURL('image/jpeg',quality);if(isSiteLogo(value))return value;}
+    throw new Error('Logo is too large after compression.');
+  }finally{image.close();}
+}
+
 export type WebsiteConfigVersion = {
   id: string;
   version_number: number;
