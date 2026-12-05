@@ -22,7 +22,7 @@ export function createPreparedAdminHandler(config,fetcher=fetch){
   const bearer=req.headers.get('authorization')||'';
   if(!/^Bearer\s+\S+$/i.test(bearer))return reply(401,{error:'Sign in required'});
   let body;try{body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await bounded(req,2048)));}catch{return reply(400,{error:'Invalid request'});}
-  if(!body||Object.keys(body).sort().join(',')!=='attemptId,operation'||!UUID.test(body.attemptId)||!['preview','approve'].includes(body.operation))return reply(400,{error:'Invalid request'});
+  if(!body||!UUID.test(body.attemptId)||!['preview','approve'].includes(body.operation)||Object.keys(body).sort().join(',')!==(body.operation==='approve'?'attemptId,expectedDigest,operation':'attemptId,operation')||(body.operation==='approve'&&!SHA.test(body.expectedDigest)))return reply(400,{error:'Invalid request'});
   try{
    const base=new URL(config.supabaseUrl);
    if(base.protocol!=='https:'||! /^[a-z0-9]+\.supabase\.co$/.test(base.hostname)||base.pathname!=='/'||base.search||base.hash||base.port||base.username||base.password||!config.anonKey||!config.serviceKey)throw Error('Invalid configuration');
@@ -41,6 +41,7 @@ export function createPreparedAdminHandler(config,fetcher=fetch){
    const manifest=()=>json('/rest/v1/rpc/ksol_admin_prepared_result_manifest',service,{p_actor_id:actor,p_attempt_id:attempt});
    const m=await manifest();
    if(!m||!SHA.test(m.sha256)||!UUID.test(m.requestKey))return reply(404,{error:'Prepared report unavailable'});
+   if(body.operation==='approve'&&body.expectedDigest!==m.sha256)return reply(409,{error:'Review the current PDF before approval'});
    const path=attempt+'/v1/'+m.sha256+'.pdf';
    const r=await call('/storage/v1/object/authenticated/result-cards-private/'+path,{method:'GET',headers:service});
    if(!r.ok||r.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/pdf')throw Error('PDF unavailable');
