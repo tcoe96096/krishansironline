@@ -30,6 +30,17 @@ const pools:Word[][]=[
  [word('UNESCO','यूनेस्को'),word('UNICEF','यूनिसेफ'),word('WHO','डब्ल्यूएचओ'),word('FAO','एफएओ')],
  [word('Football','फुटबॉल'),word('Hockey','हॉकी'),word('Cricket','क्रिकेट'),word('Volleyball','वॉलीबॉल')],
  [word('Archery','तीरंदाजी'),word('Wrestling','कुश्ती'),word('Boxing','मुक्केबाजी'),word('Weightlifting','भारोत्तोलन')],
+ // Additional same-type alternatives, not claims about the news event.
+ [word('Chandigarh','चंडीगढ़'),word('Panchkula','पंचकूला'),word('Gurugram','गुरुग्राम'),word('Faridabad','फरीदाबाद')],
+ [word('Hisar','हिसार'),word('Rohtak','रोहतक'),word('Karnal','करनाल'),word('Panipat','पानीपत')],
+ [word('Brahmaputra','ब्रह्मपुत्र'),word('Godavari','गोदावरी'),word('Kaveri','कावेरी'),word('Narmada','नर्मदा')],
+ [word('Solar energy','सौर ऊर्जा'),word('Wind energy','पवन ऊर्जा'),word('Hydropower','जलविद्युत'),word('Geothermal energy','भूतापीय ऊर्जा')],
+ [word('World Bank','विश्व बैंक'),word('Asian Development Bank','एशियाई विकास बैंक'),word('International Monetary Fund','अंतरराष्ट्रीय मुद्रा कोष'),word('New Development Bank','न्यू डेवलपमेंट बैंक')],
+ [word('Brazil','ब्राजील'),word('Argentina','अर्जेंटीना'),word('Chile','चिली'),word('Peru','पेरू')],
+ [word('Kenya','केन्या'),word('Tanzania','तंजानिया'),word('Uganda','युगांडा'),word('Rwanda','रवांडा')],
+ [word('Germany','जर्मनी'),word('Italy','इटली'),word('Spain','स्पेन'),word('Portugal','पुर्तगाल')],
+ [word('Chess','शतरंज'),word('Swimming','तैराकी'),word('Cycling','साइकिलिंग'),word('Gymnastics','जिम्नास्टिक')],
+ [word('Kathak','कथक'),word('Bharatanatyam','भरतनाट्यम'),word('Odissi','ओडिसी'),word('Kuchipudi','कुचिपुड़ी')],
 ];
 const esc=(v:string)=>v.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&');
 const pattern=(v:string)=>new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+esc(v)+'(?![\\p{L}\\p{M}\\p{N}])','giu');
@@ -44,8 +55,9 @@ export function buildAutomaticQuestions():AutomaticQuestion[]{
    const source=item.sourceLinks[language]||item.sourceUrl;
    const signature=language+'|'+source;
    if(seen.has(signature))continue;
-   if(title.length<24||title.length>240||/…|\.{3}/.test(title))continue;
-   for(const pool of pools){
+   // A long or truncated headline does not disqualify an independently verified excerpt.
+   const headlineUsable=title.length>=24&&title.length<=240&&!/…|\.{3}/.test(title);
+   for(const pool of headlineUsable?pools:[]){
     const matches=pool.filter(w=>pattern(w[language]).test(title));
     if(matches.length!==1)continue;
     const correctWord=matches[0];
@@ -68,7 +80,8 @@ export function buildAutomaticQuestions():AutomaticQuestion[]{
     const label=language==='en'?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ';
     const excerpt=item.summary[language];
     if(excerpt.startsWith(label)){
-     const sentence=excerpt.slice(label.length);
+     const sentence=excerpt.slice(label.length).trim();
+     if(sentence.length<55||sentence.length>240||/…|\.{3}|_____/.test(sentence)||!/[.!?।]$/.test(sentence))continue;
      for(const pool of pools){
       const matches=pool.filter(w=>pattern(w[language]).test(sentence));
       if(matches.length!==1)continue;
