@@ -3375,5 +3375,661 @@ export const GK_ENTRIES: GKEntry[] = [
       "SSC",
       "UPSC"
     ]
+  },
+  {
+    "id": "gk-si-length",
+    "category": "Education & Science",
+    "question": {
+      "en": "What is the SI base unit of length?",
+      "hi": "लंबाई की SI मूल इकाई क्या है?"
+    },
+    "options": [
+      {
+        "en": "metre (m)",
+        "hi": "मीटर (m)"
+      },
+      {
+        "en": "kilogram (kg)",
+        "hi": "किलोग्राम (kg)"
+      },
+      {
+        "en": "second (s)",
+        "hi": "सेकंड (s)"
+      },
+      {
+        "en": "ampere (A)",
+        "hi": "एम्पियर (A)"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "metre (m) is the SI base unit of length.",
+      "hi": "लंबाई की SI मूल इकाई मीटर (m) है।"
+    },
+    "source": "BIPM — SI base units",
+    "sourceUrl": "https://www.bipm.org/en/measurement-units/si-base-units",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-si-mass",
+    "category": "Education & Science",
+    "question": {
+      "en": "What is the SI base unit of mass?",
+      "hi": "द्रव्यमान की SI मूल इकाई क्या है?"
+    },
+    "options": [
+      {
+        "en": "metre (m)",
+        "hi": "मीटर (m)"
+      },
+      {
+        "en": "second (s)",
+        "hi": "सेकंड (s)"
+      },
+      {
+        "en": "ampere (A)",
+        "hi": "एम्पियर (A)"
+      },
+      {
+        "en": "kilogram (kg)",
+        "hi": "किलोग्राम (kg)"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "kilogram (kg) is the SI base unit of mass.",
+      "hi": "द्रव्यमान की SI मूल इकाई किलोग्राम (kg) है।"
+    },
+    "source": "BIPM — SI base units",
+    "sourceUrl": "https://www.bipm.org/en/measurement-units/si-base-units",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-si-time",
+    "category": "Education & Science",
+    "question": {
+      "en": "What is the SI base unit of time?",
+      "hi": "समय की SI मूल इकाई क्या है?"
+    },
+    "options": [
+      {
+        "en": "kilogram (kg)",
+        "hi": "किलोग्राम (kg)"
+      },
+      {
+        "en": "ampere (A)",
+        "hi": "एम्पियर (A)"
+      },
+      {
+        "en": "second (s)",
+        "hi": "सेकंड (s)"
+      },
+      {
+        "en": "metre (m)",
+        "hi": "मीटर (m)"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "second (s) is the SI base unit of time.",
+      "hi": "समय की SI मूल इकाई सेकंड (s) है।"
+    },
+    "source": "BIPM — SI base units",
+    "sourceUrl": "https://www.bipm.org/en/measurement-units/si-base-units",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-si-current",
+    "category": "Education & Science",
+    "question": {
+      "en": "What is the SI base unit of electric current?",
+      "hi": "विद्युत धारा की SI मूल इकाई क्या है?"
+    },
+    "options": [
+      {
+        "en": "second (s)",
+        "hi": "सेकंड (s)"
+      },
+      {
+        "en": "ampere (A)",
+        "hi": "एम्पियर (A)"
+      },
+      {
+        "en": "metre (m)",
+        "hi": "मीटर (m)"
+      },
+      {
+        "en": "kilogram (kg)",
+        "hi": "किलोग्राम (kg)"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "ampere (A) is the SI base unit of electric current.",
+      "hi": "विद्युत धारा की SI मूल इकाई एम्पियर (A) है।"
+    },
+    "source": "BIPM — SI base units",
+    "sourceUrl": "https://www.bipm.org/en/measurement-units/si-base-units",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-si-temperature",
+    "category": "Education & Science",
+    "question": {
+      "en": "What is the SI base unit of thermodynamic temperature?",
+      "hi": "ऊष्मागतिक तापमान की SI मूल इकाई क्या है?"
+    },
+    "options": [
+      {
+        "en": "kelvin (K)",
+        "hi": "केल्विन (K)"
+      },
+      {
+        "en": "metre (m)",
+        "hi": "मीटर (m)"
+      },
+      {
+        "en": "kilogram (kg)",
+        "hi": "किलोग्राम (kg)"
+      },
+      {
+        "en": "second (s)",
+        "hi": "सेकंड (s)"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "kelvin (K) is the SI base unit of thermodynamic temperature.",
+      "hi": "ऊष्मागतिक तापमान की SI मूल इकाई केल्विन (K) है।"
+    },
+    "source": "BIPM — SI base units",
+    "sourceUrl": "https://www.bipm.org/en/measurement-units/si-base-units",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-si-amount",
+    "category": "Education & Science",
+    "question": {
+      "en": "What is the SI base unit of amount of substance?",
+      "hi": "पदार्थ की मात्रा की SI मूल इकाई क्या है?"
+    },
+    "options": [
+      {
+        "en": "metre (m)",
+        "hi": "मीटर (m)"
+      },
+      {
+        "en": "kilogram (kg)",
+        "hi": "किलोग्राम (kg)"
+      },
+      {
+        "en": "second (s)",
+        "hi": "सेकंड (s)"
+      },
+      {
+        "en": "mole (mol)",
+        "hi": "मोल (mol)"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "mole (mol) is the SI base unit of amount of substance.",
+      "hi": "पदार्थ की मात्रा की SI मूल इकाई मोल (mol) है।"
+    },
+    "source": "BIPM — SI base units",
+    "sourceUrl": "https://www.bipm.org/en/measurement-units/si-base-units",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-si-light",
+    "category": "Education & Science",
+    "question": {
+      "en": "What is the SI base unit of luminous intensity?",
+      "hi": "ज्योति तीव्रता की SI मूल इकाई क्या है?"
+    },
+    "options": [
+      {
+        "en": "kilogram (kg)",
+        "hi": "किलोग्राम (kg)"
+      },
+      {
+        "en": "second (s)",
+        "hi": "सेकंड (s)"
+      },
+      {
+        "en": "candela (cd)",
+        "hi": "कैंडेला (cd)"
+      },
+      {
+        "en": "metre (m)",
+        "hi": "मीटर (m)"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "candela (cd) is the SI base unit of luminous intensity.",
+      "hi": "ज्योति तीव्रता की SI मूल इकाई कैंडेला (cd) है।"
+    },
+    "source": "BIPM — SI base units",
+    "sourceUrl": "https://www.bipm.org/en/measurement-units/si-base-units",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-si-count",
+    "category": "Education & Science",
+    "question": {
+      "en": "How many SI base units are there?",
+      "hi": "SI में कितनी मूल इकाइयाँ हैं?"
+    },
+    "options": [
+      {
+        "en": "8",
+        "hi": "8"
+      },
+      {
+        "en": "7",
+        "hi": "7"
+      },
+      {
+        "en": "5",
+        "hi": "5"
+      },
+      {
+        "en": "6",
+        "hi": "6"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "The SI uses seven base units.",
+      "hi": "SI में सात मूल इकाइयाँ हैं।"
+    },
+    "source": "BIPM — SI base units",
+    "sourceUrl": "https://www.bipm.org/en/measurement-units/si-base-units",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-rbi-monetary",
+    "category": "Economy",
+    "question": {
+      "en": "Which institution formulates and implements India's monetary policy?",
+      "hi": "भारत की मौद्रिक नीति का निर्माण और क्रियान्वयन कौन-सी संस्था करती है?"
+    },
+    "options": [
+      {
+        "en": "RBI",
+        "hi": "आरबीआई"
+      },
+      {
+        "en": "SEBI",
+        "hi": "सेबी"
+      },
+      {
+        "en": "CAG",
+        "hi": "कैग"
+      },
+      {
+        "en": "NITI Aayog",
+        "hi": "नीति आयोग"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "The Reserve Bank of India manages monetary policy.",
+      "hi": "भारतीय रिजर्व बैंक मौद्रिक नीति का संचालन करता है।"
+    },
+    "source": "Reserve Bank of India — About Us",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/AboutUsDisplay.aspx",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-rbi-objective",
+    "category": "Economy",
+    "question": {
+      "en": "What is the primary objective of India's monetary policy framework?",
+      "hi": "भारत की मौद्रिक नीति व्यवस्था का प्राथमिक उद्देश्य क्या है?"
+    },
+    "options": [
+      {
+        "en": "Maximum tax revenue",
+        "hi": "अधिकतम कर राजस्व"
+      },
+      {
+        "en": "Fixing all retail prices",
+        "hi": "सभी खुदरा मूल्य निर्धारित करना"
+      },
+      {
+        "en": "Eliminating foreign trade",
+        "hi": "विदेश व्यापार समाप्त करना"
+      },
+      {
+        "en": "Price stability while keeping growth in mind",
+        "hi": "वृद्धि को ध्यान में रखते हुए मूल्य स्थिरता"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Price stability is the primary objective, with growth also considered.",
+      "hi": "मूल्य स्थिरता प्राथमिक उद्देश्य है, जिसमें आर्थिक वृद्धि का भी ध्यान रखा जाता है।"
+    },
+    "source": "Reserve Bank of India — About Us",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/AboutUsDisplay.aspx",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-rbi-coins",
+    "category": "Economy",
+    "question": {
+      "en": "Who mints Indian coins that RBI puts into circulation?",
+      "hi": "आरबीआई द्वारा प्रचलन में लाए जाने वाले भारतीय सिक्कों का निर्माण कौन करता है?"
+    },
+    "options": [
+      {
+        "en": "Commercial banks",
+        "hi": "वाणिज्यिक बैंक"
+      },
+      {
+        "en": "NITI Aayog",
+        "hi": "नीति आयोग"
+      },
+      {
+        "en": "Government of India",
+        "hi": "भारत सरकार"
+      },
+      {
+        "en": "SEBI",
+        "hi": "सेबी"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "The Government of India mints coins; RBI puts them into circulation.",
+      "hi": "भारत सरकार सिक्कों का निर्माण करती है; आरबीआई उन्हें प्रचलन में लाता है।"
+    },
+    "source": "Reserve Bank of India — About Us",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/AboutUsDisplay.aspx",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-rbi-banker",
+    "category": "Economy",
+    "question": {
+      "en": "Which institution acts as banker to the central and state governments?",
+      "hi": "कौन-सी संस्था केंद्र और राज्य सरकारों के बैंकर के रूप में कार्य करती है?"
+    },
+    "options": [
+      {
+        "en": "TRAI",
+        "hi": "ट्राई"
+      },
+      {
+        "en": "RBI",
+        "hi": "आरबीआई"
+      },
+      {
+        "en": "SEBI",
+        "hi": "सेबी"
+      },
+      {
+        "en": "IRDAI",
+        "hi": "आईआरडीएआई"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Banking for governments is a function of RBI.",
+      "hi": "सरकारों के लिए बैंकिंग आरबीआई का एक कार्य है।"
+    },
+    "source": "Reserve Bank of India — About Us",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/AboutUsDisplay.aspx",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-rbi-forex",
+    "category": "Economy",
+    "question": {
+      "en": "Which institution manages foreign exchange under FEMA?",
+      "hi": "फेमा के अंतर्गत विदेशी मुद्रा का प्रबंधन कौन-सी संस्था करती है?"
+    },
+    "options": [
+      {
+        "en": "RBI",
+        "hi": "आरबीआई"
+      },
+      {
+        "en": "Election Commission",
+        "hi": "निर्वाचन आयोग"
+      },
+      {
+        "en": "UGC",
+        "hi": "यूजीसी"
+      },
+      {
+        "en": "ISRO",
+        "hi": "इसरो"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Foreign exchange management is a responsibility of RBI.",
+      "hi": "विदेशी मुद्रा का प्रबंधन आरबीआई की जिम्मेदारी है।"
+    },
+    "source": "Reserve Bank of India — About Us",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/AboutUsDisplay.aspx",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-rbi-banks",
+    "category": "Economy",
+    "question": {
+      "en": "Which institution acts as banker to banks in India?",
+      "hi": "भारत में बैंकों के बैंक के रूप में कौन-सी संस्था कार्य करती है?"
+    },
+    "options": [
+      {
+        "en": "UPSC",
+        "hi": "यूपीएससी"
+      },
+      {
+        "en": "SEBI",
+        "hi": "सेबी"
+      },
+      {
+        "en": "CAG",
+        "hi": "कैग"
+      },
+      {
+        "en": "RBI",
+        "hi": "आरबीआई"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "RBI maintains banking accounts of scheduled banks.",
+      "hi": "आरबीआई अनुसूचित बैंकों के बैंकिंग खाते रखता है।"
+    },
+    "source": "Reserve Bank of India — About Us",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/AboutUsDisplay.aspx",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-rbi-regulation",
+    "category": "Economy",
+    "question": {
+      "en": "Which institution regulates and supervises India's banking system?",
+      "hi": "भारत की बैंकिंग व्यवस्था का विनियमन और पर्यवेक्षण कौन करता है?"
+    },
+    "options": [
+      {
+        "en": "TRAI",
+        "hi": "ट्राई"
+      },
+      {
+        "en": "Election Commission",
+        "hi": "निर्वाचन आयोग"
+      },
+      {
+        "en": "RBI",
+        "hi": "आरबीआई"
+      },
+      {
+        "en": "UGC",
+        "hi": "यूजीसी"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Banking regulation and supervision are RBI functions.",
+      "hi": "बैंकिंग विनियमन और पर्यवेक्षण आरबीआई के कार्य हैं।"
+    },
+    "source": "Reserve Bank of India — About Us",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/AboutUsDisplay.aspx",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-rbi-nationalisation",
+    "category": "Economy",
+    "question": {
+      "en": "In which year was the Reserve Bank of India nationalised?",
+      "hi": "भारतीय रिजर्व बैंक का राष्ट्रीयकरण किस वर्ष हुआ?"
+    },
+    "options": [
+      {
+        "en": "1969",
+        "hi": "1969"
+      },
+      {
+        "en": "1949",
+        "hi": "1949"
+      },
+      {
+        "en": "1935",
+        "hi": "1935"
+      },
+      {
+        "en": "1955",
+        "hi": "1955"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "RBI became publicly owned in 1949.",
+      "hi": "आरबीआई 1949 में सार्वजनिक स्वामित्व में आया।"
+    },
+    "source": "Reserve Bank of India — About Us",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/AboutUsDisplay.aspx",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
   }
 ];
