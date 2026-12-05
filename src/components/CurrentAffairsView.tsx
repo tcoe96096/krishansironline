@@ -94,6 +94,7 @@ export const CurrentAffairsView: React.FC = () => {
   const [limit, setLimit] = useState(30);
   type DisplayAffair = DailyAffair & {automatic?: true;languages?: ('en'|'hi')[];sourceLinks?: {en?: string;hi?: string}};
   const [allSourceLanguages,setAllSourceLanguages] = useState(false);
+  const [detailOnly,setDetailOnly] = useState(false);
   // PIB uses different release IDs for different language versions. Prefer the selected
   // official language; do not claim unverified cross-language matches or translations.
   const currentSourceLanguage = en?'en':'hi';
@@ -113,7 +114,8 @@ export const CurrentAffairsView: React.FC = () => {
   const newsPeriods = useMemo(()=>new Map(dates.map(d=>[d,periodKey(d,edition)])),[dates,edition]);
   const periods = useMemo(()=>[...new Set(newsPeriods.values())],[newsPeriods]);
   const activePeriod = date === 'latest' || (date!=='all'&&!periods.includes(date)) ? periods[0] : date;
-  const editionItems = useMemo(()=>items.filter(item=>date==='all'||newsPeriods.get(item.date)===activePeriod),[items,date,newsPeriods,activePeriod]);
+  const hasDetails=(item:DisplayAffair)=>!item.automatic||item.summary[currentSourceLanguage].startsWith(en?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ');
+  const editionItems = useMemo(()=>items.filter(item=>(date==='all'||newsPeriods.get(item.date)===activePeriod)&&(!detailOnly||!item.automatic||item.summary[currentSourceLanguage].startsWith(en?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: '))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage,en]);
   const currentEdition = editions.find(e => e.key === edition)!;
   const categoryCounts = useMemo(()=>{
     const counts=new Map<string,number>();
@@ -201,6 +203,7 @@ export const CurrentAffairsView: React.FC = () => {
           <input type="checkbox" checked={allSourceLanguages} onChange={e=>{setAllSourceLanguages(e.target.checked);setDate('latest');setLimit(30);}}/>
           {en?'Include official headlines in other languages':'अन्य भाषा के सरकारी समाचार भी दिखाएं'}
         </label>}
+        {!isGK&&<label className="flex items-center gap-2 text-xs text-slate-600 mb-2"><input type="checkbox" checked={detailOnly} onChange={e=>{setDetailOnly(e.target.checked);setLimit(30);}}/>{en?'Only updates with summaries or official excerpts':'केवल सारांश या मूल सरकारी विवरण सहित समाचार'}</label>}
         {!isGK && <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-slate-200/70 rounded-xl p-1 mb-3" role="group" aria-label={en ? 'Select edition' : 'संस्करण चुनें'}>
           {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg min-h-10 py-2 px-1 text-xs sm:text-sm font-bold break-words ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
         </div>}
@@ -288,7 +291,7 @@ export const CurrentAffairsView: React.FC = () => {
                 <span className="px-2 py-1 rounded bg-sky-50 text-sky-800 font-semibold">{label ? label[en ? 1 : 2] : item.category}</span>
                 <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{item.date}</span>
               </div>
-              {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{en?'Official RSS · automatic headline':'सरकारी RSS · स्वतः संग्रहित शीर्षक'}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
+              {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{hasDetails(item)?(en?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(en?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक')}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
               <h3 className="font-bold text-slate-900 leading-snug">{en ? item.title.en : item.title.hi}</h3>
               <p className="text-sm text-slate-700 leading-relaxed">{en ? item.summary.en : item.summary.hi}</p>
               {item.eventDate && item.eventDate !== item.date && <p className="text-xs text-slate-500">{en ? 'Event date: ' : 'घटना की तारीख: '}{item.eventDate}</p>}
