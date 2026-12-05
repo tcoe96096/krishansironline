@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { DAILY_AFFAIRS, type DailyAffair } from '../data/dailyCurrentAffairs';
 import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
@@ -93,44 +93,53 @@ export const CurrentAffairsView: React.FC = () => {
   const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(30);
   type DisplayAffair = DailyAffair & {automatic?: true;languages?: ('en'|'hi')[];sourceLinks?: {en?: string;hi?: string}};
-  const curatedIds = new Set(DAILY_AFFAIRS.map(item=>item.id));
   const [allSourceLanguages,setAllSourceLanguages] = useState(false);
   // PIB uses different release IDs for different language versions. Prefer the selected
   // official language; do not claim unverified cross-language matches or translations.
   const currentSourceLanguage = en?'en':'hi';
-  const seenOfficialLinks = new Set<string>();
-  const automaticItems = AUTOMATIC_AFFAIRS.filter(item=>{
+  const items = useMemo<DisplayAffair[]>(()=>{
+    const curatedIds = new Set(DAILY_AFFAIRS.map(item=>item.id));
+    const seenOfficialLinks = new Set<string>();
+    const automaticItems = AUTOMATIC_AFFAIRS.filter(item=>{
     if(curatedIds.has(item.id)||(!allSourceLanguages&&!item.languages?.includes(currentSourceLanguage)))return false;
     const key = item.sourceLinks?.en || item.sourceLinks?.hi || item.sourceUrl;
     if(seenOfficialLinks.has(key))return false;
     seenOfficialLinks.add(key);
     return true;
   });
-  const items: DisplayAffair[] = [...DAILY_AFFAIRS,...automaticItems].sort((a,b) => b.date.localeCompare(a.date));
-  const dates = [...new Set(items.map(item => item.date))];
-  const periods = [...new Set(items.map(item => periodKey(item.date, edition)))];
+    return [...DAILY_AFFAIRS,...automaticItems].sort((a,b)=>b.date.localeCompare(a.date));
+  },[currentSourceLanguage,allSourceLanguages]);
+  const dates = useMemo(()=>[...new Set(items.map(item=>item.date))],[items]);
+  const newsPeriods = useMemo(()=>new Map(dates.map(d=>[d,periodKey(d,edition)])),[dates,edition]);
+  const periods = useMemo(()=>[...new Set(newsPeriods.values())],[newsPeriods]);
   const activePeriod = date === 'latest' || (date!=='all'&&!periods.includes(date)) ? periods[0] : date;
-  const editionItems = items.filter(item => date === 'all' || periodKey(item.date,edition) === activePeriod);
+  const editionItems = useMemo(()=>items.filter(item=>date==='all'||newsPeriods.get(item.date)===activePeriod),[items,date,newsPeriods,activePeriod]);
   const currentEdition = editions.find(e => e.key === edition)!;
-  const categoryCounts = new Map<string,number>();
-  for (const item of editionItems) categoryCounts.set(item.category,(categoryCounts.get(item.category) || 0)+1);
+  const categoryCounts = useMemo(()=>{
+    const counts=new Map<string,number>();
+    for(const item of editionItems)counts.set(item.category,(counts.get(item.category)||0)+1);
+    return counts;
+  },[editionItems]);
   const query = search.trim().toLowerCase();
   const isGK = mode==='gk'||mode==='one'||mode==='mcq'||mode==='exam';
-  const seenPracticeLinks = new Set<string>();
-  const sourcePractice = AUTOMATIC_QUESTIONS.filter(item=>{
+  const sourcePractice=useMemo(()=>{
+    const seenPracticeLinks=new Set<string>();
+    return AUTOMATIC_QUESTIONS.filter(item=>{
     if(item.language!==currentSourceLanguage||seenPracticeLinks.has(item.sourceUrl))return false;
     seenPracticeLinks.add(item.sourceUrl);
     return true;
   });
-  const practicePeriods=[...new Set(sourcePractice.map(item=>periodKey(item.date,practiceEdition)))];
+  },[currentSourceLanguage]);
+  const practicePeriodMap=useMemo(()=>new Map([...new Set(sourcePractice.map(item=>item.date))].map(d=>[d,periodKey(d,practiceEdition)])),[sourcePractice,practiceEdition]);
+  const practicePeriods=useMemo(()=>[...new Set(practicePeriodMap.values())],[practicePeriodMap]);
   const practiceActive=practiceDate==='latest'||(practiceDate!=='all'&&!practicePeriods.includes(practiceDate))?practicePeriods[0]:practiceDate;
-  const periodPractice=sourcePractice.filter(item=>practiceDate==='all'||periodKey(item.date,practiceEdition)===practiceActive);
-  const staticBank = [...GK_ENTRIES,...OBSERVANCE_GK];
-  const practiceBank: (GKEntry|AutomaticQuestion)[] = mode==='mcq'
+  const periodPractice=useMemo(()=>sourcePractice.filter(item=>practiceDate==='all'||practicePeriodMap.get(item.date)===practiceActive),[sourcePractice,practiceDate,practicePeriodMap,practiceActive]);
+  const staticBank = useMemo(()=>[...GK_ENTRIES,...OBSERVANCE_GK],[]);
+  const practiceBank=useMemo<(GKEntry|AutomaticQuestion)[]>(()=>mode==='mcq'
     ? [...(practiceKind!=='current'?staticBank:[]),...(practiceKind!=='static'?periodPractice:[])]
-    : staticBank;
-  const gkItems = practiceBank.filter(item => (mode!=='exam'||exam==='all'||item.exams.includes(exam)));
-  const visibleGK = gkItems.filter(item => (category==='all'||item.category===category) && (!query||[item.question.en,item.question.hi,item.explanation.en,item.explanation.hi,item.category].join(' ').toLowerCase().includes(query)));
+    : staticBank,[mode,practiceKind,staticBank,periodPractice]);
+  const gkItems=useMemo(()=>practiceBank.filter(item=>mode!=='exam'||exam==='all'||item.exams.includes(exam)),[practiceBank,mode,exam]);
+  const visibleGK=useMemo(()=>gkItems.filter(item=>(category==='all'||item.category===category)&&(!query||[item.question.en,item.question.hi,item.explanation.en,item.explanation.hi,item.category].join(' ').toLowerCase().includes(query))),[gkItems,category,query]);
   const startQuiz = () => {
     if(!visibleGK.length)return;
     const candidates=[...visibleGK];
@@ -145,11 +154,16 @@ export const CurrentAffairsView: React.FC = () => {
   const quizQuestion=activeQuiz?.questions[activeQuiz.index];
   const quizCorrect=activeQuiz?.questions.filter(q=>activeQuiz.responses[q.id]===q.correct).length||0;
   const activeCount = isGK ? gkItems.length : editionItems.length;
-  const counts = isGK ? new Map(categories.map(([key])=>[key,gkItems.filter(x=>x.category===key).length])) : categoryCounts;
-  const filtered = editionItems.filter(item =>
-    (category === 'all' || item.category === category) &&
-    (!query || [item.title.en,item.title.hi,item.summary.en,item.summary.hi,item.category].join(' ').toLowerCase().includes(query))
-  );
+  const gkCounts=useMemo(()=>{
+    const counts=new Map<string,number>();
+    for(const item of gkItems)counts.set(item.category,(counts.get(item.category)||0)+1);
+    return counts;
+  },[gkItems]);
+  const counts=isGK?gkCounts:categoryCounts;
+  const filtered=useMemo(()=>editionItems.filter(item=>
+    (category==='all'||item.category===category)&&
+    (!query||[item.title.en,item.title.hi,item.summary.en,item.summary.hi,item.category].join(' ').toLowerCase().includes(query))
+  ),[editionItems,category,query]);
   const printNotes = () => {
     const win = window.open('', '_blank');
     if (!win) { window.alert(en?'Allow pop-ups to print or save notes.':'नोट्स के लिए पॉप-अप की अनुमति दें।'); return; }
