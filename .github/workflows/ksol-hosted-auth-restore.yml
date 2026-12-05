@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       acknowledgment:
-        description: 'Type RESTORE_DISABLED_AUTH_ACCOUNTS_ONLY'
+        description: 'Type RESTORE_NEW_DISABLED_AUTH_ACCOUNTS_ONLY'
         required: true
         type: string
 permissions:
@@ -17,7 +17,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       github.repository == 'tcoe96096/krishansironline' &&
       vars.KSOL_PRIVATE_CLOUD_RECOVERY_ENABLED == 'true' &&
-      inputs.acknowledgment == 'RESTORE_DISABLED_AUTH_ACCOUNTS_ONLY'
+      inputs.acknowledgment == 'RESTORE_NEW_DISABLED_AUTH_ACCOUNTS_ONLY'
     runs-on: ubuntu-24.04
     environment: ksol-cloud-recovery
     timeout-minutes: 15
@@ -57,7 +57,7 @@ jobs:
           echo "KSOL_RECOVERY_CA_FILE=$ca" >> "$GITHUB_ENV"
       - name: Verify synthetic restore boundaries (no credentials)
         run: node --test scripts/recovery/hosted-auth-restore.test.mjs scripts/recovery/hosted-database-archive.test.mjs
-      - name: Restore disabled Auth account identities from approved archive
+      - name: Insert missing disabled Auth accounts and identities from approved archive
         env:
           RCLONE_CONFIG_B64: ${{ secrets.KSOL_RCLONE_CONFIG_B64 }}
           RCLONE_CONFIG_PASS: ${{ secrets.KSOL_RCLONE_CONFIG_PASSWORD }}
@@ -83,7 +83,7 @@ jobs:
             import {restoreQuarantinedAuth} from "./scripts/recovery/hosted-auth-restore.mjs";
             try {
               const selected=discoverLatestVerifiedDatabaseArchive();
-              if(!/^ksol-production-2026-12-04T14-3[789]-/.test(selected.markerName)) throw Error("HOSTED_AUTH_RESTORE_PHASE=APPROVED_BACKUP_NOT_LATEST");
+              if(!/^ksol-production-2026-12-05T16-17-/.test(selected.markerName)) throw Error("HOSTED_AUTH_RESTORE_PHASE=APPROVED_BACKUP_NOT_LATEST");
               const report=stageHostedDatabaseArchive({...selected,consume:restoreQuarantinedAuth});
               console.log("HOSTED_DISABLED_AUTH_ACCOUNTS=VERIFIED");
               console.log("DISABLED_AUTH_USER_COUNT="+report.users);
