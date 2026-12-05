@@ -1,3 +1,4 @@
+import {ResultWatermarkLayer} from './ResultWatermarkLayer';
 import React,{useEffect,useRef,useState} from 'react';
 import QRCode from 'qrcode';
 import {getResultLogo,getResultBrandAsset,defaultResultLogo} from '../services/resultCardLogo';
@@ -128,7 +129,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  {pages.map((page,p)=><figure key={page[0].id} className="mx-auto max-w-3xl">
  <svg viewBox="0 0 1056 1472" width="100%" role="img" aria-label={'Private results report, page '+(p+1)+' of '+pages.length} xmlns="http://www.w3.org/2000/svg">
  <image href={artwork} width="1056" height="1472" preserveAspectRatio="none"/>
- {watermark&&<image href={watermark} x="248" y="465" width="560" height="560" opacity="0.10" preserveAspectRatio="xMidYMid meet" pointerEvents="none"/>}
+ <ResultWatermarkLayer watermark={watermark}/>
  <g><defs><clipPath id={'report-logo-'+page[0].id}><circle cx="136" cy="108" r="99"/></clipPath></defs><circle cx="136" cy="108" r="101" fill="#fff" stroke="#eab308" strokeWidth="3"/>{logo?<image data-result-main-logo="true" href={logo} x="37" y="9" width="198" height="198" preserveAspectRatio="xMidYMid meet" clipPath={'url(#report-logo-'+page[0].id+')'}/>:<text x="136" y="115" textAnchor="middle" fontSize="24" fill="#123e65">KSOL</text>}</g>
  {rightLogo&&<g><circle cx="970" cy="174" r="40" fill="white" stroke="#eab308" strokeWidth="2"/><defs><clipPath id={'right-logo-'+page[0].id}><circle cx="970" cy="174" r="38"/></clipPath></defs><image href={rightLogo} x="932" y="136" width="76" height="76" preserveAspectRatio="xMidYMid meet" clipPath={'url(#right-logo-'+page[0].id+')'}/></g>}
  {signature&&<g><rect x="820" y="1239" width="184" height="71" fill="white"/><image href={signature} x="820" y="1239" width="184" height="71" preserveAspectRatio="xMidYMid meet"/></g>}
