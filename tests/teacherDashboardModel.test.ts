@@ -145,3 +145,25 @@ test('admin verification must be recorded by a revision-bound server RPC, never 
  assert.match(directory,/p_verified:false,p_assignments:scopes/);
  assert.doesNotMatch(directory,/Identity independently verified<\/label>/);
 });
+
+
+test('staff directory identifies exact work grants and revocations independently of advanced-grant availability',()=>{
+ const directory=readFileSync('src/components/AdminTeacherDirectoryV2.tsx','utf8');
+ assert.match(directory,/Assign class \{s.classLevel\} · \{s.subject\} · \{s.workType\}/);
+ assert.match(directory,/\{a.class_level\} · \{a.subject\} · \{a.work_type\} · \{a.status\}/);
+ assert.match(directory,/Revoke \{a.work_type\}/);
+ assert.match(directory,/p_work_type:a.work_type,p_action:'revoke'/);
+ assert.doesNotMatch(directory,/teacherAdvancedEnabled\s*\?/);
+});
+
+test('advanced admin grants require both server capability and frontend flag',()=>{
+ const directory=readFileSync('src/components/AdminTeacherDirectoryV2.tsx','utf8');
+ const editor=readFileSync('src/components/TeacherManagementV2.tsx','utf8');
+ assert.match(directory,/teacherCall<unknown>\('teacher_v2_beta_capabilities'\)/);
+ assert.match(directory,/setCapabilities\(null\)/);
+ assert.match(directory,/teacherAdvancedEnabled&&capabilities\?\.registration===true&&capabilities\.advanced===true/);
+ assert.match(directory,/teacherAnalyticsEnabled&&capabilities\?\.registration===true&&capabilities\.analytics===true/);
+ assert.match(directory,/allowAnalytics=\{allowAnalytics\} allowAdvanced=\{allowAdvanced\}/);
+ assert.match(editor,/teacherAdvancedEnabled&&allowAdvanced/);
+ assert.match(directory,/Module availability is not an individual permission/);
+});

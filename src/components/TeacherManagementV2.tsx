@@ -8,11 +8,11 @@ import {TEACHER_CLASSES,TEACHER_SUBJECTS,TEACHER_WORK_TYPES,type TeacherAssignme
 import {isOwnTeacherSnapshot} from '../lib/teacherSnapshotValidation';
 
 const field='w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm shadow-sm outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100';
-export function TeacherScopeEditor({value,onChange,allowAnalytics=false}:{value:TeacherAssignmentInput[];onChange:(v:TeacherAssignmentInput[])=>void;allowAnalytics?:boolean}){
+export function TeacherScopeEditor({value,onChange,allowAnalytics=false,allowAdvanced=teacherAdvancedEnabled}:{value:TeacherAssignmentInput[];onChange:(v:TeacherAssignmentInput[])=>void;allowAnalytics?:boolean;allowAdvanced?:boolean}){
  const [level,setLevel]=useState('10'),[subject,setSubject]=useState('History'),[work,setWork]=useState('materials.draft');
  // The analytics selection is independently controlled by both the frontend and
  // the server-owned capability; enabling analytics never grants assessment editing.
- const permittedWorkTypes=TEACHER_WORK_TYPES.filter(type=>type==='materials.draft'||(type==='result.review'?allowAnalytics:teacherAdvancedEnabled));
+ const permittedWorkTypes=TEACHER_WORK_TYPES.filter(type=>type==='materials.draft'||(type==='result.review'?allowAnalytics:(teacherAdvancedEnabled&&allowAdvanced)));
  return <fieldset className="space-y-2"><legend>{permittedWorkTypes.length>1?'Classes, subjects and work':'Classes and subjects'}</legend><div className="grid gap-2 sm:grid-cols-3">
  <select aria-label="Assignment class" className={field} value={level} onChange={e=>setLevel(e.target.value)}>{TEACHER_CLASSES.map(x=><option key={x}>{x}</option>)}</select>
  <select aria-label="Assignment subject" className={field} value={subject} onChange={e=>setSubject(e.target.value)}>{TEACHER_SUBJECTS.map(x=><option key={x}>{x}</option>)}</select>
