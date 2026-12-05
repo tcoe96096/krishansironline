@@ -31,30 +31,43 @@ def main():
     # Prioritize recent headlines while rotating through historical releases.
     recent=singles[:12]
     older=singles[12:]
-    offset=(datetime.now(IST).date().toordinal()*48)%len(older) if older else 0
+    now=datetime.now(IST)
+    offset=((now.date().toordinal()*24+now.hour)*48)%len(older) if older else 0
     candidates=recent+(older[offset:]+older[:offset])[:48]
-    def check(item):
+    def verified_page(item,lang):
+        source=official_url(item["sourceLinks"][lang])
+        if not source or source[0]!=item["id"]: return None
+        number=1 if lang=="en" else 2
+        url=f"https://www.pib.gov.in/PressReleseDetailm.aspx?PRID={source[0][4:]}&lang={number}&reg=48"
         page=Page()
-        page.feed(fetch_page(item["sourceLinks"]["en"]))
-        if posted_date(" ".join(page.text))!=item["date"]: return None
+        page.feed(fetch_page(url))
+        body=plain(" ".join(page.text))
+        ids=re.findall(r"(?:Release\s*ID|रिलीज़?\s*आईडी|विज्ञप्ति\s*आईडी)\s*[:：]\s*(\d+)",body,re.I)
+        if posted_date(body)!=item["date"] or source[0][4:] not in ids: return None
+        return page
+    def check(item):
+        page=verified_page(item,"en")
+        if page is None: return None,"source_date_or_id_unverified"
         links=linked_ids(page,"hi")
         eligible=[rows[k] for k in links if k in rows and k!=item["id"] and rows[k]["date"]==item["date"] and rows[k]["languages"]==["hi"]]
-        if len(eligible)!=1: return None
+        if len(eligible)!=1: return None,"no_unique_archived_counterpart"
         other=eligible[0]
-        reverse=Page()
-        reverse.feed(fetch_page(other["sourceLinks"]["hi"]))
-        if posted_date(" ".join(reverse.text))!=item["date"] or item["id"] not in linked_ids(reverse,"en"): return None
-        return item["id"],other["id"]
+        reverse=verified_page(other,"hi")
+        if reverse is None or item["id"] not in linked_ids(reverse,"en"): return None,"reciprocal_link_unverified"
+        return (item["id"],other["id"]),"verified_pair"
     paired=0
     # Workers only read an immutable snapshot. Commit verified pairs afterwards.
     confirmed=[]
+    outcomes={}
     with ThreadPoolExecutor(max_workers=3) as pool:
         futures={pool.submit(check,item):item["id"] for item in candidates}
         for future in as_completed(futures):
             try:
-                pair=future.result()
+                pair,reason=future.result()
+                outcomes[reason]=outcomes.get(reason,0)+1
                 if pair: confirmed.append(pair)
             except Exception as exc:
+                outcomes["request_error"]=outcomes.get("request_error",0)+1
                 print(f"Pair skipped {futures[future]}: {exc}",flush=True)
     for en_id,hi_id in confirmed:
         item,other=rows[en_id],rows[hi_id]
@@ -70,6 +83,7 @@ def main():
         paired+=1
         print(f"Official reciprocal pair: {en_id} / {hi_id}",flush=True)
     if paired: save(rows)
+    print("Bilingual matching outcomes: "+json.dumps(outcomes,sort_keys=True),flush=True)
     print(f"Confirmed {paired} new official bilingual pairs.",flush=True)
 
 if __name__=="__main__": main()
