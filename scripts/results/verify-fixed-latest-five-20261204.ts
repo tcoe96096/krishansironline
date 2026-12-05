@@ -18,6 +18,10 @@ await Deno.writeFile(out,result.bytes);
 const prepared=await renderFixedLatestFivePrepared(snapshot,design,deps);
 if(prepared.sha256===result.sha256||prepared.sha256!==await digest(prepared.bytes)||prepared.attemptId!==result.attemptId||prepared.templateVersion!==result.templateVersion)throw Error('Prepared report artifact mismatch');
 await Deno.writeFile(out+'.prepared.pdf',prepared.bytes);
+const replacementWatermark='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAYABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCjRRRXvHxoUUUUAFFFFABRRRQB/9k=';
+const withWatermark=await renderFixedLatestFivePrepared({...snapshot,branding:{...snapshot.branding,watermark:replacementWatermark}},design,deps);
+if(withWatermark.sha256===prepared.sha256||withWatermark.sha256!==await digest(withWatermark.bytes))throw Error('Watermark replacement artifact mismatch');
+console.log('REPLACEMENT_WATERMARK_RENDER_PASSED');
 for(const bad of [{...snapshot,attemptId:id(99)},{...snapshot,aggregateScore:99},{...snapshot,examinations:[...examinations,examinations[0]]},{...snapshot,branding:null}]){
  let rejected=false;
  try{await renderFixedLatestFiveDraft(bad,design,deps);}catch{rejected=true;}
