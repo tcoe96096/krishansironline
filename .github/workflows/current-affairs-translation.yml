@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   translate:
-    if: github.ref == 'refs/heads/main' && vars.KSOL_RSS_ENABLED != 'false' && vars.KSOL_TRANSLATION_ENABLED != 'false'
+    if: github.ref == 'refs/heads/main' && vars.KSOL_RSS_ENABLED != 'false' && vars.KSOL_TRANSLATION_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -42,6 +42,7 @@ jobs:
           path: /tmp/candidate.json
           retention-days: 1
   publish:
+    if: vars.KSOL_TRANSLATION_ENABLED == 'true'
     needs: translate
     runs-on: ubuntu-latest
     timeout-minutes: 5
