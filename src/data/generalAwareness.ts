@@ -1275,5 +1275,825 @@ export const GK_ENTRIES: GKEntry[] = [
       "HSSC",
       "CET"
     ]
+  },
+  {
+    "id": "gk-constitution-art-14",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns legal equality?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद विधि के समक्ष समानता से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 14",
+        "hi": "अनुच्छेद 14"
+      },
+      {
+        "en": "Article 15",
+        "hi": "अनुच्छेद 15"
+      },
+      {
+        "en": "Article 16",
+        "hi": "अनुच्छेद 16"
+      },
+      {
+        "en": "Article 17",
+        "hi": "अनुच्छेद 17"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Article 14 addresses legal equality.",
+      "hi": "अनुच्छेद 14 का विषय विधि के समक्ष समानता है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 14",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=5",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-16",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns equal opportunity in government employment?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद लोक नियोजन में अवसर की समानता से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 14",
+        "hi": "अनुच्छेद 14"
+      },
+      {
+        "en": "Article 17",
+        "hi": "अनुच्छेद 17"
+      },
+      {
+        "en": "Article 19",
+        "hi": "अनुच्छेद 19"
+      },
+      {
+        "en": "Article 16",
+        "hi": "अनुच्छेद 16"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Article 16 addresses equal opportunity in government employment.",
+      "hi": "अनुच्छेद 16 का विषय लोक नियोजन में अवसर की समानता है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 16",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=5",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-17",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns abolition of untouchability?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद अस्पृश्यता का अंत से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 16",
+        "hi": "अनुच्छेद 16"
+      },
+      {
+        "en": "Article 18",
+        "hi": "अनुच्छेद 18"
+      },
+      {
+        "en": "Article 17",
+        "hi": "अनुच्छेद 17"
+      },
+      {
+        "en": "Article 14",
+        "hi": "अनुच्छेद 14"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Article 17 addresses abolition of untouchability.",
+      "hi": "अनुच्छेद 17 का विषय अस्पृश्यता का अंत है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 17",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=5",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-18",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns abolition of titles?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद उपाधियों का अंत से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 19",
+        "hi": "अनुच्छेद 19"
+      },
+      {
+        "en": "Article 18",
+        "hi": "अनुच्छेद 18"
+      },
+      {
+        "en": "Article 15",
+        "hi": "अनुच्छेद 15"
+      },
+      {
+        "en": "Article 17",
+        "hi": "अनुच्छेद 17"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Article 18 addresses abolition of titles.",
+      "hi": "अनुच्छेद 18 का विषय उपाधियों का अंत है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 18",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=5",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-21",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns life and personal liberty?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद जीवन और व्यक्तिगत स्वतंत्रता की सुरक्षा से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 21",
+        "hi": "अनुच्छेद 21"
+      },
+      {
+        "en": "Article 19",
+        "hi": "अनुच्छेद 19"
+      },
+      {
+        "en": "Article 20",
+        "hi": "अनुच्छेद 20"
+      },
+      {
+        "en": "Article 22",
+        "hi": "अनुच्छेद 22"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Article 21 addresses life and personal liberty.",
+      "hi": "अनुच्छेद 21 का विषय जीवन और व्यक्तिगत स्वतंत्रता की सुरक्षा है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 21",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=5",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-21a",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns right to education?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद शिक्षा का अधिकार से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 19",
+        "hi": "अनुच्छेद 19"
+      },
+      {
+        "en": "Article 23",
+        "hi": "अनुच्छेद 23"
+      },
+      {
+        "en": "Article 30",
+        "hi": "अनुच्छेद 30"
+      },
+      {
+        "en": "Article 21A",
+        "hi": "अनुच्छेद 21A"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Article 21A addresses right to education.",
+      "hi": "अनुच्छेद 21A का विषय शिक्षा का अधिकार है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 21A",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=5",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-23",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns prohibition of human trafficking and forced labour?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद मानव तस्करी और बलात् श्रम का निषेध से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 24",
+        "hi": "अनुच्छेद 24"
+      },
+      {
+        "en": "Article 25",
+        "hi": "अनुच्छेद 25"
+      },
+      {
+        "en": "Article 23",
+        "hi": "अनुच्छेद 23"
+      },
+      {
+        "en": "Article 22",
+        "hi": "अनुच्छेद 22"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Article 23 addresses prohibition of human trafficking and forced labour.",
+      "hi": "अनुच्छेद 23 का विषय मानव तस्करी और बलात् श्रम का निषेध है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 23",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=5",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-25",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns freedom of conscience and religious practice?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद अंतःकरण और धर्म के आचरण की स्वतंत्रता से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 29",
+        "hi": "अनुच्छेद 29"
+      },
+      {
+        "en": "Article 25",
+        "hi": "अनुच्छेद 25"
+      },
+      {
+        "en": "Article 26",
+        "hi": "अनुच्छेद 26"
+      },
+      {
+        "en": "Article 27",
+        "hi": "अनुच्छेद 27"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Article 25 addresses freedom of conscience and religious practice.",
+      "hi": "अनुच्छेद 25 का विषय अंतःकरण और धर्म के आचरण की स्वतंत्रता है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 25",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=5",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-30",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns minorities' right to run educational institutions?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद अल्पसंख्यकों का शिक्षण संस्थाओं की स्थापना एवं प्रशासन का अधिकार से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 30",
+        "hi": "अनुच्छेद 30"
+      },
+      {
+        "en": "Article 25",
+        "hi": "अनुच्छेद 25"
+      },
+      {
+        "en": "Article 28",
+        "hi": "अनुच्छेद 28"
+      },
+      {
+        "en": "Article 32",
+        "hi": "अनुच्छेद 32"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Article 30 addresses minorities' right to run educational institutions.",
+      "hi": "अनुच्छेद 30 का विषय अल्पसंख्यकों का शिक्षण संस्थाओं की स्थापना एवं प्रशासन का अधिकार है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 30",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=6",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-32",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns constitutional remedies for fundamental rights?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद मौलिक अधिकारों के प्रवर्तन हेतु संवैधानिक उपचार से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 29",
+        "hi": "अनुच्छेद 29"
+      },
+      {
+        "en": "Article 35",
+        "hi": "अनुच्छेद 35"
+      },
+      {
+        "en": "Article 40",
+        "hi": "अनुच्छेद 40"
+      },
+      {
+        "en": "Article 32",
+        "hi": "अनुच्छेद 32"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Article 32 addresses constitutional remedies for fundamental rights.",
+      "hi": "अनुच्छेद 32 का विषय मौलिक अधिकारों के प्रवर्तन हेतु संवैधानिक उपचार है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 32",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=6",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-39a",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns equal justice and free legal aid?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद समान न्याय एवं निःशुल्क विधिक सहायता से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 44",
+        "hi": "अनुच्छेद 44"
+      },
+      {
+        "en": "Article 48A",
+        "hi": "अनुच्छेद 48A"
+      },
+      {
+        "en": "Article 39A",
+        "hi": "अनुच्छेद 39A"
+      },
+      {
+        "en": "Article 40",
+        "hi": "अनुच्छेद 40"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Article 39A addresses equal justice and free legal aid.",
+      "hi": "अनुच्छेद 39A का विषय समान न्याय एवं निःशुल्क विधिक सहायता है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 39A",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=6",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-40",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns organisation of village panchayats?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद ग्राम पंचायतों का संगठन से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 43",
+        "hi": "अनुच्छेद 43"
+      },
+      {
+        "en": "Article 40",
+        "hi": "अनुच्छेद 40"
+      },
+      {
+        "en": "Article 39A",
+        "hi": "अनुच्छेद 39A"
+      },
+      {
+        "en": "Article 41",
+        "hi": "अनुच्छेद 41"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Article 40 addresses organisation of village panchayats.",
+      "hi": "अनुच्छेद 40 का विषय ग्राम पंचायतों का संगठन है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 40",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=7",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-42",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns humane working conditions and maternity relief?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद मानवीय कार्य दशाएँ और प्रसूति सहायता से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 42",
+        "hi": "अनुच्छेद 42"
+      },
+      {
+        "en": "Article 40",
+        "hi": "अनुच्छेद 40"
+      },
+      {
+        "en": "Article 43",
+        "hi": "अनुच्छेद 43"
+      },
+      {
+        "en": "Article 44",
+        "hi": "अनुच्छेद 44"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Article 42 addresses humane working conditions and maternity relief.",
+      "hi": "अनुच्छेद 42 का विषय मानवीय कार्य दशाएँ और प्रसूति सहायता है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 42",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=7",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-44",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns uniform civil code?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद समान नागरिक संहिता से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 42",
+        "hi": "अनुच्छेद 42"
+      },
+      {
+        "en": "Article 45",
+        "hi": "अनुच्छेद 45"
+      },
+      {
+        "en": "Article 46",
+        "hi": "अनुच्छेद 46"
+      },
+      {
+        "en": "Article 44",
+        "hi": "अनुच्छेद 44"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Article 44 addresses uniform civil code.",
+      "hi": "अनुच्छेद 44 का विषय समान नागरिक संहिता है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 44",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=7",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-45",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns early childhood care and education below six years?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद छह वर्ष से कम आयु के बच्चों की देखभाल और शिक्षा से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 44",
+        "hi": "अनुच्छेद 44"
+      },
+      {
+        "en": "Article 46",
+        "hi": "अनुच्छेद 46"
+      },
+      {
+        "en": "Article 45",
+        "hi": "अनुच्छेद 45"
+      },
+      {
+        "en": "Article 21A",
+        "hi": "अनुच्छेद 21A"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Article 45 addresses early childhood care and education below six years.",
+      "hi": "अनुच्छेद 45 का विषय छह वर्ष से कम आयु के बच्चों की देखभाल और शिक्षा है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 45",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=7",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-47",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns nutrition and public health?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद पोषण स्तर और सार्वजनिक स्वास्थ्य में सुधार से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 49",
+        "hi": "अनुच्छेद 49"
+      },
+      {
+        "en": "Article 47",
+        "hi": "अनुच्छेद 47"
+      },
+      {
+        "en": "Article 45",
+        "hi": "अनुच्छेद 45"
+      },
+      {
+        "en": "Article 48",
+        "hi": "अनुच्छेद 48"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Article 47 addresses nutrition and public health.",
+      "hi": "अनुच्छेद 47 का विषय पोषण स्तर और सार्वजनिक स्वास्थ्य में सुधार है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 47",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=7",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-48a",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns environmental and wildlife protection by the State?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद राज्य द्वारा पर्यावरण और वन्यजीव संरक्षण से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 48A",
+        "hi": "अनुच्छेद 48A"
+      },
+      {
+        "en": "Article 46",
+        "hi": "अनुच्छेद 46"
+      },
+      {
+        "en": "Article 49",
+        "hi": "अनुच्छेद 49"
+      },
+      {
+        "en": "Article 51",
+        "hi": "अनुच्छेद 51"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Article 48A addresses environmental and wildlife protection by the State.",
+      "hi": "अनुच्छेद 48A का विषय राज्य द्वारा पर्यावरण और वन्यजीव संरक्षण है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 48A",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=7",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-50",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns separation of judiciary and executive?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद न्यायपालिका को कार्यपालिका से अलग करना से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 48",
+        "hi": "अनुच्छेद 48"
+      },
+      {
+        "en": "Article 49",
+        "hi": "अनुच्छेद 49"
+      },
+      {
+        "en": "Article 51",
+        "hi": "अनुच्छेद 51"
+      },
+      {
+        "en": "Article 50",
+        "hi": "अनुच्छेद 50"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Article 50 addresses separation of judiciary and executive.",
+      "hi": "अनुच्छेद 50 का विषय न्यायपालिका को कार्यपालिका से अलग करना है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 50",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=7",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-51",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns promotion of international peace?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद अंतरराष्ट्रीय शांति को बढ़ावा देना से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 50",
+        "hi": "अनुच्छेद 50"
+      },
+      {
+        "en": "Article 51A",
+        "hi": "अनुच्छेद 51A"
+      },
+      {
+        "en": "Article 51",
+        "hi": "अनुच्छेद 51"
+      },
+      {
+        "en": "Article 48A",
+        "hi": "अनुच्छेद 48A"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Article 51 addresses promotion of international peace.",
+      "hi": "अनुच्छेद 51 का विषय अंतरराष्ट्रीय शांति को बढ़ावा देना है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 51",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=7",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-constitution-art-51a",
+    "category": "Constitution & Polity",
+    "question": {
+      "en": "Which Article of the Indian Constitution concerns fundamental duties?",
+      "hi": "भारतीय संविधान का कौन-सा अनुच्छेद मौलिक कर्तव्य से संबंधित है?"
+    },
+    "options": [
+      {
+        "en": "Article 51",
+        "hi": "अनुच्छेद 51"
+      },
+      {
+        "en": "Article 51A",
+        "hi": "अनुच्छेद 51A"
+      },
+      {
+        "en": "Article 39A",
+        "hi": "अनुच्छेद 39A"
+      },
+      {
+        "en": "Article 48A",
+        "hi": "अनुच्छेद 48A"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Article 51A addresses fundamental duties.",
+      "hi": "अनुच्छेद 51A का विषय मौलिक कर्तव्य है।"
+    },
+    "source": "Legislative Department — Constitution of India, Article 51A",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=7",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
   }
 ];
