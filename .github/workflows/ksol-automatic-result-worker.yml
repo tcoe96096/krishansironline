@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
-      - name: Invoke signed automatic result worker (push only verifies identity)
+      - name: Invoke signed result worker (verify zero-byte POST on push)
         shell: bash
         run: |
           set -euo pipefail
