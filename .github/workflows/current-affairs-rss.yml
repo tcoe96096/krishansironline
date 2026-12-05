@@ -1,7 +1,8 @@
 name: Independent Current Affairs RSS
 on:
   schedule:
-    - cron: '30 1 * * *'
+    - cron: '30 1 * * *' # 07:00 IST daily news
+    - cron: '17 */4 * * *' # Historical enrichment every four hours
   workflow_dispatch:
   push:
     branches: [main]
@@ -37,6 +38,7 @@ jobs:
           python3 scripts/enrich_current_affairs.py --self-test
       - name: Collect official releases
         id: daily
+        if: github.event_name != 'schedule' || github.event.schedule == '30 1 * * *'
         continue-on-error: true
         run: python3 scripts/collect_current_affairs.py
       - name: Save daily releases immediately
@@ -49,16 +51,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
       - name: Backfill June to December 2026 official archive
+        if: github.event_name != 'schedule' || github.event.schedule == '30 1 * * *'
         env:
           KSOL_EXPAND_HISTORICAL_ARCHIVE: ${{ vars.KSOL_EXPAND_HISTORICAL_ARCHIVE }}
         timeout-minutes: 8
         continue-on-error: true
         run: python3 scripts/backfill_current_affairs.py
       - name: Match official bilingual releases
+        id: bilingual
         timeout-minutes: 4
         continue-on-error: true
         run: python3 scripts/link_current_affairs_languages.py
       - name: Add short official source excerpts
+        id: excerpts
         timeout-minutes: 4
         continue-on-error: true
         run: python3 scripts/enrich_current_affairs.py
@@ -66,7 +71,7 @@ jobs:
         id: archive_save
         run: bash scripts/publish_current_affairs.sh
       - name: Request existing GitHub Pages deployment
-        if: steps.archive_save.outputs.changed == 'true' || steps.daily_save.outputs.changed != 'true'
+        if: steps.archive_save.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
@@ -74,4 +79,9 @@ jobs:
         if: steps.daily.outcome == 'failure'
         run: |
           echo "Daily official source collection failed; preserved archive and attempted optional historical enrichment." >&2
+          exit 1
+      - name: Report enrichment failure explicitly after saving progress
+        if: steps.bilingual.outcome == 'failure' || steps.excerpts.outcome == 'failure'
+        run: |
+          echo "Historical enrichment encountered a failure; review the step logs. Saved progress is preserved." >&2
           exit 1
