@@ -174,6 +174,9 @@ const MainApp: React.FC = () => {
   const examIds: readonly string[] = EXAM_CATALOG.map(e=>e.id);
   const readExamFilter = () => { const value = new URLSearchParams(window.location.search).get('exam'); return value && examIds.includes(value) ? value : DEFAULT_EXAM; };
   const [selectedExam, setSelectedExam] = useState(readExamFilter);
+  const affairsSections=['daily','weekly','monthly','quarterly','halfyearly','yearly','gk','one','mcq','exam','notes'];
+  const readAffairsSection=()=>{const value=new URLSearchParams(window.location.search).get('section');return value&&affairsSections.includes(value)?value:'daily';};
+  const [selectedAffairsSection,setSelectedAffairsSection]=useState(readAffairsSection);
 
 
   // Handle browser back/forward navigation for clean page URLs.
@@ -182,6 +185,7 @@ const MainApp: React.FC = () => {
       setActivePage(readPageFromLocation());
       setSelectedClassForTests(readTestClassFilter());
       setSelectedExam(readExamFilter());
+      setSelectedAffairsSection(readAffairsSection());
     };
     window.addEventListener('popstate', handleLocationChange);
     window.addEventListener('hashchange', handleLocationChange);
@@ -216,8 +220,10 @@ const MainApp: React.FC = () => {
     const studentPanel=targetPage==='studentDashboard'&&filterClass&&['overview','study','tests','results','updates','profile','settings'].includes(filterClass)?filterClass:undefined;
     const examFilter = targetPage === 'exams' && filterClass && examIds.includes(filterClass) ? filterClass : DEFAULT_EXAM;
     if (targetPage === 'exams') setSelectedExam(examFilter);
-    const destination = testExam ? targetPath + '?exam=' + encodeURIComponent(testExam) : testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPath;
-    if (targetPage==='tests'||targetPage==='studentDashboard'||targetPage==='exams' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
+    const affairsFilter=targetPage==='affairs'&&filterClass&&affairsSections.includes(filterClass)?filterClass:'daily';
+    if(targetPage==='affairs')setSelectedAffairsSection(affairsFilter);
+    const destination = testExam ? targetPath + '?exam=' + encodeURIComponent(testExam) : testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPage==='affairs'?targetPath+'?section='+encodeURIComponent(affairsFilter):targetPath;
+    if (targetPage==='tests'||targetPage==='studentDashboard'||targetPage==='exams'||targetPage==='affairs' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
     if(targetPage==='studentDashboard')window.dispatchEvent(new Event('ksol:student-panel'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -596,7 +602,7 @@ const MainApp: React.FC = () => {
               icon={Sparkles}
               onBackHome={() => navigateTo('home')}
             />
-            <CurrentAffairsView />
+            <CurrentAffairsView key={selectedAffairsSection} section={selectedAffairsSection} onSectionChange={section=>navigateTo('affairs',section)} />
           </div>
         )}
 
