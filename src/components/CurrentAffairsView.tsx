@@ -78,6 +78,8 @@ export const CurrentAffairsView: React.FC = () => {
   const [practiceEdition,setPracticeEdition] = useState<Edition>('weekly');
   const [practiceDate,setPracticeDate] = useState('all');
   const [answers,setAnswers] = useState<Record<string,number>>({});
+  const [quizSize,setQuizSize] = useState(20);
+  const [quiz,setQuiz] = useState<{questions:(GKEntry|AutomaticQuestion)[];language:string;index:number;responses:Record<string,number>;finished:boolean}|null>(null);
   const modes = [
     {key:'news',en:'Current Affairs',hi:'करेंट अफेयर्स'},
     {key:'gk',en:'Static GK',hi:'सामान्य ज्ञान'},
@@ -129,6 +131,19 @@ export const CurrentAffairsView: React.FC = () => {
     : staticBank;
   const gkItems = practiceBank.filter(item => (mode!=='exam'||exam==='all'||item.exams.includes(exam)));
   const visibleGK = gkItems.filter(item => (category==='all'||item.category===category) && (!query||[item.question.en,item.question.hi,item.explanation.en,item.explanation.hi,item.category].join(' ').toLowerCase().includes(query)));
+  const startQuiz = () => {
+    if(!visibleGK.length)return;
+    const candidates=[...visibleGK];
+    // Sample without replacement from the selected source, category and period.
+    for(let i=candidates.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [candidates[i],candidates[j]]=[candidates[j],candidates[i]];
+    }
+    setQuiz({questions:candidates.slice(0,quizSize),language,index:0,responses:{},finished:false});
+  };
+  const activeQuiz=mode==='mcq'&&quiz?.language===language?quiz:null;
+  const quizQuestion=activeQuiz?.questions[activeQuiz.index];
+  const quizCorrect=activeQuiz?.questions.filter(q=>activeQuiz.responses[q.id]===q.correct).length||0;
   const activeCount = isGK ? gkItems.length : editionItems.length;
   const counts = isGK ? new Map(categories.map(([key])=>[key,gkItems.filter(x=>x.category===key).length])) : categoryCounts;
   const filtered = editionItems.filter(item =>
@@ -166,7 +181,7 @@ export const CurrentAffairsView: React.FC = () => {
           <p className="mt-1 text-sm text-slate-600">{en ? 'Source-linked educational updates for school assemblies and competitive examinations.' : 'विद्यालयी प्रार्थना सभा एवं प्रतियोगी परीक्षाओं के लिए स्रोत सहित उपयोगी समाचार।'}</p>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4" role="group" aria-label={en?'Study mode':'अध्ययन विकल्प'}>
-          {modes.map(m=><button key={m.key} type="button" aria-pressed={mode===m.key} onClick={()=>{setMode(m.key);setCategory('all');setSearch('');setLimit(30);}} className={`rounded-lg border px-2 py-2 text-xs sm:text-sm font-bold ${mode===m.key?'bg-sky-900 border-sky-900 text-white':'bg-white border-slate-200 text-slate-700'}`}>{en?m.en:m.hi}</button>)}
+          {modes.map(m=><button key={m.key} type="button" aria-pressed={mode===m.key} onClick={()=>{setMode(m.key);setQuiz(null);setCategory('all');setSearch('');setLimit(30);}} className={`rounded-lg border px-2 py-2 text-xs sm:text-sm font-bold ${mode===m.key?'bg-sky-900 border-sky-900 text-white':'bg-white border-slate-200 text-slate-700'}`}>{en?m.en:m.hi}</button>)}
         </div>
         {!isGK && <label className="flex items-center gap-2 text-xs text-slate-600 mb-2">
           <input type="checkbox" checked={allSourceLanguages} onChange={e=>{setAllSourceLanguages(e.target.checked);setDate('latest');setLimit(30);}}/>
@@ -211,6 +226,27 @@ export const CurrentAffairsView: React.FC = () => {
               <p className="sm:col-span-2 text-slate-500">{en?'Period filter applies to dated current affairs questions only. Static GK is not date-bound.':'अवधि केवल दिनांकित करेंट अफेयर्स प्रश्नों पर लागू होती है। स्थायी सामान्य ज्ञान पर नहीं।'}</p>
             </div>}
           </div>}
+          {mode==='mcq'&&!activeQuiz&&<div className="flex flex-wrap items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 p-3">
+            <div className="flex-1 min-w-[160px]"><h3 className="font-bold text-sky-900">{en?'Quick revision quiz':'त्वरित रिवीजन क्विज'}</h3><p className="text-xs text-slate-600">{en?'One question at a time from your current filters. No official exam result is recorded.':'चुने गए प्रश्न संग्रह से एक-एक प्रश्न। कोई आधिकारिक परीक्षा परिणाम दर्ज नहीं होगा।'}</p></div>
+            <label className="text-sm">{en?'Questions':'प्रश्न'} <select className="border rounded p-2 bg-white" value={quizSize} onChange={e=>setQuizSize(Number(e.target.value))}>{[10,20,40,50].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+            <button type="button" disabled={!visibleGK.length} onClick={startQuiz} className="rounded-lg bg-sky-900 text-white px-4 py-2 font-bold text-sm disabled:opacity-50">{en?'Start quiz':'क्विज शुरू करें'} ({Math.min(visibleGK.length,quizSize)})</button>
+          </div>}
+          {activeQuiz&&quizQuestion&&<section className="rounded-xl border border-sky-200 bg-white p-4 space-y-3" aria-label={en?'Revision quiz':'रिवीजन क्विज'}>
+            <div className="flex justify-between items-center"><span className="font-bold text-sky-900">{en?'Revision quiz':'रिवीजन क्विज'}</span><button className="text-xs underline text-slate-600" type="button" onClick={()=>setQuiz(null)}>{en?'Exit quiz':'क्विज बंद करें'}</button></div>
+            {activeQuiz.finished?<div className="space-y-3">
+              <h3 className="text-2xl font-extrabold text-sky-900">{quizCorrect} / {activeQuiz.questions.length}</h3>
+              <p className="text-sm">{en?'Correct answers':'सही उत्तर'} · {Math.round(100*quizCorrect/activeQuiz.questions.length)}% · {en?'Unanswered: ':'अनुत्तरित: '}{activeQuiz.questions.filter(q=>activeQuiz.responses[q.id]===undefined).length}</p>
+              <button type="button" className="bg-sky-900 text-white rounded-lg px-4 py-2 text-sm font-bold" onClick={()=>setQuiz(null)}>{en?'Return to practice':'अभ्यास पर लौटें'}</button>
+              <details className="border rounded-lg p-3"><summary className="font-bold text-sm cursor-pointer">{en?'Review answers':'उत्तर समीक्षा'}</summary>{activeQuiz.questions.map((q,i)=><article key={q.id} className="border-t pt-3 mt-3 text-sm"><p className="font-bold">{i+1}. {en?q.question.en:q.question.hi}</p><p>{en?'Your answer: ':'आपका उत्तर: '}{activeQuiz.responses[q.id]===undefined?(en?'Not answered':'अनुत्तरित'):(en?q.options[activeQuiz.responses[q.id]].en:q.options[activeQuiz.responses[q.id]].hi)}</p><p className="text-emerald-800">{en?'Correct: ':'सही: '}{en?q.options[q.correct].en:q.options[q.correct].hi}</p><p>{en?q.explanation.en:q.explanation.hi}</p><a className="underline text-sky-800 text-xs" href={q.sourceUrl} target="_blank" rel="noopener noreferrer">{q.source}</a></article>)}</details>
+            </div>:<>
+              <p className="text-xs font-bold text-slate-600">{en?'Question':'प्रश्न'} {activeQuiz.index+1} / {activeQuiz.questions.length} · {Object.keys(activeQuiz.responses).length} {en?'answered':'उत्तर दिए'}</p>
+              <progress className="w-full h-2 accent-sky-900" value={activeQuiz.index+1} max={activeQuiz.questions.length}/>
+              <h3 className="font-bold">{en?quizQuestion.question.en:quizQuestion.question.hi}</h3>
+              <div className="space-y-2">{quizQuestion.options.map((o,i)=><button type="button" key={i} aria-pressed={activeQuiz.responses[quizQuestion.id]===i} onClick={()=>setQuiz(prev=>prev?{...prev,responses:{...prev.responses,[quizQuestion.id]:i}}:prev)} className={`w-full text-left text-sm p-3 border rounded-lg ${activeQuiz.responses[quizQuestion.id]===i?'bg-sky-100 border-sky-600':'bg-white border-slate-200'}`}>{String.fromCharCode(65+i)}. {en?o.en:o.hi}</button>)}</div>
+              <div className="flex justify-between gap-2"><button type="button" disabled={activeQuiz.index===0} onClick={()=>setQuiz(prev=>prev?{...prev,index:Math.max(0,prev.index-1)}:prev)} className="border rounded-lg px-3 py-2 text-sm disabled:opacity-40">{en?'Previous':'पिछला'}</button><button type="button" onClick={()=>setQuiz(prev=>prev?{...prev,index:Math.min(prev.index+1,prev.questions.length-1),finished:prev.index===prev.questions.length-1}:prev)} className="bg-sky-900 text-white rounded-lg px-4 py-2 text-sm font-bold">{activeQuiz.index===activeQuiz.questions.length-1?(en?'Finish quiz':'क्विज समाप्त करें'):(en?'Next':'अगला')}</button></div>
+            </>}
+          </section>}
+          {!activeQuiz&&<>
           {mode==='mcq' && <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-white border rounded-lg p-3"><span>{en?'Correct / answered':'सही / उत्तर दिए'}: {visibleGK.filter(x=>answers[x.id]===x.correct).length} / {visibleGK.filter(x=>answers[x.id]!==undefined).length}</span><button type="button" className="text-sky-800 font-bold underline" onClick={()=>setAnswers({})}>{en?'Reset practice':'फिर अभ्यास करें'}</button></div>}
           {!visibleGK.length && <p className="text-sm text-slate-600 bg-white p-4 rounded-lg border">{en?'No questions in this selection yet.':'इस चयन में अभी प्रश्न उपलब्ध नहीं हैं।'}</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -224,6 +260,7 @@ export const CurrentAffairsView: React.FC = () => {
           </article>)}
           </div>
           {visibleGK.length>limit&&<button type="button" onClick={()=>setLimit(v=>v+30)} className="block mx-auto bg-sky-900 text-white text-sm font-bold rounded-lg px-4 py-2">{en?'Load more':'और देखें'}</button>}
+          </>}
         </div> : <>
         {mode==='notes' && <div className="flex items-center gap-3 bg-sky-50 border border-sky-200 rounded-lg p-3 mb-3"><p className="flex-1 text-xs">{en?'Save selected period and category as printable notes (all matching entries).':'चुनी गई अवधि और श्रेणी के सभी उपलब्ध समाचार PDF में सहेजें।'}</p><button type="button" onClick={printNotes} className="bg-sky-900 text-white font-bold text-xs px-3 py-2 rounded-lg">{en?'Print / Save PDF':'प्रिंट / PDF'}</button></div>}
         {(['quarterly','halfyearly','yearly'] as Edition[]).includes(edition) && <p className="text-xs text-slate-600 mb-2">{en ? 'Calendar-period compilation of available published updates. Earlier dates without archived news are not yet covered.' : 'निर्धारित कैलेंडर अवधि के उपलब्ध प्रकाशित समाचारों का संकलन। जिन पुरानी तारीखों का संग्रह नहीं है, वे अभी शामिल नहीं हैं।'}</p>}
