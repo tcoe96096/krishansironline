@@ -76,12 +76,10 @@ jobs:
           printf '%s' "$RCLONE_CONFIG_B64" | base64 --decode > "$RCLONE_CONFIG"
           unset RCLONE_CONFIG_B64
           chmod 600 "$RCLONE_CONFIG"
-          # Scheduled runs fail closed unless Drive reports sufficient free space.
-          # No automatic deletion; keep existing verified recovery copies.
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
-            rclone about ksolcrypt: --json 2>/dev/null | node -e 'let s=""; process.stdin.on("data",c=>s+=c); process.stdin.on("end",()=>{try{const d=JSON.parse(s); if(!Number.isSafeInteger(d.free)||d.free<1073741824) process.exitCode=2;}catch{process.exitCode=2;}});'
-            rclone size ksolcrypt:production/ --json 2>/dev/null | node -e 'let s=""; process.stdin.on("data",c=>s+=c); process.stdin.on("end",()=>{try{const d=JSON.parse(s); if(!Number.isSafeInteger(d.bytes)||d.bytes<0||d.bytes>=1073741824) process.exitCode=2;}catch{process.exitCode=2;}});'
-            echo 'Scheduled backup free-space and namespace preflight passed.'
-          fi
+          # Every production backup (manual or scheduled) requires free-space
+          # and archive namespace checks. No automatic deletion.
+          rclone about ksolcrypt: --json 2>/dev/null | node -e 'let s=""; process.stdin.on("data",c=>s+=c); process.stdin.on("end",()=>{try{const d=JSON.parse(s); if(!Number.isSafeInteger(d.free)||d.free<1073741824) process.exitCode=2;}catch{process.exitCode=2;}});'
+          rclone size ksolcrypt:production/ --json 2>/dev/null | node -e 'let s=""; process.stdin.on("data",c=>s+=c); process.stdin.on("end",()=>{try{const d=JSON.parse(s); if(!Number.isSafeInteger(d.bytes)||d.bytes<0||d.bytes>=1073741824) process.exitCode=2;}catch{process.exitCode=2;}});'
+          echo 'Production backup free-space and namespace preflight passed.'
           node scripts/recovery/cloud-stream-backup.mjs --source production
           echo 'Production encrypted database archive readback succeeded; Auth runtime, Storage file bytes and full recovery remain NOT VERIFIED.' >> "$GITHUB_STEP_SUMMARY"
