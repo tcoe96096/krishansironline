@@ -1202,8 +1202,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "एग्रीस्टैक – भारतीय कृषि के लिए डिजिटल सार्वजनिक अवसंरचना का निर्माण"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: AgriStack is a key component of the Digital Public Infrastructure (DPI) developed under the Digital Agriculture Mission, approved on 02 September 2024.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: एग्रीस्टैक , डिजिटल कृषि मिशन के अंतर्गत डिजिटल सार्वजनिक अवसंरचना (डीपीआई) का एक प्रमुख घटक है।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -1230,8 +1230,8 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "एग्रीस्टैक – भारतीय कृषि के लिए डिजिटल सार्वजनिक अवसंरचना का निर्माण"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: AgriStack is a key component of the Digital Public Infrastructure (DPI) developed under the Digital Agriculture Mission, approved on 02 September 2024.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: एग्रीस्टैक , डिजिटल कृषि मिशन के अंतर्गत डिजिटल सार्वजनिक अवसंरचना (डीपीआई) का एक प्रमुख घटक है।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
