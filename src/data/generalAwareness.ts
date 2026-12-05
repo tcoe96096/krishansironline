@@ -4031,5 +4031,661 @@ export const GK_ENTRIES: GKEntry[] = [
       "SSC",
       "UPSC"
     ]
+  },
+  {
+    "id": "gk-history-uprising",
+    "category": "National",
+    "question": {
+      "en": "In which year did the great uprising against British rule occur?",
+      "hi": "ब्रिटिश शासन के विरुद्ध महान विद्रोह किस वर्ष हुआ?"
+    },
+    "options": [
+      {
+        "en": "1857",
+        "hi": "1857"
+      },
+      {
+        "en": "1885",
+        "hi": "1885"
+      },
+      {
+        "en": "1905",
+        "hi": "1905"
+      },
+      {
+        "en": "1919",
+        "hi": "1919"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "The uprising took place in 1857.",
+      "hi": "महान विद्रोह 1857 में हुआ।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-ghadar",
+    "category": "National",
+    "question": {
+      "en": "In which year did the formation of the Ghadar Party take place or begin?",
+      "hi": "गदर पार्टी की स्थापना किस वर्ष हुई या आरंभ हुई?"
+    },
+    "options": [
+      {
+        "en": "1905",
+        "hi": "1905"
+      },
+      {
+        "en": "1919",
+        "hi": "1919"
+      },
+      {
+        "en": "1925",
+        "hi": "1925"
+      },
+      {
+        "en": "1913",
+        "hi": "1913"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "The formation of the Ghadar Party dates to 1913.",
+      "hi": "गदर पार्टी की स्थापना का वर्ष 1913 है।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-champaran",
+    "category": "National",
+    "question": {
+      "en": "In which year did the Champaran Satyagraha take place or begin?",
+      "hi": "चंपारण सत्याग्रह किस वर्ष हुई या आरंभ हुई?"
+    },
+    "options": [
+      {
+        "en": "1920",
+        "hi": "1920"
+      },
+      {
+        "en": "1930",
+        "hi": "1930"
+      },
+      {
+        "en": "1917",
+        "hi": "1917"
+      },
+      {
+        "en": "1915",
+        "hi": "1915"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "The Champaran Satyagraha dates to 1917.",
+      "hi": "चंपारण सत्याग्रह का वर्ष 1917 है।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-noncooperation",
+    "category": "National",
+    "question": {
+      "en": "In which year did the launch of the Non-Cooperation Movement take place or begin?",
+      "hi": "असहयोग आंदोलन की शुरुआत किस वर्ष हुई या आरंभ हुई?"
+    },
+    "options": [
+      {
+        "en": "1930",
+        "hi": "1930"
+      },
+      {
+        "en": "1920",
+        "hi": "1920"
+      },
+      {
+        "en": "1917",
+        "hi": "1917"
+      },
+      {
+        "en": "1922",
+        "hi": "1922"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "The launch of the Non-Cooperation Movement dates to 1920.",
+      "hi": "असहयोग आंदोलन की शुरुआत का वर्ष 1920 है।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-chaurichaura",
+    "category": "National",
+    "question": {
+      "en": "In which year did the Chauri Chaura incident take place or begin?",
+      "hi": "चौरी चौरा की घटना किस वर्ष हुई या आरंभ हुई?"
+    },
+    "options": [
+      {
+        "en": "1922",
+        "hi": "1922"
+      },
+      {
+        "en": "1920",
+        "hi": "1920"
+      },
+      {
+        "en": "1925",
+        "hi": "1925"
+      },
+      {
+        "en": "1931",
+        "hi": "1931"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "The Chauri Chaura incident dates to 1922.",
+      "hi": "चौरी चौरा की घटना का वर्ष 1922 है।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-kakori",
+    "category": "National",
+    "question": {
+      "en": "In which year did the Kakori incident take place or begin?",
+      "hi": "काकोरी की घटना किस वर्ष हुई या आरंभ हुई?"
+    },
+    "options": [
+      {
+        "en": "1919",
+        "hi": "1919"
+      },
+      {
+        "en": "1922",
+        "hi": "1922"
+      },
+      {
+        "en": "1930",
+        "hi": "1930"
+      },
+      {
+        "en": "1925",
+        "hi": "1925"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "The Kakori incident dates to 1925.",
+      "hi": "काकोरी की घटना का वर्ष 1925 है।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-chittagong",
+    "category": "National",
+    "question": {
+      "en": "In which year did the Chittagong Armoury Raid take place or begin?",
+      "hi": "चटगाँव शस्त्रागार कांड किस वर्ष हुई या आरंभ हुई?"
+    },
+    "options": [
+      {
+        "en": "1925",
+        "hi": "1925"
+      },
+      {
+        "en": "1942",
+        "hi": "1942"
+      },
+      {
+        "en": "1930",
+        "hi": "1930"
+      },
+      {
+        "en": "1922",
+        "hi": "1922"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "The Chittagong Armoury Raid dates to 1930.",
+      "hi": "चटगाँव शस्त्रागार कांड का वर्ष 1930 है।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-dandi",
+    "category": "National",
+    "question": {
+      "en": "In which year did the Dandi March take place or begin?",
+      "hi": "दांडी यात्रा किस वर्ष हुई या आरंभ हुई?"
+    },
+    "options": [
+      {
+        "en": "1942",
+        "hi": "1942"
+      },
+      {
+        "en": "1930",
+        "hi": "1930"
+      },
+      {
+        "en": "1920",
+        "hi": "1920"
+      },
+      {
+        "en": "1925",
+        "hi": "1925"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "The Dandi March dates to 1930.",
+      "hi": "दांडी यात्रा का वर्ष 1930 है।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-quitindia",
+    "category": "National",
+    "question": {
+      "en": "In which year did the Quit India Movement take place or begin?",
+      "hi": "भारत छोड़ो आंदोलन किस वर्ष हुई या आरंभ हुई?"
+    },
+    "options": [
+      {
+        "en": "1942",
+        "hi": "1942"
+      },
+      {
+        "en": "1930",
+        "hi": "1930"
+      },
+      {
+        "en": "1935",
+        "hi": "1935"
+      },
+      {
+        "en": "1946",
+        "hi": "1946"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "The Quit India Movement dates to 1942.",
+      "hi": "भारत छोड़ो आंदोलन का वर्ष 1942 है।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-navy",
+    "category": "National",
+    "question": {
+      "en": "In which year did the Royal Indian Navy revolt take place or begin?",
+      "hi": "रॉयल इंडियन नेवी विद्रोह किस वर्ष हुई या आरंभ हुई?"
+    },
+    "options": [
+      {
+        "en": "1930",
+        "hi": "1930"
+      },
+      {
+        "en": "1942",
+        "hi": "1942"
+      },
+      {
+        "en": "1947",
+        "hi": "1947"
+      },
+      {
+        "en": "1946",
+        "hi": "1946"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "The Royal Indian Navy revolt dates to 1946.",
+      "hi": "रॉयल इंडियन नेवी विद्रोह का वर्ष 1946 है।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-alipore",
+    "category": "National",
+    "question": {
+      "en": "In which year did the Alipore conspiracy case take place or begin?",
+      "hi": "अलीपुर षड्यंत्र मामला किस वर्ष हुई या आरंभ हुई?"
+    },
+    "options": [
+      {
+        "en": "1913",
+        "hi": "1913"
+      },
+      {
+        "en": "1925",
+        "hi": "1925"
+      },
+      {
+        "en": "1908",
+        "hi": "1908"
+      },
+      {
+        "en": "1905",
+        "hi": "1905"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "The Alipore conspiracy case dates to 1908.",
+      "hi": "अलीपुर षड्यंत्र मामला का वर्ष 1908 है।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-rampa",
+    "category": "National",
+    "question": {
+      "en": "In which year did the beginning of the Rampa rebellion (1922–24) take place or begin?",
+      "hi": "रम्पा विद्रोह (1922–24) की शुरुआत किस वर्ष हुई या आरंभ हुई?"
+    },
+    "options": [
+      {
+        "en": "1942",
+        "hi": "1942"
+      },
+      {
+        "en": "1922",
+        "hi": "1922"
+      },
+      {
+        "en": "1917",
+        "hi": "1917"
+      },
+      {
+        "en": "1930",
+        "hi": "1930"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "The beginning of the Rampa rebellion (1922–24) dates to 1922.",
+      "hi": "रम्पा विद्रोह (1922–24) की शुरुआत का वर्ष 1922 है।"
+    },
+    "source": "PIB — Saga of Freedom exhibition chronology",
+    "sourceUrl": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1863913&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-dandi-start",
+    "category": "National",
+    "question": {
+      "en": "When did Gandhi begin the Dandi March?",
+      "hi": "गांधीजी ने दांडी यात्रा कब आरंभ की?"
+    },
+    "options": [
+      {
+        "en": "12 March 1930",
+        "hi": "12 मार्च 1930"
+      },
+      {
+        "en": "6 April 1930",
+        "hi": "6 अप्रैल 1930"
+      },
+      {
+        "en": "8 August 1942",
+        "hi": "8 अगस्त 1942"
+      },
+      {
+        "en": "26 January 1930",
+        "hi": "26 जनवरी 1930"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "The march began on 12 March 1930 as a protest against the salt tax.",
+      "hi": "नमक कर के विरोध में यात्रा 12 मार्च 1930 को आरंभ हुई।"
+    },
+    "source": "PIB — Dandi March",
+    "sourceUrl": "https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=8343",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-champaran-state",
+    "category": "National",
+    "question": {
+      "en": "In which present-day state did the Champaran Satyagraha occur?",
+      "hi": "चंपारण सत्याग्रह वर्तमान में किस राज्य में हुआ था?"
+    },
+    "options": [
+      {
+        "en": "Gujarat",
+        "hi": "गुजरात"
+      },
+      {
+        "en": "Bihar",
+        "hi": "बिहार"
+      },
+      {
+        "en": "Punjab",
+        "hi": "पंजाब"
+      },
+      {
+        "en": "Odisha",
+        "hi": "ओडिशा"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Champaran Satyagraha took place in Bihar in 1917.",
+      "hi": "चंपारण सत्याग्रह बिहार में 1917 में हुआ।"
+    },
+    "source": "PIB — Champaran Satyagraha",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1514199&lang=2&reg=48",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-gandhi-return",
+    "category": "National",
+    "question": {
+      "en": "In which year did Gandhi return to India from South Africa?",
+      "hi": "गांधीजी दक्षिण अफ्रीका से भारत किस वर्ष लौटे?"
+    },
+    "options": [
+      {
+        "en": "1905",
+        "hi": "1905"
+      },
+      {
+        "en": "1917",
+        "hi": "1917"
+      },
+      {
+        "en": "1915",
+        "hi": "1915"
+      },
+      {
+        "en": "1920",
+        "hi": "1920"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Gandhi returned to India in 1915.",
+      "hi": "गांधीजी 1915 में भारत लौटे।"
+    },
+    "source": "PIB — Mahatma Gandhi",
+    "sourceUrl": "https://www.pib.gov.in/newsite/printrelease.aspx?lang=2&reg=3&relid=151265",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "id": "gk-history-kheda-state",
+    "category": "National",
+    "question": {
+      "en": "In which present-day state did the Kheda Satyagraha occur?",
+      "hi": "खेड़ा सत्याग्रह वर्तमान में किस राज्य में हुआ था?"
+    },
+    "options": [
+      {
+        "en": "Bihar",
+        "hi": "बिहार"
+      },
+      {
+        "en": "Punjab",
+        "hi": "पंजाब"
+      },
+      {
+        "en": "Rajasthan",
+        "hi": "राजस्थान"
+      },
+      {
+        "en": "Gujarat",
+        "hi": "गुजरात"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Kheda is in Gujarat.",
+      "hi": "खेड़ा गुजरात में है।"
+    },
+    "source": "PIB — Gandhi's early satyagrahas",
+    "sourceUrl": "https://www.pib.gov.in/newsite/printrelease.aspx?lang=2&reg=3&relid=151265",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET",
+      "SSC",
+      "UPSC"
+    ]
   }
 ];
