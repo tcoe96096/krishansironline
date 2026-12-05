@@ -2095,5 +2095,629 @@ export const GK_ENTRIES: GKEntry[] = [
       "SSC",
       "UPSC"
     ]
+  },
+  {
+    "id": "gk-hry-panipat-first-year",
+    "category": "Haryana State",
+    "question": {
+      "en": "When was the First Battle of Panipat fought?",
+      "hi": "पानीपत का प्रथम युद्ध किस वर्ष हुआ?"
+    },
+    "options": [
+      {
+        "en": "1526",
+        "hi": "1526"
+      },
+      {
+        "en": "1556",
+        "hi": "1556"
+      },
+      {
+        "en": "1761",
+        "hi": "1761"
+      },
+      {
+        "en": "1527",
+        "hi": "1527"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "The first battle took place in 1526.",
+      "hi": "प्रथम युद्ध 1526 में हुआ।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://panipat.gov.in/first-battle/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-panipat-second-year",
+    "category": "Haryana State",
+    "question": {
+      "en": "When was the Second Battle of Panipat fought?",
+      "hi": "पानीपत का द्वितीय युद्ध किस वर्ष हुआ?"
+    },
+    "options": [
+      {
+        "en": "1526",
+        "hi": "1526"
+      },
+      {
+        "en": "1576",
+        "hi": "1576"
+      },
+      {
+        "en": "1761",
+        "hi": "1761"
+      },
+      {
+        "en": "1556",
+        "hi": "1556"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "The second battle took place in 1556.",
+      "hi": "द्वितीय युद्ध 1556 में हुआ।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://panipat.gov.in/second-battle/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-panipat-third-year",
+    "category": "Haryana State",
+    "question": {
+      "en": "When was the Third Battle of Panipat fought?",
+      "hi": "पानीपत का तृतीय युद्ध किस वर्ष हुआ?"
+    },
+    "options": [
+      {
+        "en": "1764",
+        "hi": "1764"
+      },
+      {
+        "en": "1556",
+        "hi": "1556"
+      },
+      {
+        "en": "1761",
+        "hi": "1761"
+      },
+      {
+        "en": "1757",
+        "hi": "1757"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "The third battle took place in 1761.",
+      "hi": "तृतीय युद्ध 1761 में हुआ।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://panipat.gov.in/third-battle/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-panipat-first-lodi",
+    "category": "Haryana State",
+    "question": {
+      "en": "Which Delhi Sultan opposed Babur at Panipat in 1526?",
+      "hi": "1526 में पानीपत में बाबर का सामना किस दिल्ली सुल्तान से हुआ?"
+    },
+    "options": [
+      {
+        "en": "Alauddin Khalji",
+        "hi": "अलाउद्दीन खिलजी"
+      },
+      {
+        "en": "Ibrahim Lodi",
+        "hi": "इब्राहिम लोदी"
+      },
+      {
+        "en": "Sikandar Lodi",
+        "hi": "सिकंदर लोदी"
+      },
+      {
+        "en": "Bahlul Lodi",
+        "hi": "बहलोल लोदी"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Babur fought Ibrahim Lodi in the first battle.",
+      "hi": "प्रथम युद्ध बाबर और इब्राहिम लोदी के बीच हुआ।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://panipat.gov.in/first-battle/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-panipat-second-hemu",
+    "category": "Haryana State",
+    "question": {
+      "en": "Who opposed Akbar's forces at Panipat in 1556?",
+      "hi": "1556 में पानीपत में अकबर की सेना का सामना किससे हुआ?"
+    },
+    "options": [
+      {
+        "en": "Hemu",
+        "hi": "हेमू"
+      },
+      {
+        "en": "Ibrahim Lodi",
+        "hi": "इब्राहिम लोदी"
+      },
+      {
+        "en": "Rana Sanga",
+        "hi": "राणा सांगा"
+      },
+      {
+        "en": "Ahmad Shah Durrani",
+        "hi": "अहमद शाह दुर्रानी"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "Hemu was the opposing ruler at the second battle.",
+      "hi": "द्वितीय युद्ध में अकबर की सेना के विरुद्ध हेमू थे।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://panipat.gov.in/second-battle/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-panipat-third-maratha",
+    "category": "Haryana State",
+    "question": {
+      "en": "Which power opposed Ahmad Shah Durrani at Panipat in 1761?",
+      "hi": "1761 में पानीपत में अहमद शाह दुर्रानी का सामना किस शक्ति से हुआ?"
+    },
+    "options": [
+      {
+        "en": "Mughal Empire under Babur",
+        "hi": "बाबर का मुगल साम्राज्य"
+      },
+      {
+        "en": "Lodi dynasty",
+        "hi": "लोदी वंश"
+      },
+      {
+        "en": "British East India Company",
+        "hi": "ब्रिटिश ईस्ट इंडिया कंपनी"
+      },
+      {
+        "en": "Maratha Empire",
+        "hi": "मराठा साम्राज्य"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "A Maratha expeditionary force fought Durrani's coalition.",
+      "hi": "मराठा सेना ने दुर्रानी के गठबंधन का सामना किया।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://panipat.gov.in/third-battle/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-kurukshetra-town",
+    "category": "Haryana State",
+    "question": {
+      "en": "Which town is historically regarded as the heart of Kurukshetra?",
+      "hi": "किस नगर को ऐतिहासिक रूप से कुरुक्षेत्र का प्रमुख केंद्र माना जाता है?"
+    },
+    "options": [
+      {
+        "en": "Narnaul",
+        "hi": "नारनौल"
+      },
+      {
+        "en": "Rewari",
+        "hi": "रेवाड़ी"
+      },
+      {
+        "en": "Thanesar",
+        "hi": "थानेसर"
+      },
+      {
+        "en": "Hansi",
+        "hi": "हांसी"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Thanesar is a major historical centre of Kurukshetra.",
+      "hi": "थानेसर कुरुक्षेत्र का प्रमुख ऐतिहासिक केंद्र है।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://kurukshetra.gov.in/towns-of-kurukshetra/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-kurukshetra-district",
+    "category": "Haryana State",
+    "question": {
+      "en": "In which year was Kurukshetra district created?",
+      "hi": "कुरुक्षेत्र जिले का गठन किस वर्ष हुआ?"
+    },
+    "options": [
+      {
+        "en": "1996",
+        "hi": "1996"
+      },
+      {
+        "en": "1973",
+        "hi": "1973"
+      },
+      {
+        "en": "1966",
+        "hi": "1966"
+      },
+      {
+        "en": "1989",
+        "hi": "1989"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "The district administration records its creation in 1973.",
+      "hi": "जिला प्रशासन के अनुसार कुरुक्षेत्र जिला 1973 में बना।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://kurukshetra.gov.in/sub-divisional-magistrate/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-hansi-george",
+    "category": "Haryana State",
+    "question": {
+      "en": "Which Irish adventurer made Hansi his capital in the late eighteenth century?",
+      "hi": "अठारहवीं शताब्दी के अंत में किस आयरिश साहसी ने हांसी को अपनी राजधानी बनाया?"
+    },
+    "options": [
+      {
+        "en": "George Thomas",
+        "hi": "जॉर्ज थॉमस"
+      },
+      {
+        "en": "James Tod",
+        "hi": "जेम्स टॉड"
+      },
+      {
+        "en": "Robert Clive",
+        "hi": "रॉबर्ट क्लाइव"
+      },
+      {
+        "en": "Warren Hastings",
+        "hi": "वॉरेन हेस्टिंग्स"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "George Thomas made Hansi the centre of his independent kingdom.",
+      "hi": "जॉर्ज थॉमस ने हांसी को अपने स्वतंत्र राज्य की राजधानी बनाया।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://hansi.haryana.gov.in/history/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-hansi-district-date",
+    "category": "Haryana State",
+    "question": {
+      "en": "On which date was Hansi designated Haryana's 23rd district?",
+      "hi": "हांसी को हरियाणा का 23वां जिला किस तिथि को घोषित किया गया?"
+    },
+    "options": [
+      {
+        "en": "1 November 1966",
+        "hi": "1 नवंबर 1966"
+      },
+      {
+        "en": "22 December 2016",
+        "hi": "22 दिसंबर 2016"
+      },
+      {
+        "en": "15 August 2025",
+        "hi": "15 अगस्त 2025"
+      },
+      {
+        "en": "22 December 2025",
+        "hi": "22 दिसंबर 2025"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "The official Hansi district portal gives 22 December 2025.",
+      "hi": "हांसी के आधिकारिक जिला पोर्टल के अनुसार यह तिथि 22 दिसंबर 2025 है।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://hansi.haryana.gov.in/about-district/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-tilyar",
+    "category": "Haryana State",
+    "question": {
+      "en": "In which district is Tilyar Lake located?",
+      "hi": "तिलियार झील किस जिले में स्थित है?"
+    },
+    "options": [
+      {
+        "en": "Sirsa",
+        "hi": "सिरसा"
+      },
+      {
+        "en": "Karnal",
+        "hi": "करनाल"
+      },
+      {
+        "en": "Rohtak",
+        "hi": "रोहतक"
+      },
+      {
+        "en": "Panipat",
+        "hi": "पानीपत"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "Tilyar Lake is located in Rohtak district.",
+      "hi": "तिलियार झील रोहतक जिले में है।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://www.haryana.gov.in/places-of-interest/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-haryana-water-divide",
+    "category": "Haryana State",
+    "question": {
+      "en": "Haryana forms a water divide between which two major river systems?",
+      "hi": "हरियाणा किन दो प्रमुख नदी प्रणालियों के बीच जल विभाजक बनाता है?"
+    },
+    "options": [
+      {
+        "en": "Mahanadi and Kaveri",
+        "hi": "महानदी और कावेरी"
+      },
+      {
+        "en": "Ganga and Indus",
+        "hi": "गंगा और सिंधु"
+      },
+      {
+        "en": "Narmada and Tapi",
+        "hi": "नर्मदा और ताप्ती"
+      },
+      {
+        "en": "Godavari and Krishna",
+        "hi": "गोदावरी और कृष्णा"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "The state lies across the Ganga–Indus water divide.",
+      "hi": "राज्य गंगा-सिंधु जल विभाजक क्षेत्र में स्थित है।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://www.haryana.gov.in/geography/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-haryana-dunes",
+    "category": "Haryana State",
+    "question": {
+      "en": "Which part of Haryana is associated with sand dunes?",
+      "hi": "हरियाणा के किस भाग में रेतीले टीले पाए जाते हैं?"
+    },
+    "options": [
+      {
+        "en": "South-west",
+        "hi": "दक्षिण-पश्चिम"
+      },
+      {
+        "en": "North-east",
+        "hi": "उत्तर-पूर्व"
+      },
+      {
+        "en": "East only",
+        "hi": "केवल पूर्व"
+      },
+      {
+        "en": "Central urban areas only",
+        "hi": "केवल मध्यवर्ती शहरी क्षेत्र"
+      }
+    ],
+    "correct": 0,
+    "explanation": {
+      "en": "The south-western region contains sand dunes.",
+      "hi": "दक्षिण-पश्चिमी क्षेत्र में रेतीले टीले मिलते हैं।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://www.haryana.gov.in/geography/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-haryana-sultanpur",
+    "category": "Haryana State",
+    "question": {
+      "en": "Which place in Haryana is known for its bird sanctuary?",
+      "hi": "हरियाणा का कौन-सा स्थान पक्षी अभयारण्य के लिए प्रसिद्ध है?"
+    },
+    "options": [
+      {
+        "en": "Thanesar",
+        "hi": "थानेसर"
+      },
+      {
+        "en": "Hansi",
+        "hi": "हांसी"
+      },
+      {
+        "en": "Panipat",
+        "hi": "पानीपत"
+      },
+      {
+        "en": "Sultanpur",
+        "hi": "सुल्तानपुर"
+      }
+    ],
+    "correct": 3,
+    "explanation": {
+      "en": "Sultanpur is a well-known bird habitat.",
+      "hi": "सुल्तानपुर प्रसिद्ध पक्षी आवास है।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://www.haryana.gov.in/places-of-interest/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-panipat-weavers",
+    "category": "Haryana State",
+    "question": {
+      "en": "Which Haryana city is known as the City of Weavers?",
+      "hi": "हरियाणा का कौन-सा शहर बुनकरों की नगरी कहलाता है?"
+    },
+    "options": [
+      {
+        "en": "Hisar",
+        "hi": "हिसार"
+      },
+      {
+        "en": "Panchkula",
+        "hi": "पंचकूला"
+      },
+      {
+        "en": "Panipat",
+        "hi": "पानीपत"
+      },
+      {
+        "en": "Ambala",
+        "hi": "अंबाला"
+      }
+    ],
+    "correct": 2,
+    "explanation": {
+      "en": "The official district portal describes Panipat as the City of Weavers.",
+      "hi": "जिला पोर्टल पानीपत को बुनकरों की नगरी कहता है।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://panipat.gov.in/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
+  },
+  {
+    "id": "gk-hry-hansi-mint",
+    "category": "Haryana State",
+    "question": {
+      "en": "Which town housed George Thomas's own mint?",
+      "hi": "जॉर्ज थॉमस ने अपनी टकसाल किस नगर में स्थापित की?"
+    },
+    "options": [
+      {
+        "en": "Pehowa",
+        "hi": "पिहोवा"
+      },
+      {
+        "en": "Hansi",
+        "hi": "हांसी"
+      },
+      {
+        "en": "Karnal",
+        "hi": "करनाल"
+      },
+      {
+        "en": "Rohtak",
+        "hi": "रोहतक"
+      }
+    ],
+    "correct": 1,
+    "explanation": {
+      "en": "Hansi was the site of his mint.",
+      "hi": "हांसी में उसकी टकसाल थी।"
+    },
+    "source": "Haryana Government — official state/district portal",
+    "sourceUrl": "https://hansi.haryana.gov.in/history/",
+    "exams": [
+      "HSSC",
+      "HPSC",
+      "CET",
+      "HTET"
+    ]
   }
 ];
