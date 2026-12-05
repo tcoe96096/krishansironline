@@ -16,11 +16,12 @@ const categories = [
   ['Culture','Culture','संस्कृति'],
   ['Important Days','Important Days','महत्वपूर्ण दिवस'],
 ];
-type Edition = 'daily' | 'weekly' | 'monthly';
+type Edition = 'daily' | 'weekly' | 'monthly' | 'yearly';
 const editions: {key: Edition; en: string; hi: string}[] = [
   {key:'daily',en:'Daily',hi:'दैनिक'},
   {key:'weekly',en:'Weekly',hi:'साप्ताहिक'},
   {key:'monthly',en:'Monthly',hi:'मासिक'},
+  {key:'yearly',en:'Yearly',hi:'वार्षिक'},
 ];
 const shiftDate = (iso: string, days: number) => {
   const d = new Date(iso + 'T00:00:00Z');
@@ -28,6 +29,7 @@ const shiftDate = (iso: string, days: number) => {
   return d.toISOString().slice(0,10);
 };
 const periodKey = (iso: string, edition: Edition) => {
+  if (edition === 'yearly') return iso.slice(0,4);
   if (edition === 'monthly') return iso.slice(0,7);
   if (edition === 'weekly') {
     const weekday = new Date(iso + 'T00:00:00Z').getUTCDay();
@@ -36,6 +38,7 @@ const periodKey = (iso: string, edition: Edition) => {
   return iso;
 };
 const periodLabel = (key: string, edition: Edition, en: boolean) => {
+  if (edition === 'yearly') return key;
   const locale = en ? 'en-IN' : 'hi-IN';
   const format = (iso: string) => new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(iso+'T00:00:00Z'));
   if (edition === 'monthly') return new Intl.DateTimeFormat(locale,{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(key+'-01T00:00:00Z'));
@@ -75,7 +78,7 @@ export const CurrentAffairsView: React.FC = () => {
           <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">{en ? 'Current Affairs' : 'करेंट अफेयर्स'}</h2>
           <p className="mt-1 text-sm text-slate-600">{en ? 'Source-linked educational updates for school assemblies and competitive examinations.' : 'विद्यालयी प्रार्थना सभा एवं प्रतियोगी परीक्षाओं के लिए स्रोत सहित उपयोगी समाचार।'}</p>
         </div>
-        <div className="grid grid-cols-3 gap-1 bg-slate-200/70 rounded-xl p-1 mb-3" role="group" aria-label={en ? 'Select edition' : 'संस्करण चुनें'}>
+        <div className="grid grid-cols-4 gap-1 bg-slate-200/70 rounded-xl p-1 mb-3" role="group" aria-label={en ? 'Select edition' : 'संस्करण चुनें'}>
           {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg py-2 px-1 text-xs sm:text-sm font-bold ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
         </div>
         <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-600 mb-3">
@@ -95,6 +98,7 @@ export const CurrentAffairsView: React.FC = () => {
             </select>
           </div>
         </div>
+        {edition === 'yearly' && <p className="text-xs text-slate-600 mb-2">{en ? 'January–December compilation of available published updates. Earlier dates without archived news are not yet covered.' : 'जनवरी–दिसंबर के उपलब्ध प्रकाशित समाचारों का संकलन। जिन पुरानी तारीखों का संग्रह नहीं है, वे अभी शामिल नहीं हैं।'}</p>}
         <p className="text-xs text-slate-500 mb-3">{en?'Editions compile published source-linked updates; coverage grows as verified news is added.':'संस्करणों में प्रकाशित स्रोत-सहित समाचार संकलित होते हैं; सत्यापित समाचार जुड़ने पर संग्रह बढ़ता है।'}</p>
         {!filtered.length && <p className="text-sm text-slate-600 p-4 bg-white rounded-xl border">{en ? 'No matching updates yet.' : 'इस चयन में अभी कोई समाचार उपलब्ध नहीं है।'}</p>}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
