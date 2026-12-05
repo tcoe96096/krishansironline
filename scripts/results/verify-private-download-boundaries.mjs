@@ -23,6 +23,11 @@ globalThis.fetch=async (url,options)=>{
   const nth=calls.filter(c=>c.url.endsWith('/rpc/ksol_result_pdf_manifest')).length;
   return json(mode==='unreleased'||(mode==='revoked'&&nth===2)?null:mode==='wrong-path'?'different/v1/'+digest+'.pdf':key);
  }
+ if(url.endsWith('/rpc/ksol_take_result_download_slot')){
+  assert.equal(headers.get('authorization'),'Bearer synthetic-user');
+  assert.deepEqual(JSON.parse(options.body),{p_attempt_id:attempt,p_expected_version:1});
+  return mode==='slot-error'?json({},503):json(mode!=='rate-limited');
+ }
  if(url.includes('/storage/v1/object/authenticated/result-cards-private/')){
   assert.equal(headers.get('authorization'),'Bearer synthetic-service');
   assert.ok(url.endsWith(key));
@@ -40,7 +45,7 @@ enabled=false;assert.equal((await request()).status,423);assert.equal(calls.leng
 assert.equal((await request({requestOrigin:'https://untrusted.example.invalid'})).status,403);assert.equal(calls.length,0);
 assert.equal((await request({auth:false})).status,401);assert.equal(calls.length,0);
 assert.equal((await request({body:{attemptId:attempt,expectedVersion:0}})).status,400);assert.equal(calls.length,0);
-for(const [scenario,status,expectedCalls] of [['invalid-user',401,1],['unreleased',404,2],['wrong-path',404,2],['wrong-mime',503,3],['corrupt',503,3],['revoked',404,4],['success',200,4]]){
+for(const [scenario,status,expectedCalls] of [['invalid-user',401,1],['unreleased',404,2],['wrong-path',404,2],['slot-error',503,3],['rate-limited',429,3],['wrong-mime',503,4],['corrupt',503,4],['revoked',404,5],['success',200,5]]){
  mode=scenario;const response=await request();assert.equal(response.status,status,scenario);assert.equal(calls.length,expectedCalls,scenario);
  if(scenario==='success'){
   assert.equal(response.headers.get('content-type'),'application/pdf');
