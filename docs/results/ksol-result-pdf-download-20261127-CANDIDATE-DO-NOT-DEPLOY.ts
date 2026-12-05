@@ -142,6 +142,14 @@ Deno.serve(async (req: Request) => {
       parts[1] !== `v${version}` || !DIGEST_PDF_RE.test(parts[2])) {
     return respond(404, { error: "Result not available" }, origin);
   }
+  // Consume a recipient-only quota slot after the manifest has authorized access.
+  const slot = await callJson(`${base}/rest/v1/rpc/ksol_take_result_download_slot`, {
+    method: "POST",
+    headers: { apikey: anonKey, Authorization: authorization, "Content-Type": "application/json" },
+    body: JSON.stringify({p_attempt_id: attemptId, p_expected_version: version}),
+  }).catch(() => ({ok:false,data:null}));
+  if (!slot.ok) return respond(503, {error:"Result access unavailable"}, origin);
+  if (slot.data !== true) return respond(429, {error:"Please retry in one minute"}, origin);
   const encodedPath = parts.map(encodeURIComponent).join("/");
   // Never issue a reusable signed Storage URL: revocation must be checked
   // through the caller's JWT on EVERY fresh PDF request.
