@@ -58,6 +58,32 @@ def save(rows):
     tmp.write_text(PREFIX+json.dumps(rows,ensure_ascii=False,indent=2)+";\n",encoding="utf-8")
     tmp.replace(OUTPUT)
 
+def select_candidates(groups,now,limit=60):
+    """Give recent releases priority, then rotate across month, language and topic."""
+    if limit<=0: return []
+    todo=sorted(groups,key=lambda k:(k[2],k[1],k[0]),reverse=True)
+    recent=todo[:min(12,limit)]
+    buckets={}
+    for key in todo[len(recent):]:
+        category=groups[key][0]["category"]
+        buckets.setdefault((key[2][:7],key[1],category),[]).append(key)
+    if not buckets: return recent
+    slot=now.date().toordinal()*24+now.hour
+    order=sorted(buckets)
+    shift=slot%len(order)
+    order=order[shift:]+order[:shift]
+    # Rotate within each bucket too, so unparseable releases cannot block older records.
+    for k in order:
+        values=buckets[k]
+        offset=slot%len(values)
+        buckets[k]=values[offset:]+values[:offset]
+    result=list(recent)
+    for i in range(max(map(len,buckets.values()))):
+        for k in order:
+            if i<len(buckets[k]): result.append(buckets[k][i])
+            if len(result)>=limit: return result[:limit]
+    return result[:limit]
+
 def main():
     rows=load(OUTPUT,MARKER)
     from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -70,10 +96,9 @@ def main():
             url=item["sourceLinks"].get(lang)
             if not url or item["summary"][lang]!=DEFAULT[lang]: continue
             groups.setdefault((url,lang,item["date"]),[]).append(item)
-    todo=list(groups)
-    if not todo: return
-    offset=(datetime.now(IST).date().toordinal()*48)%len(todo)
-    candidates=list(dict.fromkeys(todo[:12]+(todo[offset:]+todo[:offset])[:48]))
+    if not groups: return
+    candidates=select_candidates(groups,datetime.now(IST))
+    print(f"Selected {len(candidates)} of {len(groups)} missing dated source excerpts.",flush=True)
     def read(key):
         url,lang,date=key
         source=official_url(url)
@@ -104,7 +129,16 @@ def self_test():
     assert excerpt(page,"en","2026-12-05","1234567").startswith(LABEL["en"])
     assert excerpt(page,"en","2026-12-04","1234567") is None
     assert excerpt(page,"en","2026-12-05","9999999") is None
-    print("Official excerpt date, release ID and length validation passed.")
+    sample={(f"https://www.pib.gov.in/{topic}/{i}",lang,f"2026-{month:02d}-05"):[{"category":topic}]
+            for month in range(6,13) for lang in ("en","hi") for topic in ("National","Sports")
+            for i in range(5)}
+    selected=select_candidates(sample,datetime(2026,12,5,7),60)
+    assert len(selected)==60 and len(set(selected))==60
+    assert {k[2][:7] for k in selected}=={f"2026-{m:02d}" for m in range(6,13)}
+    assert {k[1] for k in selected}=={"en","hi"}
+    assert not select_candidates({},datetime(2026,12,5,7))
+    assert select_candidates(sample,datetime(2026,12,5,7),1)==selected[:1]
+    print("Official excerpt date, release ID, length and balanced archive selection checks passed.")
 if __name__=="__main__":
     import sys
     if "--self-test" in sys.argv: self_test()
