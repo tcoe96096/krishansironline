@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { DAILY_AFFAIRS, type DailyAffair } from '../data/dailyCurrentAffairs';
 import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
+import { MACHINE_TRANSLATIONS } from '../data/machineTranslatedAffairs';
 import { GK_ENTRIES, type GKEntry } from '../data/generalAwareness';
 import { AUTOMATIC_QUESTIONS, type AutomaticQuestion } from '../data/automaticAwareness';
 import { OBSERVANCE_GK } from '../data/observanceGK';
@@ -88,16 +89,22 @@ export const CurrentAffairsView: React.FC = () => {
   const [date, setDate] = useState('latest');
   const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(30);
-  type DisplayAffair = DailyAffair & {automatic?: true;languages?: ('en'|'hi')[];sourceLinks?: {en?: string;hi?: string}};
+  type DisplayAffair = DailyAffair & {automatic?: true;languages?: ('en'|'hi')[];sourceLinks?: {en?: string;hi?: string};machineTranslated?: boolean};
   const curatedIds = new Set(DAILY_AFFAIRS.map(item=>item.id));
   const [allSourceLanguages,setAllSourceLanguages] = useState(false);
+  const [includeMachine,setIncludeMachine] = useState(false);
   // PIB uses different release IDs for different language versions. Prefer the selected
   // official language; do not claim unverified cross-language matches or translations.
   const currentSourceLanguage = en?'en':'hi';
   const seenOfficialLinks = new Set<string>();
-  const automaticItems = AUTOMATIC_AFFAIRS.filter(item=>{
-    if(curatedIds.has(item.id)||(!allSourceLanguages&&!item.languages.includes(currentSourceLanguage)))return false;
-    const key = item.sourceLinks.en || item.sourceLinks.hi || item.sourceUrl;
+  const translatedItems: DisplayAffair[] = AUTOMATIC_AFFAIRS.map(item=>{
+    const machine=MACHINE_TRANSLATIONS[item.id];
+    if(!includeMachine||!machine||machine.language!==currentSourceLanguage||item.languages.includes(currentSourceLanguage)||item.languages.length!==1||machine.original!==item.title[item.languages[0]])return item;
+    return {...item,title:{...item.title,[currentSourceLanguage]:machine.title},machineTranslated:true};
+  });
+  const automaticItems = translatedItems.filter(item=>{
+    if(curatedIds.has(item.id)||(!allSourceLanguages&&!item.machineTranslated&&!item.languages?.includes(currentSourceLanguage)))return false;
+    const key = item.sourceLinks?.en || item.sourceLinks?.hi || item.sourceUrl;
     if(seenOfficialLinks.has(key))return false;
     seenOfficialLinks.add(key);
     return true;
@@ -143,7 +150,7 @@ export const CurrentAffairsView: React.FC = () => {
     add('h1','KSOL — Current Affairs & General Awareness');
     add('p',(en?'Revision notes: ':'रिवीजन नोट्स: ')+(date==='all'?(en?'Full archive':'पूरा संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):''));
     add('p','krishansir.online');
-    for(const item of filtered){const el=doc.createElement('article');doc.body.appendChild(el);add('h2',(en?item.title.en:item.title.hi)+' — '+item.date,el);add('p',en?item.summary.en:item.summary.hi,el);const link=doc.createElement('a');link.href=item.sourceUrl;link.textContent=item.source;el.appendChild(link);}
+    for(const item of filtered){const el=doc.createElement('article');doc.body.appendChild(el);add('h2',(en?item.title.en:item.title.hi)+' — '+item.date+(item.machineTranslated?(en?' (Unreviewed machine translation)':' (असमीक्षित मशीन अनुवाद)'):''),el);add('p',en?item.summary.en:item.summary.hi,el);const link=doc.createElement('a');link.href=item.sourceUrl;link.textContent=item.source;el.appendChild(link);}
     const btn=doc.createElement('button');btn.textContent=en?'Print / Save as PDF':'प्रिंट / PDF सहेजें';btn.onclick=()=>win.print();doc.body.prepend(btn);
     win.focus();
   };
@@ -167,6 +174,7 @@ export const CurrentAffairsView: React.FC = () => {
           <input type="checkbox" checked={allSourceLanguages} onChange={e=>{setAllSourceLanguages(e.target.checked);setDate('latest');setLimit(30);}}/>
           {en?'Include official headlines in other languages':'अन्य भाषा के सरकारी समाचार भी दिखाएं'}
         </label>}
+        {!isGK && <label className="flex items-center gap-2 text-xs text-slate-600 mb-2"><input type="checkbox" checked={includeMachine} onChange={e=>{setIncludeMachine(e.target.checked);setDate('latest');setLimit(30);}}/>{en?'Include unreviewed machine translations (check official source)':'मशीन अनुवाद भी दिखाएं (मूल स्रोत से पुष्टि करें)'}</label>}
         {!isGK && <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-slate-200/70 rounded-xl p-1 mb-3" role="group" aria-label={en ? 'Select edition' : 'संस्करण चुनें'}>
           {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg min-h-10 py-2 px-1 text-xs sm:text-sm font-bold break-words ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
         </div>}
@@ -225,7 +233,7 @@ export const CurrentAffairsView: React.FC = () => {
                 <span className="px-2 py-1 rounded bg-sky-50 text-sky-800 font-semibold">{label ? label[en ? 1 : 2] : item.category}</span>
                 <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{item.date}</span>
               </div>
-              {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{en?'Official RSS · automatic headline':'सरकारी RSS · स्वतः संग्रहित शीर्षक'}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
+              {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{en?'Official RSS · automatic headline':'सरकारी RSS · स्वतः संग्रहित शीर्षक'}{item.machineTranslated?(en?' · Machine translation, not reviewed':' · मशीन अनुवाद, असमीक्षित'):item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
               <h3 className="font-bold text-slate-900 leading-snug">{en ? item.title.en : item.title.hi}</h3>
               <p className="text-sm text-slate-700 leading-relaxed">{en ? item.summary.en : item.summary.hi}</p>
               {item.eventDate && item.eventDate !== item.date && <p className="text-xs text-slate-500">{en ? 'Event date: ' : 'घटना की तारीख: '}{item.eventDate}</p>}
