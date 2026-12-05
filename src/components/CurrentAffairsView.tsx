@@ -152,6 +152,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
   type DisplayAffair = DailyAffair & {automatic?: true;languages?: ('en'|'hi')[];sourceLinks?: {en?: string;hi?: string}};
   const [allSourceLanguages,setAllSourceLanguages] = useState(()=>!!sharedNews);
   const [detailOnly,setDetailOnly] = useState(false);
+  const [bilingual,setBilingual]=useState(false);
   // PIB uses different release IDs for different language versions. Prefer the selected
   // official language; do not claim unverified cross-language matches or translations.
   const currentSourceLanguage = en?'en':'hi';
@@ -172,8 +173,9 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
   const periods = useMemo(()=>[...new Set(newsPeriods.values())],[newsPeriods]);
   const activePeriod = date === 'latest' || (date!=='all'&&!periods.includes(date)) ? periods[0] : date;
   const sourceLanguage=(item:DisplayAffair): 'en'|'hi'=>item.automatic&&!item.languages?.includes(currentSourceLanguage)?(item.languages?.[0]||currentSourceLanguage):currentSourceLanguage;
-  const sourceLink=(item:DisplayAffair)=>item.automatic?officialReleaseLink(item.sourceLinks?.[sourceLanguage(item)]||item.sourceUrl,sourceLanguage(item)):item.sourceUrl;
-  const hasDetails=(item:DisplayAffair)=>!item.automatic||item.summary[sourceLanguage(item)].startsWith(sourceLanguage(item)==='en'?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ');
+  const hasLanguage=(item:DisplayAffair,lang:'en'|'hi')=>!item.automatic||Boolean(item.languages?.includes(lang)&&item.sourceLinks?.[lang]);
+  const sourceLink=(item:DisplayAffair,lang:'en'|'hi'=sourceLanguage(item))=>item.automatic?officialReleaseLink(item.sourceLinks?.[lang]||item.sourceUrl,lang):item.sourceUrl;
+  const hasDetails=(item:DisplayAffair,lang:'en'|'hi'=sourceLanguage(item))=>!item.automatic||item.summary[lang].startsWith(lang==='en'?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ');
   const editionItems = useMemo(()=>items.filter(item=>(calendarDate?item.date===calendarDate:date==='all'||newsPeriods.get(item.date)===activePeriod)&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage,calendarDate]);
   // Count deduplicated news and actual represented dates rather than claiming complete archive coverage.
   const archiveCoverage=useMemo(()=>{
@@ -344,6 +346,17 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
         if(item.eventDate&&item.eventDate!==item.date)add('p',(en?'Event date: ':'घटना की तिथि: ')+item.eventDate,el,'meta');
         if(!item.automatic)add('p',(en?'Exam relevance: ':'परीक्षा उपयोगिता: ')+item.relevance[lang],el);
         source(sourceLink(item),(en?'Source: ':'स्रोत: ')+item.source,el);
+        if(bilingual){
+          const otherLang=lang==='en'?'hi':'en';
+          const translation=add('div','',el);translation.lang=otherLang;
+          add('p',otherLang==='en'?'English':'हिंदी',translation,'meta');
+          if(hasLanguage(item,otherLang)){
+            add('h3',item.title[otherLang],translation);
+            if(hasDetails(item,otherLang))add('p',item.summary[otherLang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''),translation);
+            else add('p',otherLang==='en'?'Official headline only':'केवल आधिकारिक शीर्षक',translation,'meta');
+            source(sourceLink(item,otherLang),otherLang==='en'?'Original source':'मूल स्रोत',translation);
+          }else add('p',otherLang==='en'?'Verified English version unavailable':'सत्यापित हिंदी संस्करण उपलब्ध नहीं',translation,'meta');
+        }
       }
     }
     if(pdfQuestions.length){
@@ -391,6 +404,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
           <input type="checkbox" checked={allSourceLanguages} onChange={e=>{setAllSourceLanguages(e.target.checked);setDate('latest');setLimit(30);}}/>
           {en?'Include official headlines in other languages':'अन्य भाषा के सरकारी समाचार भी दिखाएं'}
         </label>}
+        {!isGK&&<label className="flex items-center gap-2 text-xs text-slate-600 mb-2"><input type="checkbox" checked={bilingual} onChange={e=>{setBilingual(e.target.checked);}}/>{en?'Read verified Hindi + English together':'सत्यापित हिंदी + अंग्रेजी साथ पढ़ें'}</label>}
         {!isGK&&<label className="flex items-center gap-2 text-xs text-slate-600 mb-2"><input type="checkbox" checked={detailOnly} onChange={e=>{setDetailOnly(e.target.checked);setLimit(30);}}/>{en?'Only updates with summaries or official excerpts':'केवल सारांश या मूल सरकारी विवरण सहित समाचार'}</label>}
         {!isGK && <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-slate-200/70 rounded-xl p-1 mb-3" role="group" aria-label={en ? 'Select edition' : 'संस्करण चुनें'}>
           {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{if(onSectionChange&&mode==='news'){onSectionChange(e.key);return;}setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg min-h-10 py-2 px-1 text-xs sm:text-sm font-bold break-words ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
@@ -487,6 +501,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
           {filtered.slice(0,limit).map(item => {
             const label = categories.find(c=>c[0]===item.category);
             const lang=sourceLanguage(item);
+            const otherLang=lang==='en'?'hi':'en';
             return <article lang={lang} key={item.id} className="min-w-0 bg-white rounded-xl border border-slate-200 border-l-[3px] border-l-sky-700 p-3 sm:p-3.5 flex flex-col gap-2">
               <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-500">
                 <span className="px-2 py-1 rounded bg-sky-50 text-sky-800 font-semibold">{label ? label[en ? 1 : 2] : item.category}</span>
@@ -495,6 +510,10 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
               {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{hasDetails(item)?(en?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(en?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक')}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
               <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug break-words">{item.title[lang]}</h3>
               {(!item.automatic||hasDetails(item))&&<p className="text-sm text-slate-700 leading-relaxed break-words">{item.automatic?item.summary[lang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''):item.summary[lang]}</p>}
+              {bilingual&&<div className="rounded-lg border border-sky-100 bg-sky-50/60 p-2.5 space-y-1" lang={otherLang}>
+                <p className="text-[11px] font-bold text-sky-800">{otherLang==='en'?'English':'हिंदी'}</p>
+                {hasLanguage(item,otherLang)?<><h4 className="text-sm font-bold text-slate-900 break-words">{item.title[otherLang]}</h4>{hasDetails(item,otherLang)?<p className="text-sm leading-relaxed text-slate-700 break-words">{item.summary[otherLang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,'')}</p>:<p className="text-xs text-slate-500">{otherLang==='en'?'Official headline only':'केवल आधिकारिक शीर्षक'}</p>}<a href={sourceLink(item,otherLang)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center gap-1 text-xs font-semibold text-sky-900 underline">{otherLang==='en'?'Original source':'मूल स्रोत'} <ExternalLink aria-hidden="true" className="h-3.5 w-3.5"/></a></>:<p className="text-xs text-slate-500">{otherLang==='en'?'Verified English version unavailable':'सत्यापित हिंदी संस्करण उपलब्ध नहीं'}</p>}
+              </div>}
               {item.eventDate && item.eventDate !== item.date && <p className="text-xs text-slate-500">{en ? 'Event date: ' : 'घटना की तारीख: '}{item.eventDate}</p>}
               {!item.automatic&&<details className="rounded-lg bg-amber-50 px-2.5 py-2 text-xs text-amber-950"><summary className="cursor-pointer font-bold">{en?'Exam relevance':'परीक्षा उपयोगिता'}</summary><p className="mt-1">{en?item.relevance.en:item.relevance.hi}</p></details>}
               <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2">
