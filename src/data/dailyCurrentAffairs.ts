@@ -10,6 +10,106 @@ export type DailyAffair = Omit<CurrentAffairItem, 'category'> & {
 // Verified source-linked educational summaries. Preserve earlier items and deduplicate by id/source URL.
 export const DAILY_AFFAIRS: DailyAffair[] = [
   {
+    "id": "pib-2346002",
+    "date": "2026-12-05",
+    "eventDate": "2026-12-05",
+    "category": "Education & Science",
+    "title": {
+      "en": "23 additional quantum teaching laboratories launched",
+      "hi": "23 अतिरिक्त क्वांटम शिक्षण प्रयोगशालाएँ शुरू"
+    },
+    "summary": {
+      "en": "Under the National Quantum Mission, 23 undergraduate teaching laboratories were launched, taking the total to 46 across 17 states and two union territories.",
+      "hi": "राष्ट्रीय क्वांटम मिशन के अंतर्गत स्नातक स्तर की 23 शिक्षण प्रयोगशालाएँ शुरू हुईं। अब 17 राज्यों और दो केंद्रशासित प्रदेशों में इनकी कुल संख्या 46 है।"
+    },
+    "relevance": {
+      "en": "National Quantum Mission and research skills.",
+      "hi": "राष्ट्रीय क्वांटम मिशन एवं अनुसंधान कौशल।"
+    },
+    "source": "PIB — Ministry of Science & Technology",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346002&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2346003",
+    "date": "2026-12-05",
+    "eventDate": "2026-12-05",
+    "category": "Economy",
+    "title": {
+      "en": "Steel output and consumption rise",
+      "hi": "इस्पात उत्पादन एवं खपत में वृद्धि"
+    },
+    "summary": {
+      "en": "The Ministry of Steel reported 113.5 million tonnes of crude steel output in April–November 2026, up 2.8% year-on-year. Finished steel consumption rose 7.6% to 113.4 million tonnes.",
+      "hi": "इस्पात मंत्रालय के अनुसार अप्रैल–नवंबर 2026 में कच्चे इस्पात का उत्पादन 2.8 प्रतिशत बढ़कर 113.5 मिलियन टन और तैयार इस्पात की खपत 7.6 प्रतिशत बढ़कर 113.4 मिलियन टन रही।"
+    },
+    "relevance": {
+      "en": "Industrial growth and core sectors.",
+      "hi": "औद्योगिक वृद्धि एवं आधारभूत क्षेत्र।"
+    },
+    "source": "PIB — Ministry of Steel",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346003&lang=2&reg=48"
+  },
+  {
+    "id": "pib-2346015",
+    "date": "2026-12-05",
+    "eventDate": "2026-12-04",
+    "category": "National",
+    "title": {
+      "en": "Project Himank marks 42nd raising day",
+      "hi": "प्रोजेक्ट हिमांक का 42वाँ स्थापना दिवस"
+    },
+    "summary": {
+      "en": "The Border Roads Organisation's Project Himank marked its 42nd raising day at Leh on 4 December. It develops and maintains infrastructure in the northern frontier region.",
+      "hi": "सीमा सड़क संगठन के प्रोजेक्ट हिमांक ने 4 दिसंबर को लेह में अपना 42वाँ स्थापना दिवस मनाया। यह उत्तरी सीमावर्ती क्षेत्र में आधारभूत संरचना का विकास और रखरखाव करता है।"
+    },
+    "relevance": {
+      "en": "BRO and Himalayan infrastructure.",
+      "hi": "सीमा सड़क संगठन एवं हिमालयी आधारभूत संरचना।"
+    },
+    "source": "PIB — Ministry of Defence",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2346015&lang=1&reg=3"
+  },
+  {
+    "id": "pib-2346067",
+    "date": "2026-12-05",
+    "eventDate": "2026-12-05",
+    "category": "Sports",
+    "title": {
+      "en": "Hornbill Grand Slam Pickleball Championship",
+      "hi": "हॉर्नबिल ग्रैंड स्लैम पिकलबॉल चैंपियनशिप"
+    },
+    "summary": {
+      "en": "At the championship in Kohima, the Union Minister of State for Youth Affairs and Sports highlighted the need to promote emerging sports.",
+      "hi": "कोहिमा में आयोजित चैंपियनशिप में केंद्रीय युवा कार्यक्रम एवं खेल राज्य मंत्री ने उभरते खेलों को प्रोत्साहित करने की आवश्यकता पर बल दिया।"
+    },
+    "relevance": {
+      "en": "Emerging sports and Nagaland.",
+      "hi": "उभरते खेल एवं नागालैंड।"
+    },
+    "source": "PIB — Ministry of Youth Affairs & Sports",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346067&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2345957",
+    "date": "2026-12-05",
+    "eventDate": "2026-12-05",
+    "category": "Education & Science",
+    "title": {
+      "en": "74th convocation of Panjab University",
+      "hi": "पंजाब विश्वविद्यालय का 74वाँ दीक्षांत समारोह"
+    },
+    "summary": {
+      "en": "The Vice-President attended the university's 74th convocation in Chandigarh and urged graduates to contribute to India's development.",
+      "hi": "उपराष्ट्रपति ने चंडीगढ़ में विश्वविद्यालय के 74वें दीक्षांत समारोह में भाग लिया और स्नातकों से भारत के विकास में योगदान देने का आह्वान किया।"
+    },
+    "relevance": {
+      "en": "Higher education and constitutional offices.",
+      "hi": "उच्च शिक्षा एवं संवैधानिक पद।"
+    },
+    "source": "PIB — Vice President's Secretariat",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2345957&lang=2&reg=48"
+  },
+  {
     "id": "pib-2346017",
     "date": "2026-12-05",
     "eventDate": "2026-12-05",
@@ -28,6 +128,26 @@ export const DAILY_AFFAIRS: DailyAffair[] = [
     },
     "source": "PIB — Ministry of Agriculture",
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2346017&lang=2&reg=48"
+  },
+  {
+    "id": "pib-2345865",
+    "date": "2026-12-04",
+    "eventDate": "2026-12-04",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "61st DGsP/IGsP conference inaugurated",
+      "hi": "61वें पुलिस महानिदेशक एवं महानिरीक्षक सम्मेलन का उद्घाटन"
+    },
+    "summary": {
+      "en": "The Union Home Minister inaugurated the conference at Tirupati, Andhra Pradesh, on 4 December. Its theme connects self-reliance with security and justice.",
+      "hi": "केंद्रीय गृह मंत्री ने 4 दिसंबर को आंध्र प्रदेश के तिरुपति में सम्मेलन का उद्घाटन किया। इसकी विषयवस्तु आत्मनिर्भरता, सुरक्षा और न्याय पर केंद्रित है।"
+    },
+    "relevance": {
+      "en": "Internal security and police administration.",
+      "hi": "आंतरिक सुरक्षा एवं पुलिस प्रशासन।"
+    },
+    "source": "PIB — Ministry of Home Affairs",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2345865&lang=1&reg=1"
   },
   {
     "id": "pib-2345795",
