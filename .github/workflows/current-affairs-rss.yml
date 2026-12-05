@@ -49,6 +49,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
       - name: Backfill June to December 2026 official archive
+        env:
+          KSOL_EXPAND_HISTORICAL_ARCHIVE: ${{ vars.KSOL_EXPAND_HISTORICAL_ARCHIVE }}
         timeout-minutes: 8
         continue-on-error: true
         run: python3 scripts/backfill_current_affairs.py
