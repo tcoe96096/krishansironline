@@ -87,10 +87,10 @@ export const CurrentAffairsView: React.FC = () => {
         <div className="mb-5">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-sky-800">
             <Globe className="w-4 h-4" />
-            <span>{en ? 'Educational GK & Events' : 'समसामयिकी एवं सामान्य ज्ञान'}</span>
+            <span>{en ? 'Current Affairs & GK Hub' : 'करेंट अफेयर्स एवं जीके हब'}</span>
             {dates[0] && <span className="text-slate-500">{en ? 'Latest source date: ' : 'नवीनतम स्रोत तिथि: '}{dates[0]}</span>}
           </div>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">{en ? 'Current Affairs' : 'करेंट अफेयर्स'}</h2>
+          <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">{en ? 'Current Affairs & General Awareness' : 'करेंट अफेयर्स एवं सामान्य जागरूकता'}</h2>
           <p className="mt-1 text-sm text-slate-600">{en ? 'Source-linked educational updates for school assemblies and competitive examinations.' : 'विद्यालयी प्रार्थना सभा एवं प्रतियोगी परीक्षाओं के लिए स्रोत सहित उपयोगी समाचार।'}</p>
         </div>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-slate-200/70 rounded-xl p-1 mb-3" role="group" aria-label={en ? 'Select edition' : 'संस्करण चुनें'}>
