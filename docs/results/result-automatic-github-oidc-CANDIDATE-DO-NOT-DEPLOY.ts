@@ -18,10 +18,11 @@ export async function verifyScheduledWorker(token:string,rehearsal=false){
    workflow:payload.workflow_ref===WORKFLOW,
    event:(rehearsal?['push','schedule','workflow_dispatch']:['schedule','workflow_dispatch']).includes(String(payload.event_name)),
    runner:payload.runner_environment==='github-hosted',
-   runId:typeof payload.run_id==='string'&&/^\d+$/.test(payload.run_id)
+   runId:typeof payload.run_id==='string'&&/^\d{1,24}$/.test(payload.run_id),
+   runAttempt:typeof payload.run_attempt==='string'&&/^\d{1,8}$/.test(payload.run_attempt)
   };
   const failed=Object.entries(checks).filter(([,v])=>!v).map(([k])=>k);
-  return {ok:failed.length===0,reason:failed.length?'claim_'+failed.join('_'):'verified'};
+  return failed.length?{ok:false,reason:'claim_'+failed.join('_')}:{ok:true,reason:'verified',runId:payload.run_id,runAttempt:payload.run_attempt,event:payload.event_name};
  }catch(e){
   const code=typeof e?.code==='string'&&/^ERR_[A-Z0-9_]+$/.test(e.code)?e.code:'verification_error';
   return {ok:false,reason:code};
