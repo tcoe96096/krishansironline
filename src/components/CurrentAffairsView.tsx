@@ -3,7 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { DAILY_AFFAIRS, type DailyAffair } from '../data/dailyCurrentAffairs';
 import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
 import { GK_ENTRIES, type GKEntry } from '../data/generalAwareness';
-import { AUTOMATIC_QUESTIONS, type AutomaticQuestion } from '../data/automaticAwareness';
+import { AUTOMATIC_QUESTIONS, officialReleaseLink, type AutomaticQuestion } from '../data/automaticAwareness';
 import { OBSERVANCE_GK } from '../data/observanceGK';
 import { Calendar, Globe, Sparkles } from 'lucide-react';
 
@@ -117,6 +117,7 @@ export const CurrentAffairsView: React.FC = () => {
   const periods = useMemo(()=>[...new Set(newsPeriods.values())],[newsPeriods]);
   const activePeriod = date === 'latest' || (date!=='all'&&!periods.includes(date)) ? periods[0] : date;
   const sourceLanguage=(item:DisplayAffair): 'en'|'hi'=>item.automatic&&!item.languages?.includes(currentSourceLanguage)?(item.languages?.[0]||currentSourceLanguage):currentSourceLanguage;
+  const sourceLink=(item:DisplayAffair)=>item.automatic?officialReleaseLink(item.sourceLinks?.[sourceLanguage(item)]||item.sourceUrl,sourceLanguage(item)):item.sourceUrl;
   const hasDetails=(item:DisplayAffair)=>!item.automatic||item.summary[sourceLanguage(item)].startsWith(sourceLanguage(item)==='en'?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ');
   const editionItems = useMemo(()=>items.filter(item=>(date==='all'||newsPeriods.get(item.date)===activePeriod)&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage]);
   // Count deduplicated news and actual represented dates rather than claiming complete archive coverage.
@@ -206,7 +207,7 @@ export const CurrentAffairsView: React.FC = () => {
       add('h2',item.title[lang]+' — '+item.date,el);
       if(item.automatic)add('p',hasDetails(item)?(lang==='en'?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(lang==='en'?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक'),el);
       add('p',item.summary[lang],el);
-      const link=doc.createElement('a');link.href=item.sourceLinks?.[lang]||item.sourceUrl;link.textContent=item.source;el.appendChild(link);
+      const link=doc.createElement('a');link.href=sourceLink(item);link.textContent=item.source;el.appendChild(link);
     }
     const btn=doc.createElement('button');btn.textContent=en?'Print / Save as PDF':'प्रिंट / PDF सहेजें';btn.onclick=()=>win.print();doc.body.prepend(btn);
     win.focus();
@@ -337,7 +338,7 @@ export const CurrentAffairsView: React.FC = () => {
                 <div className="flex items-center gap-1 font-bold mb-1"><Sparkles className="w-3.5 h-3.5"/>{en ? 'Exam relevance' : 'परीक्षा उपयोगिता'}</div>
                 {en ? item.relevance.en : item.relevance.hi}
               </div>
-              <a className="text-xs text-sky-800 font-semibold underline break-words" href={item.sourceLinks?.[lang]||item.sourceUrl} target="_blank" rel="noopener noreferrer">{en ? 'Source: ' : 'स्रोत: '}{item.source}</a>
+              <a className="text-xs text-sky-800 font-semibold underline break-words" href={sourceLink(item)} target="_blank" rel="noopener noreferrer">{en ? 'Source: ' : 'स्रोत: '}{item.source}</a>
             </article>;
           })}
         </div>
