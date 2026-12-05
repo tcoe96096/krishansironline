@@ -46,13 +46,24 @@ const esc=(v:string)=>v.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&');
 const pattern=(v:string)=>new RegExp('(?<![\\p{L}\\p{M}\\p{N}])'+esc(v)+'(?![\\p{L}\\p{M}\\p{N}])','giu');
 const pair=(v:string):Word=>({en:v,hi:v});
 const hash=(v:string)=>Array.from(v).reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))>>>0,0);
+// Old PIB archive URLs can redirect to a listing with no article. Keep the
+// exact official release ID and original source language on the detail page.
+export function officialReleaseLink(raw:string,language:Lang):string{
+ try{
+  const url=new URL(raw);
+  if(!['https:','http:'].includes(url.protocol)||!['pib.gov.in','www.pib.gov.in'].includes(url.hostname)||url.username||url.password||url.port)return raw;
+  const ids=Array.from(url.searchParams.entries()).filter(([key])=>key.toLowerCase()==='prid').map(([,value])=>value);
+  if(ids.length!==1||!/^\d{4,12}$/.test(ids[0]))return raw;
+  return 'https://www.pib.gov.in/PressReleseDetailm.aspx?PRID='+ids[0]+'&lang='+(language==='en'?'1':'2')+'&reg=48';
+ }catch{return raw;}
+}
 export function buildAutomaticQuestions():AutomaticQuestion[]{
  const out:AutomaticQuestion[]=[];
  const seen=new Set<string>();
  for(const item of AUTOMATIC_AFFAIRS){
   for(const language of item.languages){
    const title=item.title[language];
-   const source=item.sourceLinks[language]||item.sourceUrl;
+   const source=officialReleaseLink(item.sourceLinks[language]||item.sourceUrl,language);
    const signature=language+'|'+source;
    if(seen.has(signature))continue;
    // A long or truncated headline does not disqualify an independently verified excerpt.
