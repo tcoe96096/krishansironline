@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Backfill dated official PIB archive listings, with bounded, repeatable batches."""
 import calendar
+import argparse
 import http.cookiejar
 import json
 import re
@@ -86,6 +87,28 @@ def choose_month(page,month):
                 return name,val
     raise ValueError("Month selector not found; selectors: "+", ".join(page.selects))
 
+def select_year(page,year):
+    for name,info in page.selects.items():
+        opts=info["options"]
+        labels={label for _,label,_ in opts}
+        if "year" not in name.lower() and not any(re.fullmatch(r"20\d{2}",v) for v in labels):
+            continue
+        for val,label,selected in opts:
+            if label==str(year): return name,val,selected
+    raise ValueError("Year selector not found; refusing to assume historical year")
+
+def post_selection(opener,url,page,name,value):
+    fields=dict(page.hidden)
+    for field,info in page.selects.items():
+        opts=info["options"]
+        if opts: fields[field]=next((v for v,_,selected in opts if selected),opts[0][0])
+    fields[name]=value
+    change=page.selects[name]["change"]
+    target=re.search(r"__doPostBack\(['\"]([^'\"]+)",change)
+    fields["__EVENTTARGET"]=target.group(1) if target else name
+    fields["__EVENTARGUMENT"]=""
+    return fetch(opener,url,fields)
+
 def post_month(opener,url,page,month):
     name,value=choose_month(page,month)
     fields=dict(page.hidden)
@@ -128,6 +151,11 @@ def main():
     rows={x["id"]:x for x in old}
     titles={(x["date"],lang,norm(x["title"][lang])) for x in old for lang in x["languages"]}
     added=0
+    # Persist each completed batch before the next network operation.
+    def checkpoint():
+        temp=OUTPUT.with_suffix(".backfill.tmp")
+        temp.write_text(PREFIX+json.dumps(sorted(rows.values(),key=lambda x:(x["date"],x["id"]),reverse=True),ensure_ascii=False,indent=2)+";\n",encoding="utf-8")
+        temp.replace(OUTPUT)
     # Keep this initial six-month campaign fixed. Use small, incremental batches.
     for lang,n in (("en",1),("hi",2)):
         for month in range(6,13):
@@ -136,7 +164,12 @@ def main():
             try:
                 opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
                 page=fetch(opener,url)
-                if month!=datetime.now(IST).month: page=post_month(opener,url,page,month)
+                # Always select 2026 explicitly if the current year changes.
+                if datetime.now(IST).year!=2026:
+                    year_name,year_value,selected=select_year(page,2026)
+                    if not selected: page=post_selection(opener,url,page,year_name,year_value)
+                if month!=datetime.now(IST).month or datetime.now(IST).year!=2026:
+                    page=post_month(opener,url,page,month)
                 candidates=dated_rows(page,lang,key)
                 print(f"{key} {lang}: {len(candidates)} matching dated official entries",flush=True)
                 if not candidates:
@@ -160,12 +193,25 @@ def main():
                         added+=1
                         if count>=100: break
                     if count>=100: break
+                if count: checkpoint()
                 print(f"{key} {lang}: added {count}",flush=True)
                 time.sleep(1)
             except Exception as exc:
                 print(f"WARNING: {key} {lang}: {exc}",file=sys.stderr,flush=True)
-    if added:
-        OUTPUT.write_text(PREFIX+json.dumps(sorted(rows.values(),key=lambda x:(x["date"],x["id"]),reverse=True),ensure_ascii=False,indent=2)+";\n",encoding="utf-8")
+    if added: checkpoint()
     print(f"Backfill added {added}; total automatic records {len(rows)}.",flush=True)
     if not added: print("No new dated records. Inspect month coverage and warnings.")
-if __name__=="__main__": main()
+def self_test():
+    page=ArchivePage()
+    page.feed('<select name="month"><option value="6">June</option><option value="12" selected>December</option></select><select name="year"><option value="2026" selected>2026</option><option value="2027">2027</option></select><ul><li><a href="/PressReleasePage.aspx?PRID=1234567">National science education announcement</a> Posted on: 05 Jun 2026</li><li><a href="/PressReleasePage.aspx?PRID=1234568">Old science education announcement</a> Posted on: 04 Jun 2026</li></ul>')
+    assert choose_month(page,6)==("month","6")
+    assert select_year(page,2026)==("year","2026",True)
+    assert list(dated_rows(page,"en","2026-06"))==["pib-1234567"]
+    assert not dated_rows(page,"en","2026-07")
+    print("Archive month, year and exact six-month date checks passed.")
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--self-test",action="store_true")
+    args=parser.parse_args()
+    if args.self_test: self_test()
+    else: main()
