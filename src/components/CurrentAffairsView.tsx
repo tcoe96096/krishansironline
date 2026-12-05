@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { DAILY_AFFAIRS } from '../data/dailyCurrentAffairs';
+import { DAILY_AFFAIRS, type DailyAffair } from '../data/dailyCurrentAffairs';
+import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
 import { GK_ENTRIES } from '../data/generalAwareness';
 import { Calendar, Globe, Sparkles } from 'lucide-react';
 
@@ -84,7 +85,9 @@ export const CurrentAffairsView: React.FC = () => {
   const [date, setDate] = useState('latest');
   const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(30);
-  const items = [...DAILY_AFFAIRS].sort((a,b) => b.date.localeCompare(a.date));
+  type DisplayAffair = DailyAffair & {automatic?: true;languages?: ('en'|'hi')[];sourceLinks?: {en?: string;hi?: string}};
+  const curatedIds = new Set(DAILY_AFFAIRS.map(item=>item.id));
+  const items: DisplayAffair[] = [...DAILY_AFFAIRS,...AUTOMATIC_AFFAIRS.filter(item=>!curatedIds.has(item.id))].sort((a,b) => b.date.localeCompare(a.date));
   const dates = [...new Set(items.map(item => item.date))];
   const periods = [...new Set(items.map(item => periodKey(item.date, edition)))];
   const activePeriod = date === 'latest' ? periods[0] : date;
@@ -126,6 +129,7 @@ export const CurrentAffairsView: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-sky-800">
             <Globe className="w-4 h-4" />
             <span>{en ? 'Current Affairs & GK Hub' : 'करेंट अफेयर्स एवं जीके हब'}</span>
+            <span className="text-slate-500">{en?'Official RSS archive: ':'सरकारी RSS संग्रह: '}{AUTOMATIC_AFFAIRS.length}</span>
             {dates[0] && <span className="text-slate-500">{en ? 'Latest source date: ' : 'नवीनतम स्रोत तिथि: '}{dates[0]}</span>}
           </div>
           <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">{en ? 'Current Affairs & General Awareness' : 'करेंट अफेयर्स एवं सामान्य जागरूकता'}</h2>
@@ -182,6 +186,7 @@ export const CurrentAffairsView: React.FC = () => {
                 <span className="px-2 py-1 rounded bg-sky-50 text-sky-800 font-semibold">{label ? label[en ? 1 : 2] : item.category}</span>
                 <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{item.date}</span>
               </div>
+              {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{en?'Official RSS · automatic headline':'सरकारी RSS · स्वतः संग्रहित शीर्षक'}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
               <h3 className="font-bold text-slate-900 leading-snug">{en ? item.title.en : item.title.hi}</h3>
               <p className="text-sm text-slate-700 leading-relaxed">{en ? item.summary.en : item.summary.hi}</p>
               {item.eventDate && item.eventDate !== item.date && <p className="text-xs text-slate-500">{en ? 'Event date: ' : 'घटना की तारीख: '}{item.eventDate}</p>}
@@ -189,7 +194,7 @@ export const CurrentAffairsView: React.FC = () => {
                 <div className="flex items-center gap-1 font-bold mb-1"><Sparkles className="w-3.5 h-3.5"/>{en ? 'Exam relevance' : 'परीक्षा उपयोगिता'}</div>
                 {en ? item.relevance.en : item.relevance.hi}
               </div>
-              <a className="text-xs text-sky-800 font-semibold underline break-words" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{en ? 'Source: ' : 'स्रोत: '}{item.source}</a>
+              <a className="text-xs text-sky-800 font-semibold underline break-words" href={item.sourceLinks?.[en?'en':'hi']||item.sourceUrl} target="_blank" rel="noopener noreferrer">{en ? 'Source: ' : 'स्रोत: '}{item.source}</a>
             </article>;
           })}
         </div>
