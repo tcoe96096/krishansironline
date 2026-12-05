@@ -91,8 +91,7 @@ BEGIN
     'aggregatePercentage',pg_catalog.round(100*v_score/v_max,1)
   );
 END;
-$function$
-
+$function$;
 REVOKE ALL ON FUNCTION public.ksol_worker_result_snapshot(uuid,uuid) FROM PUBLIC,anon,authenticated,service_role;
 GRANT EXECUTE ON FUNCTION public.ksol_worker_result_snapshot(uuid,uuid) TO service_role;
 ALTER TABLE private.ksol_result_auto_queue ADD COLUMN prepared_sha256 text CHECK(prepared_sha256 ~ '^[0-9a-f]{64}$'),
