@@ -1,0 +1,80 @@
+name: Independent Current Affairs Translation
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/current-affairs-translation.yml'
+      - 'scripts/translate_current_affairs.py'
+permissions: {}
+concurrency:
+  group: ksol-current-affairs-translation
+  cancel-in-progress: false
+jobs:
+  translate:
+    if: github.ref == 'refs/heads/main' && vars.KSOL_RSS_ENABLED != 'false' && vars.KSOL_TRANSLATION_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU inference libraries
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          python -m pip install transformers==4.57.3 sentencepiece==0.2.1 sacremoses==0.1.1
+      - name: Generate translations with local model
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+        run: python scripts/translate_current_affairs.py generate /tmp/candidate.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: translation-candidates
+          path: /tmp/candidate.json
+          retention-days: 1
+  publish:
+    needs: translate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: translation-candidates
+          path: /tmp/ksol-translation
+      - name: Validate and merge against current archive
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth=1 origin main
+            git checkout --detach --force FETCH_HEAD
+            python3 scripts/translate_current_affairs.py publish /tmp/ksol-translation/candidate.json
+            if git diff --quiet -- src/data/machineTranslatedAffairs.ts; then
+              exit 0
+            fi
+            git add src/data/machineTranslatedAffairs.ts
+            git commit -m "Add labelled current affairs machine translations"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
+      - name: Trigger website publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
