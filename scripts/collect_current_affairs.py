@@ -208,6 +208,22 @@ def collect():
              "relevance":{"en":"Automatically collected official headline; topic classification is rule-based.","hi":"स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"},
              "source":"PIB — official RSS","sourceUrl":first["url"],"automatic":True,
              "languages":sorted(pair),"sourceLinks":{lang:pair[lang]["url"] for lang in sorted(pair)}}
+        if prior:
+            # The daily feed may use a different URL for the same release.
+            # Preserve verified language pair and source excerpts, rather than
+            # replacing historical metadata with the initial headline defaults.
+            if prior["date"]!=row["date"]:
+                print("Conflicting archived date; skipping",key)
+                continue
+            for lang in prior["languages"]:
+                row["title"][lang]=prior["title"][lang]
+                row["sourceLinks"][lang]=prior["sourceLinks"][lang]
+                row["summary"][lang]=prior["summary"][lang]
+            row["languages"]=sorted(set(prior["languages"])|set(row["languages"]))
+            row["sourceUrl"]=prior["sourceUrl"]
+            row["source"]=prior["source"]
+            row["category"]=prior["category"]
+            row["relevance"]=prior["relevance"]
         if prior!=row:
             rows[key]=row
             changed+=1
