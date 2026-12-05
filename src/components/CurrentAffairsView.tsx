@@ -68,11 +68,13 @@ const periodLabel = (key: string, edition: Edition, en: boolean) => {
   if (edition === 'weekly') return format(key)+' – '+format(shiftDate(key,6));
   return format(key);
 };
-export const CurrentAffairsView: React.FC = () => {
+type StudyMode = 'news'|'gk'|'one'|'mcq'|'exam'|'notes';
+interface CurrentAffairsProps { section?:string; onSectionChange?:(section:string)=>void }
+export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSectionChange}) => {
   const { language } = useLanguage();
   const en = language === 'en';
   const [category, setCategory] = useState('all');
-  const [mode,setMode] = useState<'news'|'gk'|'one'|'mcq'|'exam'|'notes'>('news');
+  const [mode,setMode] = useState<StudyMode>(()=>section&&(['gk','one','mcq','exam','notes'] as string[]).includes(section)?section as StudyMode:'news');
   const [exam,setExam] = useState('all');
   const [includeGeneralCurrent,setIncludeGeneralCurrent] = useState(false);
   const interactivePractice=mode==='mcq'||mode==='exam';
@@ -90,8 +92,12 @@ export const CurrentAffairsView: React.FC = () => {
     {key:'exam',en:'Exam-wise GK',hi:'परीक्षावार GK'},
     {key:'notes',en:'Revision / PDF',hi:'रिवीजन / PDF'},
   ] as const;
-  const [edition, setEdition] = useState<Edition>('daily');
+  const [edition, setEdition] = useState<Edition>(()=>editions.some(e=>e.key===section)?section as Edition:'daily');
   const [date, setDate] = useState('latest');
+  const chooseMode=(next:StudyMode)=>{
+    if(onSectionChange){onSectionChange(next==='news'?edition:next);return;}
+    setMode(next);setQuiz(null);setCategory('all');setSearch('');setLimit(30);
+  };
   const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(30);
   type DisplayAffair = DailyAffair & {automatic?: true;languages?: ('en'|'hi')[];sourceLinks?: {en?: string;hi?: string}};
@@ -225,16 +231,21 @@ export const CurrentAffairsView: React.FC = () => {
           <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">{en ? 'Current Affairs & General Awareness' : 'करेंट अफेयर्स एवं सामान्य जागरूकता'}</h2>
           <p className="mt-1 text-sm text-slate-600">{en ? 'Source-linked educational updates for school assemblies and competitive examinations.' : 'विद्यालयी प्रार्थना सभा एवं प्रतियोगी परीक्षाओं के लिए स्रोत सहित उपयोगी समाचार।'}</p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4" role="group" aria-label={en?'Study mode':'अध्ययन विकल्प'}>
-          {modes.map(m=><button key={m.key} type="button" aria-pressed={mode===m.key} onClick={()=>{setMode(m.key);setQuiz(null);setCategory('all');setSearch('');setLimit(30);}} className={`rounded-lg border px-2 py-2 text-xs sm:text-sm font-bold ${mode===m.key?'bg-sky-900 border-sky-900 text-white':'bg-white border-slate-200 text-slate-700'}`}>{en?m.en:m.hi}</button>)}
-        </div>
+        {onSectionChange?<div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-sky-900">{en?modes.find(m=>m.key===mode)?.en:modes.find(m=>m.key===mode)?.hi}</h3>
+          <select aria-label={en?'Study mode':'अध्ययन विकल्प'} value={mode} onChange={e=>chooseMode(e.target.value as StudyMode)} className="max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
+            {modes.map(m=><option key={m.key} value={m.key}>{en?m.en:m.hi}</option>)}
+          </select>
+        </div>:<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4" role="group" aria-label={en?'Study mode':'अध्ययन विकल्प'}>
+          {modes.map(m=><button key={m.key} type="button" aria-pressed={mode===m.key} onClick={()=>chooseMode(m.key)} className={`rounded-lg border px-2 py-2 text-xs sm:text-sm font-bold ${mode===m.key?'bg-sky-900 border-sky-900 text-white':'bg-white border-slate-200 text-slate-700'}`}>{en?m.en:m.hi}</button>)}
+        </div>}
         {!isGK && <label className="flex items-center gap-2 text-xs text-slate-600 mb-2">
           <input type="checkbox" checked={allSourceLanguages} onChange={e=>{setAllSourceLanguages(e.target.checked);setDate('latest');setLimit(30);}}/>
           {en?'Include official headlines in other languages':'अन्य भाषा के सरकारी समाचार भी दिखाएं'}
         </label>}
         {!isGK&&<label className="flex items-center gap-2 text-xs text-slate-600 mb-2"><input type="checkbox" checked={detailOnly} onChange={e=>{setDetailOnly(e.target.checked);setLimit(30);}}/>{en?'Only updates with summaries or official excerpts':'केवल सारांश या मूल सरकारी विवरण सहित समाचार'}</label>}
         {!isGK && <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-slate-200/70 rounded-xl p-1 mb-3" role="group" aria-label={en ? 'Select edition' : 'संस्करण चुनें'}>
-          {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg min-h-10 py-2 px-1 text-xs sm:text-sm font-bold break-words ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
+          {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{if(onSectionChange&&mode==='news'){onSectionChange(e.key);return;}setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg min-h-10 py-2 px-1 text-xs sm:text-sm font-bold break-words ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
         </div>}
         {!isGK && <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-600 mb-3">
           <span className="font-bold text-sky-900">{en ? currentEdition.en+' edition' : currentEdition.hi+' संस्करण'} · {activePeriod && date!=='all' ? periodLabel(activePeriod,edition,en) : (en?'All archived periods':'सभी संग्रहित अवधियाँ')}</span>
