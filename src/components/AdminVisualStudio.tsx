@@ -128,7 +128,7 @@ export const AdminVisualStudio: React.FC = () => {
       const history=await getWebsiteConfigVersions();
       const current=history.find(v=>v.status==='draft')||history.find(v=>v.status==='published');
       const config:WebsiteConfig=current?.config||{hero:{},header:{},sections:{},palette:'navy'};
-      const id=await saveWebsiteConfigDraft({...config,header:{...config.header,logoImage:logoDraft}});
+      const id=await saveWebsiteConfigDraft({...config,header:{...config.header,logoImage:logoDraft}},true);
       setDraftId(id);setLogoStatus('Logo saved to the existing draft. Use Publish & Schedule to publish it. Current live logo is unchanged until publication.');
     }catch(error){setLogoStatus(error instanceof Error?error.message:'Logo draft save failed.');}
     finally{setLogoBusy(false);}
