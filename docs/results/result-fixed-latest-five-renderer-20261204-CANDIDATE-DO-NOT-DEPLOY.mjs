@@ -54,9 +54,41 @@ async function renderFixedLatestFive(snapshot,design,{PDFDocument,latinFont,hind
    }finally{doc.restore();}
   }
   if(watermark){
+   // Opaque replacement panel removes the raster's built-in portrait. Rebuild
+   // the fixed student labels and separators before rendering live data.
+   const rect=(x,y,w,h,fill)=>doc.rect(x*sx,y*sy,w*sx,h*sy).fill(fill);
+   const label=(value,x,y,size,color)=>doc.font('Latin').fontSize(size*sy).fillColor(color).text(value,x*sx,(y-size)*sy,{lineBreak:false});
+   const line=(x,y,x2,y2,color,width)=>doc.moveTo(x*sx,y*sy).lineTo(x2*sx,y2*sy).lineWidth(width*sx).strokeColor(color).stroke();
+   const rounded=(x,y,w,h,r,fill)=>doc.roundedRect(x*sx,y*sy,w*sx,h*sy,r*sx).fill(fill);
    doc.save();
-   try{doc.opacity(0.10);doc.image(watermark,248*sx,465*sy,{fit:[560*sx,560*sy],align:'center',valign:'center'});}
-   finally{doc.restore();}
+   try{
+    rect(385,201,410,19,'#ffffff');
+    rect(20,216,1015,325,'#ffffff');
+    doc.save();try{doc.opacity(0.10);doc.image(watermark,350*sx,214*sy,{fit:[360*sx,325*sy],align:'center',valign:'center'});}finally{doc.restore();}
+    for(const y of [343,408,471])line(28,y,1028,y,'#a1b9df',1.6);
+    for(const [x,y,z] of [[375,289,331],[715,289,331],[262,356,397],[596,356,397],[814,356,397]])line(x,y,x,z,'#53627c',1.3);
+    for(const [y,title] of [[226,'STUDENT DETAILS'],[482,'EXAM RESULTS']]){
+     rounded(28,y,340,40,16,'#07558e');
+     doc.moveTo(340*sx,y*sy).lineTo(374*sx,y*sy).lineTo(357*sx,(y+40)*sy).lineTo(324*sx,(y+40)*sy).closePath().fill('#ffbb25');
+     label(title,49,y+28,25,'#ffffff');
+    }
+    doc.roundedRect(823*sx,229*sy,207*sx,35*sy,17*sx).lineWidth(1.5*sx).fillAndStroke('#fff7d7','#eda83d');
+    const tiles=[
+     [39,283,'M8 9a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M3 35v-5a15 15 0 0 1 30 0v5Z'],
+     [401,283,'M0 11L18 2 36 11 18 20Z M8 18v10q10 8 20 0V18Z'],
+     [744,283,'M0 4h36v29H0Z M5 9h10v10H5Z M19 10h12v3H19Z M19 17h12v3H19Z M5 24h26v3H5Z'],
+     [39,350,'M5 1l9 9-5 7q5 8 13 12l7-5 9 9-5 7Q4 34 0 7Z'],
+     [282,350,'M0 4h38v28H0Z M0 4l19 16L38 4'],
+     [613,350,'M18 0a15 15 0 0 1 15 15c0 10-15 24-15 24S3 25 3 15A15 15 0 0 1 18 0Z M18 8a7 7 0 1 0 0 14 7 7 0 1 0 0-14Z'],
+     [830,350,'M18 0a15 15 0 0 1 15 15c0 10-15 24-15 24S3 25 3 15A15 15 0 0 1 18 0Z M18 8a7 7 0 1 0 0 14 7 7 0 1 0 0-14Z'],
+     [39,414,'M0 15L18 2 36 15H30V36H6V15Z M15 24h6v12h-6Z']
+    ];
+    for(const [x,y,path] of tiles){
+     rounded(x,y,55,50,15,'#eef0fa');
+     doc.save();try{doc.translate((x+10)*sx,(y+7)*sy).scale(sx,sy).path(path).fill('#152858','even-odd');}finally{doc.restore();}
+    }
+    for(const [x,y,title] of [[112,296,'STUDENT NAME'],[480,296,'CLASS / COURSE / EXAM'],[820,296,'ROLL NUMBER'],[106,366,'MOBILE'],[348,366,'EMAIL'],[675,366,'STATE'],[889,366,'DISTRICT'],[112,429,'SCHOOL']])label(title,x,y,17,'#11134f');
+   }finally{doc.restore();}
   }
   circularLogo(leftLogo,136,108,99);
   circularLogo(rightLogo,970,174,38);
