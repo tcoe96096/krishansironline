@@ -146,6 +146,9 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
   };
   const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(30);
+  const [pdfIncludeMCQ,setPdfIncludeMCQ]=useState(true);
+  const [pdfIncludeGK,setPdfIncludeGK]=useState(false);
+  const [pdfQuestionLimit,setPdfQuestionLimit]=useState(50);
   type DisplayAffair = DailyAffair & {automatic?: true;languages?: ('en'|'hi')[];sourceLinks?: {en?: string;hi?: string}};
   const [allSourceLanguages,setAllSourceLanguages] = useState(()=>!!sharedNews);
   const [detailOnly,setDetailOnly] = useState(false);
@@ -274,30 +277,86 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
     const message=[item.title[lang],item.date,'Krishan Sir Online Learning — Current Affairs & GK Hub',page.href,'',lang==='en'?'Free online education':'निःशुल्क ऑनलाइन शिक्षा'].join('\n');
     return 'https://wa.me/?text='+encodeURIComponent(message);
   };
+  const revisionQuestions=useMemo(()=>{
+    // Current affairs questions must relate to the actual selected news.
+    const links=new Set(filtered.map(item=>sourceLink(item)));
+    const current=sourcePractice.filter(q=>links.has(q.sourceUrl));
+    const staticItems=pdfIncludeGK?staticBank.filter(q=>(category==='all'||q.category===category)&&(!savedOnly||savedQuestionIds.has(q.id))&&(!query||[q.question.en,q.question.hi,q.explanation.en,q.explanation.hi,q.category].join(' ').toLowerCase().includes(query))):[];
+    return [...current,...staticItems];
+  },[filtered,sourcePractice,pdfIncludeGK,staticBank,category,savedOnly,savedQuestionIds,query,currentSourceLanguage]);
+  const pdfQuestions=pdfIncludeMCQ?revisionQuestions.slice(0,pdfQuestionLimit):[];
   const printNotes = () => {
+    if(!filtered.length&&!pdfQuestions.length)return;
+    if(filtered.length>300&&!window.confirm(en?'This selection contains '+filtered.length+' news items and may create a very large PDF. Continue?':'इस चयन में '+filtered.length+' समाचार हैं। PDF बहुत बड़ी हो सकती है। जारी रखें?'))return;
     const win = window.open('', '_blank');
     if (!win) { window.alert(en?'Allow pop-ups to print or save notes.':'नोट्स के लिए पॉप-अप की अनुमति दें।'); return; }
-    const doc = win.document;
-    doc.title = 'KSOL Current Affairs & General Awareness';
-    doc.documentElement.lang = en?'en':'hi';
+    const doc=win.document;
+    doc.title='KSOL Current Affairs & General Awareness — Revision';
+    doc.documentElement.lang=en?'en':'hi';
     const style=doc.createElement('style');
-    style.textContent='body{font-family:Arial,sans-serif;line-height:1.6;padding:22px;max-width:900px;margin:auto}h1{font-size:22px;color:#123e65}h2{font-size:16px;margin-bottom:4px}article{break-inside:avoid;border-bottom:1px solid #ddd;padding:8px 0}p{margin:4px 0}a{font-size:12px;overflow-wrap:anywhere}@media print{body{padding:0}button{display:none}}';
+    style.textContent=`
+      @page{size:A4;margin:15mm 14mm 16mm}
+      *{box-sizing:border-box}
+      body{font-family:Arial,"Nirmala UI","Noto Sans Devanagari",Mangal,sans-serif;color:#172b43;line-height:1.55;font-size:11pt;margin:22px auto;max-width:850px;padding:0 14px}
+      h1,h2,h3{line-height:1.3;overflow-wrap:anywhere;color:#123e65}
+      h1{font-size:28pt}h2{font-size:18pt;border-bottom:2px solid #087f8c;padding-bottom:5px}h3{font-size:12pt;margin:5px 0}
+      p{margin:4px 0;overflow-wrap:anywhere}a{color:#124b80;font-size:9pt;overflow-wrap:anywhere}
+      .cover{min-height:225mm;border:2px solid #123e65;border-top:12px solid #123e65;padding:20mm 12mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10mm;break-after:page}
+      .cover img{width:85px;height:85px;object-fit:contain;border-radius:50%}.brand{color:#087f8c;font-size:17pt;font-weight:bold}
+      .subtitle{font-size:15pt;color:#334155}.meta{font-size:10pt;color:#475569}.rule{height:3px;width:65%;background:#087f8c}
+      .index{break-after:page}table{width:100%;border-collapse:collapse}th,td{padding:6px 9px;text-align:left;border-bottom:1px solid #cbd5e1}th{background:#eaf3fb;color:#123e65}
+      article{break-inside:avoid;border-bottom:1px solid #dbe3ed;padding:8px 0;margin-bottom:3px}section>h2{break-after:avoid} .chapter{margin:18px 0}
+      .quiz,.answers{break-before:page}.option{margin-left:12px}.answer{font-weight:bold;color:#12664d}.footer{margin-top:20px;text-align:center;border-top:2px solid #123e65;padding:10px 0;color:#475569;font-size:9pt}
+      .toolbar{position:sticky;top:0;display:flex;justify-content:flex-end;background:white;padding:8px;border-bottom:1px solid #ddd}.toolbar button{background:#123e65;color:white;border:0;border-radius:6px;padding:10px 18px;font-weight:bold;cursor:pointer}
+      @media print{body{padding:0;margin:0;max-width:none}.toolbar{display:none}.cover{min-height:245mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+    `;
     doc.head.appendChild(style);
-    const add=(tag:string,value:string,parent:HTMLElement=doc.body)=>{const el=doc.createElement(tag);el.textContent=value;parent.appendChild(el);return el;};
-    add('h1','KSOL — Current Affairs & General Awareness');
-    add('p',(en?'Revision notes: ':'रिवीजन नोट्स: ')+(calendarDate|| (date==='all'?(en?'Full archive':'पूरा संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):'')));
-    add('p','krishansir.online');
-    for(const item of filtered){
-      const lang=sourceLanguage(item);
-      const el=doc.createElement('article');el.lang=lang;doc.body.appendChild(el);
-      add('h2',item.title[lang]+' — '+item.date,el);
-      if(item.automatic)add('p',hasDetails(item)?(lang==='en'?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(lang==='en'?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक'),el);
-      add('p',item.summary[lang],el);
-      const link=doc.createElement('a');link.href=sourceLink(item);link.textContent=item.source;el.appendChild(link);
+    const add=(tag:string,value:string,parent:HTMLElement=doc.body,cls='')=>{const el=doc.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el;};
+    const source=(url:string,label:string,parent:HTMLElement)=>{const link=doc.createElement('a');link.href=url;link.textContent=label;parent.appendChild(link);};
+    const period=calendarDate||(date==='all'?(en?'Full selected archive':'पूरा चयनित संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):'');
+    const topic=categories.find(c=>c[0]===category)?.[en?1:2]||category;
+    const groups=categories.filter(c=>c[0]!=='all').map(c=>({label:c[en?1:2],items:filtered.filter(item=>item.category===c[0])})).filter(g=>g.items.length);
+    const cover=add('section','',doc.body,'cover');
+    const logo=doc.createElement('img');logo.src=new URL(import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png',window.location.origin).href;logo.alt='KSOL';logo.onerror=()=>{logo.style.display='none';};cover.appendChild(logo);
+    add('div','Krishan Sir Online Learning',cover,'brand');
+    add('div','',cover,'rule');
+    add('h1',en?'Current Affairs & General Awareness':'करेंट अफेयर्स एवं सामान्य जागरूकता',cover);
+    add('p',en?'Revision Booklet':'रिवीजन अध्ययन-पुस्तिका',cover,'subtitle');
+    add('p',period,cover,'subtitle');add('p',topic,cover,'meta');
+    add('p',(en?'News: ':'समाचार: ')+filtered.length+'  •  MCQ: '+pdfQuestions.length,cover,'meta');
+    if(filtered.length){const ordered=filtered.map(x=>x.date).sort();add('p',(en?'Actual news coverage: ':'वास्तविक समाचार अवधि: ')+ordered[0]+' – '+ordered[ordered.length-1],cover,'meta');}
+    add('p',en?'Free online education · Learn • Practice • Revise':'निःशुल्क ऑनलाइन शिक्षा · पढ़ें • अभ्यास करें • दोहराएँ',cover);
+    source('https://krishansir.online/','krishansir.online',cover);
+    const index=add('section','',doc.body,'index');
+    add('h2',en?'Contents':'अनुक्रमणिका',index);
+    const table=doc.createElement('table');index.appendChild(table);
+    const header=table.insertRow();for(const value of [en?'Section':'खंड',en?'Items':'सामग्री']){const th=doc.createElement('th');th.textContent=value;header.appendChild(th);}
+    for(const group of groups){const row=table.insertRow();row.insertCell().textContent=group.label;row.insertCell().textContent=String(group.items.length);}
+    if(pdfQuestions.length)for(const label of [en?'Practice MCQ':'अभ्यास प्रश्न',en?'Answer key & explanations':'उत्तरमाला एवं व्याख्या']){const row=table.insertRow();row.insertCell().textContent=label;row.insertCell().textContent=String(pdfQuestions.length);}
+    add('p',en?'Source-linked compilation of available records only; headline-only items are clearly marked. Questions reflect the selected news and optional static GK, not an official examination.':'केवल उपलब्ध स्रोत-सहित रिकॉर्ड का संकलन। केवल शीर्षक वाले समाचार स्पष्ट चिह्नित हैं। प्रश्न चयनित समाचार एवं वैकल्पिक स्थायी GK पर आधारित हैं, आधिकारिक परीक्षा नहीं।',index,'meta');
+    for(const group of groups){
+      const chapter=add('section','',doc.body,'chapter');add('h2',group.label,chapter);
+      for(const item of group.items){
+        const lang=sourceLanguage(item),el=add('article','',chapter);el.lang=lang;
+        add('p',item.date+' · '+(item.automatic?(hasDetails(item)?(en?'Official excerpt':'मूल सरकारी अंश'):(en?'Headline only':'केवल शीर्षक')):(en?'Reviewed note':'समीक्षित नोट')),el,'meta');
+        add('h3',item.title[lang],el);
+        if(!item.automatic||hasDetails(item))add('p',item.summary[lang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''),el);
+        if(item.eventDate&&item.eventDate!==item.date)add('p',(en?'Event date: ':'घटना की तिथि: ')+item.eventDate,el,'meta');
+        if(!item.automatic)add('p',(en?'Exam relevance: ':'परीक्षा उपयोगिता: ')+item.relevance[lang],el);
+        source(sourceLink(item),(en?'Source: ':'स्रोत: ')+item.source,el);
+      }
     }
-    const btn=doc.createElement('button');btn.textContent=en?'Print / Save as PDF':'प्रिंट / PDF सहेजें';btn.onclick=()=>win.print();doc.body.prepend(btn);
+    if(pdfQuestions.length){
+      const quiz=add('section','',doc.body,'quiz');add('h2',en?'Practice MCQ':'अभ्यास प्रश्न',quiz);
+      pdfQuestions.forEach((q,i)=>{const el=add('article','',quiz);add('h3',(i+1)+'. '+q.question[en?'en':'hi'],el);q.options.forEach((o,j)=>add('p',String.fromCharCode(65+j)+'. '+o[en?'en':'hi'],el,'option'));});
+      const answersSection=add('section','',doc.body,'answers');add('h2',en?'Answer key & explanations':'उत्तरमाला एवं व्याख्या',answersSection);
+      pdfQuestions.forEach((q,i)=>{const el=add('article','',answersSection);add('p',(i+1)+'. '+String.fromCharCode(65+q.correct)+' — '+q.options[q.correct][en?'en':'hi'],el,'answer');add('p',q.explanation[en?'en':'hi'],el);source(q.sourceUrl,q.source,el);});
+    }
+    const footer=add('footer','Krishan Sir Online Learning • ',doc.body,'footer');source('https://krishansir.online/','krishansir.online',footer);
+    const toolbar=add('div','',doc.body,'toolbar');const btn=doc.createElement('button');btn.textContent=en?'Print / Save as PDF':'प्रिंट / PDF सहेजें';btn.onclick=()=>win.print();toolbar.appendChild(btn);doc.body.prepend(toolbar);
     win.focus();
   };
+
   return (
     <section id="affairs" className="py-4 sm:py-6 scroll-mt-28 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -420,7 +479,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,onSec
           {visibleGK.length>limit&&<button type="button" onClick={()=>setLimit(v=>v+30)} className="block mx-auto bg-sky-900 text-white text-sm font-bold rounded-lg px-4 py-2">{en?'Load more':'और देखें'}</button>}
           </>}
         </div> : <>
-        {mode==='notes' && <div className="flex items-center gap-3 bg-sky-50 border border-sky-200 rounded-lg p-3 mb-3"><p className="flex-1 text-xs">{en?'Save selected period and category as printable notes (all matching entries).':'चुनी गई अवधि और श्रेणी के सभी उपलब्ध समाचार PDF में सहेजें।'}</p><button type="button" onClick={printNotes} className="bg-sky-900 text-white font-bold text-xs px-3 py-2 rounded-lg">{en?'Print / Save PDF':'प्रिंट / PDF'}</button></div>}
+        {mode==='notes' && <div className="rounded-xl border border-sky-200 bg-sky-50 p-3 mb-3 space-y-2"><h3 className="font-bold text-sky-900">{en?'Smart Revision PDF':'स्मार्ट रिवीजन PDF'}</h3><p className="text-xs text-slate-600">{en?'A4 cover, contents, topic-wise notes, source links and optional MCQ with a separate answer key. Uses all matching news, not only visible cards.':'A4 कवर, अनुक्रमणिका, विषयवार नोट्स, स्रोत लिंक और वैकल्पिक MCQ की अलग उत्तरमाला। सभी चयनित समाचार शामिल होंगे।'}</p><div className="flex flex-wrap items-center gap-3 text-xs"><label className="flex items-center gap-1.5"><input type="checkbox" checked={pdfIncludeMCQ} onChange={e=>setPdfIncludeMCQ(e.target.checked)}/>{en?'Include MCQ':'MCQ शामिल करें'}</label>{pdfIncludeMCQ&&<><label className="flex items-center gap-1.5"><input type="checkbox" checked={pdfIncludeGK} onChange={e=>setPdfIncludeGK(e.target.checked)}/>{en?'Add static GK':'स्थायी GK जोड़ें'}</label><label className="flex items-center gap-1.5">{en?'Max questions':'अधिकतम प्रश्न'} <select value={pdfQuestionLimit} onChange={e=>setPdfQuestionLimit(Number(e.target.value))} className="rounded border bg-white p-1.5">{[10,20,50,100,150,200,300].map(n=><option key={n} value={n}>{n}</option>)}</select></label></>}</div><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-semibold">{filtered.length} {en?'news':'समाचार'} · {pdfQuestions.length} MCQ{pdfIncludeMCQ?' / '+revisionQuestions.length:''}</span><button type="button" disabled={!filtered.length&&!pdfQuestions.length} onClick={printNotes} className="bg-sky-900 text-white font-bold text-xs px-3 py-2 rounded-lg disabled:opacity-50">{en?'Print / Save PDF':'प्रिंट / PDF'}</button></div></div>}
         {(['quarterly','halfyearly','yearly'] as Edition[]).includes(edition) && <p className="text-xs text-slate-600 mb-2">{en ? 'Calendar-period compilation of available published updates. Earlier dates without archived news are not yet covered.' : 'निर्धारित कैलेंडर अवधि के उपलब्ध प्रकाशित समाचारों का संकलन। जिन पुरानी तारीखों का संग्रह नहीं है, वे अभी शामिल नहीं हैं।'}</p>}
         <p className="text-xs text-slate-500 mb-3">{en?'Editions compile published source-linked updates; coverage grows as verified news is added.':'संस्करणों में प्रकाशित स्रोत-सहित समाचार संकलित होते हैं; सत्यापित समाचार जुड़ने पर संग्रह बढ़ता है।'}</p>
         {!filtered.length && <p className="text-sm text-slate-600 p-4 bg-white rounded-xl border">{en ? 'No matching updates yet.' : 'इस चयन में अभी कोई समाचार उपलब्ध नहीं है।'}</p>}
