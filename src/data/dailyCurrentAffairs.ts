@@ -128,5 +128,285 @@ export const DAILY_AFFAIRS: DailyAffair[] = [
     },
     "source": "PIB — Ministry of Defence",
     "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2344846&lang=2&reg=48"
+  },
+  {
+    "id": "pib-2341972",
+    "date": "2026-11-26",
+    "eventDate": "2026-11-26",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Updated Constitution editions in 22 scheduled languages",
+      "hi": "22 अनुसूचित भाषाओं में संविधान के अद्यतन संस्करण"
+    },
+    "summary": {
+      "en": "The Legislative Department marked Constitution Day with the release of updated Constitution editions in all 22 languages listed in the Eighth Schedule.",
+      "hi": "विधायी विभाग ने संविधान दिवस पर आठवीं अनुसूची की सभी 22 भाषाओं में संविधान के अद्यतन संस्करण जारी किए।"
+    },
+    "relevance": {
+      "en": "Eighth Schedule and Constitution Day.",
+      "hi": "आठवीं अनुसूची एवं संविधान दिवस।"
+    },
+    "source": "PIB — Ministry of Law and Justice",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2341972&lang=1&reg=48"
+  },
+  {
+    "id": "haryana-lokbhavan-20261101-hirak",
+    "date": "2026-11-01",
+    "eventDate": "2026-11-01",
+    "category": "Haryana State",
+    "title": {
+      "en": "Haryana diamond jubilee",
+      "hi": "हरियाणा की हीरक जयंती"
+    },
+    "summary": {
+      "en": "An official Haryana Lok Bhavan release marked the diamond jubilee programme at Kurukshetra University. Haryana became a state on 1 November 1966.",
+      "hi": "हरियाणा लोक भवन की आधिकारिक सूचना में कुरुक्षेत्र विश्वविद्यालय के हीरक जयंती समारोह का उल्लेख है। हरियाणा 1 नवंबर 1966 को राज्य बना था।"
+    },
+    "relevance": {
+      "en": "Haryana formation and state history.",
+      "hi": "हरियाणा का गठन एवं राज्य का इतिहास।"
+    },
+    "source": "Lok Bhavan Haryana",
+    "sourceUrl": "https://lokbhavan.haryana.gov.in/hirak-jayanti-samaroh-at-kurukshetra-university-kurukshetra/"
+  },
+  {
+    "id": "pib-2317937",
+    "date": "2026-10-01",
+    "eventDate": "2026-10-01",
+    "category": "Environment",
+    "title": {
+      "en": "GOBARdhan compressed biogas scheme launched",
+      "hi": "गोबरधन संपीड़ित बायोगैस योजना शुरू"
+    },
+    "summary": {
+      "en": "The petroleum ministry launched the central scheme supporting compressed biogas development, alongside a handbook and unified portal.",
+      "hi": "पेट्रोलियम मंत्रालय ने संपीड़ित बायोगैस के विकास के लिए केंद्रीय योजना के साथ मार्गदर्शिका और एकीकृत पोर्टल शुरू किया।"
+    },
+    "relevance": {
+      "en": "Waste-to-energy and renewable fuels.",
+      "hi": "अपशिष्ट से ऊर्जा एवं नवीकरणीय ईंधन।"
+    },
+    "source": "PIB — Ministry of Petroleum and Natural Gas",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2317937&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2313346",
+    "date": "2026-09-22",
+    "eventDate": "2026-09-13",
+    "category": "Sports",
+    "title": {
+      "en": "National Masters Swimming Championship in Haryana",
+      "hi": "हरियाणा में राष्ट्रीय मास्टर्स तैराकी चैंपियनशिप"
+    },
+    "summary": {
+      "en": "The 22nd championship took place in Bahadurgarh from 11 to 13 September. AIIMS Nagpur reported three medals won by its resident doctor Anuva Kapoor.",
+      "hi": "22वीं चैंपियनशिप 11 से 13 सितंबर को बहादुरगढ़ में हुई। एम्स नागपुर ने अपनी रेजिडेंट चिकित्सक अनुवा कपूर द्वारा तीन पदक जीतने की सूचना दी।"
+    },
+    "relevance": {
+      "en": "Sports events and Haryana geography.",
+      "hi": "खेल आयोजन एवं हरियाणा का भूगोल।"
+    },
+    "source": "PIB Mumbai",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313346&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2308322",
+    "date": "2026-09-09",
+    "eventDate": "2026-09-09",
+    "category": "National",
+    "title": {
+      "en": "Ninth National Nutrition Month launched",
+      "hi": "नौवाँ राष्ट्रीय पोषण माह शुरू"
+    },
+    "summary": {
+      "en": "The nationwide nutrition campaign was launched for the period 9 September to 8 October, focusing on reducing malnutrition.",
+      "hi": "कुपोषण कम करने पर केंद्रित राष्ट्रव्यापी पोषण अभियान 9 सितंबर से 8 अक्टूबर की अवधि के लिए शुरू किया गया।"
+    },
+    "relevance": {
+      "en": "Nutrition policy and maternal and child welfare.",
+      "hi": "पोषण नीति एवं मातृ-शिशु कल्याण।"
+    },
+    "source": "PIB — Ministry of Women and Child Development",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2308322&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2305645",
+    "date": "2026-09-01",
+    "eventDate": "2026-09-01",
+    "category": "Environment",
+    "title": {
+      "en": "Clean and Safe Ocean campaign launched",
+      "hi": "स्वच्छ सागर, सुरक्षित सागर अभियान शुरू"
+    },
+    "summary": {
+      "en": "The Ministry of Earth Sciences launched the fifth edition of the ocean awareness campaign, featuring coastal cleanliness and student participation.",
+      "hi": "पृथ्वी विज्ञान मंत्रालय ने तटीय स्वच्छता और विद्यार्थियों की भागीदारी पर आधारित समुद्र जागरूकता अभियान का पाँचवाँ संस्करण शुरू किया।"
+    },
+    "relevance": {
+      "en": "Marine conservation and environmental awareness.",
+      "hi": "समुद्री संरक्षण एवं पर्यावरण जागरूकता।"
+    },
+    "source": "PIB — Ministry of Earth Sciences",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2305645&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2302469",
+    "date": "2026-08-23",
+    "eventDate": "2026-08-23",
+    "category": "Education & Science",
+    "title": {
+      "en": "Third National Space Day",
+      "hi": "तृतीय राष्ट्रीय अंतरिक्ष दिवस"
+    },
+    "summary": {
+      "en": "National Space Day celebrations were held in Ahmedabad on 23 August, highlighting India's space programme.",
+      "hi": "23 अगस्त को अहमदाबाद में राष्ट्रीय अंतरिक्ष दिवस का आयोजन किया गया, जिसमें भारत के अंतरिक्ष कार्यक्रम को प्रमुखता दी गई।"
+    },
+    "relevance": {
+      "en": "ISRO, space science and Chandrayaan.",
+      "hi": "इसरो, अंतरिक्ष विज्ञान एवं चंद्रयान।"
+    },
+    "source": "PIB Ahmedabad",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2302469&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2285085",
+    "date": "2026-07-15",
+    "eventDate": "2026-07-15",
+    "category": "International",
+    "title": {
+      "en": "India–UK trade agreement enters into force",
+      "hi": "भारत–ब्रिटेन व्यापार समझौता लागू"
+    },
+    "summary": {
+      "en": "The Comprehensive Economic and Trade Agreement and the bilateral social security agreement entered into force on 15 July.",
+      "hi": "व्यापक आर्थिक एवं व्यापार समझौता और द्विपक्षीय सामाजिक सुरक्षा समझौता 15 जुलाई को लागू हुए।"
+    },
+    "relevance": {
+      "en": "International trade and social security agreements.",
+      "hi": "अंतरराष्ट्रीय व्यापार एवं सामाजिक सुरक्षा समझौते।"
+    },
+    "source": "PIB — Ministry of Commerce",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2285085&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2276011",
+    "date": "2026-06-21",
+    "eventDate": "2026-06-21",
+    "category": "Important Days",
+    "title": {
+      "en": "International Day of Yoga 2026",
+      "hi": "अंतरराष्ट्रीय योग दिवस 2026"
+    },
+    "summary": {
+      "en": "The 12th annual observance took place on 21 June with a theme focused on healthy ageing through yoga.",
+      "hi": "21 जून को योग के माध्यम से स्वस्थ वृद्धावस्था पर केंद्रित थीम के साथ 12वाँ अंतरराष्ट्रीय योग दिवस मनाया गया।"
+    },
+    "relevance": {
+      "en": "UN observances, health and Indian heritage.",
+      "hi": "संयुक्त राष्ट्र के दिवस, स्वास्थ्य एवं भारतीय विरासत।"
+    },
+    "source": "PIB — Ministry of Rural Development",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2276011&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2260621",
+    "date": "2026-05-13",
+    "eventDate": "2026-05-13",
+    "category": "Economy",
+    "title": {
+      "en": "Coal and lignite gasification scheme approved",
+      "hi": "कोयला एवं लिग्नाइट गैसीकरण योजना स्वीकृत"
+    },
+    "summary": {
+      "en": "The Union Cabinet approved a ₹37,500 crore scheme to promote surface coal and lignite gasification projects.",
+      "hi": "केंद्रीय मंत्रिमंडल ने सतही कोयला एवं लिग्नाइट गैसीकरण परियोजनाओं को बढ़ावा देने के लिए 37,500 करोड़ रुपये की योजना स्वीकृत की।"
+    },
+    "relevance": {
+      "en": "Energy security and industrial development.",
+      "hi": "ऊर्जा सुरक्षा एवं औद्योगिक विकास।"
+    },
+    "source": "PIB — Cabinet",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260621&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2255914",
+    "date": "2026-04-27",
+    "eventDate": "2026-04-27",
+    "category": "International",
+    "title": {
+      "en": "India and New Zealand sign free trade agreement",
+      "hi": "भारत और न्यूजीलैंड ने मुक्त व्यापार समझौते पर हस्ताक्षर किए"
+    },
+    "summary": {
+      "en": "The two countries signed the FTA in New Delhi on 27 April. Signing is distinct from entry into force.",
+      "hi": "दोनों देशों ने 27 अप्रैल को नई दिल्ली में मुक्त व्यापार समझौते पर हस्ताक्षर किए। हस्ताक्षर और समझौते का लागू होना अलग चरण हैं।"
+    },
+    "relevance": {
+      "en": "Trade agreements and bilateral relations.",
+      "hi": "व्यापार समझौते एवं द्विपक्षीय संबंध।"
+    },
+    "source": "PIB — Ministry of Commerce",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2255914&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2235538",
+    "date": "2026-03-05",
+    "eventDate": "2026-03-05",
+    "category": "Education & Science",
+    "title": {
+      "en": "Raisina Science Diplomacy Initiative",
+      "hi": "रायसीना विज्ञान कूटनीति पहल"
+    },
+    "summary": {
+      "en": "The first edition was held at Bharat Mandapam, jointly launched by the Principal Scientific Adviser's office and Observer Research Foundation.",
+      "hi": "पहला संस्करण भारत मंडपम में आयोजित हुआ। इसे प्रधान वैज्ञानिक सलाहकार कार्यालय और ऑब्जर्वर रिसर्च फाउंडेशन ने संयुक्त रूप से शुरू किया।"
+    },
+    "relevance": {
+      "en": "Science diplomacy and international cooperation.",
+      "hi": "विज्ञान कूटनीति एवं अंतरराष्ट्रीय सहयोग।"
+    },
+    "source": "PIB — Government of India",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2235538&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2221455",
+    "date": "2026-02-01",
+    "eventDate": "2026-02-01",
+    "category": "Economy",
+    "title": {
+      "en": "Union Budget 2026–27",
+      "hi": "केंद्रीय बजट 2026–27"
+    },
+    "summary": {
+      "en": "The Union Budget proposed Biopharma SHAKTI with ₹10,000 crore over five years and India Semiconductor Mission 2.0.",
+      "hi": "केंद्रीय बजट में पाँच वर्षों के लिए 10,000 करोड़ रुपये की बायोफार्मा शक्ति पहल और भारत सेमीकंडक्टर मिशन 2.0 का प्रस्ताव रखा गया।"
+    },
+    "relevance": {
+      "en": "Union Budget, industrial policy and biotechnology.",
+      "hi": "केंद्रीय बजट, औद्योगिक नीति एवं जैव प्रौद्योगिकी।"
+    },
+    "source": "PIB — Ministry of Finance",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221455&lang=1&reg=48"
+  },
+  {
+    "id": "pib-2213262",
+    "date": "2026-01-10",
+    "eventDate": "2026-01-10",
+    "category": "Culture",
+    "title": {
+      "en": "New Delhi World Book Fair 2026 opens",
+      "hi": "नई दिल्ली विश्व पुस्तक मेला 2026 का उद्घाटन"
+    },
+    "summary": {
+      "en": "The education minister inaugurated the fair at Bharat Mandapam. Its theme focused on Indian military history; entry was free for the first time.",
+      "hi": "शिक्षा मंत्री ने भारत मंडपम में मेले का उद्घाटन किया। इसकी थीम भारतीय सैन्य इतिहास पर केंद्रित थी और पहली बार प्रवेश निःशुल्क रखा गया।"
+    },
+    "relevance": {
+      "en": "National Book Trust and reading culture.",
+      "hi": "राष्ट्रीय पुस्तक न्यास एवं पठन संस्कृति।"
+    },
+    "source": "PIB — Ministry of Education",
+    "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2213262&lang=1&reg=48"
   }
 ];
