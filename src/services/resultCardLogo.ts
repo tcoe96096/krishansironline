@@ -30,7 +30,7 @@ export async function saveResultLogo(data:string|null,actor:string):Promise<void
  if(error||row?.image_data!==data)throw new Error('Logo save not confirmed.');
 }
 
-export type ResultBrandSlot='right_logo'|'watermark'|'signature';
+export type ResultBrandSlot='right_logo'|'watermark'|'signature'|'academic_signature';
 export async function getResultBrandAsset(slot:ResultBrandSlot):Promise<string|null>{
  const {data,error}=await requireSupabase().from('result_card_brand_assets').select('image_data').eq('slot',slot).maybeSingle();
  if(error)throw error;
@@ -39,6 +39,9 @@ export async function getResultBrandAsset(slot:ResultBrandSlot):Promise<string|n
 export async function saveResultBrandAsset(slot:ResultBrandSlot,data:string|null,actor:string):Promise<void>{
  if(slot==='watermark'&&!valid(data))throw new Error('Choose a replacement watermark. The published watermark cannot be reset.');
  if(data!==null&&!valid(data))throw new Error('Invalid branding image.');
- const {data:row,error}=await requireSupabase().from('result_card_brand_assets').upsert({slot,image_data:data,updated_by:actor},{onConflict:'slot'}).select('image_data').single();
- if(error||row?.image_data!==data)throw new Error('Branding image save not confirmed.');
+ if(!actor)throw new Error('Sign in as super admin.');
+ const {data:saved,error}=await requireSupabase().rpc('ksol_save_result_brand_asset',{p_slot:slot,p_image_data:data});
+ if(error||saved!==true)throw new Error(error?.message||'Branding image save not confirmed.');
+ const published=await getResultBrandAsset(slot);
+ if(published!==data)throw new Error('Published image read-back did not match.');
 }
