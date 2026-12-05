@@ -117,6 +117,24 @@ export const CurrentAffairsView: React.FC = () => {
   const sourceLanguage=(item:DisplayAffair): 'en'|'hi'=>item.automatic&&!item.languages?.includes(currentSourceLanguage)?(item.languages?.[0]||currentSourceLanguage):currentSourceLanguage;
   const hasDetails=(item:DisplayAffair)=>!item.automatic||item.summary[sourceLanguage(item)].startsWith(sourceLanguage(item)==='en'?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ');
   const editionItems = useMemo(()=>items.filter(item=>(date==='all'||newsPeriods.get(item.date)===activePeriod)&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage]);
+  // Count deduplicated news and actual represented dates rather than claiming complete archive coverage.
+  const archiveCoverage=useMemo(()=>{
+    const history=items.filter(item=>item.date>='2026-06-05'&&item.date<='2026-12-05');
+    const months=new Map<string,{days:Set<string>;updates:number;details:number}>();
+    for(const item of history){
+      const key=item.date.slice(0,7);
+      let month=months.get(key);
+      if(!month){month={days:new Set<string>(),updates:0,details:0};months.set(key,month);}
+      month.days.add(item.date);month.updates++;
+      if(hasDetails(item))month.details++;
+    }
+    return Array.from({length:7},(_,i)=>{
+      const key='2026-'+String(i+6).padStart(2,'0');
+      const expected=i===0?26:i===6?5:new Date(Date.UTC(2026,i+6,0)).getUTCDate();
+      const month=months.get(key);
+      return {key,expected,days:month?.days.size||0,updates:month?.updates||0,details:month?.details||0};
+    });
+  },[items,currentSourceLanguage]);
   const currentEdition = editions.find(e => e.key === edition)!;
   const categoryCounts = useMemo(()=>{
     const counts=new Map<string,number>();
@@ -198,7 +216,7 @@ export const CurrentAffairsView: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-sky-800">
             <Globe className="w-4 h-4" />
             <span>{en ? 'Current Affairs & GK Hub' : 'करेंट अफेयर्स एवं जीके हब'}</span>
-            <span className="text-slate-500">{en?'Official RSS archive: ':'सरकारी RSS संग्रह: '}{AUTOMATIC_AFFAIRS.length}</span>
+            <span className="text-slate-500">{en?'Official source records: ':'सरकारी स्रोत रिकॉर्ड: '}{AUTOMATIC_AFFAIRS.length}</span>
             {dates[0] && <span className="text-slate-500">{en ? 'Latest source date: ' : 'नवीनतम स्रोत तिथि: '}{dates[0]}</span>}
           </div>
           <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">{en ? 'Current Affairs & General Awareness' : 'करेंट अफेयर्स एवं सामान्य जागरूकता'}</h2>
@@ -219,6 +237,14 @@ export const CurrentAffairsView: React.FC = () => {
           <span className="font-bold text-sky-900">{en ? currentEdition.en+' edition' : currentEdition.hi+' संस्करण'} · {activePeriod && date!=='all' ? periodLabel(activePeriod,edition,en) : (en?'All archived periods':'सभी संग्रहित अवधियाँ')}</span>
           <span>{editionItems.length} {en?'updates':'समाचार'}</span>
         </div>}
+        {!isGK && <details className="mb-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600">
+          <summary className="cursor-pointer font-bold text-sky-900">{en?'Six-month archive coverage (5 Jun – 5 Dec 2026)':'छह माह के संग्रह की स्थिति (5 जून – 5 दिसंबर 2026)'}</summary>
+          <p className="mt-2">{en?'Days represented in the selected source language, not a guarantee of every event. Updates are deduplicated; details include reviewed summaries or official excerpts.':'चुनी हुई स्रोत भाषा में उपलब्ध तिथियाँ; प्रत्येक घटना शामिल होने की गारंटी नहीं। समाचार दोहराव रहित हैं; विवरण में समीक्षित सारांश या मूल विज्ञप्ति के अंश हैं।'}</p>
+          <div className="mt-2 overflow-x-auto"><table className="w-full text-left tabular-nums">
+            <thead><tr className="border-b"><th className="py-1">{en?'Month':'माह'}</th><th>{en?'Days covered':'उपलब्ध दिन'}</th><th>{en?'Updates':'समाचार'}</th><th>{en?'With details':'विवरण सहित'}</th></tr></thead>
+            <tbody>{archiveCoverage.map(m=><tr key={m.key} className="border-b last:border-0"><td className="py-1">{periodLabel(m.key,'monthly',en)}</td><td>{m.days}/{m.expected}</td><td>{m.updates}</td><td>{m.details}</td></tr>)}</tbody>
+          </table></div>
+        </details>}
         {isGK && <p className="text-xs font-bold text-slate-600 mb-3">{activeCount} {en?'available study questions':'उपलब्ध अध्ययन प्रश्न'}</p>}
         <div className="bg-white rounded-xl border border-slate-200 p-2 sm:p-3 mb-4 space-y-2">
           <div className="flex flex-wrap gap-1.5">
