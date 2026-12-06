@@ -21,6 +21,27 @@ export const Hero:React.FC<HeroProps>=({onNavigate,config})=>{
   const changing=useRef(false);
   const transitionTimer=useRef<number|undefined>(undefined);
   const imageNodes=useRef(new Map<string,HTMLImageElement>());
+  const carouselRef=useRef<HTMLDivElement>(null);
+  const welcomeRef=useRef<HTMLDivElement>(null);
+  const [dimensions,setDimensions]=useState({width:0,welcomeHeight:0});
+  const [imageRatios,setImageRatios]=useState<Record<string,number>>({});
+  useEffect(()=>{
+    const root=carouselRef.current,welcome=welcomeRef.current;
+    if(!root||!welcome)return;
+    const measure=()=>{
+      const width=root.clientWidth,welcomeHeight=welcome.offsetHeight;
+      setDimensions(old=>old.width===width&&old.welcomeHeight===welcomeHeight?old:{width,welcomeHeight});
+    };
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(root);observer.observe(welcome);
+    return()=>observer.disconnect();
+  },[]);
+  const rememberImageSize=(id:string,image:HTMLImageElement)=>{
+    if(!image.naturalWidth||!image.naturalHeight)return;
+    const ratio=image.naturalWidth/image.naturalHeight;
+    setImageRatios(old=>old[id]===ratio?old:{...old,[id]:ratio});
+  };
   const mounted=useRef(true);
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;window.clearTimeout(transitionTimer.current);changing.current=false;};},[]);
   const [paused,setPaused]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -52,6 +73,15 @@ export const Hero:React.FC<HeroProps>=({onNavigate,config})=>{
   },[settings.autoTests,settings.autoMaterials,settings.autoNotices,en]);
   const slides:DisplaySlide[]=[{id:'welcome',kind:'welcome' as const,title:copy(en?'titleEn':'titleHi',en?'Krishan Sir Online Learning':'कृष्ण सर ऑनलाइन लर्निंग')},...settings.slides.filter(s=>s.enabled).map(s=>({...s,kind:'photo' as const})),...autoSlides].slice(0,10);
   const count=slides.length,index=current%count,slide=slides[index];
+  const ratio=slide.image?imageRatios[slide.image]:undefined;
+  // Wide banners use their own full-width natural height instead of inheriting
+  // the taller welcome panel. Taller/portrait images remain contained within
+  // the original panel height, so no image is cropped or stretched.
+  const frameHeight=dimensions.width&&dimensions.welcomeHeight
+    ? slide.kind==='photo'&&ratio
+      ? Math.max(1,Math.min(dimensions.welcomeHeight,Math.round(dimensions.width/ratio)))
+      : dimensions.welcomeHeight
+    : undefined;
   const slidesRef=useRef(slides);slidesRef.current=slides;
   const activeIdRef=useRef(slide.id);activeIdRef.current=slide.id;
   const choose=async(destination:number,direction:number)=>{
@@ -60,7 +90,7 @@ export const Hero:React.FC<HeroProps>=({onNavigate,config})=>{
     const target=slides[destination],from=slide.id;
     const img=imageNodes.current.get(target.id);
     try{
-      if(img&&target.image)await img.decode();
+      if(img&&target.image){await img.decode();rememberImageSize(target.image,img);}
     }catch{
       // Keep the current slide visible if the requested image has not decoded.
       changing.current=false;return;
@@ -80,26 +110,26 @@ export const Hero:React.FC<HeroProps>=({onNavigate,config})=>{
   useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>move(1),settings.seconds*1000);return()=>window.clearInterval(timer);},[playing,count,index,slide.id,settings.seconds]);
   const heading=copy(en?'titleEn':'titleHi',en?'Krishan Sir Online Learning':'कृष्ण सर ऑनलाइन लर्निंग');
   const labels={welcome:en?'Welcome to free online education':'निःशुल्क ऑनलाइन शिक्षा में स्वागत',photo:en?'Latest photo / poster':'नवीनतम फोटो / पोस्टर',test:en?'Latest Online Test':'नवीनतम ऑनलाइन टेस्ट',material:en?'Latest Study Material':'नवीनतम अध्ययन सामग्री',notice:en?'Latest Announcement':'नवीनतम सूचना'};
-  const control='inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/75 text-white hover:bg-slate-950 focus-visible:ring-2 focus-visible:ring-white';
+  const control='inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-slate-950/65 text-white hover:bg-slate-950 focus-visible:ring-2 focus-visible:ring-white';
   const display=(slide:DisplaySlide,large=false)=><div className={'relative flex h-full w-full items-center justify-center overflow-hidden '+(slide.kind==='photo'?'bg-slate-100':'bg-gradient-to-br from-[#0b3979] via-[#134e79] to-[#087f8c]')}>
-    {slide.kind==='welcome'?<div className="h-full w-full overflow-y-auto bg-white"><OriginalWelcomeFrame config={config} secondaryHeading onNavigate={section=>{dialog.current?.close();onNavigate(section);}} /></div>:slide.image?<div className="relative isolate h-full w-full overflow-hidden bg-slate-100"><div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 blur-2xl" style={{backgroundImage:'url("'+slide.image+'")'}}/><img src={slide.image} alt={slide.title||labels.photo} className="relative block h-full w-full object-contain object-center" draggable={false} loading="eager" decoding="async" ref={large?undefined:node=>{if(node)imageNodes.current.set(slide.id,node);else imageNodes.current.delete(slide.id);}}/></div>:<div className="max-w-4xl p-7 text-center text-white sm:p-10"><p className="text-xs font-extrabold uppercase tracking-wide text-amber-200">{labels[slide.kind]}</p><h2 className="mt-3 break-words text-xl font-extrabold sm:text-4xl">{slide.title}</h2><p className="mt-3 line-clamp-3 text-xs text-sky-100 sm:text-lg">{slide.subtitle}</p></div>}
+    {slide.kind==='welcome'?<div className="h-full w-full overflow-y-auto bg-white"><OriginalWelcomeFrame config={config} secondaryHeading onNavigate={section=>{dialog.current?.close();onNavigate(section);}} /></div>:slide.image?<div className="relative isolate h-full w-full overflow-hidden bg-slate-100"><div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 blur-2xl" style={{backgroundImage:'url("'+slide.image+'")'}}/><img src={slide.image} alt={slide.title||labels.photo} className="relative block h-full w-full object-contain object-center" draggable={false} loading="eager" decoding="async" onLoad={e=>{if(slide.image)rememberImageSize(slide.image,e.currentTarget);}} ref={large?undefined:node=>{if(node)imageNodes.current.set(slide.id,node);else imageNodes.current.delete(slide.id);}}/></div>:<div className="max-w-4xl p-7 text-center text-white sm:p-10"><p className="text-xs font-extrabold uppercase tracking-wide text-amber-200">{labels[slide.kind]}</p><h2 className="mt-3 break-words text-xl font-extrabold sm:text-4xl">{slide.title}</h2><p className="mt-3 line-clamp-3 text-xs text-sky-100 sm:text-lg">{slide.subtitle}</p></div>}
     {slide.kind!=='welcome'&&slide.href&&<a href={base+slide.href} className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-lg bg-white px-3 py-2 text-xs font-bold text-sky-950 shadow">{en?'Open':'खोलें'}<ArrowUpRight className="h-4 w-4"/></a>}
     {large&&slide.kind==='photo'&&slide.title&&<span className="absolute top-3 left-3 max-w-[70%] rounded bg-black/70 px-2 py-1 text-xs text-white">{slide.title}</span>}
   </div>;
   return <section aria-label={en?'Homepage welcome and latest updates':'मुख्य पृष्ठ स्वागत एवं नवीनतम अपडेट'} className="border-b border-sky-100 bg-[#eff6fb]">
     <div className="relative">
       {slide.kind!=='welcome'&&<h1 className="sr-only">{heading}</h1>}
-      <div role="region" aria-roledescription="carousel" aria-label={en?'Homepage photo and poster slider':'फोटो एवं पोस्टर स्लाइडर'} tabIndex={0}
+      <div ref={carouselRef} role="region" aria-roledescription="carousel" aria-label={en?'Homepage photo and poster slider':'फोटो एवं पोस्टर स्लाइडर'} tabIndex={0}
         onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}
         onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}}}
         onTouchStart={e=>{const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY};}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))move(dx>0?-1:1);}}
-        className="relative isolate overflow-hidden touch-pan-y">
+        className="relative isolate overflow-hidden touch-pan-y motion-safe:transition-[height] motion-safe:duration-[650ms] motion-safe:ease-in-out" style={frameHeight===undefined?undefined:{height:frameHeight}}>
         {/* Keep all slides mounted: incoming photos are decoded before changing the visible slide.
             The outgoing slide remains fully opaque underneath during the entire entrance. */}
         {slides.map(item=>{
           const active=item.id===slide.id,leaving=!active&&item.id===transition?.from;
-          const layerClass=(item.kind==='welcome'?'relative':'absolute inset-0')+' '+(active?'z-10 opacity-100':leaving?'z-[5] opacity-100 pointer-events-none':'z-0 opacity-0 pointer-events-none');
-          return <div key={item.id} className={layerClass} aria-hidden={!active||undefined} inert={!active}
+          const layerClass=(item.kind==='welcome'?'relative w-full':'absolute inset-0')+' '+(active?'z-10 opacity-100':leaving?'z-[5] opacity-100 pointer-events-none':'z-0 opacity-0 pointer-events-none');
+          return <div key={item.id} ref={item.kind==='welcome'?welcomeRef:undefined} className={layerClass} aria-hidden={!active||undefined} inert={!active}
             style={active&&transition?{animation:(transition.direction<0?'ksolHeroBack':'ksolHeroForward')+' 650ms cubic-bezier(.22,.61,.36,1) both'}:undefined}>
             {item.kind==='welcome'?<OriginalWelcomeFrame config={config} secondaryHeading={!active} onNavigate={onNavigate}/>:display(item)}
           </div>;
@@ -107,7 +137,7 @@ export const Hero:React.FC<HeroProps>=({onNavigate,config})=>{
         <style>{`@keyframes ksolHeroForward{from{opacity:0;transform:translate3d(22px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}@keyframes ksolHeroBack{from{opacity:0;transform:translate3d(-22px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}@media(prefers-reduced-motion:reduce){[aria-roledescription="carousel"]>div{animation:none!important;transition:none!important;}}`}</style>
         {count>1&&<><button type="button" aria-label={en?'Previous slide':'पिछली स्लाइड'} onClick={()=>move(-1)} className={control+' absolute z-20 left-2 top-1/2 -translate-y-1/2'}><ChevronLeft className="h-5 w-5"/></button><button type="button" aria-label={en?'Next slide':'अगली स्लाइड'} onClick={()=>move(1)} className={control+' absolute z-20 right-2 top-1/2 -translate-y-1/2'}><ChevronRight className="h-5 w-5"/></button></>}
         <div className="absolute right-2 top-2 z-20 flex items-center gap-1"><span className="rounded-full bg-black/70 px-2 py-1 text-xs font-semibold text-white">{index+1}/{count}</span>{count>1&&settings.autoPlay&&<button type="button" onClick={()=>setPaused(v=>!v)} aria-label={paused?'Play':'Pause'} className={control}>{paused?<Play className="h-4 w-4"/>:<Pause className="h-4 w-4"/>}</button>}<button type="button" onClick={()=>{dialog.current?.showModal();setExpanded(true);}} aria-label={en?'Full screen preview':'पूर्ण स्क्रीन पूर्वावलोकन'} className={control}><Maximize className="h-4 w-4"/></button></div>
-        {count>1&&<div className="absolute z-20 bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full bg-black/60 px-2 py-1">{slides.map((s,i)=><button key={s.id} type="button" aria-label={'Slide '+(i+1)} aria-current={i===index?'true':undefined} onClick={()=>void choose(i,i>index?1:-1)} className={'h-4 min-w-4 rounded-full border border-white/60 '+(i===index?'bg-white':'bg-transparent')}/>)}</div>}
+        {count>1&&<div className="absolute z-20 bottom-1 sm:bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full bg-black/55 px-2 py-1">{slides.map((s,i)=><button key={s.id} type="button" aria-label={'Slide '+(i+1)} aria-current={i===index?'true':undefined} onClick={()=>void choose(i,i>index?1:-1)} className={'h-2.5 min-w-2.5 sm:h-3 sm:min-w-3 rounded-full border border-white/60 '+(i===index?'bg-white':'bg-transparent')}/>)}</div>}
       </div>
       <dialog ref={dialog} onClose={()=>setExpanded(false)} className="fixed inset-0 m-auto h-[94dvh] w-[96vw] max-w-none overflow-hidden rounded-xl bg-slate-950 p-0 backdrop:bg-black/85">
         {expanded&&display(slide,true)}
