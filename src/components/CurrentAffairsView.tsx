@@ -150,7 +150,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
   const [pdfIncludeGK,setPdfIncludeGK]=useState(false);
   const [pdfQuestionLimit,setPdfQuestionLimit]=useState(50);
   type DisplayAffair = DailyAffair & {automatic?: true;languages?: ('en'|'hi')[];sourceLinks?: {en?: string;hi?: string}};
-  const [allSourceLanguages,setAllSourceLanguages] = useState(()=>!!sharedNews);
+  const [allSourceLanguages,setAllSourceLanguages] = useState(true);
   const [detailOnly,setDetailOnly] = useState(false);
   const [bilingual,setBilingual]=useState(false);
   // PIB uses different release IDs for different language versions. Prefer the selected
