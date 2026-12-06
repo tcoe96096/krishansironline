@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { renderStudioBulkRules, type StudioBulkRules, STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
+import { renderStudioBulkRules, renderStudioMultiRules, type StudioMultiRules, type StudioBulkRules, STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
@@ -20,6 +20,7 @@ type VisualPayload = {
   customPages?: unknown;
   bulkRules?: Record<string,StudioBulkRules>;
   sharedBulkRules?: StudioBulkRules;
+  multiRules?: Record<string,StudioMultiRules>;
 };
 
 const safeSelector = (selector: string): boolean =>
@@ -173,6 +174,7 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
     }
     return doc.querySelector<HTMLElement>(selector);
   };
+  renderStudioMultiRules(doc,visual.multiRules?.[pageId],false,resolve);
   doc.querySelector('style[data-published-studio-theme]')?.remove();
   const name = visual.themes?.[pageId];
   const customPalette = safeStudioPalette(visual.customPalettes?.[pageId]);
@@ -261,6 +263,8 @@ export function PublishedStudioRuntime({ config, pageId }: { config: WebsiteConf
       document.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
       document.querySelector('style[data-published-studio-theme]')?.remove();
       document.querySelector('style[data-studio-bulk-rules]')?.remove();
+      document.querySelector('style[data-studio-multi-rules]')?.remove();
+      document.querySelectorAll('[data-studio-multi-target]').forEach(node=>node.removeAttribute('data-studio-multi-target'));
     };
   }, [config, pageId]);
   return null;
