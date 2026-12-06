@@ -116,7 +116,7 @@ try {
   await toolbar.getByRole('button', { name: /Components/ }).click();
   const components = page.locator('[data-visual-editor-ui="components-menu"]');
   await components.waitFor({ timeout: 15000 });
-  assert.equal(await components.getByRole('button').count(), 17); // 16 components + close
+  assert.equal(await components.getByRole('button').count(), 22); // 21 components + close
   const category = components.getByRole('combobox', { name: 'Component category' });
   await category.selectOption('Media');
   assert.equal(await components.getByRole('button').count(), 4); // 3 media components + close
@@ -126,7 +126,7 @@ try {
   await components.getByRole('textbox', { name: 'Search components' }).fill('');
   await components.getByRole('button', { name: '×' }).click();
   assert.equal(await components.count(), 0, 'Closing the floating palette should restore page interaction.');
-  console.log('PASS: Floating commands, 16-component palette, and search');
+  console.log('PASS: Floating commands, 21-component palette, and search');
 
   const frame = page.frameLocator('iframe[title^="Interactive website editor"]');
   await frame.locator('main').first().waitFor({ timeout: 25000 });
@@ -399,6 +399,19 @@ try {
   await draftFrame.locator('style[data-studio-theme="global"]').waitFor({ state: 'detached' });
   await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Forest Green', exact: true }).click();
   console.log('PASS: Global palette inheritance, local preset precedence and clear');
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /Data Table/ }).click();
+  const dataTable = draftFrame.locator('[data-studio-block-kind="table"]');
+  await dataTable.waitFor();
+  assert.equal(await dataTable.locator('th').count(), 2);
+  assert.equal(await dataTable.locator('tbody tr').count(), 2);
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /Progress Bar/ }).click();
+  const progress = draftFrame.locator('[data-studio-block-kind="progress"] progress');
+  await progress.waitFor();
+  assert.equal(await progress.getAttribute('value'), '50');
+  console.log('PASS: Structured data table and manual progress block rendering');
+
 
 
 
