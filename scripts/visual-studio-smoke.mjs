@@ -209,6 +209,17 @@ try {
   assert.equal(await transparentFrame.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(50, 95, 137)');
   assert.equal(await gradientFrame.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(18, 64, 176)', 'Element undo must not affect another element.');
   console.log('PASS: Selected element style undo and redo are independent of other elements');
+  const fontBefore = await transparentFrame.evaluate(node => node.style.fontFamily);
+  await backgroundInspector.getByRole('combobox', { name: 'Font family', exact: true }).selectOption('serif');
+  await backgroundInspector.getByRole('combobox', { name: 'Font weight', exact: true }).selectOption('700');
+  await backgroundInspector.getByRole('combobox', { name: 'Font style', exact: true }).selectOption('italic');
+  assert.match(await transparentFrame.evaluate(node => node.style.fontFamily), /Georgia/);
+  assert.equal(await transparentFrame.evaluate(node => node.style.fontWeight), '700');
+  assert.equal(await transparentFrame.evaluate(node => node.style.fontStyle), 'italic');
+  await backgroundInspector.getByRole('button', { name: 'Reset typography', exact: true }).click();
+  assert.equal(await transparentFrame.evaluate(node => node.style.fontFamily), fontBefore);
+  console.log('PASS: Typography controls apply to selection and reset original font');
+
 
 
   await toolbar.getByRole('button', { name: /Components/ }).click();
@@ -355,6 +366,9 @@ try {
   console.log('PASS: New page creator, safe slug, course template and draft-only behavior');
 
   const draftToolbar = page.locator('[data-visual-editor-ui="toolbar"]');
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
+  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Ruby Red', exact: true }).click();
+  await draftFrame.locator('style[data-studio-theme="ruby"]').waitFor({ state: 'attached', timeout: 15000 });
   await draftToolbar.getByRole('button', { name: 'Themes' }).click();
   await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Forest Green' }).click();
   await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached', timeout: 15000 });
