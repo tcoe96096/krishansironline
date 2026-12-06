@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { Search, Menu, X, Home, Layers, BookOpen, Laptop, Newspaper, Info, UserRound, GraduationCap, ChevronDown, FileText, Globe, LayoutDashboard, Settings, LogOut } from 'lucide-react';
+import { Search, Menu, X, Home, Layers, BookOpen, Laptop, Newspaper, Landmark, Info, UserRound, GraduationCap, ChevronDown, FileText, Globe, LayoutDashboard, Settings, LogOut } from 'lucide-react';
 import { getPublishedWebsiteConfig } from '../services/siteConfigService';
 import { EXAM_CATALOG } from './CompetitiveExamPage';
 
@@ -69,6 +69,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     {id:'tests',label:en?'Online Tests':'ऑनलाइन टेस्ट',short:en?'Tests':'टेस्ट',icon:Laptop},
     {id:'exams',label:en?'Competitive Exams':'प्रतियोगी परीक्षाएँ',short:en?'Exams':'परीक्षाएँ',icon:GraduationCap},
     {id:'affairs',label:en?'Current Affairs':'करेंट अफेयर्स',short:en?'Affairs':'समसामयिकी',icon:Newspaper},
+    {id:'polity',label:en?'Constitution':'संविधान',short:en?'Polity':'संविधान',icon:Landmark},
     {id:'about',label:en?'About & Support':'परिचय व सहायता',short:en?'Support':'सहायता',icon:Info}
   ];
   const handleNavClick=(id:string,panel?:string)=>{closeMenus();setAccountMenuError('');onNavigate(id,panel);};
