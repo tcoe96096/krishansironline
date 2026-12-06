@@ -187,7 +187,7 @@ export function studioYouTubeEmbed(value: string): string | null {
 
 /** Shared editor/public rendering of structured content blocks. No HTML injection. */
 export function renderStructuredStudioBlock(doc: Document, item: { kind: string; text: string; subtitle?: string; url?: string }): HTMLElement | null {
-  if (!['list','table','progress','featuregrid','resource','columns'].includes(item.kind)) return null;
+  if (!['list','table','progress','featuregrid','resource','columns','container'].includes(item.kind)) return null;
   const make = (tag: string, text: string, css = '') => {
     const node = doc.createElement(tag);
     node.textContent = text.slice(0, 2000);
@@ -198,7 +198,11 @@ export function renderStructuredStudioBlock(doc: Document, item: { kind: string;
   section.dataset.studioBlockKind = item.kind;
   if (item.kind !== 'columns') section.appendChild(make('h3', item.text, 'font-size:20px;font-weight:700;color:#0b3979;margin:0 0 12px;'));
   const lines = (item.subtitle || '').slice(0,2000).split('\n').map(line => line.trim()).filter(Boolean).slice(0,20);
-  if (item.kind === 'columns') {
+  if (item.kind === 'container') {
+    const slot = make('div', '', 'display:flex;flex-direction:column;flex-wrap:wrap;gap:12px;min-height:48px;min-width:0;');
+    slot.dataset.studioContainerSlot = 'true';
+    section.appendChild(slot);
+  } else if (item.kind === 'columns') {
     const container = make('div', '', 'display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;');
     container.dataset.studioFlexContainer = 'true';
     [item.text, item.subtitle || 'Second column'].forEach(text => {
@@ -308,9 +312,17 @@ export function attachStudioResponsiveLayout(node: HTMLElement, id: string, layo
     if (rule.crossAlign === 'start' || rule.crossAlign === 'center' || rule.crossAlign === 'end' || rule.crossAlign === 'stretch') flex.push('align-items:'+({start:'flex-start',end:'flex-end',center:'center',stretch:'stretch'}[rule.crossAlign])+'!important');
     if (rule.wrap === 'wrap' || rule.wrap === 'nowrap') flex.push('flex-wrap:'+rule.wrap+'!important');
     if (gap !== null) flex.push('gap:'+gap+'px!important');
-    const flexCss = selector+' > [data-studio-flex-container]{'+flex.join(';')+';}'+selector+' > [data-studio-flex-container] > div{flex-basis:var(--studio-column-basis,180px);}';
+    const flexCss = selector+' > :is([data-studio-flex-container],[data-studio-container-slot]){'+flex.join(';')+';}'+selector+' > [data-studio-flex-container] > div{flex-basis:var(--studio-column-basis,180px);}';
     const grid = selector+' > [data-studio-feature-grid]{'+(columns === null ? '' : 'grid-template-columns:repeat('+columns+',minmax(0,1fr))!important;')+(gap === null ? '' : 'gap:'+gap+'px!important;')+'}';
     return '@media '+queries[device]+'{'+selector+'{'+properties.join(';')+';}'+grid+flexCss+'}';
   }).join('');
   if (style.textContent) node.ownerDocument.head.appendChild(style);
+}
+
+
+/** Only editor-owned, explicitly rendered containers may receive nested blocks. */
+export function findStudioContainerSlot(doc: Document, id: unknown): HTMLElement | null {
+  if (typeof id !== 'string' || !/^builder-[a-z0-9-]{5,100}$/i.test(id)) return null;
+  const container = doc.querySelector<HTMLElement>('[data-builder-component-id="'+id+'"][data-studio-block-kind="container"]');
+  return container?.querySelector<HTMLElement>(':scope > [data-studio-container-slot]') || null;
 }
