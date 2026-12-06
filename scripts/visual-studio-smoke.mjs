@@ -481,6 +481,19 @@ try {
   assert.equal(await publishing.getByRole('button', { name: 'Schedule Publish' }).isDisabled(), true);
   console.log('PASS: Publish and schedule controls prevent unauthorized demo writes');
 
+  await page.getByRole('button', { name: 'Publish & Schedule' }).click();
+  await page.getByRole('button', { name: 'Add New Page' }).click();
+  const newTemplates = page.getByRole('combobox', { name: 'New page template' });
+  assert.equal(await newTemplates.locator('option').count(), 8);
+  await newTemplates.selectOption('resources');
+  await page.getByRole('textbox', { name: 'New page title' }).fill('Sample Resource Hub');
+  await page.getByRole('textbox', { name: 'New page slug' }).fill('sample-resource-hub');
+  await page.getByRole('button', { name: 'Create Draft Page' }).click();
+  await selector.selectOption('custom-sample-resource-hub');
+  await draftFrame.getByRole('heading', { name: 'Sample Resource Hub', exact: true }).waitFor();
+  assert.deepEqual(await draftFrame.locator('main > section > h2').allTextContents(), ['Study materials','Video lessons','Practice resources']);
+  console.log('PASS: Eight templates available and three editable resource sections generated');
+
   assert.deepEqual(errors, [], 'Uncaught browser errors: ' + errors.join('; '));
   console.log('PASS: No uncaught browser runtime errors');
 } finally {
