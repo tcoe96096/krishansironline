@@ -14,7 +14,8 @@ test('existing KSOL website owns Teacher Registration, Login and Dashboard route
 test('header navigates within the same site without old broken Teacher Demo links',()=>{
  const header=read('src/components/Header.tsx');
  assert.match(header,/handleNavClick\('teacher'\)/);
- assert.match(header,/Teacher Management/);
+ assert.match(header,/handleNavClick\('teacher'\)[^\n]*\{en\?'Teacher':'शिक्षक'\}/,'Desktop Teacher navigation must remain available');
+ assert.match(header,/handleNavClick\('teacher'\)[^\n]*\{en\?'Teacher Portal':'शिक्षक पोर्टल'\}/,'Mobile Teacher navigation must remain available');
  assert.doesNotMatch(header,/teacher-v2-preview\/|Teacher Demo/);
 });
 
