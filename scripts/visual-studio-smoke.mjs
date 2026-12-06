@@ -444,6 +444,22 @@ try {
   assert.equal(await responsive.getByRole('spinbutton', { name: 'Responsive width' }).inputValue(), '');
   await page.getByRole('button', { name: 'Desktop', exact: true }).click();
   console.log('PASS: Independent desktop, tablet and mobile component layout controls');
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /^Columns Two-column section/ }).click();
+  const flexPanel = page.getByTestId('studio-flex-layout');
+  await flexPanel.waitFor();
+  const flexContainer = draftFrame.locator('[data-studio-flex-container]').last();
+  assert.equal(await flexContainer.locator(':scope > div').count(), 2);
+  await flexPanel.getByRole('combobox', { name: 'Flex direction' }).selectOption('row');
+  await page.getByRole('button', { name: 'Mobile', exact: true }).click();
+  await flexPanel.getByRole('combobox', { name: 'Flex direction' }).selectOption('column');
+  await flexPanel.getByRole('combobox', { name: 'Flex cross alignment' }).selectOption('center');
+  assert.equal(await flexContainer.evaluate(node => getComputedStyle(node).flexDirection), 'column');
+  assert.equal(await flexContainer.evaluate(node => getComputedStyle(node).alignItems), 'center');
+  await page.getByRole('button', { name: 'Desktop', exact: true }).click();
+  assert.equal(await flexContainer.evaluate(node => getComputedStyle(node).flexDirection), 'row');
+  console.log('PASS: Responsive two-column flexbox switches direction and alignment independently');
+
 
 
 
