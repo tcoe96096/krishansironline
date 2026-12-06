@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AdminHomeSlider } from './AdminHomeSlider';
 import { getWebsiteConfigVersions, publishWebsiteConfig, saveWebsiteConfigDraft, type WebsiteConfigVersion } from '../services/siteConfigService';
 import {
   Eye, Monitor, Smartphone, Save, RotateCcw, Send, Globe, Image,
@@ -6,7 +7,7 @@ import {
   ChevronRight, Info, PanelsTopLeft
 } from 'lucide-react';
 
-type EditorTab = 'hero' | 'header' | 'sections' | 'design';
+type EditorTab = 'hero' | 'slider' | 'header' | 'sections' | 'design';
 type LanguageTab = 'en' | 'hi';
 type SectionKey = 'notices' | 'studentDashboard' | 'quickAccess' | 'pathways' | 'classes' | 'learningHubs' | 'teacher' | 'doubtDesk';
 
@@ -60,6 +61,7 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
     primaryCtaHi: 'टेस्ट देखें',
     secondaryCtaEn: 'Study Materials',
     secondaryCtaHi: 'अध्ययन सामग्री',
+    sliderConfig: '',
   });
   const [header, setHeader] = useState({
     ticker: 'FREE Online Learning • Classes 6–12 • Competitive Exams',
@@ -208,6 +210,7 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
 
   const tabs: { id: EditorTab; label: string; icon: React.ElementType }[] = [
     { id: 'hero', label: 'Homepage Hero', icon: Type },
+    { id: 'slider', label: 'Homepage Slider', icon: Image },
     { id: 'header', label: 'Header & Footer', icon: PanelsTopLeft },
     { id: 'sections', label: 'Homepage Sections', icon: LayoutTemplate },
     { id: 'design', label: 'Design Settings', icon: Palette },
@@ -255,6 +258,8 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
                 {field('Secondary Button', language === 'en' ? hero.secondaryCtaEn : hero.secondaryCtaHi, (value) => updateHero(language === 'en' ? 'secondaryCtaEn' : 'secondaryCtaHi', value))}
               </div>
             </>}
+
+            {tab === 'slider' && <AdminHomeSlider value={hero.sliderConfig} onChange={value=>updateHero('sliderConfig',value)} disabled={demoMode||!backendReady||saving||publishing} />}
 
             {tab === 'header' && <>
               <div className="rounded-xl bg-sky-50 px-3 py-2 text-xs leading-5 text-sky-900">Announcement bar, website name, subtitle और footer tagline Publish के बाद Live website पर लागू होंगे।</div>
