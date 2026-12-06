@@ -14,10 +14,9 @@ const seoPages = [
   { slug: 'online-tests', title: 'Online Tests & MCQ Practice | Krishan Sir', description: 'Attempt online tests and bilingual MCQ practice for school Social Science and related subjects.' },
   { slug: 'study-materials', title: 'Study Materials & Notes | Krishan Sir', description: 'Find chapter-wise study materials, notes and learning resources for Classes 6–12.' },
   { slug: 'results', title: 'Student Results Portal | Krishan Sir', description: 'Visit the student examination results portal. Verified result information will be published when an authorized source is connected.' },
-  { slug: 'constitution', title: 'Indian Constitution Corner | Krishan Sir', description: 'Explore Indian Constitution concepts, Preamble terms, constitutional values and polity learning resources.' },
   { slug: 'current-affairs', title: 'Current Affairs & General Awareness | Krishan Sir', description: 'Read educational current affairs and general awareness updates for students and competitive exam learners.' },
   { slug: 'about', title: 'About Krishan Sir | Teacher Profile', description: 'Learn about Krishan Kumar, TGT Social Science, and the Krishan Sir Online Learning Portal.' },
-  { slug: 'contact', title: 'Contact & Student Doubt Desk | Krishan Sir', description: 'Contact Krishan Sir and send an academic doubt or learning support request.' },
+  { slug: 'support', title: 'Support Centre | Krishan Sir', description: 'Contact Krishan Sir for academic doubts, technical help and examination support.' },
   { slug: 'teacher', title: 'Teacher Management | Krishan Sir', description: 'Teacher registration, secure login and dashboard inside Krishan Sir Online Learning.' },
   { slug: 'teacher-registration', title: 'Teacher Registration | Krishan Sir', description: 'Teacher registration with qualifications and class/subject requests, subject to activation and approval.' },
   { slug: 'teacher-login', title: 'Teacher Login | Krishan Sir', description: 'Secure teacher login on Krishan Sir Online Learning.' },
@@ -39,6 +38,12 @@ const generateSeoPages = () => ({
       const body = (['en','hi'] as const).map(lang=>'<section lang="'+lang+'"><h1>'+escapeHtml(info.title[lang])+'</h1>'+info.sections.map(s=>'<h2>'+escapeHtml(s.title[lang])+'</h2><p>'+escapeHtml(s.text[lang])+'</p>').join('')+'</section>').join('<hr>');
       const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(info.title.en)+' | Krishan Sir Online</title><link rel="canonical" href="https://krishansir.online/'+info.slug+'/"><style>body{font-family:system-ui,sans-serif;line-height:1.7;margin:0;background:#f8fafc;color:#172033}main{max-width:850px;margin:auto;padding:24px}a{color:#075985}h2{font-size:1.2rem}p{overflow-wrap:anywhere}</style></head><body><main><nav><a href="/">Home</a> · <a href="/'+info.slug+'/">Interactive bilingual policy</a> · <a href="/ksol-encrypted-backup.html">Encrypted Backup</a></nav><p>Version 1.0 · Updated 2026-11-24</p>'+body+'<p>Contact: <a href="mailto:krishansir.online@gmail.com">krishansir.online@gmail.com</a></p></main></body></html>';
       writeFileSync(path.resolve(__dirname,'dist',filename),html);
+    }
+    // Preserve shared legacy URLs without publishing standalone duplicate pages.
+    for (const [slug, target] of [['constitution','/study-materials/?section=polity'],['contact','/support/']]) {
+      const directory = path.resolve(__dirname, 'dist', slug);
+      mkdirSync(directory, { recursive: true });
+      writeFileSync(path.join(directory,'index.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://krishansir.online'+target+'"><meta http-equiv="refresh" content="0;url='+target+'"><title>Page moved | KSOL</title></head><body><a href="'+target+'">Continue to the new page</a></body></html>');
     }
     for (const page of seoPages) {
       const canonical = `https://krishansir.online/${page.slug}/`;
