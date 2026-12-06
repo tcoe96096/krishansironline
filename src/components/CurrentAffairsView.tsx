@@ -1,3 +1,4 @@
+import automationStatus from '../data/currentAffairsStatus.json';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { DAILY_AFFAIRS, type DailyAffair } from '../data/dailyCurrentAffairs';
@@ -7,6 +8,7 @@ import { AUTOMATIC_QUESTIONS, officialReleaseLink, type AutomaticQuestion } from
 import { OBSERVANCE_GK } from '../data/observanceGK';
 import { Calendar, Globe, Search, ExternalLink, Bookmark, CheckCircle2, Share2, RefreshCw, SlidersHorizontal, Languages } from 'lucide-react';
 
+const formatAutomationTime=(value:string|null,locale:string='en-IN')=>value?new Intl.DateTimeFormat(locale,{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date(value)):'—';
 const categories = [
   ['all','All Updates','सभी'],
   ['National','National','राष्ट्रीय'],
@@ -391,6 +393,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2"><strong className="text-sm text-sky-950">{periodLabel(today,'daily',en)}</strong><span className="rounded-full bg-sky-50 px-2 py-0.5 font-semibold text-sky-900">{en?'Daily edition':'दैनिक संस्करण'} · {morningCount}</span><span className={todayOfficialCount?'font-bold text-emerald-800':'font-medium text-amber-800'}>{todayOfficialCount?(en?'Today: ':'आज: ')+todayOfficialCount:(en?'No news dated today yet':'आज के समाचार अभी नहीं')}</span></div>
             <p className="mt-1 text-slate-600">{en?'Today + yesterday · Original dates retained · Scheduled 07:00 IST':'आज व कल · मूल तारीख सुरक्षित · निर्धारित समय सुबह 7 बजे'}{todayOfficialCount>0&&todayVisibleCount===0?(en?' · Enable other languages for today’s records':' · आज के रिकॉर्ड के लिए अन्य भाषा चालू करें'):''}</p>
+            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-600"><span>{en?'Last successful collection':'अंतिम सफल संग्रह'}: <strong className="text-sky-900">{formatAutomationTime(automationStatus.lastSuccessfulAt,en?'en-IN':'hi-IN')} IST</strong></span>{automationStatus.status==='failure'&&<span className="font-semibold text-amber-800">{en?'Latest attempt failed; previous news retained.':'अंतिम प्रयास विफल; पुराने समाचार सुरक्षित हैं।'}</span>}</p>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <button type="button" className="min-h-9 rounded-md bg-sky-900 px-2.5 font-semibold text-white" onClick={()=>{clearShared();setCalendarDate('');setEdition('daily');setDate('latest');setCategory('all');setSearch('');setSavedOnly(false);setDetailOnly(false);setLimit(30);}}>{en?'Daily edition':'दैनिक संस्करण'}</button>
