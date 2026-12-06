@@ -372,8 +372,10 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
   };
 
   return (
-    <section className="relative isolate overflow-hidden border-b border-sky-100 bg-[#edf7ff] py-5 sm:py-6" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/ppt-updates-education.svg")',backgroundSize:'cover',backgroundPosition:'center bottom',backgroundRepeat:'no-repeat'}}>
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-start gap-3 sm:gap-4">
+    <section className="relative isolate overflow-hidden border-b border-sky-100 bg-[#edf7ff] py-5 sm:py-6" style={{backgroundImage:'linear-gradient(135deg,#dceaff,#f6faff 48%,#d4eeff)'}}>
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 -z-10 w-[clamp(105px,15vw,320px)] max-w-[30%] opacity-40 md:opacity-75 xl:opacity-100" style={{aspectRatio:'320 / 219',backgroundImage:'url("'+import.meta.env.BASE_URL+'images/education-original-art.avif")',backgroundSize:'200% auto',backgroundPosition:'left bottom',backgroundRepeat:'no-repeat',maskImage:'linear-gradient(to right,#000 0%,#000 76%,transparent 100%)'}}/>
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 -z-10 w-[clamp(105px,15vw,320px)] max-w-[30%] opacity-40 md:opacity-75 xl:opacity-100" style={{aspectRatio:'320 / 219',backgroundImage:'url("'+import.meta.env.BASE_URL+'images/education-original-art.avif")',backgroundSize:'200% auto',backgroundPosition:'right bottom',backgroundRepeat:'no-repeat',maskImage:'linear-gradient(to left,#000 0%,#000 76%,transparent 100%)'}}/>
+      <div className="relative mx-auto w-full max-w-7xl px-2.5 sm:px-4 lg:px-6 xl:w-[76%] grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-start gap-3 sm:gap-4">
         <div className="min-w-0 lg:relative lg:self-stretch">
           <div className="flex min-h-0 min-w-0 flex-col gap-2 lg:absolute lg:inset-0">
           <LatestTestLaunches />

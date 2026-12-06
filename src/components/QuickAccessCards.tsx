@@ -14,8 +14,10 @@ export const QuickAccessCards: React.FC<QuickAccessCardsProps> = ({ onNavigate }
     { id:'materials', title: language === 'en' ? 'Study Materials & NCERT' : 'अध्ययन सामग्री एवं NCERT', desc: language === 'en' ? 'NCERT books (Classes 1–12), notes & PDFs' : 'NCERT पुस्तकें (कक्षा 1–12), नोट्स एवं PDF', Icon:GraduationCap, color:'from-sky-600 to-blue-900' },
   ];
   return (
-    <section className="relative isolate overflow-hidden border-b border-sky-100 bg-[#eaf6ff] py-6 sm:py-8" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/quick-access-education.svg")',backgroundSize:'cover',backgroundPosition:'center bottom',backgroundRepeat:'no-repeat'}}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative isolate overflow-hidden border-b border-sky-100 bg-[#e6f3ff] py-6 sm:py-8" style={{backgroundImage:'linear-gradient(135deg,#d7edff,#f5faff 50%,#d4efff)'}}>
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 -z-10 w-[clamp(105px,15vw,320px)] max-w-[30%] opacity-40 md:opacity-75 xl:opacity-100" style={{aspectRatio:'320 / 300',backgroundImage:'url("'+import.meta.env.BASE_URL+'images/education-original-art.avif")',backgroundSize:'200% auto',backgroundPosition:'left top',backgroundRepeat:'no-repeat',maskImage:'linear-gradient(to right,#000 0%,#000 76%,transparent 100%)'}}/>
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 -z-10 w-[clamp(105px,15vw,320px)] max-w-[30%] opacity-40 md:opacity-75 xl:opacity-100" style={{aspectRatio:'320 / 300',backgroundImage:'url("'+import.meta.env.BASE_URL+'images/education-original-art.avif")',backgroundSize:'200% auto',backgroundPosition:'right top',backgroundRepeat:'no-repeat',maskImage:'linear-gradient(to left,#000 0%,#000 76%,transparent 100%)'}}/>
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 xl:w-[76%]">
         <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
           <div><p className="text-[10px] sm:text-xs font-extrabold tracking-[.16em] uppercase text-[#0b6691]">{language === 'en' ? 'Explore the portal' : 'पोर्टल के मुख्य भाग'}</p><h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#102f63]">{language === 'en' ? <>Quick <span className="text-[#b91c1c]">Access</span></> : 'त्वरित प्रवेश'}</h2></div>
           <p className="text-xs text-slate-500">{language === 'en' ? 'Your learning tools, one click away' : 'आपके सभी अध्ययन साधन एक क्लिक पर'}</p>
