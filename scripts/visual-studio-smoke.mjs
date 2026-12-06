@@ -210,6 +210,20 @@ try {
   await toolbar.getByRole('button', { name: 'Element Explorer' }).click();
   const ownedRows = page.getByTestId('studio-element-explorer').getByTestId('studio-explorer-owned-row');
   assert.equal(await ownedRows.count(), 2);
+  const grouping = page.getByTestId('studio-element-explorer');
+  await grouping.getByRole('button', { name: 'Select all components', exact: true }).click();
+  await grouping.getByRole('button', { name: 'Group selection', exact: true }).click();
+  assert.equal(await ownedRows.filter({ hasText: 'Group' }).count(), 2);
+  await grouping.getByRole('button', { name: 'Clear selection', exact: true }).click();
+  await ownedRows.first().getByRole('checkbox').check();
+  assert.equal(await ownedRows.getByRole('checkbox', { checked: true }).count(), 2, 'Selecting a group member selects all members.');
+  await grouping.getByRole('button', { name: 'Lock selected', exact: true }).click();
+  assert.equal(await ownedRows.filter({ hasText: 'Locked' }).count(), 2);
+  await grouping.getByRole('button', { name: 'Unlock selected', exact: true }).click();
+  assert.equal(await ownedRows.filter({ hasText: 'Locked' }).count(), 0);
+  await grouping.getByRole('button', { name: 'Ungroup selection', exact: true }).click();
+  assert.equal(await ownedRows.filter({ hasText: 'Group' }).count(), 0);
+  await grouping.getByRole('button', { name: 'Clear selection', exact: true }).click();
   await ownedRows.nth(1).dragTo(ownedRows.nth(0));
   await page.waitForFunction(expected => {
     const frame = document.querySelector('iframe[title^="Interactive website editor"]');
@@ -234,7 +248,12 @@ try {
   await frame.locator('[data-builder-component-id]').first().click();
   const destination = managed.getByRole('combobox', { name: 'Component destination section' });
   await destination.waitFor();
+  await page.waitForFunction(() => {
+    const input = document.querySelector('select[aria-label="Component destination section"]');
+    return Boolean(input?.value && Array.from(input.options).some(option => option.value && option.value !== input.value));
+  });
   const originalSection = await destination.inputValue();
+  assert.ok(originalSection, 'The section selector must be initialized before relocation.');
   const differentSection = await destination.locator('option').evaluateAll((options, original) => options.map(o => o.value).find(value => value && value !== original), originalSection);
   assert.ok(differentSection, 'At least two safe sections should be available on the home page.');
   await destination.selectOption(differentSection);
