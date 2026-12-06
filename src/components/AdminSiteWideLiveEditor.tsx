@@ -9,7 +9,7 @@ import { getWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteConfig } 
 
 type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps';
 type Media = { name: string; path: string; type: 'image' | 'video'; url: string };
-type Added = { id: string; kind: Kind; text: string; parentSelector: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; effects?: StudioEffect };
+type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; effects?: StudioEffect };
 type StyleDraft = { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
 type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPages?: StudioDraftPage[] };
@@ -141,6 +141,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [sectionTargets, setSectionTargets] = useState<{ selector: string; label: string }[]>([]);
   const [componentDestination, setComponentDestination] = useState('');
   const [componentChanges, setComponentChanges] = useState(false);
+  const [batchIds, setBatchIds] = useState<string[]>([]);
   const [managedComponentId, setManagedComponentId] = useState<string | null>(null);
   const [componentUndo, setComponentUndo] = useState<Record<string, Added[][]>>({});
   const [componentRedo, setComponentRedo] = useState<Record<string, Added[][]>>({});
@@ -538,6 +539,11 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   };
   const pageComponents = draft.addedComponents?.[pageId] || [];
   const managedComponent = pageComponents.find(item => item.id === managedComponentId);
+  const batchItems = pageComponents.filter(item => batchIds.includes(item.id));
+  const toggleBatch = (item: Added) => {
+    const ids = item.groupId ? pageComponents.filter(other => other.groupId === item.groupId).map(other => other.id) : [item.id];
+    setBatchIds(current => ids.every(id => current.includes(id)) ? current.filter(id => !ids.includes(id)) : Array.from(new Set([...current, ...ids])));
+  };
   useEffect(() => {
     if (!ready || !managedComponentId || designOnly) { setSectionTargets([]); return; }
     const doc = iframe.current?.contentDocument;
@@ -557,6 +563,21 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setDraft(prev => ({ ...prev, addedComponents: { ...(prev.addedComponents || {}), [pageId]: next } }));
     setComponentChanges(true);
     setNotice(message + ' · Save Cloud Draft to keep changes.');
+  };
+  const groupBatch = () => {
+    if (batchItems.length < 2 || batchItems.some(item => item.locked || item.groupId)) return;
+    if (new Set(batchItems.map(item => item.parentSelector)).size !== 1) { setNotice('Group components within the same section.'); return; }
+    const groupId = 'group-' + crypto.randomUUID();
+    replaceComponents(pageComponents.map(item => batchIds.includes(item.id) ? { ...item, groupId } : item), 'Editor selection group created');
+  };
+  const ungroupBatch = () => {
+    const groups = new Set(batchItems.filter(item => item.groupId).map(item => item.groupId));
+    if (pageComponents.some(item => item.groupId && groups.has(item.groupId) && item.locked)) { setNotice('Unlock all group members before ungrouping.'); return; }
+    replaceComponents(pageComponents.map(item => item.groupId && groups.has(item.groupId) ? { ...item, groupId: undefined } : item), 'Editor selection group removed');
+  };
+  const lockBatch = (locked: boolean) => {
+    if (!batchItems.length) return;
+    replaceComponents(pageComponents.map(item => batchIds.includes(item.id) ? { ...item, locked } : item), locked ? 'Selected components locked' : 'Selected components unlocked');
   };
   const undoComponents = () => {
     const history = componentUndo[pageId] || [];
@@ -582,7 +603,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     if (!sourceId || sourceId === targetId) return;
     const sourceIndex = pageComponents.findIndex(item => item.id === sourceId);
     const targetIndex = pageComponents.findIndex(item => item.id === targetId);
-    if (sourceIndex < 0 || targetIndex < 0) return;
+    if (sourceIndex < 0 || targetIndex < 0 || pageComponents[sourceIndex].locked || pageComponents[targetIndex].locked) return;
     if (pageComponents[sourceIndex].parentSelector !== pageComponents[targetIndex].parentSelector) {
       setNotice('Drag & Drop ordering works within the same website section. Use the page editor to choose another section.');
       return;
@@ -605,6 +626,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setNotice('Studio-owned component selected in Explorer. Drag rows to reorder within one section.');
   };
   const updateComponent = (id: string, patch: Partial<Pick<Added, 'text' | 'subtitle' | 'url' | 'effects'>>) => {
+    if (pageComponents.find(item => item.id === id)?.locked) return;
     replaceComponents(pageComponents.map(item => item.id === id ? { ...item, ...patch } : item), 'Component updated');
   };
   const moveToSection = (id: string, destination: string) => {
@@ -615,24 +637,26 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       setNotice('Choose a safe public-page section.'); return;
     }
     const item = pageComponents.find(component => component.id === id);
-    if (!item || item.parentSelector === destination) return;
+    if (!item || item.locked || item.groupId || item.parentSelector === destination) return;
     replaceComponents(pageComponents.map(component => component.id === id ? { ...component, parentSelector: destination } : component), 'Component moved to selected section');
   };
   const duplicateComponent = (id: string) => {
     const index = pageComponents.findIndex(item => item.id === id);
-    if (index < 0) return;
-    const copy = { ...pageComponents[index], id: 'builder-' + crypto.randomUUID() };
+    if (index < 0 || pageComponents[index].locked) return;
+    const copy = { ...pageComponents[index], groupId: undefined, id: 'builder-' + crypto.randomUUID() };
     replaceComponents([...pageComponents.slice(0,index+1), copy, ...pageComponents.slice(index+1)], 'Component duplicated');
     setManagedComponentId(copy.id);
   };
   const deleteComponent = (id: string) => {
+    if (pageComponents.find(item => item.id === id)?.locked) return;
     replaceComponents(pageComponents.filter(item => item.id !== id), 'Component deleted');
+    setBatchIds(current => current.filter(value => value !== id));
     setManagedComponentId(null);
   };
   const moveComponent = (id: string, offset: -1 | 1) => {
     const index = pageComponents.findIndex(item => item.id === id);
     const other = index + offset;
-    if (index < 0 || other < 0 || other >= pageComponents.length) return;
+    if (index < 0 || other < 0 || other >= pageComponents.length || pageComponents[index].locked || pageComponents[other].locked) return;
     const next = [...pageComponents];
     [next[index], next[other]] = [next[other], next[index]];
     replaceComponents(next, 'Component reordered');
@@ -645,12 +669,12 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const doc = iframe.current?.contentDocument;
     if (!doc) return;
     const nodes = Array.from(doc.querySelectorAll<HTMLElement>('[data-builder-component-id]'));
-    nodes.forEach(node => { node.draggable = true; node.title = 'Drag to move this Studio Component within its section'; });
+    nodes.forEach(node => { const locked = pageComponents.find(item => item.id === node.dataset.builderComponentId)?.locked; node.draggable = !locked; node.title = locked ? 'Locked Studio Component' : 'Drag to move this Studio Component within its section'; });
     let movingId: string | null = null;
     const dragStart = (event: DragEvent) => {
       const target = event.target;
       const owned = target && 'closest' in target ? (target as HTMLElement).closest<HTMLElement>('[data-builder-component-id]') : null;
-      if (!owned?.dataset.builderComponentId) return;
+      if (!owned?.dataset.builderComponentId || pageComponents.find(item => item.id === owned.dataset.builderComponentId)?.locked) return;
       movingId = owned.dataset.builderComponentId;
       event.dataTransfer?.setData('text/plain', movingId);
       if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
@@ -991,10 +1015,21 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             </div>
             <div className="min-w-0">
               <h4 className="mb-2 text-xs font-extrabold text-slate-800">Studio Components ({pageComponents.length})</h4>
+              <div className="mb-2 flex flex-wrap gap-1">
+                <span className="w-full text-[10px] text-slate-600">{batchItems.length} selected · groups are editor selection sets</span>
+                <button type="button" onClick={() => setBatchIds(pageComponents.map(item => item.id))} className="rounded border px-2 py-1 text-[10px]">Select all components</button>
+                <button type="button" onClick={() => setBatchIds([])} className="rounded border px-2 py-1 text-[10px]">Clear selection</button>
+                <button type="button" disabled={batchItems.length < 2 || batchItems.some(item => item.locked || item.groupId)} onClick={groupBatch} className="rounded border px-2 py-1 text-[10px] disabled:opacity-40">Group selection</button>
+                <button type="button" disabled={!batchItems.some(item => item.groupId)} onClick={ungroupBatch} className="rounded border px-2 py-1 text-[10px] disabled:opacity-40">Ungroup selection</button>
+                <button type="button" disabled={!batchItems.length} onClick={() => lockBatch(true)} className="rounded border px-2 py-1 text-[10px] disabled:opacity-40">Lock selected</button>
+                <button type="button" disabled={!batchItems.length} onClick={() => lockBatch(false)} className="rounded border px-2 py-1 text-[10px] disabled:opacity-40">Unlock selected</button>
+              </div>
               <div data-testid="studio-explorer-owned" className="max-h-[250px] space-y-1 overflow-y-auto rounded-lg border border-slate-100 p-1">
                 {pageComponents.map(item =>
-                  <div key={item.id} data-testid="studio-explorer-owned-row" draggable onDragStart={event => { event.dataTransfer.setData('text/plain', item.id); event.dataTransfer.effectAllowed = 'move'; }} onDragOver={event => { event.preventDefault(); event.dataTransfer.dropEffect = 'move'; }} onDrop={event => { event.preventDefault(); reorderOwnedComponents(event.dataTransfer.getData('text/plain'), item.id); }} className={'flex min-w-0 cursor-grab items-center gap-2 rounded-lg border p-2 ' + (managedComponentId === item.id ? 'border-sky-400 bg-sky-50' : 'border-slate-100 bg-slate-50')}>
+                  <div key={item.id} data-testid="studio-explorer-owned-row" draggable={!item.locked} onDragStart={event => { event.dataTransfer.setData('text/plain', item.id); event.dataTransfer.effectAllowed = 'move'; }} onDragOver={event => { event.preventDefault(); event.dataTransfer.dropEffect = 'move'; }} onDrop={event => { event.preventDefault(); reorderOwnedComponents(event.dataTransfer.getData('text/plain'), item.id); }} className={'flex min-w-0 cursor-grab items-center gap-2 rounded-lg border p-2 ' + (managedComponentId === item.id ? 'border-sky-400 bg-sky-50' : 'border-slate-100 bg-slate-50')}>
+                    <input type="checkbox" aria-label={'Select component ' + item.id} checked={batchIds.includes(item.id)} onChange={() => toggleBatch(item)} className="shrink-0"/>
                     <GripVertical className="h-4 w-4 shrink-0 text-slate-400"/>
+                    {item.locked && <span className="text-[9px] font-bold text-slate-500">Locked</span>}{item.groupId && <span title={item.groupId} className="text-[9px] text-sky-700">Group</span>}
                     <button type="button" aria-label={'Edit studio component ' + item.kind} onClick={() => selectOwnedComponent(item.id)} className="min-w-0 flex-1 truncate text-left text-[11px] font-bold text-slate-700">{item.kind} · {item.text.slice(0, 36)}</button>
                   </div>)}
                 {pageComponents.length === 0 && <p className="p-3 text-xs text-slate-500">Add a Component to enable Drag & Drop ordering.</p>}
@@ -1072,6 +1107,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             <p className="mb-3 text-[11px] text-slate-500">{floatingTools ? 'Drag the title to move · resize from bottom-right' : 'Select a page element to edit its properties.'}</p>
           {managedComponent && <div data-testid="managed-component-editor" className="mb-3 space-y-2 rounded-xl border border-violet-200 bg-violet-50/40 p-3">
             <p className="text-xs font-bold text-violet-900">Edit Added Component · {managedComponent.kind}</p>
+            <button type="button" onClick={() => replaceComponents(pageComponents.map(item => item.id === managedComponent.id ? { ...item, locked: !item.locked } : item), managedComponent.locked ? 'Component unlocked' : 'Component locked')} className="rounded border bg-white p-2 text-xs font-bold">{managedComponent.locked ? 'Unlock component' : 'Lock component'}</button>
+            <fieldset disabled={!!managedComponent.locked} className="min-w-0 space-y-2 disabled:opacity-60">
             <label className="block text-[10px] font-semibold text-slate-600">Title / Text<textarea aria-label="Component title" rows={2} maxLength={2000} value={managedComponent.text} onChange={event => updateComponent(managedComponent.id, { text: event.target.value })} className="mt-1 w-full rounded-lg border p-2 text-xs"/></label>
             <label className="block text-[10px] font-semibold text-slate-600">Subtitle / Answer / Attribution<textarea aria-label="Component subtitle" rows={2} maxLength={2000} value={managedComponent.subtitle || ''} onChange={event => updateComponent(managedComponent.id, { subtitle: event.target.value })} className="mt-1 w-full rounded-lg border p-2 text-xs"/></label>
             <div data-testid="component-effects" className="space-y-2 rounded-lg border border-violet-200 bg-white p-2">
@@ -1109,12 +1146,13 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             </label>}
             {!designOnly && <div className="space-y-2 rounded-lg border bg-white p-2">
               <label className="block text-[10px] font-bold text-slate-700">Move to another section
-                <select aria-label="Component destination section" value={componentDestination} onChange={event => setComponentDestination(event.target.value)} className="mt-1 w-full rounded border p-2 text-xs">
+                <select aria-label="Component destination section" value={componentDestination || managedComponent.parentSelector} onChange={event => setComponentDestination(event.target.value)} className="mt-1 w-full rounded border p-2 text-xs">
                   <option value="">Choose a section</option>
+                  {managedComponent.parentSelector && !sectionTargets.some(target => target.selector === managedComponent.parentSelector) && <option value={managedComponent.parentSelector}>Current section</option>}
                   {sectionTargets.map(target => <option key={target.selector} value={target.selector}>{target.label}</option>)}
                 </select>
               </label>
-              <button type="button" disabled={!componentDestination || componentDestination === managedComponent.parentSelector} onClick={() => moveToSection(managedComponent.id, componentDestination)} className="w-full rounded border border-sky-300 bg-sky-50 p-2 text-xs font-bold text-sky-900 disabled:opacity-40">Move to selected section</button>
+              <button type="button" disabled={!!managedComponent.groupId || !componentDestination || componentDestination === managedComponent.parentSelector} onClick={() => moveToSection(managedComponent.id, componentDestination)} className="w-full rounded border border-sky-300 bg-sky-50 p-2 text-xs font-bold text-sky-900 disabled:opacity-40">Move to selected section</button>
               <p className="text-[10px] text-slate-500">Only Studio-owned components can move between safe public-page sections. Undo restores the previous section.</p>
             </div>}
             <div className="grid grid-cols-4 gap-1">
@@ -1123,6 +1161,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
               <button type="button" aria-label="Duplicate component" title="Duplicate" onClick={() => duplicateComponent(managedComponent.id)} className="rounded border bg-white p-2"><Copy className="mx-auto h-4 w-4"/></button>
               <button type="button" aria-label="Delete component" title="Delete" onClick={() => deleteComponent(managedComponent.id)} className="rounded border border-rose-200 bg-rose-50 p-2 text-rose-700"><Trash2 className="mx-auto h-4 w-4"/></button>
             </div>
+            </fieldset>
             <button type="button" onClick={() => void saveCloudDraft()} disabled={saving || !cloudReady || !isAdmin} className="w-full rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save Cloud Draft'}</button>
           </div>}
           {selected ? <div className="space-y-2">
