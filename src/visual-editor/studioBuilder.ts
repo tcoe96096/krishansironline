@@ -1,4 +1,4 @@
-export type StudioTemplate = 'blank' | 'landing' | 'course' | 'article';
+export type StudioTemplate = 'blank' | 'landing' | 'course' | 'article' | 'resources' | 'examguide' | 'noticeboard' | 'faqpage';
 export type StudioTheme = 'original' | 'ocean' | 'forest' | 'sunset' | 'slate' | 'ruby' | 'indigo' | 'gold' | 'teal';
 
 export type StudioDraftPage = {
@@ -69,6 +69,10 @@ export const STUDIO_TEMPLATES: { value: StudioTemplate; label: string }[] = [
   { value: 'landing', label: 'Landing Page' },
   { value: 'course', label: 'Course / Lesson' },
   { value: 'article', label: 'Article / Notes' },
+  { value: 'resources', label: 'Study Resource Hub' },
+  { value: 'examguide', label: 'Exam Preparation Guide' },
+  { value: 'noticeboard', label: 'Announcements / Notices' },
+  { value: 'faqpage', label: 'Help / FAQ Page' },
 ];
 
 export function normalizeStudioSlug(text: string): string {
@@ -82,7 +86,7 @@ export function isStudioPage(value: unknown): value is StudioDraftPage {
     && typeof page.slug === 'string' && page.id === 'custom-' + page.slug
     && typeof page.title === 'string' && page.title.length <= 120
     && typeof page.description === 'string' && page.description.length <= 600
-    && ['blank','landing','course','article'].includes(String(page.template));
+    && STUDIO_TEMPLATES.some(template => template.value === page.template);
 }
 
 export function parseStudioPages(value: unknown): StudioDraftPage[] {
@@ -105,17 +109,43 @@ function escapeHtml(text: string): string {
   });
 }
 
+export function studioTemplateSections(template: StudioTemplate): { tag: 'section' | 'article'; title: string; description: string }[] {
+  const section = (title: string, description: string) => ({ tag: 'section' as const, title, description });
+  switch (template) {
+    case 'course': return [section('Course overview','Add lesson outlines, documents and video learning resources.')];
+    case 'article': return [{ tag: 'article', title: 'Introduction', description: 'Add notes, references, quotations and reading materials.' }];
+    case 'landing': return [section('Explore the content','Design hero sections, feature cards and calls to action.')];
+    case 'resources': return [
+      section('Study materials','Add chapter notes, worksheets and reference documents.'),
+      section('Video lessons','Add instructional videos and supporting resources.'),
+      section('Practice resources','Add practice questions and revision material.'),
+    ];
+    case 'examguide': return [
+      section('Exam overview','Add exam information and eligibility guidance.'),
+      section('Syllabus and study plan','Add topics, preparation milestones and recommended reading.'),
+      section('Practice and revision','Add practice resources and revision tips.'),
+    ];
+    case 'noticeboard': return [
+      section('Latest announcements','Add dated announcements and important updates.'),
+      section('Upcoming events','Add dates and event information.'),
+      section('Important notices','Add notices and related documents.'),
+    ];
+    case 'faqpage': return [
+      section('Getting started','Add common questions and answers using FAQ components.'),
+      section('Study materials and tests','Add guidance about learning resources and assessments.'),
+      section('Help and support','Add support information and helpful links.'),
+    ];
+    default: return [section('Start designing','Choose Components to build your custom page.')];
+  }
+}
+
 /** Generates a static same-origin srcDoc preview. This is NOT a public route. */
 export function studioPagePreviewHtml(page: StudioDraftPage): string {
   const title = escapeHtml(page.title);
   const description = escapeHtml(page.description || 'Build this page using floating components.');
-  const section = page.template === 'course'
-    ? '<section><h2>Course overview</h2><p>Add lesson outlines, documents and video learning resources.</p></section>'
-    : page.template === 'article'
-      ? '<article><h2>Introduction</h2><p>Add notes, references, quotations and reading materials.</p></article>'
-      : page.template === 'landing'
-        ? '<section><h2>Explore the content</h2><p>Design hero sections, feature cards and calls to action.</p></section>'
-        : '<section><h2>Start designing</h2><p>Choose Components to build your custom page.</p></section>';
+  const section = studioTemplateSections(page.template).map(item =>
+    '<' + item.tag + '><h2>' + escapeHtml(item.title) + '</h2><p>' + escapeHtml(item.description) + '</p></' + item.tag + '>'
+  ).join('');
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<title>' + title + ' (Draft)</title><style>*,*:before,*:after{box-sizing:border-box}'
     + 'body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f8fafc;color:#1e293b}'
