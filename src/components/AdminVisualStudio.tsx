@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CalendarClock, FilePlus2, Monitor, Send, Smartphone } from 'lucide-react';
+import { CalendarClock, FilePlus2, Maximize2, Minimize2, Monitor, Send, Smartphone, Tablet } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AdminSiteWideLiveEditor } from './AdminSiteWideLiveEditor';
 import { getVisualDesignPreviewPages } from '../visual-editor/registry';
@@ -16,7 +16,16 @@ const standardPages = getVisualDesignPreviewPages();
 export const AdminVisualStudio: React.FC = () => {
   const { user, isAdmin } = useAuth();
   const [pageId, setPageId] = useState<string>('home');
-  const [mobile, setMobile] = useState(false);
+  const [screen, setScreen] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
+  const [fullScreen, setFullScreen] = useState(false);
+  useEffect(() => {
+    if (!fullScreen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setFullScreen(false); };
+    window.addEventListener('keydown', escape);
+    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener('keydown', escape); };
+  }, [fullScreen]);
   const [customPages, setCustomPages] = useState<StudioDraftPage[]>([]);
   const [pagesReady, setPagesReady] = useState(false);
   const [pagesStatus, setPagesStatus] = useState('');
@@ -190,10 +199,11 @@ export const AdminVisualStudio: React.FC = () => {
     }
   };
 
-  return <section data-testid="visual-studio-main" className="min-h-[80vh] space-y-4">
+  return <section data-testid="visual-studio-main" data-fullscreen={fullScreen} className={fullScreen ? "fixed inset-0 z-[99980] overflow-auto bg-slate-100 p-3 space-y-2" : "w-full min-w-0 min-h-[80vh] space-y-2"}>
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h2 className="text-base font-extrabold text-slate-900 sm:text-lg">Advanced Real Page Editor</h2>
-      <span className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-bold text-sky-900">Draft-only editing</span>
+      <div className="flex flex-wrap items-center gap-2"><span className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-bold text-sky-900">Draft-only editing</span>
+      <button type="button" aria-pressed={fullScreen} onClick={() => setFullScreen(v => !v)} className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-white">{fullScreen ? <Minimize2 className="h-4 w-4"/> : <Maximize2 className="h-4 w-4"/>}{fullScreen ? 'Exit Full Screen' : 'Launch Full Screen Editor'}</button></div>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
       <label className="text-xs font-bold text-slate-700">
@@ -225,12 +235,16 @@ export const AdminVisualStudio: React.FC = () => {
         Design-only mode: authentication, test submissions, results and admin actions cannot be edited.
       </p>}
       <div className="flex items-center rounded-lg border border-slate-200 p-1" role="group" aria-label="Preview screen">
-        <button type="button" onClick={() => setMobile(false)} aria-pressed={!mobile}
-          className={'inline-flex items-center gap-1 rounded px-3 py-2 text-xs font-bold ' + (!mobile ? 'bg-sky-900 text-white' : 'text-slate-600')}>
+        <button type="button" onClick={() => setScreen('desktop')} aria-pressed={screen === 'desktop'}
+          className={'inline-flex items-center gap-1 rounded px-3 py-2 text-xs font-bold ' + (screen === 'desktop' ? 'bg-sky-900 text-white' : 'text-slate-600')}>
           <Monitor className="h-4 w-4"/> Desktop
         </button>
-        <button type="button" onClick={() => setMobile(true)} aria-pressed={mobile}
-          className={'inline-flex items-center gap-1 rounded px-3 py-2 text-xs font-bold ' + (mobile ? 'bg-sky-900 text-white' : 'text-slate-600')}>
+        <button type="button" onClick={() => setScreen('tablet')} aria-pressed={screen === 'tablet'}
+          className={'inline-flex items-center gap-1 rounded px-3 py-2 text-xs font-bold ' + (screen === 'tablet' ? 'bg-sky-900 text-white' : 'text-slate-600')}>
+          <Tablet className="h-4 w-4"/> Tablet
+        </button>
+        <button type="button" onClick={() => setScreen('mobile')} aria-pressed={screen === 'mobile'}
+          className={'inline-flex items-center gap-1 rounded px-3 py-2 text-xs font-bold ' + (screen === 'mobile' ? 'bg-sky-900 text-white' : 'text-slate-600')}>
           <Smartphone className="h-4 w-4"/> Mobile
         </button>
       </div>
@@ -319,7 +333,7 @@ export const AdminVisualStudio: React.FC = () => {
     </section>}
     <AdminSiteWideLiveEditor key={active.id} src={src}
       srcDoc={customPage ? studioPagePreviewHtml(customPage) : undefined}
-      pageId={active.id} pageLabel={active.label} mobile={mobile} designOnly={designOnly}
+      pageId={active.id} pageLabel={active.label} mobile={screen === 'mobile'} tablet={screen === 'tablet'} fullScreen={fullScreen} onExitFullScreen={() => setFullScreen(false)} designOnly={designOnly}
       onDraftSaved={savedId => { setDraftId(savedId); setPublishMessage('Cloud Draft saved. Publish Manager can now publish or schedule this version.'); }}/>
   </section>;
 };
