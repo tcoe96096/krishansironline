@@ -15,7 +15,7 @@ export const Hero:React.FC<HeroProps>=({config})=>{
   const settings=useMemo(()=>readHomeSlider(custom.sliderConfig),[custom.sliderConfig]);
   const [autoSlides,setAutoSlides]=useState<DisplaySlide[]>([]);
   const [current,setCurrent]=useState(0);
-  const [transition,setTransition]=useState<{from:string;direction:number}|null>(null);
+  const [transition,setTransition]=useState<{from:string}|null>(null);
   const changing=useRef(false);
   const transitionTimer=useRef<number|undefined>(undefined);
   const imageNodes=useRef(new Map<string,HTMLImageElement>());
@@ -82,7 +82,7 @@ export const Hero:React.FC<HeroProps>=({config})=>{
   const zoomWidth=fitWidth*zoom;
   const slidesRef=useRef(slides);slidesRef.current=slides;
   const activeIdRef=useRef(slide?.id);activeIdRef.current=slide?.id;
-  const choose=async(destination:number,direction:number)=>{
+  const choose=async(destination:number)=>{
     if(!slide||changing.current||destination===index||!slides[destination])return;
     changing.current=true;
     const target=slides[destination],from=slide.id;
@@ -98,18 +98,18 @@ export const Hero:React.FC<HeroProps>=({config})=>{
     if(nextIndex<0){changing.current=false;return;}
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduce){setTransition(null);setCurrent(nextIndex);changing.current=false;return;}
-    setTransition({from,direction});
+    setTransition({from});
     setCurrent(nextIndex);
     window.clearTimeout(transitionTimer.current);
-    transitionTimer.current=window.setTimeout(()=>{if(mounted.current)setTransition(null);changing.current=false;},680);
+    transitionTimer.current=window.setTimeout(()=>{if(mounted.current)setTransition(null);changing.current=false;},580);
   };
-  const move=(direction:number)=>{if(count>1)void choose((index+direction+count)%count,direction);};
+  const move=(direction:number)=>{if(count>1)void choose((index+direction+count)%count);};
   const playing=settings.autoPlay&&!paused&&(!hover||mobile)&&!focused&&!hidden&&!expanded&&count>1;
   useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>move(1),settings.seconds*1000);return()=>window.clearInterval(timer);},[playing,count,index,slide?.id,settings.seconds]);
   const labels={photo:en?'Latest photo / poster':'नवीनतम फोटो / पोस्टर',test:en?'Latest Online Test':'नवीनतम ऑनलाइन टेस्ट',material:en?'Latest Study Material':'नवीनतम अध्ययन सामग्री',notice:en?'Latest Announcement':'नवीनतम सूचना'};
   const control='inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-slate-950/65 text-white hover:bg-slate-950 focus-visible:ring-2 focus-visible:ring-white';
   const display=(slide:DisplaySlide,large=false)=><div className={'relative flex h-full w-full items-center justify-center overflow-hidden '+(slide.kind==='photo'?'bg-slate-100':'bg-gradient-to-br from-[#0b3979] via-[#134e79] to-[#087f8c]')}>
-    {slide.image?<div className="relative isolate h-full w-full overflow-hidden bg-slate-100"><div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 blur-2xl" style={{backgroundImage:'url("'+slide.image+'")'}}/><img src={slide.image} alt={slide.title||labels.photo} className="relative block h-full w-full object-contain object-center" draggable={false} loading="eager" decoding="async" onLoad={e=>rememberImageSize(slide,e.currentTarget)} ref={large?undefined:node=>{if(node)imageNodes.current.set(slide.id,node);else imageNodes.current.delete(slide.id);}}/></div>:<div className="max-w-4xl p-7 text-center text-white sm:p-10"><p className="text-xs font-extrabold uppercase tracking-wide text-amber-200">{labels[slide.kind]}</p><h2 className="mt-3 break-words text-xl font-extrabold sm:text-4xl">{slide.title}</h2><p className="mt-3 line-clamp-3 text-xs text-sky-100 sm:text-lg">{slide.subtitle}</p></div>}
+    {slide.image?<div className="relative isolate h-full w-full overflow-hidden bg-slate-100"><div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 blur-2xl" style={{backgroundImage:'url("'+slide.image+'")'}}/><img src={slide.image} alt={slide.title||labels.photo} className="ksol-hero-poster relative block h-full w-full object-contain object-center" draggable={false} loading="eager" decoding="async" onLoad={e=>rememberImageSize(slide,e.currentTarget)} ref={large?undefined:node=>{if(node)imageNodes.current.set(slide.id,node);else imageNodes.current.delete(slide.id);}}/></div>:<div className="max-w-4xl p-7 text-center text-white sm:p-10"><p className="text-xs font-extrabold uppercase tracking-wide text-amber-200">{labels[slide.kind]}</p><h2 className="mt-3 break-words text-xl font-extrabold sm:text-4xl">{slide.title}</h2><p className="mt-3 line-clamp-3 text-xs text-sky-100 sm:text-lg">{slide.subtitle}</p></div>}
     {slide.kind==='photo'&&!large&&<button type="button" onClick={openPreview} aria-label={en?'Enlarge poster':'पोस्टर बड़ा करके देखें'} className="absolute inset-0 z-[1] cursor-zoom-in bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"/>}
     {slide.href&&(!mobile||large||slide.kind!=='photo')&&<a href={base+slide.href} className="absolute z-[2] bottom-3 left-3 inline-flex items-center gap-1 rounded-lg bg-white px-3 py-2 text-xs font-bold text-sky-950 shadow">{en?'Open':'खोलें'}<ArrowUpRight className="h-4 w-4"/></a>}
     {large&&slide.kind==='photo'&&slide.title&&<span className="absolute top-3 left-3 max-w-[70%] rounded bg-black/70 px-2 py-1 text-xs text-white">{slide.title}</span>}
@@ -121,21 +121,21 @@ export const Hero:React.FC<HeroProps>=({config})=>{
         onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}
         onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}}}
         onTouchStart={e=>{if(e.touches.length!==1){touch.current=null;return;}const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY};}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){swipeAt.current=Date.now();move(dx>0?-1:1);}}}
-        className="relative isolate w-full min-w-0 overflow-hidden bg-slate-100 " style={{aspectRatio:frameRatio,touchAction:'pan-y pinch-zoom'}}>
+        className="relative isolate w-full min-w-0 overflow-hidden bg-slate-100" data-zoom-paused={paused||hidden||expanded||focused||(!mobile&&hover)} style={{aspectRatio:frameRatio,touchAction:'pan-y pinch-zoom'}}>
         {/* Keep all slides mounted: incoming photos are decoded before changing the visible slide.
-            Both panels move together in one horizontal transition, without fade or zoom. */}
+            Fade the incoming poster over the decoded outgoing poster. Zoom within its bounds to preserve all content. */}
         {slides.map(item=>{
           const active=item.id===slide.id,leaving=!active&&item.id===transition?.from;
-          const layerClass='absolute inset-0'+' '+(active?'z-10 opacity-100':leaving?'z-[5] opacity-100 pointer-events-none':'z-0 opacity-0 pointer-events-none');
+          const layerClass='absolute inset-0'+(active||leaving?' ksol-hero-visible':'')+' '+(active?'z-10 opacity-100':leaving?'z-[5] opacity-100 pointer-events-none':'z-0 opacity-0 pointer-events-none');
           return <div key={item.id} className={layerClass} aria-hidden={!active||undefined} inert={!active}
-            style={transition&&(active||leaving)?{animation:'ksolHeroSlide 650ms cubic-bezier(.22,.61,.36,1) both','--slide-start':active?(transition.direction<0?'-100%':'100%'):'0%','--slide-end':active?'0%':(transition.direction<0?'100%':'-100%')} as React.CSSProperties:undefined}>
+            style={transition&&active?{animation:'ksolHeroFade 550ms ease-in-out both'}:undefined}>
             {display(item)}
           </div>;
         })}
-        <style>{`@keyframes ksolHeroSlide{from{transform:translate3d(var(--slide-start),0,0)}to{transform:translate3d(var(--slide-end),0,0)}}@media(prefers-reduced-motion:reduce){[aria-roledescription="carousel"]>div{animation:none!important;transition:none!important;}}`}</style>
+        <style>{`@keyframes ksolHeroFade{from{opacity:0}to{opacity:1}}@keyframes ksolHeroZoom{from{transform:scale(.9708738)}to{transform:scale(1)}}.ksol-hero-visible .ksol-hero-poster{animation:ksolHeroZoom 5s ease-out both;transform-origin:center}[data-zoom-paused="true"] .ksol-hero-poster{animation-play-state:paused}@media(prefers-reduced-motion:reduce){[aria-roledescription="carousel"]>div,.ksol-hero-visible .ksol-hero-poster{animation:none!important;transition:none!important;}}`}</style>
         {count>1&&<><button type="button" aria-label={en?'Previous slide':'पिछली स्लाइड'} onClick={()=>move(-1)} className={control+' absolute z-20 left-2 top-1/2 -translate-y-1/2'}><ChevronLeft className="h-5 w-5"/></button><button type="button" aria-label={en?'Next slide':'अगली स्लाइड'} onClick={()=>move(1)} className={control+' absolute z-20 right-2 top-1/2 -translate-y-1/2'}><ChevronRight className="h-5 w-5"/></button></>}
         <div className="absolute right-1 top-1 sm:right-2 sm:top-2 z-20 flex items-center gap-1"><span className="rounded-full bg-black/70 px-2 py-1 text-xs font-semibold text-white">{index+1}/{count}</span>{count>1&&settings.autoPlay&&<button type="button" onClick={()=>setPaused(v=>!v)} aria-label={paused?'Play':'Pause'} className={control}>{paused?<Play className="h-4 w-4"/>:<Pause className="h-4 w-4"/>}</button>}<button type="button" onClick={openPreview} aria-label={en?'Full screen preview':'पूर्ण स्क्रीन पूर्वावलोकन'} className={control}><Maximize className="h-4 w-4"/></button></div>
-        {count>1&&<div className="absolute z-20 bottom-1 sm:bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full bg-black/55 px-2 py-1">{slides.map((s,i)=><button key={s.id} type="button" aria-label={'Slide '+(i+1)} aria-current={i===index?'true':undefined} onClick={()=>void choose(i,i>index?1:-1)} className={'h-2.5 min-w-2.5 sm:h-3 sm:min-w-3 rounded-full border border-white/60 '+(i===index?'bg-white':'bg-transparent')}/>)}</div>}
+        {count>1&&<div className="absolute z-20 bottom-1 sm:bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full bg-black/55 px-2 py-1">{slides.map((s,i)=><button key={s.id} type="button" aria-label={'Slide '+(i+1)} aria-current={i===index?'true':undefined} onClick={()=>void choose(i)} className={'h-2.5 min-w-2.5 sm:h-3 sm:min-w-3 rounded-full border border-white/60 '+(i===index?'bg-white':'bg-transparent')}/>)}</div>}
       </div>
       <dialog ref={dialog} onClose={()=>{setExpanded(false);setZoom(1);}} className="fixed inset-0 m-auto h-[94dvh] w-[96vw] max-w-none overflow-hidden rounded-xl bg-slate-950 p-0 text-white backdrop:bg-black/85">
         {expanded&&<div className="flex h-full flex-col">
