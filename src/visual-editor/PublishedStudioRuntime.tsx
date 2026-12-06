@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { STUDIO_THEMES, applyStudioTypography, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
+import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
@@ -15,6 +15,7 @@ type VisualPayload = {
   pages?: Record<string, Record<string, VisualOverride>>;
   addedComponents?: Record<string, VisualComponent[]>;
   themes?: Record<string, StudioTheme>;
+  customPalettes?: Record<string, unknown>;
   customPages?: unknown;
 };
 
@@ -156,7 +157,13 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
   };
   doc.querySelector('style[data-published-studio-theme]')?.remove();
   const name = visual.themes?.[pageId];
-  if (name && name !== 'original' && Object.prototype.hasOwnProperty.call(STUDIO_THEMES, name)) {
+  const customPalette = safeStudioPalette(visual.customPalettes?.[pageId]);
+  if (customPalette) {
+    const style = doc.createElement('style');
+    style.setAttribute('data-published-studio-theme', 'custom');
+    style.textContent = studioCustomPaletteCss(customPalette);
+    doc.head.appendChild(style);
+  } else if (name && name !== 'original' && Object.prototype.hasOwnProperty.call(STUDIO_THEMES, name)) {
     const theme = STUDIO_THEMES[name];
     const style = doc.createElement('style');
     style.setAttribute('data-published-studio-theme', name);
