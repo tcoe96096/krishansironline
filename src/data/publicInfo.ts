@@ -76,11 +76,10 @@ export const learningLinks = [
   {id:'tests',slug:'online-tests',title:pair('Online Tests','ऑनलाइन टेस्ट')},
   {id:'materials',slug:'study-materials',title:pair('Study Materials','अध्ययन सामग्री')},
   {id:'affairs',slug:'current-affairs',title:pair('Current Affairs','करेंट अफेयर्स')},
-  {id:'polity',slug:'constitution',title:pair('Indian Constitution','भारतीय संविधान')},
   {id:'results',slug:'results',title:pair('Results & Report Cards','परिणाम एवं रिपोर्ट कार्ड')},
   {id:'studentDashboard',slug:'student-dashboard',title:pair('Student Dashboard','विद्यार्थी डैशबोर्ड')},
   {id:'teacher',slug:'teacher',title:pair('Teacher Portal','शिक्षक पोर्टल')},
   {id:'about',slug:'about',title:pair('About Us','हमारे बारे में')},
-  {id:'contact',slug:'contact',title:pair('Contact Us','संपर्क करें')}
+  {id:'contact',slug:'support',title:pair('Support Centre','सहायता केंद्र')}
 ];
 export const publicHref = (slug:string) => import.meta.env.BASE_URL.replace(/\/$/,'') + '/' + (slug ? slug+'/' : '');
