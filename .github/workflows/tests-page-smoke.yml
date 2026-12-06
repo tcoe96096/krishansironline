@@ -79,7 +79,7 @@ jobs:
                 if (url.hostname !== 'catalogue-fixture.invalid') return route.abort();
                 const headers = {'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS','content-type':'application/json'};
                 if (route.request().method() === 'OPTIONS') return route.fulfill({status:204,headers});
-                if (url.pathname.endsWith('/rpc/start_test_attempt')) { starts++; return route.fulfill({status:403,headers,body:'{}'}); }
+                if ((url.pathname.endsWith('/rpc/start_test_attempt') || url.pathname.endsWith('/rpc/start_test_attempt_with_draft'))) { starts++; return route.fulfill({status:403,headers,body:'{}'}); }
                 const catalogue = url.pathname === '/rest/v1/tests';
                 return route.fulfill({status:catalogue && failCatalogue ? 503 : 200,headers,body:JSON.stringify(catalogue ? (failCatalogue ? {message:'Fixture unavailable'} : fixtures) : [])});
               });
@@ -200,7 +200,7 @@ jobs:
                   finalized++;
                   return send({...makeAttempt(1,'submitted',1),id:'fixture-attempt',expires_at:expiry});
                 }
-                if (url.pathname.endsWith('/rpc/start_test_attempt')) {
+                if ((url.pathname.endsWith('/rpc/start_test_attempt') || url.pathname.endsWith('/rpc/start_test_attempt_with_draft'))) {
                   const body = route.request().postDataJSON();
                   starts.push(body.p_test_id);
                   if(flow==='server-error') return route.fulfill({status:400,headers,body:JSON.stringify({code:'P0001',message:'Attempt limit reached'})});
