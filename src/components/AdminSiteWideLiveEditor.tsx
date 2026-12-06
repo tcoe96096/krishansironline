@@ -1,15 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlignLeft, BarChart3, BookOpen, ChevronDown, ChevronUp, Columns2, Copy, Download, HelpCircle, Image as ImageIcon, Megaphone, Minus, MousePointerClick, MoveVertical, Palette, Plus, Quote, Search, Settings2, Square, Trash2, Type, Video, Move, MoveDiagonal2, ListTree, GripVertical } from 'lucide-react';
-import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
+import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { getWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteConfig } from '../services/siteConfigService';
 
 type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps' | 'list' | 'table' | 'progress' | 'featuregrid' | 'resource';
-type Media = { name: string; path: string; type: 'image' | 'video'; url: string };
-type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; effects?: StudioEffect };
+type Media = { name: string; altText?: string; path: string; type: 'image' | 'video'; url: string };
+type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; effects?: StudioEffect };
 type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
 type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[] };
@@ -180,6 +180,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [mediaBusy, setMediaBusy] = useState(false);
   const [mediaError, setMediaError] = useState('');
   const [mediaAlt, setMediaAlt] = useState('');
+  const [mediaSearch, setMediaSearch] = useState('');
+  const [mediaType, setMediaType] = useState<'all' | 'image' | 'video'>('all');
+  const filteredMedia = media.filter(asset => (mediaType === 'all' || asset.type === mediaType) && (asset.name + ' ' + (asset.altText || '')).toLowerCase().includes(mediaSearch.trim().toLowerCase()));
   const [componentQuery, setComponentQuery] = useState('');
   const [componentCategory, setComponentCategory] = useState<ComponentCategory | 'All'>('All');
   const [copiedStyle, setCopiedStyle] = useState<StyleDraft | null>(null);
@@ -323,9 +326,12 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     if (structured) node = structured;
     else if (item.kind === 'image') {
       const img = doc.createElement('img');
-      img.src = mediaUrl || ''; img.alt = item.altText || item.text;
+      img.alt = item.altText || item.text;
+      const source = mediaUrl || (!item.mediaPath ? safeStudioMediaUrl(item.url || '') : null);
+      if (source) img.src = source;
       img.style.cssText = 'display:block;max-width:100%;max-height:420px;object-fit:contain;border-radius:12px;margin:16px 0;';
-      node = img;
+      if (source) node = img;
+      else { const placeholder = doc.createElement('div'); placeholder.textContent = 'Image · Choose a library asset or public HTTPS image URL in Inspector'; placeholder.style.cssText = 'padding:24px;border:2px dashed #93c5fd;border-radius:12px;margin:16px 0;'; node = placeholder; }
     } else if (item.kind === 'divider') {
       const hr = doc.createElement('hr'); hr.style.cssText = 'margin:24px 0;border:0;border-top:1px solid #cbd5e1;'; node = hr;
     } else if (item.kind === 'spacer') {
@@ -423,6 +429,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     } else {
       const section = doc.createElement('section'); section.textContent = item.text; section.style.cssText = 'padding:20px;background:#f1f5f9;border:1px solid #dbe5f0;border-radius:16px;margin:16px 0;'; node = section;
     }
+    if (['image','video','pdf'].includes(item.kind)) applyStudioMediaLayout(node, item.mediaLayout);
     node.dataset.builderComponentId = item.id;
     ensureStudioEffectsStyles(doc);
     applyStudioEffects(node, item.effects);
@@ -721,7 +728,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setInspectorOpen(true);
     setNotice('Studio-owned component selected in Explorer. Drag rows to reorder within one section.');
   };
-  const updateComponent = (id: string, patch: Partial<Pick<Added, 'text' | 'subtitle' | 'url' | 'effects'>>) => {
+  const updateComponent = (id: string, patch: Partial<Pick<Added, 'text' | 'subtitle' | 'url' | 'effects' | 'mediaPath' | 'altText' | 'mediaLayout'>>) => {
     if (pageComponents.find(item => item.id === id)?.locked) return;
     replaceComponents(pageComponents.map(item => item.id === id ? { ...item, ...patch } : item), 'Component updated');
   };
@@ -854,7 +861,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         kind === 'progress' ? '50\nIllustrative progress' :
         kind === 'featuregrid' ? 'Notes | Read chapter notes\nTests | Practice questions\nRevision | Review key facts' :
         kind === 'resource' ? 'Open the recommended learning material.' : undefined,
-      parentSelector, ...(asset ? { mediaPath: asset.path, altText: mediaAlt || asset.name } : {}),
+      parentSelector, ...(asset ? { mediaPath: asset.path, altText: mediaAlt || asset.altText || asset.name } : {}),
     };
     replaceComponents([...pageComponents, item], 'Component inserted');
     setManagedComponentId(item.id);
@@ -911,7 +918,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         const { data: signed, error: signedError } = await client.storage.from('visual-studio-media').createSignedUrl(path, 3600);
         if (signedError || !signed?.signedUrl) return null;
         const mime = item.metadata?.mimetype || '';
-        return { name: item.name, path, type: mime.startsWith('video/') ? 'video' as const : 'image' as const, url: signed.signedUrl };
+        const metadata = item.metadata as Record<string, unknown> | undefined;
+        const altText = typeof metadata?.altText === 'string' ? metadata.altText : '';
+        return { name: typeof metadata?.originalName === 'string' ? metadata.originalName : item.name, altText, path, type: mime.startsWith('video/') ? 'video' as const : 'image' as const, url: signed.signedUrl };
       }));
       setMedia(assets.filter((item): item is Media => Boolean(item)));
     } catch (error) { setMediaError(error instanceof Error ? error.message : 'Media Library load नहीं हो सकी।'); }
@@ -928,7 +937,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     try {
       const extension = file.name.split('.').pop()?.toLowerCase() || 'bin';
       const path = user.id + '/' + crypto.randomUUID() + '.' + extension;
-      const { error } = await client.storage.from('visual-studio-media').upload(path, file, { contentType: file.type, cacheControl: '3600', upsert: false, metadata: { altText: mediaAlt.trim() } });
+      const { error } = await client.storage.from('visual-studio-media').upload(path, file, { contentType: file.type, cacheControl: '3600', upsert: false, metadata: { altText: mediaAlt.trim().slice(0, 300), originalName: file.name.slice(0, 180) } });
       if (error) throw error;
       setMediaAlt(''); await loadMedia();
     } catch (error) { setMediaError(error instanceof Error ? error.message : 'Upload विफल रहा।'); }
@@ -1279,7 +1288,12 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           <input value={mediaAlt} onChange={event => setMediaAlt(event.target.value)} placeholder="Alt text / accessible description" className="mb-2 w-full rounded-lg border p-2 text-[11px]"/>
           <label className="block cursor-pointer rounded-lg border border-dashed border-violet-300 bg-violet-50 p-3 text-center text-[11px] font-bold text-violet-900">{mediaBusy ? 'Uploading…' : 'Upload Image / Video'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm" disabled={mediaBusy || !isAdmin} className="hidden" onChange={event => { const file = event.target.files?.[0]; if (file) void uploadMedia(file); event.currentTarget.value = ''; }}/></label>
           {mediaError && <p role="alert" className="mt-2 rounded-lg bg-rose-50 p-2 text-[10px] text-rose-700">{mediaError}</p>}
-          {mediaLoading ? <p className="py-4 text-center text-xs text-slate-500">Loading media…</p> : media.length === 0 ? <p className="py-4 text-center text-xs text-slate-400">No media uploaded yet.</p> : <div className="mt-3 grid grid-cols-2 gap-2">{media.map(asset => <div key={asset.path} className="overflow-hidden rounded-lg border border-slate-200 bg-white"><div className="grid h-20 place-items-center bg-slate-100">{asset.type === 'image' ? <img src={asset.url} alt={asset.name} className="h-full w-full object-cover"/> : <Video className="h-7 w-7 text-slate-500"/>}</div><p className="truncate px-2 pt-1 text-[9px] text-slate-600">{asset.name}</p><button onClick={() => insertComponent(asset.type === 'video' ? 'video' : 'image', asset)} className="m-1 w-[calc(100%-8px)] rounded-md bg-sky-900 p-1.5 text-[10px] font-bold text-white">Insert into page</button></div>)}</div>}
+          <div className="mt-2 grid gap-2">
+            <input aria-label="Search media library" value={mediaSearch} onChange={event => setMediaSearch(event.target.value)} placeholder="Search name or description" className="w-full rounded border p-2 text-xs"/>
+            <select aria-label="Media type filter" value={mediaType} onChange={event => setMediaType(event.target.value as typeof mediaType)} className="w-full rounded border p-2 text-xs"><option value="all">All media</option><option value="image">Images</option><option value="video">Videos</option></select>
+            <p className="text-[10px] text-slate-500">{filteredMedia.length} of {media.length} recent assets</p>
+          </div>
+          {mediaLoading ? <p className="py-4 text-center text-xs text-slate-500">Loading media…</p> : filteredMedia.length === 0 ? <p className="py-4 text-center text-xs text-slate-400">{media.length ? 'No matching media.' : 'No media uploaded yet.'}</p> : <div className="mt-3 grid grid-cols-2 gap-2">{filteredMedia.map(asset => <div key={asset.path} className="overflow-hidden rounded-lg border border-slate-200 bg-white"><div className="grid h-20 place-items-center bg-slate-100">{asset.type === 'image' ? <img src={asset.url} alt={asset.name} className="h-full w-full object-cover"/> : <Video className="h-7 w-7 text-slate-500"/>}</div><p className="truncate px-2 pt-1 text-[9px] text-slate-600">{asset.name}</p><button onClick={() => insertComponent(asset.type === 'video' ? 'video' : 'image', asset)} className="m-1 w-[calc(100%-8px)] rounded-md bg-sky-900 p-1.5 text-[10px] font-bold text-white">Insert into page</button>{managedComponent && !managedComponent.locked && managedComponent.kind === asset.type && !designOnly && <button type="button" disabled={!user || !isAdmin} onClick={() => { updateComponent(managedComponent.id, { mediaPath: asset.path, altText: mediaAlt || asset.altText || asset.name, url: undefined }); setMediaOpen(false); }} className="m-1 w-[calc(100%-8px)] rounded border border-sky-200 p-1.5 text-[10px] font-bold text-sky-900 disabled:opacity-40">Replace selected media</button>}</div>)}</div>}
           <button onClick={() => void loadMedia()} disabled={mediaLoading} className="mt-3 w-full rounded-lg border p-2 text-[10px] font-bold text-slate-600">Refresh Library</button>
         </section>}        </div>}
         </div>
@@ -1323,15 +1337,24 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
                 </select>
               </label>
             </div>
-            {['video', 'pdf', 'resource'].includes(managedComponent.kind) && <label className="block text-[10px] font-semibold text-slate-600">
-              {managedComponent.kind === 'resource' ? 'Resource HTTPS URL' : managedComponent.kind === 'pdf' ? 'PDF document HTTPS URL' : 'Video MP4/WEBM/YouTube HTTPS URL'}
+            {['image', 'video', 'pdf', 'resource'].includes(managedComponent.kind) && <label className="block text-[10px] font-semibold text-slate-600">
+              {managedComponent.kind === 'image' ? 'Public HTTPS image URL' : managedComponent.kind === 'resource' ? 'Resource HTTPS URL' : managedComponent.kind === 'pdf' ? 'PDF document HTTPS URL' : 'Video MP4/WEBM/YouTube HTTPS URL'}
               <input aria-label="Component media URL" type="url" placeholder="https://..." maxLength={2048}
-                value={managedComponent.url || ''} onChange={event => updateComponent(managedComponent.id, { url: event.target.value })}
+                value={managedComponent.url || ''} onChange={event => updateComponent(managedComponent.id, { url: event.target.value, ...(['image','video'].includes(managedComponent.kind) ? { mediaPath: undefined } : {}) })}
                 className="mt-1 w-full rounded-lg border bg-white p-2 text-xs"/>
               {managedComponent.url && !safeStudioMediaUrl(managedComponent.url) &&
                 <span role="alert" className="mt-1 block text-[10px] text-rose-700">Only HTTPS media URLs are allowed.</span>}
               {managedComponent.kind === 'pdf' && <span className="mt-1 block text-[10px] text-slate-500">PDF via external HTTPS link. Private PDF upload is not enabled in this Preview.</span>}
             </label>}
+            {['image','video','pdf'].includes(managedComponent.kind) && <div data-testid="studio-media-layout" className="space-y-2 rounded-lg border bg-white p-2">
+              <p className="text-xs font-bold">Responsive media sizing</p>
+              {managedComponent.mediaPath && <p className="text-[10px] text-slate-600">Private library asset. Public delivery is not enabled; use a public HTTPS URL for publishing.</p>}
+              {managedComponent.kind === 'image' && <label className="block text-[10px]">Image alt text<input aria-label="Image alt text" value={managedComponent.altText || ''} maxLength={300} onChange={event => updateComponent(managedComponent.id, { altText: event.target.value })} className="mt-1 w-full rounded border p-2 text-xs"/></label>}
+              <label className="block text-[10px]">Width · {managedComponent.mediaLayout?.widthPercent ?? 100}%<input aria-label="Media width" type="range" min="20" max="100" step="5" value={managedComponent.mediaLayout?.widthPercent ?? 100} onChange={event => updateComponent(managedComponent.id, { mediaLayout: { ...managedComponent.mediaLayout, widthPercent: Number(event.target.value) } })} className="w-full"/></label>
+              <label className="block text-[10px]">Maximum height · {managedComponent.mediaLayout?.maxHeight ?? 420}px<input aria-label="Media max height" type="range" min="100" max="900" step="20" value={managedComponent.mediaLayout?.maxHeight ?? 420} onChange={event => updateComponent(managedComponent.id, { mediaLayout: { ...managedComponent.mediaLayout, maxHeight: Number(event.target.value) } })} className="w-full"/></label>
+              {managedComponent.kind !== 'pdf' && <label className="block text-[10px]">Fit<select aria-label="Media fit" value={managedComponent.mediaLayout?.fit || 'contain'} onChange={event => updateComponent(managedComponent.id, { mediaLayout: { ...managedComponent.mediaLayout, fit: event.target.value as StudioMediaLayout['fit'] } })} className="mt-1 w-full rounded border p-2 text-xs"><option value="contain">Contain</option><option value="cover">Cover</option></select></label>}
+              <button type="button" onClick={() => updateComponent(managedComponent.id, { mediaLayout: undefined })} className="w-full rounded border p-2 text-xs">Reset media sizing</button>
+            </div>}
             {!designOnly && <div className="space-y-2 rounded-lg border bg-white p-2">
               <label className="block text-[10px] font-bold text-slate-700">Move to another section
                 <select aria-label="Component destination section" value={componentDestination || managedComponent.parentSelector} onChange={event => setComponentDestination(event.target.value)} className="mt-1 w-full rounded border p-2 text-xs">
