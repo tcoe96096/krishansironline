@@ -603,16 +603,13 @@ const MainApp: React.FC = () => {
         {/* ==================== CURRENT AFFAIRS PAGE ==================== */}
         {activePage === 'affairs' && (
           <div>
-            <PageHeaderBanner
-              titleEn="Current Affairs & General Awareness"
-              titleHi="करेंट अफेयर्स एवं सामान्य जागरूकता"
-              subtitleEn="Educational current affairs updates for school and competitive examination preparation."
-              subtitleHi="विद्यालयी एवं प्रतियोगी परीक्षाओं की तैयारी के लिए शैक्षणिक करेंट अफेयर्स।"
-              badgeEn="Current Affairs"
-              badgeHi="करेंट अफेयर्स"
-              icon={Sparkles}
-              onBackHome={() => navigateTo('home')}
-            />
+            <div className="border-b border-sky-100 bg-white">
+              <nav aria-label="Breadcrumb" className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-1 sm:px-5 lg:px-6 text-xs text-slate-500">
+                <button type="button" onClick={()=>navigateTo('home')} className="inline-flex min-h-9 shrink-0 items-center gap-1 font-semibold hover:text-sky-800"><Home aria-hidden="true" className="h-4 w-4"/>{language==='en'?'Home':'मुख्य पृष्ठ'}</button>
+                <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0"/>
+                <h1 aria-current="page" className="min-w-0 font-bold text-sky-900">{language==='en'?'Current Affairs & General Awareness':'करेंट अफेयर्स एवं सामान्य जागरूकता'}</h1>
+              </nav>
+            </div>
             <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView key={selectedAffairsSection+affairsRoute} section={selectedAffairsSection} siteLogo={siteLogo} onSectionChange={section=>navigateTo('affairs',section)} /></Suspense>
           </div>
         )}
