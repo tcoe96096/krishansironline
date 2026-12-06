@@ -19,6 +19,12 @@ export const Hero:React.FC<HeroProps>=({config})=>{
   const changing=useRef(false);
   const transitionTimer=useRef<number|undefined>(undefined);
   const imageNodes=useRef(new Map<string,HTMLImageElement>());
+  const [imageSizes,setImageSizes]=useState<Record<string,{source:string;ratio:number}>>({});
+  const rememberImageSize=(item:DisplaySlide,img:HTMLImageElement)=>{
+    if(!item.image||!img.naturalWidth||!img.naturalHeight)return;
+    const ratio=img.naturalWidth/img.naturalHeight,source=item.image;
+    setImageSizes(old=>old[item.id]?.source===source&&old[item.id]?.ratio===ratio?old:{...old,[item.id]:{source,ratio}});
+  };
   const [mobile,setMobile]=useState(()=>window.matchMedia('(max-width:767px)').matches);
   useEffect(()=>{const mq=window.matchMedia('(max-width:767px)');const update=()=>setMobile(mq.matches);mq.addEventListener('change',update);update();return()=>mq.removeEventListener('change',update);},[]);
   const mounted=useRef(true);
@@ -31,6 +37,16 @@ export const Hero:React.FC<HeroProps>=({config})=>{
   const [expanded,setExpanded]=useState(false);
   const [zoom,setZoom]=useState(1);
   const previewScroll=useRef<HTMLDivElement>(null);
+  const [previewSize,setPreviewSize]=useState({width:0,height:0});
+  useEffect(()=>{
+    if(!expanded||!previewScroll.current)return;
+    const node=previewScroll.current;
+    const measure=()=>setPreviewSize(old=>old.width===node.clientWidth&&old.height===node.clientHeight?old:{width:node.clientWidth,height:node.clientHeight});
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(node);
+    return()=>observer.disconnect();
+  },[expanded]);
   const swipeAt=useRef(0);
   const openPreview=()=>{if(Date.now()-swipeAt.current<400)return;setZoom(1);dialog.current?.showModal();setExpanded(true);};
   useEffect(()=>{setZoom(1);if(previewScroll.current){previewScroll.current.scrollLeft=0;previewScroll.current.scrollTop=0;}},[current]);
@@ -57,6 +73,13 @@ export const Hero:React.FC<HeroProps>=({config})=>{
   },[settings.autoTests,settings.autoMaterials,settings.autoNotices,en]);
   const slides:DisplaySlide[]=[...settings.slides.filter(s=>s.enabled).map(s=>({...s,kind:'photo' as const})),...autoSlides].slice(0,10);
   const count=slides.length,index=count?current%count:0,slide=slides[index] as DisplaySlide|undefined;
+  const knownSize=slide?imageSizes[slide.id]:undefined;
+  const imageRatio=slide?.image&&knownSize?.source===slide.image?knownSize.ratio:undefined;
+  // Responsive layout follows the actual poster, not a hard-coded frame.
+  // Cap exceptionally tall pictures to keep homepage scrolling manageable.
+  const frameRatio=slide?.image?Math.max(mobile?1:1.5,imageRatio||80/29):mobile?1.55:80/29;
+  const fitWidth=previewSize.width&&previewSize.height&&imageRatio?Math.min(previewSize.width,previewSize.height*imageRatio):0;
+  const zoomWidth=fitWidth*zoom;
   const slidesRef=useRef(slides);slidesRef.current=slides;
   const activeIdRef=useRef(slide?.id);activeIdRef.current=slide?.id;
   const choose=async(destination:number,direction:number)=>{
@@ -65,7 +88,7 @@ export const Hero:React.FC<HeroProps>=({config})=>{
     const target=slides[destination],from=slide.id;
     const img=imageNodes.current.get(target.id);
     try{
-      if(img&&target.image)await img.decode();
+      if(img&&target.image){await img.decode();rememberImageSize(target,img);}
     }catch{
       // Keep the current slide visible if the requested image has not decoded.
       changing.current=false;return;
@@ -86,7 +109,7 @@ export const Hero:React.FC<HeroProps>=({config})=>{
   const labels={photo:en?'Latest photo / poster':'नवीनतम फोटो / पोस्टर',test:en?'Latest Online Test':'नवीनतम ऑनलाइन टेस्ट',material:en?'Latest Study Material':'नवीनतम अध्ययन सामग्री',notice:en?'Latest Announcement':'नवीनतम सूचना'};
   const control='inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-slate-950/65 text-white hover:bg-slate-950 focus-visible:ring-2 focus-visible:ring-white';
   const display=(slide:DisplaySlide,large=false)=><div className={'relative flex h-full w-full items-center justify-center overflow-hidden '+(slide.kind==='photo'?'bg-slate-100':'bg-gradient-to-br from-[#0b3979] via-[#134e79] to-[#087f8c]')}>
-    {slide.image?<div className="relative isolate h-full w-full overflow-hidden bg-slate-100"><div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 blur-2xl" style={{backgroundImage:'url("'+slide.image+'")'}}/><img src={slide.image} alt={slide.title||labels.photo} className="relative block h-full w-full object-contain object-center" draggable={false} loading="eager" decoding="async" ref={large?undefined:node=>{if(node)imageNodes.current.set(slide.id,node);else imageNodes.current.delete(slide.id);}}/></div>:<div className="max-w-4xl p-7 text-center text-white sm:p-10"><p className="text-xs font-extrabold uppercase tracking-wide text-amber-200">{labels[slide.kind]}</p><h2 className="mt-3 break-words text-xl font-extrabold sm:text-4xl">{slide.title}</h2><p className="mt-3 line-clamp-3 text-xs text-sky-100 sm:text-lg">{slide.subtitle}</p></div>}
+    {slide.image?<div className="relative isolate h-full w-full overflow-hidden bg-slate-100"><div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 blur-2xl" style={{backgroundImage:'url("'+slide.image+'")'}}/><img src={slide.image} alt={slide.title||labels.photo} className="relative block h-full w-full object-contain object-center" draggable={false} loading="eager" decoding="async" onLoad={e=>rememberImageSize(slide,e.currentTarget)} ref={large?undefined:node=>{if(node)imageNodes.current.set(slide.id,node);else imageNodes.current.delete(slide.id);}}/></div>:<div className="max-w-4xl p-7 text-center text-white sm:p-10"><p className="text-xs font-extrabold uppercase tracking-wide text-amber-200">{labels[slide.kind]}</p><h2 className="mt-3 break-words text-xl font-extrabold sm:text-4xl">{slide.title}</h2><p className="mt-3 line-clamp-3 text-xs text-sky-100 sm:text-lg">{slide.subtitle}</p></div>}
     {slide.kind==='photo'&&!large&&<button type="button" onClick={openPreview} aria-label={en?'Enlarge poster':'पोस्टर बड़ा करके देखें'} className="absolute inset-0 z-[1] cursor-zoom-in bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"/>}
     {slide.href&&(!mobile||large||slide.kind!=='photo')&&<a href={base+slide.href} className="absolute z-[2] bottom-3 left-3 inline-flex items-center gap-1 rounded-lg bg-white px-3 py-2 text-xs font-bold text-sky-950 shadow">{en?'Open':'खोलें'}<ArrowUpRight className="h-4 w-4"/></a>}
     {large&&slide.kind==='photo'&&slide.title&&<span className="absolute top-3 left-3 max-w-[70%] rounded bg-black/70 px-2 py-1 text-xs text-white">{slide.title}</span>}
@@ -97,8 +120,8 @@ export const Hero:React.FC<HeroProps>=({config})=>{
       <div role="region" aria-roledescription="carousel" aria-label={en?'Homepage photo and poster slider':'फोटो एवं पोस्टर स्लाइडर'} tabIndex={0}
         onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}
         onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}}}
-        onTouchStart={e=>{const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY};}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){swipeAt.current=Date.now();move(dx>0?-1:1);}}}
-        className="relative isolate overflow-hidden touch-pan-y aspect-[80/29] bg-slate-100">
+        onTouchStart={e=>{if(e.touches.length!==1){touch.current=null;return;}const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY};}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){swipeAt.current=Date.now();move(dx>0?-1:1);}}}
+        className="relative isolate w-full min-w-0 overflow-hidden bg-slate-100 motion-safe:transition-[aspect-ratio] motion-safe:duration-[650ms] motion-safe:ease-in-out" style={{aspectRatio:frameRatio,touchAction:'pan-y pinch-zoom'}}>
         {/* Keep all slides mounted: incoming photos are decoded before changing the visible slide.
             The outgoing slide remains fully opaque underneath during the entire entrance. */}
         {slides.map(item=>{
@@ -128,7 +151,7 @@ export const Hero:React.FC<HeroProps>=({config})=>{
             </div>
           </div>
           <div ref={previewScroll} className="relative min-h-0 flex-1 overflow-auto overscroll-contain">
-            {slide.image?<div className="grid min-h-full place-items-center" style={{width:zoom===1?'100%':(zoom*100)+'%',minHeight:'100%'}}><img src={slide.image} alt={slide.title||labels.photo} draggable={false} className="block h-auto w-full object-contain" style={zoom===1?{maxHeight:'calc(94dvh - 112px)'}:undefined}/></div>:display(slide,true)}
+            {slide.image?<div className="flex items-center justify-center" style={{width:zoomWidth?Math.max(previewSize.width,zoomWidth):'100%',minHeight:zoomWidth&&imageRatio?Math.max(previewSize.height,zoomWidth/imageRatio):'100%'}}><img src={slide.image} alt={slide.title||labels.photo} draggable={false} onLoad={e=>rememberImageSize(slide,e.currentTarget)} className="block h-auto max-w-none shrink-0 object-contain" style={zoomWidth?{width:zoomWidth}:{width:'100%',maxHeight:'calc(94dvh - 112px)'}}/></div>:display(slide,true)}
           </div>
           <div className="flex min-h-12 shrink-0 items-center justify-between gap-2 bg-slate-900 px-2 py-1.5">
             <button type="button" disabled={count<=1} onClick={()=>move(-1)} aria-label={en?'Previous slide':'पिछली स्लाइड'} className={control+' disabled:opacity-30'}><ChevronLeft/></button>
