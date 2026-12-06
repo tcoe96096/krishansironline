@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlignLeft, BarChart3, BookOpen, ChevronDown, ChevronUp, Columns2, Copy, Download, HelpCircle, Image as ImageIcon, Megaphone, Minus, MousePointerClick, MoveVertical, Palette, Plus, Quote, Search, Settings2, Square, Trash2, Type, Video, Move, MoveDiagonal2, ListTree, GripVertical } from 'lucide-react';
-import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
+import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { getWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteConfig } from '../services/siteConfigService';
 
-type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps';
+type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps' | 'list' | 'table' | 'progress' | 'featuregrid' | 'resource';
 type Media = { name: string; path: string; type: 'image' | 'video'; url: string };
 type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; effects?: StudioEffect };
 type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
@@ -22,6 +22,7 @@ const componentCategories: Record<Kind, ComponentCategory> = {
   heading: 'Content', text: 'Content', quote: 'Content', callout: 'Content', stat: 'Content',
   card: 'Layout', columns: 'Layout', divider: 'Layout', spacer: 'Layout', hero: 'Layout', steps: 'Layout',
   image: 'Media', video: 'Media', pdf: 'Media', button: 'Interactive', faq: 'Interactive',
+  list: 'Content', table: 'Content', progress: 'Content', featuregrid: 'Layout', resource: 'Interactive',
 };
 const palette: { kind: Kind; label: string; hint: string; icon: React.ElementType }[] = [
   { kind: 'heading', label: 'Heading', hint: 'Section title or headline', icon: Type },
@@ -40,6 +41,11 @@ const palette: { kind: Kind; label: string; hint: string; icon: React.ElementTyp
   { kind: 'stat', label: 'Statistic', hint: 'Important number and context', icon: BarChart3 },
   { kind: 'hero', label: 'Hero Banner', hint: 'Page hero and supporting text', icon: ImageIcon },
   { kind: 'steps', label: 'Learning Steps', hint: 'Step-by-step timeline', icon: Columns2 },
+  { kind: 'list', label: 'Bullet List', hint: 'One item per line', icon: ListTree },
+  { kind: 'table', label: 'Data Table', hint: 'Pipe-separated columns; one row per line', icon: Columns2 },
+  { kind: 'progress', label: 'Progress Bar', hint: 'Manual percentage display', icon: BarChart3 },
+  { kind: 'featuregrid', label: 'Feature Grid', hint: 'Responsive cards: title | description', icon: Square },
+  { kind: 'resource', label: 'Resource Link', hint: 'External HTTPS study resource', icon: BookOpen },
 ];
 const safeSelector = (selector: string) => {
   const parts = selector.split(' > ');
@@ -313,7 +319,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const parent = doc.querySelector(item.parentSelector);
     if (!parent) return;
     let node: HTMLElement;
-    if (item.kind === 'image') {
+    const structured = renderStructuredStudioBlock(doc, item);
+    if (structured) node = structured;
+    else if (item.kind === 'image') {
       const img = doc.createElement('img');
       img.src = mediaUrl || ''; img.alt = item.altText || item.text;
       img.style.cssText = 'display:block;max-width:100%;max-height:420px;object-fit:contain;border-radius:12px;margin:16px 0;';
@@ -829,13 +837,23 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         kind === 'quote' ? 'Learning opens new possibilities.' :
         kind === 'faq' ? 'What will I learn?' :
         kind === 'callout' ? 'Important announcement' :
-        kind === 'stat' ? '100+' : asset?.name || 'New component',
+        kind === 'stat' ? '100+' :
+        kind === 'list' ? 'Key points' :
+        kind === 'table' ? 'Study table' :
+        kind === 'progress' ? 'Learning progress' :
+        kind === 'featuregrid' ? 'Learning resources' :
+        kind === 'resource' ? 'Recommended reading' : asset?.name || 'New component',
       subtitle: kind === 'quote' ? 'Your source or attribution' :
         kind === 'faq' ? 'Write the answer here.' :
         kind === 'callout' ? 'Add the important details here.' :
         kind === 'stat' ? 'Courses and resources' :
         kind === 'hero' ? 'Explore our latest courses and lessons.' :
-        kind === 'steps' ? 'Choose a lesson\\nPractice new skills\\nReview progress' : undefined,
+        kind === 'steps' ? 'Choose a lesson\\nPractice new skills\\nReview progress' :
+        kind === 'list' ? 'First key point\nSecond key point\nThird key point' :
+        kind === 'table' ? 'Topic | Details\nLesson 1 | Introduction\nLesson 2 | Practice' :
+        kind === 'progress' ? '50\nIllustrative progress' :
+        kind === 'featuregrid' ? 'Notes | Read chapter notes\nTests | Practice questions\nRevision | Review key facts' :
+        kind === 'resource' ? 'Open the recommended learning material.' : undefined,
       parentSelector, ...(asset ? { mediaPath: asset.path, altText: mediaAlt || asset.name } : {}),
     };
     replaceComponents([...pageComponents, item], 'Component inserted');
@@ -1280,6 +1298,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             <fieldset disabled={!!managedComponent.locked} className="min-w-0 space-y-2 disabled:opacity-60">
             <label className="block text-[10px] font-semibold text-slate-600">Title / Text<textarea aria-label="Component title" rows={2} maxLength={2000} value={managedComponent.text} onChange={event => updateComponent(managedComponent.id, { text: event.target.value })} className="mt-1 w-full rounded-lg border p-2 text-xs"/></label>
             <label className="block text-[10px] font-semibold text-slate-600">Subtitle / Answer / Attribution<textarea aria-label="Component subtitle" rows={2} maxLength={2000} value={managedComponent.subtitle || ''} onChange={event => updateComponent(managedComponent.id, { subtitle: event.target.value })} className="mt-1 w-full rounded-lg border p-2 text-xs"/></label>
+            {['list','table','progress','featuregrid'].includes(managedComponent.kind) && <p className="rounded bg-sky-50 p-2 text-[10px] text-sky-900">{managedComponent.kind === 'table' ? 'Subtitle: one row per line; separate cells with |. First row is the header.' : managedComponent.kind === 'featuregrid' ? 'Subtitle: one card per line, title | description.' : managedComponent.kind === 'progress' ? 'Subtitle: first line is a manual percentage (0–100), following lines are a caption. Not connected to student data.' : 'Subtitle: one bullet point per line.'}</p>}
             <div data-testid="component-effects" className="space-y-2 rounded-lg border border-violet-200 bg-white p-2">
               <p className="text-[10px] font-extrabold text-violet-900">Component Animation & Filters</p>
               <label className="block text-[10px] font-bold">Animation
@@ -1304,8 +1323,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
                 </select>
               </label>
             </div>
-            {['video', 'pdf'].includes(managedComponent.kind) && <label className="block text-[10px] font-semibold text-slate-600">
-              {managedComponent.kind === 'pdf' ? 'PDF document HTTPS URL' : 'Video MP4/WEBM/YouTube HTTPS URL'}
+            {['video', 'pdf', 'resource'].includes(managedComponent.kind) && <label className="block text-[10px] font-semibold text-slate-600">
+              {managedComponent.kind === 'resource' ? 'Resource HTTPS URL' : managedComponent.kind === 'pdf' ? 'PDF document HTTPS URL' : 'Video MP4/WEBM/YouTube HTTPS URL'}
               <input aria-label="Component media URL" type="url" placeholder="https://..." maxLength={2048}
                 value={managedComponent.url || ''} onChange={event => updateComponent(managedComponent.id, { url: event.target.value })}
                 className="mt-1 w-full rounded-lg border bg-white p-2 text-xs"/>
