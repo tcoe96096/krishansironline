@@ -82,7 +82,7 @@ const LatestTestLaunches: React.FC = () => {
       </a>
     </li>
   );
-  return <section className="flex min-h-0 min-w-0 flex-col border-y border-sky-100 bg-white px-3 py-2 sm:px-4 lg:flex-1" aria-labelledby="new-test-launch-heading">
+  return <section className="flex min-h-0 min-w-0 flex-col border-y border-sky-200/80 bg-white/90 px-3 py-2 sm:px-4 lg:flex-1" aria-labelledby="new-test-launch-heading">
     <style>{`@keyframes ksolLaunchNewPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } } @media (prefers-reduced-motion: no-preference) { .ksol-launch-new { animation: ksolLaunchNewPulse 1.4s ease-in-out infinite; } }`}</style>
     <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-2">
       <h3 id="new-test-launch-heading" className="flex min-w-0 items-center gap-2 text-lg font-extrabold text-slate-900"><Activity className="h-6 w-6 shrink-0 text-teal-700" aria-hidden="true"/>{language==='en'?'Latest Test Updates':'नवीनतम टेस्ट अपडेट्स'}</h3>
@@ -372,12 +372,12 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
   };
 
   return (
-    <section className="py-5 sm:py-6 bg-white border-b border-slate-200/80">
+    <section className="relative isolate overflow-hidden border-b border-sky-100 bg-[#edf7ff] py-5 sm:py-6" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/ppt-updates-education.svg")',backgroundSize:'cover',backgroundPosition:'center bottom',backgroundRepeat:'no-repeat'}}>
       <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-start gap-3 sm:gap-4">
         <div className="min-w-0 lg:relative lg:self-stretch">
           <div className="flex min-h-0 min-w-0 flex-col gap-2 lg:absolute lg:inset-0">
           <LatestTestLaunches />
-          <section aria-labelledby="announcements-heading" className="flex min-h-0 min-w-0 flex-col border-y border-sky-100 bg-white px-3 py-2 sm:px-4 lg:max-h-[42%] lg:shrink-0">
+          <section aria-labelledby="announcements-heading" className="flex min-h-0 min-w-0 flex-col border-y border-sky-200/80 bg-white/90 px-3 py-2 sm:px-4 lg:max-h-[42%] lg:shrink-0">
             <header className="flex shrink-0 items-center gap-2 border-b border-sky-200 pb-2 text-slate-900">
               <Bell className="h-6 w-6 shrink-0 text-amber-600" aria-hidden="true"/>
               <h2 id="announcements-heading" className="text-lg font-extrabold">{language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}</h2>

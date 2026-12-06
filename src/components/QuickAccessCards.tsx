@@ -14,14 +14,14 @@ export const QuickAccessCards: React.FC<QuickAccessCardsProps> = ({ onNavigate }
     { id:'materials', title: language === 'en' ? 'Study Materials & NCERT' : 'अध्ययन सामग्री एवं NCERT', desc: language === 'en' ? 'NCERT books (Classes 1–12), notes & PDFs' : 'NCERT पुस्तकें (कक्षा 1–12), नोट्स एवं PDF', Icon:GraduationCap, color:'from-sky-600 to-blue-900' },
   ];
   return (
-    <section className="relative py-8 sm:py-10 bg-white">
+    <section className="relative isolate overflow-hidden border-b border-sky-100 bg-[#eaf6ff] py-6 sm:py-8" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/quick-access-education.svg")',backgroundSize:'cover',backgroundPosition:'center bottom',backgroundRepeat:'no-repeat'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-          <div><p className="text-[10px] sm:text-xs font-extrabold tracking-[.16em] uppercase text-[#0b6691]">{language === 'en' ? 'Explore the portal' : 'पोर्टल के मुख्य भाग'}</p><h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#102f63]">{language === 'en' ? 'Quick Access' : 'त्वरित प्रवेश'}</h2></div>
+          <div><p className="text-[10px] sm:text-xs font-extrabold tracking-[.16em] uppercase text-[#0b6691]">{language === 'en' ? 'Explore the portal' : 'पोर्टल के मुख्य भाग'}</p><h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#102f63]">{language === 'en' ? <>Quick <span className="text-[#b91c1c]">Access</span></> : 'त्वरित प्रवेश'}</h2></div>
           <p className="text-xs text-slate-500">{language === 'en' ? 'Your learning tools, one click away' : 'आपके सभी अध्ययन साधन एक क्लिक पर'}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-          {cards.map(({id,title,desc,Icon,color}, index) => <button key={title} onClick={() => onNavigate(id)} className={`group relative min-h-[148px] overflow-hidden rounded-2xl bg-gradient-to-br ${color} p-4 sm:p-5 text-left text-white shadow-[0_12px_26px_rgba(13,43,82,.14)] transition duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300`}>
+          {cards.map(({id,title,desc,Icon,color}, index) => <button key={title} onClick={() => onNavigate(id)} className={`group relative min-h-[148px] overflow-hidden rounded-2xl border border-white/80 bg-gradient-to-br ${color} p-4 sm:p-5 text-left text-white shadow-[0_12px_26px_rgba(13,43,82,.14)] transition duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300`}>
             <span className="absolute -right-5 -top-5 h-28 w-28 rounded-full border border-white/15 bg-white/5 transition-transform duration-300 group-hover:scale-125" />
             <span className="relative flex h-full flex-col justify-between gap-4">
               <span className="flex items-start justify-between"><Icon className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 drop-shadow" strokeWidth={1.7} /><span className="rounded-full bg-white/15 px-2 py-1 text-[10px] font-bold">0{index + 1}</span></span>
