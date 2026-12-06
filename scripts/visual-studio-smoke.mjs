@@ -199,6 +199,13 @@ try {
   assert.equal(await gradientFrame.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(18, 64, 176)');
   assert.equal(await page.getByRole('button', { name: 'Save Workspace Draft' }).isDisabled(), true, 'Demo cannot write cloud drafts.');
   console.log('PASS: Pending changes retained across element selections; demo draft writes remain disabled');
+  await backgroundInspector.getByRole('button', { name: 'Undo element edit', exact: true }).click();
+  assert.equal(await transparentFrame.evaluate(node => getComputedStyle(node).backgroundColor), originalTransparent);
+  await backgroundInspector.getByRole('button', { name: 'Redo element edit', exact: true }).click();
+  assert.equal(await transparentFrame.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(50, 95, 137)');
+  assert.equal(await gradientFrame.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(18, 64, 176)', 'Element undo must not affect another element.');
+  console.log('PASS: Selected element style undo and redo are independent of other elements');
+
 
   await toolbar.getByRole('button', { name: /Components/ }).click();
   await components.getByRole('button', { name: /Heading/ }).click();
