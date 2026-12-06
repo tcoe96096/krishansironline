@@ -2,6 +2,110 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "air-en-9b4719d85bc6d0e4591d7133",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "India to bid for next year’s FIH Junior Men’s & Women’s World Cups as well as 2030 Senior Men’s and Women’s World Cups 2 hours ago 53",
+      "hi": "India to bid for next year’s FIH Junior Men’s & Women’s World Cups as well as 2030 Senior Men’s and Women’s World Cups 2 hours ago 53"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-to-bid-for-next-years-fih-junior-mens-womens-world-cups-as-well-as-2030-senior-mens-and-womens-world-cups/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-to-bid-for-next-years-fih-junior-mens-womens-world-cups-as-well-as-2030-senior-mens-and-womens-world-cups/"
+    }
+  },
+  {
+    "id": "air-en-6c31e18ce0bb1b4b35413b5e",
+    "date": "2026-12-06",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "28 mins ago | National 62 Winter Session of Parliament to begin on December 21",
+      "hi": "28 mins ago | National 62 Winter Session of Parliament to begin on December 21"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/winter-session-of-parliament-to-begin-on-december-21/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/winter-session-of-parliament-to-begin-on-december-21/"
+    }
+  },
+  {
+    "id": "air-en-3b63abd38a1d8fcc56ee164b",
+    "date": "2026-12-06",
+    "category": "Economy",
+    "title": {
+      "en": "India & Israel to resume FTA negotiations in Jerusalem today focusing on tariff cuts, market access and services trade",
+      "hi": "India & Israel to resume FTA negotiations in Jerusalem today focusing on tariff cuts, market access and services trade"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-israel-to-resume-fta-negotiations-in-jerusalem-today-focusing-on-tariff-cuts-market-access-and-services-trade/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-israel-to-resume-fta-negotiations-in-jerusalem-today-focusing-on-tariff-cuts-market-access-and-services-trade/"
+    }
+  },
+  {
+    "id": "air-en-15ecb52491fdda809b9eebe4",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "PM Modi to participate in All India DGP-IGP Conference in Andhra Pradesh on 2nd day today",
+      "hi": "PM Modi to participate in All India DGP-IGP Conference in Andhra Pradesh on 2nd day today"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-participate-in-all-india-dgp-igp-conference-in-andhra-pradesh-on-2nd-day-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-participate-in-all-india-dgp-igp-conference-in-andhra-pradesh-on-2nd-day-today/"
+    }
+  },
+  {
     "id": "pib-2346141",
     "date": "2026-12-05",
     "category": "National",
@@ -1275,6 +1379,240 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2345903&lang=1&reg=48",
       "hi": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2345951&lang=2&reg=48"
+    }
+  },
+  {
+    "id": "air-en-f21bc9f6273c27cfb293ad6d",
+    "date": "2026-12-05",
+    "category": "Culture",
+    "title": {
+      "en": "Hornbill eSports Festival opens in Dimapur; MoS Raksha Khadse highlights career prospects 05 Dec 2026 | 9:13 AM 182",
+      "hi": "Hornbill eSports Festival opens in Dimapur; MoS Raksha Khadse highlights career prospects 05 Dec 2026 | 9:13 AM 182"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/hornbill-esports-festival-opens-in-dimapur-mos-raksha-khadse-highlights-career-prospects/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/hornbill-esports-festival-opens-in-dimapur-mos-raksha-khadse-highlights-career-prospects/"
+    }
+  },
+  {
+    "id": "air-en-e37c166bacd786d149e4292f",
+    "date": "2026-12-05",
+    "category": "National",
+    "title": {
+      "en": "Vande Bharat Sleeper services record 112% occupancy, carry 6.31 lakh passengers from January to November 2026 05 Dec 2026 | 12:34 PM 327",
+      "hi": "Vande Bharat Sleeper services record 112% occupancy, carry 6.31 lakh passengers from January to November 2026 05 Dec 2026 | 12:34 PM 327"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/vande-bharat-sleeper-services-record-112-occupancy-carry-6-31-lakh-passengers-from-january-to-november-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/vande-bharat-sleeper-services-record-112-occupancy-carry-6-31-lakh-passengers-from-january-to-november-2026/"
+    }
+  },
+  {
+    "id": "air-en-b34d71f109e46712a8131775",
+    "date": "2026-12-05",
+    "category": "National",
+    "title": {
+      "en": "India’s forex reserves stand at 699.39 billion dollars 05 Dec 2026 | 2:12 PM 156",
+      "hi": "India’s forex reserves stand at 699.39 billion dollars 05 Dec 2026 | 2:12 PM 156"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indias-forex-reserves-stand-at-699-39-billion-dollars/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indias-forex-reserves-stand-at-699-39-billion-dollars/"
+    }
+  },
+  {
+    "id": "air-en-6a3d46207a779427dac670a0",
+    "date": "2026-12-05",
+    "category": "National",
+    "title": {
+      "en": "India rejects Pakistan’s baseless claims over Balochistan mine attack",
+      "hi": "India rejects Pakistan’s baseless claims over Balochistan mine attack"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-rejects-pakistans-baseless-claims-over-balochistan-mine-attack/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-rejects-pakistans-baseless-claims-over-balochistan-mine-attack/"
+    }
+  },
+  {
+    "id": "air-en-69a6e608b8e0a10974b30c70",
+    "date": "2026-12-05",
+    "category": "National",
+    "title": {
+      "en": "Niraj Kumar to lead India’s challenge on Day 2 of ISSF World Cup Final 05 Dec 2026 | 1:40 PM 199",
+      "hi": "Niraj Kumar to lead India’s challenge on Day 2 of ISSF World Cup Final 05 Dec 2026 | 1:40 PM 199"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/niraj-kumar-to-lead-indias-challenge-on-day-2-of-issf-world-cup-final/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/niraj-kumar-to-lead-indias-challenge-on-day-2-of-issf-world-cup-final/"
+    }
+  },
+  {
+    "id": "air-en-68c344d825eb18b8a1495db6",
+    "date": "2026-12-05",
+    "category": "National",
+    "title": {
+      "en": "Indian-flagged tanker MT Desh Viraat targeted at Fujairah Anchorage; all 33 Indian crew safe",
+      "hi": "Indian-flagged tanker MT Desh Viraat targeted at Fujairah Anchorage; all 33 Indian crew safe"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-flagged-tanker-mt-desh-viraat-targeted-at-fujairah-anchorage-all-33-indian-crew-safe/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-flagged-tanker-mt-desh-viraat-targeted-at-fujairah-anchorage-all-33-indian-crew-safe/"
+    }
+  },
+  {
+    "id": "air-en-3688071c8ae0b2cb45d81c5e",
+    "date": "2026-12-05",
+    "category": "Sports",
+    "title": {
+      "en": "Olympic medallist shooter Gagan Narang formally elected as Indian Olympic Association President 05 Dec 2026 | 8:54 PM 187",
+      "hi": "Olympic medallist shooter Gagan Narang formally elected as Indian Olympic Association President 05 Dec 2026 | 8:54 PM 187"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/olympic-medallist-shooter-gagan-narang-formally-elected-as-indian-olympic-association-president/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/olympic-medallist-shooter-gagan-narang-formally-elected-as-indian-olympic-association-president/"
+    }
+  },
+  {
+    "id": "air-en-2660f378b2e86613e904eaed",
+    "date": "2026-12-05",
+    "category": "National",
+    "title": {
+      "en": "Nasdaq to extend US Stock Market trading to 23 hours a day 05 Dec 2026 | 4:03 PM 145",
+      "hi": "Nasdaq to extend US Stock Market trading to 23 hours a day 05 Dec 2026 | 4:03 PM 145"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nasdaq-to-extend-us-stock-market-trading-to-23-hours-a-day/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nasdaq-to-extend-us-stock-market-trading-to-23-hours-a-day/"
+    }
+  },
+  {
+    "id": "air-en-01db12c3cc0067b10ea796b8",
+    "date": "2026-12-05",
+    "category": "National",
+    "title": {
+      "en": "Saudi-led coalition announces military response after Houthi attacks on Farasan Island",
+      "hi": "Saudi-led coalition announces military response after Houthi attacks on Farasan Island"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/saudi-led-coalition-announces-military-response-after-houthi-attacks-on-farasan-island/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/saudi-led-coalition-announces-military-response-after-houthi-attacks-on-farasan-island/"
     }
   },
   {
