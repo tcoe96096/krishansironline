@@ -17,6 +17,12 @@ type Selected = { tag: string; text: string; selector: string; width: number; he
 type ExplorerItem = { selector: string; tag: string; label: string; readOnly: boolean; parent: string | null; depth: number; hasChildren: boolean };
 
 const defaults: StyleDraft = { color: '#18263b', backgroundColor: 'original', fontSize: 16, fontWeight: '400', textAlign: 'left', marginTop: 0, marginBottom: 0, padding: 0, borderRadius: 0, width: 0, minHeight: 0, effects: DEFAULT_STUDIO_EFFECT };
+type ComponentCategory = 'Content' | 'Layout' | 'Media' | 'Interactive';
+const componentCategories: Record<Kind, ComponentCategory> = {
+  heading: 'Content', text: 'Content', quote: 'Content', callout: 'Content', stat: 'Content',
+  card: 'Layout', columns: 'Layout', divider: 'Layout', spacer: 'Layout', hero: 'Layout', steps: 'Layout',
+  image: 'Media', video: 'Media', pdf: 'Media', button: 'Interactive', faq: 'Interactive',
+};
 const palette: { kind: Kind; label: string; hint: string; icon: React.ElementType }[] = [
   { kind: 'heading', label: 'Heading', hint: 'Section title or headline', icon: Type },
   { kind: 'text', label: 'Text', hint: 'Paragraph or description', icon: AlignLeft },
@@ -152,6 +158,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [mediaError, setMediaError] = useState('');
   const [mediaAlt, setMediaAlt] = useState('');
   const [componentQuery, setComponentQuery] = useState('');
+  const [componentCategory, setComponentCategory] = useState<ComponentCategory | 'All'>('All');
   const [copiedStyle, setCopiedStyle] = useState<StyleDraft | null>(null);
   const [smartToolsOpen, setSmartToolsOpen] = useState(false);
   const [explorerOpen, setExplorerOpen] = useState(false);
@@ -1051,6 +1058,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     return () => { window.removeEventListener('keydown', shortcut); doc?.removeEventListener('keydown', shortcut); };
   });
 
+  const filteredPalette = palette.filter(item =>
+    (componentCategory === 'All' || componentCategories[item.kind] === componentCategory) &&
+    (item.label + ' ' + item.hint).toLowerCase().includes(componentQuery.trim().toLowerCase()));
   const tools = <>
         <div hidden={toolsHidden} ref={toolbarRootRef} data-testid="studio-editor-controls" style={floatingTools ? { left: toolbarPos.x, top: toolbarPos.y } : undefined} className={floatingTools ? "fixed z-[99990] w-max max-w-[min(720px,calc(100vw-24px))] max-h-[calc(100vh-24px)] overflow-y-auto rounded-xl border border-slate-200 bg-white/95 p-2 shadow-[0_18px_48px_rgba(15,23,42,.24)] backdrop-blur" : "ksol-studio-tools min-w-0 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2"}>
           <div className="mb-1 flex items-center justify-between gap-3 border-b border-slate-100 px-1 pb-1">
@@ -1172,7 +1182,14 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         {componentsOpen && <div data-visual-editor-ui="components-menu"  className="min-w-0 max-h-[min(55vh,500px)] overflow-y-auto rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
           <div  className="mb-1 flex items-center justify-between border-b border-slate-100 px-1 pb-2 "><span className="text-[11px] font-extrabold text-slate-800">Add Component to Page</span><button onClick={() => setComponentsOpen(false)} className="rounded px-2 py-1 text-xs text-slate-500">×</button></div>
           <label className="mb-2 flex items-center gap-2 rounded-lg border border-slate-200 px-2"><Search className="h-3.5 w-3.5 text-slate-500"/><input aria-label="Search components" value={componentQuery} onChange={event => setComponentQuery(event.target.value)} placeholder="Search components…" className="w-full bg-transparent p-2 text-xs outline-none"/></label>
-          {palette.filter(item => (item.label + ' ' + item.hint).toLowerCase().includes(componentQuery.trim().toLowerCase())).map(item => { const Icon = item.icon; return <button key={item.kind} onClick={() => insertComponent(item.kind)} className="flex w-full items-center gap-2 rounded-lg p-2 text-left hover:bg-sky-50"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-50 text-sky-800"><Icon className="h-4 w-4"/></span><span className="min-w-0 flex-1"><span className="block text-xs font-bold text-slate-800">{item.label}</span><span className="block text-[10px] text-slate-500">{item.hint}</span></span><Plus className="h-3.5 w-3.5 text-slate-400"/></button>; })}
+          <label className="mb-2 block text-[10px] font-bold text-slate-700">Component category
+            <select aria-label="Component category" value={componentCategory} onChange={event => setComponentCategory(event.target.value as ComponentCategory | 'All')} className="mt-1 w-full rounded border bg-white p-2 text-xs">
+              {(['All','Content','Layout','Media','Interactive'] as const).map(category => <option key={category} value={category}>{category}</option>)}
+            </select>
+          </label>
+          <p className="mb-2 text-[10px] text-slate-500">{filteredPalette.length} of {palette.length} components</p>
+          {!filteredPalette.length && <p className="rounded bg-slate-50 p-3 text-xs text-slate-500">No matching components. Change the search or category.</p>}
+          {filteredPalette.map(item => { const Icon = item.icon; return <button key={item.kind} onClick={() => insertComponent(item.kind)} className="flex w-full items-center gap-2 rounded-lg p-2 text-left hover:bg-sky-50"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-50 text-sky-800"><Icon className="h-4 w-4"/></span><span className="min-w-0 flex-1"><span className="block text-xs font-bold text-slate-800">{item.label}</span><span className="block text-[10px] text-slate-500">{item.hint}</span></span><Plus className="h-3.5 w-3.5 text-slate-400"/></button>; })}
         </div>}
         {mediaOpen && <section data-visual-editor-ui="media-panel"  className="min-w-0 max-h-[min(55vh,500px)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <div  className="mb-3 flex items-center justify-between "><div><h3 className="text-sm font-extrabold text-slate-900">Media Library</h3><p className="text-[10px] text-slate-500">Admin-only · Supabase Storage · Max 50 MB</p></div><button onClick={() => setMediaOpen(false)} className="rounded-lg border px-2 py-1 text-xs">Close ×</button></div>
