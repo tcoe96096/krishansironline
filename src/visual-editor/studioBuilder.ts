@@ -377,6 +377,34 @@ export function studioBulkTargets(doc:Document,group:StudioBulkGroup):HTMLElemen
   if (!Object.prototype.hasOwnProperty.call(STUDIO_BULK_GROUPS,group)) return [];
   return Array.from(doc.querySelectorAll<HTMLElement>(STUDIO_BULK_GROUPS[group])).filter(node=>!node.closest('form,input,textarea,select,[data-visual-editor-protected],[data-visual-editor-ui]'));
 }
+export type StudioMultiRules = Record<string,StudioBulkStyle>;
+function studioBulkDeclarations(rule:StudioBulkStyle):string[] {
+    const properties:string[]=[];
+    for(const key of ['color','backgroundColor'] as const) if(typeof rule[key]==='string'&&/^#[0-9a-f]{6}$/i.test(rule[key]!)) properties.push((key==='color'?'color':'background-color')+':'+rule[key]+'!important');
+    for(const [key,property,min,max] of [['fontSize','font-size',8,72],['borderRadius','border-radius',0,48],['padding','padding',0,40]] as const) {
+      const value=rule[key];if(typeof value==='number'&&Number.isFinite(value))properties.push(property+':'+Math.max(min,Math.min(max,value))+'px!important');
+    }
+    if(['400','500','600','700','800'].includes(rule.fontWeight||''))properties.push('font-weight:'+rule.fontWeight+'!important');
+  return properties;
+}
+export function studioMultiEligible(node:Element):node is HTMLElement {
+  return node instanceof node.ownerDocument.defaultView!.HTMLElement && node.matches('main,header,nav,footer,section,article,aside,figure,div,h1,h2,h3,h4,h5,h6,p,li,span,strong,em,button,a,img,label') && !node.closest('form,input,textarea,select,[data-visual-editor-protected],[data-visual-editor-ui],[data-builder-component-id]') && node.id!=='root' && !!node.closest('main,header,nav,footer');
+}
+export function renderStudioMultiRules(doc:Document,rules:StudioMultiRules|undefined,designOnly=false,resolve?:(selector:string)=>HTMLElement|null){
+  doc.querySelector('style[data-studio-multi-rules]')?.remove();
+  doc.querySelectorAll('[data-studio-multi-target]').forEach(node=>node.removeAttribute('data-studio-multi-target'));
+  if(designOnly||!rules||typeof rules!=='object')return;
+  const css:string[]=[];
+  Object.entries(rules).slice(0,1000).forEach(([selector,rule],index)=>{
+    if(selector.length>=1024||!/^body( > [a-z][a-z0-9-]*:nth-of-type\([1-9]\d*\))+$/.test(selector)||!rule||typeof rule!=='object')return;
+    const node=resolve?resolve(selector):doc.querySelector<HTMLElement>(selector);
+    if(!node||!studioMultiEligible(node))return;
+    const props=studioBulkDeclarations(rule);if(!props.length)return;
+    node.dataset.studioMultiTarget=String(index);
+    css.push('[data-studio-multi-target="'+index+'"]{'+props.join(';')+';}');
+  });
+  if(css.length){const style=doc.createElement('style');style.dataset.studioMultiRules='1';style.textContent=css.join('\n');doc.head.appendChild(style);}
+}
 export function renderStudioBulkRules(doc:Document,rules:StudioBulkRules|undefined,shared:StudioBulkRules|undefined,designOnly=false) {
   doc.querySelector('style[data-studio-bulk-rules]')?.remove();
   const combined = {...(designOnly?{}:rules),...shared};
@@ -384,12 +412,7 @@ export function renderStudioBulkRules(doc:Document,rules:StudioBulkRules|undefin
   for(const group of Object.keys(STUDIO_BULK_GROUPS) as StudioBulkGroup[]) {
     if(designOnly&&!STUDIO_SHARED_GROUPS.includes(group)) continue;
     const rule=combined[group]; if(!rule||typeof rule!=='object') continue;
-    const properties:string[]=[];
-    for(const key of ['color','backgroundColor'] as const) if(typeof rule[key]==='string'&&/^#[0-9a-f]{6}$/i.test(rule[key]!)) properties.push((key==='color'?'color':'background-color')+':'+rule[key]+'!important');
-    for(const [key,property,min,max] of [['fontSize','font-size',8,72],['borderRadius','border-radius',0,48],['padding','padding',0,40]] as const) {
-      const value=rule[key];if(typeof value==='number'&&Number.isFinite(value))properties.push(property+':'+Math.max(min,Math.min(max,value))+'px!important');
-    }
-    if(['400','500','600','700','800'].includes(rule.fontWeight||''))properties.push('font-weight:'+rule.fontWeight+'!important');
+    const properties=studioBulkDeclarations(rule);
     if(!properties.length)continue;
     const selector=STUDIO_BULK_GROUPS[group].split(',').map(part=>part+':not(form *,[data-visual-editor-protected],[data-visual-editor-protected] *,[data-visual-editor-ui] *)').join(',');
     css.push(selector+'{'+properties.join(';')+';}');
