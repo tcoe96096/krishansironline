@@ -301,7 +301,7 @@ try {
   console.log('PASS: Floating media panel and upload guard in unauthenticated demo');
   await mediaPanel.getByRole('button', { name: 'Close ×' }).click();
 
-  await frame.locator('h1,h2,h3,p').first().click();
+  await frame.locator('main h1:visible, main h2:visible, main h3:visible, main p:visible').first().click();
   await inspector.getByRole('button', { name: 'Move Properties Inspector' }).waitFor({ timeout: 15000 });
   assert.equal(await inspector.getByRole('button', { name: 'Save Cloud Draft' }).isDisabled(), true);
   console.log('PASS: Element inspector and no unauthorized draft save');
