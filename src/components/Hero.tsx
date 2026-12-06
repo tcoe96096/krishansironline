@@ -76,7 +76,7 @@ export const Hero:React.FC<HeroProps>=({config})=>{
   const knownSize=slide?imageSizes[slide.id]:undefined;
   const imageRatio=slide?.image&&knownSize&&knownSize.source===slide.image?knownSize.ratio:undefined;
   // Keep the carousel frame stable across all poster sizes and automatic updates.
-  const frameRatio=16/9;
+  const frameRatio=1920/900;
   const fitWidth=previewSize.width&&previewSize.height&&imageRatio?Math.min(previewSize.width,previewSize.height*imageRatio):0;
   const zoomWidth=fitWidth*zoom;
   const slidesRef=useRef(slides);slidesRef.current=slides;
