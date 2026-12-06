@@ -13,6 +13,7 @@ import { OriginalWelcomeFrame } from './components/OriginalWelcomeFrame';
 import { NoticeBoard } from './components/NoticeBoard';
 import { QuickAccessCards } from './components/QuickAccessCards';
 import { ClassSelector } from './components/ClassSelector';
+import { ClassLearningPage, parseSchoolClass } from './components/ClassLearningPage';
 import { OnlineTestEngine } from './components/OnlineTestEngine';
 import { StudyMaterialsView } from './components/StudyMaterialsView';
 import { ConstitutionCorner } from './components/ConstitutionCorner';
@@ -182,7 +183,9 @@ const MainApp: React.FC = () => {
   // Presentation-layer gate only; server-side authorization remains independent.
   const requiresStudentGoogleVerification=legacyGoogleVerificationRequired&&!!user&&!profileLoading&&!adminLoading&&!isAdmin&&profile?.user_id===user.id&&profile.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user);
   const [testLoginOutcome, setTestLoginOutcome] = useState<{ sequence: number; outcome: 'success' | 'cancel' }>({ sequence: 0, outcome: 'cancel' });
-  const [selectedClassForMaterials, setSelectedClassForMaterials] = useState<ClassLevel>('9');
+  const readSchoolClass=()=>parseSchoolClass(new URLSearchParams(window.location.search).get('class'));
+  const [schoolClass,setSchoolClass]=useState<ClassLevel|undefined>(readSchoolClass);
+  const [selectedClassForMaterials, setSelectedClassForMaterials] = useState<ClassLevel>(()=>readSchoolClass()||'9');
   const testExamTargets = ["UPSC","HPSC","SSC","UGC NET / JRF","HTET","CTET","Haryana CET","Teaching Recruitment","Banking","Railway","Other"];
   const readTestClassFilter = (): string | undefined => {
     const params = new URLSearchParams(window.location.search);
@@ -208,6 +211,8 @@ const MainApp: React.FC = () => {
     const handleLocationChange = () => {
       setActivePage(readPageFromLocation());
       setAboutPanel(readAboutPanel());
+      setSchoolClass(readSchoolClass());
+      setSelectedClassForMaterials(readSchoolClass()||'9');
       setShowPolity(readPolitySection());
       setSelectedClassForTests(readTestClassFilter());
       setSelectedExam(readExamFilter());
@@ -253,9 +258,14 @@ const MainApp: React.FC = () => {
     if(targetPage==='affairs')setSelectedAffairsSection(affairsFilter);
     const nextAboutPanel=targetPage==='about'&&filterClass&&aboutPanels.includes(filterClass)?filterClass:'overview';
     if(targetPage==='about')setAboutPanel(nextAboutPanel);
-    if(targetPage==='materials')setShowPolity(filterClass==='polity');
-    const destination = testExam ? targetPath + '?exam=' + encodeURIComponent(testExam) : testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPage==='affairs'?targetPath+'?section='+encodeURIComponent(affairsFilter):targetPage==='about'?targetPath+'?section='+encodeURIComponent(nextAboutPanel):targetPage==='materials'&&filterClass==='polity'?targetPath+'?section=polity':targetPath;
-    if (targetPage==='about'||targetPage==='materials'||targetPage==='tests'||targetPage==='studentDashboard'||targetPage==='exams'||targetPage==='affairs' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
+    if(targetPage==='materials'){
+      setShowPolity(filterClass==='polity');
+      setSelectedClassForMaterials(parseSchoolClass(filterClass)||'9');
+    }
+    const requestedSchoolClass=parseSchoolClass(filterClass);
+    if(targetPage==='classes')setSchoolClass(requestedSchoolClass);
+    const destination = testExam ? targetPath + '?exam=' + encodeURIComponent(testExam) : testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPage==='affairs'?targetPath+'?section='+encodeURIComponent(affairsFilter):targetPage==='about'?targetPath+'?section='+encodeURIComponent(nextAboutPanel):targetPage==='materials'&&filterClass==='polity'?targetPath+'?section=polity':(targetPage==='classes'||targetPage==='materials')&&requestedSchoolClass?targetPath+'?class='+encodeURIComponent(requestedSchoolClass):targetPath;
+    if (targetPage==='classes'||targetPage==='about'||targetPage==='materials'||targetPage==='tests'||targetPage==='studentDashboard'||targetPage==='exams'||targetPage==='affairs' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
     if(targetPage==='affairs')setAffairsRoute(window.location.search);
     if(targetPage==='studentDashboard')window.dispatchEvent(new Event('ksol:student-panel'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -483,16 +493,16 @@ const MainApp: React.FC = () => {
         {activePage === 'classes' && (
           <div>
             <PageHeaderBanner
-              titleEn="Classes 6 to 12 Curriculum & Learning Hub"
-              titleHi="कक्षा 6 से 12 – पाठ्यक्रम एवं अध्ययन केंद्र"
-              subtitleEn="Explore NCERT, Haryana Board (HBSE), and CBSE aligned Social Science chapters, textbooks, and interactive test modules for every class."
-              subtitleHi="कक्षा 6 से 12 के लिए एनसीईआरटी, हरियाणा बोर्ड (HBSE) और सीबीएसई पाठ्यक्रम आधारित अध्याय, नोट्स और ऑनलाइन टेस्ट।"
+              titleEn={schoolClass?'Class '+schoolClass+' – Learning Hub':'Classes 6 to 12 Curriculum & Learning Hub'}
+              titleHi={schoolClass?'कक्षा '+schoolClass+' – अध्ययन केंद्र':'कक्षा 6 से 12 – पाठ्यक्रम एवं अध्ययन केंद्र'}
+              subtitleEn={schoolClass?'Browse study materials and online tests for Class '+schoolClass+'.':'Choose your class to explore learning resources and online tests.'}
+              subtitleHi={schoolClass?'कक्षा '+schoolClass+' की अध्ययन सामग्री एवं ऑनलाइन टेस्ट देखें।':'अध्ययन संसाधन और ऑनलाइन टेस्ट देखने के लिए अपनी कक्षा चुनें।'}
               badgeEn="Curriculum Architecture"
               badgeHi="कक्षावार पाठ्यक्रम"
               icon={BookOpen}
               onBackHome={() => navigateTo('home')}
             />
-            <ClassSelector onSelectClassAction={handleClassAction} />
+            {schoolClass?<ClassLearningPage key={schoolClass} level={schoolClass} onNavigate={navigateTo}/>:<ClassSelector onSelectClassAction={handleClassAction} onOpenClass={level=>navigateTo('classes',level)}/>}
           </div>
         )}
 
@@ -528,7 +538,7 @@ const MainApp: React.FC = () => {
               icon={FileText}
               onBackHome={() => navigateTo('home')}
             />
-            <StudyMaterialsView initialClass={selectedClassForMaterials} />
+            <StudyMaterialsView key={selectedClassForMaterials} initialClass={selectedClassForMaterials} />
             <section className="mx-auto max-w-7xl px-3 py-4 sm:px-6">
               <details open={showPolity} className="rounded-xl border border-sky-200 bg-white">
                 <summary className="cursor-pointer px-4 py-3 text-sm font-bold text-sky-900">{language==='en'?'Social Science & Political Science: Constitution Resources':'सामाजिक विज्ञान एवं राजनीति विज्ञान: संविधान अध्ययन सामग्री'}</summary>

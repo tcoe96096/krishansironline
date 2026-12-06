@@ -6,9 +6,10 @@ import { BookOpen, Award, FileText, ArrowRight, Clock, CheckCircle, Sparkles } f
 
 interface ClassSelectorProps {
   onSelectClassAction: (classLevel: ClassLevel, action: 'materials' | 'tests') => void;
+  onOpenClass?: (classLevel:ClassLevel)=>void;
 }
 
-export const ClassSelector: React.FC<ClassSelectorProps> = ({ onSelectClassAction }) => {
+export const ClassSelector: React.FC<ClassSelectorProps> = ({ onSelectClassAction, onOpenClass }) => {
   const { language, t } = useLanguage();
   const [filterStage, setFilterStage] = useState<'all' | 'middle' | 'secondary'>('all');
 
@@ -156,6 +157,7 @@ export const ClassSelector: React.FC<ClassSelectorProps> = ({ onSelectClassActio
                   )}
                 </div>
 
+                {onOpenClass&&<button type="button" onClick={()=>onOpenClass(item.level)} className="mb-3 flex w-full items-center justify-between rounded-lg border border-[#dfd2ef] bg-[#faf7ff] px-3 py-2 text-xs font-bold text-[#4c117e] hover:bg-[#f1e9fb]">{language==='en'?'Open Class '+item.level:'कक्षा '+item.level+' खोलें'}<ArrowRight className="h-4 w-4" aria-hidden="true"/></button>}
                 {/* Card Action Buttons */}
                 <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
                   <button
