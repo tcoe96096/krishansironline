@@ -230,6 +230,7 @@ export function renderStructuredStudioBlock(doc: Document, item: { kind: string;
     if (lines.length > 1) section.appendChild(make('p',lines.slice(1).join(' '),'font-size:14px;margin-top:8px;'));
   } else if (item.kind === 'featuregrid') {
     const grid = make('div','','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;');
+    grid.dataset.studioFeatureGrid = 'true';
     lines.slice(0,12).forEach(line => {
       const [heading,...details] = line.split('|');
       const card = make('div','','padding:14px;border:1px solid #dbeafe;border-radius:10px;background:#f8fafc;');
@@ -261,4 +262,34 @@ export function applyStudioMediaLayout(node: HTMLElement, layout: StudioMediaLay
     node.style.maxHeight = Math.max(100, Math.min(900, layout.maxHeight)) + 'px';
   }
   if (layout.fit === 'contain' || layout.fit === 'cover') node.style.objectFit = layout.fit;
+}
+
+
+export type StudioDevice = 'desktop' | 'tablet' | 'mobile';
+export type StudioResponsiveRule = { width?: number; padding?: number; gap?: number; align?: 'left' | 'center' | 'right'; columns?: number; hidden?: boolean };
+export type StudioResponsiveLayout = Partial<Record<StudioDevice, StudioResponsiveRule>>;
+
+// CSS is scoped to an exact editor-owned component ID. Values are bounded;
+// media queries use the actual iframe/browser viewport, not editor zoom.
+export function attachStudioResponsiveLayout(node: HTMLElement, id: string, layout?: StudioResponsiveLayout) {
+  if (!/^builder-[a-z0-9-]{5,100}$/i.test(id) || !layout || typeof layout !== 'object') return;
+  const style = node.ownerDocument.createElement('style');
+  style.dataset.studioResponsiveLayout = id;
+  const selector = '[data-builder-component-id="' + id + '"]';
+  const queries: Record<StudioDevice,string> = {desktop:'(min-width:1024px)',tablet:'(min-width:600px) and (max-width:1023px)',mobile:'(max-width:599px)'};
+  const bounded = (value: unknown, min: number, max: number) => typeof value === 'number' && Number.isFinite(value) ? Math.round(Math.max(min, Math.min(max,value))) : null;
+  style.textContent = (Object.keys(queries) as StudioDevice[]).map(device => {
+    const rule = layout[device];
+    if (!rule || typeof rule !== 'object') return '';
+    const width = bounded(rule.width,20,100), padding = bounded(rule.padding,0,80), gap = bounded(rule.gap,0,48), columns = bounded(rule.columns,1,4);
+    const properties: string[] = [];
+    if (width !== null) properties.push('width:'+width+'%!important','max-width:100%!important');
+    if (padding !== null) properties.push('padding:'+padding+'px!important');
+    if (gap !== null) properties.push('gap:'+gap+'px!important');
+    if (['left','center','right'].includes(String(rule.align))) properties.push('text-align:'+rule.align+'!important');
+    if (rule.hidden === true) properties.push('display:none!important');
+    const grid = columns === null ? '' : selector+' > [data-studio-feature-grid]{grid-template-columns:repeat('+columns+',minmax(0,1fr))!important;}';
+    return '@media '+queries[device]+'{'+selector+'{'+properties.join(';')+';}'+grid+'}';
+  }).join('');
+  if (style.textContent) node.appendChild(style);
 }
