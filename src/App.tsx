@@ -86,13 +86,41 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const [dailyAnswer,setDailyAnswer]=useState<number|null>(null);
   useEffect(()=>{
     let active=true;
+    let timer:number|undefined;
+    let selectedDay:number|undefined;
+    let available:import('./data/generalAwareness').GKEntry[]=[];
+    const refreshDailyQuestion=()=>{
+      if(!active||!available.length)return;
+      const now=Date.now();
+      const day=Math.floor((now+330*60000)/86400000);
+      if(selectedDay!==day){
+        selectedDay=day;
+        setDailyQuestion(available[day%available.length]);
+        setDailyAnswer(null);
+      }
+      if(timer!==undefined)window.clearTimeout(timer);
+      const nextMidnight=(day+1)*86400000-330*60000;
+      timer=window.setTimeout(refreshDailyQuestion,Math.max(100,nextMidnight-Date.now()+100));
+    };
     void import('./data/generalAwareness').then(({GK_ENTRIES})=>{
       if(!active)return;
-      const day=Math.floor((Date.now()+330*60000)/86400000);
-      const available=GK_ENTRIES.filter(q=>q.options.length===4&&q.correct>=0&&q.correct<4&&q.question.en&&q.question.hi);
-      if(available.length)setDailyQuestion(available[day%available.length]);
+      const seen=new Set<string>();
+      available=GK_ENTRIES.filter(q=>{
+        if(seen.has(q.id)||q.options.length!==4||q.correct<0||q.correct>=4||!Number.isInteger(q.correct)||!q.question.en||!q.question.hi||!q.explanation.en||!q.explanation.hi||!q.sourceUrl||q.options.some(option=>!option.en||!option.hi))return false;
+        seen.add(q.id);
+        return true;
+      });
+      refreshDailyQuestion();
     }).catch(()=>{});
-    return()=>{active=false;};
+    const onVisible=()=>{if(document.visibilityState==='visible')refreshDailyQuestion();};
+    document.addEventListener('visibilitychange',onVisible);
+    window.addEventListener('focus',refreshDailyQuestion);
+    return()=>{
+      active=false;
+      if(timer!==undefined)window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange',onVisible);
+      window.removeEventListener('focus',refreshDailyQuestion);
+    };
   },[]);
 
   const [importantRows,setImportantRows]=useState<HomeHubHeadline[]>([]);
