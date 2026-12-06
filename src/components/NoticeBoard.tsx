@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { requireSupabase } from '../lib/supabase';
 import { Bell, Calendar, ExternalLink, Presentation as PresentationIcon, Play, Pause, ChevronLeft, ChevronRight, Maximize, Activity, Clock, ClipboardCheck } from 'lucide-react';
-import { fetchSlide, materialFormat, type Presentation } from '../services/presentationService';
+import { fetchSlide, type Presentation } from '../services/presentationService';
 import { PresentationViewer } from './PresentationLibrary';
 
 interface NoticeBoardProps {
@@ -66,18 +66,18 @@ const LatestTestLaunches: React.FC = () => {
   const renderTest = (test: LaunchTest, isNew: boolean) => (
     <li key={test.id} className="relative min-w-0 border-l-2 border-sky-200 pl-5 last:border-transparent">
       <span aria-hidden="true" className="absolute -left-[7px] top-5 h-3 w-3 rounded-full border-2 border-white bg-teal-600 ring-1 ring-teal-600"/>
-      <a href={testHref(test)} className="group block min-w-0 rounded-sm py-3 pl-1 pr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 hover:bg-sky-50/60">
+      <a href={testHref(test)} className="group block min-w-0 rounded-sm py-2 pl-1 pr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 hover:bg-sky-50/60">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-teal-800">
           <span>{test.audience_type==='competitive'?test.target_exam:'Class '+test.class_level} · {test.subject}</span>
           {isNew&&<span className="ksol-launch-new text-xs font-black tracking-wide text-red-600">NEW</span>}
         </div>
-        <h4 className="mt-1 break-words text-lg font-bold leading-snug text-slate-900">{localized(test.title,language)}</h4>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
-            <span className="inline-flex items-center gap-1"><ClipboardCheck className="h-4 w-4" aria-hidden="true"/>{test.total_marks} Marks</span>
-            <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" aria-hidden="true"/>{test.duration_minutes} min</span>
+        <h4 className="mt-1 break-words text-sm font-bold leading-snug text-slate-900">{localized(test.title,language)}</h4>
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
+            <span className="inline-flex items-center gap-1"><ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true"/>{test.total_marks} Marks</span>
+            <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden="true"/>{test.duration_minutes} min</span>
           </div>
-          <span className="inline-flex items-center gap-1 text-sm font-semibold text-teal-800 group-hover:underline">{language==='en'?'View test':'टेस्ट देखें'}<ChevronRight className="h-4 w-4" aria-hidden="true"/></span>
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 group-hover:underline">{language==='en'?'View test':'टेस्ट देखें'}<ChevronRight className="h-4 w-4" aria-hidden="true"/></span>
         </div>
       </a>
     </li>
@@ -252,7 +252,6 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
       </div>
     </>}
     </div>
-    {preview&&<div className="min-h-[48px] px-2.5 py-1.5 sm:px-3"><h3 className="truncate text-sm font-bold leading-5 text-slate-900" title={preview.title}>{preview.title}</h3><p className="truncate text-[11px] leading-4 text-slate-600">{en?'Class':'कक्षा'} {preview.class_level} · {preview.subject} · {materialFormat(preview).toUpperCase()} · {preview.slide_count} {materialFormat(preview)==='pptx'?(en?'slides':'स्लाइड'):(en?'pages':'पृष्ठ')}</p></div>}
     {catalogueFailed&&current&&<p className="px-3 pb-2 text-xs text-slate-500" role="status">{en?'Updates temporarily unavailable.':'नए अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
     {active&&<PresentationViewer key={active.id+':'+active.updated_at} item={active} en={en} onClose={()=>setActiveId(null)}/>}
   </aside>;
