@@ -214,7 +214,8 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
   const components = visual.addedComponents?.[pageId] || [];
   if (!Array.isArray(components)) return;
   // Only reconcile elements owned by the published studio overlay.
-  doc.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
+  doc.querySelectorAll('style[data-studio-responsive-layout]').forEach(node => node.remove());
+    doc.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
   components.slice(0, 100).forEach(item => {
     if (!item || !safeSelector(item.parentSelector)) return;
     const parent = resolve(item.parentSelector);
@@ -251,6 +252,7 @@ export function PublishedStudioRuntime({ config, pageId }: { config: WebsiteConf
     apply();
     return () => {
       observer.disconnect();
+      document.querySelectorAll('style[data-studio-responsive-layout]').forEach(node => node.remove());
       document.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
       document.querySelector('style[data-published-studio-theme]')?.remove();
     };
