@@ -2,6 +2,604 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2346204",
+    "date": "2026-12-06",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "From Industrial Waste to World-Class Infrastructure: CSIR-CRRI Honoured with ET Infra Leadership Award 2026",
+      "hi": "From Industrial Waste to World-Class Infrastructure: CSIR-CRRI Honoured with ET Infra Leadership Award 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346204",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346204"
+    }
+  },
+  {
+    "id": "pib-2346203",
+    "date": "2026-12-06",
+    "category": "International",
+    "title": {
+      "en": "Central Bureau of Narcotics (CBN) Rajasthan Unit seizes 1.5 kg hydroponic weed (ganja) and 50 LSD blots in two separate operations involving international parcels received from Thailand and France",
+      "hi": "Central Bureau of Narcotics (CBN) Rajasthan Unit seizes 1.5 kg hydroponic weed (ganja) and 50 LSD blots in two separate operations involving international parcels received from Thailand and France"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346203",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346203"
+    }
+  },
+  {
+    "id": "pib-2346202",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares ‘2026 Wrapped’ highlighting key national milestones across sectors; underscores ‘India First’ as the constant track",
+      "hi": "Prime Minister shares ‘2026 Wrapped’ highlighting key national milestones across sectors; underscores ‘India First’ as the constant track"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346202",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346202"
+    }
+  },
+  {
+    "id": "pib-2346197",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "एपीडा ने छत्तीसगढ़ से जर्मनी को जैविक प्रमाणित सूखे कैमोमाइल फूलों के पहले निर्यात की सुविधा प्रदान की",
+      "hi": "एपीडा ने छत्तीसगढ़ से जर्मनी को जैविक प्रमाणित सूखे कैमोमाइल फूलों के पहले निर्यात की सुविधा प्रदान की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346197",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346197"
+    }
+  },
+  {
+    "id": "pib-2346196",
+    "date": "2026-12-06",
+    "category": "Government Schemes",
+    "title": {
+      "en": "आयुष्मान भारत प्रधानमंत्री- जन आरोग्य योजना (एबी- पीएम जेएवाई) ने 50 करोड़ आयुष्मान कार्ड बनाने का ऐतिहासिक पड़ाव हासिल किया; सार्वभौमिक स्वास्थ्य कवरेज की दिशा में भारत की प्रतिबद्धता और सुदृढ़ हुई",
+      "hi": "आयुष्मान भारत प्रधानमंत्री- जन आरोग्य योजना (एबी- पीएम जेएवाई) ने 50 करोड़ आयुष्मान कार्ड बनाने का ऐतिहासिक पड़ाव हासिल किया; सार्वभौमिक स्वास्थ्य कवरेज की दिशा में भारत की प्रतिबद्धता और सुदृढ़ हुई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346196",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346196"
+    }
+  },
+  {
+    "id": "pib-2346192",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रपति, उपराष्ट्रपति और लोकसभा अध्यक्ष ने बाबासाहेब डॉ. बी. आर. अंबेडकर को उनके 71वें महापरिनिर्वाण दिवस पर पुष्पांजलि अर्पित की",
+      "hi": "राष्ट्रपति, उपराष्ट्रपति और लोकसभा अध्यक्ष ने बाबासाहेब डॉ. बी. आर. अंबेडकर को उनके 71वें महापरिनिर्वाण दिवस पर पुष्पांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346192",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346192"
+    }
+  },
+  {
+    "id": "pib-2346191",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "PM to inaugurate The India Biennale’26 on 7th December",
+      "hi": "PM to inaugurate The India Biennale’26 on 7th December"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346191",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346191"
+    }
+  },
+  {
+    "id": "pib-2346183",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Ashwini Vaishnaw Pays Floral Tribute to Dr. Babasaheb Ambedkar on Mahaparinirvan Diwas",
+      "hi": "Union Minister Ashwini Vaishnaw Pays Floral Tribute to Dr. Babasaheb Ambedkar on Mahaparinirvan Diwas"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346183",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346183"
+    }
+  },
+  {
+    "id": "pib-2346180",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "President, Vice President and Lok Sabha Speaker pay floral tributes to Babasaheb Dr. B. R. Ambedkar on his 71st Mahaparinirvan Diwas.",
+      "hi": "President, Vice President and Lok Sabha Speaker pay floral tributes to Babasaheb Dr. B. R. Ambedkar on his 71st Mahaparinirvan Diwas."
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346180",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346180"
+    }
+  },
+  {
+    "id": "pib-2346175",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने भारत रत्न बाबा साहेब डॉ. भीमराव अंबेडकर को उनके महापरिनिर्वाण दिवस पर श्रद्धांजलि अर्पित की; तिरुपति में आयोजित डीजीपी-आईजीपी सम्मेलन के दौरान भी श्रद्धांजलि दी",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने भारत रत्न बाबा साहेब डॉ. भीमराव अंबेडकर को उनके महापरिनिर्वाण दिवस पर श्रद्धांजलि अर्पित की; तिरुपति में आयोजित डीजीपी-आईजीपी सम्मेलन के दौरान भी श्रद्धांजलि दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346175",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346175"
+    }
+  },
+  {
+    "id": "pib-2346174",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने अपनी यात्रा से पहले तिरुप्परनकुंद्रम पर एक जानकारीपूर्ण लेख साझा किया; दिव्य अनुभव को लेकर उत्सुकता जताई",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने अपनी यात्रा से पहले तिरुप्परनकुंद्रम पर एक जानकारीपूर्ण लेख साझा किया; दिव्य अनुभव को लेकर उत्सुकता जताई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346174",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346174"
+    }
+  },
+  {
+    "id": "pib-2346167",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "APEDA Facilitates First-Ever Export of Organic Certified Chamomile Dried Flowers from Chhattisgarh to Germany",
+      "hi": "APEDA Facilitates First-Ever Export of Organic Certified Chamomile Dried Flowers from Chhattisgarh to Germany"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346167",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346167"
+    }
+  },
+  {
+    "id": "pib-2346163",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "AB PM-JAY Achieves Historic Milestone of 50 Crore Ayushman Cards, Reinforcing India's Commitment to Universal Health Coverage",
+      "hi": "AB PM-JAY Achieves Historic Milestone of 50 Crore Ayushman Cards, Reinforcing India's Commitment to Universal Health Coverage"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346163",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346163"
+    }
+  },
+  {
+    "id": "pib-2346155",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रपति, उपराष्ट्रपति एवं लोक सभा अध्यक्ष ने बाबासाहेब डॉ. बी. आर. अम्बेडकर के 71वें महापरिनिर्वाण दिवस पर पुष्पांजलि अर्पित की।",
+      "hi": "राष्ट्रपति, उपराष्ट्रपति एवं लोक सभा अध्यक्ष ने बाबासाहेब डॉ. बी. आर. अम्बेडकर के 71वें महापरिनिर्वाण दिवस पर पुष्पांजलि अर्पित की।"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346155",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346155"
+    }
+  },
+  {
+    "id": "pib-2346154",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares an informative article on Thirupparankundram ahead of his visit; expresses anticipation for the divine experience",
+      "hi": "Prime Minister shares an informative article on Thirupparankundram ahead of his visit; expresses anticipation for the divine experience"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346154",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346154"
+    }
+  },
+  {
+    "id": "pib-2346153",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "PRESIDENT, VICE PRESIDENT AND LOK SABHA SPEAKER PAY FLORAL TRIBUTES TO BABASAHEB DR. B. R. AMBEDKAR ON HIS 71ST MAHAPARINIRVAN DIWAS",
+      "hi": "PRESIDENT, VICE PRESIDENT AND LOK SABHA SPEAKER PAY FLORAL TRIBUTES TO BABASAHEB DR. B. R. AMBEDKAR ON HIS 71ST MAHAPARINIRVAN DIWAS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346153",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346153"
+    }
+  },
+  {
+    "id": "pib-2346152",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister pays tributes to Bharat Ratna Babasaheb Dr. Bhimrao Ambedkar on his Mahaparinirvan Diwas; also pays homage during DGP-IGP Conference in Tirupati",
+      "hi": "Prime Minister pays tributes to Bharat Ratna Babasaheb Dr. Bhimrao Ambedkar on his Mahaparinirvan Diwas; also pays homage during DGP-IGP Conference in Tirupati"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346152",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346152"
+    }
+  },
+  {
+    "id": "pib-2346151",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "जन शिक्षण संस्थान",
+      "hi": "जन शिक्षण संस्थान"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346151",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346151"
+    }
+  },
+  {
+    "id": "pib-2346150",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Jan Shikshan Sansthan",
+      "hi": "Jan Shikshan Sansthan"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346150",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346150"
+    }
+  },
+  {
+    "id": "air-en-fdda3e045e4791ed4e99018d",
+    "date": "2026-12-06",
+    "category": "Sports",
+    "title": {
+      "en": "3 hours ago | Sports 105 D Gukesh to take on Uzbekistan’s Javokhir Sindarov in World Chess Championship in Geneva today",
+      "hi": "3 hours ago | Sports 105 D Gukesh to take on Uzbekistan’s Javokhir Sindarov in World Chess Championship in Geneva today"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indias-d-gukesh-to-take-on-uzbekistans-javokhir-sindarov-in-world-chess-championship-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indias-d-gukesh-to-take-on-uzbekistans-javokhir-sindarov-in-world-chess-championship-today/"
+    }
+  },
+  {
+    "id": "air-en-ee119af25fe462954e410604",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "PM Modi to offer prayers at Subramania Swamy temple in Tiruparankundram & address public meeting near Madurai in Tamil Nadu",
+      "hi": "PM Modi to offer prayers at Subramania Swamy temple in Tiruparankundram & address public meeting near Madurai in Tamil Nadu"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-offer-prayers-at-subramania-swamy-temple-in-tiruparankundram-address-public-meeting-in-tamil-nadu/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-offer-prayers-at-subramania-swamy-temple-in-tiruparankundram-address-public-meeting-in-tamil-nadu/"
+    }
+  },
+  {
+    "id": "air-en-a8588acb2e80e66e87b78371",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "44 mins ago | National 102 Nation pays homage to Bharat Ratna Dr BR Ambedkar on his 71st Mahaparinirvan Diwas today",
+      "hi": "44 mins ago | National 102 Nation pays homage to Bharat Ratna Dr BR Ambedkar on his 71st Mahaparinirvan Diwas today"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-vice-president-pm-modi-pay-tribute-to-dr-ambedkar-on-his-mahaparinirvan-diwas/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-vice-president-pm-modi-pay-tribute-to-dr-ambedkar-on-his-mahaparinirvan-diwas/"
+    }
+  },
+  {
+    "id": "air-en-9f32987842241237b397ff28",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "AB PM-JAY achieves historic milestone of 50 crore Ayushman cards; Reinforcing India’s commitment to universal health coverage",
+      "hi": "AB PM-JAY achieves historic milestone of 50 crore Ayushman cards; Reinforcing India’s commitment to universal health coverage"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/ab-pm-jay-achieves-historic-milestone-of-50-crore-ayushman-cards-reinforcing-indias-commitment-to-universal-health-coverage/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/ab-pm-jay-achieves-historic-milestone-of-50-crore-ayushman-cards-reinforcing-indias-commitment-to-universal-health-coverage/"
+    }
+  },
+  {
     "id": "air-en-9b4719d85bc6d0e4591d7133",
     "date": "2026-12-06",
     "category": "National",
@@ -25,6 +623,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-to-bid-for-next-years-fih-junior-mens-womens-world-cups-as-well-as-2030-senior-mens-and-womens-world-cups/"
+    }
+  },
+  {
+    "id": "air-en-979e962197305527010f49cc",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Meta removes over 1.5 million teen accounts under Australia’s social media ban",
+      "hi": "Meta removes over 1.5 million teen accounts under Australia’s social media ban"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/meta-removes-over-1-5-million-teen-accounts-under-australias-social-media-ban/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/meta-removes-over-1-5-million-teen-accounts-under-australias-social-media-ban/"
+    }
+  },
+  {
+    "id": "air-en-8cca7774859e3261024e927a",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Cricket: Baroda to take on Andhra Pradesh in final of Syed Mushtaq Ali Trophy 2026 today 30 mins ago 11",
+      "hi": "Cricket: Baroda to take on Andhra Pradesh in final of Syed Mushtaq Ali Trophy 2026 today 30 mins ago 11"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/cricket-baroda-to-take-on-andhra-pradesh-in-final-of-syed-mushtaq-ali-trophy-2026-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/cricket-baroda-to-take-on-andhra-pradesh-in-final-of-syed-mushtaq-ali-trophy-2026-today/"
     }
   },
   {
@@ -77,6 +727,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-israel-to-resume-fta-negotiations-in-jerusalem-today-focusing-on-tariff-cuts-market-access-and-services-trade/"
+    }
+  },
+  {
+    "id": "air-en-2a2555d570aca915c8efe4eb",
+    "date": "2026-12-06",
+    "category": "Sports",
+    "title": {
+      "en": "Asian Rowing Championships 2026: Indian rowers continue impressive medal-winning run today in Pune 8 mins ago 7",
+      "hi": "Asian Rowing Championships 2026: Indian rowers continue impressive medal-winning run today in Pune 8 mins ago 7"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/asian-rowing-championships-2026-indian-rowers-continue-impressive-medal-winning-run-today-in-pune/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/asian-rowing-championships-2026-indian-rowers-continue-impressive-medal-winning-run-today-in-pune/"
     }
   },
   {
