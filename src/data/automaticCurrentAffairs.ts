@@ -2,6 +2,344 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2346270",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister greets the people of Madurai and Tamil Nadu upon arrival in Madurai",
+      "hi": "Prime Minister greets the people of Madurai and Tamil Nadu upon arrival in Madurai"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346270",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346270"
+    }
+  },
+  {
+    "id": "pib-2346264",
+    "date": "2026-12-06",
+    "category": "Sports",
+    "title": {
+      "en": "खेल अकादमियों के लिए खेलो इंडिया नेशनल कॉन्क्लेव 8 दिसंबर को आयोजित होगा",
+      "hi": "खेल अकादमियों के लिए खेलो इंडिया नेशनल कॉन्क्लेव 8 दिसंबर को आयोजित होगा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346264",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346264"
+    }
+  },
+  {
+    "id": "pib-2346263",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "डॉ. अम्बेडकर प्रतिष्ठान ने प्रेरणा स्थल पर बाबासाहेब डॉ. बी.आर. अम्बेडकर का 71वां महापरिनिर्वाण दिवस मनाया",
+      "hi": "डॉ. अम्बेडकर प्रतिष्ठान ने प्रेरणा स्थल पर बाबासाहेब डॉ. बी.आर. अम्बेडकर का 71वां महापरिनिर्वाण दिवस मनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346263",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346263"
+    }
+  },
+  {
+    "id": "pib-2346260",
+    "date": "2026-12-06",
+    "category": "International",
+    "title": {
+      "en": "Union Minister of Textiles Shri Giriraj Singh visits Bharat Tex 2027 Pavilion at International Textile Machinery Exhibition (ITME) 2026",
+      "hi": "Union Minister of Textiles Shri Giriraj Singh visits Bharat Tex 2027 Pavilion at International Textile Machinery Exhibition (ITME) 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346260",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346260"
+    }
+  },
+  {
+    "id": "pib-2346244",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्र निर्माण का आधार है चरित्र निर्माण : लोकसभा अध्यक्ष",
+      "hi": "राष्ट्र निर्माण का आधार है चरित्र निर्माण : लोकसभा अध्यक्ष"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346244",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346244"
+    }
+  },
+  {
+    "id": "pib-2346243",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "CHARACTER BUILDING IS FOUNDATION OF NATION BUILDING: LOK SABHA SPEAKER",
+      "hi": "CHARACTER BUILDING IS FOUNDATION OF NATION BUILDING: LOK SABHA SPEAKER"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346243",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346243"
+    }
+  },
+  {
+    "id": "pib-2346242",
+    "date": "2026-12-06",
+    "category": "Sports",
+    "title": {
+      "en": "Khelo India National Conclave for Sports Academies to be Held on December 8",
+      "hi": "Khelo India National Conclave for Sports Academies to be Held on December 8"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346242",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346242"
+    }
+  },
+  {
+    "id": "pib-2346240",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री अश्विनी वैष्णव ने महापरिनिर्वाण दिवस पर डॉ. बाबासाहेब आंबेडकर को पुष्पांजलि अर्पित की",
+      "hi": "केंद्रीय मंत्री अश्विनी वैष्णव ने महापरिनिर्वाण दिवस पर डॉ. बाबासाहेब आंबेडकर को पुष्पांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346240",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346240"
+    }
+  },
+  {
+    "id": "pib-2346239",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने विभिन्न क्षेत्रों में हासिल प्रमुख राष्ट्रीय उपलब्धियों को उजागर करते हुए '2026 रैप्ड' प्रस्तुति साझा की; 'इंडिया फर्स्ट' पर निरंतर राष्ट्रीय लक्ष्य के रूप में बल दिया",
+      "hi": "प्रधानमंत्री ने विभिन्न क्षेत्रों में हासिल प्रमुख राष्ट्रीय उपलब्धियों को उजागर करते हुए '2026 रैप्ड' प्रस्तुति साझा की; 'इंडिया फर्स्ट' पर निरंतर राष्ट्रीय लक्ष्य के रूप में बल दिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346239",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346239"
+    }
+  },
+  {
+    "id": "pib-2346238",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री 7 दिसंबर को “द इंडिया बिएनाले’26” का उद्घाटन करेंगे",
+      "hi": "प्रधानमंत्री 7 दिसंबर को “द इंडिया बिएनाले’26” का उद्घाटन करेंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346238",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346238"
+    }
+  },
+  {
+    "id": "pib-2346237",
+    "date": "2026-12-06",
+    "category": "International",
+    "title": {
+      "en": "केंद्रीय नारकोटिक्स ब्यूरो (सीबीएन) की राजस्थान ईकाई ने दो ऑपरेशनों में थाईलैंड और फ्रांस से आए अंतरराष्ट्रीय पार्सलों से 1.5 किलोग्राम हाइड्रोपोनिक वीड (गांजा) और 50 एलएसडी ब्लॉट ज़ब्त किए",
+      "hi": "केंद्रीय नारकोटिक्स ब्यूरो (सीबीएन) की राजस्थान ईकाई ने दो ऑपरेशनों में थाईलैंड और फ्रांस से आए अंतरराष्ट्रीय पार्सलों से 1.5 किलोग्राम हाइड्रोपोनिक वीड (गांजा) और 50 एलएसडी ब्लॉट ज़ब्त किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346237",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346237"
+    }
+  },
+  {
+    "id": "pib-2346235",
+    "date": "2026-12-06",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "औद्योगिक अपशिष्ट से विश्वस्तरीय अवसंरचना तक: सीएसआईआर-सीआरआरआई को ईटी इंफ्रा लीडरशिप अवॉर्ड 2026 से सम्मानित किया गया",
+      "hi": "औद्योगिक अपशिष्ट से विश्वस्तरीय अवसंरचना तक: सीएसआईआर-सीआरआरआई को ईटी इंफ्रा लीडरशिप अवॉर्ड 2026 से सम्मानित किया गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346235",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346235"
+    }
+  },
+  {
+    "id": "pib-2346219",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Dr. Ambedkar Foundation Commemorates 71st Mahaparinirwan Diwas of Babasaheb Dr. B.R. Ambedkar at Prerna Sthal",
+      "hi": "Dr. Ambedkar Foundation Commemorates 71st Mahaparinirwan Diwas of Babasaheb Dr. B.R. Ambedkar at Prerna Sthal"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346219",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346219"
+    }
+  },
+  {
     "id": "pib-2346204",
     "date": "2026-12-06",
     "category": "Awards & Honours",
@@ -550,6 +888,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-ef23e95a8d1c18825bb744a5",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Israeli military confirms killing of senior Hamas commander in Gaza airstrike",
+      "hi": "Israeli military confirms killing of senior Hamas commander in Gaza airstrike"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/israeli-military-confirms-killing-of-senior-hamas-commander-in-gaza-airstrike/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/israeli-military-confirms-killing-of-senior-hamas-commander-in-gaza-airstrike/"
+    }
+  },
+  {
     "id": "air-en-ee119af25fe462954e410604",
     "date": "2026-12-06",
     "category": "National",
@@ -576,6 +940,110 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-eda02f5a1a3249cba8a176d1",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "PM Modi arrives in Madurai, offers prayers at Arulmigu Subramania Swamy Temple",
+      "hi": "PM Modi arrives in Madurai, offers prayers at Arulmigu Subramania Swamy Temple"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-arrives-in-madurai-offers-prayers-at-arulmigu-subramania-swamy-temple/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-arrives-in-madurai-offers-prayers-at-arulmigu-subramania-swamy-temple/"
+    }
+  },
+  {
+    "id": "air-en-d2ef73e8ea32951b495503e5",
+    "date": "2026-12-06",
+    "category": "Sports",
+    "title": {
+      "en": "Khelo India National Conclave for Sports Academies to be held in New Delhi on Dec 8 44 mins ago 20",
+      "hi": "Khelo India National Conclave for Sports Academies to be held in New Delhi on Dec 8 44 mins ago 20"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/khelo-india-national-conclave-for-sports-academies-to-be-held-in-new-delhi-on-dec-8/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/khelo-india-national-conclave-for-sports-academies-to-be-held-in-new-delhi-on-dec-8/"
+    }
+  },
+  {
+    "id": "air-en-ca6c29e8e8900274b6339f01",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Character building is foundation of nation building: Lok Sabha Speaker Om Birla",
+      "hi": "Character building is foundation of nation building: Lok Sabha Speaker Om Birla"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/character-building-is-foundation-of-nation-building-lok-sabha-speaker-om-birla/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/character-building-is-foundation-of-nation-building-lok-sabha-speaker-om-birla/"
+    }
+  },
+  {
+    "id": "air-en-bcf9636b79a6af62ccab9740",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "2 hours ago | National 68 PM Modi shares ‘2026 Wrapped’, highlighting India’s major achievements across sectors",
+      "hi": "2 hours ago | National 68 PM Modi shares ‘2026 Wrapped’, highlighting India’s major achievements across sectors"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-shares-2026-wrapped-highlighting-indias-major-achievements-across-sectors/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-shares-2026-wrapped-highlighting-indias-major-achievements-across-sectors/"
+    }
+  },
+  {
     "id": "air-en-a8588acb2e80e66e87b78371",
     "date": "2026-12-06",
     "category": "National",
@@ -599,6 +1067,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/president-vice-president-pm-modi-pay-tribute-to-dr-ambedkar-on-his-mahaparinirvan-diwas/"
+    }
+  },
+  {
+    "id": "air-en-a440319ed2b3b9662e39f1c7",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "India-Bangladesh Maitri Diwas commemorates historic diplomatic ties",
+      "hi": "India-Bangladesh Maitri Diwas commemorates historic diplomatic ties"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-bangladesh-maitri-diwas-commemorates-historic-diplomatic-ties/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-bangladesh-maitri-diwas-commemorates-historic-diplomatic-ties/"
     }
   },
   {
@@ -677,6 +1171,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/meta-removes-over-1-5-million-teen-accounts-under-australias-social-media-ban/"
+    }
+  },
+  {
+    "id": "air-en-952423b48c4b3c857de7e77d",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Revised CAS timings, F&O settlement rules to take effect from Dec 7 2 hours ago 35",
+      "hi": "Revised CAS timings, F&O settlement rules to take effect from Dec 7 2 hours ago 35"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/revised-cas-timings-fo-settlement-rules-to-take-effect-from-tomorrow/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/revised-cas-timings-fo-settlement-rules-to-take-effect-from-tomorrow/"
     }
   },
   {
@@ -807,6 +1327,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-to-participate-in-all-india-dgp-igp-conference-in-andhra-pradesh-on-2nd-day-today/"
+    }
+  },
+  {
+    "id": "air-en-098fa0e2895f8be72e8f2abf",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "FPIs infuse ₹12,733 crore into Indian equities in December 3 hours ago 42",
+      "hi": "FPIs infuse ₹12,733 crore into Indian equities in December 3 hours ago 42"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/fpis-infuse-%e2%82%b912733-crore-into-indian-equities-in-december/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/fpis-infuse-%e2%82%b912733-crore-into-indian-equities-in-december/"
     }
   },
   {
