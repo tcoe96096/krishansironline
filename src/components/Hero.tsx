@@ -74,7 +74,7 @@ export const Hero:React.FC<HeroProps>=({config})=>{
   const slides:DisplaySlide[]=[...settings.slides.filter(s=>s.enabled).map(s=>({...s,kind:'photo' as const})),...autoSlides].slice(0,10);
   const count=slides.length,index=count?current%count:0,slide=slides[index] as DisplaySlide|undefined;
   const knownSize=slide?imageSizes[slide.id]:undefined;
-  const imageRatio=slide?.image&&knownSize?.source===slide.image?knownSize.ratio:undefined;
+  const imageRatio=slide?.image&&knownSize&&knownSize.source===slide.image?knownSize.ratio:undefined;
   // Responsive layout follows the actual poster, not a hard-coded frame.
   // Cap exceptionally tall pictures to keep homepage scrolling manageable.
   const frameRatio=slide?.image?Math.max(mobile?1:1.5,imageRatio||80/29):mobile?1.55:80/29;
