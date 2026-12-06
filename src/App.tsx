@@ -34,10 +34,8 @@ import { PublishedStudioRuntime } from './visual-editor/PublishedStudioRuntime';
 import { parseStudioPages } from './visual-editor/studioBuilder';
 import {
   BookOpen,
-  BookMarked,
   ClipboardCheck,
   UserRound,
-  ArrowUpRight,
   Award,
   FileText,
   Landmark,
@@ -307,53 +305,37 @@ const MainApp: React.FC = () => {
 
             )}
 
-                        {/* Courses showcase: subject and exam pathways */}
-{homeSections.pathways !== false && (
-            <section className="py-12 bg-slate-50 border-b border-slate-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-                  <div>
-                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 mb-2">
-                      <BookMarked className="w-4 h-4" />
-                      <span>{language === 'en' ? 'Learning Pathways' : 'अध्ययन पाठ्यक्रम'}</span>
-                    </div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
-                      {language === 'en' ? 'Explore Classes & Courses' : 'कक्षाएँ एवं पाठ्यक्रम चुनें'}
-                    </h2>
-                    <p className="mt-1 text-sm text-slate-600">
-                      {language === 'en' ? 'Choose a learning path and move directly to the relevant resources.' : 'अपना अध्ययन क्षेत्र चुनें और संबंधित सामग्री तक सीधे पहुँचें।'}
-                    </p>
-                  </div>
-                  <button onClick={() => navigateTo('classes')} className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-900 hover:text-sky-700">
-                    {language === 'en' ? 'View all classes' : 'सभी कक्षाएँ देखें'} <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                  {[
-                    { title: language === 'en' ? 'School Learning · Classes 6–12' : 'विद्यालयी शिक्षा · कक्षा 6–12', detail: language === 'en' ? 'Class-wise syllabus, chapter notes and learning resources.' : 'कक्षावार पाठ्यक्रम, अध्यायवार नोट्स और अध्ययन सामग्री।', icon: BookOpen, action: 'classes', tone: 'sky' },
-                    { title: language === 'en' ? 'Social Science' : 'सामाजिक विज्ञान', detail: language === 'en' ? 'History, Geography, Political Science and Economics.' : 'इतिहास, भूगोल, राजनीति विज्ञान और अर्थशास्त्र।', icon: Landmark, action: 'materials', tone: 'teal' },
-
-                    { title: language === 'en' ? 'Competitive Exams' : 'प्रतियोगी परीक्षाएँ', detail: language === 'en' ? 'UGC NET, HTET, CTET and teacher recruitment practice.' : 'UGC NET, HTET, CTET और शिक्षक भर्ती परीक्षा अभ्यास।', icon: GraduationCap, action: 'exams', tone: 'indigo' },
-                  ].map((course) => (
-                    <button key={course.title} onClick={() => navigateTo(course.action)} className="group text-left rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:-translate-y-1 hover:border-sky-300 hover:shadow-md transition-all">
-                      <div className="flex items-start justify-between gap-3">
-                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-900 group-hover:bg-sky-900 group-hover:text-white transition-colors">
-                          <course.icon className="w-5 h-5" />
+            {/* Competitive exam directory: one UGC NET entry on the homepage. */}
+            {homeSections.pathways !== false && (
+              <section className="border-b border-slate-200 bg-slate-50 py-5 sm:py-7" aria-labelledby="home-competitive-heading">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                  <h2 id="home-competitive-heading" className="text-center text-xl font-extrabold text-slate-900 font-display sm:text-2xl">
+                    {language === 'en' ? 'Explore Competitive Exams' : 'प्रतियोगी परीक्षाएँ चुनें'}
+                  </h2>
+                  <p className="mt-1 text-center text-xs text-slate-600 sm:text-sm">{language === 'en' ? 'Your preparation starts here' : 'आपकी तैयारी यहीं से शुरू होती है'}</p>
+                  <div className="mt-4 grid grid-cols-2 gap-x-2 gap-y-3 sm:grid-cols-3 lg:flex lg:flex-wrap lg:justify-center">
+                    {EXAM_CATALOG.filter((exam,index,catalog)=>!exam.id.startsWith('ugc-net')||index===catalog.findIndex(item=>item.id.startsWith('ugc-net'))).map(exam=>{
+                      const isNet=exam.id.startsWith('ugc-net');
+                      const appearance=exam.id==='htet'?{Icon:GraduationCap,tone:'bg-blue-700',ring:'bg-blue-100',name:'HTET',detail:'PRT / TGT / PGT',detailHi:'PRT / TGT / PGT'}:
+                        exam.id==='ctet'?{Icon:BookOpen,tone:'bg-teal-700',ring:'bg-teal-100',name:'CTET',detail:'Paper I & II',detailHi:'पेपर I एवं II'}:
+                        isNet?{Icon:Award,tone:'bg-violet-700',ring:'bg-violet-100',name:'UGC NET',detail:'',detailHi:''}:
+                        exam.id==='upsc-hpsc'?{Icon:Landmark,tone:'bg-orange-700',ring:'bg-orange-100',name:'UPSC / HPSC',detail:'General Studies',detailHi:'सामान्य अध्ययन'}:
+                        exam.id==='tgt-social-science'?{Icon:UserRound,tone:'bg-sky-700',ring:'bg-sky-100',name:language==='en'?'TGT Recruitment':'TGT भर्ती',detail:'Social Science',detailHi:'सामाजिक विज्ञान'}:
+                        {Icon:BookOpen,tone:'bg-indigo-700',ring:'bg-indigo-100',name:language==='en'?exam.title:exam.hi,detail:'',detailHi:''};
+                      const Icon=appearance.Icon;
+                      const detail=language==='en'?appearance.detail:appearance.detailHi;
+                      return <button key={exam.id} type="button" onClick={()=>navigateTo('exams',exam.id)} className="group flex min-w-0 flex-col items-center gap-1.5 rounded-md px-2 py-2 text-center hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-700 lg:min-w-[140px] lg:max-w-[230px] lg:flex-1">
+                        <span className={'grid h-16 w-16 place-items-center rounded-full sm:h-[72px] sm:w-[72px] '+appearance.ring}>
+                          <span className={'grid h-12 w-12 place-items-center rounded-full text-white sm:h-14 sm:w-14 '+appearance.tone}><Icon className="h-6 w-6" aria-hidden="true"/></span>
                         </span>
-                        <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-sky-800" />
-                      </div>
-                      <h3 className="mt-4 text-base font-extrabold text-slate-900">{course.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{course.detail}</p>
-                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-sky-900">
-                        {language === 'en' ? 'Explore pathway' : 'अध्ययन सामग्री देखें'} <ChevronRight className="w-3.5 h-3.5" />
-                      </span>
-                    </button>
-                  ))}
+                        <span className="break-words text-sm font-extrabold text-slate-900 sm:text-base">{appearance.name}</span>
+                        <span className="min-h-4 text-xs text-slate-600">{detail}</span>
+                        <ArrowRight className="h-4 w-4 text-sky-800 group-hover:text-sky-600" aria-hidden="true"/>
+                      </button>;
+                    })}
+                  </div>
                 </div>
-              </div>
-            </section>
-
-
+              </section>
             )}
 
                         {/* Home Showcase: Classes 6 to 12 Quick Jump */}
