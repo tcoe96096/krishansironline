@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
+import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
@@ -40,7 +40,9 @@ function renderComponent(doc: Document, item: VisualComponent, parent: Element):
   const title = item.text;
   const subtitle = (item.subtitle || '').slice(0, 2000);
   let element: HTMLElement;
-  switch (item.kind) {
+  const structured = renderStructuredStudioBlock(doc, item);
+  if (structured) element = structured;
+  else switch (item.kind) {
     case 'heading':
       element = make(doc, 'h2', title, 'font-size:28px;font-weight:800;color:#0b3979;margin:20px 0'); break;
     case 'text':
