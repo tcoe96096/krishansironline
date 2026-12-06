@@ -632,13 +632,23 @@ const MainApp: React.FC = () => {
                           if(!cover||window.matchMedia('(prefers-reduced-motion: reduce)').matches||typeof cover.animate!=='function'){navigateTo('classes',lvl);return;}
                           if(cover.dataset.opening==='true')return;
                           cover.dataset.opening='true';
-                          const animation=cover.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-22deg)',offset:0.7},{transform:'rotateY(-16deg)'}],{duration:220,easing:'ease-out',fill:'forwards'});
-                          void animation.finished.then(()=>{if(cover.isConnected)navigateTo('classes',lvl);}).catch(()=>{delete cover.dataset.opening;});
+                          const book=event.currentTarget.parentElement;
+                          const bounds=cover.getBoundingClientRect();
+                          const openRight=bounds.left<bounds.width+8;
+                          cover.style.transformOrigin=openRight?'right center':'left center';
+                          if(book)book.style.zIndex='40';
+                          const controls=book?.querySelector<HTMLElement>('[data-class-book-actions]');
+                          if(controls)controls.style.visibility='hidden';
+                          const angle=openRight?180:-180;
+                          const animation=cover.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+angle+'deg)',offset:0.78},{transform:'rotateY('+angle+'deg)'}],{duration:520,easing:'linear',fill:'forwards'});
+                          void animation.finished.then(()=>{if(cover.isConnected)navigateTo('classes',lvl);}).catch(()=>{delete cover.dataset.opening;if(book)book.style.zIndex='';if(controls)controls.style.visibility='';});
                         }} />
                         <div aria-hidden="true" className="absolute inset-x-0 bottom-2 h-8 rounded-[8px]" style={{background:dark}}/>
                         <div aria-hidden="true" className="absolute bottom-[11px] left-3 right-1.5 h-[15px] rounded-l-md rounded-r-sm border-y border-[#dbbd8d]" style={{background:'repeating-linear-gradient(0deg,#f4e1bd 0px,#f4e1bd 2px,#d9bc89 3px,#fff1d3 4px)'}}/>
                         <div aria-hidden="true" className="absolute bottom-0 left-[24%] z-10 h-6 w-4" style={{background:accent,clipPath:'polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)'}}/>
-                        <div data-class-book-cover className="relative z-[1] origin-left mb-3 flex min-h-[210px] flex-col items-center overflow-hidden rounded-l-[10px] rounded-r-md border border-white/20 px-2 pb-4 pl-4 pt-4 text-center sm:min-h-[235px] lg:min-h-[225px]" style={{background:'linear-gradient(140deg,'+light+' 0%,'+dark+' 100%)',boxShadow:'inset 2px 2px 5px rgba(255,255,255,.22), inset -3px -3px 8px rgba(0,0,0,.2)'}}>
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-x-1 top-1 bottom-6 rounded-md border border-[#c9b58e] bg-[#fff8e8]" style={{boxShadow:'inset 3px 0 8px #d7c3a0',backgroundImage:'repeating-linear-gradient(0deg,transparent 0px,transparent 13px,rgba(130,100,55,.16) 14px,transparent 15px)'}}/>
+                        <div data-class-book-cover className="relative z-[1] origin-left mb-3" style={{transformStyle:'preserve-3d'}}>
+                        <div className="relative flex min-h-[210px] flex-col items-center overflow-hidden rounded-l-[10px] rounded-r-md border border-white/20 px-2 pb-4 pl-4 pt-4 text-center sm:min-h-[235px] lg:min-h-[225px]" style={{background:'linear-gradient(140deg,'+light+' 0%,'+dark+' 100%)',boxShadow:'inset 2px 2px 5px rgba(255,255,255,.22), inset -3px -3px 8px rgba(0,0,0,.2)',backfaceVisibility:'hidden'}}>
                           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-3 rounded-l-[10px]" style={{background:'linear-gradient(90deg,'+dark+',rgba(255,255,255,.18),'+dark+')',boxShadow:'2px 0 3px rgba(0,0,0,.2)'}}/>
                           <div aria-hidden="true" className="pointer-events-none absolute left-0 top-5 h-2.5 w-3 border-y-2" style={{borderColor:accent}}/>
                           <div aria-hidden="true" className="pointer-events-none absolute bottom-5 left-0 h-2.5 w-3 border-y-2" style={{borderColor:accent}}/>
@@ -652,7 +662,9 @@ const MainApp: React.FC = () => {
                           </div>
                           <div aria-hidden="true" className="mt-auto min-h-8 w-full"/>
                         </div>
-                        <div className="absolute inset-x-2 bottom-[40px] left-4 z-30 flex flex-wrap justify-center gap-1">
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-md border border-[#c9b58e] bg-[#fff8e8]" style={{transform:'rotateY(180deg)',backfaceVisibility:'hidden',boxShadow:'inset -4px 0 10px #d7c3a0',backgroundImage:'repeating-linear-gradient(0deg,transparent 0px,transparent 13px,rgba(130,100,55,.16) 14px,transparent 15px)'}}/>
+                        </div>
+                        <div data-class-book-actions className="absolute inset-x-2 bottom-[40px] left-4 z-30 flex flex-wrap justify-center gap-1">
                             <button type="button" onClick={()=>handleClassAction(lvl,'materials')} aria-label={(language==='en'?'Notes for Class ':'कक्षा के नोट्स ')+lvl} className="inline-flex min-h-8 flex-1 items-center justify-center gap-0.5 rounded-full bg-[#f2f8ff] px-1.5 py-1 text-[10px] font-bold text-sky-950 shadow-sm hover:bg-sky-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true"/>{language==='en'?'Notes':'नोट्स'}</button>
                             <button type="button" onClick={()=>handleClassAction(lvl,'tests')} aria-label={(language==='en'?'Tests for Class ':'कक्षा के टेस्ट ')+lvl} className="inline-flex min-h-8 flex-1 items-center justify-center gap-0.5 rounded-full bg-[#fff0d1] px-1.5 py-1 text-[10px] font-bold text-amber-950 shadow-sm hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><ClipboardCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true"/>{language==='en'?'Tests':'टेस्ट'}</button>
                           </div>
