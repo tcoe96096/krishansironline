@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { Search, Menu, X, Home, Layers, BookOpen, Laptop, Newspaper, Info, Phone, UserRound, GraduationCap, ChevronDown, FileText, Globe, LayoutDashboard, Settings, LogOut } from 'lucide-react';
+import { Search, Menu, X, Home, Layers, BookOpen, Laptop, Newspaper, Info, UserRound, GraduationCap, ChevronDown, FileText, Globe, LayoutDashboard, Settings, LogOut } from 'lucide-react';
 import { getPublishedWebsiteConfig } from '../services/siteConfigService';
 import { EXAM_CATALOG } from './CompetitiveExamPage';
 
@@ -69,13 +69,13 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     {id:'tests',label:en?'Online Tests':'ऑनलाइन टेस्ट',short:en?'Tests':'टेस्ट',icon:Laptop},
     {id:'exams',label:en?'Competitive Exams':'प्रतियोगी परीक्षाएँ',short:en?'Exams':'परीक्षाएँ',icon:GraduationCap},
     {id:'affairs',label:en?'Current Affairs':'करेंट अफेयर्स',short:en?'Affairs':'समसामयिकी',icon:Newspaper},
-    {id:'about',label:en?'About':'परिचय',short:en?'About':'परिचय',icon:Info},
-    {id:'contact',label:en?'Contact':'संपर्क',short:en?'Contact':'संपर्क',icon:Phone}
+    {id:'about',label:en?'About & Support':'परिचय व सहायता',short:en?'Support':'सहायता',icon:Info}
   ];
   const handleNavClick=(id:string,panel?:string)=>{closeMenus();setAccountMenuError('');onNavigate(id,panel);};
   const menuItem='flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-[#d6e6f6] focus-visible:ring-2 focus-visible:ring-[#1c487b]';
   const toolButton='inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#b5cde4] bg-white px-2 text-[#1c487b] hover:bg-[#d6e6f6] focus-visible:ring-2 focus-visible:ring-[#1c487b] lg:h-9 lg:px-3';
-  const navClass=(id:string)=>'flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-[#1c487b] '+(activeSection===id?'bg-[#1c487b] text-white':'text-[#1c487b] hover:bg-[#a9c5e1]');
+  const navActive=(id:string)=>activeSection===id||(id==='about'&&['contact','help','feedback','grievance'].includes(activeSection));
+  const navClass=(id:string)=>'flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-[#1c487b] '+(navActive(id)?'bg-[#1c487b] text-white':'text-[#1c487b] hover:bg-[#a9c5e1]');
   const affairsCatalog = [
     {id:'daily',title:'Daily Current Affairs',hi:'दैनिक करेंट अफेयर्स'},
     {id:'weekly',title:'Weekly Current Affairs',hi:'साप्ताहिक करेंट अफेयर्स'},
@@ -149,9 +149,9 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     </div>
     <nav id="ksol-main-navigation" aria-label="Main navigation" className={'border-y border-[#9fbcd9] bg-[#bcd3ea] '+(mobileMenuOpen?'block':'hidden lg:block')}>
       <div className="mx-auto hidden max-w-7xl items-center justify-between gap-1 px-5 py-0.5 lg:flex">
-        {navLinks.map(item=>item.id==='exams'||item.id==='affairs'?renderNavSelect(item.id,false):<button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' whitespace-nowrap !px-1.5 xl:!px-3'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}
+        {navLinks.map(item=>item.id==='exams'||item.id==='affairs'?renderNavSelect(item.id,false):<button key={item.id} type="button" aria-current={navActive(item.id)?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' whitespace-nowrap !px-1.5 xl:!px-3'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}
       </div>
-      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#9fbcd9] bg-[#bcd3ea] p-2 lg:hidden">{navLinks.map(item=>item.id==='exams'||item.id==='affairs'?renderNavSelect(item.id,true):<button key={item.id} type="button" aria-current={activeSection===item.id?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' justify-start '+(activeSection===item.id?'':'bg-white')}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}<button type="button" onClick={()=>handleNavClick('teacher')} className="flex min-h-10 items-center gap-2 rounded-md bg-[#1c487b] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</button></div>}
+      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#9fbcd9] bg-[#bcd3ea] p-2 lg:hidden">{navLinks.map(item=>item.id==='exams'||item.id==='affairs'?renderNavSelect(item.id,true):<button key={item.id} type="button" aria-current={navActive(item.id)?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' justify-start '+(navActive(item.id)?'':'bg-white')}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}<button type="button" onClick={()=>handleNavClick('teacher')} className="flex min-h-10 items-center gap-2 rounded-md bg-[#1c487b] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</button></div>}
     </nav>
   </header>;
 };
