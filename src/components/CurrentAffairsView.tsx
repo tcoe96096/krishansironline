@@ -107,6 +107,36 @@ interface CurrentAffairsProps { section?:string; siteLogo?:string|null; onSectio
 export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteLogo,onSectionChange}) => {
   const { language } = useLanguage();
   const en = language === 'en';
+  const [highlightPhotos,setHighlightPhotos]=useState<Record<string,{url:string;credit:string}>>({});
+  const [unavailablePhotos,setUnavailablePhotos]=useState<Record<string,boolean>>({});
+  useEffect(()=>{
+    const controller=new AbortController();
+    let active=true;
+    const load=async()=>{
+      try{
+        const response=await fetch(new URL('current-affairs-highlights.json',new URL(import.meta.env.BASE_URL,window.location.origin)),{cache:'no-store',signal:controller.signal});
+        if(!response.ok)return;
+        const feed=await response.json();
+        if(!Array.isArray(feed.items))return;
+        const photos:Record<string,{url:string;credit:string}>={};
+        for(const item of feed.items.slice(0,5)){
+          if(typeof item.id!=='string'||typeof item.imageUrl!=='string')continue;
+          const url=new URL(item.imageUrl);
+          if(url.protocol!=='https:'||!['pib.gov.in','www.pib.gov.in','newsonair.gov.in','www.newsonair.gov.in','rbi.org.in','www.rbi.org.in','website.rbi.org.in','rbidocs.rbi.org.in'].includes(url.hostname))continue;
+          photos[item.id]={url:url.href,credit:typeof item.imageCredit==='string'?item.imageCredit:''};
+        }
+        if(active)setHighlightPhotos(photos);
+      }catch{/* News remains readable if the photo feed is unavailable. */}
+    };
+    void load();
+    return()=>{active=false;controller.abort();};
+  },[]);
+  const highlightPhoto=(id:string,title:string,large=false)=>{
+    const photo=highlightPhotos[id];
+    if(!photo||unavailablePhotos[id])return null;
+    return <figure className="m-0"><img src={photo.url} alt={title} loading="lazy" referrerPolicy="no-referrer" onError={()=>setUnavailablePhotos(prev=>({...prev,[id]:true}))} className={large?'max-h-[420px] w-full object-contain bg-slate-50':'aspect-video w-full object-cover'}/>{photo.credit&&<figcaption className="mt-1 text-[10px] text-slate-500">{en?'Photo: ':'फोटो: '}{photo.credit}</figcaption>}</figure>;
+  };
+
   const [progress,setProgress]=useState<StudyProgress>(loadStudyProgress);
   const [storageUnavailable,setStorageUnavailable]=useState(false);
   const [savedOnly,setSavedOnly]=useState(false);
@@ -545,6 +575,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
           <div className="mx-auto max-w-3xl space-y-3 py-3" lang={sourceLanguage(readingItem)}>
             <p className="text-sm text-slate-500">{periodLabel(readingItem.date,'daily',en)} · {readingItem.source}</p>
             <h3 className="text-xl font-extrabold leading-snug text-sky-950 sm:text-2xl">{readingItem.title[sourceLanguage(readingItem)]}</h3>
+            {highlightPhoto(readingItem.id,readingItem.title[sourceLanguage(readingItem)],true)}
             <p className="text-base leading-relaxed text-slate-700">{readingItem.summary[sourceLanguage(readingItem)].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,'')}</p>
             {!readingItem.automatic&&<p className="rounded-md bg-sky-50 p-3 text-sm text-sky-900">{readingItem.relevance[sourceLanguage(readingItem)]}</p>}
             <a href={sourceLink(readingItem)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-sky-800 underline">{en?'Read original source':'मूल स्रोत पढ़ें'}<ExternalLink className="h-4 w-4"/></a>
@@ -564,6 +595,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
                 <div className="flex items-center gap-1">{item.date===today&&<span className="font-extrabold text-red-700 text-[10px]">NEW</span>}<span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{periodLabel(item.date,'daily',en)}</span><button type="button" aria-label={savedNewsIds.has(item.id)?(en?'Remove saved news':'सहेजा समाचार हटाएँ'):(en?'Save news':'समाचार सहेजें')} aria-pressed={savedNewsIds.has(item.id)} onClick={()=>toggleSaved('savedNews',item.id)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-sky-800 hover:bg-sky-50"><Bookmark aria-hidden="true" className="h-4 w-4" fill={savedNewsIds.has(item.id)?'currentColor':'none'}/></button></div>
               </div>
               {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{hasDetails(item)?(en?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(en?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक')}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
+              {highlightPhoto(item.id,item.title[lang])}
               <h3 className="text-base font-bold text-[#12396f] leading-snug break-words"><button type="button" className="text-left hover:underline focus-visible:ring-2 focus-visible:ring-sky-700" onClick={()=>{openReader(item.id);}}>{item.title[lang]}</button></h3>
               {(!item.automatic||hasDetails(item))&&<p className="text-sm text-slate-700 leading-relaxed break-words">{item.automatic?item.summary[lang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''):item.summary[lang]}</p>}
               {bilingual&&<div className="rounded-lg border border-sky-100 bg-sky-50/60 p-2.5 space-y-1" lang={otherLang}>
