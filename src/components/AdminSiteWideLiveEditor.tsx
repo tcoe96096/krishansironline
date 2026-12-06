@@ -96,6 +96,26 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [themesOpen, setThemesOpen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(true);
   const [floatingTools, setFloatingTools] = useState(false);
+  const [toolsHidden, setToolsHidden] = useState(false);
+  const [zoom, setZoom] = useState(100);
+  const workspaceRef = useRef<HTMLDivElement>(null);
+  const [canvasWidth, setCanvasWidth] = useState(0);
+  const [canvasHeight, setCanvasHeight] = useState(480);
+  useEffect(() => {
+    const workspace = workspaceRef.current;
+    if (!workspace) return;
+    const measure = () => {
+      setCanvasWidth(Math.max(1, workspace.clientWidth - 8));
+      setCanvasHeight(Math.max(1, workspace.clientHeight - 8));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(workspace);
+    return () => observer.disconnect();
+  }, []);
+  const viewportWidth = mobile ? 390 : tablet ? 768 : Math.max(1280, canvasWidth);
+  const fitScale = canvasWidth ? Math.min(1, canvasWidth / viewportWidth) : 1;
+  const canvasScale = fitScale * zoom / 100;
   useEffect(() => {
     if (!fullScreen || !ready) return;
     const doc = iframe.current?.contentDocument;
@@ -847,8 +867,29 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
 
   useEffect(() => { if (mediaOpen) void loadMedia(); }, [mediaOpen, user?.id, isAdmin]);
 
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+      const key = event.key.toLowerCase();
+      const target = event.target as HTMLElement | null;
+      const typing = Boolean(target?.closest?.('input, textarea, select, [contenteditable="true"]'));
+      if (key === 's') {
+        event.preventDefault();
+        if (!saving && cloudReady && isAdmin) void saveCloudDraft();
+      } else if (!typing && (key === 'z' || key === 'y')) {
+        if (key === 'y' || event.shiftKey) {
+          if ((componentRedo[pageId] || []).length) { event.preventDefault(); redoComponents(); }
+        } else if ((componentUndo[pageId] || []).length) { event.preventDefault(); undoComponents(); }
+      }
+    };
+    const doc = ready ? iframe.current?.contentDocument : null;
+    window.addEventListener('keydown', shortcut);
+    doc?.addEventListener('keydown', shortcut);
+    return () => { window.removeEventListener('keydown', shortcut); doc?.removeEventListener('keydown', shortcut); };
+  });
+
   const tools = <>
-        <div ref={toolbarRootRef} data-testid="studio-editor-controls" style={floatingTools ? { left: toolbarPos.x, top: toolbarPos.y } : undefined} className={floatingTools ? "fixed z-[99990] w-max max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] overflow-y-auto rounded-xl border border-slate-200 bg-white/95 p-2 shadow-[0_18px_48px_rgba(15,23,42,.24)] backdrop-blur" : "ksol-studio-tools min-w-0 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2"}>
+        <div hidden={toolsHidden} ref={toolbarRootRef} data-testid="studio-editor-controls" style={floatingTools ? { left: toolbarPos.x, top: toolbarPos.y } : undefined} className={floatingTools ? "fixed z-[99990] w-max max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] overflow-y-auto rounded-xl border border-slate-200 bg-white/95 p-2 shadow-[0_18px_48px_rgba(15,23,42,.24)] backdrop-blur" : "ksol-studio-tools min-w-0 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2"}>
           <div className="mb-1 flex items-center justify-between gap-3 border-b border-slate-100 px-1 pb-1">
             <button data-testid="studio-toolbar-grip" type="button" aria-label="Move toolbar" onPointerDown={event => { if (floatingTools) startFloatingDrag(event, 'toolbar'); }} className="flex touch-none items-center gap-2 rounded-md px-2 py-1 text-[11px] font-extrabold text-slate-800 hover:bg-slate-100"><Move className="h-3.5 w-3.5"/>Editor Tools</button>
             <span className="max-w-[200px] truncate text-[10px] font-semibold text-sky-800" title={status}>{status}</span>
@@ -1069,6 +1110,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       @media(min-width: 1100px) {
         .ksol-studio-dock { grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) minmax(245px, 300px); align-items: stretch; }
         .ksol-studio-dock[data-inspector-open="false"] { grid-template-columns: minmax(180px,220px) minmax(0,1fr); }
+        .ksol-studio-dock[data-tools-hidden="true"] { grid-template-columns: 0 minmax(0,1fr) minmax(245px,300px); }
+        .ksol-studio-dock[data-tools-hidden="true"][data-inspector-open="false"] { grid-template-columns: 0 minmax(0,1fr); }
         .ksol-studio-tools { grid-row: 1; grid-column: 1; max-height: var(--studio-height); }
         .ksol-studio-dock [data-testid="studio-editor-workspace"] { grid-row: 1; grid-column: 2; }
         .ksol-studio-inspector { grid-row: 1; grid-column: 3; max-height: var(--studio-height); }
@@ -1077,14 +1120,21 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2">
       <span className="text-xs font-semibold text-slate-600">{pageLabel} · {mobile ? 'Mobile 390px' : tablet ? 'Tablet 768px' : 'Desktop'} · {status}</span>
       <div className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Canvas zoom" className="flex items-center gap-1 rounded-lg border px-1">
+          <button type="button" aria-label="Zoom out" disabled={zoom <= 50} onClick={() => setZoom(v => Math.max(50, v - 10))} className="px-2 py-1 font-bold disabled:opacity-40">−</button>
+          <button type="button" aria-label="Reset zoom to fit" onClick={() => setZoom(100)} className="min-w-[65px] px-2 py-1 text-xs font-bold">{zoom === 100 ? 'Fit' : zoom + '%'}</button>
+          <button type="button" aria-label="Zoom in" disabled={zoom >= 200} onClick={() => setZoom(v => Math.min(200, v + 10))} className="px-2 py-1 font-bold disabled:opacity-40">+</button>
+        </div>
+        <button type="button" aria-pressed={toolsHidden} onClick={() => setToolsHidden(v => !v)} className="rounded-lg border px-3 py-2 text-xs font-bold text-sky-900">{toolsHidden ? 'Show Tools' : 'Hide Tools'}</button>
+        {toolsHidden && <button type="button" onClick={() => setInspectorOpen(v => !v)} className="rounded-lg border px-3 py-2 text-xs font-bold text-sky-900">{inspectorOpen ? 'Hide Inspector' : 'Show Inspector'}</button>}
         <button type="button" aria-pressed={floatingTools} onClick={() => setFloatingTools(v => !v)} className="rounded-lg border px-3 py-2 text-xs font-bold text-sky-900">{floatingTools ? 'Dock Tools' : 'Floating Tools'}</button>
         <button type="button" onClick={() => void saveCloudDraft()} disabled={saving || !cloudReady || !isAdmin} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save Workspace Draft'}</button>
       </div>
     </div>
-    <div className={floatingTools ? 'min-w-0' : 'ksol-studio-dock'} data-inspector-open={inspectorOpen} style={{ '--studio-height': fullScreen ? 'max(400px, calc(100dvh - 170px))' : 'max(480px, calc(100dvh - 235px))' } as React.CSSProperties}>
-      <div data-testid="studio-editor-workspace" className="min-w-0 rounded-xl bg-slate-200 p-1">
-        <div className="mx-auto min-w-0 w-full overflow-hidden rounded-lg border border-slate-300 bg-white" style={{ height: 'var(--studio-height)', maxWidth: mobile ? '390px' : tablet ? '768px' : '100%' }}>
-          <iframe ref={iframe} title={'Interactive website editor · ' + pageLabel} src={src} srcDoc={srcDoc} onLoad={() => setReady(true)} className="h-full w-full border-0" />
+    <div className={floatingTools ? 'min-w-0' : 'ksol-studio-dock'} data-inspector-open={inspectorOpen} data-tools-hidden={toolsHidden} style={{ '--studio-height': fullScreen ? 'max(400px, calc(100dvh - 170px))' : 'max(480px, calc(100dvh - 235px))' } as React.CSSProperties}>
+      <div ref={workspaceRef} data-testid="studio-editor-workspace" className="min-w-0 overflow-auto rounded-xl bg-slate-200 p-1" style={{ height: 'var(--studio-height)' }}>
+        <div className="relative mx-auto overflow-hidden rounded-lg bg-white" style={{ width: viewportWidth * canvasScale, height: canvasHeight * zoom / 100 }}>
+          <iframe ref={iframe} title={'Interactive website editor · ' + pageLabel} src={src} srcDoc={srcDoc} onLoad={() => setReady(true)} className="absolute left-0 top-0 border-0" style={{ width: viewportWidth, height: canvasHeight / fitScale, transform: 'scale(' + canvasScale + ')', transformOrigin: 'top left' }} />
         </div>
       </div>
       {floatingTools ? createPortal(tools, document.body) : tools}
