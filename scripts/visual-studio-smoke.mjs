@@ -116,7 +116,7 @@ try {
   await toolbar.getByRole('button', { name: /Components/ }).click();
   const components = page.locator('[data-visual-editor-ui="components-menu"]');
   await components.waitFor({ timeout: 15000 });
-  assert.equal(await components.getByRole('button').count(), 22); // 21 components + close
+  assert.equal(await components.getByRole('button').count(), 23); // 22 components + close
   const category = components.getByRole('combobox', { name: 'Component category' });
   await category.selectOption('Media');
   assert.equal(await components.getByRole('button').count(), 4); // 3 media components + close
@@ -126,7 +126,7 @@ try {
   await components.getByRole('textbox', { name: 'Search components' }).fill('');
   await components.getByRole('button', { name: '×' }).click();
   assert.equal(await components.count(), 0, 'Closing the floating palette should restore page interaction.');
-  console.log('PASS: Floating commands, 21-component palette, and search');
+  console.log('PASS: Floating commands, 22-component palette, and search');
 
   const frame = page.frameLocator('iframe[title^="Interactive website editor"]');
   await frame.locator('main').first().waitFor({ timeout: 25000 });
@@ -459,6 +459,25 @@ try {
   await page.getByRole('button', { name: 'Desktop', exact: true }).click();
   assert.equal(await flexContainer.evaluate(node => getComputedStyle(node).flexDirection), 'row');
   console.log('PASS: Responsive two-column flexbox switches direction and alignment independently');
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /^Layout Container/ }).click();
+  const containerBlock = draftFrame.locator('[data-studio-block-kind="container"]').last();
+  await containerBlock.waitFor();
+  const containerId = await containerBlock.getAttribute('data-builder-component-id');
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /^Bullet List/ }).click();
+  const nestedBlock = draftFrame.locator('[data-studio-block-kind="list"]').last();
+  await nestedBlock.waitFor();
+  const nestedId = await nestedBlock.getAttribute('data-builder-component-id');
+  const parentContainer = page.getByTestId('studio-parent-container');
+  await parentContainer.selectOption(containerId);
+  const slot = containerBlock.locator('[data-studio-container-slot]');
+  await slot.locator('[data-builder-component-id="' + nestedId + '"]').waitFor();
+  await parentContainer.selectOption('');
+  await slot.locator('[data-builder-component-id="' + nestedId + '"]').waitFor({state:'detached'});
+  assert.equal(await nestedBlock.count(), 1, 'Moving out must preserve nested component content.');
+  console.log('PASS: Stable container parent IDs move independent components in and out without deletion');
+
 
 
 
