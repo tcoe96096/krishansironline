@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
+import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
 
-type VisualComponent = { id: string; kind: string; text: string; subtitle?: string; parentSelector: string; url?: string; mediaPath?: string; altText?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; effects?: StudioEffect };
+type VisualComponent = { id: string; kind: string; text: string; subtitle?: string; parentSelector: string; parentContainerId?: string; url?: string; mediaPath?: string; altText?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; effects?: StudioEffect };
 type VisualStyle = StudioTypography & {
   color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: string; effects?: StudioEffect;
   marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number;
@@ -216,9 +216,10 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
   // Only reconcile elements owned by the published studio overlay.
   doc.querySelectorAll('style[data-studio-responsive-layout]').forEach(node => node.remove());
     doc.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
-  components.slice(0, 100).forEach(item => {
+  const limited = components.slice(0, 100).filter(Boolean);
+  [...limited.filter(item => !item.parentContainerId), ...limited.filter(item => !!item.parentContainerId)].forEach(item => {
     if (!item || !safeSelector(item.parentSelector)) return;
-    const parent = resolve(item.parentSelector);
+    const parent = item.parentContainerId && item.kind !== 'container' ? findStudioContainerSlot(doc, item.parentContainerId) : item.parentContainerId ? null : resolve(item.parentSelector);
     if (!parent || !scope.contains(parent) || protectedMarkup(parent)) return;
     renderComponent(doc, item, parent);
   });
