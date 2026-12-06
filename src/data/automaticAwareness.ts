@@ -81,7 +81,7 @@ export function buildAutomaticQuestions():AutomaticQuestion[]{
     out.push({id,category:item.category,language,date:item.date,automatic:true,
       question:pair((language==='en'?'Complete the official headline: ':'सरकारी समाचार शीर्षक का रिक्त स्थान भरें: ')+masked),
       options:options.map(w=>pair(w[language])),correct:options.indexOf(correctWord),
-      explanation:pair(title),source:'PIB — official release',sourceUrl:source,exams:[]});
+      explanation:pair(title),source:item.source,sourceUrl:source,exams:[]});
     seen.add(signature);
     break; // At most one question per release and language.
    }
@@ -103,7 +103,7 @@ export function buildAutomaticQuestions():AutomaticQuestion[]{
       out.push({id,category:item.category,language,date:item.date,automatic:true,
        question:pair((language==='en'?'Complete the official source excerpt: ':'मूल सरकारी विज्ञप्ति का रिक्त स्थान भरें: ')+sentence.replace(re,'_____')),
        options:options.map(w=>pair(w[language])),correct:options.indexOf(correctWord),
-       explanation:pair(sentence),source:'PIB — official release excerpt',sourceUrl:source,exams:[]});
+       explanation:pair(sentence),source:item.source+' — excerpt',sourceUrl:source,exams:[]});
       seen.add(signature);
       break;
      }
