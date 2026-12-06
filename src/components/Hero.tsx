@@ -77,7 +77,7 @@ export const Hero:React.FC<HeroProps>=({onNavigate,config})=>{
   };
   const move=(direction:number)=>void choose((index+direction+count)%count,direction);
   const playing=settings.autoPlay&&!paused&&!hover&&!focused&&!hidden&&!expanded&&count>1;
-  useEffect(()=>{if(!playing)return;const timer=window.setTimeout(()=>move(1),settings.seconds*1000);return()=>window.clearTimeout(timer);},[playing,count,index,slide.id,settings.seconds]);
+  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>move(1),settings.seconds*1000);return()=>window.clearInterval(timer);},[playing,count,index,slide.id,settings.seconds]);
   const heading=copy(en?'titleEn':'titleHi',en?'Krishan Sir Online Learning':'कृष्ण सर ऑनलाइन लर्निंग');
   const labels={welcome:en?'Welcome to free online education':'निःशुल्क ऑनलाइन शिक्षा में स्वागत',photo:en?'Latest photo / poster':'नवीनतम फोटो / पोस्टर',test:en?'Latest Online Test':'नवीनतम ऑनलाइन टेस्ट',material:en?'Latest Study Material':'नवीनतम अध्ययन सामग्री',notice:en?'Latest Announcement':'नवीनतम सूचना'};
   const control='inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/75 text-white hover:bg-slate-950 focus-visible:ring-2 focus-visible:ring-white';
