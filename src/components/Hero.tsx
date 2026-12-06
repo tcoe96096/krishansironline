@@ -137,10 +137,6 @@ export const Hero:React.FC<HeroProps>=({config})=>{
         <div className="absolute right-1 top-1 sm:right-2 sm:top-2 z-20 flex items-center gap-1"><span className="rounded-full bg-black/70 px-2 py-1 text-xs font-semibold text-white">{index+1}/{count}</span>{count>1&&settings.autoPlay&&<button type="button" onClick={()=>setPaused(v=>!v)} aria-label={paused?'Play':'Pause'} className={control}>{paused?<Play className="h-4 w-4"/>:<Pause className="h-4 w-4"/>}</button>}<button type="button" onClick={openPreview} aria-label={en?'Full screen preview':'पूर्ण स्क्रीन पूर्वावलोकन'} className={control}><Maximize className="h-4 w-4"/></button></div>
         {count>1&&<div className="absolute z-20 bottom-1 sm:bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full bg-black/55 px-2 py-1">{slides.map((s,i)=><button key={s.id} type="button" aria-label={'Slide '+(i+1)} aria-current={i===index?'true':undefined} onClick={()=>void choose(i,i>index?1:-1)} className={'h-2.5 min-w-2.5 sm:h-3 sm:min-w-3 rounded-full border border-white/60 '+(i===index?'bg-white':'bg-transparent')}/>)}</div>}
       </div>
-      {mobile&&slide.kind==='photo'&&<div className="flex items-center justify-between gap-2 bg-white px-3 py-2 border-t border-slate-100">
-        <button type="button" onClick={openPreview} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-bold text-sky-800"><ZoomIn className="h-4 w-4"/>{en?'View full poster':'पूरा पोस्टर देखें'}</button>
-        {slide.href&&<a href={base+slide.href} className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-sky-900 px-3 text-xs font-bold text-white">{en?'Open link':'लिंक खोलें'}<ArrowUpRight className="h-4 w-4"/></a>}
-      </div>}
       <dialog ref={dialog} onClose={()=>{setExpanded(false);setZoom(1);}} className="fixed inset-0 m-auto h-[94dvh] w-[96vw] max-w-none overflow-hidden rounded-xl bg-slate-950 p-0 text-white backdrop:bg-black/85">
         {expanded&&<div className="flex h-full flex-col">
           <div className="flex min-h-12 shrink-0 items-center justify-between gap-2 bg-slate-900 px-2 py-1.5">
