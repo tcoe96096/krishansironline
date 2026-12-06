@@ -18,7 +18,7 @@ import { OnlineTestEngine } from './components/OnlineTestEngine';
 import { StudyMaterialsView } from './components/StudyMaterialsView';
 import { ConstitutionCorner } from './components/ConstitutionCorner';
 
-import { AboutTeacher, TeacherQualifications } from './components/AboutTeacher';
+import { AboutTeacher } from './components/AboutTeacher';
 import { KSOLIntroduction, KSOLVisionMission, KSOLValuesAndCommitment } from './components/KSOLAboutContent';
 import { ContactSection } from './components/ContactSection';
 import { ResultsPortal } from './components/ResultsPortal';
@@ -280,8 +280,8 @@ const MainApp: React.FC = () => {
       .find(page => page.slug === customSlug && Boolean(customSlug)) : undefined;
 
   const aboutPanels=['overview','educator','mission','facilities','achievements','team'];
-  const aboutTitles:Record<string,[string,string]>={"overview":["About KSOL","KSOL का परिचय"],"educator":["About Krishan Sir","कृष्ण सर का परिचय"],"mission":["Vision & Mission","दृष्टि एवं उद्देश्य"],"facilities":["Learning Facilities","शैक्षणिक सुविधाएँ"],"achievements":["Qualifications & Achievements","योग्यताएँ एवं उपलब्धियाँ"],"team":["Academic Team","शैक्षणिक टीम"]};
-  const aboutSubtitles:Record<string,[string,string]>={"overview":["Our educational initiative, values and commitment to learners.","हमारी शैक्षणिक पहल, मूल मूल्य और शिक्षार्थियों के प्रति प्रतिबद्धता।"],"educator":["Educator profile, teaching experience and philosophy.","शिक्षक परिचय, शिक्षण अनुभव एवं दर्शन।"],"mission":["Our educational vision and detailed mission objectives.","हमारी शैक्षणिक दृष्टि और विस्तृत मिशन उद्देश्य।"],"facilities":["Explore learning resources and academic services.","अध्ययन संसाधन एवं शैक्षणिक सेवाएँ देखें।"],"achievements":["Educational qualifications and academic credentials.","शैक्षणिक योग्यताएँ और प्रमाणित योग्यताओं का विवरण।"],"team":["Meet the academic team and educator.","शैक्षणिक टीम एवं शिक्षक का परिचय।"]};
+  const aboutTitles:Record<string,[string,string]>={"overview":["About KSOL","KSOL का परिचय"],"educator":["About Krishan Sir","कृष्ण सर का परिचय"],"mission":["Vision & Mission","दृष्टि एवं उद्देश्य"],"facilities":["Learning Facilities","शैक्षणिक सुविधाएँ"],"achievements":["Achievements","उपलब्धियाँ"],"team":["Academic Team","शैक्षणिक टीम"]};
+  const aboutSubtitles:Record<string,[string,string]>={"overview":["Our educational initiative, values and commitment to learners.","हमारी शैक्षणिक पहल, मूल मूल्य और शिक्षार्थियों के प्रति प्रतिबद्धता।"],"educator":["Educator profile, educational qualifications, teaching experience and philosophy.","शिक्षक परिचय, शैक्षणिक योग्यताएँ, शिक्षण अनुभव एवं दर्शन।"],"mission":["Our educational vision and detailed mission objectives.","हमारी शैक्षणिक दृष्टि और विस्तृत मिशन उद्देश्य।"],"facilities":["Explore learning resources and academic services.","अध्ययन संसाधन एवं शैक्षणिक सेवाएँ देखें।"],"achievements":["",""],"team":["Meet the academic team and educator.","शैक्षणिक टीम एवं शिक्षक का परिचय।"]};
   const readAboutPanel=()=>{const value=new URLSearchParams(window.location.search).get('section');return value&&aboutPanels.includes(value)?value:'overview';};
   const [aboutPanel,setAboutPanel]=useState(readAboutPanel);
   const readPolitySection=()=>new URLSearchParams(window.location.search).get('section')==='polity'||window.location.pathname.replace(/\/$/,'').endsWith('/constitution')||window.location.hash==='#polity';
@@ -684,7 +684,6 @@ const MainApp: React.FC = () => {
               {aboutPanel==='team'&&<div className="rounded-xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-bold text-sky-900">{language==='en'?'Academic Team':'शैक्षणिक टीम'}</h2><p className="mt-2 text-sm text-slate-700">{(language==='en'?publishedConfig?.header?.aboutTeamEn:publishedConfig?.header?.aboutTeamHi)||TEACHER_INFO.name+' · '+TEACHER_INFO.designation}</p><button type="button" onClick={()=>navigateTo('about','educator')} className="mt-3 rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white">{language==='en'?'View educator profile':'शिक्षक परिचय देखें'}</button></div>}
             </section>}
             {aboutPanel==='educator'&&<AboutTeacher />}
-            {aboutPanel==='achievements'&&<TeacherQualifications />}
           </div>
         )}
         {activePage === 'contact' && (
