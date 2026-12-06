@@ -198,6 +198,109 @@ def archive_fallback(lang,today):
             print(f"{lang} official archive {year}-{month:02d} unavailable: {exc}",file=sys.stderr)
     return result
 
+# Additional independent sources. Only date-validated, source-linked headlines;
+# no inferred translations and no copied full articles.
+EXTRA_FEEDS=(
+    ("rbi","en","https://rbi.org.in/pressreleases_rss.xml",{"rbi.org.in","www.rbi.org.in","website.rbi.org.in","rbidocs.rbi.org.in"},"RBI — official press releases"),
+    ("air","en","https://newsonair.gov.in/feed/",{"newsonair.gov.in","www.newsonair.gov.in"},"Akashvani — official news"),
+    ("air","hi","https://newsonair.gov.in/hi/feed/",{"newsonair.gov.in","www.newsonair.gov.in"},"Akashvani — official news"),
+)
+def extra_url(raw,hosts):
+    u=urllib.parse.urlsplit(raw.strip())
+    if u.scheme!="https" or u.hostname not in hosts or u.username or u.password or u.port not in (None,443): return None
+    if u.path in ("","/","/hi/","/feed/","/hi/feed/"): return None
+    return urllib.parse.urlunsplit(("https",u.hostname,u.path,u.query,""))
+
+def parse_extra(data,source,lang,hosts,label,today):
+    import hashlib
+    root=ET.fromstring(data)
+    for node in root.iter(): node.tag=node.tag.rsplit("}",1)[-1]
+    rows={}
+    for item in root.findall(".//item"):
+        title=plain(item.findtext("title"))
+        url=extra_url(item.findtext("link") or "",hosts)
+        date=day(item.findtext("pubDate") or item.findtext("date") or item.findtext("published") or "")
+        if not url or not 15<=len(title)<=500 or not date or not (today-timedelta(days=7)).isoformat()<=date<=today.isoformat(): continue
+        if lang=="hi" and not re.search(r"[\u0900-\u097f]",title): continue
+        if lang=="en" and (not re.search(r"[A-Za-z]",title) or re.search(r"[\u0900-\u097f]",title)): continue
+        key=source+"-"+lang+"-"+hashlib.sha256(url.encode()).hexdigest()[:24]
+        rows[key]={"id":key,"date":date,"category":"Economy" if source=="rbi" else category(title),
+            "title":{"en":title,"hi":title},"summary":{"en":"Read the original official release for details.","hi":"विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"},
+            "relevance":{"en":"Automatically collected official headline; topic classification is rule-based.","hi":"स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"},
+            "source":label,"sourceUrl":url,"automatic":True,"languages":[lang],"sourceLinks":{lang:url}}
+    return rows
+
+def air_html_fallback(lang,today,hosts,label):
+    # RSS may be unavailable while the public news pages are reachable.
+    # Validate dates on the article itself, never use the crawl date.
+    from concurrent.futures import ThreadPoolExecutor
+    import hashlib
+    def read_page(url):
+        req=urllib.request.Request(url,headers={"User-Agent":"KSOL-Education/1.0","Accept":"text/html"})
+        with urllib.request.urlopen(req,timeout=12) as response:
+            if urllib.parse.urlsplit(response.geturl()).hostname not in hosts: raise ValueError("Unexpected source host")
+            data=response.read(3_000_001)
+            if len(data)>3_000_000: raise ValueError("Oversized article")
+            page=Page()
+            page.feed(data.decode(response.headers.get_content_charset() or "utf-8",errors="replace"))
+            return page
+    root="https://www.newsonair.gov.in/"+("hi/" if lang=="hi" else "")
+    try:
+        listing=read_page(root)
+    except Exception as exc:
+        print(f"WARNING: Akashvani {lang} HTML listing unavailable: {exc}",file=sys.stderr)
+        return {}
+    candidates={}
+    for raw,title in listing.links:
+        url=extra_url(urllib.parse.urljoin(root,raw),hosts)
+        if not url or not 20<=len(title)<=250 or title.endswith(("…","...")): continue
+        p=urllib.parse.urlsplit(url)
+        if p.query or p.path.startswith(("/category/","/tag/","/wp-","/author/")): continue
+        if "-" not in p.path.rstrip("/").split("/")[-1]: continue
+        if lang=="hi" and not re.search(r"[\u0900-\u097f]",title): continue
+        if lang=="en" and (not re.search(r"[A-Za-z]",title) or re.search(r"[\u0900-\u097f]",title)): continue
+        candidates.setdefault(url,title)
+    def get(item):
+        url,title=item
+        try:
+            page=read_page(url)
+            body=plain(" ".join(page.text))
+            # Require an explicit publication timestamp adjacent to publisher label.
+            m=re.search(r"News\s+On\s+AIR\s*\|\s*([A-Za-z]+\s+\d{1,2},\s*\d{4})\s+\d{1,2}:\d{2}\s*(?:AM|PM)",body,re.I)
+            if not m: return None
+            date=datetime.strptime(m.group(1),"%B %d, %Y").date().isoformat()
+            if not (today-timedelta(days=7)).isoformat()<=date<=today.isoformat(): return None
+            key="air-"+lang+"-"+hashlib.sha256(url.encode()).hexdigest()[:24]
+            return {"id":key,"date":date,"category":category(title),"title":{"en":title,"hi":title},
+                "summary":{"en":"Read the original official release for details.","hi":"विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"},
+                "relevance":{"en":"Automatically collected official headline; topic classification is rule-based.","hi":"स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"},
+                "source":label,"sourceUrl":url,"automatic":True,"languages":[lang],"sourceLinks":{lang:url}}
+        except Exception: return None
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rows={row["id"]:row for row in pool.map(get,list(candidates.items())[:16]) if row}
+    print(f"Akashvani HTML {lang}: {len(rows)} eligible dated articles",flush=True)
+    return rows
+
+def collect_extra(today):
+    rows={}
+    for source,lang,url,hosts,label in EXTRA_FEEDS:
+        items={}
+        try:
+            req=urllib.request.Request(url,headers={"User-Agent":"KSOL-Education-RSS/1.0","Accept":"application/rss+xml,application/xml,text/xml"})
+            with urllib.request.urlopen(req,timeout=15) as response:
+                if urllib.parse.urlsplit(response.geturl()).hostname not in hosts: raise ValueError("Unexpected source host")
+                data=response.read(3_000_001)
+            if len(data)>3_000_000 or b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper(): raise ValueError("Unsafe or oversized XML")
+            items=parse_extra(data,source,lang,hosts,label,today)
+            print(f"{label} {lang}: {len(items)} eligible releases",flush=True)
+            if not items: print(f"WARNING: {source} {lang}: no eligible dated records",file=sys.stderr)
+            rows.update(items)
+        except Exception as exc:
+            print(f"WARNING: {source} {lang} unavailable: {exc}",file=sys.stderr,flush=True)
+        if source=="air" and not items:
+            rows.update(air_html_fallback(lang,today,hosts,label))
+    return rows
+
 def collect():
     today=datetime.now(IST).date()
     feeds={}
@@ -219,7 +322,9 @@ def collect():
         if not feeds[lang]:
             try: feeds[lang]=list_fallback(lang,today)
             except Exception as exc: print(f"{lang} official listing unavailable: {exc}",file=sys.stderr)
-    if not any(feeds.values()): raise RuntimeError("No eligible official RSS releases; existing archive unchanged")
+    extra=collect_extra(today)
+    if not any(feeds.values()) and not extra: raise RuntimeError("No eligible official source releases; existing archive unchanged")
+    if not any(feeds.values()): print("WARNING: PIB unavailable; using independent sources",file=sys.stderr)
     old=load(OUTPUT,r"export const AUTOMATIC_AFFAIRS: [^\n]+ =")
     curated=load(CURATED,r"export const DAILY_AFFAIRS: DailyAffair\[\] =")
     curated_ids={x["id"] for x in curated}
@@ -267,6 +372,10 @@ def collect():
         if prior!=row:
             rows[key]=row
             changed+=1
+    for key,row in extra.items():
+        if key in rows or norm(row["title"][row["languages"][0]]) in curated_titles: continue
+        rows[key]=row
+        changed+=1
     allrows=sorted(rows.values(),key=lambda x:(x["date"],x["id"]),reverse=True)
     if changed:
         temp=OUTPUT.with_suffix(".tmp")
@@ -295,7 +404,11 @@ def self_test():
         {"links":[(("pib-1234569","https://pib.gov.in/?PRID=1234569"),"Stale science education announcement")],"text":["Posted On: 28 NOV 2026"]}])
     assert list(archive_entries(fixture,"en",date(2026,12,6)))==["pib-1234567"]
     assert not archive_entries(fixture,"hi",date(2026,12,6))
-    print("RSS parser, live archive dates, domain validation and classification tests passed.")
+    extra_fixture=b'<rss><channel><item><title>Monetary policy statement published</title><link>https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=123</link><pubDate>Sun, 06 Dec 2026 07:00:00 +0530</pubDate></item><item><title>Untrusted headline must be rejected</title><link>https://example.com/news</link><pubDate>Sun, 06 Dec 2026 07:00:00 +0530</pubDate></item></channel></rss>'
+    extra_test=parse_extra(extra_fixture,"rbi","en",{"rbi.org.in"},"RBI",date(2026,12,6))
+    assert len(extra_test)==1 and next(iter(extra_test.values()))["languages"]==["en"]
+    assert not parse_extra(extra_fixture,"rbi","en",{"rbi.org.in"},"RBI",date(2026,12,5))
+    print("RSS parser, live archive dates, multi-source validation and classification tests passed.")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

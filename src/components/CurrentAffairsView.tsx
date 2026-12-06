@@ -1,3 +1,4 @@
+import automationStatus from '../data/currentAffairsStatus.json';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { DAILY_AFFAIRS, type DailyAffair } from '../data/dailyCurrentAffairs';
@@ -5,8 +6,9 @@ import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
 import { GK_ENTRIES, type GKEntry } from '../data/generalAwareness';
 import { AUTOMATIC_QUESTIONS, officialReleaseLink, type AutomaticQuestion } from '../data/automaticAwareness';
 import { OBSERVANCE_GK } from '../data/observanceGK';
-import { Calendar, Globe, Search, ExternalLink, Bookmark, CheckCircle2, Share2 } from 'lucide-react';
+import { Calendar, Globe, Search, ExternalLink, Bookmark, CheckCircle2, Share2, RefreshCw, SlidersHorizontal, Languages, Landmark, GraduationCap, TrendingUp, Leaf, Trophy, Palette, Award, MapPin, FileText, Users, Newspaper, LayoutGrid, List, BookOpen, X } from 'lucide-react';
 
+const formatAutomationTime=(value:string|null,locale:string='en-IN')=>value?new Intl.DateTimeFormat(locale,{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date(value)):'—';
 const categories = [
   ['all','All Updates','सभी'],
   ['National','National','राष्ट्रीय'],
@@ -24,6 +26,22 @@ const categories = [
   ['Government Schemes','Government Schemes','सरकारी योजनाएँ'],
   ['Reports & Indices','Reports & Indices','रिपोर्ट एवं सूचकांक'],
 ];
+const topicVisuals = {
+  'National': [Landmark,'bg-blue-50 text-blue-800'],
+  'Haryana State': [MapPin,'bg-orange-50 text-orange-800'],
+  'International': [Globe,'bg-indigo-50 text-indigo-800'],
+  'Constitution & Polity': [Landmark,'bg-sky-50 text-sky-900'],
+  'Education & Science': [GraduationCap,'bg-violet-50 text-violet-800'],
+  'Economy': [TrendingUp,'bg-emerald-50 text-emerald-800'],
+  'Environment': [Leaf,'bg-green-50 text-green-800'],
+  'Sports': [Trophy,'bg-amber-50 text-amber-800'],
+  'Culture': [Palette,'bg-pink-50 text-pink-800'],
+  'Important Days': [Calendar,'bg-cyan-50 text-cyan-800'],
+  'Awards & Honours': [Award,'bg-yellow-50 text-yellow-800'],
+  'Appointments & Obituaries': [Users,'bg-slate-100 text-slate-700'],
+  'Government Schemes': [FileText,'bg-teal-50 text-teal-800'],
+  'Reports & Indices': [TrendingUp,'bg-indigo-50 text-indigo-800'],
+} as const;
 type Edition = 'daily' | 'weekly' | 'monthly' | 'quarterly' | 'halfyearly' | 'yearly';
 const editions: {key: Edition; en: string; hi: string}[] = [
   {key:'daily',en:'Daily',hi:'दैनिक'},
@@ -92,6 +110,15 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
   const [progress,setProgress]=useState<StudyProgress>(loadStudyProgress);
   const [storageUnavailable,setStorageUnavailable]=useState(false);
   const [savedOnly,setSavedOnly]=useState(false);
+  const [unreadOnly,setUnreadOnly]=useState(false);
+  const [reviewedOnly,setReviewedOnly]=useState(false);
+  const [searchArchive,setSearchArchive]=useState(false);
+  const [viewMode,setViewMode]=useState<'grid'|'list'>('grid');
+  const [filtersOpen,setFiltersOpen]=useState(false);
+  const [readingId,setReadingId]=useState<string|null>(null);
+  const [readingIds,setReadingIds]=useState<string[]>([]);
+  const [dailyQuizActive,setDailyQuizActive]=useState(false);
+  const [newEditionAvailable,setNewEditionAvailable]=useState(false);
   const [mistakeSession,setMistakeSession]=useState<Set<string>|null>(null);
   const [today,setToday]=useState(studyDay);
   useEffect(()=>{const timer=window.setInterval(()=>setToday(studyDay()),30000);return()=>window.clearInterval(timer);},[]);
@@ -99,6 +126,27 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     try{window.localStorage.setItem(STUDY_KEY,JSON.stringify(progress));setStorageUnavailable(false);}
     catch{setStorageUnavailable(true);}
   },[progress]);
+  useEffect(()=>{
+    let active=true;
+    let controller:AbortController|undefined;
+    const check=async()=>{
+      controller?.abort();controller=new AbortController();
+      try{
+        const url=new URL('current-affairs-edition.json',new URL(import.meta.env.BASE_URL,window.location.origin));
+        const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+        if(!response.ok)return;
+        const status=await response.json();
+        if(active&&Number.isInteger(status.automaticCount)&&Number.isInteger(status.reviewedCount)){
+          setNewEditionAvailable(status.automaticCount>AUTOMATIC_AFFAIRS.length||status.reviewedCount>DAILY_AFFAIRS.length);
+        }
+      }catch{/* A temporary network error must not interrupt reading. */}
+    };
+    const visible=()=>{if(document.visibilityState==='visible')void check();};
+    void check();
+    const timer=window.setInterval(visible,180000);
+    document.addEventListener('visibilitychange',visible);
+    return()=>{active=false;controller?.abort();window.clearInterval(timer);document.removeEventListener('visibilitychange',visible);};
+  },[]);
   const savedNewsIds=useMemo(()=>new Set(progress.savedNews),[progress.savedNews]);
   const savedQuestionIds=useMemo(()=>new Set(progress.savedQuestions),[progress.savedQuestions]);
   const readIds=useMemo(()=>new Set(progress.readNews),[progress.readNews]);
@@ -138,9 +186,10 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     if(section){const url=new URL(window.location.href);url.searchParams.delete('news');url.searchParams.delete('date');window.history.replaceState(null,'',url.pathname+url.search+url.hash);}
   };
   const chooseCalendarDate=(value:string)=>{
-    clearShared();setCalendarDate(value);setDate(value?'all':'latest');setLimit(30);
+    clearShared();setSearchArchive(false);setCalendarDate(value);setDate(value?'all':'latest');setLimit(30);
   };
   const chooseMode=(next:StudyMode)=>{
+    setReadingId(null);setDailyQuizActive(false);setMode(next);setQuiz(null);
     if(onSectionChange){onSectionChange(next==='news'?edition:next);return;}
     setMode(next);setQuiz(null);setSavedOnly(false);setMistakeSession(null);setCategory('all');setSearch('');setLimit(30);
   };
@@ -150,7 +199,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
   const [pdfIncludeGK,setPdfIncludeGK]=useState(false);
   const [pdfQuestionLimit,setPdfQuestionLimit]=useState(50);
   type DisplayAffair = DailyAffair & {automatic?: true;languages?: ('en'|'hi')[];sourceLinks?: {en?: string;hi?: string}};
-  const [allSourceLanguages,setAllSourceLanguages] = useState(()=>!!sharedNews);
+  const [allSourceLanguages,setAllSourceLanguages] = useState(true);
   const [detailOnly,setDetailOnly] = useState(false);
   const [bilingual,setBilingual]=useState(false);
   // PIB uses different release IDs for different language versions. Prefer the selected
@@ -158,25 +207,32 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
   const currentSourceLanguage = en?'en':'hi';
   const items = useMemo<DisplayAffair[]>(()=>{
     const curatedIds = new Set(DAILY_AFFAIRS.map(item=>item.id));
+    const curatedLinks = new Set(DAILY_AFFAIRS.map(item=>item.sourceUrl.replace(/\/$/,'')));
     const seenOfficialLinks = new Set<string>();
     const automaticItems = AUTOMATIC_AFFAIRS.filter(item=>{
     if(curatedIds.has(item.id)||(!allSourceLanguages&&!item.languages?.includes(currentSourceLanguage)))return false;
     const key = item.sourceLinks?.en || item.sourceLinks?.hi || item.sourceUrl;
-    if(seenOfficialLinks.has(key))return false;
+    if(seenOfficialLinks.has(key)||Object.values(item.sourceLinks||{}).some(url=>curatedLinks.has(url.replace(/\/$/,'')))||curatedLinks.has(item.sourceUrl.replace(/\/$/,'')))return false;
     seenOfficialLinks.add(key);
     return true;
   });
     return [...DAILY_AFFAIRS,...automaticItems].sort((a,b)=>b.date.localeCompare(a.date));
   },[currentSourceLanguage,allSourceLanguages]);
   const dates = useMemo(()=>[...new Set(items.map(item=>item.date))],[items]);
+  const todayVisibleCount = useMemo(()=>items.filter(item=>item.date===today).length,[items,today]);
+  const recentStart=shiftDate(today,-6);
+  // Publication dates are available, not precise timestamps: use today and yesterday.
+  const dailyStart=shiftDate(today,-1);
+  const morningEdition=date==='latest'&&edition==='daily'&&!calendarDate;
+  const morningCount=useMemo(()=>items.filter(item=>item.date>=dailyStart&&item.date<=today).length,[items,dailyStart,today]);
   const newsPeriods = useMemo(()=>new Map(dates.map(d=>[d,periodKey(d,edition)])),[dates,edition]);
   const periods = useMemo(()=>[...new Set(newsPeriods.values())],[newsPeriods]);
-  const activePeriod = date === 'latest' || (date!=='all'&&!periods.includes(date)) ? periods[0] : date;
+  const activePeriod = date === 'latest' || (date!=='all'&&date!=='recent'&&!periods.includes(date)) ? periods[0] : date;
   const sourceLanguage=(item:DisplayAffair): 'en'|'hi'=>item.automatic&&!item.languages?.includes(currentSourceLanguage)?(item.languages?.[0]||currentSourceLanguage):currentSourceLanguage;
   const hasLanguage=(item:DisplayAffair,lang:'en'|'hi')=>!item.automatic||Boolean(item.languages?.includes(lang)&&item.sourceLinks?.[lang]);
   const sourceLink=(item:DisplayAffair,lang:'en'|'hi'=sourceLanguage(item))=>item.automatic?officialReleaseLink(item.sourceLinks?.[lang]||item.sourceUrl,lang):item.sourceUrl;
   const hasDetails=(item:DisplayAffair,lang:'en'|'hi'=sourceLanguage(item))=>!item.automatic||item.summary[lang].startsWith(lang==='en'?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ');
-  const editionItems = useMemo(()=>items.filter(item=>(calendarDate?item.date===calendarDate:date==='all'||newsPeriods.get(item.date)===activePeriod)&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage,calendarDate]);
+  const editionItems = useMemo(()=>items.filter(item=>(searchArchive&&search.trim()?true:calendarDate?item.date===calendarDate:date==='all'||(date==='recent'?item.date>=recentStart&&item.date<=today:morningEdition?item.date>=dailyStart&&item.date<=today:newsPeriods.get(item.date)===activePeriod))&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage,calendarDate,recentStart,today,morningEdition,dailyStart,searchArchive,search]);
   // Count deduplicated news and actual represented dates rather than claiming complete archive coverage.
   const archiveCoverage=useMemo(()=>{
     const history=items.filter(item=>item.date>='2026-06-05'&&item.date<='2026-12-05');
@@ -195,7 +251,6 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       return {key,expected,days:month?.days.size||0,updates:month?.updates||0,details:month?.details||0};
     });
   },[items,currentSourceLanguage]);
-  const currentEdition = editions.find(e => e.key === edition)!;
   const categoryCounts = useMemo(()=>{
     const counts=new Map<string,number>();
     for(const item of editionItems)counts.set(item.category,(counts.get(item.category)||0)+1);
@@ -211,6 +266,12 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     return true;
   });
   },[currentSourceLanguage]);
+  const dailyQuizQuestions=useMemo(()=>sourcePractice.filter(q=>q.date>=dailyStart&&q.date<=today),[sourcePractice,dailyStart,today]);
+  const launchDailyQuiz=()=>{
+    if(!dailyQuizQuestions.length)return;
+    setReadingId(null);setDailyQuizActive(true);setMode('mcq');setSavedOnly(false);setMistakeSession(null);setCategory('all');setSearch('');setExam('all');setPracticeKind('current');setPracticeEdition('daily');setPracticeDate('all');
+    setQuiz({questions:dailyQuizQuestions.slice(0,20),language,index:0,responses:{},finished:false});
+  };
   const practicePeriodMap=useMemo(()=>new Map([...new Set(sourcePractice.map(item=>item.date))].map(d=>[d,periodKey(d,practiceEdition)])),[sourcePractice,practiceEdition]);
   const practicePeriods=useMemo(()=>[...new Set(practicePeriodMap.values())],[practicePeriodMap]);
   const practiceActive=practiceDate==='latest'||(practiceDate!=='all'&&!practicePeriods.includes(practiceDate))?practicePeriods[0]:practiceDate;
@@ -232,6 +293,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     setQuiz({questions:candidates.slice(0,quizSize),language,index:0,responses:{},finished:false});
   };
   const activeQuiz=interactivePractice&&quiz?.language===language?quiz:null;
+  const exitQuiz=()=>{if(dailyQuizActive){chooseMode('news');}else{setQuiz(null);}};
   const quizQuestion=activeQuiz?.questions[activeQuiz.index];
   const quizCorrect=activeQuiz?.questions.filter(q=>activeQuiz.responses[q.id]===q.correct).length||0;
   const activeCount = isGK ? gkItems.length : editionItems.length;
@@ -242,9 +304,15 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
   },[gkItems]);
   const counts=isGK?gkCounts:categoryCounts;
   const filtered=useMemo(()=>editionItems.filter(item=>
-    (!sharedNews||item.id===sharedNews||Object.values(item.sourceLinks||{}).some(url=>{try{return sharedNews==='pib-'+new URL(url).searchParams.get('PRID');}catch{return false;}}))&&(!savedOnly||savedNewsIds.has(item.id))&&(category==='all'||item.category===category)&&
+    (!sharedNews||item.id===sharedNews||Object.values(item.sourceLinks||{}).some(url=>{try{return sharedNews==='pib-'+new URL(url).searchParams.get('PRID');}catch{return false;}}))&&(!savedOnly||savedNewsIds.has(item.id))&&(!unreadOnly||!readIds.has(item.id))&&(!reviewedOnly||!item.automatic)&&(category==='all'||item.category===category)&&
     (!query||[item.title.en,item.title.hi,item.summary.en,item.summary.hi,item.category].join(' ').toLowerCase().includes(query))
-  ),[editionItems,category,query,savedOnly,savedNewsIds,sharedNews]);
+  ),[editionItems,category,query,savedOnly,savedNewsIds,sharedNews,unreadOnly,readIds,reviewedOnly]);
+  const readingIndex=readingId?readingIds.indexOf(readingId):-1;
+  const readingItem=readingId?items.find(item=>item.id===readingId)||null:null;
+  const openReader=(id:string)=>{setReadingIds(filtered.map(item=>item.id));setReadingId(id);};
+  useEffect(()=>{if(readingId){document.getElementById('affairs-reading-panel')?.focus({preventScroll:true});document.getElementById('affairs-reading-panel')?.scrollIntoView({block:'start'});}},[readingId]);
+  useEffect(()=>{if(!readingId)return;const close=(event:KeyboardEvent)=>{if(event.key==='Escape')setReadingId(null);};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[readingId]);
+  const personalTopics=useMemo(()=>{const counts=new Map<string,number>();for(const item of items){if(readIds.has(item.id))counts.set(item.category,(counts.get(item.category)||0)+1);}return [...counts].sort((a,b)=>b[1]-a[1]).slice(0,3);},[items,readIds]);
   const showSaved=()=>{
     setSavedOnly(value=>!value);setMistakeSession(null);setCategory('all');setSearch('');setLimit(30);setQuiz(null);
     if(!savedOnly){clearShared();setCalendarDate('');setDate('all');setDetailOnly(false);setPracticeKind('all');setPracticeDate('all');setExam('all');}
@@ -315,7 +383,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     doc.head.appendChild(style);
     const add=(tag:string,value:string,parent:HTMLElement=doc.body,cls='')=>{const el=doc.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el;};
     const source=(url:string,label:string,parent:HTMLElement)=>{const link=doc.createElement('a');link.href=url;link.textContent=label;parent.appendChild(link);};
-    const period=calendarDate||(date==='all'?(en?'Full selected archive':'पूरा चयनित संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):'');
+    const period=calendarDate||(morningEdition?periodLabel(today,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):date==='all'?(en?'Full selected archive':'पूरा चयनित संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):'');
     const topic=categories.find(c=>c[0]===category)?.[en?1:2]||category;
     const groups=categories.filter(c=>c[0]!=='all').map(c=>({label:c[en?1:2],items:filtered.filter(item=>item.category===c[0])})).filter(g=>g.items.length);
     const cover=add('section','',doc.body,'cover');
@@ -371,76 +439,54 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
   };
 
   return (
-    <section id="affairs" className="py-4 sm:py-6 scroll-mt-28 bg-slate-50 border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="mb-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-sky-800">
-            <Globe className="w-4 h-4" />
-            <span>{en ? 'Current Affairs & GK Hub' : 'करेंट अफेयर्स एवं जीके हब'}</span>
-            <span className="text-slate-500">{en?'Official source records: ':'सरकारी स्रोत रिकॉर्ड: '}{AUTOMATIC_AFFAIRS.length}</span>
-            {dates[0] && <span className="text-slate-500">{en ? 'Latest source date: ' : 'नवीनतम स्रोत तिथि: '}{dates[0]}</span>}
+    <section id="affairs" className="py-2 sm:py-3 scroll-mt-24 bg-slate-50 border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6">
+        {newEditionAvailable&&<div role="status" className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900"><span>{en?'New news records are available. Refresh to load the latest published edition.':'नए समाचार उपलब्ध हैं। नवीनतम प्रकाशित संस्करण देखने के लिए रीफ्रेश करें।'}</span><button type="button" onClick={()=>window.location.reload()} className="rounded-md bg-sky-900 px-3 py-2 font-bold text-white">{en?'Load latest':'नवीनतम देखें'}</button></div>}
+        <header className="mb-2 rounded-lg bg-[#12396f] px-3 py-2.5 text-white sm:px-4">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <div className="min-w-0"><h2 className="flex items-center gap-2 text-lg font-extrabold leading-tight sm:text-xl"><Newspaper aria-hidden="true" className="h-5 w-5 shrink-0 text-sky-200"/>{en?'Current Affairs & GK Hub':'करेंट अफेयर्स एवं जीके हब'}</h2><p className="mt-0.5 text-xs text-sky-100">{en?'Learn · Practice · Revise':'अध्ययन · अभ्यास · पुनरावृत्ति'}</p></div>
+            {!isGK&&<div role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-sky-100"><strong className="text-white">{periodLabel(today,'daily',en)}</strong><span>{en?'Daily edition':'दैनिक संस्करण'}: <b className="text-white">{morningCount}</b></span><span>{en?'Today':'आज'}: <b className="text-white">{todayVisibleCount}</b></span><span className={automationStatus.status==='failure'?'text-amber-200':'text-sky-100'}>{automationStatus.status==='failure'?(en?'Latest attempt failed':'अंतिम प्रयास विफल'):(en?'Last successful collection':'अंतिम सफल संग्रह')}: {formatAutomationTime(automationStatus.lastSuccessfulAt,en?'en-IN':'hi-IN')} IST</span></div>}
           </div>
-          {!onSectionChange&&<><h2 className="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-display">{en ? 'Current Affairs & General Awareness' : 'करेंट अफेयर्स एवं सामान्य जागरूकता'}</h2>
-          <p className="mt-1 text-sm text-slate-600">{en ? 'Source-linked educational updates for school assemblies and competitive examinations.' : 'विद्यालयी प्रार्थना सभा एवं प्रतियोगी परीक्षाओं के लिए स्रोत सहित उपयोगी समाचार।'}</p></>}
+        </header>
+        <div className="mb-2 grid grid-cols-2 gap-1 rounded-lg border border-sky-100 bg-white p-1 sm:grid-cols-3 lg:grid-cols-6" role="group" aria-label={en?'Study mode':'अध्ययन विकल्प'}>
+          {modes.map(m=><button key={m.key} type="button" aria-pressed={mode===m.key} onClick={()=>chooseMode(m.key)} className={`min-h-11 min-w-0 rounded-md px-2 text-xs sm:text-sm font-bold ${mode===m.key?'bg-[#12396f] text-white':'text-slate-700 hover:bg-sky-50'}`}>{en?m.en:m.hi}</button>)}
         </div>
-        {onSectionChange?<div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-sky-900">{en?modes.find(m=>m.key===mode)?.en:modes.find(m=>m.key===mode)?.hi}</h3>
-          <select aria-label={en?'Study mode':'अध्ययन विकल्प'} value={mode} onChange={e=>chooseMode(e.target.value as StudyMode)} className="max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
-            {modes.map(m=><option key={m.key} value={m.key}>{en?m.en:m.hi}</option>)}
-          </select>
-        </div>:<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4" role="group" aria-label={en?'Study mode':'अध्ययन विकल्प'}>
-          {modes.map(m=><button key={m.key} type="button" aria-pressed={mode===m.key} onClick={()=>chooseMode(m.key)} className={`rounded-lg border px-2 py-2 text-xs sm:text-sm font-bold ${mode===m.key?'bg-sky-900 border-sky-900 text-white':'bg-white border-slate-200 text-slate-700'}`}>{en?m.en:m.hi}</button>)}
-        </div>}
-        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-sky-100 bg-white p-2.5 text-xs">
+        {dailyQuizActive&&<div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-sky-200 bg-white p-2 text-sm"><strong className="text-sky-900">{en?'Daily edition quiz · Today and yesterday':'दैनिक संस्करण क्विज · आज और कल'}</strong><button type="button" onClick={()=>chooseMode('news')} className="rounded-md border px-3 py-2 text-xs font-bold">{en?'Back to news':'समाचार पर लौटें'}</button></div>}
+        {isGK&&!activeQuiz&&<div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
           <button type="button" aria-pressed={savedOnly} onClick={showSaved} className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 font-bold ${savedOnly?'bg-sky-900 text-white':'bg-sky-50 text-sky-900'}`}><Bookmark aria-hidden="true" className="h-4 w-4" fill={savedOnly?'currentColor':'none'}/>{en?'Saved':'सहेजे हुए'} ({isGK?progress.savedQuestions.length:progress.savedNews.length})</button>
           {interactivePractice&&<button type="button" aria-pressed={!!mistakeSession} onClick={showMistakes} className={`inline-flex min-h-9 items-center rounded-lg px-3 font-bold ${mistakeSession?'bg-rose-800 text-white':'bg-rose-50 text-rose-800'}`}>{en?'Mistake notebook':'गलत प्रश्नों की कॉपी'} ({availableMistakes})</button>}
-          <details className="min-w-0 flex-1"><summary className="cursor-pointer font-semibold text-sky-900">{en?'My study progress':'मेरी अध्ययन प्रगति'}</summary><div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-slate-600"><span>{en?'Read':'पढ़े'}: {progress.readNews.length}</span><span>{en?'Practised':'अभ्यास'}: {attemptCount}</span><span>{en?'Latest correct':'अंतिम सही'}: {correctCount}/{attemptCount}</span><span>{en?'Latest accuracy':'अंतिम शुद्धता'}: {attemptCount?Math.round(correctCount*100/attemptCount):0}%</span></div><p className="mt-1 text-slate-500">{en?'Saved on this browser only; shared-device users share this record. No account sync.':'केवल इस ब्राउज़र में सुरक्षित; साझा डिवाइस पर रिकॉर्ड भी साझा है। खाते से सिंक नहीं होता।'}</p></details>
-          <div className="w-full rounded-lg bg-slate-50 p-2.5"><div className="flex flex-wrap items-center justify-between gap-2"><span className="font-bold text-sky-900">{en?'Daily question target':'दैनिक प्रश्न लक्ष्य'} · {dailyCount}/{progress.dailyTarget}</span><label className="flex items-center gap-1 text-slate-600">{en?'Target':'लक्ष्य'} <select value={progress.dailyTarget} onChange={e=>setProgress(prev=>({...prev,dailyTarget:Number(e.target.value)}))} className="rounded border border-slate-300 bg-white px-2 py-1.5">{dailyTargets.map(n=><option key={n} value={n}>{n}</option>)}</select></label></div><progress aria-label={en?'Daily question target progress':'दैनिक प्रश्न लक्ष्य प्रगति'} value={Math.min(dailyCount,progress.dailyTarget)} max={progress.dailyTarget} className="mt-2 h-2 w-full accent-sky-900"/><p className="mt-1 text-slate-600">{dailyCount>=progress.dailyTarget?(en?'Daily target completed!':'दैनिक लक्ष्य पूरा हुआ!'):(en?'Unique questions answered today · India time':'आज हल किए अलग-अलग प्रश्न · भारतीय समय')}</p></div>
+          {interactivePractice&&<details className="min-w-0 flex-1"><summary className="cursor-pointer font-semibold text-sky-900">{en?'My study progress':'मेरी अध्ययन प्रगति'}</summary><div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-slate-600"><span>{en?'Read':'पढ़े'}: {progress.readNews.length}</span><span>{en?'Practised':'अभ्यास'}: {attemptCount}</span><span>{en?'Latest correct':'अंतिम सही'}: {correctCount}/{attemptCount}</span><span>{en?'Latest accuracy':'अंतिम शुद्धता'}: {attemptCount?Math.round(correctCount*100/attemptCount):0}%</span></div><p className="mt-1 text-slate-500">{en?'Saved on this browser only; shared-device users share this record. No account sync.':'केवल इस ब्राउज़र में सुरक्षित; साझा डिवाइस पर रिकॉर्ड भी साझा है। खाते से सिंक नहीं होता।'}</p></details>}
+          {interactivePractice&&<div className="w-full rounded-lg border border-sky-100 bg-white p-2"><div className="flex flex-wrap items-center justify-between gap-2"><span className="font-bold text-sky-900">{en?'Daily question target':'दैनिक प्रश्न लक्ष्य'} · {dailyCount}/{progress.dailyTarget}</span><label className="flex items-center gap-1 text-slate-600">{en?'Target':'लक्ष्य'} <select value={progress.dailyTarget} onChange={e=>setProgress(prev=>({...prev,dailyTarget:Number(e.target.value)}))} className="rounded border border-slate-300 bg-white px-2 py-1.5">{dailyTargets.map(n=><option key={n} value={n}>{n}</option>)}</select></label></div><progress aria-label={en?'Daily question target progress':'दैनिक प्रश्न लक्ष्य प्रगति'} value={Math.min(dailyCount,progress.dailyTarget)} max={progress.dailyTarget} className="mt-2 h-2 w-full accent-sky-900"/><p className="mt-1 text-slate-600">{dailyCount>=progress.dailyTarget?(en?'Daily target completed!':'दैनिक लक्ष्य पूरा हुआ!'):(en?'Unique questions answered today · India time':'आज हल किए अलग-अलग प्रश्न · भारतीय समय')}</p></div>}
           {mistakeSession&&<p className="w-full text-rose-800">{en?'Review the questions that were wrong when you opened this notebook. Correct answers clear them from the next review.':'इस कॉपी को खोलते समय गलत रहे प्रश्नों का अभ्यास करें। सही उत्तर देने पर अगली समीक्षा से हटेंगे।'}</p>}
           {savedOnly&&<p className="w-full text-slate-500">{en?'Saved items matching this study mode, language and filters.':'इस अध्ययन विकल्प, भाषा और फ़िल्टर में उपलब्ध सहेजी सामग्री।'}</p>}
           {storageUnavailable&&<p role="status" className="w-full text-amber-800">{en?'Browser storage unavailable; changes may be lost after leaving this page.':'ब्राउज़र स्टोरेज उपलब्ध नहीं; पेज छोड़ने पर बदलाव खो सकते हैं।'}</p>}
-        </div>
-        {!isGK && <label className="flex items-center gap-2 text-xs text-slate-600 mb-2">
-          <input type="checkbox" checked={allSourceLanguages} onChange={e=>{setAllSourceLanguages(e.target.checked);setDate('latest');setLimit(30);}}/>
-          {en?'Include official headlines in other languages':'अन्य भाषा के सरकारी समाचार भी दिखाएं'}
-        </label>}
-        {!isGK&&<label className="flex items-center gap-2 text-xs text-slate-600 mb-2"><input type="checkbox" checked={bilingual} onChange={e=>{setBilingual(e.target.checked);}}/>{en?'Read verified Hindi + English together':'सत्यापित हिंदी + अंग्रेजी साथ पढ़ें'}</label>}
-        {!isGK&&<label className="flex items-center gap-2 text-xs text-slate-600 mb-2"><input type="checkbox" checked={detailOnly} onChange={e=>{setDetailOnly(e.target.checked);setLimit(30);}}/>{en?'Only updates with summaries or official excerpts':'केवल सारांश या मूल सरकारी विवरण सहित समाचार'}</label>}
-        {!isGK && <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-slate-200/70 rounded-xl p-1 mb-3" role="group" aria-label={en ? 'Select edition' : 'संस्करण चुनें'}>
-          {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{if(onSectionChange&&mode==='news'){onSectionChange(e.key);return;}setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg min-h-10 py-2 px-1 text-xs sm:text-sm font-bold break-words ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
         </div>}
-        {!isGK && <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-600 mb-3">
-          <span className="font-bold text-sky-900">{en ? currentEdition.en+' edition' : currentEdition.hi+' संस्करण'} · {calendarDate?periodLabel(calendarDate,'daily',en):activePeriod && date!=='all' ? periodLabel(activePeriod,edition,en) : (en?'All archived periods':'सभी संग्रहित अवधियाँ')}</span>
-          <span>{editionItems.length} {en?'updates':'समाचार'}</span>
-        </div>}
-        {!isGK && <details className="mb-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600">
-          <summary className="cursor-pointer font-bold text-sky-900">{en?'Six-month archive coverage (5 Jun – 5 Dec 2026)':'छह माह के संग्रह की स्थिति (5 जून – 5 दिसंबर 2026)'}</summary>
-          <p className="mt-2">{en?'Days represented in the selected source language, not a guarantee of every event. Updates are deduplicated; details include reviewed summaries or official excerpts.':'चुनी हुई स्रोत भाषा में उपलब्ध तिथियाँ; प्रत्येक घटना शामिल होने की गारंटी नहीं। समाचार दोहराव रहित हैं; विवरण में समीक्षित सारांश या मूल विज्ञप्ति के अंश हैं।'}</p>
-          <div className="mt-2 overflow-x-auto"><table className="w-full text-left tabular-nums">
-            <thead><tr className="border-b"><th className="py-1">{en?'Month':'माह'}</th><th>{en?'Days covered':'उपलब्ध दिन'}</th><th>{en?'Updates':'समाचार'}</th><th>{en?'With details':'विवरण सहित'}</th></tr></thead>
-            <tbody>{archiveCoverage.map(m=><tr key={m.key} className="border-b last:border-0"><td className="py-1">{periodLabel(m.key,'monthly',en)}</td><td>{m.days}/{m.expected}</td><td>{m.updates}</td><td>{m.details}</td></tr>)}</tbody>
-          </table></div>
-        </details>}
-        {isGK && <p className="text-xs font-bold text-slate-600 mb-3">{activeCount} {en?'available study questions':'उपलब्ध अध्ययन प्रश्न'}</p>}
-        <div className="bg-white rounded-xl border border-slate-200 p-2 sm:p-3 mb-4 space-y-2">
-          <label className="flex items-center gap-2 md:hidden"><span className="shrink-0 text-xs font-bold text-sky-900">{en?'Topic':'विषय'}</span><select value={category} onChange={e=>{setCategory(e.target.value);setLimit(30);}} className="min-h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 text-sm">{categories.map(([key,english,hindi])=><option key={key} value={key}>{en?english:hindi} ({key==='all'?activeCount:counts.get(key)||0})</option>)}</select></label>
-          <div className="hidden flex-wrap gap-1.5 md:flex">
-            {categories.map(([key,english,hindi]) => <button key={key} type="button" aria-pressed={category === key} onClick={() => { setCategory(key); setLimit(30); }} className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold ${category === key ? 'bg-sky-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-sky-100'}`}>{en ? english : hindi} <span className="opacity-75 tabular-nums">({key==='all'?activeCount:counts.get(key)||0})</span></button>)}
-          </div>
-          <div className="flex flex-col sm:flex-row gap-2">
-            <label className="relative flex-1 min-w-0"><Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"/><input type="search" aria-label={isGK?(en?'Search questions':'प्रश्न खोजें'):(en?'Search current affairs':'समाचार खोजें')} value={search} onChange={e=>{setSearch(e.target.value);setLimit(30);}} placeholder={isGK?(en?'Search questions…':'प्रश्न खोजें…'):(en?'Search selected period…':'चुनी अवधि में खोजें…')} className="min-h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm"/></label>
-            {!isGK && <select aria-label={en ? 'Select period' : 'अवधि चुनें'} value={date!=='latest'&&date!=='all'&&!periods.includes(date)?'latest':date} onChange={e => {clearShared();setCalendarDate('');setDate(e.target.value);setLimit(30);}} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
-              <option value="latest">{en?'Latest available edition':'नवीनतम उपलब्ध संस्करण'}</option>
+        {isGK&&!activeQuiz && <p className="text-xs font-bold text-slate-600 mb-3">{activeCount} {en?'available study questions':'उपलब्ध अध्ययन प्रश्न'}</p>}
+        {!activeQuiz&&<div className="bg-white rounded-xl border border-slate-200 p-2 sm:p-2.5 mb-3 space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {!isGK&&<select aria-label={en?'Edition':'संस्करण'} value={edition} onChange={e=>{const next=e.target.value as Edition;if(onSectionChange&&mode==='news'){onSectionChange(next);return;}clearShared();setCalendarDate('');setEdition(next);setDate('latest');setCategory('all');setLimit(30);}} className="h-11 min-w-0 rounded-md border border-slate-300 bg-white px-2 text-sm font-semibold text-sky-900">{editions.map(e=><option key={e.key} value={e.key}>{en?e.en+' edition':e.hi+' संस्करण'}</option>)}</select>}
+            <label className="relative min-w-[130px] flex-1"><Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"/><input type="search" aria-label={isGK?(en?'Search questions':'प्रश्न खोजें'):(en?'Search current affairs':'समाचार खोजें')} value={search} onChange={e=>{setSearch(e.target.value);setLimit(30);}} placeholder={isGK?(en?'Search questions…':'प्रश्न खोजें…'):(en?'Search selected period…':'चुनी अवधि में खोजें…')} className="h-11 w-full rounded-md border border-slate-300 pl-9 pr-3 text-sm"/></label>
+            {!isGK && <select aria-label={en ? 'Select period' : 'अवधि चुनें'} value={date!=='latest'&&date!=='all'&&date!=='recent'&&!periods.includes(date)?'latest':date} onChange={e => {clearShared();setSearchArchive(false);setCalendarDate('');setDate(e.target.value);setCategory('all');setLimit(30);}} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+              <option value="latest">{edition==='daily'?(en?'Today’s daily edition':'आज का दैनिक संस्करण'):(en?'Latest available edition':'नवीनतम उपलब्ध संस्करण')}</option>
+              <option value="recent">{en?'Last 7 days':'पिछले 7 दिन'}</option>
               <option value="all">{en?'Full archive':'पूरा संग्रह'}</option>
               {periods.map(p => <option key={p} value={p}>{periodLabel(p,edition,en)}</option>)}
             </select>}
             {interactivePractice && <select aria-label={en?'Select exam':'परीक्षा चुनें'} value={exam} onChange={e=>{setExam(e.target.value);setQuiz(null);setLimit(30);}} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">{['all','HSSC','HPSC','CET','HTET','SSC','UPSC'].map(x=><option key={x} value={x}>{x==='all'?(en?'All exams':'सभी परीक्षाएँ'):x}</option>)}</select>}
+            {!isGK&&<><button type="button" title={en?'Saved news':'सहेजे समाचार'} aria-label={en?'Saved news':'सहेजे समाचार'} aria-pressed={savedOnly} onClick={()=>{setUnreadOnly(false);showSaved();}} className={`inline-flex h-11 items-center gap-1 rounded-md border px-2 text-xs font-semibold ${savedOnly?'bg-sky-900 text-white':'border-slate-300 text-sky-900'}`}><Bookmark className="h-4 w-4" fill={savedOnly?'currentColor':'none'}/>{progress.savedNews.length}</button><button type="button" aria-label={en?'More filters':'अधिक फ़िल्टर'} aria-expanded={filtersOpen} onClick={()=>setFiltersOpen(v=>!v)} className="grid h-11 w-11 place-items-center rounded-md border border-slate-300 text-sky-900"><SlidersHorizontal className="h-4 w-4"/></button><button type="button" aria-label={en?'Refresh':'रीफ्रेश'} onClick={()=>window.location.reload()} className="grid h-11 w-11 place-items-center rounded-md border border-slate-300 text-sky-900"><RefreshCw className="h-4 w-4"/></button></>}
           </div>
-          {!isGK&&<div className="flex flex-wrap items-center gap-2 text-xs"><label className="flex min-w-0 flex-wrap items-center gap-2 font-semibold text-sky-900"><Calendar aria-hidden="true" className="h-4 w-4"/>{en?'Exact news date':'समाचार की तारीख'}<input type="date" value={calendarDate} min={dates[dates.length-1]} max={dates[0]} onChange={e=>chooseCalendarDate(e.target.value)} className="min-h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-800"/></label>{calendarDate&&<button type="button" onClick={()=>chooseCalendarDate('')} className="font-semibold text-sky-800 underline">{en?'Clear date':'तारीख हटाएँ'}</button>}{sharedNews&&<button type="button" onClick={()=>{clearShared();setLimit(30);}} className="font-semibold text-sky-800 underline">{en?'Show all news on this date':'इस तारीख के सभी समाचार'}</button>}</div>}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"><span aria-live="polite">{isGK?visibleGK.length:filtered.length} {en?(isGK?'matching questions':'matching updates'):(isGK?'मिलते प्रश्न':'मिलते समाचार')}</span><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{setSavedOnly(false);setMistakeSession(null);clearShared();setCalendarDate('');setCategory('all');setSearch('');setDate('latest');setDetailOnly(false);setExam('all');setPracticeKind('all');setPracticeDate('all');setQuiz(null);setLimit(30);}}>{en?'Reset filters':'फ़िल्टर रीसेट'}</button></div>
-        </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {categories.filter(([key])=>key==='all'||key===category||(counts.get(key)||0)>0).slice(0,8).map(([key,english,hindi])=><button key={key} type="button" aria-pressed={category===key} onClick={()=>{setCategory(key);setLimit(30);}} className={`rounded-md px-2.5 min-h-9 text-xs font-semibold ${category===key?'bg-[#087f8c] text-white':'bg-slate-100 text-slate-700 hover:bg-sky-100'}`}>{en?english:hindi} ({key==='all'?activeCount:counts.get(key)||0})</button>)}
+            <select aria-label={en?'All topics':'सभी विषय'} value={category} onChange={e=>{setCategory(e.target.value);setLimit(30);}} className="h-9 max-w-full rounded-md border border-slate-300 bg-white px-2 text-xs text-sky-900">{categories.filter(([key])=>key==='all'||key===category||(counts.get(key)||0)>0).map(([key,english,hindi])=><option key={key} value={key}>{key==='all'?(en?'All topics / More':'सभी विषय / अधिक'):en?english:hindi} ({key==='all'?activeCount:counts.get(key)||0})</option>)}</select>
+          </div>
+          {!isGK&&(filtersOpen||!!calendarDate||!!sharedNews)&&<div className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs">
+            <div className="flex flex-wrap items-center gap-3"><button type="button" onClick={()=>{chooseCalendarDate(today);setSearchArchive(false);}} className="font-semibold text-sky-800 underline">{en?'Today only':'केवल आज'}</button><label className="flex items-center gap-1.5"><input type="checkbox" checked={searchArchive} onChange={e=>{setSearchArchive(e.target.checked);if(e.target.checked){clearShared();setCalendarDate('');setCategory('all');}setLimit(30);}}/>{en?'Search full archive':'पूरे संग्रह में खोजें'}</label><label className="flex items-center gap-1.5"><input type="checkbox" checked={unreadOnly} onChange={e=>{setUnreadOnly(e.target.checked);setLimit(30);}}/>{en?'Unread only':'केवल अपठित'}</label><label className="flex items-center gap-1.5"><input type="checkbox" checked={reviewedOnly} onChange={e=>{setReviewedOnly(e.target.checked);setLimit(30);}}/>{en?'Reviewed summaries only':'केवल समीक्षित सारांश'}</label></div>
+            <div className="mt-2 flex flex-wrap items-center gap-2"><Languages aria-hidden="true" className="h-4 w-4 text-sky-800"/><select aria-label={en?'News language display':'समाचार भाषा प्रदर्शन'} value={bilingual?'both':allSourceLanguages?'all':'preferred'} onChange={e=>{setBilingual(e.target.value==='both');setAllSourceLanguages(e.target.value!=='preferred');setLimit(30);}} className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 text-sm"><option value="all">{en?'All official languages':'सभी आधिकारिक भाषाएँ'}</option><option value="preferred">{en?'Selected website language':'वेबसाइट की चयनित भाषा'}</option><option value="both">{en?'Verified bilingual':'सत्यापित द्विभाषी'}</option></select><label className="flex items-center gap-2"><input type="checkbox" checked={detailOnly} onChange={e=>{setDetailOnly(e.target.checked);setLimit(30);}}/>{en?'With details only':'केवल विवरण सहित'}</label></div>
+            <div className="mt-2 flex flex-wrap items-center gap-2"><label className="flex min-w-0 flex-wrap items-center gap-2 font-semibold text-sky-900"><Calendar aria-hidden="true" className="h-4 w-4"/>{en?'Exact news date':'समाचार की तारीख'}<input type="date" value={calendarDate} min={dates[dates.length-1]} max={today} onChange={e=>chooseCalendarDate(e.target.value)} className="min-h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-800"/></label>{calendarDate&&<button type="button" onClick={()=>chooseCalendarDate('')} className="font-semibold text-sky-800 underline">{en?'Clear date':'तारीख हटाएँ'}</button>}{sharedNews&&<button type="button" onClick={()=>{clearShared();setLimit(30);}} className="font-semibold text-sky-800 underline">{en?'Show all news on this date':'इस तारीख के सभी समाचार'}</button>}</div></div>}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"><span aria-live="polite">{isGK?visibleGK.length:filtered.length} {en?(isGK?'matching questions':'matching updates'):(isGK?'मिलते प्रश्न':'मिलते समाचार')}</span><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{setSavedOnly(false);setUnreadOnly(false);setReviewedOnly(false);setSearchArchive(false);setFiltersOpen(false);setMistakeSession(null);clearShared();setCalendarDate('');setCategory('all');setSearch('');setDate('latest');setDetailOnly(false);setExam('all');setPracticeKind('all');setPracticeDate('all');setQuiz(null);setLimit(30);}}>{en?'Reset filters':'फ़िल्टर रीसेट'}</button></div>
+        </div>}
         {isGK ? <div className="space-y-3">
-          {interactivePractice && <div className="flex flex-wrap gap-2 items-center bg-white border rounded-lg p-3 text-xs">
+          {interactivePractice&&!activeQuiz && <div className="flex flex-wrap gap-2 items-center bg-white border rounded-lg p-3 text-xs">
             <label htmlFor="ksol-practice-kind" className="font-bold">{en?'Question bank':'प्रश्न संग्रह'}</label>
             <select id="ksol-practice-kind" value={practiceKind} onChange={e=>{setPracticeKind(e.target.value as 'all'|'static'|'current');setLimit(30);}} className="rounded border p-1.5">
               <option value="all">{en?'All practice':'सभी अभ्यास'}</option>
@@ -463,11 +509,11 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
             <button type="button" disabled={!visibleGK.length} onClick={startQuiz} className="rounded-lg bg-sky-900 text-white px-4 py-2 font-bold text-sm disabled:opacity-50">{en?'Start quiz':'क्विज शुरू करें'} ({Math.min(visibleGK.length,quizSize)})</button>
           </div>}
           {activeQuiz&&quizQuestion&&<section className="rounded-xl border border-sky-200 bg-white p-4 space-y-3" aria-label={en?'Revision quiz':'रिवीजन क्विज'}>
-            <div className="flex justify-between items-center"><span className="font-bold text-sky-900">{en?'Revision quiz':'रिवीजन क्विज'}</span><button className="text-xs underline text-slate-600" type="button" onClick={()=>setQuiz(null)}>{en?'Exit quiz':'क्विज बंद करें'}</button></div>
+            <div className="flex justify-between items-center"><span className="font-bold text-sky-900">{en?'Revision quiz':'रिवीजन क्विज'}</span><button className="text-xs underline text-slate-600" type="button" onClick={exitQuiz}>{en?'Exit quiz':'क्विज बंद करें'}</button></div>
             {activeQuiz.finished?<div className="space-y-3">
               <h3 className="text-2xl font-extrabold text-sky-900">{quizCorrect} / {activeQuiz.questions.length}</h3>
               <p className="text-sm">{en?'Correct answers':'सही उत्तर'} · {Math.round(100*quizCorrect/activeQuiz.questions.length)}% · {en?'Unanswered: ':'अनुत्तरित: '}{activeQuiz.questions.filter(q=>activeQuiz.responses[q.id]===undefined).length}</p>
-              <button type="button" className="bg-sky-900 text-white rounded-lg px-4 py-2 text-sm font-bold" onClick={()=>setQuiz(null)}>{en?'Return to practice':'अभ्यास पर लौटें'}</button>
+              <button type="button" className="bg-sky-900 text-white rounded-lg px-4 py-2 text-sm font-bold" onClick={exitQuiz}>{en?'Return to practice':'अभ्यास पर लौटें'}</button>
               <details className="border rounded-lg p-3"><summary className="font-bold text-sm cursor-pointer">{en?'Review answers':'उत्तर समीक्षा'}</summary>{activeQuiz.questions.map((q,i)=><article key={q.id} className="border-t pt-3 mt-3 text-sm"><p className="font-bold">{i+1}. {en?q.question.en:q.question.hi}</p><p>{en?'Your answer: ':'आपका उत्तर: '}{activeQuiz.responses[q.id]===undefined?(en?'Not answered':'अनुत्तरित'):(en?q.options[activeQuiz.responses[q.id]].en:q.options[activeQuiz.responses[q.id]].hi)}</p><p className="text-emerald-800">{en?'Correct: ':'सही: '}{en?q.options[q.correct].en:q.options[q.correct].hi}</p><p>{en?q.explanation.en:q.explanation.hi}</p><a className="underline text-sky-800 text-xs" href={q.sourceUrl} target="_blank" rel="noopener noreferrer">{q.source}</a></article>)}</details>
             </div>:<>
               <p className="text-xs font-bold text-slate-600">{en?'Question':'प्रश्न'} {activeQuiz.index+1} / {activeQuiz.questions.length} · {Object.keys(activeQuiz.responses).length} {en?'answered':'उत्तर दिए'}</p>
@@ -493,22 +539,36 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
           {visibleGK.length>limit&&<button type="button" onClick={()=>setLimit(v=>v+30)} className="block mx-auto bg-sky-900 text-white text-sm font-bold rounded-lg px-4 py-2">{en?'Load more':'और देखें'}</button>}
           </>}
         </div> : <>
+        {mode==='news'&&personalTopics.length>0&&<details className="mb-2 text-xs text-slate-600"><summary className="cursor-pointer font-semibold text-sky-900">{en?'Your most-read topics (this browser)':'आपके सर्वाधिक पढ़े विषय (इस ब्राउज़र में)'}</summary><div className="mt-1 flex flex-wrap gap-2">{personalTopics.map(([key,count])=><button key={key} type="button" onClick={()=>{setCategory(key);setLimit(30);}} className="rounded-md border bg-white px-2 py-1.5">{categories.find(c=>c[0]===key)?.[en?1:2]||key} · {count}</button>)}</div></details>}
         {mode==='notes' && <div className="rounded-xl border border-sky-200 bg-sky-50 p-3 mb-3 space-y-2"><h3 className="font-bold text-sky-900">{en?'Smart Revision PDF':'स्मार्ट रिवीजन PDF'}</h3><p className="text-xs text-slate-600">{en?'A4 cover, contents, topic-wise notes, source links and optional MCQ with a separate answer key. Uses all matching news, not only visible cards.':'A4 कवर, अनुक्रमणिका, विषयवार नोट्स, स्रोत लिंक और वैकल्पिक MCQ की अलग उत्तरमाला। सभी चयनित समाचार शामिल होंगे।'}</p><div className="flex flex-wrap items-center gap-3 text-xs"><label className="flex items-center gap-1.5"><input type="checkbox" checked={pdfIncludeMCQ} onChange={e=>setPdfIncludeMCQ(e.target.checked)}/>{en?'Include MCQ':'MCQ शामिल करें'}</label>{pdfIncludeMCQ&&<><label className="flex items-center gap-1.5"><input type="checkbox" checked={pdfIncludeGK} onChange={e=>setPdfIncludeGK(e.target.checked)}/>{en?'Add static GK':'स्थायी GK जोड़ें'}</label><label className="flex items-center gap-1.5">{en?'Max questions':'अधिकतम प्रश्न'} <select value={pdfQuestionLimit} onChange={e=>setPdfQuestionLimit(Number(e.target.value))} className="rounded border bg-white p-1.5">{[10,20,50,100,150,200,300].map(n=><option key={n} value={n}>{n}</option>)}</select></label></>}</div><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-semibold">{filtered.length} {en?'news':'समाचार'} · {pdfQuestions.length} MCQ{pdfIncludeMCQ?' / '+revisionQuestions.length:''}</span><button type="button" disabled={!filtered.length&&!pdfQuestions.length} onClick={printNotes} className="bg-sky-900 text-white font-bold text-xs px-3 py-2 rounded-lg disabled:opacity-50">{en?'Print / Save PDF':'प्रिंट / PDF'}</button></div></div>}
         {(['quarterly','halfyearly','yearly'] as Edition[]).includes(edition) && <p className="text-xs text-slate-600 mb-2">{en ? 'Calendar-period compilation of available published updates. Earlier dates without archived news are not yet covered.' : 'निर्धारित कैलेंडर अवधि के उपलब्ध प्रकाशित समाचारों का संकलन। जिन पुरानी तारीखों का संग्रह नहीं है, वे अभी शामिल नहीं हैं।'}</p>}
-        <p className="text-xs text-slate-500 mb-3">{en?'Editions compile published source-linked updates; coverage grows as verified news is added.':'संस्करणों में प्रकाशित स्रोत-सहित समाचार संकलित होते हैं; सत्यापित समाचार जुड़ने पर संग्रह बढ़ता है।'}</p>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><div><h3 className="text-lg font-extrabold text-[#12396f]">{en?'Current affairs':'करेंट अफेयर्स'}</h3><p className="text-xs text-slate-600">{searchArchive&&search.trim()?(en?'Full archive search':'पूरे संग्रह में खोज'):calendarDate?periodLabel(calendarDate,'daily',en):morningEdition?periodLabel(today,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):date==='all'?(en?'Full archive':'पूरा संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):''} · {filtered.length} {en?'updates':'समाचार'}</p></div><div className="flex flex-wrap items-center gap-2">{mode==='news'&&<button type="button" disabled={!dailyQuizQuestions.length} title={en?'Questions from the daily edition':'दैनिक संस्करण के प्रश्न'} onClick={launchDailyQuiz} className="min-h-10 rounded-md bg-[#087f8c] px-3 text-xs font-bold text-white disabled:opacity-50">{en?'Daily quiz':'दैनिक क्विज'} ({Math.min(20,dailyQuizQuestions.length)})</button>}<div className="flex rounded-md border border-slate-200 bg-white p-0.5"><button type="button" aria-label={en?'Grid view':'ग्रिड दृश्य'} aria-pressed={viewMode==='grid'} onClick={()=>setViewMode('grid')} className={`grid h-10 w-10 place-items-center rounded ${viewMode==='grid'?'bg-sky-900 text-white':'text-sky-900'}`}><LayoutGrid className="h-4 w-4"/></button><button type="button" aria-label={en?'List view':'सूची दृश्य'} aria-pressed={viewMode==='list'} onClick={()=>setViewMode('list')} className={`grid h-10 w-10 place-items-center rounded ${viewMode==='list'?'bg-sky-900 text-white':'text-sky-900'}`}><List className="h-4 w-4"/></button></div></div></div>
         {!filtered.length && <p className="text-sm text-slate-600 p-4 bg-white rounded-xl border">{en ? 'No matching updates yet.' : 'इस चयन में अभी कोई समाचार उपलब्ध नहीं है।'}</p>}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        {readingItem&&<section id="affairs-reading-panel" tabIndex={-1} role="region" aria-label={en?'Reading mode':'पठन मोड'} className="mb-3 scroll-mt-28 rounded-xl border border-sky-200 bg-white p-4 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"><strong className="text-sky-900">{en?'Reading mode':'पठन मोड'} · {readingIndex+1}/{readingIds.length}</strong><button type="button" aria-label={en?'Close reading mode':'पठन मोड बंद करें'} onClick={()=>setReadingId(null)} className="grid h-11 w-11 place-items-center rounded-md border"><X className="h-5 w-5"/></button></div>
+          <div className="mx-auto max-w-3xl space-y-3 py-3" lang={sourceLanguage(readingItem)}>
+            <p className="text-sm text-slate-500">{periodLabel(readingItem.date,'daily',en)} · {readingItem.source}</p>
+            <h3 className="text-xl font-extrabold leading-snug text-sky-950 sm:text-2xl">{readingItem.title[sourceLanguage(readingItem)]}</h3>
+            <p className="text-base leading-relaxed text-slate-700">{readingItem.summary[sourceLanguage(readingItem)].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,'')}</p>
+            {!readingItem.automatic&&<p className="rounded-md bg-sky-50 p-3 text-sm text-sky-900">{readingItem.relevance[sourceLanguage(readingItem)]}</p>}
+            <a href={sourceLink(readingItem)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-sky-800 underline">{en?'Read original source':'मूल स्रोत पढ़ें'}<ExternalLink className="h-4 w-4"/></a>
+            <div className="flex flex-wrap gap-2"><button type="button" aria-pressed={readIds.has(readingItem.id)} onClick={()=>toggleRead(readingItem.id)} className="rounded-md border px-3 py-2 text-sm">{readIds.has(readingItem.id)?(en?'Read ✓':'पढ़ लिया ✓'):(en?'Mark read':'पढ़ा चिह्नित करें')}</button><button type="button" aria-pressed={savedNewsIds.has(readingItem.id)} onClick={()=>toggleSaved('savedNews',readingItem.id)} className="rounded-md border px-3 py-2 text-sm">{savedNewsIds.has(readingItem.id)?(en?'Saved ✓':'सहेजा ✓'):(en?'Save':'सहेजें')}</button></div>
+          </div>
+          <div className="flex justify-between gap-2 border-t border-slate-100 pt-3"><button type="button" disabled={readingIndex<=0} onClick={()=>setReadingId(readingIds[readingIndex-1])} className="rounded-md border px-3 py-2 text-sm disabled:opacity-40">{en?'Previous':'पिछला'}</button><button type="button" disabled={readingIndex>=readingIds.length-1} onClick={()=>setReadingId(readingIds[readingIndex+1])} className="rounded-md bg-sky-900 px-3 py-2 text-sm font-bold text-white disabled:opacity-40">{en?'Next news':'अगला समाचार'}</button></div>
+        </section>}
+        <div className={readingItem?'hidden':viewMode==='grid'?'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3':'grid grid-cols-1 gap-2'}>
           {filtered.slice(0,limit).map(item => {
             const label = categories.find(c=>c[0]===item.category);
+            const [TopicIcon,topicTone]=topicVisuals[item.category as keyof typeof topicVisuals]||[Newspaper,'bg-slate-100 text-slate-700'];
             const lang=sourceLanguage(item);
             const otherLang=lang==='en'?'hi':'en';
-            return <article lang={lang} key={item.id} className="min-w-0 bg-white rounded-xl border border-slate-200 border-l-[3px] border-l-sky-700 p-3 sm:p-3.5 flex flex-col gap-2">
-              <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-500">
-                <span className="px-2 py-1 rounded bg-sky-50 text-sky-800 font-semibold">{label ? label[en ? 1 : 2] : item.category}</span>
-                <div className="flex items-center gap-1"><span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{item.date}</span><button type="button" aria-label={savedNewsIds.has(item.id)?(en?'Remove saved news':'सहेजा समाचार हटाएँ'):(en?'Save news':'समाचार सहेजें')} aria-pressed={savedNewsIds.has(item.id)} onClick={()=>toggleSaved('savedNews',item.id)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-sky-800 hover:bg-sky-50"><Bookmark aria-hidden="true" className="h-4 w-4" fill={savedNewsIds.has(item.id)?'currentColor':'none'}/></button></div>
+            return <article lang={lang} key={item.id} className="min-w-0 bg-white rounded-xl border border-slate-200 border-t-[3px] border-t-sky-700 p-3 flex flex-col gap-2 shadow-sm hover:border-sky-300">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-slate-500">
+                <span className={`inline-flex min-w-0 items-center gap-1.5 rounded-md px-2 py-1 font-semibold ${topicTone}`}><TopicIcon aria-hidden="true" className="h-4 w-4 shrink-0"/>{label ? label[en ? 1 : 2] : item.category}</span>
+                <div className="flex items-center gap-1">{item.date===today&&<span className="font-extrabold text-red-700 text-[10px]">NEW</span>}<span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{periodLabel(item.date,'daily',en)}</span><button type="button" aria-label={savedNewsIds.has(item.id)?(en?'Remove saved news':'सहेजा समाचार हटाएँ'):(en?'Save news':'समाचार सहेजें')} aria-pressed={savedNewsIds.has(item.id)} onClick={()=>toggleSaved('savedNews',item.id)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-sky-800 hover:bg-sky-50"><Bookmark aria-hidden="true" className="h-4 w-4" fill={savedNewsIds.has(item.id)?'currentColor':'none'}/></button></div>
               </div>
               {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{hasDetails(item)?(en?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(en?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक')}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-snug break-words">{item.title[lang]}</h3>
+              <h3 className="text-base font-bold text-[#12396f] leading-snug break-words"><button type="button" className="text-left hover:underline focus-visible:ring-2 focus-visible:ring-sky-700" onClick={()=>{openReader(item.id);}}>{item.title[lang]}</button></h3>
               {(!item.automatic||hasDetails(item))&&<p className="text-sm text-slate-700 leading-relaxed break-words">{item.automatic?item.summary[lang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''):item.summary[lang]}</p>}
               {bilingual&&<div className="rounded-lg border border-sky-100 bg-sky-50/60 p-2.5 space-y-1" lang={otherLang}>
                 <p className="text-[11px] font-bold text-sky-800">{otherLang==='en'?'English':'हिंदी'}</p>
@@ -516,17 +576,25 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
               </div>}
               {item.eventDate && item.eventDate !== item.date && <p className="text-xs text-slate-500">{en ? 'Event date: ' : 'घटना की तारीख: '}{item.eventDate}</p>}
               {!item.automatic&&<details className="rounded-lg bg-amber-50 px-2.5 py-2 text-xs text-amber-950"><summary className="cursor-pointer font-bold">{en?'Exam relevance':'परीक्षा उपयोगिता'}</summary><p className="mt-1">{en?item.relevance.en:item.relevance.hi}</p></details>}
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2">
+              <div className="mt-auto flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2">
                 <button type="button" aria-pressed={readIds.has(item.id)} onClick={()=>toggleRead(item.id)} className={`inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-xs font-semibold ${readIds.has(item.id)?'bg-emerald-50 text-emerald-800':'text-slate-600 hover:bg-slate-100'}`}><CheckCircle2 aria-hidden="true" className="h-4 w-4"/>{readIds.has(item.id)?(en?'Read':'पढ़ लिया'):(en?'Mark read':'पढ़ा चिह्नित करें')}</button>
                 <a href={shareNewsUrl(item)} target="_blank" rel="noopener noreferrer" aria-label={en?'Share news on WhatsApp':'WhatsApp पर समाचार साझा करें'} className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-emerald-50 px-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"><Share2 aria-hidden="true" className="h-4 w-4"/>WhatsApp</a>
-                <span className="text-[11px] text-slate-500 break-words">{item.source}</span>
-                <a className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-sky-50 px-2.5 text-xs text-sky-900 font-bold hover:bg-sky-100" href={sourceLink(item)} target="_blank" rel="noopener noreferrer">{en?'Read original':'मूल समाचार पढ़ें'} <ExternalLink aria-hidden="true" className="h-3.5 w-3.5"/></a>
+                <span className="order-last w-full text-xs text-slate-500 break-words">{item.source}</span>
+                <button type="button" aria-label={en?'Reading mode':'पठन मोड'} title={en?'Reading mode':'पठन मोड'} onClick={()=>{openReader(item.id);}} className="grid h-9 w-9 place-items-center rounded-md text-sky-900 hover:bg-sky-50"><BookOpen className="h-4 w-4"/></button><a className="ml-auto inline-flex min-h-9 items-center gap-1 rounded-lg bg-sky-50 px-2.5 text-xs text-sky-900 font-bold hover:bg-sky-100" href={sourceLink(item)} target="_blank" rel="noopener noreferrer">{en?'Read original':'मूल समाचार पढ़ें'} <ExternalLink aria-hidden="true" className="h-3.5 w-3.5"/></a>
               </div>
             </article>;
           })}
         </div>
-        {filtered.length > limit && <button type="button" onClick={() => setLimit(v=>v+30)} className="block mx-auto mt-5 rounded-lg bg-sky-900 px-5 py-2 text-white text-sm font-bold">{en ? 'Load older updates' : 'पुराने समाचार देखें'}</button>}
+        {!readingItem&&filtered.length > limit && <button type="button" onClick={() => setLimit(v=>v+30)} className="block mx-auto mt-5 rounded-lg bg-sky-900 px-5 py-2 text-white text-sm font-bold">{en ? 'Load older updates' : 'पुराने समाचार देखें'}</button>}
         </>}
+        {!isGK && <details className="mt-4 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600">
+          <summary className="cursor-pointer font-bold text-sky-900">{en?'Six-month archive coverage (5 Jun – 5 Dec 2026)':'छह माह के संग्रह की स्थिति (5 जून – 5 दिसंबर 2026)'}</summary>
+          <p className="mt-2">{en?'Days represented in the selected source language, not a guarantee of every event. Updates are deduplicated; details include reviewed summaries or official excerpts.':'चुनी हुई स्रोत भाषा में उपलब्ध तिथियाँ; प्रत्येक घटना शामिल होने की गारंटी नहीं। समाचार दोहराव रहित हैं; विवरण में समीक्षित सारांश या मूल विज्ञप्ति के अंश हैं।'}</p>
+          <div className="mt-2 overflow-x-auto"><table className="w-full text-left tabular-nums">
+            <thead><tr className="border-b"><th className="py-1">{en?'Month':'माह'}</th><th>{en?'Days covered':'उपलब्ध दिन'}</th><th>{en?'Updates':'समाचार'}</th><th>{en?'With details':'विवरण सहित'}</th></tr></thead>
+            <tbody>{archiveCoverage.map(m=><tr key={m.key} className="border-b last:border-0"><td className="py-1">{periodLabel(m.key,'monthly',en)}</td><td>{m.days}/{m.expected}</td><td>{m.updates}</td><td>{m.details}</td></tr>)}</tbody>
+          </table></div>
+        </details>}
       </div>
     </section>
   );

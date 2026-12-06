@@ -1,9 +1,11 @@
+import automationStatus from '../data/currentAffairsStatus.json';
 import React from 'react';
 import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
 import { AUTOMATIC_QUESTIONS } from '../data/automaticAwareness';
 import { DAILY_AFFAIRS } from '../data/dailyCurrentAffairs';
 import { GK_ENTRIES } from '../data/generalAwareness';
 import { OBSERVANCE_GK } from '../data/observanceGK';
+const formatAutomationTime=(value:string|null,locale:string='en-IN')=>value?new Intl.DateTimeFormat(locale,{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date(value)):'—';
 const repo='https://github.com/tcoe96096/krishansironline';
 const workflow=repo+'/actions/workflows/current-affairs-rss.yml';
 const variables=repo+'/settings/variables/actions';
@@ -41,7 +43,7 @@ export function AdminCurrentAffairsAutomation({demoMode=false}:{demoMode?:boolea
  return <section className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 space-y-4" aria-label="Current Affairs & General Awareness automation">
   <header><h2 className="text-lg font-extrabold text-slate-900">Current Affairs &amp; General Awareness</h2><p className="text-xs text-slate-600 mt-1">Independent automation · GitHub Pages · No OpenAI API</p></header>
   <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">{metrics.map(([label,value])=><div key={label} className="rounded-lg border border-slate-200 bg-slate-50 p-3"><p className="text-xs text-slate-600">{label}</p><p className="text-xl font-bold text-sky-900">{demoMode?'—':value}</p></div>)}</div>
-  <dl className="grid grid-cols-2 gap-2 text-sm"><dt className="text-slate-600">Scheduled time</dt><dd className="font-bold">07:00 IST (daily)</dd><dt className="text-slate-600">Latest published source date</dt><dd className="font-bold">{demoMode?'—':latest||'No records'}</dd><dt className="text-slate-600">Control status</dt><dd>Verify in GitHub settings</dd></dl>
+  <dl className="grid grid-cols-2 gap-2 text-sm"><dt className="text-slate-600">Scheduled time</dt><dd className="font-bold">07:00 IST (daily)</dd><dt className="text-slate-600">Latest published source date</dt><dd className="font-bold">{demoMode?'—':latest||'No records'}</dd><dt className="text-slate-600">Last successful collection (IST)</dt><dd className="font-bold">{demoMode?'—':formatAutomationTime(automationStatus.lastSuccessfulAt)}</dd><dt className="text-slate-600">Latest attempt (IST)</dt><dd>{demoMode?'—':formatAutomationTime(automationStatus.lastAttemptAt)}{!demoMode&&' · '+automationStatus.status}</dd><dt className="text-slate-600">Control status</dt><dd>Verify in GitHub settings</dd></dl>
   {!demoMode&&<details open className="rounded-xl border border-slate-200 p-3 space-y-3">
    <summary className="font-bold text-sm cursor-pointer">Archive coverage &amp; content quality</summary>
    <dl className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
@@ -51,7 +53,7 @@ export function AdminCurrentAffairsAutomation({demoMode=false}:{demoMode?:boolea
    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">{coverage.months.map(([month,count])=><div key={month} className="border rounded p-2 text-xs flex justify-between"><span>{month}</span><strong>{count}</strong></div>)}</div>
    <p className="text-xs text-slate-600">Source-link groups merge known language pairs only; they are not a count of distinct events. Excerpts are short official source passages, not reviewed analytical summaries. Experimental machine translation is not displayed.</p>
   </details>}
-  <p className="text-xs text-slate-600">Counts reflect the published website bundle, not the current live workflow state. Latest source date is not the last execution time.</p>
+  <p className="text-xs text-slate-600">Counts and automation timestamps reflect the published website bundle. The latest source date is separate from the last successful collection time.</p>
   {!demoMode&&<><div className="flex flex-wrap gap-2">
    <a href={workflow} target="_blank" rel="noopener noreferrer" className={linkClass}>Update Now / Run workflow ↗</a>
    <a href={variables} target="_blank" rel="noopener noreferrer" className={linkClass}>ON / OFF Settings ↗</a>

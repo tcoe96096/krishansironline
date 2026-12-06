@@ -7,10 +7,10 @@ import { learningLinks, infoLinks, publicHref, SUPPORT_EMAIL } from '../data/pub
 
 interface FooterProps { onNavigate: (section: string) => void; }
 const groups = [
-  {en:'Quick Links',hi:'त्वरित लिंक',ids:['home','classes','tests','materials','exams','affairs','polity']},
-  {en:'Student & Teacher Support',hi:'विद्यार्थी एवं शिक्षक सहायता',ids:['studentDashboard','teacher','results','help','examPolicy','feedback','grievance']},
+  {en:'Quick Links',hi:'त्वरित लिंक',ids:['home','classes','tests','materials','exams','affairs']},
+  {en:'Student & Teacher Support',hi:'विद्यार्थी एवं शिक्षक सहायता',ids:['studentDashboard','teacher','results','examPolicy']},
   {en:'Legal & Privacy',hi:'कानूनी एवं गोपनीयता',ids:['privacy','terms','childSafety','disclaimer','copyright','cookies','dataDeletion']},
-  {en:'About & Contact',hi:'परिचय एवं संपर्क',ids:['about','contact','accessibility','sitemap']},
+  {en:'About & Contact',hi:'परिचय एवं संपर्क',ids:['about','contact','help','feedback','grievance','accessibility','sitemap']},
 ];
 export const Footer: React.FC<FooterProps> = () => {
   const {language} = useLanguage();

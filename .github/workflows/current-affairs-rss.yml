@@ -48,8 +48,42 @@ jobs:
         id: daily_save
         if: steps.daily.outcome == 'success'
         run: bash scripts/publish_current_affairs.sh
+      - name: Record daily collection and save status
+        id: daily_status
+        if: always() && !cancelled()
+        env:
+          DAILY_OUTCOME: ${{ steps.daily.outcome }}
+          SAVE_OUTCOME: ${{ steps.daily_save.outcome }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth=1 origin main
+            git checkout --detach --force FETCH_HEAD
+            python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          path = Path("src/data/currentAffairsStatus.json")
+          old = json.loads(path.read_text()) if path.exists() else {}
+          now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+          ok = os.environ.get("DAILY_OUTCOME") == "success" and os.environ.get("SAVE_OUTCOME") == "success"
+          result = {"lastAttemptAt": now, "lastSuccessfulAt": now if ok else old.get("lastSuccessfulAt"),
+                    "status": "success" if ok else "failure", "runId": os.environ["GITHUB_RUN_ID"]}
+          path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+          PY
+            git add src/data/currentAffairsStatus.json
+            git commit -m "Record current affairs collection status"
+            if git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
       - name: Publish fresh daily releases before historical work
-        if: steps.daily_save.outputs.changed == 'true'
+        if: always() && !cancelled() && (steps.daily_save.outputs.changed == 'true' || steps.daily_status.outputs.changed == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AdminHomeSlider } from './AdminHomeSlider';
 import { getWebsiteConfigVersions, publishWebsiteConfig, saveWebsiteConfigDraft, type WebsiteConfigVersion } from '../services/siteConfigService';
 import {
   Eye, Monitor, Smartphone, Save, RotateCcw, Send, Globe, Image,
@@ -6,7 +7,7 @@ import {
   ChevronRight, Info, PanelsTopLeft
 } from 'lucide-react';
 
-type EditorTab = 'hero' | 'header' | 'sections' | 'design';
+type EditorTab = 'hero' | 'slider' | 'header' | 'sections' | 'design';
 type LanguageTab = 'en' | 'hi';
 type SectionKey = 'notices' | 'studentDashboard' | 'quickAccess' | 'pathways' | 'classes' | 'learningHubs' | 'teacher' | 'doubtDesk';
 
@@ -60,12 +61,14 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
     primaryCtaHi: 'टेस्ट देखें',
     secondaryCtaEn: 'Study Materials',
     secondaryCtaHi: 'अध्ययन सामग्री',
+    sliderConfig: '',
   });
   const [header, setHeader] = useState({
     ticker: 'FREE Online Learning • Classes 6–12 • Competitive Exams',
     brand: 'Krishan Sir',
     subBrand: 'Online Learning',
     footer: 'Learn • Practice • Improve • Succeed',
+    aboutMissionEn: '', aboutMissionHi: '', aboutTeamEn: '', aboutTeamHi: '', supportIntroEn: '', supportIntroHi: '',
   });
   const [sections, setSections] = useState<Record<SectionKey, boolean>>({
     notices: true, studentDashboard: true, quickAccess: true, pathways: true,
@@ -187,8 +190,9 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
       taglineHi: 'आत्मविश्वास से सीखें। उद्देश्य के साथ तैयारी करें। उत्कृष्टता के साथ सफलता पाएँ।',
       primaryCtaEn: 'Explore Tests', primaryCtaHi: 'टेस्ट देखें',
       secondaryCtaEn: 'Study Materials', secondaryCtaHi: 'अध्ययन सामग्री',
+      sliderConfig: hero.sliderConfig,
     });
-    setHeader({ ticker: 'FREE Online Learning • Classes 6–12 • Competitive Exams', brand: 'Krishan Sir', subBrand: 'Online Learning', footer: 'Learn • Practice • Improve • Succeed' });
+    setHeader({ ticker: 'FREE Online Learning • Classes 6–12 • Competitive Exams', brand: 'Krishan Sir', subBrand: 'Online Learning', footer: 'Learn • Practice • Improve • Succeed', aboutMissionEn: '', aboutMissionHi: '', aboutTeamEn: '', aboutTeamHi: '', supportIntroEn: '', supportIntroHi: '' });
     setSections({ notices: true, studentDashboard: true, quickAccess: true, pathways: true, classes: true, learningHubs: true, teacher: true, doubtDesk: true });
     setPalette('navy');
     setDraftId(null);
@@ -207,6 +211,7 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
 
   const tabs: { id: EditorTab; label: string; icon: React.ElementType }[] = [
     { id: 'hero', label: 'Homepage Hero', icon: Type },
+    { id: 'slider', label: 'Homepage Slider', icon: Image },
     { id: 'header', label: 'Header & Footer', icon: PanelsTopLeft },
     { id: 'sections', label: 'Homepage Sections', icon: LayoutTemplate },
     { id: 'design', label: 'Design Settings', icon: Palette },
@@ -255,12 +260,21 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
               </div>
             </>}
 
+            {tab === 'slider' && <AdminHomeSlider value={hero.sliderConfig} onChange={value=>updateHero('sliderConfig',value)} disabled={demoMode||!backendReady||saving||publishing} />}
+
             {tab === 'header' && <>
               <div className="rounded-xl bg-sky-50 px-3 py-2 text-xs leading-5 text-sky-900">Announcement bar, website name, subtitle और footer tagline Publish के बाद Live website पर लागू होंगे।</div>
               {field('Announcement Bar', header.ticker, (value) => updateHeader('ticker', value))}
               {field('Website Name', header.brand, (value) => updateHeader('brand', value))}
               {field('Brand Subtitle', header.subBrand, (value) => updateHeader('subBrand', value))}
               {field('Footer Tagline', header.footer, (value) => updateHeader('footer', value))}
+              <div className="border-t border-slate-200 pt-3"><h3 className="text-sm font-bold text-sky-900">About & Support — bilingual content</h3><p className="mt-1 text-xs text-slate-500">Blank fields retain the existing default content. Save Draft and Publish Live to apply changes.</p></div>
+              {field('Vision & Mission (English)', header.aboutMissionEn, value=>updateHeader('aboutMissionEn',value))}
+              {field('Vision & Mission (Hindi)', header.aboutMissionHi, value=>updateHeader('aboutMissionHi',value))}
+              {field('Academic Team (English)', header.aboutTeamEn, value=>updateHeader('aboutTeamEn',value))}
+              {field('Academic Team (Hindi)', header.aboutTeamHi, value=>updateHeader('aboutTeamHi',value))}
+              {field('Support Introduction (English)', header.supportIntroEn, value=>updateHeader('supportIntroEn',value))}
+              {field('Support Introduction (Hindi)', header.supportIntroHi, value=>updateHeader('supportIntroHi',value))}
               <div className="rounded-xl border border-dashed border-slate-200 p-4"><div className="flex items-center gap-2 text-xs font-bold text-slate-700"><Image className="h-4 w-4" />Logo & Teacher Image</div><p className="mt-1 text-xs leading-5 text-slate-500">वर्तमान वेबसाइट की logo और teacher image सुरक्षित रखी गई हैं। नया upload तब जोड़ा जाएगा जब approved file-storage workflow तैयार होगा।</p></div>
             </>}
 
