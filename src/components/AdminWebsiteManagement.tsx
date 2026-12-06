@@ -190,6 +190,7 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
       taglineHi: 'आत्मविश्वास से सीखें। उद्देश्य के साथ तैयारी करें। उत्कृष्टता के साथ सफलता पाएँ।',
       primaryCtaEn: 'Explore Tests', primaryCtaHi: 'टेस्ट देखें',
       secondaryCtaEn: 'Study Materials', secondaryCtaHi: 'अध्ययन सामग्री',
+      sliderConfig: hero.sliderConfig,
     });
     setHeader({ ticker: 'FREE Online Learning • Classes 6–12 • Competitive Exams', brand: 'Krishan Sir', subBrand: 'Online Learning', footer: 'Learn • Practice • Improve • Succeed', aboutMissionEn: '', aboutMissionHi: '', aboutTeamEn: '', aboutTeamHi: '', supportIntroEn: '', supportIntroHi: '' });
     setSections({ notices: true, studentDashboard: true, quickAccess: true, pathways: true, classes: true, learningHubs: true, teacher: true, doubtDesk: true });
