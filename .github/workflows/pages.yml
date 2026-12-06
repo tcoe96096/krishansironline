@@ -72,6 +72,26 @@ jobs:
           grep -R -F -q --include='*.js' 'Register with Google' dist/assets
           echo "Google student registration entry is present in the production bundle."
 
+      - name: Publish current affairs edition metadata
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          def rows(file, name):
+              text = Path(file).read_text(encoding="utf-8")
+              match = re.search(r"export const " + name + r": [^\n]+ = (\[[\s\S]*\]);\s*$", text)
+              if not match:
+                  raise ValueError("Current affairs data format not recognized: " + file)
+              return json.loads(match.group(1))
+          automatic = rows("src/data/automaticCurrentAffairs.ts", "AUTOMATIC_AFFAIRS")
+          reviewed = rows("src/data/dailyCurrentAffairs.ts", "DAILY_AFFAIRS")
+          Path("dist/current-affairs-edition.json").write_text(json.dumps({
+              "automaticCount": len(automatic),
+              "reviewedCount": len(reviewed),
+              "latestSourceDate": max((row["date"] for row in automatic + reviewed), default=None)
+          }) + "\n", encoding="utf-8")
+          PY
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
