@@ -174,10 +174,10 @@ try{
  await directory.getByLabel('Assignment class',{exact:true}).selectOption('11');
  await directory.getByLabel('Assignment subject',{exact:true}).selectOption('Political Science');
  await directory.getByRole('button',{name:'Add scope',exact:true}).click();
- await directory.getByRole('button',{name:'Assign class 11 · Political Science',exact:true}).click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
+ await directory.getByRole('button',{name:'Assign class 11 · Political Science · materials.draft',exact:true}).click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
  await directory.getByRole('button',{name:'Review profile and access',exact:true}).click();
  await directory.getByLabel('Decision reason').fill('Revoke the assignment for a work change');
- await directory.getByRole('button',{name:'Revoke assignment',exact:true}).last().click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
+ await directory.getByRole('button',{name:'Revoke materials.draft',exact:true}).last().click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
  assert.equal(writes.at(-1).args.p_action,'revoke');
  await directory.getByRole('button',{name:'Review profile and access',exact:true}).click();
  await directory.getByLabel('Decision reason').fill('Access suspended for role review');
