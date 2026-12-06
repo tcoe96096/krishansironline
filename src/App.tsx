@@ -624,11 +624,21 @@ const MainApp: React.FC = () => {
                       {lvl:'11',dark:'#751b46',light:'#c74880',accent:'#ffb4cf',Icon:Atom},
                       {lvl:'12',dark:'#25215f',light:'#5b58aa',accent:'#c6baff',Icon:Telescope},
                     ] as const).map(({lvl,dark,light,accent,Icon})=>(
-                      <div key={lvl} className="relative min-w-0 pt-1 pb-3" style={{filter:'drop-shadow(0 8px 7px rgba(25,54,90,.18))'}}>
+                      <div key={lvl} className="group relative min-w-0 pt-1 pb-3" style={{filter:'drop-shadow(0 8px 7px rgba(25,54,90,.18))',perspective:'900px'}}>
+                        <a href={basePath+pageToPath.classes+'?class='+encodeURIComponent(lvl)} aria-label={(language==='en'?'Open Class ':'कक्षा खोलें ')+lvl} className="absolute inset-0 z-20 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-800" onClick={event=>{
+                          if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+                          event.preventDefault();
+                          const cover=event.currentTarget.parentElement?.querySelector<HTMLElement>('[data-class-book-cover]');
+                          if(!cover||window.matchMedia('(prefers-reduced-motion: reduce)').matches||typeof cover.animate!=='function'){navigateTo('classes',lvl);return;}
+                          if(cover.dataset.opening==='true')return;
+                          cover.dataset.opening='true';
+                          const animation=cover.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-22deg)',offset:0.7},{transform:'rotateY(-16deg)'}],{duration:220,easing:'ease-out',fill:'forwards'});
+                          void animation.finished.then(()=>{if(cover.isConnected)navigateTo('classes',lvl);}).catch(()=>{delete cover.dataset.opening;});
+                        }} />
                         <div aria-hidden="true" className="absolute inset-x-0 bottom-2 h-8 rounded-[8px]" style={{background:dark}}/>
                         <div aria-hidden="true" className="absolute bottom-[11px] left-3 right-1.5 h-[15px] rounded-l-md rounded-r-sm border-y border-[#dbbd8d]" style={{background:'repeating-linear-gradient(0deg,#f4e1bd 0px,#f4e1bd 2px,#d9bc89 3px,#fff1d3 4px)'}}/>
                         <div aria-hidden="true" className="absolute bottom-0 left-[24%] z-10 h-6 w-4" style={{background:accent,clipPath:'polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)'}}/>
-                        <div className="relative z-[1] mb-3 flex min-h-[210px] flex-col items-center overflow-hidden rounded-l-[10px] rounded-r-md border border-white/20 px-2 pb-4 pl-4 pt-4 text-center sm:min-h-[235px] lg:min-h-[225px]" style={{background:'linear-gradient(140deg,'+light+' 0%,'+dark+' 100%)',boxShadow:'inset 2px 2px 5px rgba(255,255,255,.22), inset -3px -3px 8px rgba(0,0,0,.2)'}}>
+                        <div data-class-book-cover className="relative z-[1] origin-left mb-3 flex min-h-[210px] flex-col items-center overflow-hidden rounded-l-[10px] rounded-r-md border border-white/20 px-2 pb-4 pl-4 pt-4 text-center sm:min-h-[235px] lg:min-h-[225px]" style={{background:'linear-gradient(140deg,'+light+' 0%,'+dark+' 100%)',boxShadow:'inset 2px 2px 5px rgba(255,255,255,.22), inset -3px -3px 8px rgba(0,0,0,.2)'}}>
                           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-3 rounded-l-[10px]" style={{background:'linear-gradient(90deg,'+dark+',rgba(255,255,255,.18),'+dark+')',boxShadow:'2px 0 3px rgba(0,0,0,.2)'}}/>
                           <div aria-hidden="true" className="pointer-events-none absolute left-0 top-5 h-2.5 w-3 border-y-2" style={{borderColor:accent}}/>
                           <div aria-hidden="true" className="pointer-events-none absolute bottom-5 left-0 h-2.5 w-3 border-y-2" style={{borderColor:accent}}/>
@@ -640,11 +650,12 @@ const MainApp: React.FC = () => {
                             <Icon className="relative h-12 w-12 drop-shadow-md sm:h-14 sm:w-14" strokeWidth={1.7} style={{color:accent}}/>
                             <Sparkles className="absolute right-[12%] top-0 h-4 w-4 text-white/80"/>
                           </div>
-                          <div className="relative mt-auto flex w-full flex-wrap justify-center gap-1">
+                          <div aria-hidden="true" className="mt-auto min-h-8 w-full"/>
+                        </div>
+                        <div className="absolute inset-x-2 bottom-[40px] left-4 z-30 flex flex-wrap justify-center gap-1">
                             <button type="button" onClick={()=>handleClassAction(lvl,'materials')} aria-label={(language==='en'?'Notes for Class ':'कक्षा के नोट्स ')+lvl} className="inline-flex min-h-8 flex-1 items-center justify-center gap-0.5 rounded-full bg-[#f2f8ff] px-1.5 py-1 text-[10px] font-bold text-sky-950 shadow-sm hover:bg-sky-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true"/>{language==='en'?'Notes':'नोट्स'}</button>
                             <button type="button" onClick={()=>handleClassAction(lvl,'tests')} aria-label={(language==='en'?'Tests for Class ':'कक्षा के टेस्ट ')+lvl} className="inline-flex min-h-8 flex-1 items-center justify-center gap-0.5 rounded-full bg-[#fff0d1] px-1.5 py-1 text-[10px] font-bold text-amber-950 shadow-sm hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><ClipboardCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true"/>{language==='en'?'Tests':'टेस्ट'}</button>
                           </div>
-                        </div>
                       </div>
                     ))}
                   </div>
