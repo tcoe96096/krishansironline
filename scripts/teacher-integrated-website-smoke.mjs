@@ -10,7 +10,7 @@ const teacherRpcRequests=[];
 page.on('request',req=>{if(req.url().includes('/rpc/teacher_v2_'))teacherRpcRequests.push(req.url());});
 try{
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
- const headerTeacher=page.getByRole('button',{name:'Teacher Management'}).first();
+ const headerTeacher=page.getByRole('button',{name:'Teacher',exact:true});
  await headerTeacher.waitFor({state:'visible'});
  await headerTeacher.click();
  assert.equal(new URL(page.url()).pathname,'/teacher/','Header must route inside the main website');
@@ -37,7 +37,8 @@ try{
  assert.deepEqual(teacherRpcRequests,[],'Disabled beta must not access Teacher v2 backend');
  await page.setViewportSize({width:390,height:844});
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
- await page.getByRole('button',{name:'Teacher Management'}).first().click();
+ await page.getByRole('button',{name:'Navigation menu',exact:true}).click();
+ await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Teacher Portal',exact:true}).click();
  assert.equal(new URL(page.url()).pathname,'/teacher/','Mobile Teacher access stays in main website');
  console.log('PASS: existing KSOL header, Teacher Registration/Login/Dashboard direct routes, disabled permissions, student and admin routes, mobile navigation (no real backend).');
 }finally{await browser.close();}
