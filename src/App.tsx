@@ -82,6 +82,19 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const [hovered,setHovered]=useState(false);
   const [focused,setFocused]=useState(false);
   const [failedImages,setFailedImages]=useState<Record<string,boolean>>({});
+  const [dailyQuestion,setDailyQuestion]=useState<import('./data/generalAwareness').GKEntry|null>(null);
+  const [dailyAnswer,setDailyAnswer]=useState<number|null>(null);
+  useEffect(()=>{
+    let active=true;
+    void import('./data/generalAwareness').then(({GK_ENTRIES})=>{
+      if(!active)return;
+      const day=Math.floor((Date.now()+330*60000)/86400000);
+      const available=GK_ENTRIES.filter(q=>q.options.length===4&&q.correct>=0&&q.correct<4&&q.question.en&&q.question.hi);
+      if(available.length)setDailyQuestion(available[day%available.length]);
+    }).catch(()=>{});
+    return()=>{active=false;};
+  },[]);
+
   useEffect(()=>{
     let active=true;
     const controller=new AbortController();
@@ -159,10 +172,19 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
             </div>
           </div>
         </div>
-        <div className="min-w-0 border-t border-[#dfd2ef] py-2.5 lg:border-l lg:border-t-0 lg:px-4">
-          <div className="mb-1 flex items-center justify-between gap-2"><h3 className="text-sm font-extrabold uppercase tracking-wide text-[#602496]">{t('Latest Headlines','नवीनतम समाचार')}</h3><button type="button" onClick={()=>onOpen('daily')} className={'text-xs font-bold text-[#793bb0] hover:underline '+focus}>{t('View all','सभी देखें')} →</button></div>
-          {headlines.map((item,i)=><button key={item.id} type="button" onClick={()=>setSelected(i)} aria-pressed={selected===i} className={'flex w-full min-w-0 items-start gap-2 border-b border-[#e8dff1] px-1.5 py-2 text-left last:border-b-0 hover:bg-[#eee3f8] '+(selected===i?'bg-[#eee3f8]':'')+' '+focus}><span className={'mt-0.5 shrink-0 text-xs font-extrabold '+(selected===i?'text-[#793bb0]':'text-slate-500')}>0{i+1}</span><span className="min-w-0 flex-1"><span className="block text-[10px] font-semibold text-[#602496]">{categoryLabel(item.category)} · {dateLabel(item.date)}</span><span className="block line-clamp-2 text-[13px] font-semibold leading-snug text-[#35095b]">{item.title[languageOf(item)]}</span></span><ChevronRight className="mt-2 h-4 w-4 shrink-0 text-[#793bb0]" aria-hidden="true"/></button>)}
-          {!headlines.length&&<p className="py-4 text-xs text-slate-600">{t('Browse available editions.','उपलब्ध संस्करण देखें।')}</p>}
+        <div className="min-w-0 border-t border-[#dfd2ef] py-1.5 lg:border-l lg:border-t-0 lg:px-3">
+          <div className="mb-1.5 flex items-center justify-between gap-2 border-b border-[#dfd2ef] pb-1.5"><h3 className="flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wide text-[#602496]"><Brain aria-hidden="true" className="h-4 w-4 shrink-0 text-[#c44708]"/>{t('Daily GK Challenge','आज का ज्ञान प्रश्न')}</h3><span className="shrink-0 text-[10px] font-bold text-[#a13b0d]">{t('1 question','1 प्रश्न')}</span></div>
+          {dailyQuestion?<div className="min-w-0">
+            <div className="mb-1 text-[10px] font-semibold text-[#793bb0]">{categoryLabel(dailyQuestion.category)} · {t('Daily practice','दैनिक अभ्यास')}</div>
+            <h4 className="mb-1.5 text-sm font-bold leading-snug text-[#35095b]">{dailyQuestion.question[lang]}</h4>
+            <div className="divide-y divide-[#e8dff1]">
+              {dailyQuestion.options.map((option,i)=><button key={i} type="button" disabled={dailyAnswer!==null} onClick={()=>setDailyAnswer(i)} className={'flex min-h-8 w-full items-center gap-2 px-1 py-1 text-left text-xs leading-snug '+(dailyAnswer!==null&&i===dailyQuestion.correct?'bg-emerald-50 font-bold text-emerald-800':dailyAnswer===i?'bg-red-50 text-red-800':'text-slate-700 hover:bg-[#eee3f8]')+' '+focus}><span className="flex h-5 w-5 shrink-0 items-center justify-center border border-current text-[10px] font-bold">{String.fromCharCode(65+i)}</span><span className="min-w-0 flex-1">{option[lang]}</span>{dailyAnswer!==null&&i===dailyQuestion.correct&&<span aria-hidden="true">✓</span>}</button>)}
+            </div>
+            <div aria-live="polite" className="mt-1.5 min-h-[50px] text-xs leading-snug text-slate-600">
+              {dailyAnswer===null?<p>{t('Select an answer to reveal the explanation.','उत्तर चुनें और उसकी व्याख्या देखें।')}</p>:<><p className={'font-bold '+(dailyAnswer===dailyQuestion.correct?'text-emerald-800':'text-red-700')}>{dailyAnswer===dailyQuestion.correct?t('Correct answer!','सही उत्तर!'):t('Correct answer: ','सही उत्तर: ')+dailyQuestion.options[dailyQuestion.correct][lang]}</p><p className="mt-0.5">{dailyQuestion.explanation[lang]}</p><a href={dailyQuestion.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-0.5 inline-block text-[10px] font-semibold text-[#793bb0] underline">{dailyQuestion.source}</a></>}
+            </div>
+            <button type="button" onClick={()=>onOpen('mcq')} className={'mt-1 inline-flex items-center gap-1 border-b border-[#c44708] text-xs font-bold text-[#a13b0d] '+focus}>{t('Practice more questions','और प्रश्न हल करें')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5"/></button>
+          </div>:<p className="py-3 text-xs text-slate-600">{t('Explore the general knowledge question bank.','सामान्य ज्ञान प्रश्न बैंक देखें।')} <button type="button" onClick={()=>onOpen('mcq')} className="font-bold text-[#793bb0] underline">{t('Open','खोलें')}</button></p>}
         </div>
         <nav aria-label={t('Knowledge sections','ज्ञान अनुभाग')} className="grid grid-cols-3 border-t border-[#dfd2ef] py-2 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-3">
           {modules.map(({key,Icon,label,detail,tone})=><button key={label} type="button" onClick={()=>onOpen(key)} className={'flex min-w-0 flex-col items-center justify-center gap-1 border-r border-[#dfd2ef] px-1 py-3 text-center last:border-r-0 hover:bg-[#f0e6fa] lg:flex-row lg:justify-start lg:gap-3 lg:border-b lg:border-r-0 lg:px-2 lg:text-left lg:last:border-b-0 '+focus}><Icon aria-hidden="true" className={'h-6 w-6 shrink-0 '+tone}/><span className="min-w-0"><span className="block text-xs font-extrabold leading-tight sm:text-sm">{label}</span><span className="block text-[10px] leading-tight text-slate-600">{detail}</span></span><ArrowUpRight aria-hidden="true" className="ml-auto hidden h-4 w-4 shrink-0 text-[#793bb0] lg:block"/></button>)}
@@ -437,6 +459,9 @@ const MainApp: React.FC = () => {
 
 
 
+            {/* Current Affairs & GK — directly before Quick Access */}
+            {homeSections.learningHubs !== false && <HomeKnowledgeHub en={language==='en'} onOpen={section=>navigateTo('affairs',section)} />}
+
                         {/* 8 Quick Access Cards to Dedicated Pages */}
 {homeSections.quickAccess !== false && (
             <QuickAccessCards onNavigate={navigateTo} />
@@ -537,8 +562,7 @@ const MainApp: React.FC = () => {
               </section>
             )}
 
-                        {/* Current Affairs & GK — replaces the entire former learning-hubs frame */}
-            {homeSections.learningHubs !== false && <HomeKnowledgeHub en={language==='en'} onOpen={section=>navigateTo('affairs',section)} />}
+
 
             {/* Original Welcome and teacher profile, independent of poster carousel */}
             {homeSections.teacher !== false ? (
