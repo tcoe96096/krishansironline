@@ -1,11 +1,11 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { CheckCircle2, Award, BookOpen, ArrowUpRight, Sparkles } from 'lucide-react';
+import { CheckCircle2, Award, BookOpen, Sparkles } from 'lucide-react';
 import { type WebsiteConfig } from '../services/siteConfigService';
 
 interface WelcomeProps { onNavigate: (section: string) => void; config?: WebsiteConfig|null; secondaryHeading?: boolean; }
 
-export const OriginalWelcomeFrame: React.FC<WelcomeProps> = ({ onNavigate, config: siteConfig, secondaryHeading = false }) => {
+export const OriginalWelcomeFrame: React.FC<WelcomeProps> = ({ config: siteConfig, secondaryHeading = false }) => {
   const { language } = useLanguage();
   const en = language === 'en';
   const Heading = secondaryHeading ? 'h2' : 'h1';
@@ -16,11 +16,7 @@ export const OriginalWelcomeFrame: React.FC<WelcomeProps> = ({ onNavigate, confi
   const shortQualifications = en
     ? ['M.A. Political Science', 'M.Phil.', 'UGC NET – Political Science (2×)', 'UGC NET – Education', 'B.Ed. • M.Ed.', 'CTET (Both Levels) • HTET']
     : ['एम.ए. राजनीति विज्ञान', 'एम.फिल.', 'UGC NET – राजनीति विज्ञान (2 बार)', 'UGC NET – शिक्षा', 'बी.एड. • एम.एड.', 'CTET (दोनों स्तर) • HTET'];
-  const heroButtons = [
-    { label: copy(en ? 'primaryCtaEn' : 'primaryCtaHi', en ? 'Explore Tests' : 'टेस्ट देखें'), section: 'tests', hint: en ? 'Practice & assess' : 'अभ्यास और मूल्यांकन' },
-    { label: copy(en ? 'secondaryCtaEn' : 'secondaryCtaHi', en ? 'Study Materials' : 'अध्ययन सामग्री'), section: 'materials', hint: en ? 'Notes, MCQs & PDFs' : 'नोट्स, MCQs और PDF' },
-    { label: en ? 'About Teacher' : 'शिक्षक परिचय', section: 'about', hint: en ? 'Meet your educator' : 'शिक्षक से परिचय' },
-  ];
+
 
   return (
     <section className="relative isolate overflow-hidden border-b border-[#dce7f2]" style={{ backgroundColor: palette.soft }}>
@@ -42,14 +38,6 @@ export const OriginalWelcomeFrame: React.FC<WelcomeProps> = ({ onNavigate, confi
             <p className="pt-1 text-[12px] sm:text-sm font-semibold text-[#17477e]">{copy(en ? 'taglineEn' : 'taglineHi', en ? 'Learn with Confidence. Prepare with Purpose. Achieve with Excellence.' : 'आत्मविश्वास से सीखें। उद्देश्य के साथ तैयारी करें। उत्कृष्टता के साथ सफलता पाएँ।')}</p>
           </div>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">{benefits.map((item) => <span key={item} className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700"><CheckCircle2 className="w-4 h-4 text-emerald-600" />{item}</span>)}</div>
-          <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl">
-            {heroButtons.map(({label, section, hint}, index) => (
-              <button key={section} onClick={() => onNavigate(section)} className={`group min-h-[86px] w-full rounded-2xl border px-4 py-4 text-left shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70 ${index === 0 ? 'border-[#0b3979] bg-[#0b3979] text-white' : 'border-[#d7e3ef] bg-white/95 text-[#12396f] hover:border-[#8eb8d8]'}`}>
-                <span className="flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold">{label}<ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
-                <span className={`mt-1 block text-[10px] sm:text-[11px] font-medium ${index === 0 ? 'text-blue-100' : 'text-slate-500'}`}>{hint}</span>
-              </button>
-            ))}
-          </div>
         </div>
 
         <div className="lg:col-span-5 relative z-10 flex justify-center lg:justify-end">
