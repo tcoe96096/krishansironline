@@ -633,13 +633,11 @@ const MainApp: React.FC = () => {
                           if(cover.dataset.opening==='true')return;
                           cover.dataset.opening='true';
                           const book=event.currentTarget.parentElement;
-                          const bounds=cover.getBoundingClientRect();
-                          const openRight=bounds.left<bounds.width+8;
-                          cover.style.transformOrigin=openRight?'right center':'left center';
+                          cover.style.transformOrigin='left center';
                           if(book)book.style.zIndex='40';
                           const controls=book?.querySelector<HTMLElement>('[data-class-book-actions]');
                           if(controls)controls.style.visibility='hidden';
-                          const angle=openRight?180:-180;
+                          const angle=-180;
                           const animation=cover.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+angle+'deg)',offset:0.78},{transform:'rotateY('+angle+'deg)'}],{duration:520,easing:'linear',fill:'forwards'});
                           void animation.finished.then(()=>{if(cover.isConnected)navigateTo('classes',lvl);}).catch(()=>{delete cover.dataset.opening;if(book)book.style.zIndex='';if(controls)controls.style.visibility='';});
                         }} />
