@@ -92,6 +92,11 @@ jobs:
           }) + "\n", encoding="utf-8")
           PY
 
+      - name: Publish daily source highlights and photo metadata
+        run: |
+          python3 scripts/publish_current_affairs_highlights.py --self-test
+          python3 scripts/publish_current_affairs_highlights.py
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
