@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { requireSupabase } from '../lib/supabase';
 import { Bell, Calendar, ExternalLink, Presentation as PresentationIcon, Play, Pause, ChevronLeft, ChevronRight, Maximize, Activity, Clock, ClipboardCheck } from 'lucide-react';
-import { fetchSlide, materialFormat, type Presentation } from '../services/presentationService';
+import { fetchSlide, type Presentation } from '../services/presentationService';
 import { PresentationViewer } from './PresentationLibrary';
 
 interface NoticeBoardProps {
@@ -66,36 +66,34 @@ const LatestTestLaunches: React.FC = () => {
   const renderTest = (test: LaunchTest, isNew: boolean) => (
     <li key={test.id} className="relative min-w-0 border-l-2 border-sky-200 pl-5 last:border-transparent">
       <span aria-hidden="true" className="absolute -left-[7px] top-5 h-3 w-3 rounded-full border-2 border-white bg-teal-600 ring-1 ring-teal-600"/>
-      <a href={testHref(test)} className="group block min-w-0 rounded-sm py-3 pl-1 pr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 hover:bg-sky-50/60">
+      <a href={testHref(test)} className="group block min-w-0 rounded-sm py-2 pl-1 pr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 hover:bg-sky-50/60">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-teal-800">
           <span>{test.audience_type==='competitive'?test.target_exam:'Class '+test.class_level} · {test.subject}</span>
           {isNew&&<span className="ksol-launch-new text-xs font-black tracking-wide text-red-600">NEW</span>}
         </div>
-        <h4 className="mt-1 break-words text-lg font-bold leading-snug text-slate-900">{localized(test.title,language)}</h4>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
-            <span className="inline-flex items-center gap-1"><ClipboardCheck className="h-4 w-4" aria-hidden="true"/>{test.total_marks} Marks</span>
-            <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" aria-hidden="true"/>{test.duration_minutes} min</span>
+        <h4 className="mt-1 break-words text-sm font-bold leading-snug text-slate-900">{localized(test.title,language)}</h4>
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
+            <span className="inline-flex items-center gap-1"><ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true"/>{test.total_marks} Marks</span>
+            <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden="true"/>{test.duration_minutes} min</span>
           </div>
-          <span className="inline-flex items-center gap-1 text-sm font-semibold text-teal-800 group-hover:underline">{language==='en'?'View test':'टेस्ट देखें'}<ChevronRight className="h-4 w-4" aria-hidden="true"/></span>
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 group-hover:underline">{language==='en'?'View test':'टेस्ट देखें'}<ChevronRight className="h-4 w-4" aria-hidden="true"/></span>
         </div>
       </a>
     </li>
   );
-  return <section className="min-w-0 border-y border-sky-100 bg-white px-3 py-3 sm:px-4" aria-labelledby="new-test-launch-heading">
+  return <section className="flex min-h-0 min-w-0 flex-col border-y border-sky-100 bg-white px-3 py-2 sm:px-4 lg:flex-1" aria-labelledby="new-test-launch-heading">
     <style>{`@keyframes ksolLaunchNewPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } } @media (prefers-reduced-motion: no-preference) { .ksol-launch-new { animation: ksolLaunchNewPulse 1.4s ease-in-out infinite; } }`}</style>
-    <header className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-3">
+    <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-2">
       <h3 id="new-test-launch-heading" className="flex min-w-0 items-center gap-2 text-lg font-extrabold text-slate-900"><Activity className="h-6 w-6 shrink-0 text-teal-700" aria-hidden="true"/>{language==='en'?'Latest Test Updates':'नवीनतम टेस्ट अपडेट्स'}</h3>
       <a href={base+'/online-tests/'} className="inline-flex min-h-10 shrink-0 items-center gap-1 text-sm font-semibold text-teal-800 hover:underline">{language==='en'?'All tests':'सभी टेस्ट'}<ChevronRight className="h-4 w-4" aria-hidden="true"/></a>
     </header>
+    <div role="region" aria-labelledby="new-test-launch-heading" tabIndex={0} className="min-h-0 max-h-80 overflow-y-auto overflow-x-hidden pr-1 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 lg:max-h-none lg:flex-1">
     {status==='loading'&&<p role="status" className="py-3 text-sm text-slate-500">{language==='en'?'Loading tests…':'टेस्ट लोड हो रहे हैं…'}</p>}
     {status==='error'&&<p role="status" className="py-3 text-sm text-slate-600">{language==='en'?'Test updates temporarily unavailable.':'टेस्ट अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
     {status==='ready'&&!tests.length&&<p className="py-3 text-sm text-slate-500">{language==='en'?'No published tests yet.':'अभी कोई प्रकाशित टेस्ट नहीं है।'}</p>}
-    <ol className="ml-2 mt-2 list-none">{tests.slice(0,4).map(test=>renderTest(test,true))}</ol>
-    {tests.length>4&&<details className="mt-2 border-t border-sky-100 pt-2">
-      <summary className="cursor-pointer py-2 text-sm font-semibold text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">{language==='en'?'Previous Tests':'पूर्ववर्ती टेस्ट'} ({tests.length-4})</summary>
-      <ol className="ml-2 mt-1 list-none">{tests.slice(4,14).map(test=>renderTest(test,false))}</ol>
-    </details>}
+    <ol className="ml-2 mt-1 list-none">{tests.map((test,index)=>renderTest(test,index<4))}</ol>
+    </div>
   </section>;
 };
 
@@ -252,7 +250,6 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
       </div>
     </>}
     </div>
-    {preview&&<div className="min-h-[48px] px-2.5 py-1.5 sm:px-3"><h3 className="truncate text-sm font-bold leading-5 text-slate-900" title={preview.title}>{preview.title}</h3><p className="truncate text-[11px] leading-4 text-slate-600">{en?'Class':'कक्षा'} {preview.class_level} · {preview.subject} · {materialFormat(preview).toUpperCase()} · {preview.slide_count} {materialFormat(preview)==='pptx'?(en?'slides':'स्लाइड'):(en?'pages':'पृष्ठ')}</p></div>}
     {catalogueFailed&&current&&<p className="px-3 pb-2 text-xs text-slate-500" role="status">{en?'Updates temporarily unavailable.':'नए अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
     {active&&<PresentationViewer key={active.id+':'+active.updated_at} item={active} en={en} onClose={()=>setActiveId(null)}/>}
   </aside>;
@@ -377,17 +374,18 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
   return (
     <section className="py-5 sm:py-6 bg-white border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-start gap-3 sm:gap-4">
-        <div className="min-w-0 space-y-3">
+        <div className="min-w-0 lg:relative lg:self-stretch">
+          <div className="flex min-h-0 min-w-0 flex-col gap-2 lg:absolute lg:inset-0">
           <LatestTestLaunches />
-          <section aria-labelledby="announcements-heading" className="min-w-0 border-y border-sky-100 bg-white px-3 py-3 sm:px-4">
-            <header className="flex items-center gap-2 border-b border-sky-200 pb-3 text-slate-900">
+          <section aria-labelledby="announcements-heading" className="flex min-h-0 min-w-0 flex-col border-y border-sky-100 bg-white px-3 py-2 sm:px-4 lg:max-h-[42%] lg:shrink-0">
+            <header className="flex shrink-0 items-center gap-2 border-b border-sky-200 pb-2 text-slate-900">
               <Bell className="h-6 w-6 shrink-0 text-amber-600" aria-hidden="true"/>
               <h2 id="announcements-heading" className="text-lg font-extrabold">{language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}</h2>
             </header>
-            <div className="min-w-0">
+            <div role="region" aria-labelledby="announcements-heading" tabIndex={0} className="min-h-0 min-w-0 max-h-60 overflow-y-auto overflow-x-hidden pr-1 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 lg:max-h-none">
         {loading && !visibleNotices.length && <p className="py-3 text-sm text-slate-500">{language === 'en' ? 'Loading announcements…' : 'सूचनाएँ लोड हो रही हैं…'}</p>}
         {error && <p role="status" className="py-2 text-xs text-slate-600">{language === 'en' ? 'Announcements temporarily unavailable. Retrying automatically.' : 'सूचनाएँ अभी उपलब्ध नहीं हैं। पुनः प्रयास जारी है।'}</p>}
-        {!loading && !error && !visibleNotices.length && <p className="py-3 text-sm text-slate-500">{language==='en'?'No announcements at present.':'वर्तमान में कोई नई सूचना नहीं है।'}</p>}
+        {!loading && !error && !visibleNotices.length && <p className="py-1.5 text-xs text-slate-500">{language==='en'?'No announcements at present.':'वर्तमान में कोई नई सूचना नहीं है।'}</p>}
         {visibleNotices.length > 0 && (
           <div className="ml-2 mt-2">
             {visibleNotices.map((notice) => {
@@ -416,6 +414,7 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
         )}
             </div>
           </section>
+          </div>
         </div>
         <LatestPresentationCovers onNavigate={onNavigate} />
       </div>
