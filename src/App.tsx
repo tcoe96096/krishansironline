@@ -295,14 +295,14 @@ const MainApp: React.FC = () => {
         {publicInfoPages.some(p=>p.id===activePage) && <PublicInfoPage key={activePage} pageId={activePage as InfoPageId} />}
         {activePage === 'admin' && <AdminDashboard onBackToWebsite={() => navigateTo('home')} />}
         {activePage === 'adminPreview' && <AdminDashboard demoMode onBackToWebsite={() => navigateTo('home')} />}
-        {publishedCustomPage && <article data-studio-published-page={publishedCustomPage.slug} className="mx-auto w-full max-w-6xl space-y-6 px-4 py-12 sm:px-8">
-          <h1 className="text-4xl font-extrabold tracking-tight text-sky-950">{publishedCustomPage.title}</h1>
-          <p className="text-base leading-8 text-slate-600">{publishedCustomPage.description || 'Build this page using floating components.'}</p>
+        {publishedCustomPage && <article data-studio-published-page={publishedCustomPage.slug} className="ksol-page-content ksol-page-stack">
+          <h1 className="text-lg font-extrabold leading-snug text-[#4c117e] sm:text-xl">{publishedCustomPage.title}</h1>
+          <p className="text-sm leading-6 text-[#29233b] break-words">{publishedCustomPage.description || 'Build this page using floating components.'}</p>
           {studioTemplateSections(publishedCustomPage.template).map((section, index) => {
             const Tag = section.tag;
-            return <Tag key={index} className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-              <h2 className="text-2xl font-bold text-sky-900">{section.title}</h2>
-              <p className="mt-3 text-slate-600">{section.description}</p>
+            return <Tag key={index} className="rounded-lg border border-[#dfd2ef] bg-white p-3 sm:p-4">
+              <h2 className="text-base font-bold text-[#4c117e]">{section.title}</h2>
+              <p className="mt-1 text-sm leading-6 text-[#29233b]">{section.description}</p>
             </Tag>;
           })}
         </article>}

@@ -11,7 +11,7 @@ export type StudioDraftPage = {
 };
 
 export const STUDIO_THEMES: Record<StudioTheme, { label: string; primary: string; accent: string; surface: string }> = {
-  original: { label: 'Original Site', primary: '#0b3979', accent: '#0d9488', surface: '#ffffff' },
+  original: { label: 'Current KSOL – Purple Orange', primary: '#4c117e', accent: '#c44708', surface: '#f8f5fc' },
   ocean: { label: 'Ocean Blue', primary: '#155eaa', accent: '#0891b2', surface: '#eff8ff' },
   forest: { label: 'Forest Green', primary: '#166534', accent: '#65a30d', surface: '#f0fdf4' },
   sunset: { label: 'Sunset Coral', primary: '#9a3412', accent: '#ea580c', surface: '#fff7ed' },
@@ -148,15 +148,15 @@ export function studioPagePreviewHtml(page: StudioDraftPage): string {
   ).join('');
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<title>' + title + ' (Draft)</title><style>*,*:before,*:after{box-sizing:border-box}'
-    + 'body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f8fafc;color:#1e293b}'
-    + 'header{background:#0b3979;color:white;padding:14px 7%;font-size:13px;font-weight:700}'
-    + 'main{max-width:1120px;margin:0 auto;min-height:75vh;padding:55px 7%}'
-    + 'h1{font-size:clamp(28px,5vw,48px);line-height:1.15;color:#0b3979;max-width:840px}'
-    + 'h2{font-size:24px;color:#0b3979}p{font-size:16px;line-height:1.8;max-width:850px}'
-    + 'section,article{background:white;border:1px solid #dbe4ee;border-radius:18px;padding:28px;margin-top:32px}'
+    + 'body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f8f5fc;color:#29233b}'
+    + 'header{background:#36075f;color:white;padding:8px 12px;font-size:13px;font-weight:700}'
+    + 'main{max-width:1280px;margin:0 auto;padding:clamp(8px,1vw,14px) clamp(12px,2vw,24px)}'
+    + 'h1{font-size:clamp(18px,2vw,20px);line-height:1.4;color:#4c117e;margin:0 0 8px;overflow-wrap:anywhere}'
+    + 'h2{font-size:16px;color:#4c117e;margin:0 0 4px}p{font-size:14px;line-height:1.6;margin:0;overflow-wrap:anywhere}'
+    + 'section,article{background:white;border:1px solid #dfd2ef;border-radius:8px;padding:12px;margin-top:12px}'
     + '</style></head><body><header>KRISHAN SIR · NEW PAGE DRAFT</header><main>'
     + '<h1>' + title + '</h1><p>' + description + '</p>' + section
-    + '</main><footer style="padding:20px 7%;color:#64748b">Preview draft · Not published</footer></body></html>';
+    + '</main><footer style="padding:8px 12px;color:#64748b">Preview draft · Not published</footer></body></html>';
 }
 
 export function safeStudioMediaUrl(value: string): string | null {
