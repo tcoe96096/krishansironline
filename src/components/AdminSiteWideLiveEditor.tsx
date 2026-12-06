@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlignLeft, BarChart3, BookOpen, ChevronDown, ChevronUp, Columns2, Copy, Download, HelpCircle, Image as ImageIcon, Megaphone, Minus, MousePointerClick, MoveVertical, Palette, Plus, Quote, Search, Settings2, Square, Trash2, Type, Video, Move, MoveDiagonal2, ListTree, GripVertical } from 'lucide-react';
-import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
+import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -12,7 +12,7 @@ type Media = { name: string; path: string; type: 'image' | 'video'; url: string 
 type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; effects?: StudioEffect };
 type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
-type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPages?: StudioDraftPage[] };
+type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; customPages?: StudioDraftPage[] };
 type Selected = { tag: string; text: string; selector: string; width: number; height: number; textEditable: boolean };
 type ExplorerItem = { selector: string; tag: string; label: string; readOnly: boolean; parent: string | null; depth: number; hasChildren: boolean };
 
@@ -249,9 +249,23 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   }, []);
   const themeName: StudioTheme = draft.themes?.[pageId] && STUDIO_THEMES[draft.themes[pageId]]
     ? draft.themes[pageId] : 'original';
+  const customPalette = safeStudioPalette(draft.customPalettes?.[pageId]);
+  const [paletteInput, setPaletteInput] = useState<StudioColourPalette>({ primary: '#0b3979', accent: '#0d9488', surface: '#ffffff' });
+  useEffect(() => {
+    const preset = STUDIO_THEMES[themeName];
+    setPaletteInput(customPalette || { primary: preset.primary, accent: preset.accent, surface: preset.surface });
+  }, [pageId, themeName, customPalette?.primary, customPalette?.accent, customPalette?.surface]);
+  const applyCustomPalette = (value: StudioColourPalette | null) => {
+    if (designOnly || (user && isAdmin && !cloudReady)) return;
+    const next = value === null ? null : safeStudioPalette(value);
+    if (value && !next) return;
+    setDraft(current => ({ ...current, customPalettes: { ...(current.customPalettes || {}), [pageId]: next } }));
+    markDirty();
+    setNotice(next ? 'Custom page palette applied to Preview. Save Draft to retain it.' : 'Custom palette cleared; selected theme restored.');
+  };
   const chooseTheme = (next: StudioTheme) => {
     if (user && isAdmin && !cloudReady) { setNotice('Load Cloud Draft before changing themes.'); return; }
-    setDraft(current => ({ ...current, themes: { ...(current.themes || {}), [pageId]: next } }));
+    setDraft(current => ({ ...current, themes: { ...(current.themes || {}), [pageId]: next }, customPalettes: { ...(current.customPalettes || {}), [pageId]: null } }));
     markDirty();
     setThemesOpen(false);
     setNotice('Theme changed in Preview. Save Cloud Draft to keep the selected theme.');
@@ -266,7 +280,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         if (!active) return;
         const latest = history.find(item => item.status === 'draft') || history.find(item => item.status === 'published');
         const saved = latest?.config.visualEditor as Draft | undefined;
-        if (saved?.version === 1 && saved.pages && typeof saved.pages === 'object') setDraft({ version: 1, pages: saved.pages, addedComponents: saved.addedComponents || {}, themes: saved.themes || {}, customPages: saved.customPages || [] });
+        if (saved?.version === 1 && saved.pages && typeof saved.pages === 'object') setDraft({ version: 1, pages: saved.pages, addedComponents: saved.addedComponents || {}, themes: saved.themes || {}, customPalettes: saved.customPalettes || {}, customPages: saved.customPages || [] });
         setStatus(latest ? 'Cloud Draft · Version ' + latest.version_number : 'Cloud Draft अभी खाली है');
         setCloudReady(true);
       } catch (error) {
@@ -398,12 +412,12 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     ensureStudioEffectsStyles(doc);
     const previous = doc.querySelector('style[data-studio-theme]');
     previous?.remove();
-    if (themeName === 'original') return;
+    if (themeName === 'original' && !customPalette) return;
     const preset = STUDIO_THEMES[themeName];
     const themeStyle = doc.createElement('style');
-    themeStyle.setAttribute('data-studio-theme', themeName);
+    themeStyle.setAttribute('data-studio-theme', customPalette ? 'custom' : themeName);
     // Predefined palettes only, and entirely inside the temporary Preview iframe.
-    themeStyle.textContent =
+    themeStyle.textContent = customPalette ? studioCustomPaletteCss(customPalette) :
       'body{--studio-primary:' + preset.primary + ';--studio-accent:' + preset.accent + ';}' +
       'main h1,main h2,main h3,main a{color:var(--studio-primary)!important;}' +
       'main button:not([data-visual-editor-ui]),main [data-builder-component-id="button"]{background-color:var(--studio-primary)!important;}' +
@@ -411,7 +425,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       'main blockquote,main details{border-left-color:var(--studio-accent)!important;}';
     doc.head.appendChild(themeStyle);
     return () => { themeStyle.remove(); };
-  }, [ready, themeName, pageId, srcDoc]);
+  }, [ready, themeName, pageId, srcDoc, customPalette?.primary, customPalette?.accent, customPalette?.surface]);
 
   useEffect(() => {
     if (!ready) return;
@@ -1003,6 +1017,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         addedComponents: { ...(existingVisual.addedComponents || {}), [pageId]: (pageDraft.addedComponents?.[pageId] || []).map(item => ({ ...item, url: item.url ? safeStudioMediaUrl(item.url) || undefined : undefined })) },
         customPages: existingVisual.customPages || pageDraft.customPages || [],
         themes: { ...(existingVisual.themes || {}), [pageId]: pageDraft.themes?.[pageId] || 'original' },
+        customPalettes: { ...(existingVisual.customPalettes || {}), [pageId]: pageDraft.customPalettes?.[pageId] || null },
       };
       const savedId = await saveWebsiteConfigDraft({ ...base, visualEditor: next });
       onDraftSaved?.(savedId);
@@ -1186,9 +1201,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           </div>
           <div className="grid gap-2">
             {(Object.entries(STUDIO_THEMES) as [StudioTheme, typeof STUDIO_THEMES[StudioTheme]][]).map(([id, preset]) =>
-              <button type="button" key={id} aria-pressed={themeName === id}
+              <button type="button" key={id} aria-pressed={!customPalette && themeName === id}
                 onClick={() => chooseTheme(id)}
-                className={'flex items-center gap-3 rounded-lg border p-2 text-left text-xs ' + (themeName === id ? 'border-sky-500 bg-sky-50' : 'border-slate-200')}>
+                className={'flex items-center gap-3 rounded-lg border p-2 text-left text-xs ' + (!customPalette && themeName === id ? 'border-sky-500 bg-sky-50' : 'border-slate-200')}>
                 <span className="flex shrink-0 overflow-hidden rounded-md border">
                   <i className="h-6 w-5" style={{ background: preset.primary }}/>
                   <i className="h-6 w-5" style={{ background: preset.accent }}/>
@@ -1196,6 +1211,12 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
                 </span><span className="font-bold text-slate-700">{preset.label}</span>
               </button>)}
           </div>
+          {!designOnly && <div className="mt-3 space-y-2 rounded-lg border border-sky-200 p-2" data-testid="studio-custom-palette">
+            <p className="text-xs font-bold text-slate-900">Custom page colours</p>
+            <p className="text-[10px] text-slate-500">Adjust headings, accent borders and the page surface. Applies to this page only.</p>
+            {(['primary','accent','surface'] as const).map(key => <label key={key} className="flex items-center justify-between gap-2 text-xs capitalize">{key}<span className="font-mono text-[10px]">{paletteInput[key]}</span><input type="color" aria-label={'Palette ' + key} value={paletteInput[key]} onChange={event => setPaletteInput(current => ({ ...current, [key]: event.target.value }))}/></label>)}
+            <div className="flex flex-wrap gap-1"><button type="button" onClick={() => applyCustomPalette(paletteInput)} className="rounded bg-sky-900 px-2 py-2 text-xs font-bold text-white">Apply custom colours</button><button type="button" disabled={!customPalette} onClick={() => applyCustomPalette(null)} className="rounded border px-2 py-2 text-xs disabled:opacity-40">Clear custom colours</button></div>
+          </div>}
           <p className="mt-2 text-[10px] text-slate-500">Palette changes Preview only, until Cloud Draft is saved.</p>
         </section>}
         {componentsOpen && <div data-visual-editor-ui="components-menu"  className="min-w-0 max-h-[min(55vh,500px)] overflow-y-auto rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
