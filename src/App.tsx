@@ -312,17 +312,16 @@ const MainApp: React.FC = () => {
 
             {/* Competitive exam directory: one UGC NET entry on the homepage. */}
             {homeSections.pathways !== false && (
-              <section className="relative isolate overflow-hidden border-b border-sky-200 bg-gradient-to-br from-[#075f9d] via-[#4282c2] to-[#7769bb] py-5 sm:py-7" aria-labelledby="home-competitive-heading">
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden bg-[length:100%_100%] bg-center bg-no-repeat lg:block" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/competitive-career-background.webp")'}}/>
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#063c77]/55 via-sky-200/10 to-[#8c6dc3]/20"/>
-                <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-[clamp(5.5rem,10vw,10rem)]">
-                  <div className="mb-2 text-center"><span className="inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-gradient-to-r from-red-700 to-red-500 px-4 py-1 text-xs font-bold text-white shadow-sm sm:text-sm"><GraduationCap className="h-4 w-4" aria-hidden="true"/>{language==='en'?'Competitive Exams Zone':'प्रतियोगी परीक्षा क्षेत्र'}</span></div>
+              <section className="relative isolate overflow-hidden border-b border-sky-200 py-4 sm:py-5" style={{backgroundImage:'linear-gradient(180deg,#123e78 0%,#5489bb 30%,#a5bfd7 58%,#f1d4ca 100%)'}} aria-labelledby="home-competitive-heading">
+                <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 hidden w-full max-w-[1600px] -translate-x-1/2 lg:block">
+                  <div className="absolute inset-y-0 left-0 w-[clamp(110px,15vw,220px)] bg-left bg-no-repeat" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/competitive-career-background.webp")',backgroundSize:'auto 100%',maskImage:'linear-gradient(to right,#000 55%,transparent 100%)'}}/>
+                  <div className="absolute inset-y-0 right-0 w-[clamp(110px,15vw,220px)] bg-right bg-no-repeat" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/competitive-career-background.webp")',backgroundSize:'auto 100%',maskImage:'linear-gradient(to left,#000 55%,transparent 100%)'}}/>
+                </div>
+                <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-12 xl:px-20">
                   <h2 id="home-competitive-heading" className="text-center text-xl font-extrabold tracking-tight text-white drop-shadow-sm font-display sm:text-3xl">
                     {language==='en'?<>Explore <span className="text-[#fff08b]">Competitive Exams</span></>:<>प्रतियोगी <span className="text-[#fff08b]">परीक्षाएँ चुनें</span></>}
                   </h2>
-                  <p className="mx-auto mt-2 max-w-fit rounded-full border border-white/50 bg-white/75 px-3 py-1 text-center text-xs font-semibold text-[#123c67] sm:px-5 sm:text-sm">{language==='en'?'Choose your target exam and start preparing for a better career':'बेहतर करियर के लिए अपनी लक्षित परीक्षा चुनें और तैयारी शुरू करें'}</p>
-                  <div aria-hidden="true" className="mx-auto mt-2 h-1 w-20 rounded-full bg-gradient-to-r from-cyan-300 via-white to-rose-400"/>
-                  <div className="mx-auto mt-4 grid max-w-6xl grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-3">
+                  <div className="mx-auto mt-3 grid max-w-5xl grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-3">
                     {EXAM_CATALOG.filter((exam,index,catalog)=>!exam.id.startsWith('ugc-net')||index===catalog.findIndex(item=>item.id.startsWith('ugc-net'))).map(exam=>{
                       const isNet=exam.id.startsWith('ugc-net');
                       const appearance=exam.id==='htet'?{Icon:GraduationCap,tone:'bg-blue-700',ring:'bg-blue-100',name:'HTET',detail:'PRT / TGT / PGT',detailHi:'PRT / TGT / PGT'}:
@@ -338,18 +337,15 @@ const MainApp: React.FC = () => {
                         {Icon:BookOpen,tone:'bg-indigo-700',ring:'bg-indigo-100',name:language==='en'?exam.title:exam.hi,detail:'',detailHi:''};
                       const Icon=appearance.Icon;
                       const detail=language==='en'?appearance.detail:appearance.detailHi;
-                      return <a key={exam.id} href={basePath+pageToPath.exams+'?exam='+encodeURIComponent(exam.id)} onClick={event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();navigateTo('exams',exam.id);}}} className="group flex min-w-0 flex-col items-center rounded-xl border border-white/80 bg-white/60 px-2 py-2.5 text-center shadow-[inset_0_1px_2px_rgba(255,255,255,.9),0_3px_12px_rgba(15,53,100,.15)] backdrop-blur-[6px] transition-colors hover:bg-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3">
+                      return <a key={exam.id} href={basePath+pageToPath.exams+'?exam='+encodeURIComponent(exam.id)} onClick={event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();navigateTo('exams',exam.id);}}} className="group flex min-w-0 flex-col items-center rounded-xl border border-white/60 bg-white/[.16] px-2 py-2.5 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,.45)] backdrop-blur-[2px] transition-colors hover:bg-white/[.25] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3">
                         <span className={'grid h-12 w-12 place-items-center rounded-full ring-1 ring-white/90 sm:h-14 sm:w-14 '+appearance.ring}>
                           <span className={'grid h-10 w-10 place-items-center rounded-full text-white shadow-sm ring-1 ring-white/80 sm:h-12 sm:w-12 '+appearance.tone}><Icon className="h-6 w-6" aria-hidden="true"/></span>
                         </span>
-                        <span className="mt-1.5 flex min-h-[2.5rem] items-center justify-center break-words text-xs font-extrabold leading-4 text-[#102e56] sm:text-sm sm:leading-5">{appearance.name}</span>
-                        <span className="min-h-4 text-[10px] font-medium leading-4 text-slate-800 sm:text-[11px]">{detail.replace(/ \/ /g,' • ')}</span>
+                        <span className="mt-1.5 flex min-h-[2.5rem] items-center justify-center break-words text-xs font-extrabold leading-4 text-[#08274e] sm:text-sm sm:leading-5">{appearance.name}</span>
+                        <span className="min-h-4 text-[10px] font-medium leading-4 text-[#12304e] sm:text-[11px]">{detail.replace(/ \/ /g,' • ')}</span>
                         <span className={'mt-2 inline-flex min-h-7 w-full max-w-[130px] items-center justify-center gap-1 rounded-full px-2 text-[11px] font-bold text-white shadow-sm group-hover:brightness-110 sm:text-xs '+appearance.tone}>{language==='en'?'Explore':'देखें'}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true"/></span>
                       </a>;
                     })}
-                  </div>
-                  <div className="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-xl border border-white/70 bg-white/70 px-3 py-2 text-[11px] font-semibold text-[#17395b] backdrop-blur-[4px] sm:text-xs">
-                    {[{Icon:BookOpen,en:'Syllabus',hi:'पाठ्यक्रम',tone:'text-amber-700'},{Icon:FileText,en:'Study Material',hi:'अध्ययन सामग्री',tone:'text-teal-700'},{Icon:Laptop,en:'Online Tests',hi:'ऑनलाइन टेस्ट',tone:'text-blue-700'},{Icon:ClipboardCheck,en:'Previous Papers',hi:'पिछले प्रश्नपत्र',tone:'text-rose-700'},{Icon:Award,en:'Exam Updates',hi:'परीक्षा सूचनाएँ',tone:'text-orange-700'}].map(({Icon,en,hi,tone})=><span key={en} className="inline-flex items-center gap-1.5"><Icon className={'h-4 w-4 '+tone} aria-hidden="true"/>{language==='en'?en:hi}</span>)}
                   </div>
                 </div>
               </section>
