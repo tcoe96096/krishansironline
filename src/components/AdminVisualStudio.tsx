@@ -118,6 +118,8 @@ export const AdminVisualStudio: React.FC = () => {
       const current = config.visualEditor || {};
       const snapshot = source.config.visualEditor || {};
       const page = active.id;
+      if (page.startsWith('custom-') && !parseStudioPages(snapshot.customPages).some(item => item.id === page)) throw new Error('This custom page did not exist in the selected version. Choose a version containing this page.');
+      if (current.version !== undefined && current.version !== 1) throw new Error('Unsupported visual editor configuration version. Restore was not applied.');
       // Restore only the visual maps for this page, never global config, custom page metadata or logo.
       const restored = { ...current, version: 1 };
       for (const key of ['pages', 'addedComponents', 'themes', 'customPalettes']) {
