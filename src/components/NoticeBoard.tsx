@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { requireSupabase } from '../lib/supabase';
-import { Bell, Calendar, ExternalLink, Presentation as PresentationIcon, Play, Pause, ChevronLeft, ChevronRight, Maximize } from 'lucide-react';
+import { Bell, Calendar, ExternalLink, Presentation as PresentationIcon, Play, Pause, ChevronLeft, ChevronRight, Maximize, Activity, Clock, ClipboardCheck } from 'lucide-react';
 import { fetchSlide, materialFormat, type Presentation } from '../services/presentationService';
 import { PresentationViewer } from './PresentationLibrary';
 
@@ -63,27 +63,40 @@ const LatestTestLaunches: React.FC = () => {
     else if (test.class_level) params.set('class',String(test.class_level));
     return base+'/online-tests/?'+params.toString();
   };
-  return <div className="min-w-0 rounded-2xl border border-sky-200 bg-slate-50 p-3 shadow-sm" aria-labelledby="new-test-launch-heading">
+  const renderTest = (test: LaunchTest, isNew: boolean) => (
+    <li key={test.id} className="relative min-w-0 border-l-2 border-sky-200 pl-5 last:border-transparent">
+      <span aria-hidden="true" className="absolute -left-[7px] top-5 h-3 w-3 rounded-full border-2 border-white bg-teal-600 ring-1 ring-teal-600"/>
+      <a href={testHref(test)} className="group block min-w-0 rounded-sm py-3 pl-1 pr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 hover:bg-sky-50/60">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-teal-800">
+          <span>{test.audience_type==='competitive'?test.target_exam:'Class '+test.class_level} · {test.subject}</span>
+          {isNew&&<span className="ksol-launch-new text-xs font-black tracking-wide text-red-600">NEW</span>}
+        </div>
+        <h4 className="mt-1 break-words text-lg font-bold leading-snug text-slate-900">{localized(test.title,language)}</h4>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
+            <span className="inline-flex items-center gap-1"><ClipboardCheck className="h-4 w-4" aria-hidden="true"/>{test.total_marks} Marks</span>
+            <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" aria-hidden="true"/>{test.duration_minutes} min</span>
+          </div>
+          <span className="inline-flex items-center gap-1 text-sm font-semibold text-teal-800 group-hover:underline">{language==='en'?'View test':'टेस्ट देखें'}<ChevronRight className="h-4 w-4" aria-hidden="true"/></span>
+        </div>
+      </a>
+    </li>
+  );
+  return <section className="min-w-0 border-y border-sky-100 bg-white px-3 py-3 sm:px-4" aria-labelledby="new-test-launch-heading">
     <style>{`@keyframes ksolLaunchNewPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } } @media (prefers-reduced-motion: no-preference) { .ksol-launch-new { animation: ksolLaunchNewPulse 1.4s ease-in-out infinite; } }`}</style>
-    <div className="mb-3 flex items-center justify-between gap-2 rounded-xl bg-sky-950 px-3 py-3 text-white">
-      <h3 id="new-test-launch-heading" className="text-base font-extrabold">{language === 'en' ? 'Latest Test Updates' : 'नवीनतम टेस्ट अपडेट्स'}</h3>
-      <a href={base + '/online-tests/'} className="shrink-0 text-xs font-semibold text-white hover:underline">{language === 'en' ? 'All tests' : 'सभी टेस्ट'}</a>
-    </div>
-    {status === 'loading' && <p role="status" className="text-xs text-slate-500">{language === 'en' ? 'Loading tests…' : 'टेस्ट लोड हो रहे हैं…'}</p>}
-    {status === 'error' && <p role="status" className="text-xs text-slate-600">{language === 'en' ? 'Test updates temporarily unavailable.' : 'टेस्ट अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
-    {status === 'ready' && !tests.length && <p className="text-xs text-slate-500">{language === 'en' ? 'No published tests yet.' : 'अभी कोई प्रकाशित टेस्ट नहीं है।'}</p>}
-    <div tabIndex={0} role="region" aria-label={language==='en'?'Scrollable test updates':'स्क्रॉल करने योग्य टेस्ट अपडेट्स'} className="grid max-h-[300px] grid-cols-1 gap-2 overflow-y-auto overscroll-y-contain pr-1 focus-visible:ring-2 focus-visible:ring-sky-600 sm:max-h-[340px]">
-      {tests.slice(0,4).map((test,index) => <a key={test.id} href={testHref(test)} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-600">
-        <div className="min-w-0">{index<4&&<span className="ksol-launch-new mb-1 inline-block text-sm font-black leading-tight tracking-wide" style={{ color: '#dc2626' }}>NEW</span>}<div className="text-xs font-semibold text-sky-700">{test.audience_type==='competitive'?test.target_exam:'Class '+test.class_level} · {test.subject}</div><div className="break-words text-base font-bold text-slate-900">{localized(test.title, language)}</div><div className="text-xs text-slate-600">{test.total_marks} Marks · {test.duration_minutes} min</div></div>
-        <span className="shrink-0 text-[11px] font-bold text-sky-800">{language === 'en' ? 'View test' : 'टेस्ट देखें'} ›</span>
-      </a>)}
-      {tests.length>4&&<h4 className="mt-2 border-t border-sky-200 pt-3 text-xs font-extrabold text-slate-600">{language==='en'?'Previous Tests':'पूर्ववर्ती टेस्ट'}</h4>}
-      {tests.slice(4,14).map(test => <a key={test.id} href={testHref(test)} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-600">
-        <div className="min-w-0"><div className="text-xs font-semibold text-sky-700">{test.audience_type==='competitive'?test.target_exam:'Class '+test.class_level} · {test.subject}</div><div className="break-words text-base font-bold text-slate-900">{localized(test.title, language)}</div><div className="text-xs text-slate-600">{test.total_marks} Marks · {test.duration_minutes} min</div></div>
-        <span className="shrink-0 text-[11px] font-bold text-sky-800">{language === 'en' ? 'View test' : 'टेस्ट देखें'} ›</span>
-      </a>)}
-    </div>
-  </div>;
+    <header className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-3">
+      <h3 id="new-test-launch-heading" className="flex min-w-0 items-center gap-2 text-lg font-extrabold text-slate-900"><Activity className="h-6 w-6 shrink-0 text-teal-700" aria-hidden="true"/>{language==='en'?'Latest Test Updates':'नवीनतम टेस्ट अपडेट्स'}</h3>
+      <a href={base+'/online-tests/'} className="inline-flex min-h-10 shrink-0 items-center gap-1 text-sm font-semibold text-teal-800 hover:underline">{language==='en'?'All tests':'सभी टेस्ट'}<ChevronRight className="h-4 w-4" aria-hidden="true"/></a>
+    </header>
+    {status==='loading'&&<p role="status" className="py-3 text-sm text-slate-500">{language==='en'?'Loading tests…':'टेस्ट लोड हो रहे हैं…'}</p>}
+    {status==='error'&&<p role="status" className="py-3 text-sm text-slate-600">{language==='en'?'Test updates temporarily unavailable.':'टेस्ट अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
+    {status==='ready'&&!tests.length&&<p className="py-3 text-sm text-slate-500">{language==='en'?'No published tests yet.':'अभी कोई प्रकाशित टेस्ट नहीं है।'}</p>}
+    <ol className="ml-2 mt-2 list-none">{tests.slice(0,4).map(test=>renderTest(test,true))}</ol>
+    {tests.length>4&&<details className="mt-2 border-t border-sky-100 pt-2">
+      <summary className="cursor-pointer py-2 text-sm font-semibold text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">{language==='en'?'Previous Tests':'पूर्ववर्ती टेस्ट'} ({tests.length-4})</summary>
+      <ol className="ml-2 mt-1 list-none">{tests.slice(4,14).map(test=>renderTest(test,false))}</ol>
+    </details>}
+  </section>;
 };
 
 
@@ -366,28 +379,30 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
       <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-start gap-3 sm:gap-4">
         <div className="min-w-0 space-y-3">
           <LatestTestLaunches />
-          <section aria-labelledby="announcements-heading" className="min-w-0 rounded-2xl border border-sky-200 bg-slate-50 p-3 shadow-sm">
-            <header className="mb-3 flex items-center gap-2 rounded-xl bg-sky-950 px-3 py-3 text-white">
-              <Bell className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true"/>
-              <h2 id="announcements-heading" className="text-base font-extrabold">{language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}</h2>
+          <section aria-labelledby="announcements-heading" className="min-w-0 border-y border-sky-100 bg-white px-3 py-3 sm:px-4">
+            <header className="flex items-center gap-2 border-b border-sky-200 pb-3 text-slate-900">
+              <Bell className="h-6 w-6 shrink-0 text-amber-600" aria-hidden="true"/>
+              <h2 id="announcements-heading" className="text-lg font-extrabold">{language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}</h2>
             </header>
-            <div tabIndex={0} role="region" aria-label={language==='en'?'Scrollable announcements and notices':'स्क्रॉल करने योग्य सूचनाएँ'} className="max-h-[280px] overflow-y-auto overscroll-y-contain pr-1 focus-visible:ring-2 focus-visible:ring-sky-600">
-        {loading && <p className="py-5 text-sm text-slate-500">{language === 'en' ? 'Loading announcements…' : 'सूचनाएँ लोड हो रही हैं…'}</p>}
+            <div className="min-w-0">
+        {loading && !visibleNotices.length && <p className="py-3 text-sm text-slate-500">{language === 'en' ? 'Loading announcements…' : 'सूचनाएँ लोड हो रही हैं…'}</p>}
         {error && <p role="status" className="py-2 text-xs text-slate-600">{language === 'en' ? 'Announcements temporarily unavailable. Retrying automatically.' : 'सूचनाएँ अभी उपलब्ध नहीं हैं। पुनः प्रयास जारी है।'}</p>}
+        {!loading && !error && !visibleNotices.length && <p className="py-3 text-sm text-slate-500">{language==='en'?'No announcements at present.':'वर्तमान में कोई नई सूचना नहीं है।'}</p>}
         {visibleNotices.length > 0 && (
-          <div className="grid grid-cols-1 gap-3">
+          <div className="ml-2 mt-2">
             {visibleNotices.map((notice) => {
               const title = localized(notice.title, language);
               const details = localized(notice.details, language);
               return (
-                <article key={notice.id} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md">
-                  <div className="flex items-center gap-2 text-xs mb-2">
+                <article key={notice.id} className="relative min-w-0 border-l-2 border-sky-200 py-3 pl-5 last:border-transparent">
+                  <span aria-hidden="true" className="absolute -left-[7px] top-5 h-3 w-3 rounded-full border-2 border-white bg-amber-500 ring-1 ring-amber-500"/>
+                  <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
                     <span className={`px-2 py-0.5 rounded-sm font-semibold border text-[11px] ${categoryClass(notice.category)}`}>{notice.category}</span>
                     {notice.isPinned && <span className="rounded-sm border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">{language === 'en' ? 'FEATURED' : 'प्रमुख सूचना'}</span>}
                     {notice.date && <span className="text-slate-400 font-mono text-[11px] inline-flex items-center gap-1"><Calendar className="w-3 h-3" />{notice.date}</span>}
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 leading-snug">{title || (language === 'en' ? 'Announcement' : 'सूचना')}</h3>
-                  {details && <p className="mt-2 text-sm text-slate-700 leading-relaxed whitespace-pre-line">{details}</p>}
+                  <h3 className="break-words text-lg font-bold leading-snug text-slate-900">{title || (language === 'en' ? 'Announcement' : 'सूचना')}</h3>
+                  {details && <p className="mt-2 break-words text-sm leading-relaxed whitespace-pre-line text-slate-700">{details}</p>}
                   {notice.link && (
                     <button type="button" onClick={() => openNoticeLink(notice.link)}
                       className="mt-3 pt-2.5 border-t border-slate-100 w-full flex items-center justify-between text-xs font-semibold text-sky-700 hover:text-sky-900">
