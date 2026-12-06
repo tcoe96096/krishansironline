@@ -44,7 +44,7 @@ export const Hero:React.FC<HeroProps>=({onNavigate,config})=>{
     void refresh();const timer=window.setInterval(()=>{if(!document.hidden)void refresh();},60000);
     return()=>{active=false;window.clearInterval(timer);};
   },[settings.autoTests,settings.autoMaterials,settings.autoNotices,en]);
-  const slides:DisplaySlide[]=[{id:'welcome',kind:'welcome',title:copy(en?'titleEn':'titleHi',en?'Krishan Sir Online Learning':'कृष्ण सर ऑनलाइन लर्निंग')},...settings.slides.filter(s=>s.enabled).map(s=>({...s,kind:'photo' as const})),...autoSlides].slice(0,10);
+  const slides:DisplaySlide[]=[{id:'welcome',kind:'welcome' as const,title:copy(en?'titleEn':'titleHi',en?'Krishan Sir Online Learning':'कृष्ण सर ऑनलाइन लर्निंग')},...settings.slides.filter(s=>s.enabled).map(s=>({...s,kind:'photo' as const})),...autoSlides].slice(0,10);
   const count=slides.length,index=current%count,slide=slides[index];
   const move=(direction:number)=>setCurrent(i=>(i%count+direction+count)%count);
   const playing=settings.autoPlay&&!paused&&!hover&&!focused&&!hidden&&!expanded&&count>1;
