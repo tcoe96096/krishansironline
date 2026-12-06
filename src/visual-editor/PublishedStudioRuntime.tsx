@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
+import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
 
-type VisualComponent = { id: string; kind: string; text: string; subtitle?: string; parentSelector: string; url?: string; mediaPath?: string; effects?: StudioEffect };
+type VisualComponent = { id: string; kind: string; text: string; subtitle?: string; parentSelector: string; url?: string; mediaPath?: string; altText?: string; mediaLayout?: StudioMediaLayout; effects?: StudioEffect };
 type VisualStyle = StudioTypography & {
   color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: string; effects?: StudioEffect;
   marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number;
@@ -126,13 +126,23 @@ function renderComponent(doc: Document, item: VisualComponent, parent: Element):
     case 'card':
       element = make(doc, 'section', title + (subtitle ? ' · ' + subtitle : ''),
         'padding:22px;margin:16px 0;background:#f1f5f9;border-radius:16px;'); break;
-    case 'image':
-      // Editor's private storage path is not a public URL. Never expose it.
-      element = make(doc, 'div', title + ' · Media requires public delivery configuration',
-        'padding:24px;border:2px dashed #94a3b8;margin:16px 0;border-radius:12px;'); break;
+    case 'image': {
+      // Explicit public HTTPS URL only. Private library paths must never be published.
+      const url = !item.mediaPath ? safeStudioMediaUrl(item.url || '') : null;
+      if (url) {
+        const image = doc.createElement('img');
+        image.src = url; image.alt = (item.altText || title).slice(0,300); image.loading = 'lazy';
+        image.referrerPolicy = 'no-referrer';
+        image.style.cssText = 'display:block;max-width:100%;max-height:420px;object-fit:contain;border-radius:12px;margin:16px 0;';
+        element = image;
+      } else element = make(doc, 'div', title + ' · Media requires public delivery configuration',
+        'padding:24px;border:2px dashed #94a3b8;margin:16px 0;border-radius:12px;');
+      break;
+    }
     default:
       return;
   }
+  if (['image','video','pdf'].includes(item.kind)) applyStudioMediaLayout(element, item.mediaLayout);
   element.dataset.builderComponentId = item.id;
   applyStudioEffects(element, item.effects);
   parent.appendChild(element);
