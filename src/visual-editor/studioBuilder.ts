@@ -430,3 +430,51 @@ export function renderStudioBulkRules(doc:Document,rules:StudioBulkRules|undefin
   }
   if(css.length){const style=doc.createElement('style');style.dataset.studioBulkRules='1';style.textContent=css.join('\n');doc.head.appendChild(style);}
 }
+
+
+export type StudioColourReplacement = {property:'color'|'backgroundColor'; from:string; to:string};
+export function safeStudioColourReplacements(value:unknown):StudioColourReplacement[]{
+  if(!Array.isArray(value))return [];
+  return value.slice(0,20).filter((item):item is StudioColourReplacement=>!!item&&['color','backgroundColor'].includes(item.property)&&typeof item.from==='string'&&typeof item.to==='string'&&/^#[0-9a-f]{6}$/i.test(item.from)&&/^#[0-9a-f]{6}$/i.test(item.to)&&item.from.toLowerCase()!==item.to.toLowerCase()).map(item=>({property:item.property,from:item.from.toLowerCase(),to:item.to.toLowerCase()}));
+}
+export function studioComputedHex(value:string):string{
+  const match=value.match(/^rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/i);
+  if(!match||(match[4]!==undefined&&Number(match[4])!==1))return '';
+  return '#'+match.slice(1,4).map(part=>Number(part).toString(16).padStart(2,'0')).join('');
+}
+/** Bounded, property-specific global replacement, evaluated on each editable page.
+ * Never copies text, attributes, URLs or arbitrary CSS. Does not chain colours. */
+export function installStudioGlobalColours(doc:Document,value:unknown):()=>void{
+  const rules=safeStudioColourReplacements(value),view=doc.defaultView;
+  if(!rules.length||!view)return ()=>{};
+  const style=doc.createElement('style');
+  style.dataset.studioGlobalColours='1';doc.head.appendChild(style);
+  let frame=0,active=true,marked:HTMLElement[]=[];
+  const clear=()=>{marked.forEach(node=>node.removeAttribute('data-studio-global-colour'));marked=[];style.textContent='';};
+  const apply=()=>{
+    if(!active)return;
+    // Disable transitions only during measurement so previous replacements cannot
+    // become the source colour of a later pass.
+    const guard=doc.createElement('style');guard.textContent=':is(main,header,nav,footer),:is(main,header,nav,footer) *{transition:none!important;}';doc.head.appendChild(guard);
+    clear();
+    const nodes=Array.from(doc.querySelectorAll('main,header,nav,footer,main *,header *,nav *,footer *')).filter(studioMultiEligible).slice(0,4000);
+    const matches:{node:HTMLElement;declarations:string[]}[]=[];
+    for(const node of nodes){
+      const computed=view.getComputedStyle(node),declarations:string[]=[];
+      for(const property of ['color','backgroundColor'] as const){
+        if(property==='color'&&!node.matches('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,button,a,label'))continue;
+        const base=studioComputedHex(computed[property]),rule=rules.find(item=>item.property===property&&item.from===base);
+        if(rule)declarations.push((property==='color'?'color':'background-color')+':'+rule.to+'!important');
+      }
+      if(declarations.length)matches.push({node,declarations});
+    }
+    style.textContent=matches.map(({node,declarations},index)=>{node.dataset.studioGlobalColour=String(index);marked.push(node);return '[data-studio-global-colour="'+index+'"][data-studio-global-colour]{'+declarations.join(';')+';}';}).join('\n');
+    // Resolve the new styles before normal transitions resume.
+    void doc.documentElement.offsetWidth;guard.remove();
+  };
+  const schedule=()=>{if(!active||frame)return;frame=view.requestAnimationFrame(()=>{frame=0;apply();});};
+  const observer=new view.MutationObserver(schedule);
+  if(doc.body)observer.observe(doc.body,{childList:true,subtree:true});
+  view.addEventListener('resize',schedule);schedule();
+  return ()=>{active=false;observer.disconnect();view.removeEventListener('resize',schedule);if(frame)view.cancelAnimationFrame(frame);clear();style.remove();};
+}
