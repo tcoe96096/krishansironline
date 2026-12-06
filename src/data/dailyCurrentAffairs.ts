@@ -10,6 +10,101 @@ export type DailyAffair = Omit<CurrentAffairItem, 'category'> & {
 // Verified source-linked educational summaries. Preserve earlier items and deduplicate by id/source URL.
 export const DAILY_AFFAIRS: DailyAffair[] = [
   {
+    "id": "20261206-air-parliament",
+    "date": "2026-12-06",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Parliament's winter session scheduled for 21–30 December",
+      "hi": "संसद का शीतकालीन सत्र 21 से 30 दिसंबर तक निर्धारित"
+    },
+    "summary": {
+      "en": "Akashvani reported that both Houses are to meet from 21 to 30 December, with seven sittings planned.",
+      "hi": "आकाशवाणी के अनुसार संसद के दोनों सदनों का शीतकालीन सत्र 21 से 30 दिसंबर तक होगा। सात बैठकें निर्धारित हैं।"
+    },
+    "relevance": {
+      "en": "Parliamentary sessions and the President's power to summon Parliament.",
+      "hi": "संसदीय सत्र और संसद को आहूत करने की राष्ट्रपति की शक्ति।"
+    },
+    "source": "Akashvani — reviewed source-linked summary",
+    "sourceUrl": "https://newsonair.gov.in/winter-session-of-parliament-to-begin-on-december-21/"
+  },
+  {
+    "id": "20261206-air-india-israel",
+    "date": "2026-12-06",
+    "category": "Economy",
+    "title": {
+      "en": "India–Israel trade agreement talks to resume in Jerusalem",
+      "hi": "यरुशलम में भारत-इजराइल व्यापार समझौते की वार्ता फिर शुरू होगी"
+    },
+    "summary": {
+      "en": "Negotiations are scheduled to resume on 6 December, covering tariffs, access to markets, services and intellectual property.",
+      "hi": "6 दिसंबर को निर्धारित वार्ता में आयात शुल्क, बाजार पहुंच, सेवाओं के व्यापार और बौद्धिक संपदा पर चर्चा होगी।"
+    },
+    "relevance": {
+      "en": "Free trade agreements and bilateral economic relations.",
+      "hi": "मुक्त व्यापार समझौते और द्विपक्षीय आर्थिक संबंध।"
+    },
+    "source": "Akashvani — reviewed source-linked summary",
+    "sourceUrl": "https://newsonair.gov.in/india-israel-to-resume-fta-negotiations-in-jerusalem-today-focusing-on-tariff-cuts-market-access-and-services-trade/"
+  },
+  {
+    "id": "20261206-air-ambedkar",
+    "date": "2026-12-06",
+    "category": "Important Days",
+    "title": {
+      "en": "Nation observes Mahaparinirvan Diwas",
+      "hi": "देश में महापरिनिर्वाण दिवस का आयोजन"
+    },
+    "summary": {
+      "en": "The country marks Dr B. R. Ambedkar's death anniversary on 6 December, remembering his contributions to the Constitution and social equality.",
+      "hi": "देश 6 दिसंबर को डॉ. बी. आर. आंबेडकर की पुण्यतिथि मनाता है तथा संविधान निर्माण और सामाजिक समानता में उनके योगदान को याद करता है।"
+    },
+    "relevance": {
+      "en": "Constituent Assembly Drafting Committee and social justice.",
+      "hi": "संविधान सभा की प्रारूप समिति और सामाजिक न्याय।"
+    },
+    "source": "Akashvani — reviewed source-linked summary",
+    "sourceUrl": "https://newsonair.gov.in/nation-pays-homage-to-bharat-ratna-dr-br-ambedkar-on-his-71st-mahaparinirvan-diwas-today/"
+  },
+  {
+    "id": "20261206-air-hockey",
+    "date": "2026-12-06",
+    "category": "Sports",
+    "title": {
+      "en": "India plans bids to host four FIH Hockey World Cups",
+      "hi": "भारत चार एफआईएच हॉकी विश्व कप की मेजबानी के लिए बोली लगाएगा"
+    },
+    "summary": {
+      "en": "Hockey India plans bids for junior and senior men's and women's World Cups. The international federation has yet to decide the hosts.",
+      "hi": "हॉकी इंडिया जूनियर और सीनियर पुरुष एवं महिला विश्व कपों की मेजबानी के लिए बोली लगाने की योजना बना रहा है। अंतिम निर्णय अंतरराष्ट्रीय महासंघ करेगा।"
+    },
+    "relevance": {
+      "en": "International Hockey Federation and sports governance.",
+      "hi": "अंतरराष्ट्रीय हॉकी महासंघ और खेल प्रशासन।"
+    },
+    "source": "Akashvani — reviewed source-linked summary",
+    "sourceUrl": "https://newsonair.gov.in/india-to-bid-for-next-years-fih-junior-mens-womens-world-cups-as-well-as-2030-senior-mens-and-womens-world-cups/"
+  },
+  {
+    "id": "20261206-air-tamilnadu",
+    "date": "2026-12-06",
+    "category": "Culture",
+    "title": {
+      "en": "Prime Minister's scheduled visit to Tiruparankundram",
+      "hi": "प्रधानमंत्री का तिरुपरंकुंड्रम दौरा निर्धारित"
+    },
+    "summary": {
+      "en": "Akashvani reported a planned visit to the Subramania Swamy temple near Madurai on 6 December.",
+      "hi": "आकाशवाणी के अनुसार 6 दिसंबर को मदुरै के निकट सुब्रमण्य स्वामी मंदिर का दौरा निर्धारित है।"
+    },
+    "relevance": {
+      "en": "Tamil Nadu cultural geography and temple heritage.",
+      "hi": "तमिलनाडु का सांस्कृतिक भूगोल एवं मंदिर विरासत।"
+    },
+    "source": "Akashvani — reviewed source-linked summary",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-offer-prayers-at-subramania-swamy-temple-in-tiruparankundram-address-public-meeting-in-tamil-nadu/"
+  },
+  {
     "id": "pib-2346002",
     "date": "2026-12-05",
     "eventDate": "2026-12-05",
