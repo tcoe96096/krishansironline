@@ -103,6 +103,17 @@ try {
   await multi.getByRole('button',{name:'Undo selection edit'}).click();
   await buttons.first().evaluate(async (node,expected)=>{const deadline=Date.now()+2000;while(Date.now()<deadline&&getComputedStyle(node).color!==expected)await new Promise(r=>requestAnimationFrame(r));},'rgb(250, 204, 21)');
   assert.equal(await buttons.first().evaluate(node=>getComputedStyle(node).color),'rgb(250, 204, 21)');
+  await multi.getByRole('combobox',{name:'Replace colour scope'}).selectOption('website');
+  await multi.getByRole('button',{name:'Find matches'}).click();
+  await multi.getByRole('button',{name:'Replace matches'}).click();
+  await bulkFrame.locator('[data-studio-global-colour]').first().waitFor();
+  await buttons.first().evaluate(async node=>{const deadline=Date.now()+2000;while(Date.now()<deadline&&getComputedStyle(node).color!=='rgb(220, 38, 38)')await new Promise(r=>requestAnimationFrame(r));});
+  assert.equal(await buttons.first().evaluate(node=>getComputedStyle(node).color),'rgb(220, 38, 38)');
+  await multi.getByRole('button',{name:'Undo global replacement'}).click();
+  assert.equal(await bulkFrame.locator('[data-studio-global-colour]').count(),0);
+  await buttons.first().evaluate(async node=>{const deadline=Date.now()+2000;while(Date.now()<deadline&&getComputedStyle(node).color!=='rgb(250, 204, 21)')await new Promise(r=>requestAnimationFrame(r));});
+  assert.equal(await buttons.first().evaluate(node=>getComputedStyle(node).color),'rgb(250, 204, 21)');
+
   await multi.getByText('Format Painter & Style Presets',{exact:true}).click();
   await multi.getByRole('button',{name:'Copy appearance'}).click();
   await multi.getByRole('textbox',{name:'Style preset name'}).fill('Test navigation style');
