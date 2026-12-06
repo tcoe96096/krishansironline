@@ -8,9 +8,9 @@ import { learningLinks, infoLinks, publicHref, SUPPORT_EMAIL } from '../data/pub
 interface FooterProps { onNavigate: (section: string) => void; }
 const groups = [
   {en:'Quick Links',hi:'त्वरित लिंक',ids:['home','classes','tests','materials','exams','affairs','polity']},
-  {en:'Student & Teacher Support',hi:'विद्यार्थी एवं शिक्षक सहायता',ids:['studentDashboard','teacher','results','help','examPolicy','feedback','grievance']},
+  {en:'Student & Teacher Support',hi:'विद्यार्थी एवं शिक्षक सहायता',ids:['studentDashboard','teacher','results','examPolicy']},
   {en:'Legal & Privacy',hi:'कानूनी एवं गोपनीयता',ids:['privacy','terms','childSafety','disclaimer','copyright','cookies','dataDeletion']},
-  {en:'About & Contact',hi:'परिचय एवं संपर्क',ids:['about','contact','accessibility','sitemap']},
+  {en:'About & Support',hi:'परिचय एवं सहायता',ids:['about','contact','help','feedback','grievance','accessibility','sitemap']},
 ];
 export const Footer: React.FC<FooterProps> = () => {
   const {language} = useLanguage();
@@ -34,8 +34,8 @@ export const Footer: React.FC<FooterProps> = () => {
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:gap-8">
         {groups.map(g=><nav key={g.en} aria-label={en?g.en:g.hi} className="min-w-0">
           <h2 className="mb-3 text-xs font-extrabold uppercase tracking-wide text-amber-300">{en?g.en:g.hi}</h2>
-          <ul className="space-y-1">{g.ids.map(id=>{const link=links.find(l=>l.id===id);return link?<li key={id}><a href={publicHref(link.slug)} className="inline-block min-h-8 break-words py-1.5 text-xs leading-relaxed text-slate-300 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">{link.title[language]}</a></li>:null})}</ul>
-          {g.en==='About & Contact'&&<div className="mt-3 space-y-2 border-t border-white/10 pt-3"><p className="text-xs font-bold text-white">{TEACHER_INFO.name}</p><a href={'mailto:'+SUPPORT_EMAIL} className="flex min-w-0 items-start gap-1.5 text-xs text-cyan-200 hover:underline"><Mail className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true"/><span className="break-all">{SUPPORT_EMAIL}</span></a></div>}
+          <ul className="space-y-1">{g.ids.map(id=>{const link=links.find(l=>l.id===id);return link?<li key={id}><a href={publicHref(link.slug)} className="inline-block min-h-8 break-words py-1.5 text-xs leading-relaxed text-slate-300 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">{id==='about'?(en?'About & Support':'परिचय एवं सहायता'):link.title[language]}</a></li>:null})}</ul>
+          {g.en==='About & Support'&&<div className="mt-3 space-y-2 border-t border-white/10 pt-3"><p className="text-xs font-bold text-white">{TEACHER_INFO.name}</p><a href={'mailto:'+SUPPORT_EMAIL} className="flex min-w-0 items-start gap-1.5 text-xs text-cyan-200 hover:underline"><Mail className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true"/><span className="break-all">{SUPPORT_EMAIL}</span></a></div>}
         </nav>)}
       </div>
       <div className="mt-6 flex items-start gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-xs leading-relaxed"><ShieldCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true"/><span>{en?'For student privacy, use the support contact and never share passwords or private student records.':'विद्यार्थी गोपनीयता के लिए सहायता संपर्क का उपयोग करें और पासवर्ड या निजी विद्यार्थी रिकॉर्ड साझा न करें।'}</span></div>
