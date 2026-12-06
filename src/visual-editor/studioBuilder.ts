@@ -1,5 +1,5 @@
 export type StudioTemplate = 'blank' | 'landing' | 'course' | 'article';
-export type StudioTheme = 'original' | 'ocean' | 'forest' | 'sunset' | 'slate';
+export type StudioTheme = 'original' | 'ocean' | 'forest' | 'sunset' | 'slate' | 'ruby' | 'indigo' | 'gold' | 'teal';
 
 export type StudioDraftPage = {
   id: string;
@@ -16,7 +16,35 @@ export const STUDIO_THEMES: Record<StudioTheme, { label: string; primary: string
   forest: { label: 'Forest Green', primary: '#166534', accent: '#65a30d', surface: '#f0fdf4' },
   sunset: { label: 'Sunset Coral', primary: '#9a3412', accent: '#ea580c', surface: '#fff7ed' },
   slate: { label: 'Modern Slate', primary: '#334155', accent: '#7c3aed', surface: '#f8fafc' },
+  ruby: { label: 'Ruby Red', primary: '#9f1239', accent: '#dc2626', surface: '#fff1f2' },
+  indigo: { label: 'Royal Indigo', primary: '#3730a3', accent: '#7c3aed', surface: '#eef2ff' },
+  gold: { label: 'Academic Gold', primary: '#854d0e', accent: '#b45309', surface: '#fffbeb' },
+  teal: { label: 'Emerald Teal', primary: '#115e59', accent: '#0f766e', surface: '#f0fdfa' },
 };
+
+export const STUDIO_FONT_FAMILIES = {
+  system: 'system-ui, sans-serif',
+  arial: 'Arial, sans-serif',
+  serif: 'Georgia, serif',
+  hindi: '"Noto Sans Devanagari", "Mangal", "Nirmala UI", sans-serif',
+  mono: 'ui-monospace, Consolas, monospace',
+} as const;
+
+export type StudioTypography = {
+  fontFamily?: keyof typeof STUDIO_FONT_FAMILIES;
+  lineHeight?: number;
+  letterSpacing?: number;
+  fontStyle?: 'normal' | 'italic';
+};
+
+export function applyStudioTypography(node: HTMLElement, style: StudioTypography) {
+  if (style.fontFamily && Object.prototype.hasOwnProperty.call(STUDIO_FONT_FAMILIES, style.fontFamily)) {
+    node.style.fontFamily = STUDIO_FONT_FAMILIES[style.fontFamily];
+  }
+  if (typeof style.lineHeight === 'number' && Number.isFinite(style.lineHeight)) node.style.lineHeight = String(Math.max(1, Math.min(2.5, style.lineHeight)));
+  if (typeof style.letterSpacing === 'number' && Number.isFinite(style.letterSpacing)) node.style.letterSpacing = Math.max(-1, Math.min(5, style.letterSpacing)) + 'px';
+  if (style.fontStyle === 'normal' || style.fontStyle === 'italic') node.style.fontStyle = style.fontStyle;
+}
 
 export const STUDIO_TEMPLATES: { value: StudioTemplate; label: string }[] = [
   { value: 'blank', label: 'Blank Page' },
