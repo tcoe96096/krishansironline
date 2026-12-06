@@ -174,7 +174,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const focus='focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#793bb0]';
   const move=(delta:number)=>{if(headlines.length)setSelected(i=>(i+delta+headlines.length)%headlines.length);};
   return <section aria-labelledby="home-knowledge-title" className="relative isolate overflow-hidden border-y border-[#dfd2ef] bg-[#faf7fd] text-[#35095b]">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-contain bg-center bg-no-repeat" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/current-affairs-news-background.png")'}}/>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-contain bg-center bg-no-repeat" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/file_00000000a02082119d43a7413105b3b7.png")'}}/>
     <div className="relative mx-auto max-w-7xl bg-white/45 px-3 sm:px-5">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#c44708] py-2.5">
         <div className="flex min-w-0 items-center gap-2.5"><Globe aria-hidden="true" className="h-8 w-8 shrink-0 text-[#793bb0]"/><div>
