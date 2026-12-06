@@ -116,7 +116,7 @@ export const Hero:React.FC<HeroProps>=({config})=>{
   </div>;
   if(!slide)return null;
   return <section aria-label={en?'Homepage welcome and latest updates':'मुख्य पृष्ठ स्वागत एवं नवीनतम अपडेट'} className="border-b border-[#dfd2ef] bg-gradient-to-r from-[#e8dcf8] via-[#faf7ff] to-[#e8dcf8]">
-    <div className="relative mx-auto w-full min-w-0 max-w-7xl px-2.5 sm:px-4 lg:px-6">
+    <div className="relative w-full min-w-0">
       <div role="region" aria-roledescription="carousel" aria-label={en?'Homepage photo and poster slider':'फोटो एवं पोस्टर स्लाइडर'} tabIndex={0}
         onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}}}
         onTouchStart={e=>{if(e.touches.length!==1){touch.current=null;return;}const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY};}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){swipeAt.current=Date.now();move(dx>0?-1:1);}}}
