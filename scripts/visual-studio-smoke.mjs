@@ -406,6 +406,13 @@ try {
   await customInspector.getByTestId('managed-component-editor').waitFor({ timeout: 15000 });
   console.log('PASS: Static text extraction creates an editable Studio Component and preserves original page content');
 
+  await page.getByRole('button', { name: 'Version History', exact: true }).click();
+  const cloudHistory = page.getByTestId('studio-version-history');
+  await cloudHistory.waitFor();
+  assert.match(await cloudHistory.innerText(), /Admin login is required/);
+  assert.equal(await cloudHistory.getByRole('button', { name: 'Refresh history' }).isDisabled(), true);
+  await page.getByRole('button', { name: 'Version History', exact: true }).click();
+  console.log('PASS: Version history panel prevents unauthenticated cloud reads');
   await page.getByRole('button', { name: 'Publish & Schedule' }).click();
   const publishing = page.getByTestId('studio-publishing-panel');
   await publishing.waitFor({ timeout: 15000 });
