@@ -93,6 +93,16 @@ try {
   assert.equal(await buttons.first().evaluate(node=>getComputedStyle(node).color),'rgb(220, 38, 38)');
   await multi.getByRole('button',{name:'Undo selection edit'}).click();
   assert.equal(await buttons.first().evaluate(node=>getComputedStyle(node).color),'rgb(250, 204, 21)');
+  await multi.getByText('Format Painter & Style Presets',{exact:true}).click();
+  await multi.getByRole('button',{name:'Copy appearance'}).click();
+  await multi.getByRole('textbox',{name:'Style preset name'}).fill('Test navigation style');
+  await multi.getByRole('button',{name:'Save preset'}).click();
+  await multi.getByRole('button',{name:'Clear selection'}).click();
+  await buttons.first().click();
+  await multi.getByRole('button',{name:'Apply preset'}).click();
+  assert.equal(await bulkFrame.locator('[data-studio-multi-target]').count(),2);
+  await multi.getByRole('button',{name:'Delete preset'}).click();
+  await buttons.nth(1).click();
   await multi.getByRole('button',{name:'Reset selected styles'}).click();
   assert.equal(await bulkFrame.locator('[data-studio-multi-target]').count(),0);
   await multi.getByRole('button',{name:'Select parent'}).click();
