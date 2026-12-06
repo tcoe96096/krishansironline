@@ -22,6 +22,24 @@ export const STUDIO_THEMES: Record<StudioTheme, { label: string; primary: string
   teal: { label: 'Emerald Teal', primary: '#115e59', accent: '#0f766e', surface: '#f0fdfa' },
 };
 
+export type StudioColourPalette = { primary: string; accent: string; surface: string };
+export function safeStudioPalette(value: unknown): StudioColourPalette | null {
+  if (!value || typeof value !== 'object') return null;
+  const input = value as Partial<StudioColourPalette>;
+  const hex = (colour: unknown): colour is string => typeof colour === 'string' && /^#[0-9a-f]{6}$/i.test(colour);
+  if (!hex(input.primary) || !hex(input.accent) || !hex(input.surface)) return null;
+  return { primary: input.primary, accent: input.accent, surface: input.surface };
+}
+
+// Only validated hex values enter the stylesheet. Leave forms and protected controls alone.
+export function studioCustomPaletteCss(value: unknown): string {
+  const palette = safeStudioPalette(value);
+  if (!palette) return '';
+  return 'main{--studio-primary:' + palette.primary + ';--studio-accent:' + palette.accent + ';--studio-surface:' + palette.surface + ';background-color:var(--studio-surface);}' +
+    'main :is(h1,h2,h3):not(form *,[data-visual-editor-protected] *){color:var(--studio-primary);}' +
+    'main :is(section,article,blockquote,details)[data-builder-component-id]{border-color:var(--studio-accent);}';
+}
+
 export const STUDIO_FONT_FAMILIES = {
   system: 'system-ui, sans-serif',
   arial: 'Arial, sans-serif',
