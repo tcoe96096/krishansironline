@@ -70,6 +70,13 @@ try {
   await bulk.getByRole('combobox',{name:'Bulk selection group'}).selectOption('navigation');
   await bulk.getByRole('button',{name:'Reset group'}).click();
   assert.equal(await nav.evaluate(node=>getComputedStyle(node).backgroundColor),originalNav);
+  await bulk.getByRole('combobox',{name:'Bulk selection group'}).selectOption('headings');
+  await bulk.getByRole('combobox',{name:'Bulk style scope'}).selectOption('website');
+  await bulk.getByRole('combobox',{name:'Bulk font family'}).selectOption('mono');
+  const globalHeading=bulkFrame.locator('main h1,main h2').first();
+  assert.match(await globalHeading.evaluate(node=>getComputedStyle(node).fontFamily),/monospace/);
+  await bulk.getByRole('button',{name:'Reset group'}).click();
+  await bulk.getByRole('combobox',{name:'Bulk style scope'}).selectOption('page');
   await bulk.getByRole('button',{name:'Close Bulk Design'}).click();
   console.log('PASS: Shared navigation background, all navigation buttons, batch undo/redo and reset');
   await buttons.first().click({modifiers:['Control']});
@@ -87,6 +94,7 @@ try {
   await multi.getByRole('combobox',{name:'Replace colour scope'}).selectOption('selection');
   await multi.locator('input[aria-label="Find colour"]').fill('#facc15');
   await multi.locator('input[aria-label="Replacement colour"]').fill('#dc2626');
+  await nav.evaluate(async node=>{const deadline=Date.now()+2000;while(Date.now()<deadline){const selected=Array.from(node.querySelectorAll('[data-studio-multi-target]'));if(selected.length===2&&selected.every(el=>getComputedStyle(el).color==='rgb(250, 204, 21)'))return;await new Promise(r=>requestAnimationFrame(r));}});
   await multi.getByRole('button',{name:'Find matches'}).click();
   await multi.getByText('2 matching elements',{exact:true}).waitFor();
   await multi.getByRole('button',{name:'Replace matches'}).click();
