@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlignLeft, BarChart3, BookOpen, ChevronDown, ChevronUp, Columns2, Copy, Download, HelpCircle, Image as ImageIcon, Megaphone, Minus, MousePointerClick, MoveVertical, Palette, Plus, Quote, Search, Settings2, Square, Trash2, Type, Video, Move, MoveDiagonal2, ListTree, GripVertical } from 'lucide-react';
-import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
+import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -9,7 +9,7 @@ import { getWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteConfig } 
 
 type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps' | 'list' | 'table' | 'progress' | 'featuregrid' | 'resource' | 'container';
 type Media = { name: string; altText?: string; path: string; type: 'image' | 'video'; url: string };
-type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; parentContainerId?: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; effects?: StudioEffect };
+type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; parentContainerId?: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; design?: StudioComponentDesign; effects?: StudioEffect };
 type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
 type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[] };
@@ -431,6 +431,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       const section = doc.createElement('section'); section.textContent = item.text; section.style.cssText = 'padding:20px;background:#f1f5f9;border:1px solid #dbe5f0;border-radius:16px;margin:16px 0;'; node = section;
     }
     if (['image','video','pdf'].includes(item.kind)) applyStudioMediaLayout(node, item.mediaLayout);
+    applyStudioComponentDesign(node, item.design);
     node.dataset.builderComponentId = item.id;
     attachStudioResponsiveLayout(node, item.id, item.responsive);
     ensureStudioEffectsStyles(doc);
@@ -646,6 +647,11 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   };
   const pageComponents = draft.addedComponents?.[pageId] || [];
   const managedComponent = pageComponents.find(item => item.id === managedComponentId);
+  const componentDesign = managedComponent?.design || {};
+  const changeComponentDesign = (patch: Partial<StudioComponentDesign>) => {
+    if (!managedComponent || managedComponent.locked || designOnly) return;
+    updateComponent(managedComponent.id, {design:{...componentDesign,...patch}});
+  };
   const activeDevice: StudioDevice = mobile ? 'mobile' : tablet ? 'tablet' : 'desktop';
   const responsiveRule = managedComponent?.responsive?.[activeDevice] || {};
   const updateResponsiveRule = (patch: StudioResponsiveRule) => {
@@ -744,7 +750,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setInspectorOpen(true);
     setNotice('Studio-owned component selected in Explorer. Drag rows to reorder within one section.');
   };
-  const updateComponent = (id: string, patch: Partial<Pick<Added, 'text' | 'subtitle' | 'url' | 'effects' | 'mediaPath' | 'altText' | 'mediaLayout' | 'responsive'>>) => {
+  const updateComponent = (id: string, patch: Partial<Pick<Added, 'text' | 'subtitle' | 'url' | 'effects' | 'mediaPath' | 'altText' | 'mediaLayout' | 'responsive' | 'design'>>) => {
     if (pageComponents.find(item => item.id === id)?.locked) return;
     replaceComponents(pageComponents.map(item => item.id === id ? { ...item, ...patch } : item), 'Component updated');
   };
@@ -1377,6 +1383,14 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
                 <span role="alert" className="mt-1 block text-[10px] text-rose-700">Only HTTPS media URLs are allowed.</span>}
               {managedComponent.kind === 'pdf' && <span className="mt-1 block text-[10px] text-slate-500">PDF via external HTTPS link. Private PDF upload is not enabled in this Preview.</span>}
             </label>}
+            {!designOnly && <details data-testid="studio-component-design" className="space-y-2 rounded-lg border border-slate-200 bg-white p-2">
+              <summary className="cursor-pointer text-xs font-bold text-slate-900">Appearance · Background, Border & Shadow</summary>
+              <p className="text-[10px] text-slate-500">Unset values retain the original component appearance. Responsive settings take priority for padding.</p>
+              {([{key:'background',label:'Background',fallback:'#ffffff'},{key:'gradientEnd',label:'Gradient end',fallback:'#dbeafe'},{key:'foreground',label:'Text colour',fallback:'#0f172a'},{key:'borderColor',label:'Border colour',fallback:'#cbd5e1'}] as const).map(field => <div key={field.key} className="flex items-center gap-2 text-[11px]"><label className="flex-1">{field.label}<input aria-label={'Design '+field.key} type="color" value={componentDesign[field.key] || field.fallback} onChange={event => changeComponentDesign({[field.key]:event.target.value,...(field.key==='gradientEnd'&&!componentDesign.background?{background:'#ffffff'}:{})})} className="ml-2 h-6 w-8"/></label><button type="button" onClick={()=>changeComponentDesign({[field.key]:undefined})} disabled={componentDesign[field.key]===undefined} className="rounded border px-2 py-1 text-[10px] disabled:opacity-40">Clear</button></div>)}
+              {([{key:'gradientAngle',label:'Gradient angle (°)',min:0,max:360},{key:'borderWidth',label:'Border width (px)',min:0,max:12},{key:'radius',label:'Corner radius (px)',min:0,max:64},{key:'padding',label:'Padding (px)',min:0,max:80},{key:'marginTop',label:'Top spacing (px)',min:0,max:120},{key:'marginBottom',label:'Bottom spacing (px)',min:0,max:120},{key:'opacity',label:'Opacity (%)',min:20,max:100}] as const).map(field => <label key={field.key} className="flex items-center justify-between gap-2 text-[11px]">{field.label}<input aria-label={'Design '+field.key} type="number" min={field.min} max={field.max} placeholder="Default" value={componentDesign[field.key]??''} onChange={event=>changeComponentDesign({[field.key]:event.target.value===''?undefined:Math.max(field.min,Math.min(field.max,Number(event.target.value)))})} className="w-20 rounded border p-1.5 text-xs"/></label>)}
+              {([{key:'borderStyle',label:'Border style',options:['solid','dashed','dotted']},{key:'shadow',label:'Shadow',options:['none','soft','medium','strong']}] as const).map(field=><label key={field.key} className="block text-[11px]">{field.label}<select aria-label={'Design '+field.key} value={componentDesign[field.key]||''} onChange={event=>changeComponentDesign({[field.key]:event.target.value||undefined} as Partial<StudioComponentDesign>)} className="mt-1 w-full rounded border p-2 text-xs"><option value="">Default</option>{field.options.map(value=><option key={value} value={value}>{value}</option>)}</select></label>)}
+              <button type="button" onClick={()=>updateComponent(managedComponent.id,{design:undefined})} className="w-full rounded border p-2 text-xs">Reset appearance</button>
+            </details>}
             {!designOnly && <div data-testid="studio-responsive-layout" className="space-y-2 rounded-lg border border-sky-200 bg-white p-2">
               <p className="text-xs font-bold text-sky-900">Responsive layout · {activeDevice}</p>
               <p className="text-[10px] text-slate-500">Switch Desktop, Tablet or Mobile above to edit its own settings. Unset values use the component default.</p>
