@@ -72,83 +72,103 @@ const AffairsLoading=({en}:{en:boolean})=><div role="status" className="mx-auto 
 
 
 
-type HomeHubHeadline = {id:string;date:string;category:string;title:{en:string;hi:string};summary:{en:string;hi:string};relevance:{en:string;hi:string};source:string;sourceUrl:string;languages?:('en'|'hi')[];sourceLinks?:{en?:string;hi?:string}};
-type HomeHubQuestion = import('./data/generalAwareness').GKEntry;
+
+type HomeHubHeadline = {id:string;date:string;category:string;title:{en:string;hi:string};summary:{en:string;hi:string};relevance:{en:string;hi:string};source:string;sourceUrl:string;languages?:('en'|'hi')[];sourceLinks?:{en?:string;hi?:string};imageUrl?:string|null;imageCredit?:string|null};
 function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}) {
   const [headlines,setHeadlines]=useState<HomeHubHeadline[]>([]);
-  const [question,setQuestion]=useState<HomeHubQuestion|null>(null);
-  const [answer,setAnswer]=useState<number|null>(null);
-  const [mode,setMode]=useState<'news'|'current'>('news');
-  const [selected,setSelected]=useState(0);
   const [loaded,setLoaded]=useState(false);
-  const [latestDate,setLatestDate]=useState('');
+  const [selected,setSelected]=useState(0);
+  const [playing,setPlaying]=useState(true);
+  const [hovered,setHovered]=useState(false);
+  const [focused,setFocused]=useState(false);
+  const [failedImages,setFailedImages]=useState<Record<string,boolean>>({});
   useEffect(()=>{
     let active=true;
-    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-    Promise.all([import('./data/dailyCurrentAffairs'),import('./data/automaticCurrentAffairs'),import('./data/generalAwareness')]).then(([reviewed,automatic,gk])=>{
-      if(!active)return;
-      const seen=new Set<string>();
-      const rows:HomeHubHeadline[]=[...reviewed.DAILY_AFFAIRS,...automatic.AUTOMATIC_AFFAIRS]
-        .filter(item=>item.date<=today).sort((a,b)=>b.date.localeCompare(a.date))
-        .filter(item=>{const key=item.sourceUrl.replace(/\/$/,'');if(seen.has(key))return false;seen.add(key);return true;});
-      const latest=rows[0]?.date||'';
-      const edition=rows.filter(item=>item.date===latest);
-      const featured:HomeHubHeadline[]=[];
-      for(const item of edition){if(!featured.some(row=>row.category===item.category))featured.push(item);if(featured.length===4)break;}
-      for(const item of edition){if(featured.length>=4)break;if(!featured.some(row=>row.id===item.id))featured.push(item);}
-      setHeadlines(featured);setLatestDate(latest);setLoaded(true);
-      const questions=gk.GK_ENTRIES.filter(q=>q.options.length>=2&&q.correct>=0&&q.correct<q.options.length);
-      const day=Math.floor(Date.parse(today+'T00:00:00Z')/86400000);
-      if(questions.length)setQuestion(questions[day%questions.length]);
-    }).catch(()=>{if(active)setLoaded(true);});
-    return()=>{active=false;};
+    const controller=new AbortController();
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setPlaying(false);
+    const load=async()=>{
+      try{
+        const url=new URL('current-affairs-highlights.json',new URL(import.meta.env.BASE_URL,window.location.origin));
+        const res=await fetch(url,{cache:'no-store',signal:controller.signal});
+        if(!res.ok)throw new Error('Highlights unavailable');
+        const feed=await res.json();
+        if(!Array.isArray(feed.items)||!feed.items.length)throw new Error('No highlights');
+        if(active)setHeadlines(feed.items.slice(0,5));
+      }catch{
+        if(!active)return;
+        try{
+          const [reviewed,automatic]=await Promise.all([import('./data/dailyCurrentAffairs'),import('./data/automaticCurrentAffairs')]);
+          const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+          const seen=new Set<string>();
+          const rows=[...reviewed.DAILY_AFFAIRS,...automatic.AUTOMATIC_AFFAIRS].filter(item=>item.date<=today).sort((a,b)=>b.date.localeCompare(a.date)).filter(item=>{const key=item.sourceUrl.replace(/\/$/,'');if(seen.has(key))return false;seen.add(key);return true;});
+          const featured:HomeHubHeadline[]=[];
+          const latest=rows[0]?.date;
+          for(const item of rows.filter(item=>item.date===latest)){if(!featured.some(row=>row.category===item.category))featured.push(item);if(featured.length===5)break;}
+          for(const item of rows){if(featured.length>=5)break;if(!featured.some(row=>row.id===item.id))featured.push(item);}
+          if(active)setHeadlines(featured);
+        }catch{/* The hub links remain usable. */}
+      }finally{if(active)setLoaded(true);}
+    };
+    void load();
+    return()=>{active=false;controller.abort();};
   },[]);
+  useEffect(()=>{
+    if(!playing||hovered||focused||headlines.length<2)return;
+    const timer=window.setInterval(()=>setSelected(i=>(i+1)%headlines.length),6500);
+    return()=>window.clearInterval(timer);
+  },[playing,hovered,focused,headlines.length]);
   const t=(english:string,hindi:string)=>en?english:hindi;
   const lang=en?'en':'hi';
   const story=headlines[selected]||headlines[0];
-  const storyLang=story?.languages&&!story.languages.includes(lang)?story.languages[0]||lang:lang;
+  const languageOf=(item:HomeHubHeadline)=>item.languages&&!item.languages.includes(lang)?item.languages[0]||lang:lang;
+  const storyLang=story?languageOf(story):lang;
   const sourceLink=story?.sourceLinks?.[storyLang]||story?.sourceUrl;
-  const periods=[['daily','Daily','दैनिक'],['weekly','Weekly','साप्ताहिक'],['monthly','Monthly','मासिक'],['quarterly','Quarterly','त्रैमासिक'],['halfyearly','Half-yearly','अर्धवार्षिक'],['yearly','Yearly','वार्षिक']];
-  const focus='focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600';
+  const dateLabel=(date:string)=>new Intl.DateTimeFormat(en?'en-IN':'hi-IN',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'));
   const categoryLabel=(category:string)=>en?category:({'National':'राष्ट्रीय','International':'अंतरराष्ट्रीय','Haryana State':'हरियाणा','Constitution & Polity':'राजव्यवस्था','Education & Science':'शिक्षा एवं विज्ञान','Economy':'अर्थव्यवस्था','Environment':'पर्यावरण','Sports':'खेल','Culture':'संस्कृति','Important Days':'महत्वपूर्ण दिवस','Awards & Honours':'पुरस्कार एवं सम्मान','Appointments & Obituaries':'नियुक्तियाँ एवं निधन','Government Schemes':'सरकारी योजनाएँ','Reports & Indices':'रिपोर्ट एवं सूचकांक'} as Record<string,string>)[category]||category;
-  return <section aria-labelledby="home-knowledge-title" className="border-y border-slate-200 bg-[#f1f5fb] py-2 sm:py-3">
-    <div className="mx-auto max-w-7xl px-2 sm:px-4">
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-3 py-2.5 sm:px-4">
-          <div className="flex min-w-0 items-center gap-2.5"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-cyan-600 text-white"><Globe aria-hidden="true" className="h-6 w-6"/></span><div>
-            <h2 id="home-knowledge-title" className="text-xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl">{t('Current Affairs & GK Hub','करंट अफेयर्स एवं GK हब')}</h2>
-            <p className="text-[11px] font-semibold text-slate-500">{t('Your daily window to the world','विश्व की जानकारी, हर दिन')}</p>
-          </div></div>
-          <div className="flex items-center gap-2"><span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800"><span className="h-2 w-2 rounded-full bg-emerald-600"/>{t('Latest edition','नवीनतम संस्करण')}</span>{latestDate&&<time dateTime={latestDate} className="text-xs font-semibold text-slate-600">{new Intl.DateTimeFormat(en?'en-IN':'hi-IN',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(latestDate+'T00:00:00Z'))}</time>}</div>
-        </header>
-        <div className="grid grid-cols-3 gap-1 border-b border-slate-200 bg-slate-50 p-1.5 sm:gap-2 sm:px-3">
-          {([{key:'news',Icon:Newspaper,label:t('News','समाचार'),active:'bg-red-600 text-white',idle:'bg-white text-red-700'},{key:'current',Icon:Activity,label:t('Current Affairs','करंट अफेयर्स'),active:'bg-blue-700 text-white',idle:'bg-white text-blue-800'},{key:'gk',Icon:Brain,label:t('General Awareness','सामान्य जागरूकता'),active:'',idle:'bg-white text-emerald-800'}] as const).map(({key,Icon,label,active,idle})=><button key={key} type="button" aria-pressed={key==='gk'?undefined:mode===key} onClick={()=>key==='gk'?onOpen('gk'):setMode(key)} className={'flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-1 py-1.5 text-center text-xs font-extrabold transition-colors sm:text-sm '+(mode===key?active:idle+' hover:bg-slate-100')+' '+focus}><Icon className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true"/>{label}{key==='gk'&&<ArrowUpRight className="hidden h-3 w-3 sm:block" aria-hidden="true"/>}</button>)}
-        </div>
-        <div className="grid gap-2 p-2 sm:p-3 lg:grid-cols-[1.15fr_1fr_.95fr]">
-          <article className="relative isolate flex min-h-[190px] flex-col overflow-hidden rounded-xl bg-gradient-to-br from-[#123d8c] via-[#194db1] to-[#087e99] p-3 text-white sm:p-4">
-            <svg viewBox="0 0 180 180" className="pointer-events-none absolute -right-10 -top-12 -z-10 h-52 w-52 text-white opacity-20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="90" cy="90" r="70" strokeWidth="1.5"/><circle cx="90" cy="90" r="82" strokeDasharray="3 5"/><ellipse cx="90" cy="90" rx="35" ry="70"/><ellipse cx="90" cy="90" rx="60" ry="70"/><ellipse cx="90" cy="90" rx="70" ry="35"/><path d="M20 90h140M90 20v140M36 48h108M36 132h108"/><path d="M43 61l33-21 45 20 18 42-40 26-41-25z" strokeDasharray="3 4"/></svg>
-            <div className="flex flex-wrap items-center gap-2"><span className="rounded bg-white/15 px-2 py-1 text-[10px] font-extrabold tracking-widest">{mode==='news'?t('TOP STORY','प्रमुख समाचार'):t('EXAM INSIGHT','परीक्षा दृष्टि')}</span>{story&&<span className="text-[11px] font-semibold text-blue-100">{categoryLabel(story.category)}</span>}</div>
-            {story?<><h3 className="mt-2 text-base font-extrabold leading-snug sm:text-lg">{story.title[storyLang]}</h3><p className="mt-1 line-clamp-3 text-xs leading-relaxed text-blue-50 sm:text-sm">{mode==='current'?story.relevance[storyLang]:story.summary[storyLang]}</p><div className="mt-auto flex flex-wrap items-center gap-2 pt-2"><a href={sourceLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1.5 text-xs font-extrabold text-blue-900 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">{t('Read source','मूल समाचार')}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true"/></a><span className="max-w-[180px] truncate text-[10px] text-blue-100">{story.source}</span></div></>:<p role="status" className="mt-4 text-sm">{loaded?t('Browse available editions.','उपलब्ध संस्करण देखें।'):t('Loading latest edition…','नवीनतम संस्करण लोड हो रहा है…')}</p>}
-          </article>
-          <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:p-3">
-            <div className="mb-1 flex items-center justify-between gap-1"><h3 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900"><span className="h-4 w-1 rounded bg-red-600"/>{mode==='news'?t('Top Headlines','प्रमुख समाचार'):t('Today in Focus','आज के प्रमुख विषय')}</h3><button type="button" onClick={()=>onOpen('daily')} className={'text-xs font-bold text-blue-700 hover:underline '+focus}>{t('View all','सभी देखें')} →</button></div>
-            {headlines.map((item,i)=><button key={item.id} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)} className={'flex w-full min-w-0 items-start gap-2 rounded-md border-b border-slate-100 px-1.5 py-2 text-left last:border-0 transition-colors '+(selected===i?'bg-blue-50':'hover:bg-slate-50')+' '+focus}><span className={'flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[11px] font-extrabold '+['bg-red-100 text-red-700','bg-blue-100 text-blue-800','bg-amber-100 text-amber-900','bg-emerald-100 text-emerald-800'][i]}>0{i+1}</span><span className="min-w-0 flex-1"><span className="block text-[10px] font-bold text-slate-500">{categoryLabel(item.category)}</span><span className="block line-clamp-2 text-xs font-semibold leading-snug text-slate-900 sm:text-[13px]">{item.title[item.languages&&!item.languages.includes(lang)?item.languages[0]||lang:lang]}</span></span><ChevronRight className="mt-2 h-3.5 w-3.5 shrink-0 text-blue-700" aria-hidden="true"/></button>)}
-            {!headlines.length&&<p className="py-3 text-xs text-slate-500">{t('Browse the knowledge hub for all updates.','सभी अपडेट ज्ञान हब में देखें।')}</p>}
+  const periods=[['daily','Daily','दैनिक'],['weekly','Weekly','साप्ताहिक'],['monthly','Monthly','मासिक'],['quarterly','Quarterly','त्रैमासिक'],['halfyearly','Half-yearly','अर्धवार्षिक'],['yearly','Yearly','वार्षिक']];
+  const modules=[{key:'daily',Icon:Newspaper,label:t('News','समाचार'),detail:t('Latest headlines','नवीनतम समाचार'),tone:'text-cyan-300'},{key:'daily',Icon:Activity,label:t('Current Affairs','करंट अफेयर्स'),detail:t('Daily analysis','दैनिक विश्लेषण'),tone:'text-amber-300'},{key:'gk',Icon:Brain,label:t('General Awareness','सामान्य जागरूकता'),detail:t('Knowledge bank','ज्ञान बैंक'),tone:'text-emerald-300'}];
+  const focus='focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300';
+  const move=(delta:number)=>{if(headlines.length)setSelected(i=>(i+delta+headlines.length)%headlines.length);};
+  return <section aria-labelledby="home-knowledge-title" className="border-y border-[#254964] bg-[#071a30] text-white">
+    <div className="mx-auto max-w-7xl px-3 sm:px-5">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-200/20 py-2.5">
+        <div className="flex min-w-0 items-center gap-2.5"><Globe aria-hidden="true" className="h-8 w-8 shrink-0 text-cyan-300"/><div>
+          <h2 id="home-knowledge-title" className="text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl">{t('Current Affairs & GK Hub','करंट अफेयर्स एवं GK हब')}</h2>
+          <p className="text-[10px] font-bold tracking-[.18em] text-cyan-200">{t('KSOL • DAILY INTELLIGENCE','KSOL • दैनिक ज्ञान')}</p>
+        </div></div>
+        <div className="flex items-center gap-2 text-xs font-semibold text-slate-200"><span className="h-2 w-2 rounded-full bg-emerald-400"/>{t('Latest edition','नवीनतम संस्करण')}{headlines[0]&&<time dateTime={headlines[0].date} className="text-cyan-200">{dateLabel(headlines[0].date)}</time>}</div>
+      </header>
+      <div className="grid lg:grid-cols-[1.22fr_1fr_.63fr]">
+        <div aria-label={t('Day highlights slideshow','दिन की प्रमुख खबरों का स्लाइड शो')} className="min-w-0 py-2.5 lg:pr-4" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setFocused(false);}}>
+          <div className="mb-2 flex items-center justify-between gap-2"><h3 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-cyan-200"><span className="h-4 w-1 bg-cyan-400"/>{t('Highlights of the Day','दिन की प्रमुख खबरें')}</h3><span className="text-xs font-bold tabular-nums text-slate-200">{headlines.length?String(selected+1).padStart(2,'0')+' / '+String(headlines.length).padStart(2,'0'):'—'}</span></div>
+          <div className="relative isolate flex aspect-[16/10] min-h-[210px] max-h-[285px] flex-col justify-end overflow-hidden bg-gradient-to-br from-[#164b76] via-[#12395d] to-[#09182b]">
+            {story?.imageUrl&&!failedImages[story.id]?<img key={story.id} src={story.imageUrl} alt={story.title[storyLang]} referrerPolicy="no-referrer" onError={()=>setFailedImages(prev=>({...prev,[story.id]:true}))} className="absolute inset-0 -z-10 h-full w-full object-cover"/>:<Globe aria-hidden="true" className="absolute right-5 top-4 -z-10 h-28 w-28 text-cyan-300/25"/>}
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#050e1d] via-[#071526]/70 to-transparent"/>
+            {story?<div className="px-3 pb-3 pt-10 sm:px-4">
+              <div className="mb-1 flex flex-wrap items-center gap-2 text-[10px] font-bold"><span className="bg-red-600 px-2 py-1 uppercase tracking-wide text-white">{categoryLabel(story.category)}</span><time dateTime={story.date} className="text-cyan-100">{dateLabel(story.date)}</time></div>
+              <h4 className="line-clamp-3 text-lg font-extrabold leading-tight text-white sm:text-xl">{story.title[storyLang]}</h4>
+              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-100">{story.summary[storyLang]}</p>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-1"><a href={sourceLink} target="_blank" rel="noopener noreferrer" className={'inline-flex items-center gap-1 text-xs font-extrabold text-cyan-200 hover:underline '+focus}>{t('Read original news','मूल समाचार पढ़ें')}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true"/></a><span className="max-w-[200px] truncate text-[10px] text-slate-200">{story.imageUrl&&!failedImages[story.id]?t('Photo: ','फोटो: ')+(story.imageCredit||story.source.split(' — ')[0]):story.source.split(' — ')[0]}</span></div>
+            </div>:<div role="status" className="p-4 text-sm text-slate-100">{loaded?t('Open the hub for available news.','उपलब्ध समाचार हब में देखें।'):t('Loading daily highlights…','दैनिक हाइलाइट्स लोड हो रही हैं…')}</div>}
           </div>
-          <div className="min-w-0 rounded-xl border border-amber-200 bg-gradient-to-br from-[#fff9e8] to-white p-2.5 sm:p-3">
-            <div className="flex items-center justify-between gap-1"><h3 className="flex items-center gap-1.5 text-sm font-extrabold text-amber-900"><Lightbulb className="h-5 w-5 text-amber-700" aria-hidden="true"/>{t('Daily GK Challenge','दैनिक GK चुनौती')}</h3><span className="text-[10px] font-bold text-amber-800">MCQ</span></div>
-            {question?<><p className="my-2 text-sm font-bold leading-snug text-slate-900">{question.question[lang]}</p><div className="grid grid-cols-2 gap-1.5">{question.options.map((option,i)=><button key={i} type="button" disabled={answer!==null} onClick={()=>setAnswer(i)} className={'min-h-9 rounded-md border px-1.5 py-1 text-left text-xs font-semibold leading-tight '+(answer!==null&&i===question.correct?'border-emerald-500 bg-emerald-100 text-emerald-900':answer===i?'border-red-400 bg-red-100 text-red-900':'border-amber-200 bg-white text-slate-800 hover:border-amber-500')+' '+focus}>{String.fromCharCode(65+i)}. {option[lang]}</button>)}</div>{answer!==null&&<p role="status" className="mt-1.5 text-xs font-semibold text-slate-800">{answer===question.correct?t('Correct! ','सही! '):t('Correct answer: ','सही उत्तर: ')}{question.options[question.correct][lang]}</p>}</>:<p className="my-3 text-xs text-slate-600">{t('Explore the reviewed GK question bank.','सामान्य ज्ञान प्रश्न बैंक देखें।')}</p>}
-            <button type="button" onClick={()=>onOpen('mcq')} className={'mt-2 inline-flex items-center gap-1 text-xs font-extrabold text-amber-900 hover:underline '+focus}>{t('Practice more','और अभ्यास करें')}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true"/></button>
-          </div>
+          <div className="flex items-center justify-between gap-2 pt-2"><div className="flex flex-wrap items-center gap-1.5">{headlines.map((item,i)=><button key={item.id} type="button" onClick={()=>setSelected(i)} aria-label={t('Show highlight ','हाइलाइट दिखाएं ')+(i+1)} aria-current={selected===i?'true':undefined} className={'h-2.5 rounded-full transition-colors '+(selected===i?'w-7 bg-cyan-300':'w-2.5 bg-slate-500 hover:bg-slate-300')+' '+focus}/>)}</div><div className="flex items-center gap-2"><button type="button" onClick={()=>move(-1)} aria-label={t('Previous highlight','पिछली खबर')} className={'p-1 text-cyan-200 hover:text-white '+focus}><ArrowLeft className="h-4 w-4"/></button><button type="button" onClick={()=>setPlaying(p=>!p)} aria-label={playing?t('Pause slideshow','स्लाइड शो रोकें'):t('Play slideshow','स्लाइड शो चलाएं')} className={'min-w-10 px-1 py-1 text-xs font-bold text-cyan-200 hover:text-white '+focus}>{playing?'Ⅱ':'▶'}</button><button type="button" onClick={()=>move(1)} aria-label={t('Next highlight','अगली खबर')} className={'p-1 text-cyan-200 hover:text-white '+focus}><ArrowRight className="h-4 w-4"/></button></div></div>
         </div>
-        <div className="grid grid-cols-2 gap-2 px-2 pb-2 sm:grid-cols-3 sm:px-3">
-          {([{key:'one',Icon:Lightbulb,label:t('Daily Facts & One-liners','दैनिक तथ्य एवं वन-लाइनर'),tone:'bg-emerald-50 text-emerald-900 border-emerald-200'},{key:'mcq',Icon:HelpCircle,label:t('Daily Quiz & MCQ','दैनिक क्विज एवं MCQ'),tone:'bg-violet-50 text-violet-900 border-violet-200'},{key:'notes',Icon:FileText,label:t('Revision & PDF','रिवीजन एवं PDF'),tone:'bg-sky-50 text-sky-900 border-sky-200'}]).map(({key,Icon,label,tone})=><button key={key} type="button" onClick={()=>onOpen(key)} className={'flex min-h-10 items-center gap-2 rounded-lg border px-2 py-1.5 text-left text-xs font-bold transition-colors hover:brightness-95 '+tone+' '+focus}><Icon className="h-5 w-5 shrink-0" aria-hidden="true"/><span>{label}</span><ArrowRight className="ml-auto h-3.5 w-3.5 shrink-0" aria-hidden="true"/></button>)}
+        <div className="min-w-0 border-t border-cyan-200/20 py-2.5 lg:border-l lg:border-t-0 lg:px-4">
+          <div className="mb-1 flex items-center justify-between gap-2"><h3 className="text-sm font-extrabold uppercase tracking-wide text-cyan-200">{t('Latest Headlines','नवीनतम समाचार')}</h3><button type="button" onClick={()=>onOpen('daily')} className={'text-xs font-bold text-cyan-300 hover:underline '+focus}>{t('View all','सभी देखें')} →</button></div>
+          {headlines.map((item,i)=><button key={item.id} type="button" onClick={()=>setSelected(i)} aria-pressed={selected===i} className={'flex w-full min-w-0 items-start gap-2 border-b border-cyan-200/15 px-1.5 py-2 text-left last:border-b-0 hover:bg-cyan-400/10 '+(selected===i?'bg-cyan-400/10':'')+' '+focus}><span className={'mt-0.5 shrink-0 text-xs font-extrabold '+(selected===i?'text-cyan-300':'text-slate-400')}>0{i+1}</span><span className="min-w-0 flex-1"><span className="block text-[10px] font-semibold text-cyan-200">{categoryLabel(item.category)} · {dateLabel(item.date)}</span><span className="block line-clamp-2 text-[13px] font-semibold leading-snug text-white">{item.title[languageOf(item)]}</span></span><ChevronRight className="mt-2 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true"/></button>)}
+          {!headlines.length&&<p className="py-4 text-xs text-slate-300">{t('Browse available editions.','उपलब्ध संस्करण देखें।')}</p>}
         </div>
-        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-2 py-2 sm:px-3">
-          <div className="flex flex-wrap items-center gap-1"><span className="mr-1 text-[11px] font-bold text-slate-600">{t('ARCHIVES','संकलन')}</span>{periods.map(([key,english,hindi])=><button key={key} type="button" onClick={()=>onOpen(key)} className={'rounded-md border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-800 hover:border-blue-500 hover:text-blue-700 '+focus}>{t(english,hindi)}</button>)}</div>
-          <button type="button" onClick={()=>onOpen('daily')} className={'flex items-center gap-1 rounded-lg bg-blue-700 px-3 py-2 text-xs font-bold text-white hover:bg-blue-800 '+focus}>{t('Explore Knowledge Hub','पूरा ज्ञान हब देखें')}<ArrowRight className="h-4 w-4" aria-hidden="true"/></button>
-        </footer>
+        <nav aria-label={t('Knowledge sections','ज्ञान अनुभाग')} className="grid grid-cols-3 border-t border-cyan-200/20 py-2 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-3">
+          {modules.map(({key,Icon,label,detail,tone})=><button key={label} type="button" onClick={()=>onOpen(key)} className={'flex min-w-0 flex-col items-center justify-center gap-1 border-r border-cyan-200/20 px-1 py-3 text-center last:border-r-0 hover:bg-cyan-300/10 lg:flex-row lg:justify-start lg:gap-3 lg:border-b lg:border-r-0 lg:px-2 lg:text-left lg:last:border-b-0 '+focus}><Icon aria-hidden="true" className={'h-6 w-6 shrink-0 '+tone}/><span className="min-w-0"><span className="block text-xs font-extrabold leading-tight sm:text-sm">{label}</span><span className="block text-[10px] leading-tight text-slate-300">{detail}</span></span><ArrowUpRight aria-hidden="true" className="ml-auto hidden h-4 w-4 shrink-0 text-cyan-300 lg:block"/></button>)}
+        </nav>
       </div>
+      <div className="grid grid-cols-3 border-y border-cyan-200/20 bg-[#0c2944]">
+        {([{key:'one',Icon:Lightbulb,label:t('Daily Facts','दैनिक तथ्य'),tone:'text-emerald-300'},{key:'mcq',Icon:HelpCircle,label:t('Daily Quiz & MCQ','दैनिक क्विज एवं MCQ'),tone:'text-amber-300'},{key:'notes',Icon:FileText,label:t('Revision & PDF','रिवीजन एवं PDF'),tone:'text-cyan-300'}]).map(({key,Icon,label,tone})=><button key={key} type="button" onClick={()=>onOpen(key)} className={'flex min-h-10 items-center justify-center gap-1.5 border-r border-cyan-200/20 px-1.5 py-2 text-center text-xs font-bold last:border-r-0 hover:bg-cyan-300/10 '+focus}><Icon className={'h-5 w-5 shrink-0 '+tone} aria-hidden="true"/>{label}<ArrowRight className="hidden h-3.5 w-3.5 text-cyan-200 sm:block" aria-hidden="true"/></button>)}
+      </div>
+      <footer className="flex flex-wrap items-center justify-between gap-2 py-2">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">{t('Archives','संकलन')}</span>{periods.map(([key,english,hindi])=><button key={key} type="button" onClick={()=>onOpen(key)} className={'border-r border-cyan-200/20 pr-2 text-xs font-semibold text-slate-100 last:border-r-0 hover:text-cyan-300 '+focus}>{t(english,hindi)}</button>)}</div>
+        <button type="button" onClick={()=>onOpen('daily')} className={'inline-flex items-center gap-1 border-b border-cyan-300 py-1 text-xs font-extrabold text-cyan-200 hover:text-white '+focus}>{t('Explore Knowledge Hub','पूरा ज्ञान हब देखें')}<ArrowRight className="h-4 w-4" aria-hidden="true"/></button>
+      </footer>
     </div>
   </section>;
 }
