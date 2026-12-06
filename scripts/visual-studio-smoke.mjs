@@ -60,9 +60,11 @@ try {
   await bulk.locator('input[aria-label="Bulk backgroundColor"]').fill('#b91c1c');
   const buttons=nav.locator('button:visible');
   assert.ok(await buttons.count()>1);
+  await nav.evaluate(async node=>{const deadline=Date.now()+2000;while(Date.now()<deadline){const buttons=Array.from(node.querySelectorAll('button')).filter(el=>el.getClientRects().length);if(buttons.length&&buttons.every(el=>getComputedStyle(el).backgroundColor==='rgb(185, 28, 28)'))return;await new Promise(r=>requestAnimationFrame(r));}});
   assert.ok((await buttons.evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).backgroundColor))).every(value=>value==='rgb(185, 28, 28)'));
   await bulk.getByRole('button',{name:'Undo bulk'}).click();
   await bulk.getByRole('button',{name:'Redo bulk'}).click();
+  await buttons.first().evaluate(async node=>{const deadline=Date.now()+2000;while(Date.now()<deadline&&getComputedStyle(node).backgroundColor!=='rgb(185, 28, 28)')await new Promise(r=>requestAnimationFrame(r));});
   assert.equal(await buttons.first().evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(185, 28, 28)');
   await bulk.getByRole('button',{name:'Reset group'}).click();
   await bulk.getByRole('combobox',{name:'Bulk selection group'}).selectOption('navigation');
@@ -70,6 +72,26 @@ try {
   assert.equal(await nav.evaluate(node=>getComputedStyle(node).backgroundColor),originalNav);
   await bulk.getByRole('button',{name:'Close Bulk Design'}).click();
   console.log('PASS: Shared navigation background, all navigation buttons, batch undo/redo and reset');
+  await buttons.first().click({modifiers:['Control']});
+  const multi=page.getByTestId('studio-multi-select');
+  await multi.waitFor();
+  await buttons.nth(1).click();
+  assert.match(await multi.innerText(),/2 elements selected/);
+  await multi.locator('input[aria-label="Multi color"]').fill('#facc15');
+  assert.equal(await bulkFrame.locator('[data-studio-multi-target]').count(),2);
+  await multi.getByRole('button',{name:'Undo selection edit'}).click();
+  assert.equal(await bulkFrame.locator('[data-studio-multi-target]').count(),0);
+  await multi.getByRole('button',{name:'Redo selection edit'}).click();
+  assert.equal(await bulkFrame.locator('[data-studio-multi-target]').count(),2);
+  await multi.getByRole('button',{name:'Reset selected styles'}).click();
+  assert.equal(await bulkFrame.locator('[data-studio-multi-target]').count(),0);
+  await multi.getByRole('button',{name:'Select parent'}).click();
+  assert.match(await multi.innerText(),/1 elements selected/);
+  await multi.getByRole('button',{name:'Select children'}).click();
+  assert.ok(await bulkFrame.locator('[data-studio-multi-selected]').count()>0);
+  await bulk.getByRole('button',{name:'Close Bulk Design'}).click();
+  console.log('PASS: Multi-select native controls, batch undo/redo, parent/children and reset');
+
 
   assert.equal(await studio.getAttribute('data-fullscreen'), 'true');
   const expandedCanvas = await workspace.boundingBox();
