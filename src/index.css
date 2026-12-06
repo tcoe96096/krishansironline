@@ -15,6 +15,15 @@
   --brand-cyan: #22b8cf;
   --brand-amber: #f5b82e;
   --surface-soft: #f4f8fc;
+  /* KSOL compact page standard: shared tokens for new public pages. */
+  --ksol-primary: #4c117e;
+  --ksol-accent: #c44708;
+  --ksol-surface: #f8f5fc;
+  --ksol-heading-surface: #faf7ff;
+  --ksol-border: #dfd2ef;
+  --ksol-page-y: clamp(.5rem, 1vw, .875rem);
+  --ksol-page-x: clamp(.75rem, 2vw, 1.5rem);
+  --ksol-content-gap: .75rem;
 }
 
 @layer base {
@@ -82,6 +91,22 @@
 }
 
 @layer utilities {
+  /* Opt-in shared layout utilities for all future public content pages. */
+  .ksol-page-content {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: var(--ksol-page-y) var(--ksol-page-x);
+  }
+  .ksol-page-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ksol-content-gap);
+  }
+  .ksol-page-titlebar {
+    border-bottom: 1px solid var(--ksol-border);
+    background-color: var(--ksol-heading-surface);
+  }
   /* Shared vertical rhythm for the main learning pages. */
   #classes,
   #tests,
@@ -91,7 +116,7 @@
   #results,
   #about,
   #contact {
-    padding-block: clamp(.5rem, 1vw, .875rem) !important;
+    padding-block: var(--ksol-page-y) !important;
   }
 }
 

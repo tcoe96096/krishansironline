@@ -18,3 +18,8 @@ View your app in AI Studio: https://ai.studio/apps/4f6a6947-8605-419c-ab2a-6acf5
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+
+## KSOL UI development standard
+
+All new and modified public learning pages must follow the [Compact Page Design Standard](docs/KSOL-COMPACT-PAGE-DESIGN.md). Reuse `PageHeaderBanner` and shared `ksol-page-content` / `ksol-page-stack` utilities rather than recreating legacy hero banners.
