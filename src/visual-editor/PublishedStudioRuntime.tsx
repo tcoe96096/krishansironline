@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
-import { STUDIO_THEMES, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme } from './studioBuilder';
+import { STUDIO_THEMES, applyStudioTypography, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
 
 type VisualComponent = { id: string; kind: string; text: string; subtitle?: string; parentSelector: string; url?: string; mediaPath?: string; effects?: StudioEffect };
-type VisualStyle = {
+type VisualStyle = StudioTypography & {
   color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: string; effects?: StudioEffect;
   marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number;
 };
@@ -177,6 +177,7 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
     if (/^#[0-9a-f]{6}$/i.test(style.color)) node.style.color = style.color;
     if (/^#[0-9a-f]{6}$/i.test(style.backgroundColor)) node.style.backgroundColor = style.backgroundColor;
     node.style.fontSize = pixels(style.fontSize, 72);
+    applyStudioTypography(node, style);
     node.style.padding = pixels(style.padding, 80);
     node.style.marginTop = pixels(style.marginTop, 120);
     node.style.marginBottom = pixels(style.marginBottom, 120);
@@ -184,7 +185,7 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
     node.style.textAlign = ['left','center','right','justify'].includes(style.textAlign) ? style.textAlign : 'left';
     if (style.width > 0) node.style.width = pixels(style.width, 1400);
     if (style.minHeight > 0) node.style.minHeight = pixels(style.minHeight, 700);
-    if (/^(400|500|600|700|800|900)$/.test(style.fontWeight)) node.style.fontWeight = style.fontWeight;
+    if (/^(300|400|500|600|700|800|900)$/.test(style.fontWeight)) node.style.fontWeight = style.fontWeight;
     applyStudioEffects(node, style.effects);
   }
   const components = visual.addedComponents?.[pageId] || [];
