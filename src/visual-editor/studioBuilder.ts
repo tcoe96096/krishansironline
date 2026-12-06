@@ -248,3 +248,17 @@ export function renderStructuredStudioBlock(doc: Document, item: { kind: string;
   }
   return section;
 }
+
+
+export type StudioMediaLayout = { widthPercent?: number; maxHeight?: number; fit?: 'contain' | 'cover' };
+export function applyStudioMediaLayout(node: HTMLElement, layout: StudioMediaLayout | undefined) {
+  if (!layout || typeof layout !== 'object') return;
+  if (typeof layout.widthPercent === 'number' && Number.isFinite(layout.widthPercent)) {
+    node.style.width = Math.max(20, Math.min(100, layout.widthPercent)) + '%';
+    node.style.maxWidth = '100%';
+  }
+  if (typeof layout.maxHeight === 'number' && Number.isFinite(layout.maxHeight)) {
+    node.style.maxHeight = Math.max(100, Math.min(900, layout.maxHeight)) + 'px';
+  }
+  if (layout.fit === 'contain' || layout.fit === 'cover') node.style.objectFit = layout.fit;
+}
