@@ -99,6 +99,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const attemptedRevision = useRef(-1);
   const pendingOverrides = useRef<Record<string, Override>>({});
   const selectionBaseline = useRef('');
+  type ElementEdit = { text: string; style: StyleDraft };
+  const [elementHistory, setElementHistory] = useState<Record<string, { undo: ElementEdit[]; redo: ElementEdit[] }>>({});
+  const initialBackground = useRef<Record<string, { value: string; priority: string }>>({});
   const currentDraft = useRef(draft);
   currentDraft.current = draft;
   const markDirty = () => { revisionRef.current += 1; setDirtyRevision(revisionRef.current); };
@@ -469,6 +472,10 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       const rect = candidate.getBoundingClientRect();
       const editable = !designOnly && textLeaf(candidate);
       const selector = selectorFor(candidate);
+      if (!initialBackground.current[selector]) initialBackground.current[selector] = {
+        value: candidate.style.getPropertyValue('background-color'),
+        priority: candidate.style.getPropertyPriority('background-color'),
+      };
       const existing = pendingOverrides.current[selector] || currentDraft.current.pages[pageId]?.[selector];
       const nextSelected: Selected = { tag: candidate.tagName.toLowerCase(), text: editable ? existing?.text ?? candidate.textContent ?? '' : '', selector, width: rect.width, height: rect.height, textEditable: editable };
       setSelected(nextSelected);
@@ -910,10 +917,43 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     if (!ready || !selected || !safeSelector(selected.selector)) return;
     const signature = JSON.stringify({ text: selected.text, style });
     if (signature === selectionBaseline.current) return;
+    const previous = selectionBaseline.current ? JSON.parse(selectionBaseline.current) as ElementEdit : null;
+    if (previous) setElementHistory(history => ({
+      ...history,
+      [selected.selector]: { undo: [...(history[selected.selector]?.undo || []), previous].slice(-40), redo: [] },
+    }));
     selectionBaseline.current = signature;
     pendingOverrides.current[selected.selector] = { selector: selected.selector, text: selected.textEditable ? selected.text.slice(0, 2000) : '', textEditable: selected.textEditable, style: { ...style } };
     markDirty();
   }, [ready, selected?.selector, selected?.text, style]);
+
+  const selectedHistory = selected ? elementHistory[selected.selector] : undefined;
+  const applyElementHistory = (direction: 'undo' | 'redo') => {
+    if (!selected || !selectedHistory) return;
+    const steps = selectedHistory[direction];
+    if (!steps.length) return;
+    const snapshot = steps[steps.length - 1];
+    const current: ElementEdit = { text: selected.text, style: { ...style } };
+    const opposite = direction === 'undo' ? 'redo' : 'undo';
+    setElementHistory(history => ({ ...history, [selected.selector]: {
+      ...selectedHistory, [direction]: steps.slice(0, -1),
+      [opposite]: [...selectedHistory[opposite], current].slice(-40),
+    } }));
+    if (snapshot.style.backgroundColor === 'original' && targetRef.current) {
+      const original = initialBackground.current[selected.selector];
+      if (original?.value) targetRef.current.style.setProperty('background-color', original.value, original.priority);
+      else targetRef.current.style.removeProperty('background-color');
+    }
+    selectionBaseline.current = JSON.stringify(snapshot);
+    pendingOverrides.current[selected.selector] = {
+      selector: selected.selector, text: selected.textEditable ? snapshot.text.slice(0, 2000) : '',
+      textEditable: selected.textEditable, style: { ...snapshot.style },
+    };
+    setSelected(value => value ? { ...value, text: snapshot.text } : value);
+    setStyle({ ...snapshot.style });
+    markDirty();
+    setNotice((direction === 'undo' ? 'Undo' : 'Redo') + ' applied to selected element. Save Draft to keep it.');
+  };
 
   const saveCloudDraft = async () => {
     if (!supabase || !user || !isAdmin) { setStatus('Draft save करने के लिए Admin authentication आवश्यक है।'); return; }
@@ -980,6 +1020,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     element.style.outline = originalOutlineRef.current;
     // Reset is a preview-only operation; discard pending edits for this element.
     if (selected && pendingOverrides.current[selected.selector]) { delete pendingOverrides.current[selected.selector]; markDirty(); }
+    if (selected) setElementHistory(history => { const next = { ...history }; delete next[selected.selector]; return next; });
     selectionBaseline.current = '';
     targetRef.current = null; setSelected(null); setStyle(defaults);
     setNotice('चयनित element का मूल style केवल Preview में लौटाया गया।');
@@ -998,8 +1039,10 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         if (!saving && cloudReady && isAdmin) void saveCloudDraft();
       } else if (!typing && (key === 'z' || key === 'y')) {
         if (key === 'y' || event.shiftKey) {
-          if ((componentRedo[pageId] || []).length) { event.preventDefault(); redoComponents(); }
-        } else if ((componentUndo[pageId] || []).length) { event.preventDefault(); undoComponents(); }
+          if (selected && selectedHistory?.redo.length) { event.preventDefault(); applyElementHistory('redo'); }
+          else if (!selected && (componentRedo[pageId] || []).length) { event.preventDefault(); redoComponents(); }
+        } else if (selected && selectedHistory?.undo.length) { event.preventDefault(); applyElementHistory('undo'); }
+        else if (!selected && (componentUndo[pageId] || []).length) { event.preventDefault(); undoComponents(); }
       }
     };
     const doc = ready ? iframe.current?.contentDocument : null;
@@ -1209,6 +1252,10 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             <button type="button" onClick={() => void saveCloudDraft()} disabled={saving || !cloudReady || !isAdmin} className="w-full rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save Cloud Draft'}</button>
           </div>}
           {selected ? <div className="space-y-2">
+            <div className="flex gap-1">
+              <button type="button" disabled={!selectedHistory?.undo.length} onClick={() => applyElementHistory('undo')} className="flex-1 rounded border bg-white p-2 text-[11px] font-bold disabled:opacity-40">Undo element edit</button>
+              <button type="button" disabled={!selectedHistory?.redo.length} onClick={() => applyElementHistory('redo')} className="flex-1 rounded border bg-white p-2 text-[11px] font-bold disabled:opacity-40">Redo element edit</button>
+            </div>
             <p className="rounded-lg bg-sky-50 p-2 text-[10px] font-bold text-sky-900">{selected.tag.toUpperCase()} · {Math.round(selected.width)} × {Math.round(selected.height)} px</p>
             <div data-testid="studio-source-inspector" className="rounded-lg border border-slate-200 bg-slate-50 p-2">
               <p className="text-[10px] font-bold text-slate-700">Source selector · read-only</p>
