@@ -173,8 +173,9 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const modules=[{key:'daily',Icon:Newspaper,label:t('News','समाचार'),detail:t('Latest headlines','नवीनतम समाचार'),tone:'text-[#793bb0]'},{key:'daily',Icon:Activity,label:t('Current Affairs','करंट अफेयर्स'),detail:t('Daily analysis','दैनिक विश्लेषण'),tone:'text-[#b45309]'},{key:'gk',Icon:Brain,label:t('General Awareness','सामान्य जागरूकता'),detail:t('Knowledge bank','ज्ञान बैंक'),tone:'text-emerald-700'}];
   const focus='focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#793bb0]';
   const move=(delta:number)=>{if(headlines.length)setSelected(i=>(i+delta+headlines.length)%headlines.length);};
-  return <section aria-labelledby="home-knowledge-title" className="border-y border-[#dfd2ef] bg-[#faf7fd] text-[#35095b]">
-    <div className="mx-auto max-w-7xl px-3 sm:px-5">
+  return <section aria-labelledby="home-knowledge-title" className="relative isolate overflow-hidden border-y border-[#dfd2ef] bg-[#faf7fd] text-[#35095b]">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-contain bg-center bg-no-repeat" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/current-affairs-news-background.png")'}}/>
+    <div className="relative mx-auto max-w-7xl bg-white/45 px-3 sm:px-5">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#c44708] py-2.5">
         <div className="flex min-w-0 items-center gap-2.5"><Globe aria-hidden="true" className="h-8 w-8 shrink-0 text-[#793bb0]"/><div>
           <h2 id="home-knowledge-title" className="text-xl font-extrabold leading-tight tracking-tight text-[#35095b] sm:text-2xl">{t('Current Affairs & GK Hub','करंट अफेयर्स एवं GK हब')}</h2>
