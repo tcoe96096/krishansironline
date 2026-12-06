@@ -9,12 +9,11 @@ export const PublicInfoPage: React.FC<{ pageId: InfoPageId }> = ({pageId}) => {
   const page = publicInfoPages.find(p=>p.id===pageId);
   if (!page) return null;
   const links = [...learningLinks,...publicInfoPages];
-  return <article className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-8 sm:py-10" aria-labelledby="public-info-title">
-    <a href={publicHref('')} className="mb-4 inline-flex min-h-10 items-center gap-2 rounded-lg text-sm font-semibold text-sky-900 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true"/>{en?'Back to Home':'मुख्य पृष्ठ पर वापस जाएँ'}</a>
-    <header className="rounded-2xl bg-sky-950 p-5 text-white sm:p-7">
-      <p className="text-xs font-semibold text-sky-200">{en?'Legal & Support Centre':'नीति एवं सहायता केंद्र'}</p>
-      <h1 id="public-info-title" className="mt-2 text-2xl font-extrabold sm:text-3xl">{page.title[language]}</h1>
-      <p className="mt-3 text-xs text-sky-100">{en?'Version':'संस्करण'} {INFO_VERSION} · {en?'Updated':'अद्यतन'}: <time dateTime={INFO_UPDATED}>{INFO_UPDATED}</time></p>
+  return <article className="mx-auto w-full max-w-5xl px-3 py-2 sm:px-6 sm:py-3" aria-labelledby="public-info-title">
+    <a href={publicHref('')} className="mb-2 inline-flex min-h-9 items-center gap-2 rounded-lg text-sm font-semibold text-sky-900 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true"/>{en?'Back to Home':'मुख्य पृष्ठ पर वापस जाएँ'}</a>
+    <header className="rounded-lg bg-[#4c117e] px-3 py-2 text-white sm:px-4">
+      <h1 id="public-info-title" className="text-lg font-extrabold sm:text-xl">{page.title[language]}</h1>
+      <p className="mt-1 text-xs text-sky-100">{en?'Version':'संस्करण'} {INFO_VERSION} · {en?'Updated':'अद्यतन'}: <time dateTime={INFO_UPDATED}>{INFO_UPDATED}</time></p>
     </header>
     <div className="mt-4 space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-7">
       {page.sections.map(s=><section key={s.title.en} className="border-b border-slate-100 pb-4 last:border-0 last:pb-0">

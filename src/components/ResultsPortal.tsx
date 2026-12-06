@@ -95,21 +95,7 @@ export const ResultsPortal: React.FC = () => {
   return (
     <section id="results" className="py-14 bg-white border-b border-slate-200/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 mb-2">
-            <GraduationCap className="w-4 h-4 text-emerald-600" />
-            <span>{isEnglish ? 'Student Results Portal' : 'विद्यार्थी परीक्षा परिणाम पोर्टल'}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
-            {testFilter ? (isEnglish?'Test Result & Attempt History':'टेस्ट परिणाम एवं प्रयास इतिहास') : (isEnglish ? 'My Test Results' : 'मेरे टेस्ट परिणाम')}
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600">
-            {isEnglish
-              ? 'Your private test history and server-verified scores.'
-              : 'आपकी निजी टेस्ट हिस्ट्री और सर्वर द्वारा सत्यापित परिणाम।'}
-          </p>
-        </div>
-
+        {testFilter&&<h2 className="mb-2 text-sm font-bold text-[#4c117e]">{isEnglish?'Test Result & Attempt History':'टेस्ट परिणाम एवं प्रयास इतिहास'}</h2>}
         {testFilter && <div className="mb-5 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-sky-900"><a href={publicHref('online-tests')} className="rounded-lg border border-sky-200 px-3 py-2">{isEnglish?'Back to tests':'टेस्ट पर वापस जाएँ'}</a><a href={publicHref('results')} className="underline">{isEnglish?'View all results':'सभी परिणाम देखें'}</a></div>}
         {!user ? (
           <div className="max-w-2xl mx-auto rounded-2xl border border-sky-200 bg-sky-50/70 p-6 sm:p-8 text-center">

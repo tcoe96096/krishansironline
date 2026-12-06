@@ -45,13 +45,12 @@ export function TeacherSiteWorkspace({section,onNavigate}:{section:TeacherArea;o
   }catch(e){setError(e instanceof Error?e.message:'Teacher Login could not start.');}
   finally{setBusy(false);}
  };
- return <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
-  <section className="overflow-hidden rounded-3xl bg-gradient-to-r from-[#0b2448] via-[#123c70] to-[#087d86] px-6 py-8 text-white shadow-lg sm:px-10" aria-label="Teacher Management portal">
-   <p className="text-xs font-bold uppercase tracking-wider text-cyan-100">Krishan Sir Online Learning</p>
-   <h1 className="mt-2 text-2xl font-extrabold sm:text-4xl">Teacher Management</h1>
-   <p className="mt-3 max-w-2xl text-sm text-sky-100">Teacher Registration, Login और Dashboard — इसी वेबसाइट के अंदर। Admin approval के बाद ही Employee ID और Class/Subject permissions जारी होंगी।</p>
+ return <div className="mx-auto w-full max-w-7xl px-3 py-2 sm:px-6 sm:py-3">
+  <section className="rounded-lg bg-[#4c117e] px-3 py-2 text-white sm:px-4" aria-label="Teacher Management portal">
+   <h1 className="text-lg font-extrabold sm:text-xl">{section==='teacherRegistration'?'Teacher Registration':section==='teacherLogin'?'Teacher Login':section==='teacherDashboard'?'Teacher Dashboard':'Teacher Management'}</h1>
+   {section==='teacher'&&<p className="mt-1 text-xs text-[#f1e9fb]">Admin approval के बाद ही Employee ID और Class/Subject permissions जारी होंगी।</p>}
   </section>
-  <nav className="mt-5 flex flex-wrap gap-2" aria-label="Teacher management navigation">
+  <nav className="mt-2 flex flex-wrap gap-2" aria-label="Teacher management navigation">
    {nav.map(({page,label,icon:Icon})=><button type="button" key={page} onClick={()=>onNavigate(page)} aria-current={section===page?'page':undefined} className={section===page?styles.action:styles.secondary}><Icon className="mr-2 h-4 w-4"/>{label}</button>)}
    {user&&active&&<button type="button" onClick={()=>void signOut().catch(()=>setError('Sign out failed.'))} className={styles.secondary}><LogOut className="mr-2 h-4 w-4"/>Sign out</button>}
   </nav>

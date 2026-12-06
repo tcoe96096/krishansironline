@@ -10,22 +10,8 @@ export const AboutTeacher: React.FC = () => {
     <section id="about" className="py-16 bg-white border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 mb-2">
-            <GraduationCap className="w-4 h-4 text-sky-700" />
-            <span>{language === 'en' ? 'Teacher Profile' : 'शिक्षक परिचय'}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display">
-            About Krishan Sir (Krishan Kumar)
-          </h2>
-          <p className="mt-2 text-base text-slate-600">
-            {TEACHER_INFO.designation} · {TEACHER_INFO.school}
-          </p>
-        </div>
-
         {/* 2-Column Profile Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           
           {/* Left Column (5 cols): Official Photograph, Fast Facts Card */}
           <div className="lg:col-span-5 space-y-6">
@@ -140,7 +126,7 @@ export const AboutTeacher: React.FC = () => {
         </div>
 
         {/* Full Official Portrait & Study Environment Showcase */}
-        <div className="mt-12 pt-8 border-t border-slate-200">
+        <div className="mt-4 pt-4 border-t border-slate-200">
           <div className="bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 shadow-xl">
             <div className="relative aspect-16/9 sm:aspect-21/9 w-full">
               <img

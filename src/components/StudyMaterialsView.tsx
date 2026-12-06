@@ -115,23 +115,7 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({ initialC
     <section id="materials" className="py-14 bg-white border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 mb-2">
-              <BookOpen className="w-4 h-4" />
-              <span>{language === 'en' ? 'NCERT & HBSE Aligned Curriculum' : 'एनसीईआरटी एवं हरियाणा बोर्ड पाठ्यक्रम'}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
-              {language === 'en' ? 'Chapter-Wise Revision Notes & Study Materials' : 'अध्यायवार रिवीजन नोट्स एवं अध्ययन सामग्री'}
-            </h2>
-            <p className="mt-1 text-sm sm:text-base text-slate-600 max-w-2xl">
-              {language === 'en'
-                ? 'Structured chapter summaries, key exam terms, board examination points, and printable revision sheets.'
-                : 'कक्षावार अध्याय सारांश, परीक्षा उपयोगी महत्वपूर्ण शब्दावली, मुख्य बिंदु और प्रिंट करने योग्य सामग्री।'}
-            </p>
-          </div>
-
+        <div className="mb-2 flex justify-end">
           {/* Quick Search */}
           <div className="relative w-full sm:w-64">
             <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
@@ -146,7 +130,7 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({ initialC
         </div>
 
         {/* Official textbook access guide: no third-party textbook hosting or deep links. */}
-        <section aria-labelledby="ncert-library-heading" className="mb-8 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 sm:p-6">
+        <details className="mb-3 rounded-lg border border-[#dfd2ef] bg-[#faf7ff] p-3"><summary className="cursor-pointer text-sm font-bold text-[#4c117e]">{language==='en'?'NCERT Digital Library — Classes 1–12':'NCERT डिजिटल पुस्तकालय — कक्षा 1–12'}</summary><div className="mt-3" aria-labelledby="ncert-library-heading">
           <div className="flex items-start gap-3">
             <div className="rounded-xl bg-sky-900 p-3 text-white"><BookOpen className="h-5 w-5" aria-hidden="true" /></div>
             <div className="min-w-0">
@@ -173,10 +157,10 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({ initialC
             <a href="https://www.ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-300 bg-white px-4 py-2 text-sm font-bold text-sky-900 hover:bg-sky-100 focus-visible:ring-2 focus-visible:ring-sky-600">{language === 'en' ? 'Open NCERT Textbooks (Classes 1–12)' : 'NCERT पाठ्यपुस्तकें खोलें (कक्षा 1–12)'} <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-slate-600">{language === 'en' ? 'Independent access guide. Textbook copyright belongs to NCERT. KSOL does not host, embed or reproduce NCERT textbooks; individual textbook links require the relevant permission.' : 'यह स्वतंत्र पहुँच मार्गदर्शिका है। पाठ्यपुस्तकों का कॉपीराइट NCERT के पास है। KSOL पुस्तकों को होस्ट, एम्बेड या पुनर्प्रकाशित नहीं करता; व्यक्तिगत पुस्तक लिंक के लिए संबंधित अनुमति आवश्यक है।'}</p>
-        </section>
+        </div></details>
 
         {/* Class Level Selector Tabs */}
-        <div className="flex items-center gap-1 overflow-x-auto pb-2 border-b border-slate-200 mb-6 scrollbar-none">
+        <div className="flex items-center gap-1 overflow-x-auto pb-2 border-b border-slate-200 mb-3 scrollbar-none">
           {(['6', '7', '8', '9', '10', '11', '12'] as ClassLevel[]).map((lvl) => {
             const isSelected = selectedClass === lvl;
             const meta = CLASSES_METADATA.find((m) => m.level === lvl);
@@ -209,7 +193,7 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({ initialC
           })}
         </div>
 
-        <label className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
+        <label className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
           {language === 'en' ? 'Subject' : 'विषय'}
           <select aria-label={language === 'en' ? 'Filter by subject' : 'विषय चुनें'} className="w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" value={selectedSubject} onChange={e=>setSelectedSubject(e.target.value)}>
             <option value="all">{language === 'en' ? 'All Subjects' : 'सभी विषय'}</option>

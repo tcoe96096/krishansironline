@@ -27,23 +27,7 @@ export const ContactSection: React.FC = () => {
     <section id="contact" className="py-14 bg-slate-50 border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 mb-2">
-            <MessageSquare className="w-4 h-4 text-sky-700" />
-            <span>{language === 'en' ? 'Student Doubt & Feedback Desk' : 'विद्यार्थी सहायता एवं शंका समाधान'}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
-            {language === 'en' ? 'Ask a Question or Send Feedback' : 'प्रश्न पूछें अथवा सुझाव भेजें'}
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            {language === 'en'
-              ? 'Students of GGHS Dhanger and self-learners can submit academic queries directly to Krishan Sir.'
-              : 'विद्यार्थी सामाजिक विज्ञान के किसी भी अध्याय, बोर्ड परीक्षा अथवा टेस्ट के संबंध में अपनी शंका पूछ सकते हैं।'}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start max-w-5xl mx-auto">
           
           {/* Left Column (5 cols): School Information & Guidelines */}
           <div className="lg:col-span-5 space-y-6">

@@ -23,21 +23,7 @@ export const ClassSelector: React.FC<ClassSelectorProps> = ({ onSelectClassActio
     <section id="classes" className="py-14 bg-white border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 mb-2">
-              <BookOpen className="w-4 h-4" />
-              <span>{language === 'en' ? 'Curriculum Architecture' : 'पाठ्यक्रम संरचना'}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
-              {t('class.heading')}
-            </h2>
-            <p className="mt-1 text-sm sm:text-base text-slate-600 max-w-2xl">
-              {t('class.subheading')}
-            </p>
-          </div>
-
+        <div className="mb-3 flex flex-wrap items-center justify-end">
           {/* Interactive Filter Tabs (Segmented control) */}
           <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start md:self-auto">
             <button

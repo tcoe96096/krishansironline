@@ -1078,10 +1078,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
       <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
 
         {/* AVAILABLE TESTS SELECTOR */}
-        <div className={"mb-4 min-w-0 bg-white p-2 sm:rounded-2xl sm:border sm:border-sky-200 sm:p-5 sm:shadow-sm " + (isTestActive ? "hidden" : "")}>
-          <div className="mb-2 flex items-center justify-between gap-2 rounded-lg bg-sky-950 px-3 py-2.5 text-white sm:px-5 sm:py-3">
-            <h2 className="text-lg font-extrabold sm:text-xl">{catalogueEn ? 'Online Test Centre' : 'ऑनलाइन टेस्ट केंद्र'}</h2>
-          </div>
+        <div className={"mb-4 min-w-0 bg-white p-2 sm:rounded-2xl sm:border sm:border-sky-200 sm:p-3 sm:shadow-sm " + (isTestActive ? "hidden" : "")}>
           {focusedTestId && <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-sky-200 bg-sky-50 p-3"><p className="text-sm font-bold text-sky-900">{catalogueEn ? 'Selected test' : 'चयनित टेस्ट'}</p><button type="button" onClick={()=>{setDismissedLink(initialTestId);resetCatalogueFilters();setCatalogueScope('all');}} className="rounded-lg border border-sky-200 bg-white px-3 py-2 text-xs font-bold text-sky-900">{catalogueEn?'Browse all tests':'सभी टेस्ट देखें'}</button></div>}
           <div className={'mb-3 flex flex-wrap items-center justify-between gap-2 '+(focusedTestId?'hidden':'')}>
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={catalogueEn ? 'Test library scope' : 'टेस्ट सूची'}>

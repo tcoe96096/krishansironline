@@ -511,16 +511,7 @@ const MainApp: React.FC = () => {
 
         {activePage === 'tests' && (
           <div>
-            <div className="border-b border-sky-100 bg-white">
-              <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
-                <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs text-slate-500">
-                  <button type="button" onClick={() => navigateTo('home')} className="inline-flex min-h-10 items-center gap-1 font-semibold transition-colors hover:text-sky-800"><Home className="h-3.5 w-3.5" aria-hidden="true"/>{language === 'en' ? 'Home' : 'मुख्य पृष्ठ'}</button>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true"/>
-                  <span aria-current="page" className="font-semibold text-sky-800">{language === 'en' ? 'Online Tests' : 'ऑनलाइन टेस्ट'}</span>
-                </nav>
-                <button type="button" onClick={() => navigateTo('home')} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-sky-200 px-3 text-xs font-semibold text-sky-900 hover:bg-sky-50"><ArrowLeft className="h-3.5 w-3.5" aria-hidden="true"/>{language === 'en' ? 'Back to Home' : 'मुख्य पृष्ठ पर वापस जाएं'}</button>
-              </div>
-            </div>
+            <PageHeaderBanner titleEn="Online Tests" titleHi="ऑनलाइन टेस्ट" subtitleEn="" subtitleHi="" badgeEn="" badgeHi="" icon={ClipboardCheck} onBackHome={()=>navigateTo('home')}/>
             <OnlineTestEngine initialClassFilter={selectedClassForTests} initialTestId={new URLSearchParams(window.location.search).get('testId') || undefined} onRequestLogin={() => setIsAuthOpen(true)} loginOutcome={testLoginOutcome} />
           </div>
         )}
@@ -529,8 +520,8 @@ const MainApp: React.FC = () => {
         {activePage === 'materials' && (
           <div>
             <PageHeaderBanner
-              titleEn="Chapter-wise Study Materials & Notes"
-              titleHi="अध्यायवार अध्ययन सामग्री एवं नोट्स"
+              titleEn="Study Materials & Notes"
+              titleHi="अध्ययन सामग्री एवं नोट्स"
               subtitleEn="Curated NCERT revision notes, summary points, key terms, and printable PDF documents prepared by Krishan Sir."
               subtitleHi="कृष्ण सर द्वारा तैयार संक्षिप्त रिवीजन नोट्स, महत्वपूर्ण बिंदु, शब्दावली और अध्ययन सामग्री।"
               badgeEn="NCERT & HBSE Syllabus"
@@ -551,13 +542,7 @@ const MainApp: React.FC = () => {
         {/* ==================== CURRENT AFFAIRS PAGE ==================== */}
         {activePage === 'affairs' && (
           <div>
-            <div className="border-b border-sky-100 bg-white">
-              <nav aria-label="Breadcrumb" className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-1 sm:px-5 lg:px-6 text-xs text-slate-500">
-                <button type="button" onClick={()=>navigateTo('home')} className="inline-flex min-h-9 shrink-0 items-center gap-1 font-semibold hover:text-sky-800"><Home aria-hidden="true" className="h-4 w-4"/>{language==='en'?'Home':'मुख्य पृष्ठ'}</button>
-                <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0"/>
-                <h1 aria-current="page" className="min-w-0 font-bold text-sky-900">{language==='en'?'Current Affairs & General Awareness':'करेंट अफेयर्स एवं सामान्य जागरूकता'}</h1>
-              </nav>
-            </div>
+            <PageHeaderBanner titleEn="Current Affairs & GK Hub" titleHi="करेंट अफेयर्स एवं जीके हब" subtitleEn="" subtitleHi="" badgeEn="" badgeHi="" icon={BookOpen} onBackHome={()=>navigateTo('home')}/>
             <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView key={selectedAffairsSection+affairsRoute} section={selectedAffairsSection} siteLogo={siteLogo} onSectionChange={section=>navigateTo('affairs',section)} /></Suspense>
           </div>
         )}
@@ -566,8 +551,8 @@ const MainApp: React.FC = () => {
         {activePage === 'results' && (
           <div>
             <PageHeaderBanner
-              titleEn="Student Results Portal"
-              titleHi="विद्यार्थी परीक्षा परिणाम पोर्टल"
+              titleEn="My Test Results"
+              titleHi="मेरे टेस्ट परिणाम"
               subtitleEn="Access verified student assessment results when authorized result data is available."
               subtitleHi="अधिकृत परिणाम डेटा उपलब्ध होने पर विद्यार्थियों के सत्यापित परीक्षा परिणाम देखें।"
               badgeEn="Results & Assessment"

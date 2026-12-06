@@ -106,11 +106,11 @@ export function CompetitiveExamPage({examId,language,onNavigate}:{examId:string;
   const date=level==='PGT'?'26 Dec 2026':'27 Dec 2026';
   const time=level==='TGT'?'10:00 AM–12:30 PM':'3:00–5:30 PM';
   const items=level==='PRT'?[...COMMON,...PRT]:[...COMMON,{title:en?'Subject-specific syllabus (60 marks)':'विषय विशेष पाठ्यक्रम (60 अंक)',body:level==='TGT'?TGT:PGT}];
-  return <section className="bg-[#f8f5fc] py-4 sm:py-6">
+  return <section className="bg-[#f8f5fc] py-2 sm:py-3">
     <div className="mx-auto max-w-7xl space-y-4 px-3 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600"><span>{en?'Competitive Exams':'प्रतियोगी परीक्षाएँ'} / {title}</span><button type="button" onClick={()=>onNavigate('home')} className="inline-flex min-h-9 items-center gap-1 rounded-md border border-sky-200 bg-white px-3 text-sky-900"><ArrowLeft className="h-4 w-4"/>{en?'Back to Home':'मुख्य पृष्ठ'}</button></div>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dfd2ef] bg-[#f1e9fb] p-4 sm:px-6">
-        <div className="min-w-0"><h1 className="text-xl font-extrabold text-[#4c117e] sm:text-3xl">{title}</h1><p className="mt-1 text-sm text-[#624778]">{htet?(en?'Haryana Teacher Eligibility Test':'हरियाणा अध्यापक पात्रता परीक्षा'):(en?'Exam preparation resources':'परीक्षा तैयारी संसाधन')}</p></div>
+        <div className="min-w-0"><h1 className="text-lg font-extrabold text-[#4c117e] sm:text-xl">{title}</h1><p className="mt-1 text-sm text-[#624778]">{htet?(en?'Haryana Teacher Eligibility Test':'हरियाणा अध्यापक पात्रता परीक्षा'):(en?'Exam preparation resources':'परीक्षा तैयारी संसाधन')}</p></div>
         <div className="flex items-center gap-2 text-xs font-semibold text-[#4c117e]">{htet&&<><CalendarDays className="h-4 w-4"/><span>26–27 Dec 2026</span></>}<GraduationCap className="h-8 w-8 shrink-0"/></div>
       </div>
       {htet&&<div role="group" aria-label={en?'HTET level':'HTET स्तर'} className="grid grid-cols-3 gap-2">{(['PRT','TGT','PGT'] as const).map((l,i)=><button key={l} type="button" aria-pressed={level===l} onClick={()=>setLevel(l)} className={'min-h-11 rounded-lg border px-2 py-2 text-sm font-bold transition '+(level===l?'border-[#c44708] bg-[#c44708] text-white':'border-sky-200 bg-white text-[#4c117e] hover:bg-sky-50')}>{l}<span className="ml-1 text-xs font-medium"> · {['I','II','III'][i]}</span></button>)}</div>}
