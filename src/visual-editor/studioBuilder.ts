@@ -187,7 +187,7 @@ export function studioYouTubeEmbed(value: string): string | null {
 
 /** Shared editor/public rendering of structured content blocks. No HTML injection. */
 export function renderStructuredStudioBlock(doc: Document, item: { kind: string; text: string; subtitle?: string; url?: string }): HTMLElement | null {
-  if (!['list','table','progress','featuregrid','resource'].includes(item.kind)) return null;
+  if (!['list','table','progress','featuregrid','resource','columns'].includes(item.kind)) return null;
   const make = (tag: string, text: string, css = '') => {
     const node = doc.createElement(tag);
     node.textContent = text.slice(0, 2000);
@@ -196,9 +196,17 @@ export function renderStructuredStudioBlock(doc: Document, item: { kind: string;
   };
   const section = make('section', '', 'margin:16px 0;padding:18px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;min-width:0;overflow-wrap:anywhere;');
   section.dataset.studioBlockKind = item.kind;
-  section.appendChild(make('h3', item.text, 'font-size:20px;font-weight:700;color:#0b3979;margin:0 0 12px;'));
+  if (item.kind !== 'columns') section.appendChild(make('h3', item.text, 'font-size:20px;font-weight:700;color:#0b3979;margin:0 0 12px;'));
   const lines = (item.subtitle || '').slice(0,2000).split('\n').map(line => line.trim()).filter(Boolean).slice(0,20);
-  if (item.kind === 'list') {
+  if (item.kind === 'columns') {
+    const container = make('div', '', 'display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;');
+    container.dataset.studioFlexContainer = 'true';
+    [item.text, item.subtitle || 'Second column'].forEach(text => {
+      const column = make('div', text, 'flex:1 1 180px;min-width:0;padding:14px;background:#f8fafc;border:1px solid #dbeafe;border-radius:10px;white-space:pre-wrap;line-height:1.7;');
+      container.appendChild(column);
+    });
+    section.appendChild(container);
+  } else if (item.kind === 'list') {
     const list = make('ul', '', 'padding-left:24px;list-style:disc;line-height:1.8;');
     lines.forEach(line => list.appendChild(make('li', line)));
     section.appendChild(list);
@@ -266,7 +274,7 @@ export function applyStudioMediaLayout(node: HTMLElement, layout: StudioMediaLay
 
 
 export type StudioDevice = 'desktop' | 'tablet' | 'mobile';
-export type StudioResponsiveRule = { width?: number; padding?: number; gap?: number; align?: 'left' | 'center' | 'right'; columns?: number; hidden?: boolean };
+export type StudioResponsiveRule = { width?: number; padding?: number; gap?: number; align?: 'left' | 'center' | 'right'; columns?: number; hidden?: boolean; position?: 'start' | 'center' | 'end'; direction?: 'row' | 'column'; justify?: 'start' | 'center' | 'end' | 'space-between'; crossAlign?: 'start' | 'center' | 'end' | 'stretch'; wrap?: 'wrap' | 'nowrap' };
 export type StudioResponsiveLayout = Partial<Record<StudioDevice, StudioResponsiveRule>>;
 
 // CSS is scoped to an exact editor-owned component ID. Values are bounded;
@@ -287,9 +295,22 @@ export function attachStudioResponsiveLayout(node: HTMLElement, id: string, layo
     if (padding !== null) properties.push('padding:'+padding+'px!important');
     if (gap !== null) properties.push('gap:'+gap+'px!important');
     if (['left','center','right'].includes(String(rule.align))) properties.push('text-align:'+rule.align+'!important');
+    if (rule.position === 'start') properties.push('margin-left:0!important','margin-right:auto!important');
+    if (rule.position === 'center') properties.push('margin-left:auto!important','margin-right:auto!important');
+    if (rule.position === 'end') properties.push('margin-left:auto!important','margin-right:0!important');
     if (rule.hidden === true) properties.push('display:none!important');
+    const flex: string[] = [];
+    if (rule.direction === 'row' || rule.direction === 'column') {
+      flex.push('flex-direction:'+rule.direction+'!important');
+      if (rule.direction === 'column') flex.push('--studio-column-basis:auto');
+    }
+    if (rule.justify === 'start' || rule.justify === 'center' || rule.justify === 'end' || rule.justify === 'space-between') flex.push('justify-content:'+({start:'flex-start',end:'flex-end',center:'center','space-between':'space-between'}[rule.justify])+'!important');
+    if (rule.crossAlign === 'start' || rule.crossAlign === 'center' || rule.crossAlign === 'end' || rule.crossAlign === 'stretch') flex.push('align-items:'+({start:'flex-start',end:'flex-end',center:'center',stretch:'stretch'}[rule.crossAlign])+'!important');
+    if (rule.wrap === 'wrap' || rule.wrap === 'nowrap') flex.push('flex-wrap:'+rule.wrap+'!important');
+    if (gap !== null) flex.push('gap:'+gap+'px!important');
+    const flexCss = selector+' > [data-studio-flex-container]{'+flex.join(';')+';}'+selector+' > [data-studio-flex-container] > div{flex-basis:var(--studio-column-basis,180px);}';
     const grid = selector+' > [data-studio-feature-grid]{'+(columns === null ? '' : 'grid-template-columns:repeat('+columns+',minmax(0,1fr))!important;')+(gap === null ? '' : 'gap:'+gap+'px!important;')+'}';
-    return '@media '+queries[device]+'{'+selector+'{'+properties.join(';')+';}'+grid+'}';
+    return '@media '+queries[device]+'{'+selector+'{'+properties.join(';')+';}'+grid+flexCss+'}';
   }).join('');
   if (style.textContent) node.ownerDocument.head.appendChild(style);
 }
