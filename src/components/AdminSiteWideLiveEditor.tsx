@@ -390,7 +390,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     if (!ready) return;
     const doc = iframe.current?.contentDocument;
     if (!doc) return;
-    Object.values(draft.pages[pageId] || {}).forEach(item => {
+    Object.values({ ...(draft.pages[pageId] || {}), ...pendingOverrides.current }).forEach(item => {
       if (!safeSelector(item.selector)) return;
       const element = doc.querySelector(item.selector) as HTMLElement | null;
       if (!element || (protectedElement(element) && !(designOnly && protectedDesignTarget(element)))) return;
@@ -1009,7 +1009,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   });
 
   const tools = <>
-        <div hidden={toolsHidden} ref={toolbarRootRef} data-testid="studio-editor-controls" style={floatingTools ? { left: toolbarPos.x, top: toolbarPos.y } : undefined} className={floatingTools ? "fixed z-[99990] w-max max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] overflow-y-auto rounded-xl border border-slate-200 bg-white/95 p-2 shadow-[0_18px_48px_rgba(15,23,42,.24)] backdrop-blur" : "ksol-studio-tools min-w-0 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2"}>
+        <div hidden={toolsHidden} ref={toolbarRootRef} data-testid="studio-editor-controls" style={floatingTools ? { left: toolbarPos.x, top: toolbarPos.y } : undefined} className={floatingTools ? "fixed z-[99990] w-max max-w-[min(720px,calc(100vw-24px))] max-h-[calc(100vh-24px)] overflow-y-auto rounded-xl border border-slate-200 bg-white/95 p-2 shadow-[0_18px_48px_rgba(15,23,42,.24)] backdrop-blur" : "ksol-studio-tools min-w-0 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2"}>
           <div className="mb-1 flex items-center justify-between gap-3 border-b border-slate-100 px-1 pb-1">
             <button data-testid="studio-toolbar-grip" type="button" aria-label="Move toolbar" onPointerDown={event => { if (floatingTools) startFloatingDrag(event, 'toolbar'); }} className="flex touch-none items-center gap-2 rounded-md px-2 py-1 text-[11px] font-extrabold text-slate-800 hover:bg-slate-100"><Move className="h-3.5 w-3.5"/>Editor Tools</button>
             <span className="max-w-[200px] truncate text-[10px] font-semibold text-sky-800" title={status}>{status}</span>
@@ -1261,6 +1261,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       .ksol-studio-dock { display: grid; gap: 8px; grid-template-columns: minmax(0,1fr); }
       .ksol-studio-tools { grid-row: 1; max-height: 50vh; }
       .ksol-studio-inspector { max-height: 65vh; }
+      [data-testid="studio-editor-controls"] [data-testid="studio-element-explorer"] { min-width: 0; overflow-wrap: anywhere; }
       .ksol-studio-tools [data-testid="studio-tool-panels"] { grid-template-columns: minmax(0,1fr); max-height: none; padding: 4px; }
       .ksol-studio-tools [data-visual-editor-ui="toolbar"] > button { flex: 1 1 auto; justify-content: flex-start; }
       @media(min-width: 1100px) {
