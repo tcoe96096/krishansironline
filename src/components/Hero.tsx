@@ -116,7 +116,7 @@ export const Hero:React.FC<HeroProps>=({config})=>{
   </div>;
   if(!slide)return null;
   return <section aria-label={en?'Homepage welcome and latest updates':'मुख्य पृष्ठ स्वागत एवं नवीनतम अपडेट'} className="border-b border-sky-100 bg-[#eff6fb]">
-    <div className="relative">
+    <div className="relative mx-auto w-full min-w-0 max-w-7xl px-2.5 sm:px-4 lg:px-6">
       <div role="region" aria-roledescription="carousel" aria-label={en?'Homepage photo and poster slider':'फोटो एवं पोस्टर स्लाइडर'} tabIndex={0}
         onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}
         onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}}}
