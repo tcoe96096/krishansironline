@@ -1,0 +1,34 @@
+name: KSOL public website availability
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ksol-public-website-availability
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check public website routes (no login or writes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+          {
+            echo '## Public HTTP availability'
+            echo "UTC: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo '| Route | HTTP | Time (seconds) | Result |'
+            echo '|---|---|---|---|'
+          } >> "$GITHUB_STEP_SUMMARY"
+          for route in / /support/ /study-materials/ /admin/; do
+            result=$(curl --silent --show-error --location --max-redirs 3 --connect-timeout 8 --max-time 15 --proto '=https' --proto-redir '=https' --output /dev/null --write-out '%{http_code} %{time_total}' "https://krishansir.online${route}") || result='000 0'
+            read -r code seconds <<< "$result"
+            status=PASS
+            if [[ "$code" != 200 ]]; then status=FAIL; failed=1; fi
+            printf '| %s | %s | %s | %s |\n' "$route" "$code" "$seconds" "$status" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo 'HTTP only: does not verify authentication, database, rendered content or backup.' >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
