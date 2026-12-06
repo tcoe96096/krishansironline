@@ -66,6 +66,7 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
     brand: 'Krishan Sir',
     subBrand: 'Online Learning',
     footer: 'Learn • Practice • Improve • Succeed',
+    aboutMissionEn: '', aboutMissionHi: '', aboutTeamEn: '', aboutTeamHi: '', supportIntroEn: '', supportIntroHi: '',
   });
   const [sections, setSections] = useState<Record<SectionKey, boolean>>({
     notices: true, studentDashboard: true, quickAccess: true, pathways: true,
@@ -188,7 +189,7 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
       primaryCtaEn: 'Explore Tests', primaryCtaHi: 'टेस्ट देखें',
       secondaryCtaEn: 'Study Materials', secondaryCtaHi: 'अध्ययन सामग्री',
     });
-    setHeader({ ticker: 'FREE Online Learning • Classes 6–12 • Competitive Exams', brand: 'Krishan Sir', subBrand: 'Online Learning', footer: 'Learn • Practice • Improve • Succeed' });
+    setHeader({ ticker: 'FREE Online Learning • Classes 6–12 • Competitive Exams', brand: 'Krishan Sir', subBrand: 'Online Learning', footer: 'Learn • Practice • Improve • Succeed', aboutMissionEn: '', aboutMissionHi: '', aboutTeamEn: '', aboutTeamHi: '', supportIntroEn: '', supportIntroHi: '' });
     setSections({ notices: true, studentDashboard: true, quickAccess: true, pathways: true, classes: true, learningHubs: true, teacher: true, doubtDesk: true });
     setPalette('navy');
     setDraftId(null);
@@ -261,6 +262,13 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
               {field('Website Name', header.brand, (value) => updateHeader('brand', value))}
               {field('Brand Subtitle', header.subBrand, (value) => updateHeader('subBrand', value))}
               {field('Footer Tagline', header.footer, (value) => updateHeader('footer', value))}
+              <div className="border-t border-slate-200 pt-3"><h3 className="text-sm font-bold text-sky-900">About & Support — bilingual content</h3><p className="mt-1 text-xs text-slate-500">Blank fields retain the existing default content. Save Draft and Publish Live to apply changes.</p></div>
+              {field('Vision & Mission (English)', header.aboutMissionEn, value=>updateHeader('aboutMissionEn',value))}
+              {field('Vision & Mission (Hindi)', header.aboutMissionHi, value=>updateHeader('aboutMissionHi',value))}
+              {field('Academic Team (English)', header.aboutTeamEn, value=>updateHeader('aboutTeamEn',value))}
+              {field('Academic Team (Hindi)', header.aboutTeamHi, value=>updateHeader('aboutTeamHi',value))}
+              {field('Support Introduction (English)', header.supportIntroEn, value=>updateHeader('supportIntroEn',value))}
+              {field('Support Introduction (Hindi)', header.supportIntroHi, value=>updateHeader('supportIntroHi',value))}
               <div className="rounded-xl border border-dashed border-slate-200 p-4"><div className="flex items-center gap-2 text-xs font-bold text-slate-700"><Image className="h-4 w-4" />Logo & Teacher Image</div><p className="mt-1 text-xs leading-5 text-slate-500">वर्तमान वेबसाइट की logo और teacher image सुरक्षित रखी गई हैं। नया upload तब जोड़ा जाएगा जब approved file-storage workflow तैयार होगा।</p></div>
             </>}
 
