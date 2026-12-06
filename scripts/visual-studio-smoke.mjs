@@ -373,6 +373,19 @@ try {
   await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Forest Green' }).click();
   await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached', timeout: 15000 });
   console.log('PASS: Theme presets apply to custom page Preview only');
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
+  const customPalettePanel = page.getByTestId('studio-custom-palette');
+  await customPalettePanel.locator('input[aria-label="Palette primary"]').fill('#991b1b');
+  await customPalettePanel.locator('input[aria-label="Palette accent"]').fill('#15803d');
+  await customPalettePanel.locator('input[aria-label="Palette surface"]').fill('#fff7ed');
+  await customPalettePanel.getByRole('button', { name: 'Apply custom colours' }).click();
+  await draftFrame.locator('style[data-studio-theme="custom"]').waitFor({ state: 'attached' });
+  assert.equal(await draftFrame.locator('main').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(255, 247, 237)');
+  await customPalettePanel.getByRole('button', { name: 'Clear custom colours' }).click();
+  await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached' });
+  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: '×', exact: true }).click();
+  console.log('PASS: Custom palette colour input, preview application and preset restoration');
+
 
   await draftToolbar.getByRole('button', { name: /Components/ }).click();
   const customPalette = page.locator('[data-visual-editor-ui="components-menu"]');
