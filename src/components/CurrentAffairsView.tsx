@@ -158,18 +158,19 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
   const currentSourceLanguage = en?'en':'hi';
   const items = useMemo<DisplayAffair[]>(()=>{
     const curatedIds = new Set(DAILY_AFFAIRS.map(item=>item.id));
+    const curatedLinks = new Set(DAILY_AFFAIRS.map(item=>item.sourceUrl.replace(/\/$/,'')));
     const seenOfficialLinks = new Set<string>();
     const automaticItems = AUTOMATIC_AFFAIRS.filter(item=>{
     if(curatedIds.has(item.id)||(!allSourceLanguages&&!item.languages?.includes(currentSourceLanguage)))return false;
     const key = item.sourceLinks?.en || item.sourceLinks?.hi || item.sourceUrl;
-    if(seenOfficialLinks.has(key))return false;
+    if(seenOfficialLinks.has(key)||Object.values(item.sourceLinks||{}).some(url=>curatedLinks.has(url.replace(/\/$/,'')))||curatedLinks.has(item.sourceUrl.replace(/\/$/,'')))return false;
     seenOfficialLinks.add(key);
     return true;
   });
     return [...DAILY_AFFAIRS,...automaticItems].sort((a,b)=>b.date.localeCompare(a.date));
   },[currentSourceLanguage,allSourceLanguages]);
   const dates = useMemo(()=>[...new Set(items.map(item=>item.date))],[items]);
-  const todayOfficialCount = useMemo(()=>AUTOMATIC_AFFAIRS.filter(item=>item.date===today).length,[today]);
+  const todayOfficialCount = useMemo(()=>[...DAILY_AFFAIRS,...AUTOMATIC_AFFAIRS].filter(item=>item.date===today).length,[today]);
   const todayVisibleCount = useMemo(()=>items.filter(item=>item.date===today).length,[items,today]);
   const recentStart=shiftDate(today,-6);
   // Publication dates are available, not precise timestamps: use today and yesterday.
