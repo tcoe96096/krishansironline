@@ -267,7 +267,7 @@ export type StudioMediaLayout = { widthPercent?: number; maxHeight?: number; fit
 export function applyStudioMediaLayout(node: HTMLElement, layout: StudioMediaLayout | undefined) {
   if (!layout || typeof layout !== 'object') return;
   if (typeof layout.widthPercent === 'number' && Number.isFinite(layout.widthPercent)) {
-    node.style.width = Math.max(20, Math.min(100, layout.widthPercent)) + '%';
+    node.style.width = Math.max(5, Math.min(100, layout.widthPercent)) + '%';
     node.style.maxWidth = '100%';
   }
   if (typeof layout.maxHeight === 'number' && Number.isFinite(layout.maxHeight)) {
@@ -293,7 +293,7 @@ export function attachStudioResponsiveLayout(node: HTMLElement, id: string, layo
   style.textContent = (Object.keys(queries) as StudioDevice[]).map(device => {
     const rule = layout[device];
     if (!rule || typeof rule !== 'object') return '';
-    const width = bounded(rule.width,20,100), padding = bounded(rule.padding,0,80), gap = bounded(rule.gap,0,48), columns = bounded(rule.columns,1,4);
+    const width = bounded(rule.width,5,100), padding = bounded(rule.padding,0,80), gap = bounded(rule.gap,0,48), columns = bounded(rule.columns,1,4);
     const properties: string[] = [];
     if (width !== null) properties.push('width:'+width+'%!important','max-width:100%!important');
     if (padding !== null) properties.push('padding:'+padding+'px!important');
@@ -370,7 +370,7 @@ export const STUDIO_BULK_GROUPS = {
   buttons:'main button,main a', sections:'main section,main article', images:'main img'
 } as const;
 export type StudioBulkGroup = keyof typeof STUDIO_BULK_GROUPS;
-export type StudioBulkStyle = StudioTypography & {color?:string;backgroundColor?:string;fontSize?:number;borderRadius?:number;padding?:number;fontWeight?:'400'|'500'|'600'|'700'|'800'; textAlign?:'left'|'center'|'right'|'justify'; gap?:number; marginTop?:number; marginBottom?:number};
+export type StudioBulkStyle = StudioTypography & {color?:string;backgroundColor?:string;fontSize?:number;borderRadius?:number;padding?:number;fontWeight?:'400'|'500'|'600'|'700'|'800'; textAlign?:'left'|'center'|'right'|'justify'; gap?:number; marginTop?:number; marginBottom?:number;width?:number;height?:number};
 export type StudioBulkRules = Partial<Record<StudioBulkGroup,StudioBulkStyle>>;
 export const STUDIO_SHARED_GROUPS: StudioBulkGroup[] = ['header','navigation','navButtons','footer'];
 export function studioBulkTargets(doc:Document,group:StudioBulkGroup):HTMLElement[] {
@@ -381,9 +381,11 @@ export type StudioMultiRules = Record<string,StudioBulkStyle>;
 function studioBulkDeclarations(rule:StudioBulkStyle):string[] {
     const properties:string[]=[];
     for(const key of ['color','backgroundColor'] as const) if(typeof rule[key]==='string'&&/^#[0-9a-f]{6}$/i.test(rule[key]!)) properties.push((key==='color'?'color':'background-color')+':'+rule[key]+'!important');
-    for(const [key,property,min,max] of [['fontSize','font-size',8,72],['borderRadius','border-radius',0,48],['padding','padding',0,40],['gap','gap',0,64],['marginTop','margin-top',0,120],['marginBottom','margin-bottom',0,120]] as const) {
+    for(const [key,property,min,max] of [['fontSize','font-size',6,96],['borderRadius','border-radius',0,48],['padding','padding',0,40],['gap','gap',0,64],['marginTop','margin-top',0,120],['marginBottom','margin-bottom',0,120],['width','width',8,1600],['height','height',8,900]] as const) {
       const value=rule[key];if(typeof value==='number'&&Number.isFinite(value))properties.push(property+':'+Math.max(min,Math.min(max,value))+'px!important');
     }
+    if(typeof rule.width==='number'&&Number.isFinite(rule.width))properties.push('min-width:0!important','box-sizing:border-box!important');
+    if(typeof rule.height==='number'&&Number.isFinite(rule.height))properties.push('min-height:0!important','box-sizing:border-box!important');
     if(['400','500','600','700','800'].includes(rule.fontWeight||''))properties.push('font-weight:'+rule.fontWeight+'!important');
     if(['left','center','right','justify'].includes(rule.textAlign||''))properties.push('text-align:'+rule.textAlign+'!important');
     if(rule.fontFamily && Object.prototype.hasOwnProperty.call(STUDIO_FONT_FAMILIES,rule.fontFamily))properties.push('font-family:'+STUDIO_FONT_FAMILIES[rule.fontFamily]+'!important');
@@ -477,4 +479,29 @@ export function installStudioGlobalColours(doc:Document,value:unknown):()=>void{
   if(doc.body)observer.observe(doc.body,{childList:true,subtree:true});
   view.addEventListener('resize',schedule);schedule();
   return ()=>{active=false;observer.disconnect();view.removeEventListener('resize',schedule);if(frame)view.cancelAnimationFrame(frame);clear();style.remove();};
+}
+
+
+/** Explicit dimensions use border-box sizing and can shrink below original
+ * utility-class minimums. Auto restores the original inline dimension styles. */
+const nativeSizeOriginals = new WeakMap<HTMLElement,Record<string,{value:string;priority:string}>>();
+export function applyStudioNativeSize(node:HTMLElement,style:{width?:number;minHeight?:number;height?:number}){
+  const props=['width','min-width','height','min-height','box-sizing','flex-grow','flex-basis','display'];
+  let original=nativeSizeOriginals.get(node);
+  if(!original){original=Object.fromEntries(props.map(key=>[key,{value:node.style.getPropertyValue(key),priority:node.style.getPropertyPriority(key)}]));nativeSizeOriginals.set(node,original);}
+  for(const key of props){const old=original[key];if(old.value)node.style.setProperty(key,old.value,old.priority);else node.style.removeProperty(key);}
+  const valid=(value:unknown):value is number=>typeof value==='number'&&Number.isFinite(value)&&value>0;
+  const width=valid(style.width),height=valid(style.height);
+  if(width||height){
+    node.style.boxSizing='border-box';
+    const view=node.ownerDocument.defaultView;
+    if(view?.getComputedStyle(node).display==='inline')node.style.display='inline-block';
+  }
+  if(width){
+    node.style.width=Math.max(8,Math.min(1600,style.width!))+'px';node.style.minWidth='0';
+    const parent=node.parentElement,computed=parent&&node.ownerDocument.defaultView?.getComputedStyle(parent);
+    if(computed?.display.includes('flex')&&computed.flexDirection.startsWith('row')){node.style.flexGrow='0';node.style.flexBasis='auto';}
+  }
+  if(height){node.style.height=Math.max(8,Math.min(900,style.height!))+'px';node.style.minHeight='0';}
+  else if(valid(style.minHeight))node.style.minHeight=Math.max(0,Math.min(900,style.minHeight))+'px';
 }

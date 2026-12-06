@@ -273,6 +273,22 @@ try {
   assert.equal(originalTransparent, 'rgba(0, 0, 0, 0)');
   assert.match(originalGradient, /linear-gradient/);
   await transparentFrame.click();
+  const sizes=page.getByTestId('studio-size-controls');
+  await sizes.waitFor();
+  const initialSize=await transparentFrame.evaluate(node=>({width:node.getBoundingClientRect().width,height:node.getBoundingClientRect().height,font:parseFloat(getComputedStyle(node).fontSize)}));
+  await sizes.getByRole('button',{name:'Decrease Width',exact:true}).click();
+  assert.ok(await transparentFrame.evaluate(node=>node.getBoundingClientRect().width)<initialSize.width,'Width must shrink from the actual auto size');
+  await sizes.getByRole('button',{name:'Decrease Height',exact:true}).click();
+  assert.ok(await transparentFrame.evaluate(node=>node.getBoundingClientRect().height)<initialSize.height,'Height must shrink below original minimum');
+  await sizes.getByRole('button',{name:'Decrease Font Size',exact:true}).click();
+  assert.ok(await transparentFrame.evaluate(node=>parseFloat(getComputedStyle(node).fontSize))<initialSize.font,'Font size must decrease');
+  await sizes.getByRole('button',{name:'Increase Font Size',exact:true}).click();
+  assert.equal(await transparentFrame.evaluate(node=>parseFloat(getComputedStyle(node).fontSize)),initialSize.font);
+  await sizes.getByRole('button',{name:'Auto',exact:true}).first().click();
+  await sizes.getByRole('button',{name:'Auto',exact:true}).last().click();
+  assert.equal(await transparentFrame.evaluate(node=>node.style.minHeight),'90px');
+  console.log('PASS: width, height and font can decrease and increase from current size; auto restores original constraints');
+
   assert.equal(await transparentFrame.evaluate(node => getComputedStyle(node).backgroundColor), originalTransparent);
   await gradientFrame.click();
   assert.equal(await gradientFrame.evaluate(node => getComputedStyle(node).backgroundImage), originalGradient);
