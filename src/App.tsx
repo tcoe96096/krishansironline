@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
 import { CompetitiveExamPage, EXAM_CATALOG, DEFAULT_EXAM } from './components/CompetitiveExamPage';
@@ -411,6 +411,18 @@ const MainApp: React.FC = () => {
   const [testLoginOutcome, setTestLoginOutcome] = useState<{ sequence: number; outcome: 'success' | 'cancel' }>({ sequence: 0, outcome: 'cancel' });
   const readSchoolClass=()=>parseSchoolClass(new URLSearchParams(window.location.search).get('class'));
   const [schoolClass,setSchoolClass]=useState<ClassLevel|undefined>(readSchoolClass);
+  // Reset the viewport after the class route commits, before the browser paints it.
+  // Do not animate the outgoing long homepage's scroll against the shorter class page.
+  const classJumpPending=useRef(false);
+  useLayoutEffect(()=>{
+    if(!classJumpPending.current||activePage!=='classes')return;
+    classJumpPending.current=false;
+    const root=document.documentElement;
+    const previous=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto';
+    window.scrollTo({top:0,left:0,behavior:'auto'});
+    root.style.scrollBehavior=previous;
+  },[activePage,schoolClass]);
   const [selectedClassForMaterials, setSelectedClassForMaterials] = useState<ClassLevel>(()=>readSchoolClass()||'9');
   const testExamTargets = ["UPSC","HPSC","SSC","UGC NET / JRF","HTET","CTET","Haryana CET","Teaching Recruitment","Banking","Railway","Other"];
   const readTestClassFilter = (): string | undefined => {
@@ -471,6 +483,8 @@ const MainApp: React.FC = () => {
 
     if(pageId==='polity'){pageId='materials';filterClass='polity';}
     const targetPage = VALID_PAGES.includes(pageId as PageId) ? (pageId as PageId) : 'home';
+    const classJump=activePage==='home'&&targetPage==='classes'&&Boolean(parseSchoolClass(filterClass));
+    if(classJump)classJumpPending.current=true;
     setActivePage(targetPage);
     const targetPath = `${basePath}${pageToPath[targetPage]}`;
     const testClass = targetPage === 'tests' && filterClass && ['6', '7', '8', '9', '10', '11', '12'].includes(filterClass) ? filterClass as ClassLevel : undefined;
@@ -494,7 +508,7 @@ const MainApp: React.FC = () => {
     if (targetPage==='classes'||targetPage==='about'||targetPage==='materials'||targetPage==='tests'||targetPage==='studentDashboard'||targetPage==='exams'||targetPage==='affairs' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
     if(targetPage==='affairs')setAffairsRoute(window.location.search);
     if(targetPage==='studentDashboard')window.dispatchEvent(new Event('ksol:student-panel'));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if(!classJump)window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleClassAction = (classLevel: ClassLevel, action: 'materials' | 'tests') => {
@@ -638,7 +652,7 @@ const MainApp: React.FC = () => {
                           const controls=book?.querySelector<HTMLElement>('[data-class-book-actions]');
                           if(controls)controls.style.visibility='hidden';
                           const angle=-180;
-                          const animation=cover.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+angle+'deg)',offset:0.78},{transform:'rotateY('+angle+'deg)'}],{duration:520,easing:'linear',fill:'forwards'});
+                          const animation=cover.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+angle+'deg)'}],{duration:460,easing:'cubic-bezier(0.22,0.61,0.36,1)',fill:'forwards'});
                           void animation.finished.then(()=>{if(cover.isConnected)navigateTo('classes',lvl);}).catch(()=>{delete cover.dataset.opening;if(book)book.style.zIndex='';if(controls)controls.style.visibility='';});
                         }} />
                         <div aria-hidden="true" className="absolute inset-x-0 bottom-2 h-8 rounded-[8px]" style={{background:dark}}/>
