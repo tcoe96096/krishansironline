@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlignLeft, BarChart3, BookOpen, ChevronDown, ChevronUp, Columns2, Copy, Download, HelpCircle, Image as ImageIcon, Megaphone, Minus, MousePointerClick, MoveVertical, Palette, Plus, Quote, Search, Settings2, Square, Trash2, Type, Video, Move, MoveDiagonal2, ListTree, GripVertical } from 'lucide-react';
-import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
+import { STUDIO_BULK_GROUPS, STUDIO_SHARED_GROUPS, studioBulkTargets, renderStudioBulkRules, type StudioBulkGroup, type StudioBulkStyle, type StudioBulkRules, STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -12,7 +12,7 @@ type Media = { name: string; altText?: string; path: string; type: 'image' | 'vi
 type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; parentContainerId?: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; design?: StudioComponentDesign; effects?: StudioEffect };
 type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
-type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[] };
+type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[]; bulkRules?: Record<string, StudioBulkRules>; sharedBulkRules?: StudioBulkRules };
 type Selected = { tag: string; text: string; selector: string; width: number; height: number; textEditable: boolean };
 type ExplorerItem = { selector: string; tag: string; label: string; readOnly: boolean; parent: string | null; depth: number; hasChildren: boolean };
 
@@ -188,6 +188,49 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [componentCategory, setComponentCategory] = useState<ComponentCategory | 'All'>('All');
   const [copiedStyle, setCopiedStyle] = useState<StyleDraft | null>(null);
   const [smartToolsOpen, setSmartToolsOpen] = useState(false);
+  const [bulkOpen,setBulkOpen] = useState(false);
+  const [bulkGroup,setBulkGroup] = useState<StudioBulkGroup>('navigation');
+  const [bulkCount,setBulkCount] = useState(0);
+  const [bulkUndo,setBulkUndo] = useState<{group:StudioBulkGroup; before:StudioBulkStyle|undefined; after:StudioBulkStyle|undefined}[]>([]);
+  const [bulkRedo,setBulkRedo] = useState<{group:StudioBulkGroup; before:StudioBulkStyle|undefined; after:StudioBulkStyle|undefined}[]>([]);
+  const bulkSharedRevision = useRef(0);
+  const bulkIsShared = STUDIO_SHARED_GROUPS.includes(bulkGroup);
+  const bulkStyle = (bulkIsShared ? draft.sharedBulkRules?.[bulkGroup] : draft.bulkRules?.[pageId]?.[bulkGroup]) || {};
+  const writeBulkStyle = (group:StudioBulkGroup,value:StudioBulkStyle|undefined) => {
+    if (user && isAdmin && !cloudReady) return;
+    const shared = STUDIO_SHARED_GROUPS.includes(group);
+    if (designOnly && !shared) return;
+    setDraft(prev=>{
+      const rules = {...(shared?prev.sharedBulkRules:prev.bulkRules?.[pageId])};
+      if(value && Object.values(value).some(v=>v!==undefined))rules[group]=value;else delete rules[group];
+      return shared?{...prev,sharedBulkRules:rules}:{...prev,bulkRules:{...prev.bulkRules,[pageId]:rules}};
+    });
+    markDirty();
+    if(shared)bulkSharedRevision.current=revisionRef.current;
+  };
+  const changeBulkStyle = (value:StudioBulkStyle|undefined) => {
+    if(user&&isAdmin&&!cloudReady)return;
+    const before = bulkIsShared?draft.sharedBulkRules?.[bulkGroup]:draft.bulkRules?.[pageId]?.[bulkGroup];
+    setBulkUndo(prev=>[...prev,{group:bulkGroup,before,after:value}].slice(-40));setBulkRedo([]);
+    writeBulkStyle(bulkGroup,value);
+  };
+  const bulkHistory = (redo:boolean) => {
+    const stack=redo?bulkRedo:bulkUndo;
+    const edit=stack[stack.length-1];if(!edit)return;
+    writeBulkStyle(edit.group,redo?edit.after:edit.before);
+    if(redo){setBulkRedo(prev=>prev.slice(0,-1));setBulkUndo(prev=>[...prev,edit]);}
+    else{setBulkUndo(prev=>prev.slice(0,-1));setBulkRedo(prev=>[...prev,edit]);}
+  };
+  useEffect(()=>{
+    const doc=iframe.current?.contentDocument;if(!ready||!doc)return;
+    renderStudioBulkRules(doc,draft.bulkRules?.[pageId],draft.sharedBulkRules,designOnly);
+    if(!bulkOpen)return;
+    const nodes=studioBulkTargets(doc,bulkGroup);
+    setBulkCount(nodes.length);
+    const outlines=nodes.map(node=>({node,previous:node.style.outline}));
+    nodes.forEach(node=>{node.style.outline='2px dashed #0284c7';});
+    return()=>{outlines.forEach(({node,previous})=>{node.style.outline=previous;});};
+  },[ready,bulkOpen,bulkGroup,draft.bulkRules,draft.sharedBulkRules,pageId,designOnly]);
   const [explorerOpen, setExplorerOpen] = useState(false);
   const [explorerSearch, setExplorerSearch] = useState('');
   const [explorerItems, setExplorerItems] = useState<ExplorerItem[]>([]);
@@ -306,7 +349,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         if (!active) return;
         const latest = history.find(item => item.status === 'draft') || history.find(item => item.status === 'published');
         const saved = latest?.config.visualEditor as Draft | undefined;
-        if (saved?.version === 1 && saved.pages && typeof saved.pages === 'object') setDraft({ version: 1, pages: saved.pages, addedComponents: saved.addedComponents || {}, themes: saved.themes || {}, customPalettes: saved.customPalettes || {}, globalPalette: safeStudioPalette(saved.globalPalette), customPages: saved.customPages || [] });
+        if (saved?.version === 1 && saved.pages && typeof saved.pages === 'object') setDraft({ version: 1, pages: saved.pages, addedComponents: saved.addedComponents || {}, themes: saved.themes || {}, customPalettes: saved.customPalettes || {}, globalPalette: safeStudioPalette(saved.globalPalette), customPages: saved.customPages || [], bulkRules:saved.bulkRules||{}, sharedBulkRules:saved.sharedBulkRules||{} });
         setStatus(latest ? 'Cloud Draft · Version ' + latest.version_number : 'Cloud Draft अभी खाली है');
         setCloudReady(true);
       } catch (error) {
@@ -1087,6 +1130,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const overrides = { ...pendingOverrides.current };
     const pageDraft = currentDraft.current;
     const saveGlobalPalette = globalPaletteRevision.current > 0 && globalPaletteRevision.current <= revision;
+    const saveSharedBulk = bulkSharedRevision.current > 0 && bulkSharedRevision.current <= revision;
     savingRef.current = true;
     setSaving(true); setStatus('Supabase Draft सेव हो रहा है…');
     try {
@@ -1102,6 +1146,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         customPages: existingVisual.customPages || pageDraft.customPages || [],
         themes: { ...(existingVisual.themes || {}), [pageId]: pageDraft.themes?.[pageId] || 'original' },
         customPalettes: { ...(existingVisual.customPalettes || {}), [pageId]: pageDraft.customPalettes?.[pageId] || null },
+        bulkRules:{...existingVisual.bulkRules,[pageId]:pageDraft.bulkRules?.[pageId]||{}},
+        sharedBulkRules:saveSharedBulk?pageDraft.sharedBulkRules||{}:existingVisual.sharedBulkRules||{},
         globalPalette: saveGlobalPalette ? safeStudioPalette(pageDraft.globalPalette) : safeStudioPalette(existingVisual.globalPalette),
       };
       const savedId = await saveWebsiteConfigDraft({ ...base, visualEditor: next });
@@ -1111,6 +1157,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         if (pendingOverrides.current[key] === value) delete pendingOverrides.current[key];
       }
       if (globalPaletteRevision.current <= revision) globalPaletteRevision.current = 0;
+      if(bulkSharedRevision.current<=revision)bulkSharedRevision.current=0;
       setSavedRevision(revision);
       setDraft(current => ({ ...current, pages: { ...current.pages, [pageId]: { ...next.pages[pageId], ...pendingOverrides.current } } }));
       const refreshed = await getWebsiteConfigVersions();
@@ -1188,6 +1235,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             <span className="max-w-[200px] truncate text-[10px] font-semibold text-sky-800" title={status}>{status}</span>
           </div>
         <div data-visual-editor-ui="toolbar" className="flex min-w-0 flex-wrap items-center gap-1.5 rounded-lg bg-transparent p-1">
+          <button type="button" aria-expanded={bulkOpen} onClick={()=>{setBulkOpen(v=>!v);setComponentsOpen(false);setMediaOpen(false);setThemesOpen(false);setSmartToolsOpen(false);setExplorerOpen(false);}} className="rounded-lg bg-teal-700 px-3 py-2.5 text-xs font-bold text-white">Bulk Design</button>
           <button type="button" aria-expanded={componentsOpen} onClick={() => { setComponentsOpen(value => !value); setMediaOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className="inline-flex items-center gap-1 rounded-lg bg-sky-900 px-3 py-2.5 text-xs font-bold text-white"><Plus className="h-3.5 w-3.5"/>Components <span className="rounded bg-white/15 px-1">{palette.length}</span></button>
           <button type="button" onClick={() => { setMediaOpen(value => !value); setComponentsOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold ' + (mediaOpen ? 'bg-violet-100 text-violet-900' : 'bg-slate-100 text-slate-700')}><ImageIcon className="h-3.5 w-3.5"/>Media</button>
           <button type="button" onClick={() => { setInspectorOpen(value => !value); setComponentsOpen(false); }} aria-pressed={inspectorOpen} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold ' + (inspectorOpen ? 'bg-sky-100 text-sky-900' : 'bg-slate-100 text-slate-700')}><Settings2 className="h-3.5 w-3.5"/>{inspectorOpen ? 'Hide Properties' : 'Show Properties'}</button>
@@ -1197,6 +1245,17 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           <button type="button" aria-label="Undo added component" title="Undo added component" disabled={!(componentUndo[pageId] || []).length} onClick={undoComponents} className="rounded-lg border px-2 py-2 text-slate-700 disabled:opacity-40">↶</button>
           <button type="button" aria-label="Redo added component" title="Redo added component" disabled={!(componentRedo[pageId] || []).length} onClick={redoComponents} className="rounded-lg border px-2 py-2 text-slate-700 disabled:opacity-40">↷</button>
         </div>
+        {bulkOpen && <section data-testid="studio-bulk-design" className="space-y-2 rounded-xl border border-teal-200 bg-white p-3">
+          <div className="flex items-center justify-between"><strong className="text-xs text-teal-900">Quick Selection & Bulk Design</strong><button type="button" aria-label="Close Bulk Design" onClick={()=>setBulkOpen(false)}>×</button></div>
+          <select aria-label="Bulk selection group" value={bulkGroup} onChange={e=>setBulkGroup(e.target.value as StudioBulkGroup)} className="w-full rounded border p-2 text-xs">
+          {(Object.keys(STUDIO_BULK_GROUPS) as StudioBulkGroup[]).filter(group=>!designOnly||STUDIO_SHARED_GROUPS.includes(group)).map(group=><option key={group} value={group}>{({header:'Entire Header',navigation:'Navigation Background',navButtons:'All Navigation Buttons',footer:'Entire Footer',headings:'All Headings',paragraphs:'All Paragraphs',text:'All Text',buttons:'All Buttons & Links',sections:'All Sections',images:'All Images'})[group]}</option>)}
+          </select>
+          <p className="text-[11px] text-teal-800">{bulkCount} matching elements · {bulkIsShared?'Shared website chrome':'Current page only'} · visual styling only</p>
+          {([{key:'backgroundColor',label:'Background colour',fallback:'#ffffff'},{key:'color',label:'Text colour',fallback:'#18263b'}] as const).map(field=><div key={field.key} className="flex items-center gap-2 text-xs"><label className="flex-1">{field.label}<input aria-label={'Bulk '+field.key} type="color" value={bulkStyle[field.key]||field.fallback} onChange={e=>changeBulkStyle({...bulkStyle,[field.key]:e.target.value})} className="ml-2 h-7 w-9"/></label><button type="button" onClick={()=>changeBulkStyle({...bulkStyle,[field.key]:undefined})} className="rounded border px-2 py-1">Clear</button></div>)}
+          {([{key:'fontSize',label:'Font size',min:8,max:72},{key:'borderRadius',label:'Corner radius',min:0,max:48},{key:'padding',label:'Padding',min:0,max:40}] as const).map(field=><label key={field.key} className="flex items-center justify-between text-xs">{field.label}<input aria-label={'Bulk '+field.key} type="number" min={field.min} max={field.max} placeholder="Default" value={bulkStyle[field.key]??''} onChange={e=>changeBulkStyle({...bulkStyle,[field.key]:e.target.value===''?undefined:Math.max(field.min,Math.min(field.max,Number(e.target.value)))})} className="w-20 rounded border p-1.5"/></label>)}
+          <label className="block text-xs">Font weight<select aria-label="Bulk font weight" value={bulkStyle.fontWeight||''} onChange={e=>changeBulkStyle({...bulkStyle,fontWeight:(e.target.value||undefined) as StudioBulkStyle['fontWeight']})} className="mt-1 w-full rounded border p-2"><option value="">Default</option>{['400','500','600','700','800'].map(weight=><option key={weight}>{weight}</option>)}</select></label>
+          <div className="flex flex-wrap gap-1"><button type="button" disabled={!bulkUndo.length} onClick={()=>bulkHistory(false)} className="rounded border p-2 text-xs disabled:opacity-40">Undo bulk</button><button type="button" disabled={!bulkRedo.length} onClick={()=>bulkHistory(true)} className="rounded border p-2 text-xs disabled:opacity-40">Redo bulk</button><button type="button" onClick={()=>changeBulkStyle(undefined)} className="rounded border p-2 text-xs">Reset group</button></div>
+        </section>}
         {(componentsOpen || mediaOpen || themesOpen || smartToolsOpen || explorerOpen) && <div data-testid="studio-tool-panels" className="grid min-w-0 max-h-[min(55vh,480px)] gap-3 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-2">
         {explorerOpen && <section data-visual-editor-ui="explorer-panel" data-testid="studio-element-explorer" className="min-w-0 rounded-xl border border-sky-200 bg-white p-3 shadow-sm sm:col-span-2">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
