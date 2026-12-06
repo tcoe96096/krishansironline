@@ -190,6 +190,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [smartToolsOpen, setSmartToolsOpen] = useState(false);
   const [bulkOpen,setBulkOpen] = useState(false);
   const [multiMode,setMultiMode]=useState(false);
+  const [multiSelectors,setMultiSelectors]=useState<string[]>([]);
   const [rectangleMode,setRectangleMode]=useState(false);
   const rectangleRef=useRef(false);rectangleRef.current=rectangleMode;
   const [findColour,setFindColour]=useState('#1d4ed8');
@@ -224,7 +225,6 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setNotice('Replaced '+matches.length+' matching colours in the current page draft.');
   };
   useEffect(()=>{if(!multiMode||!bulkOpen||designOnly)setRectangleMode(false);},[multiMode,bulkOpen,designOnly]);
-  const [multiSelectors,setMultiSelectors]=useState<string[]>([]);
   const [multiUndo,setMultiUndo]=useState<StudioMultiRules[]>([]);
   const [multiRedo,setMultiRedo]=useState<StudioMultiRules[]>([]);
   const multiRef=useRef(false);multiRef.current=multiMode;
@@ -737,7 +737,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     let rectangle:HTMLDivElement|null=null, start:{x:number;y:number;append:boolean}|null=null;
     const clearRectangle=()=>{rectangle?.remove();rectangle=null;start=null;};
     const rectangleDown=(event:PointerEvent)=>{
-      if(designOnly||!rectangleRef.current||event.button!==0||!(event.target instanceof view.Element)||event.target.closest('[data-visual-editor-ui]'))return;
+      if(designOnly||!rectangleRef.current||event.button!==0||!(event.target as Element|null)?.closest||(event.target as Element).closest('[data-visual-editor-ui]'))return;
       event.preventDefault();event.stopImmediatePropagation();
       if(targetRef.current)targetRef.current.style.outline=originalOutlineRef.current;
       targetRef.current=null;active=null;overlay?.remove();overlay=null;setSelected(null);setManagedComponentId(null);
