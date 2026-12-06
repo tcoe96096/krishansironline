@@ -118,12 +118,12 @@ export const AdminVisualStudio: React.FC = () => {
       const current = config.visualEditor || {};
       const snapshot = source.config.visualEditor || {};
       const page = active.id;
-      // Restore only the three visual maps for this page, never global config, custom page metadata or logo.
+      // Restore only the visual maps for this page, never global config, custom page metadata or logo.
       const restored = { ...current, version: 1 };
-      for (const key of ['pages', 'addedComponents', 'themes']) {
+      for (const key of ['pages', 'addedComponents', 'themes', 'customPalettes']) {
         const currentMap = current[key] as Record<string, unknown> | undefined;
         const sourceMap = snapshot[key] as Record<string, unknown> | undefined;
-        const fallback = key === 'pages' ? {} : key === 'addedComponents' ? [] : 'original';
+        const fallback = key === 'pages' ? {} : key === 'addedComponents' ? [] : key === 'customPalettes' ? null : 'original';
         Object.assign(restored, { [key]: { ...(currentMap || {}), [page]: sourceMap?.[page] ?? fallback } });
       }
       const id = await saveWebsiteConfigDraft({ ...config, visualEditor: restored });
@@ -396,10 +396,10 @@ export const AdminVisualStudio: React.FC = () => {
         <div className="max-h-64 overflow-auto">
           <table className="w-full text-left text-xs"><thead className="sticky top-0 bg-slate-100"><tr><th className="p-2">Version</th><th className="p-2">Status</th><th className="p-2">Created</th><th className="p-2">Selected page</th><th className="p-2">Restore</th></tr></thead><tbody>
             {versions.map(version => {
-              const visual = version.config.visualEditor as { pages?: Record<string, Record<string, unknown>>; addedComponents?: Record<string, unknown[]>; themes?: Record<string, string> } | undefined;
+              const visual = version.config.visualEditor as { pages?: Record<string, Record<string, unknown>>; addedComponents?: Record<string, unknown[]>; themes?: Record<string, string>; customPalettes?: Record<string, unknown> } | undefined;
               const overrides = Object.keys(visual?.pages?.[active.id] || {}).length;
               const components = visual?.addedComponents?.[active.id]?.length || 0;
-              return <tr key={version.id} className="border-b border-slate-100"><td className="p-2 font-bold">v{version.version_number}</td><td className="p-2 capitalize">{version.status}</td><td className="p-2">{new Date(version.created_at).toLocaleString()}</td><td className="p-2">{overrides} edits · {components} components · {visual?.themes?.[active.id] || 'original'}</td><td className="p-2">{version.status !== 'draft' && <button type="button" disabled={editorBlocked || designOnly || creating || logoBusy || publishBusy || historyBusy} onClick={() => void restorePageVersion(version.id)} className="rounded border border-sky-200 px-2 py-1 text-[11px] font-bold text-sky-800 disabled:opacity-40">Restore page to draft</button>}</td></tr>;
+              return <tr key={version.id} className="border-b border-slate-100"><td className="p-2 font-bold">v{version.version_number}</td><td className="p-2 capitalize">{version.status}</td><td className="p-2">{new Date(version.created_at).toLocaleString()}</td><td className="p-2">{overrides} edits · {components} components · {visual?.customPalettes?.[active.id] ? 'custom' : visual?.themes?.[active.id] || 'original'}</td><td className="p-2">{version.status !== 'draft' && <button type="button" disabled={editorBlocked || designOnly || creating || logoBusy || publishBusy || historyBusy} onClick={() => void restorePageVersion(version.id)} className="rounded border border-sky-200 px-2 py-1 text-[11px] font-bold text-sky-800 disabled:opacity-40">Restore page to draft</button>}</td></tr>;
             })}
           </tbody></table>
         </div>}
