@@ -76,7 +76,7 @@ const hex = (value: string, fallback: string) => {
   return '#' + match.slice(1, 4).map(part => Number(part).toString(16).padStart(2, '0')).join('');
 };
 
-export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; pageId: string; pageLabel: string; mobile?: boolean; designOnly?: boolean; onDraftSaved?: (draftId: string) => void }> = ({ src, srcDoc, pageId, pageLabel, mobile = false, designOnly = false, onDraftSaved }) => {
+export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; pageId: string; pageLabel: string; mobile?: boolean; tablet?: boolean; fullScreen?: boolean; onExitFullScreen?: () => void; designOnly?: boolean; onDraftSaved?: (draftId: string) => void }> = ({ src, srcDoc, pageId, pageLabel, mobile = false, tablet = false, fullScreen = false, onExitFullScreen, designOnly = false, onDraftSaved }) => {
   const { user, isAdmin } = useAuth();
   const iframe = useRef<HTMLIFrameElement>(null);
   const targetRef = useRef<HTMLElement | null>(null);
@@ -95,6 +95,15 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [mediaOpen, setMediaOpen] = useState(false);
   const [themesOpen, setThemesOpen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(true);
+  const [floatingTools, setFloatingTools] = useState(false);
+  useEffect(() => {
+    if (!fullScreen || !ready) return;
+    const doc = iframe.current?.contentDocument;
+    if (!doc) return;
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.preventDefault(); onExitFullScreen?.(); } };
+    doc.addEventListener('keydown', escape);
+    return () => doc.removeEventListener('keydown', escape);
+  }, [fullScreen, ready, onExitFullScreen]);
   const [media, setMedia] = useState<Media[]>([]);
   const [mediaLoading, setMediaLoading] = useState(false);
   const [mediaBusy, setMediaBusy] = useState(false);
@@ -838,17 +847,10 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
 
   useEffect(() => { if (mediaOpen) void loadMedia(); }, [mediaOpen, user?.id, isAdmin]);
 
-  return (
-    <div className="min-w-0 space-y-2">
-      <div data-testid="studio-editor-workspace" className="min-w-0">
-      <div className="mx-auto min-w-0 w-full overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm" style={{ height: 'min(76vh, 860px)', minHeight: 480, maxWidth: mobile ? '390px' : '100%' }}>
-        <iframe ref={iframe} title={'Interactive website editor · ' + pageLabel} src={src} srcDoc={srcDoc} onLoad={() => setReady(true)} className="h-full w-full border-0" />
-      </div>
-      </div>
-      {createPortal(<>
-        <div ref={toolbarRootRef} data-testid="studio-editor-controls" style={{ left: toolbarPos.x, top: toolbarPos.y }} className="fixed z-[99990] w-max max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] overflow-y-auto rounded-xl border border-slate-200 bg-white/95 p-2 shadow-[0_18px_48px_rgba(15,23,42,.24)] backdrop-blur">
+  const tools = <>
+        <div ref={toolbarRootRef} data-testid="studio-editor-controls" style={floatingTools ? { left: toolbarPos.x, top: toolbarPos.y } : undefined} className={floatingTools ? "fixed z-[99990] w-max max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] overflow-y-auto rounded-xl border border-slate-200 bg-white/95 p-2 shadow-[0_18px_48px_rgba(15,23,42,.24)] backdrop-blur" : "ksol-studio-tools min-w-0 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2"}>
           <div className="mb-1 flex items-center justify-between gap-3 border-b border-slate-100 px-1 pb-1">
-            <button data-testid="studio-toolbar-grip" type="button" aria-label="Move toolbar" onPointerDown={event => startFloatingDrag(event, 'toolbar')} className="flex touch-none cursor-move items-center gap-2 rounded-md px-2 py-1 text-[11px] font-extrabold text-slate-800 hover:bg-slate-100"><Move className="h-3.5 w-3.5"/>Editor Tools</button>
+            <button data-testid="studio-toolbar-grip" type="button" aria-label="Move toolbar" onPointerDown={event => { if (floatingTools) startFloatingDrag(event, 'toolbar'); }} className="flex touch-none items-center gap-2 rounded-md px-2 py-1 text-[11px] font-extrabold text-slate-800 hover:bg-slate-100"><Move className="h-3.5 w-3.5"/>Editor Tools</button>
             <span className="max-w-[200px] truncate text-[10px] font-semibold text-sky-800" title={status}>{status}</span>
           </div>
         <div data-visual-editor-ui="toolbar" className="flex min-w-0 flex-wrap items-center gap-1.5 rounded-lg bg-transparent p-1">
@@ -955,15 +957,15 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           <button onClick={() => void loadMedia()} disabled={mediaLoading} className="mt-3 w-full rounded-lg border p-2 text-[10px] font-bold text-slate-600">Refresh Library</button>
         </section>}        </div>}
         </div>
-        {inspectorOpen && <aside ref={inspectorRootRef} data-visual-editor-ui="inspector-panel" data-testid="studio-floating-inspector" style={{ left: inspectorPos.x, top: inspectorPos.y, width: inspectorSize.width, height: inspectorSize.height }} className="fixed z-[99997] flex max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_55px_rgba(15,23,42,.25)]">
+        {inspectorOpen && <aside ref={inspectorRootRef} data-visual-editor-ui="inspector-panel" data-testid="studio-floating-inspector" style={floatingTools ? { left: inspectorPos.x, top: inspectorPos.y, width: inspectorSize.width, height: inspectorSize.height } : undefined} className={floatingTools ? "fixed z-[99997] flex max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_55px_rgba(15,23,42,.25)]" : "ksol-studio-inspector relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white"}>
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-2">
-            <button data-testid="studio-inspector-grip" type="button" aria-label="Move Properties Inspector" onPointerDown={event => startFloatingDrag(event, 'inspector')} className="flex touch-none cursor-move items-center gap-2 rounded-lg px-2 py-1 text-left text-slate-900 hover:bg-slate-100">
+            <button data-testid="studio-inspector-grip" type="button" aria-label="Move Properties Inspector" onPointerDown={event => { if (floatingTools) startFloatingDrag(event, 'inspector'); }} className="flex touch-none items-center gap-2 rounded-lg px-2 py-1 text-left text-slate-900 hover:bg-slate-100">
               <Move className="h-4 w-4 text-slate-500"/><span className="text-sm font-extrabold">Properties Inspector</span>
             </button>
             <button type="button" aria-label="Close Inspector" onClick={() => setInspectorOpen(false)} className="rounded-lg border border-slate-200 px-2 py-1 text-xs">×</button>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-3">
-            <p className="mb-3 text-[11px] text-slate-500">Drag the title to move · resize from bottom-right</p>
+            <p className="mb-3 text-[11px] text-slate-500">{floatingTools ? 'Drag the title to move · resize from bottom-right' : 'Select a page element to edit its properties.'}</p>
           {managedComponent && <div data-testid="managed-component-editor" className="mb-3 space-y-2 rounded-xl border border-violet-200 bg-violet-50/40 p-3">
             <p className="text-xs font-bold text-violet-900">Edit Added Component · {managedComponent.kind}</p>
             <label className="block text-[10px] font-semibold text-slate-600">Title / Text<textarea aria-label="Component title" rows={2} maxLength={2000} value={managedComponent.text} onChange={event => updateComponent(managedComponent.id, { text: event.target.value })} className="mt-1 w-full rounded-lg border p-2 text-xs"/></label>
@@ -1053,9 +1055,39 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           </div> : !managedComponent && <div className="space-y-3"><div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-4"><p className="text-sm font-bold text-slate-800">कोई Element चयनित नहीं है</p><p className="mt-2 text-xs leading-5 text-slate-600">Preview में किसी Text, Button, Card, Image या Section पर क्लिक करें। चुने हुए Element की Properties यहाँ दिखाई देंगी।</p><p className="mt-2 text-[11px] text-slate-500">नया Component जोड़ने के लिए ऊपर Components खोलें।</p></div>{(draft.addedComponents?.[pageId]?.length || 0) > 0 && <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3"><p className="mb-2 text-xs text-emerald-900">इस पेज पर {draft.addedComponents?.[pageId]?.length || 0} Added Component मौजूद हैं।</p><button type="button" onClick={() => void saveCloudDraft()} disabled={saving || !cloudReady || !isAdmin} className="w-full rounded-lg bg-emerald-700 p-2.5 text-xs font-bold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save Current Draft'}</button><p className="mt-2 text-[11px] text-emerald-900">केवल Draft सेव होगा; Live वेबसाइट publish नहीं होगी।</p></div>}</div>}
           <p className="mt-2 text-[9px] leading-4 text-slate-500">{notice || 'Changes appear immediately in this Preview. Cloud Draft save never publishes the Live website.'}</p>
           </div>
-          <button type="button" data-testid="studio-inspector-resize" aria-label="Resize Properties Inspector" onPointerDown={startInspectorResize} className="absolute bottom-0 right-0 z-10 grid h-7 w-7 touch-none cursor-nwse-resize place-items-center rounded-tl-lg bg-sky-100 text-sky-800" title="Drag to resize inspector"><MoveDiagonal2 className="h-4 w-4"/></button>
+          {floatingTools && <button type="button" data-testid="studio-inspector-resize" aria-label="Resize Properties Inspector" onPointerDown={startInspectorResize} className="absolute bottom-0 right-0 z-10 grid h-7 w-7 touch-none cursor-nwse-resize place-items-center rounded-tl-lg bg-sky-100 text-sky-800" title="Drag to resize inspector"><MoveDiagonal2 className="h-4 w-4"/></button>}
         </aside>}
-      </>, document.body)}
+      </>;
+
+  return <div className="min-w-0 space-y-2">
+    <style>{`
+      .ksol-studio-dock { display: grid; gap: 8px; grid-template-columns: minmax(0,1fr); }
+      .ksol-studio-tools { grid-row: 1; max-height: 50vh; }
+      .ksol-studio-inspector { max-height: 65vh; }
+      .ksol-studio-tools [data-testid="studio-tool-panels"] { grid-template-columns: minmax(0,1fr); max-height: none; padding: 4px; }
+      .ksol-studio-tools [data-visual-editor-ui="toolbar"] > button { flex: 1 1 auto; justify-content: flex-start; }
+      @media(min-width: 1100px) {
+        .ksol-studio-dock { grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) minmax(245px, 300px); align-items: stretch; }
+        .ksol-studio-dock[data-inspector-open="false"] { grid-template-columns: minmax(180px,220px) minmax(0,1fr); }
+        .ksol-studio-tools { grid-row: 1; grid-column: 1; max-height: var(--studio-height); }
+        .ksol-studio-dock [data-testid="studio-editor-workspace"] { grid-row: 1; grid-column: 2; }
+        .ksol-studio-inspector { grid-row: 1; grid-column: 3; max-height: var(--studio-height); }
+      }
+    `}</style>
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2">
+      <span className="text-xs font-semibold text-slate-600">{pageLabel} · {mobile ? 'Mobile 390px' : tablet ? 'Tablet 768px' : 'Desktop'} · {status}</span>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" aria-pressed={floatingTools} onClick={() => setFloatingTools(v => !v)} className="rounded-lg border px-3 py-2 text-xs font-bold text-sky-900">{floatingTools ? 'Dock Tools' : 'Floating Tools'}</button>
+        <button type="button" onClick={() => void saveCloudDraft()} disabled={saving || !cloudReady || !isAdmin} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save Workspace Draft'}</button>
+      </div>
     </div>
-  );
+    <div className={floatingTools ? 'min-w-0' : 'ksol-studio-dock'} data-inspector-open={inspectorOpen} style={{ '--studio-height': fullScreen ? 'max(400px, calc(100dvh - 170px))' : 'max(480px, calc(100dvh - 235px))' } as React.CSSProperties}>
+      <div data-testid="studio-editor-workspace" className="min-w-0 rounded-xl bg-slate-200 p-1">
+        <div className="mx-auto min-w-0 w-full overflow-hidden rounded-lg border border-slate-300 bg-white" style={{ height: 'var(--studio-height)', maxWidth: mobile ? '390px' : tablet ? '768px' : '100%' }}>
+          <iframe ref={iframe} title={'Interactive website editor · ' + pageLabel} src={src} srcDoc={srcDoc} onLoad={() => setReady(true)} className="h-full w-full border-0" />
+        </div>
+      </div>
+      {floatingTools ? createPortal(tools, document.body) : tools}
+    </div>
+  </div>;
 };
