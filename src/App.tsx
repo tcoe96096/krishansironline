@@ -30,7 +30,7 @@ import { ClassLevel } from './types';
 import { TEACHER_INFO } from './data/portalData';
 import { getPublishedWebsiteConfig, subscribeToWebsiteConfigChanges, readCachedSiteLogo, rememberPublishedSiteLogo, type WebsiteConfig } from './services/siteConfigService';
 import { PublishedStudioRuntime } from './visual-editor/PublishedStudioRuntime';
-import { parseStudioPages } from './visual-editor/studioBuilder';
+import { parseStudioPages, studioTemplateSections } from './visual-editor/studioBuilder';
 import {
   BookOpen,
   BookMarked,
@@ -263,13 +263,15 @@ const MainApp: React.FC = () => {
         {activePage === 'admin' && <AdminDashboard onBackToWebsite={() => navigateTo('home')} />}
         {activePage === 'adminPreview' && <AdminDashboard demoMode onBackToWebsite={() => navigateTo('home')} />}
         {publishedCustomPage && <article data-studio-published-page={publishedCustomPage.slug} className="mx-auto w-full max-w-6xl space-y-6 px-4 py-12 sm:px-8">
-          <p className="text-xs font-bold uppercase tracking-wide text-sky-700">Krishan Sir · Published Learning Page</p>
           <h1 className="text-4xl font-extrabold tracking-tight text-sky-950">{publishedCustomPage.title}</h1>
-          <p className="text-base leading-8 text-slate-600">{publishedCustomPage.description}</p>
-          <section className="rounded-2xl border border-slate-200 bg-white p-8">
-            <h2 className="text-2xl font-bold text-sky-900">{publishedCustomPage.template === 'course' ? 'Course overview' : publishedCustomPage.template === 'article' ? 'Introduction' : 'Explore the content'}</h2>
-            <p className="mt-3 text-slate-600">This page is generated from the published Website Studio version.</p>
-          </section>
+          <p className="text-base leading-8 text-slate-600">{publishedCustomPage.description || 'Build this page using floating components.'}</p>
+          {studioTemplateSections(publishedCustomPage.template).map((section, index) => {
+            const Tag = section.tag;
+            return <Tag key={index} className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+              <h2 className="text-2xl font-bold text-sky-900">{section.title}</h2>
+              <p className="mt-3 text-slate-600">{section.description}</p>
+            </Tag>;
+          })}
         </article>}
         {/* ==================== PAGE 1: HOME ==================== */}
         {activePage === 'home' && !publishedCustomPage && (
