@@ -187,6 +187,19 @@ try {
   assert.equal(await gradientFrame.evaluate(node => getComputedStyle(node).backgroundColor), originalGradientColor);
   assert.equal(await gradientFrame.evaluate(node => getComputedStyle(node).backgroundImage), originalGradient);
   console.log('PASS: Transparent and gradient backgrounds stay original on selection, with explicit colour edit/reset');
+  const draftStatus = page.getByTestId('studio-dirty-status');
+  await draftStatus.filter({ hasText: 'Unsaved changes' }).waitFor();
+  await transparentFrame.click();
+  await backgroundInspector.locator('input[aria-label="Background colour"]').fill('#325f89');
+  await gradientFrame.click();
+  await backgroundInspector.locator('input[aria-label="Background colour"]').fill('#1240b0');
+  await transparentFrame.click();
+  assert.equal(await backgroundInspector.locator('input[aria-label="Background colour"]').inputValue(), '#325f89');
+  assert.equal(await transparentFrame.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(50, 95, 137)');
+  assert.equal(await gradientFrame.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(18, 64, 176)');
+  assert.equal(await page.getByRole('button', { name: 'Save Workspace Draft' }).isDisabled(), true, 'Demo cannot write cloud drafts.');
+  console.log('PASS: Pending changes retained across element selections; demo draft writes remain disabled');
+
   await toolbar.getByRole('button', { name: /Components/ }).click();
   await components.getByRole('button', { name: /Heading/ }).click();
   await frame.locator('[data-builder-component-id]').first().waitFor({ timeout: 15000 });
