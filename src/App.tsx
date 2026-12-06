@@ -84,13 +84,13 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const [failedImages,setFailedImages]=useState<Record<string,boolean>>({});
   const [importantRows,setImportantRows]=useState<HomeHubHeadline[]>([]);
   const [importantLoaded,setImportantLoaded]=useState(false);
-  const [importantPeriod,setImportantPeriod]=useState<1|7|30>(30);
+  const [importantPeriod,setImportantPeriod]=useState<1|7>(7);
   useEffect(()=>{
     let active=true;
     void Promise.all([import('./data/dailyCurrentAffairs'),import('./data/automaticCurrentAffairs')]).then(([reviewed,automatic])=>{
       if(!active)return;
       const today=new Date(Date.now()+330*60000).toISOString().slice(0,10);
-      const start=new Date(new Date(today+'T00:00:00Z').getTime()-29*86400000).toISOString().slice(0,10);
+      const start=new Date(new Date(today+'T00:00:00Z').getTime()-6*86400000).toISOString().slice(0,10);
       const weighted: {row:HomeHubHeadline;score:number}[]=[];
       const preferred=new Set(['Haryana State','Constitution & Polity','International','Economy','Education & Science','Government Schemes','Reports & Indices','Appointments & Obituaries','Awards & Honours','Environment','Sports','Important Days']);
       for(const [rows,curated] of [[reviewed.DAILY_AFFAIRS,true],[automatic.AUTOMATIC_AFFAIRS,false]] as const){
@@ -206,7 +206,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
         <div className="flex min-w-0 flex-col border-t border-[#dfd2ef] py-1.5 lg:border-l lg:border-t-0 lg:px-3">
           <div className="mb-1 flex items-center gap-1.5"><Activity aria-hidden="true" className="h-4 w-4 shrink-0 text-[#c44708]"/><h3 className="text-sm font-extrabold uppercase tracking-wide text-[#602496]">{t('Important Current Affairs','महत्वपूर्ण करेंट अफेयर्स')}</h3></div>
           <div className="flex min-w-0 border-b border-[#dfd2ef] text-xs font-semibold" aria-label={t('Current affairs period','करेंट अफेयर्स अवधि')}>
-            {([1,7,30] as const).map(days=><button key={days} type="button" aria-pressed={importantPeriod===days} onClick={()=>setImportantPeriod(days)} className={'flex-1 border-b-2 px-1 py-1.5 text-center '+(importantPeriod===days?'border-[#c44708] bg-[#f1e9fb] text-[#602496]':'border-transparent text-slate-600 hover:text-[#602496]')+' '+focus}>{days===1?t('Today','आज'):days===7?t('Last 7 Days','पिछले 7 दिन'):t('Last 30 Days','पिछले 30 दिन')}</button>)}
+            {([1,7] as const).map(days=><button key={days} type="button" aria-pressed={importantPeriod===days} onClick={()=>setImportantPeriod(days)} className={'flex-1 border-b-2 px-1 py-1.5 text-center '+(importantPeriod===days?'border-[#c44708] bg-[#f1e9fb] text-[#602496]':'border-transparent text-slate-600 hover:text-[#602496]')+' '+focus}>{days===1?t('Today','आज'):t('Last 7 Days','पिछले 7 दिन')}</button>)}
           </div>
           <div className="min-h-0 max-h-[310px] overflow-y-auto lg:max-h-[clamp(180px,24vw,330px)]" aria-label={t('Selected exam-relevant updates','चयनित परीक्षा उपयोगी अपडेट')}>
             {!loaded||!importantLoaded?<p className="py-3 text-xs text-slate-600">{t('Loading important updates…','महत्वपूर्ण अपडेट लोड हो रहे हैं…')}</p>:importantItems.length===0?<p className="py-3 text-xs text-slate-600">{t('No additional verified updates for this period.','इस अवधि में अन्य सत्यापित अपडेट उपलब्ध नहीं हैं।')}</p>:importantItems.map(item=>{
@@ -216,7 +216,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
               return <a key={item.id} href={link} target="_blank" rel="noopener noreferrer" title={brief} className={'group flex min-w-0 items-start gap-1.5 border-b border-[#e8dff1] px-1 py-1.5 last:border-b-0 hover:bg-[#f1e9fb] '+focus}><span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#c44708]"/><span className="min-w-0 flex-1"><span className="block text-[10px] font-semibold leading-tight text-[#793bb0]">{categoryLabel(item.category)} · {dateLabel(item.date)}</span><span className="line-clamp-2 block text-xs font-semibold leading-snug text-[#35095b] group-hover:underline">{brief}</span></span><ArrowUpRight aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-[#793bb0]"/></a>;
             })}
           </div>
-          <button type="button" onClick={()=>onOpen(importantPeriod===1?'daily':importantPeriod===7?'weekly':'monthly')} className={'mt-auto flex w-full items-center justify-between gap-1 border-t border-[#dfd2ef] pt-1.5 text-left text-xs font-bold text-[#a13b0d] '+focus}>{t('View more current affairs','और करेंट अफेयर्स देखें')}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0"/></button>
+          <button type="button" onClick={()=>onOpen(importantPeriod===1?'daily':'weekly')} className={'mt-auto flex w-full items-center justify-between gap-1 border-t border-[#dfd2ef] pt-1.5 text-left text-xs font-bold text-[#a13b0d] '+focus}>{t('View more current affairs','और करेंट अफेयर्स देखें')}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0"/></button>
         </div>
         <nav aria-label={t('Knowledge sections','ज्ञान अनुभाग')} className="grid grid-cols-3 border-t border-[#dfd2ef] py-2 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-3">
           {modules.map(({key,Icon,label,detail,tone})=><button key={label} type="button" onClick={()=>onOpen(key)} className={'flex min-w-0 flex-col items-center justify-center gap-1 border-r border-[#dfd2ef] px-1 py-3 text-center last:border-r-0 hover:bg-[#f0e6fa] lg:flex-row lg:justify-start lg:gap-3 lg:border-b lg:border-r-0 lg:px-2 lg:text-left lg:last:border-b-0 '+focus}><Icon aria-hidden="true" className={'h-6 w-6 shrink-0 '+tone}/><span className="min-w-0"><span className="block text-xs font-extrabold leading-tight sm:text-sm">{label}</span><span className="block text-[10px] leading-tight text-slate-600">{detail}</span></span><ArrowUpRight aria-hidden="true" className="ml-auto hidden h-4 w-4 shrink-0 text-[#793bb0] lg:block"/></button>)}
