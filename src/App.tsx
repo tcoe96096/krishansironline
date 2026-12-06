@@ -50,6 +50,13 @@ import {
   Laptop,
   TrainFront,
   Wallet,
+  Lightbulb,
+  Globe,
+  FlaskConical,
+  DraftingCompass,
+  Dna,
+  Atom,
+  Telescope,
 } from 'lucide-react';
 
 // Load the large historical news archive only on a learning hub that needs it.
@@ -348,73 +355,59 @@ const MainApp: React.FC = () => {
             )}
 
                         {/* Home Showcase: Classes 6 to 12 Quick Jump */}
-{homeSections.classes !== false && (
-            <section className="py-12 bg-white border-b border-slate-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-                  <div>
-                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 mb-2">
-                      <BookOpen className="w-4 h-4" />
-                      <span>{language === 'en' ? 'Class-wise Portal' : 'कक्षावार अध्ययन पोर्टल'}</span>
+            {homeSections.classes !== false && (
+              <section aria-labelledby="home-classes-heading" className="relative isolate overflow-hidden border-b border-sky-100 py-7 sm:py-10" style={{background:'radial-gradient(ellipse at 50% 40%,#ffffff 0%,#f3f8ff 56%,#dcecff 100%)'}}>
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                  <GraduationCap className="absolute left-[3%] top-3 h-14 w-14 -rotate-12 text-sky-800/15 sm:h-20 sm:w-20"/>
+                  <Atom className="absolute left-[65%] top-4 h-12 w-12 text-indigo-700/15 sm:h-16 sm:w-16"/>
+                  <BookOpen className="absolute right-[4%] top-2 h-16 w-16 rotate-12 text-sky-800/15 sm:h-24 sm:w-24"/>
+                  <svg className="absolute bottom-0 h-20 w-full sm:h-28" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 86 Q180 8 380 78 T780 73 T1120 62 T1440 80 V120 H0Z" fill="#d3e6fc" opacity=".7"/><path d="M0 108 Q270 49 460 103 T900 94 T1440 96 V120 H0Z" fill="#bfd8f6" opacity=".5"/></svg>
+                </div>
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                  <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end sm:mb-8">
+                    <div>
+                      <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-sky-100/90 px-3 py-1 text-xs font-bold text-sky-900"><BookOpen className="h-4 w-4" aria-hidden="true"/>{language==='en'?'Class-wise Portal':'कक्षावार अध्ययन पोर्टल'}</div>
+                      <h2 id="home-classes-heading" className="font-display text-2xl font-extrabold tracking-tight text-[#102b5b] sm:text-3xl">{language==='en'?'Explore by Class (6 to 12)':'अपनी कक्षा चुनें (6 से 12)'}</h2>
+                      <p className="mt-1 text-sm text-slate-600">{language==='en'?'Jump directly into your syllabus, chapter notes, and online tests.':'सीधे अपने पाठ्यक्रम, अध्यायवार नोट्स और ऑनलाइन टेस्ट तक पहुंचें।'}</p>
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
-                      {language === 'en' ? 'Explore by Class (6 to 12)' : 'अपनी कक्षा चुनें (6 से 12)'}
-                    </h2>
-                    <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-                      {language === 'en'
-                        ? 'Jump directly into your syllabus, chapter notes, and online tests.'
-                        : 'सीधे अपने पाठ्यक्रम, अध्यायवार नोट्स और ऑनलाइन टेस्ट तक पहुंचें।'}
-                    </p>
+                    <button type="button" onClick={()=>navigateTo('classes')} className="inline-flex min-h-10 shrink-0 items-center gap-2 self-start rounded-full bg-gradient-to-r from-[#075678] to-[#0082a6] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800 md:self-auto"><span>{language==='en'?'View Full Curriculum Page':'पूरा पाठ्यक्रम पृष्ठ देखें'}</span><ArrowRight className="h-4 w-4" aria-hidden="true"/></button>
                   </div>
-
-                  <button
-                    onClick={() => navigateTo('classes')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-900 text-white text-xs font-semibold hover:bg-sky-800 transition-colors shadow-xs self-start md:self-auto"
-                  >
-                    <span>{language === 'en' ? 'View Full Curriculum Page' : 'पूरा पाठ्यक्रम पृष्ठ देखें'}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-                  {(['6', '7', '8', '9', '10', '11', '12'] as ClassLevel[]).map((lvl) => (
-                    <div
-                      key={lvl}
-                      className="group bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 rounded-xl p-4 transition-all text-center flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="w-9 h-9 mx-auto rounded-lg bg-sky-900 text-white flex items-center justify-center font-bold text-sm mb-2 shadow-2xs group-hover:scale-105 transition-transform">
-                          {lvl}
-                        </div>
-                        <div className="text-xs font-bold text-slate-900">
-                          {language === 'en' ? `Class ${lvl}` : `कक्षा ${lvl}`}
-                        </div>
-                        <div className="text-[10px] text-slate-500 mt-0.5">
-                          {lvl === '10' ? 'Board Exam' : lvl === '12' ? 'Sr. Secondary' : 'Social Science'}
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-6 pb-4 sm:grid-cols-4 lg:grid-cols-7 lg:gap-x-3">
+                    {([
+                      {lvl:'6',dark:'#034267',light:'#168fc6',accent:'#f8d16b',Icon:Lightbulb},
+                      {lvl:'7',dark:'#164d2a',light:'#469947',accent:'#b7df69',Icon:Globe},
+                      {lvl:'8',dark:'#492171',light:'#9251c9',accent:'#dfb5ff',Icon:FlaskConical},
+                      {lvl:'9',dark:'#a33a09',light:'#f78728',accent:'#ffe09a',Icon:DraftingCompass},
+                      {lvl:'10',dark:'#00445c',light:'#1696a9',accent:'#9ce5e0',Icon:Dna},
+                      {lvl:'11',dark:'#751b46',light:'#c74880',accent:'#ffb4cf',Icon:Atom},
+                      {lvl:'12',dark:'#25215f',light:'#5b58aa',accent:'#c6baff',Icon:Telescope},
+                    ] as const).map(({lvl,dark,light,accent,Icon})=>(
+                      <div key={lvl} className="relative min-w-0 pt-1 pb-3" style={{filter:'drop-shadow(0 8px 7px rgba(25,54,90,.18))'}}>
+                        <div aria-hidden="true" className="absolute inset-x-0 bottom-2 h-8 rounded-[8px]" style={{background:dark}}/>
+                        <div aria-hidden="true" className="absolute bottom-[11px] left-3 right-1.5 h-[15px] rounded-l-md rounded-r-sm border-y border-[#dbbd8d]" style={{background:'repeating-linear-gradient(0deg,#f4e1bd 0px,#f4e1bd 2px,#d9bc89 3px,#fff1d3 4px)'}}/>
+                        <div aria-hidden="true" className="absolute bottom-0 left-[24%] z-10 h-6 w-4" style={{background:accent,clipPath:'polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)'}}/>
+                        <div className="relative z-[1] mb-3 flex min-h-[210px] flex-col items-center overflow-hidden rounded-l-[10px] rounded-r-md border border-white/20 px-2 pb-4 pl-4 pt-4 text-center sm:min-h-[235px] lg:min-h-[225px]" style={{background:'linear-gradient(140deg,'+light+' 0%,'+dark+' 100%)',boxShadow:'inset 2px 2px 5px rgba(255,255,255,.22), inset -3px -3px 8px rgba(0,0,0,.2)'}}>
+                          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-3 rounded-l-[10px]" style={{background:'linear-gradient(90deg,'+dark+',rgba(255,255,255,.18),'+dark+')',boxShadow:'2px 0 3px rgba(0,0,0,.2)'}}/>
+                          <div aria-hidden="true" className="pointer-events-none absolute left-0 top-5 h-2.5 w-3 border-y-2" style={{borderColor:accent}}/>
+                          <div aria-hidden="true" className="pointer-events-none absolute bottom-5 left-0 h-2.5 w-3 border-y-2" style={{borderColor:accent}}/>
+                          <div aria-hidden="true" className="pointer-events-none absolute inset-y-2 left-4 right-2 rounded-sm border border-white/25"/>
+                          <div className="relative flex items-center justify-center gap-1 text-white"><span aria-hidden="true" className="text-xl" style={{color:accent}}>❧</span><span aria-hidden="true" className="text-3xl font-black leading-none sm:text-4xl">{lvl}</span><span aria-hidden="true" className="rotate-180 text-xl" style={{color:accent}}>❧</span></div>
+                          <h3 className="relative mt-2 rounded-full bg-[#fff0d1] px-3 py-1 text-sm font-extrabold shadow-sm sm:text-base" style={{color:dark}}>{language==='en'?'Class '+lvl:'कक्षा '+lvl}</h3>
+                          <div aria-hidden="true" className="relative my-3 grid h-[64px] w-full place-items-center sm:h-[78px]">
+                            <div className="absolute h-16 w-16 rounded-full bg-white/10 sm:h-20 sm:w-20"/>
+                            <Icon className="relative h-12 w-12 drop-shadow-md sm:h-14 sm:w-14" strokeWidth={1.7} style={{color:accent}}/>
+                            <Sparkles className="absolute right-[12%] top-0 h-4 w-4 text-white/80"/>
+                          </div>
+                          <div className="relative mt-auto flex w-full flex-wrap justify-center gap-1">
+                            <button type="button" onClick={()=>handleClassAction(lvl,'materials')} aria-label={(language==='en'?'Notes for Class ':'कक्षा के नोट्स ')+lvl} className="inline-flex min-h-8 flex-1 items-center justify-center gap-0.5 rounded-full bg-[#f2f8ff] px-1.5 py-1 text-[10px] font-bold text-sky-950 shadow-sm hover:bg-sky-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true"/>{language==='en'?'Notes':'नोट्स'}</button>
+                            <button type="button" onClick={()=>handleClassAction(lvl,'tests')} aria-label={(language==='en'?'Tests for Class ':'कक्षा के टेस्ट ')+lvl} className="inline-flex min-h-8 flex-1 items-center justify-center gap-0.5 rounded-full bg-[#fff0d1] px-1.5 py-1 text-[10px] font-bold text-amber-950 shadow-sm hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><ClipboardCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true"/>{language==='en'?'Tests':'टेस्ट'}</button>
+                          </div>
                         </div>
                       </div>
-
-                      <div className="mt-3 pt-2 border-t border-slate-200/70 flex flex-col gap-1">
-                        <button
-                          onClick={() => handleClassAction(lvl, 'materials')}
-                          className="w-full py-1 text-[11px] font-semibold text-sky-800 hover:text-sky-950 hover:underline"
-                        >
-                          {language === 'en' ? 'Notes' : 'नोट्स'}
-                        </button>
-                        <button
-                          onClick={() => handleClassAction(lvl, 'tests')}
-                          className="w-full py-1 text-[11px] font-semibold text-amber-800 hover:text-amber-950 hover:underline"
-                        >
-                          {language === 'en' ? 'Tests' : 'टेस्ट'}
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </section>
-
-
+              </section>
             )}
 
                         {/* Special Learning Hubs */}
