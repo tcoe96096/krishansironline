@@ -17,7 +17,8 @@ import { OnlineTestEngine } from './components/OnlineTestEngine';
 import { StudyMaterialsView } from './components/StudyMaterialsView';
 import { ConstitutionCorner } from './components/ConstitutionCorner';
 
-import { AboutTeacher } from './components/AboutTeacher';
+import { AboutTeacher, TeacherQualifications } from './components/AboutTeacher';
+import { KSOLIntroduction, KSOLVisionMission, KSOLValuesAndCommitment } from './components/KSOLAboutContent';
 import { ContactSection } from './components/ContactSection';
 import { ResultsPortal } from './components/ResultsPortal';
 import { Footer } from './components/Footer';
@@ -170,6 +171,8 @@ const MainApp: React.FC = () => {
       .find(page => page.slug === customSlug && Boolean(customSlug)) : undefined;
 
   const aboutPanels=['overview','educator','mission','facilities','achievements','team'];
+  const aboutTitles:Record<string,[string,string]>={"overview":["About KSOL","KSOL का परिचय"],"educator":["About Krishan Sir","कृष्ण सर का परिचय"],"mission":["Vision & Mission","दृष्टि एवं उद्देश्य"],"facilities":["Learning Facilities","शैक्षणिक सुविधाएँ"],"achievements":["Qualifications & Achievements","योग्यताएँ एवं उपलब्धियाँ"],"team":["Academic Team","शैक्षणिक टीम"]};
+  const aboutSubtitles:Record<string,[string,string]>={"overview":["Our educational initiative, values and commitment to learners.","हमारी शैक्षणिक पहल, मूल मूल्य और शिक्षार्थियों के प्रति प्रतिबद्धता।"],"educator":["Educator profile, teaching experience and philosophy.","शिक्षक परिचय, शिक्षण अनुभव एवं दर्शन।"],"mission":["Our educational vision and detailed mission objectives.","हमारी शैक्षणिक दृष्टि और विस्तृत मिशन उद्देश्य।"],"facilities":["Explore learning resources and academic services.","अध्ययन संसाधन एवं शैक्षणिक सेवाएँ देखें।"],"achievements":["Educational qualifications and academic credentials.","शैक्षणिक योग्यताएँ और प्रमाणित योग्यताओं का विवरण।"],"team":["Meet the academic team and educator.","शैक्षणिक टीम एवं शिक्षक का परिचय।"]};
   const readAboutPanel=()=>{const value=new URLSearchParams(window.location.search).get('section');return value&&aboutPanels.includes(value)?value:'overview';};
   const [aboutPanel,setAboutPanel]=useState(readAboutPanel);
   const readPolitySection=()=>new URLSearchParams(window.location.search).get('section')==='polity'||window.location.pathname.replace(/\/$/,'').endsWith('/constitution')||window.location.hash==='#polity';
@@ -263,7 +266,7 @@ const MainApp: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+    <div className="min-h-screen flex flex-col bg-[#f8f5fc] text-[#29233b]">
       {/* Top Header with navigation to all pages */}
       {activePage !== 'admin' && activePage !== 'adminPreview' && <Header
         activeSection={activePage}
@@ -276,7 +279,7 @@ const MainApp: React.FC = () => {
       {activePage !== 'admin' && activePage !== 'adminPreview' && activePage !== 'tests' && !publicInfoPages.some(p=>p.id===activePage) && <FloatingStudentLogin onClick={() => setIsAuthOpen(true)} showTeacherPreview={false} />}
 
       {/* Main Dedicated Page Routing */}
-      <main className="flex-1">
+      <main className={'flex-1 '+(activePage!=='home'&&activePage!=='admin'&&activePage!=='adminPreview'&&!publishedCustomPage?'ksol-page-theme':'')} data-ksol-page={activePage}>
         {activePage === 'studentDashboard' && (user && profile ? <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8"><StudentDashboard /></div> : <div className="mx-auto max-w-3xl px-4 py-16 text-center"><h2 className="text-xl font-extrabold text-slate-900">विद्यार्थी लॉगिन आवश्यक है</h2><p className="mt-2 text-sm text-slate-600">अपना Student Account खोलने के लिए लॉगिन करें।</p><button onClick={() => setIsAuthOpen(true)} className="mt-5 rounded-xl bg-sky-900 px-5 py-3 text-sm font-bold text-white">Student Login</button></div>)}
         {(['teacher', 'teacherRegistration', 'teacherLogin', 'teacherDashboard'] as PageId[]).includes(activePage) && <TeacherSiteWorkspace section={activePage as 'teacher'|'teacherRegistration'|'teacherLogin'|'teacherDashboard'} onNavigate={navigateTo} />}
         {publicInfoPages.some(p=>p.id===activePage) && <PublicInfoPage key={activePage} pageId={activePage as InfoPageId} />}
@@ -412,7 +415,7 @@ const MainApp: React.FC = () => {
 
                         {/* Special Learning Hubs */}
 {homeSections.learningHubs !== false && (
-            <section className="py-12 bg-slate-100/70 border-b border-slate-200">
+            <section className="py-12 bg-[#f1e9fb] border-b border-[#dfd2ef]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-3xl mx-auto mb-8">
                   <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 mb-2"><Sparkles className="w-4 h-4" /><span>{language === 'en' ? 'Special Learning Hubs' : 'विशेष अध्ययन केंद्र'}</span></div>
@@ -446,7 +449,7 @@ const MainApp: React.FC = () => {
 
                         {/* Home Doubts CTA Banner */}
 {homeSections.doubtDesk !== false && (
-            <section className="py-10 bg-sky-900 text-white">
+            <section className="py-10 bg-[#36075f] text-white">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div>
                   <div className="flex items-center gap-2 text-amber-300 text-xs font-bold mb-1">
@@ -464,7 +467,7 @@ const MainApp: React.FC = () => {
                 </div>
                 <button
                   onClick={() => navigateTo('contact')}
-                  className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition-all shrink-0"
+                  className="px-6 py-3 rounded-xl bg-[#c44708] hover:bg-[#a93a05] text-white font-bold text-xs shadow-md transition-colors shrink-0"
                 >
                   {language === 'en' ? 'Ask Doubt / Contact Now' : 'शंका पूछें / संपर्क करें'}
                 </button>
@@ -569,16 +572,42 @@ const MainApp: React.FC = () => {
         {/* Independent About and Support hubs. */}
         {activePage === 'about' && (
           <div>
-            <PageHeaderBanner titleEn="About KSOL" titleHi="KSOL का परिचय" subtitleEn="Free online education, educator profile and learning opportunities." subtitleHi="निःशुल्क ऑनलाइन शिक्षा, शिक्षक परिचय और अध्ययन के अवसर।" badgeEn="Krishan Sir Online Learning" badgeHi="कृष्ण सर ऑनलाइन लर्निंग" icon={GraduationCap} onBackHome={() => navigateTo('home')} />
+            <PageHeaderBanner titleEn={(aboutTitles[aboutPanel]||aboutTitles.overview)[0]} titleHi={(aboutTitles[aboutPanel]||aboutTitles.overview)[1]} subtitleEn={(aboutSubtitles[aboutPanel]||aboutSubtitles.overview)[0]} subtitleHi={(aboutSubtitles[aboutPanel]||aboutSubtitles.overview)[1]} badgeEn="Krishan Sir Online Learning" badgeHi="कृष्ण सर ऑनलाइन लर्निंग" icon={GraduationCap} onBackHome={() => navigateTo('home')} />
             <nav aria-label={language==='en'?'About sections':'परिचय अनुभाग'} className="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-3 pt-3 sm:grid-cols-3 sm:px-6 lg:grid-cols-6">
               {[{id:'overview',en:'About KSOL',hi:'KSOL परिचय'},{id:'educator',en:'Educator',hi:'शिक्षक परिचय'},{id:'mission',en:'Vision & Mission',hi:'दृष्टि एवं उद्देश्य'},{id:'facilities',en:'Facilities',hi:'सुविधाएँ'},{id:'achievements',en:'Achievements',hi:'उपलब्धियाँ'},{id:'team',en:'Academic Team',hi:'शैक्षणिक टीम'}].map(item=><button key={item.id} type="button" aria-current={aboutPanel===item.id?'page':undefined} onClick={()=>navigateTo('about',item.id)} className={'min-h-10 rounded-lg border px-2 py-2 text-xs font-semibold '+(aboutPanel===item.id?'border-sky-900 bg-sky-900 text-white':'border-slate-200 bg-white text-sky-900 hover:bg-sky-50')}>{language==='en'?item.en:item.hi}</button>)}
             </nav>
-            {(aboutPanel==='overview'||aboutPanel==='mission'||aboutPanel==='facilities'||aboutPanel==='team')&&<section className="mx-auto grid max-w-7xl gap-3 px-3 py-4 sm:grid-cols-2 sm:px-6">
-              {(aboutPanel==='overview'||aboutPanel==='mission')&&<div className="rounded-xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-bold text-sky-900">{language==='en'?'Vision & Mission':'दृष्टि एवं उद्देश्य'}</h2><p className="mt-2 text-sm leading-relaxed text-slate-600">{language==='en'?(publishedConfig?.header?.aboutMissionEn||'Accessible, free bilingual learning resources and practice for school students and competitive exam learners.'):(publishedConfig?.header?.aboutMissionHi||'विद्यालयी विद्यार्थियों तथा प्रतियोगी परीक्षार्थियों के लिए सुलभ, निःशुल्क द्विभाषी अध्ययन सामग्री और अभ्यास।')}</p></div>}
-              {(aboutPanel==='overview'||aboutPanel==='facilities')&&<div className="rounded-xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-bold text-sky-900">{language==='en'?'Learning Facilities':'शैक्षणिक सुविधाएँ'}</h2><div className="mt-3 flex flex-wrap gap-2">{[{id:'classes',en:'Classes',hi:'कक्षाएँ'},{id:'materials',en:'Study Materials',hi:'अध्ययन सामग्री'},{id:'tests',en:'Online Tests',hi:'ऑनलाइन टेस्ट'},{id:'exams',en:'Competitive Exams',hi:'प्रतियोगी परीक्षाएँ'},{id:'affairs',en:'Current Affairs',hi:'करेंट अफेयर्स'}].map(item=><button key={item.id} type="button" onClick={()=>navigateTo(item.id)} className="rounded-md bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-900 hover:bg-sky-100">{language==='en'?item.en:item.hi}</button>)}</div></div>}
+            {aboutPanel==='overview'&&<article lang={language==='en'?'en':'hi'} className="mx-auto max-w-7xl space-y-4 px-3 py-4 sm:px-6" aria-labelledby="ksol-overview-heading">
+              <KSOLIntroduction lang={language}/>
+              <KSOLValuesAndCommitment lang={language}/>
+              <section className="rounded-xl bg-gradient-to-r from-[#36075f] to-[#4c117e] p-5 text-center text-white sm:p-7">
+                <h2 className="text-xl font-extrabold text-white">{language==='en'?'One Platform • Equal Opportunities • Unlimited Learning':'एक मंच • समान अवसर • असीमित अध्ययन'}</h2>
+                <p className="mt-2 font-bold text-[#ffcf9d]">{language==='en'?'Education for Everyone — Anytime, Anywhere.':'सभी के लिए शिक्षा — कभी भी, कहीं भी।'}</p>
+                <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm"><a href="https://www.krishansir.online" className="text-white underline">www.krishansir.online</a><a href="mailto:krishansir.online@gmail.com" className="break-all text-white underline">krishansir.online@gmail.com</a></div>
+                <p className="mt-3 font-bold text-[#ffcf9d]">{language==='en'?'Learn Today. Lead Tomorrow.':'आज सीखें। कल नेतृत्व करें।'}</p><p className="mt-4 text-sm font-semibold text-white">{language==='en'?'KSOL – Empowering Minds, Transforming Lives, Building Futures':'KSOL – ज्ञान से सशक्तिकरण, जीवन में परिवर्तन, भविष्य का निर्माण'}</p>
+              </section>
+            </article>}
+            {aboutPanel==='mission'&&<article className="mx-auto max-w-7xl px-3 py-4 sm:px-6" lang={language}><KSOLVisionMission lang={language}/></article>}
+            {(aboutPanel==='facilities'||aboutPanel==='team')&&<section className="mx-auto max-w-7xl space-y-4 px-3 py-4 sm:px-6">
+              {aboutPanel==='facilities'&&<section className="rounded-xl border border-[#dfd2ef] bg-white p-5 sm:p-6">
+                <h2 className="text-xl font-extrabold text-[#4c117e]">{language==='en'?'Our Learning Facilities':'हमारी शैक्षणिक सुविधाएँ'}</h2>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {[
+                    {id:'classes',en:'School Education',hi:'विद्यालयी शिक्षा',desc:'Class-wise learning resources for Classes 6–12.',descHi:'कक्षा 6 से 12 तक कक्षावार अध्ययन संसाधन।'},
+                    {id:'exams',en:'Competitive Examinations',hi:'प्रतियोगी परीक्षाएँ',desc:'Preparation resources for HTET, CTET, UGC NET, UPSC, State PCS, SSC, Banking, Railways, Haryana CET and Teacher Recruitment examinations.',descHi:'HTET, CTET, UGC NET, UPSC, राज्य PCS, SSC, बैंकिंग, रेलवे, हरियाणा CET तथा शिक्षक भर्ती परीक्षाओं की तैयारी के संसाधन।'},
+                    {id:'materials',en:'Digital Study Materials',hi:'डिजिटल अध्ययन सामग्री',desc:'PPTs, PDFs, notes and NCERT textbooks.',descHi:'PPT, PDF, नोट्स और NCERT पाठ्यपुस्तकें।'},
+                    {id:'tests',en:'Online Assessments',hi:'ऑनलाइन मूल्यांकन',desc:'MCQs, practice tests and mock examinations.',descHi:'बहुविकल्पीय प्रश्न, अभ्यास टेस्ट और मॉक परीक्षाएँ।'},
+                    {id:'affairs',en:'Current Affairs & General Awareness',hi:'करेंट अफेयर्स एवं सामान्य जागरूकता',desc:'Daily updates, general knowledge and revision resources.',descHi:'दैनिक अपडेट, सामान्य ज्ञान एवं पुनरावृत्ति संसाधन।'},
+                    {id:'studentDashboard',en:'Student Dashboard',hi:'विद्यार्थी डैशबोर्ड',desc:'Personalised learning, examination results and performance tracking.',descHi:'व्यक्तिगत अध्ययन, परीक्षा परिणाम और प्रदर्शन की जानकारी।'},
+                    {id:'teacher',en:'Teacher Portal',hi:'शिक्षक पोर्टल',desc:'Digital academic participation and teaching support.',descHi:'डिजिटल शैक्षणिक सहभागिता और शिक्षण सहायता।'},
+                    {id:'',en:'Bilingual Learning',hi:'द्विभाषी अध्ययन',desc:'Hindi and English educational resources.',descHi:'हिंदी और अंग्रेजी में शैक्षणिक संसाधन।'}
+                  ].map(item=><div key={item.en} className="rounded-lg border border-[#dfd2ef] bg-[#faf7ff] p-4"><h3 className="font-bold text-[#4c117e]">{language==='en'?item.en:item.hi}</h3><p className="mt-1 text-sm leading-6 text-[#29233b]">{language==='en'?item.desc:item.descHi}</p>{item.id&&<button type="button" onClick={()=>navigateTo(item.id)} className="mt-2 text-xs font-bold text-[#a93a05] underline-offset-4 hover:underline">{language==='en'?'Explore →':'देखें →'}</button>}</div>)}
+                </div>
+                <p className="mt-4 text-xs leading-5 text-slate-600">{language==='en'?'Resources and features are expanded progressively; availability may vary by subject, examination and account eligibility.':'संसाधनों और सुविधाओं का विस्तार चरणबद्ध रूप से किया जाता है; उपलब्धता विषय, परीक्षा एवं खाते की पात्रता के अनुसार अलग हो सकती है।'}</p>
+              </section>}
               {aboutPanel==='team'&&<div className="rounded-xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-bold text-sky-900">{language==='en'?'Academic Team':'शैक्षणिक टीम'}</h2><p className="mt-2 text-sm text-slate-700">{(language==='en'?publishedConfig?.header?.aboutTeamEn:publishedConfig?.header?.aboutTeamHi)||TEACHER_INFO.name+' · '+TEACHER_INFO.designation}</p><button type="button" onClick={()=>navigateTo('about','educator')} className="mt-3 rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white">{language==='en'?'View educator profile':'शिक्षक परिचय देखें'}</button></div>}
             </section>}
-            {(aboutPanel==='overview'||aboutPanel==='educator'||aboutPanel==='achievements')&&<AboutTeacher />}
+            {aboutPanel==='educator'&&<AboutTeacher />}
+            {aboutPanel==='achievements'&&<TeacherQualifications />}
           </div>
         )}
         {activePage === 'contact' && (
@@ -593,7 +622,7 @@ const MainApp: React.FC = () => {
 
         {/* Explore Other Pages Bottom Ribbon (shown on all dedicated subpages) */}
         {activePage !== 'home' && activePage !== 'admin' && activePage !== 'adminPreview' && (
-          <div className="py-8 bg-slate-100 border-t border-slate-200">
+          <div className="py-8 bg-[#f1e9fb] border-t border-[#dfd2ef]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <span className="text-xs font-semibold text-slate-600">

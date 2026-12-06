@@ -14,7 +14,7 @@ export const AboutTeacher: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 mb-2">
             <GraduationCap className="w-4 h-4 text-sky-700" />
-            <span>{language === 'en' ? 'Teacher Profile & Credentials' : 'शिक्षक परिचय एवं योग्यताएं'}</span>
+            <span>{language === 'en' ? 'Teacher Profile' : 'शिक्षक परिचय'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display">
             About Krishan Sir (Krishan Kumar)
@@ -90,35 +90,6 @@ export const AboutTeacher: React.FC = () => {
               <p>
                 He is deeply committed to promoting quality education through digital learning, interactive assessments, conceptual clarity, and student-centred teaching methodologies. Through this <strong>Krishan Sir – Online Learning Portal</strong>, he empowers rural and school students across Haryana and all over India with free access to high-standard study materials, chapter-wise MCQs, online assessments, and comprehensive board examination guidance.
               </p>
-            </div>
-
-            {/* 9 Educational Qualifications Detailed List */}
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sky-900 font-bold text-base font-display">
-                <Award className="w-5 h-5 text-amber-600 shrink-0" />
-                <h3>Educational Qualifications & National Honors</h3>
-              </div>
-
-              <div className="grid grid-cols-1 gap-2.5">
-                {TEACHER_INFO.qualifications.map((q) => (
-                  <div
-                    key={q.id}
-                    className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white transition-colors flex items-start gap-3 text-xs sm:text-sm"
-                  >
-                    <span className="w-6 h-6 rounded-full bg-sky-900 text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
-                      {q.id}
-                    </span>
-                    <div>
-                      <div className="font-bold text-slate-900">
-                        {language === 'hi' ? q.hi : q.title}
-                      </div>
-                      <div className="text-xs text-slate-500 font-mono mt-0.5">
-                        {q.institution}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
 
             {/* Professional Experience */}
@@ -202,4 +173,35 @@ export const AboutTeacher: React.FC = () => {
     </section>
 
   );
+};
+
+export const TeacherQualifications: React.FC = () => {
+  const {language}=useLanguage();
+  return <section className="mx-auto max-w-7xl px-3 py-4 sm:px-6" lang={language}><div className="rounded-xl border border-[#dfd2ef] bg-white p-5 sm:p-7"><p className="mb-4 text-sm font-semibold text-[#4c117e]">{TEACHER_INFO.name} · {TEACHER_INFO.designation}</p><div className="space-y-3">
+              <div className="flex items-center gap-2 text-sky-900 font-bold text-base font-display">
+                <Award className="w-5 h-5 text-amber-600 shrink-0" />
+                <h2>{language==='en'?'Educational Qualifications & National Honors':'शैक्षणिक योग्यताएँ एवं राष्ट्रीय सम्मान'}</h2>
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5">
+                {TEACHER_INFO.qualifications.map((q) => (
+                  <div
+                    key={q.id}
+                    className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white transition-colors flex items-start gap-3 text-xs sm:text-sm"
+                  >
+                    <span className="w-6 h-6 rounded-full bg-sky-900 text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                      {q.id}
+                    </span>
+                    <div>
+                      <div className="font-bold text-slate-900">
+                        {language === 'hi' ? q.hi : q.title}
+                      </div>
+                      <div className="text-xs text-slate-500 font-mono mt-0.5">
+                        {q.institution}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div></div></section>;
 };

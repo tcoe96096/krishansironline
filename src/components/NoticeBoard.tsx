@@ -85,7 +85,7 @@ const LatestTestLaunches: React.FC = () => {
   return <section className="flex min-h-0 min-w-0 flex-col border-y border-sky-200/80 bg-white/90 px-3 py-2 sm:px-4 lg:flex-1" aria-labelledby="new-test-launch-heading">
     <style>{`@keyframes ksolLaunchNewPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } } @media (prefers-reduced-motion: no-preference) { .ksol-launch-new { animation: ksolLaunchNewPulse 1.4s ease-in-out infinite; } }`}</style>
     <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-2">
-      <h3 id="new-test-launch-heading" className="flex min-w-0 items-center gap-2 text-lg font-extrabold text-slate-900"><Activity className="h-6 w-6 shrink-0 text-teal-700" aria-hidden="true"/>{language==='en'?'Latest Test Updates':'नवीनतम टेस्ट अपडेट्स'}</h3>
+      <h3 id="new-test-launch-heading" className="flex min-w-0 items-center gap-2 text-lg font-extrabold text-[#4c117e]"><Activity className="h-6 w-6 shrink-0 text-teal-700" aria-hidden="true"/>{language==='en'?'Latest Test Updates':'नवीनतम टेस्ट अपडेट्स'}</h3>
       <a href={base+'/online-tests/'} className="inline-flex min-h-10 shrink-0 items-center gap-1 text-sm font-semibold text-teal-800 hover:underline">{language==='en'?'All tests':'सभी टेस्ट'}<ChevronRight className="h-4 w-4" aria-hidden="true"/></a>
     </header>
     <div role="region" aria-labelledby="new-test-launch-heading" tabIndex={0} className="min-h-0 max-h-80 overflow-y-auto overflow-x-hidden pr-1 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 lg:max-h-none lg:flex-1">
@@ -227,7 +227,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
       @media(prefers-reduced-motion:reduce){.ksol-cover-enter,.ksol-cover-exit{animation:none!important}.ksol-cover-exit{visibility:hidden}}
     `}</style>
     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2.5 py-2 sm:px-3">
-      <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><PresentationIcon className="h-5 w-5 text-sky-800"/>{en?'Latest Study Materials':'नवीनतम अध्ययन सामग्री'}</h2>
+      <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#4c117e]"><PresentationIcon className="h-5 w-5 text-sky-800"/>{en?'Latest Study Materials':'नवीनतम अध्ययन सामग्री'}</h2>
       <button type="button" onClick={()=>onNavigate('materials')} className="text-xs font-bold text-sky-800 hover:underline">{en?'All study materials':'सभी अध्ययन सामग्री'} ›</button>
     </div>
     <div className="group relative isolate aspect-video w-full overflow-hidden border-y border-slate-100 bg-white" aria-roledescription="carousel">
@@ -372,15 +372,17 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
   };
 
   return (
-    <section className="relative isolate overflow-hidden border-b border-sky-100 bg-[#edf7ff] py-5 sm:py-6" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/ppt-updates-education.svg")',backgroundSize:'cover',backgroundPosition:'center bottom',backgroundRepeat:'no-repeat'}}>
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-start gap-3 sm:gap-4">
+    <section className="relative isolate overflow-hidden border-b border-sky-100 bg-[#edf7ff] py-5 sm:py-6" style={{backgroundImage:'linear-gradient(135deg,#dceaff,#f6faff 48%,#d4eeff)'}}>
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 -z-10 w-[clamp(105px,15vw,320px)] max-w-[30%] opacity-40 md:opacity-75 xl:opacity-100" style={{aspectRatio:'320 / 219',backgroundImage:'url("'+import.meta.env.BASE_URL+'images/education-original-art.avif")',backgroundSize:'200% auto',backgroundPosition:'left bottom',backgroundRepeat:'no-repeat',maskImage:'linear-gradient(to right,#000 0%,#000 76%,transparent 100%)'}}/>
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 -z-10 w-[clamp(105px,15vw,320px)] max-w-[30%] opacity-40 md:opacity-75 xl:opacity-100" style={{aspectRatio:'320 / 219',backgroundImage:'url("'+import.meta.env.BASE_URL+'images/education-original-art.avif")',backgroundSize:'200% auto',backgroundPosition:'right bottom',backgroundRepeat:'no-repeat',maskImage:'linear-gradient(to left,#000 0%,#000 76%,transparent 100%)'}}/>
+      <div className="relative mx-auto w-full max-w-7xl px-2.5 sm:px-4 lg:px-6 xl:w-[76%] grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-start gap-3 sm:gap-4">
         <div className="min-w-0 lg:relative lg:self-stretch">
           <div className="flex min-h-0 min-w-0 flex-col gap-2 lg:absolute lg:inset-0">
           <LatestTestLaunches />
           <section aria-labelledby="announcements-heading" className="flex min-h-0 min-w-0 flex-col border-y border-sky-200/80 bg-white/90 px-3 py-2 sm:px-4 lg:max-h-[42%] lg:shrink-0">
             <header className="flex shrink-0 items-center gap-2 border-b border-sky-200 pb-2 text-slate-900">
               <Bell className="h-6 w-6 shrink-0 text-amber-600" aria-hidden="true"/>
-              <h2 id="announcements-heading" className="text-lg font-extrabold">{language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}</h2>
+              <h2 id="announcements-heading" className="text-lg font-extrabold text-[#4c117e]">{language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}</h2>
             </header>
             <div role="region" aria-labelledby="announcements-heading" tabIndex={0} className="min-h-0 min-w-0 max-h-60 overflow-y-auto overflow-x-hidden pr-1 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 lg:max-h-none">
         {loading && !visibleNotices.length && <p className="py-3 text-sm text-slate-500">{language === 'en' ? 'Loading announcements…' : 'सूचनाएँ लोड हो रही हैं…'}</p>}

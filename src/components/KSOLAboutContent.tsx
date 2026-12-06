@@ -1,0 +1,27 @@
+import React from 'react';
+import { ksolAboutContent as content } from '../data/ksolAboutContent';
+
+type Locale = 'en'|'hi';
+type Localized = {en:string;hi:string};
+type Entry = {title:Localized;body:Localized;extra?:Localized[]};
+const panel = 'rounded-xl border border-[#dfd2ef] bg-white p-5 sm:p-7';
+const heading = 'text-xl font-extrabold text-[#4c117e] sm:text-2xl';
+const prose = 'text-sm leading-7 text-[#29233b] sm:text-base';
+const Paragraphs=({items,lang}:{items:Localized[];lang:Locale})=><div className={'mt-4 space-y-3 '+prose}>{items.map((p,i)=><p key={i}>{p[lang]}</p>)}</div>;
+const Points=({items,lang}:{items:Entry[];lang:Locale})=><ol className="mt-5 space-y-4">{items.map((item,i)=><li key={item.title.en} className="border-l-2 border-[#dfd2ef] pl-4"><h3 className="font-bold text-[#4c117e]"><span className="mr-1.5 text-[#a93a05]">{i+1}.</span>{item.title[lang]}</h3><p className={'mt-1 '+prose}>{item.body[lang]}</p>{item.extra&&<ul className={'mt-2 list-disc space-y-1 pl-5 marker:text-[#c44708] '+prose}>{item.extra.map(s=><li key={s.en}>{s[lang]}</li>)}</ul>}</li>)}</ol>;
+const Emphasis=({children}:{children:React.ReactNode})=><p className="mt-5 border-l-4 border-[#c44708] bg-[#faf7ff] p-4 text-sm font-bold leading-7 text-[#4c117e] sm:text-base">{children}</p>;
+export function KSOLIntroduction({lang}:{lang:Locale}) {
+ const en=lang==='en';
+ return <section className={panel}><p className="text-xs font-extrabold uppercase tracking-wider text-[#a93a05]">Krishan Sir – Online Learning</p><h2 id="ksol-overview-heading" className={'mt-2 '+heading}>{en?'About Us':'हमारा परिचय'}</h2><p className="mt-2 font-bold text-[#a93a05]">{en?'Learn • Practice • Improve • Succeed':'सीखें • अभ्यास करें • सुधारें • सफल हों'}</p><p className="mt-1 text-sm font-semibold text-[#4c117e]">{en?'Education for Everyone — Anytime, Anywhere':'सभी के लिए शिक्षा — कभी भी, कहीं भी'}</p><Paragraphs items={content.about} lang={lang}/><Emphasis>{en?'At KSOL, education is not simply a means of obtaining qualifications; it is a powerful instrument of personal growth, social transformation and national development.':'KSOL में शिक्षा केवल योग्यता प्राप्त करने का साधन नहीं, बल्कि व्यक्तिगत विकास, सामाजिक परिवर्तन और राष्ट्रीय विकास का शक्तिशाली माध्यम है।'}</Emphasis></section>;
+}
+export function KSOLVisionMission({lang}:{lang:Locale}) {
+ const en=lang==='en';
+ return <div className="space-y-4" lang={lang}>
+ <section id="ksol-vision" className={panel}><h2 className={heading}>{en?'Our Vision':'हमारी दृष्टि'}</h2><p className="mt-2 font-bold text-[#a93a05]">{en?'Empowering Every Learner Through Accessible and Transformative Education':'सुलभ एवं परिवर्तनकारी शिक्षा के माध्यम से प्रत्येक शिक्षार्थी का सशक्तिकरण'}</p><Paragraphs items={content.vision} lang={lang}/><h3 className="mt-6 text-lg font-extrabold text-[#4c117e]">{en?'Key Dimensions of Our Vision':'हमारी दृष्टि के प्रमुख आयाम'}</h3><Points items={content.dimensions} lang={lang}/><p className={'mt-5 '+prose}>{en?'Our long-term vision is to establish KSOL as a trusted educational ecosystem where knowledge is accessible, learning is continuous, opportunities are inclusive and excellence is achievable.':'हमारी दीर्घकालिक दृष्टि KSOL को एक विश्वसनीय शैक्षणिक परिवेश के रूप में स्थापित करना है, जहाँ ज्ञान सुलभ हो, अध्ययन निरंतर हो, अवसर समावेशी हों और उत्कृष्टता प्राप्त की जा सके।'}</p><Emphasis>{en?'We envision a society where no learner is deprived of educational opportunities because of circumstances beyond their control.':'हम ऐसे समाज की कल्पना करते हैं जहाँ किसी शिक्षार्थी को उसके नियंत्रण से बाहर की परिस्थितियों के कारण शैक्षणिक अवसरों से वंचित न होना पड़े।'}</Emphasis></section>
+ <section id="ksol-mission" className={panel}><h2 className={heading}>{en?'Our Mission':'हमारा मिशन'}</h2><p className="mt-2 font-bold text-[#a93a05]">{en?'Making Quality Education Accessible, Inclusive, Innovative and Outcome-Oriented':'गुणवत्तापूर्ण शिक्षा को सुलभ, समावेशी, अभिनव एवं परिणामोन्मुख बनाना'}</p><Paragraphs items={content.missionIntro} lang={lang}/><h3 className="mt-6 text-lg font-extrabold text-[#4c117e]">{en?'Our Educational Objectives':'हमारे शैक्षणिक उद्देश्य'}</h3><Points items={content.missions} lang={lang}/></section>
+ </div>;
+}
+export function KSOLValuesAndCommitment({lang}:{lang:Locale}) {
+ const en=lang==='en';
+ return <div className="space-y-4"><section className={panel}><h2 className={heading}>{en?'Our Core Values':'हमारे मूल मूल्य'}</h2><p className={'mt-3 '+prose}>{en?'The educational philosophy of KSOL is guided by the following fundamental values:':'KSOL का शैक्षणिक दर्शन निम्नलिखित मूल मूल्यों से निर्देशित है:'}</p><dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{content.values.map(v=><div key={v.title.en} className="rounded-lg border border-[#dfd2ef] bg-[#faf7ff] p-4"><dt className="font-bold text-[#4c117e]">{v.title[lang]}</dt><dd className={'mt-1 '+prose}>{v.body[lang]}</dd></div>)}</dl></section><section className={panel}><h2 className={heading}>{en?'Our Educational Philosophy':'हमारा शैक्षणिक दर्शन'}</h2><Paragraphs items={content.philosophy} lang={lang}/></section><section className={panel}><h2 className={heading}>{en?'Our Commitment to Learners':'शिक्षार्थियों के प्रति हमारी प्रतिबद्धता'}</h2><Paragraphs items={content.commitment} lang={lang}/><Emphasis>{en?'Every learner matters. Every opportunity counts. Every effort towards education can transform a life.':'हर शिक्षार्थी महत्वपूर्ण है। हर अवसर मायने रखता है। शिक्षा की दिशा में हर प्रयास जीवन बदल सकता है।'}</Emphasis></section></div>;
+}
