@@ -385,6 +385,21 @@ try {
   await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached' });
   await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: '×', exact: true }).click();
   console.log('PASS: Custom palette colour input, preview application and preset restoration');
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
+  const globalPalettePanel = page.getByTestId('studio-global-palette');
+  await globalPalettePanel.locator('input[aria-label="Global palette primary"]').fill('#1e40af');
+  await globalPalettePanel.locator('input[aria-label="Global palette surface"]').fill('#f0f9ff');
+  await globalPalettePanel.getByRole('button', { name: 'Apply global colours' }).click();
+  await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached' });
+  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Original Site', exact: true }).click();
+  await draftFrame.locator('style[data-studio-theme="global"]').waitFor({ state: 'attached' });
+  assert.equal(await draftFrame.locator('main').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(240, 249, 255)');
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
+  await globalPalettePanel.getByRole('button', { name: 'Clear global colours' }).click();
+  await draftFrame.locator('style[data-studio-theme="global"]').waitFor({ state: 'detached' });
+  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Forest Green', exact: true }).click();
+  console.log('PASS: Global palette inheritance, local preset precedence and clear');
+
 
 
   await draftToolbar.getByRole('button', { name: /Components/ }).click();
