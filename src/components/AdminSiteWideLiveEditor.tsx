@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlignLeft, BarChart3, BookOpen, ChevronDown, ChevronUp, Columns2, Copy, Download, HelpCircle, Image as ImageIcon, Megaphone, Minus, MousePointerClick, MoveVertical, Palette, Plus, Quote, Search, Settings2, Square, Trash2, Type, Video, Move, MoveDiagonal2, ListTree, GripVertical } from 'lucide-react';
-import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
+import { STUDIO_BULK_GROUPS, STUDIO_SHARED_GROUPS, studioBulkTargets, renderStudioBulkRules, installStudioGlobalColours, safeStudioColourReplacements, type StudioColourReplacement, renderStudioMultiRules, studioMultiEligible, type StudioMultiRules, type StudioBulkGroup, type StudioBulkStyle, type StudioBulkRules, STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -12,7 +12,7 @@ type Media = { name: string; altText?: string; path: string; type: 'image' | 'vi
 type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; parentContainerId?: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; design?: StudioComponentDesign; effects?: StudioEffect };
 type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
-type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[] };
+type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[]; bulkRules?: Record<string, StudioBulkRules>; sharedBulkRules?: StudioBulkRules; multiRules?: Record<string,StudioMultiRules>; globalColourReplacements?: StudioColourReplacement[] };
 type Selected = { tag: string; text: string; selector: string; width: number; height: number; textEditable: boolean };
 type ExplorerItem = { selector: string; tag: string; label: string; readOnly: boolean; parent: string | null; depth: number; hasChildren: boolean };
 
@@ -188,6 +188,176 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [componentCategory, setComponentCategory] = useState<ComponentCategory | 'All'>('All');
   const [copiedStyle, setCopiedStyle] = useState<StyleDraft | null>(null);
   const [smartToolsOpen, setSmartToolsOpen] = useState(false);
+  const [bulkOpen,setBulkOpen] = useState(false);
+  const [multiMode,setMultiMode]=useState(false);
+  const [multiSelectors,setMultiSelectors]=useState<string[]>([]);
+  const [rectangleMode,setRectangleMode]=useState(false);
+  const rectangleRef=useRef(false);rectangleRef.current=rectangleMode;
+  const [findColour,setFindColour]=useState('#1d4ed8');
+  const [replaceColour,setReplaceColour]=useState('#b91c1c');
+  const [replaceProperty,setReplaceProperty]=useState<'color'|'backgroundColor'>('color');
+  const [replaceScope,setReplaceScope]=useState<'selection'|'page'|'website'>('page');
+  const [replaceMatches,setReplaceMatches]=useState<string[]>([]);
+  const [replaceScanned,setReplaceScanned]=useState(false);
+  const globalColourRevision=useRef(0);
+  const [globalColourUndo,setGlobalColourUndo]=useState<StudioColourReplacement[][]>([]);
+  const globalColourRules=draft.globalColourReplacements||[];
+  const writeGlobalColours=(value:StudioColourReplacement[])=>{
+    if(designOnly||(user&&isAdmin&&!cloudReady))return;
+    setDraft(prev=>({...prev,globalColourReplacements:safeStudioColourReplacements(value)}));markDirty();globalColourRevision.current=revisionRef.current;
+  };
+  const updateGlobalColours=(value:StudioColourReplacement[])=>{
+    setGlobalColourUndo(prev=>[...prev,globalColourRules].slice(-20));writeGlobalColours(value);
+  };
+  useEffect(()=>{
+    const doc=iframe.current?.contentDocument;if(!ready||!doc||designOnly)return;
+    return installStudioGlobalColours(doc,draft.globalColourReplacements);
+  },[ready,designOnly,pageId,draft.globalColourReplacements,draft.multiRules,draft.bulkRules,draft.sharedBulkRules,draft.themes,draft.customPalettes,draft.globalPalette]);
+  useEffect(()=>{setReplaceMatches([]);setReplaceScanned(false);},[findColour,replaceColour,replaceProperty,replaceScope,multiSelectors,pageId]);
+  const scanColour=()=>{
+    const doc=iframe.current?.contentDocument,view=doc?.defaultView;
+    if(!doc||!view||designOnly)return [];
+    const nodes=replaceScope==='selection'?multiSelectors.map(selector=>doc.querySelector(selector)).filter((node):node is Element=>!!node):Array.from(doc.querySelectorAll('main *,header *,nav *,footer *,main,header,nav,footer'));
+    const matches=Array.from(new Set(nodes.filter(studioMultiEligible).filter(node=>{
+      if(node.getClientRects().length===0)return false;
+      const computed=view.getComputedStyle(node);
+      if(replaceProperty==='color'&&!node.matches('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,button,a,label'))return false;
+      return hex(computed[replaceProperty],'')===findColour.toLowerCase();
+    }).map(selectorFor).filter(selector=>selector.length<1024&&safeSelector(selector))));
+    setReplaceMatches(matches.slice(0,1000));setReplaceScanned(true);
+    if(matches.length>1000)setNotice('More than 1000 matches; use a narrower selection or semantic groups.');
+    return matches;
+  };
+  const applyColourReplacement=()=>{
+    if(designOnly||(user&&isAdmin&&!cloudReady))return;
+    if(replaceScope==='website'){
+      if(!replaceScanned||findColour===replaceColour)return;
+      const next=[...globalColourRules.filter(rule=>rule.property!==replaceProperty||rule.from!==findColour),{property:replaceProperty,from:findColour,to:replaceColour}];
+      if(next.length>20){setNotice('Maximum 20 global colour rules. Remove an old rule first.');return;}
+      updateGlobalColours(next);setReplaceScanned(false);setReplaceMatches([]);setNotice('Global colour rule added to draft. Other editable pages are evaluated when opened.');return;
+    }
+    const matches=scanColour();if(!matches.length||matches.length>1000)return;
+    const before=draft.multiRules?.[pageId]||{},after={...before};
+    matches.forEach(selector=>{after[selector]={...after[selector],[replaceProperty]:replaceColour};});
+    if(Object.keys(after).length>1000){setNotice('Limit: 1000 individual bulk targets per page.');return;}
+    setMultiUndo(prev=>[...prev,before].slice(-30));setMultiRedo([]);setMultiRules(after);
+    setMultiSelectors(matches);setReplaceScanned(false);setReplaceMatches([]);
+    setNotice('Replaced '+matches.length+' matching colours in the current page draft.');
+  };
+  useEffect(()=>{if(!multiMode||!bulkOpen||designOnly)setRectangleMode(false);},[multiMode,bulkOpen,designOnly]);
+  const [multiUndo,setMultiUndo]=useState<StudioMultiRules[]>([]);
+  const [painterStyle,setPainterStyle]=useState<StudioBulkStyle|null>(null);
+  const [presetName,setPresetName]=useState('');
+  const [presetChoice,setPresetChoice]=useState('');
+  const [bulkPresets,setBulkPresets]=useState<{name:string;style:StudioBulkStyle}[]>(()=>{
+    try{const saved=JSON.parse(localStorage.getItem('ksol-studio-bulk-presets-v1')||'[]');return Array.isArray(saved)?saved.filter(item=>item&&typeof item.name==='string'&&item.style&&typeof item.style==='object').slice(0,20):[];}catch{return [];}
+  });
+  const copyBulkAppearance=()=>{
+    const doc=iframe.current?.contentDocument,view=doc?.defaultView;
+    if(!doc||!view||!multiSelectors.length)return;
+    const node=doc.querySelector<HTMLElement>(multiSelectors[multiSelectors.length-1]);
+    if(!node||!studioMultiEligible(node))return;
+    const computed=view.getComputedStyle(node);
+    const copied:StudioBulkStyle={color:hex(computed.color,'#18263b'),backgroundColor:hex(computed.backgroundColor,'')||undefined,
+      fontSize:Math.min(72,Math.max(8,parseFloat(computed.fontSize)||16)),borderRadius:Math.min(48,Math.max(0,parseFloat(computed.borderRadius)||0)),
+      padding:Math.min(40,Math.max(0,parseFloat(computed.paddingTop)||0)),marginTop:Math.min(120,Math.max(0,parseFloat(computed.marginTop)||0)),marginBottom:Math.min(120,Math.max(0,parseFloat(computed.marginBottom)||0)),
+      fontWeight:(['400','500','600','700','800'].includes(computed.fontWeight)?computed.fontWeight:'400') as StudioBulkStyle['fontWeight'],
+      textAlign:(['left','center','right','justify'].includes(computed.textAlign)?computed.textAlign:'left') as StudioBulkStyle['textAlign']};
+    setPainterStyle(copied);setNotice('Appearance copied from the last selected element. Select targets and paste style.');
+  };
+  const saveBulkPreset=()=>{
+    const name=presetName.trim().slice(0,50);if(!name||!painterStyle)return;
+    const next=[...bulkPresets.filter(item=>item.name!==name),{name,style:painterStyle}].slice(-20);
+    setBulkPresets(next);setPresetChoice(name);setPresetName('');
+    try{localStorage.setItem('ksol-studio-bulk-presets-v1',JSON.stringify(next));setNotice('Style preset saved in this browser.');}catch{setNotice('Preset retained for this session only.');}
+  };
+  const removeBulkPreset=()=>{
+    const next=bulkPresets.filter(item=>item.name!==presetChoice);setBulkPresets(next);setPresetChoice('');
+    try{localStorage.setItem('ksol-studio-bulk-presets-v1',JSON.stringify(next));}catch{/* session only */}
+  };
+  const [multiRedo,setMultiRedo]=useState<StudioMultiRules[]>([]);
+  const multiRef=useRef(false);multiRef.current=multiMode;
+  const setMultiTargets=(nodes:HTMLElement[],append=false)=>{
+    const selectors=nodes.filter(studioMultiEligible).map(selectorFor).filter(s=>s.length<1024&&safeSelector(s));
+    setMultiSelectors(prev=>Array.from(new Set([...(append?prev:[]),...selectors])).slice(0,1000));
+  };
+  const multiExpand=(kind:'parent'|'children'|'similar')=>{
+    const doc=iframe.current?.contentDocument;if(!doc||designOnly)return;
+    const anchor=doc.querySelector<HTMLElement>(multiSelectors[multiSelectors.length-1]||selected?.selector||'body');
+    if(!anchor||!studioMultiEligible(anchor))return;
+    if(kind==='parent'){if(anchor.parentElement&&studioMultiEligible(anchor.parentElement))setMultiTargets([anchor.parentElement]);}
+    else if(kind==='children')setMultiTargets(Array.from(anchor.querySelectorAll<HTMLElement>('*')).filter(studioMultiEligible));
+    else setMultiTargets(Array.from(doc.querySelectorAll<HTMLElement>(anchor.tagName.toLowerCase())).filter(studioMultiEligible));
+  };
+  const setMultiRules=(rules:StudioMultiRules)=>{
+    if(designOnly||(user&&isAdmin&&!cloudReady))return;
+    setDraft(prev=>({...prev,multiRules:{...prev.multiRules,[pageId]:rules}}));markDirty();
+  };
+  const changeMulti=(patch:StudioBulkStyle|null)=>{
+    if(!multiSelectors.length||designOnly||(user&&isAdmin&&!cloudReady))return;
+    const before=draft.multiRules?.[pageId]||{},after={...before};
+    multiSelectors.forEach(selector=>{if(patch)after[selector]={...after[selector],...patch};else delete after[selector];});
+    if(Object.keys(after).length>1000){setNotice('Limit: 1000 individual bulk targets per page. Use semantic groups for larger changes.');return;}
+    setMultiUndo(prev=>[...prev,before].slice(-30));setMultiRedo([]);setMultiRules(after);
+  };
+  const multiHistory=(redo:boolean)=>{
+    const stack=redo?multiRedo:multiUndo;if(!stack.length)return;
+    const before=draft.multiRules?.[pageId]||{};
+    setMultiRules(stack[stack.length-1]);
+    if(redo){setMultiRedo(prev=>prev.slice(0,-1));setMultiUndo(prev=>[...prev,before]);}
+    else{setMultiUndo(prev=>prev.slice(0,-1));setMultiRedo(prev=>[...prev,before]);}
+  };
+  useEffect(()=>{
+    const doc=iframe.current?.contentDocument;if(!ready||!doc)return;
+    renderStudioMultiRules(doc,draft.multiRules?.[pageId],designOnly);
+    if(!multiMode)return;
+    const nodes=multiSelectors.map(selector=>doc.querySelector<HTMLElement>(selector)).filter((node):node is HTMLElement=>!!node&&studioMultiEligible(node));
+    nodes.forEach(node=>node.setAttribute('data-studio-multi-selected','true'));
+    const highlight=doc.createElement('style');highlight.textContent='[data-studio-multi-selected="true"]{outline:2px dashed #0d9488!important;outline-offset:-2px;}';doc.head.appendChild(highlight);
+    return()=>{nodes.forEach(node=>node.removeAttribute('data-studio-multi-selected'));highlight.remove();};
+  },[ready,multiMode,multiSelectors,draft.multiRules,pageId,designOnly]);
+  const [bulkGroup,setBulkGroup] = useState<StudioBulkGroup>('navigation');
+  const [bulkScope,setBulkScope]=useState<'page'|'website'>('page');
+  const [bulkCount,setBulkCount] = useState(0);
+  const [bulkUndo,setBulkUndo] = useState<{group:StudioBulkGroup; shared:boolean; before:StudioBulkStyle|undefined; after:StudioBulkStyle|undefined}[]>([]);
+  const [bulkRedo,setBulkRedo] = useState<{group:StudioBulkGroup; shared:boolean; before:StudioBulkStyle|undefined; after:StudioBulkStyle|undefined}[]>([]);
+  const bulkSharedRevision = useRef(0);
+  const bulkIsShared = STUDIO_SHARED_GROUPS.includes(bulkGroup)||bulkScope==='website';
+  const bulkStyle = (bulkIsShared ? draft.sharedBulkRules?.[bulkGroup] : draft.bulkRules?.[pageId]?.[bulkGroup]) || {};
+  const writeBulkStyle = (group:StudioBulkGroup,value:StudioBulkStyle|undefined,shared:boolean) => {
+    if (user && isAdmin && !cloudReady) return;
+    if (designOnly && !STUDIO_SHARED_GROUPS.includes(group)) return;
+    setDraft(prev=>{
+      const rules = {...(shared?prev.sharedBulkRules:prev.bulkRules?.[pageId])};
+      if(value && Object.values(value).some(v=>v!==undefined))rules[group]=value;else delete rules[group];
+      return shared?{...prev,sharedBulkRules:rules}:{...prev,bulkRules:{...prev.bulkRules,[pageId]:rules}};
+    });
+    markDirty();
+    if(shared)bulkSharedRevision.current=revisionRef.current;
+  };
+  const changeBulkStyle = (value:StudioBulkStyle|undefined) => {
+    if(user&&isAdmin&&!cloudReady)return;
+    const before = bulkIsShared?draft.sharedBulkRules?.[bulkGroup]:draft.bulkRules?.[pageId]?.[bulkGroup];
+    setBulkUndo(prev=>[...prev,{group:bulkGroup,shared:bulkIsShared,before,after:value}].slice(-40));setBulkRedo([]);
+    writeBulkStyle(bulkGroup,value,bulkIsShared);
+  };
+  const bulkHistory = (redo:boolean) => {
+    const stack=redo?bulkRedo:bulkUndo;
+    const edit=stack[stack.length-1];if(!edit)return;
+    writeBulkStyle(edit.group,redo?edit.after:edit.before,edit.shared);
+    if(redo){setBulkRedo(prev=>prev.slice(0,-1));setBulkUndo(prev=>[...prev,edit]);}
+    else{setBulkUndo(prev=>prev.slice(0,-1));setBulkRedo(prev=>[...prev,edit]);}
+  };
+  useEffect(()=>{
+    const doc=iframe.current?.contentDocument;if(!ready||!doc)return;
+    renderStudioBulkRules(doc,draft.bulkRules?.[pageId],draft.sharedBulkRules,designOnly);
+    if(!bulkOpen||multiMode)return;
+    const nodes=studioBulkTargets(doc,bulkGroup);
+    setBulkCount(nodes.length);
+    const outlines=nodes.map(node=>({node,previous:node.style.outline}));
+    nodes.forEach(node=>{node.style.outline='2px dashed #0284c7';});
+    return()=>{outlines.forEach(({node,previous})=>{node.style.outline=previous;});};
+  },[ready,bulkOpen,multiMode,bulkGroup,draft.bulkRules,draft.sharedBulkRules,pageId,designOnly]);
   const [explorerOpen, setExplorerOpen] = useState(false);
   const [explorerSearch, setExplorerSearch] = useState('');
   const [explorerItems, setExplorerItems] = useState<ExplorerItem[]>([]);
@@ -306,7 +476,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         if (!active) return;
         const latest = history.find(item => item.status === 'draft') || history.find(item => item.status === 'published');
         const saved = latest?.config.visualEditor as Draft | undefined;
-        if (saved?.version === 1 && saved.pages && typeof saved.pages === 'object') setDraft({ version: 1, pages: saved.pages, addedComponents: saved.addedComponents || {}, themes: saved.themes || {}, customPalettes: saved.customPalettes || {}, globalPalette: safeStudioPalette(saved.globalPalette), customPages: saved.customPages || [] });
+        if (saved?.version === 1 && saved.pages && typeof saved.pages === 'object') setDraft({ version: 1, pages: saved.pages, addedComponents: saved.addedComponents || {}, themes: saved.themes || {}, customPalettes: saved.customPalettes || {}, globalPalette: safeStudioPalette(saved.globalPalette), customPages: saved.customPages || [], bulkRules:saved.bulkRules||{}, sharedBulkRules:saved.sharedBulkRules||{}, multiRules:saved.multiRules||{}, globalColourReplacements:safeStudioColourReplacements(saved.globalColourReplacements) });
         setStatus(latest ? 'Cloud Draft · Version ' + latest.version_number : 'Cloud Draft अभी खाली है');
         setCloudReady(true);
       } catch (error) {
@@ -515,6 +685,25 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const selectElement = (event: MouseEvent) => {
       const clicked = event.target as HTMLElement | null;
       if (!clicked || typeof clicked.closest !== 'function' || clicked.closest('[data-visual-editor-ui]')) return;
+      if(rectangleRef.current&&!designOnly){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();return;}
+      if(!designOnly && (multiRef.current || event.ctrlKey || event.metaKey || event.shiftKey)){
+        const candidate=clicked.closest<HTMLElement>('button,a,h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,label,section,article,header,footer,main,aside,nav,figure,div');
+        event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+        if(!candidate||!studioMultiEligible(candidate))return;
+        const target=candidate.closest<HTMLElement>('button,a')||candidate;
+        if(!studioMultiEligible(target))return;
+        const selector=selectorFor(target);if(selector.length>=1024||!safeSelector(selector))return;
+        if(targetRef.current)targetRef.current.style.outline=originalOutlineRef.current;
+        targetRef.current=null;active=null;overlay?.remove();overlay=null;setSelected(null);setManagedComponentId(null);
+        setBulkOpen(true);setMultiMode(true);setInspectorOpen(true);
+        setMultiSelectors(prev=>{
+          if(event.shiftKey){
+            const siblings=Array.from(target.parentElement?.children||[]).filter(studioMultiEligible).map(selectorFor).filter(s=>s.length<1024&&safeSelector(s));
+            return Array.from(new Set([...prev,...siblings])).slice(0,1000);
+          }
+          return prev.includes(selector)?prev.filter(s=>s!==selector):[...prev,selector].slice(0,1000);
+        });return;
+      }
       const added = clicked.closest<HTMLElement>('[data-builder-component-id]');
       if (added) {
         // FAQ summaries retain their native expand/collapse interaction.
@@ -594,9 +783,40 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       }
       draw();
     };
+    let rectangle:HTMLDivElement|null=null, start:{x:number;y:number;append:boolean}|null=null;
+    const clearRectangle=()=>{rectangle?.remove();rectangle=null;start=null;};
+    const rectangleDown=(event:PointerEvent)=>{
+      if(designOnly||!rectangleRef.current||event.button!==0||!(event.target as Element|null)?.closest||(event.target as Element).closest('[data-visual-editor-ui]'))return;
+      event.preventDefault();event.stopImmediatePropagation();
+      if(targetRef.current)targetRef.current.style.outline=originalOutlineRef.current;
+      targetRef.current=null;active=null;overlay?.remove();overlay=null;setSelected(null);setManagedComponentId(null);
+      clearRectangle();start={x:event.clientX,y:event.clientY,append:event.ctrlKey||event.metaKey||event.shiftKey};
+      rectangle=doc.createElement('div');rectangle.dataset.visualEditorUi='rectangle-selection';
+      rectangle.style.cssText='position:fixed;z-index:2147483001;pointer-events:none;border:2px dashed #0d9488;background:rgba(13,148,136,.12);box-sizing:border-box;';
+      doc.body.appendChild(rectangle);
+    };
+    const rectangleMove=(event:PointerEvent)=>{
+      if(!start||!rectangle)return;
+      event.preventDefault();
+      Object.assign(rectangle.style,{left:Math.min(start.x,event.clientX)+'px',top:Math.min(start.y,event.clientY)+'px',width:Math.abs(event.clientX-start.x)+'px',height:Math.abs(event.clientY-start.y)+'px'});
+    };
+    const rectangleUp=(event:PointerEvent)=>{
+      if(!start)return;const initial=start;clearRectangle();event.preventDefault();event.stopImmediatePropagation();
+      const left=Math.min(initial.x,event.clientX),right=Math.max(initial.x,event.clientX),top=Math.min(initial.y,event.clientY),bottom=Math.max(initial.y,event.clientY);
+      if(right-left<5||bottom-top<5)return;
+      const nodes=Array.from(doc.querySelectorAll<HTMLElement>('main *,header *,nav *,footer *')).filter(studioMultiEligible).filter(node=>{
+        const rect=node.getBoundingClientRect();return rect.width>0&&rect.height>0&&rect.left>=left&&rect.right<=right&&rect.top>=top&&rect.bottom<=bottom;
+      });
+      const set=new Set(nodes);
+      const outer=nodes.filter(node=>{let parent=node.parentElement;while(parent){if(set.has(parent))return false;parent=parent.parentElement;}return true;});
+      setMultiTargets(outer,initial.append);
+      setNotice('Rectangle selected '+Math.min(outer.length,1000)+' visible elements.');
+    };
+    doc.addEventListener('pointerdown',rectangleDown,true);doc.addEventListener('pointermove',rectangleMove,true);doc.addEventListener('pointerup',rectangleUp,true);doc.addEventListener('pointercancel',clearRectangle,true);
     doc.addEventListener('click', selectElement, true);
     view.addEventListener('scroll', draw, true); view.addEventListener('resize', draw);
     return () => {
+      clearRectangle();doc.removeEventListener('pointerdown',rectangleDown,true);doc.removeEventListener('pointermove',rectangleMove,true);doc.removeEventListener('pointerup',rectangleUp,true);doc.removeEventListener('pointercancel',clearRectangle,true);
       doc.removeEventListener('click', selectElement, true); view.removeEventListener('scroll', draw, true); view.removeEventListener('resize', draw);
       if (targetRef.current) targetRef.current.style.outline = originalOutlineRef.current;
       overlay?.remove(); targetRef.current = null;
@@ -1087,6 +1307,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const overrides = { ...pendingOverrides.current };
     const pageDraft = currentDraft.current;
     const saveGlobalPalette = globalPaletteRevision.current > 0 && globalPaletteRevision.current <= revision;
+    const saveSharedBulk = bulkSharedRevision.current > 0 && bulkSharedRevision.current <= revision;
+    const saveGlobalColours=globalColourRevision.current>0&&globalColourRevision.current<=revision;
     savingRef.current = true;
     setSaving(true); setStatus('Supabase Draft सेव हो रहा है…');
     try {
@@ -1102,6 +1324,10 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         customPages: existingVisual.customPages || pageDraft.customPages || [],
         themes: { ...(existingVisual.themes || {}), [pageId]: pageDraft.themes?.[pageId] || 'original' },
         customPalettes: { ...(existingVisual.customPalettes || {}), [pageId]: pageDraft.customPalettes?.[pageId] || null },
+        multiRules:{...existingVisual.multiRules,[pageId]:pageDraft.multiRules?.[pageId]||{}},
+        bulkRules:{...existingVisual.bulkRules,[pageId]:pageDraft.bulkRules?.[pageId]||{}},
+        globalColourReplacements:saveGlobalColours?pageDraft.globalColourReplacements||[]:existingVisual.globalColourReplacements||[],
+        sharedBulkRules:saveSharedBulk?pageDraft.sharedBulkRules||{}:existingVisual.sharedBulkRules||{},
         globalPalette: saveGlobalPalette ? safeStudioPalette(pageDraft.globalPalette) : safeStudioPalette(existingVisual.globalPalette),
       };
       const savedId = await saveWebsiteConfigDraft({ ...base, visualEditor: next });
@@ -1111,6 +1337,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         if (pendingOverrides.current[key] === value) delete pendingOverrides.current[key];
       }
       if (globalPaletteRevision.current <= revision) globalPaletteRevision.current = 0;
+      if(bulkSharedRevision.current<=revision)bulkSharedRevision.current=0;
+      if(globalColourRevision.current<=revision)globalColourRevision.current=0;
       setSavedRevision(revision);
       setDraft(current => ({ ...current, pages: { ...current.pages, [pageId]: { ...next.pages[pageId], ...pendingOverrides.current } } }));
       const refreshed = await getWebsiteConfigVersions();
@@ -1188,6 +1416,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             <span className="max-w-[200px] truncate text-[10px] font-semibold text-sky-800" title={status}>{status}</span>
           </div>
         <div data-visual-editor-ui="toolbar" className="flex min-w-0 flex-wrap items-center gap-1.5 rounded-lg bg-transparent p-1">
+          <button type="button" aria-expanded={bulkOpen} onClick={()=>{if(bulkOpen){setMultiMode(false);setMultiSelectors([]);}setBulkOpen(v=>!v);setComponentsOpen(false);setMediaOpen(false);setThemesOpen(false);setSmartToolsOpen(false);setExplorerOpen(false);}} className="rounded-lg bg-teal-700 px-3 py-2.5 text-xs font-bold text-white">Bulk Design</button>
           <button type="button" aria-expanded={componentsOpen} onClick={() => { setComponentsOpen(value => !value); setMediaOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className="inline-flex items-center gap-1 rounded-lg bg-sky-900 px-3 py-2.5 text-xs font-bold text-white"><Plus className="h-3.5 w-3.5"/>Components <span className="rounded bg-white/15 px-1">{palette.length}</span></button>
           <button type="button" onClick={() => { setMediaOpen(value => !value); setComponentsOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold ' + (mediaOpen ? 'bg-violet-100 text-violet-900' : 'bg-slate-100 text-slate-700')}><ImageIcon className="h-3.5 w-3.5"/>Media</button>
           <button type="button" onClick={() => { setInspectorOpen(value => !value); setComponentsOpen(false); }} aria-pressed={inspectorOpen} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold ' + (inspectorOpen ? 'bg-sky-100 text-sky-900' : 'bg-slate-100 text-slate-700')}><Settings2 className="h-3.5 w-3.5"/>{inspectorOpen ? 'Hide Properties' : 'Show Properties'}</button>
@@ -1197,6 +1426,54 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           <button type="button" aria-label="Undo added component" title="Undo added component" disabled={!(componentUndo[pageId] || []).length} onClick={undoComponents} className="rounded-lg border px-2 py-2 text-slate-700 disabled:opacity-40">↶</button>
           <button type="button" aria-label="Redo added component" title="Redo added component" disabled={!(componentRedo[pageId] || []).length} onClick={redoComponents} className="rounded-lg border px-2 py-2 text-slate-700 disabled:opacity-40">↷</button>
         </div>
+        {bulkOpen && <section data-testid="studio-bulk-design" className="min-w-0 space-y-2 rounded-xl border border-teal-200 bg-white p-2">
+          <div className="flex items-center justify-between gap-2 border-b border-teal-100 pb-1"><strong className="text-xs text-teal-900">Quick Selection & Bulk Design</strong><button type="button" aria-label="Close Bulk Design" onClick={()=>{setBulkOpen(false);setMultiMode(false);setMultiSelectors([]);}}>×</button></div>
+          {!designOnly&&<div className="flex gap-1"><button type="button" aria-pressed={!multiMode} onClick={()=>setMultiMode(false)} className="flex-1 rounded border p-2 text-xs">Quick groups</button><button type="button" aria-pressed={multiMode} onClick={()=>setMultiMode(true)} className="flex-1 rounded border p-2 text-xs">Multi-select</button></div>}
+          {multiMode&&!designOnly?<div className="space-y-2" data-testid="studio-multi-select">
+            <button type="button" aria-pressed={rectangleMode} onClick={()=>setRectangleMode(v=>!v)} className="w-full rounded border border-teal-500 p-2 text-xs font-bold">{rectangleMode?'Rectangle mode ON · drag on canvas':'Rectangle selection'}</button>
+            <p className="text-xs font-bold text-teal-800">{multiSelectors.length} elements selected</p><p className="text-[10px] text-slate-500">Click or Ctrl/Cmd-click to toggle; Shift-click adds siblings. Style changes only.</p>
+            <div className="flex flex-wrap gap-1">{(['parent','children','similar'] as const).map(kind=><button type="button" key={kind} onClick={()=>multiExpand(kind)} disabled={!multiSelectors.length&&!selected} className="rounded border px-2 py-1 text-xs disabled:opacity-40">Select {kind}</button>)}<button type="button" onClick={()=>setMultiSelectors([])} className="rounded border px-2 py-1 text-xs">Clear selection</button></div>
+            {([{key:'backgroundColor',label:'Background colour',fallback:'#ffffff'},{key:'color',label:'Text colour',fallback:'#18263b'}] as const).map(field=><label key={field.key} className="block text-xs">{field.label}<input aria-label={'Multi '+field.key} disabled={!multiSelectors.length} type="color" defaultValue={field.fallback} onChange={e=>changeMulti({[field.key]:e.target.value})} className="ml-2 h-7 w-9"/></label>)}
+            <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-slate-50 p-2">{([{key:'fontSize',label:'Font size',min:8,max:72},{key:'borderRadius',label:'Corner radius',min:0,max:48},{key:'padding',label:'Padding',min:0,max:40},{key:'gap',label:'Flex/grid gap',min:0,max:64},{key:'marginTop',label:'Top margin',min:0,max:120},{key:'marginBottom',label:'Bottom margin',min:0,max:120}] as const).map(field=><label key={field.key} className="flex min-w-0 flex-col gap-1 text-[11px]">{field.label}<input aria-label={'Multi '+field.key} disabled={!multiSelectors.length} type="number" min={field.min} max={field.max} placeholder="Mixed" onChange={e=>changeMulti({[field.key]:e.target.value===''?undefined:Math.max(field.min,Math.min(field.max,Number(e.target.value)))})} className="w-full min-w-0 rounded border px-1.5 py-1 text-xs"/></label>)}</div>
+            <div className="flex flex-wrap gap-1">{(['left','center','right','justify'] as const).map(value=><button type="button" key={value} disabled={!multiSelectors.length} onClick={()=>changeMulti({textAlign:value})} className="rounded border px-2 py-1 text-xs disabled:opacity-40">Align {value}</button>)}</div>
+            <details className="rounded border p-2"><summary className="cursor-pointer text-xs font-bold">Format Painter & Style Presets</summary>
+              <div className="mt-2 space-y-2"><div className="flex gap-1"><button type="button" disabled={!multiSelectors.length} onClick={copyBulkAppearance} className="rounded border px-2 py-1.5 text-xs disabled:opacity-40">Copy appearance</button><button type="button" disabled={!painterStyle||!multiSelectors.length} onClick={()=>painterStyle&&changeMulti(painterStyle)} className="rounded bg-teal-700 p-2 text-xs text-white disabled:opacity-40">Paste appearance</button></div>
+              <p className="text-[10px] text-slate-500">{painterStyle?'Style copied. Select targets and paste.':'Copy the last selected element; no content or behavior is copied.'}</p>
+              <div className="flex gap-1"><input aria-label="Style preset name" placeholder="Preset name" value={presetName} maxLength={50} onChange={e=>setPresetName(e.target.value)} className="min-w-0 flex-1 rounded border p-1.5 text-xs"/><button type="button" disabled={!painterStyle||!presetName.trim()} onClick={saveBulkPreset} className="rounded border px-2 py-1 text-xs disabled:opacity-40">Save preset</button></div>
+              <select aria-label="Saved bulk style preset" value={presetChoice} onChange={e=>setPresetChoice(e.target.value)} className="w-full rounded border p-1.5 text-xs"><option value="">Choose saved preset</option>{bulkPresets.map(item=><option key={item.name} value={item.name}>{item.name}</option>)}</select>
+              <div className="flex gap-1"><button type="button" disabled={!presetChoice||!multiSelectors.length} onClick={()=>{const item=bulkPresets.find(item=>item.name===presetChoice);if(item)changeMulti(item.style);}} className="rounded border px-2 py-1 text-xs disabled:opacity-40">Apply preset</button><button type="button" disabled={!presetChoice} onClick={removeBulkPreset} className="rounded border px-2 py-1 text-xs disabled:opacity-40">Delete preset</button></div>
+              <p className="text-[10px] text-slate-500">Up to 20 presets, saved in this browser. Applied changes use Cloud Draft.</p></div>
+            </details>
+            <details className="rounded border p-2"><summary className="cursor-pointer text-xs font-bold">Find & Replace Colour</summary>
+              <div className="mt-2 space-y-2">
+                <label className="block text-xs">Property<select aria-label="Replace colour property" value={replaceProperty} onChange={e=>setReplaceProperty(e.target.value as typeof replaceProperty)} className="w-full rounded border p-1"><option value="color">Text colour</option><option value="backgroundColor">Background colour</option></select></label>
+                <label className="block text-xs">Scope<select aria-label="Replace colour scope" value={replaceScope} onChange={e=>setReplaceScope(e.target.value as typeof replaceScope)} className="w-full rounded border p-1"><option value="page">Current page</option><option value="selection">Selected elements</option><option value="website">All editable public pages</option></select></label>
+                <div className="flex gap-2"><label className="flex-1 text-xs">Find<input aria-label="Find colour" type="color" value={findColour} onChange={e=>setFindColour(e.target.value)} className="block h-7 w-full"/></label><label className="flex-1 text-xs">Replace<input aria-label="Replacement colour" type="color" value={replaceColour} onChange={e=>setReplaceColour(e.target.value)} className="block h-7 w-full"/></label></div>
+                <div className="flex gap-1"><button type="button" onClick={scanColour} className="rounded border px-2 py-1.5 text-xs">Find matches</button><button type="button" disabled={!replaceScanned||(replaceScope!=='website'&&!replaceMatches.length)||findColour===replaceColour} onClick={applyColourReplacement} className="rounded bg-teal-700 p-2 text-xs text-white disabled:opacity-40">Replace matches</button></div>
+                {replaceScanned&&<p className="text-xs text-teal-800">{replaceMatches.length} matching elements{replaceScope==='website'?' on this preview; other pages not yet counted':''}</p>}
+                {replaceScope==='website'&&<p className="text-[10px] text-amber-800">Global rules match exact solid colours on each editable page (up to 4,000 eligible elements per page); no protected-page content, images or gradients. Review draft before publishing.</p>}
+                {!!globalColourRules.length&&<div className="space-y-1"><strong className="text-xs">Global colour rules ({globalColourRules.length}/20)</strong>{globalColourRules.map((rule,index)=><div key={rule.property+rule.from} className="flex items-center gap-1 text-[10px]"><span className="flex-1">{rule.property} {rule.from} → {rule.to}</span><button type="button" aria-label={'Remove global colour rule '+(index+1)} onClick={()=>updateGlobalColours(globalColourRules.filter((_,i)=>i!==index))} className="rounded border p-1">Remove</button></div>)}</div>}
+                <button type="button" disabled={!globalColourUndo.length} onClick={()=>{const previous=globalColourUndo[globalColourUndo.length-1];if(previous){writeGlobalColours(previous);setGlobalColourUndo(prev=>prev.slice(0,-1));}}} className="rounded border px-2 py-1 text-xs disabled:opacity-40">Undo global replacement</button>
+                <p className="text-[10px] text-slate-500">Exact computed colour. Preview counts only visible eligible elements; global rules also match eligible hidden elements.</p>
+              </div>
+            </details>
+            <div className="flex flex-wrap gap-1"><button type="button" disabled={!multiUndo.length} onClick={()=>multiHistory(false)} className="rounded border px-2 py-1.5 text-xs disabled:opacity-40">Undo selection edit</button><button type="button" disabled={!multiRedo.length} onClick={()=>multiHistory(true)} className="rounded border px-2 py-1.5 text-xs disabled:opacity-40">Redo selection edit</button><button type="button" disabled={!multiSelectors.length} onClick={()=>changeMulti(null)} className="rounded border px-2 py-1.5 text-xs disabled:opacity-40">Reset selected styles</button></div>
+          </div>:<>
+          <select aria-label="Bulk selection group" value={bulkGroup} onChange={e=>setBulkGroup(e.target.value as StudioBulkGroup)} className="w-full rounded border p-2 text-xs">
+          {(Object.keys(STUDIO_BULK_GROUPS) as StudioBulkGroup[]).filter(group=>!designOnly||STUDIO_SHARED_GROUPS.includes(group)).map(group=><option key={group} value={group}>{({header:'Entire Header',navigation:'Navigation Background',navButtons:'All Navigation Buttons',footer:'Entire Footer',headings:'All Headings',paragraphs:'All Paragraphs',text:'All Text',buttons:'All Buttons & Links',sections:'All Sections',images:'All Images'})[group]}</option>)}
+          </select>
+          {!STUDIO_SHARED_GROUPS.includes(bulkGroup)&&!designOnly&&<label className="block text-xs">Style scope<select aria-label="Bulk style scope" value={bulkScope} onChange={e=>setBulkScope(e.target.value as 'page'|'website')} className="w-full rounded border p-2"><option value="page">Current page</option><option value="website">All editable public pages</option></select></label>}
+          <p className="text-[11px] text-teal-800">{bulkCount} matching elements on preview · {STUDIO_SHARED_GROUPS.includes(bulkGroup)?'Shared website chrome':bulkIsShared?'All editable public pages · local overrides retained':'Current page only'} · visual styling only</p>
+          {([{key:'backgroundColor',label:'Background colour',fallback:'#ffffff'},{key:'color',label:'Text colour',fallback:'#18263b'}] as const).map(field=><div key={field.key} className="flex items-center gap-2 text-xs"><label className="flex-1">{field.label}<input aria-label={'Bulk '+field.key} type="color" value={bulkStyle[field.key]||field.fallback} onChange={e=>changeBulkStyle({...bulkStyle,[field.key]:e.target.value})} className="ml-2 h-7 w-9"/></label><button type="button" onClick={()=>changeBulkStyle({...bulkStyle,[field.key]:undefined})} className="rounded border px-2 py-1">Clear</button></div>)}
+          <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-slate-50 p-2">{([{key:'fontSize',label:'Font size',min:8,max:72},{key:'borderRadius',label:'Corner radius',min:0,max:48},{key:'padding',label:'Padding',min:0,max:40},{key:'gap',label:'Flex/grid gap',min:0,max:64},{key:'marginTop',label:'Top margin',min:0,max:120},{key:'marginBottom',label:'Bottom margin',min:0,max:120}] as const).map(field=><label key={field.key} className="flex min-w-0 flex-col gap-1 text-[11px]">{field.label}<input aria-label={'Bulk '+field.key} type="number" min={field.min} max={field.max} placeholder="Default" value={bulkStyle[field.key]??''} onChange={e=>changeBulkStyle({...bulkStyle,[field.key]:e.target.value===''?undefined:Math.max(field.min,Math.min(field.max,Number(e.target.value)))})} className="w-full min-w-0 rounded border px-1.5 py-1 text-xs"/></label>)}</div>
+          <label className="block text-xs">Font family<select aria-label="Bulk font family" value={bulkStyle.fontFamily||''} onChange={e=>changeBulkStyle({...bulkStyle,fontFamily:(e.target.value||undefined) as StudioBulkStyle['fontFamily']})} className="w-full rounded border p-2"><option value="">Default</option>{Object.keys(STUDIO_FONT_FAMILIES).map(key=><option key={key} value={key}>{key}</option>)}</select></label>
+          <div className="grid grid-cols-2 gap-1.5"><label className="flex min-w-0 flex-col gap-1 text-[11px]">Line height<input aria-label="Bulk line height" type="number" min={1} max={2.5} step={0.1} placeholder="Default" value={bulkStyle.lineHeight??''} onChange={e=>changeBulkStyle({...bulkStyle,lineHeight:e.target.value===''?undefined:Math.max(1,Math.min(2.5,Number(e.target.value)))})} className="w-full min-w-0 rounded border px-1.5 py-1 text-xs"/></label>
+          <label className="flex min-w-0 flex-col gap-1 text-[11px]">Letter spacing<input aria-label="Bulk letter spacing" type="number" min={-1} max={5} step={0.1} placeholder="Default" value={bulkStyle.letterSpacing??''} onChange={e=>changeBulkStyle({...bulkStyle,letterSpacing:e.target.value===''?undefined:Math.max(-1,Math.min(5,Number(e.target.value)))})} className="w-full min-w-0 rounded border px-1.5 py-1 text-xs"/></label></div>
+          <label className="block text-xs">Text alignment<select aria-label="Bulk text alignment" value={bulkStyle.textAlign||''} onChange={e=>changeBulkStyle({...bulkStyle,textAlign:(e.target.value||undefined) as StudioBulkStyle['textAlign']})} className="w-full rounded border p-2"><option value="">Default</option>{['left','center','right','justify'].map(value=><option key={value}>{value}</option>)}</select></label>
+          <label className="block text-xs">Font weight<select aria-label="Bulk font weight" value={bulkStyle.fontWeight||''} onChange={e=>changeBulkStyle({...bulkStyle,fontWeight:(e.target.value||undefined) as StudioBulkStyle['fontWeight']})} className="mt-1 w-full rounded border p-2"><option value="">Default</option>{['400','500','600','700','800'].map(weight=><option key={weight}>{weight}</option>)}</select></label>
+          <div className="flex flex-wrap gap-1"><button type="button" disabled={!bulkUndo.length} onClick={()=>bulkHistory(false)} className="rounded border px-2 py-1.5 text-xs disabled:opacity-40">Undo bulk</button><button type="button" disabled={!bulkRedo.length} onClick={()=>bulkHistory(true)} className="rounded border px-2 py-1.5 text-xs disabled:opacity-40">Redo bulk</button><button type="button" onClick={()=>changeBulkStyle(undefined)} className="rounded border px-2 py-1.5 text-xs">Reset group</button></div>
+          </>}
+        </section>}
         {(componentsOpen || mediaOpen || themesOpen || smartToolsOpen || explorerOpen) && <div data-testid="studio-tool-panels" className="grid min-w-0 max-h-[min(55vh,480px)] gap-3 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-2">
         {explorerOpen && <section data-visual-editor-ui="explorer-panel" data-testid="studio-element-explorer" className="min-w-0 rounded-xl border border-sky-200 bg-white p-3 shadow-sm sm:col-span-2">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">

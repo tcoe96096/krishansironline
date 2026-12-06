@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
+import { renderStudioBulkRules, installStudioGlobalColours, renderStudioMultiRules, type StudioMultiRules, type StudioBulkRules, STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
@@ -18,6 +18,10 @@ type VisualPayload = {
   customPalettes?: Record<string, unknown>;
   globalPalette?: unknown;
   customPages?: unknown;
+  bulkRules?: Record<string,StudioBulkRules>;
+  sharedBulkRules?: StudioBulkRules;
+  multiRules?: Record<string,StudioMultiRules>;
+  globalColourReplacements?: unknown;
 };
 
 const safeSelector = (selector: string): boolean =>
@@ -153,6 +157,7 @@ function renderComponent(doc: Document, item: VisualComponent, parent: Element):
 function applyPublished(doc: Document, visual: VisualPayload, pageId: string): void {
   const page = getVisualEditorPage(pageId);
   const custom = parseStudioPages(visual.customPages).some(item => item.id === pageId);
+  renderStudioBulkRules(doc,visual.bulkRules?.[pageId],visual.sharedBulkRules,!custom&&!page?.editable);
   if (!custom && !page?.editable) return;
   const scope = doc.querySelector('main');
   if (!scope) return;
@@ -170,6 +175,7 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
     }
     return doc.querySelector<HTMLElement>(selector);
   };
+  renderStudioMultiRules(doc,visual.multiRules?.[pageId],false,resolve);
   doc.querySelector('style[data-published-studio-theme]')?.remove();
   const name = visual.themes?.[pageId];
   const customPalette = safeStudioPalette(visual.customPalettes?.[pageId]);
@@ -234,13 +240,18 @@ export function PublishedStudioRuntime({ config, pageId }: { config: WebsiteConf
     if (!visual || visual.version !== 1) return;
     const root = document.querySelector('main');
     if (!root) return;
+    let disposeGlobalColours = ()=>{};
     let scheduled = false;
     let running = false;
     const apply = () => {
       if (running) return;
       running = true;
       observer.disconnect();
-      try { applyPublished(document, visual, pageId); }
+      try {
+        disposeGlobalColours();
+        applyPublished(document, visual, pageId);
+        if(getVisualEditorPage(pageId)?.editable||parseStudioPages(visual.customPages).some(item=>item.id===pageId))disposeGlobalColours=installStudioGlobalColours(document,visual.globalColourReplacements);
+      }
       finally {
         running = false;
         observer.observe(root, { childList: true, subtree: true });
@@ -253,10 +264,13 @@ export function PublishedStudioRuntime({ config, pageId }: { config: WebsiteConf
     });
     apply();
     return () => {
-      observer.disconnect();
+      observer.disconnect();disposeGlobalColours();
       document.querySelectorAll('style[data-studio-responsive-layout]').forEach(node => node.remove());
       document.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
       document.querySelector('style[data-published-studio-theme]')?.remove();
+      document.querySelector('style[data-studio-bulk-rules]')?.remove();
+      document.querySelector('style[data-studio-multi-rules]')?.remove();
+      document.querySelectorAll('[data-studio-multi-target]').forEach(node=>node.removeAttribute('data-studio-multi-target'));
     };
   }, [config, pageId]);
   return null;

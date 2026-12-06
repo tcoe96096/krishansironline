@@ -122,10 +122,10 @@ export const AdminVisualStudio: React.FC = () => {
       if (current.version !== undefined && current.version !== 1) throw new Error('Unsupported visual editor configuration version. Restore was not applied.');
       // Restore only the visual maps for this page, never global config, custom page metadata or logo.
       const restored = { ...current, version: 1 };
-      for (const key of ['pages', 'addedComponents', 'themes', 'customPalettes']) {
+      for (const key of ['pages', 'addedComponents', 'themes', 'customPalettes', 'bulkRules', 'multiRules']) {
         const currentMap = current[key] as Record<string, unknown> | undefined;
         const sourceMap = snapshot[key] as Record<string, unknown> | undefined;
-        const fallback = key === 'pages' ? {} : key === 'addedComponents' ? [] : key === 'customPalettes' ? null : 'original';
+        const fallback = ['pages','bulkRules','multiRules'].includes(key) ? {} : key === 'addedComponents' ? [] : key === 'customPalettes' ? null : 'original';
         Object.assign(restored, { [key]: { ...(currentMap || {}), [page]: sourceMap?.[page] ?? fallback } });
       }
       const id = await saveWebsiteConfigDraft({ ...config, visualEditor: restored });
@@ -405,7 +405,7 @@ export const AdminVisualStudio: React.FC = () => {
             })}
           </tbody></table>
         </div>}
-      <p className="text-[11px] text-slate-500">Restore replaces only the selected page’s saved visual edits, components and theme in Draft. Protected pages cannot be restored. Draft storage may reuse a version; this is not a snapshot of every edit.</p>
+      <p className="text-[11px] text-slate-500">Restore replaces only the selected page’s saved visual edits, bulk styles, components and theme in Draft. Global rules remain unchanged. Protected pages cannot be restored. Draft storage may reuse a version; this is not a snapshot of every edit.</p>
     </section>}
     {restoreBusy ? <p role="status" className="rounded-xl border bg-white p-6 text-center text-sm font-bold">Restoring selected page to Cloud Draft…</p> : <AdminSiteWideLiveEditor key={active.id + ':' + editorReload} src={src}
       srcDoc={customPage ? studioPagePreviewHtml(customPage) : undefined}

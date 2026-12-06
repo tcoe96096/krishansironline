@@ -358,3 +358,123 @@ export function applyStudioComponentDesign(node: HTMLElement, design?: StudioCom
   const shadows = {none:'none',soft:'0 4px 12px #0f172a18',medium:'0 8px 24px #0f172a26',strong:'0 16px 36px #0f172a40'};
   if (design.shadow && Object.prototype.hasOwnProperty.call(shadows,design.shadow)) node.style.boxShadow = shadows[design.shadow];
 }
+
+
+// Bulk styling uses fixed semantic groups, never arbitrary selectors or CSS.
+// Shared chrome rules work across public pages, including after navigation.
+export const STUDIO_BULK_GROUPS = {
+  header:'header', navigation:'header nav, nav[aria-label="Main navigation"]',
+  navButtons:'nav[aria-label="Main navigation"] button, nav[aria-label="Main navigation"] a, header nav button, header nav a',
+  footer:'footer', headings:'main h1,main h2,main h3,main h4,main h5,main h6',
+  paragraphs:'main p', text:'main h1,main h2,main h3,main h4,main h5,main h6,main p,main li,main span,main strong,main em',
+  buttons:'main button,main a', sections:'main section,main article', images:'main img'
+} as const;
+export type StudioBulkGroup = keyof typeof STUDIO_BULK_GROUPS;
+export type StudioBulkStyle = StudioTypography & {color?:string;backgroundColor?:string;fontSize?:number;borderRadius?:number;padding?:number;fontWeight?:'400'|'500'|'600'|'700'|'800'; textAlign?:'left'|'center'|'right'|'justify'; gap?:number; marginTop?:number; marginBottom?:number};
+export type StudioBulkRules = Partial<Record<StudioBulkGroup,StudioBulkStyle>>;
+export const STUDIO_SHARED_GROUPS: StudioBulkGroup[] = ['header','navigation','navButtons','footer'];
+export function studioBulkTargets(doc:Document,group:StudioBulkGroup):HTMLElement[] {
+  if (!Object.prototype.hasOwnProperty.call(STUDIO_BULK_GROUPS,group)) return [];
+  return Array.from(doc.querySelectorAll<HTMLElement>(STUDIO_BULK_GROUPS[group])).filter(node=>!node.closest('form,input,textarea,select,[data-visual-editor-protected],[data-visual-editor-ui]'));
+}
+export type StudioMultiRules = Record<string,StudioBulkStyle>;
+function studioBulkDeclarations(rule:StudioBulkStyle):string[] {
+    const properties:string[]=[];
+    for(const key of ['color','backgroundColor'] as const) if(typeof rule[key]==='string'&&/^#[0-9a-f]{6}$/i.test(rule[key]!)) properties.push((key==='color'?'color':'background-color')+':'+rule[key]+'!important');
+    for(const [key,property,min,max] of [['fontSize','font-size',8,72],['borderRadius','border-radius',0,48],['padding','padding',0,40],['gap','gap',0,64],['marginTop','margin-top',0,120],['marginBottom','margin-bottom',0,120]] as const) {
+      const value=rule[key];if(typeof value==='number'&&Number.isFinite(value))properties.push(property+':'+Math.max(min,Math.min(max,value))+'px!important');
+    }
+    if(['400','500','600','700','800'].includes(rule.fontWeight||''))properties.push('font-weight:'+rule.fontWeight+'!important');
+    if(['left','center','right','justify'].includes(rule.textAlign||''))properties.push('text-align:'+rule.textAlign+'!important');
+    if(rule.fontFamily && Object.prototype.hasOwnProperty.call(STUDIO_FONT_FAMILIES,rule.fontFamily))properties.push('font-family:'+STUDIO_FONT_FAMILIES[rule.fontFamily]+'!important');
+    if(typeof rule.lineHeight==='number'&&Number.isFinite(rule.lineHeight))properties.push('line-height:'+Math.max(1,Math.min(2.5,rule.lineHeight))+'!important');
+    if(typeof rule.letterSpacing==='number'&&Number.isFinite(rule.letterSpacing))properties.push('letter-spacing:'+Math.max(-1,Math.min(5,rule.letterSpacing))+'px!important');
+    if(rule.fontStyle==='normal'||rule.fontStyle==='italic')properties.push('font-style:'+rule.fontStyle+'!important');
+  return properties;
+}
+export function studioMultiEligible(node:Element):node is HTMLElement {
+  return node instanceof node.ownerDocument.defaultView!.HTMLElement && node.matches('main,header,nav,footer,section,article,aside,figure,div,h1,h2,h3,h4,h5,h6,p,li,span,strong,em,button,a,img,label') && !node.closest('form,input,textarea,select,[data-visual-editor-protected],[data-visual-editor-ui],[data-builder-component-id]') && node.id!=='root' && !!node.closest('main,header,nav,footer');
+}
+export function renderStudioMultiRules(doc:Document,rules:StudioMultiRules|undefined,designOnly=false,resolve?:(selector:string)=>HTMLElement|null){
+  doc.querySelector('style[data-studio-multi-rules]')?.remove();
+  doc.querySelectorAll('[data-studio-multi-target]').forEach(node=>node.removeAttribute('data-studio-multi-target'));
+  if(designOnly||!rules||typeof rules!=='object')return;
+  const css:string[]=[];
+  Object.entries(rules).slice(0,1000).forEach(([selector,rule],index)=>{
+    if(selector.length>=1024||!/^body( > [a-z][a-z0-9-]*:nth-of-type\([1-9]\d*\))+$/.test(selector)||!rule||typeof rule!=='object')return;
+    const node=resolve?resolve(selector):doc.querySelector<HTMLElement>(selector);
+    if(!node||!studioMultiEligible(node))return;
+    const props=studioBulkDeclarations(rule);if(!props.length)return;
+    node.dataset.studioMultiTarget=String(index);
+    css.push('[data-studio-multi-target="'+index+'"]{'+props.join(';')+';}');
+  });
+  if(css.length){const style=doc.createElement('style');style.dataset.studioMultiRules='1';style.textContent=css.join('\n');doc.head.appendChild(style);}
+}
+export function renderStudioBulkRules(doc:Document,rules:StudioBulkRules|undefined,shared:StudioBulkRules|undefined,designOnly=false) {
+  doc.querySelector('style[data-studio-bulk-rules]')?.remove();
+  // Shared defaults apply to every editable public page; page rules override only explicitly set properties.
+  const combined:StudioBulkRules={};
+  for(const group of Object.keys(STUDIO_BULK_GROUPS) as StudioBulkGroup[]){
+    if(designOnly&&!STUDIO_SHARED_GROUPS.includes(group))continue;
+    const global=shared?.[group],local=STUDIO_SHARED_GROUPS.includes(group)?undefined:rules?.[group];
+    if(global||local)combined[group]={...global,...local};
+  }
+  const css:string[]=[];
+  for(const group of Object.keys(STUDIO_BULK_GROUPS) as StudioBulkGroup[]) {
+    if(designOnly&&!STUDIO_SHARED_GROUPS.includes(group)) continue;
+    const rule=combined[group]; if(!rule||typeof rule!=='object') continue;
+    const properties=studioBulkDeclarations(rule);
+    if(!properties.length)continue;
+    const selector=STUDIO_BULK_GROUPS[group].split(',').map(part=>part+':not(form *,[data-visual-editor-protected],[data-visual-editor-protected] *,[data-visual-editor-ui] *)').join(',');
+    css.push(selector+'{'+properties.join(';')+';}');
+  }
+  if(css.length){const style=doc.createElement('style');style.dataset.studioBulkRules='1';style.textContent=css.join('\n');doc.head.appendChild(style);}
+}
+
+
+export type StudioColourReplacement = {property:'color'|'backgroundColor'; from:string; to:string};
+export function safeStudioColourReplacements(value:unknown):StudioColourReplacement[]{
+  if(!Array.isArray(value))return [];
+  return value.slice(0,20).filter((item):item is StudioColourReplacement=>!!item&&['color','backgroundColor'].includes(item.property)&&typeof item.from==='string'&&typeof item.to==='string'&&/^#[0-9a-f]{6}$/i.test(item.from)&&/^#[0-9a-f]{6}$/i.test(item.to)&&item.from.toLowerCase()!==item.to.toLowerCase()).map(item=>({property:item.property,from:item.from.toLowerCase(),to:item.to.toLowerCase()}));
+}
+export function studioComputedHex(value:string):string{
+  const match=value.match(/^rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/i);
+  if(!match||(match[4]!==undefined&&Number(match[4])!==1))return '';
+  return '#'+match.slice(1,4).map(part=>Number(part).toString(16).padStart(2,'0')).join('');
+}
+/** Bounded, property-specific global replacement, evaluated on each editable page.
+ * Never copies text, attributes, URLs or arbitrary CSS. Does not chain colours. */
+export function installStudioGlobalColours(doc:Document,value:unknown):()=>void{
+  const rules=safeStudioColourReplacements(value),view=doc.defaultView;
+  if(!rules.length||!view)return ()=>{};
+  const style=doc.createElement('style');
+  style.dataset.studioGlobalColours='1';doc.head.appendChild(style);
+  let frame=0,active=true,marked:HTMLElement[]=[];
+  const clear=()=>{marked.forEach(node=>node.removeAttribute('data-studio-global-colour'));marked=[];style.textContent='';};
+  const apply=()=>{
+    if(!active)return;
+    // Disable transitions only during measurement so previous replacements cannot
+    // become the source colour of a later pass.
+    const guard=doc.createElement('style');guard.textContent=':is(main,header,nav,footer),:is(main,header,nav,footer) *{transition:none!important;}';doc.head.appendChild(guard);
+    clear();
+    const nodes=Array.from(doc.querySelectorAll('main,header,nav,footer,main *,header *,nav *,footer *')).filter(studioMultiEligible).slice(0,4000);
+    const matches:{node:HTMLElement;declarations:string[]}[]=[];
+    for(const node of nodes){
+      const computed=view.getComputedStyle(node),declarations:string[]=[];
+      for(const property of ['color','backgroundColor'] as const){
+        if(property==='color'&&!node.matches('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,button,a,label'))continue;
+        const base=studioComputedHex(computed[property]),rule=rules.find(item=>item.property===property&&item.from===base);
+        if(rule)declarations.push((property==='color'?'color':'background-color')+':'+rule.to+'!important');
+      }
+      if(declarations.length)matches.push({node,declarations});
+    }
+    style.textContent=matches.map(({node,declarations},index)=>{node.dataset.studioGlobalColour=String(index);marked.push(node);return '[data-studio-global-colour="'+index+'"][data-studio-global-colour]{'+declarations.join(';')+';}';}).join('\n');
+    // Resolve the new styles before normal transitions resume.
+    void doc.documentElement.offsetWidth;guard.remove();
+  };
+  const schedule=()=>{if(!active||frame)return;frame=view.requestAnimationFrame(()=>{frame=0;apply();});};
+  const observer=new view.MutationObserver(schedule);
+  if(doc.body)observer.observe(doc.body,{childList:true,subtree:true});
+  view.addEventListener('resize',schedule);schedule();
+  return ()=>{active=false;observer.disconnect();view.removeEventListener('resize',schedule);if(frame)view.cancelAnimationFrame(frame);clear();style.remove();};
+}
