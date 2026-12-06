@@ -1,84 +1,84 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { CheckCircle2, Award, BookOpen, ArrowUpRight, Sparkles } from 'lucide-react';
-import { getPublishedWebsiteConfig, type WebsiteConfig } from '../services/siteConfigService';
+import { ChevronLeft, ChevronRight, Play, Pause, Maximize, X, ArrowUpRight, Sparkles } from 'lucide-react';
+import { type WebsiteConfig } from '../services/siteConfigService';
+import { readHomeSlider, safeSlideHref } from '../services/homeSlider';
+import { requireSupabase } from '../lib/supabase';
 
-interface HeroProps { onNavigate: (section: string) => void; }
-
-export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
-  const en = language === 'en';
-  const [siteConfig, setSiteConfig] = useState<WebsiteConfig | null>(null);
-  useEffect(() => {
-    let active = true;
-    void getPublishedWebsiteConfig().then((config) => { if (active && config) setSiteConfig(config); }).catch((error) => console.warn('Published website configuration unavailable:', error));
-    return () => { active = false; };
-  }, []);
-  const custom = siteConfig?.hero || {};
-  const copy = (key: string, fallback: string) => custom[key] || fallback;
-  const palette = siteConfig?.palette === 'blue' ? { primary: '#164e9b', accent: '#3b82f6', soft: '#eff6ff' } : siteConfig?.palette === 'teal' ? { primary: '#075b62', accent: '#0d9488', soft: '#ecfdf5' } : { primary: '#0b3979', accent: '#078a8d', soft: '#eff6fb' };
-  const benefits = en ? ['Study Materials', 'Online Tests', 'Practice Questions', 'Revision Notes'] : ['अध्ययन सामग्री', 'ऑनलाइन टेस्ट', 'अभ्यास प्रश्न', 'रिवीजन नोट्स'];
-  const shortQualifications = en
-    ? ['M.A. Political Science', 'M.Phil.', 'UGC NET – Political Science (2×)', 'UGC NET – Education', 'B.Ed. • M.Ed.', 'CTET (Both Levels) • HTET']
-    : ['एम.ए. राजनीति विज्ञान', 'एम.फिल.', 'UGC NET – राजनीति विज्ञान (2 बार)', 'UGC NET – शिक्षा', 'बी.एड. • एम.एड.', 'CTET (दोनों स्तर) • HTET'];
-  const heroButtons = [
-    { label: copy(en ? 'primaryCtaEn' : 'primaryCtaHi', en ? 'Explore Tests' : 'टेस्ट देखें'), section: 'tests', hint: en ? 'Practice & assess' : 'अभ्यास और मूल्यांकन' },
-    { label: copy(en ? 'secondaryCtaEn' : 'secondaryCtaHi', en ? 'Study Materials' : 'अध्ययन सामग्री'), section: 'materials', hint: en ? 'Notes, MCQs & PDFs' : 'नोट्स, MCQs और PDF' },
-    { label: en ? 'About Teacher' : 'शिक्षक परिचय', section: 'about', hint: en ? 'Meet your educator' : 'शिक्षक से परिचय' },
-  ];
-
-  return (
-    <section className="relative isolate overflow-hidden border-b border-[#dce7f2]" style={{ backgroundColor: palette.soft }}>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white via-white to-slate-100" />
-      <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[52%] opacity-55 bg-no-repeat bg-right bg-contain pointer-events-none" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-background.webp)` }} aria-hidden="true" />
-      <div className="absolute -top-24 -right-20 -z-10 h-72 w-72 rounded-full bg-cyan-200/30 blur-3xl" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-7 lg:px-8 py-[10px] sm:py-[14px] lg:py-[18px] grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div className="lg:col-span-7 relative z-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#c9dced] bg-white/80 px-3 py-1.5 text-[11px] sm:text-xs font-bold shadow-sm" style={{ color: palette.primary }}>
-            <Sparkles className="w-4 h-4 text-amber-500" />
-            {copy(en ? 'eyebrowEn' : 'eyebrowHi', en ? 'FREE ONLINE LEARNING' : 'निःशुल्क ऑनलाइन शिक्षा')}
-          </div>
-          <p className="mt-5 text-lg sm:text-2xl font-extrabold" style={{ color: palette.primary }}>{copy(en ? 'welcomeEn' : 'welcomeHi', en ? 'Welcome to' : 'आपका स्वागत है')}</p>
-          <h1 className="mt-1 text-[clamp(1.65rem,3.7vw,3.1rem)] leading-[1.15] font-bold tracking-[-.03em]" style={{ color: palette.primary }}>{custom[en ? 'titleEn' : 'titleHi'] ? copy(en ? 'titleEn' : 'titleHi', '') : (en ? <>Krishan Sir <span className="text-[#078a8d]">Online Learning</span></> : <>कृष्ण सर <span className="text-[#078a8d]">ऑनलाइन लर्निंग</span></>)}</h1>
-          <div className="mt-4 h-1.5 w-44 rounded-full" style={{ backgroundColor: palette.accent }} />
-          <div className="mt-5 max-w-2xl space-y-2 text-[13px] sm:text-[15px] lg:text-base leading-7 font-normal tracking-[0.005em] text-slate-700">
-            <p>{copy(en ? 'descriptionEn' : 'descriptionHi', en ? 'A dedicated digital learning platform designed to make quality education accessible, engaging and meaningful for every learner.' : 'प्रत्येक विद्यार्थी तक गुणवत्तापूर्ण शिक्षा को सरल, रोचक और प्रभावी रूप में पहुँचाने के उद्देश्य से विकसित एक समर्पित डिजिटल शिक्षण मंच।')}</p>
-            <p>{copy(en ? 'secondaryEn' : 'secondaryHi', en ? 'Explore bilingual study resources for Classes 6–12, Social Science, NCERT and HBSE, along with online tests, practice questions, current affairs and competitive exam preparation.' : 'यहाँ कक्षा 6–12, सामाजिक विज्ञान, NCERT एवं HBSE के लिए द्विभाषी अध्ययन सामग्री के साथ ऑनलाइन टेस्ट, अभ्यास प्रश्न, समसामयिक घटनाएँ और प्रतियोगी परीक्षाओं की तैयारी हेतु उपयोगी संसाधन उपलब्ध हैं।')}</p>
-            <p className="pt-1 text-[12px] sm:text-sm font-semibold text-[#17477e]">{copy(en ? 'taglineEn' : 'taglineHi', en ? 'Learn with Confidence. Prepare with Purpose. Achieve with Excellence.' : 'आत्मविश्वास से सीखें। उद्देश्य के साथ तैयारी करें। उत्कृष्टता के साथ सफलता पाएँ।')}</p>
-          </div>
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">{benefits.map((item) => <span key={item} className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700"><CheckCircle2 className="w-4 h-4 text-emerald-600" />{item}</span>)}</div>
-          <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl">
-            {heroButtons.map(({label, section, hint}, index) => (
-              <button key={section} onClick={() => onNavigate(section)} className={`group min-h-[86px] w-full rounded-2xl border px-4 py-4 text-left shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70 ${index === 0 ? 'border-[#0b3979] bg-[#0b3979] text-white' : 'border-[#d7e3ef] bg-white/95 text-[#12396f] hover:border-[#8eb8d8]'}`}>
-                <span className="flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold">{label}<ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
-                <span className={`mt-1 block text-[10px] sm:text-[11px] font-medium ${index === 0 ? 'text-blue-100' : 'text-slate-500'}`}>{hint}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="lg:col-span-5 relative z-10 flex justify-center lg:justify-end">
-          <div className="w-full max-w-[350px]">
-            <div className="rounded-[1.55rem] border border-white/80 bg-white/90 p-1 sm:p-1.5 shadow-[0_22px_60px_rgba(15,48,87,.16)] backdrop-blur-sm">
-              <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-[1.1rem] overflow-hidden bg-slate-200 shadow-sm">
-                <img src={`${import.meta.env.BASE_URL}images/krishan-sir.png`} alt={en ? 'Krishan Kumar – TGT Social Science' : 'कृष्ण कुमार – टीजीटी सामाजिक विज्ञान'} className="w-full h-full object-cover object-[24%_28%]" loading="eager" referrerPolicy="no-referrer" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071d3e]/90 via-transparent to-transparent" />
-                <div className="absolute bottom-0 inset-x-0 p-3 sm:p-4 text-white">
-                  <div className="text-base sm:text-lg font-extrabold">{en ? 'Krishan Kumar' : 'कृष्ण कुमार'}</div>
-                  <div className="mt-0.5 text-[11px] sm:text-xs text-amber-300 font-semibold">{en ? 'TGT Social Science · Government School Educator' : 'टीजीटी सामाजिक विज्ञान · सरकारी विद्यालय शिक्षक'}</div>
-                </div>
-              </div>
-              <div className="mt-2.5 rounded-xl border border-[#e1eaf2] bg-[#f7faff] p-2.5 sm:p-3">
-                <h2 className="flex items-center gap-2 text-[11px] sm:text-xs font-extrabold text-[#12396f]"><Award className="h-3.5 w-3.5 text-amber-600 shrink-0" />{en ? 'Academic Qualifications' : 'शैक्षणिक योग्यताएँ'}</h2>
-                <div className="mt-1.5 flex flex-wrap gap-1">{shortQualifications.map((item) => <span key={item} className="px-1.5 py-0.5 rounded-md bg-white border border-[#dce7f2] text-[9px] sm:text-[10px] font-semibold text-slate-700">{item}</span>)}</div>
-              </div>
-              <div className="mt-2.5 rounded-xl border border-cyan-100 bg-white px-3 py-2.5 text-center">
-                <div className="flex items-center justify-center gap-2 text-[#12396f]"><BookOpen className="h-4 w-4 shrink-0 text-[#078a8d]" /><p className="text-[8px] sm:text-[9px] font-medium leading-snug tracking-wide text-slate-500">{en ? 'Guiding Students Towards Conceptual Clarity, Factual Accuracy & Board Exam Excellence' : 'विद्यार्थियों को अवधारणात्मक स्पष्टता, तथ्यात्मक सटीकता एवं बोर्ड परीक्षा में उत्कृष्टता की ओर मार्गदर्शन'}</p></div>
-              </div>
-            </div>
-          </div>
-        </div>
+interface HeroProps { onNavigate: (section: string) => void; config?: WebsiteConfig|null; }
+type DisplaySlide={id:string;title:string;subtitle?:string;image?:string;href?:string;kind:'welcome'|'photo'|'test'|'material'|'notice'};
+const localized=(value:unknown,en:boolean)=>typeof value==='string'?value: value&&typeof value==='object'?String((value as Record<string,unknown>)[en?'en':'hi']||(value as Record<string,unknown>)[en?'hi':'en']||''):'';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+export const Hero:React.FC<HeroProps>=({onNavigate,config})=>{
+  const {language}=useLanguage(),en=language==='en';
+  const custom=config?.hero||{};
+  const settings=useMemo(()=>readHomeSlider(custom.sliderConfig),[custom.sliderConfig]);
+  const copy=(key:string,fallback:string)=>custom[key]||fallback;
+  const [autoSlides,setAutoSlides]=useState<DisplaySlide[]>([]);
+  const [current,setCurrent]=useState(0);
+  const [paused,setPaused]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [hover,setHover]=useState(false);
+  const [focused,setFocused]=useState(false);
+  const [hidden,setHidden]=useState(()=>document.hidden);
+  const dialog=useRef<HTMLDialogElement>(null);
+  const [expanded,setExpanded]=useState(false);
+  const touch=useRef<{x:number;y:number}|null>(null);
+  useEffect(()=>{const update=()=>setHidden(document.hidden);document.addEventListener('visibilitychange',update);return()=>document.removeEventListener('visibilitychange',update);},[]);
+  useEffect(()=>{
+    let active=true,request=0;
+    setAutoSlides([]);
+    if(!settings.autoTests&&!settings.autoMaterials&&!settings.autoNotices)return;
+    const refresh=async()=>{
+      const seq=++request;
+      try{
+        const client=requireSupabase();
+        const results=await Promise.allSettled([
+          settings.autoTests?(async()=>{const {data,error}=await client.from('tests').select('id,title,class_level,audience_type,target_exam,subject,total_marks,duration_minutes').eq('is_published',true).order('updated_at',{ascending:false}).limit(1);if(error)throw error;const t=data?.[0];if(!t)return null;const params=new URLSearchParams({testId:t.id});if(t.audience_type==='competitive'&&t.target_exam)params.set('exam',t.target_exam);else if(t.class_level)params.set('class',String(t.class_level));return {id:'test-'+t.id,title:localized(t.title,en),subtitle:[t.target_exam||('Class '+t.class_level),t.subject,t.total_marks+' Marks',t.duration_minutes+' min'].filter(Boolean).join(' · '),href:'/online-tests/?'+params.toString(),kind:'test'} as DisplaySlide;})():Promise.resolve(null),
+          settings.autoMaterials?(async()=>{const {data,error}=await client.from('ksol_presentations').select('id,title,subject,class_level').eq('published',true).eq('status','ready').order('created_at',{ascending:false}).limit(1);if(error)throw error;const t=data?.[0];return t?{id:'material-'+t.id,title:t.title,subtitle:t.subject+' · Class '+t.class_level,href:'/study-materials/',kind:'material'} as DisplaySlide:null;})():Promise.resolve(null),
+          settings.autoNotices?(async()=>{const {data,error}=await client.from('site_notices').select('id,title,details,link,starts_at,expires_at').eq('is_published',true).eq('show_on_homepage',true).order('published_at',{ascending:false}).limit(15);if(error)throw error;const now=Date.now(),n=data?.find(x=>(!x.starts_at||Date.parse(x.starts_at)<=now)&&(!x.expires_at||Date.parse(x.expires_at)>now));return n?{id:'notice-'+n.id,title:localized(n.title,en),subtitle:localized(n.details,en).slice(0,200),href:safeSlideHref(n.link),kind:'notice'} as DisplaySlide:null;})():Promise.resolve(null)
+        ]);
+        if(active&&seq===request)setAutoSlides(results.flatMap(r=>r.status==='fulfilled'&&r.value?[r.value]:[]));
+      }catch{if(active&&seq===request)setAutoSlides([]);}
+    };
+    void refresh();const timer=window.setInterval(()=>{if(!document.hidden)void refresh();},60000);
+    return()=>{active=false;window.clearInterval(timer);};
+  },[settings.autoTests,settings.autoMaterials,settings.autoNotices,en]);
+  const slides:DisplaySlide[]=[{id:'welcome',kind:'welcome',title:copy(en?'titleEn':'titleHi',en?'Krishan Sir Online Learning':'कृष्ण सर ऑनलाइन लर्निंग')},...settings.slides.filter(s=>s.enabled).map(s=>({...s,kind:'photo' as const})),...autoSlides].slice(0,10);
+  const count=slides.length,index=current%count,slide=slides[index];
+  const move=(direction:number)=>setCurrent(i=>(i%count+direction+count)%count);
+  const playing=settings.autoPlay&&!paused&&!hover&&!focused&&!hidden&&!expanded&&count>1;
+  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setCurrent(i=>(i+1)%count),settings.seconds*1000);return()=>window.clearInterval(timer);},[playing,count,settings.seconds]);
+  const heading=copy(en?'titleEn':'titleHi',en?'Krishan Sir Online Learning':'कृष्ण सर ऑनलाइन लर्निंग');
+  const labels={welcome:en?'Welcome to free online education':'निःशुल्क ऑनलाइन शिक्षा में स्वागत',photo:en?'Latest photo / poster':'नवीनतम फोटो / पोस्टर',test:en?'Latest Online Test':'नवीनतम ऑनलाइन टेस्ट',material:en?'Latest Study Material':'नवीनतम अध्ययन सामग्री',notice:en?'Latest Announcement':'नवीनतम सूचना'};
+  const control='inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/75 text-white hover:bg-slate-950 focus-visible:ring-2 focus-visible:ring-white';
+  const display=(large=false)=><div className={'relative flex h-full w-full items-center justify-center overflow-hidden '+(slide.kind==='photo'?'bg-slate-950':'bg-gradient-to-br from-[#0b3979] via-[#134e79] to-[#087f8c]')}>
+    {slide.kind==='welcome'?<div className="grid h-full w-full grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-center gap-3 p-4 text-white sm:gap-6 sm:p-8">
+      <div className="min-w-0"><p className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-200 sm:text-sm"><Sparkles className="h-4 w-4"/>{labels.welcome}</p><h2 className="mt-2 text-xl font-extrabold leading-tight sm:text-4xl">{heading}</h2><p className="mt-2 text-xs text-sky-100 sm:text-base">{copy(en?'taglineEn':'taglineHi',en?'Learn • Practice • Improve • Succeed':'सीखें • अभ्यास करें • आगे बढ़ें')}</p><div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>{dialog.current?.close();onNavigate('tests');}} className="rounded-lg bg-white px-3 py-2 text-xs font-bold text-sky-950">{copy(en?'primaryCtaEn':'primaryCtaHi',en?'Explore Tests':'टेस्ट देखें')}</button><button type="button" onClick={()=>{dialog.current?.close();onNavigate('materials');}} className="rounded-lg border border-white/60 px-3 py-2 text-xs font-bold text-white">{copy(en?'secondaryCtaEn':'secondaryCtaHi',en?'Study Materials':'अध्ययन सामग्री')}</button></div></div>
+      <img src={base+'/images/krishan-sir.png'} alt={en?'Krishan Kumar – TGT Social Science':'कृष्ण कुमार – टीजीटी सामाजिक विज्ञान'} className="max-h-full w-full rounded-xl object-contain" loading="eager"/>
+    </div>:slide.image?<img src={slide.image} alt={slide.title||labels.photo} className="h-full w-full object-contain" draggable={false}/>:<div className="max-w-4xl p-7 text-center text-white sm:p-10"><p className="text-xs font-extrabold uppercase tracking-wide text-amber-200">{labels[slide.kind]}</p><h2 className="mt-3 break-words text-xl font-extrabold sm:text-4xl">{slide.title}</h2><p className="mt-3 line-clamp-3 text-xs text-sky-100 sm:text-lg">{slide.subtitle}</p></div>}
+    {slide.kind!=='welcome'&&slide.href&&<a href={base+slide.href} className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-lg bg-white px-3 py-2 text-xs font-bold text-sky-950 shadow">{en?'Open':'खोलें'}<ArrowUpRight className="h-4 w-4"/></a>}
+    {large&&slide.kind==='photo'&&slide.title&&<span className="absolute top-3 left-3 max-w-[70%] rounded bg-black/70 px-2 py-1 text-xs text-white">{slide.title}</span>}
+  </div>;
+  return <section aria-label={en?'Homepage welcome and latest updates':'मुख्य पृष्ठ स्वागत एवं नवीनतम अपडेट'} className="border-b border-sky-100 bg-[#eff6fb]">
+    <div className="mx-auto max-w-7xl px-3 py-3 sm:px-6">
+      <h1 className="mb-2 text-base font-extrabold text-sky-950 sm:text-xl">{heading}</h1>
+      <div role="region" aria-roledescription="carousel" aria-label={en?'Homepage photo and poster slider':'फोटो एवं पोस्टर स्लाइडर'} tabIndex={0}
+        onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}
+        onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}}}
+        onTouchStart={e=>{const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY};}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))move(dx>0?-1:1);}}
+        className="relative isolate aspect-video min-h-[230px] max-h-[440px] overflow-hidden rounded-xl border border-sky-200 bg-slate-950 shadow-sm touch-pan-y">
+        <div key={slide.id} className="h-full w-full motion-safe:animate-[ksolHeroIn_.35s_ease-out]">{display()}</div>
+        <style>{'@keyframes ksolHeroIn{from{opacity:.35;transform:translateX(5px)}to{opacity:1;transform:translateX(0)}}'}</style>
+        {count>1&&<><button type="button" aria-label={en?'Previous slide':'पिछली स्लाइड'} onClick={()=>move(-1)} className={control+' absolute left-2 top-1/2 -translate-y-1/2'}><ChevronLeft className="h-5 w-5"/></button><button type="button" aria-label={en?'Next slide':'अगली स्लाइड'} onClick={()=>move(1)} className={control+' absolute right-2 top-1/2 -translate-y-1/2'}><ChevronRight className="h-5 w-5"/></button></>}
+        <div className="absolute right-2 top-2 flex items-center gap-1"><span className="rounded-full bg-black/70 px-2 py-1 text-xs font-semibold text-white">{index+1}/{count}</span>{count>1&&settings.autoPlay&&<button type="button" onClick={()=>setPaused(v=>!v)} aria-label={paused?'Play':'Pause'} className={control}>{paused?<Play className="h-4 w-4"/>:<Pause className="h-4 w-4"/>}</button>}<button type="button" onClick={()=>{dialog.current?.showModal();setExpanded(true);}} aria-label={en?'Full screen preview':'पूर्ण स्क्रीन पूर्वावलोकन'} className={control}><Maximize className="h-4 w-4"/></button></div>
+        {count>1&&<div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full bg-black/60 px-2 py-1">{slides.map((s,i)=><button key={s.id} type="button" aria-label={'Slide '+(i+1)} aria-current={i===index?'true':undefined} onClick={()=>setCurrent(i)} className={'h-4 min-w-4 rounded-full border border-white/60 '+(i===index?'bg-white':'bg-transparent')}/>)}</div>}
       </div>
-    </section>
-  );
+      <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">{copy(en?'descriptionEn':'descriptionHi',en?'A dedicated digital learning platform designed to make quality education accessible, engaging and meaningful for every learner.':'प्रत्येक विद्यार्थी तक गुणवत्तापूर्ण शिक्षा को सरल, रोचक और प्रभावी रूप में पहुँचाने के उद्देश्य से विकसित एक समर्पित डिजिटल शिक्षण मंच।')} {copy(en?'secondaryEn':'secondaryHi',en?'Explore bilingual study resources for Classes 6–12, Social Science, NCERT and HBSE, along with online tests, practice questions, current affairs and competitive exam preparation.':'कक्षा 6–12 के लिए द्विभाषी अध्ययन सामग्री, ऑनलाइन टेस्ट, अभ्यास प्रश्न, करेंट अफेयर्स और प्रतियोगी परीक्षा की तैयारी।')}</p>
+      <dialog ref={dialog} onClose={()=>setExpanded(false)} className="fixed inset-0 m-auto h-[94dvh] w-[96vw] max-w-none overflow-hidden rounded-xl bg-slate-950 p-0 backdrop:bg-black/85">
+        {expanded&&display(true)}
+        <button type="button" onClick={()=>dialog.current?.close()} aria-label="Close preview" className={control+' absolute right-3 top-3'}><X className="h-5 w-5"/></button>
+        {count>1&&<><button type="button" onClick={()=>move(-1)} aria-label="Previous slide" className={control+' absolute left-3 top-1/2'}><ChevronLeft/></button><button type="button" onClick={()=>move(1)} aria-label="Next slide" className={control+' absolute right-3 top-1/2'}><ChevronRight/></button></>}
+      </dialog>
+    </div>
+  </section>;
 };
