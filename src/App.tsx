@@ -286,7 +286,7 @@ const MainApp: React.FC = () => {
         {activePage === 'home' && !publishedCustomPage && (
           <div className="space-y-0">
             {/* Hero Banner with Quick Actions */}
-            <Hero onNavigate={navigateTo} />
+            <Hero onNavigate={navigateTo} config={publishedConfig} />
 
             {/* Latest Announcements & Notice Board */}
 {homeSections.notices !== false && (
