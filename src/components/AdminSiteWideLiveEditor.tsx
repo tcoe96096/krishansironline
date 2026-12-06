@@ -76,7 +76,7 @@ const hex = (value: string, fallback: string) => {
   return '#' + match.slice(1, 4).map(part => Number(part).toString(16).padStart(2, '0')).join('');
 };
 
-export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; pageId: string; pageLabel: string; mobile?: boolean; tablet?: boolean; fullScreen?: boolean; onExitFullScreen?: () => void; designOnly?: boolean; onDraftSaved?: (draftId: string) => void }> = ({ src, srcDoc, pageId, pageLabel, mobile = false, tablet = false, fullScreen = false, onExitFullScreen, designOnly = false, onDraftSaved }) => {
+export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; pageId: string; pageLabel: string; mobile?: boolean; tablet?: boolean; fullScreen?: boolean; onExitFullScreen?: () => void; designOnly?: boolean; onDraftSaved?: (draftId: string) => void; onUnsavedChange?: (dirty: boolean) => void }> = ({ src, srcDoc, pageId, pageLabel, mobile = false, tablet = false, fullScreen = false, onExitFullScreen, designOnly = false, onDraftSaved, onUnsavedChange }) => {
   const { user, isAdmin } = useAuth();
   const iframe = useRef<HTMLIFrameElement>(null);
   const targetRef = useRef<HTMLElement | null>(null);
@@ -91,6 +91,25 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [cloudReady, setCloudReady] = useState(false);
   const [notice, setNotice] = useState('');
   const [saving, setSaving] = useState(false);
+  const [autoSave, setAutoSave] = useState(true);
+  const [dirtyRevision, setDirtyRevision] = useState(0);
+  const [savedRevision, setSavedRevision] = useState(0);
+  const revisionRef = useRef(0);
+  const savingRef = useRef(false);
+  const attemptedRevision = useRef(-1);
+  const pendingOverrides = useRef<Record<string, Override>>({});
+  const selectionBaseline = useRef('');
+  const currentDraft = useRef(draft);
+  currentDraft.current = draft;
+  const markDirty = () => { revisionRef.current += 1; setDirtyRevision(revisionRef.current); };
+  const dirty = dirtyRevision !== savedRevision;
+  useEffect(() => { onUnsavedChange?.(dirty || saving); }, [dirty, saving, onUnsavedChange]);
+  useEffect(() => {
+    if (!dirty || !user || !isAdmin) return;
+    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty, user, isAdmin]);
   const [componentsOpen, setComponentsOpen] = useState(false);
   const [mediaOpen, setMediaOpen] = useState(false);
   const [themesOpen, setThemesOpen] = useState(false);
@@ -140,7 +159,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [layerLimit, setLayerLimit] = useState(80);
   const [sectionTargets, setSectionTargets] = useState<{ selector: string; label: string }[]>([]);
   const [componentDestination, setComponentDestination] = useState('');
-  const [componentChanges, setComponentChanges] = useState(false);
+
   const [batchIds, setBatchIds] = useState<string[]>([]);
   const [managedComponentId, setManagedComponentId] = useState<string | null>(null);
   const [componentUndo, setComponentUndo] = useState<Record<string, Added[][]>>({});
@@ -206,6 +225,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const chooseTheme = (next: StudioTheme) => {
     if (user && isAdmin && !cloudReady) { setNotice('Load Cloud Draft before changing themes.'); return; }
     setDraft(current => ({ ...current, themes: { ...(current.themes || {}), [pageId]: next } }));
+    markDirty();
     setThemesOpen(false);
     setNotice('Theme changed in Preview. Save Cloud Draft to keep the selected theme.');
   };
@@ -448,16 +468,21 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       const computed = view.getComputedStyle(candidate);
       const rect = candidate.getBoundingClientRect();
       const editable = !designOnly && textLeaf(candidate);
-      setSelected({ tag: candidate.tagName.toLowerCase(), text: editable ? candidate.textContent || '' : '', selector: selectorFor(candidate), width: rect.width, height: rect.height, textEditable: editable });
+      const selector = selectorFor(candidate);
+      const existing = pendingOverrides.current[selector] || currentDraft.current.pages[pageId]?.[selector];
+      const nextSelected: Selected = { tag: candidate.tagName.toLowerCase(), text: editable ? existing?.text ?? candidate.textContent ?? '' : '', selector, width: rect.width, height: rect.height, textEditable: editable };
+      setSelected(nextSelected);
       setBackgroundSwatch(hex(computed.backgroundColor, '#ffffff'));
-      setStyle({
+      const nextStyle: StyleDraft = existing?.style ? { ...existing.style } : {
         color: hex(computed.color, '#18263b'), backgroundColor: 'original',
         fontSize: Number.parseFloat(computed.fontSize) || 16, fontWeight: computed.fontWeight,
         textAlign: (['left','center','right','justify'].includes(computed.textAlign) ? computed.textAlign : 'left') as StyleDraft['textAlign'],
         marginTop: Number.parseFloat(computed.marginTop) || 0, marginBottom: Number.parseFloat(computed.marginBottom) || 0,
         padding: Number.parseFloat(computed.paddingTop) || 0, borderRadius: Number.parseFloat(computed.borderRadius) || 0, width: 0, minHeight: 0,
-        effects: safeStudioEffect(draft.pages[pageId]?.[selectorFor(candidate)]?.style?.effects),
-      });
+        effects: safeStudioEffect(existing?.style?.effects),
+      };
+      selectionBaseline.current = JSON.stringify({ text: nextSelected.text, style: nextStyle });
+      setStyle(nextStyle);
       setInspectorOpen(true);
       if (!overlay) {
         overlay = doc.createElement('div'); overlay.dataset.visualEditorUi = 'resize-overlay';
@@ -561,7 +586,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setComponentUndo(prev => ({ ...prev, [pageId]: [...(prev[pageId] || []), pageComponents].slice(-30) }));
     setComponentRedo(prev => ({ ...prev, [pageId]: [] }));
     setDraft(prev => ({ ...prev, addedComponents: { ...(prev.addedComponents || {}), [pageId]: next } }));
-    setComponentChanges(true);
+    markDirty();
     setNotice(message + ' · Save Cloud Draft to keep changes.');
   };
   const groupBatch = () => {
@@ -586,7 +611,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setComponentRedo(prev => ({ ...prev, [pageId]: [...(prev[pageId] || []), pageComponents].slice(-30) }));
     setDraft(prev => ({ ...prev, addedComponents: { ...(prev.addedComponents || {}), [pageId]: history[history.length - 1] } }));
     setManagedComponentId(null);
-    setComponentChanges(true);
+    markDirty();
     setNotice('Undo applied to added components.');
   };
   const redoComponents = () => {
@@ -596,7 +621,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setComponentUndo(prev => ({ ...prev, [pageId]: [...(prev[pageId] || []), pageComponents].slice(-30) }));
     setDraft(prev => ({ ...prev, addedComponents: { ...(prev.addedComponents || {}), [pageId]: future[future.length - 1] } }));
     setManagedComponentId(null);
-    setComponentChanges(true);
+    markDirty();
     setNotice('Redo applied to added components.');
   };
   const reorderOwnedComponents = (sourceId: string, targetId: string) => {
@@ -881,10 +906,24 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
   };
 
+  useEffect(() => {
+    if (!ready || !selected || !safeSelector(selected.selector)) return;
+    const signature = JSON.stringify({ text: selected.text, style });
+    if (signature === selectionBaseline.current) return;
+    selectionBaseline.current = signature;
+    pendingOverrides.current[selected.selector] = { selector: selected.selector, text: selected.textEditable ? selected.text.slice(0, 2000) : '', textEditable: selected.textEditable, style: { ...style } };
+    markDirty();
+  }, [ready, selected?.selector, selected?.text, style]);
+
   const saveCloudDraft = async () => {
     if (!supabase || !user || !isAdmin) { setStatus('Draft save करने के लिए Admin authentication आवश्यक है।'); return; }
-    if (!cloudReady || saving) { setStatus('Cloud Draft लोड होने के बाद ही Save करें।'); return; }
-    if (!selected && !componentChanges && !(draft.addedComponents?.[pageId]?.length) && themeName === 'original') { setStatus('पहले page पर element, component या theme चुनें।'); return; }
+    if (!cloudReady || savingRef.current) return;
+    if (!dirty) { setStatus('No unsaved changes.'); return; }
+    const revision = revisionRef.current;
+    attemptedRevision.current = revision;
+    const overrides = { ...pendingOverrides.current };
+    const pageDraft = currentDraft.current;
+    savingRef.current = true;
     setSaving(true); setStatus('Supabase Draft सेव हो रहा है…');
     try {
       const history = await getWebsiteConfigVersions();
@@ -894,30 +933,32 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       const next: Draft = {
         ...existingVisual,
         version: 1,
-        pages: selected && safeSelector(selected.selector) ? {
-          ...draft.pages,
-          [pageId]: {
-            ...(draft.pages[pageId] || {}),
-            [selected.selector]: { selector: selected.selector, text: selected.textEditable ? selected.text.slice(0, 2000) : '', textEditable: selected.textEditable, style: { ...style } },
-          },
-        } : draft.pages,
-        addedComponents: Object.fromEntries(Object.entries(draft.addedComponents || {}).map(([key, items]) => [
-          key, items.map(item => ({ ...item, url: item.url ? safeStudioMediaUrl(item.url) || undefined : undefined })),
-        ])),
-        customPages: existingVisual.customPages || draft.customPages || [],
-        themes: { ...(existingVisual.themes || {}), ...(draft.themes || {}) },
+        pages: { ...(existingVisual.pages || {}), [pageId]: { ...(existingVisual.pages?.[pageId] || {}), ...overrides } },
+        addedComponents: { ...(existingVisual.addedComponents || {}), [pageId]: (pageDraft.addedComponents?.[pageId] || []).map(item => ({ ...item, url: item.url ? safeStudioMediaUrl(item.url) || undefined : undefined })) },
+        customPages: existingVisual.customPages || pageDraft.customPages || [],
+        themes: { ...(existingVisual.themes || {}), [pageId]: pageDraft.themes?.[pageId] || 'original' },
       };
       const savedId = await saveWebsiteConfigDraft({ ...base, visualEditor: next });
       onDraftSaved?.(savedId);
-      setDraft(next);
-      setComponentChanges(false);
+      // Preserve edits made while the request was in flight.
+      for (const [key, value] of Object.entries(overrides)) {
+        if (pendingOverrides.current[key] === value) delete pendingOverrides.current[key];
+      }
+      setSavedRevision(revision);
+      setDraft(current => ({ ...current, pages: { ...current.pages, [pageId]: { ...next.pages[pageId], ...pendingOverrides.current } } }));
       const refreshed = await getWebsiteConfigVersions();
       const saved = refreshed.find(item => item.status === 'draft');
       setStatus(saved ? 'Cloud Draft saved · Version ' + saved.version_number : 'Cloud Draft saved');
       setNotice('Supabase में Draft सुरक्षित हुआ। Live website publish नहीं हुई।');
     } catch (error) { setStatus(error instanceof Error ? error.message : 'Cloud Draft सेव नहीं हुआ'); }
-    finally { setSaving(false); }
+    finally { savingRef.current = false; setSaving(false); }
   };
+
+  useEffect(() => {
+    if (!autoSave || !dirty || !cloudReady || !user || !isAdmin || saving || attemptedRevision.current === dirtyRevision) return;
+    const timeout = window.setTimeout(() => { void saveCloudDraft(); }, 8000);
+    return () => window.clearTimeout(timeout);
+  }, [autoSave, dirty, dirtyRevision, cloudReady, user, isAdmin, saving]);
 
   const restoreOriginalBackground = () => {
     const element = targetRef.current;
@@ -937,6 +978,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     if (originalStyleRef.current === null) element.removeAttribute('style');
     else element.setAttribute('style', originalStyleRef.current);
     element.style.outline = originalOutlineRef.current;
+    // Reset is a preview-only operation; discard pending edits for this element.
+    if (selected && pendingOverrides.current[selected.selector]) { delete pendingOverrides.current[selected.selector]; markDirty(); }
+    selectionBaseline.current = '';
     targetRef.current = null; setSelected(null); setStyle(defaults);
     setNotice('चयनित element का मूल style केवल Preview में लौटाया गया।');
   };
@@ -1240,7 +1284,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         <button type="button" aria-pressed={toolsHidden} onClick={() => setToolsHidden(v => !v)} className="rounded-lg border px-3 py-2 text-xs font-bold text-sky-900">{toolsHidden ? 'Show Tools' : 'Hide Tools'}</button>
         {toolsHidden && <button type="button" onClick={() => setInspectorOpen(v => !v)} className="rounded-lg border px-3 py-2 text-xs font-bold text-sky-900">{inspectorOpen ? 'Hide Inspector' : 'Show Inspector'}</button>}
         <button type="button" aria-pressed={floatingTools} onClick={() => setFloatingTools(v => !v)} className="rounded-lg border px-3 py-2 text-xs font-bold text-sky-900">{floatingTools ? 'Dock Tools' : 'Floating Tools'}</button>
-        <button type="button" onClick={() => void saveCloudDraft()} disabled={saving || !cloudReady || !isAdmin} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save Workspace Draft'}</button>
+        <span role="status" data-testid="studio-dirty-status" className={'self-center text-xs font-bold ' + (dirty ? 'text-amber-800' : 'text-emerald-700')}>{saving ? 'Saving draft…' : dirty ? 'Unsaved changes' : 'No unsaved changes'}</span>
+        {user && isAdmin && <label className="flex items-center gap-1 rounded border px-2 text-xs"><input type="checkbox" checked={autoSave} onChange={event => setAutoSave(event.target.checked)}/> Auto Save Draft</label>}
+        <button type="button" onClick={() => void saveCloudDraft()} disabled={saving || !cloudReady || !isAdmin || !dirty} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save Workspace Draft'}</button>
       </div>
     </div>
     <div className={floatingTools ? 'min-w-0' : 'ksol-studio-dock'} data-inspector-open={inspectorOpen} data-tools-hidden={toolsHidden} style={{ '--studio-height': fullScreen ? 'max(400px, calc(100dvh - 170px))' : 'max(480px, calc(100dvh - 235px))' } as React.CSSProperties}>
