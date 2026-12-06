@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlignLeft, BarChart3, BookOpen, ChevronDown, ChevronUp, Columns2, Copy, Download, HelpCircle, Image as ImageIcon, Megaphone, Minus, MousePointerClick, MoveVertical, Palette, Plus, Quote, Search, Settings2, Square, Trash2, Type, Video, Move, MoveDiagonal2, ListTree, GripVertical } from 'lucide-react';
-import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
+import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -9,7 +9,7 @@ import { getWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteConfig } 
 
 type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps' | 'list' | 'table' | 'progress' | 'featuregrid' | 'resource';
 type Media = { name: string; altText?: string; path: string; type: 'image' | 'video'; url: string };
-type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; effects?: StudioEffect };
+type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; effects?: StudioEffect };
 type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
 type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[] };
@@ -431,6 +431,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     }
     if (['image','video','pdf'].includes(item.kind)) applyStudioMediaLayout(node, item.mediaLayout);
     node.dataset.builderComponentId = item.id;
+    attachStudioResponsiveLayout(node, item.id, item.responsive);
     ensureStudioEffectsStyles(doc);
     applyStudioEffects(node, item.effects);
     parent.appendChild(node);
@@ -642,6 +643,18 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   };
   const pageComponents = draft.addedComponents?.[pageId] || [];
   const managedComponent = pageComponents.find(item => item.id === managedComponentId);
+  const activeDevice: StudioDevice = mobile ? 'mobile' : tablet ? 'tablet' : 'desktop';
+  const responsiveRule = managedComponent?.responsive?.[activeDevice] || {};
+  const updateResponsiveRule = (patch: StudioResponsiveRule) => {
+    if (!managedComponent || managedComponent.locked || designOnly) return;
+    updateComponent(managedComponent.id, { responsive: { ...managedComponent.responsive, [activeDevice]: { ...responsiveRule, ...patch } } });
+  };
+  const resetResponsiveRule = () => {
+    if (!managedComponent || managedComponent.locked || designOnly) return;
+    const next = { ...managedComponent.responsive };
+    delete next[activeDevice];
+    updateComponent(managedComponent.id, { responsive: next });
+  };
   const batchItems = pageComponents.filter(item => batchIds.includes(item.id));
   const toggleBatch = (item: Added) => {
     const ids = item.groupId ? pageComponents.filter(other => other.groupId === item.groupId).map(other => other.id) : [item.id];
@@ -728,7 +741,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setInspectorOpen(true);
     setNotice('Studio-owned component selected in Explorer. Drag rows to reorder within one section.');
   };
-  const updateComponent = (id: string, patch: Partial<Pick<Added, 'text' | 'subtitle' | 'url' | 'effects' | 'mediaPath' | 'altText' | 'mediaLayout'>>) => {
+  const updateComponent = (id: string, patch: Partial<Pick<Added, 'text' | 'subtitle' | 'url' | 'effects' | 'mediaPath' | 'altText' | 'mediaLayout' | 'responsive'>>) => {
     if (pageComponents.find(item => item.id === id)?.locked) return;
     replaceComponents(pageComponents.map(item => item.id === id ? { ...item, ...patch } : item), 'Component updated');
   };
@@ -1346,6 +1359,15 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
                 <span role="alert" className="mt-1 block text-[10px] text-rose-700">Only HTTPS media URLs are allowed.</span>}
               {managedComponent.kind === 'pdf' && <span className="mt-1 block text-[10px] text-slate-500">PDF via external HTTPS link. Private PDF upload is not enabled in this Preview.</span>}
             </label>}
+            {!designOnly && <div data-testid="studio-responsive-layout" className="space-y-2 rounded-lg border border-sky-200 bg-white p-2">
+              <p className="text-xs font-bold text-sky-900">Responsive layout · {activeDevice}</p>
+              <p className="text-[10px] text-slate-500">Switch Desktop, Tablet or Mobile above to edit its own settings. Unset values use the component default.</p>
+              {([{key:'width',label:'Width (%)',min:20,max:100},{key:'padding',label:'Padding (px)',min:0,max:80},{key:'gap',label:'Gap (px)',min:0,max:48}] as const).map(field => <label key={field.key} className="flex items-center justify-between gap-2 text-[11px]">{field.label}<input aria-label={'Responsive ' + field.key} type="number" min={field.min} max={field.max} placeholder="Auto" value={responsiveRule[field.key] ?? ''} onChange={event => updateResponsiveRule({ [field.key]: event.target.value === '' ? undefined : Math.max(field.min, Math.min(field.max, Number(event.target.value))) })} className="w-20 rounded border p-1.5 text-xs"/></label>)}
+              <label className="block text-[11px]">Alignment<select aria-label="Responsive alignment" value={responsiveRule.align || ''} onChange={event => updateResponsiveRule({align:(event.target.value || undefined) as StudioResponsiveRule['align']})} className="mt-1 w-full rounded border p-2 text-xs"><option value="">Default</option><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+              {managedComponent.kind === 'featuregrid' && <label className="block text-[11px]">Grid columns<select aria-label="Responsive grid columns" value={responsiveRule.columns ?? ''} onChange={event => updateResponsiveRule({columns:event.target.value ? Number(event.target.value) : undefined})} className="mt-1 w-full rounded border p-2 text-xs"><option value="">Auto fit</option>{[1,2,3,4].map(count => <option key={count} value={count}>{count}</option>)}</select></label>}
+              <label className="flex items-center gap-2 text-[11px]"><input type="checkbox" checked={!!responsiveRule.hidden} onChange={event => updateResponsiveRule({hidden:event.target.checked})}/> Hide on {activeDevice}</label>
+              <button type="button" onClick={resetResponsiveRule} className="w-full rounded border p-2 text-xs">Reset device layout</button>
+            </div>}
             {['image','video','pdf'].includes(managedComponent.kind) && <div data-testid="studio-media-layout" className="space-y-2 rounded-lg border bg-white p-2">
               <p className="text-xs font-bold">Responsive media sizing</p>
               {managedComponent.mediaPath && <p className="text-[10px] text-slate-600">Private library asset. Public delivery is not enabled; use a public HTTPS URL for publishing.</p>}
