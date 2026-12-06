@@ -226,6 +226,35 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   };
   useEffect(()=>{if(!multiMode||!bulkOpen||designOnly)setRectangleMode(false);},[multiMode,bulkOpen,designOnly]);
   const [multiUndo,setMultiUndo]=useState<StudioMultiRules[]>([]);
+  const [painterStyle,setPainterStyle]=useState<StudioBulkStyle|null>(null);
+  const [presetName,setPresetName]=useState('');
+  const [presetChoice,setPresetChoice]=useState('');
+  const [bulkPresets,setBulkPresets]=useState<{name:string;style:StudioBulkStyle}[]>(()=>{
+    try{const saved=JSON.parse(localStorage.getItem('ksol-studio-bulk-presets-v1')||'[]');return Array.isArray(saved)?saved.filter(item=>item&&typeof item.name==='string'&&item.style&&typeof item.style==='object').slice(0,20):[];}catch{return [];}
+  });
+  const copyBulkAppearance=()=>{
+    const doc=iframe.current?.contentDocument,view=doc?.defaultView;
+    if(!doc||!view||!multiSelectors.length)return;
+    const node=doc.querySelector<HTMLElement>(multiSelectors[multiSelectors.length-1]);
+    if(!node||!studioMultiEligible(node))return;
+    const computed=view.getComputedStyle(node);
+    const copied:StudioBulkStyle={color:hex(computed.color,'#18263b'),backgroundColor:hex(computed.backgroundColor,'')||undefined,
+      fontSize:Math.min(72,Math.max(8,parseFloat(computed.fontSize)||16)),borderRadius:Math.min(48,Math.max(0,parseFloat(computed.borderRadius)||0)),
+      padding:Math.min(40,Math.max(0,parseFloat(computed.paddingTop)||0)),marginTop:Math.min(120,Math.max(0,parseFloat(computed.marginTop)||0)),marginBottom:Math.min(120,Math.max(0,parseFloat(computed.marginBottom)||0)),
+      fontWeight:(['400','500','600','700','800'].includes(computed.fontWeight)?computed.fontWeight:'400') as StudioBulkStyle['fontWeight'],
+      textAlign:(['left','center','right','justify'].includes(computed.textAlign)?computed.textAlign:'left') as StudioBulkStyle['textAlign']};
+    setPainterStyle(copied);setNotice('Appearance copied from the last selected element. Select targets and paste style.');
+  };
+  const saveBulkPreset=()=>{
+    const name=presetName.trim().slice(0,50);if(!name||!painterStyle)return;
+    const next=[...bulkPresets.filter(item=>item.name!==name),{name,style:painterStyle}].slice(-20);
+    setBulkPresets(next);setPresetChoice(name);setPresetName('');
+    try{localStorage.setItem('ksol-studio-bulk-presets-v1',JSON.stringify(next));setNotice('Style preset saved in this browser.');}catch{setNotice('Preset retained for this session only.');}
+  };
+  const removeBulkPreset=()=>{
+    const next=bulkPresets.filter(item=>item.name!==presetChoice);setBulkPresets(next);setPresetChoice('');
+    try{localStorage.setItem('ksol-studio-bulk-presets-v1',JSON.stringify(next));}catch{/* session only */}
+  };
   const [multiRedo,setMultiRedo]=useState<StudioMultiRules[]>([]);
   const multiRef=useRef(false);multiRef.current=multiMode;
   const setMultiTargets=(nodes:HTMLElement[],append=false)=>{
@@ -1382,7 +1411,16 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             <p className="text-xs font-bold text-teal-800">{multiSelectors.length} elements selected</p><p className="text-[10px] text-slate-500">Click or Ctrl/Cmd-click to toggle; Shift-click adds siblings. Style changes only.</p>
             <div className="flex flex-wrap gap-1">{(['parent','children','similar'] as const).map(kind=><button type="button" key={kind} onClick={()=>multiExpand(kind)} disabled={!multiSelectors.length&&!selected} className="rounded border p-1.5 text-xs disabled:opacity-40">Select {kind}</button>)}<button type="button" onClick={()=>setMultiSelectors([])} className="rounded border p-1.5 text-xs">Clear selection</button></div>
             {([{key:'backgroundColor',label:'Background colour',fallback:'#ffffff'},{key:'color',label:'Text colour',fallback:'#18263b'}] as const).map(field=><label key={field.key} className="block text-xs">{field.label}<input aria-label={'Multi '+field.key} disabled={!multiSelectors.length} type="color" defaultValue={field.fallback} onChange={e=>changeMulti({[field.key]:e.target.value})} className="ml-2 h-7 w-9"/></label>)}
-            {([{key:'fontSize',label:'Font size',min:8,max:72},{key:'borderRadius',label:'Corner radius',min:0,max:48},{key:'padding',label:'Padding',min:0,max:40}] as const).map(field=><label key={field.key} className="flex items-center justify-between text-xs">{field.label}<input aria-label={'Multi '+field.key} disabled={!multiSelectors.length} type="number" min={field.min} max={field.max} placeholder="Mixed" onChange={e=>changeMulti({[field.key]:e.target.value===''?undefined:Math.max(field.min,Math.min(field.max,Number(e.target.value)))})} className="w-20 rounded border p-1.5"/></label>)}
+            {([{key:'fontSize',label:'Font size',min:8,max:72},{key:'borderRadius',label:'Corner radius',min:0,max:48},{key:'padding',label:'Padding',min:0,max:40},{key:'gap',label:'Flex/grid gap',min:0,max:64},{key:'marginTop',label:'Top margin',min:0,max:120},{key:'marginBottom',label:'Bottom margin',min:0,max:120}] as const).map(field=><label key={field.key} className="flex items-center justify-between text-xs">{field.label}<input aria-label={'Multi '+field.key} disabled={!multiSelectors.length} type="number" min={field.min} max={field.max} placeholder="Mixed" onChange={e=>changeMulti({[field.key]:e.target.value===''?undefined:Math.max(field.min,Math.min(field.max,Number(e.target.value)))})} className="w-20 rounded border p-1.5"/></label>)}
+            <div className="flex flex-wrap gap-1">{(['left','center','right','justify'] as const).map(value=><button type="button" key={value} disabled={!multiSelectors.length} onClick={()=>changeMulti({textAlign:value})} className="rounded border p-1.5 text-xs disabled:opacity-40">Align {value}</button>)}</div>
+            <details className="rounded border p-2"><summary className="cursor-pointer text-xs font-bold">Format Painter & Style Presets</summary>
+              <div className="mt-2 space-y-2"><div className="flex gap-1"><button type="button" disabled={!multiSelectors.length} onClick={copyBulkAppearance} className="rounded border p-2 text-xs disabled:opacity-40">Copy appearance</button><button type="button" disabled={!painterStyle||!multiSelectors.length} onClick={()=>painterStyle&&changeMulti(painterStyle)} className="rounded bg-teal-700 p-2 text-xs text-white disabled:opacity-40">Paste appearance</button></div>
+              <p className="text-[10px] text-slate-500">{painterStyle?'Style copied. Select targets and paste.':'Copy the last selected element; no content or behavior is copied.'}</p>
+              <div className="flex gap-1"><input aria-label="Style preset name" placeholder="Preset name" value={presetName} maxLength={50} onChange={e=>setPresetName(e.target.value)} className="min-w-0 flex-1 rounded border p-1.5 text-xs"/><button type="button" disabled={!painterStyle||!presetName.trim()} onClick={saveBulkPreset} className="rounded border p-1.5 text-xs disabled:opacity-40">Save preset</button></div>
+              <select aria-label="Saved bulk style preset" value={presetChoice} onChange={e=>setPresetChoice(e.target.value)} className="w-full rounded border p-1.5 text-xs"><option value="">Choose saved preset</option>{bulkPresets.map(item=><option key={item.name} value={item.name}>{item.name}</option>)}</select>
+              <div className="flex gap-1"><button type="button" disabled={!presetChoice||!multiSelectors.length} onClick={()=>{const item=bulkPresets.find(item=>item.name===presetChoice);if(item)changeMulti(item.style);}} className="rounded border p-1.5 text-xs disabled:opacity-40">Apply preset</button><button type="button" disabled={!presetChoice} onClick={removeBulkPreset} className="rounded border p-1.5 text-xs disabled:opacity-40">Delete preset</button></div>
+              <p className="text-[10px] text-slate-500">Up to 20 presets, saved in this browser. Applied changes use Cloud Draft.</p></div>
+            </details>
             <details className="rounded border p-2"><summary className="cursor-pointer text-xs font-bold">Find & Replace Colour</summary>
               <div className="mt-2 space-y-2">
                 <label className="block text-xs">Property<select aria-label="Replace colour property" value={replaceProperty} onChange={e=>setReplaceProperty(e.target.value as typeof replaceProperty)} className="w-full rounded border p-1"><option value="color">Text colour</option><option value="backgroundColor">Background colour</option></select></label>
@@ -1400,7 +1438,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           </select>
           <p className="text-[11px] text-teal-800">{bulkCount} matching elements · {bulkIsShared?'Shared website chrome':'Current page only'} · visual styling only</p>
           {([{key:'backgroundColor',label:'Background colour',fallback:'#ffffff'},{key:'color',label:'Text colour',fallback:'#18263b'}] as const).map(field=><div key={field.key} className="flex items-center gap-2 text-xs"><label className="flex-1">{field.label}<input aria-label={'Bulk '+field.key} type="color" value={bulkStyle[field.key]||field.fallback} onChange={e=>changeBulkStyle({...bulkStyle,[field.key]:e.target.value})} className="ml-2 h-7 w-9"/></label><button type="button" onClick={()=>changeBulkStyle({...bulkStyle,[field.key]:undefined})} className="rounded border px-2 py-1">Clear</button></div>)}
-          {([{key:'fontSize',label:'Font size',min:8,max:72},{key:'borderRadius',label:'Corner radius',min:0,max:48},{key:'padding',label:'Padding',min:0,max:40}] as const).map(field=><label key={field.key} className="flex items-center justify-between text-xs">{field.label}<input aria-label={'Bulk '+field.key} type="number" min={field.min} max={field.max} placeholder="Default" value={bulkStyle[field.key]??''} onChange={e=>changeBulkStyle({...bulkStyle,[field.key]:e.target.value===''?undefined:Math.max(field.min,Math.min(field.max,Number(e.target.value)))})} className="w-20 rounded border p-1.5"/></label>)}
+          {([{key:'fontSize',label:'Font size',min:8,max:72},{key:'borderRadius',label:'Corner radius',min:0,max:48},{key:'padding',label:'Padding',min:0,max:40},{key:'gap',label:'Flex/grid gap',min:0,max:64},{key:'marginTop',label:'Top margin',min:0,max:120},{key:'marginBottom',label:'Bottom margin',min:0,max:120}] as const).map(field=><label key={field.key} className="flex items-center justify-between text-xs">{field.label}<input aria-label={'Bulk '+field.key} type="number" min={field.min} max={field.max} placeholder="Default" value={bulkStyle[field.key]??''} onChange={e=>changeBulkStyle({...bulkStyle,[field.key]:e.target.value===''?undefined:Math.max(field.min,Math.min(field.max,Number(e.target.value)))})} className="w-20 rounded border p-1.5"/></label>)}
+          <label className="block text-xs">Text alignment<select aria-label="Bulk text alignment" value={bulkStyle.textAlign||''} onChange={e=>changeBulkStyle({...bulkStyle,textAlign:(e.target.value||undefined) as StudioBulkStyle['textAlign']})} className="w-full rounded border p-2"><option value="">Default</option>{['left','center','right','justify'].map(value=><option key={value}>{value}</option>)}</select></label>
           <label className="block text-xs">Font weight<select aria-label="Bulk font weight" value={bulkStyle.fontWeight||''} onChange={e=>changeBulkStyle({...bulkStyle,fontWeight:(e.target.value||undefined) as StudioBulkStyle['fontWeight']})} className="mt-1 w-full rounded border p-2"><option value="">Default</option>{['400','500','600','700','800'].map(weight=><option key={weight}>{weight}</option>)}</select></label>
           <div className="flex flex-wrap gap-1"><button type="button" disabled={!bulkUndo.length} onClick={()=>bulkHistory(false)} className="rounded border p-2 text-xs disabled:opacity-40">Undo bulk</button><button type="button" disabled={!bulkRedo.length} onClick={()=>bulkHistory(true)} className="rounded border p-2 text-xs disabled:opacity-40">Redo bulk</button><button type="button" onClick={()=>changeBulkStyle(undefined)} className="rounded border p-2 text-xs">Reset group</button></div>
           </>}
