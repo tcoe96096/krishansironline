@@ -153,3 +153,68 @@ export function studioYouTubeEmbed(value: string): string | null {
   if (!id || !/^[\w-]{11}$/.test(id)) return null;
   return 'https://www.youtube-nocookie.com/embed/' + id;
 }
+
+
+/** Shared editor/public rendering of structured content blocks. No HTML injection. */
+export function renderStructuredStudioBlock(doc: Document, item: { kind: string; text: string; subtitle?: string; url?: string }): HTMLElement | null {
+  if (!['list','table','progress','featuregrid','resource'].includes(item.kind)) return null;
+  const make = (tag: string, text: string, css = '') => {
+    const node = doc.createElement(tag);
+    node.textContent = text.slice(0, 2000);
+    node.style.cssText = css;
+    return node;
+  };
+  const section = make('section', '', 'margin:16px 0;padding:18px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;min-width:0;overflow-wrap:anywhere;');
+  section.dataset.studioBlockKind = item.kind;
+  section.appendChild(make('h3', item.text, 'font-size:20px;font-weight:700;color:#0b3979;margin:0 0 12px;'));
+  const lines = (item.subtitle || '').slice(0,2000).split('\n').map(line => line.trim()).filter(Boolean).slice(0,20);
+  if (item.kind === 'list') {
+    const list = make('ul', '', 'padding-left:24px;list-style:disc;line-height:1.8;');
+    lines.forEach(line => list.appendChild(make('li', line)));
+    section.appendChild(list);
+  } else if (item.kind === 'table') {
+    const wrapper = make('div', '', 'overflow-x:auto;');
+    const table = make('table', '', 'border-collapse:collapse;width:100%;font-size:14px;text-align:left;');
+    table.setAttribute('aria-label', item.text.slice(0,200));
+    const head = doc.createElement('thead'), body = doc.createElement('tbody');
+    const columns = (lines[0] || 'Topic | Details').split('|').slice(0,6);
+    const addRow = (target: HTMLElement, values: string[], header: boolean) => {
+      const row = doc.createElement('tr');
+      columns.forEach((_, index) => {
+        const cell = make(header ? 'th' : 'td', (values[index] || '').trim(), 'border:1px solid #cbd5e1;padding:9px;' + (header ? 'background:#eff6ff;font-weight:700;' : ''));
+        if (header) cell.setAttribute('scope','col');
+        row.appendChild(cell);
+      });
+      target.appendChild(row);
+    };
+    addRow(head, columns, true);
+    lines.slice(1).forEach(line => addRow(body, line.split('|'), false));
+    table.append(head,body); wrapper.appendChild(table); section.appendChild(wrapper);
+  } else if (item.kind === 'progress') {
+    const raw = Number(lines[0]);
+    const value = Number.isFinite(raw) ? Math.max(0,Math.min(100,raw)) : 0;
+    const progress = doc.createElement('progress'); progress.max = 100; progress.value = value;
+    progress.setAttribute('aria-label', item.text.slice(0,200));
+    progress.style.cssText = 'display:block;width:100%;height:20px;accent-color:var(--studio-accent,#0d9488);';
+    section.append(make('p', value + '%', 'font-weight:700;margin:4px 0;'),progress);
+    if (lines.length > 1) section.appendChild(make('p',lines.slice(1).join(' '),'font-size:14px;margin-top:8px;'));
+  } else if (item.kind === 'featuregrid') {
+    const grid = make('div','','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;');
+    lines.slice(0,12).forEach(line => {
+      const [heading,...details] = line.split('|');
+      const card = make('div','','padding:14px;border:1px solid #dbeafe;border-radius:10px;background:#f8fafc;');
+      card.append(make('strong',heading.trim()),make('p',details.join('|').trim(),'font-size:14px;margin-top:8px;line-height:1.6;'));
+      grid.appendChild(card);
+    });
+    section.appendChild(grid);
+  } else {
+    if (item.subtitle) section.appendChild(make('p',item.subtitle,'line-height:1.7;margin-bottom:12px;'));
+    const url = safeStudioMediaUrl(item.url || '');
+    if (url) {
+      const link = doc.createElement('a'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.textContent = 'Open resource'; link.style.cssText = 'display:inline-block;background:#0b3979;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;';
+      section.appendChild(link);
+    } else section.appendChild(make('p','HTTPS resource URL required.','color:#64748b;font-size:13px;'));
+  }
+  return section;
+}
