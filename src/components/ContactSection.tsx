@@ -1,3 +1,4 @@
+import { SupportTickets } from './SupportTickets';
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { SUPPORT_EMAIL } from '../data/publicInfo';
@@ -176,7 +177,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
         </div>
-
+        <div className="mx-auto mt-4 max-w-5xl"><SupportTickets/></div>
       </div>
     </section>
   );
