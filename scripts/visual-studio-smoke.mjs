@@ -83,12 +83,31 @@ try {
   assert.equal(await bulkFrame.locator('[data-studio-multi-target]').count(),0);
   await multi.getByRole('button',{name:'Redo selection edit'}).click();
   assert.equal(await bulkFrame.locator('[data-studio-multi-target]').count(),2);
+  await multi.getByText('Find & Replace Colour',{exact:true}).click();
+  await multi.getByRole('combobox',{name:'Replace colour scope'}).selectOption('selection');
+  await multi.locator('input[aria-label="Find colour"]').fill('#facc15');
+  await multi.locator('input[aria-label="Replacement colour"]').fill('#dc2626');
+  await multi.getByRole('button',{name:'Find matches'}).click();
+  await multi.getByText('2 matching elements',{exact:true}).waitFor();
+  await multi.getByRole('button',{name:'Replace matches'}).click();
+  assert.equal(await buttons.first().evaluate(node=>getComputedStyle(node).color),'rgb(220, 38, 38)');
+  await multi.getByRole('button',{name:'Undo selection edit'}).click();
+  assert.equal(await buttons.first().evaluate(node=>getComputedStyle(node).color),'rgb(250, 204, 21)');
   await multi.getByRole('button',{name:'Reset selected styles'}).click();
   assert.equal(await bulkFrame.locator('[data-studio-multi-target]').count(),0);
   await multi.getByRole('button',{name:'Select parent'}).click();
   assert.match(await multi.innerText(),/1 elements selected/);
   await multi.getByRole('button',{name:'Select children'}).click();
   assert.ok(await bulkFrame.locator('[data-studio-multi-selected]').count()>0);
+  await multi.getByRole('button',{name:'Rectangle selection',exact:true}).click();
+  await buttons.first().evaluate(node=>{
+    const doc=node.ownerDocument,view=doc.defaultView,rect=node.getBoundingClientRect();
+    node.dispatchEvent(new view.PointerEvent('pointerdown',{bubbles:true,button:0,clientX:rect.left-1,clientY:rect.top-1}));
+    node.dispatchEvent(new view.PointerEvent('pointermove',{bubbles:true,clientX:rect.right+1,clientY:rect.bottom+1}));
+    node.dispatchEvent(new view.PointerEvent('pointerup',{bubbles:true,clientX:rect.right+1,clientY:rect.bottom+1}));
+  });
+  assert.ok(await bulkFrame.locator('[data-studio-multi-selected]').count()>0);
+  assert.equal(await bulkFrame.locator('[data-visual-editor-ui="rectangle-selection"]').count(),0);
   await bulk.getByRole('button',{name:'Close Bulk Design'}).click();
   console.log('PASS: Multi-select native controls, batch undo/redo, parent/children and reset');
 
