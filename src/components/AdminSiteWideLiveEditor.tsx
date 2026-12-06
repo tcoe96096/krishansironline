@@ -108,6 +108,23 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   type ElementEdit = { text: string; style: StyleDraft };
   const [elementHistory, setElementHistory] = useState<Record<string, { undo: ElementEdit[]; redo: ElementEdit[] }>>({});
   const initialBackground = useRef<Record<string, { value: string; priority: string }>>({});
+  const originalTypography = useRef(new WeakMap<HTMLElement, Record<string, string>>());
+  const renderTypography = (element: HTMLElement, typography: StudioTypography) => {
+    const properties = { fontFamily: 'font-family', lineHeight: 'line-height', letterSpacing: 'letter-spacing', fontStyle: 'font-style' } as const;
+    let original = originalTypography.current.get(element);
+    if (!original) {
+      original = Object.fromEntries(Object.values(properties).map(property => [property, element.style.getPropertyValue(property)]));
+      originalTypography.current.set(element, original);
+    }
+    for (const key of Object.keys(properties) as (keyof StudioTypography)[]) {
+      if (typography[key] === undefined) {
+        const property = properties[key];
+        if (original[property]) element.style.setProperty(property, original[property]);
+        else element.style.removeProperty(property);
+      }
+    }
+    applyStudioTypography(element, typography);
+  };
   const currentDraft = useRef(draft);
   currentDraft.current = draft;
   const markDirty = () => { revisionRef.current += 1; setDirtyRevision(revisionRef.current); };
@@ -411,7 +428,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       if (/^#[0-9a-f]{6}$/i.test(s.backgroundColor)) element.style.backgroundColor = s.backgroundColor;
       element.style.fontSize = Math.min(72, Math.max(8, s.fontSize)) + 'px';
       element.style.fontWeight = s.fontWeight; element.style.textAlign = s.textAlign;
-      applyStudioTypography(element, s);
+      renderTypography(element, s);
       element.style.marginTop = s.marginTop + 'px'; element.style.marginBottom = s.marginBottom + 'px';
       element.style.padding = s.padding + 'px'; element.style.borderRadius = s.borderRadius + 'px';
       element.style.width = s.width > 0 ? s.width + 'px' : '';
@@ -545,6 +562,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     // Selection must never paint a transparent or gradient frame black (or any other colour).
     if (/^#[0-9a-f]{6}$/i.test(style.backgroundColor)) element.style.backgroundColor = style.backgroundColor;
     element.style.fontSize = style.fontSize + 'px'; element.style.fontWeight = style.fontWeight;
+    renderTypography(element, style);
     element.style.textAlign = style.textAlign; element.style.marginTop = style.marginTop + 'px';
     element.style.marginBottom = style.marginBottom + 'px'; element.style.padding = style.padding + 'px';
     element.style.borderRadius = style.borderRadius + 'px'; element.style.width = style.width > 0 ? style.width + 'px' : '';
