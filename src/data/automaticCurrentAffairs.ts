@@ -2,6 +2,396 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2346368",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय अनुसूचित जाति आयोग ने नागपुर के सिम्बायोसिस लॉ स्कूल में बाबासाहेब डॉ. बी.आर. अम्बेडकर का 71वां महापरिनिर्वाण दिवस मनाया",
+      "hi": "राष्ट्रीय अनुसूचित जाति आयोग ने नागपुर के सिम्बायोसिस लॉ स्कूल में बाबासाहेब डॉ. बी.आर. अम्बेडकर का 71वां महापरिनिर्वाण दिवस मनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346368",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346368"
+    }
+  },
+  {
+    "id": "pib-2346356",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने मदुरै पहुंचने पर सैनिक स्कूल वल्लबा की बालिका कैडेटों द्वारा उन्हें जीआई-टैग वाली मदुरै सुंगुडी पगड़ी और शाल भेंट किए जाने पर प्रसन्नता व्यक्त की",
+      "hi": "प्रधानमंत्री ने मदुरै पहुंचने पर सैनिक स्कूल वल्लबा की बालिका कैडेटों द्वारा उन्हें जीआई-टैग वाली मदुरै सुंगुडी पगड़ी और शाल भेंट किए जाने पर प्रसन्नता व्यक्त की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346356",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346356"
+    }
+  },
+  {
+    "id": "pib-2346354",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने मदुरै आगमन पर वहां के लोगों और तमिलनाडु की जनता का अभिवादन किया",
+      "hi": "प्रधानमंत्री ने मदुरै आगमन पर वहां के लोगों और तमिलनाडु की जनता का अभिवादन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346354",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346354"
+    }
+  },
+  {
+    "id": "pib-2346352",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister offers prayers at Arulmigu Subramaniyaswamy Temple, Thirupparankundram; hails the eternal flame of Bhakti and India’s civilisational glory",
+      "hi": "Prime Minister offers prayers at Arulmigu Subramaniyaswamy Temple, Thirupparankundram; hails the eternal flame of Bhakti and India’s civilisational glory"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346352",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346352"
+    }
+  },
+  {
+    "id": "pib-2346350",
+    "date": "2026-12-06",
+    "category": "International",
+    "title": {
+      "en": "नागर विमानन मंत्रालय ने गुवाहाटी से हब एंड स्पोक अंतरराष्ट्रीय उड़ान सेवाओं की शुरुआत की",
+      "hi": "नागर विमानन मंत्रालय ने गुवाहाटी से हब एंड स्पोक अंतरराष्ट्रीय उड़ान सेवाओं की शुरुआत की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346350",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346350"
+    }
+  },
+  {
+    "id": "pib-2346348",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "केन्द्रीय वस्त्र मंत्री श्री गिरिराज सिंह ने ‘इंटरनेशनल टेक्सटाइल मशीनरी एग्जीबिशन (आईटीएमई) 2026’ में ‘भारत टेक्स 2027’ पैवेलियन का दौरा किया",
+      "hi": "केन्द्रीय वस्त्र मंत्री श्री गिरिराज सिंह ने ‘इंटरनेशनल टेक्सटाइल मशीनरी एग्जीबिशन (आईटीएमई) 2026’ में ‘भारत टेक्स 2027’ पैवेलियन का दौरा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346348",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346348"
+    }
+  },
+  {
+    "id": "pib-2346345",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने 5-6 दिसंबर को तिरुपति में आयोजित 61वें अखिल भारतीय पुलिस महानिदेशक/पुलिस महानिरीक्षक सम्मेलन की अध्यक्षता की",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने 5-6 दिसंबर को तिरुपति में आयोजित 61वें अखिल भारतीय पुलिस महानिदेशक/पुलिस महानिरीक्षक सम्मेलन की अध्यक्षता की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346345",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346345"
+    }
+  },
+  {
+    "id": "pib-2346343",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने मदुरै में तिरुप्परनकुंद्रम पहाड़ी के ऊपर स्थित पवित्र दीपथून के हवाई दर्शन का अपना दिव्य अनुभव साझा किया",
+      "hi": "प्रधानमंत्री ने मदुरै में तिरुप्परनकुंद्रम पहाड़ी के ऊपर स्थित पवित्र दीपथून के हवाई दर्शन का अपना दिव्य अनुभव साझा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346343",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346343"
+    }
+  },
+  {
+    "id": "pib-2346340",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "काशी तमिल संगमम 5.0 का 9वां दिन: किसानों और कृषि छात्रों वाले चौथे बैच के प्रतिनिधियों ने प्रयागराज में आध्यात्मिक स्थलों का दौरा किया",
+      "hi": "काशी तमिल संगमम 5.0 का 9वां दिन: किसानों और कृषि छात्रों वाले चौथे बैच के प्रतिनिधियों ने प्रयागराज में आध्यात्मिक स्थलों का दौरा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346340",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346340"
+    }
+  },
+  {
+    "id": "pib-2346303",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "National Commission for Scheduled Castes Commemorates 71st Mahaparinirwan Diwas of Babasaheb Dr. B.R. Ambedkar at Symbiosis Law School, Nagpur",
+      "hi": "National Commission for Scheduled Castes Commemorates 71st Mahaparinirwan Diwas of Babasaheb Dr. B.R. Ambedkar at Symbiosis Law School, Nagpur"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346303",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346303"
+    }
+  },
+  {
+    "id": "pib-2346297",
+    "date": "2026-12-06",
+    "category": "International",
+    "title": {
+      "en": "Ministry of Civil Aviation launches Hub & Spoke International Flight Operations from Guwahati",
+      "hi": "Ministry of Civil Aviation launches Hub & Spoke International Flight Operations from Guwahati"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346297",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346297"
+    }
+  },
+  {
+    "id": "pib-2346293",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Day 9 of Kashi Tamil Sangamam 5.0: Batch 4 delegates comprising farmers and agriculture students visit spiritual sites in Prayagraj",
+      "hi": "Day 9 of Kashi Tamil Sangamam 5.0: Batch 4 delegates comprising farmers and agriculture students visit spiritual sites in Prayagraj"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346293",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346293"
+    }
+  },
+  {
+    "id": "pib-2346290",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister expresses delight as girl cadets of Sainik School Vallaba present GI-tagged Madurai Sungudi turban and shawl upon his arrival in Madurai",
+      "hi": "Prime Minister expresses delight as girl cadets of Sainik School Vallaba present GI-tagged Madurai Sungudi turban and shawl upon his arrival in Madurai"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346290",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346290"
+    }
+  },
+  {
+    "id": "pib-2346286",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "PM presides over 61st All India Conference of DGsP/IGsP in Tirupati on 5-6 December in Tirupati",
+      "hi": "PM presides over 61st All India Conference of DGsP/IGsP in Tirupati on 5-6 December in Tirupati"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346286",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346286"
+    }
+  },
+  {
+    "id": "pib-2346275",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares his divine experience of having an aerial Darshan of the sacred Deepathoon atop Thirupparankundram Hill in Madurai",
+      "hi": "Prime Minister shares his divine experience of having an aerial Darshan of the sacred Deepathoon atop Thirupparankundram Hill in Madurai"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346275",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346275"
+    }
+  },
+  {
     "id": "pib-2346270",
     "date": "2026-12-06",
     "category": "National",
@@ -1258,6 +1648,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-885d79f1b9b8fbfaf3eba2d7",
+    "date": "2026-12-06",
+    "category": "Sports",
+    "title": {
+      "en": "India wins seven medals, including two gold, at Asian Rowing Championships 7 hours ago 60",
+      "hi": "India wins seven medals, including two gold, at Asian Rowing Championships 7 hours ago 60"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-wins-seven-medals-including-two-gold-at-asian-rowing-championships/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-wins-seven-medals-including-two-gold-at-asian-rowing-championships/"
+    }
+  },
+  {
+    "id": "air-en-7a7f1b89cdc8fc6cd51916c9",
+    "date": "2026-12-06",
+    "category": "Sports",
+    "title": {
+      "en": "8 hours ago | Sports 71 Badminton: Isharani Baruah clinches women’s singles title at Guwahati Masters",
+      "hi": "8 hours ago | Sports 71 Badminton: Isharani Baruah clinches women’s singles title at Guwahati Masters"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/badminton-isharani-baruah-clinches-womens-singles-title-at-guwahati-masters/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/badminton-isharani-baruah-clinches-womens-singles-title-at-guwahati-masters/"
+    }
+  },
+  {
     "id": "air-en-6c31e18ce0bb1b4b35413b5e",
     "date": "2026-12-06",
     "category": "Constitution & Polity",
@@ -1281,6 +1723,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/winter-session-of-parliament-to-begin-on-december-21/"
+    }
+  },
+  {
+    "id": "air-en-589340a61a453aa156de2a0c",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "Cricket: Baroda lift Syed Mushtaq Ali trophy beating Andhra Pradesh in Final 8 hours ago 68",
+      "hi": "Cricket: Baroda lift Syed Mushtaq Ali trophy beating Andhra Pradesh in Final 8 hours ago 68"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/cricket-baroda-lift-syed-mushtaq-ali-trophy-beating-andhra-pradesh-in-final/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/cricket-baroda-lift-syed-mushtaq-ali-trophy-beating-andhra-pradesh-in-final/"
+    }
+  },
+  {
+    "id": "air-en-4e2d30a2c966722931206bf5",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "One killed, 28 injured in clashes over control of Somalia’s South West State",
+      "hi": "One killed, 28 injured in clashes over control of Somalia’s South West State"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/one-killed-28-injured-in-clashes-over-control-of-somalias-south-west-state/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/one-killed-28-injured-in-clashes-over-control-of-somalias-south-west-state/"
     }
   },
   {
@@ -1336,6 +1830,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-29b7158984a87b0b16fd4f1e",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "India rejects Pakistan’s allegations over attack in Balochistan",
+      "hi": "India rejects Pakistan’s allegations over attack in Balochistan"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-rejects-pakistans-allegations-over-attack-in-balochistan/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-rejects-pakistans-allegations-over-attack-in-balochistan/"
+    }
+  },
+  {
+    "id": "air-en-1badfeb656be1c244997fbe7",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "8 hours ago | Regional News 54 Dense fog conditions forecast over Punjab during next two days",
+      "hi": "8 hours ago | Regional News 54 Dense fog conditions forecast over Punjab during next two days"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/dense-fog-conditions-forecast-over-punjab-during-next-two-days/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/dense-fog-conditions-forecast-over-punjab-during-next-two-days/"
+    }
+  },
+  {
     "id": "air-en-15ecb52491fdda809b9eebe4",
     "date": "2026-12-06",
     "category": "National",
@@ -1362,6 +1908,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-10ca19747db77272dd855d72",
+    "date": "2026-12-06",
+    "category": "Economy",
+    "title": {
+      "en": "8 hours ago | Regional News 117 Odisha intensifies crackdown on illegal liquor trade after hooch tragedy",
+      "hi": "8 hours ago | Regional News 117 Odisha intensifies crackdown on illegal liquor trade after hooch tragedy"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/odisha-intensifies-crackdown-on-illegal-liquor-trade-after-hooch-tragedy/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/odisha-intensifies-crackdown-on-illegal-liquor-trade-after-hooch-tragedy/"
+    }
+  },
+  {
+    "id": "air-en-0c4007795112d41c14d155c1",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "PM Modi to inaugurate India Biennale 2026 at Purana Qila in New Delhi on Dec 7",
+      "hi": "PM Modi to inaugurate India Biennale 2026 at Purana Qila in New Delhi on Dec 7"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-inaugurate-india-biennale-2026-at-purana-qila-in-new-delhi-on-dec-7/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-inaugurate-india-biennale-2026-at-purana-qila-in-new-delhi-on-dec-7/"
+    }
+  },
+  {
     "id": "air-en-098fa0e2895f8be72e8f2abf",
     "date": "2026-12-06",
     "category": "National",
@@ -1385,6 +1983,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/fpis-infuse-%e2%82%b912733-crore-into-indian-equities-in-december/"
+    }
+  },
+  {
+    "id": "air-en-087b728297787435a8aa7e08",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "India’s first advanced Microwave Radiometer inaugurated in Jammu to strengthen weather forecasting",
+      "hi": "India’s first advanced Microwave Radiometer inaugurated in Jammu to strengthen weather forecasting"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indias-first-advanced-microwave-radiometer-inaugurated-in-jammu-to-strengthen-weather-forecasting/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indias-first-advanced-microwave-radiometer-inaugurated-in-jammu-to-strengthen-weather-forecasting/"
     }
   },
   {
