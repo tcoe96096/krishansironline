@@ -631,37 +631,45 @@ const MainApp: React.FC = () => {
           </div>
         )}
 
-        {/* ==================== PAGE 7: ABOUT TEACHER (शिक्षक परिचय) ==================== */}
-        {activePage === 'about' && (
+        {/* Shared About & Support hub; both legacy URLs keep their own entry panel. */}
+        {(activePage === 'about' || activePage === 'contact') && (
           <div>
             <PageHeaderBanner
-              titleEn="About Educator – Krishan Kumar (Krishan Sir)"
-              titleHi="शिक्षक परिचय – श्री कृष्ण कुमार (कृष्ण सर)"
-              subtitleEn="TGT Social Science at Government Girls High School (GGHS), Dhanger, Fatehabad (Haryana). Educational credentials, teaching journey, and mission."
-              subtitleHi="टीजीटी सामाजिक विज्ञान, राजकीय कन्या उच्च विद्यालय (GGHS), ढांगर, फतेहाबाद (हरियाणा)। शैक्षणिक योग्यताएं एवं शिक्षण अनुभव।"
-              badgeEn="Verified Govt Educator"
-              badgeHi="प्रमाणित शिक्षक परिचय"
-              icon={GraduationCap}
-              onBackHome={() => navigateTo('home')}
-            />
-            <AboutTeacher />
-          </div>
-        )}
-
-        {/* ==================== PAGE 8: CONTACT & DOUBTS (संपर्क एवं शंका समाधान) ==================== */}
-        {activePage === 'contact' && (
-          <div>
-            <PageHeaderBanner
-              titleEn="Contact & Student Doubt Clearance Desk"
-              titleHi="संपर्क एवं विद्यार्थी शंका समाधान केंद्र"
-              subtitleEn="Submit your academic questions directly to Krishan Sir, view school location at GGHS Dhanger, and read student FAQs."
-              subtitleHi="अपने शैक्षणिक प्रश्न सीधे कृष्ण सर से पूछें, विद्यालय का पता देखें और महत्वपूर्ण प्रश्नोत्तर पढ़ें।"
-              badgeEn="Doubt Desk & School Contact"
-              badgeHi="शंका समाधान व संपर्क"
+              titleEn="About & Support"
+              titleHi="परिचय एवं सहायता केंद्र"
+              subtitleEn="Learn about Krishan Sir Online Learning, contact the educator, and find academic or account support."
+              subtitleHi="कृष्ण सर ऑनलाइन लर्निंग का परिचय, शिक्षक से संपर्क तथा शैक्षणिक और खाता सहायता प्राप्त करें।"
+              badgeEn="Learning & Support"
+              badgeHi="शिक्षा एवं सहायता"
               icon={HelpCircle}
               onBackHome={() => navigateTo('home')}
             />
-            <ContactSection />
+            <nav aria-label={language === 'en' ? 'About and support sections' : 'परिचय एवं सहायता अनुभाग'} className="mx-auto max-w-7xl px-3 pt-3 sm:px-6">
+              <div className="grid grid-cols-2 gap-2 rounded-xl border border-sky-100 bg-white p-2 sm:grid-cols-5">
+                {[
+                  {id:'about',en:'About Educator',hi:'शिक्षक परिचय'},
+                  {id:'contact',en:'Contact & Doubts',hi:'संपर्क व शंका'},
+                  {id:'help',en:'Help & FAQ',hi:'सहायता व प्रश्नोत्तर'},
+                  {id:'feedback',en:'Feedback',hi:'सुझाव'},
+                  {id:'grievance',en:'Grievance',hi:'शिकायत'}
+                ].map(item=><button key={item.id} type="button" aria-current={activePage===item.id?'page':undefined} onClick={()=>navigateTo(item.id)} className={'min-h-10 rounded-lg border px-2 py-2 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-700 sm:text-sm '+(activePage===item.id?'border-sky-900 bg-sky-900 text-white':'border-slate-200 bg-slate-50 text-sky-900 hover:bg-sky-100')}>{language==='en'?item.en:item.hi}</button>)}
+              </div>
+            </nav>
+            {activePage === 'about' ? <>
+              <section className="mx-auto grid max-w-7xl gap-3 px-3 pt-3 sm:grid-cols-2 sm:px-6">
+                <div className="rounded-xl border border-slate-200 bg-white p-4">
+                  <h2 className="text-sm font-bold text-sky-900">{language==='en'?'Vision & Mission':'दृष्टि एवं उद्देश्य'}</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{language==='en'?'Accessible, free learning resources and practice for school students and competitive exam learners.':'विद्यालयी विद्यार्थियों तथा प्रतियोगी परीक्षार्थियों के लिए सुलभ, निःशुल्क अध्ययन सामग्री और अभ्यास।'}</p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-white p-4">
+                  <h2 className="text-sm font-bold text-sky-900">{language==='en'?'Learning Facilities':'शैक्षणिक सुविधाएँ'}</h2>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {[{id:'classes',en:'Classes',hi:'कक्षाएँ'},{id:'materials',en:'Study Materials',hi:'अध्ययन सामग्री'},{id:'tests',en:'Online Tests',hi:'ऑनलाइन टेस्ट'},{id:'exams',en:'Competitive Exams',hi:'प्रतियोगी परीक्षाएँ'},{id:'affairs',en:'Current Affairs',hi:'करेंट अफेयर्स'}].map(item=><button key={item.id} type="button" onClick={()=>navigateTo(item.id)} className="rounded-md bg-sky-50 px-2 py-1.5 text-xs font-semibold text-sky-900 hover:bg-sky-100">{language==='en'?item.en:item.hi}</button>)}
+                  </div>
+                </div>
+              </section>
+              <AboutTeacher />
+            </> : <ContactSection />}
           </div>
         )}
 
@@ -721,19 +729,9 @@ const MainApp: React.FC = () => {
 
                   <button
                     onClick={() => navigateTo('about')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
-                      activePage === 'about' ? 'bg-sky-900 text-white border-sky-900' : 'bg-white hover:bg-slate-200 text-slate-800 border-slate-200'
-                    }`}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${activePage === 'about' || activePage === 'contact' ? 'bg-sky-900 text-white border-sky-900' : 'bg-white hover:bg-slate-200 text-slate-800 border-slate-200'}`}
                   >
-                    {t('nav.about')}
-                  </button>
-                  <button
-                    onClick={() => navigateTo('contact')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
-                      activePage === 'contact' ? 'bg-sky-900 text-white border-sky-900' : 'bg-white hover:bg-slate-200 text-slate-800 border-slate-200'
-                    }`}
-                  >
-                    {t('nav.contact')}
+                    {language === 'en' ? 'About & Support' : 'परिचय एवं सहायता'}
                   </button>
                 </div>
               </div>
