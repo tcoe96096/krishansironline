@@ -113,7 +113,7 @@ jobs:
               assert.equal(await scope.getByRole('button',{name:'CBT Mode',exact:true}).count(),0,'CBT controls are exam-only');
               await scope.getByText('14 tests',{exact:true}).waitFor();
               const search = scope.getByRole('textbox',{name:'Search tests',exact:true});
-              const classFilter = scope.getByRole('combobox',{name:'Filter by class',exact:true});
+              const classFilter = scope.getByRole('combobox',{name:'Filter by class or exam',exact:true});
               assert.equal(await classFilter.inputValue(),'all');
               assert.equal(await scope.getByRole('heading',{name:/^Fixture test /}).count(),12);
               await scope.getByRole('button',{name:'Next',exact:true}).click();
