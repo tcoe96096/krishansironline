@@ -121,18 +121,18 @@ export const Hero:React.FC<HeroProps>=({config})=>{
         onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}
         onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}}}
         onTouchStart={e=>{if(e.touches.length!==1){touch.current=null;return;}const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY};}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){swipeAt.current=Date.now();move(dx>0?-1:1);}}}
-        className="relative isolate w-full min-w-0 overflow-hidden bg-slate-100 motion-safe:transition-[aspect-ratio] motion-safe:duration-[650ms] motion-safe:ease-in-out" style={{aspectRatio:frameRatio,touchAction:'pan-y pinch-zoom'}}>
+        className="relative isolate w-full min-w-0 overflow-hidden bg-slate-100 " style={{aspectRatio:frameRatio,touchAction:'pan-y pinch-zoom'}}>
         {/* Keep all slides mounted: incoming photos are decoded before changing the visible slide.
-            The outgoing slide remains fully opaque underneath during the entire entrance. */}
+            Both panels move together in one horizontal transition, without fade or zoom. */}
         {slides.map(item=>{
           const active=item.id===slide.id,leaving=!active&&item.id===transition?.from;
           const layerClass='absolute inset-0'+' '+(active?'z-10 opacity-100':leaving?'z-[5] opacity-100 pointer-events-none':'z-0 opacity-0 pointer-events-none');
           return <div key={item.id} className={layerClass} aria-hidden={!active||undefined} inert={!active}
-            style={active&&transition?{animation:(transition.direction<0?'ksolHeroBack':'ksolHeroForward')+' 650ms cubic-bezier(.22,.61,.36,1) both'}:undefined}>
+            style={transition&&(active||leaving)?{animation:'ksolHeroSlide 650ms cubic-bezier(.22,.61,.36,1) both','--slide-start':active?(transition.direction<0?'-100%':'100%'):'0%','--slide-end':active?'0%':(transition.direction<0?'100%':'-100%')} as React.CSSProperties:undefined}>
             {display(item)}
           </div>;
         })}
-        <style>{`@keyframes ksolHeroForward{from{opacity:0;transform:translate3d(22px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}@keyframes ksolHeroBack{from{opacity:0;transform:translate3d(-22px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}@media(prefers-reduced-motion:reduce){[aria-roledescription="carousel"]>div{animation:none!important;transition:none!important;}}`}</style>
+        <style>{`@keyframes ksolHeroSlide{from{transform:translate3d(var(--slide-start),0,0)}to{transform:translate3d(var(--slide-end),0,0)}}@media(prefers-reduced-motion:reduce){[aria-roledescription="carousel"]>div{animation:none!important;transition:none!important;}}`}</style>
         {count>1&&<><button type="button" aria-label={en?'Previous slide':'पिछली स्लाइड'} onClick={()=>move(-1)} className={control+' absolute z-20 left-2 top-1/2 -translate-y-1/2'}><ChevronLeft className="h-5 w-5"/></button><button type="button" aria-label={en?'Next slide':'अगली स्लाइड'} onClick={()=>move(1)} className={control+' absolute z-20 right-2 top-1/2 -translate-y-1/2'}><ChevronRight className="h-5 w-5"/></button></>}
         <div className="absolute right-1 top-1 sm:right-2 sm:top-2 z-20 flex items-center gap-1"><span className="rounded-full bg-black/70 px-2 py-1 text-xs font-semibold text-white">{index+1}/{count}</span>{count>1&&settings.autoPlay&&<button type="button" onClick={()=>setPaused(v=>!v)} aria-label={paused?'Play':'Pause'} className={control}>{paused?<Play className="h-4 w-4"/>:<Pause className="h-4 w-4"/>}</button>}<button type="button" onClick={openPreview} aria-label={en?'Full screen preview':'पूर्ण स्क्रीन पूर्वावलोकन'} className={control}><Maximize className="h-4 w-4"/></button></div>
         {count>1&&<div className="absolute z-20 bottom-1 sm:bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full bg-black/55 px-2 py-1">{slides.map((s,i)=><button key={s.id} type="button" aria-label={'Slide '+(i+1)} aria-current={i===index?'true':undefined} onClick={()=>void choose(i,i>index?1:-1)} className={'h-2.5 min-w-2.5 sm:h-3 sm:min-w-3 rounded-full border border-white/60 '+(i===index?'bg-white':'bg-transparent')}/>)}</div>}
