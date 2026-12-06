@@ -38,11 +38,46 @@ export const EXAM_CATALOG = [
     "topicsHi": "भारतीय इतिहास • भूगोल • संविधान • अर्थव्यवस्था • पर्यावरण • विज्ञान एवं प्रौद्योगिकी • समसामयिकी"
   },
   {
-    "id": "tgt-social-science",
-    "title": "TGT Social Science Recruitment",
-    "hi": "TGT सामाजिक विज्ञान भर्ती",
-    "topics": "History • Geography • Political Science • Economics • Haryana GK • Teaching Aptitude • School Pedagogy",
-    "topicsHi": "इतिहास • भूगोल • राजनीति विज्ञान • अर्थशास्त्र • हरियाणा सामान्य ज्ञान • शिक्षण अभिरुचि • विद्यालयी शिक्षाशास्त्र"
+    "id": "teacher-recruitment",
+    "title": "Teacher Recruitment",
+    "hi": "शिक्षक भर्ती",
+    "topics": "PRT / TGT / PGT preparation • Teaching Aptitude • Child Development & Pedagogy • Subject Knowledge (including Social Science) • General Awareness",
+    "topicsHi": "PRT / TGT / PGT की तैयारी • शिक्षण अभिरुचि • बाल विकास एवं शिक्षाशास्त्र • विषय ज्ञान (सामाजिक विज्ञान सहित) • सामान्य जागरूकता"
+  },
+  {
+    "id": "railways",
+    "title": "Railways",
+    "hi": "रेलवे भर्ती",
+    "topics": "Mathematics • General Intelligence & Reasoning • General Awareness • General Science",
+    "topicsHi": "गणित • सामान्य बुद्धिमत्ता एवं तर्कशक्ति • सामान्य जागरूकता • सामान्य विज्ञान"
+  },
+  {
+    "id": "ssc",
+    "title": "SSC",
+    "hi": "SSC",
+    "topics": "Quantitative Aptitude • General Intelligence & Reasoning • English • General Awareness",
+    "topicsHi": "गणितीय योग्यता • सामान्य बुद्धिमत्ता एवं तर्कशक्ति • अंग्रेज़ी • सामान्य जागरूकता"
+  },
+  {
+    "id": "state-pcs",
+    "title": "State PCS",
+    "hi": "राज्य PCS",
+    "topics": "Indian Polity • History • Geography • Economy • State-specific General Knowledge • Current Affairs",
+    "topicsHi": "भारतीय राजव्यवस्था • इतिहास • भूगोल • अर्थव्यवस्था • राज्य विशेष सामान्य ज्ञान • समसामयिकी"
+  },
+  {
+    "id": "banking",
+    "title": "Banking",
+    "hi": "बैंकिंग",
+    "topics": "Quantitative Aptitude • Reasoning • English • Banking Awareness • General Awareness",
+    "topicsHi": "गणितीय योग्यता • तर्कशक्ति • अंग्रेज़ी • बैंकिंग जागरूकता • सामान्य जागरूकता"
+  },
+  {
+    "id": "haryana-cet",
+    "title": "Haryana CET",
+    "hi": "हरियाणा CET",
+    "topics": "Haryana GK • General Awareness • Reasoning • Mathematics • Hindi & English • Computer Awareness",
+    "topicsHi": "हरियाणा सामान्य ज्ञान • सामान्य जागरूकता • तर्कशक्ति • गणित • हिंदी एवं अंग्रेज़ी • कंप्यूटर ज्ञान"
   }
 ] as const;
 export const DEFAULT_EXAM = 'htet';
@@ -63,7 +98,7 @@ type Tab = typeof tabs[number]['id'];
 type Level = 'PRT'|'TGT'|'PGT';
 const contentClass='overflow-x-auto text-sm leading-relaxed text-slate-700 [&_.topic]:border-b [&_.topic]:border-slate-100 [&_.topic]:py-2 [&_.topic_b]:text-[#1c487b] [&_table]:w-full [&_table]:border-collapse [&_th]:bg-sky-50 [&_th]:p-2 [&_th]:text-left [&_td]:border-b [&_td]:border-slate-200 [&_td]:p-2 [&_td]:align-top';
 export function CompetitiveExamPage({examId,language,onNavigate}:{examId:string;language:string;onNavigate:(page:string,panel?:string)=>void}){
-  const exam=EXAM_CATALOG.find(e=>e.id===examId)??EXAM_CATALOG[0];
+  const exam=EXAM_CATALOG.find(e=>e.id===(examId==='tgt-social-science'?'teacher-recruitment':examId))??EXAM_CATALOG[0];
   const en=language==='en',htet=exam.id==='htet';
   const [tab,setTab]=useState<Tab>('syllabus');
   const [level,setLevel]=useState<Level>('PRT');
@@ -85,7 +120,7 @@ export function CompetitiveExamPage({examId,language,onNavigate}:{examId:string;
           <h2 className="text-lg font-extrabold text-[#064773]">{htet?level+' – ':''}{en?tabs.find(t=>t.id===tab)?.en:tabs.find(t=>t.id===tab)?.hi}</h2>
           {tab==='syllabus'&&(htet?<><div className="grid grid-cols-3 gap-2">{[['150',en?'Questions':'प्रश्न'],['150',en?'Marks':'अंक'],['150 min',en?'Duration':'समय']].map(([n,label])=><div key={label} className="rounded-lg bg-sky-50 p-3 text-center"><p className="text-lg font-extrabold text-[#064773]">{n}</p><p className="text-xs text-slate-600">{label}</p></div>)}</div><p className="rounded-md bg-amber-50 p-2 text-xs text-amber-900">{en?'Independent KSOL preparation guide, not an official chapter-by-chapter syllabus. Check BSEH for the latest instructions.':'KSOL की स्वतंत्र तैयारी मार्गदर्शिका; बोर्ड का आधिकारिक अध्यायवार पाठ्यक्रम नहीं। नवीनतम निर्देश BSEH से जाँचें।'}</p><div className="space-y-2">{items.map(item=><details key={level+item.title} className="group rounded-lg border border-slate-200"><summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-3 text-sm font-bold text-[#1c487b] [&::-webkit-details-marker]:hidden"><span>{item.title}</span><ChevronDown className="h-4 w-4 shrink-0 transition group-open:rotate-180"/></summary><div className={'p-3 '+contentClass} dangerouslySetInnerHTML={{__html:item.body}}/></details>)}</div><a className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#087f8c] px-4 py-2 text-sm font-bold text-white" href={import.meta.env.BASE_URL+'competitive-exams/htet/'}><FileText className="h-4 w-4"/>{en?'Read complete bilingual guide':'पूरी द्विभाषी मार्गदर्शिका पढ़ें'}</a></>:<><p className="text-sm text-slate-600">{en?'Preparation areas (not an official syllabus)':'तैयारी के मुख्य क्षेत्र (आधिकारिक पाठ्यक्रम नहीं)'}</p><div className="grid gap-2 sm:grid-cols-2">{(en?exam.topics:exam.topicsHi).split(' • ').map(t=><div key={t} className="rounded-lg border border-slate-200 p-3 text-sm font-semibold text-[#1c487b]">{t}</div>)}</div></>)}
           {tab==='materials'&&<div className="space-y-3"><p className="text-sm text-slate-600">{en?'Exam-specific study materials are not connected yet. Browse the existing library.':'परीक्षा-विशेष अध्ययन सामग्री अभी जुड़ी नहीं है। मौजूदा लाइब्रेरी देखें।'}</p><button type="button" onClick={()=>onNavigate('materials')} className="min-h-10 rounded-lg bg-[#087f8c] px-4 text-sm font-bold text-white">{en?'Open general study library':'सामान्य अध्ययन सामग्री'}</button></div>}
-          {tab==='tests'&&<div className="space-y-3"><p className="text-sm text-slate-600">{en?'Open the published test catalogue filtered to your target examination. Login and existing eligibility rules apply to attempts.':'अपनी लक्षित परीक्षा के प्रकाशित टेस्ट देखें। टेस्ट देने के लिए लॉगिन और मौजूदा पात्रता नियम लागू रहेंगे।'}</p>{exam.id.startsWith('ugc-net')&&<p className="text-xs text-slate-500">{en?'Both UGC NET subjects currently share the UGC NET / JRF catalogue. Use the subject filter to narrow results.':'दोनों UGC NET विषयों की अभी एक ही UGC NET / JRF टेस्ट सूची है। विषय फ़िल्टर से चुनें।'}</p>}<div className="flex flex-wrap gap-2">{(exam.id==='upsc-hpsc'?['UPSC','HPSC']:exam.id.startsWith('ugc-net')?['UGC NET / JRF']:exam.id==='tgt-social-science'?['Teaching Recruitment']:exam.id==='htet'?['HTET']:['CTET']).map(target=><button key={target} type="button" onClick={()=>onNavigate('tests',target)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#087f8c] px-4 text-sm font-bold text-white"><Laptop className="h-4 w-4"/>{target} {en?'Tests':'टेस्ट'}</button>)}</div></div>}
+          {tab==='tests'&&<div className="space-y-3"><p className="text-sm text-slate-600">{en?'Open the published test catalogue filtered to your target examination. Login and existing eligibility rules apply to attempts.':'अपनी लक्षित परीक्षा के प्रकाशित टेस्ट देखें। टेस्ट देने के लिए लॉगिन और मौजूदा पात्रता नियम लागू रहेंगे।'}</p>{exam.id.startsWith('ugc-net')&&<p className="text-xs text-slate-500">{en?'Both UGC NET subjects currently share the UGC NET / JRF catalogue. Use the subject filter to narrow results.':'दोनों UGC NET विषयों की अभी एक ही UGC NET / JRF टेस्ट सूची है। विषय फ़िल्टर से चुनें।'}</p>}{exam.id==='state-pcs'&&<p className="text-xs text-slate-500">{en?'HPSC tests are linked here for Haryana. Separate test categories for other states are not available yet.':'हरियाणा के लिए HPSC टेस्ट यहाँ जुड़े हैं। अन्य राज्यों की अलग टेस्ट श्रेणियाँ अभी उपलब्ध नहीं हैं।'}</p>}<div className="flex flex-wrap gap-2">{(exam.id==='upsc-hpsc'?['UPSC','HPSC']:exam.id.startsWith('ugc-net')?['UGC NET / JRF']:exam.id==='teacher-recruitment'?['Teaching Recruitment']:exam.id==='railways'?['Railway']:exam.id==='ssc'?['SSC']:exam.id==='state-pcs'?['HPSC']:exam.id==='banking'?['Banking']:exam.id==='haryana-cet'?['Haryana CET']:exam.id==='htet'?['HTET']:exam.id==='ctet'?['CTET']:[]).map(target=><button key={target} type="button" onClick={()=>onNavigate('tests',target)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#087f8c] px-4 text-sm font-bold text-white"><Laptop className="h-4 w-4"/>{target} {en?'Tests':'टेस्ट'}</button>)}</div></div>}
           {tab==='papers'&&htet&&<div className="space-y-3"><p className="text-sm text-slate-600">{en?'Original BSEH papers and answer keys. Open the year below and select Level I (PRT), II (TGT) or III (PGT), then the relevant subject and set. These are official external documents, not online scored tests.':'मूल BSEH प्रश्नपत्र एवं उत्तर कुंजी। वर्ष चुनकर Level I (PRT), II (TGT) या III (PGT), विषय और सेट चुनें। ये बोर्ड के बाहरी दस्तावेज हैं, ऑनलाइन अंकित टेस्ट नहीं।'}</p>{[{year:2024,paper:'https://bseh.org.in/htet-old-question-paper-sample-2024',key:'https://bseh.org.in/answerkeyhtet24new'},{year:2023,paper:'https://bseh.org.in/htet-old-question-paper-sample-2023',key:'https://bseh.org.in/final-answer-key-of-htet-exam-dec-2023'},{year:2022,paper:'https://bseh.org.in/htet-old-question-paper-sample-2022',key:'https://bseh.org.in/final-answer-key-of-htet2022'}].map(row=><article key={row.year} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-3"><div><h3 className="font-bold text-[#064773]">HTET {row.year}</h3><p className="text-xs text-slate-500">{level} · {en?'Official BSEH archive':'बोर्ड के मूल प्रश्नपत्र'}</p></div><div className="flex flex-wrap gap-2"><a href={row.paper} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-lg bg-[#087f8c] px-3 text-xs font-bold text-white">{en?'Question papers':'प्रश्नपत्र'}</a><a href={row.key} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-lg border border-sky-200 px-3 text-xs font-bold text-sky-900">{en?'Answer keys':'उत्तर कुंजी'}</a></div></article>)}<a className="inline-flex text-sm font-semibold text-sky-800 underline" href="https://bseh.org.in/htet-old-question-paper" target="_blank" rel="noreferrer">{en?'View BSEH full archive':'बोर्ड का पूरा संग्रह देखें'}</a><p className="text-xs text-slate-500">{en?'Match year, level, subject and paper set before checking answers.':'उत्तर मिलाने से पहले वर्ष, स्तर, विषय और पेपर सेट का मिलान करें।'}</p></div>}
           {((tab==='papers'&&!htet)||tab==='videos')&&<p className="rounded-lg bg-slate-50 p-4 text-sm text-slate-600">{en?'No resources published in this section yet.':'इस सेक्शन में अभी सामग्री प्रकाशित नहीं है।'}</p>}
           {tab==='updates'&&(htet?<div className="space-y-2 text-sm"><p>{level}: {date} · {time}</p><a className="font-semibold text-sky-800 underline" href={OFFICIAL} target="_blank" rel="noreferrer">{en?'BSEH examination schedule':'BSEH परीक्षा कार्यक्रम'}</a></div>:<p className="text-sm text-slate-600">{en?'No exam-specific updates published yet.':'अभी परीक्षा-विशेष सूचना प्रकाशित नहीं है।'}</p>)}

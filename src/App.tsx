@@ -48,6 +48,8 @@ import {
   ChevronRight,
   MessageSquare,
   Laptop,
+  TrainFront,
+  Wallet,
 } from 'lucide-react';
 
 // Load the large historical news archive only on a learning hub that needs it.
@@ -182,7 +184,7 @@ const MainApp: React.FC = () => {
   };
   const [selectedClassForTests, setSelectedClassForTests] = useState<string | undefined>(readTestClassFilter);
   const examIds: readonly string[] = EXAM_CATALOG.map(e=>e.id);
-  const readExamFilter = () => { const value = new URLSearchParams(window.location.search).get('exam'); return value && examIds.includes(value) ? value : DEFAULT_EXAM; };
+  const readExamFilter = () => { const raw = new URLSearchParams(window.location.search).get('exam'); const value=raw==='tgt-social-science'?'teacher-recruitment':raw; return value && examIds.includes(value) ? value : DEFAULT_EXAM; };
   const [selectedExam, setSelectedExam] = useState(readExamFilter);
   const affairsSections=['daily','weekly','monthly','quarterly','halfyearly','yearly','gk','one','mcq','exam','notes'];
   const readAffairsSection=()=>{const value=new URLSearchParams(window.location.search).get('section');return value&&affairsSections.includes(value)?value:'daily';};
@@ -234,7 +236,8 @@ const MainApp: React.FC = () => {
     const testExam = targetPage === 'tests' && filterClass && testExamTargets.includes(filterClass) ? filterClass : undefined;
     if (targetPage === 'tests') setSelectedClassForTests(testExam ? 'Exam: '+testExam : testClass);
     const studentPanel=targetPage==='studentDashboard'&&filterClass&&['overview','study','tests','results','updates','profile','settings'].includes(filterClass)?filterClass:undefined;
-    const examFilter = targetPage === 'exams' && filterClass && examIds.includes(filterClass) ? filterClass : DEFAULT_EXAM;
+    const requestedExam=filterClass==='tgt-social-science'?'teacher-recruitment':filterClass;
+    const examFilter = targetPage === 'exams' && requestedExam && examIds.includes(requestedExam) ? requestedExam : DEFAULT_EXAM;
     if (targetPage === 'exams') setSelectedExam(examFilter);
     const affairsFilter=targetPage==='affairs'&&filterClass&&affairsSections.includes(filterClass)?filterClass:'daily';
     if(targetPage==='affairs')setSelectedAffairsSection(affairsFilter);
@@ -320,18 +323,23 @@ const MainApp: React.FC = () => {
                         exam.id==='ctet'?{Icon:BookOpen,tone:'bg-teal-700',ring:'bg-teal-100',name:'CTET',detail:'Paper I & II',detailHi:'पेपर I एवं II'}:
                         isNet?{Icon:Award,tone:'bg-violet-700',ring:'bg-violet-100',name:'UGC NET',detail:'',detailHi:''}:
                         exam.id==='upsc-hpsc'?{Icon:Landmark,tone:'bg-orange-700',ring:'bg-orange-100',name:'UPSC / HPSC',detail:'General Studies',detailHi:'सामान्य अध्ययन'}:
-                        exam.id==='tgt-social-science'?{Icon:UserRound,tone:'bg-sky-700',ring:'bg-sky-100',name:language==='en'?'TGT Recruitment':'TGT भर्ती',detail:'Social Science',detailHi:'सामाजिक विज्ञान'}:
+                        exam.id==='teacher-recruitment'?{Icon:UserRound,tone:'bg-sky-700',ring:'bg-sky-100',name:language==='en'?'Teacher Recruitment':'शिक्षक भर्ती',detail:'PRT / TGT / PGT',detailHi:'PRT / TGT / PGT'}:
+                        exam.id==='railways'?{Icon:TrainFront,tone:'bg-rose-700',ring:'bg-rose-100',name:language==='en'?'Railways':'रेलवे',detail:'RRB',detailHi:'RRB'}:
+                        exam.id==='ssc'?{Icon:ClipboardCheck,tone:'bg-cyan-700',ring:'bg-cyan-100',name:'SSC',detail:'CGL / CHSL / MTS',detailHi:'CGL / CHSL / MTS'}:
+                        exam.id==='state-pcs'?{Icon:Landmark,tone:'bg-emerald-700',ring:'bg-emerald-100',name:language==='en'?'State PCS':'राज्य PCS',detail:language==='en'?'State services':'राज्य सेवाएँ',detailHi:'राज्य सेवाएँ'}:
+                        exam.id==='banking'?{Icon:Wallet,tone:'bg-fuchsia-700',ring:'bg-fuchsia-100',name:language==='en'?'Banking':'बैंकिंग',detail:'IBPS / SBI',detailHi:'IBPS / SBI'}:
+                        exam.id==='haryana-cet'?{Icon:FileText,tone:'bg-amber-700',ring:'bg-amber-100',name:language==='en'?'Haryana CET':'हरियाणा CET',detail:'Group C / D',detailHi:'Group C / D'}:
                         {Icon:BookOpen,tone:'bg-indigo-700',ring:'bg-indigo-100',name:language==='en'?exam.title:exam.hi,detail:'',detailHi:''};
                       const Icon=appearance.Icon;
                       const detail=language==='en'?appearance.detail:appearance.detailHi;
-                      return <button key={exam.id} type="button" onClick={()=>navigateTo('exams',exam.id)} className="group flex min-w-0 flex-col items-center gap-1.5 rounded-md px-2 py-2 text-center hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-700 lg:min-w-[140px] lg:max-w-[230px] lg:flex-1">
+                      return <a key={exam.id} href={basePath+pageToPath.exams+'?exam='+encodeURIComponent(exam.id)} onClick={event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();navigateTo('exams',exam.id);}}} className="group flex min-w-0 flex-col items-center gap-1.5 rounded-md px-2 py-2 text-center hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-700 lg:min-w-[140px] lg:max-w-[230px] lg:flex-1">
                         <span className={'grid h-16 w-16 place-items-center rounded-full sm:h-[72px] sm:w-[72px] '+appearance.ring}>
                           <span className={'grid h-12 w-12 place-items-center rounded-full text-white sm:h-14 sm:w-14 '+appearance.tone}><Icon className="h-6 w-6" aria-hidden="true"/></span>
                         </span>
                         <span className="break-words text-sm font-extrabold text-slate-900 sm:text-base">{appearance.name}</span>
                         <span className="min-h-4 text-xs text-slate-600">{detail}</span>
                         <ArrowRight className="h-4 w-4 text-sky-800 group-hover:text-sky-600" aria-hidden="true"/>
-                      </button>;
+                      </a>;
                     })}
                   </div>
                 </div>
