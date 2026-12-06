@@ -288,8 +288,8 @@ export function attachStudioResponsiveLayout(node: HTMLElement, id: string, layo
     if (gap !== null) properties.push('gap:'+gap+'px!important');
     if (['left','center','right'].includes(String(rule.align))) properties.push('text-align:'+rule.align+'!important');
     if (rule.hidden === true) properties.push('display:none!important');
-    const grid = columns === null ? '' : selector+' > [data-studio-feature-grid]{grid-template-columns:repeat('+columns+',minmax(0,1fr))!important;}';
+    const grid = selector+' > [data-studio-feature-grid]{'+(columns === null ? '' : 'grid-template-columns:repeat('+columns+',minmax(0,1fr))!important;')+(gap === null ? '' : 'gap:'+gap+'px!important;')+'}';
     return '@media '+queries[device]+'{'+selector+'{'+properties.join(';')+';}'+grid+'}';
   }).join('');
-  if (style.textContent) node.appendChild(style);
+  if (style.textContent) node.ownerDocument.head.appendChild(style);
 }
