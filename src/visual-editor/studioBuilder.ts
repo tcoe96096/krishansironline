@@ -326,3 +326,35 @@ export function findStudioContainerSlot(doc: Document, id: unknown): HTMLElement
   const container = doc.querySelector<HTMLElement>('[data-builder-component-id="'+id+'"][data-studio-block-kind="container"]');
   return container?.querySelector<HTMLElement>(':scope > [data-studio-container-slot]') || null;
 }
+
+
+export type StudioComponentDesign = {
+  background?: string; foreground?: string; gradientEnd?: string; gradientAngle?: number;
+  borderColor?: string; borderWidth?: number; borderStyle?: 'solid' | 'dashed' | 'dotted';
+  radius?: number; shadow?: 'none' | 'soft' | 'medium' | 'strong';
+  padding?: number; marginTop?: number; marginBottom?: number; opacity?: number;
+};
+
+/** Allowlisted styles only; no arbitrary CSS or selectors in persisted data. */
+export function applyStudioComponentDesign(node: HTMLElement, design?: StudioComponentDesign) {
+  if (!design || typeof design !== 'object') return;
+  const hex = (value: unknown): value is string => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+  const bounded = (value: unknown, min: number, max: number) => typeof value === 'number' && Number.isFinite(value) ? Math.max(min,Math.min(max,value)) : null;
+  if (hex(design.background)) {
+    if (hex(design.gradientEnd)) node.style.backgroundImage = 'linear-gradient('+(bounded(design.gradientAngle,0,360) ?? 135)+'deg,'+design.background+','+design.gradientEnd+')';
+    else { node.style.backgroundImage = 'none'; node.style.backgroundColor = design.background; }
+  }
+  if (hex(design.foreground)) node.style.color = design.foreground;
+  if (hex(design.borderColor)) node.style.borderColor = design.borderColor;
+  const width = bounded(design.borderWidth,0,12);
+  if (width !== null) {
+    node.style.borderWidth = width+'px';
+    node.style.borderStyle = design.borderStyle === 'dashed' || design.borderStyle === 'dotted' ? design.borderStyle : 'solid';
+  }
+  const values = { borderRadius: bounded(design.radius,0,64), padding: bounded(design.padding,0,80), marginTop: bounded(design.marginTop,0,120), marginBottom: bounded(design.marginBottom,0,120) };
+  for (const [key,value] of Object.entries(values)) if (value !== null) node.style.setProperty(key.replace(/[A-Z]/g,letter=>'-'+letter.toLowerCase()),value+'px');
+  const opacity = bounded(design.opacity,20,100);
+  if (opacity !== null) node.style.opacity = String(opacity/100);
+  const shadows = {none:'none',soft:'0 4px 12px #0f172a18',medium:'0 8px 24px #0f172a26',strong:'0 16px 36px #0f172a40'};
+  if (design.shadow && Object.prototype.hasOwnProperty.call(shadows,design.shadow)) node.style.boxShadow = shadows[design.shadow];
+}
