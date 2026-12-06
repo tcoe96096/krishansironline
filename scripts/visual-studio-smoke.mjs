@@ -218,6 +218,25 @@ try {
   await toolbar.getByRole('button', { name: 'Redo added component' }).click();
   assert.equal(await frame.locator('[data-builder-component-id]').count(), 1);
   console.log('PASS: Insert, content edit, duplicate, delete, undo and redo');
+  await frame.locator('[data-builder-component-id]').first().click();
+  const destination = managed.getByRole('combobox', { name: 'Component destination section' });
+  await destination.waitFor();
+  const originalSection = await destination.inputValue();
+  const differentSection = await destination.locator('option').evaluateAll((options, original) => options.map(o => o.value).find(value => value && value !== original), originalSection);
+  assert.ok(differentSection, 'At least two safe sections should be available on the home page.');
+  await destination.selectOption(differentSection);
+  await managed.getByRole('button', { name: 'Move to selected section' }).click();
+  await page.waitForFunction(selector => {
+    const doc = document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument;
+    return doc?.querySelector('[data-builder-component-id]')?.parentElement === doc?.querySelector(selector);
+  }, differentSection);
+  await toolbar.getByRole('button', { name: 'Undo added component' }).click();
+  await page.waitForFunction(selector => {
+    const doc = document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument;
+    return doc?.querySelector('[data-builder-component-id]')?.parentElement === doc?.querySelector(selector);
+  }, originalSection);
+  console.log('PASS: Safe cross-section component relocation and undo');
+
 
   await toolbar.getByRole('button', { name: 'Media', exact: true }).click();
   const mediaPanel = page.locator('[data-visual-editor-ui="media-panel"]');
