@@ -119,11 +119,12 @@ const MainApp: React.FC = () => {
     '/all-exams': 'exams',
     '/online-tests': 'tests',
     '/study-materials': 'materials',
-    '/constitution': 'polity',
+    '/constitution': 'materials',
     '/current-affairs': 'affairs',
     '/results': 'results',
     '/about': 'about',
     '/contact': 'contact',
+    '/support': 'contact',
     '/student-dashboard': 'studentDashboard',
     '/teacher': 'teacher',
     '/teacher-registration': 'teacherRegistration',
@@ -137,7 +138,7 @@ const MainApp: React.FC = () => {
     home: '/', classes: '/classes/', exams: '/all-exams/', tests: '/online-tests/',
     materials: '/study-materials/',
     polity: '/constitution/', affairs: '/current-affairs/',
-    results: '/results/', about: '/about/', contact: '/contact/', studentDashboard: '/student-dashboard/',
+    results: '/results/', about: '/about/', contact: '/support/', studentDashboard: '/student-dashboard/',
     teacher: '/teacher/', teacherRegistration: '/teacher-registration/', teacherLogin: '/teacher-login/', teacherDashboard: '/teacher-dashboard/',
     admin: '/admin/', adminPreview: '/admin-preview/',
     ...Object.fromEntries(publicInfoPages.map(p=>[p.id,'/'+p.slug+'/'])) as Record<InfoPageId,string>,
@@ -149,7 +150,7 @@ const MainApp: React.FC = () => {
     const fromPath = pathToPage[path];
     if (fromPath) return fromPath;
     const hash = window.location.hash.replace('#', '') as PageId;
-    return VALID_PAGES.includes(hash) ? hash : 'home';
+    return hash === 'polity' ? 'materials' : VALID_PAGES.includes(hash) ? hash : 'home';
   };
   const [activePage, setActivePage] = useState<PageId>(() =>
     typeof window !== 'undefined' ? readPageFromLocation() : 'home'
@@ -161,6 +162,11 @@ const MainApp: React.FC = () => {
     parseStudioPages((publishedConfig?.visualEditor as { customPages?: unknown } | undefined)?.customPages)
       .find(page => page.slug === customSlug && Boolean(customSlug)) : undefined;
 
+  const aboutPanels=['overview','educator','mission','facilities','achievements','team'];
+  const readAboutPanel=()=>{const value=new URLSearchParams(window.location.search).get('section');return value&&aboutPanels.includes(value)?value:'overview';};
+  const [aboutPanel,setAboutPanel]=useState(readAboutPanel);
+  const readPolitySection=()=>new URLSearchParams(window.location.search).get('section')==='polity'||window.location.pathname.replace(/\/$/,'').endsWith('/constitution')||window.location.hash==='#polity';
+  const [showPolity,setShowPolity]=useState(readPolitySection);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(()=>activePage==='studentDashboard'&&(studentGoogleCallbackPending()||legacyLinkPending()));
   // Presentation-layer gate only; server-side authorization remains independent.
@@ -191,6 +197,8 @@ const MainApp: React.FC = () => {
   useEffect(() => {
     const handleLocationChange = () => {
       setActivePage(readPageFromLocation());
+      setAboutPanel(readAboutPanel());
+      setShowPolity(readPolitySection());
       setSelectedClassForTests(readTestClassFilter());
       setSelectedExam(readExamFilter());
       setSelectedAffairsSection(readAffairsSection());
@@ -220,6 +228,7 @@ const MainApp: React.FC = () => {
       return;
     }
 
+    if(pageId==='polity'){pageId='materials';filterClass='polity';}
     const targetPage = VALID_PAGES.includes(pageId as PageId) ? (pageId as PageId) : 'home';
     setActivePage(targetPage);
     const targetPath = `${basePath}${pageToPath[targetPage]}`;
@@ -231,8 +240,11 @@ const MainApp: React.FC = () => {
     if (targetPage === 'exams') setSelectedExam(examFilter);
     const affairsFilter=targetPage==='affairs'&&filterClass&&affairsSections.includes(filterClass)?filterClass:'daily';
     if(targetPage==='affairs')setSelectedAffairsSection(affairsFilter);
-    const destination = testExam ? targetPath + '?exam=' + encodeURIComponent(testExam) : testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPage==='affairs'?targetPath+'?section='+encodeURIComponent(affairsFilter):targetPath;
-    if (targetPage==='tests'||targetPage==='studentDashboard'||targetPage==='exams'||targetPage==='affairs' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
+    const nextAboutPanel=targetPage==='about'&&filterClass&&aboutPanels.includes(filterClass)?filterClass:'overview';
+    if(targetPage==='about')setAboutPanel(nextAboutPanel);
+    if(targetPage==='materials')setShowPolity(filterClass==='polity');
+    const destination = testExam ? targetPath + '?exam=' + encodeURIComponent(testExam) : testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPage==='affairs'?targetPath+'?section='+encodeURIComponent(affairsFilter):targetPage==='about'?targetPath+'?section='+encodeURIComponent(nextAboutPanel):targetPage==='materials'&&filterClass==='polity'?targetPath+'?section=polity':targetPath;
+    if (targetPage==='about'||targetPage==='materials'||targetPage==='tests'||targetPage==='studentDashboard'||targetPage==='exams'||targetPage==='affairs' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
     if(targetPage==='affairs')setAffairsRoute(window.location.search);
     if(targetPage==='studentDashboard')window.dispatchEvent(new Event('ksol:student-panel'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -320,7 +332,7 @@ const MainApp: React.FC = () => {
                   {[
                     { title: language === 'en' ? 'School Learning · Classes 6–12' : 'विद्यालयी शिक्षा · कक्षा 6–12', detail: language === 'en' ? 'Class-wise syllabus, chapter notes and learning resources.' : 'कक्षावार पाठ्यक्रम, अध्यायवार नोट्स और अध्ययन सामग्री।', icon: BookOpen, action: 'classes', tone: 'sky' },
                     { title: language === 'en' ? 'Social Science' : 'सामाजिक विज्ञान', detail: language === 'en' ? 'History, Geography, Political Science and Economics.' : 'इतिहास, भूगोल, राजनीति विज्ञान और अर्थशास्त्र।', icon: Landmark, action: 'materials', tone: 'teal' },
-                    { title: language === 'en' ? 'Indian Constitution' : 'भारतीय संविधान', detail: language === 'en' ? 'Constitutional articles, rights, institutions and polity.' : 'संवैधानिक अनुच्छेद, अधिकार, संस्थाएँ और राजव्यवस्था।', icon: ShieldCheck, action: 'polity', tone: 'amber' },
+
                     { title: language === 'en' ? 'Competitive Exams' : 'प्रतियोगी परीक्षाएँ', detail: language === 'en' ? 'UGC NET, HTET, CTET and teacher recruitment practice.' : 'UGC NET, HTET, CTET और शिक्षक भर्ती परीक्षा अभ्यास।', icon: GraduationCap, action: 'exams', tone: 'indigo' },
                   ].map((course) => (
                     <button key={course.title} onClick={() => navigateTo(course.action)} className="group text-left rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:-translate-y-1 hover:border-sky-300 hover:shadow-md transition-all">
@@ -579,24 +591,12 @@ const MainApp: React.FC = () => {
               onBackHome={() => navigateTo('home')}
             />
             <StudyMaterialsView initialClass={selectedClassForMaterials} />
-          </div>
-        )}
-
-        {/* ==================== PAGE 6: POLITY & CONSTITUTION (संविधान / राजनीति) ==================== */}
-        {activePage === 'polity' && (
-          <div>
-            <PageHeaderBanner
-              titleEn="Indian Constitution & Political Science Corner"
-              titleHi="भारतीय संविधान एवं राजनीति विज्ञान केंद्र"
-              subtitleEn="Interactive Preamble explorer, Fundamental Rights, Articles, Democratic Politics, and General Civic Awareness."
-              subtitleHi="संविधान की प्रस्तावना, मौलिक अधिकार, महत्वपूर्ण अनुच्छेद, लोकतांत्रिक राजनीति और नागरिक जागरूकता।"
-              badgeEn="Civics & Constitutional Law"
-              badgeHi="संविधान व नागरिक शास्त्र"
-              icon={Landmark}
-              onBackHome={() => navigateTo('home')}
-            />
-            <ConstitutionCorner onStartQuiz={() => navigateTo('tests')} />
-            <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView siteLogo={siteLogo} /></Suspense>
+            <section className="mx-auto max-w-7xl px-3 py-4 sm:px-6">
+              <details open={showPolity} className="rounded-xl border border-sky-200 bg-white">
+                <summary className="cursor-pointer px-4 py-3 text-sm font-bold text-sky-900">{language==='en'?'Social Science & Political Science: Constitution Resources':'सामाजिक विज्ञान एवं राजनीति विज्ञान: संविधान अध्ययन सामग्री'}</summary>
+                <ConstitutionCorner onStartQuiz={() => navigateTo('tests')} />
+              </details>
+            </section>
           </div>
         )}
 
@@ -631,45 +631,28 @@ const MainApp: React.FC = () => {
           </div>
         )}
 
-        {/* Shared About & Support hub; both legacy URLs keep their own entry panel. */}
-        {(activePage === 'about' || activePage === 'contact') && (
+        {/* Independent About and Support hubs. */}
+        {activePage === 'about' && (
           <div>
-            <PageHeaderBanner
-              titleEn="About & Support"
-              titleHi="परिचय एवं सहायता केंद्र"
-              subtitleEn="Learn about Krishan Sir Online Learning, contact the educator, and find academic or account support."
-              subtitleHi="कृष्ण सर ऑनलाइन लर्निंग का परिचय, शिक्षक से संपर्क तथा शैक्षणिक और खाता सहायता प्राप्त करें।"
-              badgeEn="Learning & Support"
-              badgeHi="शिक्षा एवं सहायता"
-              icon={HelpCircle}
-              onBackHome={() => navigateTo('home')}
-            />
-            <nav aria-label={language === 'en' ? 'About and support sections' : 'परिचय एवं सहायता अनुभाग'} className="mx-auto max-w-7xl px-3 pt-3 sm:px-6">
-              <div className="grid grid-cols-2 gap-2 rounded-xl border border-sky-100 bg-white p-2 sm:grid-cols-5">
-                {[
-                  {id:'about',en:'About Educator',hi:'शिक्षक परिचय'},
-                  {id:'contact',en:'Contact & Doubts',hi:'संपर्क व शंका'},
-                  {id:'help',en:'Help & FAQ',hi:'सहायता व प्रश्नोत्तर'},
-                  {id:'feedback',en:'Feedback',hi:'सुझाव'},
-                  {id:'grievance',en:'Grievance',hi:'शिकायत'}
-                ].map(item=><button key={item.id} type="button" aria-current={activePage===item.id?'page':undefined} onClick={()=>navigateTo(item.id)} className={'min-h-10 rounded-lg border px-2 py-2 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-700 sm:text-sm '+(activePage===item.id?'border-sky-900 bg-sky-900 text-white':'border-slate-200 bg-slate-50 text-sky-900 hover:bg-sky-100')}>{language==='en'?item.en:item.hi}</button>)}
-              </div>
+            <PageHeaderBanner titleEn="About KSOL" titleHi="KSOL का परिचय" subtitleEn="Free online education, educator profile and learning opportunities." subtitleHi="निःशुल्क ऑनलाइन शिक्षा, शिक्षक परिचय और अध्ययन के अवसर।" badgeEn="Krishan Sir Online Learning" badgeHi="कृष्ण सर ऑनलाइन लर्निंग" icon={GraduationCap} onBackHome={() => navigateTo('home')} />
+            <nav aria-label={language==='en'?'About sections':'परिचय अनुभाग'} className="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-3 pt-3 sm:grid-cols-3 sm:px-6 lg:grid-cols-6">
+              {[{id:'overview',en:'About KSOL',hi:'KSOL परिचय'},{id:'educator',en:'Educator',hi:'शिक्षक परिचय'},{id:'mission',en:'Vision & Mission',hi:'दृष्टि एवं उद्देश्य'},{id:'facilities',en:'Facilities',hi:'सुविधाएँ'},{id:'achievements',en:'Achievements',hi:'उपलब्धियाँ'},{id:'team',en:'Academic Team',hi:'शैक्षणिक टीम'}].map(item=><button key={item.id} type="button" aria-current={aboutPanel===item.id?'page':undefined} onClick={()=>navigateTo('about',item.id)} className={'min-h-10 rounded-lg border px-2 py-2 text-xs font-semibold '+(aboutPanel===item.id?'border-sky-900 bg-sky-900 text-white':'border-slate-200 bg-white text-sky-900 hover:bg-sky-50')}>{language==='en'?item.en:item.hi}</button>)}
             </nav>
-            {activePage === 'about' ? <>
-              <section className="mx-auto grid max-w-7xl gap-3 px-3 pt-3 sm:grid-cols-2 sm:px-6">
-                <div className="rounded-xl border border-slate-200 bg-white p-4">
-                  <h2 className="text-sm font-bold text-sky-900">{language==='en'?'Vision & Mission':'दृष्टि एवं उद्देश्य'}</h2>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{language==='en'?'Accessible, free learning resources and practice for school students and competitive exam learners.':'विद्यालयी विद्यार्थियों तथा प्रतियोगी परीक्षार्थियों के लिए सुलभ, निःशुल्क अध्ययन सामग्री और अभ्यास।'}</p>
-                </div>
-                <div className="rounded-xl border border-slate-200 bg-white p-4">
-                  <h2 className="text-sm font-bold text-sky-900">{language==='en'?'Learning Facilities':'शैक्षणिक सुविधाएँ'}</h2>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {[{id:'classes',en:'Classes',hi:'कक्षाएँ'},{id:'materials',en:'Study Materials',hi:'अध्ययन सामग्री'},{id:'tests',en:'Online Tests',hi:'ऑनलाइन टेस्ट'},{id:'exams',en:'Competitive Exams',hi:'प्रतियोगी परीक्षाएँ'},{id:'affairs',en:'Current Affairs',hi:'करेंट अफेयर्स'}].map(item=><button key={item.id} type="button" onClick={()=>navigateTo(item.id)} className="rounded-md bg-sky-50 px-2 py-1.5 text-xs font-semibold text-sky-900 hover:bg-sky-100">{language==='en'?item.en:item.hi}</button>)}
-                  </div>
-                </div>
-              </section>
-              <AboutTeacher />
-            </> : <ContactSection />}
+            {(aboutPanel==='overview'||aboutPanel==='mission'||aboutPanel==='facilities'||aboutPanel==='team')&&<section className="mx-auto grid max-w-7xl gap-3 px-3 py-4 sm:grid-cols-2 sm:px-6">
+              {(aboutPanel==='overview'||aboutPanel==='mission')&&<div className="rounded-xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-bold text-sky-900">{language==='en'?'Vision & Mission':'दृष्टि एवं उद्देश्य'}</h2><p className="mt-2 text-sm leading-relaxed text-slate-600">{language==='en'?'Accessible, free bilingual learning resources and practice for school students and competitive exam learners.':'विद्यालयी विद्यार्थियों तथा प्रतियोगी परीक्षार्थियों के लिए सुलभ, निःशुल्क द्विभाषी अध्ययन सामग्री और अभ्यास।'}</p></div>}
+              {(aboutPanel==='overview'||aboutPanel==='facilities')&&<div className="rounded-xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-bold text-sky-900">{language==='en'?'Learning Facilities':'शैक्षणिक सुविधाएँ'}</h2><div className="mt-3 flex flex-wrap gap-2">{[{id:'classes',en:'Classes',hi:'कक्षाएँ'},{id:'materials',en:'Study Materials',hi:'अध्ययन सामग्री'},{id:'tests',en:'Online Tests',hi:'ऑनलाइन टेस्ट'},{id:'exams',en:'Competitive Exams',hi:'प्रतियोगी परीक्षाएँ'},{id:'affairs',en:'Current Affairs',hi:'करेंट अफेयर्स'}].map(item=><button key={item.id} type="button" onClick={()=>navigateTo(item.id)} className="rounded-md bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-900 hover:bg-sky-100">{language==='en'?item.en:item.hi}</button>)}</div></div>}
+              {aboutPanel==='team'&&<div className="rounded-xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-bold text-sky-900">{language==='en'?'Academic Team':'शैक्षणिक टीम'}</h2><p className="mt-2 text-sm text-slate-700">{TEACHER_INFO.name} · {TEACHER_INFO.designation}</p><button type="button" onClick={()=>navigateTo('about','educator')} className="mt-3 rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white">{language==='en'?'View educator profile':'शिक्षक परिचय देखें'}</button></div>}
+            </section>}
+            {(aboutPanel==='overview'||aboutPanel==='educator'||aboutPanel==='achievements')&&<AboutTeacher />}
+          </div>
+        )}
+        {activePage === 'contact' && (
+          <div>
+            <PageHeaderBanner titleEn="Support Centre" titleHi="सहायता केंद्र" subtitleEn="Contact us for academic questions, account help, exam issues and feedback." subtitleHi="शैक्षणिक प्रश्न, खाता सहायता, परीक्षा समस्या एवं सुझाव के लिए संपर्क करें।" badgeEn="Student & Teacher Support" badgeHi="विद्यार्थी एवं शिक्षक सहायता" icon={HelpCircle} onBackHome={()=>navigateTo('home')} />
+            <nav aria-label={language==='en'?'Support services':'सहायता सेवाएँ'} className="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-3 py-3 sm:grid-cols-3 sm:px-6">
+              {[{id:'help',en:'Technical Help & FAQ',hi:'तकनीकी सहायता व प्रश्नोत्तर'},{id:'examPolicy',en:'Exam & Result Support',hi:'परीक्षा एवं परिणाम सहायता'},{id:'feedback',en:'Feedback & Suggestions',hi:'सुझाव एवं प्रतिक्रिया'},{id:'grievance',en:'Complaint / Grievance',hi:'शिकायत निवारण'},{id:'accessibility',en:'Accessibility Support',hi:'सुगम्यता सहायता'}].map(item=><button key={item.id} type="button" onClick={()=>navigateTo(item.id)} className="min-h-10 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-sky-900 hover:bg-sky-100 sm:text-sm">{language==='en'?item.en:item.hi}</button>)}
+            </nav>
+            <ContactSection />
           </div>
         )}
 
@@ -729,10 +712,11 @@ const MainApp: React.FC = () => {
 
                   <button
                     onClick={() => navigateTo('about')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${activePage === 'about' || activePage === 'contact' ? 'bg-sky-900 text-white border-sky-900' : 'bg-white hover:bg-slate-200 text-slate-800 border-slate-200'}`}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${activePage === 'about' ? 'bg-sky-900 text-white border-sky-900' : 'bg-white hover:bg-slate-200 text-slate-800 border-slate-200'}`}
                   >
-                    {language === 'en' ? 'About & Support' : 'परिचय एवं सहायता'}
+                    {language === 'en' ? 'About' : 'परिचय'}
                   </button>
+                  <button onClick={()=>navigateTo('contact')} className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${activePage==='contact'?'bg-sky-900 text-white border-sky-900':'bg-white hover:bg-slate-200 text-slate-800 border-slate-200'}`}>{language==='en'?'Support':'सहायता'}</button>
                 </div>
               </div>
             </div>
