@@ -65,7 +65,7 @@ jobs:
             }
             await legalPage.goto(base+'/privacy-policy/');
             await legalPage.getByRole('heading',{name:'Privacy Policy',exact:true}).waitFor();
-            await legalPage.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'हिन्दी',exact:true}).click();
+            await legalPage.getByRole('button',{name:'Switch to Hindi',exact:true}).click();
             await legalPage.getByRole('heading',{name:'गोपनीयता नीति',exact:true}).waitFor();
             await legalContext.close();
             for (const width of [1440,390]) {
@@ -79,7 +79,7 @@ jobs:
                 if (url.hostname !== 'catalogue-fixture.invalid') return route.abort();
                 const headers = {'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS','content-type':'application/json'};
                 if (route.request().method() === 'OPTIONS') return route.fulfill({status:204,headers});
-                if (url.pathname.endsWith('/rpc/start_test_attempt')) { starts++; return route.fulfill({status:403,headers,body:'{}'}); }
+                if ((url.pathname.endsWith('/rpc/start_test_attempt') || url.pathname.endsWith('/rpc/start_test_attempt_with_draft'))) { starts++; return route.fulfill({status:403,headers,body:'{}'}); }
                 const catalogue = url.pathname === '/rest/v1/tests';
                 return route.fulfill({status:catalogue && failCatalogue ? 503 : 200,headers,body:JSON.stringify(catalogue ? (failCatalogue ? {message:'Fixture unavailable'} : fixtures) : [])});
               });
@@ -92,13 +92,19 @@ jobs:
               assert.equal(await scope.getByText('KRISHAN SIR ONLINE LEARNING',{exact:true}).count(),0,'Repeated branding removed');
               assert.equal(await scope.getByText('Browse published tests. Sign in to attempt tests for your class.',{exact:true}).count(),0,'Repeated subtitle removed');
               if (width < 480) {
-                const nav = page.getByRole('navigation',{name:'Main navigation'});
-                for (const name of ['Toggle navigation','Search','Teacher Management','Student Login']) {
-                  const control = nav.getByRole('button',{name,exact:true});
+                for (const name of ['Navigation menu','Search','Switch to Hindi','Student Login']) {
+                  const control = page.getByRole('button',{name,exact:true});
                   await control.waitFor();
                   const bounds = await control.boundingBox();
                   assert.ok(bounds && bounds.x >= -1 && bounds.x+bounds.width <= width+1, name+' must fit within the mobile viewport');
                 }
+                await page.getByRole('button',{name:'Navigation menu',exact:true}).click();
+                const nav = page.getByRole('navigation',{name:'Main navigation'});
+                const teacher = nav.getByRole('button',{name:'Teacher Portal',exact:true});
+                await teacher.waitFor();
+                const teacherBounds = await teacher.boundingBox();
+                assert.ok(teacherBounds && teacherBounds.x >= -1 && teacherBounds.x+teacherBounds.width <= width+1, 'Teacher Portal must fit within the mobile viewport');
+                await page.getByRole('button',{name:'Navigation menu',exact:true}).click();
               }
               assert.equal(await page.getByRole('heading',{name:'Online Tests & Practice Portal',exact:true}).count(),0,'Duplicate banner heading removed');
               assert.equal(await page.getByText('Attempt available online tests and practice questions with the dedicated test engine.',{exact:true}).count(),0,'Duplicate subtitle removed');
@@ -107,7 +113,7 @@ jobs:
               assert.equal(await scope.getByRole('button',{name:'CBT Mode',exact:true}).count(),0,'CBT controls are exam-only');
               await scope.getByText('14 tests',{exact:true}).waitFor();
               const search = scope.getByRole('textbox',{name:'Search tests',exact:true});
-              const classFilter = scope.getByRole('combobox',{name:'Filter by class',exact:true});
+              const classFilter = scope.getByRole('combobox',{name:'Filter by class or exam',exact:true});
               assert.equal(await classFilter.inputValue(),'all');
               assert.equal(await scope.getByRole('heading',{name:/^Fixture test /}).count(),12);
               await scope.getByRole('button',{name:'Next',exact:true}).click();
@@ -194,7 +200,7 @@ jobs:
                   finalized++;
                   return send({...makeAttempt(1,'submitted',1),id:'fixture-attempt',expires_at:expiry});
                 }
-                if (url.pathname.endsWith('/rpc/start_test_attempt')) {
+                if ((url.pathname.endsWith('/rpc/start_test_attempt') || url.pathname.endsWith('/rpc/start_test_attempt_with_draft'))) {
                   const body = route.request().postDataJSON();
                   starts.push(body.p_test_id);
                   if(flow==='server-error') return route.fulfill({status:400,headers,body:JSON.stringify({code:'P0001',message:'Attempt limit reached'})});

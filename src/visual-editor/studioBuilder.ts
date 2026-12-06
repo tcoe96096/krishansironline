@@ -1,5 +1,5 @@
-export type StudioTemplate = 'blank' | 'landing' | 'course' | 'article';
-export type StudioTheme = 'original' | 'ocean' | 'forest' | 'sunset' | 'slate';
+export type StudioTemplate = 'blank' | 'landing' | 'course' | 'article' | 'resources' | 'examguide' | 'noticeboard' | 'faqpage';
+export type StudioTheme = 'original' | 'ocean' | 'forest' | 'sunset' | 'slate' | 'ruby' | 'indigo' | 'gold' | 'teal';
 
 export type StudioDraftPage = {
   id: string;
@@ -16,13 +16,63 @@ export const STUDIO_THEMES: Record<StudioTheme, { label: string; primary: string
   forest: { label: 'Forest Green', primary: '#166534', accent: '#65a30d', surface: '#f0fdf4' },
   sunset: { label: 'Sunset Coral', primary: '#9a3412', accent: '#ea580c', surface: '#fff7ed' },
   slate: { label: 'Modern Slate', primary: '#334155', accent: '#7c3aed', surface: '#f8fafc' },
+  ruby: { label: 'Ruby Red', primary: '#9f1239', accent: '#dc2626', surface: '#fff1f2' },
+  indigo: { label: 'Royal Indigo', primary: '#3730a3', accent: '#7c3aed', surface: '#eef2ff' },
+  gold: { label: 'Academic Gold', primary: '#854d0e', accent: '#b45309', surface: '#fffbeb' },
+  teal: { label: 'Emerald Teal', primary: '#115e59', accent: '#0f766e', surface: '#f0fdfa' },
 };
+
+export type StudioColourPalette = { primary: string; accent: string; surface: string };
+export function safeStudioPalette(value: unknown): StudioColourPalette | null {
+  if (!value || typeof value !== 'object') return null;
+  const input = value as Partial<StudioColourPalette>;
+  const hex = (colour: unknown): colour is string => typeof colour === 'string' && /^#[0-9a-f]{6}$/i.test(colour);
+  if (!hex(input.primary) || !hex(input.accent) || !hex(input.surface)) return null;
+  return { primary: input.primary, accent: input.accent, surface: input.surface };
+}
+
+// Only validated hex values enter the stylesheet. Leave forms and protected controls alone.
+export function studioCustomPaletteCss(value: unknown): string {
+  const palette = safeStudioPalette(value);
+  if (!palette) return '';
+  return 'main{--studio-primary:' + palette.primary + ';--studio-accent:' + palette.accent + ';--studio-surface:' + palette.surface + ';background-color:var(--studio-surface);}' +
+    'main :is(h1,h2,h3):not(form *,[data-visual-editor-protected] *){color:var(--studio-primary);}' +
+    'main :is(section,article,blockquote,details)[data-builder-component-id]{border-color:var(--studio-accent);}';
+}
+
+export const STUDIO_FONT_FAMILIES = {
+  system: 'system-ui, sans-serif',
+  arial: 'Arial, sans-serif',
+  serif: 'Georgia, serif',
+  hindi: '"Noto Sans Devanagari", "Mangal", "Nirmala UI", sans-serif',
+  mono: 'ui-monospace, Consolas, monospace',
+} as const;
+
+export type StudioTypography = {
+  fontFamily?: keyof typeof STUDIO_FONT_FAMILIES;
+  lineHeight?: number;
+  letterSpacing?: number;
+  fontStyle?: 'normal' | 'italic';
+};
+
+export function applyStudioTypography(node: HTMLElement, style: StudioTypography) {
+  if (style.fontFamily && Object.prototype.hasOwnProperty.call(STUDIO_FONT_FAMILIES, style.fontFamily)) {
+    node.style.fontFamily = STUDIO_FONT_FAMILIES[style.fontFamily];
+  }
+  if (typeof style.lineHeight === 'number' && Number.isFinite(style.lineHeight)) node.style.lineHeight = String(Math.max(1, Math.min(2.5, style.lineHeight)));
+  if (typeof style.letterSpacing === 'number' && Number.isFinite(style.letterSpacing)) node.style.letterSpacing = Math.max(-1, Math.min(5, style.letterSpacing)) + 'px';
+  if (style.fontStyle === 'normal' || style.fontStyle === 'italic') node.style.fontStyle = style.fontStyle;
+}
 
 export const STUDIO_TEMPLATES: { value: StudioTemplate; label: string }[] = [
   { value: 'blank', label: 'Blank Page' },
   { value: 'landing', label: 'Landing Page' },
   { value: 'course', label: 'Course / Lesson' },
   { value: 'article', label: 'Article / Notes' },
+  { value: 'resources', label: 'Study Resource Hub' },
+  { value: 'examguide', label: 'Exam Preparation Guide' },
+  { value: 'noticeboard', label: 'Announcements / Notices' },
+  { value: 'faqpage', label: 'Help / FAQ Page' },
 ];
 
 export function normalizeStudioSlug(text: string): string {
@@ -36,7 +86,7 @@ export function isStudioPage(value: unknown): value is StudioDraftPage {
     && typeof page.slug === 'string' && page.id === 'custom-' + page.slug
     && typeof page.title === 'string' && page.title.length <= 120
     && typeof page.description === 'string' && page.description.length <= 600
-    && ['blank','landing','course','article'].includes(String(page.template));
+    && STUDIO_TEMPLATES.some(template => template.value === page.template);
 }
 
 export function parseStudioPages(value: unknown): StudioDraftPage[] {
@@ -59,17 +109,43 @@ function escapeHtml(text: string): string {
   });
 }
 
+export function studioTemplateSections(template: StudioTemplate): { tag: 'section' | 'article'; title: string; description: string }[] {
+  const section = (title: string, description: string) => ({ tag: 'section' as const, title, description });
+  switch (template) {
+    case 'course': return [section('Course overview','Add lesson outlines, documents and video learning resources.')];
+    case 'article': return [{ tag: 'article', title: 'Introduction', description: 'Add notes, references, quotations and reading materials.' }];
+    case 'landing': return [section('Explore the content','Design hero sections, feature cards and calls to action.')];
+    case 'resources': return [
+      section('Study materials','Add chapter notes, worksheets and reference documents.'),
+      section('Video lessons','Add instructional videos and supporting resources.'),
+      section('Practice resources','Add practice questions and revision material.'),
+    ];
+    case 'examguide': return [
+      section('Exam overview','Add exam information and eligibility guidance.'),
+      section('Syllabus and study plan','Add topics, preparation milestones and recommended reading.'),
+      section('Practice and revision','Add practice resources and revision tips.'),
+    ];
+    case 'noticeboard': return [
+      section('Latest announcements','Add dated announcements and important updates.'),
+      section('Upcoming events','Add dates and event information.'),
+      section('Important notices','Add notices and related documents.'),
+    ];
+    case 'faqpage': return [
+      section('Getting started','Add common questions and answers using FAQ components.'),
+      section('Study materials and tests','Add guidance about learning resources and assessments.'),
+      section('Help and support','Add support information and helpful links.'),
+    ];
+    default: return [section('Start designing','Choose Components to build your custom page.')];
+  }
+}
+
 /** Generates a static same-origin srcDoc preview. This is NOT a public route. */
 export function studioPagePreviewHtml(page: StudioDraftPage): string {
   const title = escapeHtml(page.title);
   const description = escapeHtml(page.description || 'Build this page using floating components.');
-  const section = page.template === 'course'
-    ? '<section><h2>Course overview</h2><p>Add lesson outlines, documents and video learning resources.</p></section>'
-    : page.template === 'article'
-      ? '<article><h2>Introduction</h2><p>Add notes, references, quotations and reading materials.</p></article>'
-      : page.template === 'landing'
-        ? '<section><h2>Explore the content</h2><p>Design hero sections, feature cards and calls to action.</p></section>'
-        : '<section><h2>Start designing</h2><p>Choose Components to build your custom page.</p></section>';
+  const section = studioTemplateSections(page.template).map(item =>
+    '<' + item.tag + '><h2>' + escapeHtml(item.title) + '</h2><p>' + escapeHtml(item.description) + '</p></' + item.tag + '>'
+  ).join('');
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<title>' + title + ' (Draft)</title><style>*,*:before,*:after{box-sizing:border-box}'
     + 'body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f8fafc;color:#1e293b}'
@@ -106,4 +182,179 @@ export function studioYouTubeEmbed(value: string): string | null {
   }
   if (!id || !/^[\w-]{11}$/.test(id)) return null;
   return 'https://www.youtube-nocookie.com/embed/' + id;
+}
+
+
+/** Shared editor/public rendering of structured content blocks. No HTML injection. */
+export function renderStructuredStudioBlock(doc: Document, item: { kind: string; text: string; subtitle?: string; url?: string }): HTMLElement | null {
+  if (!['list','table','progress','featuregrid','resource','columns','container'].includes(item.kind)) return null;
+  const make = (tag: string, text: string, css = '') => {
+    const node = doc.createElement(tag);
+    node.textContent = text.slice(0, 2000);
+    node.style.cssText = css;
+    return node;
+  };
+  const section = make('section', '', 'margin:16px 0;padding:18px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;min-width:0;overflow-wrap:anywhere;');
+  section.dataset.studioBlockKind = item.kind;
+  if (item.kind !== 'columns') section.appendChild(make('h3', item.text, 'font-size:20px;font-weight:700;color:#0b3979;margin:0 0 12px;'));
+  const lines = (item.subtitle || '').slice(0,2000).split('\n').map(line => line.trim()).filter(Boolean).slice(0,20);
+  if (item.kind === 'container') {
+    const slot = make('div', '', 'display:flex;flex-direction:column;flex-wrap:wrap;gap:12px;min-height:48px;min-width:0;');
+    slot.dataset.studioContainerSlot = 'true';
+    section.appendChild(slot);
+  } else if (item.kind === 'columns') {
+    const container = make('div', '', 'display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;');
+    container.dataset.studioFlexContainer = 'true';
+    [item.text, item.subtitle || 'Second column'].forEach(text => {
+      const column = make('div', text, 'flex:1 1 180px;min-width:0;padding:14px;background:#f8fafc;border:1px solid #dbeafe;border-radius:10px;white-space:pre-wrap;line-height:1.7;');
+      container.appendChild(column);
+    });
+    section.appendChild(container);
+  } else if (item.kind === 'list') {
+    const list = make('ul', '', 'padding-left:24px;list-style:disc;line-height:1.8;');
+    lines.forEach(line => list.appendChild(make('li', line)));
+    section.appendChild(list);
+  } else if (item.kind === 'table') {
+    const wrapper = make('div', '', 'overflow-x:auto;');
+    const table = make('table', '', 'border-collapse:collapse;width:100%;font-size:14px;text-align:left;');
+    table.setAttribute('aria-label', item.text.slice(0,200));
+    const head = doc.createElement('thead'), body = doc.createElement('tbody');
+    const columns = (lines[0] || 'Topic | Details').split('|').slice(0,6);
+    const addRow = (target: HTMLElement, values: string[], header: boolean) => {
+      const row = doc.createElement('tr');
+      columns.forEach((_, index) => {
+        const cell = make(header ? 'th' : 'td', (values[index] || '').trim(), 'border:1px solid #cbd5e1;padding:9px;' + (header ? 'background:#eff6ff;font-weight:700;' : ''));
+        if (header) cell.setAttribute('scope','col');
+        row.appendChild(cell);
+      });
+      target.appendChild(row);
+    };
+    addRow(head, columns, true);
+    lines.slice(1).forEach(line => addRow(body, line.split('|'), false));
+    table.append(head,body); wrapper.appendChild(table); section.appendChild(wrapper);
+  } else if (item.kind === 'progress') {
+    const raw = Number(lines[0]);
+    const value = Number.isFinite(raw) ? Math.max(0,Math.min(100,raw)) : 0;
+    const progress = doc.createElement('progress'); progress.max = 100; progress.value = value;
+    progress.setAttribute('aria-label', item.text.slice(0,200));
+    progress.style.cssText = 'display:block;width:100%;height:20px;accent-color:var(--studio-accent,#0d9488);';
+    section.append(make('p', value + '%', 'font-weight:700;margin:4px 0;'),progress);
+    if (lines.length > 1) section.appendChild(make('p',lines.slice(1).join(' '),'font-size:14px;margin-top:8px;'));
+  } else if (item.kind === 'featuregrid') {
+    const grid = make('div','','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;');
+    grid.dataset.studioFeatureGrid = 'true';
+    lines.slice(0,12).forEach(line => {
+      const [heading,...details] = line.split('|');
+      const card = make('div','','padding:14px;border:1px solid #dbeafe;border-radius:10px;background:#f8fafc;');
+      card.append(make('strong',heading.trim()),make('p',details.join('|').trim(),'font-size:14px;margin-top:8px;line-height:1.6;'));
+      grid.appendChild(card);
+    });
+    section.appendChild(grid);
+  } else {
+    if (item.subtitle) section.appendChild(make('p',item.subtitle,'line-height:1.7;margin-bottom:12px;'));
+    const url = safeStudioMediaUrl(item.url || '');
+    if (url) {
+      const link = doc.createElement('a'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.textContent = 'Open resource'; link.style.cssText = 'display:inline-block;background:#0b3979;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;';
+      section.appendChild(link);
+    } else section.appendChild(make('p','HTTPS resource URL required.','color:#64748b;font-size:13px;'));
+  }
+  return section;
+}
+
+
+export type StudioMediaLayout = { widthPercent?: number; maxHeight?: number; fit?: 'contain' | 'cover' };
+export function applyStudioMediaLayout(node: HTMLElement, layout: StudioMediaLayout | undefined) {
+  if (!layout || typeof layout !== 'object') return;
+  if (typeof layout.widthPercent === 'number' && Number.isFinite(layout.widthPercent)) {
+    node.style.width = Math.max(20, Math.min(100, layout.widthPercent)) + '%';
+    node.style.maxWidth = '100%';
+  }
+  if (typeof layout.maxHeight === 'number' && Number.isFinite(layout.maxHeight)) {
+    node.style.maxHeight = Math.max(100, Math.min(900, layout.maxHeight)) + 'px';
+  }
+  if (layout.fit === 'contain' || layout.fit === 'cover') node.style.objectFit = layout.fit;
+}
+
+
+export type StudioDevice = 'desktop' | 'tablet' | 'mobile';
+export type StudioResponsiveRule = { width?: number; padding?: number; gap?: number; align?: 'left' | 'center' | 'right'; columns?: number; hidden?: boolean; position?: 'start' | 'center' | 'end'; direction?: 'row' | 'column'; justify?: 'start' | 'center' | 'end' | 'space-between'; crossAlign?: 'start' | 'center' | 'end' | 'stretch'; wrap?: 'wrap' | 'nowrap' };
+export type StudioResponsiveLayout = Partial<Record<StudioDevice, StudioResponsiveRule>>;
+
+// CSS is scoped to an exact editor-owned component ID. Values are bounded;
+// media queries use the actual iframe/browser viewport, not editor zoom.
+export function attachStudioResponsiveLayout(node: HTMLElement, id: string, layout?: StudioResponsiveLayout) {
+  if (!/^builder-[a-z0-9-]{5,100}$/i.test(id) || !layout || typeof layout !== 'object') return;
+  const style = node.ownerDocument.createElement('style');
+  style.dataset.studioResponsiveLayout = id;
+  const selector = '[data-builder-component-id="' + id + '"]';
+  const queries: Record<StudioDevice,string> = {desktop:'(min-width:1024px)',tablet:'(min-width:600px) and (max-width:1023px)',mobile:'(max-width:599px)'};
+  const bounded = (value: unknown, min: number, max: number) => typeof value === 'number' && Number.isFinite(value) ? Math.round(Math.max(min, Math.min(max,value))) : null;
+  style.textContent = (Object.keys(queries) as StudioDevice[]).map(device => {
+    const rule = layout[device];
+    if (!rule || typeof rule !== 'object') return '';
+    const width = bounded(rule.width,20,100), padding = bounded(rule.padding,0,80), gap = bounded(rule.gap,0,48), columns = bounded(rule.columns,1,4);
+    const properties: string[] = [];
+    if (width !== null) properties.push('width:'+width+'%!important','max-width:100%!important');
+    if (padding !== null) properties.push('padding:'+padding+'px!important');
+    if (gap !== null) properties.push('gap:'+gap+'px!important');
+    if (['left','center','right'].includes(String(rule.align))) properties.push('text-align:'+rule.align+'!important');
+    if (rule.position === 'start') properties.push('margin-left:0!important','margin-right:auto!important');
+    if (rule.position === 'center') properties.push('margin-left:auto!important','margin-right:auto!important');
+    if (rule.position === 'end') properties.push('margin-left:auto!important','margin-right:0!important');
+    if (rule.hidden === true) properties.push('display:none!important');
+    const flex: string[] = [];
+    if (rule.direction === 'row' || rule.direction === 'column') {
+      flex.push('flex-direction:'+rule.direction+'!important');
+      if (rule.direction === 'column') flex.push('--studio-column-basis:auto');
+    }
+    if (rule.justify === 'start' || rule.justify === 'center' || rule.justify === 'end' || rule.justify === 'space-between') flex.push('justify-content:'+({start:'flex-start',end:'flex-end',center:'center','space-between':'space-between'}[rule.justify])+'!important');
+    if (rule.crossAlign === 'start' || rule.crossAlign === 'center' || rule.crossAlign === 'end' || rule.crossAlign === 'stretch') flex.push('align-items:'+({start:'flex-start',end:'flex-end',center:'center',stretch:'stretch'}[rule.crossAlign])+'!important');
+    if (rule.wrap === 'wrap' || rule.wrap === 'nowrap') flex.push('flex-wrap:'+rule.wrap+'!important');
+    if (gap !== null) flex.push('gap:'+gap+'px!important');
+    const flexCss = selector+' > :is([data-studio-flex-container],[data-studio-container-slot]){'+flex.join(';')+';}'+selector+' > [data-studio-flex-container] > div{flex-basis:var(--studio-column-basis,180px);}';
+    const grid = selector+' > [data-studio-feature-grid]{'+(columns === null ? '' : 'grid-template-columns:repeat('+columns+',minmax(0,1fr))!important;')+(gap === null ? '' : 'gap:'+gap+'px!important;')+'}';
+    return '@media '+queries[device]+'{'+selector+'{'+properties.join(';')+';}'+grid+flexCss+'}';
+  }).join('');
+  if (style.textContent) node.ownerDocument.head.appendChild(style);
+}
+
+
+/** Only editor-owned, explicitly rendered containers may receive nested blocks. */
+export function findStudioContainerSlot(doc: Document, id: unknown): HTMLElement | null {
+  if (typeof id !== 'string' || !/^builder-[a-z0-9-]{5,100}$/i.test(id)) return null;
+  const container = doc.querySelector<HTMLElement>('[data-builder-component-id="'+id+'"][data-studio-block-kind="container"]');
+  return container?.querySelector<HTMLElement>(':scope > [data-studio-container-slot]') || null;
+}
+
+
+export type StudioComponentDesign = {
+  background?: string; foreground?: string; gradientEnd?: string; gradientAngle?: number;
+  borderColor?: string; borderWidth?: number; borderStyle?: 'solid' | 'dashed' | 'dotted';
+  radius?: number; shadow?: 'none' | 'soft' | 'medium' | 'strong';
+  padding?: number; marginTop?: number; marginBottom?: number; opacity?: number;
+};
+
+/** Allowlisted styles only; no arbitrary CSS or selectors in persisted data. */
+export function applyStudioComponentDesign(node: HTMLElement, design?: StudioComponentDesign) {
+  if (!design || typeof design !== 'object') return;
+  const hex = (value: unknown): value is string => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+  const bounded = (value: unknown, min: number, max: number) => typeof value === 'number' && Number.isFinite(value) ? Math.max(min,Math.min(max,value)) : null;
+  if (hex(design.background)) {
+    if (hex(design.gradientEnd)) node.style.backgroundImage = 'linear-gradient('+(bounded(design.gradientAngle,0,360) ?? 135)+'deg,'+design.background+','+design.gradientEnd+')';
+    else { node.style.backgroundImage = 'none'; node.style.backgroundColor = design.background; }
+  }
+  if (hex(design.foreground)) node.style.color = design.foreground;
+  if (hex(design.borderColor)) node.style.borderColor = design.borderColor;
+  const width = bounded(design.borderWidth,0,12);
+  if (width !== null) {
+    node.style.borderWidth = width+'px';
+    node.style.borderStyle = design.borderStyle === 'dashed' || design.borderStyle === 'dotted' ? design.borderStyle : 'solid';
+  }
+  const values = { borderRadius: bounded(design.radius,0,64), padding: bounded(design.padding,0,80), marginTop: bounded(design.marginTop,0,120), marginBottom: bounded(design.marginBottom,0,120) };
+  for (const [key,value] of Object.entries(values)) if (value !== null) node.style.setProperty(key.replace(/[A-Z]/g,letter=>'-'+letter.toLowerCase()),value+'px');
+  const opacity = bounded(design.opacity,20,100);
+  if (opacity !== null) node.style.opacity = String(opacity/100);
+  const shadows = {none:'none',soft:'0 4px 12px #0f172a18',medium:'0 8px 24px #0f172a26',strong:'0 16px 36px #0f172a40'};
+  if (design.shadow && Object.prototype.hasOwnProperty.call(shadows,design.shadow)) node.style.boxShadow = shadows[design.shadow];
 }

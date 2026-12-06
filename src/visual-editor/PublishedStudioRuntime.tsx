@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
-import { STUDIO_THEMES, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme } from './studioBuilder';
+import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
 
-type VisualComponent = { id: string; kind: string; text: string; subtitle?: string; parentSelector: string; url?: string; mediaPath?: string; effects?: StudioEffect };
-type VisualStyle = {
+type VisualComponent = { id: string; kind: string; text: string; subtitle?: string; parentSelector: string; parentContainerId?: string; url?: string; mediaPath?: string; altText?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; design?: StudioComponentDesign; effects?: StudioEffect };
+type VisualStyle = StudioTypography & {
   color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: string; effects?: StudioEffect;
   marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number;
 };
@@ -15,6 +15,8 @@ type VisualPayload = {
   pages?: Record<string, Record<string, VisualOverride>>;
   addedComponents?: Record<string, VisualComponent[]>;
   themes?: Record<string, StudioTheme>;
+  customPalettes?: Record<string, unknown>;
+  globalPalette?: unknown;
   customPages?: unknown;
 };
 
@@ -38,7 +40,9 @@ function renderComponent(doc: Document, item: VisualComponent, parent: Element):
   const title = item.text;
   const subtitle = (item.subtitle || '').slice(0, 2000);
   let element: HTMLElement;
-  switch (item.kind) {
+  const structured = renderStructuredStudioBlock(doc, item);
+  if (structured) element = structured;
+  else switch (item.kind) {
     case 'heading':
       element = make(doc, 'h2', title, 'font-size:28px;font-weight:800;color:#0b3979;margin:20px 0'); break;
     case 'text':
@@ -122,14 +126,26 @@ function renderComponent(doc: Document, item: VisualComponent, parent: Element):
     case 'card':
       element = make(doc, 'section', title + (subtitle ? ' · ' + subtitle : ''),
         'padding:22px;margin:16px 0;background:#f1f5f9;border-radius:16px;'); break;
-    case 'image':
-      // Editor's private storage path is not a public URL. Never expose it.
-      element = make(doc, 'div', title + ' · Media requires public delivery configuration',
-        'padding:24px;border:2px dashed #94a3b8;margin:16px 0;border-radius:12px;'); break;
+    case 'image': {
+      // Explicit public HTTPS URL only. Private library paths must never be published.
+      const url = !item.mediaPath ? safeStudioMediaUrl(item.url || '') : null;
+      if (url) {
+        const image = doc.createElement('img');
+        image.src = url; image.alt = (item.altText || title).slice(0,300); image.loading = 'lazy';
+        image.referrerPolicy = 'no-referrer';
+        image.style.cssText = 'display:block;max-width:100%;max-height:420px;object-fit:contain;border-radius:12px;margin:16px 0;';
+        element = image;
+      } else element = make(doc, 'div', title + ' · Media requires public delivery configuration',
+        'padding:24px;border:2px dashed #94a3b8;margin:16px 0;border-radius:12px;');
+      break;
+    }
     default:
       return;
   }
+  if (['image','video','pdf'].includes(item.kind)) applyStudioMediaLayout(element, item.mediaLayout);
+  applyStudioComponentDesign(element, item.design);
   element.dataset.builderComponentId = item.id;
+  attachStudioResponsiveLayout(element, item.id, item.responsive);
   applyStudioEffects(element, item.effects);
   parent.appendChild(element);
 }
@@ -156,7 +172,15 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
   };
   doc.querySelector('style[data-published-studio-theme]')?.remove();
   const name = visual.themes?.[pageId];
-  if (name && name !== 'original' && Object.prototype.hasOwnProperty.call(STUDIO_THEMES, name)) {
+  const customPalette = safeStudioPalette(visual.customPalettes?.[pageId]);
+  const globalPalette = (!name || name === 'original') ? safeStudioPalette(visual.globalPalette) : null;
+  const effectivePalette = customPalette || globalPalette;
+  if (effectivePalette) {
+    const style = doc.createElement('style');
+    style.setAttribute('data-published-studio-theme', customPalette ? 'custom' : 'global');
+    style.textContent = studioCustomPaletteCss(effectivePalette);
+    doc.head.appendChild(style);
+  } else if (name && name !== 'original' && Object.prototype.hasOwnProperty.call(STUDIO_THEMES, name)) {
     const theme = STUDIO_THEMES[name];
     const style = doc.createElement('style');
     style.setAttribute('data-published-studio-theme', name);
@@ -177,6 +201,7 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
     if (/^#[0-9a-f]{6}$/i.test(style.color)) node.style.color = style.color;
     if (/^#[0-9a-f]{6}$/i.test(style.backgroundColor)) node.style.backgroundColor = style.backgroundColor;
     node.style.fontSize = pixels(style.fontSize, 72);
+    applyStudioTypography(node, style);
     node.style.padding = pixels(style.padding, 80);
     node.style.marginTop = pixels(style.marginTop, 120);
     node.style.marginBottom = pixels(style.marginBottom, 120);
@@ -184,16 +209,18 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
     node.style.textAlign = ['left','center','right','justify'].includes(style.textAlign) ? style.textAlign : 'left';
     if (style.width > 0) node.style.width = pixels(style.width, 1400);
     if (style.minHeight > 0) node.style.minHeight = pixels(style.minHeight, 700);
-    if (/^(400|500|600|700|800|900)$/.test(style.fontWeight)) node.style.fontWeight = style.fontWeight;
+    if (/^(300|400|500|600|700|800|900)$/.test(style.fontWeight)) node.style.fontWeight = style.fontWeight;
     applyStudioEffects(node, style.effects);
   }
   const components = visual.addedComponents?.[pageId] || [];
   if (!Array.isArray(components)) return;
   // Only reconcile elements owned by the published studio overlay.
-  doc.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
-  components.slice(0, 100).forEach(item => {
+  doc.querySelectorAll('style[data-studio-responsive-layout]').forEach(node => node.remove());
+    doc.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
+  const limited = components.slice(0, 100).filter(Boolean);
+  [...limited.filter(item => !item.parentContainerId), ...limited.filter(item => !!item.parentContainerId)].forEach(item => {
     if (!item || !safeSelector(item.parentSelector)) return;
-    const parent = resolve(item.parentSelector);
+    const parent = item.parentContainerId && item.kind !== 'container' ? findStudioContainerSlot(doc, item.parentContainerId) : item.parentContainerId ? null : resolve(item.parentSelector);
     if (!parent || !scope.contains(parent) || protectedMarkup(parent)) return;
     renderComponent(doc, item, parent);
   });
@@ -227,6 +254,7 @@ export function PublishedStudioRuntime({ config, pageId }: { config: WebsiteConf
     apply();
     return () => {
       observer.disconnect();
+      document.querySelectorAll('style[data-studio-responsive-layout]').forEach(node => node.remove());
       document.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
       document.querySelector('style[data-published-studio-theme]')?.remove();
     };

@@ -40,6 +40,37 @@ try {
   const workspace = page.getByTestId('studio-editor-workspace');
   const propertiesPanel = page.locator('[data-visual-editor-ui="inspector-panel"]');
   await controls.waitFor({ timeout: 15000 });
+  // Docked workspace is the default. Full screen should not reload the page iframe.
+  assert.equal(await propertiesPanel.evaluate(element => getComputedStyle(element).position), 'relative');
+  const initialCanvas = await workspace.boundingBox();
+  const dockTools = await controls.boundingBox();
+  const dockInspector = await propertiesPanel.boundingBox();
+  assert.ok(initialCanvas && dockTools && dockInspector && dockTools.x + dockTools.width <= initialCanvas.x && initialCanvas.x + initialCanvas.width <= dockInspector.x, 'Docked panels must not overlay the desktop canvas.');
+  const studio = page.getByTestId('visual-studio-main');
+  await studio.getByRole('button', { name: 'Launch Full Screen Editor' }).click();
+  assert.equal(await studio.getAttribute('data-fullscreen'), 'true');
+  const expandedCanvas = await workspace.boundingBox();
+  assert.ok(expandedCanvas && expandedCanvas.width > initialCanvas.width, 'Full screen must increase available canvas width.');
+  await studio.getByRole('button', { name: 'Tablet', exact: true }).click();
+  assert.equal(await studio.getByRole('button', { name: 'Tablet', exact: true }).getAttribute('aria-pressed'), 'true');
+  assert.ok(await workspace.locator('iframe').evaluate(el => el.getBoundingClientRect().width <= 768));
+  assert.equal(await workspace.locator('iframe').evaluate(el => el.clientWidth), 768, 'Tablet viewport must remain 768 CSS pixels when fitted.');
+  await studio.getByRole('button', { name: 'Desktop', exact: true }).click();
+  const beforeZoom = await workspace.locator('iframe').evaluate(el => el.getBoundingClientRect().width);
+  await studio.getByRole('button', { name: 'Zoom in', exact: true }).click();
+  await studio.getByRole('button', { name: 'Reset zoom to fit' }).filter({ hasText: '110%' }).waitFor();
+  assert.ok(await workspace.locator('iframe').evaluate(el => el.getBoundingClientRect().width) > beforeZoom);
+  await studio.getByRole('button', { name: 'Reset zoom to fit' }).click();
+  await studio.getByRole('button', { name: 'Hide Tools', exact: true }).click();
+  assert.equal(await controls.isVisible(), false);
+  await studio.getByRole('button', { name: 'Hide Inspector', exact: true }).click();
+  assert.equal(await propertiesPanel.count(), 0);
+  await studio.getByRole('button', { name: 'Show Inspector', exact: true }).click();
+  await studio.getByRole('button', { name: 'Show Tools', exact: true }).click();
+  await page.keyboard.press('Escape');
+  assert.equal(await studio.getAttribute('data-fullscreen'), 'false');
+  await studio.getByRole('button', { name: 'Floating Tools', exact: true }).click();
+  await controls.waitFor({ timeout: 15000 });
   assert.equal(await propertiesPanel.count(), 1, 'The editor should render exactly one Properties Inspector.');
   assert.equal(await propertiesPanel.evaluate(element => getComputedStyle(element).position), 'fixed');
   assert.equal(await controls.evaluate(element => getComputedStyle(element).position), 'fixed');
@@ -85,13 +116,17 @@ try {
   await toolbar.getByRole('button', { name: /Components/ }).click();
   const components = page.locator('[data-visual-editor-ui="components-menu"]');
   await components.waitFor({ timeout: 15000 });
-  assert.equal(await components.getByRole('button').count(), 17); // 16 components + close
+  assert.equal(await components.getByRole('button').count(), 23); // 22 components + close
+  const category = components.getByRole('combobox', { name: 'Component category' });
+  await category.selectOption('Media');
+  assert.equal(await components.getByRole('button').count(), 4); // 3 media components + close
+  await category.selectOption('All');
   await components.getByRole('textbox', { name: 'Search components' }).fill('FAQ');
   assert.equal(await components.getByRole('button', { name: /FAQ/ }).count(), 1);
   await components.getByRole('textbox', { name: 'Search components' }).fill('');
   await components.getByRole('button', { name: '×' }).click();
   assert.equal(await components.count(), 0, 'Closing the floating palette should restore page interaction.');
-  console.log('PASS: Floating commands, 16-component palette, and search');
+  console.log('PASS: Floating commands, 22-component palette, and search');
 
   const frame = page.frameLocator('iframe[title^="Interactive website editor"]');
   await frame.locator('main').first().waitFor({ timeout: 25000 });
@@ -99,6 +134,19 @@ try {
   const explorer = page.getByTestId('studio-element-explorer');
   await explorer.waitFor({ timeout: 12000 });
   await explorer.getByRole('button', { name: /^Select / }).first().waitFor({ timeout: 12000 });
+  const layerRows = explorer.getByTestId('studio-layer-row');
+  const expandedCount = await layerRows.count();
+  await explorer.getByRole('button', { name: 'Collapse all', exact: true }).click();
+  assert.ok(await layerRows.count() < expandedCount, 'Collapsing parents must hide descendant layers.');
+  await explorer.getByRole('button', { name: 'Expand all', exact: true }).click();
+  assert.equal(await layerRows.count(), expandedCount);
+  const layerFilter = explorer.getByRole('combobox', { name: 'Filter layers' });
+  await layerFilter.selectOption('sections');
+  assert.ok(await layerRows.count() > 0);
+  assert.equal(await layerRows.getByRole('button', { name: /^Select h1/ }).count(), 0);
+  await layerFilter.selectOption('editable');
+  assert.equal(await layerRows.getByRole('button', { name: /^Select / }).filter({ hasText: 'Locked' }).count(), 0);
+  await layerFilter.selectOption('all');
   await explorer.getByRole('textbox', { name: 'Search page elements' }).fill('h1');
   const firstH1 = explorer.getByRole('button', { name: /^Select h1/ }).first();
   await firstH1.click();
@@ -143,6 +191,37 @@ try {
   assert.equal(await gradientFrame.evaluate(node => getComputedStyle(node).backgroundColor), originalGradientColor);
   assert.equal(await gradientFrame.evaluate(node => getComputedStyle(node).backgroundImage), originalGradient);
   console.log('PASS: Transparent and gradient backgrounds stay original on selection, with explicit colour edit/reset');
+  const draftStatus = page.getByTestId('studio-dirty-status');
+  await draftStatus.filter({ hasText: 'Unsaved changes' }).waitFor();
+  await transparentFrame.click();
+  await backgroundInspector.locator('input[aria-label="Background colour"]').fill('#325f89');
+  await gradientFrame.click();
+  await backgroundInspector.locator('input[aria-label="Background colour"]').fill('#1240b0');
+  await transparentFrame.click();
+  assert.equal(await backgroundInspector.locator('input[aria-label="Background colour"]').inputValue(), '#325f89');
+  assert.equal(await transparentFrame.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(50, 95, 137)');
+  assert.equal(await gradientFrame.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(18, 64, 176)');
+  assert.equal(await page.getByRole('button', { name: 'Save Workspace Draft' }).isDisabled(), true, 'Demo cannot write cloud drafts.');
+  console.log('PASS: Pending changes retained across element selections; demo draft writes remain disabled');
+  await backgroundInspector.getByRole('button', { name: 'Undo element edit', exact: true }).click();
+  assert.equal(await transparentFrame.evaluate(node => getComputedStyle(node).backgroundColor), originalTransparent);
+  await backgroundInspector.getByRole('button', { name: 'Redo element edit', exact: true }).click();
+  assert.equal(await transparentFrame.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(50, 95, 137)');
+  assert.equal(await gradientFrame.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(18, 64, 176)', 'Element undo must not affect another element.');
+  console.log('PASS: Selected element style undo and redo are independent of other elements');
+  const fontBefore = await transparentFrame.evaluate(node => node.style.fontFamily);
+  await backgroundInspector.getByRole('combobox', { name: 'Font family', exact: true }).selectOption('serif');
+  await backgroundInspector.getByRole('combobox', { name: 'Font weight', exact: true }).selectOption('700');
+  await backgroundInspector.getByRole('combobox', { name: 'Font style', exact: true }).selectOption('italic');
+  assert.match(await transparentFrame.evaluate(node => node.style.fontFamily), /Georgia/);
+  assert.equal(await transparentFrame.evaluate(node => node.style.fontWeight), '700');
+  assert.equal(await transparentFrame.evaluate(node => node.style.fontStyle), 'italic');
+  await backgroundInspector.getByRole('button', { name: 'Reset typography', exact: true }).click();
+  assert.equal(await transparentFrame.evaluate(node => node.style.fontFamily), fontBefore);
+  console.log('PASS: Typography controls apply to selection and reset original font');
+
+
+
   await toolbar.getByRole('button', { name: /Components/ }).click();
   await components.getByRole('button', { name: /Heading/ }).click();
   await frame.locator('[data-builder-component-id]').first().waitFor({ timeout: 15000 });
@@ -166,6 +245,20 @@ try {
   await toolbar.getByRole('button', { name: 'Element Explorer' }).click();
   const ownedRows = page.getByTestId('studio-element-explorer').getByTestId('studio-explorer-owned-row');
   assert.equal(await ownedRows.count(), 2);
+  const grouping = page.getByTestId('studio-element-explorer');
+  await grouping.getByRole('button', { name: 'Select all components', exact: true }).click();
+  await grouping.getByRole('button', { name: 'Group selection', exact: true }).click();
+  assert.equal(await ownedRows.filter({ hasText: 'Group' }).count(), 2);
+  await grouping.getByRole('button', { name: 'Clear selection', exact: true }).click();
+  await ownedRows.first().getByRole('checkbox').check();
+  assert.equal(await ownedRows.getByRole('checkbox', { checked: true }).count(), 2, 'Selecting a group member selects all members.');
+  await grouping.getByRole('button', { name: 'Lock selected', exact: true }).click();
+  assert.equal(await ownedRows.filter({ hasText: 'Locked' }).count(), 2);
+  await grouping.getByRole('button', { name: 'Unlock selected', exact: true }).click();
+  assert.equal(await ownedRows.filter({ hasText: 'Locked' }).count(), 0);
+  await grouping.getByRole('button', { name: 'Ungroup selection', exact: true }).click();
+  assert.equal(await ownedRows.filter({ hasText: 'Group' }).count(), 0);
+  await grouping.getByRole('button', { name: 'Clear selection', exact: true }).click();
   await ownedRows.nth(1).dragTo(ownedRows.nth(0));
   await page.waitForFunction(expected => {
     const frame = document.querySelector('iframe[title^="Interactive website editor"]');
@@ -187,15 +280,43 @@ try {
   await toolbar.getByRole('button', { name: 'Redo added component' }).click();
   assert.equal(await frame.locator('[data-builder-component-id]').count(), 1);
   console.log('PASS: Insert, content edit, duplicate, delete, undo and redo');
+  await frame.locator('[data-builder-component-id]').first().click();
+  const destination = managed.getByRole('combobox', { name: 'Component destination section' });
+  await destination.waitFor();
+  await page.waitForFunction(() => {
+    const input = document.querySelector('select[aria-label="Component destination section"]');
+    return Boolean(input?.value && Array.from(input.options).some(option => option.value && option.value !== input.value));
+  });
+  const originalSection = await destination.inputValue();
+  assert.ok(originalSection, 'The section selector must be initialized before relocation.');
+  const differentSection = await destination.locator('option').evaluateAll((options, original) => options.map(o => o.value).find(value => value && value !== original), originalSection);
+  assert.ok(differentSection, 'At least two safe sections should be available on the home page.');
+  await destination.selectOption(differentSection);
+  await managed.getByRole('button', { name: 'Move to selected section' }).click();
+  await page.waitForFunction(selector => {
+    const doc = document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument;
+    return doc?.querySelector('[data-builder-component-id]')?.parentElement === doc?.querySelector(selector);
+  }, differentSection);
+  await toolbar.getByRole('button', { name: 'Undo added component' }).click();
+  await page.waitForFunction(selector => {
+    const doc = document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument;
+    return doc?.querySelector('[data-builder-component-id]')?.parentElement === doc?.querySelector(selector);
+  }, originalSection);
+  console.log('PASS: Safe cross-section component relocation and undo');
+
 
   await toolbar.getByRole('button', { name: 'Media', exact: true }).click();
   const mediaPanel = page.locator('[data-visual-editor-ui="media-panel"]');
   await mediaPanel.waitFor({ timeout: 15000 });
   assert.equal(await mediaPanel.locator('input[type="file"]').isDisabled(), true);
+  await mediaPanel.getByRole('textbox', { name: 'Search media library' }).fill('sample');
+  await mediaPanel.getByRole('combobox', { name: 'Media type filter' }).selectOption('video');
+  assert.match(await mediaPanel.innerText(), /0 of 0 recent assets/);
+
   console.log('PASS: Floating media panel and upload guard in unauthenticated demo');
   await mediaPanel.getByRole('button', { name: 'Close ×' }).click();
 
-  await frame.locator('h1,h2,h3,p').first().click();
+  await frame.locator('main h1:visible, main h2:visible, main h3:visible, main p:visible').first().click();
   await inspector.getByRole('button', { name: 'Move Properties Inspector' }).waitFor({ timeout: 15000 });
   assert.equal(await inspector.getByRole('button', { name: 'Save Cloud Draft' }).isDisabled(), true);
   console.log('PASS: Element inspector and no unauthorized draft save');
@@ -250,9 +371,138 @@ try {
 
   const draftToolbar = page.locator('[data-visual-editor-ui="toolbar"]');
   await draftToolbar.getByRole('button', { name: 'Themes' }).click();
+  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Ruby Red', exact: true }).click();
+  await draftFrame.locator('style[data-studio-theme="ruby"]').waitFor({ state: 'attached', timeout: 15000 });
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
   await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Forest Green' }).click();
   await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached', timeout: 15000 });
   console.log('PASS: Theme presets apply to custom page Preview only');
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
+  const customPalettePanel = page.getByTestId('studio-custom-palette');
+  await customPalettePanel.locator('input[aria-label="Palette primary"]').fill('#991b1b');
+  await customPalettePanel.locator('input[aria-label="Palette accent"]').fill('#15803d');
+  await customPalettePanel.locator('input[aria-label="Palette surface"]').fill('#fff7ed');
+  await customPalettePanel.getByRole('button', { name: 'Apply custom colours' }).click();
+  await draftFrame.locator('style[data-studio-theme="custom"]').waitFor({ state: 'attached' });
+  assert.equal(await draftFrame.locator('main').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(255, 247, 237)');
+  await customPalettePanel.getByRole('button', { name: 'Clear custom colours' }).click();
+  await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached' });
+  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: '×', exact: true }).click();
+  console.log('PASS: Custom palette colour input, preview application and preset restoration');
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
+  const globalPalettePanel = page.getByTestId('studio-global-palette');
+  await globalPalettePanel.locator('input[aria-label="Global palette primary"]').fill('#1e40af');
+  await globalPalettePanel.locator('input[aria-label="Global palette surface"]').fill('#f0f9ff');
+  await globalPalettePanel.getByRole('button', { name: 'Apply global colours' }).click();
+  await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached' });
+  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Original Site', exact: true }).click();
+  await draftFrame.locator('style[data-studio-theme="global"]').waitFor({ state: 'attached' });
+  assert.equal(await draftFrame.locator('main').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(240, 249, 255)');
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
+  await globalPalettePanel.getByRole('button', { name: 'Clear global colours' }).click();
+  await draftFrame.locator('style[data-studio-theme="global"]').waitFor({ state: 'detached' });
+  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Forest Green', exact: true }).click();
+  console.log('PASS: Global palette inheritance, local preset precedence and clear');
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /Data Table/ }).click();
+  const dataTable = draftFrame.locator('[data-studio-block-kind="table"]');
+  await dataTable.waitFor();
+  assert.equal(await dataTable.locator('th').count(), 2);
+  assert.equal(await dataTable.locator('tbody tr').count(), 2);
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /Progress Bar/ }).click();
+  const progress = draftFrame.locator('[data-studio-block-kind="progress"] progress');
+  await progress.waitFor();
+  assert.equal(await progress.getAttribute('value'), '50');
+  console.log('PASS: Structured data table and manual progress block rendering');
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /^Image Add an image block/ }).click();
+  const mediaLayout = page.getByTestId('studio-media-layout');
+  await mediaLayout.waitFor();
+  await mediaLayout.getByRole('slider', { name: 'Media width' }).fill('70');
+  await mediaLayout.getByRole('slider', { name: 'Media max height' }).fill('300');
+  await mediaLayout.getByRole('combobox', { name: 'Media fit' }).selectOption('cover');
+  const imageBlock = draftFrame.locator('[data-builder-component-id]').last();
+  assert.equal(await imageBlock.evaluate(node => node.style.width), '70%');
+  assert.equal(await imageBlock.evaluate(node => node.style.maxHeight), '300px');
+  await mediaLayout.getByRole('button', { name: 'Reset media sizing' }).click();
+  assert.equal(await imageBlock.evaluate(node => node.style.width), '');
+  console.log('PASS: Responsive media sizing controls and reset');
+  await page.getByRole('button', { name: 'Desktop', exact: true }).click();
+  const responsive = page.getByTestId('studio-responsive-layout');
+  await responsive.getByRole('spinbutton', { name: 'Responsive width' }).fill('60');
+  await page.getByRole('button', { name: 'Mobile', exact: true }).click();
+  await responsive.getByRole('spinbutton', { name: 'Responsive width' }).fill('100');
+  await responsive.getByRole('spinbutton', { name: 'Responsive padding' }).fill('12');
+  assert.equal(await imageBlock.evaluate(node => getComputedStyle(node).paddingTop), '12px');
+  await page.getByRole('button', { name: 'Desktop', exact: true }).click();
+  assert.equal(await responsive.getByRole('spinbutton', { name: 'Responsive width' }).inputValue(), '60');
+  await page.getByRole('button', { name: 'Tablet', exact: true }).click();
+  assert.equal(await responsive.getByRole('spinbutton', { name: 'Responsive width' }).inputValue(), '');
+  await responsive.getByRole('spinbutton', { name: 'Responsive width' }).fill('80');
+  await responsive.getByRole('button', { name: 'Reset device layout' }).click();
+  assert.equal(await responsive.getByRole('spinbutton', { name: 'Responsive width' }).inputValue(), '');
+  await page.getByRole('button', { name: 'Desktop', exact: true }).click();
+  console.log('PASS: Independent desktop, tablet and mobile component layout controls');
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /^Columns Two-column section/ }).click();
+  const flexPanel = page.getByTestId('studio-flex-layout');
+  await flexPanel.waitFor();
+  const flexContainer = draftFrame.locator('[data-studio-flex-container]').last();
+  assert.equal(await flexContainer.locator(':scope > div').count(), 2);
+  await flexPanel.getByRole('combobox', { name: 'Flex direction' }).selectOption('row');
+  await page.getByRole('button', { name: 'Mobile', exact: true }).click();
+  await flexPanel.getByRole('combobox', { name: 'Flex direction' }).selectOption('column');
+  await flexPanel.getByRole('combobox', { name: 'Flex cross alignment' }).selectOption('center');
+  assert.equal(await flexContainer.evaluate(node => getComputedStyle(node).flexDirection), 'column');
+  assert.equal(await flexContainer.evaluate(node => getComputedStyle(node).alignItems), 'center');
+  await page.getByRole('button', { name: 'Desktop', exact: true }).click();
+  assert.equal(await flexContainer.evaluate(node => getComputedStyle(node).flexDirection), 'row');
+  console.log('PASS: Responsive two-column flexbox switches direction and alignment independently');
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /^Layout Container/ }).click();
+  const containerBlock = draftFrame.locator('[data-studio-block-kind="container"]').last();
+  await containerBlock.waitFor();
+  const containerId = await containerBlock.getAttribute('data-builder-component-id');
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /^Bullet List/ }).click();
+  const nestedBlock = draftFrame.locator('[data-studio-block-kind="list"]').last();
+  await nestedBlock.waitFor();
+  const nestedId = await nestedBlock.getAttribute('data-builder-component-id');
+  const parentContainer = page.getByTestId('studio-parent-container');
+  await parentContainer.selectOption(containerId);
+  const slot = containerBlock.locator('[data-studio-container-slot]');
+  await slot.locator('[data-builder-component-id="' + nestedId + '"]').waitFor();
+  await parentContainer.selectOption('');
+  await slot.locator('[data-builder-component-id="' + nestedId + '"]').waitFor({state:'detached'});
+  assert.equal(await nestedBlock.count(), 1, 'Moving out must preserve nested component content.');
+  console.log('PASS: Stable container parent IDs move independent components in and out without deletion');
+  const appearance = page.getByTestId('studio-component-design');
+  const originalAppearanceBackground = await nestedBlock.evaluate(node=>node.style.backgroundImage);
+  await appearance.locator('summary').click();
+  await appearance.locator('input[aria-label="Design background"]').fill('#dbeafe');
+  await appearance.locator('input[aria-label="Design gradientEnd"]').fill('#f0fdf4');
+  await appearance.getByRole('spinbutton',{name:'Design borderWidth',exact:true}).fill('3');
+  await appearance.getByRole('combobox',{name:'Design borderStyle',exact:true}).selectOption('dashed');
+  await appearance.getByRole('spinbutton',{name:'Design radius',exact:true}).fill('20');
+  await appearance.getByRole('combobox',{name:'Design shadow',exact:true}).selectOption('medium');
+  assert.match(await nestedBlock.evaluate(node=>node.style.backgroundImage),/linear-gradient/);
+  assert.equal(await nestedBlock.evaluate(node=>node.style.borderWidth),'3px');
+  assert.equal(await nestedBlock.evaluate(node=>node.style.borderStyle),'dashed');
+  assert.equal(await nestedBlock.evaluate(node=>node.style.borderRadius),'20px');
+  assert.notEqual(await nestedBlock.evaluate(node=>node.style.boxShadow),'');
+  await appearance.getByRole('button',{name:'Reset appearance'}).click();
+  assert.equal(await nestedBlock.evaluate(node=>node.style.backgroundImage),originalAppearanceBackground);
+  await appearance.locator('summary').click();
+  console.log('PASS: Component gradients borders shadows and original appearance reset');
+
+
+
+
+
+
+
+
 
   await draftToolbar.getByRole('button', { name: /Components/ }).click();
   const customPalette = page.locator('[data-visual-editor-ui="components-menu"]');
@@ -304,6 +554,14 @@ try {
   await customInspector.getByTestId('managed-component-editor').waitFor({ timeout: 15000 });
   console.log('PASS: Static text extraction creates an editable Studio Component and preserves original page content');
 
+  await page.getByRole('button', { name: 'Version History', exact: true }).click();
+  const cloudHistory = page.getByTestId('studio-version-history');
+  await cloudHistory.waitFor();
+  assert.match(await cloudHistory.innerText(), /Admin login is required/);
+  assert.equal(await cloudHistory.getByRole('button', { name: 'Refresh history' }).isDisabled(), true);
+  assert.equal(await cloudHistory.getByRole('button', { name: 'Restore page to draft' }).count(), 0, 'Unauthenticated demo must not expose restore writes');
+  await page.getByRole('button', { name: 'Version History', exact: true }).click();
+  console.log('PASS: Version history panel prevents unauthenticated cloud reads');
   await page.getByRole('button', { name: 'Publish & Schedule' }).click();
   const publishing = page.getByTestId('studio-publishing-panel');
   await publishing.waitFor({ timeout: 15000 });
@@ -311,6 +569,19 @@ try {
   await publishing.locator('input[aria-label="Schedule publication date and time"]').fill('2027-01-01T12:30');
   assert.equal(await publishing.getByRole('button', { name: 'Schedule Publish' }).isDisabled(), true);
   console.log('PASS: Publish and schedule controls prevent unauthorized demo writes');
+
+  await page.getByRole('button', { name: 'Publish & Schedule' }).click();
+  await page.getByRole('button', { name: 'Add New Page' }).click();
+  const newTemplates = page.getByRole('combobox', { name: 'New page template' });
+  assert.equal(await newTemplates.locator('option').count(), 8);
+  await newTemplates.selectOption('resources');
+  await page.getByRole('textbox', { name: 'New page title' }).fill('Sample Resource Hub');
+  await page.getByRole('textbox', { name: 'New page slug' }).fill('sample-resource-hub');
+  await page.getByRole('button', { name: 'Create Draft Page' }).click();
+  await selector.selectOption('custom-sample-resource-hub');
+  await draftFrame.getByRole('heading', { name: 'Sample Resource Hub', exact: true }).waitFor();
+  assert.deepEqual(await draftFrame.locator('main > section > h2').allTextContents(), ['Study materials','Video lessons','Practice resources']);
+  console.log('PASS: Eight templates available and three editable resource sections generated');
 
   assert.deepEqual(errors, [], 'Uncaught browser errors: ' + errors.join('; '));
   console.log('PASS: No uncaught browser runtime errors');
