@@ -16,6 +16,8 @@ const standardPages = getVisualDesignPreviewPages();
 export const AdminVisualStudio: React.FC = () => {
   const { user, isAdmin } = useAuth();
   const [pageId, setPageId] = useState<string>('home');
+  const [editorUnsaved, setEditorUnsaved] = useState(false);
+  const editorBlocked = Boolean(user && isAdmin && editorUnsaved);
   const [screen, setScreen] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
   const [fullScreen, setFullScreen] = useState(false);
   useEffect(() => {
@@ -209,6 +211,8 @@ export const AdminVisualStudio: React.FC = () => {
       <label className="text-xs font-bold text-slate-700">
         Website page
         <select data-testid="visual-studio-page" aria-label="Website page" value={active.id}
+          disabled={editorBlocked}
+          title={editorBlocked ? 'Save the current workspace draft before switching pages.' : undefined}
           onChange={event => setPageId(event.target.value)}
           className="ml-2 max-w-[250px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs">
           <optgroup label="Existing website pages">
@@ -221,7 +225,7 @@ export const AdminVisualStudio: React.FC = () => {
           </optgroup>}
         </select>
       </label>
-      <button type="button" onClick={() => setNewPageOpen(open => !open)}
+      <button type="button" disabled={editorBlocked} onClick={() => setNewPageOpen(open => !open)}
         aria-expanded={newPageOpen}
         className="inline-flex items-center gap-2 rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white">
         <FilePlus2 className="h-4 w-4"/> Add New Page
@@ -254,7 +258,7 @@ export const AdminVisualStudio: React.FC = () => {
       <p className="text-xs text-slate-600">The last published logo is used on the public header, browser icon and new revision PDFs until a replacement is published. No old-logo reset button.</p>
       <div className="flex flex-wrap gap-4">{logoPreview&&<figure><img src={logoPreview} alt="Currently published logo" className="h-20 w-20 object-contain rounded-lg border"/><figcaption className="text-xs text-slate-600">Published logo</figcaption></figure>}{logoDraft&&<figure><img src={logoDraft} alt="Draft logo" className="h-20 w-20 object-contain rounded-lg border"/><figcaption className="text-xs text-slate-600">Draft logo</figcaption></figure>}</div>
       <label className="block text-xs font-semibold">Choose PNG, JPG or WebP (up to 5 MB)<input type="file" accept="image/png,image/jpeg,image/webp" disabled={logoBusy} className="block max-w-full mt-2" onChange={async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;setLogoBusy(true);try{setLogoDraft(await prepareSiteLogo(file));setLogoStatus('Preview ready. Save logo draft before publishing.');}catch(error){setLogoStatus(error instanceof Error?error.message:'Invalid logo.');}finally{setLogoBusy(false);}}}/></label>
-      <button type="button" disabled={!logoDraft||logoBusy} onClick={()=>void saveLogoDraft()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Save Logo Draft</button><p role="status" className="text-xs text-slate-600">{logoStatus}</p>
+      <button type="button" disabled={!logoDraft||logoBusy||editorBlocked} onClick={()=>void saveLogoDraft()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Save Logo Draft</button><p role="status" className="text-xs text-slate-600">{logoStatus}</p>
     </section>}
     {newPageOpen && <form data-testid="new-page-form" onSubmit={event => void createDraftPage(event)}
       className="grid gap-3 rounded-xl border border-sky-200 bg-white p-4 sm:grid-cols-2">
@@ -281,7 +285,7 @@ export const AdminVisualStudio: React.FC = () => {
       </label>
       <div className="flex flex-wrap items-center justify-between gap-2 sm:col-span-2">
         <p className="text-xs text-amber-800">New pages are saved as Studio Drafts; publishing a public URL requires a separate routing approval.</p>
-        <button type="submit" disabled={creating || (Boolean(user && isAdmin) && !pagesReady)}
+        <button type="submit" disabled={creating || editorBlocked || (Boolean(user && isAdmin) && !pagesReady)}
           className="rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50">
           {creating ? 'Creating…' : 'Create Draft Page'}
         </button>
@@ -300,7 +304,7 @@ export const AdminVisualStudio: React.FC = () => {
       </div>
       <div className="flex flex-wrap items-end gap-3">
         <button type="button" onClick={() => void publishNow()}
-          disabled={!isAdmin || !draftId || publishBusy}
+          disabled={!isAdmin || !draftId || publishBusy || editorBlocked}
           className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">
           <Send className="h-4 w-4"/> {publishBusy ? 'Working…' : 'Publish Saved Draft Now'}
         </button>
@@ -310,7 +314,7 @@ export const AdminVisualStudio: React.FC = () => {
             className="mt-1 block rounded-lg border p-2 text-xs"/>
         </label>
         <button type="button" onClick={() => void schedulePublish()}
-          disabled={!isAdmin || !draftId || !scheduleAt || publishBusy}
+          disabled={!isAdmin || !draftId || !scheduleAt || publishBusy || editorBlocked}
           className="rounded-lg border border-sky-800 bg-sky-50 px-4 py-2.5 text-xs font-bold text-sky-900 disabled:opacity-50">
           Schedule Publish
         </button>
@@ -334,6 +338,7 @@ export const AdminVisualStudio: React.FC = () => {
     <AdminSiteWideLiveEditor key={active.id} src={src}
       srcDoc={customPage ? studioPagePreviewHtml(customPage) : undefined}
       pageId={active.id} pageLabel={active.label} mobile={screen === 'mobile'} tablet={screen === 'tablet'} fullScreen={fullScreen} onExitFullScreen={() => setFullScreen(false)} designOnly={designOnly}
+      onUnsavedChange={setEditorUnsaved}
       onDraftSaved={savedId => { setDraftId(savedId); setPublishMessage('Cloud Draft saved. Publish Manager can now publish or schedule this version.'); }}/>
   </section>;
 };
