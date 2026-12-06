@@ -16,6 +16,7 @@ type VisualPayload = {
   addedComponents?: Record<string, VisualComponent[]>;
   themes?: Record<string, StudioTheme>;
   customPalettes?: Record<string, unknown>;
+  globalPalette?: unknown;
   customPages?: unknown;
 };
 
@@ -158,10 +159,12 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
   doc.querySelector('style[data-published-studio-theme]')?.remove();
   const name = visual.themes?.[pageId];
   const customPalette = safeStudioPalette(visual.customPalettes?.[pageId]);
-  if (customPalette) {
+  const globalPalette = (!name || name === 'original') ? safeStudioPalette(visual.globalPalette) : null;
+  const effectivePalette = customPalette || globalPalette;
+  if (effectivePalette) {
     const style = doc.createElement('style');
-    style.setAttribute('data-published-studio-theme', 'custom');
-    style.textContent = studioCustomPaletteCss(customPalette);
+    style.setAttribute('data-published-studio-theme', customPalette ? 'custom' : 'global');
+    style.textContent = studioCustomPaletteCss(effectivePalette);
     doc.head.appendChild(style);
   } else if (name && name !== 'original' && Object.prototype.hasOwnProperty.call(STUDIO_THEMES, name)) {
     const theme = STUDIO_THEMES[name];
