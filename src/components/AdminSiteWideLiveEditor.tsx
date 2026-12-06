@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlignLeft, BarChart3, BookOpen, ChevronDown, ChevronUp, Columns2, Copy, Download, HelpCircle, Image as ImageIcon, Megaphone, Minus, MousePointerClick, MoveVertical, Palette, Plus, Quote, Search, Settings2, Square, Trash2, Type, Video, Move, MoveDiagonal2, ListTree, GripVertical } from 'lucide-react';
-import { STUDIO_BULK_GROUPS, STUDIO_SHARED_GROUPS, studioBulkTargets, renderStudioBulkRules, renderStudioMultiRules, studioMultiEligible, type StudioMultiRules, type StudioBulkGroup, type StudioBulkStyle, type StudioBulkRules, STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
+import { STUDIO_BULK_GROUPS, STUDIO_SHARED_GROUPS, studioBulkTargets, renderStudioBulkRules, installStudioGlobalColours, safeStudioColourReplacements, type StudioColourReplacement, renderStudioMultiRules, studioMultiEligible, type StudioMultiRules, type StudioBulkGroup, type StudioBulkStyle, type StudioBulkRules, STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -12,7 +12,7 @@ type Media = { name: string; altText?: string; path: string; type: 'image' | 'vi
 type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; parentContainerId?: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; design?: StudioComponentDesign; effects?: StudioEffect };
 type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
-type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[]; bulkRules?: Record<string, StudioBulkRules>; sharedBulkRules?: StudioBulkRules; multiRules?: Record<string,StudioMultiRules> };
+type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[]; bulkRules?: Record<string, StudioBulkRules>; sharedBulkRules?: StudioBulkRules; multiRules?: Record<string,StudioMultiRules>; globalColourReplacements?: StudioColourReplacement[] };
 type Selected = { tag: string; text: string; selector: string; width: number; height: number; textEditable: boolean };
 type ExplorerItem = { selector: string; tag: string; label: string; readOnly: boolean; parent: string | null; depth: number; hasChildren: boolean };
 
@@ -196,9 +196,23 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [findColour,setFindColour]=useState('#1d4ed8');
   const [replaceColour,setReplaceColour]=useState('#b91c1c');
   const [replaceProperty,setReplaceProperty]=useState<'color'|'backgroundColor'>('color');
-  const [replaceScope,setReplaceScope]=useState<'selection'|'page'>('page');
+  const [replaceScope,setReplaceScope]=useState<'selection'|'page'|'website'>('page');
   const [replaceMatches,setReplaceMatches]=useState<string[]>([]);
   const [replaceScanned,setReplaceScanned]=useState(false);
+  const globalColourRevision=useRef(0);
+  const [globalColourUndo,setGlobalColourUndo]=useState<StudioColourReplacement[][]>([]);
+  const globalColourRules=draft.globalColourReplacements||[];
+  const writeGlobalColours=(value:StudioColourReplacement[])=>{
+    if(designOnly||(user&&isAdmin&&!cloudReady))return;
+    setDraft(prev=>({...prev,globalColourReplacements:safeStudioColourReplacements(value)}));markDirty();globalColourRevision.current=revisionRef.current;
+  };
+  const updateGlobalColours=(value:StudioColourReplacement[])=>{
+    setGlobalColourUndo(prev=>[...prev,globalColourRules].slice(-20));writeGlobalColours(value);
+  };
+  useEffect(()=>{
+    const doc=iframe.current?.contentDocument;if(!ready||!doc||designOnly)return;
+    return installStudioGlobalColours(doc,draft.globalColourReplacements);
+  },[ready,designOnly,pageId,draft.globalColourReplacements,draft.multiRules,draft.bulkRules,draft.sharedBulkRules,draft.themes,draft.customPalettes,draft.globalPalette]);
   useEffect(()=>{setReplaceMatches([]);setReplaceScanned(false);},[findColour,replaceColour,replaceProperty,replaceScope,multiSelectors,pageId]);
   const scanColour=()=>{
     const doc=iframe.current?.contentDocument,view=doc?.defaultView;
@@ -216,6 +230,12 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   };
   const applyColourReplacement=()=>{
     if(designOnly||(user&&isAdmin&&!cloudReady))return;
+    if(replaceScope==='website'){
+      if(!replaceScanned||findColour===replaceColour)return;
+      const next=[...globalColourRules.filter(rule=>rule.property!==replaceProperty||rule.from!==findColour),{property:replaceProperty,from:findColour,to:replaceColour}];
+      if(next.length>20){setNotice('Maximum 20 global colour rules. Remove an old rule first.');return;}
+      updateGlobalColours(next);setReplaceScanned(false);setReplaceMatches([]);setNotice('Global colour rule added to draft. Other editable pages are evaluated when opened.');return;
+    }
     const matches=scanColour();if(!matches.length||matches.length>1000)return;
     const before=draft.multiRules?.[pageId]||{},after={...before};
     matches.forEach(selector=>{after[selector]={...after[selector],[replaceProperty]:replaceColour};});
@@ -456,7 +476,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         if (!active) return;
         const latest = history.find(item => item.status === 'draft') || history.find(item => item.status === 'published');
         const saved = latest?.config.visualEditor as Draft | undefined;
-        if (saved?.version === 1 && saved.pages && typeof saved.pages === 'object') setDraft({ version: 1, pages: saved.pages, addedComponents: saved.addedComponents || {}, themes: saved.themes || {}, customPalettes: saved.customPalettes || {}, globalPalette: safeStudioPalette(saved.globalPalette), customPages: saved.customPages || [], bulkRules:saved.bulkRules||{}, sharedBulkRules:saved.sharedBulkRules||{}, multiRules:saved.multiRules||{} });
+        if (saved?.version === 1 && saved.pages && typeof saved.pages === 'object') setDraft({ version: 1, pages: saved.pages, addedComponents: saved.addedComponents || {}, themes: saved.themes || {}, customPalettes: saved.customPalettes || {}, globalPalette: safeStudioPalette(saved.globalPalette), customPages: saved.customPages || [], bulkRules:saved.bulkRules||{}, sharedBulkRules:saved.sharedBulkRules||{}, multiRules:saved.multiRules||{}, globalColourReplacements:safeStudioColourReplacements(saved.globalColourReplacements) });
         setStatus(latest ? 'Cloud Draft · Version ' + latest.version_number : 'Cloud Draft अभी खाली है');
         setCloudReady(true);
       } catch (error) {
@@ -1288,6 +1308,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const pageDraft = currentDraft.current;
     const saveGlobalPalette = globalPaletteRevision.current > 0 && globalPaletteRevision.current <= revision;
     const saveSharedBulk = bulkSharedRevision.current > 0 && bulkSharedRevision.current <= revision;
+    const saveGlobalColours=globalColourRevision.current>0&&globalColourRevision.current<=revision;
     savingRef.current = true;
     setSaving(true); setStatus('Supabase Draft सेव हो रहा है…');
     try {
@@ -1305,6 +1326,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         customPalettes: { ...(existingVisual.customPalettes || {}), [pageId]: pageDraft.customPalettes?.[pageId] || null },
         multiRules:{...existingVisual.multiRules,[pageId]:pageDraft.multiRules?.[pageId]||{}},
         bulkRules:{...existingVisual.bulkRules,[pageId]:pageDraft.bulkRules?.[pageId]||{}},
+        globalColourReplacements:saveGlobalColours?pageDraft.globalColourReplacements||[]:existingVisual.globalColourReplacements||[],
         sharedBulkRules:saveSharedBulk?pageDraft.sharedBulkRules||{}:existingVisual.sharedBulkRules||{},
         globalPalette: saveGlobalPalette ? safeStudioPalette(pageDraft.globalPalette) : safeStudioPalette(existingVisual.globalPalette),
       };
@@ -1316,6 +1338,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       }
       if (globalPaletteRevision.current <= revision) globalPaletteRevision.current = 0;
       if(bulkSharedRevision.current<=revision)bulkSharedRevision.current=0;
+      if(globalColourRevision.current<=revision)globalColourRevision.current=0;
       setSavedRevision(revision);
       setDraft(current => ({ ...current, pages: { ...current.pages, [pageId]: { ...next.pages[pageId], ...pendingOverrides.current } } }));
       const refreshed = await getWebsiteConfigVersions();
@@ -1424,11 +1447,14 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             <details className="rounded border p-2"><summary className="cursor-pointer text-xs font-bold">Find & Replace Colour</summary>
               <div className="mt-2 space-y-2">
                 <label className="block text-xs">Property<select aria-label="Replace colour property" value={replaceProperty} onChange={e=>setReplaceProperty(e.target.value as typeof replaceProperty)} className="w-full rounded border p-1"><option value="color">Text colour</option><option value="backgroundColor">Background colour</option></select></label>
-                <label className="block text-xs">Scope<select aria-label="Replace colour scope" value={replaceScope} onChange={e=>setReplaceScope(e.target.value as typeof replaceScope)} className="w-full rounded border p-1"><option value="page">Current page</option><option value="selection">Selected elements</option></select></label>
+                <label className="block text-xs">Scope<select aria-label="Replace colour scope" value={replaceScope} onChange={e=>setReplaceScope(e.target.value as typeof replaceScope)} className="w-full rounded border p-1"><option value="page">Current page</option><option value="selection">Selected elements</option><option value="website">All editable public pages</option></select></label>
                 <div className="flex gap-2"><label className="flex-1 text-xs">Find<input aria-label="Find colour" type="color" value={findColour} onChange={e=>setFindColour(e.target.value)} className="block h-7 w-full"/></label><label className="flex-1 text-xs">Replace<input aria-label="Replacement colour" type="color" value={replaceColour} onChange={e=>setReplaceColour(e.target.value)} className="block h-7 w-full"/></label></div>
-                <div className="flex gap-1"><button type="button" onClick={scanColour} className="rounded border p-2 text-xs">Find matches</button><button type="button" disabled={!replaceScanned||!replaceMatches.length} onClick={applyColourReplacement} className="rounded bg-teal-700 p-2 text-xs text-white disabled:opacity-40">Replace matches</button></div>
-                {replaceScanned&&<p className="text-xs text-teal-800">{replaceMatches.length} matching elements</p>}
-                <p className="text-[10px] text-slate-500">Exact computed colour, visible eligible elements only. Use shared Quick groups for site-wide header and navigation.</p>
+                <div className="flex gap-1"><button type="button" onClick={scanColour} className="rounded border p-2 text-xs">Find matches</button><button type="button" disabled={!replaceScanned||(replaceScope!=='website'&&!replaceMatches.length)||findColour===replaceColour} onClick={applyColourReplacement} className="rounded bg-teal-700 p-2 text-xs text-white disabled:opacity-40">Replace matches</button></div>
+                {replaceScanned&&<p className="text-xs text-teal-800">{replaceMatches.length} matching elements{replaceScope==='website'?' on this preview; other pages not yet counted':''}</p>}
+                {replaceScope==='website'&&<p className="text-[10px] text-amber-800">Global rules match exact solid colours on each editable page (up to 4,000 eligible elements per page); no protected-page content, images or gradients. Review draft before publishing.</p>}
+                {!!globalColourRules.length&&<div className="space-y-1"><strong className="text-xs">Global colour rules ({globalColourRules.length}/20)</strong>{globalColourRules.map((rule,index)=><div key={rule.property+rule.from} className="flex items-center gap-1 text-[10px]"><span className="flex-1">{rule.property} {rule.from} → {rule.to}</span><button type="button" aria-label={'Remove global colour rule '+(index+1)} onClick={()=>updateGlobalColours(globalColourRules.filter((_,i)=>i!==index))} className="rounded border p-1">Remove</button></div>)}</div>}
+                <button type="button" disabled={!globalColourUndo.length} onClick={()=>{const previous=globalColourUndo[globalColourUndo.length-1];if(previous){writeGlobalColours(previous);setGlobalColourUndo(prev=>prev.slice(0,-1));}}} className="rounded border p-1.5 text-xs disabled:opacity-40">Undo global replacement</button>
+                <p className="text-[10px] text-slate-500">Exact computed colour. Preview counts only visible eligible elements; global rules also match eligible hidden elements.</p>
               </div>
             </details>
             <div className="flex flex-wrap gap-1"><button type="button" disabled={!multiUndo.length} onClick={()=>multiHistory(false)} className="rounded border p-2 text-xs disabled:opacity-40">Undo selection edit</button><button type="button" disabled={!multiRedo.length} onClick={()=>multiHistory(true)} className="rounded border p-2 text-xs disabled:opacity-40">Redo selection edit</button><button type="button" disabled={!multiSelectors.length} onClick={()=>changeMulti(null)} className="rounded border p-2 text-xs disabled:opacity-40">Reset selected styles</button></div>
