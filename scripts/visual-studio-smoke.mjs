@@ -90,8 +90,10 @@ try {
   await multi.getByRole('button',{name:'Find matches'}).click();
   await multi.getByText('2 matching elements',{exact:true}).waitFor();
   await multi.getByRole('button',{name:'Replace matches'}).click();
+  await buttons.first().evaluate(async (node,expected)=>{const deadline=Date.now()+2000;while(Date.now()<deadline&&getComputedStyle(node).color!==expected)await new Promise(r=>requestAnimationFrame(r));},'rgb(220, 38, 38)');
   assert.equal(await buttons.first().evaluate(node=>getComputedStyle(node).color),'rgb(220, 38, 38)');
   await multi.getByRole('button',{name:'Undo selection edit'}).click();
+  await buttons.first().evaluate(async (node,expected)=>{const deadline=Date.now()+2000;while(Date.now()<deadline&&getComputedStyle(node).color!==expected)await new Promise(r=>requestAnimationFrame(r));},'rgb(250, 204, 21)');
   assert.equal(await buttons.first().evaluate(node=>getComputedStyle(node).color),'rgb(250, 204, 21)');
   await multi.getByText('Format Painter & Style Presets',{exact:true}).click();
   await multi.getByRole('button',{name:'Copy appearance'}).click();
