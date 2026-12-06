@@ -310,13 +310,14 @@ const MainApp: React.FC = () => {
 
             {/* Competitive exam directory: one UGC NET entry on the homepage. */}
             {homeSections.pathways !== false && (
-              <section className="border-b border-slate-200 bg-slate-50 py-5 sm:py-7" aria-labelledby="home-competitive-heading">
+              <section className="border-b border-sky-100 py-5 sm:py-7" style={{backgroundImage:'radial-gradient(ellipse at 5% 5%, rgba(186,230,253,.55), transparent 43%), radial-gradient(ellipse at 95% 95%, rgba(221,214,254,.5), transparent 42%), linear-gradient(135deg,#f0f9ff 0%,#ffffff 52%,#eef2ff 100%)'}} aria-labelledby="home-competitive-heading">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                  <h2 id="home-competitive-heading" className="text-center text-xl font-extrabold text-slate-900 font-display sm:text-2xl">
+                  <h2 id="home-competitive-heading" className="text-center text-xl font-bold tracking-tight text-[#1c487b] font-display sm:text-2xl">
                     {language === 'en' ? 'Explore Competitive Exams' : 'प्रतियोगी परीक्षाएँ चुनें'}
                   </h2>
-                  <p className="mt-1 text-center text-xs text-slate-600 sm:text-sm">{language === 'en' ? 'Your preparation starts here' : 'आपकी तैयारी यहीं से शुरू होती है'}</p>
-                  <div className="mt-4 grid grid-cols-2 gap-x-2 gap-y-3 sm:grid-cols-3 lg:flex lg:flex-wrap lg:justify-center">
+                  <p className="mt-1 text-center text-xs text-slate-600 sm:text-sm">{language === 'en' ? 'Choose your target exam and start preparing' : 'अपनी लक्षित परीक्षा चुनें और तैयारी शुरू करें'}</p>
+                  <div aria-hidden="true" className="mx-auto mt-2 h-0.5 w-16 rounded-full bg-gradient-to-r from-sky-600 to-teal-500"/>
+                  <div className="mx-auto mt-4 grid max-w-6xl grid-cols-2 gap-x-2 gap-y-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-4 lg:gap-y-3">
                     {EXAM_CATALOG.filter((exam,index,catalog)=>!exam.id.startsWith('ugc-net')||index===catalog.findIndex(item=>item.id.startsWith('ugc-net'))).map(exam=>{
                       const isNet=exam.id.startsWith('ugc-net');
                       const appearance=exam.id==='htet'?{Icon:GraduationCap,tone:'bg-blue-700',ring:'bg-blue-100',name:'HTET',detail:'PRT / TGT / PGT',detailHi:'PRT / TGT / PGT'}:
@@ -332,13 +333,13 @@ const MainApp: React.FC = () => {
                         {Icon:BookOpen,tone:'bg-indigo-700',ring:'bg-indigo-100',name:language==='en'?exam.title:exam.hi,detail:'',detailHi:''};
                       const Icon=appearance.Icon;
                       const detail=language==='en'?appearance.detail:appearance.detailHi;
-                      return <a key={exam.id} href={basePath+pageToPath.exams+'?exam='+encodeURIComponent(exam.id)} onClick={event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();navigateTo('exams',exam.id);}}} className="group flex min-w-0 flex-col items-center gap-1.5 rounded-md px-2 py-2 text-center hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-700 lg:min-w-[140px] lg:max-w-[230px] lg:flex-1">
-                        <span className={'grid h-16 w-16 place-items-center rounded-full sm:h-[72px] sm:w-[72px] '+appearance.ring}>
-                          <span className={'grid h-12 w-12 place-items-center rounded-full text-white sm:h-14 sm:w-14 '+appearance.tone}><Icon className="h-6 w-6" aria-hidden="true"/></span>
+                      return <a key={exam.id} href={basePath+pageToPath.exams+'?exam='+encodeURIComponent(exam.id)} onClick={event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();navigateTo('exams',exam.id);}}} className="group flex min-w-0 flex-col items-center rounded-xl px-2 py-2.5 text-center transition-colors hover:bg-white/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-700 sm:px-3">
+                        <span className={'grid h-16 w-16 place-items-center rounded-full ring-2 ring-white/90 sm:h-[68px] sm:w-[68px] '+appearance.ring}>
+                          <span className={'grid h-12 w-12 place-items-center rounded-full text-white ring-2 ring-white/80 sm:h-[52px] sm:w-[52px] '+appearance.tone}><Icon className="h-6 w-6" aria-hidden="true"/></span>
                         </span>
-                        <span className="break-words text-sm font-extrabold text-slate-900 sm:text-base">{appearance.name}</span>
-                        <span className="min-h-4 text-xs text-slate-600">{detail}</span>
-                        <ArrowRight className="h-4 w-4 text-sky-800 group-hover:text-sky-600" aria-hidden="true"/>
+                        <span className="mt-2 flex min-h-[2.5rem] items-center justify-center break-words text-sm font-bold leading-5 text-[#1c487b] sm:text-base">{appearance.name}</span>
+                        <span className="min-h-4 text-[11px] leading-4 text-slate-600 sm:text-xs">{detail.replace(/ \/ /g,' • ')}</span>
+                        <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-teal-800 group-hover:underline sm:text-xs">{language==='en'?'Explore':'देखें'}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true"/></span>
                       </a>;
                     })}
                   </div>
