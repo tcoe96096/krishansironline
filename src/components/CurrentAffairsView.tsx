@@ -169,14 +169,17 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     return [...DAILY_AFFAIRS,...automaticItems].sort((a,b)=>b.date.localeCompare(a.date));
   },[currentSourceLanguage,allSourceLanguages]);
   const dates = useMemo(()=>[...new Set(items.map(item=>item.date))],[items]);
+  const todayOfficialCount = useMemo(()=>AUTOMATIC_AFFAIRS.filter(item=>item.date===today).length,[today]);
+  const todayVisibleCount = useMemo(()=>items.filter(item=>item.date===today).length,[items,today]);
+  const recentStart=shiftDate(today,-6);
   const newsPeriods = useMemo(()=>new Map(dates.map(d=>[d,periodKey(d,edition)])),[dates,edition]);
   const periods = useMemo(()=>[...new Set(newsPeriods.values())],[newsPeriods]);
-  const activePeriod = date === 'latest' || (date!=='all'&&!periods.includes(date)) ? periods[0] : date;
+  const activePeriod = date === 'latest' || (date!=='all'&&date!=='recent'&&!periods.includes(date)) ? periods[0] : date;
   const sourceLanguage=(item:DisplayAffair): 'en'|'hi'=>item.automatic&&!item.languages?.includes(currentSourceLanguage)?(item.languages?.[0]||currentSourceLanguage):currentSourceLanguage;
   const hasLanguage=(item:DisplayAffair,lang:'en'|'hi')=>!item.automatic||Boolean(item.languages?.includes(lang)&&item.sourceLinks?.[lang]);
   const sourceLink=(item:DisplayAffair,lang:'en'|'hi'=sourceLanguage(item))=>item.automatic?officialReleaseLink(item.sourceLinks?.[lang]||item.sourceUrl,lang):item.sourceUrl;
   const hasDetails=(item:DisplayAffair,lang:'en'|'hi'=sourceLanguage(item))=>!item.automatic||item.summary[lang].startsWith(lang==='en'?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ');
-  const editionItems = useMemo(()=>items.filter(item=>(calendarDate?item.date===calendarDate:date==='all'||newsPeriods.get(item.date)===activePeriod)&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage,calendarDate]);
+  const editionItems = useMemo(()=>items.filter(item=>(calendarDate?item.date===calendarDate:date==='all'||(date==='recent'?item.date>=recentStart&&item.date<=today:newsPeriods.get(item.date)===activePeriod))&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage,calendarDate,recentStart,today]);
   // Count deduplicated news and actual represented dates rather than claiming complete archive coverage.
   const archiveCoverage=useMemo(()=>{
     const history=items.filter(item=>item.date>='2026-06-05'&&item.date<='2026-12-05');
@@ -383,6 +386,11 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
           {!onSectionChange&&<><h2 className="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-display">{en ? 'Current Affairs & General Awareness' : 'करेंट अफेयर्स एवं सामान्य जागरूकता'}</h2>
           <p className="mt-1 text-sm text-slate-600">{en ? 'Source-linked educational updates for school assemblies and competitive examinations.' : 'विद्यालयी प्रार्थना सभा एवं प्रतियोगी परीक्षाओं के लिए स्रोत सहित उपयोगी समाचार।'}</p></>}
         </div>
+        {!isGK&&<div role="status" className="mb-3 rounded-lg border border-sky-200 bg-white px-3 py-2 text-xs text-slate-700 space-y-1">
+          <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-sky-900">{en?"Today's update":"आज का अपडेट"} · {periodLabel(today,'daily',en)}</strong><span>{en?'Official records dated today: ':'आज की तारीख के सरकारी रिकॉर्ड: '}{todayOfficialCount}</span></div>
+          <p>{todayVisibleCount>0?(en?'News dated today is available in this selection.':'आज की तारीख के समाचार इस चयन में उपलब्ध हैं।'):todayOfficialCount>0?(en?'Today’s official records are available in another source language. Enable other languages to see them.':'आज के सरकारी रिकॉर्ड दूसरी स्रोत भाषा में उपलब्ध हैं। अन्य भाषा का विकल्प चालू करें।'):(en?'No official records dated today in the published archive yet. Latest available news retains its original source date.':'प्रकाशित संग्रह में अभी आज की तारीख के सरकारी रिकॉर्ड नहीं हैं। नवीनतम उपलब्ध समाचार अपनी मूल तारीख के साथ दिखाए जाते हैं।')}</p>
+          <div className="flex flex-wrap gap-3"><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{chooseCalendarDate(today);setCategory('all');setSearch('');setSavedOnly(false);setDetailOnly(false);}}>{en?'View today':'आज के समाचार'}</button><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{clearShared();setCalendarDate('');setDate('recent');setCategory('all');setSearch('');setSavedOnly(false);setDetailOnly(false);setLimit(30);}}>{en?'Last 7 days':'पिछले 7 दिन'}</button><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>window.location.reload()}>{en?'Refresh page':'पेज रीफ्रेश करें'}</button></div>
+        </div>}
         {onSectionChange?<div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-bold text-sky-900">{en?modes.find(m=>m.key===mode)?.en:modes.find(m=>m.key===mode)?.hi}</h3>
           <select aria-label={en?'Study mode':'अध्ययन विकल्प'} value={mode} onChange={e=>chooseMode(e.target.value as StudyMode)} className="max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
@@ -410,7 +418,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
           {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{if(onSectionChange&&mode==='news'){onSectionChange(e.key);return;}setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg min-h-10 py-2 px-1 text-xs sm:text-sm font-bold break-words ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
         </div>}
         {!isGK && <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-600 mb-3">
-          <span className="font-bold text-sky-900">{en ? currentEdition.en+' edition' : currentEdition.hi+' संस्करण'} · {calendarDate?periodLabel(calendarDate,'daily',en):activePeriod && date!=='all' ? periodLabel(activePeriod,edition,en) : (en?'All archived periods':'सभी संग्रहित अवधियाँ')}</span>
+          <span className="font-bold text-sky-900">{en ? currentEdition.en+' edition' : currentEdition.hi+' संस्करण'} · {calendarDate?periodLabel(calendarDate,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):activePeriod && date!=='all' ? periodLabel(activePeriod,edition,en) : (en?'All archived periods':'सभी संग्रहित अवधियाँ')}</span>
           <span>{editionItems.length} {en?'updates':'समाचार'}</span>
         </div>}
         {!isGK && <details className="mb-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600">
@@ -429,14 +437,15 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
           </div>
           <div className="flex flex-col sm:flex-row gap-2">
             <label className="relative flex-1 min-w-0"><Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"/><input type="search" aria-label={isGK?(en?'Search questions':'प्रश्न खोजें'):(en?'Search current affairs':'समाचार खोजें')} value={search} onChange={e=>{setSearch(e.target.value);setLimit(30);}} placeholder={isGK?(en?'Search questions…':'प्रश्न खोजें…'):(en?'Search selected period…':'चुनी अवधि में खोजें…')} className="min-h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm"/></label>
-            {!isGK && <select aria-label={en ? 'Select period' : 'अवधि चुनें'} value={date!=='latest'&&date!=='all'&&!periods.includes(date)?'latest':date} onChange={e => {clearShared();setCalendarDate('');setDate(e.target.value);setLimit(30);}} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+            {!isGK && <select aria-label={en ? 'Select period' : 'अवधि चुनें'} value={date!=='latest'&&date!=='all'&&date!=='recent'&&!periods.includes(date)?'latest':date} onChange={e => {clearShared();setCalendarDate('');setDate(e.target.value);setLimit(30);}} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
               <option value="latest">{en?'Latest available edition':'नवीनतम उपलब्ध संस्करण'}</option>
+              <option value="recent">{en?'Last 7 days':'पिछले 7 दिन'}</option>
               <option value="all">{en?'Full archive':'पूरा संग्रह'}</option>
               {periods.map(p => <option key={p} value={p}>{periodLabel(p,edition,en)}</option>)}
             </select>}
             {interactivePractice && <select aria-label={en?'Select exam':'परीक्षा चुनें'} value={exam} onChange={e=>{setExam(e.target.value);setQuiz(null);setLimit(30);}} className="rounded-lg border border-slate-300 px-3 py-2 text-sm">{['all','HSSC','HPSC','CET','HTET','SSC','UPSC'].map(x=><option key={x} value={x}>{x==='all'?(en?'All exams':'सभी परीक्षाएँ'):x}</option>)}</select>}
           </div>
-          {!isGK&&<div className="flex flex-wrap items-center gap-2 text-xs"><label className="flex min-w-0 flex-wrap items-center gap-2 font-semibold text-sky-900"><Calendar aria-hidden="true" className="h-4 w-4"/>{en?'Exact news date':'समाचार की तारीख'}<input type="date" value={calendarDate} min={dates[dates.length-1]} max={dates[0]} onChange={e=>chooseCalendarDate(e.target.value)} className="min-h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-800"/></label>{calendarDate&&<button type="button" onClick={()=>chooseCalendarDate('')} className="font-semibold text-sky-800 underline">{en?'Clear date':'तारीख हटाएँ'}</button>}{sharedNews&&<button type="button" onClick={()=>{clearShared();setLimit(30);}} className="font-semibold text-sky-800 underline">{en?'Show all news on this date':'इस तारीख के सभी समाचार'}</button>}</div>}
+          {!isGK&&<div className="flex flex-wrap items-center gap-2 text-xs"><label className="flex min-w-0 flex-wrap items-center gap-2 font-semibold text-sky-900"><Calendar aria-hidden="true" className="h-4 w-4"/>{en?'Exact news date':'समाचार की तारीख'}<input type="date" value={calendarDate} min={dates[dates.length-1]} max={today} onChange={e=>chooseCalendarDate(e.target.value)} className="min-h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-800"/></label>{calendarDate&&<button type="button" onClick={()=>chooseCalendarDate('')} className="font-semibold text-sky-800 underline">{en?'Clear date':'तारीख हटाएँ'}</button>}{sharedNews&&<button type="button" onClick={()=>{clearShared();setLimit(30);}} className="font-semibold text-sky-800 underline">{en?'Show all news on this date':'इस तारीख के सभी समाचार'}</button>}</div>}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"><span aria-live="polite">{isGK?visibleGK.length:filtered.length} {en?(isGK?'matching questions':'matching updates'):(isGK?'मिलते प्रश्न':'मिलते समाचार')}</span><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{setSavedOnly(false);setMistakeSession(null);clearShared();setCalendarDate('');setCategory('all');setSearch('');setDate('latest');setDetailOnly(false);setExam('all');setPracticeKind('all');setPracticeDate('all');setQuiz(null);setLimit(30);}}>{en?'Reset filters':'फ़िल्टर रीसेट'}</button></div>
         </div>
         {isGK ? <div className="space-y-3">
