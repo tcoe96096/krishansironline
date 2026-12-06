@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CalendarClock, FilePlus2, Maximize2, Minimize2, Monitor, Send, Smartphone, Tablet } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AdminSiteWideLiveEditor } from './AdminSiteWideLiveEditor';
@@ -17,7 +17,10 @@ export const AdminVisualStudio: React.FC = () => {
   const { user, isAdmin } = useAuth();
   const [pageId, setPageId] = useState<string>('home');
   const [editorUnsaved, setEditorUnsaved] = useState(false);
-  const editorBlocked = Boolean(user && isAdmin && editorUnsaved);
+  const [restoreBusy, setRestoreBusy] = useState(false);
+  const restoreLock = useRef(false);
+  const [editorReload, setEditorReload] = useState(0);
+  const editorBlocked = Boolean(user && isAdmin && (editorUnsaved || restoreBusy));
   const [screen, setScreen] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
   const [fullScreen, setFullScreen] = useState(false);
   useEffect(() => {
@@ -98,9 +101,44 @@ export const AdminVisualStudio: React.FC = () => {
   const pagePath = active.path === '/' ? base : base + active.path.slice(1);
   const src = pagePath + (pagePath.includes('?') ? '&' : '?') + 'visual-editor=1';
 
+  const restorePageVersion = async (versionId: string) => {
+    if (!user || !isAdmin || editorBlocked || designOnly || creating || logoBusy || publishBusy || restoreLock.current) return;
+    const selectedVersion = versions.find(item => item.id === versionId && item.status !== 'draft');
+    if (!selectedVersion) return;
+    if (!window.confirm('Replace only the saved visual design of ' + active.label + ' with version ' + selectedVersion.version_number + '? Current draft edits for this page will be replaced. Other pages, branding settings and the live website will not be changed.')) return;
+    restoreLock.current = true;
+    setRestoreBusy(true);
+    setHistoryError('');
+    try {
+      const latest = await getWebsiteConfigVersions();
+      const source = latest.find(item => item.id === versionId && item.status !== 'draft');
+      const destination = latest.find(item => item.status === 'draft') || latest.find(item => item.status === 'published');
+      if (!source || !destination) throw new Error('The selected version or current configuration is no longer available. Refresh history.');
+      const config = destination.config;
+      const current = config.visualEditor || {};
+      const snapshot = source.config.visualEditor || {};
+      const page = active.id;
+      // Restore only the three visual maps for this page, never global config, custom page metadata or logo.
+      const restored = { ...current, version: 1 };
+      for (const key of ['pages', 'addedComponents', 'themes']) {
+        const currentMap = current[key] as Record<string, unknown> | undefined;
+        const sourceMap = snapshot[key] as Record<string, unknown> | undefined;
+        const fallback = key === 'pages' ? {} : key === 'addedComponents' ? [] : 'original';
+        Object.assign(restored, { [key]: { ...(currentMap || {}), [page]: sourceMap?.[page] ?? fallback } });
+      }
+      const id = await saveWebsiteConfigDraft({ ...config, visualEditor: restored });
+      setDraftId(id);
+      setEditorReload(value => value + 1);
+      setPublishMessage('Selected page restored from version ' + source.version_number + ' into Cloud Draft only. Review before publishing.');
+      setPagesStatus('Selected page restored into Cloud Draft. Live website unchanged.');
+      await refreshHistory();
+    } catch (error) { setHistoryError(error instanceof Error ? error.message : 'Page restoration failed.'); }
+    finally { restoreLock.current = false; setRestoreBusy(false); }
+  };
+
   const createDraftPage = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (creating) return;
+    if (creating || editorBlocked || restoreLock.current) return;
     const title = newTitle.trim().slice(0, 120);
     const slug = normalizeStudioSlug(newSlug || title);
     if (!title || slug.length < 3) { setPagesStatus('Page title और कम से कम 3 अक्षरों का slug आवश्यक है।'); return; }
@@ -146,7 +184,7 @@ export const AdminVisualStudio: React.FC = () => {
   };
 
   const saveLogoDraft=async()=>{
-    if(!user||!isAdmin||!logoDraft||logoBusy)return;
+    if(!user||!isAdmin||!logoDraft||logoBusy||editorBlocked||restoreLock.current)return;
     setLogoBusy(true);setLogoStatus('');
     try{
       const history=await getWebsiteConfigVersions();
@@ -166,7 +204,7 @@ export const AdminVisualStudio: React.FC = () => {
     setRecentSchedules(plans);
   };
   const publishNow = async () => {
-    if (!user || !isAdmin || !draftId || publishBusy) return;
+    if (!user || !isAdmin || !draftId || publishBusy || editorBlocked || restoreLock.current) return;
     if (!window.confirm('Publish the currently saved Studio Draft to the connected website database? This is separate from deploying code.')) return;
     setPublishBusy(true);
     try {
@@ -182,7 +220,7 @@ export const AdminVisualStudio: React.FC = () => {
     }
   };
   const schedulePublish = async () => {
-    if (!user || !isAdmin || !draftId || !scheduleAt || publishBusy) return;
+    if (!user || !isAdmin || !draftId || !scheduleAt || publishBusy || editorBlocked || restoreLock.current) return;
     const selected = new Date(scheduleAt);
     const diff = selected.getTime() - Date.now();
     if (!Number.isFinite(diff) || diff < 120000 || diff > 365 * 86400000) {
@@ -351,26 +389,26 @@ export const AdminVisualStudio: React.FC = () => {
     </section>}
     {historyOpen && <section data-testid="studio-version-history" className="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div><h3 className="text-sm font-bold text-slate-900">Cloud Version History</h3><p className="text-xs text-slate-500">Latest 20 stored versions · read-only · {active.label}</p></div>
+        <div><h3 className="text-sm font-bold text-slate-900">Cloud Version History</h3><p className="text-xs text-slate-500">Latest 20 stored versions · selected-page restore · {active.label}</p></div>
         <button type="button" disabled={!user || !isAdmin || historyBusy} onClick={() => void refreshHistory()} className="rounded border px-3 py-2 text-xs font-bold disabled:opacity-40">{historyBusy ? 'Loading…' : 'Refresh history'}</button>
       </div>
       {!user || !isAdmin ? <p className="text-xs text-slate-600">Admin login is required to read Cloud history.</p> : historyError ? <p role="alert" className="text-xs text-rose-700">{historyError}</p> : versions.length === 0 ? <p className="text-xs text-slate-600">No stored versions available.</p> :
         <div className="max-h-64 overflow-auto">
-          <table className="w-full text-left text-xs"><thead className="sticky top-0 bg-slate-100"><tr><th className="p-2">Version</th><th className="p-2">Status</th><th className="p-2">Created</th><th className="p-2">Selected page</th></tr></thead><tbody>
+          <table className="w-full text-left text-xs"><thead className="sticky top-0 bg-slate-100"><tr><th className="p-2">Version</th><th className="p-2">Status</th><th className="p-2">Created</th><th className="p-2">Selected page</th><th className="p-2">Restore</th></tr></thead><tbody>
             {versions.map(version => {
               const visual = version.config.visualEditor as { pages?: Record<string, Record<string, unknown>>; addedComponents?: Record<string, unknown[]>; themes?: Record<string, string> } | undefined;
               const overrides = Object.keys(visual?.pages?.[active.id] || {}).length;
               const components = visual?.addedComponents?.[active.id]?.length || 0;
-              return <tr key={version.id} className="border-b border-slate-100"><td className="p-2 font-bold">v{version.version_number}</td><td className="p-2 capitalize">{version.status}</td><td className="p-2">{new Date(version.created_at).toLocaleString()}</td><td className="p-2">{overrides} edits · {components} components · {visual?.themes?.[active.id] || 'original'}</td></tr>;
+              return <tr key={version.id} className="border-b border-slate-100"><td className="p-2 font-bold">v{version.version_number}</td><td className="p-2 capitalize">{version.status}</td><td className="p-2">{new Date(version.created_at).toLocaleString()}</td><td className="p-2">{overrides} edits · {components} components · {visual?.themes?.[active.id] || 'original'}</td><td className="p-2">{version.status !== 'draft' && <button type="button" disabled={editorBlocked || designOnly || creating || logoBusy || publishBusy || historyBusy} onClick={() => void restorePageVersion(version.id)} className="rounded border border-sky-200 px-2 py-1 text-[11px] font-bold text-sky-800 disabled:opacity-40">Restore page to draft</button>}</td></tr>;
             })}
           </tbody></table>
         </div>}
-      <p className="text-[11px] text-slate-500">This history does not restore or publish versions. Draft storage may reuse a version; it is not a separate snapshot of every edit.</p>
+      <p className="text-[11px] text-slate-500">Restore replaces only the selected page’s saved visual edits, components and theme in Draft. Protected pages cannot be restored. Draft storage may reuse a version; this is not a snapshot of every edit.</p>
     </section>}
-    <AdminSiteWideLiveEditor key={active.id} src={src}
+    {restoreBusy ? <p role="status" className="rounded-xl border bg-white p-6 text-center text-sm font-bold">Restoring selected page to Cloud Draft…</p> : <AdminSiteWideLiveEditor key={active.id + ':' + editorReload} src={src}
       srcDoc={customPage ? studioPagePreviewHtml(customPage) : undefined}
       pageId={active.id} pageLabel={active.label} mobile={screen === 'mobile'} tablet={screen === 'tablet'} fullScreen={fullScreen} onExitFullScreen={() => setFullScreen(false)} designOnly={designOnly}
       onUnsavedChange={setEditorUnsaved}
-      onDraftSaved={savedId => { if (historyOpen) void refreshHistory(); setDraftId(savedId); setPublishMessage('Cloud Draft saved. Publish Manager can now publish or schedule this version.'); }}/>
+      onDraftSaved={savedId => { if (historyOpen) void refreshHistory(); setDraftId(savedId); setPublishMessage('Cloud Draft saved. Publish Manager can now publish or schedule this version.'); }}/>}
   </section>;
 };
