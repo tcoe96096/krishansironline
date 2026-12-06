@@ -40,6 +40,25 @@ try {
   const workspace = page.getByTestId('studio-editor-workspace');
   const propertiesPanel = page.locator('[data-visual-editor-ui="inspector-panel"]');
   await controls.waitFor({ timeout: 15000 });
+  // Docked workspace is the default. Full screen should not reload the page iframe.
+  assert.equal(await propertiesPanel.evaluate(element => getComputedStyle(element).position), 'relative');
+  const initialCanvas = await workspace.boundingBox();
+  const dockTools = await controls.boundingBox();
+  const dockInspector = await propertiesPanel.boundingBox();
+  assert.ok(initialCanvas && dockTools && dockInspector && dockTools.x + dockTools.width <= initialCanvas.x && initialCanvas.x + initialCanvas.width <= dockInspector.x, 'Docked panels must not overlay the desktop canvas.');
+  const studio = page.getByTestId('visual-studio-main');
+  await studio.getByRole('button', { name: 'Launch Full Screen Editor' }).click();
+  assert.equal(await studio.getAttribute('data-fullscreen'), 'true');
+  const expandedCanvas = await workspace.boundingBox();
+  assert.ok(expandedCanvas && expandedCanvas.width > initialCanvas.width, 'Full screen must increase available canvas width.');
+  await studio.getByRole('button', { name: 'Tablet', exact: true }).click();
+  assert.equal(await studio.getByRole('button', { name: 'Tablet', exact: true }).getAttribute('aria-pressed'), 'true');
+  assert.ok(await workspace.locator('iframe').evaluate(el => el.getBoundingClientRect().width <= 768));
+  await studio.getByRole('button', { name: 'Desktop', exact: true }).click();
+  await page.keyboard.press('Escape');
+  assert.equal(await studio.getAttribute('data-fullscreen'), 'false');
+  await studio.getByRole('button', { name: 'Floating Tools', exact: true }).click();
+  await controls.waitFor({ timeout: 15000 });
   assert.equal(await propertiesPanel.count(), 1, 'The editor should render exactly one Properties Inspector.');
   assert.equal(await propertiesPanel.evaluate(element => getComputedStyle(element).position), 'fixed');
   assert.equal(await controls.evaluate(element => getComputedStyle(element).position), 'fixed');
