@@ -1,15 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlignLeft, BarChart3, BookOpen, ChevronDown, ChevronUp, Columns2, Copy, Download, HelpCircle, Image as ImageIcon, Megaphone, Minus, MousePointerClick, MoveVertical, Palette, Plus, Quote, Search, Settings2, Square, Trash2, Type, Video, Move, MoveDiagonal2, ListTree, GripVertical } from 'lucide-react';
-import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
+import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { getWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteConfig } from '../services/siteConfigService';
 
-type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps' | 'list' | 'table' | 'progress' | 'featuregrid' | 'resource';
+type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps' | 'list' | 'table' | 'progress' | 'featuregrid' | 'resource' | 'container';
 type Media = { name: string; altText?: string; path: string; type: 'image' | 'video'; url: string };
-type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; effects?: StudioEffect };
+type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; parentContainerId?: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; effects?: StudioEffect };
 type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
 type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[] };
@@ -22,7 +22,7 @@ const componentCategories: Record<Kind, ComponentCategory> = {
   heading: 'Content', text: 'Content', quote: 'Content', callout: 'Content', stat: 'Content',
   card: 'Layout', columns: 'Layout', divider: 'Layout', spacer: 'Layout', hero: 'Layout', steps: 'Layout',
   image: 'Media', video: 'Media', pdf: 'Media', button: 'Interactive', faq: 'Interactive',
-  list: 'Content', table: 'Content', progress: 'Content', featuregrid: 'Layout', resource: 'Interactive',
+  list: 'Content', table: 'Content', progress: 'Content', featuregrid: 'Layout', resource: 'Interactive', container: 'Layout',
 };
 const palette: { kind: Kind; label: string; hint: string; icon: React.ElementType }[] = [
   { kind: 'heading', label: 'Heading', hint: 'Section title or headline', icon: Type },
@@ -46,6 +46,7 @@ const palette: { kind: Kind; label: string; hint: string; icon: React.ElementTyp
   { kind: 'progress', label: 'Progress Bar', hint: 'Manual percentage display', icon: BarChart3 },
   { kind: 'featuregrid', label: 'Feature Grid', hint: 'Responsive cards: title | description', icon: Square },
   { kind: 'resource', label: 'Resource Link', hint: 'External HTTPS study resource', icon: BookOpen },
+  { kind: 'container', label: 'Layout Container', hint: 'Organize components inside a flexible section', icon: Square },
 ];
 const safeSelector = (selector: string) => {
   const parts = selector.split(' > ');
@@ -319,7 +320,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
 
   const addDomNode = (doc: Document, item: Added, mediaUrl?: string) => {
     if (!safeSelector(item.parentSelector) || doc.querySelector('[data-builder-component-id="' + item.id + '"]')) return;
-    const parent = doc.querySelector(item.parentSelector);
+    const parent = item.parentContainerId && item.kind !== 'container' ? findStudioContainerSlot(doc, item.parentContainerId) : item.parentContainerId ? null : doc.querySelector(item.parentSelector);
     if (!parent) return;
     let node: HTMLElement;
     const structured = renderStructuredStudioBlock(doc, item);
@@ -485,7 +486,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     doc.querySelectorAll('style[data-studio-responsive-layout]').forEach(node => node.remove());
     doc.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
     let current = true;
-    (draft.addedComponents?.[pageId] || []).forEach(item => {
+    const items = draft.addedComponents?.[pageId] || [];
+    [...items.filter(item => !item.parentContainerId), ...items.filter(item => !!item.parentContainerId)].forEach(item => {
       const client = supabase;
       if (item.mediaPath && client && user?.id) {
         void client.storage.from('visual-studio-media').createSignedUrl(item.mediaPath, 3600)
@@ -683,7 +685,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   };
   const groupBatch = () => {
     if (batchItems.length < 2 || batchItems.some(item => item.locked || item.groupId)) return;
-    if (new Set(batchItems.map(item => item.parentSelector)).size !== 1) { setNotice('Group components within the same section.'); return; }
+    if (new Set(batchItems.map(item => item.parentContainerId || item.parentSelector)).size !== 1) { setNotice('Group components within the same section.'); return; }
     const groupId = 'group-' + crypto.randomUUID();
     replaceComponents(pageComponents.map(item => batchIds.includes(item.id) ? { ...item, groupId } : item), 'Editor selection group created');
   };
@@ -721,7 +723,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const sourceIndex = pageComponents.findIndex(item => item.id === sourceId);
     const targetIndex = pageComponents.findIndex(item => item.id === targetId);
     if (sourceIndex < 0 || targetIndex < 0 || pageComponents[sourceIndex].locked || pageComponents[targetIndex].locked) return;
-    if (pageComponents[sourceIndex].parentSelector !== pageComponents[targetIndex].parentSelector) {
+    if ((pageComponents[sourceIndex].parentContainerId || pageComponents[sourceIndex].parentSelector) !== (pageComponents[targetIndex].parentContainerId || pageComponents[targetIndex].parentSelector)) {
       setNotice('Drag & Drop ordering works within the same website section. Use the page editor to choose another section.');
       return;
     }
@@ -754,8 +756,18 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       setNotice('Choose a safe public-page section.'); return;
     }
     const item = pageComponents.find(component => component.id === id);
-    if (!item || item.locked || item.groupId || item.parentSelector === destination) return;
-    replaceComponents(pageComponents.map(component => component.id === id ? { ...component, parentSelector: destination } : component), 'Component moved to selected section');
+    if (!item || item.locked || item.groupId || (!item.parentContainerId && item.parentSelector === destination)) return;
+    if (item.kind === 'container' && pageComponents.some(child => child.parentContainerId === id && child.locked)) { setNotice('Unlock container children before moving it.'); return; }
+    replaceComponents(pageComponents.map(component => component.id === id ? { ...component, parentSelector: destination, parentContainerId: undefined } : component.parentContainerId === id ? { ...component, parentSelector: destination } : component), 'Component moved to selected section');
+  };
+  const moveIntoContainer = (id: string, containerId: string) => {
+    const item = pageComponents.find(component => component.id === id);
+    const container = pageComponents.find(component => component.id === containerId);
+    const oldContainer = pageComponents.find(component => component.id === item?.parentContainerId);
+    if (designOnly || !item || item.kind === 'container' || item.locked || item.groupId || oldContainer?.locked) return;
+    if (containerId && (!container || container.kind !== 'container' || container.locked || container.parentContainerId)) return;
+    if (item.parentContainerId === (containerId || undefined)) return;
+    replaceComponents(pageComponents.map(component => component.id === id ? { ...component, parentContainerId: containerId || undefined, parentSelector: container?.parentSelector || item.parentSelector } : component), containerId ? 'Component moved inside layout container' : 'Component returned to its page section');
   };
   const duplicateComponent = (id: string) => {
     const index = pageComponents.findIndex(item => item.id === id);
@@ -766,14 +778,19 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   };
   const deleteComponent = (id: string) => {
     if (pageComponents.find(item => item.id === id)?.locked) return;
+    if (pageComponents.some(item => item.parentContainerId === id)) { setNotice('Move all children out before deleting this container.'); return; }
     replaceComponents(pageComponents.filter(item => item.id !== id), 'Component deleted');
     setBatchIds(current => current.filter(value => value !== id));
     setManagedComponentId(null);
   };
   const moveComponent = (id: string, offset: -1 | 1) => {
     const index = pageComponents.findIndex(item => item.id === id);
-    const other = index + offset;
-    if (index < 0 || other < 0 || other >= pageComponents.length || pageComponents[index].locked || pageComponents[other].locked) return;
+    if (index < 0) return;
+    const parentKey = pageComponents[index].parentContainerId || pageComponents[index].parentSelector;
+    const siblings = pageComponents.map((item, i) => ({ item, i })).filter(({item}) => (item.parentContainerId || item.parentSelector) === parentKey);
+    const siblingIndex = siblings.findIndex(entry => entry.i === index);
+    const other = siblings[siblingIndex + offset]?.i;
+    if (other === undefined || pageComponents[index].locked || pageComponents[other].locked) return;
     const next = [...pageComponents];
     [next[index], next[other]] = [next[other], next[index]];
     replaceComponents(next, 'Component reordered');
@@ -863,7 +880,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         kind === 'table' ? 'Study table' :
         kind === 'progress' ? 'Learning progress' :
         kind === 'featuregrid' ? 'Learning resources' :
-        kind === 'resource' ? 'Recommended reading' : asset?.name || 'New component',
+        kind === 'resource' ? 'Recommended reading' : kind === 'container' ? 'Layout section' : asset?.name || 'New component',
       subtitle: kind === 'quote' ? 'Your source or attribution' :
         kind === 'faq' ? 'Write the answer here.' :
         kind === 'callout' ? 'Add the important details here.' :
@@ -1366,10 +1383,10 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
               {([{key:'width',label:'Width (%)',min:20,max:100},{key:'padding',label:'Padding (px)',min:0,max:80},{key:'gap',label:'Gap (px)',min:0,max:48}] as const).map(field => <label key={field.key} className="flex items-center justify-between gap-2 text-[11px]">{field.label}<input aria-label={'Responsive ' + field.key} type="number" min={field.min} max={field.max} placeholder="Auto" value={responsiveRule[field.key] ?? ''} onChange={event => updateResponsiveRule({ [field.key]: event.target.value === '' ? undefined : Math.max(field.min, Math.min(field.max, Number(event.target.value))) })} className="w-20 rounded border p-1.5 text-xs"/></label>)}
               <label className="block text-[11px]">Alignment<select aria-label="Responsive alignment" value={responsiveRule.align || ''} onChange={event => updateResponsiveRule({align:(event.target.value || undefined) as StudioResponsiveRule['align']})} className="mt-1 w-full rounded border p-2 text-xs"><option value="">Default</option><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
               <label className="block text-[11px]">Component position<select aria-label="Responsive component position" value={responsiveRule.position || ''} onChange={event => updateResponsiveRule({position:(event.target.value || undefined) as StudioResponsiveRule['position']})} className="mt-1 w-full rounded border p-2 text-xs"><option value="">Default</option><option value="start">Left</option><option value="center">Center</option><option value="end">Right</option></select></label>
-              {managedComponent.kind === 'columns' && <div data-testid="studio-flex-layout" className="space-y-2 rounded border border-slate-200 bg-slate-50 p-2">
+              {['columns','container'].includes(managedComponent.kind) && <div data-testid="studio-flex-layout" className="space-y-2 rounded border border-slate-200 bg-slate-50 p-2">
                 <p className="text-[11px] font-bold">Flexbox layout · {activeDevice}</p>
                 {([{key:'direction',label:'Flex direction',options:['row','column']},{key:'justify',label:'Flex justify',options:['start','center','end','space-between']},{key:'crossAlign',label:'Flex cross alignment',options:['start','center','end','stretch']},{key:'wrap',label:'Flex wrapping',options:['wrap','nowrap']}] as const).map(field => <label key={field.key} className="block text-[11px]">{field.label}<select aria-label={field.label} value={responsiveRule[field.key] || ''} onChange={event => updateResponsiveRule({[field.key]:event.target.value || undefined} as StudioResponsiveRule)} className="mt-1 w-full rounded border p-2 text-xs"><option value="">Default</option>{field.options.map(value => <option key={value} value={value}>{value}</option>)}</select></label>)}
-                <p className="text-[10px] text-slate-500">Edit the two column contents using Title and Subtitle above.</p>
+                <p className="text-[10px] text-slate-500">{managedComponent.kind === 'container' ? 'Move other Studio components into this container using their Inspector.' : 'Edit the two column contents using Title and Subtitle above.'}</p>
               </div>}
               {managedComponent.kind === 'featuregrid' && <label className="block text-[11px]">Grid columns<select aria-label="Responsive grid columns" value={responsiveRule.columns ?? ''} onChange={event => updateResponsiveRule({columns:event.target.value ? Number(event.target.value) : undefined})} className="mt-1 w-full rounded border p-2 text-xs"><option value="">Auto fit</option>{[1,2,3,4].map(count => <option key={count} value={count}>{count}</option>)}</select></label>}
               <label className="flex items-center gap-2 text-[11px]"><input type="checkbox" checked={!!responsiveRule.hidden} onChange={event => updateResponsiveRule({hidden:event.target.checked})}/> Hide on {activeDevice}</label>
@@ -1384,6 +1401,13 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
               {managedComponent.kind !== 'pdf' && <label className="block text-[10px]">Fit<select aria-label="Media fit" value={managedComponent.mediaLayout?.fit || 'contain'} onChange={event => updateComponent(managedComponent.id, { mediaLayout: { ...managedComponent.mediaLayout, fit: event.target.value as StudioMediaLayout['fit'] } })} className="mt-1 w-full rounded border p-2 text-xs"><option value="contain">Contain</option><option value="cover">Cover</option></select></label>}
               <button type="button" onClick={() => updateComponent(managedComponent.id, { mediaLayout: undefined })} className="w-full rounded border p-2 text-xs">Reset media sizing</button>
             </div>}
+            {!designOnly && managedComponent.kind !== 'container' && <label className="block rounded-lg border bg-white p-2 text-xs font-bold">Layout container
+              <select data-testid="studio-parent-container" aria-label="Layout container" disabled={!!managedComponent.groupId || !!pageComponents.find(item => item.id === managedComponent.parentContainerId)?.locked} value={managedComponent.parentContainerId || ''} onChange={event => moveIntoContainer(managedComponent.id,event.target.value)} className="mt-1 w-full rounded border p-2 text-xs">
+                <option value="">Outside container</option>
+                {pageComponents.filter(item => item.kind === 'container' && !item.parentContainerId).map(item => <option key={item.id} value={item.id} disabled={!!item.locked}>{item.text}</option>)}
+              </select>
+            </label>}
+            {managedComponent.kind === 'container' && <p className="rounded border bg-white p-2 text-xs">{pageComponents.filter(item => item.parentContainerId === managedComponent.id).length} nested components · Move children out before deleting.</p>}
             {!designOnly && <div className="space-y-2 rounded-lg border bg-white p-2">
               <label className="block text-[10px] font-bold text-slate-700">Move to another section
                 <select aria-label="Component destination section" value={componentDestination || managedComponent.parentSelector} onChange={event => setComponentDestination(event.target.value)} className="mt-1 w-full rounded border p-2 text-xs">
@@ -1392,7 +1416,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
                   {sectionTargets.map(target => <option key={target.selector} value={target.selector}>{target.label}</option>)}
                 </select>
               </label>
-              <button type="button" disabled={!!managedComponent.groupId || !componentDestination || componentDestination === managedComponent.parentSelector} onClick={() => moveToSection(managedComponent.id, componentDestination)} className="w-full rounded border border-sky-300 bg-sky-50 p-2 text-xs font-bold text-sky-900 disabled:opacity-40">Move to selected section</button>
+              <button type="button" disabled={!!managedComponent.groupId || !componentDestination || (componentDestination === managedComponent.parentSelector && !managedComponent.parentContainerId)} onClick={() => moveToSection(managedComponent.id, componentDestination)} className="w-full rounded border border-sky-300 bg-sky-50 p-2 text-xs font-bold text-sky-900 disabled:opacity-40">Move to selected section</button>
               <p className="text-[10px] text-slate-500">Only Studio-owned components can move between safe public-page sections. Undo restores the previous section.</p>
             </div>}
             <div className="grid grid-cols-4 gap-1">
