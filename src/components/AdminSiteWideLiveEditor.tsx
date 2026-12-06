@@ -14,7 +14,7 @@ type StyleDraft = { color: string; backgroundColor: string; fontSize: number; fo
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
 type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPages?: StudioDraftPage[] };
 type Selected = { tag: string; text: string; selector: string; width: number; height: number; textEditable: boolean };
-type ExplorerItem = { selector: string; tag: string; label: string; readOnly: boolean };
+type ExplorerItem = { selector: string; tag: string; label: string; readOnly: boolean; parent: string | null; depth: number; hasChildren: boolean };
 
 const defaults: StyleDraft = { color: '#18263b', backgroundColor: 'original', fontSize: 16, fontWeight: '400', textAlign: 'left', marginTop: 0, marginBottom: 0, padding: 0, borderRadius: 0, width: 0, minHeight: 0, effects: DEFAULT_STUDIO_EFFECT };
 const palette: { kind: Kind; label: string; hint: string; icon: React.ElementType }[] = [
@@ -135,6 +135,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [explorerOpen, setExplorerOpen] = useState(false);
   const [explorerSearch, setExplorerSearch] = useState('');
   const [explorerItems, setExplorerItems] = useState<ExplorerItem[]>([]);
+  const [collapsedLayers, setCollapsedLayers] = useState<string[]>([]);
+  const [layerFilter, setLayerFilter] = useState<'all' | 'editable' | 'sections'>('all');
+  const [layerLimit, setLayerLimit] = useState(80);
   const [sectionTargets, setSectionTargets] = useState<{ selector: string; label: string }[]>([]);
   const [componentDestination, setComponentDestination] = useState('');
   const [componentChanges, setComponentChanges] = useState(false);
@@ -809,20 +812,39 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       'main,header,footer,nav,aside,section,article,figure,form,label,div,h1,h2,h3,h4,h5,h6,p,button,a,img,input,select,textarea'
     ));
     const elements = nodes.filter(node => node !== doc.body && node.id !== 'root' &&
-      !node.closest('[data-visual-editor-ui]') && !node.hasAttribute('data-builder-component-id')).slice(0, 240);
+      !node.closest('[data-visual-editor-ui],[data-builder-component-id]')).slice(0, 1200);
+    const elementSet = new Set(elements);
+    const parents = new Map<HTMLElement, HTMLElement | null>();
+    const childParents = new Set<HTMLElement>();
+    for (const node of elements) {
+      let parent = node.parentElement;
+      while (parent && !elementSet.has(parent)) parent = parent.parentElement;
+      parents.set(node, parent);
+      if (parent) childParents.add(parent);
+    }
     setExplorerItems(elements.map(node => {
       const name = node.tagName.toLowerCase();
       const id = node.id ? '#' + node.id.slice(0, 40) : '';
       const classes = typeof node.className === 'string'
         ? node.className.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(value => '.' + value.slice(0, 25)).join('')
         : '';
-      return { selector: selectorFor(node), tag: name, label: (name + id + classes).slice(0, 95), readOnly: !(selectable(node) || (designOnly && protectedDesignTarget(node))) };
+      const parent = parents.get(node) || null;
+      let depth = 0;
+      for (let cursor = parent; cursor; cursor = parents.get(cursor) || null) depth++;
+      return { selector: selectorFor(node), tag: name, label: (name + id + classes).slice(0, 95), readOnly: !(selectable(node) || (designOnly && protectedDesignTarget(node))), parent: parent ? selectorFor(parent) : null, depth, hasChildren: childParents.has(node) };
     }));
   };
   useEffect(() => {
     if (ready && explorerOpen) refreshElementExplorer();
   }, [ready, explorerOpen, pageId, draft.addedComponents, designOnly]);
 
+  const layerQuery = explorerSearch.trim().toLowerCase();
+  const visibleLayers = explorerItems.filter(item =>
+    (!layerQuery || (item.label + ' ' + item.selector).toLowerCase().includes(layerQuery)) &&
+    (layerFilter !== 'editable' || !item.readOnly) &&
+    (layerFilter !== 'sections' || ['main','header','footer','nav','aside','section','article'].includes(item.tag)) &&
+    (layerQuery || layerFilter !== 'all' || !collapsedLayers.some(selector => item.selector.startsWith(selector + ' > ')))
+  );
   const selectExplorerElement = (item: ExplorerItem) => {
     if (item.readOnly || !safeSelector(item.selector)) {
       setNotice('Protected page control: visible in Explorer, but credentials and functional actions are not editable.');
@@ -944,23 +966,34 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             </div>
           </div>
           <p className="mb-2 text-[11px] text-slate-500">Select visible design elements. Protected login, assessment and admin controls appear read-only. Only editor-owned components can be reordered.</p>
-          <input aria-label="Search page elements" value={explorerSearch} onChange={event => setExplorerSearch(event.target.value)} placeholder="Search tag, id or class…" className="mb-3 w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"/>
+          <input aria-label="Search page elements" value={explorerSearch} onChange={event => { setExplorerSearch(event.target.value); setLayerLimit(80); }} placeholder="Search tag, id or class…" className="mb-3 w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"/>
+          <div className="mb-2 flex flex-wrap items-center gap-1">
+            <select aria-label="Filter layers" value={layerFilter} onChange={event => { setLayerFilter(event.target.value as typeof layerFilter); setLayerLimit(80); }} className="min-w-0 rounded border p-1.5 text-[11px]">
+              <option value="all">All layers</option><option value="editable">Editable only</option><option value="sections">Sections only</option>
+            </select>
+            <button type="button" onClick={() => setCollapsedLayers([])} className="rounded border px-2 py-1.5 text-[10px]">Expand all</button>
+            <button type="button" onClick={() => setCollapsedLayers(explorerItems.filter(item => item.hasChildren).map(item => item.selector))} className="rounded border px-2 py-1.5 text-[10px]">Collapse all</button>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="min-w-0">
-              <h4 className="mb-2 text-xs font-extrabold text-slate-800">Page Elements ({explorerItems.length})</h4>
+              <h4 className="mb-2 text-xs font-extrabold text-slate-800">Page Elements ({visibleLayers.length}/{explorerItems.length})</h4>
               <div data-testid="studio-explorer-elements" className="max-h-[250px] space-y-1 overflow-y-auto rounded-lg border border-slate-100 p-1">
-                {explorerItems.filter(item => item.label.toLowerCase().includes(explorerSearch.trim().toLowerCase())).slice(0, 80).map((item, index) =>
-                  <button key={item.selector + '-' + index} type="button" onClick={() => selectExplorerElement(item)} disabled={item.readOnly} aria-label={'Select ' + item.label} className="flex w-full min-w-0 items-center justify-between gap-2 rounded-md px-2 py-2 text-left text-[11px] hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-60">
-                    <span className="truncate font-mono text-slate-700">{item.label}</span><span className="shrink-0 text-[10px] text-slate-400">{item.readOnly ? 'Protected' : 'Select'}</span>
-                  </button>)}
-                {explorerItems.length === 0 && <p className="p-3 text-xs text-slate-500">No page elements loaded.</p>}
+                {visibleLayers.slice(0, layerLimit).map(item =>
+                  <div key={item.selector} data-testid="studio-layer-row" className={'flex min-w-0 items-center gap-1 rounded-md ' + (selected?.selector === item.selector ? 'bg-sky-100 ring-1 ring-sky-300' : '')} style={{ paddingLeft: Math.min(item.depth, 5) * 7 }}>
+                    {item.hasChildren ? <button type="button" aria-label={(collapsedLayers.includes(item.selector) ? 'Expand ' : 'Collapse ') + item.label} aria-expanded={!collapsedLayers.includes(item.selector)} onClick={() => setCollapsedLayers(current => current.includes(item.selector) ? current.filter(value => value !== item.selector) : [...current, item.selector])} className="w-5 shrink-0 rounded border text-xs text-slate-600">{collapsedLayers.includes(item.selector) ? '+' : '−'}</button> : <span className="w-5 shrink-0"/>}
+                    <button type="button" onClick={() => selectExplorerElement(item)} disabled={item.readOnly} aria-label={'Select ' + item.label} aria-pressed={selected?.selector === item.selector} title={item.selector} className="flex min-w-0 flex-1 items-center gap-1 rounded-md px-1 py-2 text-left text-[11px] hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-60">
+                      <span className="min-w-0 flex-1 truncate font-mono text-slate-700">{item.label}</span>{item.readOnly && <span className="shrink-0 text-[9px] text-slate-500">Locked</span>}
+                    </button>
+                  </div>)}
+                {visibleLayers.length === 0 && <p className="p-3 text-xs text-slate-500">No matching page elements.</p>}
+                {visibleLayers.length > layerLimit && <button type="button" onClick={() => setLayerLimit(v => v + 80)} className="w-full rounded border p-2 text-xs font-bold text-sky-900">Show more layers</button>}
               </div>
             </div>
             <div className="min-w-0">
               <h4 className="mb-2 text-xs font-extrabold text-slate-800">Studio Components ({pageComponents.length})</h4>
               <div data-testid="studio-explorer-owned" className="max-h-[250px] space-y-1 overflow-y-auto rounded-lg border border-slate-100 p-1">
                 {pageComponents.map(item =>
-                  <div key={item.id} data-testid="studio-explorer-owned-row" draggable onDragStart={event => { event.dataTransfer.setData('text/plain', item.id); event.dataTransfer.effectAllowed = 'move'; }} onDragOver={event => { event.preventDefault(); event.dataTransfer.dropEffect = 'move'; }} onDrop={event => { event.preventDefault(); reorderOwnedComponents(event.dataTransfer.getData('text/plain'), item.id); }} className="flex min-w-0 cursor-grab items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-2">
+                  <div key={item.id} data-testid="studio-explorer-owned-row" draggable onDragStart={event => { event.dataTransfer.setData('text/plain', item.id); event.dataTransfer.effectAllowed = 'move'; }} onDragOver={event => { event.preventDefault(); event.dataTransfer.dropEffect = 'move'; }} onDrop={event => { event.preventDefault(); reorderOwnedComponents(event.dataTransfer.getData('text/plain'), item.id); }} className={'flex min-w-0 cursor-grab items-center gap-2 rounded-lg border p-2 ' + (managedComponentId === item.id ? 'border-sky-400 bg-sky-50' : 'border-slate-100 bg-slate-50')}>
                     <GripVertical className="h-4 w-4 shrink-0 text-slate-400"/>
                     <button type="button" aria-label={'Edit studio component ' + item.kind} onClick={() => selectOwnedComponent(item.id)} className="min-w-0 flex-1 truncate text-left text-[11px] font-bold text-slate-700">{item.kind} · {item.text.slice(0, 36)}</button>
                   </div>)}
