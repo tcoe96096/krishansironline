@@ -172,6 +172,10 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
   const todayOfficialCount = useMemo(()=>AUTOMATIC_AFFAIRS.filter(item=>item.date===today).length,[today]);
   const todayVisibleCount = useMemo(()=>items.filter(item=>item.date===today).length,[items,today]);
   const recentStart=shiftDate(today,-6);
+  // Publication dates are available, not precise timestamps: use today and yesterday.
+  const dailyStart=shiftDate(today,-1);
+  const morningEdition=date==='latest'&&edition==='daily'&&!calendarDate;
+  const morningCount=useMemo(()=>items.filter(item=>item.date>=dailyStart&&item.date<=today).length,[items,dailyStart,today]);
   const newsPeriods = useMemo(()=>new Map(dates.map(d=>[d,periodKey(d,edition)])),[dates,edition]);
   const periods = useMemo(()=>[...new Set(newsPeriods.values())],[newsPeriods]);
   const activePeriod = date === 'latest' || (date!=='all'&&date!=='recent'&&!periods.includes(date)) ? periods[0] : date;
@@ -179,7 +183,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
   const hasLanguage=(item:DisplayAffair,lang:'en'|'hi')=>!item.automatic||Boolean(item.languages?.includes(lang)&&item.sourceLinks?.[lang]);
   const sourceLink=(item:DisplayAffair,lang:'en'|'hi'=sourceLanguage(item))=>item.automatic?officialReleaseLink(item.sourceLinks?.[lang]||item.sourceUrl,lang):item.sourceUrl;
   const hasDetails=(item:DisplayAffair,lang:'en'|'hi'=sourceLanguage(item))=>!item.automatic||item.summary[lang].startsWith(lang==='en'?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ');
-  const editionItems = useMemo(()=>items.filter(item=>(calendarDate?item.date===calendarDate:date==='all'||(date==='recent'?item.date>=recentStart&&item.date<=today:newsPeriods.get(item.date)===activePeriod))&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage,calendarDate,recentStart,today]);
+  const editionItems = useMemo(()=>items.filter(item=>(calendarDate?item.date===calendarDate:date==='all'||(date==='recent'?item.date>=recentStart&&item.date<=today:morningEdition?item.date>=dailyStart&&item.date<=today:newsPeriods.get(item.date)===activePeriod))&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage,calendarDate,recentStart,today,morningEdition,dailyStart]);
   // Count deduplicated news and actual represented dates rather than claiming complete archive coverage.
   const archiveCoverage=useMemo(()=>{
     const history=items.filter(item=>item.date>='2026-06-05'&&item.date<='2026-12-05');
@@ -318,7 +322,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     doc.head.appendChild(style);
     const add=(tag:string,value:string,parent:HTMLElement=doc.body,cls='')=>{const el=doc.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el;};
     const source=(url:string,label:string,parent:HTMLElement)=>{const link=doc.createElement('a');link.href=url;link.textContent=label;parent.appendChild(link);};
-    const period=calendarDate||(date==='all'?(en?'Full selected archive':'पूरा चयनित संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):'');
+    const period=calendarDate||(morningEdition?periodLabel(today,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):date==='all'?(en?'Full selected archive':'पूरा चयनित संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):'');
     const topic=categories.find(c=>c[0]===category)?.[en?1:2]||category;
     const groups=categories.filter(c=>c[0]!=='all').map(c=>({label:c[en?1:2],items:filtered.filter(item=>item.category===c[0])})).filter(g=>g.items.length);
     const cover=add('section','',doc.body,'cover');
@@ -387,9 +391,10 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
           <p className="mt-1 text-sm text-slate-600">{en ? 'Source-linked educational updates for school assemblies and competitive examinations.' : 'विद्यालयी प्रार्थना सभा एवं प्रतियोगी परीक्षाओं के लिए स्रोत सहित उपयोगी समाचार।'}</p></>}
         </div>
         {!isGK&&<div role="status" className="mb-3 rounded-lg border border-sky-200 bg-white px-3 py-2 text-xs text-slate-700 space-y-1">
-          <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-sky-900">{en?"Today's update":"आज का अपडेट"} · {periodLabel(today,'daily',en)}</strong><span>{en?'Official records dated today: ':'आज की तारीख के सरकारी रिकॉर्ड: '}{todayOfficialCount}</span></div>
+          <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-sky-900">{en?"Today's daily edition":"आज का दैनिक संस्करण"} · {periodLabel(today,'daily',en)}</strong><span>{en?'Today + yesterday: ':'आज और कल के समाचार: '}{morningCount}</span></div>
+          <p>{en?'Edition coverage: ':'संस्करण की अवधि: '}{periodLabel(dailyStart,'daily',en)} – {periodLabel(today,'daily',en)}. {en?'Original publication dates are preserved.':'मूल प्रकाशन तिथियाँ सुरक्षित हैं।'}</p>
           <p>{todayVisibleCount>0?(en?'News dated today is available in this selection.':'आज की तारीख के समाचार इस चयन में उपलब्ध हैं।'):todayOfficialCount>0?(en?'Today’s official records are available in another source language. Enable other languages to see them.':'आज के सरकारी रिकॉर्ड दूसरी स्रोत भाषा में उपलब्ध हैं। अन्य भाषा का विकल्प चालू करें।'):(en?'No official records dated today in the published archive yet. Latest available news retains its original source date.':'प्रकाशित संग्रह में अभी आज की तारीख के सरकारी रिकॉर्ड नहीं हैं। नवीनतम उपलब्ध समाचार अपनी मूल तारीख के साथ दिखाए जाते हैं।')}</p>
-          <div className="flex flex-wrap gap-3"><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{chooseCalendarDate(today);setCategory('all');setSearch('');setSavedOnly(false);setDetailOnly(false);}}>{en?'View today':'आज के समाचार'}</button><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{clearShared();setCalendarDate('');setDate('recent');setCategory('all');setSearch('');setSavedOnly(false);setDetailOnly(false);setLimit(30);}}>{en?'Last 7 days':'पिछले 7 दिन'}</button><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>window.location.reload()}>{en?'Refresh page':'पेज रीफ्रेश करें'}</button></div>
+          <div className="flex flex-wrap gap-3"><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{clearShared();setCalendarDate('');setEdition('daily');setDate('latest');setCategory('all');setSearch('');setSavedOnly(false);setDetailOnly(false);setLimit(30);}}>{en?'Daily edition':'दैनिक संस्करण'}</button><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{chooseCalendarDate(today);setCategory('all');setSearch('');setSavedOnly(false);setDetailOnly(false);}}>{en?'View today':'आज के समाचार'}</button><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>{clearShared();setCalendarDate('');setDate('recent');setCategory('all');setSearch('');setSavedOnly(false);setDetailOnly(false);setLimit(30);}}>{en?'Last 7 days':'पिछले 7 दिन'}</button><button type="button" className="font-semibold text-sky-800 underline" onClick={()=>window.location.reload()}>{en?'Refresh page':'पेज रीफ्रेश करें'}</button></div>
         </div>}
         {onSectionChange?<div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-bold text-sky-900">{en?modes.find(m=>m.key===mode)?.en:modes.find(m=>m.key===mode)?.hi}</h3>
@@ -418,7 +423,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
           {editions.map(e => <button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>{if(onSectionChange&&mode==='news'){onSectionChange(e.key);return;}setEdition(e.key);setDate('latest');setCategory('all');setLimit(30);}} className={`rounded-lg min-h-10 py-2 px-1 text-xs sm:text-sm font-bold break-words ${edition===e.key?'bg-sky-900 text-white shadow-sm':'text-slate-700 hover:bg-white'}`}>{en?e.en:e.hi}</button>)}
         </div>}
         {!isGK && <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-600 mb-3">
-          <span className="font-bold text-sky-900">{en ? currentEdition.en+' edition' : currentEdition.hi+' संस्करण'} · {calendarDate?periodLabel(calendarDate,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):activePeriod && date!=='all' ? periodLabel(activePeriod,edition,en) : (en?'All archived periods':'सभी संग्रहित अवधियाँ')}</span>
+          <span className="font-bold text-sky-900">{en ? currentEdition.en+' edition' : currentEdition.hi+' संस्करण'} · {calendarDate?periodLabel(calendarDate,'daily',en):morningEdition?periodLabel(today,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):activePeriod && date!=='all' ? periodLabel(activePeriod,edition,en) : (en?'All archived periods':'सभी संग्रहित अवधियाँ')}</span>
           <span>{editionItems.length} {en?'updates':'समाचार'}</span>
         </div>}
         {!isGK && <details className="mb-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600">
@@ -438,7 +443,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
           <div className="flex flex-col sm:flex-row gap-2">
             <label className="relative flex-1 min-w-0"><Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"/><input type="search" aria-label={isGK?(en?'Search questions':'प्रश्न खोजें'):(en?'Search current affairs':'समाचार खोजें')} value={search} onChange={e=>{setSearch(e.target.value);setLimit(30);}} placeholder={isGK?(en?'Search questions…':'प्रश्न खोजें…'):(en?'Search selected period…':'चुनी अवधि में खोजें…')} className="min-h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm"/></label>
             {!isGK && <select aria-label={en ? 'Select period' : 'अवधि चुनें'} value={date!=='latest'&&date!=='all'&&date!=='recent'&&!periods.includes(date)?'latest':date} onChange={e => {clearShared();setCalendarDate('');setDate(e.target.value);setLimit(30);}} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
-              <option value="latest">{en?'Latest available edition':'नवीनतम उपलब्ध संस्करण'}</option>
+              <option value="latest">{edition==='daily'?(en?'Today’s daily edition':'आज का दैनिक संस्करण'):(en?'Latest available edition':'नवीनतम उपलब्ध संस्करण')}</option>
               <option value="recent">{en?'Last 7 days':'पिछले 7 दिन'}</option>
               <option value="all">{en?'Full archive':'पूरा संग्रह'}</option>
               {periods.map(p => <option key={p} value={p}>{periodLabel(p,edition,en)}</option>)}
