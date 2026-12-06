@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
+import { renderStudioBulkRules, type StudioBulkRules, STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
@@ -18,6 +18,8 @@ type VisualPayload = {
   customPalettes?: Record<string, unknown>;
   globalPalette?: unknown;
   customPages?: unknown;
+  bulkRules?: Record<string,StudioBulkRules>;
+  sharedBulkRules?: StudioBulkRules;
 };
 
 const safeSelector = (selector: string): boolean =>
@@ -153,6 +155,7 @@ function renderComponent(doc: Document, item: VisualComponent, parent: Element):
 function applyPublished(doc: Document, visual: VisualPayload, pageId: string): void {
   const page = getVisualEditorPage(pageId);
   const custom = parseStudioPages(visual.customPages).some(item => item.id === pageId);
+  renderStudioBulkRules(doc,visual.bulkRules?.[pageId],visual.sharedBulkRules,!custom&&!page?.editable);
   if (!custom && !page?.editable) return;
   const scope = doc.querySelector('main');
   if (!scope) return;
@@ -257,6 +260,7 @@ export function PublishedStudioRuntime({ config, pageId }: { config: WebsiteConf
       document.querySelectorAll('style[data-studio-responsive-layout]').forEach(node => node.remove());
       document.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
       document.querySelector('style[data-published-studio-theme]')?.remove();
+      document.querySelector('style[data-studio-bulk-rules]')?.remove();
     };
   }, [config, pageId]);
   return null;
