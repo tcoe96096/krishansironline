@@ -117,6 +117,10 @@ try {
   const components = page.locator('[data-visual-editor-ui="components-menu"]');
   await components.waitFor({ timeout: 15000 });
   assert.equal(await components.getByRole('button').count(), 17); // 16 components + close
+  const category = components.getByRole('combobox', { name: 'Component category' });
+  await category.selectOption('Media');
+  assert.equal(await components.getByRole('button').count(), 4); // 3 media components + close
+  await category.selectOption('All');
   await components.getByRole('textbox', { name: 'Search components' }).fill('FAQ');
   assert.equal(await components.getByRole('button', { name: /FAQ/ }).count(), 1);
   await components.getByRole('textbox', { name: 'Search components' }).fill('');
@@ -411,6 +415,7 @@ try {
   await cloudHistory.waitFor();
   assert.match(await cloudHistory.innerText(), /Admin login is required/);
   assert.equal(await cloudHistory.getByRole('button', { name: 'Refresh history' }).isDisabled(), true);
+  assert.equal(await cloudHistory.getByRole('button', { name: 'Restore page to draft' }).count(), 0, 'Unauthenticated demo must not expose restore writes');
   await page.getByRole('button', { name: 'Version History', exact: true }).click();
   console.log('PASS: Version history panel prevents unauthenticated cloud reads');
   await page.getByRole('button', { name: 'Publish & Schedule' }).click();
