@@ -358,3 +358,41 @@ export function applyStudioComponentDesign(node: HTMLElement, design?: StudioCom
   const shadows = {none:'none',soft:'0 4px 12px #0f172a18',medium:'0 8px 24px #0f172a26',strong:'0 16px 36px #0f172a40'};
   if (design.shadow && Object.prototype.hasOwnProperty.call(shadows,design.shadow)) node.style.boxShadow = shadows[design.shadow];
 }
+
+
+// Bulk styling uses fixed semantic groups, never arbitrary selectors or CSS.
+// Shared chrome rules work across public pages, including after navigation.
+export const STUDIO_BULK_GROUPS = {
+  header:'header', navigation:'header nav, nav[aria-label="Main navigation"]',
+  navButtons:'nav[aria-label="Main navigation"] button, nav[aria-label="Main navigation"] a, header nav button, header nav a',
+  footer:'footer', headings:'main h1,main h2,main h3,main h4,main h5,main h6',
+  paragraphs:'main p', text:'main h1,main h2,main h3,main h4,main h5,main h6,main p,main li,main span,main strong,main em',
+  buttons:'main button,main a', sections:'main section,main article', images:'main img'
+} as const;
+export type StudioBulkGroup = keyof typeof STUDIO_BULK_GROUPS;
+export type StudioBulkStyle = {color?:string;backgroundColor?:string;fontSize?:number;borderRadius?:number;padding?:number;fontWeight?:'400'|'500'|'600'|'700'|'800'};
+export type StudioBulkRules = Partial<Record<StudioBulkGroup,StudioBulkStyle>>;
+export const STUDIO_SHARED_GROUPS: StudioBulkGroup[] = ['header','navigation','navButtons','footer'];
+export function studioBulkTargets(doc:Document,group:StudioBulkGroup):HTMLElement[] {
+  if (!Object.prototype.hasOwnProperty.call(STUDIO_BULK_GROUPS,group)) return [];
+  return Array.from(doc.querySelectorAll<HTMLElement>(STUDIO_BULK_GROUPS[group])).filter(node=>!node.closest('form,input,textarea,select,[data-visual-editor-protected],[data-visual-editor-ui]'));
+}
+export function renderStudioBulkRules(doc:Document,rules:StudioBulkRules|undefined,shared:StudioBulkRules|undefined,designOnly=false) {
+  doc.querySelector('style[data-studio-bulk-rules]')?.remove();
+  const combined = {...(designOnly?{}:rules),...shared};
+  const css:string[]=[];
+  for(const group of Object.keys(STUDIO_BULK_GROUPS) as StudioBulkGroup[]) {
+    if(designOnly&&!STUDIO_SHARED_GROUPS.includes(group)) continue;
+    const rule=combined[group]; if(!rule||typeof rule!=='object') continue;
+    const properties:string[]=[];
+    for(const key of ['color','backgroundColor'] as const) if(typeof rule[key]==='string'&&/^#[0-9a-f]{6}$/i.test(rule[key]!)) properties.push((key==='color'?'color':'background-color')+':'+rule[key]+'!important');
+    for(const [key,property,min,max] of [['fontSize','font-size',8,72],['borderRadius','border-radius',0,48],['padding','padding',0,40]] as const) {
+      const value=rule[key];if(typeof value==='number'&&Number.isFinite(value))properties.push(property+':'+Math.max(min,Math.min(max,value))+'px!important');
+    }
+    if(['400','500','600','700','800'].includes(rule.fontWeight||''))properties.push('font-weight:'+rule.fontWeight+'!important');
+    if(!properties.length)continue;
+    const selector=STUDIO_BULK_GROUPS[group].split(',').map(part=>part+':not(form *,[data-visual-editor-protected],[data-visual-editor-protected] *,[data-visual-editor-ui] *)').join(',');
+    css.push(selector+'{'+properties.join(';')+';}');
+  }
+  if(css.length){const style=doc.createElement('style');style.dataset.studioBulkRules='1';style.textContent=css.join('\n');doc.head.appendChild(style);}
+}
