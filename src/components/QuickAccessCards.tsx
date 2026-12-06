@@ -19,7 +19,7 @@ export const QuickAccessCards: React.FC<QuickAccessCardsProps> = ({ onNavigate }
       <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 -z-10 w-[clamp(105px,15vw,320px)] max-w-[30%] opacity-40 md:opacity-75 xl:opacity-100" style={{aspectRatio:'320 / 300',backgroundImage:'url("'+import.meta.env.BASE_URL+'images/education-original-art.avif")',backgroundSize:'200% auto',backgroundPosition:'right top',backgroundRepeat:'no-repeat',maskImage:'linear-gradient(to left,#000 0%,#000 76%,transparent 100%)'}}/>
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 xl:w-[76%]">
         <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-          <div><p className="text-[10px] sm:text-xs font-extrabold tracking-[.16em] uppercase text-[#0b6691]">{language === 'en' ? 'Explore the portal' : 'पोर्टल के मुख्य भाग'}</p><h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#102f63]">{language === 'en' ? <>Quick <span className="text-[#b91c1c]">Access</span></> : 'त्वरित प्रवेश'}</h2></div>
+          <div><p className="text-[10px] sm:text-xs font-extrabold tracking-[.16em] uppercase text-[#4c117e]">{language === 'en' ? 'Explore the portal' : 'पोर्टल के मुख्य भाग'}</p><h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#4c117e]">{language === 'en' ? <>Quick <span className="text-[#c44708]">Access</span></> : 'त्वरित प्रवेश'}</h2></div>
           <p className="text-xs text-slate-500">{language === 'en' ? 'Your learning tools, one click away' : 'आपके सभी अध्ययन साधन एक क्लिक पर'}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">

@@ -263,7 +263,7 @@ const MainApp: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+    <div className="min-h-screen flex flex-col bg-[#f8f5fc] text-[#29233b]">
       {/* Top Header with navigation to all pages */}
       {activePage !== 'admin' && activePage !== 'adminPreview' && <Header
         activeSection={activePage}
@@ -276,7 +276,7 @@ const MainApp: React.FC = () => {
       {activePage !== 'admin' && activePage !== 'adminPreview' && activePage !== 'tests' && !publicInfoPages.some(p=>p.id===activePage) && <FloatingStudentLogin onClick={() => setIsAuthOpen(true)} showTeacherPreview={false} />}
 
       {/* Main Dedicated Page Routing */}
-      <main className="flex-1">
+      <main className={'flex-1 '+(activePage!=='home'&&activePage!=='admin'&&activePage!=='adminPreview'&&!publishedCustomPage?'ksol-page-theme':'')} data-ksol-page={activePage}>
         {activePage === 'studentDashboard' && (user && profile ? <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8"><StudentDashboard /></div> : <div className="mx-auto max-w-3xl px-4 py-16 text-center"><h2 className="text-xl font-extrabold text-slate-900">विद्यार्थी लॉगिन आवश्यक है</h2><p className="mt-2 text-sm text-slate-600">अपना Student Account खोलने के लिए लॉगिन करें।</p><button onClick={() => setIsAuthOpen(true)} className="mt-5 rounded-xl bg-sky-900 px-5 py-3 text-sm font-bold text-white">Student Login</button></div>)}
         {(['teacher', 'teacherRegistration', 'teacherLogin', 'teacherDashboard'] as PageId[]).includes(activePage) && <TeacherSiteWorkspace section={activePage as 'teacher'|'teacherRegistration'|'teacherLogin'|'teacherDashboard'} onNavigate={navigateTo} />}
         {publicInfoPages.some(p=>p.id===activePage) && <PublicInfoPage key={activePage} pageId={activePage as InfoPageId} />}
@@ -412,7 +412,7 @@ const MainApp: React.FC = () => {
 
                         {/* Special Learning Hubs */}
 {homeSections.learningHubs !== false && (
-            <section className="py-12 bg-slate-100/70 border-b border-slate-200">
+            <section className="py-12 bg-[#f1e9fb] border-b border-[#dfd2ef]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-3xl mx-auto mb-8">
                   <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 mb-2"><Sparkles className="w-4 h-4" /><span>{language === 'en' ? 'Special Learning Hubs' : 'विशेष अध्ययन केंद्र'}</span></div>
@@ -446,7 +446,7 @@ const MainApp: React.FC = () => {
 
                         {/* Home Doubts CTA Banner */}
 {homeSections.doubtDesk !== false && (
-            <section className="py-10 bg-sky-900 text-white">
+            <section className="py-10 bg-[#36075f] text-white">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div>
                   <div className="flex items-center gap-2 text-amber-300 text-xs font-bold mb-1">
@@ -464,7 +464,7 @@ const MainApp: React.FC = () => {
                 </div>
                 <button
                   onClick={() => navigateTo('contact')}
-                  className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition-all shrink-0"
+                  className="px-6 py-3 rounded-xl bg-[#c44708] hover:bg-[#a93a05] text-white font-bold text-xs shadow-md transition-colors shrink-0"
                 >
                   {language === 'en' ? 'Ask Doubt / Contact Now' : 'शंका पूछें / संपर्क करें'}
                 </button>
@@ -593,7 +593,7 @@ const MainApp: React.FC = () => {
 
         {/* Explore Other Pages Bottom Ribbon (shown on all dedicated subpages) */}
         {activePage !== 'home' && activePage !== 'admin' && activePage !== 'adminPreview' && (
-          <div className="py-8 bg-slate-100 border-t border-slate-200">
+          <div className="py-8 bg-[#f1e9fb] border-t border-[#dfd2ef]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <span className="text-xs font-semibold text-slate-600">
