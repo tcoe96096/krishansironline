@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlignLeft, BarChart3, BookOpen, ChevronDown, ChevronUp, Columns2, Copy, Download, HelpCircle, Image as ImageIcon, Megaphone, Minus, MousePointerClick, MoveVertical, Palette, Plus, Quote, Search, Settings2, Square, Trash2, Type, Video, Move, MoveDiagonal2, ListTree, GripVertical } from 'lucide-react';
-import { STUDIO_THEMES, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme } from '../visual-editor/studioBuilder';
+import { STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -10,7 +10,7 @@ import { getWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteConfig } 
 type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps';
 type Media = { name: string; path: string; type: 'image' | 'video'; url: string };
 type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; effects?: StudioEffect };
-type StyleDraft = { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
+type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
 type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPages?: StudioDraftPage[] };
 type Selected = { tag: string; text: string; selector: string; width: number; height: number; textEditable: boolean };
@@ -411,6 +411,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       if (/^#[0-9a-f]{6}$/i.test(s.backgroundColor)) element.style.backgroundColor = s.backgroundColor;
       element.style.fontSize = Math.min(72, Math.max(8, s.fontSize)) + 'px';
       element.style.fontWeight = s.fontWeight; element.style.textAlign = s.textAlign;
+      applyStudioTypography(element, s);
       element.style.marginTop = s.marginTop + 'px'; element.style.marginBottom = s.marginBottom + 'px';
       element.style.padding = s.padding + 'px'; element.style.borderRadius = s.borderRadius + 'px';
       element.style.width = s.width > 0 ? s.width + 'px' : '';
@@ -1285,6 +1286,16 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             <label className="block text-[10px] font-semibold text-slate-600">Text Colour<input type="color" value={style.color} onChange={event => setStyle(current => ({ ...current, color: event.target.value }))} className="mt-1 h-8 w-full"/></label>
             <label className="block text-[10px] font-semibold text-slate-600">Background · {style.backgroundColor === 'original' ? 'Original (unchanged)' : 'Custom colour'}<input aria-label="Background colour" type="color" value={style.backgroundColor === 'original' ? backgroundSwatch : style.backgroundColor} onChange={event => setStyle(current => ({ ...current, backgroundColor: event.target.value }))} className="mt-1 h-8 w-full"/></label>
             <button type="button" disabled={style.backgroundColor === 'original'} onClick={restoreOriginalBackground} className="w-full rounded-lg border border-sky-200 bg-sky-50 p-2 text-[10px] font-bold text-sky-900 disabled:opacity-50">Keep Original Background</button>
+            <label className="block text-[10px] font-semibold text-slate-600">Font family
+              <select aria-label="Font family" value={style.fontFamily || ''} onChange={event => setStyle(current => ({ ...current, fontFamily: (event.target.value || undefined) as StudioTypography['fontFamily'] }))} className="mt-1 w-full rounded border p-2 text-xs">
+                <option value="">Original font</option>{Object.keys(STUDIO_FONT_FAMILIES).map(key => <option key={key} value={key}>{({system:'System sans-serif',arial:'Arial',serif:'Georgia serif',hindi:'Hindi / Devanagari',mono:'Monospace'} as Record<string,string>)[key]}</option>)}
+              </select>
+            </label>
+            <label className="block text-[10px] font-semibold text-slate-600">Font weight<select aria-label="Font weight" value={style.fontWeight} onChange={event => setStyle(current => ({ ...current, fontWeight: event.target.value }))} className="mt-1 w-full rounded border p-2 text-xs">{Array.from(new Set([style.fontWeight,'300','400','500','600','700','800','900'])).map(weight => <option key={weight} value={weight}>{weight}</option>)}</select></label>
+            <label className="block text-[10px] font-semibold text-slate-600">Line height · {style.lineHeight ?? 'Original'}<input aria-label="Line height" type="range" min="1" max="2.5" step="0.1" value={style.lineHeight ?? 1.5} onChange={event => setStyle(current => ({ ...current, lineHeight: Number(event.target.value) }))} className="mt-1 w-full"/></label>
+            <label className="block text-[10px] font-semibold text-slate-600">Letter spacing · {style.letterSpacing ?? 'Original'}<input aria-label="Letter spacing" type="range" min="-1" max="5" step="0.25" value={style.letterSpacing ?? 0} onChange={event => setStyle(current => ({ ...current, letterSpacing: Number(event.target.value) }))} className="mt-1 w-full"/></label>
+            <label className="block text-[10px] font-semibold text-slate-600">Font style<select aria-label="Font style" value={style.fontStyle || ''} onChange={event => setStyle(current => ({ ...current, fontStyle: (event.target.value || undefined) as StudioTypography['fontStyle'] }))} className="mt-1 w-full rounded border p-2 text-xs"><option value="">Original</option><option value="normal">Normal</option><option value="italic">Italic</option></select></label>
+            <button type="button" onClick={() => setStyle(current => ({ ...current, fontFamily: undefined, lineHeight: undefined, letterSpacing: undefined, fontStyle: undefined }))} className="w-full rounded border p-2 text-[10px] font-bold">Reset typography</button>
             <label className="block text-[10px] font-semibold text-slate-600">Font Size · {style.fontSize}px<input type="range" min="8" max="72" value={style.fontSize} onChange={event => setStyle(current => ({ ...current, fontSize: Number(event.target.value) }))} className="mt-1 w-full"/></label>
             <label className="block text-[10px] font-semibold text-slate-600">Width · {style.width ? style.width + 'px' : 'Auto'}<input type="range" min="0" max="1400" step="10" value={style.width} onChange={event => setStyle(current => ({ ...current, width: Number(event.target.value) }))} className="mt-1 w-full"/></label>
             <label className="block text-[10px] font-semibold text-slate-600">Min Height · {style.minHeight}px<input type="range" min="0" max="700" step="5" value={style.minHeight} onChange={event => setStyle(current => ({ ...current, minHeight: Number(event.target.value) }))} className="mt-1 w-full"/></label>
