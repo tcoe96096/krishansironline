@@ -78,6 +78,8 @@ export const AboutTeacher: React.FC = () => {
               </p>
             </div>
 
+            <TeacherQualifications />
+
             {/* Professional Experience */}
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-sky-900 font-bold text-base font-display">
@@ -161,12 +163,12 @@ export const AboutTeacher: React.FC = () => {
   );
 };
 
-export const TeacherQualifications: React.FC = () => {
+const TeacherQualifications: React.FC = () => {
   const {language}=useLanguage();
-  return <section className="mx-auto max-w-7xl px-3 py-4 sm:px-6" lang={language}><div className="rounded-xl border border-[#dfd2ef] bg-white p-5 sm:p-7"><p className="mb-4 text-sm font-semibold text-[#4c117e]">{TEACHER_INFO.name} · {TEACHER_INFO.designation}</p><div className="space-y-3">
+  return <section className="space-y-3" lang={language} aria-labelledby="teacher-qualifications-heading">
               <div className="flex items-center gap-2 text-sky-900 font-bold text-base font-display">
                 <Award className="w-5 h-5 text-amber-600 shrink-0" />
-                <h2>{language==='en'?'Educational Qualifications & National Honors':'शैक्षणिक योग्यताएँ एवं राष्ट्रीय सम्मान'}</h2>
+                <h3 id="teacher-qualifications-heading">{language==='en'?'Educational Qualifications':'शैक्षणिक योग्यताएँ'}</h3>
               </div>
 
               <div className="grid grid-cols-1 gap-2.5">
@@ -189,5 +191,5 @@ export const TeacherQualifications: React.FC = () => {
                   </div>
                 ))}
               </div>
-            </div></div></section>;
+            </section>;
 };
