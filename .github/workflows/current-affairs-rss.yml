@@ -2,7 +2,10 @@ name: Independent Current Affairs RSS
 on:
   schedule:
     - cron: '30 1 * * *' # 07:00 IST daily news
-    - cron: '17 */4 * * *' # Historical enrichment every four hours
+    - cron: '45 1 * * *' # 07:15 IST daily catch-up
+    - cron: '0 2 * * *' # 07:30 IST daily catch-up
+    - cron: '30 2 * * *' # 08:00 IST daily catch-up
+    - cron: '17 */4 * * *' # Historical enrichment and daily catch-up every four hours
   workflow_dispatch:
   push:
     branches: [main]
@@ -38,7 +41,7 @@ jobs:
           python3 scripts/enrich_current_affairs.py --self-test
       - name: Collect official releases
         id: daily
-        if: github.event_name != 'schedule' || github.event.schedule == '30 1 * * *'
+        # Collect on every trigger; even a delayed historical run must not skip news.
         continue-on-error: true
         run: python3 scripts/collect_current_affairs.py
       - name: Save daily releases immediately
@@ -59,16 +62,19 @@ jobs:
         run: python3 scripts/backfill_current_affairs.py
       - name: Match official bilingual releases
         id: bilingual
+        if: github.event_name != 'schedule' || github.event.schedule == '30 1 * * *' || github.event.schedule == '17 */4 * * *'
         timeout-minutes: 4
         continue-on-error: true
         run: python3 scripts/link_current_affairs_languages.py
       - name: Add short official source excerpts
         id: excerpts
+        if: github.event_name != 'schedule' || github.event.schedule == '30 1 * * *' || github.event.schedule == '17 */4 * * *'
         timeout-minutes: 4
         continue-on-error: true
         run: python3 scripts/enrich_current_affairs.py
       - name: Save historical and enriched records
         id: archive_save
+        if: github.event_name != 'schedule' || github.event.schedule == '30 1 * * *' || github.event.schedule == '17 */4 * * *'
         run: bash scripts/publish_current_affairs.sh
       - name: Request existing GitHub Pages deployment
         if: steps.archive_save.outputs.changed == 'true'
