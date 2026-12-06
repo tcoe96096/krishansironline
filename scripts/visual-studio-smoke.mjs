@@ -309,6 +309,10 @@ try {
   const mediaPanel = page.locator('[data-visual-editor-ui="media-panel"]');
   await mediaPanel.waitFor({ timeout: 15000 });
   assert.equal(await mediaPanel.locator('input[type="file"]').isDisabled(), true);
+  await mediaPanel.getByRole('textbox', { name: 'Search media library' }).fill('sample');
+  await mediaPanel.getByRole('combobox', { name: 'Media type filter' }).selectOption('video');
+  assert.match(await mediaPanel.innerText(), /0 of 0 recent assets/);
+
   console.log('PASS: Floating media panel and upload guard in unauthenticated demo');
   await mediaPanel.getByRole('button', { name: 'Close ×' }).click();
 
@@ -411,6 +415,20 @@ try {
   await progress.waitFor();
   assert.equal(await progress.getAttribute('value'), '50');
   console.log('PASS: Structured data table and manual progress block rendering');
+  await draftToolbar.getByRole('button', { name: /Components/ }).click();
+  await page.locator('[data-visual-editor-ui="components-menu"]').getByRole('button', { name: /^Image Add an image block/ }).click();
+  const mediaLayout = page.getByTestId('studio-media-layout');
+  await mediaLayout.waitFor();
+  await mediaLayout.getByRole('slider', { name: 'Media width' }).fill('70');
+  await mediaLayout.getByRole('slider', { name: 'Media max height' }).fill('300');
+  await mediaLayout.getByRole('combobox', { name: 'Media fit' }).selectOption('cover');
+  const imageBlock = draftFrame.locator('[data-builder-component-id]').last();
+  assert.equal(await imageBlock.evaluate(node => node.style.width), '70%');
+  assert.equal(await imageBlock.evaluate(node => node.style.maxHeight), '300px');
+  await mediaLayout.getByRole('button', { name: 'Reset media sizing' }).click();
+  assert.equal(await imageBlock.evaluate(node => node.style.width), '');
+  console.log('PASS: Responsive media sizing controls and reset');
+
 
 
 
