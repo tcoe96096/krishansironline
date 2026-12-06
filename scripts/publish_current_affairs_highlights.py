@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Publish five dated source-linked highlights and publisher-provided image URLs."""
 import argparse
+import hashlib
+from collections import Counter
 import json
 import re
 import urllib.parse
@@ -24,56 +26,66 @@ def safe_url(raw, base=""):
     except (ValueError, TypeError):
         return None
 
+# Generic station branding is not an editorial photograph.
+def branding(raw):
+    path = urllib.parse.unquote(urllib.parse.urlsplit(raw).path).lower()
+    name = path.rsplit("/", 1)[-1]
+    name = re.sub(r"[-_]\d+x\d+(?=\.)", "", name)
+    return bool(re.search(r"logo|placeholder|default|favicon|banner|social.share|site.icon|no.image|icon[-_]|loading|advertisement|qr.code|branding|masthead|watermark|emblem", path)
+                or re.fullmatch(r"(?:air|airnews|all[-_ ]?india[-_ ]?radio|akashvani|aakashvani|news[-_ ]?on[-_ ]?air|newsonair|pib|rbi|prasarbharati|prasar[-_ ]?bharati)(?:[-_ ]?\d+)?\.(?:jpg|jpeg|png|webp)", name))
+
 class ArticleImages(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.meta = []
         self.featured = []
         self.article = []
-        self.depth = 0
+        self.brand = []
         self.stack = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         classes = (a.get("class") or "").lower()
         marker = classes + " " + (a.get("id") or "").lower()
-        scoped = tag == "article" or any(x in marker for x in ("entry-content", "post-content", "article-content", "releasecontent", "pressrelease", "single-post", "news-content"))
-        if tag not in ("img", "meta", "link", "br", "hr", "input", "source", "area", "wbr", "embed", "param", "col", "base"):
-            self.stack.append((tag, scoped))
-            self.depth += int(scoped)
-        if tag == "meta" and (a.get("property") or a.get("name") or "").lower() in ("og:image", "og:image:secure_url", "twitter:image", "twitter:image:src"):
-            self.meta.append(a.get("content") or "")
-        if tag == "link" and (a.get("rel") or "").lower() == "image_src":
-            self.meta.append(a.get("href") or "")
-        if tag == "img":
-            raw = [a.get(k) or "" for k in ("data-src", "data-lazy-src", "data-original", "src")]
-            for attr in ("data-srcset", "srcset"):
-                raw.extend(v.strip().split()[0] for v in (a.get(attr) or "").split(",") if v.strip())
-            if any(x in classes for x in ("wp-post-image", "attachment-post-thumbnail", "featured-image", "post-thumbnail")):
-                self.featured.extend(raw)
-            elif self.depth or any("/uploads/" in v.lower() or "/writeReadData/".lower() in v.lower() for v in raw):
-                self.article.extend(raw)
+        scoped = tag == "article" or any(x in marker for x in ("entry-content", "post-content", "article-content", "releasecontent", "pressrelease", "news-content", "single-news", "news-detail"))
+        chrome = tag in ("header", "footer", "nav", "aside") or bool(re.search(r"site-header|site-footer|sidebar|related-post|related-news|site-brand|logo|breadcrumb|advertisement", marker))
+        if tag not in ("img","meta","link","br","hr","input","source","area","wbr","embed","param","col","base"):
+            self.stack.append((tag, scoped, chrome))
+        if tag != "img":
+            return
+        raw = [a.get(k) or "" for k in ("data-src","data-lazy-src","data-original","src")]
+        for attr in ("data-srcset","srcset"):
+            raw.extend(v.strip().split()[0] for v in (a.get(attr) or "").split(",") if v.strip())
+        if chrome or any(x[2] for x in self.stack) or re.search(r"\blogo\b|site branding|station logo", (a.get("alt") or "").lower()):
+            self.brand.extend(raw)
+        elif any(x in classes for x in ("wp-post-image","attachment-post-thumbnail","featured-image","post-thumbnail")):
+            self.featured.extend(raw)
+        elif any(x[1] for x in self.stack):
+            self.article.extend(raw)
     def handle_endtag(self, tag):
-        for i in range(len(self.stack)-1, -1, -1):
+        for i in range(len(self.stack)-1,-1,-1):
             if self.stack[i][0] == tag:
-                self.depth -= sum(int(scoped) for _, scoped in self.stack[i:])
                 del self.stack[i:]
                 break
+
+def image_key(url):
+    u = urllib.parse.urlsplit(url)
+    path = re.sub(r"[-_]\d+x\d+(?=\.)", "", urllib.parse.unquote(u.path).lower())
+    return (u.hostname or "").removeprefix("www.") + path
 
 def image_candidates(html, article_url):
     parser = ArticleImages()
     parser.feed(html)
+    blocked = {image_key(u) for raw in parser.brand if (u := safe_url(raw, article_url))}
     seen = set()
-    for raw in parser.featured + parser.meta + parser.article:
+    # og:image alone can be the station logo. Only article-scoped or explicitly
+    # featured media are accepted; no arbitrary uploads, page banners or metadata.
+    for raw in parser.featured + parser.article:
         if not raw:
             continue
         url = safe_url(raw, article_url)
-        if not url or url in seen:
+        if not url or branding(url) or image_key(url) in blocked or image_key(url) in seen:
             continue
-        path = urllib.parse.urlsplit(url).path.lower()
-        if re.search(r"logo|placeholder|default|favicon|banner|social-share|site-icon|no-image|icon[-_]|loading|advertisement|qr-code", path):
-            continue
-        if re.search(r"\.(?:jpg|jpeg|png|webp)$", path):
-            seen.add(url)
+        if re.search(r"\.(?:jpg|jpeg|png|webp)$", urllib.parse.urlsplit(url).path, re.I):
+            seen.add(image_key(url))
             yield url
 
 def image_from_html(html, article_url):
@@ -85,10 +97,10 @@ class OfficialRedirect(urllib.request.HTTPRedirectHandler):
             raise ValueError("Non-official redirect")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
-def fetch_image(row):
+def fetch_images(row):
     source = safe_url(row.get("sourceUrl", ""))
     if not source:
-        return None
+        return []
     opener = urllib.request.build_opener(OfficialRedirect())
     def get(url, accept, limit=2_000_000):
         req = urllib.request.Request(url, headers={"User-Agent":"KSOL-Education/1.0", "Accept":accept})
@@ -101,13 +113,17 @@ def fetch_image(row):
             return data.decode(response.headers.get_content_charset() or "utf-8", errors="replace"), response.geturl()
     def check(image):
         try:
-            req = urllib.request.Request(image, headers={"User-Agent":"KSOL-Education/1.0", "Accept":"image/*", "Range":"bytes=0-1023", "Referer":source})
+            req = urllib.request.Request(image, headers={"User-Agent":"KSOL-Education/1.0", "Accept":"image/*", "Referer":source})
             with opener.open(req, timeout=6) as response:
-                if safe_url(response.geturl()) and response.headers.get_content_type() in ("image/jpeg","image/png","image/webp"):
-                    return safe_url(response.geturl())
+                final = safe_url(response.geturl())
+                if not final or branding(final) or response.headers.get_content_type() not in ("image/jpeg","image/png","image/webp"):
+                    return None
+                data = response.read(4_000_001)
+                if not 4000 <= len(data) <= 4_000_000:
+                    return None
+                return (final, hashlib.sha256(data).hexdigest())
         except Exception:
             return None
-        return None
     candidates = []
     try:
         html, final = get(source, "text/html")
@@ -130,18 +146,25 @@ def fetch_image(row):
                         continue
                     for media in post.get("_embedded", {}).get("wp:featuredmedia", []):
                         raw = safe_url(media.get("source_url", ""), source)
-                        if raw and raw not in candidates:
+                        if raw and not branding(raw) and raw not in candidates:
                             candidates.insert(0, raw)
             except Exception as exc:
                 print("Featured media lookup unavailable", row.get("id"), type(exc).__name__, flush=True)
-    for image in list(dict.fromkeys(candidates))[:4]:
-        if re.search(r"logo|placeholder|default|favicon|banner|no-image", urllib.parse.urlsplit(image).path, re.I):
+    verified = []
+    for image in list(dict.fromkeys(candidates))[:5]:
+        if branding(image):
             continue
         valid = check(image)
         if valid:
-            return valid
-    print("No verified publisher photo", row.get("id"), "candidates", len(candidates), flush=True)
-    return None
+            verified.append(valid)
+    print("Article photo candidates", row.get("id"), len(verified), flush=True)
+    return verified
+
+def distinct_images(groups):
+    # Reject all copies of repeated publisher artwork, including renamed or resized URLs.
+    url_counts = Counter(key for group in groups for key in {image_key(url) for url, _ in group})
+    hash_counts = Counter(digest for group in groups for digest in {digest for _, digest in group})
+    return [next((url for url, digest in group if url_counts[image_key(url)] == 1 and hash_counts[digest] == 1), None) for group in groups]
 
 def rows(path, name):
     text = (ROOT / path).read_text(encoding="utf-8")
@@ -185,7 +208,8 @@ def main():
     today = datetime.now(IST).date().isoformat()
     chosen = select(rows("src/data/dailyCurrentAffairs.ts","DAILY_AFFAIRS"), rows("src/data/automaticCurrentAffairs.ts","AUTOMATIC_AFFAIRS"), today)
     with ThreadPoolExecutor(max_workers=5) as pool:
-        images = list(pool.map(fetch_image, chosen))
+        groups = list(pool.map(fetch_images, chosen))
+    images = distinct_images(groups)
     output = []
     for row, image in zip(chosen, images):
         item = {key:row[key] for key in ("id","date","category","title","summary","relevance","source","sourceUrl","languages","sourceLinks") if key in row}
@@ -198,11 +222,16 @@ def main():
     print(f"Highlights: {len(output)}; available publisher photos: {sum(bool(x['imageUrl']) for x in output)}")
 
 def self_test():
-    assert image_from_html('<meta property="og:image" content="/wp-content/uploads/2026/12/news.jpg">', "https://newsonair.gov.in/story/") == "https://newsonair.gov.in/wp-content/uploads/2026/12/news.jpg"
-    assert image_from_html('<meta property="og:image" content="https://evil.example/photo.jpg">', "https://newsonair.gov.in/story/") is None
-    assert image_from_html('<meta property="og:image" content="/logo.png">', "https://newsonair.gov.in/story/") is None
-    assert image_from_html('<img class="wp-post-image" src="/news.webp">', "https://newsonair.gov.in/story/") == "https://newsonair.gov.in/news.webp"
-    assert image_from_html('<article><img data-lazy-src="/wp-content/uploads/story.jpg"></article>', "https://newsonair.gov.in/story/") == "https://newsonair.gov.in/wp-content/uploads/story.jpg"
+    base = "https://newsonair.gov.in/story/"
+    assert image_from_html('<meta property="og:image" content="/wp-content/uploads/2026/12/news.jpg">', base) is None
+    assert image_from_html('<img class="wp-post-image" src="/news.webp">', base) == "https://newsonair.gov.in/news.webp"
+    assert image_from_html('<article><img data-lazy-src="/wp-content/uploads/story.jpg"></article>', base) == "https://newsonair.gov.in/wp-content/uploads/story.jpg"
+    assert image_from_html('<article><img src="/Akashvani.png"></article>', base) is None
+    assert image_from_html('<header><img src="/station.png"></header><article><img src="/station.png"></article>', base) is None
+    assert image_from_html('<article><img src="https://evil.example/photo.jpg"></article>', base) is None
+    one = "https://newsonair.gov.in/station.jpg"
+    two = "https://newsonair.gov.in/event.jpg"
+    assert distinct_images([[(one,"same"),(two,"unique")],[(one,"same")]]) == [two,None]
     row = {"id":"1","date":"2026-12-06","category":"National","sourceUrl":"https://newsonair.gov.in/story/","title":{"en":"News"}}
     assert select([row],[], "2026-12-06") == [row]
     assert not select([row],[], "2026-12-05")
