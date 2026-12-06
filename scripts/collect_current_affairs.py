@@ -160,6 +160,44 @@ def list_fallback(lang,today):
     print(f"{lang} official list: {len(result)} dated releases")
     return result
 
+def archive_entries(page,lang,today):
+    result={}
+    for entry in page.entries:
+        if len(entry["links"])!=1: continue
+        date=posted_date(" ".join(entry["text"]))
+        if not date or not (today-timedelta(days=7)).isoformat()<=date<=today.isoformat(): continue
+        (key,url),title=entry["links"][0]
+        if not 15<=len(title)<=500 or re.search(r"\.{3}|…",title): continue
+        if lang=="hi" and not re.search(r"[\u0900-\u097f]",title): continue
+        if lang=="en" and not re.search(r"[A-Za-z]",title): continue
+        result[key]={"date":date,"title":title,"url":url}
+    return result
+
+def archive_fallback(lang,today):
+    # Reuse the working official monthly archive parser, without its fixed
+    # historical campaign date limits. Do not manufacture today's headlines.
+    import http.cookiejar
+    from backfill_current_affairs import fetch, select_year, post_selection, post_month, choose_month
+    n=1 if lang=="en" else 2
+    url=f"https://www.pib.gov.in/AllRelease.aspx?lang={n}&reg=3"
+    result={}
+    months=sorted({(today.year,today.month),((today-timedelta(days=7)).year,(today-timedelta(days=7)).month)},reverse=True)
+    for year,month in months:
+        try:
+            opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+            page=fetch(opener,url)
+            name,value,selected=select_year(page,year)
+            if not selected: page=post_selection(opener,url,page,name,value)
+            name,value=choose_month(page,month)
+            if not any(v==value and selected for v,_,selected in page.selects[name]["options"]):
+                page=post_month(opener,url,page,month)
+            rows=archive_entries(page,lang,today)
+            print(f"{lang} official archive {year}-{month:02d}: {len(rows)} eligible releases",flush=True)
+            result.update(rows)
+        except Exception as exc:
+            print(f"{lang} official archive {year}-{month:02d} unavailable: {exc}",file=sys.stderr)
+    return result
+
 def collect():
     today=datetime.now(IST).date()
     feeds={}
@@ -176,6 +214,8 @@ def collect():
         except Exception as exc:
             print(f"{lang} feed unavailable: {exc}",file=sys.stderr)
             feeds[lang]={}
+        if not feeds[lang]:
+            feeds[lang]=archive_fallback(lang,today)
         if not feeds[lang]:
             try: feeds[lang]=list_fallback(lang,today)
             except Exception as exc: print(f"{lang} official listing unavailable: {exc}",file=sys.stderr)
@@ -248,7 +288,14 @@ def self_test():
     assert official_url("https://pib.gov.in/?PRID=1234567&PRID=1234568") is None
     assert posted_date("Posted On: 05 DEC 2026 5:30PM by PIB Delhi")=="2026-12-05"
     assert posted_date("प्रविष्टि तिथि: 05 DEC 2026")=="2026-12-05"
-    print("RSS parser, dates, domain validation and classification tests passed.")
+    from types import SimpleNamespace
+    fixture=SimpleNamespace(entries=[
+        {"links":[(("pib-1234567","https://pib.gov.in/?PRID=1234567"),"National science education announcement")],"text":["Posted On: 06 DEC 2026"]},
+        {"links":[(("pib-1234568","https://pib.gov.in/?PRID=1234568"),"Future science education announcement")],"text":["Posted On: 07 DEC 2026"]},
+        {"links":[(("pib-1234569","https://pib.gov.in/?PRID=1234569"),"Stale science education announcement")],"text":["Posted On: 28 NOV 2026"]}])
+    assert list(archive_entries(fixture,"en",date(2026,12,6)))==["pib-1234567"]
+    assert not archive_entries(fixture,"hi",date(2026,12,6))
+    print("RSS parser, live archive dates, domain validation and classification tests passed.")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
