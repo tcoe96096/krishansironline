@@ -312,14 +312,10 @@ const MainApp: React.FC = () => {
 
             {/* Competitive exam directory: one UGC NET entry on the homepage. */}
             {homeSections.pathways !== false && (
-              <section className="relative isolate overflow-hidden border-b border-sky-200 py-4 sm:py-5" style={{backgroundImage:'linear-gradient(180deg,#123e78 0%,#5489bb 30%,#a5bfd7 58%,#f1d4ca 100%)'}} aria-labelledby="home-competitive-heading">
-                <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 hidden w-full max-w-[1600px] -translate-x-1/2 lg:block">
-                  <div className="absolute inset-y-0 left-0 w-[clamp(110px,15vw,220px)] bg-left bg-no-repeat" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/competitive-career-background.webp")',backgroundSize:'auto 100%',maskImage:'linear-gradient(to right,#000 55%,transparent 100%)'}}/>
-                  <div className="absolute inset-y-0 right-0 w-[clamp(110px,15vw,220px)] bg-right bg-no-repeat" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/competitive-career-background.webp")',backgroundSize:'auto 100%',maskImage:'linear-gradient(to left,#000 55%,transparent 100%)'}}/>
-                </div>
-                <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-12 xl:px-20">
-                  <h2 id="home-competitive-heading" className="text-center text-xl font-extrabold tracking-tight text-white drop-shadow-sm font-display sm:text-3xl">
-                    {language==='en'?<>Explore <span className="text-[#fff08b]">Competitive Exams</span></>:<>प्रतियोगी <span className="text-[#fff08b]">परीक्षाएँ चुनें</span></>}
+              <section className="relative isolate flex flex-col justify-center overflow-hidden border-b border-sky-200 bg-[#d9eafa] bg-cover bg-no-repeat bg-[position:center_65%] py-4 sm:py-5 lg:min-h-[clamp(390px,31vw,570px)]" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/competitive-career-pathways.webp")'}} aria-labelledby="home-competitive-heading">
+                <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-12 xl:px-20">
+                  <h2 id="home-competitive-heading" className="text-center text-xl font-extrabold tracking-tight text-[#123c67] font-display sm:text-3xl">
+                    {language==='en'?<>Explore <span className="text-[#173f85]">Competitive Exams</span></>:<>प्रतियोगी <span className="text-[#173f85]">परीक्षाएँ चुनें</span></>}
                   </h2>
                   <div className="mx-auto mt-3 grid max-w-5xl grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-3">
                     {EXAM_CATALOG.filter((exam,index,catalog)=>!exam.id.startsWith('ugc-net')||index===catalog.findIndex(item=>item.id.startsWith('ugc-net'))).map(exam=>{
