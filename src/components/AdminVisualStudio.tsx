@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { AdminSiteWideLiveEditor } from './AdminSiteWideLiveEditor';
 import { getVisualDesignPreviewPages } from '../visual-editor/registry';
 import { getWebsiteConfigVersions, saveWebsiteConfigDraft, publishWebsiteConfig, prepareSiteLogo, resolveSiteLogo,
-  scheduleStudioPublish, cancelStudioPublish, getStudioPublishSchedules, type WebsiteConfig, type StudioPublishSchedule
+  scheduleStudioPublish, cancelStudioPublish, getStudioPublishSchedules, type WebsiteConfig, type StudioPublishSchedule, type WebsiteConfigVersion
 } from '../services/siteConfigService';
 import {
   normalizeStudioSlug, parseStudioPages, studioPagePreviewHtml, STUDIO_TEMPLATES,
@@ -38,6 +38,18 @@ export const AdminVisualStudio: React.FC = () => {
   const [newTemplate, setNewTemplate] = useState<StudioTemplate>('landing');
   const [creating, setCreating] = useState(false);
   const [publishPanelOpen, setPublishPanelOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [versions, setVersions] = useState<WebsiteConfigVersion[]>([]);
+  const [historyBusy, setHistoryBusy] = useState(false);
+  const [historyError, setHistoryError] = useState('');
+  const refreshHistory = async () => {
+    if (!user || !isAdmin) return;
+    setHistoryBusy(true);
+    setHistoryError('');
+    try { setVersions(await getWebsiteConfigVersions()); }
+    catch (error) { setHistoryError(error instanceof Error ? error.message : 'Cloud history unavailable.'); }
+    finally { setHistoryBusy(false); }
+  };
   const [draftId, setDraftId] = useState<string | null>(null);
   const [publishBusy, setPublishBusy] = useState(false);
   const [publishMessage, setPublishMessage] = useState('');
@@ -55,6 +67,7 @@ export const AdminVisualStudio: React.FC = () => {
     setPagesReady(false);
     void getWebsiteConfigVersions().then(history => {
       if (!active) return;
+      if (user && isAdmin) setVersions(history);
       const current = history.find(item => item.status === 'draft') || history.find(item => item.status === 'published');
       setLogoPreview(resolveSiteLogo(history.find(item=>item.status==='published')?.config||null));
       setLogoDraft(current?.config.header?.logoImage||null);
@@ -230,6 +243,7 @@ export const AdminVisualStudio: React.FC = () => {
         className="inline-flex items-center gap-2 rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white">
         <FilePlus2 className="h-4 w-4"/> Add New Page
       </button>
+      <button type="button" aria-expanded={historyOpen} onClick={() => { setHistoryOpen(!historyOpen); if (!historyOpen) void refreshHistory(); }} className="rounded-lg border bg-white px-3 py-2 text-xs font-bold text-slate-700">Version History</button>
       <button type="button" onClick={() => setPublishPanelOpen(v => !v)}
         aria-expanded={publishPanelOpen} className="inline-flex items-center gap-2 rounded-lg border border-emerald-500 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900">
         <CalendarClock className="h-4 w-4"/> Publish & Schedule
@@ -335,10 +349,28 @@ export const AdminVisualStudio: React.FC = () => {
         Preview deployments use their connected Preview database. PR merge and Production code deployment remain separate, explicit actions.
       </p>
     </section>}
+    {historyOpen && <section data-testid="studio-version-history" className="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div><h3 className="text-sm font-bold text-slate-900">Cloud Version History</h3><p className="text-xs text-slate-500">Latest 20 stored versions · read-only · {active.label}</p></div>
+        <button type="button" disabled={!user || !isAdmin || historyBusy} onClick={() => void refreshHistory()} className="rounded border px-3 py-2 text-xs font-bold disabled:opacity-40">{historyBusy ? 'Loading…' : 'Refresh history'}</button>
+      </div>
+      {!user || !isAdmin ? <p className="text-xs text-slate-600">Admin login is required to read Cloud history.</p> : historyError ? <p role="alert" className="text-xs text-rose-700">{historyError}</p> : versions.length === 0 ? <p className="text-xs text-slate-600">No stored versions available.</p> :
+        <div className="max-h-64 overflow-auto">
+          <table className="w-full text-left text-xs"><thead className="sticky top-0 bg-slate-100"><tr><th className="p-2">Version</th><th className="p-2">Status</th><th className="p-2">Created</th><th className="p-2">Selected page</th></tr></thead><tbody>
+            {versions.map(version => {
+              const visual = version.config.visualEditor as { pages?: Record<string, Record<string, unknown>>; addedComponents?: Record<string, unknown[]>; themes?: Record<string, string> } | undefined;
+              const overrides = Object.keys(visual?.pages?.[active.id] || {}).length;
+              const components = visual?.addedComponents?.[active.id]?.length || 0;
+              return <tr key={version.id} className="border-b border-slate-100"><td className="p-2 font-bold">v{version.version_number}</td><td className="p-2 capitalize">{version.status}</td><td className="p-2">{new Date(version.created_at).toLocaleString()}</td><td className="p-2">{overrides} edits · {components} components · {visual?.themes?.[active.id] || 'original'}</td></tr>;
+            })}
+          </tbody></table>
+        </div>}
+      <p className="text-[11px] text-slate-500">This history does not restore or publish versions. Draft storage may reuse a version; it is not a separate snapshot of every edit.</p>
+    </section>}
     <AdminSiteWideLiveEditor key={active.id} src={src}
       srcDoc={customPage ? studioPagePreviewHtml(customPage) : undefined}
       pageId={active.id} pageLabel={active.label} mobile={screen === 'mobile'} tablet={screen === 'tablet'} fullScreen={fullScreen} onExitFullScreen={() => setFullScreen(false)} designOnly={designOnly}
       onUnsavedChange={setEditorUnsaved}
-      onDraftSaved={savedId => { setDraftId(savedId); setPublishMessage('Cloud Draft saved. Publish Manager can now publish or schedule this version.'); }}/>
+      onDraftSaved={savedId => { if (historyOpen) void refreshHistory(); setDraftId(savedId); setPublishMessage('Cloud Draft saved. Publish Manager can now publish or schedule this version.'); }}/>
   </section>;
 };
