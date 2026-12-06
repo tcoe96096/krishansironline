@@ -135,6 +135,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [explorerOpen, setExplorerOpen] = useState(false);
   const [explorerSearch, setExplorerSearch] = useState('');
   const [explorerItems, setExplorerItems] = useState<ExplorerItem[]>([]);
+  const [sectionTargets, setSectionTargets] = useState<{ selector: string; label: string }[]>([]);
+  const [componentDestination, setComponentDestination] = useState('');
+  const [componentChanges, setComponentChanges] = useState(false);
   const [managedComponentId, setManagedComponentId] = useState<string | null>(null);
   const [componentUndo, setComponentUndo] = useState<Record<string, Added[][]>>({});
   const [componentRedo, setComponentRedo] = useState<Record<string, Added[][]>>({});
@@ -532,11 +535,24 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   };
   const pageComponents = draft.addedComponents?.[pageId] || [];
   const managedComponent = pageComponents.find(item => item.id === managedComponentId);
+  useEffect(() => {
+    if (!ready || !managedComponentId || designOnly) { setSectionTargets([]); return; }
+    const doc = iframe.current?.contentDocument;
+    const targets = Array.from(doc?.querySelectorAll<HTMLElement>('main, section, article') || [])
+      .filter(node => !node.closest('form,[data-visual-editor-protected],[data-builder-component-id],[data-visual-editor-ui]'))
+      .map((node, index) => {
+        const heading = node.querySelector('h1,h2,h3,h4')?.textContent?.trim().slice(0, 65);
+        return { selector: selectorFor(node), label: (index + 1) + '. ' + node.tagName.toLowerCase() + (heading ? ' · ' + heading : '') };
+      }).filter(item => safeSelector(item.selector)).slice(0, 100);
+    setSectionTargets(targets);
+    setComponentDestination(managedComponent?.parentSelector || '');
+  }, [ready, managedComponentId, managedComponent?.parentSelector, designOnly]);
   const replaceComponents = (next: Added[], message: string) => {
     if (user && isAdmin && !cloudReady) { setNotice('Cloud Draft लोड होने के बाद edit करें।'); return; }
     setComponentUndo(prev => ({ ...prev, [pageId]: [...(prev[pageId] || []), pageComponents].slice(-30) }));
     setComponentRedo(prev => ({ ...prev, [pageId]: [] }));
     setDraft(prev => ({ ...prev, addedComponents: { ...(prev.addedComponents || {}), [pageId]: next } }));
+    setComponentChanges(true);
     setNotice(message + ' · Save Cloud Draft to keep changes.');
   };
   const undoComponents = () => {
@@ -546,6 +562,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setComponentRedo(prev => ({ ...prev, [pageId]: [...(prev[pageId] || []), pageComponents].slice(-30) }));
     setDraft(prev => ({ ...prev, addedComponents: { ...(prev.addedComponents || {}), [pageId]: history[history.length - 1] } }));
     setManagedComponentId(null);
+    setComponentChanges(true);
     setNotice('Undo applied to added components.');
   };
   const redoComponents = () => {
@@ -555,6 +572,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setComponentUndo(prev => ({ ...prev, [pageId]: [...(prev[pageId] || []), pageComponents].slice(-30) }));
     setDraft(prev => ({ ...prev, addedComponents: { ...(prev.addedComponents || {}), [pageId]: future[future.length - 1] } }));
     setManagedComponentId(null);
+    setComponentChanges(true);
     setNotice('Redo applied to added components.');
   };
   const reorderOwnedComponents = (sourceId: string, targetId: string) => {
@@ -585,6 +603,17 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   };
   const updateComponent = (id: string, patch: Partial<Pick<Added, 'text' | 'subtitle' | 'url' | 'effects'>>) => {
     replaceComponents(pageComponents.map(item => item.id === id ? { ...item, ...patch } : item), 'Component updated');
+  };
+  const moveToSection = (id: string, destination: string) => {
+    if (designOnly || !safeSelector(destination)) return;
+    const doc = iframe.current?.contentDocument;
+    const parent = doc?.querySelector(destination);
+    if (!parent || !parent.matches('main,section,article') || parent.closest('form,[data-visual-editor-protected],[data-builder-component-id],[data-visual-editor-ui]')) {
+      setNotice('Choose a safe public-page section.'); return;
+    }
+    const item = pageComponents.find(component => component.id === id);
+    if (!item || item.parentSelector === destination) return;
+    replaceComponents(pageComponents.map(component => component.id === id ? { ...component, parentSelector: destination } : component), 'Component moved to selected section');
   };
   const duplicateComponent = (id: string) => {
     const index = pageComponents.findIndex(item => item.id === id);
@@ -809,7 +838,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const saveCloudDraft = async () => {
     if (!supabase || !user || !isAdmin) { setStatus('Draft save करने के लिए Admin authentication आवश्यक है।'); return; }
     if (!cloudReady || saving) { setStatus('Cloud Draft लोड होने के बाद ही Save करें।'); return; }
-    if (!selected && !(draft.addedComponents?.[pageId]?.length) && themeName === 'original') { setStatus('पहले page पर element, component या theme चुनें।'); return; }
+    if (!selected && !componentChanges && !(draft.addedComponents?.[pageId]?.length) && themeName === 'original') { setStatus('पहले page पर element, component या theme चुनें।'); return; }
     setSaving(true); setStatus('Supabase Draft सेव हो रहा है…');
     try {
       const history = await getWebsiteConfigVersions();
@@ -835,6 +864,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       const savedId = await saveWebsiteConfigDraft({ ...base, visualEditor: next });
       onDraftSaved?.(savedId);
       setDraft(next);
+      setComponentChanges(false);
       const refreshed = await getWebsiteConfigVersions();
       const saved = refreshed.find(item => item.status === 'draft');
       setStatus(saved ? 'Cloud Draft saved · Version ' + saved.version_number : 'Cloud Draft saved');
@@ -1044,6 +1074,16 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
                 <span role="alert" className="mt-1 block text-[10px] text-rose-700">Only HTTPS media URLs are allowed.</span>}
               {managedComponent.kind === 'pdf' && <span className="mt-1 block text-[10px] text-slate-500">PDF via external HTTPS link. Private PDF upload is not enabled in this Preview.</span>}
             </label>}
+            {!designOnly && <div className="space-y-2 rounded-lg border bg-white p-2">
+              <label className="block text-[10px] font-bold text-slate-700">Move to another section
+                <select aria-label="Component destination section" value={componentDestination} onChange={event => setComponentDestination(event.target.value)} className="mt-1 w-full rounded border p-2 text-xs">
+                  <option value="">Choose a section</option>
+                  {sectionTargets.map(target => <option key={target.selector} value={target.selector}>{target.label}</option>)}
+                </select>
+              </label>
+              <button type="button" disabled={!componentDestination || componentDestination === managedComponent.parentSelector} onClick={() => moveToSection(managedComponent.id, componentDestination)} className="w-full rounded border border-sky-300 bg-sky-50 p-2 text-xs font-bold text-sky-900 disabled:opacity-40">Move to selected section</button>
+              <p className="text-[10px] text-slate-500">Only Studio-owned components can move between safe public-page sections. Undo restores the previous section.</p>
+            </div>}
             <div className="grid grid-cols-4 gap-1">
               <button type="button" aria-label="Move component up" title="Move up" disabled={pageComponents.findIndex(item => item.id === managedComponent.id) === 0} onClick={() => moveComponent(managedComponent.id,-1)} className="rounded border bg-white p-2 disabled:opacity-40"><ChevronUp className="mx-auto h-4 w-4"/></button>
               <button type="button" aria-label="Move component down" title="Move down" disabled={pageComponents.findIndex(item => item.id === managedComponent.id) === pageComponents.length - 1} onClick={() => moveComponent(managedComponent.id,1)} className="rounded border bg-white p-2 disabled:opacity-40"><ChevronDown className="mx-auto h-4 w-4"/></button>
