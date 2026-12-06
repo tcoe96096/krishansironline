@@ -1,6 +1,6 @@
 {
-  "lastAttemptAt": null,
-  "lastSuccessfulAt": null,
-  "status": "unverified",
-  "runId": null
+  "lastAttemptAt": "2026-12-06T03:58:59+00:00",
+  "lastSuccessfulAt": "2026-12-06T03:58:59+00:00",
+  "status": "success",
+  "runId": "47605809046"
 }
