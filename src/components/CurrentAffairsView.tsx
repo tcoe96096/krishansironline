@@ -6,7 +6,7 @@ import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
 import { GK_ENTRIES, type GKEntry } from '../data/generalAwareness';
 import { AUTOMATIC_QUESTIONS, officialReleaseLink, type AutomaticQuestion } from '../data/automaticAwareness';
 import { OBSERVANCE_GK } from '../data/observanceGK';
-import { Calendar, Globe, Search, ExternalLink, Bookmark, CheckCircle2, Share2, RefreshCw, SlidersHorizontal, Languages } from 'lucide-react';
+import { Calendar, Globe, Search, ExternalLink, Bookmark, CheckCircle2, Share2, RefreshCw, SlidersHorizontal, Languages, Landmark, GraduationCap, TrendingUp, Leaf, Trophy, Palette, Award, MapPin, FileText, Users, Newspaper } from 'lucide-react';
 
 const formatAutomationTime=(value:string|null,locale:string='en-IN')=>value?new Intl.DateTimeFormat(locale,{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date(value)):'—';
 const categories = [
@@ -26,6 +26,22 @@ const categories = [
   ['Government Schemes','Government Schemes','सरकारी योजनाएँ'],
   ['Reports & Indices','Reports & Indices','रिपोर्ट एवं सूचकांक'],
 ];
+const topicVisuals = {
+  'National': [Landmark,'bg-blue-50 text-blue-800'],
+  'Haryana State': [MapPin,'bg-orange-50 text-orange-800'],
+  'International': [Globe,'bg-indigo-50 text-indigo-800'],
+  'Constitution & Polity': [Landmark,'bg-sky-50 text-sky-900'],
+  'Education & Science': [GraduationCap,'bg-violet-50 text-violet-800'],
+  'Economy': [TrendingUp,'bg-emerald-50 text-emerald-800'],
+  'Environment': [Leaf,'bg-green-50 text-green-800'],
+  'Sports': [Trophy,'bg-amber-50 text-amber-800'],
+  'Culture': [Palette,'bg-pink-50 text-pink-800'],
+  'Important Days': [Calendar,'bg-cyan-50 text-cyan-800'],
+  'Awards & Honours': [Award,'bg-yellow-50 text-yellow-800'],
+  'Appointments & Obituaries': [Users,'bg-slate-100 text-slate-700'],
+  'Government Schemes': [FileText,'bg-teal-50 text-teal-800'],
+  'Reports & Indices': [TrendingUp,'bg-indigo-50 text-indigo-800'],
+} as const;
 type Edition = 'daily' | 'weekly' | 'monthly' | 'quarterly' | 'halfyearly' | 'yearly';
 const editions: {key: Edition; en: string; hi: string}[] = [
   {key:'daily',en:'Daily',hi:'दैनिक'},
@@ -504,11 +520,12 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
           {filtered.slice(0,limit).map(item => {
             const label = categories.find(c=>c[0]===item.category);
+            const [TopicIcon,topicTone]=topicVisuals[item.category as keyof typeof topicVisuals]||[Newspaper,'bg-slate-100 text-slate-700'];
             const lang=sourceLanguage(item);
             const otherLang=lang==='en'?'hi':'en';
             return <article lang={lang} key={item.id} className="min-w-0 bg-white rounded-xl border border-slate-200 border-t-[3px] border-t-sky-700 p-3 flex flex-col gap-2 shadow-sm hover:border-sky-300">
-              <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-500">
-                <span className="px-2 py-1 rounded bg-sky-50 text-sky-800 font-semibold">{label ? label[en ? 1 : 2] : item.category}</span>
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-slate-500">
+                <span className={`inline-flex min-w-0 items-center gap-1.5 rounded-md px-2 py-1 font-semibold ${topicTone}`}><TopicIcon aria-hidden="true" className="h-4 w-4 shrink-0"/>{label ? label[en ? 1 : 2] : item.category}</span>
                 <div className="flex items-center gap-1">{item.date===today&&<span className="font-extrabold text-red-700 text-[10px]">NEW</span>}<span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{item.date}</span><button type="button" aria-label={savedNewsIds.has(item.id)?(en?'Remove saved news':'सहेजा समाचार हटाएँ'):(en?'Save news':'समाचार सहेजें')} aria-pressed={savedNewsIds.has(item.id)} onClick={()=>toggleSaved('savedNews',item.id)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-sky-800 hover:bg-sky-50"><Bookmark aria-hidden="true" className="h-4 w-4" fill={savedNewsIds.has(item.id)?'currentColor':'none'}/></button></div>
               </div>
               {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{hasDetails(item)?(en?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(en?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक')}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
@@ -523,8 +540,8 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
               <div className="mt-auto flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2">
                 <button type="button" aria-pressed={readIds.has(item.id)} onClick={()=>toggleRead(item.id)} className={`inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-xs font-semibold ${readIds.has(item.id)?'bg-emerald-50 text-emerald-800':'text-slate-600 hover:bg-slate-100'}`}><CheckCircle2 aria-hidden="true" className="h-4 w-4"/>{readIds.has(item.id)?(en?'Read':'पढ़ लिया'):(en?'Mark read':'पढ़ा चिह्नित करें')}</button>
                 <a href={shareNewsUrl(item)} target="_blank" rel="noopener noreferrer" aria-label={en?'Share news on WhatsApp':'WhatsApp पर समाचार साझा करें'} className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-emerald-50 px-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"><Share2 aria-hidden="true" className="h-4 w-4"/>WhatsApp</a>
-                <span className="w-full text-[11px] text-slate-500 break-words">{item.source}</span>
-                <a className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-sky-50 px-2.5 text-xs text-sky-900 font-bold hover:bg-sky-100" href={sourceLink(item)} target="_blank" rel="noopener noreferrer">{en?'Read original':'मूल समाचार पढ़ें'} <ExternalLink aria-hidden="true" className="h-3.5 w-3.5"/></a>
+                <span className="order-last w-full text-xs text-slate-500 break-words">{item.source}</span>
+                <a className="ml-auto inline-flex min-h-9 items-center gap-1 rounded-lg bg-sky-50 px-2.5 text-xs text-sky-900 font-bold hover:bg-sky-100" href={sourceLink(item)} target="_blank" rel="noopener noreferrer">{en?'Read original':'मूल समाचार पढ़ें'} <ExternalLink aria-hidden="true" className="h-3.5 w-3.5"/></a>
               </div>
             </article>;
           })}
