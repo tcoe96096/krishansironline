@@ -482,6 +482,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       applyStudioEffects(element, s.effects);
     });
     // Reconcile editor-owned nodes only, leaving original website markup intact.
+    doc.querySelectorAll('style[data-studio-responsive-layout]').forEach(node => node.remove());
     doc.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
     let current = true;
     (draft.addedComponents?.[pageId] || []).forEach(item => {
