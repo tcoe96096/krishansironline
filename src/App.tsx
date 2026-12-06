@@ -82,6 +82,19 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const [hovered,setHovered]=useState(false);
   const [focused,setFocused]=useState(false);
   const [failedImages,setFailedImages]=useState<Record<string,boolean>>({});
+  const [dailyQuestion,setDailyQuestion]=useState<import('./data/generalAwareness').GKEntry|null>(null);
+  const [dailyAnswer,setDailyAnswer]=useState<number|null>(null);
+  useEffect(()=>{
+    let active=true;
+    void import('./data/generalAwareness').then(({GK_ENTRIES})=>{
+      if(!active)return;
+      const day=Math.floor((Date.now()+330*60000)/86400000);
+      const available=GK_ENTRIES.filter(q=>q.options.length===4&&q.correct>=0&&q.correct<4&&q.question.en&&q.question.hi);
+      if(available.length)setDailyQuestion(available[day%available.length]);
+    }).catch(()=>{});
+    return()=>{active=false;};
+  },[]);
+
   const [importantRows,setImportantRows]=useState<HomeHubHeadline[]>([]);
   const [importantLoaded,setImportantLoaded]=useState(false);
   const [importantPeriod,setImportantPeriod]=useState<1|7>(7);
@@ -219,9 +232,25 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
           </div>
           <button type="button" onClick={()=>onOpen(importantPeriod===1?'daily':'weekly')} className={'mt-auto flex w-full items-center justify-between gap-1 border-t border-[#dfd2ef]/55 pt-1.5 text-left text-xs font-bold text-[#711b29] '+focus}>{t('View more current affairs','और करेंट अफेयर्स देखें')}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0"/></button>
         </div>
-        <nav aria-label={t('Knowledge sections','ज्ञान अनुभाग')} className="grid grid-cols-3 border-t border-[#dfd2ef]/55 py-2 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-3">
-          {modules.map(({key,Icon,label,detail,tone})=><button key={label} type="button" onClick={()=>onOpen(key)} className={'flex min-w-0 flex-col items-center justify-center gap-1 border-r border-[#dfd2ef]/55 px-1 py-3 text-center last:border-r-0 hover:bg-white/10 lg:flex-row lg:justify-start lg:gap-3 lg:border-b lg:border-r-0 lg:px-2 lg:text-left lg:last:border-b-0 '+focus}><Icon aria-hidden="true" className={'h-6 w-6 shrink-0 '+tone}/><span className="min-w-0"><span className="block text-sm font-extrabold leading-tight sm:text-base">{label}</span><span className="block text-xs font-semibold leading-tight text-[#141414]">{detail}</span></span><ArrowUpRight aria-hidden="true" className="ml-auto hidden h-4 w-4 shrink-0 text-[#711b29] lg:block"/></button>)}
+        <div className="flex min-w-0 flex-col gap-2 border-t border-[#dfd2ef]/55 py-1.5 lg:border-l lg:border-t-0 lg:pl-3">
+          <nav aria-label={t('Knowledge sections','ज्ञान अनुभाग')} className="grid grid-cols-3 shrink-0 border-b border-[#101b36]/15 lg:grid-cols-1">
+          {modules.map(({key,Icon,label,detail,tone})=><button key={label} type="button" onClick={()=>onOpen(key)} className={'flex min-w-0 flex-col items-center justify-center gap-1 border-r border-[#dfd2ef]/55 px-1 py-1.5 text-center last:border-r-0 hover:bg-white/10 lg:flex-row lg:justify-start lg:gap-2 lg:border-b lg:border-r-0 lg:px-2 lg:text-left lg:last:border-b-0 '+focus}><Icon aria-hidden="true" className={'h-5 w-5 shrink-0 '+tone}/><span className="min-w-0"><span className="block text-sm font-extrabold leading-tight sm:text-sm">{label}</span><span className="block text-xs font-semibold leading-tight text-[#141414]">{detail}</span></span><ArrowUpRight aria-hidden="true" className="ml-auto hidden h-4 w-4 shrink-0 text-[#711b29] lg:block"/></button>)}
         </nav>
+          <div className="min-w-0 max-h-[300px] overflow-y-auto pr-1" aria-label={t('Daily GK Challenge','आज का ज्ञान प्रश्न')}>
+            <div className="mb-1.5 flex items-center justify-between gap-2 border-b border-[#dfd2ef] pb-1.5"><h3 className="flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wide text-[#101b36]"><Brain aria-hidden="true" className="h-4 w-4 shrink-0 text-[#c44708]"/>{t('Daily GK Challenge','आज का ज्ञान प्रश्न')}</h3><span className="shrink-0 text-[10px] font-bold text-[#711b29]">{t('1 question','1 प्रश्न')}</span></div>
+          {dailyQuestion?<div className="min-w-0">
+            <div className="mb-1 text-[10px] font-semibold text-[#711b29]">{categoryLabel(dailyQuestion.category)} · {t('Daily practice','दैनिक अभ्यास')}</div>
+            <h4 className="mb-1.5 text-sm font-bold leading-snug text-[#111827]">{dailyQuestion.question[lang]}</h4>
+            <div className="divide-y divide-[#e8dff1]">
+              {dailyQuestion.options.map((option,i)=><button key={i} type="button" disabled={dailyAnswer!==null} onClick={()=>setDailyAnswer(i)} className={'flex min-h-7 w-full items-center gap-2 px-1 py-1 text-left text-xs font-semibold leading-snug '+(dailyAnswer!==null&&i===dailyQuestion.correct?'bg-emerald-100/60 font-bold text-emerald-800':dailyAnswer===i?'bg-red-100/60 text-red-800':'text-[#141414] hover:bg-white/20')+' '+focus}><span className="flex h-5 w-5 shrink-0 items-center justify-center border border-current text-[10px] font-bold">{String.fromCharCode(65+i)}</span><span className="min-w-0 flex-1">{option[lang]}</span>{dailyAnswer!==null&&i===dailyQuestion.correct&&<span aria-hidden="true">✓</span>}</button>)}
+            </div>
+            <div aria-live="polite" className="mt-1.5 min-h-[50px] text-xs leading-snug text-[#141414]">
+              {dailyAnswer===null?<p>{t('Select an answer to reveal the explanation.','उत्तर चुनें और उसकी व्याख्या देखें।')}</p>:<><p className={'font-bold '+(dailyAnswer===dailyQuestion.correct?'text-emerald-800':'text-red-700')}>{dailyAnswer===dailyQuestion.correct?t('Correct answer!','सही उत्तर!'):t('Correct answer: ','सही उत्तर: ')+dailyQuestion.options[dailyQuestion.correct][lang]}</p><p className="mt-0.5">{dailyQuestion.explanation[lang]}</p><a href={dailyQuestion.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-0.5 inline-block text-[10px] font-semibold text-[#711b29] underline">{dailyQuestion.source}</a></>}
+            </div>
+            <button type="button" onClick={()=>onOpen('mcq')} className={'mt-1 inline-flex items-center gap-1 border-b border-[#c44708] text-xs font-bold text-[#711b29] '+focus}>{t('Practice more questions','और प्रश्न हल करें')}<ArrowRight aria-hidden="true" className="h-3.5 w-3.5"/></button>
+          </div>:<p className="py-3 text-xs text-[#141414]">{t('Explore the general knowledge question bank.','सामान्य ज्ञान प्रश्न बैंक देखें।')} <button type="button" onClick={()=>onOpen('mcq')} className="font-bold text-[#711b29] underline">{t('Open','खोलें')}</button></p>}
+          </div>
+        </div>
       </div>
       <div className="grid grid-cols-3 border-y border-[#dfd2ef]/55 bg-transparent">
         {([{key:'one',Icon:Lightbulb,label:t('Daily Facts','दैनिक तथ्य'),tone:'text-emerald-700'},{key:'mcq',Icon:HelpCircle,label:t('Daily Quiz & MCQ','दैनिक क्विज एवं MCQ'),tone:'text-[#b45309]'},{key:'notes',Icon:FileText,label:t('Revision & PDF','रिवीजन एवं PDF'),tone:'text-[#711b29]'}]).map(({key,Icon,label,tone})=><button key={key} type="button" onClick={()=>onOpen(key)} className={'flex min-h-10 items-center justify-center gap-1.5 border-r border-[#dfd2ef]/55 px-1.5 py-2 text-center text-sm font-bold last:border-r-0 hover:bg-white/10 '+focus}><Icon className={'h-5 w-5 shrink-0 '+tone} aria-hidden="true"/>{label}<ArrowRight className="hidden h-3.5 w-3.5 text-[#101b36] sm:block" aria-hidden="true"/></button>)}
