@@ -297,16 +297,16 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     return()=>{nodes.forEach(node=>node.removeAttribute('data-studio-multi-selected'));highlight.remove();};
   },[ready,multiMode,multiSelectors,draft.multiRules,pageId,designOnly]);
   const [bulkGroup,setBulkGroup] = useState<StudioBulkGroup>('navigation');
+  const [bulkScope,setBulkScope]=useState<'page'|'website'>('page');
   const [bulkCount,setBulkCount] = useState(0);
-  const [bulkUndo,setBulkUndo] = useState<{group:StudioBulkGroup; before:StudioBulkStyle|undefined; after:StudioBulkStyle|undefined}[]>([]);
-  const [bulkRedo,setBulkRedo] = useState<{group:StudioBulkGroup; before:StudioBulkStyle|undefined; after:StudioBulkStyle|undefined}[]>([]);
+  const [bulkUndo,setBulkUndo] = useState<{group:StudioBulkGroup; shared:boolean; before:StudioBulkStyle|undefined; after:StudioBulkStyle|undefined}[]>([]);
+  const [bulkRedo,setBulkRedo] = useState<{group:StudioBulkGroup; shared:boolean; before:StudioBulkStyle|undefined; after:StudioBulkStyle|undefined}[]>([]);
   const bulkSharedRevision = useRef(0);
-  const bulkIsShared = STUDIO_SHARED_GROUPS.includes(bulkGroup);
+  const bulkIsShared = STUDIO_SHARED_GROUPS.includes(bulkGroup)||bulkScope==='website';
   const bulkStyle = (bulkIsShared ? draft.sharedBulkRules?.[bulkGroup] : draft.bulkRules?.[pageId]?.[bulkGroup]) || {};
-  const writeBulkStyle = (group:StudioBulkGroup,value:StudioBulkStyle|undefined) => {
+  const writeBulkStyle = (group:StudioBulkGroup,value:StudioBulkStyle|undefined,shared:boolean) => {
     if (user && isAdmin && !cloudReady) return;
-    const shared = STUDIO_SHARED_GROUPS.includes(group);
-    if (designOnly && !shared) return;
+    if (designOnly && !STUDIO_SHARED_GROUPS.includes(group)) return;
     setDraft(prev=>{
       const rules = {...(shared?prev.sharedBulkRules:prev.bulkRules?.[pageId])};
       if(value && Object.values(value).some(v=>v!==undefined))rules[group]=value;else delete rules[group];
@@ -318,13 +318,13 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const changeBulkStyle = (value:StudioBulkStyle|undefined) => {
     if(user&&isAdmin&&!cloudReady)return;
     const before = bulkIsShared?draft.sharedBulkRules?.[bulkGroup]:draft.bulkRules?.[pageId]?.[bulkGroup];
-    setBulkUndo(prev=>[...prev,{group:bulkGroup,before,after:value}].slice(-40));setBulkRedo([]);
-    writeBulkStyle(bulkGroup,value);
+    setBulkUndo(prev=>[...prev,{group:bulkGroup,shared:bulkIsShared,before,after:value}].slice(-40));setBulkRedo([]);
+    writeBulkStyle(bulkGroup,value,bulkIsShared);
   };
   const bulkHistory = (redo:boolean) => {
     const stack=redo?bulkRedo:bulkUndo;
     const edit=stack[stack.length-1];if(!edit)return;
-    writeBulkStyle(edit.group,redo?edit.after:edit.before);
+    writeBulkStyle(edit.group,redo?edit.after:edit.before,edit.shared);
     if(redo){setBulkRedo(prev=>prev.slice(0,-1));setBulkUndo(prev=>[...prev,edit]);}
     else{setBulkUndo(prev=>prev.slice(0,-1));setBulkRedo(prev=>[...prev,edit]);}
   };
@@ -1436,9 +1436,13 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           <select aria-label="Bulk selection group" value={bulkGroup} onChange={e=>setBulkGroup(e.target.value as StudioBulkGroup)} className="w-full rounded border p-2 text-xs">
           {(Object.keys(STUDIO_BULK_GROUPS) as StudioBulkGroup[]).filter(group=>!designOnly||STUDIO_SHARED_GROUPS.includes(group)).map(group=><option key={group} value={group}>{({header:'Entire Header',navigation:'Navigation Background',navButtons:'All Navigation Buttons',footer:'Entire Footer',headings:'All Headings',paragraphs:'All Paragraphs',text:'All Text',buttons:'All Buttons & Links',sections:'All Sections',images:'All Images'})[group]}</option>)}
           </select>
-          <p className="text-[11px] text-teal-800">{bulkCount} matching elements · {bulkIsShared?'Shared website chrome':'Current page only'} · visual styling only</p>
+          {!STUDIO_SHARED_GROUPS.includes(bulkGroup)&&!designOnly&&<label className="block text-xs">Style scope<select aria-label="Bulk style scope" value={bulkScope} onChange={e=>setBulkScope(e.target.value as 'page'|'website')} className="w-full rounded border p-2"><option value="page">Current page</option><option value="website">All editable public pages</option></select></label>}
+          <p className="text-[11px] text-teal-800">{bulkCount} matching elements on preview · {STUDIO_SHARED_GROUPS.includes(bulkGroup)?'Shared website chrome':bulkIsShared?'All editable public pages · local overrides retained':'Current page only'} · visual styling only</p>
           {([{key:'backgroundColor',label:'Background colour',fallback:'#ffffff'},{key:'color',label:'Text colour',fallback:'#18263b'}] as const).map(field=><div key={field.key} className="flex items-center gap-2 text-xs"><label className="flex-1">{field.label}<input aria-label={'Bulk '+field.key} type="color" value={bulkStyle[field.key]||field.fallback} onChange={e=>changeBulkStyle({...bulkStyle,[field.key]:e.target.value})} className="ml-2 h-7 w-9"/></label><button type="button" onClick={()=>changeBulkStyle({...bulkStyle,[field.key]:undefined})} className="rounded border px-2 py-1">Clear</button></div>)}
           {([{key:'fontSize',label:'Font size',min:8,max:72},{key:'borderRadius',label:'Corner radius',min:0,max:48},{key:'padding',label:'Padding',min:0,max:40},{key:'gap',label:'Flex/grid gap',min:0,max:64},{key:'marginTop',label:'Top margin',min:0,max:120},{key:'marginBottom',label:'Bottom margin',min:0,max:120}] as const).map(field=><label key={field.key} className="flex items-center justify-between text-xs">{field.label}<input aria-label={'Bulk '+field.key} type="number" min={field.min} max={field.max} placeholder="Default" value={bulkStyle[field.key]??''} onChange={e=>changeBulkStyle({...bulkStyle,[field.key]:e.target.value===''?undefined:Math.max(field.min,Math.min(field.max,Number(e.target.value)))})} className="w-20 rounded border p-1.5"/></label>)}
+          <label className="block text-xs">Font family<select aria-label="Bulk font family" value={bulkStyle.fontFamily||''} onChange={e=>changeBulkStyle({...bulkStyle,fontFamily:(e.target.value||undefined) as StudioBulkStyle['fontFamily']})} className="w-full rounded border p-2"><option value="">Default</option>{Object.keys(STUDIO_FONT_FAMILIES).map(key=><option key={key} value={key}>{key}</option>)}</select></label>
+          <label className="flex items-center justify-between text-xs">Line height<input aria-label="Bulk line height" type="number" min={1} max={2.5} step={0.1} placeholder="Default" value={bulkStyle.lineHeight??''} onChange={e=>changeBulkStyle({...bulkStyle,lineHeight:e.target.value===''?undefined:Math.max(1,Math.min(2.5,Number(e.target.value)))})} className="w-20 rounded border p-1.5"/></label>
+          <label className="flex items-center justify-between text-xs">Letter spacing<input aria-label="Bulk letter spacing" type="number" min={-1} max={5} step={0.1} placeholder="Default" value={bulkStyle.letterSpacing??''} onChange={e=>changeBulkStyle({...bulkStyle,letterSpacing:e.target.value===''?undefined:Math.max(-1,Math.min(5,Number(e.target.value)))})} className="w-20 rounded border p-1.5"/></label>
           <label className="block text-xs">Text alignment<select aria-label="Bulk text alignment" value={bulkStyle.textAlign||''} onChange={e=>changeBulkStyle({...bulkStyle,textAlign:(e.target.value||undefined) as StudioBulkStyle['textAlign']})} className="w-full rounded border p-2"><option value="">Default</option>{['left','center','right','justify'].map(value=><option key={value}>{value}</option>)}</select></label>
           <label className="block text-xs">Font weight<select aria-label="Bulk font weight" value={bulkStyle.fontWeight||''} onChange={e=>changeBulkStyle({...bulkStyle,fontWeight:(e.target.value||undefined) as StudioBulkStyle['fontWeight']})} className="mt-1 w-full rounded border p-2"><option value="">Default</option>{['400','500','600','700','800'].map(weight=><option key={weight}>{weight}</option>)}</select></label>
           <div className="flex flex-wrap gap-1"><button type="button" disabled={!bulkUndo.length} onClick={()=>bulkHistory(false)} className="rounded border p-2 text-xs disabled:opacity-40">Undo bulk</button><button type="button" disabled={!bulkRedo.length} onClick={()=>bulkHistory(true)} className="rounded border p-2 text-xs disabled:opacity-40">Redo bulk</button><button type="button" onClick={()=>changeBulkStyle(undefined)} className="rounded border p-2 text-xs">Reset group</button></div>
