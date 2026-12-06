@@ -478,6 +478,7 @@ try {
   assert.equal(await nestedBlock.count(), 1, 'Moving out must preserve nested component content.');
   console.log('PASS: Stable container parent IDs move independent components in and out without deletion');
   const appearance = page.getByTestId('studio-component-design');
+  const originalAppearanceBackground = await nestedBlock.evaluate(node=>node.style.backgroundImage);
   await appearance.locator('summary').click();
   await appearance.locator('input[aria-label="Design background"]').fill('#dbeafe');
   await appearance.locator('input[aria-label="Design gradientEnd"]').fill('#f0fdf4');
@@ -491,7 +492,7 @@ try {
   assert.equal(await nestedBlock.evaluate(node=>node.style.borderRadius),'20px');
   assert.notEqual(await nestedBlock.evaluate(node=>node.style.boxShadow),'');
   await appearance.getByRole('button',{name:'Reset appearance'}).click();
-  assert.equal(await nestedBlock.evaluate(node=>node.style.backgroundImage),'');
+  assert.equal(await nestedBlock.evaluate(node=>node.style.backgroundImage),originalAppearanceBackground);
   await appearance.locator('summary').click();
   console.log('PASS: Component gradients borders shadows and original appearance reset');
 
