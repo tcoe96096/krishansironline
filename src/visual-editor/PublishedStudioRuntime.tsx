@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { renderStudioBulkRules, renderStudioMultiRules, type StudioMultiRules, type StudioBulkRules, STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
+import { renderStudioBulkRules, installStudioGlobalColours, renderStudioMultiRules, type StudioMultiRules, type StudioBulkRules, STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
@@ -21,6 +21,7 @@ type VisualPayload = {
   bulkRules?: Record<string,StudioBulkRules>;
   sharedBulkRules?: StudioBulkRules;
   multiRules?: Record<string,StudioMultiRules>;
+  globalColourReplacements?: unknown;
 };
 
 const safeSelector = (selector: string): boolean =>
@@ -239,13 +240,18 @@ export function PublishedStudioRuntime({ config, pageId }: { config: WebsiteConf
     if (!visual || visual.version !== 1) return;
     const root = document.querySelector('main');
     if (!root) return;
+    let disposeGlobalColours = ()=>{};
     let scheduled = false;
     let running = false;
     const apply = () => {
       if (running) return;
       running = true;
       observer.disconnect();
-      try { applyPublished(document, visual, pageId); }
+      try {
+        disposeGlobalColours();
+        applyPublished(document, visual, pageId);
+        if(getVisualEditorPage(pageId)?.editable||parseStudioPages(visual.customPages).some(item=>item.id===pageId))disposeGlobalColours=installStudioGlobalColours(document,visual.globalColourReplacements);
+      }
       finally {
         running = false;
         observer.observe(root, { childList: true, subtree: true });
@@ -258,7 +264,7 @@ export function PublishedStudioRuntime({ config, pageId }: { config: WebsiteConf
     });
     apply();
     return () => {
-      observer.disconnect();
+      observer.disconnect();disposeGlobalColours();
       document.querySelectorAll('style[data-studio-responsive-layout]').forEach(node => node.remove());
       document.querySelectorAll('[data-builder-component-id]').forEach(node => node.remove());
       document.querySelector('style[data-published-studio-theme]')?.remove();
