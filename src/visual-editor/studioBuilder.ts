@@ -370,7 +370,7 @@ export const STUDIO_BULK_GROUPS = {
   buttons:'main button,main a', sections:'main section,main article', images:'main img'
 } as const;
 export type StudioBulkGroup = keyof typeof STUDIO_BULK_GROUPS;
-export type StudioBulkStyle = {color?:string;backgroundColor?:string;fontSize?:number;borderRadius?:number;padding?:number;fontWeight?:'400'|'500'|'600'|'700'|'800'};
+export type StudioBulkStyle = {color?:string;backgroundColor?:string;fontSize?:number;borderRadius?:number;padding?:number;fontWeight?:'400'|'500'|'600'|'700'|'800'; textAlign?:'left'|'center'|'right'|'justify'; gap?:number; marginTop?:number; marginBottom?:number};
 export type StudioBulkRules = Partial<Record<StudioBulkGroup,StudioBulkStyle>>;
 export const STUDIO_SHARED_GROUPS: StudioBulkGroup[] = ['header','navigation','navButtons','footer'];
 export function studioBulkTargets(doc:Document,group:StudioBulkGroup):HTMLElement[] {
@@ -381,10 +381,11 @@ export type StudioMultiRules = Record<string,StudioBulkStyle>;
 function studioBulkDeclarations(rule:StudioBulkStyle):string[] {
     const properties:string[]=[];
     for(const key of ['color','backgroundColor'] as const) if(typeof rule[key]==='string'&&/^#[0-9a-f]{6}$/i.test(rule[key]!)) properties.push((key==='color'?'color':'background-color')+':'+rule[key]+'!important');
-    for(const [key,property,min,max] of [['fontSize','font-size',8,72],['borderRadius','border-radius',0,48],['padding','padding',0,40]] as const) {
+    for(const [key,property,min,max] of [['fontSize','font-size',8,72],['borderRadius','border-radius',0,48],['padding','padding',0,40],['gap','gap',0,64],['marginTop','margin-top',0,120],['marginBottom','margin-bottom',0,120]] as const) {
       const value=rule[key];if(typeof value==='number'&&Number.isFinite(value))properties.push(property+':'+Math.max(min,Math.min(max,value))+'px!important');
     }
     if(['400','500','600','700','800'].includes(rule.fontWeight||''))properties.push('font-weight:'+rule.fontWeight+'!important');
+    if(['left','center','right','justify'].includes(rule.textAlign||''))properties.push('text-align:'+rule.textAlign+'!important');
   return properties;
 }
 export function studioMultiEligible(node:Element):node is HTMLElement {
