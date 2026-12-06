@@ -428,6 +428,23 @@ try {
   await mediaLayout.getByRole('button', { name: 'Reset media sizing' }).click();
   assert.equal(await imageBlock.evaluate(node => node.style.width), '');
   console.log('PASS: Responsive media sizing controls and reset');
+  await page.getByRole('button', { name: 'Desktop', exact: true }).click();
+  const responsive = page.getByTestId('studio-responsive-layout');
+  await responsive.getByRole('spinbutton', { name: 'Responsive width' }).fill('60');
+  await page.getByRole('button', { name: 'Mobile', exact: true }).click();
+  await responsive.getByRole('spinbutton', { name: 'Responsive width' }).fill('100');
+  await responsive.getByRole('spinbutton', { name: 'Responsive padding' }).fill('12');
+  assert.equal(await imageBlock.evaluate(node => getComputedStyle(node).paddingTop), '12px');
+  await page.getByRole('button', { name: 'Desktop', exact: true }).click();
+  assert.equal(await responsive.getByRole('spinbutton', { name: 'Responsive width' }).inputValue(), '60');
+  await page.getByRole('button', { name: 'Tablet', exact: true }).click();
+  assert.equal(await responsive.getByRole('spinbutton', { name: 'Responsive width' }).inputValue(), '');
+  await responsive.getByRole('spinbutton', { name: 'Responsive width' }).fill('80');
+  await responsive.getByRole('button', { name: 'Reset device layout' }).click();
+  assert.equal(await responsive.getByRole('spinbutton', { name: 'Responsive width' }).inputValue(), '');
+  await page.getByRole('button', { name: 'Desktop', exact: true }).click();
+  console.log('PASS: Independent desktop, tablet and mobile component layout controls');
+
 
 
 
