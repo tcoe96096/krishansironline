@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
+import { STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
 
-type VisualComponent = { id: string; kind: string; text: string; subtitle?: string; parentSelector: string; url?: string; mediaPath?: string; altText?: string; mediaLayout?: StudioMediaLayout; effects?: StudioEffect };
+type VisualComponent = { id: string; kind: string; text: string; subtitle?: string; parentSelector: string; url?: string; mediaPath?: string; altText?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; effects?: StudioEffect };
 type VisualStyle = StudioTypography & {
   color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: string; effects?: StudioEffect;
   marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number;
@@ -144,6 +144,7 @@ function renderComponent(doc: Document, item: VisualComponent, parent: Element):
   }
   if (['image','video','pdf'].includes(item.kind)) applyStudioMediaLayout(element, item.mediaLayout);
   element.dataset.builderComponentId = item.id;
+  attachStudioResponsiveLayout(element, item.id, item.responsive);
   applyStudioEffects(element, item.effects);
   parent.appendChild(element);
 }
