@@ -913,7 +913,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     try {
       const { data, error } = await client.storage.from('visual-studio-media').list(user.id, { limit: 100, sortBy: { column: 'created_at', order: 'desc' } });
       if (error) throw error;
-      const assets = await Promise.all((data || []).filter(item => item.name && !item.name.startsWith('.')).map(async item => {
+      const assets = await Promise.all((data || []).filter(item => item.name && !item.name.startsWith('.')).map(async (item): Promise<Media | null> => {
         const path = user.id + '/' + item.name;
         const { data: signed, error: signedError } = await client.storage.from('visual-studio-media').createSignedUrl(path, 3600);
         if (signedError || !signed?.signedUrl) return null;
