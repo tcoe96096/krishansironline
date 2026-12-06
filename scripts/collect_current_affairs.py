@@ -230,9 +230,61 @@ def parse_extra(data,source,lang,hosts,label,today):
             "source":label,"sourceUrl":url,"automatic":True,"languages":[lang],"sourceLinks":{lang:url}}
     return rows
 
+def air_html_fallback(lang,today,hosts,label):
+    # RSS may be unavailable while the public news pages are reachable.
+    # Validate dates on the article itself, never use the crawl date.
+    from concurrent.futures import ThreadPoolExecutor
+    import hashlib
+    def read_page(url):
+        req=urllib.request.Request(url,headers={"User-Agent":"KSOL-Education/1.0","Accept":"text/html"})
+        with urllib.request.urlopen(req,timeout=12) as response:
+            if urllib.parse.urlsplit(response.geturl()).hostname not in hosts: raise ValueError("Unexpected source host")
+            data=response.read(3_000_001)
+            if len(data)>3_000_000: raise ValueError("Oversized article")
+            page=Page()
+            page.feed(data.decode(response.headers.get_content_charset() or "utf-8",errors="replace"))
+            return page
+    root="https://www.newsonair.gov.in/"+("hi/" if lang=="hi" else "")
+    try:
+        listing=read_page(root)
+    except Exception as exc:
+        print(f"WARNING: Akashvani {lang} HTML listing unavailable: {exc}",file=sys.stderr)
+        return {}
+    candidates={}
+    for raw,title in listing.links:
+        url=extra_url(urllib.parse.urljoin(root,raw),hosts)
+        if not url or not 20<=len(title)<=250 or title.endswith(("…","...")): continue
+        p=urllib.parse.urlsplit(url)
+        if p.query or p.path.startswith(("/category/","/tag/","/wp-","/author/")): continue
+        if "-" not in p.path.rstrip("/").split("/")[-1]: continue
+        if lang=="hi" and not re.search(r"[\u0900-\u097f]",title): continue
+        if lang=="en" and (not re.search(r"[A-Za-z]",title) or re.search(r"[\u0900-\u097f]",title)): continue
+        candidates.setdefault(url,title)
+    def get(item):
+        url,title=item
+        try:
+            page=read_page(url)
+            body=plain(" ".join(page.text))
+            # Require an explicit publication timestamp adjacent to publisher label.
+            m=re.search(r"News\s+On\s+AIR\s*\|\s*([A-Za-z]+\s+\d{1,2},\s*\d{4})\s+\d{1,2}:\d{2}\s*(?:AM|PM)",body,re.I)
+            if not m: return None
+            date=datetime.strptime(m.group(1),"%B %d, %Y").date().isoformat()
+            if not (today-timedelta(days=7)).isoformat()<=date<=today.isoformat(): return None
+            key="air-"+lang+"-"+hashlib.sha256(url.encode()).hexdigest()[:24]
+            return {"id":key,"date":date,"category":category(title),"title":{"en":title,"hi":title},
+                "summary":{"en":"Read the original official release for details.","hi":"विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"},
+                "relevance":{"en":"Automatically collected official headline; topic classification is rule-based.","hi":"स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"},
+                "source":label,"sourceUrl":url,"automatic":True,"languages":[lang],"sourceLinks":{lang:url}}
+        except Exception: return None
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rows={row["id"]:row for row in pool.map(get,list(candidates.items())[:16]) if row}
+    print(f"Akashvani HTML {lang}: {len(rows)} eligible dated articles",flush=True)
+    return rows
+
 def collect_extra(today):
     rows={}
     for source,lang,url,hosts,label in EXTRA_FEEDS:
+        items={}
         try:
             req=urllib.request.Request(url,headers={"User-Agent":"KSOL-Education-RSS/1.0","Accept":"application/rss+xml,application/xml,text/xml"})
             with urllib.request.urlopen(req,timeout=15) as response:
@@ -245,6 +297,8 @@ def collect_extra(today):
             rows.update(items)
         except Exception as exc:
             print(f"WARNING: {source} {lang} unavailable: {exc}",file=sys.stderr,flush=True)
+        if source=="air" and not items:
+            rows.update(air_html_fallback(lang,today,hosts,label))
     return rows
 
 def collect():
