@@ -11,6 +11,7 @@ for attempt in 1 2 3 4 5; do
   git fetch --depth=1 origin main
   git checkout --detach --force FETCH_HEAD
   python3 scripts/merge_automatic_affairs.py "$candidate" "$path"
+  python3 scripts/validate_current_affairs_archive.py "$path"
   if git diff --quiet -- "$path"; then
     echo "Archive already current."
     echo "changed=false" >> "$GITHUB_OUTPUT"
