@@ -106,6 +106,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-6a9675bfd135f2f91550995b",
+    "date": "2026-12-07",
+    "category": "Economy",
+    "title": {
+      "en": "RBI releases data on ECB / FCCB / RDB for October 2026",
+      "hi": "RBI releases data on ECB / FCCB / RDB for October 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64139",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64139"
+    }
+  },
+  {
     "id": "rbi-en-46999f4bee51a8d83fa1f91a",
     "date": "2026-12-07",
     "category": "Economy",
@@ -155,6 +181,162 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64137"
+    }
+  },
+  {
+    "id": "pib-2346528",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "IICA and IIIPI-ICAI to Organise National Conference on \"Insolvency Resolution in Transition” on 8-December 2026",
+      "hi": "IICA and IIIPI-ICAI to Organise National Conference on \"Insolvency Resolution in Transition” on 8-December 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346528",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346528"
+    }
+  },
+  {
+    "id": "pib-2346525",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "मेरा युवा भारत के ‘विकसित भारत के लिए नशा मुक्त युवा’ अभियान के 12वें सप्ताह में 36 राज्यों व केंद्रशासित प्रदेशों के 65,900 से अधिक प्रतिभागियों ने हिस्सा लिया",
+      "hi": "मेरा युवा भारत के ‘विकसित भारत के लिए नशा मुक्त युवा’ अभियान के 12वें सप्ताह में 36 राज्यों व केंद्रशासित प्रदेशों के 65,900 से अधिक प्रतिभागियों ने हिस्सा लिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346525",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346525"
+    }
+  },
+  {
+    "id": "pib-2346520",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "भारतीय राजस्व सेवा (सीमा शुल्क एवं अप्रत्यक्ष कर) तथा भारतीय नौसेना आयुध सेवा के अधिकारी प्रशिक्षुओं ने राष्ट्रपति से मुलाकात की",
+      "hi": "भारतीय राजस्व सेवा (सीमा शुल्क एवं अप्रत्यक्ष कर) तथा भारतीय नौसेना आयुध सेवा के अधिकारी प्रशिक्षुओं ने राष्ट्रपति से मुलाकात की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346520",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346520"
+    }
+  },
+  {
+    "id": "pib-2346515",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "OFFICER TRAINEES OF INDIAN REVENUE SERVICE (CUSTOMS AND INDIRECT TAXES) AND INDIAN NAVAL ARMAMENT SERVICE CALL ON THE PRESIDENT",
+      "hi": "OFFICER TRAINEES OF INDIAN REVENUE SERVICE (CUSTOMS AND INDIRECT TAXES) AND INDIAN NAVAL ARMAMENT SERVICE CALL ON THE PRESIDENT"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346515",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346515"
+    }
+  },
+  {
+    "id": "pib-2346512",
+    "date": "2026-12-07",
+    "category": "Education & Science",
+    "title": {
+      "en": "रक्षा मंत्री श्री राजनाथ सिंह ने रक्षा अनुसंधान एवं विनिर्माण में स्वदेशी नवाचार और उद्योगों की भागीदारी को बढ़ावा देने के लिए हैदराबाद में मिसाइल प्रौद्योगिकी स्टार्टअप ग्राम ‘सृजन’ का उद्घाटन किया",
+      "hi": "रक्षा मंत्री श्री राजनाथ सिंह ने रक्षा अनुसंधान एवं विनिर्माण में स्वदेशी नवाचार और उद्योगों की भागीदारी को बढ़ावा देने के लिए हैदराबाद में मिसाइल प्रौद्योगिकी स्टार्टअप ग्राम ‘सृजन’ का उद्घाटन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346512",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346512"
+    }
+  },
+  {
+    "id": "pib-2346497",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "MY Bharat’s Week 12 of ‘Nasha Mukt Yuva for Viksit Bharat’ campaign mobilises over 65,900 participants across 36 States/UTs",
+      "hi": "MY Bharat’s Week 12 of ‘Nasha Mukt Yuva for Viksit Bharat’ campaign mobilises over 65,900 participants across 36 States/UTs"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346497",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346497"
     }
   },
   {
@@ -464,6 +646,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f6f974dfd9b992f8ff128489",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Defence Minister Rajnath Singh, Telangana CM Revanth Reddy lay foundation stone for Gandhi Sarovar project",
+      "hi": "Defence Minister Rajnath Singh, Telangana CM Revanth Reddy lay foundation stone for Gandhi Sarovar project"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/defence-minister-rajnath-singh-telangana-cm-revanth-reddy-lay-foundation-stone-for-gandhi-sarovar-project/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/defence-minister-rajnath-singh-telangana-cm-revanth-reddy-lay-foundation-stone-for-gandhi-sarovar-project/"
+    }
+  },
+  {
+    "id": "air-en-f22f0c58b60adbac220e043c",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "MEA rejects Pakistan’s remarks on minorities in India, cites its own record of persecution of minorities",
+      "hi": "MEA rejects Pakistan’s remarks on minorities in India, cites its own record of persecution of minorities"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/mea-rejects-pakistans-remarks-on-minorities-in-india-cites-its-own-record-of-persecution-of-minorities/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/mea-rejects-pakistans-remarks-on-minorities-in-india-cites-its-own-record-of-persecution-of-minorities/"
+    }
+  },
+  {
     "id": "air-en-f2194b76b372bf276f3de92e",
     "date": "2026-12-07",
     "category": "National",
@@ -620,6 +854,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-a387cd600f03af59594d92b6",
+    "date": "2026-12-07",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Thai PM faces no-confidence vote in Parliament as opposition accuses him of corruption",
+      "hi": "Thai PM faces no-confidence vote in Parliament as opposition accuses him of corruption"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/thai-pm-faces-no-confidence-vote-in-parliament-as-opposition-accuses-him-of-corruption/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/thai-pm-faces-no-confidence-vote-in-parliament-as-opposition-accuses-him-of-corruption/"
+    }
+  },
+  {
     "id": "air-en-84364cd271fde1244d27d214",
     "date": "2026-12-07",
     "category": "National",
@@ -643,6 +903,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/union-minister-kiren-rijiju-visits-mount-nebo-in-jordan/"
+    }
+  },
+  {
+    "id": "air-en-6480afeb624ad7afcf25174a",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "SC seeks response of Centre on PIL seeking uniform framework for verifying professional credentials of journalists",
+      "hi": "SC seeks response of Centre on PIL seeking uniform framework for verifying professional credentials of journalists"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/sc-seeks-response-of-centre-on-pil-seeking-uniform-framework-for-verifying-professional-credentials-of-journalists/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/sc-seeks-response-of-centre-on-pil-seeking-uniform-framework-for-verifying-professional-credentials-of-journalists/"
     }
   },
   {
@@ -4589,6 +4875,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132"
+    }
+  },
+  {
+    "id": "pib-2346533",
+    "date": "2026-12-04",
+    "category": "National",
+    "title": {
+      "en": "भारत की विकास गाथा के केंद्र में महिलाएं",
+      "hi": "भारत की विकास गाथा के केंद्र में महिलाएं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346533",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346533"
     }
   },
   {
