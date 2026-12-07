@@ -3,7 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { requireSupabase } from '../lib/supabase';
 import { Bell, Calendar, ExternalLink, Presentation as PresentationIcon, Play, Pause, ChevronLeft, ChevronRight, Maximize, Activity, Clock, ClipboardCheck } from 'lucide-react';
 import { fetchSlide, type Presentation } from '../services/presentationService';
-import { PresentationViewer } from './PresentationLibrary';
+const PresentationViewer=React.lazy(()=>import('./PresentationLibrary').then(m=>({default:m.PresentationViewer})));
 
 interface NoticeBoardProps {
   onNavigate: (section: string) => void;
@@ -253,7 +253,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
     </>}
     </div>
     {catalogueFailed&&current&&<p className="px-3 pb-2 text-xs text-slate-500" role="status">{en?'Updates temporarily unavailable.':'नए अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
-    {active&&<PresentationViewer key={active.id+':'+active.updated_at} item={active} en={en} onClose={()=>setActiveId(null)}/>}
+    {active&&<React.Suspense fallback={<div role="status" className="py-2 text-center text-sm">{en?'Loading viewer…':'व्यूअर लोड हो रहा है…'}</div>}><PresentationViewer key={active.id+':'+active.updated_at} item={active} en={en} onClose={()=>setActiveId(null)}/></React.Suspense>}
   </aside>;
 };
 
