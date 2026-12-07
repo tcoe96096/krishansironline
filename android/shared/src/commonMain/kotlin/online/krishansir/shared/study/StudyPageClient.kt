@@ -1,0 +1,72 @@
+package online.krishansir.shared.study
+
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.call.body
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.request.*
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.json.*
+import online.krishansir.shared.auth.MobileAuthConfig
+import online.krishansir.shared.catalog.StudyItem
+
+internal object PageImagePolicy {
+    private val signature = byteArrayOf(-119,80,78,71,13,10,26,10)
+    fun accepts(bytes: ByteArray): Boolean {
+        if (bytes.size !in 33..8000000 || !bytes.copyOfRange(0,8).contentEquals(signature)) return false
+        if (!bytes.copyOfRange(12,16).contentEquals("IHDR".encodeToByteArray())) return false
+        fun intAt(offset: Int): Long = (offset until offset+4).fold(0L) { result, index ->
+            (result shl 8) or (bytes[index].toLong() and 255)
+        }
+        val width = intAt(16)
+        val height = intAt(20)
+        return intAt(8) == 13L && width in 1..4096 && height in 1..4096 && width*height <= 12000000
+    }
+}
+
+/** Only reads rendered pages. Original documents are deliberately not fetched. */
+internal class StudyPageClient(private val config: MobileAuthConfig, engine: HttpClientEngine) {
+    private val client = HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 20000; connectTimeoutMillis = 10000 }
+    }
+    private val uuid = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+    private suspend fun current(item: StudyItem): JsonObject? {
+        if (!uuid.matches(item.id)) return null
+        val response = client.get(config.projectUrl + "/rest/v1/ksol_presentations") {
+            header("apikey", config.publishableKey)
+            parameter("select","id,published,status,slide_count,allow_download")
+            parameter("id","eq."+item.id)
+            parameter("published","eq.true")
+            parameter("status","eq.ready")
+            parameter("limit",2)
+        }
+        if (!response.status.isSuccess()) return null
+        val row = Json.parseToJsonElement(response.bodyAsText()).jsonArray.singleOrNull()?.jsonObject ?: return null
+        return row.takeIf { it["id"]?.jsonPrimitive?.contentOrNull == item.id &&
+            it["published"] == JsonPrimitive(true) && it["status"] == JsonPrimitive("ready") &&
+            it["slide_count"]?.jsonPrimitive?.intOrNull == item.slideCount }
+    }
+
+    suspend fun page(item: StudyItem, index: Int): ByteArray? = try {
+        if (index !in 1..item.slideCount || current(item) == null) null else {
+            val response = client.get(config.projectUrl + "/storage/v1/object/ksol-ppt-slides/" + item.id + "/slide-" + index + ".png") {
+                header("apikey", config.publishableKey)
+            }
+            if (!response.status.isSuccess() || (response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0) > 8000000) null
+            else response.body<ByteArray>().takeIf(PageImagePolicy::accepts)
+        }
+    } catch (e: CancellationException) { throw e }
+      catch (_: Exception) { null }
+
+    /** Metadata check only; storage RLS must independently enforce any future download. */
+    suspend fun downloadAllowed(item: StudyItem): Boolean = try {
+        current(item)?.get("allow_download") == JsonPrimitive(true)
+    } catch (e: CancellationException) { throw e }
+      catch (_: Exception) { false }
+
+    fun close() = client.close()
+}

@@ -19,6 +19,9 @@ import androidx.compose.ui.unit.dp
 import online.krishansir.shared.auth.LoginScreen
 import online.krishansir.shared.auth.StudentSessionController
 import online.krishansir.shared.dashboard.DashboardOverview
+import online.krishansir.shared.study.StudyLibrary
+import online.krishansir.shared.study.StudyPageClient
+import online.krishansir.shared.catalog.PublicCatalogClient
 
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
@@ -75,7 +78,8 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int, studentSession: StudentSessionController?) {
+internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int, studentSession: StudentSessionController?,
+    catalog: PublicCatalogClient? = null, studyPages: StudyPageClient? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
@@ -169,6 +173,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         openGk = { navigate(Destination.CURRENT) },
                                         openResults = { navigate(Destination.RESULTS) }
                                     )
+                                } else if (page == Destination.STUDY && catalog != null && studyPages != null) {
+                                    StudyLibrary(catalog, studyPages)
                                 } else {
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
