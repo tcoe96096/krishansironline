@@ -149,7 +149,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
 
   const [importantRows,setImportantRows]=useState<HomeHubHeadline[]>([]);
   const [importantLoaded,setImportantLoaded]=useState(false);
-  const [importantPeriod,setImportantPeriod]=useState<1|7>(7);
+  const [importantPeriod,setImportantPeriod]=useState<1|7>(1);
   useEffect(()=>{
     let active=true;
     const controller=new AbortController();
