@@ -11,7 +11,7 @@ BEGIN
  IF jsonb_typeof(p->'duration_minutes') IS DISTINCT FROM 'number' OR (p->>'duration_minutes')::numeric NOT BETWEEN 1 AND 180 OR trunc((p->>'duration_minutes')::numeric)<>(p->>'duration_minutes')::numeric THEN RETURN false; END IF;
  IF jsonb_typeof(p->'attempt_limit') IS DISTINCT FROM 'number' OR (p->>'attempt_limit')::numeric<>1 THEN RETURN false; END IF;
  IF jsonb_typeof(p->'questions') IS DISTINCT FROM 'array' OR jsonb_typeof(p->'answer_key') IS DISTINCT FROM 'array' THEN RETURN false; END IF;
- IF jsonb_array_length(p->'questions') NOT BETWEEN 1 AND 100 OR jsonb_array_length(p->'questions')<>jsonb_array_length(p->'answer_key') THEN RETURN false; END IF;
+ IF jsonb_array_length(p->'questions') < 1 OR jsonb_array_length(p->'questions')<>jsonb_array_length(p->'answer_key') THEN RETURN false; END IF;
  FOREACH l IN ARRAY ARRAY['en','hi'] LOOP
   req:=slot='both' OR slot=l;
   IF jsonb_typeof(p->'title'->l) IS DISTINCT FROM 'string' THEN RETURN false; END IF;
