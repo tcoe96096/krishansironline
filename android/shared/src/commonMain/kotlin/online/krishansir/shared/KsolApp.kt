@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import online.krishansir.shared.auth.LoginScreen
 import online.krishansir.shared.auth.StudentSessionController
+import online.krishansir.shared.dashboard.DashboardOverview
 
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
@@ -161,6 +162,13 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     }
                                 } else if (page == Destination.STUDENT || page == Destination.TEACHER) {
                                     LoginScreen(student = page == Destination.STUDENT, controller = if (page == Destination.STUDENT) studentSession else null)
+                                    DashboardOverview(
+                                        student = page == Destination.STUDENT,
+                                        openStudy = { navigate(Destination.STUDY) },
+                                        openTests = { navigate(Destination.TESTS) },
+                                        openGk = { navigate(Destination.CURRENT) },
+                                        openResults = { navigate(Destination.RESULTS) }
+                                    )
                                 } else {
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

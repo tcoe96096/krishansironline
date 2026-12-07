@@ -28,3 +28,6 @@ Native Android SecureRandom/SHA-256 and iOS SecRandomCopyBytes/CryptoKit produce
 
 ## Google code exchange (review-only)
 Added PKCE token exchange adapter with server user identity, verified Google identity, exact student lifecycle or approved teacher snapshot, expiry, and best-effort local revocation on denial. Synthetic mock tests; no browser launch, platform entrypoint, live token storage or production configuration. See android/MOBILE-AUTH-LINKS.md for verified links prerequisites.
+
+## Dashboard layout (development preview)
+Shared native student and teacher dashboard overviews are visible in the respective portal screens. Student cards navigate to existing public development screens for study, tests, GK and results. No mock grades, personal details, teacher assignments, protected routes or authorization are fabricated. Teacher cards remain noninteractive until server permissions and live services are integrated. Production entry points remain unconfigured.
