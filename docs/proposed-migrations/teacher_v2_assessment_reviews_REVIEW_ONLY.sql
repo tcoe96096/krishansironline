@@ -1,7 +1,7 @@
 -- REVIEW ONLY: immutable assessment copies; no publishing rights.
 BEGIN;
 CREATE FUNCTION public.teacher_v2_valid_assessment_payload(p jsonb, p_subject text)
-RETURNS boolean LANGUAGE plpgsql IMMUTABLE SECURITY INVOKER SET search_path='' AS $
+RETURNS boolean LANGUAGE plpgsql IMMUTABLE SECURITY INVOKER SET search_path='' AS $validator$
 DECLARE
  slot text := CASE WHEN lower(btrim(p_subject))='english' THEN 'en' WHEN lower(btrim(p_subject)) IN ('hindi','punjabi','urdu','sanskrit','bengali','gujarati','marathi','tamil','telugu','kannada','malayalam','odia','assamese','french','german','spanish','arabic','persian') THEN 'hi' ELSE 'both' END;
  q jsonb; v jsonb; l text; k text; req boolean; s text; marks numeric; total numeric:=0;
@@ -47,7 +47,7 @@ BEGIN
  END LOOP;
  RETURN jsonb_typeof(p->'total_marks')='number' AND (p->>'total_marks')::numeric=total;
 EXCEPTION WHEN data_exception THEN RETURN false;
-END $;
+END $validator$;
 REVOKE ALL ON FUNCTION public.teacher_v2_valid_assessment_payload(jsonb,text) FROM PUBLIC,anon,authenticated,service_role;
 GRANT EXECUTE ON FUNCTION public.teacher_v2_valid_assessment_payload(jsonb,text) TO authenticated;
 CREATE TABLE public.teacher_v2_assessment_reviews (
