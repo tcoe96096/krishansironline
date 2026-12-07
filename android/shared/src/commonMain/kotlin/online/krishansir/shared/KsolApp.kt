@@ -1,50 +1,163 @@
 package online.krishansir.shared
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 
-private enum class Module(val title: String) {
-    STUDENT("Student portal"), TEACHER("Teacher portal"), TESTS("Online tests"),
-    MATERIAL("Study material"), CURRENT("Current affairs & GK"), RESULTS("Results")
+private enum class Destination(val label: String, val description: String) {
+    HOME("Home", "Explore KSOL"),
+    STUDY("Study", "Study material, NCERT, PPT and PDF"),
+    TESTS("Tests", "School and competitive examinations"),
+    CURRENT("GK", "Current affairs and general awareness"),
+    PROFILE("Profile", "Student and teacher accounts"),
+    STUDENT("Student portal", "Student dashboard and learning progress"),
+    TEACHER("Teacher portal", "Teacher dashboard and assigned classes"),
+    RESULTS("Results", "Scorecards and result PDFs")
+}
+private val tabs = listOf(Destination.HOME, Destination.STUDY, Destination.TESTS, Destination.CURRENT, Destination.PROFILE)
+
+@Composable
+private fun NavIcon(destination: Destination) {
+    val color = LocalContentColor.current
+    Canvas(Modifier.size(23.dp)) {
+        val w = size.width
+        val h = size.height
+        val stroke = 1.8.dp.toPx()
+        fun line(x1: Float, y1: Float, x2: Float, y2: Float) =
+            drawLine(color, Offset(x1*w,y1*h), Offset(x2*w,y2*h), stroke)
+        when (destination) {
+            Destination.HOME -> {
+                line(.1f,.45f,.5f,.1f); line(.5f,.1f,.9f,.45f)
+                line(.22f,.37f,.22f,.9f); line(.78f,.37f,.78f,.9f)
+                line(.22f,.9f,.78f,.9f)
+            }
+            Destination.STUDY -> {
+                drawRect(color, Offset(.1f*w,.15f*h), Size(.8f*w,.72f*h), style=Stroke(stroke))
+                line(.5f,.15f,.5f,.87f)
+            }
+            Destination.TESTS -> {
+                drawRect(color, Offset(.2f*w,.1f*h), Size(.6f*w,.8f*h), style=Stroke(stroke))
+                for (y in listOf(.34f,.5f,.66f)) line(.32f,y,.68f,y)
+            }
+            Destination.CURRENT -> {
+                drawCircle(color,.4f*w,style=Stroke(stroke))
+                line(.15f,.5f,.85f,.5f); line(.5f,.1f,.5f,.9f)
+            }
+            else -> {
+                drawCircle(color,.18f*w,Offset(.5f*w,.28f*h),style=Stroke(stroke))
+                drawArc(color,180f,180f,false,Offset(.14f*w,.53f*h),Size(.72f*w,.68f*h),style=Stroke(stroke))
+            }
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp() {
-    var selected by rememberSaveable { mutableStateOf("") }
-    val scheme = if (isSystemInDarkTheme()) darkColorScheme(primary = Color(0xFFA8C7FF))
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null) {
+    var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
+    var theme by rememberSaveable { mutableStateOf("System") }
+    val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
+    val dark = when (theme) { "Dark" -> true; "Light" -> false; else -> isSystemInDarkTheme() }
+    val activeTab = when(page) {
+        Destination.STUDENT, Destination.TEACHER, Destination.RESULTS -> Destination.PROFILE
+        else -> page
+    }
+    val navigate: (Destination) -> Unit = { selected = it.name }
+    val scheme = if (dark) darkColorScheme(primary = Color(0xFFA8C7FF), secondary = Color(0xFFFFB3B6))
         else lightColorScheme(primary = Color(0xFF153D77), secondary = Color(0xFFB32632))
+    LaunchedEffect(page) { onExternalBack?.invoke(page != Destination.HOME) }
     MaterialTheme(colorScheme = scheme) {
-        Scaffold(topBar = {
-            TopAppBar(title = { Text("KSOL") }, navigationIcon = {
-                if (selected.isNotEmpty()) TextButton(onClick = { selected = "" }) { Text("Back") }
-            })
-        }) { insets ->
-            Column(
-                Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState()).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                if (selected.isEmpty()) {
-                    Text("Krishan Sir Online Learning", style = MaterialTheme.typography.headlineMedium)
-                    Text("Welcome free online education")
-                    Text("Development build • Live services not connected", style = MaterialTheme.typography.bodySmall)
-                    Module.entries.forEach { module ->
-                        ElevatedCard(onClick = { selected = module.name }, modifier = Modifier.fillMaxWidth()) {
-                            Text(module.title, modifier = Modifier.padding(20.dp), style = MaterialTheme.typography.titleMedium)
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = { Text("KSOL", style = MaterialTheme.typography.titleLarge) },
+                    navigationIcon = {
+                        if (page != Destination.HOME) TextButton(onClick = { navigate(Destination.HOME) }) { Text("Back") }
+                    }
+                )
+            },
+            bottomBar = {
+                NavigationBar {
+                    tabs.forEach { item ->
+                        NavigationBarItem(selected = activeTab == item, onClick = { navigate(item) },
+                            icon = { NavIcon(item) }, label = { Text(item.label) })
+                    }
+                }
+            }
+        ) { insets ->
+            key(page) {
+                Column(
+                    Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        Column(Modifier.widthIn(max = 850.dp).fillMaxWidth().align(Alignment.TopCenter),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            if (page == Destination.HOME) {
+                                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                                    shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+                                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text("KRISHAN SIR ONLINE LEARNING", style = MaterialTheme.typography.labelMedium)
+                                        Text("Learn. Practice. Succeed.", style = MaterialTheme.typography.headlineMedium)
+                                        Text("Welcome free online education")
+                                        Button(onClick = { navigate(Destination.STUDY) }) { Text("Explore learning") }
+                                    }
+                                }
+                                Text("Explore KSOL", style = MaterialTheme.typography.titleLarge)
+                                val modules = listOf(Destination.STUDENT, Destination.TEACHER, Destination.TESTS,
+                                    Destination.STUDY, Destination.CURRENT, Destination.RESULTS)
+                                val columns = if (maxWidth >= 700.dp) 3 else if (maxWidth >= 340.dp) 2 else 1
+                                modules.chunked(columns).forEach { group ->
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        group.forEach { item ->
+                                            ElevatedCard(onClick = { navigate(item) }, modifier = Modifier.weight(1f)) {
+                                                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                    Text(item.label, style = MaterialTheme.typography.titleMedium)
+                                                    Text(item.description, style = MaterialTheme.typography.bodySmall)
+                                                }
+                                            }
+                                        }
+                                        repeat(columns - group.size) { Spacer(Modifier.weight(1f)) }
+                                    }
+                                }
+                                Text("Development build • Live services not connected", style = MaterialTheme.typography.labelSmall)
+                            } else {
+                                Text(page.label, style = MaterialTheme.typography.headlineMedium)
+                                Text(page.description, style = MaterialTheme.typography.bodyLarge)
+                                if (page == Destination.PROFILE) {
+                                    listOf(Destination.STUDENT, Destination.TEACHER, Destination.RESULTS).forEach { item ->
+                                        OutlinedButton(onClick = { navigate(item) }, modifier = Modifier.fillMaxWidth()) { Text(item.label) }
+                                    }
+                                    Text("Appearance", style = MaterialTheme.typography.titleMedium)
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        listOf("System", "Light", "Dark").forEach { mode ->
+                                            FilterChip(selected = theme == mode, onClick = { theme = mode }, label = { Text(mode) })
+                                        }
+                                    }
+                                } else {
+                                    OutlinedCard(Modifier.fillMaxWidth()) {
+                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            Text("Not connected yet", style = MaterialTheme.typography.titleMedium)
+                                            Text("This development screen does not use live student, teacher or examination data.")
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
-                } else {
-                    Text(Module.entries.firstOrNull { it.name == selected }?.title ?: "KSOL", style = MaterialTheme.typography.headlineMedium)
-                    Text("This module is under development. No live account or data is connected.")
-                    Button(onClick = { selected = "" }) { Text("Return home") }
                 }
             }
         }
