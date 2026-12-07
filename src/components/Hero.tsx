@@ -30,6 +30,15 @@ export const Hero:React.FC<HeroProps>=({config,configReady=true})=>{
   const transitionTimer=useRef<number|undefined>(undefined);
   const imageNodes=useRef(new Map<string,HTMLImageElement>());
   const [imageSizes,setImageSizes]=useState<Record<string,{source:string;ratio:number}>>({});
+  const [preloadId,setPreloadId]=useState<string|null>(null);
+  const [inView,setInView]=useState(true);
+  const carouselRef=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const node=carouselRef.current;
+    if(!node||typeof IntersectionObserver==='undefined')return;
+    const observer=new IntersectionObserver(entries=>setInView(entries.some(e=>e.isIntersecting)),{threshold:0.01});
+    observer.observe(node);return()=>observer.disconnect();
+  },[Boolean(settings.slides.length||autoSlides.length)]);
   const rememberImageSize=(item:DisplaySlide,img:HTMLImageElement)=>{
     if(!item.image||!img.naturalWidth||!img.naturalHeight)return;
     const ratio=img.naturalWidth/img.naturalHeight,source=item.image;
@@ -113,7 +122,17 @@ export const Hero:React.FC<HeroProps>=({config,configReady=true})=>{
     transitionTimer.current=window.setTimeout(()=>{if(mounted.current)setTransition(null);changing.current=false;},580);
   };
   const move=(direction:number)=>{if(count>1)void choose((index+direction+count)%count);};
-  const playing=!paused&&!hidden&&!expanded&&count>1;
+  const playing=!paused&&!hidden&&!expanded&&inView&&count>1;
+  const activeLoaded=!slide?.image||knownSize?.source===slide.image;
+  const nextSlide=slides[(index+1)%Math.max(count,1)];
+  useEffect(()=>{
+    setPreloadId(null);
+    if(!playing||!activeLoaded||transition||!nextSlide?.image)return;
+    const connection=(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string}}).connection;
+    if(connection?.saveData||['slow-2g','2g'].includes(connection?.effectiveType||''))return;
+    const timer=window.setTimeout(()=>setPreloadId(nextSlide.id),500);
+    return()=>window.clearTimeout(timer);
+  },[playing,activeLoaded,transition,nextSlide?.id,nextSlide?.image,slide?.id]);
   useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>move(1),settings.seconds*1000);return()=>window.clearInterval(timer);},[playing,count,index,slide?.id,settings.seconds]);
   const labels={photo:en?'Latest photo / poster':'नवीनतम फोटो / पोस्टर',test:en?'Latest Online Test':'नवीनतम ऑनलाइन टेस्ट',material:en?'Latest Study Material':'नवीनतम अध्ययन सामग्री',notice:en?'Latest Announcement':'नवीनतम सूचना'};
   const control='inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-slate-950/65 text-white hover:bg-slate-950 focus-visible:ring-2 focus-visible:ring-white';
@@ -126,13 +145,13 @@ export const Hero:React.FC<HeroProps>=({config,configReady=true})=>{
   if(!slide)return !configReady?<div aria-hidden="true" className="w-full bg-[#f0e7fc]" style={{aspectRatio:frameRatio}}/>:null;
   return <section aria-label={en?'Homepage welcome and latest updates':'मुख्य पृष्ठ स्वागत एवं नवीनतम अपडेट'} className="border-b border-[#dfd2ef] bg-gradient-to-r from-[#e8dcf8] via-[#faf7ff] to-[#e8dcf8]">
     <div className="relative w-full min-w-0">
-      <div role="region" aria-roledescription="carousel" aria-label={en?'Homepage photo and poster slider':'फोटो एवं पोस्टर स्लाइडर'} tabIndex={0}
+      <div ref={carouselRef} role="region" aria-roledescription="carousel" aria-label={en?'Homepage photo and poster slider':'फोटो एवं पोस्टर स्लाइडर'} tabIndex={0}
         onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}}}
         onTouchStart={e=>{if(e.touches.length!==1){touch.current=null;return;}const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY};}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){swipeAt.current=Date.now();move(dx>0?-1:1);}}}
         className="relative isolate w-full min-w-0 overflow-hidden bg-[#f0e7fc]" style={{aspectRatio:frameRatio,touchAction:'pan-y pinch-zoom'}}>
         {/* Mount the active and incoming posters plus the outgoing layer during a fade.
             Decode other destinations on demand rather than rasterizing every poster on startup. */}
-        {slides.filter((item,i)=>item.id===slide.id||item.id===transition?.from||i===(index+1)%count).map(item=>{
+        {slides.filter(item=>item.id===slide.id||item.id===transition?.from||item.id===preloadId).map(item=>{
           const active=item.id===slide.id,leaving=!active&&item.id===transition?.from;
           const layerClass='absolute inset-0'+' '+(active?'z-10 opacity-100':leaving?'z-[5] opacity-100 pointer-events-none':'z-0 opacity-0 pointer-events-none');
           return <div key={item.id} className={layerClass} aria-hidden={!active||undefined} inert={!active}
