@@ -23,6 +23,10 @@ import online.krishansir.shared.study.StudyLibrary
 import online.krishansir.shared.study.StudyPageClient
 import online.krishansir.shared.catalog.PublicCatalogClient
 import online.krishansir.shared.exam.ExamPracticePreview
+import online.krishansir.shared.auth.VerifiedStudentSession
+import online.krishansir.shared.results.StudentResultClient
+import online.krishansir.shared.results.ResultDashboard
+import online.krishansir.shared.results.ResultPdfRenderer
 
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
@@ -80,7 +84,9 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int, studentSession: StudentSessionController?,
-    catalog: PublicCatalogClient? = null, studyPages: StudyPageClient? = null) {
+    catalog: PublicCatalogClient? = null, studyPages: StudyPageClient? = null,
+    resultsFactory: ((VerifiedStudentSession) -> StudentResultClient)? = null,
+    pdfRenderer: ResultPdfRenderer? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
@@ -178,6 +184,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     StudyLibrary(catalog, studyPages)
                                 } else if (page == Destination.TESTS) {
                                     ExamPracticePreview(catalog)
+                                } else if (page == Destination.RESULTS) {
+                                    ResultDashboard(studentSession, resultsFactory, pdfRenderer) { navigate(Destination.STUDENT) }
                                 } else {
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

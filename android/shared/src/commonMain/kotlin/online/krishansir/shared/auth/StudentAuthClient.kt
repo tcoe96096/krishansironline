@@ -9,6 +9,7 @@ import io.ktor.http.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.json.*
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
@@ -28,7 +29,9 @@ internal class VerifiedStudentSession(
     internal val accessToken: String,
     private val deadline: TimeMark
 ) {
-    fun isExpired(): Boolean = deadline.hasPassedNow()
+    private val invalidated = MutableStateFlow(false)
+    fun isExpired(): Boolean = invalidated.value || deadline.hasPassedNow()
+    internal fun invalidate() { invalidated.value = true }
     override fun toString(): String = "VerifiedStudentSession(redacted)"
 }
 

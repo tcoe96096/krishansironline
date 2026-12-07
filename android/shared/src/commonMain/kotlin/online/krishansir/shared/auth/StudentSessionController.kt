@@ -53,10 +53,17 @@ internal class StudentSessionController(private val auth: StudentAuthClient) {
         } else true
     }
 
+    /** The returned handle is invalidated locally before server logout. */
+    suspend fun verifiedSession(): VerifiedStudentSession? = lock.withLock {
+        val current = session ?: return@withLock null
+        if (current.isExpired()) { clearSession(); null } else current
+    }
+
     suspend fun signOut(): Boolean = lock.withLock { clearSession() }
 
     private suspend fun clearSession(): Boolean {
         val previous = session
+        previous?.invalidate()
         session = null
         mutableState.value = StudentSessionState.SignedOut
         return previous?.let { withContext(NonCancellable) { auth.signOut(it) } } ?: true
