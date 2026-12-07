@@ -184,6 +184,110 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2346551",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Vice-President contributes his entire month’s salary to Armed Forces Flag Day Fund",
+      "hi": "Vice-President contributes his entire month’s salary to Armed Forces Flag Day Fund"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346551",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346551"
+    }
+  },
+  {
+    "id": "pib-2346542",
+    "date": "2026-12-07",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "Newly Appointed ONGC Chairman Shri Sunil Kumar Calls on Union Minister for Petroleum and Natural Gas",
+      "hi": "Newly Appointed ONGC Chairman Shri Sunil Kumar Calls on Union Minister for Petroleum and Natural Gas"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346542",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346542"
+    }
+  },
+  {
+    "id": "pib-2346541",
+    "date": "2026-12-07",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "करदाता राष्ट्र निर्माण में भागीदार हैं; कर प्रशासन की आधारशिला उनका सम्मान, विश्वास और भरोसा होना चाहिए: लोक सभा अध्यक्ष",
+      "hi": "करदाता राष्ट्र निर्माण में भागीदार हैं; कर प्रशासन की आधारशिला उनका सम्मान, विश्वास और भरोसा होना चाहिए: लोक सभा अध्यक्ष"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346541",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346541"
+    }
+  },
+  {
+    "id": "pib-2346537",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "TAXPAYERS ARE PARTNERS IN NATION BUILDING; THEIR DIGNITY, TRUST AND CONFIDENCE MUST BE THE CORNERSTONE OF TAX ADMINISTRATION: LOK SABHA SPEAKER",
+      "hi": "TAXPAYERS ARE PARTNERS IN NATION BUILDING; THEIR DIGNITY, TRUST AND CONFIDENCE MUST BE THE CORNERSTONE OF TAX ADMINISTRATION: LOK SABHA SPEAKER"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346537",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346537"
+    }
+  },
+  {
     "id": "pib-2346528",
     "date": "2026-12-07",
     "category": "National",
@@ -658,6 +762,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-fcf704a954bb2eea27139080",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "2 hours ago | Regional News 140 Bihar Legislative Assembly passes 132nd Constitutional Amendment Bill",
+      "hi": "2 hours ago | Regional News 140 Bihar Legislative Assembly passes 132nd Constitutional Amendment Bill"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bihar-legislature-to-consider-resolution-today-on-132nd-constitutional-amendment-bill-passed-by-parliament/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bihar-legislature-to-consider-resolution-today-on-132nd-constitutional-amendment-bill-passed-by-parliament/"
+    }
+  },
+  {
     "id": "air-en-f6f974dfd9b992f8ff128489",
     "date": "2026-12-07",
     "category": "National",
@@ -733,6 +863,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/north-korea-launches-public-fundraising-drive-to-raise-money-for-construction-of-warships/"
+    }
+  },
+  {
+    "id": "air-en-ee746771357469441099372f",
+    "date": "2026-12-07",
+    "category": "Government Schemes",
+    "title": {
+      "en": "WOAH mission reviews India’s aquatic animal disease surveillance and antimicrobial resistance monitoring capabilities",
+      "hi": "WOAH mission reviews India’s aquatic animal disease surveillance and antimicrobial resistance monitoring capabilities"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/woah-mission-reviews-indias-aquatic-animal-disease-surveillance-and-antimicrobial-resistance-monitoring-capabilities/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/woah-mission-reviews-indias-aquatic-animal-disease-surveillance-and-antimicrobial-resistance-monitoring-capabilities/"
     }
   },
   {
@@ -866,6 +1022,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-b8819e43418f473187c40a7e",
+    "date": "2026-12-07",
+    "category": "Education & Science",
+    "title": {
+      "en": "India emerging as frontrunner in technology and deep-tech innovation: Union Minister Jitendra Singh",
+      "hi": "India emerging as frontrunner in technology and deep-tech innovation: Union Minister Jitendra Singh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-emerging-as-frontrunner-in-technology-and-deep-tech-innovation-union-minister-jitendra-singh/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-emerging-as-frontrunner-in-technology-and-deep-tech-innovation-union-minister-jitendra-singh/"
+    }
+  },
+  {
     "id": "air-en-a387cd600f03af59594d92b6",
     "date": "2026-12-07",
     "category": "Constitution & Polity",
@@ -892,6 +1074,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-97dc4a37e501f68c091547e0",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "2 hours ago | Regional News 107 Assam Legislative Assembly passes 132nd Constitutional Amendment Bill",
+      "hi": "2 hours ago | Regional News 107 Assam Legislative Assembly passes 132nd Constitutional Amendment Bill"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/winter-session-of-assam-legislative-assembly-to-begin-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/winter-session-of-assam-legislative-assembly-to-begin-today/"
+    }
+  },
+  {
     "id": "air-en-84364cd271fde1244d27d214",
     "date": "2026-12-07",
     "category": "National",
@@ -915,6 +1123,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/union-minister-kiren-rijiju-visits-mount-nebo-in-jordan/"
+    }
+  },
+  {
+    "id": "air-en-696c8dbbe07efc293ec37a91",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Lok Sabha Speaker Om Birla urges IRS trainee officers to focus on taxpayer trust and nation-building",
+      "hi": "Lok Sabha Speaker Om Birla urges IRS trainee officers to focus on taxpayer trust and nation-building"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/lok-sabha-speaker-om-birla-urges-irs-trainee-officers-to-focus-on-taxpayer-trust-and-nation-building/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/lok-sabha-speaker-om-birla-urges-irs-trainee-officers-to-focus-on-taxpayer-trust-and-nation-building/"
     }
   },
   {
@@ -1019,6 +1253,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/us-stock-markets-begin-23-hour-trading-for-first-time/"
+    }
+  },
+  {
+    "id": "air-en-17acf2a240ff8e09346ca558",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Sri Lanka arrests 39 Chinese nationals in major cybercrime crackdown in Colombo",
+      "hi": "Sri Lanka arrests 39 Chinese nationals in major cybercrime crackdown in Colombo"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/sri-lanka-arrests-39-chinese-nationals-in-major-cybercrime-crackdown-in-colombo/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/sri-lanka-arrests-39-chinese-nationals-in-major-cybercrime-crackdown-in-colombo/"
     }
   },
   {
