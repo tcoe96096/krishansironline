@@ -7,7 +7,12 @@ test('Teacher Dashboard shows photo only when server-gated UI feature is enabled
  const dashboard=read('src/components/TeacherSiteWorkspace.tsx');
  const dedicatedDashboard=read('teacher-beta/TeacherDashboardData.tsx');
  assert.match(dashboard,/teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload=\{false\}\/>/);
- assert.doesNotMatch(dedicatedDashboard,/TeacherPrivatePhotoV2/);
+ assert.match(dedicatedDashboard,/summary\.employeeId&&summary\.status==='approved'&&<section id="ksol-teacher-employee-card"/);
+ assert.match(dedicatedDashboard,/teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload=\{false\} compact\/>/);
+ const photoComponent=read('src/components/TeacherPrivatePhotoV2.tsx');
+ assert.match(photoComponent,/readOwnTeacherPhoto\(\)/);
+ assert.match(photoComponent,/URL\.revokeObjectURL/);
+ assert.doesNotMatch(photoComponent,/getPublicUrl|createSignedUrl|localStorage/);
  const privatePhoto=read('src/services/teacherPrivatePhoto.ts');
  assert.match(privatePhoto,/teacher_v2_beta_capabilities/);
  assert.match(privatePhoto,/teacher_v2_snapshot/);
