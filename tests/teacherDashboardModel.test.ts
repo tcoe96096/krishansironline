@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {teacherDashboardSummary} from '../src/lib/teacherDashboardModel';
+import {materialDraftScopes,materialDraftFields,isOwnMaterialDraft} from '../src/lib/teacherMaterialDraftModel';
 import type {TeacherSnapshot} from '../src/services/teacherManagement';
 
 const userId='11111111-1111-4111-8111-111111111111';
@@ -155,4 +156,24 @@ test('admin grant and revoke always identify exact work scope even with optional
  assert.ok(directory.includes('if(decisionInFlight.current)return;setSelected(p.user_id)'));
  const dashboard=readFileSync('src/components/TeacherManagementV2.tsx','utf8');
  assert.ok(dashboard.includes('{a.subject} · {a.work_type} · {a.status}'));
+});
+
+test('material drafts require independent feature and exact owned active assignment',()=>{
+ const caps={registration:true,materials:true};
+ const scopes=[{classLevel:'10',subject:'History'}];
+ assert.deepEqual(materialDraftScopes(approvedProfile,userId,caps,true),scopes);
+ for(const c of [null,{registration:false,materials:true},{registration:true,materials:false},{registration:true,materials:'true'}])assert.deepEqual(materialDraftScopes(approvedProfile,userId,c,true),[]);
+ assert.deepEqual(materialDraftScopes(approvedProfile,userId,caps,false),[]);
+ assert.deepEqual(materialDraftScopes(approvedProfile,'foreign',caps,true),[]);
+ assert.deepEqual(materialDraftScopes({...approvedProfile,status:'suspended'},userId,caps,true),[]);
+ assert.deepEqual(materialDraftScopes({...approvedProfile,assignments:[]},userId,caps,true),[]);
+ assert.deepEqual(materialDraftScopes({...approvedProfile,assignments:[{...approvedProfile.assignments[0],work_type:'materials.review'}]},userId,caps,true),[]);
+ const row={id:'draft',author_id:userId,class_level:'10',subject:'History',chapter:'Chapter',title:'Title',notes:'Notes',created_at:'2026-12-07'};
+ assert.equal(isOwnMaterialDraft(row,userId,scopes),true);
+ assert.equal(isOwnMaterialDraft({...row,author_id:'foreign'},userId,scopes),false);
+ assert.equal(isOwnMaterialDraft({...row,subject:'Political Science'},userId,scopes),false);
+ assert.equal(isOwnMaterialDraft({...row,notes:null},userId,scopes),false);
+ assert.deepEqual(materialDraftFields(' Chapter ',' Title ','Notes'),{chapter:'Chapter',title:'Title',notes:'Notes'});
+ assert.throws(()=>materialDraftFields('','Title',''));
+ assert.throws(()=>materialDraftFields('Chapter','Title','x'.repeat(20001)));
 });
