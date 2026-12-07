@@ -159,8 +159,9 @@ def fetch_source_images(row, source):
                 final = safe_url(response.geturl())
                 if not final or branding(final) or response.headers.get_content_type() not in ("image/jpeg","image/png","image/webp"):
                     return None
-                data = response.read(4_000_001)
-                if not 4000 <= len(data) <= 4_000_000 or not valid_image_bytes(data, response.headers.get_content_type()):
+                # Homepage photos are limited to 768 KiB; do not download huge originals in the browser.
+                data = response.read(786433)
+                if not 4000 <= len(data) <= 786432 or not valid_image_bytes(data, response.headers.get_content_type()):
                     return None
                 return (final, hashlib.sha256(data).hexdigest())
         except Exception:
@@ -186,9 +187,11 @@ def fetch_source_images(row, source):
                     if post.get("slug") != slug:
                         continue
                     for media in post.get("_embedded", {}).get("wp:featuredmedia", []):
-                        raw = safe_url(media.get("source_url", ""), source)
-                        if raw and not branding(raw) and raw not in candidates:
-                            candidates.insert(0, raw)
+                        sizes = media.get("media_details", {}).get("sizes", {})
+                        preferred = [sizes.get(name, {}).get("source_url", "") for name in ("medium_large", "medium", "large")]
+                        preferred.append(media.get("source_url", ""))
+                        ordered = [u for raw in preferred if (u := safe_url(raw, source)) and not branding(u)]
+                        candidates = list(dict.fromkeys(ordered + candidates))
             except Exception as exc:
                 print("Featured media lookup unavailable", row.get("id"), type(exc).__name__, flush=True)
     verified = []
@@ -245,6 +248,54 @@ def select(reviewed, automatic, today):
             break
     return selected
 
+def photo_pool(chosen, reviewed, automatic):
+    if not chosen:
+        return []
+    # Keep all original highlights as candidates. Probe other reports of the
+    # same edition, prioritizing official news articles over text-only notices.
+    edition = chosen[0]["date"]
+    candidates = list(chosen)
+    ids = {r["id"] for r in chosen}
+    urls = {r["sourceUrl"].rstrip("/") for r in chosen}
+    titles = {re.sub(r"\W+", "", v.casefold()) for r in chosen for v in r.get("title", {}).values() if v}
+    alternatives = [r for r in reviewed + automatic if r["date"] == edition and safe_url(r.get("sourceUrl", ""))]
+    alternatives.sort(key=lambda r: 0 if urllib.parse.urlsplit(r["sourceUrl"]).hostname in ("newsonair.gov.in", "www.newsonair.gov.in") else 1)
+    for row in alternatives:
+        title_keys = {re.sub(r"\W+", "", v.casefold()) for v in row.get("title", {}).values() if v}
+        if row["id"] in ids or row["sourceUrl"].rstrip("/") in urls or titles & title_keys:
+            continue
+        candidates.append(row)
+        ids.add(row["id"])
+        urls.add(row["sourceUrl"].rstrip("/"))
+        titles.update(title_keys)
+        if len(candidates) >= 18:
+            break
+    return candidates
+
+def photo_selection(pool, images, chosen):
+    # Preserve current-day reporting, maximize unique real photos, and prefer
+    # diverse subjects. Never attach an image from a different story.
+    pairs = list(zip(pool, images))
+    selected = []
+    categories = set()
+    for row, image in pairs:
+        if image and row["category"] not in categories:
+            selected.append((row, image))
+            categories.add(row["category"])
+            if len(selected) == 5:
+                return selected
+    for row, image in pairs:
+        if image and not any(r["id"] == row["id"] for r, _ in selected):
+            selected.append((row, image))
+            if len(selected) == 5:
+                return selected
+    for row in chosen:
+        if not any(r["id"] == row["id"] for r, _ in selected):
+            selected.append((row, None))
+            if len(selected) == 5:
+                break
+    return selected
+
 def compact_recent(reviewed, automatic, today):
     # Preserve the homepage's existing ranking but publish a bounded seven-day feed.
     start = (datetime.fromisoformat(today) - timedelta(days=6)).date().isoformat()
@@ -278,11 +329,12 @@ def main():
     automatic = rows("src/data/automaticCurrentAffairs.ts","AUTOMATIC_AFFAIRS")
     chosen = select(reviewed, automatic, today)
     recent = compact_recent(reviewed, automatic, today)
+    candidates = photo_pool(chosen, reviewed, automatic)
     with ThreadPoolExecutor(max_workers=5) as pool:
-        groups = list(pool.map(fetch_images, chosen))
+        groups = list(pool.map(fetch_images, candidates))
     images = distinct_images(groups)
     output = []
-    for row, image in zip(chosen, images):
+    for row, image in photo_selection(candidates, images, chosen):
         item = {key:row[key] for key in ("id","date","category","title","summary","relevance","source","sourceUrl","languages","sourceLinks") if key in row}
         item["imageUrl"] = image
         item["imageCredit"] = row["source"].split(" — ")[0] if image else None
@@ -316,6 +368,10 @@ def self_test():
     assert not select([row],[], "2026-12-05")
     assert compact_recent([row], [], "2026-12-06") == [row]
     assert not compact_recent([row], [], "2026-12-13")
+    extra = dict(row, id="2", title={"en":"Another report"}, sourceUrl="https://newsonair.gov.in/another/")
+    assert photo_pool([row], [row, extra], []) == [row, extra]
+    assert photo_selection([row, extra], [None, two], [row]) == [(extra, two), (row, None)]
+    assert photo_selection([row, extra], [None, None], [row]) == [(row, None)]
     print("Highlight image and date checks passed.")
 
 if __name__ == "__main__":
