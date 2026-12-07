@@ -12,7 +12,7 @@ class MobileRuntimeTest {
             MockEngine { error("Unexpected network request") }
         })
         try {
-            assertEquals(3,engines)
+            assertEquals(5,engines)
             assertNull(runtime.news)
             assertNotNull(runtime.students)
         } finally { runtime.close() }

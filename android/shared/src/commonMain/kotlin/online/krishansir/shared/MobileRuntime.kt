@@ -19,6 +19,9 @@ internal class MobileRuntime(
 ) {
     private val auth = StudentAuthClient(config,engine())
     val students = StudentSessionController(auth)
+    private val teacherExchange = GoogleCodeExchangeClient(config,engine())
+    private val teacherAccess = TeacherAccessClient(config,engine())
+    val teachers = TeacherSessionController(GooglePkceFlow(config),teacherExchange,teacherAccess)
     val catalog = PublicCatalogClient(config,engine())
     val studyPages = StudyPageClient(config,engine())
     val news = if(enableNews) CurrentAffairsClient(engine()) else null
@@ -35,6 +38,8 @@ internal class MobileRuntime(
      */
     fun close() {
         auth.close()
+        teacherExchange.close()
+        teacherAccess.close()
         catalog.close()
         studyPages.close()
         news?.close()
@@ -54,6 +59,7 @@ internal fun ConfiguredKsolApp(
     key(runtime) {
         KsolContent(onExternalBack,backRequest,
             studentSession = runtime.students,
+            teacherSession = runtime.teachers,
             catalog = runtime.catalog,
             studyPages = runtime.studyPages,
             resultsFactory = runtime.results,

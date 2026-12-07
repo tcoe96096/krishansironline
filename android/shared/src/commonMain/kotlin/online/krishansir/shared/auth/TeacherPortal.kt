@@ -1,0 +1,62 @@
+package online.krishansir.shared.auth
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+@Composable
+internal fun TeacherPortal(controller: TeacherSessionController?) {
+    if(controller == null) {
+        Text("Teacher login is not connected in this development build.")
+        Text("Google identity and KSOL teacher approval are checked separately.")
+        return
+    }
+    val state by controller.state.collectAsState()
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    LaunchedEffect(controller,state is TeacherSessionState.Approved) {
+        if(state is TeacherSessionState.Approved) {
+            while(controller.hasSession()) { delay(1000L) }
+        }
+    }
+    when(val current=state) {
+        is TeacherSessionState.Approved -> {
+            val profile = current.profile
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                    Text(profile.displayName,style=MaterialTheme.typography.titleLarge)
+                    Text("Employee ID: "+profile.employeeId)
+                    Text("Approved teacher")
+                }
+            }
+            Text("Active assignments",style=MaterialTheme.typography.titleMedium)
+            if(profile.scopes.isEmpty()) Text("No active assignments.")
+            profile.scopes.forEach { assignment ->
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(10.dp)) {
+                        Text("Class "+assignment.classLevel+" · "+assignment.subject)
+                        Text(assignment.workType,style=MaterialTheme.typography.labelSmall)
+                    }
+                }
+            }
+            Text("Assignments are display-only; editing and assessment tools are not connected.")
+            OutlinedButton(enabled=!busy,onClick={
+                busy=true
+                scope.launch { try { controller.refresh() } finally { busy=false } }
+            }) { Text("Refresh authorization") }
+            OutlinedButton(enabled=!busy,onClick={
+                busy=true
+                scope.launch { try { controller.signOut() } finally { busy=false } }
+            }) { Text("Sign out") }
+        }
+        TeacherSessionState.Waiting -> Text("Waiting for verified Google callback.")
+        TeacherSessionState.Busy -> CircularProgressIndicator()
+        TeacherSessionState.Denied -> Text("Teacher access not approved.")
+        TeacherSessionState.Unavailable -> Text("Teacher verification unavailable.")
+        TeacherSessionState.SignedOut -> Text("Google sign-in is not enabled in this build.")
+    }
+}
