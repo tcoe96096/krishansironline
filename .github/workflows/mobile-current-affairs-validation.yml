@@ -15,11 +15,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout current production source archive (read only)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-source
+          sparse-checkout: src/data
+          persist-credentials: false
       - name: Validate and generate feed from repository archive
         run: |
           python3 scripts/generate_mobile_current_affairs.py --self-test
           python3 scripts/generate_mobile_current_affairs.py --output /tmp/ksol-mobile-feed
           python3 scripts/verify_mobile_current_affairs_feed.py --feed /tmp/ksol-mobile-feed
+      - name: Validate current main archive with branch generator
+        run: |
+          git -C main-source rev-parse HEAD
+          python3 scripts/generate_mobile_current_affairs.py --source main-source/src/data --output /tmp/ksol-mobile-main-feed
+          python3 scripts/verify_mobile_current_affairs_feed.py --feed /tmp/ksol-mobile-main-feed
+      - name: Upload current main review artifact only
+        uses: actions/upload-artifact@v4
+        with:
+          name: ksol-mobile-current-main-review
+          path: /tmp/ksol-mobile-main-feed/
+          retention-days: 3
+          if-no-files-found: error
       - name: Upload review artifact only
         uses: actions/upload-artifact@v4
         with:
