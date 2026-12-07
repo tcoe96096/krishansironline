@@ -91,7 +91,7 @@ export function AdminTeacherDirectoryV2({demoMode=false}:{demoMode?:boolean}){
   {p.resumes.length>0&&<TeacherResumeScanSummary teacherUserId={p.user_id}/>}
   <p className="mt-2 text-xs text-slate-500">Metadata only. Private files are not opened or downloaded by the directory.</p>
  </section>
- <button disabled={busy} className="rounded-xl bg-sky-900 px-4 py-2 font-semibold text-white" onClick={()=>{if(decisionInFlight.current)return;setSelected(p.user_id);selectedRef.current=p.user_id;setReason('');setVerificationRef('');setVerifiedRevision(null);setScopes([]);setQuickClasses([]);setQuickWork([]);setQuickSubject('Social Science'); /* Never pre-authorize applicant-requested scopes; reviewer selects each grant. */setAudit([]);
+ <button disabled={busy} className="rounded-xl bg-sky-900 px-4 py-2 font-semibold text-white" onClick={()=>{if(decisionInFlight.current)return;setSelected(p.user_id);selectedRef.current=p.user_id;setReason('');setVerificationRef('');setVerifiedRevision(null);setQuickClasses([]);setQuickWork([]);setQuickSubject('Social Science');setScopes([]); /* Never pre-authorize applicant-requested scopes; reviewer selects each grant. */setAudit([]);
  if(p.status==='pending'&&p.submitted_at)void teacherCall<unknown>('teacher_v2_verification_status',{
    p_teacher_user_id:p.user_id,p_profile_revision:p.revision
  }).then(recorded=>{if(selectedRef.current===p.user_id&&recorded===true)setVerifiedRevision(p.revision);})
