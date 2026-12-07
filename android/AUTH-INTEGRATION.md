@@ -37,3 +37,6 @@ Read-only Ktor queries match existing website ksol_presentations and tests table
 
 ## Native study viewer (review-only)
 Optional injected study library and full-window dialog with horizontal swipe pager, page counter, class/search filter, retry, image type/dimension validation and fresh published/ready checks. Uses existing converted PNG storage pages for PPT/PDF/DOCX, not original files. Download permission is rechecked and displayed only; original export is intentionally absent. No production configuration or network binding; initial catalogue page only. Verify actual storage RLS and API path, streaming byte limits, multi-page catalogue, revocation while displaying, native fullscreen/gesture/device tests before activation.
+
+## Native examination session state
+See android/MOBILE-EXAMINATION.md. Added shared question navigation, saved-answer restore, monotonic deadline, revision guards, manual/expiry submission state and server confirmation checks. RPC wiring and actual exam UI remain pending.
