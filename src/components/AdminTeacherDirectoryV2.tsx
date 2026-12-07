@@ -1,6 +1,7 @@
 import {teacherBetaEnabled,teacherPhotoUiEnabled,teacherAdvancedEnabled,teacherAnalyticsEnabled} from '../lib/teacherBetaFlags';
 import {TeacherReviewPrivatePhoto} from './TeacherReviewPrivatePhoto';
 import React,{useEffect,useRef,useState} from 'react';
+import {AdminTeacherMaterialReviewWorkspace} from './TeacherMaterialReviewWorkspace';
 import {useAuth} from '../context/AuthContext';
 import {teacherCall,type TeacherSnapshot} from '../services/teacherManagement';
 import {TeacherScopeEditor} from './TeacherManagementV2';
@@ -51,6 +52,7 @@ export function AdminTeacherDirectoryV2({demoMode=false}:{demoMode?:boolean}){
   <div className="rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="text-xs font-semibold text-slate-700">Rejected / Suspended</p><p className="mt-2 text-3xl font-extrabold text-slate-900">{queueSummary.rejected+queueSummary.suspended}</p></div>
   <p className="sm:col-span-2 xl:col-span-4 text-xs text-slate-500">Total teacher records: {queueSummary.total}. Counts cover all records, not only the current page. Drafts are not submitted applications.</p>
  </section>}
+ {ready&&teacherAdvancedEnabled&&capabilities?.registration===true&&capabilities.materials===true&&<AdminTeacherMaterialReviewWorkspace key={user.id} userId={user.id}/>}
  {queueError&&<p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">Live queue totals are temporarily unavailable. The teacher directory and review controls remain accessible.</p>}
  <form className="flex flex-wrap items-end gap-3" onSubmit={e=>{e.preventDefault();if(decisionInFlight.current)return;setQuery(search.trim());setPage(0);setReload(count=>count+1);}}>
   <label className="min-w-44 text-sm font-medium">Application status
