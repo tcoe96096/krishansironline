@@ -42,7 +42,7 @@ export function TeacherManagementV2({onProfileChanged}:{onProfileChanged?:()=>vo
  {snapshot.decision_reason&&<p>Last review note: {snapshot.decision_reason}</p>}
  {snapshot.qualifications.map((q,i)=><p key={i}>{q.title} · {q.institution} · {q.year}</p>)}
  {snapshot.requested_scopes.map((scope,i)=><p key={`requested-${i}`}>Requested: Class {scope.classLevel} · {scope.subject}</p>)}
- {snapshot.assignments.map(a=><p key={a.id}>Class {a.class_level} · {a.subject}{teacherAdvancedEnabled?' · '+a.work_type:''} · {a.status}</p>)}
+ {snapshot.assignments.map(a=><p key={a.id}>Class {a.class_level} · {a.subject} · {a.work_type} · {a.status}</p>)}
  {snapshot.status==='pending'&&snapshot.submitted_at&&registrationOpen&&<button disabled={busy} onClick={()=>void act(()=>teacherCall('teacher_v2_withdraw'),'Application withdrawn.')}>Withdraw to edit</button>}</div>}
  {teacherPhotoUiEnabled&&photoServerEnabled&&snapshot&&<TeacherPrivatePhotoV2 canUpload={registrationOpen&&snapshot.status==='pending'&&snapshot.submitted_at===null}/>}
  {teacherResumeUiEnabled&&resumeServerEnabled&&registrationOpen&&snapshot?.status==='pending'&&snapshot.submitted_at===null&&<TeacherPrivateResumeV2 onUploaded={()=>setReload(n=>n+1)}/>}
