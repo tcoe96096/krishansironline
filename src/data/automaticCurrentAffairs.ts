@@ -1048,6 +1048,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-aac685fdb37e856dcdabb6ca",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "S&P Global Ratings raises India’s FY28 growth forecast to 7.2% from 7% 53 seconds ago",
+      "hi": "S&P Global Ratings raises India’s FY28 growth forecast to 7.2% from 7% 53 seconds ago"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/sp-global-ratings-raises-indias-fy28-growth-forecast-to-7-2-from-7/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/sp-global-ratings-raises-indias-fy28-growth-forecast-to-7-2-from-7/"
+    }
+  },
+  {
     "id": "air-en-a387cd600f03af59594d92b6",
     "date": "2026-12-07",
     "category": "Constitution & Polity",
