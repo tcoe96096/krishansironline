@@ -1,10 +1,60 @@
 -- REVIEW ONLY: immutable assessment copies; no publishing rights.
 BEGIN;
+CREATE FUNCTION public.teacher_v2_valid_assessment_payload(p jsonb, p_subject text)
+RETURNS boolean LANGUAGE plpgsql IMMUTABLE SECURITY INVOKER SET search_path='' AS $
+DECLARE
+ slot text := CASE WHEN lower(btrim(p_subject))='english' THEN 'en' WHEN lower(btrim(p_subject)) IN ('hindi','punjabi','urdu','sanskrit','bengali','gujarati','marathi','tamil','telugu','kannada','malayalam','odia','assamese','french','german','spanish','arabic','persian') THEN 'hi' ELSE 'both' END;
+ q jsonb; v jsonb; l text; k text; req boolean; s text; marks numeric; total numeric:=0;
+BEGIN
+ IF p IS NULL OR p_subject IS NULL OR jsonb_typeof(p) IS DISTINCT FROM 'object' OR octet_length(p::text)>1000000 THEN RETURN false; END IF;
+ IF jsonb_typeof(p->'chapter') IS DISTINCT FROM 'string' OR char_length(p->>'chapter')>150 OR btrim(p->>'chapter')='' THEN RETURN false; END IF;
+ IF jsonb_typeof(p->'duration_minutes') IS DISTINCT FROM 'number' OR (p->>'duration_minutes')::numeric NOT BETWEEN 1 AND 180 OR trunc((p->>'duration_minutes')::numeric)<>(p->>'duration_minutes')::numeric THEN RETURN false; END IF;
+ IF jsonb_typeof(p->'attempt_limit') IS DISTINCT FROM 'number' OR (p->>'attempt_limit')::numeric<>1 THEN RETURN false; END IF;
+ IF jsonb_typeof(p->'questions') IS DISTINCT FROM 'array' OR jsonb_typeof(p->'answer_key') IS DISTINCT FROM 'array' THEN RETURN false; END IF;
+ IF jsonb_array_length(p->'questions') NOT BETWEEN 1 AND 100 OR jsonb_array_length(p->'questions')<>jsonb_array_length(p->'answer_key') THEN RETURN false; END IF;
+ FOREACH l IN ARRAY ARRAY['en','hi'] LOOP
+  req:=slot='both' OR slot=l;
+  IF jsonb_typeof(p->'title'->l) IS DISTINCT FROM 'string' THEN RETURN false; END IF;
+  s:=p->'title'->>l;
+  IF char_length(s)>200 OR req<>(btrim(s)<>'') THEN RETURN false; END IF;
+ END LOOP;
+ FOR q IN SELECT value FROM jsonb_array_elements(p->'questions') LOOP
+  IF jsonb_typeof(q) IS DISTINCT FROM 'object' OR jsonb_typeof(q->'marks') IS DISTINCT FROM 'number' OR coalesce(q->>'category','') NOT IN ('factual','conceptual') THEN RETURN false; END IF;
+  marks:=(q->>'marks')::numeric;
+  IF marks NOT BETWEEN 1 AND 100 OR trunc(marks)<>marks THEN RETURN false; END IF;
+  total:=total+marks;
+  FOREACH l IN ARRAY ARRAY['en','hi'] LOOP
+   req:=slot='both' OR slot=l;
+   FOREACH k IN ARRAY ARRAY['question','explanation'] LOOP
+    IF jsonb_typeof(q->k->l) IS DISTINCT FROM 'string' THEN RETURN false; END IF;
+    s:=q->k->>l;
+    IF char_length(s)>4000 OR (NOT req AND btrim(s)<>'') OR (req AND k='question' AND btrim(s)='') THEN RETURN false; END IF;
+   END LOOP;
+   IF jsonb_typeof(q->'options'->l) IS DISTINCT FROM 'array' THEN RETURN false; END IF;
+   IF jsonb_array_length(q->'options'->l)<>4 THEN RETURN false; END IF;
+   FOR v IN SELECT value FROM jsonb_array_elements(q->'options'->l) LOOP
+    IF jsonb_typeof(v) IS DISTINCT FROM 'string' THEN RETURN false; END IF;
+    s:=v #>> '{}';
+    IF char_length(s)>1000 OR req<>(btrim(s)<>'') THEN RETURN false; END IF;
+   END LOOP;
+  END LOOP;
+  IF slot='both' AND (btrim(q->'explanation'->>'en')<>'')<>(btrim(q->'explanation'->>'hi')<>'') THEN RETURN false; END IF;
+ END LOOP;
+ FOR v IN SELECT value FROM jsonb_array_elements(p->'answer_key') LOOP
+  IF jsonb_typeof(v) IS DISTINCT FROM 'number' THEN RETURN false; END IF;
+  marks:=(v #>> '{}')::numeric;
+  IF marks NOT BETWEEN 0 AND 3 OR trunc(marks)<>marks THEN RETURN false; END IF;
+ END LOOP;
+ RETURN jsonb_typeof(p->'total_marks')='number' AND (p->>'total_marks')::numeric=total;
+EXCEPTION WHEN data_exception THEN RETURN false;
+END $;
+REVOKE ALL ON FUNCTION public.teacher_v2_valid_assessment_payload(jsonb,text) FROM PUBLIC,anon,authenticated,service_role;
+GRANT EXECUTE ON FUNCTION public.teacher_v2_valid_assessment_payload(jsonb,text) TO authenticated;
 CREATE TABLE public.teacher_v2_assessment_reviews (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), draft_id uuid NOT NULL,
  author_id uuid NOT NULL REFERENCES public.teacher_profiles(user_id) ON DELETE CASCADE,
  class_level text NOT NULL CHECK (class_level IN ('6','7','8','9','10','11','12')), subject text NOT NULL,
- payload jsonb NOT NULL CHECK(jsonb_typeof(payload)='object' AND octet_length(payload::text)<=1000000),
+ payload jsonb NOT NULL CHECK(jsonb_typeof(payload)='object' AND octet_length(payload::text)<=1000000 AND public.teacher_v2_valid_assessment_payload(payload,subject) IS TRUE),
  status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')),
  submitted_at timestamptz NOT NULL DEFAULT now(), reviewed_by uuid, reviewed_at timestamptz, review_note text,
  CHECK ((status='pending' AND reviewed_by IS NULL AND reviewed_at IS NULL AND review_note IS NULL) OR
