@@ -86,6 +86,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const [headlines,setHeadlines]=useState<HomeHubHeadline[]>([]);
   const [loaded,setLoaded]=useState(false);
   const [selected,setSelected]=useState(0);
+  const [pendingNews,setPendingNews]=useState<number|null>(null);
   const [playing,setPlaying]=useState(true);
   const [hovered,setHovered]=useState(false);
   const [focused,setFocused]=useState(false);
@@ -179,15 +180,42 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
     void load();
     return()=>{active=false;controller.abort();};
   },[]);
+  const activeNews=headlines[selected];
+  const activeSettled=Boolean(activeNews&&(!activeNews.imageUrl||readyImages[activeNews.id]||failedImages[activeNews.id]));
+  const newsConnection=(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string}}).connection;
+  const allowNewsPreload=!newsConnection?.saveData&&!['slow-2g','2g'].includes(newsConnection?.effectiveType||'');
+  const preparedNews=pendingNews??(playing&&newsInView&&activeSettled&&allowNewsPreload&&headlines.length>1?(selected+1)%headlines.length:null);
+  const requestNews=(index:number)=>setPendingNews(index===selected?null:index);
+  // Keep the currently displayed story until the incoming photo is decoded.
   useEffect(()=>{
-    if(!playing||hovered||focused||!newsInView||!newsTabVisible||headlines.length<2)return;
-    const timer=window.setInterval(()=>setSelected(i=>(i+1)%headlines.length),6500);
-    return()=>window.clearInterval(timer);
-  },[playing,hovered,focused,headlines.length,newsInView,newsTabVisible]);
+    if(pendingNews===null||!newsNearView||!newsTabVisible)return;
+    const target=headlines[pendingNews];
+    if(!target){setPendingNews(null);return;}
+    const img=newsSlideRef.current?.querySelector<HTMLImageElement>('img[data-news-index="'+pendingNews+'"]');
+    if(!target.imageUrl||failedImages[target.id]||(readyImages[target.id]&&img?.complete&&img.naturalWidth>0)){
+      setSelected(pendingNews);setPendingNews(null);
+    }
+  },[pendingNews,headlines,readyImages,failedImages,newsNearView,newsTabVisible]);
+  useEffect(()=>{
+    if(!newsNearView||!newsTabVisible)return;
+    const index=activeSettled?(pendingNews??selected):selected;
+    const target=headlines[index];
+    if(!target?.imageUrl||failedImages[target.id])return;
+    const timer=window.setTimeout(()=>{
+      const img=newsSlideRef.current?.querySelector<HTMLImageElement>('img[data-news-index="'+index+'"]');
+      if(!img?.complete||!img.naturalWidth)setFailedImages(old=>({...old,[target.id]:true}));
+    },12000);
+    return()=>window.clearTimeout(timer);
+  },[headlines,selected,pendingNews,activeSettled,failedImages,newsNearView,newsTabVisible]);
+  useEffect(()=>{
+    if(!playing||hovered||focused||!newsInView||!newsTabVisible||!activeSettled||pendingNews!==null||headlines.length<2)return;
+    const timer=window.setTimeout(()=>setPendingNews((selected+1)%headlines.length),6500);
+    return()=>window.clearTimeout(timer);
+  },[playing,hovered,focused,headlines.length,newsInView,newsTabVisible,selected,activeSettled,pendingNews]);
   const t=(english:string,hindi:string)=>en?english:hindi;
   const lang=en?'en':'hi';
   const story=headlines[selected]||headlines[0];
-  // Keep an original, topic-specific illustration visible until the source photo actually loads.
+  // Show the category illustration only when a photo is absent or has actually failed.
   const artByCategory:Record<string,{Icon:typeof Globe;colors:[string,string]}>= {
     'Economy':{Icon:Wallet,colors:['#12364a','#0c766e']},
     'International':{Icon:Globe,colors:['#182954','#3559a8']},
@@ -205,7 +233,8 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
     'Culture':{Icon:BookOpen,colors:['#69334d','#a85c85']},
   };
   const art=artByCategory[story?.category||'']||{Icon:Newspaper,colors:['#22334b','#4f698a']};
-  const photoVisible=Boolean(newsNearView&&newsTabVisible&&story?.imageUrl&&readyImages[story.id]&&!failedImages[story.id]);
+  const photoVisible=Boolean(story?.imageUrl&&readyImages[story.id]&&!failedImages[story.id]);
+  const showNewsIllustration=Boolean(story&&(!story.imageUrl||failedImages[story.id]));
   const languageOf=(item:HomeHubHeadline)=>item.languages&&!item.languages.includes(lang)?item.languages[0]||lang:lang;
   const storyLang=story?languageOf(story):lang;
   const sourceLink=story?.sourceLinks?.[storyLang]||story?.sourceUrl;
@@ -234,7 +263,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const periods=[['daily','Daily','दैनिक'],['weekly','Weekly','साप्ताहिक'],['monthly','Monthly','मासिक'],['quarterly','Quarterly','त्रैमासिक'],['halfyearly','Half-yearly','अर्धवार्षिक'],['yearly','Yearly','वार्षिक']];
   const modules=[{key:'daily',Icon:Newspaper,label:t('News','समाचार'),detail:t('Latest headlines','नवीनतम समाचार'),tone:'text-[#800000]'},{key:'daily',Icon:Activity,label:t('Current Affairs','करंट अफेयर्स'),detail:t('Daily analysis','दैनिक विश्लेषण'),tone:'text-[#800000]'},{key:'gk',Icon:Brain,label:t('General Awareness','सामान्य जागरूकता'),detail:t('Knowledge bank','ज्ञान बैंक'),tone:'text-[#800000]'}];
   const focus='focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#793bb0]';
-  const move=(delta:number)=>{if(headlines.length)setSelected(i=>(i+delta+headlines.length)%headlines.length);};
+  const move=(delta:number)=>{if(headlines.length)requestNews((selected+delta+headlines.length)%headlines.length);};
   return <section aria-labelledby="home-knowledge-title" className="relative isolate overflow-hidden border-y border-[#dfd2ef]/55 bg-[#faf7fd] text-[#000000]">
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[length:100%_100%] bg-center bg-no-repeat opacity-[0.38]" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+(import.meta.env.PROD?'images/ksol-news-background-optimized.webp':'images/file_00000000a02082119d43a7413105b3b7.png')+'")'}}/>
     <div className="relative mx-auto max-w-7xl bg-transparent px-3 sm:px-5 [text-shadow:0_1px_0_rgba(255,255,255,0.9)]">
@@ -252,13 +281,13 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
             <div className="absolute inset-0 overflow-hidden text-white" style={{background:'linear-gradient(125deg,'+art.colors[0]+','+art.colors[1]+')'}} aria-hidden="true">
               <div className="absolute -right-10 -top-24 h-80 w-80 rounded-full border-[35px] border-white/10"/>
               <div className="absolute -left-16 top-20 h-56 w-56 rounded-full border-[22px] border-white/10"/>
-              <div className="absolute inset-x-0 top-0 flex h-[65%] flex-col items-center justify-center gap-2 px-4 text-center [text-shadow:none]">
+              {showNewsIllustration&&<div className="absolute inset-x-0 top-0 flex h-[65%] flex-col items-center justify-center gap-2 px-4 text-center [text-shadow:none]">
                 <art.Icon className="h-20 w-20 opacity-90 sm:h-24 sm:w-24" strokeWidth={1.3}/>
                 <span className="text-sm font-extrabold tracking-wide sm:text-base">{story?categoryLabel(story.category):t('KSOL Daily Briefing','KSOL दैनिक समाचार')}</span>
                 <span className="text-[10px] font-semibold tracking-wide text-white/80">{t('Illustration • KSOL','विषय चित्र • KSOL')}</span>
-              </div>
+              </div>}
             </div>
-            {headlines.map((item,i)=>newsNearView&&newsTabVisible&&selected===i&&item.imageUrl&&!failedImages[item.id]?<div key={item.id} aria-hidden={selected!==i||!readyImages[item.id]} className={'absolute inset-0 bg-slate-900 transition-opacity duration-500 ease-in-out motion-reduce:transition-none '+(selected===i&&readyImages[item.id]?'opacity-100':'pointer-events-none opacity-0')}><img src={item.imageUrl} alt={selected===i?item.title[languageOf(item)]:''} loading="eager" fetchPriority="low" decoding="async" referrerPolicy="no-referrer" onLoad={()=>setReadyImages(prev=>({...prev,[item.id]:true}))} onError={()=>setFailedImages(prev=>({...prev,[item.id]:true}))} className="absolute inset-0 block h-full w-full object-contain object-center"/></div>:null)}
+            {headlines.map((item,i)=>item.imageUrl&&!failedImages[item.id]&&((selected===i&&(newsNearView&&newsTabVisible||readyImages[item.id]))||(preparedNews===i&&newsNearView&&newsTabVisible&&activeSettled))?<div key={item.id+':'+item.imageUrl} aria-hidden={selected!==i||!readyImages[item.id]} className={'absolute inset-0 bg-slate-900 transition-opacity duration-300 ease-in-out motion-reduce:transition-none '+(selected===i&&readyImages[item.id]?'opacity-100':'pointer-events-none opacity-0')}><img data-news-index={i} src={item.imageUrl} alt={selected===i?item.title[languageOf(item)]:''} loading="eager" fetchPriority={selected===i?'auto':'low'} decoding="async" referrerPolicy="no-referrer" onLoad={e=>{const img=e.currentTarget;void img.decode().catch(()=>{}).then(()=>{if(img.isConnected&&img.naturalWidth>0)setReadyImages(prev=>({...prev,[item.id]:true}));});}} onError={()=>setFailedImages(prev=>({...prev,[item.id]:true}))} className="absolute inset-0 block h-full w-full object-contain object-center"/></div>:null)}
             {photoVisible&&story&&<span className="absolute right-1.5 top-1.5 z-10 max-w-[75%] truncate rounded-sm bg-black/50 px-1.5 py-0.5 text-[10px] text-white [text-shadow:0_1px_3px_black]">{t('Photo: ','फोटो: ')}{story.imageCredit||story.source.split(' — ')[0]}</span>}
             <div className="absolute inset-x-0 bottom-0 z-20 min-w-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent px-2.5 pb-1 pt-6 text-white [text-shadow:0_1px_3px_black,0_0_5px_black]">
               {story?<div className="grid h-[100px] min-w-0 grid-rows-[14px_36px_16px_18px] gap-1 overflow-hidden">
@@ -268,7 +297,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
                 <div className="flex min-w-0 items-center justify-between gap-2 overflow-hidden whitespace-nowrap"><a href={sourceLink} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-[#fed7aa] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">{t('Read original news','मूल समाचार पढ़ें')}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true"/></a><span className="min-w-0 truncate text-[10px] text-white/85">{story.source.split(' — ')[0]}</span></div>
               </div>:<p role="status" className="flex h-[100px] items-end pb-2 text-sm text-white">{loaded?t('Open the hub for available news.','उपलब्ध समाचार हब में देखें।'):t('Loading daily highlights…','दैनिक हाइलाइट्स लोड हो रही हैं…')}</p>}
               <div className="flex h-8 min-w-0 items-center justify-between gap-1 border-t border-white/20">
-                <div className="flex h-7 shrink-0 items-center gap-0.5">{headlines.map((item,i)=><button key={item.id} type="button" onClick={()=>setSelected(i)} aria-label={t('Show highlight ','हाइलाइट दिखाएं ')+(i+1)} aria-current={selected===i?'true':undefined} className="flex h-7 w-5 shrink-0 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><span className={'block h-2.5 w-2.5 rounded-full transition-colors motion-reduce:transition-none '+(selected===i?'bg-white':'bg-white/45 hover:bg-white/75')}/></button>)}</div>
+                <div className="flex h-7 shrink-0 items-center gap-0.5">{headlines.map((item,i)=><button key={item.id} type="button" onClick={()=>requestNews(i)} aria-label={t('Show highlight ','हाइलाइट दिखाएं ')+(i+1)} aria-current={selected===i?'true':undefined} className="flex h-7 w-5 shrink-0 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><span className={'block h-2.5 w-2.5 rounded-full transition-colors motion-reduce:transition-none '+(selected===i?'bg-white':'bg-white/45 hover:bg-white/75')}/></button>)}</div>
                 <div className="flex shrink-0 items-center gap-1"><button type="button" onClick={()=>move(-1)} aria-label={t('Previous highlight','पिछली खबर')} className="flex h-7 w-7 items-center justify-center text-white hover:text-[#fed7aa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowLeft className="h-4 w-4"/></button><button type="button" onClick={()=>setPlaying(p=>!p)} aria-label={playing?t('Pause slideshow','स्लाइड शो रोकें'):t('Play slideshow','स्लाइड शो चलाएं')} className="h-7 w-7 shrink-0 text-xs font-bold text-white hover:text-[#fed7aa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">{playing?'Ⅱ':'▶'}</button><button type="button" onClick={()=>move(1)} aria-label={t('Next highlight','अगली खबर')} className="flex h-7 w-7 items-center justify-center text-white hover:text-[#fed7aa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowRight className="h-4 w-4"/></button></div>
               </div>
             </div>
