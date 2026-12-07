@@ -1,0 +1,29 @@
+name: Mobile current affairs feed validation
+on:
+  push:
+    branches: [feature/ksol-mobile-auth]
+    paths:
+      - 'scripts/generate_mobile_current_affairs.py'
+      - 'scripts/verify_mobile_current_affairs_feed.py'
+      - 'src/data/*CurrentAffairs.ts'
+      - '.github/workflows/mobile-current-affairs-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and generate feed from repository archive
+        run: |
+          python3 scripts/generate_mobile_current_affairs.py --self-test
+          python3 scripts/generate_mobile_current_affairs.py --output /tmp/ksol-mobile-feed
+          python3 scripts/verify_mobile_current_affairs_feed.py --feed /tmp/ksol-mobile-feed
+      - name: Upload review artifact only
+        uses: actions/upload-artifact@v4
+        with:
+          name: ksol-mobile-current-affairs-review
+          path: /tmp/ksol-mobile-feed/
+          retention-days: 3
+          if-no-files-found: error
