@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {teacherDashboardSummary} from '../src/lib/teacherDashboardModel';
+import {reviewedMaterialDocx} from '../src/lib/reviewedMaterialDocx';
+import type {MaterialReview} from '../src/lib/teacherMaterialReviewModel';
 import {materialDraftScopes,materialDraftFields,isOwnMaterialDraft} from '../src/lib/teacherMaterialDraftModel';
 import {isMaterialReview,isOwnMaterialReview,materialReviewNote,confirmedReviewId} from '../src/lib/teacherMaterialReviewModel';
 import type {TeacherSnapshot} from '../src/services/teacherManagement';
@@ -208,4 +210,20 @@ test('material review SQL is invoker-based, immutable and separate from publicat
  assert.match(sql,/status='pending' AND author_id<>auth\.uid\(\)/);
  assert.doesNotMatch(sql,/GRANT DELETE/);
  assert.doesNotMatch(sql,/INSERT INTO public\.study_materials/);
+});
+
+test('approved teacher notes produce a valid readable DOCX with escaped bilingual text',async()=>{
+ const row:MaterialReview={id:'11111111-1111-4111-8111-111111111112',draft_id:'11111111-1111-4111-8111-111111111113',author_id:userId,class_level:'10',subject:'History',chapter:'Chapter 1',title:'History & इतिहास',notes:'First <line>\nभारत का इतिहास',status:'approved',submitted_at:'2026-12-07',reviewed_by:'11111111-1111-4111-8111-111111111114',reviewed_at:'2026-12-08',review_note:'Verified by admin'};
+ const bytes=reviewedMaterialDocx(row);
+ assert.equal(new DataView(bytes.buffer).getUint32(0,true),0x04034b50);
+ const mammoth=await import('mammoth');
+ const extracted=await mammoth.extractRawText({buffer:Buffer.from(bytes)});
+ assert.ok(extracted.value.includes('History & इतिहास'));
+ assert.ok(extracted.value.includes('First <line>'));
+ assert.ok(extracted.value.includes('भारत का इतिहास'));
+ assert.throws(()=>reviewedMaterialDocx({...row,status:'pending'}));
+ assert.throws(()=>reviewedMaterialDocx({...row,notes:'  '}));
+ const ui=readFileSync('src/components/AdminStudyPresentations.tsx','utf8');
+ assert.ok(ui.includes('uploadPresentation(details,file,importedSource?false:autoPublish)'));
+ assert.ok(ui.includes('autoAvailable&&!importedSource'));
 });
