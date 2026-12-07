@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import online.krishansir.shared.auth.LoginScreen
+import online.krishansir.shared.auth.RegistrationEntry
 import online.krishansir.shared.auth.StudentSessionController
 import online.krishansir.shared.auth.TeacherSessionController
 import online.krishansir.shared.auth.TeacherPortal
@@ -191,9 +192,11 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     }
                                 } else if (page == Destination.TEACHER && teacherSession != null) {
                                     TeacherPortal(teacherSession,teacherBrowser)
+                                    RegistrationEntry(false)
                                 } else if (page == Destination.STUDENT || page == Destination.TEACHER) {
                                     LoginScreen(student = page == Destination.STUDENT, controller = if (page == Destination.STUDENT) studentSession else null,
                                         browser = if(page == Destination.STUDENT) studentBrowser else null)
+                                    RegistrationEntry(page == Destination.STUDENT)
                                     DashboardOverview(
                                         student = page == Destination.STUDENT,
                                         openStudy = { navigate(Destination.STUDY) },
