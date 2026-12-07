@@ -6,6 +6,7 @@ internal data class ExamSnapshot(val questions:List<ExamQuestion>,val draft:Serv
 internal object ExamSnapshotContract {
     fun questions(rows:JsonArray,language:String):List<ExamQuestion> {
         require(language in setOf("en","hi") && rows.size in 1..500)
+        val slots=mutableListOf<String>()
         val result=rows.map { entry ->
             val q=entry.jsonObject
             check(q.keys==setOf("id","prompt_en","prompt_hi","options_en","options_hi"))
@@ -21,11 +22,13 @@ internal object ExamSnapshotContract {
             val enOptions=options(q["options_en"]) ?: error("Invalid options")
             val hi=text(q["prompt_hi"],12000)
             val hiOptions=options(q["options_hi"])
-            if(language=="hi" && hi!=null && hiOptions?.size==enOptions.size)
-                ExamQuestion(id,hi,hiOptions)
-            else ExamQuestion(id,en,enOptions)
+            if(language=="hi" && hi!=null && hiOptions?.size==enOptions.size) {
+                slots.add("hi"); ExamQuestion(id,hi,hiOptions)
+            } else {
+                slots.add("en"); ExamQuestion(id,en,enOptions)
+            }
         }
         check(result.map { it.id }.distinct().size==result.size)
-        return result
+        return ReadingPassages.expand(result,slots)
     }
 }

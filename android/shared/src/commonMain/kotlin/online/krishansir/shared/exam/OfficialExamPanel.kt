@@ -156,7 +156,15 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit) {
                     LinearProgressIndicator(progress={state.answers.size.toFloat()/exam.questions.size},modifier=Modifier.fillMaxWidth())
                     key(position) {
                         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                            question.passage?.let { Text(it) }
+                            question.passage?.let { passage ->
+                                OutlinedCard(Modifier.fillMaxWidth()) {
+                                    Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                                        passage.split("\n\n").forEach { paragraph ->
+                                            Text(paragraph,style=MaterialTheme.typography.bodyMedium)
+                                        }
+                                    }
+                                }
+                            }
                             Text(question.prompt,style=MaterialTheme.typography.titleLarge)
                             Column(Modifier.selectableGroup()) {
                                 question.options.forEachIndexed { i,option ->
