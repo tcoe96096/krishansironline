@@ -19,7 +19,7 @@ export const AboutTeacher: React.FC = () => {
             <div className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
               <div className="relative aspect-4/3 sm:aspect-square w-full rounded-xl overflow-hidden bg-slate-200 shadow-xs border border-slate-200 group">
                 <img
-                  src={`${import.meta.env.BASE_URL}images/krishan-sir.png`}
+                  src={`${import.meta.env.BASE_URL}${import.meta.env.PROD?'images/ksol-teacher-optimized.webp':'images/krishan-sir.png'}`}
                   alt="Krishan Sir – TGT Social Science"
                   className="w-full h-full object-cover object-[24%_28%] group-hover:scale-105 transition-transform duration-300"
                   referrerPolicy="no-referrer"
@@ -132,7 +132,7 @@ export const AboutTeacher: React.FC = () => {
           <div className="bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 shadow-xl">
             <div className="relative aspect-16/9 sm:aspect-21/9 w-full">
               <img
-                src={`${import.meta.env.BASE_URL}images/krishan-sir.png`}
+                src={`${import.meta.env.BASE_URL}${import.meta.env.PROD?'images/ksol-teacher-optimized.webp':'images/krishan-sir.png'}`}
                 alt="Krishan Sir with Study Essentials and Educational Resources"
                 className="w-full h-full object-cover object-center"
                 referrerPolicy="no-referrer"
