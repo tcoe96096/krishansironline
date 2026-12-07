@@ -1,0 +1,108 @@
+package online.krishansir.shared.results
+
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.call.body
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.request.*
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.json.*
+import online.krishansir.shared.auth.MobileAuthConfig
+import online.krishansir.shared.auth.VerifiedStudentSession
+import online.krishansir.shared.auth.TeacherAccessContract
+
+internal data class ResultAttempt(val id: String, val testId: String, val status: String,
+    val startedAt: String, val score: Double?, val total: Double?)
+internal sealed interface ResultResponse<out T> {
+    data class Ok<T>(val value: T) : ResultResponse<T>
+    data object Unavailable : ResultResponse<Nothing>
+}
+
+/** Read-only student result adapter. No release, approval, generation or storage access. */
+internal class StudentResultClient(private val config: MobileAuthConfig, engine: HttpClientEngine,
+    private val session: VerifiedStudentSession) {
+    private val client = HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 20000; connectTimeoutMillis = 10000 }
+    }
+    private fun HttpRequestBuilder.auth() {
+        check(!session.isExpired())
+        header("apikey",config.publishableKey)
+        bearerAuth(session.accessToken)
+    }
+    private suspend fun <T> guarded(block: suspend () -> T): ResultResponse<T> = try {
+        check(!session.isExpired())
+        val value = block()
+        check(!session.isExpired())
+        ResultResponse.Ok(value)
+    } catch(e: CancellationException) { throw e }
+      catch(_: Exception) { ResultResponse.Unavailable }
+
+    suspend fun history(offset: Int = 0): ResultResponse<List<ResultAttempt>> = guarded {
+        check(offset in 0..100000)
+        val response = client.get(config.projectUrl + "/rest/v1/test_attempts") {
+            auth()
+            parameter("select","id,student_id,test_id,status,started_at,score,total_marks")
+            parameter("student_id","eq."+session.userId)
+            parameter("order","started_at.desc,id.asc")
+            parameter("limit",50)
+            parameter("offset",offset)
+        }
+        check(response.status.isSuccess())
+        val rows = Json.parseToJsonElement(response.bodyAsText()).jsonArray
+        check(rows.size <= 50)
+        val list = rows.map { element ->
+            val row = element.jsonObject
+            fun text(key: String) = row[key]?.jsonPrimitive?.takeIf { it.isString }?.contentOrNull
+                ?: error("Invalid row")
+            val id = text("id")
+            check(TeacherAccessContract.uuid.matches(id) && text("student_id") == session.userId)
+            val status = text("status")
+            check(status in setOf("in_progress","submitted","expired"))
+            val score = row["score"]?.jsonPrimitive?.doubleOrNull
+            val total = row["total_marks"]?.jsonPrimitive?.doubleOrNull
+            val validScore = status == "submitted" && score != null && total != null &&
+                score.isFinite() && total.isFinite() && total > 0 && score in 0.0..total
+            ResultAttempt(id,text("test_id"),status,text("started_at"),
+                if(validScore) score else null,if(validScore) total else null)
+        }
+        check(list.map { it.id }.distinct().size == list.size)
+        list
+    }
+
+    private suspend fun version(attemptId: String): Int? {
+        check(TeacherAccessContract.uuid.matches(attemptId))
+        val response = client.post(config.projectUrl + "/rest/v1/rpc/ksol_my_released_result_version") {
+            auth()
+            contentType(ContentType.Application.Json)
+            setBody(buildJsonObject { put("p_attempt_id",attemptId) }.toString())
+        }
+        check(response.status.isSuccess())
+        val value = Json.parseToJsonElement(response.bodyAsText())
+        if(value == JsonNull) return null
+        return value.jsonPrimitive.takeUnless { it.isString }?.intOrNull?.takeIf { it > 0 }
+            ?: error("Invalid version")
+    }
+
+    suspend fun releasedVersion(attemptId: String): ResultResponse<Int?> = guarded { version(attemptId) }
+
+    /** Fresh release check, then authorized Edge Function. Bytes stay in memory. */
+    suspend fun pdf(attemptId: String): ResultResponse<ByteArray> = guarded {
+        val current = checkNotNull(version(attemptId))
+        val response = client.post(config.projectUrl + "/functions/v1/ksol-result-pdf-download") {
+            auth()
+            contentType(ContentType.Application.Json)
+            setBody(buildJsonObject { put("attemptId",attemptId); put("expectedVersion",current) }.toString())
+        }
+        check(response.status.isSuccess())
+        check(response.contentType()?.withoutParameters() == ContentType.Application.Pdf)
+        check((response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0) <= 10485760)
+        val bytes = response.body<ByteArray>()
+        check(bytes.size in 8..10485760 && bytes.copyOfRange(0,5).contentEquals("%PDF-".encodeToByteArray()))
+        bytes
+    }
+    fun close() = client.close()
+}

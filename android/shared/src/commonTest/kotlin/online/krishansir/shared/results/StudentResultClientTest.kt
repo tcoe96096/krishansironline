@@ -1,0 +1,47 @@
+package online.krishansir.shared.results
+
+import io.ktor.client.engine.mock.*
+import io.ktor.http.*
+import kotlinx.coroutines.test.runTest
+import online.krishansir.shared.auth.MobileAuthConfig
+import online.krishansir.shared.auth.VerifiedStudentSession
+import kotlin.time.TimeSource
+import kotlin.time.Duration.Companion.seconds
+import kotlin.test.*
+
+class StudentResultClientTest {
+    private val student = "11111111-1111-4111-8111-111111111111"
+    private val attempt = "22222222-2222-4222-8222-222222222222"
+    private fun client(engine: MockEngine) = StudentResultClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),engine,
+        VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+3600.seconds))
+    @Test fun unreleasedResultDoesNotRequestPdf() = runTest {
+        var calls = 0
+        val api = client(MockEngine { req ->
+            calls++
+            assertTrue(req.url.encodedPath.endsWith("ksol_my_released_result_version"))
+            respond("null")
+        })
+        try { assertIs<ResultResponse.Unavailable>(api.pdf(attempt)); assertEquals(1,calls) }
+        finally { api.close() }
+    }
+    @Test fun rejectsForeignHistory() = runTest {
+        val api = client(MockEngine { req ->
+            assertEquals("eq."+student,req.url.parameters["student_id"])
+            respond("""[{"id":"$attempt","student_id":"other","test_id":"test","status":"submitted","started_at":"2026-12-07","score":2,"total_marks":4}]""")
+        })
+        try { assertIs<ResultResponse.Unavailable>(api.history()) }
+        finally { api.close() }
+    }
+    @Test fun authorizedVersionThenPdf() = runTest {
+        val api = client(MockEngine { req ->
+            assertEquals("Bearer fixture",req.headers[HttpHeaders.Authorization])
+            when(req.url.encodedPath.substringAfterLast('/')) {
+                "ksol_my_released_result_version" -> respond("1")
+                "ksol-result-pdf-download" -> respond("%PDF-fixture",headers=headersOf(HttpHeaders.ContentType,"application/pdf"))
+                else -> error("Unexpected endpoint")
+            }
+        })
+        try { assertIs<ResultResponse.Ok<ByteArray>>(api.pdf(attempt)) }
+        finally { api.close() }
+    }
+}
