@@ -30,6 +30,8 @@ import online.krishansir.shared.results.ResultPdfRenderer
 import online.krishansir.shared.results.NativePdfRasterizer
 import online.krishansir.shared.results.NativePdfExporter
 import online.krishansir.shared.results.RasterizedPdfRenderer
+import online.krishansir.shared.notifications.NotificationCenter
+import online.krishansir.shared.notifications.StudentNotificationClient
 
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
@@ -39,7 +41,8 @@ private enum class Destination(val label: String, val description: String) {
     PROFILE("Profile", "Student and teacher accounts"),
     STUDENT("Student portal", "Student dashboard and learning progress"),
     TEACHER("Teacher portal", "Teacher dashboard and assigned classes"),
-    RESULTS("Results", "Scorecards and result PDFs")
+    RESULTS("Results", "Scorecards and result PDFs"),
+    NOTIFICATIONS("Notifications", "Announcements and learning updates")
 }
 private val tabs = listOf(Destination.HOME, Destination.STUDY, Destination.TESTS, Destination.CURRENT, Destination.PROFILE)
 
@@ -90,13 +93,14 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
 internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int, studentSession: StudentSessionController?,
     catalog: PublicCatalogClient? = null, studyPages: StudyPageClient? = null,
     resultsFactory: ((VerifiedStudentSession) -> StudentResultClient)? = null,
-    pdfRenderer: ResultPdfRenderer? = null, pdfExporter: NativePdfExporter? = null) {
+    pdfRenderer: ResultPdfRenderer? = null, pdfExporter: NativePdfExporter? = null,
+    notificationsFactory: ((VerifiedStudentSession) -> StudentNotificationClient)? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
     val dark = when (theme) { "Dark" -> true; "Light" -> false; else -> isSystemInDarkTheme() }
     val activeTab = when(page) {
-        Destination.STUDENT, Destination.TEACHER, Destination.RESULTS -> Destination.PROFILE
+        Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS -> Destination.PROFILE
         else -> page
     }
     val navigate: (Destination) -> Unit = { selected = it.name }
@@ -111,6 +115,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
             topBar = {
                 TopAppBar(
                     title = { Text("KSOL", style = MaterialTheme.typography.titleLarge) },
+                    actions = { TextButton(onClick = { navigate(Destination.NOTIFICATIONS) }) { Text("Notifications") } },
                     navigationIcon = {
                         if (page != Destination.HOME) TextButton(onClick = { navigate(Destination.HOME) }) { Text("Back") }
                     }
@@ -166,7 +171,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 Text(page.label, style = MaterialTheme.typography.headlineMedium)
                                 Text(page.description, style = MaterialTheme.typography.bodyLarge)
                                 if (page == Destination.PROFILE) {
-                                    listOf(Destination.STUDENT, Destination.TEACHER, Destination.RESULTS).forEach { item ->
+                                    listOf(Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS).forEach { item ->
                                         OutlinedButton(onClick = { navigate(item) }, modifier = Modifier.fillMaxWidth()) { Text(item.label) }
                                     }
                                     Text("Appearance", style = MaterialTheme.typography.titleMedium)
@@ -190,6 +195,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     ExamPracticePreview(catalog)
                                 } else if (page == Destination.RESULTS) {
                                     ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { navigate(Destination.STUDENT) }
+                                } else if (page == Destination.NOTIFICATIONS) {
+                                    NotificationCenter(studentSession, notificationsFactory) { navigate(Destination.STUDENT) }
                                 } else {
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

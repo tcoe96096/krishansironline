@@ -1,0 +1,87 @@
+package online.krishansir.shared.notifications
+
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.request.*
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.json.*
+import online.krishansir.shared.auth.*
+
+internal data class StudentNotice(val id: String,val title: Map<String,String>,val body: Map<String,String>,
+    val source: String,val priority: String,val publishedAt: String,val read: Boolean)
+internal sealed interface NoticeResponse {
+    data class Loaded(val items: List<StudentNotice>) : NoticeResponse
+    data object Unavailable : NoticeResponse
+}
+
+/** Read-only student inbox. Server RLS is authoritative for class, schedule and expiry. */
+internal class StudentNotificationClient(private val config: MobileAuthConfig,engine: HttpClientEngine,
+    private val session: VerifiedStudentSession) {
+    private val client = HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
+    }
+    private fun HttpRequestBuilder.auth() {
+        check(!session.isExpired())
+        header("apikey",config.publishableKey)
+        bearerAuth(session.accessToken)
+    }
+    private fun JsonObject.text(key: String,max: Int) = this[key]?.jsonPrimitive?.takeIf { it.isString }?.contentOrNull
+        ?.takeIf { it.length in 1..max } ?: error("Invalid notification")
+    private fun localized(value: JsonElement?,max: Int): Map<String,String> =
+        (value as? JsonObject ?: error("Invalid text")).entries.filter { it.key in setOf("en","hi") }
+            .associate { (key,entry) ->
+                key to (entry.jsonPrimitive.takeIf { it.isString }?.contentOrNull?.takeIf { it.length <= max }
+                    ?: error("Invalid localized text"))
+            }
+    suspend fun load(): NoticeResponse = try {
+        val response = client.get(config.projectUrl+"/rest/v1/student_notifications") {
+            auth()
+            parameter("select","id,title,body,source_type,published_at,priority")
+            parameter("order","published_at.desc,id.asc")
+            parameter("limit",50)
+        }
+        check(response.status.isSuccess())
+        val rows = Json.parseToJsonElement(response.bodyAsText()).jsonArray
+        check(rows.size <= 50)
+        val notices = rows.map { element ->
+            val row = element.jsonObject
+            val id = row.text("id",36)
+            check(TeacherAccessContract.uuid.matches(id))
+            val source = row.text("source_type",30)
+            val priority = row.text("priority",15)
+            check(source in setOf("manual","notice","test","material","question"))
+            check(priority in setOf("normal","important","urgent"))
+            StudentNotice(id,localized(row["title"],2000),localized(row["body"],12000),source,priority,
+                row.text("published_at",80),false)
+        }
+        check(notices.map { it.id }.distinct().size == notices.size)
+        val readIds = if(notices.isEmpty()) emptySet() else {
+            val receipts = client.get(config.projectUrl+"/rest/v1/student_notification_reads") {
+                auth()
+                parameter("select","notification_id,student_id")
+                parameter("student_id","eq."+session.userId)
+                parameter("notification_id","in.("+notices.joinToString(",") { it.id }+")")
+                parameter("limit",50)
+            }
+            check(receipts.status.isSuccess())
+            val reads = Json.parseToJsonElement(receipts.bodyAsText()).jsonArray
+            check(reads.size <= notices.size)
+            reads.map { element ->
+                val row = element.jsonObject
+                check(row.text("student_id",36) == session.userId)
+                val id = row.text("notification_id",36)
+                check(notices.any { it.id == id })
+                id
+            }.toSet()
+        }
+        check(!session.isExpired())
+        NoticeResponse.Loaded(notices.map { it.copy(read = it.id in readIds) })
+    } catch(e: CancellationException) { throw e }
+      catch(_: Exception) { NoticeResponse.Unavailable }
+    fun close() = client.close()
+}
