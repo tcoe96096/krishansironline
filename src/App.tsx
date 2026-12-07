@@ -129,27 +129,6 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const [importantPeriod,setImportantPeriod]=useState<1|7>(7);
   useEffect(()=>{
     let active=true;
-    void Promise.all([import('./data/dailyCurrentAffairs'),import('./data/automaticCurrentAffairs')]).then(([reviewed,automatic])=>{
-      if(!active)return;
-      const today=new Date(Date.now()+330*60000).toISOString().slice(0,10);
-      const start=new Date(new Date(today+'T00:00:00Z').getTime()-6*86400000).toISOString().slice(0,10);
-      const weighted: {row:HomeHubHeadline;score:number}[]=[];
-      const preferred=new Set(['Haryana State','Constitution & Polity','International','Economy','Education & Science','Government Schemes','Reports & Indices','Appointments & Obituaries','Awards & Honours','Environment','Sports','Important Days']);
-      for(const [rows,curated] of [[reviewed.DAILY_AFFAIRS,true],[automatic.AUTOMATIC_AFFAIRS,false]] as const){
-        for(const row of rows){
-          if(row.date<start||row.date>today||!row.sourceUrl||!row.title?.en&&!row.title?.hi)continue;
-          const score=(curated?4:0)+(preferred.has(row.category)?3:0);
-          weighted.push({row,score});
-        }
-      }
-      weighted.sort((a,b)=>b.score-a.score||b.row.date.localeCompare(a.row.date)||a.row.id.localeCompare(b.row.id));
-      setImportantRows(weighted.map(x=>x.row));
-    }).catch(()=>{}).finally(()=>{if(active)setImportantLoaded(true);});
-    return()=>{active=false;};
-  },[]);
-
-  useEffect(()=>{
-    let active=true;
     const controller=new AbortController();
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setPlaying(false);
     const load=async()=>{
@@ -159,21 +138,21 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
         if(!res.ok)throw new Error('Highlights unavailable');
         const feed=await res.json();
         if(!Array.isArray(feed.items)||!feed.items.length)throw new Error('No highlights');
-        if(active)setHeadlines(feed.items.slice(0,5));
+        if(active){setHeadlines(feed.items.slice(0,5));setImportantRows(Array.isArray(feed.importantItems)?feed.importantItems:[]);}
       }catch{
         if(!active)return;
         try{
-          const [reviewed,automatic]=await Promise.all([import('./data/dailyCurrentAffairs'),import('./data/automaticCurrentAffairs')]);
+          const reviewed=await import('./data/dailyCurrentAffairs');
           const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
           const seen=new Set<string>();
-          const rows=[...reviewed.DAILY_AFFAIRS,...automatic.AUTOMATIC_AFFAIRS].filter(item=>item.date<=today).sort((a,b)=>b.date.localeCompare(a.date)).filter(item=>{const key=item.sourceUrl.replace(/\/$/,'');if(seen.has(key))return false;seen.add(key);return true;});
+          const rows=[...reviewed.DAILY_AFFAIRS].filter(item=>item.date<=today).sort((a,b)=>b.date.localeCompare(a.date)).filter(item=>{const key=item.sourceUrl.replace(/\/$/,'');if(seen.has(key))return false;seen.add(key);return true;});
           const featured:HomeHubHeadline[]=[];
           const latest=rows[0]?.date;
           for(const item of rows.filter(item=>item.date===latest)){if(!featured.some(row=>row.category===item.category))featured.push(item);if(featured.length===5)break;}
           for(const item of rows){if(featured.length>=5)break;if(!featured.some(row=>row.id===item.id))featured.push(item);}
-          if(active)setHeadlines(featured);
+          if(active){setHeadlines(featured);setImportantRows(rows);}
         }catch{/* The hub links remain usable. */}
-      }finally{if(active)setLoaded(true);}
+      }finally{if(active){setLoaded(true);setImportantLoaded(true);}}
     };
     void load();
     return()=>{active=false;controller.abort();};
