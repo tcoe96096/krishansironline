@@ -89,6 +89,10 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
         }
     }
     companion object {
+        suspend fun startFromServer(api:ExamDraftClient,testId:String,language:String="en"):ExamSyncController? {
+            val started=(api.startWithSnapshot(testId,language) as? ExamRpcResult.Ok)?.value ?: return null
+            return fromDraft(api,started.attempt,started.snapshot.questions,started.snapshot.draft)
+        }
         suspend fun resumeFromServer(api:ExamDraftClient,attempt:ExamAttemptRef,language:String="en"): ExamSyncController? {
             val snapshot=(api.snapshot(attempt,language) as? ExamRpcResult.Ok)?.value ?: return null
             return fromDraft(api,attempt,snapshot.questions,snapshot.draft)

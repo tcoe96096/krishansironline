@@ -10,7 +10,7 @@ declare
   d ksol_exam_private.attempt_drafts%rowtype;
   q jsonb; projected jsonb:='[]'::jsonb;
   en jsonb; hi jsonb; p_en text; p_hi text; qid text;
-  now_at timestamptz;
+  now_at timestamptz; ids text[]:=array[]::text[];
 begin
   if auth.uid() is null or not public.student_account_is_eligible(auth.uid()) then
     raise exception 'Not eligible' using errcode='42501';
@@ -33,8 +33,12 @@ begin
       or p_en is null or length(p_en) not between 1 and 12000
       or jsonb_typeof(en) is distinct from 'array' then raise exception 'Invalid question'; end if;
     if jsonb_array_length(en) not between 2 and 8 or exists(
-      select 1 from jsonb_array_elements(en) x where jsonb_typeof(x)<>'string' or length(x#>>'{}') not between 1 and 4000
+      select 1 from jsonb_array_elements(en) x where jsonb_typeof(x)<>'string' or length(btrim(x#>>'{}')) not between 1 and 4000
     ) then raise exception 'Invalid options'; end if;
+    if btrim(qid)='' or btrim(p_en)='' or qid=any(ids) then raise exception 'Invalid or duplicate question'; end if;
+    ids:=array_append(ids,qid);
+    -- Separate passages require an explicit verified schema before mobile start.
+    if q ? 'passage' or q ? 'passageText' or q ? 'passage_id' then raise exception 'Unsupported separate passage'; end if;
     -- Rebuild each field, never return the original question object.
     -- Hindi is optional, but its option positions must align.
     if jsonb_typeof(hi) is distinct from 'array' then hi:=null;
@@ -47,6 +51,7 @@ begin
       'id',qid,'prompt_en',p_en,'prompt_hi',p_hi,'options_en',en,'options_hi',hi
     ));
   end loop;
+  if octet_length(projected::text)>750000 then raise exception 'Snapshot too large'; end if;
   now_at:=clock_timestamp();
   if now_at>=a.expires_at then raise exception 'No active attempt' using errcode='42501'; end if;
   return jsonb_build_object('attempt_id',a.id,'test_id',a.test_id,'expires_at',a.expires_at,

@@ -18,6 +18,7 @@ import kotlin.time.TimeSource
 import kotlin.time.Instant
 import kotlin.time.ExperimentalTime
 
+internal data class StartedExam(val attempt: ExamAttemptRef,val snapshot: ExamSnapshot)
 internal data class ExamAttemptRef(val id: String, val testId: String, val expiresAt: String)
 internal data class ServerDraft(val answers: Map<Int,Int>, val revision: Long, val remaining: Duration)
 internal data class ServerExamResult(val attemptId: String, val status: String, val score: Double?, val total: Double?)
@@ -168,6 +169,21 @@ internal class ExamDraftClient(private val config: MobileAuthConfig, engine: Htt
         val sent=TimeSource.Monotonic.markNow()
         val row=rpc("ksol_read_mobile_exam_snapshot",buildJsonObject { put("p_attempt_id",attempt.id) })
         check(row.str("attempt_id")==attempt.id && row.str("test_id")==attempt.testId)
+        ExamRpcResult.Ok(parseSnapshot(row,attempt,language,sent))
+    }
+    /** Atomic start and snapshot; no fallback to legacy start and no automatic retry. */
+    suspend fun startWithSnapshot(testId:String,language:String="en"):ExamRpcResult<StartedExam> = guarded {
+        check(testId.isNotBlank() && testId.length<=200 && language in setOf("en","hi"))
+        val sent=TimeSource.Monotonic.markNow()
+        val row=rpc("ksol_start_mobile_exam",buildJsonObject { put("p_test_id",testId) })
+        val id=row.str("attempt_id")
+        check(TeacherAccessContract.uuid.matches(id) && row.str("test_id")==testId)
+        val attempt=ExamAttemptRef(id,testId,row.str("expires_at"))
+        ExamRpcResult.Ok(StartedExam(attempt,parseSnapshot(row,attempt,language,sent)))
+    }
+    private fun parseSnapshot(row:JsonObject,attempt:ExamAttemptRef,language:String,sent:kotlin.time.TimeMark):ExamSnapshot {
+        check(row.keys==setOf("attempt_id","test_id","expires_at","server_now","revision","answers","questions"))
+        check(row.str("attempt_id")==attempt.id && row.str("test_id")==attempt.testId)
         val expiry=Instant.parse(row.str("expires_at"))
         check(expiry==Instant.parse(attempt.expiresAt))
         val remaining=(expiry-Instant.parse(row.str("server_now"))-sent.elapsedNow()).coerceAtLeast(Duration.ZERO)
@@ -180,7 +196,7 @@ internal class ExamDraftClient(private val config: MobileAuthConfig, engine: Htt
                 i to option
             }
         }.toMap()
-        ExamRpcResult.Ok(ExamSnapshot(questions,ServerDraft(answers,row.rev(),remaining)))
+        return ExamSnapshot(questions,ServerDraft(answers,row.rev(),remaining))
     }
     /** List existing attempts only; no attempt is created by this query. */
     suspend fun activeAttempts(): ExamRpcResult<List<ExamAttemptRef>> = guarded {

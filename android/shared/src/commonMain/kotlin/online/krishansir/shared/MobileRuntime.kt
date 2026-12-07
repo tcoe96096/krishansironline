@@ -17,8 +17,10 @@ internal class MobileRuntime(
     private val config: MobileAuthConfig,
     private val engine: () -> HttpClientEngine,
     enableNews: Boolean = false,
-    enableOfficialResume: Boolean = false
+    enableOfficialResume: Boolean = false,
+    val enableOfficialStart: Boolean = false
 ) {
+    init { require(!enableOfficialStart || enableOfficialResume) }
     private val auth = StudentAuthClient(config,engine())
     private val studentExchange = GoogleCodeExchangeClient(config,engine())
     val students = StudentSessionController(auth,GooglePkceFlow(config),studentExchange)
@@ -78,6 +80,7 @@ internal fun ConfiguredKsolApp(
             studentBrowser = studentBrowser,
             profileFactory = runtime.profiles,
             examFactory = runtime.exams,
+            allowOfficialStart = runtime.enableOfficialStart,
             catalog = runtime.catalog,
             studyPages = runtime.studyPages,
             resultsFactory = runtime.results,

@@ -16,11 +16,12 @@ import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import online.krishansir.shared.auth.*
+import online.krishansir.shared.catalog.*
 
-/** Optional isolated integration. Does not start a new official attempt. */
+/** Optional isolated integration. New starts require a separate explicit gate. */
 @Composable
 internal fun OfficialExamPanel(students:StudentSessionController?,
-    factory:((VerifiedStudentSession)->ExamDraftClient)?) {
+    factory:((VerifiedStudentSession)->ExamDraftClient)?,catalog:PublicCatalogClient?=null,allowStart:Boolean=false) {
     if(students==null || factory==null) return
     val auth by students.state.collectAsState()
     var verified by remember(students) { mutableStateOf<VerifiedStudentSession?>(null) }
@@ -49,7 +50,7 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
         var language by remember { mutableStateOf("en") }
         LaunchedEffect(api,refresh) { attempts=null; attempts=api.activeAttempts() }
         Text("Resume existing official exam",style=MaterialTheme.typography.titleLarge)
-        Text("New official attempts are not enabled in this build. Server time continues when you leave.")
+        Text(if(allowStart) "The server enforces eligibility and attempt limits. Time continues when you leave." else "New official attempts are not enabled in this build. Server time continues when you leave.")
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             FilterChip(selected=language=="en",onClick={language="en"},enabled=!opening,label={Text("English")})
             FilterChip(selected=language=="hi",onClick={language="hi"},enabled=!opening,label={Text("हिंदी")})
@@ -74,6 +75,37 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
         }
         if(error) Text("Snapshot unavailable or deadline passed. Check your results on the website.")
         TextButton(enabled=!opening,onClick={refresh++}) { Text("Refresh attempts") }
+        if(allowStart && catalog!=null) {
+            var tests by remember(catalog) { mutableStateOf<CatalogResult<TestItem>?>(null) }
+            var selected by remember { mutableStateOf<TestItem?>(null) }
+            var uncertain by remember { mutableStateOf(false) }
+            LaunchedEffect(catalog,refresh) { tests=null;tests=catalog.tests() }
+            Text("Start a published test",style=MaterialTheme.typography.titleMedium)
+            when(val list=tests) {
+                null -> CircularProgressIndicator()
+                CatalogResult.Unavailable -> Text("Test catalogue unavailable.")
+                is CatalogResult.Loaded -> list.items.forEach { test ->
+                    OutlinedButton(enabled=!opening&&!uncertain&&open==null,onClick={selected=test},modifier=Modifier.fillMaxWidth()) {
+                        Text((if(language=="hi") test.titleHi else test.titleEn)+" · "+test.durationMinutes+" min")
+                    }
+                }
+            }
+            if(uncertain) Text("Start could not be confirmed. Refresh attempts or check the website before starting again.",color=MaterialTheme.colorScheme.error)
+            selected?.let { test ->
+                AlertDialog(onDismissRequest={selected=null},title={Text("Start official examination?")},
+                    text={Text("The server timer may begin immediately. Attempt limits apply.")},
+                    confirmButton={TextButton(onClick={
+                        selected=null;opening=true;error=false
+                        scope.launch {
+                            try {
+                                open=ExamSyncController.startFromServer(api,test.id,language)
+                                uncertain=open==null
+                                if(uncertain) refresh++
+                            } finally { opening=false }
+                        }
+                    }) { Text("Start") }},dismissButton={TextButton(onClick={selected=null}) { Text("Cancel") }})
+            }
+        }
         open?.let { exam -> OfficialExamDialog(exam) { open=null;refresh++ } }
     }
 }

@@ -110,7 +110,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     pushStore: PushPreferenceStore? = null, currentAffairs: CurrentAffairsClient? = null,
     teacherSession: TeacherSessionController? = null, teacherBrowser: GoogleBrowserHandoff? = null, studentBrowser: GoogleBrowserHandoff? = null,
     profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null,
-    examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null) {
+    examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null,
+    allowOfficialStart: Boolean = false) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
@@ -214,7 +215,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.STUDY && catalog != null && studyPages != null) {
                                     StudyLibrary(catalog, studyPages)
                                 } else if (page == Destination.TESTS) {
-                                    OfficialExamPanel(studentSession,examFactory)
+                                    OfficialExamPanel(studentSession,examFactory,catalog,allowOfficialStart)
                                     ExamPracticePreview(catalog)
                                 } else if (page == Destination.CURRENT) {
                                     CurrentAffairsScreen(currentAffairs)
