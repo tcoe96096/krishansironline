@@ -25,3 +25,6 @@ Existing website uses Google sign-in and teacher_v2_snapshot(p_user_id). The mob
 
 ## Google PKCE preparation (review-only)
 Native Android SecureRandom/SHA-256 and iOS SecRandomCopyBytes/CryptoKit produce independent verifier and nonce. Shared flow constructs Supabase Google authorize URL (S256), binds target role and callback nonce, uses a five-minute monotonic deadline, rejects foreign/duplicate/fragment callbacks and consumes a valid code once. Callback path is a proposed HTTPS route, not configured or published. Code exchange, provider identity verification, verified App Links/Universal Links, callback preservation and Supabase allowlist integration must be tested before activation. Do not log URL or tokens. No production redirect or database change.
+
+## Google code exchange (review-only)
+Added PKCE token exchange adapter with server user identity, verified Google identity, exact student lifecycle or approved teacher snapshot, expiry, and best-effort local revocation on denial. Synthetic mock tests; no browser launch, platform entrypoint, live token storage or production configuration. See android/MOBILE-AUTH-LINKS.md for verified links prerequisites.

@@ -5,6 +5,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.AtomicFile
 import java.io.File
+import java.io.FileNotFoundException
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -56,8 +57,12 @@ internal class SecureSessionVault(context: Context) {
     /** Missing state is null; corruption or key failure throws, never unlocks a session. */
     @Synchronized
     fun read(): ByteArray? {
-        if (!file.exists()) return null
-        val bytes = file.openRead().use { input ->
+        val inputStream = try { file.openRead() } catch (e: FileNotFoundException) {
+            val base = file.baseFile
+            if (base.exists() || File(base.path + ".bak").exists() || File(base.path + ".new").exists()) throw e
+            return null
+        }
+        val bytes = inputStream.use { input ->
             val result = ByteArray(1 + 12 + 32768 + 16 + 1)
             var offset = 0
             while (offset < result.size) {
@@ -80,6 +85,7 @@ internal class SecureSessionVault(context: Context) {
     fun clear() {
         store.deleteEntry(alias)
         file.delete()
-        check(!file.exists())
+        val base = file.baseFile
+        check(!base.exists() && !File(base.path + ".bak").exists() && !File(base.path + ".new").exists())
     }
 }

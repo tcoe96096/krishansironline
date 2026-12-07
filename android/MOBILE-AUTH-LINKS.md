@@ -1,0 +1,6 @@
+# Verified mobile OAuth links — activation checklist
+Proposed exact route: https://krishansir.online/mobile-auth/callback (not deployed).
+Android: choose final release signing certificate, obtain SHA-256 fingerprint, publish /.well-known/assetlinks.json for online.krishansir.app, use autoVerify HTTPS intent filter restricted to callback path, verify with adb app links commands on physical device. Debug signing must not be trusted on production domain.
+iOS: obtain actual Apple Team ID and signed app capability, publish /.well-known/apple-app-site-association with exact app identifier and callback path, configure associated domains entitlement and validate signed device flow. Simulator is not a substitute.
+Supabase: isolated project allowlist for exact callback path and nonce query handling; verify Google provider, test PKCE code exchange and reject wrong account/role, expired/replayed/foreign callback. Never use broad wildcard redirects. Preserve current website OAuth routes.
+Until all checks succeed do not publish association files, add production redirect allowlists, enable Google UI, or log callback URLs. Review whether GitHub Pages can serve both files without redirection. Code exchange is memory-only and has no platform binding. Secure vault restore/refresh and logout integration remain separate gates. Apple signing/team details not yet supplied.
