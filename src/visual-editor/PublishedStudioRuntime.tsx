@@ -213,7 +213,9 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
     node.style.marginBottom = pixels(style.marginBottom, 120);
     node.style.borderRadius = pixels(style.borderRadius, 48);
     node.style.textAlign = ['left','center','right','justify'].includes(style.textAlign) ? style.textAlign : 'left';
-    if (style.width > 0) node.style.width = pixels(style.width, 1400);
+    // Preserve the chosen desktop width without allowing a published override
+    // to exceed the available parent width on a smaller viewport.
+    if (style.width > 0) node.style.width = 'min(100%, ' + pixels(style.width, 1400) + ')';
     if (style.minHeight > 0) node.style.minHeight = pixels(style.minHeight, 700);
     if (/^(300|400|500|600|700|800|900)$/.test(style.fontWeight)) node.style.fontWeight = style.fontWeight;
     applyStudioEffects(node, style.effects);
