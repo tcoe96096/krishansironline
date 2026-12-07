@@ -18,6 +18,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import online.krishansir.shared.auth.LoginScreen
 import online.krishansir.shared.auth.RegistrationEntry
+import online.krishansir.shared.auth.StudentProfilePanel
+import online.krishansir.shared.auth.StudentProfileClient
 import online.krishansir.shared.auth.StudentSessionController
 import online.krishansir.shared.auth.TeacherSessionController
 import online.krishansir.shared.auth.TeacherPortal
@@ -104,7 +106,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     pdfRenderer: ResultPdfRenderer? = null, pdfExporter: NativePdfExporter? = null,
     notificationsFactory: ((VerifiedStudentSession) -> StudentNotificationClient)? = null,
     pushStore: PushPreferenceStore? = null, currentAffairs: CurrentAffairsClient? = null,
-    teacherSession: TeacherSessionController? = null, teacherBrowser: GoogleBrowserHandoff? = null, studentBrowser: GoogleBrowserHandoff? = null) {
+    teacherSession: TeacherSessionController? = null, teacherBrowser: GoogleBrowserHandoff? = null, studentBrowser: GoogleBrowserHandoff? = null,
+    profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
@@ -196,6 +199,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.STUDENT || page == Destination.TEACHER) {
                                     LoginScreen(student = page == Destination.STUDENT, controller = if (page == Destination.STUDENT) studentSession else null,
                                         browser = if(page == Destination.STUDENT) studentBrowser else null)
+                                    if(page == Destination.STUDENT) StudentProfilePanel(studentSession,profileFactory)
                                     RegistrationEntry(page == Destination.STUDENT)
                                     DashboardOverview(
                                         student = page == Destination.STUDENT,

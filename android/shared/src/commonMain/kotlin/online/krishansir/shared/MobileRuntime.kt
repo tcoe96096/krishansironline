@@ -30,6 +30,10 @@ internal class MobileRuntime(
         check(!session.isExpired())
         StudentResultClient(config,engine(),session)
     }
+    val profiles: (VerifiedStudentSession)->StudentProfileClient = { session ->
+        check(!session.isExpired())
+        StudentProfileClient(config,engine(),session)
+    }
     val notifications: (VerifiedStudentSession) -> StudentNotificationClient = { session ->
         check(!session.isExpired())
         StudentNotificationClient(config,engine(),session)
@@ -66,6 +70,7 @@ internal fun ConfiguredKsolApp(
             teacherSession = runtime.teachers,
             teacherBrowser = teacherBrowser,
             studentBrowser = studentBrowser,
+            profileFactory = runtime.profiles,
             catalog = runtime.catalog,
             studyPages = runtime.studyPages,
             resultsFactory = runtime.results,
