@@ -66,6 +66,11 @@ internal class TeacherSessionController(
             throw e
         }
     }
+    suspend fun cancelPendingBrowser() = lock.withLock {
+        if(mutable.value == TeacherSessionState.Waiting || mutable.value == TeacherSessionState.Busy) {
+            clear()
+        }
+    }
     suspend fun refresh(): Boolean = lock.withLock {
         val current = session ?: return@withLock false
         if(current.isExpired()) { clear(); return@withLock false }

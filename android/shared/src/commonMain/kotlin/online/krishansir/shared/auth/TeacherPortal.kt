@@ -9,7 +9,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
-internal fun TeacherPortal(controller: TeacherSessionController?) {
+internal fun TeacherPortal(controller: TeacherSessionController?, browser: GoogleBrowserHandoff? = null) {
     if(controller == null) {
         Text("Teacher login is not connected in this development build.")
         Text("Google identity and KSOL teacher approval are checked separately.")
@@ -18,6 +18,7 @@ internal fun TeacherPortal(controller: TeacherSessionController?) {
     val state by controller.state.collectAsState()
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
+    var browserFailed by remember { mutableStateOf(false) }
     LaunchedEffect(controller,state is TeacherSessionState.Approved) {
         if(state is TeacherSessionState.Approved) {
             while(controller.hasSession()) { delay(1000L) }
@@ -57,6 +58,16 @@ internal fun TeacherPortal(controller: TeacherSessionController?) {
         TeacherSessionState.Busy -> CircularProgressIndicator()
         TeacherSessionState.Denied -> Text("Teacher access not approved.")
         TeacherSessionState.Unavailable -> Text("Teacher verification unavailable.")
-        TeacherSessionState.SignedOut -> Text("Google sign-in is not enabled in this build.")
+        TeacherSessionState.SignedOut -> Text(if(browser == null) "Google sign-in is not enabled in this build." else "Use your verified Google account.")
+    }
+    if(browser != null && state !is TeacherSessionState.Approved && state != TeacherSessionState.Waiting && state != TeacherSessionState.Busy) {
+        Button(enabled=!busy,modifier=Modifier.fillMaxWidth(),onClick={
+            busy=true; browserFailed=false
+            scope.launch {
+                try { browserFailed = !controller.signInWithBrowser(browser) }
+                finally { busy=false }
+            }
+        }) { Text("Continue with Google") }
+        if(browserFailed) Text("Sign-in was not completed.",style=MaterialTheme.typography.bodySmall)
     }
 }

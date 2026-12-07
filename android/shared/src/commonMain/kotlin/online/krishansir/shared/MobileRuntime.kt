@@ -53,13 +53,15 @@ internal fun ConfiguredKsolApp(
     backRequest: Int = 0,
     rasterizer: NativePdfRasterizer? = null,
     exporter: NativePdfExporter? = null,
-    pushStore: PushPreferenceStore? = null
+    pushStore: PushPreferenceStore? = null,
+    teacherBrowser: GoogleBrowserHandoff? = null
 ) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     key(runtime) {
         KsolContent(onExternalBack,backRequest,
             studentSession = runtime.students,
             teacherSession = runtime.teachers,
+            teacherBrowser = teacherBrowser,
             catalog = runtime.catalog,
             studyPages = runtime.studyPages,
             resultsFactory = runtime.results,
