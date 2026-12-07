@@ -12,6 +12,7 @@ import urllib.request
 from datetime import date, datetime
 from html.parser import HTMLParser
 from collect_current_affairs import OUTPUT,CURATED,PREFIX,IST,official_url,plain,posted_date,category,norm
+from retain_current_affairs_year import cutoff, months_in_window
 
 class ArchivePage(HTMLParser):
     def __init__(self):
@@ -123,12 +124,14 @@ def post_month(opener,url,page,month):
     fields["__EVENTARGUMENT"]=""
     return fetch(opener,url,fields)
 
-def dated_rows(page,lang,month):
+def dated_rows(page,lang,month,today):
     rows={}
+    start=cutoff(today).isoformat()
+    end=today.isoformat()
     for entry in page.entries:
         if len(entry["links"])!=1: continue
         day=posted_date(" ".join(entry["text"]))
-        if not day or not day.startswith(month+"-") or not "2026-06-05"<=day<="2026-12-05": continue
+        if not day or not day.startswith(month+"-") or not start<=day<=end: continue
         (key,url),title=entry["links"][0]
         if not 15<=len(title)<=500 or re.search(r"\.{3}|…",title): continue
         if lang=="hi" and not re.search(r"[\u0900-\u097f]",title): continue
@@ -150,35 +153,38 @@ def main():
     known={x["id"] for x in old+load(CURATED)}
     rows={x["id"]:x for x in old}
     titles={(x["date"],lang,norm(x["title"][lang])) for x in old for lang in x["languages"]}
-    # The initial six-month volume target has already been met. Keep the
-    # historical archive bounded by default; explicitly opt in to expansion.
+    # Use rolling monthly coverage goals rather than a fixed six-month campaign.
+    # Bound network work; repeated daily runs gradually fill sparse months.
     import os
-    target=3240
-    historical_count=sum("2026-06-05"<=x["date"]<="2026-12-05" for x in old)
-    if historical_count>=target and os.environ.get("KSOL_EXPAND_HISTORICAL_ARCHIVE","").lower()!="true":
-        print(f"Historical target met ({historical_count} records); prioritizing enrichment.")
-        return
+    from collections import Counter
+    today=datetime.now(IST).date()
+    expand=os.environ.get("KSOL_EXPAND_HISTORICAL_ARCHIVE","").lower()=="true"
+    counts=Counter((row["date"][:7],lang) for row in old if cutoff(today).isoformat()<=row["date"]<=today.isoformat() for lang in row["languages"])
+    months=months_in_window(today)
+    # A rotating tie-breaker avoids permanently retrying a single unavailable month.
+    rotation=today.toordinal()%len(months)
+    rotated=months[rotation:]+months[:rotation]
+    target=600
     added=0
     # Persist each completed batch before the next network operation.
     def checkpoint():
         temp=OUTPUT.with_suffix(".backfill.tmp")
         temp.write_text(PREFIX+json.dumps(sorted(rows.values(),key=lambda x:(x["date"],x["id"]),reverse=True),ensure_ascii=False,indent=2)+";\n",encoding="utf-8")
         temp.replace(OUTPUT)
-    # Keep this initial six-month campaign fixed. Use small, incremental batches.
     for lang,n in (("en",1),("hi",2)):
-        for month in range(6,13):
+        eligible=[(year,month) for year,month in rotated if (year,month)!=(today.year,today.month) and (expand or counts[(f"{year}-{month:02d}",lang)]<target)]
+        # Choose at most three months, rotate fairly across daily runs.
+        for year,month in eligible[:3]:
             url=f"https://www.pib.gov.in/AllRelease.aspx?lang={n}&reg=3"
-            key=f"2026-{month:02d}"
+            key=f"{year}-{month:02d}"
             try:
                 opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
                 page=fetch(opener,url)
-                # Always select 2026 explicitly if the current year changes.
-                if datetime.now(IST).year!=2026:
-                    year_name,year_value,selected=select_year(page,2026)
+                if year!=today.year:
+                    year_name,year_value,selected=select_year(page,year)
                     if not selected: page=post_selection(opener,url,page,year_name,year_value)
-                if month!=datetime.now(IST).month or datetime.now(IST).year!=2026:
-                    page=post_month(opener,url,page,month)
-                candidates=dated_rows(page,lang,key)
+                page=post_month(opener,url,page,month)
+                candidates=dated_rows(page,lang,key,today)
                 print(f"{key} {lang}: {len(candidates)} matching dated official entries",flush=True)
                 if not candidates:
                     print(f"WARNING: {key} {lang} archive not confirmed",file=sys.stderr)
@@ -214,9 +220,10 @@ def self_test():
     page.feed('<select name="month"><option value="6">June</option><option value="12" selected>December</option></select><select name="year"><option value="2026" selected>2026</option><option value="2027">2027</option></select><ul><li><a href="/PressReleasePage.aspx?PRID=1234567">National science education announcement</a> Posted on: 05 Jun 2026</li><li><a href="/PressReleasePage.aspx?PRID=1234568">Old science education announcement</a> Posted on: 04 Jun 2026</li></ul>')
     assert choose_month(page,6)==("month","6")
     assert select_year(page,2026)==("year","2026",True)
-    assert list(dated_rows(page,"en","2026-06"))==["pib-1234567"]
-    assert not dated_rows(page,"en","2026-07")
-    print("Archive month, year and exact six-month date checks passed.")
+    assert list(dated_rows(page,"en","2026-06",date(2027,6,5)))==["pib-1234567"]
+    assert not dated_rows(page,"en","2026-07",date(2027,6,5))
+    assert not dated_rows(page,"en","2026-06",date(2027,6,6))
+    print("Archive month, year and rolling one-year date checks passed.")
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--self-test",action="store_true")
