@@ -1,0 +1,66 @@
+package online.krishansir.shared
+
+import androidx.compose.runtime.*
+import io.ktor.client.engine.HttpClientEngine
+import online.krishansir.shared.auth.*
+import online.krishansir.shared.catalog.*
+import online.krishansir.shared.study.StudyPageClient
+import online.krishansir.shared.results.*
+import online.krishansir.shared.notifications.*
+
+/** Explicit integration entry for an approved isolated test environment.
+ * Never call from the shipping default entry without a separate release decision.
+ * A distinct engine is owned by each adapter. No service-role key or persisted session.
+ */
+internal class MobileRuntime(
+    private val config: MobileAuthConfig,
+    private val engine: () -> HttpClientEngine,
+    enableNews: Boolean = false
+) {
+    private val auth = StudentAuthClient(config,engine())
+    val students = StudentSessionController(auth)
+    val catalog = PublicCatalogClient(config,engine())
+    val studyPages = StudyPageClient(config,engine())
+    val news = if(enableNews) CurrentAffairsClient(engine()) else null
+    val results: (VerifiedStudentSession) -> StudentResultClient = { session ->
+        check(!session.isExpired())
+        StudentResultClient(config,engine(),session)
+    }
+    val notifications: (VerifiedStudentSession) -> StudentNotificationClient = { session ->
+        check(!session.isExpired())
+        StudentNotificationClient(config,engine(),session)
+    }
+    /** Protected adapters are disposed by their respective screens.
+     * The owner must sign out before closing or replacing the runtime.
+     */
+    fun close() {
+        auth.close()
+        catalog.close()
+        studyPages.close()
+        news?.close()
+    }
+}
+
+@Composable
+internal fun ConfiguredKsolApp(
+    runtime: MobileRuntime,
+    onExternalBack: ((Boolean) -> Unit)? = null,
+    backRequest: Int = 0,
+    rasterizer: NativePdfRasterizer? = null,
+    exporter: NativePdfExporter? = null,
+    pushStore: PushPreferenceStore? = null
+) {
+    val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
+    key(runtime) {
+        KsolContent(onExternalBack,backRequest,
+            studentSession = runtime.students,
+            catalog = runtime.catalog,
+            studyPages = runtime.studyPages,
+            resultsFactory = runtime.results,
+            pdfRenderer = renderer,
+            pdfExporter = exporter,
+            notificationsFactory = runtime.notifications,
+            pushStore = pushStore,
+            currentAffairs = runtime.news)
+    }
+}

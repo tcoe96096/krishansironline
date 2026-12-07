@@ -40,3 +40,6 @@ Optional injected study library and full-window dialog with horizontal swipe pag
 
 ## Native examination session state
 See android/MOBILE-EXAMINATION.md. Added shared question navigation, saved-answer restore, monotonic deadline, revision guards, manual/expiry submission state and server confirmation checks. RPC wiring and actual exam UI remain pending.
+
+## Shared runtime composition
+MobileRuntime owns distinct auth/catalog/study engines, optional public current-affairs client and per-session result/notification factories. ConfiguredKsolApp injects these into the existing screens and native PDF interfaces. Default KsolApp is unchanged and remains disconnected. Runtime owner must sign out before close/replacement; no live endpoint, publishable key, token, database action, exam start or teacher OAuth activation was added. Mock construction fixture tests no network calls or default news client. Platform configuration, explicit approved test environment, live question snapshot contract, teacher sign-in, push delivery and combined device testing remain outstanding.
