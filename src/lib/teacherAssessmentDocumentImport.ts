@@ -2,7 +2,7 @@ import {parseExtractedMcqs} from './parseExtractedMcqs';
 import {parseTestDocumentMetadata} from './parseTestDocumentMetadata';
 export function prepareTeacherAssessmentImport(text:string,filename:string,language:'en'|'hi',scope:{classLevel:string;subject:string}){
  const parsed=parseExtractedMcqs(text);
- if(!parsed.questions.length||parsed.questions.length>100)throw new Error('Import requires 1–100 complete MCQs.');
+ if(!parsed.questions.length)throw new Error('Import requires at least one complete MCQ.');
  const meta=parseTestDocumentMetadata(text,filename,parsed.questions.length);
  const warnings=[...parsed.warnings,...meta.warnings];
  if(meta.classLevel&&meta.classLevel!==scope.classLevel)warnings.push('Document class differs from selected assignment. Review before saving.');
