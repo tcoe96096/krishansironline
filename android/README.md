@@ -1,22 +1,22 @@
-# KSOL native Android foundation
+# KSOL mobile development (Android + iOS)
 
-Independent Kotlin + Jetpack Compose project in the existing KSOL repository.
-This first development build is a navigation shell only. No production services,
-credentials, database migrations, website files, or release settings are changed.
+The existing android directory now contains the common mobile Gradle project, an
+Android application host, and an iOS SwiftUI host. The shared Compose UI is used
+by both clients; six module destinations are placeholders, not live features.
+No backend, credentials, migrations, production website or release settings changed.
 
-Build prerequisites: JDK 17, Android SDK 35, Gradle 8.11.1.
-Open the android directory in Android Studio, or run
-`gradle -p android :app:assembleDebug` from the repository root with Gradle 8.11.1 installed.
-A Gradle wrapper and CI build verification are pending. Debug APK is not yet verified.
-The pinned toolchain and target SDK are initial development defaults, not a Play Store
-release compatibility claim. Revisit target SDK before publishing.
+## Toolchain
+JDK 17, Gradle 8.11.1, Android SDK 35, Kotlin 2.2.21, Compose 1.9.3.
+Android: open android in Android Studio or run
+`gradle -p android :app:assembleDebug :app:lintDebug`.
+iOS: use macOS with a compatible Xcode 26.0 toolchain, Android SDK, Gradle on PATH
+and XcodeGen. Run `cd android/iosApp && xcodegen generate`, then
+`xcodebuild -project KSOL.xcodeproj -scheme KSOL -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`.
+The iOS app target is generated from project.yml; device builds require signing.
+A Gradle wrapper is still pending. Neither client is build-verified until CI succeeds.
 
-## Integration roadmap
-1. Audit website auth and role contracts; use the same authorized backend identity.
-2. Implement secure session storage and native login/registration without embedding
-   service-role keys or bypassing server authorization.
-3. Native student, teacher, learning content, exam, and result screens.
-4. Server-authoritative timed exams and authorized PDF access.
-5. Notifications, accessibility, offline public content cache, signed release pipeline.
-
-Keep production changes isolated until cross-client integration is verified.
+## Next
+Audit existing auth and server authorization, then integrate secure session storage,
+native student/teacher portals, server-authoritative timed tests, results, learning
+content and current affairs. Never embed privileged keys. Review store SDK and signing
+requirements separately before release.
