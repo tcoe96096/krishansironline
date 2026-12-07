@@ -150,7 +150,9 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
       inFlight=true;
       let failed=false;
       try{
-        await Promise.all(items.filter(p=>!cache.current.has(coverKey(p))).map(async p=>{
+        // Load the newest cover first; avoid competing full-resolution downloads.
+        for(const p of items.filter(p=>!cache.current.has(coverKey(p)))){
+          if(!alive)break;
           let url='';
           try{
             const blob=await fetchSlide(p.id,1);
@@ -163,7 +165,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
             cache.current.set(coverKey(p),url);
             setCovers(Object.fromEntries(cache.current));
           }catch{if(url)URL.revokeObjectURL(url);failed=true;}
-        }));
+        }
       }finally{inFlight=false;if(alive)setCoverFailed(failed);}
     };
     void preload();
