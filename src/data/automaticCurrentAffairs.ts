@@ -184,6 +184,214 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2346644",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Union Health Minister Shri J.P. Nadda Reviews Nipah Situation in Telangana; Directs Officials to Ensure All Necessary Central Support for Effective Containment",
+      "hi": "Union Health Minister Shri J.P. Nadda Reviews Nipah Situation in Telangana; Directs Officials to Ensure All Necessary Central Support for Effective Containment"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346644",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346644"
+    }
+  },
+  {
+    "id": "pib-2346617",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "आईआईसीए और आईआईआईपीआई-आईसीएआई द्वारा 8 दिसंबर, 2026 को ‘दिवाला प्रस्‍ताव की बदलती रूपरेखा’ विषय पर राष्ट्रीय सम्मेलन का आयोजन",
+      "hi": "आईआईसीए और आईआईआईपीआई-आईसीएआई द्वारा 8 दिसंबर, 2026 को ‘दिवाला प्रस्‍ताव की बदलती रूपरेखा’ विषय पर राष्ट्रीय सम्मेलन का आयोजन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346617",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346617"
+    }
+  },
+  {
+    "id": "pib-2346615",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "इंडिया एनर्जी वीक 2027 के लिए मीडिया पंजीकरण आरंभ",
+      "hi": "इंडिया एनर्जी वीक 2027 के लिए मीडिया पंजीकरण आरंभ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346615",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346615"
+    }
+  },
+  {
+    "id": "pib-2346613",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Union Health Minister Shri Jagat Prakash Nadda launches ‘Swasthya Sangam’ digital system for registration of Allied and Healthcare Professionals",
+      "hi": "Union Health Minister Shri Jagat Prakash Nadda launches ‘Swasthya Sangam’ digital system for registration of Allied and Healthcare Professionals"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346613",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346613"
+    }
+  },
+  {
+    "id": "pib-2346588",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "उपराष्ट्रपति ने पूरे महीने का वेतन सशस्त्र सेना झंडा दिवस कोष में दिया",
+      "hi": "उपराष्ट्रपति ने पूरे महीने का वेतन सशस्त्र सेना झंडा दिवस कोष में दिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346588",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346588"
+    }
+  },
+  {
+    "id": "pib-2346577",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "New computational method maps drug escape routes to help understand resistance",
+      "hi": "New computational method maps drug escape routes to help understand resistance"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346577",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346577"
+    }
+  },
+  {
+    "id": "pib-2346564",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Media Registrations for India Energy Week 2027, Now Open",
+      "hi": "Media Registrations for India Energy Week 2027, Now Open"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346564",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346564"
+    }
+  },
+  {
+    "id": "pib-2346561",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "नवनियुक्त ओएनजीसी अध्यक्ष श्री सुनील कुमार ने केंद्रीय पेट्रोलियम एवं प्राकृतिक गैस मंत्री से की मुलाकात",
+      "hi": "नवनियुक्त ओएनजीसी अध्यक्ष श्री सुनील कुमार ने केंद्रीय पेट्रोलियम एवं प्राकृतिक गैस मंत्री से की मुलाकात"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346561",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346561"
+    }
+  },
+  {
     "id": "pib-2346551",
     "date": "2026-12-07",
     "category": "National",
@@ -892,6 +1100,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-e515cd1635bcca1ae916398a",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Indian Ambassador Meets Nepal’s Chief Secretary; Discusses Follow-up to PM Shah’s India Visit",
+      "hi": "Indian Ambassador Meets Nepal’s Chief Secretary; Discusses Follow-up to PM Shah’s India Visit"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-ambassador-meets-nepals-chief-secretary-discusses-follow-up-to-pm-shahs-india-visit/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-ambassador-meets-nepals-chief-secretary-discusses-follow-up-to-pm-shahs-india-visit/"
+    }
+  },
+  {
     "id": "air-en-de26d5853b11cc938ffd9878",
     "date": "2026-12-07",
     "category": "National",
@@ -1100,6 +1334,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-98e6377fc76d2761560abf38",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Akashvani to host 71st Sarvabhasha Kavi Sammelan in Thiruvananthapuram on December 9",
+      "hi": "Akashvani to host 71st Sarvabhasha Kavi Sammelan in Thiruvananthapuram on December 9"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/akashvani-to-host-71st-sarvabhasha-kavi-sammelan-in-thiruvananthapuram-on-december-9/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/akashvani-to-host-71st-sarvabhasha-kavi-sammelan-in-thiruvananthapuram-on-december-9/"
+    }
+  },
+  {
     "id": "air-en-97dc4a37e501f68c091547e0",
     "date": "2026-12-07",
     "category": "National",
@@ -1305,6 +1565,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/sri-lanka-arrests-39-chinese-nationals-in-major-cybercrime-crackdown-in-colombo/"
+    }
+  },
+  {
+    "id": "air-en-11185060cc1ab8e1f9ebc82e",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Law Minister Arjun Ram Meghwal reviews progress of e-Courts Phase III project to strengthen digital justice delivery",
+      "hi": "Law Minister Arjun Ram Meghwal reviews progress of e-Courts Phase III project to strengthen digital justice delivery"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/law-minister-arjun-ram-meghwal-reviews-progress-of-e-courts-phase-iii-project-to-strengthen-digital-justice-delivery/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/law-minister-arjun-ram-meghwal-reviews-progress-of-e-courts-phase-iii-project-to-strengthen-digital-justice-delivery/"
+    }
+  },
+  {
+    "id": "air-en-0ccf6de224ed262746cbeb81",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Sensex gains 681 points, Nifty climbs 222 points; rupee appreciates 25 paise against US dollar 21 mins ago 14",
+      "hi": "Sensex gains 681 points, Nifty climbs 222 points; rupee appreciates 25 paise against US dollar 21 mins ago 14"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/sensex-gains-681-points-nifty-climbs-222-points-rupee-appreciates-25-paise-against-us-dollar/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/sensex-gains-681-points-nifty-climbs-222-points-rupee-appreciates-25-paise-against-us-dollar/"
     }
   },
   {
