@@ -6,7 +6,7 @@ import { FloatingStudentLogin } from './components/FloatingStudentLogin';
 import { AuthModal } from './components/AuthModal';
 import {studentGoogleCallbackPending} from './components/GoogleStudentRegistration';
 import {legacyLinkPending,legacyGoogleVerificationRequired,hasVerifiedGoogle} from './components/LegacyStudentGoogleVerification';
-import { StudentDashboard } from './components/StudentDashboard';
+
 import { useAuth } from './context/AuthContext';
 import { Hero } from './components/Hero';
 import { OriginalWelcomeFrame } from './components/OriginalWelcomeFrame';
@@ -14,17 +14,17 @@ import { NoticeBoard } from './components/NoticeBoard';
 import { QuickAccessCards } from './components/QuickAccessCards';
 import { ClassSelector } from './components/ClassSelector';
 import { ClassLearningPage, parseSchoolClass } from './components/ClassLearningPage';
-import { OnlineTestEngine } from './components/OnlineTestEngine';
-import { StudyMaterialsView } from './components/StudyMaterialsView';
-import { ConstitutionCorner } from './components/ConstitutionCorner';
+
+
+
 
 import { AboutTeacher } from './components/AboutTeacher';
 import { KSOLIntroduction, KSOLVisionMission, KSOLValuesAndCommitment } from './components/KSOLAboutContent';
 import { ContactSection } from './components/ContactSection';
-import { ResultsPortal } from './components/ResultsPortal';
+
 import { Footer } from './components/Footer';
-import { AdminDashboard } from './components/AdminDashboard';
-import { TeacherSiteWorkspace } from './components/TeacherSiteWorkspace';
+
+
 import { SearchModal } from './components/SearchModal';
 import { PageHeaderBanner } from './components/PageHeaderBanner';
 import { PublicInfoPage } from './components/PublicInfoPage';
@@ -66,6 +66,14 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 
+// Keep private workspaces and dedicated study routes out of the public homepage bundle.
+const StudentDashboard=lazy(()=>import('./components/StudentDashboard').then(m=>({default:m.StudentDashboard})));
+const OnlineTestEngine=lazy(()=>import('./components/OnlineTestEngine').then(m=>({default:m.OnlineTestEngine})));
+const StudyMaterialsView=lazy(()=>import('./components/StudyMaterialsView').then(m=>({default:m.StudyMaterialsView})));
+const ConstitutionCorner=lazy(()=>import('./components/ConstitutionCorner').then(m=>({default:m.ConstitutionCorner})));
+const ResultsPortal=lazy(()=>import('./components/ResultsPortal').then(m=>({default:m.ResultsPortal})));
+const AdminDashboard=lazy(()=>import('./components/AdminDashboard').then(m=>({default:m.AdminDashboard})));
+const TeacherSiteWorkspace=lazy(()=>import('./components/TeacherSiteWorkspace').then(m=>({default:m.TeacherSiteWorkspace})));
 // Load the large historical news archive only on a learning hub that needs it.
 const CurrentAffairsView = lazy(()=>import('./components/CurrentAffairsView').then(m=>({default:m.CurrentAffairsView})));
 const AffairsLoading=({en}:{en:boolean})=><div role="status" className="mx-auto max-w-7xl px-4 py-8 text-center text-sm font-semibold text-sky-900"><span className="mr-2 inline-block h-4 w-4 rounded-full border-2 border-sky-200 border-t-sky-800 motion-safe:animate-spin" aria-hidden="true"/>{en?'Loading study hub…':'अध्ययन केंद्र लोड हो रहा है…'}</div>;
@@ -538,6 +546,7 @@ const MainApp: React.FC = () => {
 
       {/* Main Dedicated Page Routing */}
       <main className={'flex-1 '+(activePage!=='home'&&activePage!=='admin'&&activePage!=='adminPreview'&&!publishedCustomPage?'ksol-page-theme':'')} data-ksol-page={activePage}>
+        <Suspense fallback={<AffairsLoading en={language==='en'}/>}>
         {activePage === 'studentDashboard' && (user && profile ? <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8"><StudentDashboard /></div> : <div className="mx-auto max-w-3xl px-4 py-16 text-center"><h2 className="text-xl font-extrabold text-slate-900">विद्यार्थी लॉगिन आवश्यक है</h2><p className="mt-2 text-sm text-slate-600">अपना Student Account खोलने के लिए लॉगिन करें।</p><button onClick={() => setIsAuthOpen(true)} className="mt-5 rounded-xl bg-sky-900 px-5 py-3 text-sm font-bold text-white">Student Login</button></div>)}
         {(['teacher', 'teacherRegistration', 'teacherLogin', 'teacherDashboard'] as PageId[]).includes(activePage) && <TeacherSiteWorkspace section={activePage as 'teacher'|'teacherRegistration'|'teacherLogin'|'teacherDashboard'} onNavigate={navigateTo} />}
         {publicInfoPages.some(p=>p.id===activePage) && <PublicInfoPage key={activePage} pageId={activePage as InfoPageId} />}
@@ -925,6 +934,7 @@ const MainApp: React.FC = () => {
             </div>
           </div>
         )}
+        </Suspense>
         <PublishedStudioRuntime config={publishedConfig}
           pageId={publishedCustomPage ? publishedCustomPage.id : activePage} />
       </main>
