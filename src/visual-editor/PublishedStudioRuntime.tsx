@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { renderStudioBulkRules, installStudioGlobalColours, renderStudioMultiRules, type StudioMultiRules, type StudioBulkRules, STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
+import { applyStudioNativeSize, renderStudioBulkRules, installStudioGlobalColours, renderStudioMultiRules, type StudioMultiRules, type StudioBulkRules, STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
@@ -7,7 +7,7 @@ import type { WebsiteConfig } from '../services/siteConfigService';
 type VisualComponent = { id: string; kind: string; text: string; subtitle?: string; parentSelector: string; parentContainerId?: string; url?: string; mediaPath?: string; altText?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; design?: StudioComponentDesign; effects?: StudioEffect };
 type VisualStyle = StudioTypography & {
   color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: string; effects?: StudioEffect;
-  marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number;
+  marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; height?:number;
 };
 type VisualOverride = { selector: string; text: string; textEditable: boolean; style: VisualStyle };
 type VisualPayload = {
@@ -206,15 +206,14 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
     const pixels = (value: number, max: number): string => Math.max(0, Math.min(max, Number(value) || 0)) + 'px';
     if (/^#[0-9a-f]{6}$/i.test(style.color)) node.style.color = style.color;
     if (/^#[0-9a-f]{6}$/i.test(style.backgroundColor)) node.style.backgroundColor = style.backgroundColor;
-    node.style.fontSize = pixels(style.fontSize, 72);
+    node.style.fontSize = Math.max(6,Math.min(96,Number(style.fontSize)||16))+'px';
     applyStudioTypography(node, style);
     node.style.padding = pixels(style.padding, 80);
     node.style.marginTop = pixels(style.marginTop, 120);
     node.style.marginBottom = pixels(style.marginBottom, 120);
     node.style.borderRadius = pixels(style.borderRadius, 48);
     node.style.textAlign = ['left','center','right','justify'].includes(style.textAlign) ? style.textAlign : 'left';
-    if (style.width > 0) node.style.width = pixels(style.width, 1400);
-    if (style.minHeight > 0) node.style.minHeight = pixels(style.minHeight, 700);
+    applyStudioNativeSize(node,style);
     if (/^(300|400|500|600|700|800|900)$/.test(style.fontWeight)) node.style.fontWeight = style.fontWeight;
     applyStudioEffects(node, style.effects);
   }
