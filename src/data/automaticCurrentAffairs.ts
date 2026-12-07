@@ -2,6 +2,760 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-d33e5403bb210004d40fcc06",
+    "date": "2026-12-07",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 04, 2026",
+      "hi": "Money Market Operations as on December 04, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64133",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64133"
+    }
+  },
+  {
+    "id": "rbi-en-a8f6212df1a9ffc8035459d9",
+    "date": "2026-12-07",
+    "category": "Economy",
+    "title": {
+      "en": "Result of the Second Overnight Variable Rate Repo (VRR) auction held on December 07, 2026",
+      "hi": "Result of the Second Overnight Variable Rate Repo (VRR) auction held on December 07, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64138",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64138"
+    }
+  },
+  {
+    "id": "rbi-en-a6606e3598877ddae9e7ea79",
+    "date": "2026-12-07",
+    "category": "Economy",
+    "title": {
+      "en": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 07, 2026",
+      "hi": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 07, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64134",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64134"
+    }
+  },
+  {
+    "id": "rbi-en-96bb3b834ce033572cd9479f",
+    "date": "2026-12-07",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 06, 2026",
+      "hi": "Money Market Operations as on December 06, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64136",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64136"
+    }
+  },
+  {
+    "id": "rbi-en-46999f4bee51a8d83fa1f91a",
+    "date": "2026-12-07",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 05, 2026",
+      "hi": "Money Market Operations as on December 05, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64135",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64135"
+    }
+  },
+  {
+    "id": "rbi-en-24989309d83261082886b3fc",
+    "date": "2026-12-07",
+    "category": "Economy",
+    "title": {
+      "en": "RBI to conduct Second Overnight Variable Rate Repo (VRR) auction under LAF on December 07, 2026",
+      "hi": "RBI to conduct Second Overnight Variable Rate Repo (VRR) auction under LAF on December 07, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64137",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64137"
+    }
+  },
+  {
+    "id": "pib-2346487",
+    "date": "2026-12-07",
+    "category": "Education & Science",
+    "title": {
+      "en": "Raksha Mantri inaugurates Missile Technology Start-up Village ‘SRIJAN’ in Hyderabad to promote indigenous innovation and industry participation in defence research & manufacturing",
+      "hi": "Raksha Mantri inaugurates Missile Technology Start-up Village ‘SRIJAN’ in Hyderabad to promote indigenous innovation and industry participation in defence research & manufacturing"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346487",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346487"
+    }
+  },
+  {
+    "id": "pib-2346471",
+    "date": "2026-12-07",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "राष्ट्रीय हस्तशिल्प पुरस्कार: उत्कृष्टता को सम्मान और भारत की समृद्ध शिल्प विरासत का उत्सव",
+      "hi": "राष्ट्रीय हस्तशिल्प पुरस्कार: उत्कृष्टता को सम्मान और भारत की समृद्ध शिल्प विरासत का उत्सव"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346471",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346471"
+    }
+  },
+  {
+    "id": "pib-2346460",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने मदुरै यात्रा की झलकियां साझा कीं; आस्था के उत्साह, परंपरा की भव्यता और भगवान मुरुगन की शाश्वत महिमा का गुणगान किया",
+      "hi": "प्रधानमंत्री ने मदुरै यात्रा की झलकियां साझा कीं; आस्था के उत्साह, परंपरा की भव्यता और भगवान मुरुगन की शाश्वत महिमा का गुणगान किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346460",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346460"
+    }
+  },
+  {
+    "id": "pib-2346459",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने अरुलमि‍गु सुब्रमण्यस्वामी मंदिर की अपनी यात्रा के दौरान दीया द्वारा तिरुप्पुगल के गायन को याद किया; उनके उज्ज्वल भविष्य के प्रयासों के लिए शुभकामनाएं दीं",
+      "hi": "प्रधानमंत्री ने अरुलमि‍गु सुब्रमण्यस्वामी मंदिर की अपनी यात्रा के दौरान दीया द्वारा तिरुप्पुगल के गायन को याद किया; उनके उज्ज्वल भविष्य के प्रयासों के लिए शुभकामनाएं दीं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346459",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346459"
+    }
+  },
+  {
+    "id": "pib-2346438",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने कर्तव्य, पृथ्वी के संरक्षण और नागरिक सुरक्षा पर प्रकाश डालने वाला संस्कृत सुभाषितम् साझा किया",
+      "hi": "प्रधानमंत्री ने कर्तव्य, पृथ्वी के संरक्षण और नागरिक सुरक्षा पर प्रकाश डालने वाला संस्कृत सुभाषितम् साझा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346438",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346438"
+    }
+  },
+  {
+    "id": "pib-2346426",
+    "date": "2026-12-07",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "National Handicrafts Awards: Recognising excellence and celebrating India’s rich Craft Heritage",
+      "hi": "National Handicrafts Awards: Recognising excellence and celebrating India’s rich Craft Heritage"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346426",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346426"
+    }
+  },
+  {
+    "id": "pib-2346424",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister recalls recitation of Thiruppugazh by Diya during his visit to Arulmigu Subramaniyaswamy Temple; conveys best wishes for her future endeavours",
+      "hi": "Prime Minister recalls recitation of Thiruppugazh by Diya during his visit to Arulmigu Subramaniyaswamy Temple; conveys best wishes for her future endeavours"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346424",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346424"
+    }
+  },
+  {
+    "id": "pib-2346423",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares highlights from his Madurai visit; celebrates the fervour of faith, splendour of tradition, and eternal glory of Lord Murugan",
+      "hi": "Prime Minister shares highlights from his Madurai visit; celebrates the fervour of faith, splendour of tradition, and eternal glory of Lord Murugan"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346423",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346423"
+    }
+  },
+  {
+    "id": "pib-2346421",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares Sanskrit Subhashitam highlighting duty, protection of the earth, and safeguarding of citizens",
+      "hi": "Prime Minister shares Sanskrit Subhashitam highlighting duty, protection of the earth, and safeguarding of citizens"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346421",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346421"
+    }
+  },
+  {
+    "id": "pib-2346405",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "सतत विकास के लिए बायोचार का उपयोग",
+      "hi": "सतत विकास के लिए बायोचार का उपयोग"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346405",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346405"
+    }
+  },
+  {
+    "id": "pib-2346404",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Harnessing Biochar for Sustainable Development",
+      "hi": "Harnessing Biochar for Sustainable Development"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346404",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346404"
+    }
+  },
+  {
+    "id": "air-en-f2194b76b372bf276f3de92e",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "North Korea launches public fundraising drive to raise money for construction of warships",
+      "hi": "North Korea launches public fundraising drive to raise money for construction of warships"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/north-korea-launches-public-fundraising-drive-to-raise-money-for-construction-of-warships/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/north-korea-launches-public-fundraising-drive-to-raise-money-for-construction-of-warships/"
+    }
+  },
+  {
+    "id": "air-en-de26d5853b11cc938ffd9878",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Defence Minister Rajnath Singh pays tribute to armed forces personnel on Armed Forces Flag Day",
+      "hi": "Defence Minister Rajnath Singh pays tribute to armed forces personnel on Armed Forces Flag Day"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/defence-minister-rajnath-singh-pays-tribute-to-armed-forces-personnel-on-armed-forces-flag-day/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/defence-minister-rajnath-singh-pays-tribute-to-armed-forces-personnel-on-armed-forces-flag-day/"
+    }
+  },
+  {
+    "id": "air-en-cc746c74b45e7ef216e118c8",
+    "date": "2026-12-07",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "President Droupadi Murmu to confer Shilp Guru and National Handicrafts Awards 2025 on December 11",
+      "hi": "President Droupadi Murmu to confer Shilp Guru and National Handicrafts Awards 2025 on December 11"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-droupadi-murmu-to-confer-shilp-guru-and-national-handicrafts-awards-2025-on-december-11/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-droupadi-murmu-to-confer-shilp-guru-and-national-handicrafts-awards-2025-on-december-11/"
+    }
+  },
+  {
+    "id": "air-en-bd66facc85dd1cf50b9fecab",
+    "date": "2026-12-07",
+    "category": "Sports",
+    "title": {
+      "en": "World Chess Championship: Match ends in a draw, Uzbekistan’s Javokhir Sindarov leads D Gukesh 6-4 in Game 10 1 hour ago 22",
+      "hi": "World Chess Championship: Match ends in a draw, Uzbekistan’s Javokhir Sindarov leads D Gukesh 6-4 in Game 10 1 hour ago 22"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/world-chess-championship-match-ends-in-a-draw-uzbekistans-javokhir-sindarov-leads-d-gukesh-6-4-in-game-10/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/world-chess-championship-match-ends-in-a-draw-uzbekistans-javokhir-sindarov-leads-d-gukesh-6-4-in-game-10/"
+    }
+  },
+  {
+    "id": "air-en-bbeaf642078448da6c47f7f6",
+    "date": "2026-12-07",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Thousands protest in Mexico, other cities over election rules accused of favouring ruling party",
+      "hi": "Thousands protest in Mexico, other cities over election rules accused of favouring ruling party"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/thousands-protest-in-mexico-other-cities-over-election-rules-accused-of-favouring-ruling-party/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/thousands-protest-in-mexico-other-cities-over-election-rules-accused-of-favouring-ruling-party/"
+    }
+  },
+  {
+    "id": "air-en-b9de357624627327cf09733a",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "6 hours ago | National 169 PM Modi to inaugurate India Biennale 2026 at Purana Qila in New Delhi today",
+      "hi": "6 hours ago | National 169 PM Modi to inaugurate India Biennale 2026 at Purana Qila in New Delhi today"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-inaugurate-india-biennale-2026-at-purana-qila-in-new-delhi-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-inaugurate-india-biennale-2026-at-purana-qila-in-new-delhi-today/"
+    }
+  },
+  {
+    "id": "air-en-84364cd271fde1244d27d214",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Kiren Rijiju visits Mount Nebo in Jordan ahead of High-Level Conference on Humanity in War",
+      "hi": "Union Minister Kiren Rijiju visits Mount Nebo in Jordan ahead of High-Level Conference on Humanity in War"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-kiren-rijiju-visits-mount-nebo-in-jordan/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-kiren-rijiju-visits-mount-nebo-in-jordan/"
+    }
+  },
+  {
+    "id": "air-en-5e07742e184d27c9b0338658",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "2 hours ago | National 35 Indian Navy will commission indigenously designed & constructed DSC A21 in Mumbai on Dec 8",
+      "hi": "2 hours ago | National 35 Indian Navy will commission indigenously designed & constructed DSC A21 in Mumbai on Dec 8"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-navy-will-commission-indigenously-designed-constructed-dsc-a21-in-mumbai-on-dec-8/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-navy-will-commission-indigenously-designed-constructed-dsc-a21-in-mumbai-on-dec-8/"
+    }
+  },
+  {
+    "id": "air-en-39882d41e88df9c93bab393e",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Nigeria: 80 killed in attacks on villages in central Plateau state",
+      "hi": "Nigeria: 80 killed in attacks on villages in central Plateau state"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nigeria-80-killed-in-attacks-on-villages-in-central-plateau-state/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nigeria-80-killed-in-attacks-on-villages-in-central-plateau-state/"
+    }
+  },
+  {
+    "id": "air-en-21609c9ecbffce278d651232",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "US stock markets begin 23-hour trading for first time 8 mins ago 3",
+      "hi": "US stock markets begin 23-hour trading for first time 8 mins ago 3"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-stock-markets-begin-23-hour-trading-for-first-time/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-stock-markets-begin-23-hour-trading-for-first-time/"
+    }
+  },
+  {
+    "id": "pib-2346414",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "दूसरा स्वदेशी डाइविंग सपोर्ट पोत भारतीय नौसेना में शामिल होगा",
+      "hi": "दूसरा स्वदेशी डाइविंग सपोर्ट पोत भारतीय नौसेना में शामिल होगा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346414",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346414"
+    }
+  },
+  {
+    "id": "pib-2346403",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "INDIAN NAVY TO COMMISSION SECOND INDIGENOUS DIVING SUPPORT CRAFT",
+      "hi": "INDIAN NAVY TO COMMISSION SECOND INDIGENOUS DIVING SUPPORT CRAFT"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346403",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346403"
+    }
+  },
+  {
     "id": "pib-2346368",
     "date": "2026-12-06",
     "category": "National",
