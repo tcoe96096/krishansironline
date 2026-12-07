@@ -22,7 +22,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platforms;android-35 build-tools;35.0.0
+          accept-android-sdk-licenses: true
+      - name: Verify Android SDK
+        run: |
+          command -v sdkmanager
+          sdkmanager --version
       - run: gradle -p android :app:assembleDebug :app:lintDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
@@ -46,7 +54,15 @@ jobs:
         run: |
           sudo xcode-select -s /Applications/Xcode_26.0.1.app/Contents/Developer
           xcodebuild -version
-      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platforms;android-35 build-tools;35.0.0
+          accept-android-sdk-licenses: true
+      - name: Verify Android SDK
+        run: |
+          command -v sdkmanager
+          sdkmanager --version
       - run: brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
       - name: Build unsigned simulator app
         working-directory: android/iosApp
