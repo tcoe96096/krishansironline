@@ -18,7 +18,7 @@ export function validateAssessmentDraft(value:unknown,subject?:string){
  if(required&&(['en','hi'] as const).some(l=>required.includes(l)?!title[l]:!!title[l]))throw new Error('Title must follow subject language policy.');
  const duration=r.duration_minutes;
  if(typeof duration!=='number'||!Number.isInteger(duration)||duration<1||duration>180)throw new Error('Duration must be 1–180 minutes.');
- if(!Array.isArray(r.questions)||!Array.isArray(r.answer_key)||r.questions.length<1||r.questions.length>100||r.questions.length!==r.answer_key.length)throw new Error('Provide 1–100 questions and a matching answer key.');
+ if(!Array.isArray(r.questions)||!Array.isArray(r.answer_key)||r.questions.length<1||r.questions.length!==r.answer_key.length)throw new Error('Provide at least one question and a matching answer key.');
  const questions:Question[]=r.questions.map(v=>{
   const q=record(v),question=pair(q.question,4000),explanation=pair(q.explanation,4000),o=record(q.options);
   const optionsFor=(v:unknown)=>{if(!Array.isArray(v)||v.length!==4)throw new Error('Four options per language required.');return v.map(x=>str(x,1000));};
