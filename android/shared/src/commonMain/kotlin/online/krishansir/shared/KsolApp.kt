@@ -32,6 +32,8 @@ import online.krishansir.shared.results.NativePdfExporter
 import online.krishansir.shared.results.RasterizedPdfRenderer
 import online.krishansir.shared.notifications.NotificationCenter
 import online.krishansir.shared.notifications.StudentNotificationClient
+import online.krishansir.shared.notifications.PushPreferenceStore
+import online.krishansir.shared.notifications.PushSettings
 
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
@@ -83,9 +85,9 @@ private fun NavIcon(destination: Destination) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null) {
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
-    KsolContent(onExternalBack, backRequest, studentSession = null, pdfRenderer = renderer, pdfExporter = exporter)
+    KsolContent(onExternalBack, backRequest, studentSession = null, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -94,7 +96,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     catalog: PublicCatalogClient? = null, studyPages: StudyPageClient? = null,
     resultsFactory: ((VerifiedStudentSession) -> StudentResultClient)? = null,
     pdfRenderer: ResultPdfRenderer? = null, pdfExporter: NativePdfExporter? = null,
-    notificationsFactory: ((VerifiedStudentSession) -> StudentNotificationClient)? = null) {
+    notificationsFactory: ((VerifiedStudentSession) -> StudentNotificationClient)? = null,
+    pushStore: PushPreferenceStore? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
@@ -197,6 +200,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { navigate(Destination.STUDENT) }
                                 } else if (page == Destination.NOTIFICATIONS) {
                                     NotificationCenter(studentSession, notificationsFactory) { navigate(Destination.STUDENT) }
+                                    PushSettings(pushStore)
                                 } else {
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

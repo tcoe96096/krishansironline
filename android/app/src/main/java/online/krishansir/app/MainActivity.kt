@@ -12,11 +12,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val pdfRasterizer = AndroidPdfRasterizer(applicationContext)
         val pdfExporter = AndroidPdfExporter(this)
+        val pushStore = AndroidPushPreferenceStore(applicationContext)
         setContent {
             var canNavigateBack by remember { mutableStateOf(false) }
             var backRequest by remember { mutableIntStateOf(0) }
             BackHandler(enabled = canNavigateBack) { backRequest++ }
-            KsolApp(onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter)
+            KsolApp(onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore)
         }
     }
 }
