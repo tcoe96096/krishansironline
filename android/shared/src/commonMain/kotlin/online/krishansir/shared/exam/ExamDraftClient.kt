@@ -182,5 +182,34 @@ internal class ExamDraftClient(private val config: MobileAuthConfig, engine: Htt
         }.toMap()
         ExamRpcResult.Ok(ExamSnapshot(questions,ServerDraft(answers,row.rev(),remaining)))
     }
+    /** List existing attempts only; no attempt is created by this query. */
+    suspend fun activeAttempts(): ExamRpcResult<List<ExamAttemptRef>> = guarded {
+        check(!session.isExpired())
+        val response=client.get(config.projectUrl+"/rest/v1/test_attempts") {
+            header("apikey",config.publishableKey)
+            bearerAuth(session.accessToken)
+            parameter("select","id,student_id,test_id,status,expires_at")
+            parameter("student_id","eq."+session.userId)
+            parameter("status","eq.in_progress")
+            parameter("order","expires_at.asc,id.asc")
+            parameter("limit",50)
+        }
+        check(response.status.isSuccess() && !session.isExpired())
+        val body=response.bodyAsText()
+        check(body.length<=128000)
+        val rows=Json.parseToJsonElement(body).jsonArray
+        check(rows.size<=50)
+        val attempts=rows.map {
+            val row=it.jsonObject
+            val test=row.str("test_id")
+            check(test.isNotBlank() && test.length<=200 && row.str("status")=="in_progress")
+            val id=owned(row,test)
+            val expiry=row.str("expires_at")
+            Instant.parse(expiry)
+            ExamAttemptRef(id,test,expiry)
+        }
+        check(attempts.map { it.id }.distinct().size==attempts.size)
+        ExamRpcResult.Ok(attempts)
+    }
     fun close() = client.close()
 }

@@ -20,6 +20,7 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
     private var saved=exam.answers()
     private val mutable=MutableStateFlow(ExamSyncState(DraftSync.Ready,saved,exam.revision,exam.remainingSeconds()))
     val state=mutable.asStateFlow()
+    val questions: List<ExamQuestion> get() = exam.questions
     private fun publish(phase: DraftSync,result: ServerExamResult?=null) {
         mutable.value=ExamSyncState(phase,exam.answers(),exam.revision,exam.remainingSeconds(),result)
     }
@@ -69,7 +70,7 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
     suspend fun tick(): Boolean {
         val expired=mutex.withLock {
             exam.tick()
-            if(mutable.value.phase==DraftSync.Ready) publish(DraftSync.Ready)
+            if(mutable.value.phase!=DraftSync.Confirmed) publish(mutable.value.phase)
             mutable.value.phase==DraftSync.Ready && exam.phase==ExamPhase.ExpiryPending
         }
         return if(expired) finish() else false

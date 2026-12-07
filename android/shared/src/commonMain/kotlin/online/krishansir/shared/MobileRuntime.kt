@@ -5,6 +5,7 @@ import io.ktor.client.engine.HttpClientEngine
 import online.krishansir.shared.auth.*
 import online.krishansir.shared.catalog.*
 import online.krishansir.shared.study.StudyPageClient
+import online.krishansir.shared.exam.ExamDraftClient
 import online.krishansir.shared.results.*
 import online.krishansir.shared.notifications.*
 
@@ -15,7 +16,8 @@ import online.krishansir.shared.notifications.*
 internal class MobileRuntime(
     private val config: MobileAuthConfig,
     private val engine: () -> HttpClientEngine,
-    enableNews: Boolean = false
+    enableNews: Boolean = false,
+    enableOfficialResume: Boolean = false
 ) {
     private val auth = StudentAuthClient(config,engine())
     private val studentExchange = GoogleCodeExchangeClient(config,engine())
@@ -30,6 +32,10 @@ internal class MobileRuntime(
         check(!session.isExpired())
         StudentResultClient(config,engine(),session)
     }
+    val exams: ((VerifiedStudentSession)->ExamDraftClient)? = if(enableOfficialResume) { session ->
+        check(!session.isExpired())
+        ExamDraftClient(config,engine(),session)
+    } else null
     val profiles: (VerifiedStudentSession)->StudentProfileClient = { session ->
         check(!session.isExpired())
         StudentProfileClient(config,engine(),session)
@@ -71,6 +77,7 @@ internal fun ConfiguredKsolApp(
             teacherBrowser = teacherBrowser,
             studentBrowser = studentBrowser,
             profileFactory = runtime.profiles,
+            examFactory = runtime.exams,
             catalog = runtime.catalog,
             studyPages = runtime.studyPages,
             resultsFactory = runtime.results,

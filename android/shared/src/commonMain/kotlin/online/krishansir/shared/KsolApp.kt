@@ -31,6 +31,8 @@ import online.krishansir.shared.catalog.PublicCatalogClient
 import online.krishansir.shared.catalog.CurrentAffairsClient
 import online.krishansir.shared.catalog.CurrentAffairsScreen
 import online.krishansir.shared.exam.ExamPracticePreview
+import online.krishansir.shared.exam.ExamDraftClient
+import online.krishansir.shared.exam.OfficialExamPanel
 import online.krishansir.shared.auth.VerifiedStudentSession
 import online.krishansir.shared.results.StudentResultClient
 import online.krishansir.shared.results.ResultDashboard
@@ -107,7 +109,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     notificationsFactory: ((VerifiedStudentSession) -> StudentNotificationClient)? = null,
     pushStore: PushPreferenceStore? = null, currentAffairs: CurrentAffairsClient? = null,
     teacherSession: TeacherSessionController? = null, teacherBrowser: GoogleBrowserHandoff? = null, studentBrowser: GoogleBrowserHandoff? = null,
-    profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null) {
+    profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null,
+    examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
@@ -211,6 +214,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.STUDY && catalog != null && studyPages != null) {
                                     StudyLibrary(catalog, studyPages)
                                 } else if (page == Destination.TESTS) {
+                                    OfficialExamPanel(studentSession,examFactory)
                                     ExamPracticePreview(catalog)
                                 } else if (page == Destination.CURRENT) {
                                     CurrentAffairsScreen(currentAffairs)
