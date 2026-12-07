@@ -153,6 +153,5 @@ begin
   on conflict (test_id) do update set answer_key = excluded.answer_key, updated_at = excluded.updated_at;
   return v_id;
 end;
-$function$
-
+$function$;
 COMMIT;
