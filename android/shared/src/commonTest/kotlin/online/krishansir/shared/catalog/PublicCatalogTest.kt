@@ -1,0 +1,37 @@
+package online.krishansir.shared.catalog
+
+import io.ktor.client.engine.mock.*
+import io.ktor.http.*
+import kotlinx.coroutines.test.runTest
+import online.krishansir.shared.auth.MobileAuthConfig
+import kotlin.test.*
+
+class PublicCatalogTest {
+    private val config = MobileAuthConfig("https://fixture.supabase.co", "sb_publishable_fixture")
+    private val id = "11111111-1111-4111-8111-111111111111"
+    @Test fun studyRequiresPublishedReadyAndExplicitDownloadPermission() = runTest {
+        val engine = MockEngine { request ->
+            assertEquals(HttpMethod.Get, request.method)
+            assertEquals("/rest/v1/ksol_presentations", request.url.encodedPath)
+            assertEquals("eq.true", request.url.parameters["published"])
+            assertEquals("eq.ready", request.url.parameters["status"])
+            assertNull(request.headers[HttpHeaders.Authorization])
+            respond("""[{"id":"$id","class_level":"10","subject":"English","chapter":"1","title":"Fixture","status":"ready","slide_count":3,"published":true,"source_format":"pdf"}]""")
+        }
+        val client = PublicCatalogClient(config, engine)
+        try {
+            val result = assertIs<CatalogResult.Loaded<StudyItem>>(client.study())
+            assertFalse(result.items.single().downloadAllowed)
+        } finally { client.close() }
+    }
+    @Test fun testCatalogNeverRequestsQuestionsOrAnswerKeys() = runTest {
+        val client = PublicCatalogClient(config, MockEngine { request ->
+            assertEquals("eq.true", request.url.parameters["is_published"])
+            val select = checkNotNull(request.url.parameters["select"])
+            assertFalse(select.contains("questions"))
+            assertFalse(select.contains("answer"))
+            respond("""[{"id":"$id","title":{"en":"Fixture","hi":"परीक्षा"},"class_level":"10","subject":"English","duration_minutes":30,"total_marks":40,"audience_type":"school","is_published":false}]""")
+        })
+        try { assertIs<CatalogResult.Unavailable>(client.tests()) } finally { client.close() }
+    }
+}

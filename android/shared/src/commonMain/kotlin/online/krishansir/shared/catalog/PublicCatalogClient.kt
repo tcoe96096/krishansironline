@@ -1,0 +1,84 @@
+package online.krishansir.shared.catalog
+
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.request.*
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.json.*
+import online.krishansir.shared.auth.MobileAuthConfig
+
+internal data class StudyItem(val id: String, val classLevel: String, val subject: String, val title: String,
+    val chapter: String, val slideCount: Int, val format: String, val downloadAllowed: Boolean)
+internal data class TestItem(val id: String, val titleEn: String, val titleHi: String, val classLevel: String,
+    val subject: String, val durationMinutes: Int, val totalMarks: Int, val audience: String, val targetExam: String?)
+internal sealed interface CatalogResult<out T> {
+    data class Loaded<T>(val items: List<T>) : CatalogResult<T>
+    data object Unavailable : CatalogResult<Nothing>
+}
+
+internal class PublicCatalogClient(private val config: MobileAuthConfig, engine: HttpClientEngine) {
+    private val client = HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
+    }
+    private val idPattern = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+    private fun JsonObject.text(key: String) = (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull
+        ?.takeIf { it.isNotBlank() && it.length <= 1000 }
+    private fun JsonObject.num(key: String) = (this[key] as? JsonPrimitive)?.intOrNull
+    private fun JsonObject.flag(key: String) = (this[key] as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull
+    private fun JsonObject.id() = text("id")?.takeIf { idPattern.matches(it) }
+    private fun material(row: JsonObject): StudyItem? {
+        if (row.flag("published") != true || row.text("status") != "ready") return null
+        val id = row.id() ?: return null
+        val level = row.text("class_level")?.takeIf { it in (6..12).map(Int::toString) } ?: return null
+        val count = row.num("slide_count")?.takeIf { it in 1..10000 } ?: return null
+        val format = row.text("source_format")?.takeIf { it in setOf("pptx","pdf","docx") } ?: return null
+        return StudyItem(id, level, row.text("subject") ?: return null, row.text("title") ?: return null,
+            row.text("chapter") ?: return null, count, format, row.flag("allow_download") == true)
+    }
+    private fun test(row: JsonObject): TestItem? {
+        if (row.flag("is_published") != true) return null
+        val title = row["title"] as? JsonObject ?: return null
+        val audience = row.text("audience_type")?.takeIf { it in setOf("school","competitive") } ?: return null
+        val level = row.text("class_level") ?: return null
+        val target = row.text("target_exam")
+        if (audience == "school" && level !in (6..12).map(Int::toString)) return null
+        if (audience == "competitive" && target == null) return null
+        return TestItem(row.id() ?: return null, title.text("en") ?: return null, title.text("hi") ?: return null,
+            level, row.text("subject") ?: return null, row.num("duration_minutes")?.takeIf { it in 1..1440 } ?: return null,
+            row.num("total_marks")?.takeIf { it in 1..100000 } ?: return null, audience, target)
+    }
+    suspend fun study(offset: Int = 0): CatalogResult<StudyItem> = fetch("ksol_presentations",
+        "id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format",
+        mapOf("published" to "eq.true", "status" to "eq.ready", "order" to "created_at.desc,id.asc"), offset, ::material)
+    suspend fun tests(offset: Int = 0): CatalogResult<TestItem> = fetch("tests",
+        "id,title,class_level,audience_type,target_exam,subject,duration_minutes,total_marks,is_published",
+        mapOf("is_published" to "eq.true", "order" to "class_level.asc,id.asc"), offset, ::test)
+    private suspend fun <T> fetch(table: String, columns: String, filters: Map<String,String>, offset: Int,
+        parse: (JsonObject) -> T?): CatalogResult<T> {
+        require(offset in 0..100000)
+        return try {
+            val response = client.get(config.projectUrl + "/rest/v1/" + table) {
+                header("apikey", config.publishableKey)
+                parameter("select", columns)
+                parameter("limit", 50)
+                parameter("offset", offset)
+                filters.forEach { (key,value) -> parameter(key,value) }
+            }
+            if (!response.status.isSuccess()) return CatalogResult.Unavailable
+            val body = response.bodyAsText()
+            if (body.length > 512000) return CatalogResult.Unavailable
+            val rows = Json.parseToJsonElement(body) as? JsonArray ?: return CatalogResult.Unavailable
+            if (rows.size > 50) return CatalogResult.Unavailable
+            val parsed = rows.map { parse(it as? JsonObject ?: return CatalogResult.Unavailable)
+                ?: return CatalogResult.Unavailable }
+            CatalogResult.Loaded(parsed)
+        } catch (e: CancellationException) { throw e }
+          catch (_: Exception) { CatalogResult.Unavailable }
+    }
+    fun close() = client.close()
+}
