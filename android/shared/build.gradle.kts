@@ -22,8 +22,16 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.material3)
             implementation(compose.ui)
+            implementation("io.ktor:ktor-client-core:3.3.1")
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
         }
-        commonTest.dependencies { implementation(kotlin("test")) }
+        androidMain.dependencies { implementation("io.ktor:ktor-client-android:3.3.1") }
+        iosMain.dependencies { implementation("io.ktor:ktor-client-darwin:3.3.1") }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation("io.ktor:ktor-client-mock:3.3.1")
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+        }
     }
 }
 android {

@@ -1,0 +1,118 @@
+package online.krishansir.shared.auth
+
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.request.*
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.*
+
+/** Explicit test/environment configuration; never accepts service-role or secret keys. */
+internal class MobileAuthConfig(val projectUrl: String, val publishableKey: String) {
+    init {
+        require(Regex("^https://[a-z0-9]+\\.supabase\\.co$").matches(projectUrl))
+        require(Regex("^sb_publishable_[A-Za-z0-9_-]+$").matches(publishableKey))
+    }
+    override fun toString(): String = "MobileAuthConfig(redacted)"
+}
+
+internal class VerifiedStudentSession(
+    val userId: String,
+    internal val accessToken: String
+) {
+    override fun toString(): String = "VerifiedStudentSession(redacted)"
+}
+
+internal sealed interface StudentSignInResult {
+    data object InvalidInput : StudentSignInResult
+    data object Rejected : StudentSignInResult
+    data object Unavailable : StudentSignInResult
+    class Verified(val session: VerifiedStudentSession) : StudentSignInResult
+}
+
+/** No storage, no refresh-token persistence, no UI or production endpoint binding. */
+internal class StudentAuthClient(
+    private val config: MobileAuthConfig,
+    engine: HttpClientEngine
+) {
+    private val client = HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) {
+            requestTimeoutMillis = 15000
+            connectTimeoutMillis = 10000
+            socketTimeoutMillis = 15000
+        }
+    }
+
+    suspend fun signIn(identifier: String, password: String): StudentSignInResult {
+        val email = try { StudentLoginContract.emailFor(identifier) }
+        catch (_: IllegalArgumentException) { return StudentSignInResult.InvalidInput }
+        if (password.isEmpty()) return StudentSignInResult.InvalidInput
+        var token: String? = null
+        var accepted = false
+        return try {
+            val auth = client.post(config.projectUrl + "/auth/v1/token") {
+                parameter("grant_type", "password")
+                header("apikey", config.publishableKey)
+                contentType(ContentType.Application.Json)
+                setBody(buildJsonObject {
+                    put("email", email)
+                    put("password", password)
+                }.toString())
+            }
+            if (auth.status.value in 400..499) {
+                return if (auth.status.value == 429) StudentSignInResult.Unavailable else StudentSignInResult.Rejected
+            }
+            if (!auth.status.isSuccess()) return StudentSignInResult.Unavailable
+            val body = Json.parseToJsonElement(auth.bodyAsText()).jsonObject
+            val accessToken = body["access_token"]?.jsonPrimitive?.contentOrNull
+                ?.takeIf { it.isNotBlank() } ?: return StudentSignInResult.Unavailable
+            token = accessToken
+            val id = body["user"]?.jsonObject?.get("id")?.jsonPrimitive?.contentOrNull
+                ?: return StudentSignInResult.Rejected
+            if (!Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$").matches(id))
+                return StudentSignInResult.Rejected
+            val profile = client.get(config.projectUrl + "/rest/v1/student_profiles") {
+                parameter("select", "user_id,approval_status,account_status,deleted_at")
+                parameter("user_id", "eq.$id")
+                parameter("limit", "2")
+                header("apikey", config.publishableKey)
+                bearerAuth(accessToken)
+            }
+            if (!profile.status.isSuccess()) return StudentSignInResult.Unavailable
+            val row = Json.parseToJsonElement(profile.bodyAsText()).jsonArray.singleOrNull()?.jsonObject
+                ?: return StudentSignInResult.Rejected
+            val owner = row["user_id"]?.jsonPrimitive?.contentOrNull
+            val approval = row["approval_status"]?.jsonPrimitive?.contentOrNull
+            val status = row["account_status"]?.jsonPrimitive?.contentOrNull
+            if (owner != id || row["deleted_at"] != JsonNull ||
+                !StudentLoginContract.isActive(approval, status, null)) return StudentSignInResult.Rejected
+            accepted = true
+            StudentSignInResult.Verified(VerifiedStudentSession(id, accessToken))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            StudentSignInResult.Unavailable
+        } finally {
+            if (!accepted) token?.let { withContext(NonCancellable) { revoke(it) } }
+        }
+    }
+
+    suspend fun signOut(session: VerifiedStudentSession): Boolean = revoke(session.accessToken)
+
+    private suspend fun revoke(token: String): Boolean = try {
+        client.post(config.projectUrl + "/auth/v1/logout") {
+            parameter("scope", "local")
+            header("apikey", config.publishableKey)
+            bearerAuth(token)
+        }.status.isSuccess()
+    } catch (e: CancellationException) { throw e }
+      catch (_: Exception) { false }
+
+    fun close() = client.close()
+}
