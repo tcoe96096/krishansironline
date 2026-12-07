@@ -154,16 +154,22 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
     let active=true;
     const controller=new AbortController();
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setPlaying(false);
+    let editionKey='';
+    let loadingEdition=false;
     const load=async()=>{
+      if(loadingEdition)return;
+      loadingEdition=true;
       try{
         const url=new URL('current-affairs-highlights.json',new URL(import.meta.env.BASE_URL,window.location.origin));
         const res=await fetch(url,{cache:'no-store',signal:controller.signal});
         if(!res.ok)throw new Error('Highlights unavailable');
         const feed=await res.json();
         if(!Array.isArray(feed.items)||!feed.items.length)throw new Error('No highlights');
-        if(active){setHeadlines(feed.items.slice(0,5));setImportantRows(Array.isArray(feed.importantItems)?feed.importantItems:[]);}
+        const nextItems=feed.items.slice(0,5) as HomeHubHeadline[];
+        const nextKey=JSON.stringify(nextItems);
+        if(active){if(editionKey!==nextKey){editionKey=nextKey;setSelected(0);setPendingNews(null);setReadyImages({});setFailedImages({});setHeadlines(nextItems);}setImportantRows(Array.isArray(feed.importantItems)?feed.importantItems:[]);}
       }catch{
-        if(!active)return;
+        if(!active||editionKey)return;
         try{
           const reviewed=await import('./data/dailyCurrentAffairs');
           const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -175,10 +181,13 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
           for(const item of rows){if(featured.length>=5)break;if(!featured.some(row=>row.id===item.id))featured.push(item);}
           if(active){setHeadlines(featured);setImportantRows(rows);}
         }catch{/* The hub links remain usable. */}
-      }finally{if(active){setLoaded(true);setImportantLoaded(true);}}
+      }finally{loadingEdition=false;if(active){setLoaded(true);setImportantLoaded(true);}}
     };
     void load();
-    return()=>{active=false;controller.abort();};
+    const refresh=()=>{if(!document.hidden)void load();};
+    const refreshTimer=window.setInterval(refresh,300000);
+    document.addEventListener('visibilitychange',refresh);
+    return()=>{active=false;controller.abort();window.clearInterval(refreshTimer);document.removeEventListener('visibilitychange',refresh);};
   },[]);
   const activeNews=headlines[selected];
   const activeSettled=Boolean(activeNews&&(!activeNews.imageUrl||readyImages[activeNews.id]||failedImages[activeNews.id]));
