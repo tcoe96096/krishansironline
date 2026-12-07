@@ -5,14 +5,24 @@ import { type WebsiteConfig } from '../services/siteConfigService';
 import { readHomeSlider, safeSlideHref } from '../services/homeSlider';
 import { requireSupabase } from '../lib/supabase';
 
-interface HeroProps { onNavigate: (section: string) => void; config?: WebsiteConfig|null; }
+interface HeroProps { onNavigate: (section: string) => void; config?: WebsiteConfig|null; configReady?: boolean; }
+const POSTER_CACHE='ksol-home-posters-v1';
+function cachedPosterConfig():string|undefined{
+  try{const value=JSON.parse(localStorage.getItem(POSTER_CACHE)||'null');return typeof value?.raw==='string'&&value.raw.length<=1800000&&Date.now()-value.savedAt<86400000?value.raw:undefined;}catch{return undefined;}
+}
 type DisplaySlide={id:string;title:string;subtitle?:string;image?:string;href?:string;kind:'photo'|'test'|'material'|'notice'};
 const localized=(value:unknown,en:boolean)=>typeof value==='string'?value: value&&typeof value==='object'?String((value as Record<string,unknown>)[en?'en':'hi']||(value as Record<string,unknown>)[en?'hi':'en']||''):'';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-export const Hero:React.FC<HeroProps>=({config})=>{
+export const Hero:React.FC<HeroProps>=({config,configReady=true})=>{
   const {language}=useLanguage(),en=language==='en';
   const custom=config?.hero||{};
-  const settings=useMemo(()=>readHomeSlider(custom.sliderConfig),[custom.sliderConfig]);
+  const [cachedConfig]=useState(cachedPosterConfig);
+  const rawConfig=configReady?custom.sliderConfig:(custom.sliderConfig||cachedConfig);
+  const settings=useMemo(()=>readHomeSlider(rawConfig),[rawConfig]);
+  useEffect(()=>{
+    if(!configReady)return;
+    try{if(typeof custom.sliderConfig==='string'&&custom.sliderConfig.length<=1800000){if(cachedPosterConfig()!==custom.sliderConfig)localStorage.setItem(POSTER_CACHE,JSON.stringify({raw:custom.sliderConfig,savedAt:Date.now()}));}else localStorage.removeItem(POSTER_CACHE);}catch{/* cache is optional */}
+  },[configReady,custom.sliderConfig]);
   const [autoSlides,setAutoSlides]=useState<DisplaySlide[]>([]);
   const [current,setCurrent]=useState(0);
   const [transition,setTransition]=useState<{from:string}|null>(null);
@@ -86,9 +96,8 @@ export const Hero:React.FC<HeroProps>=({config})=>{
     if(!slide||changing.current||destination===index||!slides[destination])return;
     changing.current=true;
     const target=slides[destination],from=slide.id;
-    const img=imageNodes.current.get(target.id);
     try{
-      if(img&&target.image){await img.decode();rememberImageSize(target,img);}
+      if(target.image){const img=imageNodes.current.get(target.id)||new Image();if(!img.src)img.src=target.image;await img.decode();rememberImageSize(target,img);}
     }catch{
       // Keep the current slide visible if the requested image has not decoded.
       changing.current=false;return;
@@ -109,21 +118,21 @@ export const Hero:React.FC<HeroProps>=({config})=>{
   const labels={photo:en?'Latest photo / poster':'नवीनतम फोटो / पोस्टर',test:en?'Latest Online Test':'नवीनतम ऑनलाइन टेस्ट',material:en?'Latest Study Material':'नवीनतम अध्ययन सामग्री',notice:en?'Latest Announcement':'नवीनतम सूचना'};
   const control='inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-slate-950/65 text-white hover:bg-slate-950 focus-visible:ring-2 focus-visible:ring-white';
   const display=(slide:DisplaySlide,large=false)=><div className={'relative flex h-full w-full items-center justify-center overflow-hidden '+(slide.kind==='photo'?'bg-[#f0e7fc]':'bg-gradient-to-br from-[#36075f] via-[#4c117e] to-[#793bb0]')}>
-    {slide.image?<div className="relative isolate h-full w-full overflow-hidden bg-[#f0e7fc]"><div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 blur-2xl" style={{backgroundImage:'url("'+slide.image+'")'}}/><img src={slide.image} alt={slide.title||labels.photo} className="relative block h-full w-full object-contain object-center" draggable={false} loading="eager" decoding="async" onLoad={e=>rememberImageSize(slide,e.currentTarget)} ref={large?undefined:node=>{if(node)imageNodes.current.set(slide.id,node);else imageNodes.current.delete(slide.id);}}/></div>:<div className="max-w-4xl p-7 text-center text-white sm:p-10"><p className="text-xs font-extrabold uppercase tracking-wide text-amber-200">{labels[slide.kind]}</p><h2 className="mt-3 break-words text-xl font-extrabold sm:text-4xl">{slide.title}</h2><p className="mt-3 line-clamp-3 text-xs text-[#f1e9fb] sm:text-lg">{slide.subtitle}</p></div>}
+    {slide.image?<div className="relative isolate h-full w-full overflow-hidden bg-[#f0e7fc]"><img src={slide.image} alt={slide.title||labels.photo} className="relative block h-full w-full object-contain object-center" draggable={false} loading="eager" fetchPriority={slide.id===slides[index]?.id?"high":"low"} decoding="async" onLoad={e=>rememberImageSize(slide,e.currentTarget)} ref={large?undefined:node=>{if(node)imageNodes.current.set(slide.id,node);else imageNodes.current.delete(slide.id);}}/></div>:<div className="max-w-4xl p-7 text-center text-white sm:p-10"><p className="text-xs font-extrabold uppercase tracking-wide text-amber-200">{labels[slide.kind]}</p><h2 className="mt-3 break-words text-xl font-extrabold sm:text-4xl">{slide.title}</h2><p className="mt-3 line-clamp-3 text-xs text-[#f1e9fb] sm:text-lg">{slide.subtitle}</p></div>}
     {slide.kind==='photo'&&!large&&count>1&&<button type="button" onClick={togglePlayback} aria-label={paused?(en?'Play slideshow':'स्लाइड शो चलाएँ'):(en?'Pause slideshow':'स्लाइड शो रोकें')} aria-pressed={!paused} className="absolute inset-0 z-[1] cursor-pointer bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"/>}
     {slide.href&&(!mobile||large||slide.kind!=='photo')&&<a href={base+slide.href} className="absolute z-[2] bottom-3 left-3 inline-flex items-center gap-1 rounded-lg bg-white px-3 py-2 text-xs font-bold text-sky-950 shadow">{en?'Open':'खोलें'}<ArrowUpRight className="h-4 w-4"/></a>}
     {large&&slide.kind==='photo'&&slide.title&&<span className="absolute top-3 left-3 max-w-[70%] rounded bg-black/70 px-2 py-1 text-xs text-white">{slide.title}</span>}
   </div>;
-  if(!slide)return null;
+  if(!slide)return !configReady?<div aria-hidden="true" className="w-full bg-[#f0e7fc]" style={{aspectRatio:frameRatio}}/>:null;
   return <section aria-label={en?'Homepage welcome and latest updates':'मुख्य पृष्ठ स्वागत एवं नवीनतम अपडेट'} className="border-b border-[#dfd2ef] bg-gradient-to-r from-[#e8dcf8] via-[#faf7ff] to-[#e8dcf8]">
     <div className="relative w-full min-w-0">
       <div role="region" aria-roledescription="carousel" aria-label={en?'Homepage photo and poster slider':'फोटो एवं पोस्टर स्लाइडर'} tabIndex={0}
         onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}}}
         onTouchStart={e=>{if(e.touches.length!==1){touch.current=null;return;}const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY};}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){swipeAt.current=Date.now();move(dx>0?-1:1);}}}
         className="relative isolate w-full min-w-0 overflow-hidden bg-[#f0e7fc]" style={{aspectRatio:frameRatio,touchAction:'pan-y pinch-zoom'}}>
-        {/* Keep all slides mounted: incoming photos are decoded before changing the visible slide.
-            Fade the incoming poster over the decoded outgoing poster without movement or scaling. */}
-        {slides.map(item=>{
+        {/* Mount the active and incoming posters plus the outgoing layer during a fade.
+            Decode other destinations on demand rather than rasterizing every poster on startup. */}
+        {slides.filter((item,i)=>item.id===slide.id||item.id===transition?.from||i===(index+1)%count).map(item=>{
           const active=item.id===slide.id,leaving=!active&&item.id===transition?.from;
           const layerClass='absolute inset-0'+' '+(active?'z-10 opacity-100':leaving?'z-[5] opacity-100 pointer-events-none':'z-0 opacity-0 pointer-events-none');
           return <div key={item.id} className={layerClass} aria-hidden={!active||undefined} inert={!active}
