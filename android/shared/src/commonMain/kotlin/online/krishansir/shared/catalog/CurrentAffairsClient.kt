@@ -1,0 +1,103 @@
+package online.krishansir.shared.catalog
+
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.request.*
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.json.*
+
+internal data class NewsMonth(val month: String, val count: Int)
+internal data class NewsIndex(val asOf: String, val retentionStart: String, val months: List<NewsMonth>)
+internal data class NewsArticle(val id: String, val date: String, val category: String, val source: String,
+    val titles: Map<String,String>, val summaries: Map<String,String>, val sourceLinks: Map<String,String>,
+    val automatic: Boolean)
+
+/** Proposed public feed is not live. No authenticated credentials or persistent cache. */
+internal class CurrentAffairsClient(engine: HttpClientEngine) {
+    private val root = "https://krishansir.online/mobile-data/current-affairs/"
+    private val monthPattern = Regex("^\\d{4}-(0[1-9]|1[0-2])$")
+    private val client = HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
+    }
+    private fun JsonObject.text(key: String, max: Int = 2000): String =
+        (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull
+            ?.takeIf { it.isNotBlank() && it.length <= max } ?: error("Invalid news field")
+    private fun JsonObject.number(key: String): Int = this[key]?.jsonPrimitive?.intOrNull ?: error("Invalid number")
+    private fun validDate(value: String): Boolean {
+        if (!Regex("^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$").matches(value)) return false
+        val y = value.substring(0,4).toInt()
+        val m = value.substring(5,7).toInt()
+        val d = value.substring(8,10).toInt()
+        val leap = y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)
+        val days = when(m) { 2 -> if(leap) 29 else 28; 4,6,9,11 -> 30; else -> 31 }
+        return y in 2000..9999 && d <= days
+    }
+    private fun previousYear(value: String): String {
+        val year = value.substring(0,4).toInt()-1
+        val suffix = value.substring(4)
+        return year.toString().padStart(4,'0') + if(suffix == "-02-29") "-02-28" else suffix
+    }
+    private suspend fun fetch(file: String, max: Int): JsonObject {
+        val response = client.get(root + file)
+        check(response.status.isSuccess())
+        val raw = response.bodyAsText()
+        check(raw.length <= max)
+        val value = Json.parseToJsonElement(raw).jsonObject
+        check(value.number("schemaVersion") == 1)
+        return value
+    }
+    suspend fun index(): NewsIndex? = try {
+        val value = fetch("index.json", 65536)
+        val asOf = value.text("asOf",10)
+        val start = value.text("retentionStart",10)
+        check(validDate(asOf) && validDate(start) && start == previousYear(asOf))
+        val entries = value["months"]!!.jsonArray
+        check(entries.size in 1..13)
+        val months = entries.map { element ->
+            val row = element.jsonObject
+            val month = row.text("month",7)
+            val count = row.number("count")
+            check(monthPattern.matches(month) && month in start.take(7)..asOf.take(7))
+            check(row.text("file",12) == month + ".json" && count in 1..20000)
+            NewsMonth(month,count)
+        }
+        check(months.map { it.month }.distinct().size == months.size)
+        NewsIndex(asOf,start,months.sortedByDescending { it.month })
+    } catch (e: CancellationException) { throw e }
+      catch (_: Exception) { null }
+
+    suspend fun month(index: NewsIndex, month: String): CatalogResult<NewsArticle> = try {
+        val expected = index.months.single { it.month == month }
+        check(monthPattern.matches(month))
+        val data = fetch(month + ".json", 16000000)
+        check(data.text("month",7) == month)
+        val rows = data["items"]!!.jsonArray
+        check(rows.size == expected.count)
+        val articles = rows.map { element ->
+            val row = element.jsonObject
+            val date = row.text("date",10)
+            check(validDate(date) && date.startsWith(month + "-") && date in index.retentionStart..index.asOf)
+            val langs = row["languages"]!!.jsonArray.map { it.jsonPrimitive.content }
+            check(langs.isNotEmpty() && langs.size <= 2 && langs.distinct().size == langs.size && langs.all { it in setOf("en","hi") })
+            fun localized(field: String, max: Int) = langs.associateWith { row[field]!!.jsonObject.text(it,max) }
+            val links = localized("sourceLinks",2048)
+            check(links.values.all { value ->
+                val url = Url(value)
+                url.protocol == URLProtocol.HTTPS && url.host.isNotBlank() && url.user == null && url.password == null
+            })
+            val automatic = row["automatic"]!!.jsonPrimitive
+            check(!automatic.isString)
+            NewsArticle(row.text("id",200), date, row.text("category",100), row.text("source",500),
+                localized("title",2000), localized("summary",12000), links, automatic.boolean)
+        }
+        check(articles.map { it.id }.distinct().size == articles.size)
+        CatalogResult.Loaded(articles.sortedByDescending { it.date })
+    } catch(e: CancellationException) { throw e }
+      catch(_: Exception) { CatalogResult.Unavailable }
+    fun close() = client.close()
+}
