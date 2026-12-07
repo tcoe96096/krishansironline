@@ -1,7 +1,7 @@
 name: KSOL mobile debug builds
 on:
   push:
-    branches: [feature/ksol-native-android]
+    branches: [feature/ksol-native-android, feature/ksol-mobile-ui]
     paths: ['android/**', '.github/workflows/android-debug.yml']
   workflow_dispatch:
 permissions:
@@ -31,7 +31,7 @@ jobs:
         run: |
           command -v sdkmanager
           sdkmanager --version
-      - run: gradle -p android :app:assembleDebug :app:lintDebug --no-daemon
+      - run: gradle -p android :app:assembleDebug :app:lintDebug :shared:testDebugUnitTest --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: ksol-debug-apk
