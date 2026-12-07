@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {teacherDashboardSummary} from '../src/lib/teacherDashboardModel';
 import {materialDraftScopes,materialDraftFields,isOwnMaterialDraft} from '../src/lib/teacherMaterialDraftModel';
+import {isMaterialReview,isOwnMaterialReview,materialReviewNote,confirmedReviewId} from '../src/lib/teacherMaterialReviewModel';
 import type {TeacherSnapshot} from '../src/services/teacherManagement';
 
 const userId='11111111-1111-4111-8111-111111111111';
@@ -176,4 +177,35 @@ test('material drafts require independent feature and exact owned active assignm
  assert.deepEqual(materialDraftFields(' Chapter ',' Title ','Notes'),{chapter:'Chapter',title:'Title',notes:'Notes'});
  assert.throws(()=>materialDraftFields('','Title',''));
  assert.throws(()=>materialDraftFields('Chapter','Title','x'.repeat(20001)));
+});
+
+test('review copies require correct owner and scope and server-confirmed editorial decisions',()=>{
+ const row={id:'11111111-1111-4111-8111-111111111112',draft_id:'11111111-1111-4111-8111-111111111113',author_id:userId,class_level:'10',subject:'History',chapter:'Chapter',title:'Title',notes:'Saved copy',status:'pending',submitted_at:'2026-12-07',reviewed_by:null,reviewed_at:null,review_note:null};
+ const scopes=[{classLevel:'10',subject:'History'}];
+ assert.equal(isOwnMaterialReview(row,userId,scopes),true);
+ assert.equal(isOwnMaterialReview(row,'foreign',scopes),false);
+ assert.equal(isOwnMaterialReview({...row,subject:'Science'},userId,scopes),false);
+ assert.equal(isMaterialReview({...row,status:'approved'}),false);
+ const approved={...row,status:'approved',reviewed_by:'11111111-1111-4111-8111-111111111114',reviewed_at:'2026-12-08',review_note:'Reviewed by admin'};
+ assert.equal(isMaterialReview(approved),true);
+ assert.equal(isMaterialReview({...approved,reviewed_by:userId}),false);
+ assert.equal(confirmedReviewId(row.id,row.id),true);
+ assert.equal(confirmedReviewId(row.id,row.draft_id),false);
+ assert.equal(confirmedReviewId(true),false);
+ assert.equal(materialReviewNote('  Reviewed by admin  '),'Reviewed by admin');
+ assert.throws(()=>materialReviewNote('short'));
+ assert.throws(()=>materialReviewNote('x'.repeat(1001)));
+});
+test('material review SQL is invoker-based, immutable and separate from publication',()=>{
+ const sql=readFileSync('docs/proposed-migrations/teacher_v2_material_review_REVIEW_ONLY.sql','utf8');
+ assert.match(sql,/ENABLE ROW LEVEL SECURITY/);
+ assert.match(sql,/GRANT UPDATE\(status,reviewed_by,reviewed_at,review_note\)/);
+ assert.match(sql,/WHERE status='pending'/);
+ assert.match(sql,/d\.notes=teacher_v2_material_reviews\.notes/);
+ assert.match(sql,/SECURITY INVOKER/);
+ assert.doesNotMatch(sql,/SECURITY DEFINER/);
+ assert.match(sql,/author_id<>auth\.uid\(\)/);
+ assert.match(sql,/status='pending' AND author_id<>auth\.uid\(\)/);
+ assert.doesNotMatch(sql,/GRANT DELETE/);
+ assert.doesNotMatch(sql,/INSERT INTO public\.study_materials/);
 });
