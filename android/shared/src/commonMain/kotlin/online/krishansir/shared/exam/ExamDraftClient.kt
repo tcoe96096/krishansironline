@@ -136,5 +136,31 @@ internal class ExamDraftClient(private val config: MobileAuthConfig, engine: Htt
                 }
             }
         }
+    /** Reconcile a lost submission response against the owned attempt, never regrade locally. */
+    suspend fun terminalStatus(attempt: ExamAttemptRef): ExamRpcResult<ServerExamResult?> = guarded {
+        check(TeacherAccessContract.uuid.matches(attempt.id) && !session.isExpired())
+        val response=client.get(config.projectUrl+"/rest/v1/test_attempts") {
+            header("apikey",config.publishableKey)
+            bearerAuth(session.accessToken)
+            parameter("select","id,student_id,test_id,status,score,total_marks")
+            parameter("id","eq."+attempt.id)
+            parameter("student_id","eq."+session.userId)
+            parameter("limit",2)
+        }
+        check(response.status.isSuccess() && !session.isExpired())
+        val raw=response.bodyAsText()
+        check(raw.length<=64000)
+        val row=Json.parseToJsonElement(raw).jsonArray.single().jsonObject
+        owned(row,attempt.testId,attempt.id)
+        val status=row.str("status")
+        if(status=="in_progress") ExamRpcResult.Ok(null)
+        else {
+            check(status in setOf("submitted","expired"))
+            val score=row["score"]?.jsonPrimitive?.doubleOrNull
+            val total=row["total_marks"]?.jsonPrimitive?.doubleOrNull
+            if(status=="submitted") check(score!=null && total!=null && score.isFinite() && total.isFinite() && total>0 && score in 0.0..total)
+            ExamRpcResult.Ok(ServerExamResult(attempt.id,status,score,total))
+        }
+    }
     fun close() = client.close()
 }
