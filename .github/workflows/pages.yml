@@ -74,6 +74,7 @@ jobs:
 
       - name: Publish current affairs edition metadata
         run: |
+          python3 scripts/validate_current_affairs_archive.py
           python3 - <<'PY'
           import json, re
           from pathlib import Path

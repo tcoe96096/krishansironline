@@ -1,6 +1,6 @@
 import automationStatus from '../data/currentAffairsStatus.json';
 import React from 'react';
-import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
+import { AUTOMATIC_AFFAIRS } from '../data/automaticAffairsArchive';
 import { AUTOMATIC_QUESTIONS } from '../data/automaticAwareness';
 import { DAILY_AFFAIRS } from '../data/dailyCurrentAffairs';
 import { GK_ENTRIES } from '../data/generalAwareness';

@@ -4,7 +4,9 @@
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
     "module": "ESNext",
-    "types": ["vite/client"],
+    "types": [
+      "vite/client"
+    ],
     "lib": [
       "ES2022",
       "DOM",
@@ -24,5 +26,12 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "exclude": ["dist", "supabase/functions/**", "docs/results/result-automatic-github-oidc-CANDIDATE-DO-NOT-DEPLOY.ts", "docs/results/result-automatic-worker-live-entrypoint-CANDIDATE.ts", "docs/results/result-fixed-hosted-health-20261204.ts"]
+  "exclude": [
+    "dist",
+    "supabase/functions/**",
+    "docs/results/result-automatic-github-oidc-CANDIDATE-DO-NOT-DEPLOY.ts",
+    "docs/results/result-automatic-worker-live-entrypoint-CANDIDATE.ts",
+    "docs/results/result-fixed-hosted-health-20261204.ts",
+    "src/data/automaticCurrentAffairs.ts"
+  ]
 }
