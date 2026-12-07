@@ -127,7 +127,7 @@ try{
  await page.getByRole('button',{name:adminNavLabel,exact:true}).click();
  assert.equal(await directory.getByLabel('Filter teacher application status').inputValue(),'pending','Pending is the safe default filter');
  await directory.getByLabel('Filter teacher application status').selectOption('all');
- await directory.getByRole('button',{name:'Review profile and access',exact:true}).click();
+ await directory.getByRole('button',{name:/^(Review profile and access|Review & Approve Teacher)$/}).click();
  await directory.getByLabel('Decision reason').fill('Independently verified teaching identity');
  assert.equal(await directory.getByRole('button',{name:'Approve verified teacher'}).isDisabled(),true);
  assert.equal(await directory.getByRole('button',{name:'Remove scope 1',exact:true}).count(),0,'Admin must start with zero preselected grants');
@@ -150,7 +150,7 @@ try{
  // Refresh clears the browser-only state; the server read-only status must
  // restore the same revision's independent verification without creating another.
  await directory.getByRole('button',{name:'Refresh',exact:true}).click();
- await directory.getByRole('button',{name:'Review profile and access',exact:true}).click();
+ await directory.getByRole('button',{name:/^(Review profile and access|Review & Approve Teacher)$/}).click();
  await directory.getByText(/Server verification recorded for revision/).waitFor();
  assert.equal(await directory.getByRole('button',{name:'Record independent verification'}).isDisabled(),true,'A saved verification can be recovered, not duplicated');
  await directory.getByLabel('Decision reason').fill('Independently verified teaching identity');
@@ -169,7 +169,7 @@ try{
  await page.goto(base+'/admin/');
  await page.getByRole('button',{name:adminNavLabel,exact:true}).click();
  await directory.getByLabel('Filter teacher application status').selectOption('approved');
- await directory.getByRole('button',{name:'Review profile and access',exact:true}).click();
+ await directory.getByRole('button',{name:/^(Review profile and access|Review & Approve Teacher)$/}).click();
  await directory.getByLabel('Decision reason').fill('Grant verified class and subject material work');
  const capabilityStatus=directory.getByRole('region',{name:'Server teacher capability status'});
  await capabilityStatus.getByText('Advanced grants: Disabled',{exact:true}).waitFor();
@@ -178,19 +178,19 @@ try{
  await directory.getByLabel('Assignment subject',{exact:true}).selectOption('Political Science');
  await directory.getByRole('button',{name:'Add scope',exact:true}).click();
  await directory.getByRole('button',{name:'Assign class 11 · Political Science · materials.draft',exact:true}).click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
- await directory.getByRole('button',{name:'Review profile and access',exact:true}).click();
+ await directory.getByRole('button',{name:/^(Review profile and access|Review & Approve Teacher)$/}).click();
  await directory.getByLabel('Decision reason').fill('Revoke the assignment for a work change');
  await directory.getByRole('button',{name:'Revoke 11 · Political Science · materials.draft',exact:true}).last().click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
  assert.equal(writes.at(-1).args.p_action,'revoke');
  assert.equal(writes.at(-1).args.p_class_level,'11');
  assert.equal(writes.at(-1).args.p_subject,'Political Science');
  assert.equal(writes.at(-1).args.p_work_type,'materials.draft');
- await directory.getByRole('button',{name:'Review profile and access',exact:true}).click();
+ await directory.getByRole('button',{name:/^(Review profile and access|Review & Approve Teacher)$/}).click();
  await directory.getByLabel('Decision reason').fill('Access suspended for role review');
  await directory.getByRole('button',{name:'Suspend teacher and revoke access'}).click();
  await directory.getByLabel('Filter teacher application status').selectOption('suspended');
  await directory.getByRole('heading',{name:/Test Teacher.*suspended/}).waitFor();
- await directory.getByRole('button',{name:'Review profile and access',exact:true}).click();
+ await directory.getByRole('button',{name:/^(Review profile and access|Review & Approve Teacher)$/}).click();
  await directory.getByLabel('Decision reason').fill('Teacher identity reverified after suspension');
  await directory.getByRole('button',{name:'Restore teacher status without assignments',exact:true}).click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
  await directory.getByLabel('Filter teacher application status').selectOption('approved');
@@ -201,7 +201,7 @@ try{
  profile.status='pending';profile.submitted_at='2026-11-16T10:00:00Z';profile.employee_id=null;
  await directory.getByLabel('Filter teacher application status').selectOption('pending');
  await directory.getByRole('button',{name:'Refresh',exact:true}).click();
- await directory.getByRole('button',{name:'Review profile and access',exact:true}).click();
+ await directory.getByRole('button',{name:/^(Review profile and access|Review & Approve Teacher)$/}).click();
  await directory.getByLabel('Decision reason').fill('Qualification documents require correction');
  await directory.getByRole('button',{name:'Reject application',exact:true}).click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
  await directory.getByLabel('Filter teacher application status').selectOption('rejected');
