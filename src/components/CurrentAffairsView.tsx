@@ -2,7 +2,7 @@ import automationStatus from '../data/currentAffairsStatus.json';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { DAILY_AFFAIRS, type DailyAffair } from '../data/dailyCurrentAffairs';
-import { AUTOMATIC_AFFAIRS } from '../data/automaticCurrentAffairs';
+import { AUTOMATIC_AFFAIRS } from '../data/automaticAffairsArchive';
 import { GK_ENTRIES, type GKEntry } from '../data/generalAwareness';
 import { AUTOMATIC_QUESTIONS, officialReleaseLink, type AutomaticQuestion } from '../data/automaticAwareness';
 import { OBSERVANCE_GK } from '../data/observanceGK';
