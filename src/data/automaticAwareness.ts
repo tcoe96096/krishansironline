@@ -1,4 +1,4 @@
-import { AUTOMATIC_AFFAIRS } from './automaticCurrentAffairs';
+import { AUTOMATIC_AFFAIRS } from './automaticAffairsArchive';
 import type { GKEntry } from './generalAwareness';
 
 type Lang = 'en' | 'hi';
