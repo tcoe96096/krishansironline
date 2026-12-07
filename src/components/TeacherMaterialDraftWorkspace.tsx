@@ -6,7 +6,7 @@ import {TeacherMaterialReviewWorkspace} from './TeacherMaterialReviewWorkspace';
 import {materialDraftScopes,materialDraftFields,isOwnMaterialDraft,type MaterialScope,type MaterialDraft} from '../lib/teacherMaterialDraftModel';
 
 const input='w-full rounded-lg border border-slate-300 bg-white p-2 text-sm';
-const action='rounded-lg bg-sky-900 px-4 py-2 text-sm font-bold text-white disabled:opacity-50';
+const action='rounded-lg bg-indigo-700 px-4 py-2 text-sm font-bold text-white disabled:opacity-50';
 const columns='id,author_id,class_level,subject,chapter,title,notes,created_at';
 const scopeKey=(s:MaterialScope)=>JSON.stringify([s.classLevel,s.subject]);
 
@@ -62,7 +62,7 @@ export function TeacherMaterialDraftWorkspace({userId}:{userId:string}){
  };
  if(!teacherAdvancedEnabled)return null;
  if(ready&&!scopes.length&&!error)return null;
- return <section aria-label="Teacher material drafts" className="space-y-3 rounded-2xl border bg-white p-4">
+ return <section aria-label="Teacher material drafts" className="space-y-3 rounded-2xl border border-indigo-100 bg-white/80 shadow-sm p-4">
  <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-extrabold text-sky-950">Study Material Drafts</h3><button type="button" disabled={busy||!ready} onClick={()=>setReload(n=>n+1)}>Refresh access</button></div>
  <p className="text-xs text-slate-600">Private notes only. No student access, file upload or publication. Only approved class and subject assignments are available.</p>
  {!ready&&<p role="status">Checking assigned material permissions…</p>}
