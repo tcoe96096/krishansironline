@@ -22,6 +22,8 @@ import online.krishansir.shared.dashboard.DashboardOverview
 import online.krishansir.shared.study.StudyLibrary
 import online.krishansir.shared.study.StudyPageClient
 import online.krishansir.shared.catalog.PublicCatalogClient
+import online.krishansir.shared.catalog.CurrentAffairsClient
+import online.krishansir.shared.catalog.CurrentAffairsScreen
 import online.krishansir.shared.exam.ExamPracticePreview
 import online.krishansir.shared.auth.VerifiedStudentSession
 import online.krishansir.shared.results.StudentResultClient
@@ -97,7 +99,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     resultsFactory: ((VerifiedStudentSession) -> StudentResultClient)? = null,
     pdfRenderer: ResultPdfRenderer? = null, pdfExporter: NativePdfExporter? = null,
     notificationsFactory: ((VerifiedStudentSession) -> StudentNotificationClient)? = null,
-    pushStore: PushPreferenceStore? = null) {
+    pushStore: PushPreferenceStore? = null, currentAffairs: CurrentAffairsClient? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
@@ -196,6 +198,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     StudyLibrary(catalog, studyPages)
                                 } else if (page == Destination.TESTS) {
                                     ExamPracticePreview(catalog)
+                                } else if (page == Destination.CURRENT) {
+                                    CurrentAffairsScreen(currentAffairs)
                                 } else if (page == Destination.RESULTS) {
                                     ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { navigate(Destination.STUDENT) }
                                 } else if (page == Destination.NOTIFICATIONS) {
