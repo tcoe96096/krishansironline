@@ -18,7 +18,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
     var loadingIndex by remember(api) { mutableStateOf(true) }
     var retry by remember(api) { mutableStateOf(0) }
     var month by remember(api) { mutableStateOf("") }
-    var data by remember(api) { mutableStateOf<CatalogResult<NewsArticle>?>(null) }
+    var data by remember(api) { mutableStateOf<Pair<String, CatalogResult<NewsArticle>>?>(null) }
     var language by remember { mutableStateOf("en") }
     var category by remember { mutableStateOf("") }
     var search by remember { mutableStateOf("") }
@@ -27,7 +27,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
     var linkError by remember { mutableStateOf(false) }
     LaunchedEffect(api,retry) {
         loadingIndex = true
-        index = null; data = null
+        index = null; data = null; month = ""
         val loaded = api.index()
         index = loaded
         month = loaded?.months?.firstOrNull()?.month.orEmpty()
@@ -37,14 +37,18 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
     if(archive == null) {
         if(loadingIndex) CircularProgressIndicator()
         else {
-            Text("Current affairs archive unavailable. No stale articles are displayed.")
+            Text("Current affairs archive unavailable. No cached articles are displayed.")
             OutlinedButton(onClick = { retry++ }) { Text("Retry") }
         }
         return
     }
     LaunchedEffect(api,archive,month,retry) {
         data = null; category = ""; page = 0
-        if(month.isNotEmpty()) data = api.month(archive,month)
+        if(month.isNotEmpty()) {
+            val requestedMonth = month
+            val loaded = api.month(archive,requestedMonth)
+            data = requestedMonth to loaded
+        }
     }
     Text("Archive: "+archive.retentionStart+" to "+archive.asOf,style = MaterialTheme.typography.bodySmall)
     Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -62,7 +66,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
     OutlinedTextField(value=search,onValueChange={search=it.take(150);page=0},label={Text("Search this month")},
         singleLine=true,modifier=Modifier.fillMaxWidth())
     fun localized(text: Map<String,String>): String = text[language] ?: text.values.firstOrNull().orEmpty()
-    when(val result=data) {
+    when(val result=data?.takeIf { it.first == month }?.second) {
         null -> CircularProgressIndicator()
         CatalogResult.Unavailable -> {
             Text("This month could not be verified.")
