@@ -145,3 +145,14 @@ test('admin verification must be recorded by a revision-bound server RPC, never 
  assert.match(directory,/p_verified:false,p_assignments:scopes/);
  assert.doesNotMatch(directory,/Identity independently verified<\/label>/);
 });
+
+
+test('admin grant and revoke always identify exact work scope even with optional features disabled',()=>{
+ const directory=readFileSync('src/components/AdminTeacherDirectoryV2.tsx','utf8');
+ assert.ok(directory.includes('Assign class {s.classLevel} · {s.subject} · {s.workType}'));
+ assert.ok(directory.includes('Revoke {a.class_level} · {a.subject} · {a.work_type}'));
+ assert.ok(directory.includes('p_work_type:a.work_type,p_action:\'revoke\''));
+ assert.ok(directory.includes('if(decisionInFlight.current)return;setSelected(p.user_id)'));
+ const dashboard=readFileSync('src/components/TeacherManagementV2.tsx','utf8');
+ assert.ok(dashboard.includes('{a.subject} · {a.work_type} · {a.status}'));
+});
