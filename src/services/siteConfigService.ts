@@ -13,7 +13,7 @@ export type WebsiteConfig = {
 // Single public website-brand source. The repository-approved image is only the
 // initial logo before a custom logo has been published. Never fall back to the
 // retired SVG when a published image cannot load.
-export const INITIAL_SITE_LOGO=import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png';
+export const INITIAL_SITE_LOGO=import.meta.env.BASE_URL+(import.meta.env.PROD?'images/ksol-logo-optimized.webp':'images/file_0000000037ec8208af2a0ed280e2faf8.png');
 export const isSiteLogo=(value:unknown):value is string=>typeof value==='string'&&value.length<=120000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value);
 export const resolveSiteLogo=(config:WebsiteConfig|null):string=>isSiteLogo(config?.header?.logoImage)?config!.header.logoImage:INITIAL_SITE_LOGO;
 
