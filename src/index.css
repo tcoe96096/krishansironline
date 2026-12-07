@@ -182,3 +182,48 @@ body.exam-mode-active .sticky[aria-label="Live examination status"] { top: 0 !im
   body:not(.exam-mode-active) .ksol-page-theme :where(button,a):is([class~="bg-sky-700"],[class~="bg-sky-800"],[class~="bg-sky-900"],[class~="bg-sky-950"])[class~="text-white"]:not(:disabled):not(:where([class*="result-card"] *,[data-studio-published-page] *,[aria-label="Live examination status"] *)):hover { background-color:#a93a05; }
   body:not(.exam-mode-active) .ksol-page-theme :where(button,a)[class~="border-sky-200"][class~="text-sky-900"]:not(:where([class*="result-card"] *,[data-studio-published-page] *)) { border-color:#dfd2ef; color:#4c117e; }
 }
+
+
+/* Public mobile/tablet viewport contract: keep the page shell and home
+   carousel inside the same viewport, even when a published visual edit
+   has supplied a fixed desktop width. Preserve desktop and admin layouts. */
+@media (max-width: 1023px) {
+  html:has(#root > div > main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) {
+    overflow-x: clip;
+  }
+  #root:has(> div > main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])),
+  #root > div:has(> main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  #root > div:has(> main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) > :is(header, main, footer) {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+  }
+  main[data-ksol-page="home"] > div,
+  main[data-ksol-page="home"] > div > :is(section, #notices),
+  main[data-ksol-page="home"] #notices > section,
+  main[data-ksol-page="home"] section:has(> div > [aria-roledescription="carousel"]) > div,
+  main[data-ksol-page="home"] section:has(> div > [aria-roledescription="carousel"]) > div > [aria-roledescription="carousel"] {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+  }
+  main[data-ksol-page="home"] section:has(> div > [aria-roledescription="carousel"]) > div > [aria-roledescription="carousel"] {
+    overflow: hidden;
+    aspect-ratio: 1920 / 900;
+  }
+  main[data-ksol-page="home"] :is(#notices, section[aria-labelledby="home-knowledge-title"]) .grid {
+    min-width: 0;
+  }
+  main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"]) [data-builder-component-id] {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
