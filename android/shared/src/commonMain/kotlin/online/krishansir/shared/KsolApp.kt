@@ -16,6 +16,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import online.krishansir.shared.auth.LoginScreen
 
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
@@ -147,6 +148,8 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null) {
                                             FilterChip(selected = theme == mode, onClick = { theme = mode }, label = { Text(mode) })
                                         }
                                     }
+                                } else if (page == Destination.STUDENT || page == Destination.TEACHER) {
+                                    LoginScreen(student = page == Destination.STUDENT)
                                 } else {
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
