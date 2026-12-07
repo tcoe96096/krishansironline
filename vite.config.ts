@@ -62,8 +62,34 @@ const generateSeoPages = () => ({
   },
 });
 
+// Derive web-only assets from the original repository artwork. Keep original
+// PNG files unchanged for sharing, archival use and result-card generation.
+const optimizePublicImages = () => ({
+  name: 'ksol-optimize-public-images',
+  apply: 'build' as const,
+  transformIndexHtml(html: string) {
+    return html.replace(/(<link rel="(?:icon|apple-touch-icon)"[^>]*href="[^"]*)file_0000000037ec8208af2a0ed280e2faf8\.png/g, '$1ksol-favicon-optimized.png');
+  },
+  async writeBundle() {
+    const {default: sharp} = await import('sharp');
+    const source = path.resolve(__dirname,'public/images');
+    const target = path.resolve(__dirname,'dist/images');
+    mkdirSync(target,{recursive:true});
+    const jobs = [
+      ['file_00000000a02082119d43a7413105b3b7.png','ksol-news-background-optimized.webp',1600,82],
+      ['krishan-sir.png','ksol-teacher-optimized.webp',1000,87],
+      ['file_0000000037ec8208af2a0ed280e2faf8.png','ksol-logo-optimized.webp',512,88],
+    ] as const;
+    for (const [original,optimized,max,quality] of jobs) {
+      const info = await sharp(path.join(source,original)).resize({width:max,height:max,fit:'inside',withoutEnlargement:true}).webp({quality,effort:4}).toFile(path.join(target,optimized));
+      console.log('[KSOL image] '+optimized+' '+Math.round(info.size/1024)+' KB');
+    }
+    await sharp(path.join(source,'file_0000000037ec8208af2a0ed280e2faf8.png')).resize({width:192,height:192,fit:'inside',withoutEnlargement:true}).png({compressionLevel:9}).toFile(path.join(target,'ksol-favicon-optimized.png'));
+  },
+});
+
 export default defineConfig(() => ({
-  plugins: [react(), tailwindcss(), generateSeoPages()],
+  plugins: [react(), tailwindcss(), optimizePublicImages(), generateSeoPages()],
   resolve: { alias: { '@': path.resolve(__dirname, '.') } },
   server: {
     // HMR is disabled in AI Studio via DISABLE_HMR env VAR.
