@@ -171,6 +171,9 @@ try{
  await directory.getByLabel('Filter teacher application status').selectOption('approved');
  await directory.getByRole('button',{name:'Review profile and access',exact:true}).click();
  await directory.getByLabel('Decision reason').fill('Grant verified class and subject material work');
+ const capabilityStatus=directory.getByRole('region',{name:'Server teacher capability status'});
+ await capabilityStatus.getByText('Advanced grants: Disabled',{exact:true}).waitFor();
+ assert.equal(await directory.getByLabel('Assignment work',{exact:true}).count(),0,'Server-disabled advanced work must not be selectable');
  await directory.getByLabel('Assignment class',{exact:true}).selectOption('11');
  await directory.getByLabel('Assignment subject',{exact:true}).selectOption('Political Science');
  await directory.getByRole('button',{name:'Add scope',exact:true}).click();
@@ -179,6 +182,9 @@ try{
  await directory.getByLabel('Decision reason').fill('Revoke the assignment for a work change');
  await directory.getByRole('button',{name:'Revoke 11 · Political Science · materials.draft',exact:true}).last().click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
  assert.equal(writes.at(-1).args.p_action,'revoke');
+ assert.equal(writes.at(-1).args.p_class_level,'11');
+ assert.equal(writes.at(-1).args.p_subject,'Political Science');
+ assert.equal(writes.at(-1).args.p_work_type,'materials.draft');
  await directory.getByRole('button',{name:'Review profile and access',exact:true}).click();
  await directory.getByLabel('Decision reason').fill('Access suspended for role review');
  await directory.getByRole('button',{name:'Suspend teacher and revoke access'}).click();
