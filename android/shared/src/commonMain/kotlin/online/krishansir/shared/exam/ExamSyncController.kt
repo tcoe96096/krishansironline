@@ -88,9 +88,16 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
         }
     }
     companion object {
+        suspend fun resumeFromServer(api:ExamDraftClient,attempt:ExamAttemptRef,language:String="en"): ExamSyncController? {
+            val snapshot=(api.snapshot(attempt,language) as? ExamRpcResult.Ok)?.value ?: return null
+            return fromDraft(api,attempt,snapshot.questions,snapshot.draft)
+        }
         suspend fun resume(api:ExamDraftClient,attempt:ExamAttemptRef,
             immutableServerQuestions:List<ExamQuestion>): ExamSyncController? {
             val draft=(api.read(attempt,immutableServerQuestions) as? ExamRpcResult.Ok)?.value ?: return null
+            return fromDraft(api,attempt,immutableServerQuestions,draft)
+        }
+        private fun fromDraft(api:ExamDraftClient,attempt:ExamAttemptRef,immutableServerQuestions:List<ExamQuestion>,draft:ServerDraft):ExamSyncController? {
             val exam=try {
                 ExamSession(attempt.id,immutableServerQuestions,draft.remaining,draft.answers,draft.revision)
             } catch(_:IllegalArgumentException) { return null }

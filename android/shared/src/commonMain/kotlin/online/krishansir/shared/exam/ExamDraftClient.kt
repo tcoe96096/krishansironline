@@ -162,5 +162,25 @@ internal class ExamDraftClient(private val config: MobileAuthConfig, engine: Htt
             ExamRpcResult.Ok(ServerExamResult(attempt.id,status,score,total))
         }
     }
+    /** Review-only endpoint: exact private attempt snapshot projected by server. */
+    suspend fun snapshot(attempt: ExamAttemptRef, language: String = "en"): ExamRpcResult<ExamSnapshot> = guarded {
+        check(language in setOf("en","hi") && TeacherAccessContract.uuid.matches(attempt.id))
+        val sent=TimeSource.Monotonic.markNow()
+        val row=rpc("ksol_read_mobile_exam_snapshot",buildJsonObject { put("p_attempt_id",attempt.id) })
+        check(row.str("attempt_id")==attempt.id && row.str("test_id")==attempt.testId)
+        val expiry=Instant.parse(row.str("expires_at"))
+        check(expiry==Instant.parse(attempt.expiresAt))
+        val remaining=(expiry-Instant.parse(row.str("server_now"))-sent.elapsedNow()).coerceAtLeast(Duration.ZERO)
+        val questions=ExamSnapshotContract.questions(row["questions"]!!.jsonArray,language)
+        val answers=row["answers"]!!.jsonObject.mapNotNull { (key,value) ->
+            val i=key.toIntOrNull()?.takeIf { it.toString()==key && it in questions.indices } ?: error("Invalid index")
+            if(value==JsonNull) null else {
+                val option=value.jsonPrimitive.takeUnless { it.isString }?.intOrNull ?: error("Invalid option")
+                check(option in questions[i].options.indices)
+                i to option
+            }
+        }.toMap()
+        ExamRpcResult.Ok(ExamSnapshot(questions,ServerDraft(answers,row.rev(),remaining)))
+    }
     fun close() = client.close()
 }
