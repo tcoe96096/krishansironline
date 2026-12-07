@@ -122,7 +122,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
         for(const item of feed.items.slice(0,5)){
           if(typeof item.id!=='string'||typeof item.imageUrl!=='string')continue;
           const url=new URL(item.imageUrl);
-          if(url.protocol!=='https:'||!['pib.gov.in','www.pib.gov.in','newsonair.gov.in','www.newsonair.gov.in','rbi.org.in','www.rbi.org.in','website.rbi.org.in','rbidocs.rbi.org.in'].includes(url.hostname))continue;
+          if(url.protocol!=='https:'||!['pib.gov.in','www.pib.gov.in','static.pib.gov.in','newsonair.gov.in','www.newsonair.gov.in','rbi.org.in','www.rbi.org.in','website.rbi.org.in','rbidocs.rbi.org.in'].includes(url.hostname))continue;
           photos[item.id]={url:url.href,credit:typeof item.imageCredit==='string'?item.imageCredit:''};
         }
         if(active)setHighlightPhotos(photos);
