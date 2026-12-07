@@ -91,6 +91,20 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const [focused,setFocused]=useState(false);
   const [failedImages,setFailedImages]=useState<Record<string,boolean>>({});
   const [readyImages,setReadyImages]=useState<Record<string,boolean>>({});
+  const newsSlideRef=useRef<HTMLDivElement>(null);
+  const [newsInView,setNewsInView]=useState(false);
+  const [newsNearView,setNewsNearView]=useState(false);
+  const [newsTabVisible,setNewsTabVisible]=useState(()=>!document.hidden);
+  useEffect(()=>{
+    const node=newsSlideRef.current;
+    const onVisibility=()=>setNewsTabVisible(!document.hidden);
+    document.addEventListener('visibilitychange',onVisibility);
+    if(!node||typeof IntersectionObserver==='undefined'){setNewsNearView(true);setNewsInView(true);return()=>document.removeEventListener('visibilitychange',onVisibility);}
+    const near=new IntersectionObserver(entries=>setNewsNearView(entries.some(e=>e.isIntersecting)),{rootMargin:'120px'});
+    const visible=new IntersectionObserver(entries=>setNewsInView(entries.some(e=>e.isIntersecting)),{threshold:0.05});
+    near.observe(node);visible.observe(node);
+    return()=>{near.disconnect();visible.disconnect();document.removeEventListener('visibilitychange',onVisibility);};
+  },[]);
   const [dailyQuestion,setDailyQuestion]=useState<import('./data/generalAwareness').GKEntry|null>(null);
   const [dailyAnswer,setDailyAnswer]=useState<number|null>(null);
   useEffect(()=>{
@@ -166,10 +180,10 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
     return()=>{active=false;controller.abort();};
   },[]);
   useEffect(()=>{
-    if(!playing||hovered||focused||headlines.length<2)return;
+    if(!playing||hovered||focused||!newsInView||!newsTabVisible||headlines.length<2)return;
     const timer=window.setInterval(()=>setSelected(i=>(i+1)%headlines.length),6500);
     return()=>window.clearInterval(timer);
-  },[playing,hovered,focused,headlines.length]);
+  },[playing,hovered,focused,headlines.length,newsInView,newsTabVisible]);
   const t=(english:string,hindi:string)=>en?english:hindi;
   const lang=en?'en':'hi';
   const story=headlines[selected]||headlines[0];
@@ -191,7 +205,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
     'Culture':{Icon:BookOpen,colors:['#69334d','#a85c85']},
   };
   const art=artByCategory[story?.category||'']||{Icon:Newspaper,colors:['#22334b','#4f698a']};
-  const photoVisible=Boolean(story?.imageUrl&&readyImages[story.id]&&!failedImages[story.id]);
+  const photoVisible=Boolean(newsNearView&&newsTabVisible&&story?.imageUrl&&readyImages[story.id]&&!failedImages[story.id]);
   const languageOf=(item:HomeHubHeadline)=>item.languages&&!item.languages.includes(lang)?item.languages[0]||lang:lang;
   const storyLang=story?languageOf(story):lang;
   const sourceLink=story?.sourceLinks?.[storyLang]||story?.sourceUrl;
@@ -234,7 +248,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
       <div className="grid lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)_minmax(0,.63fr)]">
         <div aria-label={t('Day highlights slideshow','दिन की प्रमुख खबरों का स्लाइड शो')} className="min-w-0 py-1.5 lg:pr-3" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setFocused(false);}}>
           <div className="mb-1 flex items-center justify-between gap-2"><h3 className="flex items-center gap-2 text-[15px] font-extrabold uppercase tracking-wide text-[#000000]"><span className="h-4 w-1 bg-[#c44708]"/>{t('Highlights of the Day','दिन की प्रमुख खबरें')}</h3><span className="w-14 shrink-0 text-right text-xs font-bold tabular-nums text-[#000000]">{headlines.length?String(selected+1).padStart(2,'0')+' / '+String(headlines.length).padStart(2,'0'):'—'}</span></div>
-          <div className="relative isolate aspect-[5/4] max-h-[400px] min-h-[240px] w-full overflow-hidden bg-transparent">
+          <div ref={newsSlideRef} className="relative isolate aspect-[5/4] max-h-[400px] min-h-[240px] w-full overflow-hidden bg-transparent">
             <div className="absolute inset-0 overflow-hidden text-white" style={{background:'linear-gradient(125deg,'+art.colors[0]+','+art.colors[1]+')'}} aria-hidden="true">
               <div className="absolute -right-10 -top-24 h-80 w-80 rounded-full border-[35px] border-white/10"/>
               <div className="absolute -left-16 top-20 h-56 w-56 rounded-full border-[22px] border-white/10"/>
@@ -244,7 +258,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
                 <span className="text-[10px] font-semibold tracking-wide text-white/80">{t('Illustration • KSOL','विषय चित्र • KSOL')}</span>
               </div>
             </div>
-            {headlines.map((item,i)=>item.imageUrl&&!failedImages[item.id]?<div key={item.id} aria-hidden={selected!==i||!readyImages[item.id]} className={'absolute inset-0 bg-slate-900 transition-opacity duration-500 ease-in-out motion-reduce:transition-none '+(selected===i&&readyImages[item.id]?'opacity-100':'pointer-events-none opacity-0')}><img src={item.imageUrl} alt={selected===i?item.title[languageOf(item)]:''} loading="eager" decoding="async" referrerPolicy="no-referrer" onLoad={()=>setReadyImages(prev=>({...prev,[item.id]:true}))} onError={()=>setFailedImages(prev=>({...prev,[item.id]:true}))} className="absolute inset-0 block h-full w-full object-contain object-center"/></div>:null)}
+            {headlines.map((item,i)=>newsNearView&&newsTabVisible&&selected===i&&item.imageUrl&&!failedImages[item.id]?<div key={item.id} aria-hidden={selected!==i||!readyImages[item.id]} className={'absolute inset-0 bg-slate-900 transition-opacity duration-500 ease-in-out motion-reduce:transition-none '+(selected===i&&readyImages[item.id]?'opacity-100':'pointer-events-none opacity-0')}><img src={item.imageUrl} alt={selected===i?item.title[languageOf(item)]:''} loading="eager" fetchPriority="low" decoding="async" referrerPolicy="no-referrer" onLoad={()=>setReadyImages(prev=>({...prev,[item.id]:true}))} onError={()=>setFailedImages(prev=>({...prev,[item.id]:true}))} className="absolute inset-0 block h-full w-full object-contain object-center"/></div>:null)}
             {photoVisible&&story&&<span className="absolute right-1.5 top-1.5 z-10 max-w-[75%] truncate rounded-sm bg-black/50 px-1.5 py-0.5 text-[10px] text-white [text-shadow:0_1px_3px_black]">{t('Photo: ','फोटो: ')}{story.imageCredit||story.source.split(' — ')[0]}</span>}
             <div className="absolute inset-x-0 bottom-0 z-20 min-w-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent px-2.5 pb-1 pt-6 text-white [text-shadow:0_1px_3px_black,0_0_5px_black]">
               {story?<div className="grid h-[100px] min-w-0 grid-rows-[14px_36px_16px_18px] gap-1 overflow-hidden">
