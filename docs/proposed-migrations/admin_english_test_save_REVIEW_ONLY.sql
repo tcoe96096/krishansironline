@@ -1,4 +1,4 @@
--- REVIEW ONLY: current production RPC definition with scoped English subject exception.
+-- REVIEW ONLY: current production RPC definition with subject-based single-language validation.
 -- No data rewrite, no publishing, preserve competitive audience and role checks.
 BEGIN;
 CREATE OR REPLACE FUNCTION public.admin_save_test(p_test jsonb, p_answer_key jsonb)
@@ -9,7 +9,7 @@ CREATE OR REPLACE FUNCTION public.admin_save_test(p_test jsonb, p_answer_key jso
 AS $function$
 declare
   v_id text;
-  v_english_only boolean := coalesce(lower(btrim(p_test->>'subject'))='english',false) AND coalesce(p_test->>'audience_type','school')='school';
+  v_language_slot text := CASE lower(btrim(coalesce(p_test->>'subject',''))) WHEN 'english' THEN 'en' ELSE CASE WHEN lower(btrim(coalesce(p_test->>'subject',''))) IN ('hindi','punjabi','urdu','sanskrit','bengali','gujarati','marathi','tamil','telugu','kannada','malayalam','odia','assamese','french','german','spanish','arabic','persian') THEN 'hi' ELSE 'both' END END;
   v_audience text := coalesce(p_test->>'audience_type','school');
   v_exam text := nullif(btrim(p_test->>'target_exam'),'');
   v_questions jsonb;
@@ -36,8 +36,10 @@ begin
     raise exception 'Published tests cannot be overwritten as drafts. Unpublish first.';
   end if;
   if jsonb_typeof(p_test->'title') <> 'object'
-     or coalesce(trim(p_test->'title'->>'en'),'') = ''
-     or (not v_english_only and coalesce(trim(p_test->'title'->>'hi'),'') = '') then
+     or (v_language_slot <> 'hi' and coalesce(trim(p_test->'title'->>'en'),'') = '')
+     or (v_language_slot <> 'en' and coalesce(trim(p_test->'title'->>'hi'),'') = '')
+       or (v_language_slot = 'en' and coalesce(trim(p_test->'title'->>'hi'),'') <> '')
+       or (v_language_slot = 'hi' and coalesce(trim(p_test->'title'->>'en'),'') <> '') then
     raise exception 'Required test title language missing';
   end if;
   if v_audience not in ('school','competitive') then raise exception 'Invalid test audience'; end if;
@@ -70,8 +72,10 @@ begin
   for v_question in select value from jsonb_array_elements(p_test->'questions')
   loop
     if jsonb_typeof(v_question->'question') <> 'object'
-       or (not v_english_only and coalesce(trim(v_question->'question'->>'hi'),'') = '')
-       or coalesce(trim(v_question->'question'->>'en'),'') = '' then
+       or (v_language_slot <> 'en' and coalesce(trim(v_question->'question'->>'hi'),'') = '')
+       or (v_language_slot = 'en' and coalesce(trim(v_question->'question'->>'hi'),'') <> '')
+       or (v_language_slot = 'hi' and coalesce(trim(v_question->'question'->>'en'),'') <> '')
+       or (v_language_slot <> 'hi' and coalesce(trim(v_question->'question'->>'en'),'') = '') then
       raise exception 'Question % lacks required language text', v_index + 1;
     end if;
     if jsonb_typeof(v_question->'options') <> 'object'
@@ -84,18 +88,24 @@ begin
       raise exception 'Question % has invalid bilingual options', v_index + 1;
     end if;
     for v_option in
-      select value #>> '{}' from jsonb_array_elements(v_question->'options'->'en')
+      select value #>> '{}' from jsonb_array_elements(v_question->'options'->'en') where v_language_slot <> 'hi'
       union all
-      select value #>> '{}' from jsonb_array_elements(v_question->'options'->'hi') where not v_english_only
+      select value #>> '{}' from jsonb_array_elements(v_question->'options'->'hi') where v_language_slot <> 'en'
     loop
       if coalesce(trim(v_option),'') = '' then
         raise exception 'Question % contains a blank option', v_index + 1;
       end if;
     end loop;
+    if (v_language_slot = 'en' and exists(select 1 from jsonb_array_elements(v_question->'options'->'hi') x where coalesce(btrim(x #>> '{}'),'') <> '')) OR
+       (v_language_slot = 'hi' and exists(select 1 from jsonb_array_elements(v_question->'options'->'en') x where coalesce(btrim(x #>> '{}'),'') <> '')) THEN
+      raise exception 'Question % includes an unexpected language slot', v_index + 1;
+    END IF;
     if v_question ? 'explanation' then
       if jsonb_typeof(v_question->'explanation') <> 'object'
-         or coalesce(trim(v_question->'explanation'->>'en'),'') = ''
-         or (not v_english_only and coalesce(trim(v_question->'explanation'->>'hi'),'') = '') then
+         or (v_language_slot <> 'hi' and coalesce(trim(v_question->'explanation'->>'en'),'') = '')
+         or (v_language_slot <> 'en' and coalesce(trim(v_question->'explanation'->>'hi'),'') = '')
+       or (v_language_slot = 'en' and coalesce(trim(v_question->'explanation'->>'hi'),'') <> '')
+       or (v_language_slot = 'hi' and coalesce(trim(v_question->'explanation'->>'en'),'') <> '') then
         raise exception 'Question % explanation lacks required language text', v_index + 1;
       end if;
     end if;
