@@ -7,3 +7,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "KSOL"
 include(":app")
+include(":shared")
