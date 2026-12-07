@@ -1,7 +1,7 @@
 name: KSOL mobile debug builds
 on:
   push:
-    branches: [feature/ksol-native-android, feature/ksol-mobile-ui]
+    branches: [feature/ksol-native-android, feature/ksol-mobile-ui, feature/ksol-mobile-branding]
     paths: ['android/**', '.github/workflows/android-debug.yml']
   workflow_dispatch:
 permissions:

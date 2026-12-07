@@ -67,7 +67,7 @@ private fun NavIcon(destination: Destination) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null) {
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
@@ -80,6 +80,9 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null) {
     val scheme = if (dark) darkColorScheme(primary = Color(0xFFA8C7FF), secondary = Color(0xFFFFB3B6))
         else lightColorScheme(primary = Color(0xFF153D77), secondary = Color(0xFFB32632))
     LaunchedEffect(page) { onExternalBack?.invoke(page != Destination.HOME) }
+    LaunchedEffect(backRequest) {
+        if (backRequest > 0) selected = Destination.HOME.name
+    }
     MaterialTheme(colorScheme = scheme) {
         Scaffold(
             topBar = {
