@@ -11,7 +11,7 @@ struct KSOLApp: App {
 
 struct ComposeRoot: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
-        MainViewControllerKt.MainViewController(rasterizer: IOSPdfRasterizer())
+        MainViewControllerKt.MainViewController(rasterizer: IOSPdfRasterizer(), exporter: IOSPdfExporter())
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}

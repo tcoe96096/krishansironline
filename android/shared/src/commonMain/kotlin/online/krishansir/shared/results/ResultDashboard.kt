@@ -14,6 +14,8 @@ import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 import online.krishansir.shared.auth.*
 
 /** Platform renderer must not retain the PDF bytes or write to public storage. */
@@ -25,7 +27,7 @@ internal data class ResultPdfPage(val bitmap: ImageBitmap, val pageCount: Int)
 @Composable
 internal fun ResultDashboard(controller: StudentSessionController?,
     factory: ((VerifiedStudentSession) -> StudentResultClient)?,
-    renderer: ResultPdfRenderer?, login: () -> Unit) {
+    renderer: ResultPdfRenderer?, exporter: NativePdfExporter?, login: () -> Unit) {
     if(controller == null || factory == null) {
         Text("Official results are not connected in this development build.")
         OutlinedButton(onClick = login) { Text("Student portal") }
@@ -50,12 +52,12 @@ internal fun ResultDashboard(controller: StudentSessionController?,
     key(current) {
         val api = remember(current,factory) { factory(current) }
         DisposableEffect(api) { onDispose { api.close() } }
-        ResultHistory(api,renderer)
+        ResultHistory(api,renderer,exporter)
     }
 }
 
 @Composable
-private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?) {
+private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?, exporter: NativePdfExporter?) {
     var history by remember { mutableStateOf<ResultResponse<List<ResultAttempt>>?>(null) }
     var offset by remember { mutableStateOf(0) }
     var refresh by remember { mutableStateOf(0) }
@@ -98,18 +100,48 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
             }
         }
     }
-    selected?.let { attempt -> key(attempt.id) { ScorecardDialog(api,attempt,renderer) { selected = null } } }
+    selected?.let { attempt -> key(attempt.id) { ScorecardDialog(api,attempt,renderer,exporter) { selected = null } } }
 }
 
 @Composable
 private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
-    renderer: ResultPdfRenderer?, close: () -> Unit) {
+    renderer: ResultPdfRenderer?, exporter: NativePdfExporter?, close: () -> Unit) {
     var version by remember { mutableStateOf<ResultResponse<Int?>?>(null) }
     var page by remember { mutableStateOf<ResultPdfPage?>(null) }
     var index by remember { mutableStateOf(0) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    var exportMessage by remember { mutableStateOf("") }
+    var confirmExport by remember { mutableStateOf(false) }
+    DisposableEffect(exporter) { onDispose { exporter?.cancel() } }
+    fun savePdf() {
+        val native = exporter ?: return
+        if(busy) return
+        busy = true; exportMessage = ""
+        scope.launch {
+            try {
+                when(val response = api.pdf(attempt.id)) {
+                    ResultResponse.Unavailable -> exportMessage = "Download could not be authorized."
+                    is ResultResponse.Ok -> {
+                        val bytes = response.value
+                        try {
+                            val saved = suspendCancellableCoroutine<Boolean> { continuation ->
+                                native.export(pdf = bytes, completion = object : NativePdfExportCompletion {
+                                    override fun finished(saved: Boolean) {
+                                        if(continuation.isActive) continuation.resume(saved)
+                                    }
+                                })
+                            }
+                            exportMessage = if(saved) "PDF saved to your selected location." else "PDF not saved."
+                        } finally { bytes.fill(0) }
+                    }
+                }
+            } catch(e: CancellationException) { throw e }
+              catch(_: Exception) { exportMessage = "PDF export unavailable." }
+            finally { busy = false }
+        }
+    }
     LaunchedEffect(api,attempt.id) { version = api.releasedVersion(attempt.id) }
     fun preview(target: Int) {
         val native = renderer ?: return
@@ -164,8 +196,17 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                         TextButton(enabled = !busy && index < rendered.pageCount-1,onClick = { preview(index+1) }) { Text("Next") }
                     }
                 }
-                Text("File export is not enabled.",style = MaterialTheme.typography.labelSmall)
+                if(exporter == null) Text("File export is not enabled.",style = MaterialTheme.typography.labelSmall)
+                else if((version as? ResultResponse.Ok)?.value != null) {
+                    OutlinedButton(onClick = { confirmExport = true }, enabled = !busy) { Text("Save official PDF") }
+                }
+                if(exportMessage.isNotEmpty()) Text(exportMessage,style = MaterialTheme.typography.bodySmall)
             }
         }
     }
+    if(confirmExport) AlertDialog(onDismissRequest = { confirmExport = false },
+        title = { Text("Save private scorecard?") },
+        text = { Text("Choose where to save the PDF. A copy outside KSOL remains accessible after signing out. Only save to a location you trust.") },
+        confirmButton = { TextButton(onClick = { confirmExport = false; savePdf() }) { Text("Choose location") } },
+        dismissButton = { TextButton(onClick = { confirmExport = false }) { Text("Cancel") } })
 }

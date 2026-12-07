@@ -12,6 +12,7 @@ targets:
       - SecureSessionVault.swift
       - GooglePkceMaterial.swift
       - IOSPdfRasterizer.swift
+      - IOSPdfExporter.swift
       - Assets.xcassets
     settings:
       base:

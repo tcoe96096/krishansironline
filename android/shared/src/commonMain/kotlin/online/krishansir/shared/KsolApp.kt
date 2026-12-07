@@ -28,6 +28,7 @@ import online.krishansir.shared.results.StudentResultClient
 import online.krishansir.shared.results.ResultDashboard
 import online.krishansir.shared.results.ResultPdfRenderer
 import online.krishansir.shared.results.NativePdfRasterizer
+import online.krishansir.shared.results.NativePdfExporter
 import online.krishansir.shared.results.RasterizedPdfRenderer
 
 private enum class Destination(val label: String, val description: String) {
@@ -79,9 +80,9 @@ private fun NavIcon(destination: Destination) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null) {
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
-    KsolContent(onExternalBack, backRequest, studentSession = null, pdfRenderer = renderer)
+    KsolContent(onExternalBack, backRequest, studentSession = null, pdfRenderer = renderer, pdfExporter = exporter)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -89,7 +90,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
 internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int, studentSession: StudentSessionController?,
     catalog: PublicCatalogClient? = null, studyPages: StudyPageClient? = null,
     resultsFactory: ((VerifiedStudentSession) -> StudentResultClient)? = null,
-    pdfRenderer: ResultPdfRenderer? = null) {
+    pdfRenderer: ResultPdfRenderer? = null, pdfExporter: NativePdfExporter? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
@@ -188,7 +189,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.TESTS) {
                                     ExamPracticePreview(catalog)
                                 } else if (page == Destination.RESULTS) {
-                                    ResultDashboard(studentSession, resultsFactory, pdfRenderer) { navigate(Destination.STUDENT) }
+                                    ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { navigate(Destination.STUDENT) }
                                 } else {
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
