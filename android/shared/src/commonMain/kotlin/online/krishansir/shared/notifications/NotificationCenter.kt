@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import online.krishansir.shared.auth.*
 
 @Composable
@@ -46,14 +47,18 @@ private fun Inbox(api: StudentNotificationClient) {
     var language by remember { mutableStateOf("en") }
     var unreadOnly by remember { mutableStateOf(false) }
     var opened by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(api,refresh) { response = null; opened = null; response = api.load() }
+    var marking by remember { mutableStateOf(false) }
+    var receiptError by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(api,refresh) { response = null; opened = null; receiptError = false; response = api.load() }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         FilterChip(selected = language=="en",onClick = { language="en" },label = { Text("English") })
         FilterChip(selected = language=="hi",onClick = { language="hi" },label = { Text("हिंदी") })
-        OutlinedButton(onClick = { refresh++ }) { Text("Refresh") }
+        OutlinedButton(onClick = { refresh++ }, enabled = !marking) { Text("Refresh") }
     }
     fun localized(value: Map<String,String>) = value[language]?.takeIf { it.isNotBlank() }
         ?: value.values.firstOrNull { it.isNotBlank() }.orEmpty()
+    if(receiptError) Text("Read status could not be saved. Reopen the notification to retry.",color = MaterialTheme.colorScheme.error)
     when(val result = response) {
         null -> CircularProgressIndicator()
         NoticeResponse.Unavailable -> Text("Notifications unavailable. Refresh to retry.")
@@ -63,7 +68,23 @@ private fun Inbox(api: StudentNotificationClient) {
             val items = result.items.filter { !unreadOnly || !it.read }
             if(items.isEmpty()) Text("No notifications to display.")
             items.forEach { item ->
-                ElevatedCard(onClick = { opened = if(opened==item.id) null else item.id },modifier = Modifier.fillMaxWidth()) {
+                ElevatedCard(onClick = {
+                    val opening = opened != item.id
+                    opened = if(opening) item.id else null
+                    if(opening && !item.read && !marking) {
+                        marking = true; receiptError = false
+                        scope.launch {
+                            try {
+                                if(api.markRead(item.id)) {
+                                    val latest = response as? NoticeResponse.Loaded
+                                    if(latest != null) response = NoticeResponse.Loaded(latest.items.map { row ->
+                                        if(row.id == item.id) row.copy(read = true) else row
+                                    })
+                                } else receiptError = true
+                            } finally { marking = false }
+                        }
+                    }
+                },enabled = !marking,modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp),verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(localized(item.title).ifBlank { "Update" },style = MaterialTheme.typography.titleMedium)
                         Text(item.source+" · "+item.priority+if(item.read) " · Read" else " · NEW",
@@ -73,7 +94,7 @@ private fun Inbox(api: StudentNotificationClient) {
                     }
                 }
             }
-            Text("Read-only inbox preview. Read receipts are not changed by this app yet.",style = MaterialTheme.typography.labelSmall)
+            Text("Read status is updated only after server confirmation.",style = MaterialTheme.typography.labelSmall)
         }
     }
 }

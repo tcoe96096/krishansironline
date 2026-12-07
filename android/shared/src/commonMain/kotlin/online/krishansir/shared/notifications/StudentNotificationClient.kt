@@ -17,7 +17,7 @@ internal sealed interface NoticeResponse {
     data object Unavailable : NoticeResponse
 }
 
-/** Read-only student inbox. Server RLS is authoritative for class, schedule and expiry. */
+/** Student inbox and own read receipts. Server RLS is authoritative for class, schedule and expiry. */
 internal class StudentNotificationClient(private val config: MobileAuthConfig,engine: HttpClientEngine,
     private val session: VerifiedStudentSession) {
     private val client = HttpClient(engine) {
@@ -83,5 +83,42 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
         NoticeResponse.Loaded(notices.map { it.copy(read = it.id in readIds) })
     } catch(e: CancellationException) { throw e }
       catch(_: Exception) { NoticeResponse.Unavailable }
+    /** Insert only after a fresh RLS-filtered visibility check; keep original receipt time. */
+    suspend fun markRead(noticeId: String): Boolean {
+        return try {
+            if (!TeacherAccessContract.uuid.matches(noticeId) || session.isExpired()) return false
+            val visible = client.get(config.projectUrl+"/rest/v1/student_notifications") {
+                auth()
+                parameter("select","id")
+                parameter("id","eq."+noticeId)
+                parameter("limit",2)
+            }
+            if(!visible.status.isSuccess()) return false
+            val row = Json.parseToJsonElement(visible.bodyAsText()).jsonArray.singleOrNull()?.jsonObject
+                ?: return false
+            if(row.text("id",36) != noticeId || session.isExpired()) return false
+            val saved = client.post(config.projectUrl+"/rest/v1/student_notification_reads") {
+                auth()
+                parameter("on_conflict","notification_id,student_id")
+                header("Prefer","resolution=ignore-duplicates,return=minimal")
+                contentType(ContentType.Application.Json)
+                setBody(buildJsonObject { put("notification_id",noticeId); put("student_id",session.userId) }.toString())
+            }
+            if(!saved.status.isSuccess() || session.isExpired()) return false
+            val confirmed = client.get(config.projectUrl+"/rest/v1/student_notification_reads") {
+                auth()
+                parameter("select","notification_id,student_id")
+                parameter("notification_id","eq."+noticeId)
+                parameter("student_id","eq."+session.userId)
+                parameter("limit",2)
+            }
+            if(!confirmed.status.isSuccess() || session.isExpired()) return false
+            val receipt = Json.parseToJsonElement(confirmed.bodyAsText()).jsonArray.singleOrNull()?.jsonObject
+                ?: return false
+            receipt.text("notification_id",36) == noticeId && receipt.text("student_id",36) == session.userId
+        } catch(e: CancellationException) { throw e }
+          catch(_: Exception) { false }
+    }
+
     fun close() = client.close()
 }

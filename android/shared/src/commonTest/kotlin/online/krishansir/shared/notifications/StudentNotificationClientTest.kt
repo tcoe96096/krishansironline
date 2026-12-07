@@ -25,4 +25,36 @@ class StudentNotificationClientTest {
         try { assertTrue(assertIs<NoticeResponse.Loaded>(api.load()).items.single().read) }
         finally { api.close() }
     }
+    @Test fun invisibleNoticeCannotBeMarkedRead() = runTest {
+        var calls = 0
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { request ->
+                calls++
+                assertTrue(request.url.encodedPath.endsWith("student_notifications"))
+                respond("[]")
+            }, VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try { assertFalse(api.markRead(notice)); assertEquals(1,calls) }
+        finally { api.close() }
+    }
+    @Test fun markReadRequiresConfirmedOwnReceipt() = runTest {
+        var calls = 0
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { request ->
+                calls++
+                when(calls) {
+                    1 -> respond("""[{"id":"$notice"}]""")
+                    2 -> {
+                        assertEquals("resolution=ignore-duplicates,return=minimal",request.headers["Prefer"])
+                        respond("",status=io.ktor.http.HttpStatusCode.Created)
+                    }
+                    3 -> {
+                        assertEquals("eq."+student,request.url.parameters["student_id"])
+                        respond("""[{"notification_id":"$notice","student_id":"$student"}]""")
+                    }
+                    else -> error("Unexpected call")
+                }
+            }, VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try { assertTrue(api.markRead(notice)); assertEquals(3,calls) }
+        finally { api.close() }
+    }
 }
