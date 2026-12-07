@@ -105,6 +105,16 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   const en=language==='en';
   const [items,setItems]=useState<Presentation[]>([]);
   const [covers,setCovers]=useState<Record<string,string>>({});
+  const coverRef=useRef<HTMLElement>(null);
+  const [nearView,setNearView]=useState(false);
+  const [inView,setInView]=useState(false);
+  useEffect(()=>{
+    const node=coverRef.current;
+    if(!node||typeof IntersectionObserver==='undefined'){setNearView(true);setInView(true);return;}
+    const near=new IntersectionObserver(entries=>setNearView(entries.some(e=>e.isIntersecting)),{rootMargin:'120px'});
+    const visible=new IntersectionObserver(entries=>setInView(entries.some(e=>e.isIntersecting)),{threshold:0.05});
+    near.observe(node);visible.observe(node);return()=>{near.disconnect();visible.disconnect();};
+  },[]);
   const cache=useRef(new Map<string,string>());
   const [position,setPosition]=useState<{current:string;previous:string;direction:1|-1}>({current:'',previous:'',direction:1});
   const [paused,setPaused]=useState(false);
@@ -146,13 +156,13 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
     setCovers(Object.fromEntries(cache.current));
     setCoverFailed(false);
     const preload=async()=>{
-      if(!alive||inFlight)return;
+      if(!alive||inFlight||!nearView||document.hidden)return;
       inFlight=true;
       let failed=false;
       try{
         // Load the newest cover first; avoid competing full-resolution downloads.
         for(const p of items.filter(p=>!cache.current.has(coverKey(p)))){
-          if(!alive)break;
+          if(!alive||document.hidden)break;
           let url='';
           try{
             const blob=await fetchSlide(p.id,1);
@@ -165,6 +175,8 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
             cache.current.set(coverKey(p),url);
             setCovers(Object.fromEntries(cache.current));
           }catch{if(url)URL.revokeObjectURL(url);failed=true;}
+          // Allow the visible cover to paint before requesting another full image.
+          if(alive)await new Promise<void>(resolve=>window.setTimeout(resolve,400));
         }
       }finally{inFlight=false;if(alive)setCoverFailed(failed);}
     };
@@ -173,7 +185,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
     const timer=window.setInterval(retry,10000);
     document.addEventListener('visibilitychange',retry);
     return()=>{alive=false;window.clearInterval(timer);document.removeEventListener('visibilitychange',retry);};
-  },[catalogueKey]);
+  },[catalogueKey,nearView]);
   useEffect(()=>()=>{for(const url of cache.current.values())URL.revokeObjectURL(url);cache.current.clear();},[]);
   const ready=items.filter(p=>Boolean(covers[coverKey(p)]));
   const readyKey=ready.map(coverKey).join('|');
@@ -195,14 +207,14 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   };
   // Interval scheduling resumes after a tab becomes visible, without animating in the background.
   useEffect(()=>{
-    if(paused||activeId||ready.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(paused||activeId||!inView||ready.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const timer=window.setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()>=transitionUntil.current){transitionUntil.current=Date.now()+700;setPosition(p=>{
       const i=ready.findIndex(item=>coverKey(item)===p.current);
       if(i<0)return p;
       return {current:coverKey(ready[(i+1)%ready.length]),previous:p.current,direction:1};
     });}},6000);
     return()=>window.clearInterval(timer);
-  },[paused,activeId,readyKey,currentKey]);
+  },[paused,activeId,inView,readyKey,currentKey]);
   useEffect(()=>{if(activeId&&!active)setActiveId(null);},[activeId,active]);
   const onTouchStart=(event:React.TouchEvent<HTMLButtonElement>)=>{
     const touch=event.touches[0];touchOrigin.current=event.touches.length===1&&touch?{x:touch.clientX,y:touch.clientY}:null;
@@ -216,7 +228,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   const animated=Boolean(previous&&current&&position.current===currentKey&&position.previous!==currentKey);
   const motion=position.direction===1?'ksol-cover-forward':'ksol-cover-backward';
   const preview=current??items[0];
-  return <aside aria-label={en?'Latest study materials':'नवीनतम अध्ययन सामग्री'} className="min-w-0 self-start overflow-hidden rounded-xl border border-sky-200 bg-white shadow-sm">
+  return <aside ref={coverRef} aria-label={en?'Latest study materials':'नवीनतम अध्ययन सामग्री'} className="min-w-0 self-start overflow-hidden rounded-xl border border-sky-200 bg-white shadow-sm">
     <style>{`
       @keyframes ksolCoverInRight{from{transform:translateX(100%)}to{transform:translateX(0)}}
       @keyframes ksolCoverOutLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}
