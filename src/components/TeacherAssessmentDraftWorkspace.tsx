@@ -14,7 +14,7 @@ const template=JSON.stringify({title:{en:'',hi:''},chapter:'',duration_minutes:3
 function own(v:unknown,userId:string,scopes:AssessmentScope[]):v is Row{
  if(!v||typeof v!=='object')return false;const r=v as Record<string,unknown>;
  if(typeof r.id!=='string'||r.author_id!==userId||typeof r.created_at!=='string'||!scopes.some(s=>s.classLevel===r.class_level&&s.subject===r.subject))return false;
- try{validateAssessmentDraft(r.payload);return true;}catch{return false;}
+ try{validateAssessmentDraft(r.payload,String(r.subject));return true;}catch{return false;}
 }
 export function TeacherAssessmentDraftWorkspace({userId}:{userId:string}){
  const [scopes,setScopes]=useState<AssessmentScope[]>([]),[rows,setRows]=useState<Row[]>([]),[chosen,setChosen]=useState(''),[raw,setRaw]=useState(template),[editing,setEditing]=useState<string|null>(null),[preview,setPreview]=useState<Payload|null>(null);
@@ -32,7 +32,7 @@ export function TeacherAssessmentDraftWorkspace({userId}:{userId:string}){
  return()=>{active=false;};},[userId,reload]);
  const importDocument=async(file:File)=>{const scope=scopes.find(s=>key(s)===chosen);if(!ready||!scope||lock.current||!window.confirm('Replace the current editor contents with imported questions? Saved drafts are unchanged until you save.'))return;lock.current=true;setBusy(true);setError('');setWarnings([]);setProgress('Reading document…');try{const {extractTestDocumentText}=await import('../lib/extractTestDocumentText');const text=await extractTestDocumentText(file,setProgress);const result=prepareTeacherAssessmentImport(text,file.name,language,scope);setRaw(result.raw);setWarnings(result.warnings);setPreview(null);setMode('visual');setNotice('Questions imported into editor. Verify every question and answer before saving.');}catch(e){setError(e instanceof Error?e.message:'Document import failed.');}finally{lock.current=false;setBusy(false);setProgress('');}};
  const reset=()=>{setEditing(null);setRaw(template);setPreview(null);};
- const validate=()=>{if(raw.length>500000)throw new Error('JSON exceeds the draft size limit.');return validateAssessmentDraft(JSON.parse(raw));};
+ const validate=()=>{if(raw.length>500000)throw new Error('JSON exceeds the draft size limit.');return validateAssessmentDraft(JSON.parse(raw),scopes.find(s=>key(s)===chosen)?.subject);};
  const save=async()=>{const s=scopes.find(x=>key(x)===chosen);if(!ready||!s||lock.current)return;lock.current=true;setBusy(true);setError('');setNotice('');
  try{const payload=validate(),db=requireSupabase().from('teacher_v2_assessment_drafts');const query=editing?db.update({payload}).eq('id',editing).eq('author_id',userId).eq('class_level',s.classLevel).eq('subject',s.subject):db.insert({payload,class_level:s.classLevel,subject:s.subject});
  const {data,error:failure}=await query.select(cols).single();if(failure||!own(data,userId,[s]))throw new Error('Private save not confirmed.');setNotice('Private assessment draft saved. Nothing published.');setReload(n=>n+1);
