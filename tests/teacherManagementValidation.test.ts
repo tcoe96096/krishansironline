@@ -156,7 +156,7 @@ assert.equal(validateTeacherRequestedScopes('6','Other',['6','7','8','9','10','1
 
 // Teacher subject choices must match the REVIEW_ONLY SQL constraints at every
 // server boundary; client-only options would otherwise be rejected after activation.
-const expectedTeacherSubjects = ["Hindi","English","Sanskrit","Mathematics","Science","Social Science","Physics","Chemistry","Biology","Computer Science","Political Science","History","Geography","Economics","Accountancy","Business Studies","Psychology","Physical Education","Fine Arts","Other"];
+const expectedTeacherSubjects = ["Hindi","English","Sanskrit","Punjabi","Urdu","Bengali","Gujarati","Marathi","Tamil","Telugu","Kannada","Malayalam","Odia","Assamese","French","German","Spanish","Arabic","Persian","Mathematics","Science","Social Science","Physics","Chemistry","Biology","Computer Science","Political Science","History","Geography","Economics","Accountancy","Business Studies","Psychology","Physical Education","Fine Arts","Other"];
 
 assert.deepEqual([...TEACHER_SUBJECTS],expectedTeacherSubjects);
 for(const subject of ['Hindi','English','Mathematics','Science','Social Science','Physics','Chemistry','Biology','Computer Science','Accountancy','Business Studies','Physical Education']){
@@ -182,3 +182,5 @@ for(const sqlFile of [
  assert.ok(sql.includes(sqlCatalog),sqlFile+' has an outdated subject catalog');
  assert.ok(!sql.includes("'Political Science','History','Geography','Economics','Other'"),sqlFile+' still includes the obsolete catalog');
 }
+
+for(const subject of ['Punjabi','Urdu','Sanskrit']) assert.equal(normalizeTeacherAssignments([{classLevel:'10',subject,workType:'assessment.draft'}]).length,1);

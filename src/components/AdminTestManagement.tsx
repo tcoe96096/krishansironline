@@ -1,4 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {testRequiredSlots,testSubjectLanguage,testContentDirection} from '../lib/testSubjectLanguage';
+import { useAuth } from '../context/AuthContext';
+import { ApprovedTeacherAssessmentImport } from './ApprovedTeacherAssessmentImport';
 import { requireSupabase } from '../lib/supabase';
 import { extractTestDocumentText } from '../lib/extractTestDocumentText';
 import { parseExtractedMcqs } from '../lib/parseExtractedMcqs';
@@ -302,6 +305,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
 const blankQuestion = (): DraftQuestion => ({ question: { en: '', hi: '' }, options: { en: ['', '', '', ''], hi: ['', '', '', ''] }, explanation: { en: '', hi: '' }, marks: 1, category: 'factual' });
 
 export const AdminTestManagement: React.FC = () => {
+  const {user}=useAuth();
   const [tests, setTests] = useState<TestRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -312,6 +316,7 @@ export const AdminTestManagement: React.FC = () => {
   const [audience,setAudience]=useState<'school'|'competitive'>('school');
   const [targetExam,setTargetExam]=useState('');
   const [subject, setSubject] = useState('Social Science');
+  const slots=testRequiredSlots(subject), subjectLanguage=testSubjectLanguage(subject);
   const [chapter, setChapter] = useState('');
   const [duration, setDuration] = useState(40);
   const [attemptLimit, setAttemptLimit] = useState(1);
@@ -612,20 +617,20 @@ export const AdminTestManagement: React.FC = () => {
   const saveDraft = async () => {
     setSaving(true); setError(''); setNotice('');
     try {
-      if (!title.en.trim() || !title.hi.trim() || !chapter.trim() || !questions.length) throw new Error('दोनों भाषाओं में शीर्षक, अध्याय और कम-से-कम एक प्रश्न आवश्यक है।');
+      if (slots.some(l=>!title[l].trim()) || !chapter.trim() || !questions.length) throw new Error('Required subject-language title, chapter and questions are required.');
       if (!Number.isInteger(duration) || duration < 1 || duration > 600) throw new Error('टेस्ट अवधि 1 से 600 मिनट के बीच रखें।');
       if (!Number.isInteger(attemptLimit) || attemptLimit < 1 || attemptLimit > 20) throw new Error('Attempt limit 1 से 20 के बीच रखें।');
       if (answers.length !== questions.length || answers.some((answer, index) => !Number.isInteger(answer) || answer < 0 || answer >= questions[index].options.en.length)) throw new Error('हर प्रश्न के लिए सही उत्तर का विकल्प चुनना आवश्यक है।');
       const totalMarks = questions.reduce((sum, q) => sum + Number(q.marks || 0), 0);
       if (questions.some(q => !Number.isFinite(Number(q.marks)) || Number(q.marks) <= 0)) throw new Error('हर प्रश्न के अंक शून्य से अधिक होने चाहिए।');
-      if (questions.some(q => !q.question.en.trim() || !q.question.hi.trim() || q.options.en.some(x => !x.trim()) || q.options.hi.some(x => !x.trim()))) throw new Error('हर प्रश्न और उसके सभी विकल्प Hindi तथा English में भरें।');
-      if (questions.some(q => (!!q.explanation.en.trim() !== !!q.explanation.hi.trim()))) throw new Error('व्याख्या भरने पर Hindi और English दोनों में भरें।');
+      if (questions.some(q => slots.some(l=>!q.question[l].trim()||q.options[l].some(x=>!x.trim())))) throw new Error('Complete questions and options in required subject languages.');
+      if (slots.length===2 && questions.some(q => (!!q.explanation.en.trim() !== !!q.explanation.hi.trim()))) throw new Error('व्याख्या भरने पर Hindi और English दोनों में भरें।');
       if(audience==='competitive'&&!targetExam.trim())throw new Error('Select the target competitive examination.');
       const id = editingTestId || ('test-' + Date.now().toString(36));
       const test = {
-        id, title, class_level: audience==='school'?classLevel:null, audience_type:audience,target_exam:audience==='competitive'?targetExam.trim():null,subject: subject.trim(), chapter: chapter.trim(),
+        id, title: subjectLanguage?{en:slots.includes('en')?title.en:'',hi:slots.includes('hi')?title.hi:''}:title, class_level: audience==='school'?classLevel:null, audience_type:audience,target_exam:audience==='competitive'?targetExam.trim():null,subject: subject.trim(), chapter: chapter.trim(),
         duration_minutes: duration, total_marks: totalMarks, attempt_limit: attemptLimit,
-        questions: questions.map((q, i) => { const { explanation, ...rest } = q; return { ...rest, id: 'q' + (i + 1), chapter: chapter.trim(), question: q.question, options: q.options, ...(explanation.en.trim() && explanation.hi.trim() ? { explanation } : {}), marks: q.marks, category: q.category, type: 'mcq' }; })
+        questions: questions.map((q, i) => { const { explanation, ...rest } = q; return { ...rest, id: 'q' + (i + 1), chapter: chapter.trim(), question: subjectLanguage?{en:slots.includes('en')?q.question.en:'',hi:slots.includes('hi')?q.question.hi:''}:q.question, options: subjectLanguage?{en:slots.includes('en')?q.options.en:q.options.hi.map(()=>''),hi:slots.includes('hi')?q.options.hi:q.options.en.map(()=> '')}:q.options, ...(slots.every(l=>explanation[l].trim()) ? { explanation:subjectLanguage?{en:slots.includes('en')?explanation.en:'',hi:slots.includes('hi')?explanation.hi:''}:explanation } : {}), marks: q.marks, category: q.category, type: 'mcq' }; })
       };
       if(audience==='competitive'){
         const {data,error}=await requireSupabase().rpc('admin_save_test',{p_test:test,p_answer_key:answers});
@@ -699,6 +704,7 @@ export const AdminTestManagement: React.FC = () => {
     <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-wider text-sky-700">Assessment · Admin only</p><h2 className="mt-1 text-2xl font-extrabold text-slate-900">Online Test Builder</h2><p className="mt-1 text-sm text-slate-500">Bilingual MCQ बनाएं, Draft सेव करें और जाँच के बाद Publish करें।</p></div><button onClick={() => void loadTests()} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold"><RefreshCw className="h-4 w-4"/>Refresh</button></div>
     {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
     {notice && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
+    {user&&<ApprovedTeacherAssessmentImport key={user.id} userId={user.id} disabled={saving||documentImportBusy||aiAssistBusy||!!editingTestId} onImport={row=>{setEditingTestId(null);setRevisionSourceId(null);setAudience('school');setTargetExam('');setClassLevel(row.class_level);setSubject(row.subject);setTitle(row.payload.title);setChapter(row.payload.chapter);setDuration(row.payload.duration_minutes);setAttemptLimit(1);setQuestions(row.payload.questions);setAnswers(row.payload.answer_key);setAiAnswerSuggestions({});setAiReviewStatus('');setDocumentImportWarnings([]);setDocumentImportFileName('');setError('');setNotice('Approved teacher test loaded into new draft. Complete both languages if needed, verify and Save Draft. Nothing published.');}}/>}
     <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
       <h3 className="font-extrabold text-slate-900">PDF / Word Smart Import · Review Preview</h3>
       <p className="mt-1 text-sm text-slate-600">PDF या .docx चुनें। Text या scanned PDF (अधिकतम 12 OCR pages) से प्रश्न Draft Form में आएँगे। OCR ब्राउज़र में चलता है; पहली बार भाषा मॉडल इंटरनेट से डाउनलोड हो सकता है। PDF/Word फ़ाइल सर्वर पर नहीं भेजी जाती।</p>
@@ -709,7 +715,7 @@ export const AdminTestManagement: React.FC = () => {
           className="mt-2 block w-full rounded-xl border border-amber-300 bg-white p-2 text-sm disabled:opacity-50" />
       </label>
       {documentImportBusy && <p role="status" className="mt-2 text-xs text-slate-700">{documentImportStatus || 'फाइल से प्रश्न निकाले जा रहे हैं…'}</p>}
-      <button type="button" disabled={aiAssistBusy || documentImportBusy || !!editingTestId || questions.length === 0}
+      <button type="button" disabled={!!subjectLanguage || aiAssistBusy || documentImportBusy || !!editingTestId || questions.length === 0}
         onClick={() => void suggestBilingualWithAi()}
         className="mt-3 rounded-xl border border-indigo-300 bg-white px-4 py-2.5 text-sm font-bold text-indigo-800 disabled:opacity-50">
         {aiAssistBusy ? 'AI processing…' : 'AI Assist: हिंदी + English + Answer Suggestions'}
@@ -760,8 +766,8 @@ export const AdminTestManagement: React.FC = () => {
       <h3 className="mb-4 flex items-center gap-2 font-extrabold text-slate-900"><Plus className="h-5 w-5 text-sky-700"/>{revisionSourceId ? 'Edit Published Test · New Revision' : editingTestId ? 'Edit Test Draft' : 'Create New Test'}</h3>
       {revisionSourceId && <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">Original test remains published. Saving creates a separate draft and publishing it creates a new link and attempt history. पुराने टेस्ट और परिणाम में कोई बदलाव नहीं होगा।</p>}
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-xs font-semibold text-slate-600">Test Title (English)<input value={title.en} onChange={e=>setTitle(v=>({...v,en:e.target.value}))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
-        <label className="text-xs font-semibold text-slate-600">टेस्ट शीर्षक (हिंदी)<input value={title.hi} onChange={e=>setTitle(v=>({...v,hi:e.target.value}))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
+        {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">Test Title (English)<input value={title.en} onChange={e=>setTitle(v=>({...v,en:e.target.value}))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>}
+        {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">टेस्ट शीर्षक ({subjectLanguage?.name||'Hindi'})<input value={title.hi} onChange={e=>setTitle(v=>({...v,hi:e.target.value}))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>}
         <label className="text-xs font-semibold text-slate-600">Test audience<select value={audience} onChange={e=>setAudience(e.target.value as typeof audience)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm"><option value="school">School Student</option><option value="competitive">Competitive Exam Aspirant</option></select></label>
         {audience==='school'?<label className="text-xs font-semibold text-slate-600">Class<select value={classLevel} onChange={e=>setClassLevel(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm">{['6','7','8','9','10','11','12'].map(x=><option key={x} value={x}>Class {x}</option>)}</select></label>:<label className="text-xs font-semibold text-slate-600">Target examination<select value={targetExam} onChange={e=>setTargetExam(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm"><option value="">Select examination</option>{['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'].map(x=><option key={x}>{x}</option>)}</select><span className="mt-1 block text-[10px] text-amber-700">Choose the examination whose aspirants may attempt this test.</span></label>}
         <label className="text-xs font-semibold text-slate-600">Subject<input value={subject} onChange={e=>setSubject(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
@@ -773,12 +779,12 @@ export const AdminTestManagement: React.FC = () => {
         {questions.map((q,i)=><div key={i} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><h4 className="text-sm font-extrabold text-slate-800">Question {i+1}</h4><div className="flex items-center gap-3"><label className="flex items-center gap-2 text-xs font-semibold text-slate-600">Marks / अंक<input type="number" min="0.25" max="100" step="0.25" value={q.marks} onChange={e=>updateQuestion(i,v=>({...v,marks:Number(e.target.value)}))} className="w-20 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"/></label>{questions.length>1&&<button onClick={()=>removeQuestion(i)} className="text-xs font-semibold text-rose-600"><Trash2 className="mr-1 inline h-3.5 w-3.5"/>Remove</button>}</div></div>
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="text-xs font-semibold text-slate-600">Question (English)<textarea value={q.question.en} onChange={e=>updateQuestion(i,v=>({...v,question:{...v.question,en:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 p-2 text-sm"/></label>
-            <label className="text-xs font-semibold text-slate-600">प्रश्न (हिंदी)<textarea value={q.question.hi} onChange={e=>updateQuestion(i,v=>({...v,question:{...v.question,hi:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 p-2 text-sm"/></label>
+            {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">Question (English)<textarea value={q.question.en} onChange={e=>updateQuestion(i,v=>({...v,question:{...v.question,en:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 p-2 text-sm"/></label>}
+            {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">प्रश्न ({subjectLanguage?.name||'Hindi'})<textarea value={q.question.hi} onChange={e=>updateQuestion(i,v=>({...v,question:{...v.question,hi:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 p-2 text-sm"/></label>}
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <label className="text-xs font-semibold text-slate-600">Explanation (English) · optional<textarea value={q.explanation.en} onChange={e=>updateQuestion(i,v=>({...v,explanation:{...v.explanation,en:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm"/></label>
-            <label className="text-xs font-semibold text-slate-600">व्याख्या (हिंदी) · वैकल्पिक<textarea value={q.explanation.hi} onChange={e=>updateQuestion(i,v=>({...v,explanation:{...v.explanation,hi:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm"/></label>
+            {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">Explanation (English) · optional<textarea value={q.explanation.en} onChange={e=>updateQuestion(i,v=>({...v,explanation:{...v.explanation,en:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm"/></label>}
+            {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">व्याख्या ({subjectLanguage?.name||'Hindi'}) · वैकल्पिक<textarea value={q.explanation.hi} onChange={e=>updateQuestion(i,v=>({...v,explanation:{...v.explanation,hi:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm"/></label>}
           </div>
           {Object.prototype.hasOwnProperty.call(aiAnswerSuggestions, i) && (
             <div className="mb-3 rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-xs text-indigo-900">
@@ -795,8 +801,8 @@ export const AdminTestManagement: React.FC = () => {
           )}
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {q.options.en.map((opt,j)=><div key={j} className="rounded-lg border border-slate-200 bg-white p-3">
-              <label className="text-[11px] font-bold text-slate-600">Option {j+1} (English)<input value={opt} onChange={e=>updateQuestion(i,v=>({...v,options:{...v.options,en:v.options.en.map((x,k)=>k===j?e.target.value:x)}}))} className="mt-1 w-full rounded border border-slate-300 p-2 text-sm"/></label>
-              <label className="mt-2 block text-[11px] font-bold text-slate-600">विकल्प {j+1} (हिंदी)<input value={q.options.hi[j]} onChange={e=>updateQuestion(i,v=>({...v,options:{...v.options,hi:v.options.hi.map((x,k)=>k===j?e.target.value:x)}}))} className="mt-1 w-full rounded border border-slate-300 p-2 text-sm"/></label>
+              {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-[11px] font-bold text-slate-600">Option {j+1} (English)<input value={opt} onChange={e=>updateQuestion(i,v=>({...v,options:{...v.options,en:v.options.en.map((x,k)=>k===j?e.target.value:x)}}))} className="mt-1 w-full rounded border border-slate-300 p-2 text-sm"/></label>}
+              {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="mt-2 block text-[11px] font-bold text-slate-600">विकल्प {j+1} ({subjectLanguage?.name||'Hindi'})<input value={q.options.hi[j]} onChange={e=>updateQuestion(i,v=>({...v,options:{...v.options,hi:v.options.hi.map((x,k)=>k===j?e.target.value:x)}}))} className="mt-1 w-full rounded border border-slate-300 p-2 text-sm"/></label>}
               <label className="mt-2 flex items-center gap-2 text-xs font-semibold text-sky-900"><input type="radio" name={'answer-'+i} checked={answers[i]===j} onChange={()=>setAnswers(v=>v.map((x,k)=>k===i?j:x))}/>Correct answer / सही उत्तर</label>
             </div>)}
           </div>

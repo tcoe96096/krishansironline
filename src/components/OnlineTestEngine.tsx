@@ -1,3 +1,4 @@
+import {testSubjectLanguage,testContentDirection} from '../lib/testSubjectLanguage';
 import React, { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
@@ -232,8 +233,9 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [autoSubmitPending, setAutoSubmitPending] = useState(false);
   const [preferredQuestionLang, setQuestionLang] = useState<'en' | 'hi'>(() => restoredSession?.questionLang || 'hi');
-  const englishOnlyTest = String(selectedTest?.subject || '').trim().toLowerCase() === 'english';
-  const questionLang: 'en' | 'hi' = englishOnlyTest ? 'en' : preferredQuestionLang;
+  const subjectLanguage=testSubjectLanguage(selectedTest?.subject);
+  const englishOnlyTest = subjectLanguage?.slot==='en';
+  const questionLang: 'en' | 'hi' = subjectLanguage?.slot || preferredQuestionLang;
   const allowedAttempts = Math.max(1, Number(selectedTest.attemptLimit || 1));
   const attemptLimitMessageHi = `आप इस परीक्षा के सभी निर्धारित प्रयास पूरे कर चुके हैं। इस टेस्ट के लिए अधिकतम ${allowedAttempts} प्रयास अनुमत हैं।`;
   const attemptLimitMessageEn = `You have used all allowed attempts for this test. A maximum of ${allowedAttempts} attempts are permitted.`;
@@ -1236,8 +1238,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                     <div className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold" role="group" aria-label="Select test language">
-                      {!englishOnlyTest && (<button type="button" onClick={() => setQuestionLang('hi')} aria-pressed={questionLang === 'hi'} className={`min-h-8 rounded px-2 transition-colors ${questionLang === 'hi' ? 'bg-sky-800 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}>हिंदी</button>)}
-                      <button type="button" onClick={() => setQuestionLang('en')} aria-pressed={questionLang === 'en'} className={`min-h-8 rounded px-2 transition-colors ${questionLang === 'en' ? 'bg-sky-800 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}>English</button>
+                      {(!subjectLanguage||subjectLanguage.slot==='hi') && (<button type="button" onClick={() => setQuestionLang('hi')} aria-pressed={questionLang === 'hi'} className={`min-h-8 rounded px-2 transition-colors ${questionLang === 'hi' ? 'bg-sky-800 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}>{subjectLanguage?.name||'हिंदी'}</button>)}
+                      {(!subjectLanguage||subjectLanguage.slot==='en')&&<button type="button" onClick={() => setQuestionLang('en')} aria-pressed={questionLang === 'en'} className={`min-h-8 rounded px-2 transition-colors ${questionLang === 'en' ? 'bg-sky-800 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}>English</button>}
                     </div>
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold tabular-nums text-slate-600 sm:text-xs">
                       <span>{questionLang === 'en' ? 'Q' : 'प्रश्न'} {currentQuestionIndex + 1}/{totalQuestions}</span>
@@ -1402,7 +1404,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                   </div>
 
                   {activePassage && (
-                    <section key={currentReadingEn!.id} aria-label={questionLang === 'hi' ? 'गद्यांश' : 'Reading passage'} className="mb-4 rounded-xl border border-sky-200 bg-sky-50 p-3 sm:p-4">
+                    <section key={currentReadingEn!.id} aria-label={questionLang === 'hi' ? 'गद्यांश' : 'Reading passage'} dir={testContentDirection(selectedTest?.subject)} className="mb-4 rounded-xl border border-sky-200 bg-sky-50 p-3 sm:p-4">
                       <div className="space-y-2 break-words text-sm leading-relaxed text-slate-800 sm:text-base">
                         {activePassage[questionLang].split('\n\n').map((paragraph, index) =>
                           index === 0 ? <h3 key={index} className="font-bold text-sky-950">{paragraph}</h3> : <p key={index}>{paragraph}</p>

@@ -86,8 +86,9 @@ jobs:
               const page = await context.newPage();
               await page.goto(base + '/online-tests/');
               const scope = page.locator('#tests');
-              await scope.getByRole('heading',{name:'Online Test Centre',exact:true}).waitFor();
-              await page.getByRole('navigation',{name:'Breadcrumb'}).getByRole('button',{name:'Home',exact:true}).waitFor();
+              await scope.getByRole('group',{name:'Test library scope',exact:true}).waitFor();
+              await scope.getByRole('textbox',{name:'Search tests',exact:true}).waitFor();
+              // Compact page layout uses the dedicated Back to Home action, not a duplicate breadcrumb.
               await page.getByRole('button',{name:'Back to Home',exact:true}).waitFor();
               assert.equal(await scope.getByText('KRISHAN SIR ONLINE LEARNING',{exact:true}).count(),0,'Repeated branding removed');
               assert.equal(await scope.getByText('Browse published tests. Sign in to attempt tests for your class.',{exact:true}).count(),0,'Repeated subtitle removed');
