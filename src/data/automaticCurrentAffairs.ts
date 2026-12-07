@@ -340,6 +340,110 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2346839",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने द इंडिया बिएनाले’ 26 का उद्घाटन किया",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने द इंडिया बिएनाले’ 26 का उद्घाटन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346839",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346839"
+    }
+  },
+  {
+    "id": "pib-2346836",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "विधि कार्य विभाग ने सरकारी मुकदमों के कुशल एवं प्रभावी प्रबंधन विषय पर सम्मेलन आयोजित किया",
+      "hi": "विधि कार्य विभाग ने सरकारी मुकदमों के कुशल एवं प्रभावी प्रबंधन विषय पर सम्मेलन आयोजित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346836",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346836"
+    }
+  },
+  {
+    "id": "pib-2346835",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "वाणिज्यिक कोयला खदान नीलामी के 16वें दौर के पहले दिन सात खदानों की नीलामी",
+      "hi": "वाणिज्यिक कोयला खदान नीलामी के 16वें दौर के पहले दिन सात खदानों की नीलामी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346835",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346835"
+    }
+  },
+  {
+    "id": "pib-2346810",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "मध्य प्रदेश रेरा के अध्यक्ष ने भूमि संसाधन विभाग के साथ महाराष्ट्र के 'प्रेजेंस-लेस' संपत्ति पंजीकरण मॉडल पर चर्चा की",
+      "hi": "मध्य प्रदेश रेरा के अध्यक्ष ने भूमि संसाधन विभाग के साथ महाराष्ट्र के 'प्रेजेंस-लेस' संपत्ति पंजीकरण मॉडल पर चर्चा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346810",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346810"
+    }
+  },
+  {
     "id": "pib-2346802",
     "date": "2026-12-07",
     "category": "National",
@@ -2530,6 +2634,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-ca87728494d6d74ac25866c9",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Indian Ambassador Meets Nepal’s Law and Justice Minister",
+      "hi": "Indian Ambassador Meets Nepal’s Law and Justice Minister"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-ambassador-meets-nepals-law-and-justice-minister/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-ambassador-meets-nepals-law-and-justice-minister/"
+    }
+  },
+  {
     "id": "air-en-bff2436dea351dbf6cbee7dd",
     "date": "2026-12-07",
     "category": "National",
@@ -2657,6 +2787,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-emerging-as-frontrunner-in-technology-and-deep-tech-innovation-union-minister-jitendra-singh/"
+    }
+  },
+  {
+    "id": "air-en-b1466584db8d20d331f9d28c",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "6 hours ago | National 25 Wing Commander Khushboo Gupta becomes first woman to command IAF operational flying unit",
+      "hi": "6 hours ago | National 25 Wing Commander Khushboo Gupta becomes first woman to command IAF operational flying unit"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/wing-commander-khushboo-gupta-becomes-first-woman-to-command-iaf-operational-flying-unit/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/wing-commander-khushboo-gupta-becomes-first-woman-to-command-iaf-operational-flying-unit/"
     }
   },
   {
@@ -2842,6 +2998,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-8bc7c6d2a9c936ff28452b82",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Hardeep Singh Puri, Canadian minister co-chair first meeting of renewed India-Canada Energy Dialogue",
+      "hi": "Union Minister Hardeep Singh Puri, Canadian minister co-chair first meeting of renewed India-Canada Energy Dialogue"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-hardeep-singh-puri-canadian-minister-co-chair-first-meeting-of-renewed-india-canada-energy-dialogue/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-hardeep-singh-puri-canadian-minister-co-chair-first-meeting-of-renewed-india-canada-energy-dialogue/"
+    }
+  },
+  {
     "id": "air-en-84364cd271fde1244d27d214",
     "date": "2026-12-07",
     "category": "National",
@@ -2865,6 +3047,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/union-minister-kiren-rijiju-visits-mount-nebo-in-jordan/"
+    }
+  },
+  {
+    "id": "air-en-6ff88d59a1dcaa3d777c665f",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Bombay HC extends interim relief to actor Imran Khan in ‘Leave India’ notice case",
+      "hi": "Bombay HC extends interim relief to actor Imran Khan in ‘Leave India’ notice case"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bombay-hc-extends-interim-relief-to-actor-imran-khan-in-leave-india-notice-case/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bombay-hc-extends-interim-relief-to-actor-imran-khan-in-leave-india-notice-case/"
     }
   },
   {
@@ -222453,58 +222661,6 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2200519"
-    }
-  },
-  {
-    "id": "pib-2200023",
-    "date": "2025-12-07",
-    "category": "National",
-    "title": {
-      "en": "उपराष्ट्रपति श्री सी.पी. राधाकृष्णन ने ब्रह्म कुमारी के ओम शांति रिट्रीट सेंटर, गुरुग्राम के रजत जयंती वर्ष का शुभारंभ किया",
-      "hi": "उपराष्ट्रपति श्री सी.पी. राधाकृष्णन ने ब्रह्म कुमारी के ओम शांति रिट्रीट सेंटर, गुरुग्राम के रजत जयंती वर्ष का शुभारंभ किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2200023",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2200023"
-    }
-  },
-  {
-    "id": "pib-2200002",
-    "date": "2025-12-07",
-    "category": "National",
-    "title": {
-      "en": "Vice-President Shri C. P. Radhakrishnan launches Silver Jubilee Year of Brahma Kumaris’ Om Shanti Retreat Centre, Gurugram",
-      "hi": "Vice-President Shri C. P. Radhakrishnan launches Silver Jubilee Year of Brahma Kumaris’ Om Shanti Retreat Centre, Gurugram"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2200002",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2200002"
     }
   }
 ];
