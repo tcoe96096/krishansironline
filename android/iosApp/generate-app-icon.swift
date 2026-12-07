@@ -1,25 +1,28 @@
-import AppKit
 import Foundation
+import CoreGraphics
+import ImageIO
+import UniformTypeIdentifiers
 
 let source = URL(fileURLWithPath: "../app/src/main/res/drawable-nodpi/ksol_approved_logo.webp")
-guard let image = NSImage(contentsOf: source), image.size.width > 0, image.size.height > 0 else {
-    fatalError("Approved KSOL logo could not be decoded")
-}
+guard let imageSource = CGImageSourceCreateWithURL(source as CFURL, nil),
+      let image = CGImageSourceCreateImageAtIndex(imageSource, 0, nil),
+      image.width > 0, image.height > 0 else { fatalError("Approved logo could not be decoded") }
 let side = 1024
 let canvas = CGFloat(side)
-guard let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: side, pixelsHigh: side, bitsPerSample: 8, samplesPerPixel: 3, hasAlpha: false, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0),
-      let context = NSGraphicsContext(bitmapImageRep: bitmap) else { fatalError("Could not create icon context") }
-NSGraphicsContext.saveGraphicsState()
-NSGraphicsContext.current = context
-NSColor.white.setFill()
-NSBezierPath(rect: NSRect(x: 0, y: 0, width: canvas, height: canvas)).fill()
-let scale = 880.0 / max(image.size.width, image.size.height)
-let w = image.size.width * scale
-let h = image.size.height * scale
-image.draw(in: NSRect(x: (1024-w)/2, y: (1024-h)/2, width: w, height: h), from: .zero, operation: .sourceOver, fraction: 1)
-context.flushGraphics()
-NSGraphicsContext.restoreGraphicsState()
-guard let png = bitmap.representation(using: NSBitmapImageRep.FileType.png, properties: [:]) else { fatalError("Could not encode PNG") }
+guard let context = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8,
+    bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(),
+    bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { fatalError("Could not create RGB canvas") }
+context.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
+context.fill(CGRect(x: 0, y: 0, width: canvas, height: canvas))
+context.interpolationQuality = .high
+let scale = 880.0 / CGFloat(max(image.width, image.height))
+let w = CGFloat(image.width) * scale
+let h = CGFloat(image.height) * scale
+context.draw(image, in: CGRect(x: (canvas-w)/2, y: (canvas-h)/2, width: w, height: h))
+guard let rendered = context.makeImage() else { fatalError("Could not render logo") }
 let directory = URL(fileURLWithPath: "Assets.xcassets/AppIcon.appiconset", isDirectory: true)
 try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-try png.write(to: directory.appendingPathComponent("AppIcon.png"), options: Data.WritingOptions.atomic)
+guard let destination = CGImageDestinationCreateWithURL(directory.appendingPathComponent("AppIcon.png") as CFURL,
+    UTType.png.identifier as CFString, 1, nil) else { fatalError("Could not create PNG destination") }
+CGImageDestinationAddImage(destination, rendered, nil)
+guard CGImageDestinationFinalize(destination) else { fatalError("Could not save icon") }

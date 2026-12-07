@@ -10,6 +10,7 @@ targets:
     sources:
       - KSOLApp.swift
       - SecureSessionVault.swift
+      - GooglePkceMaterial.swift
       - Assets.xcassets
     settings:
       base:
