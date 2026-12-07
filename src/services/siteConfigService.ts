@@ -69,14 +69,19 @@ export async function getWebsiteConfigVersions(): Promise<WebsiteConfigVersion[]
   return (data ?? []) as WebsiteConfigVersion[];
 }
 
-export async function getPublishedWebsiteConfig(): Promise<WebsiteConfig | null> {
-  const { data, error } = await requireSupabase()
-    .from('site_config_versions')
-    .select('config')
-    .eq('status', 'published')
-    .maybeSingle();
-  if (error) throw error;
-  return (data?.config ?? null) as WebsiteConfig | null;
+let publishedConfigRequest:Promise<WebsiteConfig|null>|null=null;
+export function getPublishedWebsiteConfig(): Promise<WebsiteConfig | null> {
+  if(publishedConfigRequest)return publishedConfigRequest;
+  publishedConfigRequest=(async()=>{
+    const { data, error } = await requireSupabase()
+      .from('site_config_versions')
+      .select('config')
+      .eq('status', 'published')
+      .maybeSingle();
+    if (error) throw error;
+    return (data?.config ?? null) as WebsiteConfig | null;
+  })().finally(()=>{publishedConfigRequest=null;});
+  return publishedConfigRequest;
 }
 
 export function subscribeToWebsiteConfigChanges(onChange: () => void): () => void {
