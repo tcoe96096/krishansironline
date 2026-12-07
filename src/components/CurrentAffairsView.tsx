@@ -107,36 +107,6 @@ interface CurrentAffairsProps { section?:string; siteLogo?:string|null; onSectio
 export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteLogo,onSectionChange}) => {
   const { language } = useLanguage();
   const en = language === 'en';
-  const [highlightPhotos,setHighlightPhotos]=useState<Record<string,{url:string;credit:string}>>({});
-  const [unavailablePhotos,setUnavailablePhotos]=useState<Record<string,boolean>>({});
-  useEffect(()=>{
-    const controller=new AbortController();
-    let active=true;
-    const load=async()=>{
-      try{
-        const response=await fetch(new URL('current-affairs-highlights.json',new URL(import.meta.env.BASE_URL,window.location.origin)),{cache:'no-store',signal:controller.signal});
-        if(!response.ok)return;
-        const feed=await response.json();
-        if(!Array.isArray(feed.items))return;
-        const photos:Record<string,{url:string;credit:string}>={};
-        for(const item of feed.items.slice(0,5)){
-          if(typeof item.id!=='string'||typeof item.imageUrl!=='string')continue;
-          const url=new URL(item.imageUrl);
-          if(url.protocol!=='https:'||!['pib.gov.in','www.pib.gov.in','static.pib.gov.in','newsonair.gov.in','www.newsonair.gov.in','rbi.org.in','www.rbi.org.in','website.rbi.org.in','rbidocs.rbi.org.in'].includes(url.hostname))continue;
-          photos[item.id]={url:url.href,credit:typeof item.imageCredit==='string'?item.imageCredit:''};
-        }
-        if(active)setHighlightPhotos(photos);
-      }catch{/* News remains readable if the photo feed is unavailable. */}
-    };
-    void load();
-    return()=>{active=false;controller.abort();};
-  },[]);
-  const highlightPhoto=(id:string,title:string,large=false)=>{
-    const photo=highlightPhotos[id];
-    if(!photo||unavailablePhotos[id])return null;
-    return <figure className="m-0"><img src={photo.url} alt={title} loading="lazy" referrerPolicy="no-referrer" onError={()=>setUnavailablePhotos(prev=>({...prev,[id]:true}))} className={large?'max-h-[420px] w-full object-contain bg-slate-50':'aspect-video w-full object-cover'}/>{photo.credit&&<figcaption className="mt-1 text-[10px] text-slate-500">{en?'Photo: ':'फोटो: '}{photo.credit}</figcaption>}</figure>;
-  };
-
   const [progress,setProgress]=useState<StudyProgress>(loadStudyProgress);
   const [storageUnavailable,setStorageUnavailable]=useState(false);
   const [savedOnly,setSavedOnly]=useState(false);
@@ -567,7 +537,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
         </div> : <>
         {mode==='news'&&personalTopics.length>0&&<details className="mb-2 text-xs text-slate-600"><summary className="cursor-pointer font-semibold text-sky-900">{en?'Your most-read topics (this browser)':'आपके सर्वाधिक पढ़े विषय (इस ब्राउज़र में)'}</summary><div className="mt-1 flex flex-wrap gap-2">{personalTopics.map(([key,count])=><button key={key} type="button" onClick={()=>{setCategory(key);setLimit(30);}} className="rounded-md border bg-white px-2 py-1.5">{categories.find(c=>c[0]===key)?.[en?1:2]||key} · {count}</button>)}</div></details>}
         {mode==='notes' && <div className="rounded-xl border border-sky-200 bg-sky-50 p-3 mb-3 space-y-2"><h3 className="font-bold text-sky-900">{en?'Smart Revision PDF':'स्मार्ट रिवीजन PDF'}</h3><p className="text-xs text-slate-600">{en?'A4 cover, contents, topic-wise notes, source links and optional MCQ with a separate answer key. Uses all matching news, not only visible cards.':'A4 कवर, अनुक्रमणिका, विषयवार नोट्स, स्रोत लिंक और वैकल्पिक MCQ की अलग उत्तरमाला। सभी चयनित समाचार शामिल होंगे।'}</p><div className="flex flex-wrap items-center gap-3 text-xs"><label className="flex items-center gap-1.5"><input type="checkbox" checked={pdfIncludeMCQ} onChange={e=>setPdfIncludeMCQ(e.target.checked)}/>{en?'Include MCQ':'MCQ शामिल करें'}</label>{pdfIncludeMCQ&&<><label className="flex items-center gap-1.5"><input type="checkbox" checked={pdfIncludeGK} onChange={e=>setPdfIncludeGK(e.target.checked)}/>{en?'Add static GK':'स्थायी GK जोड़ें'}</label><label className="flex items-center gap-1.5">{en?'Max questions':'अधिकतम प्रश्न'} <select value={pdfQuestionLimit} onChange={e=>setPdfQuestionLimit(Number(e.target.value))} className="rounded border bg-white p-1.5">{[10,20,50,100,150,200,300].map(n=><option key={n} value={n}>{n}</option>)}</select></label></>}</div><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-semibold">{filtered.length} {en?'news':'समाचार'} · {pdfQuestions.length} MCQ{pdfIncludeMCQ?' / '+revisionQuestions.length:''}</span><button type="button" disabled={!filtered.length&&!pdfQuestions.length} onClick={printNotes} className="bg-sky-900 text-white font-bold text-xs px-3 py-2 rounded-lg disabled:opacity-50">{en?'Print / Save PDF':'प्रिंट / PDF'}</button></div></div>}
-        {(['quarterly','halfyearly','yearly'] as Edition[]).includes(edition) && <p className="text-xs text-slate-600 mb-2">{en ? 'Calendar-period compilation of available published updates. Earlier dates without archived news are not yet covered.' : 'निर्धारित कैलेंडर अवधि के उपलब्ध प्रकाशित समाचारों का संकलन। जिन पुरानी तारीखों का संग्रह नहीं है, वे अभी शामिल नहीं हैं।'}</p>}
+        {(['quarterly','halfyearly','yearly'] as Edition[]).includes(edition) && <p className="text-xs text-slate-600 mb-2">{en ? 'Calendar-period compilation within the rolling one-year archive. Earlier dates without archived news are not yet covered.' : 'पिछले एक वर्ष के संग्रह में उपलब्ध कैलेंडर अवधि के समाचार। जिन तारीखों का संग्रह नहीं है, वे अभी शामिल नहीं हैं।'}</p>}
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><div><h3 className="text-lg font-extrabold text-[#12396f]">{en?'Current affairs':'करेंट अफेयर्स'}</h3><p className="text-xs text-slate-600">{searchArchive&&search.trim()?(en?'Full archive search':'पूरे संग्रह में खोज'):calendarDate?periodLabel(calendarDate,'daily',en):morningEdition?periodLabel(today,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):date==='all'?(en?'Full archive':'पूरा संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):''} · {filtered.length} {en?'updates':'समाचार'}</p></div><div className="flex flex-wrap items-center gap-2">{mode==='news'&&<button type="button" disabled={!dailyQuizQuestions.length} title={en?'Questions from the daily edition':'दैनिक संस्करण के प्रश्न'} onClick={launchDailyQuiz} className="min-h-10 rounded-md bg-[#087f8c] px-3 text-xs font-bold text-white disabled:opacity-50">{en?'Daily quiz':'दैनिक क्विज'} ({Math.min(20,dailyQuizQuestions.length)})</button>}<div className="flex rounded-md border border-slate-200 bg-white p-0.5"><button type="button" aria-label={en?'Grid view':'ग्रिड दृश्य'} aria-pressed={viewMode==='grid'} onClick={()=>setViewMode('grid')} className={`grid h-10 w-10 place-items-center rounded ${viewMode==='grid'?'bg-sky-900 text-white':'text-sky-900'}`}><LayoutGrid className="h-4 w-4"/></button><button type="button" aria-label={en?'List view':'सूची दृश्य'} aria-pressed={viewMode==='list'} onClick={()=>setViewMode('list')} className={`grid h-10 w-10 place-items-center rounded ${viewMode==='list'?'bg-sky-900 text-white':'text-sky-900'}`}><List className="h-4 w-4"/></button></div></div></div>
         {!filtered.length && <p className="text-sm text-slate-600 p-4 bg-white rounded-xl border">{en ? 'No matching updates yet.' : 'इस चयन में अभी कोई समाचार उपलब्ध नहीं है।'}</p>}
         {readingItem&&<section id="affairs-reading-panel" tabIndex={-1} role="region" aria-label={en?'Reading mode':'पठन मोड'} className="mb-3 scroll-mt-28 rounded-xl border border-sky-200 bg-white p-4 sm:p-6">
@@ -575,7 +545,6 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
           <div className="mx-auto max-w-3xl space-y-3 py-3" lang={sourceLanguage(readingItem)}>
             <p className="text-sm text-slate-500">{periodLabel(readingItem.date,'daily',en)} · {readingItem.source}</p>
             <h3 className="text-xl font-extrabold leading-snug text-sky-950 sm:text-2xl">{readingItem.title[sourceLanguage(readingItem)]}</h3>
-            {highlightPhoto(readingItem.id,readingItem.title[sourceLanguage(readingItem)],true)}
             <p className="text-base leading-relaxed text-slate-700">{readingItem.summary[sourceLanguage(readingItem)].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,'')}</p>
             {!readingItem.automatic&&<p className="rounded-md bg-sky-50 p-3 text-sm text-sky-900">{readingItem.relevance[sourceLanguage(readingItem)]}</p>}
             <a href={sourceLink(readingItem)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-sky-800 underline">{en?'Read original source':'मूल स्रोत पढ़ें'}<ExternalLink className="h-4 w-4"/></a>
@@ -595,7 +564,6 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
                 <div className="flex items-center gap-1">{item.date===today&&<span className="font-extrabold text-red-700 text-[10px]">NEW</span>}<span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5"/>{periodLabel(item.date,'daily',en)}</span><button type="button" aria-label={savedNewsIds.has(item.id)?(en?'Remove saved news':'सहेजा समाचार हटाएँ'):(en?'Save news':'समाचार सहेजें')} aria-pressed={savedNewsIds.has(item.id)} onClick={()=>toggleSaved('savedNews',item.id)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-sky-800 hover:bg-sky-50"><Bookmark aria-hidden="true" className="h-4 w-4" fill={savedNewsIds.has(item.id)?'currentColor':'none'}/></button></div>
               </div>
               {item.automatic && <div className="text-[11px] font-semibold text-sky-800">{hasDetails(item)?(en?'Official source excerpt':'मूल सरकारी विज्ञप्ति का अंश'):(en?'Official source · headline only':'सरकारी स्रोत · केवल शीर्षक')}{item.languages?.includes(en?'en':'hi')?'':(en?' · Original language':' · मूल भाषा')}</div>}
-              {highlightPhoto(item.id,item.title[lang])}
               <h3 className="text-base font-bold text-[#12396f] leading-snug break-words"><button type="button" className="text-left hover:underline focus-visible:ring-2 focus-visible:ring-sky-700" onClick={()=>{openReader(item.id);}}>{item.title[lang]}</button></h3>
               {(!item.automatic||hasDetails(item))&&<p className="text-sm text-slate-700 leading-relaxed break-words">{item.automatic?item.summary[lang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''):item.summary[lang]}</p>}
               {bilingual&&<div className="rounded-lg border border-sky-100 bg-sky-50/60 p-2.5 space-y-1" lang={otherLang}>
