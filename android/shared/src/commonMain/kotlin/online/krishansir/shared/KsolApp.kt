@@ -108,6 +108,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0) {
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val availableWidth = maxWidth
                         Column(Modifier.widthIn(max = 850.dp).fillMaxWidth().align(Alignment.TopCenter),
                             verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             if (page == Destination.HOME) {
@@ -123,7 +124,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0) {
                                 Text("Explore KSOL", style = MaterialTheme.typography.titleLarge)
                                 val modules = listOf(Destination.STUDENT, Destination.TEACHER, Destination.TESTS,
                                     Destination.STUDY, Destination.CURRENT, Destination.RESULTS)
-                                val columns = if (maxWidth >= 700.dp) 3 else if (maxWidth >= 340.dp) 2 else 1
+                                val columns = if (availableWidth >= 700.dp) 3 else if (availableWidth >= 340.dp) 2 else 1
                                 modules.chunked(columns).forEach { group ->
                                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                         group.forEach { item ->

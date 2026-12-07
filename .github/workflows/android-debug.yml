@@ -67,6 +67,7 @@ jobs:
       - name: Build unsigned simulator app
         working-directory: android/iosApp
         run: |
+          swift generate-app-icon.swift
           xcodegen generate
           xcodebuild -project KSOL.xcodeproj -scheme KSOL -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/KSOL.app KSOL-simulator.zip
