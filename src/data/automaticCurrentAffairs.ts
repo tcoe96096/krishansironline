@@ -340,6 +340,188 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2346802",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister Shri Narendra Modi inaugurates The India Biennale’26",
+      "hi": "Prime Minister Shri Narendra Modi inaugurates The India Biennale’26"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346802",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346802"
+    }
+  },
+  {
+    "id": "pib-2346799",
+    "date": "2026-12-07",
+    "category": "Economy",
+    "title": {
+      "en": "Commerce and Industry Minister Shri Piyush Goyal Urges IIFT Graduates to Leverage Global Trade Expertise to Strengthen India's Trade Engagement",
+      "hi": "Commerce and Industry Minister Shri Piyush Goyal Urges IIFT Graduates to Leverage Global Trade Expertise to Strengthen India's Trade Engagement"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346799",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346799"
+    }
+  },
+  {
+    "id": "pib-2346792",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "काशी तमिल संगमम 5.0 का 10वां दिन: उत्तर प्रदेश के 200 से अधिक छात्रों ने राष्ट्रीय पुस्तक न्यास, भारत द्वारा आयोजित शैक्षिक और रचनात्मक गतिविधियों में भाग लिया",
+      "hi": "काशी तमिल संगमम 5.0 का 10वां दिन: उत्तर प्रदेश के 200 से अधिक छात्रों ने राष्ट्रीय पुस्तक न्यास, भारत द्वारा आयोजित शैक्षिक और रचनात्मक गतिविधियों में भाग लिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346792",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346792"
+    }
+  },
+  {
+    "id": "pib-2346791",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Raksha Mantri calls upon citizens to contribute generously to Armed Forces Flag Day Fund to support Veer Naris, veterans and their families",
+      "hi": "Raksha Mantri calls upon citizens to contribute generously to Armed Forces Flag Day Fund to support Veer Naris, veterans and their families"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346791",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346791"
+    }
+  },
+  {
+    "id": "pib-2346789",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Labour & Employment celebrates India’s historic achievement of uplifting nearly 50 crore citizens out of poverty",
+      "hi": "Ministry of Labour & Employment celebrates India’s historic achievement of uplifting nearly 50 crore citizens out of poverty"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346789",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346789"
+    }
+  },
+  {
+    "id": "pib-2346784",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Department of Legal Affairs organises Conference on Efficient and Effective Management of Government Litigation",
+      "hi": "Department of Legal Affairs organises Conference on Efficient and Effective Management of Government Litigation"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346784",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346784"
+    }
+  },
+  {
+    "id": "pib-2346783",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "नई दिल्ली में ‘द इंडिया बिएनाले-26’ के उद्घाटन के अवसर पर प्रधानमंत्री के संबोधन का मूल पाठ",
+      "hi": "नई दिल्ली में ‘द इंडिया बिएनाले-26’ के उद्घाटन के अवसर पर प्रधानमंत्री के संबोधन का मूल पाठ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346783",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346783"
+    }
+  },
+  {
     "id": "pib-2346778",
     "date": "2026-12-07",
     "category": "National",
@@ -2634,6 +2816,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-8cd547a5da29e7e27d674b83",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "State Assemblies of Bihar, Assam, Manipur, MP, Andhra ratify legislation related to Women’s Reservation and Delimitation",
+      "hi": "State Assemblies of Bihar, Assam, Manipur, MP, Andhra ratify legislation related to Women’s Reservation and Delimitation"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/state-assemblies-of-bihar-assam-manipur-mp-andhra-ratify-legislation-related-to-womens-reservation-and-delimitation/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/state-assemblies-of-bihar-assam-manipur-mp-andhra-ratify-legislation-related-to-womens-reservation-and-delimitation/"
+    }
+  },
+  {
     "id": "air-en-84364cd271fde1244d27d214",
     "date": "2026-12-07",
     "category": "National",
@@ -2761,6 +2969,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/health-minister-jp-nadda-reviews-nipah-situation-in-telangana-directs-priority-assistance-to-state/"
+    }
+  },
+  {
+    "id": "air-en-455963048e6c8e61f46040e6",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "FTAs with 38 countries to provide Indian exporters access to $60 trillion markets: Piyush Goyal",
+      "hi": "FTAs with 38 countries to provide Indian exporters access to $60 trillion markets: Piyush Goyal"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/ftas-with-38-countries-to-provide-indian-exporters-access-to-60-trillion-markets-piyush-goyal/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/ftas-with-38-countries-to-provide-indian-exporters-access-to-60-trillion-markets-piyush-goyal/"
     }
   },
   {
