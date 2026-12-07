@@ -1,5 +1,6 @@
 package online.krishansir.shared.auth
 
+import io.ktor.client.call.body
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpTimeout
@@ -48,6 +49,30 @@ internal class TeacherAccessClient(private val config: MobileAuthConfig, engine:
             TeacherAccessResult.Approved(profile)
         } catch (e: CancellationException) { throw e }
           catch (_: Exception) { TeacherAccessResult.Unavailable }
+    }
+    /** Owner-only private photo. No signed or public URL and no arbitrary storage path. */
+    suspend fun ownPhoto(session: VerifiedGoogleSession): ByteArray? {
+        if(session.isExpired() || !TeacherAccessContract.uuid.matches(session.userId)) return null
+        return try {
+            if(verify(session.token) !is TeacherAccessResult.Approved) return null
+            val caps=client.post(config.projectUrl+"/rest/v1/rpc/teacher_v2_beta_capabilities") {
+                header("apikey",config.publishableKey)
+                bearerAuth(session.token)
+                contentType(ContentType.Application.Json)
+                setBody("{}")
+            }
+            if(!caps.status.isSuccess() || Json.parseToJsonElement(caps.bodyAsText()).jsonObject["photos"]!=JsonPrimitive(true)) return null
+            if(session.isExpired()) return null
+            val response=client.get(config.projectUrl+"/storage/v1/object/authenticated/teacher-profile-photos-private/"+session.userId.lowercase()+"/profile.webp") {
+                header("apikey",config.publishableKey)
+                bearerAuth(session.token)
+            }
+            if(!response.status.isSuccess() || (response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0)>TeacherPhotoPolicy.MAX_BYTES) return null
+            if(response.headers[HttpHeaders.ContentType]?.substringBefore(';') !in setOf("image/webp","application/octet-stream")) return null
+            val bytes=response.body<ByteArray>()
+            if(session.isExpired() || !TeacherPhotoPolicy.accepts(bytes)) { bytes.fill(0); null } else bytes
+        } catch(e: CancellationException) { throw e }
+          catch(_: Exception) { null }
     }
     fun close() = client.close()
 }

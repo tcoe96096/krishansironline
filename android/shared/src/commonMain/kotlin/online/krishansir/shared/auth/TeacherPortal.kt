@@ -1,6 +1,12 @@
 package online.krishansir.shared.auth
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import org.jetbrains.compose.resources.decodeToImageBitmap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -29,6 +35,7 @@ internal fun TeacherPortal(controller: TeacherSessionController?, browser: Googl
             val profile = current.profile
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                    key(current) { PrivateTeacherPhoto(controller) }
                     Text(profile.displayName,style=MaterialTheme.typography.titleLarge)
                     Text("Employee ID: "+profile.employeeId)
                     Text("Approved teacher")
@@ -70,4 +77,20 @@ internal fun TeacherPortal(controller: TeacherSessionController?, browser: Googl
         }) { Text("Continue with Google") }
         if(browserFailed) Text("Sign-in was not completed.",style=MaterialTheme.typography.bodySmall)
     }
+}
+
+@Composable
+private fun PrivateTeacherPhoto(controller: TeacherSessionController) {
+    var image by remember { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(controller) {
+        val bytes=controller.ownPhoto() ?: return@LaunchedEffect
+        try {
+            image=withContext(Dispatchers.Default) {
+                runCatching { bytes.decodeToImageBitmap() }.getOrNull()?.takeIf { it.width in 1..1024 && it.height in 1..1024 }
+            }
+        } finally { bytes.fill(0) }
+    }
+    val photo=image
+    if(photo!=null) Image(photo,"My private teacher registration photo",Modifier.size(96.dp),contentScale=ContentScale.Crop)
+    else Text("Private photo unavailable or disabled.",style=MaterialTheme.typography.labelSmall)
 }
