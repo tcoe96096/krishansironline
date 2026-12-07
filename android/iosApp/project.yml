@@ -9,6 +9,7 @@ targets:
     platform: iOS
     sources:
       - KSOLApp.swift
+      - SecureSessionVault.swift
       - Assets.xcassets
     settings:
       base:

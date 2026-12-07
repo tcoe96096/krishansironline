@@ -1,0 +1,85 @@
+package online.krishansir.app
+
+import android.content.Context
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import android.util.AtomicFile
+import java.io.File
+import java.security.KeyStore
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+
+/** Review-only vault. No production session controller calls this class. */
+internal class SecureSessionVault(context: Context) {
+    private val file = AtomicFile(File(context.applicationContext.noBackupFilesDir, "ksol-student-session-v1"))
+    private val alias = "ksol.student.session.v1"
+    private val store get() = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+    private val aad = "ksol.student.session.v1".toByteArray(Charsets.UTF_8)
+
+    private fun key(create: Boolean): SecretKey? {
+        val existing = store.getKey(alias, null) as? SecretKey
+        if (existing != null || !create) return existing
+        return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore").apply {
+            init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .setKeySize(256)
+                .setRandomizedEncryptionRequired(true)
+                .build())
+        }.generateKey()
+    }
+
+    /** Opaque session bytes only, never a password. Caller must clear input buffers. */
+    @Synchronized
+    fun write(value: ByteArray) {
+        require(value.isNotEmpty() && value.size <= 32768)
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.ENCRYPT_MODE, checkNotNull(key(true)))
+        cipher.updateAAD(aad)
+        val iv = cipher.iv
+        check(iv.size == 12)
+        val encrypted = cipher.doFinal(value)
+        val stream = file.startWrite()
+        try {
+            stream.write(byteArrayOf(1))
+            stream.write(iv)
+            stream.write(encrypted)
+            file.finishWrite(stream)
+        } catch (e: Exception) {
+            file.failWrite(stream)
+            throw e
+        }
+    }
+
+    /** Missing state is null; corruption or key failure throws, never unlocks a session. */
+    @Synchronized
+    fun read(): ByteArray? {
+        if (!file.exists()) return null
+        val bytes = file.openRead().use { input ->
+            val result = ByteArray(1 + 12 + 32768 + 16 + 1)
+            var offset = 0
+            while (offset < result.size) {
+                val count = input.read(result, offset, result.size - offset)
+                if (count < 0) break
+                offset += count
+            }
+            require(offset < result.size)
+            result.copyOf(offset)
+        }
+        require(bytes.size >= 30 && bytes[0] == 1.toByte())
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.DECRYPT_MODE, checkNotNull(key(false)), GCMParameterSpec(128, bytes.copyOfRange(1, 13)))
+        cipher.updateAAD(aad)
+        return cipher.doFinal(bytes, 13, bytes.size - 13)
+    }
+
+    /** Destroy key before deleting ciphertext; callers must handle any failure. */
+    @Synchronized
+    fun clear() {
+        store.deleteEntry(alias)
+        file.delete()
+        check(!file.exists())
+    }
+}
