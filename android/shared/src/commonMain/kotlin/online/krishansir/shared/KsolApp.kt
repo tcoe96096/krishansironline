@@ -22,6 +22,7 @@ import online.krishansir.shared.dashboard.DashboardOverview
 import online.krishansir.shared.study.StudyLibrary
 import online.krishansir.shared.study.StudyPageClient
 import online.krishansir.shared.catalog.PublicCatalogClient
+import online.krishansir.shared.exam.ExamPracticePreview
 
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
@@ -175,6 +176,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     )
                                 } else if (page == Destination.STUDY && catalog != null && studyPages != null) {
                                     StudyLibrary(catalog, studyPages)
+                                } else if (page == Destination.TESTS) {
+                                    ExamPracticePreview(catalog)
                                 } else {
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
