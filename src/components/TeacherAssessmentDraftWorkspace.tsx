@@ -1,0 +1,45 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {requireSupabase} from '../lib/supabase';
+import {teacherAdvancedEnabled} from '../lib/teacherBetaFlags';
+import {teacherCall} from '../services/teacherManagement';
+import {assessmentDraftScopes,validateAssessmentDraft,type AssessmentScope} from '../lib/teacherAssessmentDraftModel';
+type Payload=ReturnType<typeof validateAssessmentDraft>;
+type Row={id:string;author_id:string;class_level:string;subject:string;payload:Payload;created_at:string};
+const cols='id,author_id,class_level,subject,payload,created_at';
+const key=(s:AssessmentScope)=>JSON.stringify([s.classLevel,s.subject]);
+const template=JSON.stringify({title:{en:'Sample test',hi:''},chapter:'Chapter 1',duration_minutes:30,questions:[{question:{en:'Sample question?',hi:''},options:{en:['A','B','C','D'],hi:['','','','']},explanation:{en:'',hi:''},marks:1,category:'factual'}],answer_key:[0]},null,2);
+function own(v:unknown,userId:string,scopes:AssessmentScope[]):v is Row{
+ if(!v||typeof v!=='object')return false;const r=v as Record<string,unknown>;
+ if(typeof r.id!=='string'||r.author_id!==userId||typeof r.created_at!=='string'||!scopes.some(s=>s.classLevel===r.class_level&&s.subject===r.subject))return false;
+ try{validateAssessmentDraft(r.payload);return true;}catch{return false;}
+}
+export function TeacherAssessmentDraftWorkspace({userId}:{userId:string}){
+ const [scopes,setScopes]=useState<AssessmentScope[]>([]),[rows,setRows]=useState<Row[]>([]),[chosen,setChosen]=useState(''),[raw,setRaw]=useState(template),[editing,setEditing]=useState<string|null>(null),[preview,setPreview]=useState<Payload|null>(null);
+ const [ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[reload,setReload]=useState(0);
+ const lock=useRef(false);
+ useEffect(()=>{if(!teacherAdvancedEnabled)return;let active=true;setReady(false);setScopes([]);setRows([]);setChosen('');setEditing(null);setRaw(template);setPreview(null);setError('');
+ void(async()=>{try{const [caps,snapshot]=await Promise.all([teacherCall<unknown>('teacher_v2_beta_capabilities'),teacherCall<unknown>('teacher_v2_snapshot',{p_user_id:userId})]);const allowed=assessmentDraftScopes(snapshot,userId,caps,teacherAdvancedEnabled);if(!active)return;
+ if(!allowed.length){setReady(true);return;}
+ const {data,error:failure}=await requireSupabase().from('teacher_v2_assessment_drafts').select(cols).eq('author_id',userId).order('created_at',{ascending:false}).limit(100);
+ if(failure||!Array.isArray(data)||!data.every(r=>own(r,userId,allowed)))throw new Error('Assessment draft access is not available.');
+ if(active){setScopes(allowed);setRows(data);setChosen(key(allowed[0]));setReady(true);}
+ }catch{if(active){setError('Assessment draft backend unavailable. Refresh access to retry.');setReady(true);}}})();
+ return()=>{active=false;};},[userId,reload]);
+ const reset=()=>{setEditing(null);setRaw(template);setPreview(null);};
+ const validate=()=>{if(raw.length>500000)throw new Error('JSON exceeds the draft size limit.');return validateAssessmentDraft(JSON.parse(raw));};
+ const save=async()=>{const s=scopes.find(x=>key(x)===chosen);if(!ready||!s||lock.current)return;lock.current=true;setBusy(true);setError('');setNotice('');
+ try{const payload=validate(),db=requireSupabase().from('teacher_v2_assessment_drafts');const query=editing?db.update({payload}).eq('id',editing).eq('author_id',userId).eq('class_level',s.classLevel).eq('subject',s.subject):db.insert({payload,class_level:s.classLevel,subject:s.subject});
+ const {data,error:failure}=await query.select(cols).single();if(failure||!own(data,userId,[s]))throw new Error('Private save not confirmed.');setNotice('Private assessment draft saved. Nothing published.');setReload(n=>n+1);
+ }catch(e){setError(e instanceof Error?e.message:'Save failed.');}finally{lock.current=false;setBusy(false);}};
+ const remove=async(r:Row)=>{if(lock.current||!ready||!own(r,userId,scopes)||!window.confirm('Delete this private assessment draft?'))return;lock.current=true;setBusy(true);setError('');
+ try{const {data,error:failure}=await requireSupabase().from('teacher_v2_assessment_drafts').delete().eq('id',r.id).eq('author_id',userId).eq('class_level',r.class_level).eq('subject',r.subject).select(cols).single();if(failure||!own(data,userId,scopes))throw new Error('Delete not confirmed.');setNotice('Private draft deleted.');setReload(n=>n+1);}catch{setError('Delete not confirmed.');}finally{lock.current=false;setBusy(false);}};
+ if(!teacherAdvancedEnabled||(ready&&!scopes.length&&!error))return null;
+ return <section className="space-y-3 rounded-xl border bg-white p-4" aria-label="Teacher assessment drafts"><h3 className="font-bold">Online Test · Private Drafts</h3><p className="text-sm">Only assigned classes and subjects. Answer keys remain private. No student publication.</p>
+ <button type="button" disabled={busy||!ready} onClick={()=>setReload(n=>n+1)}>Refresh access</button>
+ {!ready&&<p role="status">Checking permissions…</p>}{error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}
+ {ready&&scopes.length>0&&<><fieldset disabled={busy} className="space-y-2"><label className="block">Class and subject<select className="block w-full rounded border p-2" disabled={!!editing} value={chosen} onChange={e=>setChosen(e.target.value)}>{scopes.map(s=><option key={key(s)} value={key(s)}>Class {s.classLevel} · {s.subject}</option>)}</select></label>
+ <label className="block">Test JSON (answer indexes 0–3)<textarea className="block w-full rounded border p-2 font-mono text-xs" rows={12} maxLength={500000} value={raw} onChange={e=>{setRaw(e.target.value);setPreview(null);}}/></label>
+ <div className="flex flex-wrap gap-3"><button type="button" onClick={()=>{try{setPreview(validate());setError('');}catch(e){setPreview(null);setError(e instanceof Error?e.message:'Invalid JSON');}}}>Validate &amp; Preview</button><button type="button" onClick={()=>void save()}>Save private draft</button>{editing&&<button type="button" onClick={reset}>Cancel edit</button>}</div></fieldset>
+ {preview&&<div className="rounded border p-3"><h4>{preview.title.en||preview.title.hi}</h4><p>{preview.questions.length} questions · {preview.total_marks} marks · {preview.duration_minutes} minutes</p>{preview.questions.map((q,i)=><div key={i} className="mt-2 border-t pt-2"><p>{i+1}. {q.question.en} {q.question.hi}</p>{q.options.en.map((v,j)=><p key={j}>{j+1}. {v} {q.options.hi[j]} {preview.answer_key[i]===j?'✓':''}</p>)}</div>)}</div>}
+ <h4 className="font-bold">My drafts</h4>{rows.map(r=><article key={r.id} className="rounded border p-2"><p>{r.payload.title.en||r.payload.title.hi} · Class {r.class_level} · {r.subject}</p><div className="flex gap-3"><button type="button" disabled={busy} onClick={()=>{setChosen(key({classLevel:r.class_level,subject:r.subject}));setEditing(r.id);setRaw(JSON.stringify(r.payload,null,2));setPreview(null);}}>Edit</button><button type="button" disabled={busy} onClick={()=>void remove(r)}>Delete</button></div></article>)}</>}</section>;
+}
