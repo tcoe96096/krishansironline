@@ -20,7 +20,9 @@ internal sealed interface StudentSessionState {
 /** Memory-only session; call hasUnexpiredSession before protected navigation.
  * Server-side RLS is still mandatory. No credential persistence or production binding.
  */
-internal class StudentSessionController(private val auth: StudentAuthClient) {
+internal class StudentSessionController(private val auth: StudentAuthClient,
+    private val googleFlow: GooglePkceFlow? = null,
+    private val googleExchange: GoogleCodeExchangeClient? = null) {
     private val lock = Mutex()
     private var session: VerifiedStudentSession? = null
     private val mutableState = MutableStateFlow<StudentSessionState>(StudentSessionState.SignedOut)
@@ -45,6 +47,42 @@ internal class StudentSessionController(private val auth: StudentAuthClient) {
         }
     }
 
+    /** Same approved student session for either sign-in method. */
+    suspend fun signInWithBrowser(browser: GoogleBrowserHandoff): Boolean = lock.withLock {
+        val flow = googleFlow ?: return@withLock false
+        val exchange = googleExchange ?: return@withLock false
+        clearSession()
+        mutableState.value = StudentSessionState.Busy
+        try {
+            val material = browser.material()
+            if(material == null) { mutableState.value = StudentSessionState.Unavailable; return@withLock false }
+            val url = flow.begin(material.verifier,material.challenge,material.nonce,GoogleAccountTarget.Student)
+            val callback = kotlinx.coroutines.withTimeoutOrNull(300000L) { browser.authorize(url) }
+            val request = callback?.let { flow.accept(it) }
+            if(request == null) { mutableState.value = StudentSessionState.Rejected; return@withLock false }
+            when(val result = exchange.exchange(request)) {
+                is GoogleExchangeResult.Student -> {
+                    session = result.session
+                    mutableState.value = StudentSessionState.SignedIn
+                    true
+                }
+                is GoogleExchangeResult.Teacher -> {
+                    withContext(NonCancellable) { exchange.revoke(result.session.token) }
+                    mutableState.value = StudentSessionState.Rejected
+                    false
+                }
+                GoogleExchangeResult.Denied -> { mutableState.value = StudentSessionState.Rejected; false }
+                GoogleExchangeResult.Unavailable -> { mutableState.value = StudentSessionState.Unavailable; false }
+            }
+        } catch(e: CancellationException) {
+            clearSession()
+            throw e
+        } catch(_: Exception) {
+            mutableState.value = StudentSessionState.Unavailable
+            false
+        } finally { flow.cancel() }
+    }
+
     suspend fun hasUnexpiredSession(): Boolean = lock.withLock {
         val current = session ?: return@withLock false
         if (current.isExpired()) {
@@ -62,6 +100,7 @@ internal class StudentSessionController(private val auth: StudentAuthClient) {
     suspend fun signOut(): Boolean = lock.withLock { clearSession() }
 
     private suspend fun clearSession(): Boolean {
+        googleFlow?.cancel()
         val previous = session
         previous?.invalidate()
         session = null

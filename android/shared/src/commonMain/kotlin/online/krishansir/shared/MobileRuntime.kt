@@ -18,7 +18,8 @@ internal class MobileRuntime(
     enableNews: Boolean = false
 ) {
     private val auth = StudentAuthClient(config,engine())
-    val students = StudentSessionController(auth)
+    private val studentExchange = GoogleCodeExchangeClient(config,engine())
+    val students = StudentSessionController(auth,GooglePkceFlow(config),studentExchange)
     private val teacherExchange = GoogleCodeExchangeClient(config,engine())
     private val teacherAccess = TeacherAccessClient(config,engine())
     val teachers = TeacherSessionController(GooglePkceFlow(config),teacherExchange,teacherAccess)
@@ -38,6 +39,7 @@ internal class MobileRuntime(
      */
     fun close() {
         auth.close()
+        studentExchange.close()
         teacherExchange.close()
         teacherAccess.close()
         catalog.close()
@@ -54,7 +56,8 @@ internal fun ConfiguredKsolApp(
     rasterizer: NativePdfRasterizer? = null,
     exporter: NativePdfExporter? = null,
     pushStore: PushPreferenceStore? = null,
-    teacherBrowser: GoogleBrowserHandoff? = null
+    teacherBrowser: GoogleBrowserHandoff? = null,
+    studentBrowser: GoogleBrowserHandoff? = null
 ) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     key(runtime) {
@@ -62,6 +65,7 @@ internal fun ConfiguredKsolApp(
             studentSession = runtime.students,
             teacherSession = runtime.teachers,
             teacherBrowser = teacherBrowser,
+            studentBrowser = studentBrowser,
             catalog = runtime.catalog,
             studyPages = runtime.studyPages,
             resultsFactory = runtime.results,

@@ -12,13 +12,13 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
-internal fun LoginScreen(student: Boolean, controller: StudentSessionController? = null) {
+internal fun LoginScreen(student: Boolean, controller: StudentSessionController? = null, browser: GoogleBrowserHandoff? = null) {
     var identifier by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(if (student) "Student login" else "Teacher login", style = MaterialTheme.typography.titleLarge)
         if (student && controller != null) {
-            BoundStudentLogin(controller)
+            BoundStudentLogin(controller,browser)
         } else {
             Text("Use your existing KSOL account once secure authentication is enabled.")
             if (student) {
@@ -35,12 +35,12 @@ internal fun LoginScreen(student: Boolean, controller: StudentSessionController?
             Text("Live authentication is not enabled in this development build.",
                 style = MaterialTheme.typography.bodySmall)
         }
-        Text("Google sign-in is not enabled.", style = MaterialTheme.typography.bodySmall)
+        if(browser == null || controller == null || !student) Text("Google sign-in is not enabled.", style = MaterialTheme.typography.bodySmall)
     }
 }
 
 @Composable
-private fun BoundStudentLogin(controller: StudentSessionController) {
+private fun BoundStudentLogin(controller: StudentSessionController, browser: GoogleBrowserHandoff?) {
     val state by controller.state.collectAsState()
     val scope = rememberCoroutineScope()
     var identifier by remember { mutableStateOf("") }
@@ -58,7 +58,7 @@ private fun BoundStudentLogin(controller: StudentSessionController) {
     }
     if (state == StudentSessionState.SignedIn) {
         Text("Student account verified.")
-        Text("Learning dashboard is not connected in this build.")
+        Text("Use the available learning modules from your dashboard.")
         OutlinedButton(
             enabled = !busy,
             modifier = Modifier.fillMaxWidth(),
@@ -94,6 +94,17 @@ private fun BoundStudentLogin(controller: StudentSessionController) {
                 }
             }
         ) { Text(if (busy) "Please wait" else "Sign in") }
+        if(browser != null) OutlinedButton(
+            enabled = !busy, modifier = Modifier.fillMaxWidth(),
+            onClick = {
+                submitting = true
+                password = ""
+                scope.launch {
+                    try { controller.signInWithBrowser(browser) }
+                    finally { submitting = false }
+                }
+            }
+        ) { Text("Continue with Google") }
         val notice = when (state) {
             StudentSessionState.InvalidInput -> "Check your login details."
             StudentSessionState.Rejected -> "Sign-in denied. Check your details or contact KSOL support."
