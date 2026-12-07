@@ -97,8 +97,25 @@ class OfficialRedirect(urllib.request.HTTPRedirectHandler):
             raise ValueError("Non-official redirect")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
+def valid_image_bytes(data, mime):
+    if mime == "image/jpeg":
+        return data.startswith(b"\xff\xd8\xff") and data.endswith(b"\xff\xd9")
+    if mime == "image/png":
+        return data.startswith(b"\x89PNG\r\n\x1a\n")
+    if mime == "image/webp":
+        return data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+    return False
+
 def fetch_images(row):
-    source = safe_url(row.get("sourceUrl", ""))
+    # Prefer the original release, then its verified bilingual counterpart if needed.
+    sources = list(dict.fromkeys(u for raw in [row.get("sourceUrl", ""), *list((row.get("sourceLinks") or {}).values())] if (u := safe_url(raw))))
+    for source in sources[:2]:
+        images = fetch_source_images(row, source)
+        if images:
+            return images
+    return []
+
+def fetch_source_images(row, source):
     if not source:
         return []
     opener = urllib.request.build_opener(OfficialRedirect())
@@ -113,13 +130,13 @@ def fetch_images(row):
             return data.decode(response.headers.get_content_charset() or "utf-8", errors="replace"), response.geturl()
     def check(image):
         try:
-            req = urllib.request.Request(image, headers={"User-Agent":"KSOL-Education/1.0", "Accept":"image/*", "Referer":source})
+            req = urllib.request.Request(image, headers={"User-Agent":"Mozilla/5.0 (compatible; KSOL-Education/1.0)", "Accept":"image/webp,image/png,image/jpeg,image/*;q=0.8"})
             with opener.open(req, timeout=6) as response:
                 final = safe_url(response.geturl())
                 if not final or branding(final) or response.headers.get_content_type() not in ("image/jpeg","image/png","image/webp"):
                     return None
                 data = response.read(4_000_001)
-                if not 4000 <= len(data) <= 4_000_000:
+                if not 4000 <= len(data) <= 4_000_000 or not valid_image_bytes(data, response.headers.get_content_type()):
                     return None
                 return (final, hashlib.sha256(data).hexdigest())
         except Exception:
@@ -222,6 +239,9 @@ def main():
     print(f"Highlights: {len(output)}; available publisher photos: {sum(bool(x['imageUrl']) for x in output)}")
 
 def self_test():
+    assert valid_image_bytes(b"\xff\xd8\xffexample\xff\xd9", "image/jpeg")
+    assert valid_image_bytes(b"\x89PNG\r\n\x1a\nexample", "image/png")
+    assert not valid_image_bytes(b"<html>access denied</html>", "image/jpeg")
     base = "https://newsonair.gov.in/story/"
     assert image_from_html('<meta property="og:image" content="/wp-content/uploads/2026/12/news.jpg">', base) is None
     assert image_from_html('<img class="wp-post-image" src="/news.webp">', base) == "https://newsonair.gov.in/news.webp"
