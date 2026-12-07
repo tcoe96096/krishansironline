@@ -1,34 +1,106 @@
 package online.krishansir.shared.auth
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
-fun LoginScreen(student: Boolean) {
+internal fun LoginScreen(student: Boolean, controller: StudentSessionController? = null) {
     var identifier by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(if (student) "Student login" else "Teacher login", style = MaterialTheme.typography.titleLarge)
-        Text("Use your existing KSOL account once secure authentication is enabled.")
-        if (student) {
-            OutlinedTextField(value = identifier, onValueChange = { identifier = it; message = "" },
-                label = { Text("Email or mobile number") }, singleLine = true,
-                modifier = Modifier.fillMaxWidth())
-            OutlinedButton(onClick = {
-                message = runCatching { StudentLoginContract.emailFor(identifier) }
-                    .fold({ "Identifier format is valid. No login request was sent." },
-                        { it.message ?: "Invalid identifier." })
-            }, enabled = identifier.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check format") }
-            if (message.isNotEmpty()) Text(message, style = MaterialTheme.typography.bodySmall)
+        if (student && controller != null) {
+            BoundStudentLogin(controller)
+        } else {
+            Text("Use your existing KSOL account once secure authentication is enabled.")
+            if (student) {
+                OutlinedTextField(value = identifier, onValueChange = { identifier = it; message = "" },
+                    label = { Text("Email or mobile number") }, singleLine = true,
+                    modifier = Modifier.fillMaxWidth())
+                OutlinedButton(onClick = {
+                    message = runCatching { StudentLoginContract.emailFor(identifier) }
+                        .fold({ "Identifier format is valid. No login request was sent." },
+                            { it.message ?: "Invalid identifier." })
+                }, enabled = identifier.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check format") }
+                if (message.isNotEmpty()) Text(message, style = MaterialTheme.typography.bodySmall)
+            }
+            Text("Live authentication is not enabled in this development build.",
+                style = MaterialTheme.typography.bodySmall)
         }
-        Button(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
-            Text(if (student) "Sign in with password" else "Teacher sign in")
+        Text("Google sign-in is not enabled.", style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun BoundStudentLogin(controller: StudentSessionController) {
+    val state by controller.state.collectAsState()
+    val scope = rememberCoroutineScope()
+    var identifier by remember { mutableStateOf("") }
+    // Never use rememberSaveable or a persistent store for credentials.
+    var password by remember { mutableStateOf("") }
+    var submitting by remember { mutableStateOf(false) }
+    var logoutWarning by remember { mutableStateOf(false) }
+    val busy = submitting || state == StudentSessionState.Busy
+    LaunchedEffect(state, controller) {
+        if (state == StudentSessionState.SignedIn) {
+            identifier = ""
+            password = ""
+            while (controller.hasUnexpiredSession()) { delay(1000L) }
         }
-        OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) { Text("Continue with Google") }
-        Text("Development preview: passwords and Google credentials are not collected. Live login is not enabled.",
-            style = MaterialTheme.typography.bodySmall)
+    }
+    if (state == StudentSessionState.SignedIn) {
+        Text("Student account verified.")
+        Text("Learning dashboard is not connected in this build.")
+        OutlinedButton(
+            enabled = !busy,
+            modifier = Modifier.fillMaxWidth(),
+            onClick = {
+                submitting = true
+                scope.launch {
+                    try { logoutWarning = !controller.signOut() }
+                    finally { submitting = false }
+                }
+            }
+        ) { Text("Sign out") }
+    } else {
+        OutlinedTextField(value = identifier, onValueChange = { identifier = it },
+            label = { Text("Email or mobile number") }, enabled = !busy, singleLine = true,
+            modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = password, onValueChange = { password = it },
+            label = { Text("Password") }, enabled = !busy, singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            modifier = Modifier.fillMaxWidth())
+        Button(
+            enabled = !busy && identifier.isNotBlank() && password.isNotEmpty(),
+            modifier = Modifier.fillMaxWidth(),
+            onClick = {
+                submitting = true
+                logoutWarning = false
+                val submittedIdentifier = identifier
+                val submittedPassword = password
+                password = ""
+                scope.launch {
+                    try { controller.signIn(submittedIdentifier, submittedPassword) }
+                    finally { submitting = false }
+                }
+            }
+        ) { Text(if (busy) "Please wait" else "Sign in") }
+        val notice = when (state) {
+            StudentSessionState.InvalidInput -> "Check your login details."
+            StudentSessionState.Rejected -> "Sign-in denied. Check your details or contact KSOL support."
+            StudentSessionState.Unavailable -> "Sign-in is unavailable. Try again."
+            else -> ""
+        }
+        if (notice.isNotEmpty()) Text(notice, color = MaterialTheme.colorScheme.error)
+        if (logoutWarning) Text("Signed out on this device. Server session revocation could not be confirmed.")
     }
 }

@@ -13,3 +13,6 @@ Shared Kotlin adapter uses explicit HTTPS project configuration and publishable 
 
 ## Session lifecycle (review-only)
 Memory-only controller serializes sign-in, account switching and sign-out, clears local authorization before revocation, rejects absent/invalid token lifetime, and checks expiry using a monotonic deadline before protected access. No persistent token storage, refresh, automatic foreground lifecycle hook, or UI binding is enabled. Synthetic tests cover failed revocation during account switching and missing expiry. No production activation.
+
+## Student login screen binding (review-only)
+Internal KsolContent accepts a controller dependency; the public Android/iOS entry point passes null. The bound screen masks passwords, never save-restores credentials, handles busy/error/signed-out states, and checks expiry while displayed. The unconfigured build still does not collect passwords or connect to live accounts. Protected dashboard navigation, app-wide background/foreground lifecycle, real endpoint configuration, persistent Keychain/Keystore storage and OAuth remain separate integration gates.
