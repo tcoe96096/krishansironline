@@ -82,6 +82,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const [hovered,setHovered]=useState(false);
   const [focused,setFocused]=useState(false);
   const [failedImages,setFailedImages]=useState<Record<string,boolean>>({});
+  const [readyImages,setReadyImages]=useState<Record<string,boolean>>({});
   const [dailyQuestion,setDailyQuestion]=useState<import('./data/generalAwareness').GKEntry|null>(null);
   const [dailyAnswer,setDailyAnswer]=useState<number|null>(null);
   useEffect(()=>{
@@ -185,6 +186,25 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const t=(english:string,hindi:string)=>en?english:hindi;
   const lang=en?'en':'hi';
   const story=headlines[selected]||headlines[0];
+  // Keep an original, topic-specific illustration visible until the source photo actually loads.
+  const artByCategory:Record<string,{Icon:typeof Globe;colors:[string,string]}>= {
+    'Economy':{Icon:Wallet,colors:['#12364a','#0c766e']},
+    'International':{Icon:Globe,colors:['#182954','#3559a8']},
+    'Education & Science':{Icon:FlaskConical,colors:['#31265c','#7453a2']},
+    'Constitution & Polity':{Icon:Landmark,colors:['#5a2821','#9b532e']},
+    'National':{Icon:Landmark,colors:['#583a1b','#a56b27']},
+    'Haryana State':{Icon:Landmark,colors:['#294d30','#658a36']},
+    'Environment':{Icon:Globe,colors:['#154638','#479454']},
+    'Sports':{Icon:Award,colors:['#183951','#35769b']},
+    'Awards & Honours':{Icon:Award,colors:['#633a1d','#ac8136']},
+    'Government Schemes':{Icon:FileText,colors:['#374264','#5868a5']},
+    'Reports & Indices':{Icon:Activity,colors:['#164c55','#368787']},
+    'Appointments & Obituaries':{Icon:UserRound,colors:['#343b55','#646a8a']},
+    'Important Days':{Icon:CalendarDays,colors:['#69404a','#a45e6d']},
+    'Culture':{Icon:BookOpen,colors:['#69334d','#a85c85']},
+  };
+  const art=artByCategory[story?.category||'']||{Icon:Newspaper,colors:['#22334b','#4f698a']};
+  const photoVisible=Boolean(story?.imageUrl&&readyImages[story.id]&&!failedImages[story.id]);
   const languageOf=(item:HomeHubHeadline)=>item.languages&&!item.languages.includes(lang)?item.languages[0]||lang:lang;
   const storyLang=story?languageOf(story):lang;
   const sourceLink=story?.sourceLinks?.[storyLang]||story?.sourceUrl;
@@ -228,9 +248,17 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
         <div aria-label={t('Day highlights slideshow','दिन की प्रमुख खबरों का स्लाइड शो')} className="min-w-0 py-1.5 lg:pr-3" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setFocused(false);}}>
           <div className="mb-1 flex items-center justify-between gap-2"><h3 className="flex items-center gap-2 text-[15px] font-extrabold uppercase tracking-wide text-[#000000]"><span className="h-4 w-1 bg-[#c44708]"/>{t('Highlights of the Day','दिन की प्रमुख खबरें')}</h3><span className="w-14 shrink-0 text-right text-xs font-bold tabular-nums text-[#000000]">{headlines.length?String(selected+1).padStart(2,'0')+' / '+String(headlines.length).padStart(2,'0'):'—'}</span></div>
           <div className="relative isolate aspect-[5/4] max-h-[400px] min-h-[240px] w-full overflow-hidden bg-transparent">
-            {(!story?.imageUrl||failedImages[story.id])&&<div className="absolute inset-0 flex items-center justify-center gap-3 text-[#800000]/60" aria-hidden="true"><Globe className="h-16 w-16 sm:h-20 sm:w-20"/><span className="text-xs font-semibold">{t('KSOL Daily Briefing','KSOL दैनिक समाचार')}</span></div>}
-            {headlines.map((item,i)=>item.imageUrl&&!failedImages[item.id]?<div key={item.id} aria-hidden={selected!==i} className={'absolute inset-0 bg-transparent transition-opacity duration-500 ease-in-out motion-reduce:transition-none '+(selected===i?'opacity-100':'pointer-events-none opacity-0')}><img src={item.imageUrl} alt={selected===i?item.title[languageOf(item)]:''} loading="eager" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailedImages(prev=>({...prev,[item.id]:true}))} className="absolute inset-0 block h-full w-full object-contain object-center"/></div>:null)}
-            {story?.imageUrl&&!failedImages[story.id]&&<span className="absolute right-1.5 top-1.5 z-10 max-w-[75%] truncate rounded-sm bg-black/30 px-1.5 py-0.5 text-[10px] text-white [text-shadow:0_1px_3px_black]">{t('Photo: ','फोटो: ')}{story.imageCredit||story.source.split(' — ')[0]}</span>}
+            <div className="absolute inset-0 overflow-hidden text-white" style={{background:'linear-gradient(125deg,'+art.colors[0]+','+art.colors[1]+')'}} aria-hidden="true">
+              <div className="absolute -right-10 -top-24 h-80 w-80 rounded-full border-[35px] border-white/10"/>
+              <div className="absolute -left-16 top-20 h-56 w-56 rounded-full border-[22px] border-white/10"/>
+              <div className="absolute inset-x-0 top-0 flex h-[65%] flex-col items-center justify-center gap-2 px-4 text-center [text-shadow:none]">
+                <art.Icon className="h-20 w-20 opacity-90 sm:h-24 sm:w-24" strokeWidth={1.3}/>
+                <span className="text-sm font-extrabold tracking-wide sm:text-base">{story?categoryLabel(story.category):t('KSOL Daily Briefing','KSOL दैनिक समाचार')}</span>
+                <span className="text-[10px] font-semibold tracking-wide text-white/80">{t('Illustration • KSOL','विषय चित्र • KSOL')}</span>
+              </div>
+            </div>
+            {headlines.map((item,i)=>item.imageUrl&&!failedImages[item.id]?<div key={item.id} aria-hidden={selected!==i||!readyImages[item.id]} className={'absolute inset-0 bg-slate-900 transition-opacity duration-500 ease-in-out motion-reduce:transition-none '+(selected===i&&readyImages[item.id]?'opacity-100':'pointer-events-none opacity-0')}><img src={item.imageUrl} alt={selected===i?item.title[languageOf(item)]:''} loading="eager" decoding="async" referrerPolicy="no-referrer" onLoad={()=>setReadyImages(prev=>({...prev,[item.id]:true}))} onError={()=>setFailedImages(prev=>({...prev,[item.id]:true}))} className="absolute inset-0 block h-full w-full object-contain object-center"/></div>:null)}
+            {photoVisible&&story&&<span className="absolute right-1.5 top-1.5 z-10 max-w-[75%] truncate rounded-sm bg-black/50 px-1.5 py-0.5 text-[10px] text-white [text-shadow:0_1px_3px_black]">{t('Photo: ','फोटो: ')}{story.imageCredit||story.source.split(' — ')[0]}</span>}
             <div className="absolute inset-x-0 bottom-0 z-20 min-w-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent px-2.5 pb-1 pt-6 text-white [text-shadow:0_1px_3px_black,0_0_5px_black]">
               {story?<div className="grid h-[100px] min-w-0 grid-rows-[14px_36px_16px_18px] gap-1 overflow-hidden">
                 <div className="flex min-w-0 items-center gap-1.5 overflow-hidden whitespace-nowrap text-[10px] font-bold leading-[14px]"><span className="min-w-0 truncate uppercase tracking-wide text-[#fed7aa]">{categoryLabel(story.category)}</span><span className="shrink-0 text-white/70">·</span><time dateTime={story.date} className="shrink-0 text-white/90">{dateLabel(story.date)}</time></div>
