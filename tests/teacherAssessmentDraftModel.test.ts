@@ -8,3 +8,5 @@ test('assessment drafts reject empty questions and invalid durations',()=>{asser
 
 import {prepareTeacherAssessmentImport} from '../src/lib/teacherAssessmentDocumentImport';
 test('document import preserves unknown answers and assignment scope',()=>{const r=prepareTeacherAssessmentImport('Title: Practice\nClass: 9\nChapter: One\n1. Question?\nA. One\nB. Two\nC. Three\nD. Four','test.pdf','en',{classLevel:'10',subject:'History'});const p=JSON.parse(r.raw);assert.deepEqual(p.answer_key,[-1]);assert.ok(r.warnings.some(w=>w.includes('class differs')));assert.throws(()=>validateAssessmentDraft(p));});
+
+test('teacher may choose more than 100 questions',()=>{const s=sample();const n=205;const r=validateAssessmentDraft({...s,questions:Array.from({length:n},()=>s.questions[0]),answer_key:Array.from({length:n},()=>0)});assert.equal(r.questions.length,n);assert.equal(r.answer_key.length,n);});
