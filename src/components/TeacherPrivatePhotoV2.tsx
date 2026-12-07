@@ -3,7 +3,7 @@ import {teacherPhotoUiEnabled} from '../lib/teacherBetaFlags';
 import {uploadOwnTeacherPhoto,readOwnTeacherPhoto} from '../services/teacherPrivatePhoto';
 
 /** Owner-only photo preview. No persistent browser storage or public URL. */
-export function TeacherPrivatePhotoV2({canUpload=false}:{canUpload?:boolean}) {
+export function TeacherPrivatePhotoV2({canUpload=false,compact=false}:{canUpload?:boolean;compact?:boolean}) {
  const input=useRef<HTMLInputElement>(null);
  const [photo,setPhoto]=useState<string|null>(null);
  const [status,setStatus]=useState(''),[busy,setBusy]=useState(false),[reload,setReload]=useState(0);
@@ -24,6 +24,7 @@ export function TeacherPrivatePhotoV2({canUpload=false}:{canUpload?:boolean}) {
   catch(e){setStatus(e instanceof Error?e.message:'Private photo upload failed.');}
   finally{setBusy(false);}
  };
+ if(compact)return <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-white/70 bg-indigo-900 text-white">{photo?<img src={photo} alt="My registered teacher photo" className="h-full w-full object-cover"/>:<span className="text-xs">No photo</span>}</div>;
  return <section aria-label="Private teacher profile photo" className="rounded-2xl border border-white/80 bg-white/80 p-3 shadow-sm backdrop-blur-md">
   <h3 className="text-sm font-bold text-slate-900">My private registration photo</h3>
   <div className="mt-3 flex items-center gap-4">
