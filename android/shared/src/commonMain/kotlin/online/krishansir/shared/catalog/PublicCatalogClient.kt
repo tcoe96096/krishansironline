@@ -48,7 +48,7 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
         val target = row.text("target_exam")
         if (audience == "school" && level !in (6..12).map(Int::toString)) return null
         if (audience == "competitive" && target == null) return null
-        return TestItem(row.id() ?: return null, title.text("en") ?: return null, title.text("hi") ?: return null,
+        return TestItem(row.text("id")?.takeIf { it.length <= 200 } ?: return null, title.text("en") ?: return null, title.text("hi") ?: return null,
             level, row.text("subject") ?: return null, row.num("duration_minutes")?.takeIf { it in 1..1440 } ?: return null,
             row.num("total_marks")?.takeIf { it in 1..100000 } ?: return null, audience, target)
     }
