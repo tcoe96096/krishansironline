@@ -8,18 +8,18 @@ import {TEACHER_CLASSES,TEACHER_SUBJECTS,TEACHER_WORK_TYPES,type TeacherAssignme
 import {isOwnTeacherSnapshot} from '../lib/teacherSnapshotValidation';
 
 const field='w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm shadow-sm outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100';
-export function TeacherScopeEditor({value,onChange,allowAnalytics=false}:{value:TeacherAssignmentInput[];onChange:(v:TeacherAssignmentInput[])=>void;allowAnalytics?:boolean}){
+export function TeacherScopeEditor({value,onChange,allowAnalytics=false,allowAdvanced=false}:{value:TeacherAssignmentInput[];onChange:(v:TeacherAssignmentInput[])=>void;allowAnalytics?:boolean;allowAdvanced?:boolean}){
  const [level,setLevel]=useState('10'),[subject,setSubject]=useState('History'),[work,setWork]=useState('materials.draft');
  // The analytics selection is independently controlled by both the frontend and
  // the server-owned capability; enabling analytics never grants assessment editing.
- const permittedWorkTypes=TEACHER_WORK_TYPES.filter(type=>type==='materials.draft'||(type==='result.review'?allowAnalytics:teacherAdvancedEnabled));
+ const permittedWorkTypes=TEACHER_WORK_TYPES.filter(type=>type==='materials.draft'||(type==='result.review'?allowAnalytics:teacherAdvancedEnabled&&allowAdvanced));
  return <fieldset className="space-y-2"><legend>{permittedWorkTypes.length>1?'Classes, subjects and work':'Classes and subjects'}</legend><div className="grid gap-2 sm:grid-cols-3">
  <select aria-label="Assignment class" className={field} value={level} onChange={e=>setLevel(e.target.value)}>{TEACHER_CLASSES.map(x=><option key={x}>{x}</option>)}</select>
  <select aria-label="Assignment subject" className={field} value={subject} onChange={e=>setSubject(e.target.value)}>{TEACHER_SUBJECTS.map(x=><option key={x}>{x}</option>)}</select>
  {permittedWorkTypes.length>1&&<select aria-label="Assignment work" className={field} value={permittedWorkTypes.includes(work as typeof permittedWorkTypes[number])?work:'materials.draft'} onChange={e=>setWork(e.target.value)}>{permittedWorkTypes.map(x=><option key={x}>{x}</option>)}</select>}</div>
  <button type="button" className="rounded-xl bg-sky-900 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50" disabled={value.length>=60} onClick={()=>{const selectedWork=permittedWorkTypes.includes(work as typeof permittedWorkTypes[number])?work:'materials.draft';if(!value.some(x=>x.classLevel===level&&x.subject===subject&&x.workType===selectedWork))onChange([...value,{classLevel:level,subject,workType:selectedWork}]);}}>Add scope</button>
  <p role="status" className="text-xs text-slate-600">{value.length} of 60 requested class/subject/work assignments selected.</p>
- {value.map((x,i)=><p key={i}>Class {x.classLevel} · {x.subject}{permittedWorkTypes.length>1?' · '+x.workType:''} <button type="button" aria-label={`Remove scope ${i+1}`} onClick={()=>onChange(value.filter((_,n)=>n!==i))}>Remove</button></p>)}
+ {value.map((x,i)=><p key={i}>Class {x.classLevel} · {x.subject} · {x.workType} <button type="button" aria-label={`Remove scope ${i+1}`} onClick={()=>onChange(value.filter((_,n)=>n!==i))}>Remove</button></p>)}
  <p className="text-xs text-slate-600">Requests require Super Admin approval. Basic Beta assignments do not enable advanced tools or marks editing.</p></fieldset>;
 }
 
