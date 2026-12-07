@@ -10,3 +10,6 @@ Next: configure environment-specific public URL and publishable key; verify role
 
 ## Student REST adapter (review-only)
 Shared Kotlin adapter uses explicit HTTPS project configuration and publishable keys only. It obtains a password session, checks the authenticated user's exact student profile and lifecycle via RLS, rejects missing/duplicate/foreign/inactive records, and attempts local sign-out on denial. Test fixtures use Ktor MockEngine, never live accounts. No production config, network permission, UI binding, refresh persistence, Google OAuth, or teacher authorization is enabled. Before activation: verify RLS in an isolated environment, secure platform storage, token refresh/revocation and expiry, account switching, PKCE and teacher-specific authorization. A failed revocation must not unlock the app. Existing server-side authorization remains authoritative.
+
+## Session lifecycle (review-only)
+Memory-only controller serializes sign-in, account switching and sign-out, clears local authorization before revocation, rejects absent/invalid token lifetime, and checks expiry using a monotonic deadline before protected access. No persistent token storage, refresh, automatic foreground lifecycle hook, or UI binding is enabled. Synthetic tests cover failed revocation during account switching and missing expiry. No production activation.

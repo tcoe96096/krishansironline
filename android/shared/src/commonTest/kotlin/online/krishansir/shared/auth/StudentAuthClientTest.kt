@@ -8,7 +8,7 @@ import kotlin.test.*
 class StudentAuthClientTest {
     private val id = "11111111-1111-4111-8111-111111111111"
     private val config = MobileAuthConfig("https://fixture.supabase.co", "sb_publishable_fixture")
-    private val auth = """{"access_token":"fixture-token","user":{"id":"$id","user_metadata":{"account_type":"teacher"}}}"""
+    private val auth = """{"access_token":"fixture-token","expires_in":3600,"user":{"id":"$id","user_metadata":{"account_type":"teacher"}}}"""
     private fun row(status: String = "active", approval: String = "approved", owner: String = id) =
         """[{"user_id":"$owner","approval_status":"$approval","account_status":"$status","deleted_at":null}]"""
 

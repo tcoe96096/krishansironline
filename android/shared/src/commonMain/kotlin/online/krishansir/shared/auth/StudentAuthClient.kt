@@ -10,6 +10,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.*
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
+import kotlin.time.Duration.Companion.seconds
 
 /** Explicit test/environment configuration; never accepts service-role or secret keys. */
 internal class MobileAuthConfig(val projectUrl: String, val publishableKey: String) {
@@ -22,8 +25,10 @@ internal class MobileAuthConfig(val projectUrl: String, val publishableKey: Stri
 
 internal class VerifiedStudentSession(
     val userId: String,
-    internal val accessToken: String
+    internal val accessToken: String,
+    private val deadline: TimeMark
 ) {
+    fun isExpired(): Boolean = deadline.hasPassedNow()
     override fun toString(): String = "VerifiedStudentSession(redacted)"
 }
 
@@ -73,6 +78,9 @@ internal class StudentAuthClient(
             val accessToken = body["access_token"]?.jsonPrimitive?.contentOrNull
                 ?.takeIf { it.isNotBlank() } ?: return StudentSignInResult.Unavailable
             token = accessToken
+            val expiresIn = body["expires_in"]?.jsonPrimitive?.longOrNull
+                ?.takeIf { it in 1L..86400L } ?: return StudentSignInResult.Rejected
+            val deadline = TimeSource.Monotonic.markNow() + expiresIn.seconds
             val id = body["user"]?.jsonObject?.get("id")?.jsonPrimitive?.contentOrNull
                 ?: return StudentSignInResult.Rejected
             if (!Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$").matches(id))
@@ -92,8 +100,9 @@ internal class StudentAuthClient(
             val status = row["account_status"]?.jsonPrimitive?.contentOrNull
             if (owner != id || row["deleted_at"] != JsonNull ||
                 !StudentLoginContract.isActive(approval, status, null)) return StudentSignInResult.Rejected
+            if (deadline.hasPassedNow()) return StudentSignInResult.Rejected
             accepted = true
-            StudentSignInResult.Verified(VerifiedStudentSession(id, accessToken))
+            StudentSignInResult.Verified(VerifiedStudentSession(id, accessToken, deadline))
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {

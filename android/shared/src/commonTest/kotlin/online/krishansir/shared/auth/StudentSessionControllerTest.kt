@@ -1,0 +1,57 @@
+package online.krishansir.shared.auth
+
+import io.ktor.client.engine.mock.*
+import io.ktor.http.*
+import kotlinx.coroutines.test.runTest
+import kotlin.test.*
+
+class StudentSessionControllerTest {
+    private val id = "11111111-1111-4111-8111-111111111111"
+    private val config = MobileAuthConfig("https://fixture.supabase.co", "sb_publishable_fixture")
+
+    @Test fun accountSwitchClearsOldSessionEvenWhenRevocationFails() = runTest {
+        var requests = 0
+        var logouts = 0
+        val engine = MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> {
+                    requests++
+                    if (requests == 1) respond("""{"access_token":"fixture","expires_in":3600,"user":{"id":"$id"}}""")
+                    else respond("", HttpStatusCode.Unauthorized)
+                }
+                "/rest/v1/student_profiles" -> respond("""[{"user_id":"$id","approval_status":"approved","account_status":"active","deleted_at":null}]""")
+                "/auth/v1/logout" -> { logouts++; respond("", HttpStatusCode.InternalServerError) }
+                else -> error("Unexpected request")
+            }
+        }
+        val client = StudentAuthClient(config, engine)
+        try {
+            val controller = StudentSessionController(client)
+            controller.signIn("9876543210", "fixture")
+            assertEquals(StudentSessionState.SignedIn, controller.state.value)
+            assertTrue(controller.hasUnexpiredSession())
+            controller.signIn("9876543211", "fixture")
+            assertEquals(StudentSessionState.Rejected, controller.state.value)
+            assertFalse(controller.hasUnexpiredSession())
+            assertEquals(1, logouts)
+        } finally { client.close() }
+    }
+
+    @Test fun missingExpiryFailsClosed() = runTest {
+        var revoked = false
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> respond("""{"access_token":"fixture","user":{"id":"$id"}}""")
+                "/auth/v1/logout" -> { revoked = true; respond("", HttpStatusCode.NoContent) }
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client)
+            controller.signIn("9876543210", "fixture")
+            assertEquals(StudentSessionState.Rejected, controller.state.value)
+            assertFalse(controller.hasUnexpiredSession())
+            assertTrue(revoked)
+        } finally { client.close() }
+    }
+}
