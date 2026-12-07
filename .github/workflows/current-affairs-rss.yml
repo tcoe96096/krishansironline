@@ -17,6 +17,7 @@ on:
       - 'scripts/link_current_affairs_languages.py'
       - 'scripts/enrich_current_affairs.py'
       - 'scripts/publish_current_affairs.sh'
+      - 'scripts/retain_current_affairs_year.py'
 permissions:
   contents: write
   actions: write
@@ -39,6 +40,7 @@ jobs:
           python3 scripts/collect_current_affairs.py --self-test
           python3 scripts/backfill_current_affairs.py --self-test
           python3 scripts/enrich_current_affairs.py --self-test
+          python3 scripts/retain_current_affairs_year.py --self-test
       - name: Collect official releases
         id: daily
         # Collect on every trigger; even a delayed historical run must not skip news.
@@ -73,7 +75,9 @@ jobs:
                     "status": "success" if ok else "failure", "runId": os.environ["GITHUB_RUN_ID"]}
           path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
           PY
-            git add src/data/currentAffairsStatus.json
+            python3 scripts/retain_current_affairs_year.py
+            python3 scripts/validate_current_affairs_archive.py
+            git add src/data/currentAffairsStatus.json src/data/automaticCurrentAffairs.ts src/data/dailyCurrentAffairs.ts src/data/machineTranslatedAffairs.ts
             git commit -m "Record current affairs collection status"
             if git push origin HEAD:main; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -87,7 +91,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
-      - name: Backfill June to December 2026 official archive
+      - name: Backfill rolling one-year official archive
         if: github.event_name != 'schedule' || github.event.schedule == '30 1 * * *'
         env:
           KSOL_EXPAND_HISTORICAL_ARCHIVE: ${{ vars.KSOL_EXPAND_HISTORICAL_ARCHIVE }}
