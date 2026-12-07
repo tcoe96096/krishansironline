@@ -221,9 +221,39 @@ def select(reviewed, automatic, today):
             break
     return selected
 
+def compact_recent(reviewed, automatic, today):
+    # Preserve the homepage's existing ranking but publish a bounded seven-day feed.
+    start = (datetime.fromisoformat(today) - timedelta(days=6)).date().isoformat()
+    preferred = {"Haryana State","Constitution & Polity","International","Economy","Education & Science","Government Schemes","Reports & Indices","Appointments & Obituaries","Awards & Honours","Environment","Sports","Important Days"}
+    weighted = []
+    for records, curated in ((reviewed, True), (automatic, False)):
+        for row in records:
+            if not start <= row["date"] <= today or not safe_url(row.get("sourceUrl", "")) or not any(row.get("title", {}).values()):
+                continue
+            score = (4 if curated else 0) + (3 if row["category"] in preferred else 0)
+            weighted.append((score, row))
+    weighted.sort(key=lambda pair: pair[1]["id"])
+    weighted.sort(key=lambda pair: (pair[0], pair[1]["date"]), reverse=True)
+    # Retain the top candidates for each day and category, so today's tab and
+    # category diversity survive even when the weekly archive is very large.
+    seen = set()
+    counts = Counter()
+    result = []
+    for _, row in weighted:
+        key = (row["date"], row["category"])
+        if row["id"] in seen or counts[key] >= 8:
+            continue
+        counts[key] += 1
+        seen.add(row["id"])
+        result.append({key:row[key] for key in ("id","date","category","title","summary","relevance","source","sourceUrl","languages","sourceLinks") if key in row})
+    return result
+
 def main():
     today = datetime.now(IST).date().isoformat()
-    chosen = select(rows("src/data/dailyCurrentAffairs.ts","DAILY_AFFAIRS"), rows("src/data/automaticCurrentAffairs.ts","AUTOMATIC_AFFAIRS"), today)
+    reviewed = rows("src/data/dailyCurrentAffairs.ts","DAILY_AFFAIRS")
+    automatic = rows("src/data/automaticCurrentAffairs.ts","AUTOMATIC_AFFAIRS")
+    chosen = select(reviewed, automatic, today)
+    recent = compact_recent(reviewed, automatic, today)
     with ThreadPoolExecutor(max_workers=5) as pool:
         groups = list(pool.map(fetch_images, chosen))
     images = distinct_images(groups)
@@ -235,7 +265,7 @@ def main():
         output.append(item)
     target = ROOT / "dist/current-affairs-highlights.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps({"editionDate": chosen[0]["date"] if chosen else None, "items":output, "imageCount":sum(bool(x["imageUrl"]) for x in output), "generatedAt":datetime.now(timezone.utc).isoformat()}, ensure_ascii=False) + "\n", encoding="utf-8")
+    target.write_text(json.dumps({"editionDate": chosen[0]["date"] if chosen else None, "items":output, "importantItems":recent, "imageCount":sum(bool(x["imageUrl"]) for x in output), "generatedAt":datetime.now(timezone.utc).isoformat()}, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Highlights: {len(output)}; available publisher photos: {sum(bool(x['imageUrl']) for x in output)}")
 
 def self_test():
@@ -255,6 +285,8 @@ def self_test():
     row = {"id":"1","date":"2026-12-06","category":"National","sourceUrl":"https://newsonair.gov.in/story/","title":{"en":"News"}}
     assert select([row],[], "2026-12-06") == [row]
     assert not select([row],[], "2026-12-05")
+    assert compact_recent([row], [], "2026-12-06") == [row]
+    assert not compact_recent([row], [], "2026-12-13")
     print("Highlight image and date checks passed.")
 
 if __name__ == "__main__":
