@@ -347,12 +347,13 @@ const MainApp: React.FC = () => {
   const { user, profile, profileLoading, isAdmin, adminLoading } = useAuth();
   const [homeSections, setHomeSections] = useState<Record<string, boolean>>({});
   const [publishedConfig, setPublishedConfig] = useState<WebsiteConfig | null>(null);
+  const [publishedConfigReady,setPublishedConfigReady]=useState(false);
   const [siteLogo,setSiteLogo]=useState<string|null>(readCachedSiteLogo);
   useEffect(() => {
     let active = true;
     const refreshPublishedSections = () => {
       void getPublishedWebsiteConfig().then((config) => {
-        if (active) { setPublishedConfig(config); setSiteLogo(rememberPublishedSiteLogo(config)); if (config?.sections) setHomeSections(config.sections); }
+        if (active) { setPublishedConfig(config); setPublishedConfigReady(true); setSiteLogo(rememberPublishedSiteLogo(config)); if (config?.sections) setHomeSections(config.sections); }
       }).catch((error) => console.warn('Published homepage section settings unavailable:', error));
     };
     refreshPublishedSections();
@@ -578,7 +579,7 @@ const MainApp: React.FC = () => {
         {activePage === 'home' && !publishedCustomPage && (
           <div className="space-y-0">
             {/* Independent photo and poster carousel */}
-            <Hero onNavigate={navigateTo} config={publishedConfig} />
+            <Hero onNavigate={navigateTo} config={publishedConfig} configReady={publishedConfigReady} />
 
             {/* Latest Announcements & Notice Board */}
 {homeSections.notices !== false && (
