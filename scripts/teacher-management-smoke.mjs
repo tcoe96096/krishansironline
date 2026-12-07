@@ -130,8 +130,11 @@ try{
  await directory.getByTestId('teacher-review').click();
  await directory.getByLabel('Decision reason').fill('Independently verified teaching identity');
  assert.equal(await directory.getByTestId('teacher-approve').isDisabled(),true);
- assert.equal(await directory.getByRole('button',{name:'Remove scope 1',exact:true}).count(),0,'Admin must start with zero preselected grants');
- await directory.getByRole('button',{name:'Add scope',exact:true}).click();
+ assert.equal(await directory.getByRole('region',{name:'Permission Matrix'}).getByRole('switch',{checked:true}).count(),0,'Admin must start with zero preselected grants');
+ await directory.getByTestId('teacher-class-10').click();
+ await directory.getByTestId('teacher-quick-subject').selectOption('History');
+ await directory.getByTestId('teacher-task-toggle-materials.draft').click();
+ await directory.getByTestId('teacher-permissions-select').click();
  assert.equal(await directory.getByTestId('teacher-approve').isDisabled(),true,'A class permission alone cannot bypass identity verification');
  await directory.getByLabel('Opaque verification case reference (no ID numbers)').fill('case-reference-2026-11-21');
  page.on('dialog',dialog=>dialog.accept());
@@ -145,7 +148,7 @@ try{
  assert.equal(writes.at(-1).op,'teacher_v2_record_identity_verification');
  assert.equal(writes.at(-1).args.p_profile_revision,profile.revision);
  assert.equal(await directory.getByTestId('teacher-approve').isDisabled(),false,'Server-recorded evidence and explicit scopes enable review');
- await directory.getByRole('button',{name:'Remove scope 1',exact:true}).click();
+ await directory.getByTestId('teacher-matrix-10-History-materials.draft').click();
  assert.equal(await directory.getByTestId('teacher-approve').isDisabled(),true,'Removing the only scope blocks approval');
  // Refresh clears the browser-only state; the server read-only status must
  // restore the same revision's independent verification without creating another.
@@ -155,7 +158,10 @@ try{
  assert.equal(await directory.getByTestId('teacher-verify-identity').isDisabled(),true,'A saved verification can be recovered, not duplicated');
  await directory.getByLabel('Decision reason').fill('Independently verified teaching identity');
  assert.equal(await directory.getByTestId('teacher-approve').isDisabled(),true,'Recovered verification never auto-approves a scope');
- await directory.getByRole('button',{name:'Add scope',exact:true}).click();
+ await directory.getByTestId('teacher-class-10').click();
+ await directory.getByTestId('teacher-quick-subject').selectOption('History');
+ await directory.getByTestId('teacher-task-toggle-materials.draft').click();
+ await directory.getByTestId('teacher-permissions-select').click();
  assert.equal(await directory.getByTestId('teacher-approve').isDisabled(),false);
  assert.ok(requestPaths.some(path=>path.includes('teacher_v2_verification_status')),'Status must be read from a server RPC');
  const reviewedRevision=profile.revision;await directory.getByTestId('teacher-approve').click();
@@ -173,10 +179,11 @@ try{
  await directory.getByLabel('Decision reason').fill('Grant verified class and subject material work');
  const capabilityStatus=directory.getByRole('region',{name:'Server teacher capability status'});
  await capabilityStatus.getByText('Advanced grants: Disabled',{exact:true}).waitFor();
- assert.equal(await directory.getByLabel('Assignment work',{exact:true}).count(),0,'Server-disabled advanced work must not be selectable');
- await directory.getByLabel('Assignment class',{exact:true}).selectOption('11');
- await directory.getByLabel('Assignment subject',{exact:true}).selectOption('Political Science');
- await directory.getByRole('button',{name:'Add scope',exact:true}).click();
+ assert.equal(await directory.getByTestId('teacher-task-toggle-assessment.draft').isDisabled(),true,'Server-disabled advanced work must not be selectable');
+ await directory.getByTestId('teacher-class-11').click();
+ await directory.getByTestId('teacher-quick-subject').selectOption('Political Science');
+ await directory.getByTestId('teacher-task-toggle-materials.draft').click();
+ await directory.getByTestId('teacher-permissions-select').click();
  await directory.getByRole('button',{name:'Assign class 11 · Political Science · materials.draft',exact:true}).click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
  await directory.getByTestId('teacher-review').click();
  await directory.getByLabel('Decision reason').fill('Revoke the assignment for a work change');
