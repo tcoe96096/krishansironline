@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HOSTS = {"pib.gov.in", "www.pib.gov.in", "newsonair.gov.in", "www.newsonair.gov.in",
+HOSTS = {"pib.gov.in", "www.pib.gov.in", "static.pib.gov.in", "newsonair.gov.in", "www.newsonair.gov.in",
          "rbi.org.in", "www.rbi.org.in", "website.rbi.org.in", "rbidocs.rbi.org.in"}
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -45,7 +45,7 @@ class ArticleImages(HTMLParser):
         a = dict(attrs)
         classes = (a.get("class") or "").lower()
         marker = classes + " " + (a.get("id") or "").lower()
-        scoped = tag == "article" or any(x in marker for x in ("entry-content", "post-content", "article-content", "releasecontent", "pressrelease", "news-content", "single-news", "news-detail"))
+        scoped = tag == "article" or any(x in marker for x in ("entry-content", "post-content", "article-content", "releasecontent", "pressrelease", "release-content", "release_content", "press-release", "press_release", "div_main", "news-content", "single-news", "news-detail"))
         chrome = tag in ("header", "footer", "nav", "aside") or bool(re.search(r"site-header|site-footer|sidebar|related-post|related-news|site-brand|logo|breadcrumb|advertisement", marker))
         if tag not in ("img","meta","link","br","hr","input","source","area","wbr","embed","param","col","base"):
             self.stack.append((tag, scoped, chrome))
@@ -66,6 +66,23 @@ class ArticleImages(HTMLParser):
                 del self.stack[i:]
                 break
 
+class PIBReleasePhotos(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.photos = []
+    def handle_starttag(self, tag, attrs):
+        if tag != "img":
+            return
+        a = dict(attrs)
+        for key in ("src", "data-src", "data-original"):
+            raw = a.get(key) or ""
+            url = safe_url(raw, "https://www.pib.gov.in/")
+            if not url:
+                continue
+            u = urllib.parse.urlsplit(url)
+            if u.hostname == "static.pib.gov.in" and re.match(r"^/WriteReadData/userfiles/image/", u.path, re.I) and not branding(url):
+                self.photos.append(url)
+
 def image_key(url):
     u = urllib.parse.urlsplit(url)
     path = re.sub(r"[-_]\d+x\d+(?=\.)", "", urllib.parse.unquote(u.path).lower())
@@ -78,6 +95,13 @@ def image_candidates(html, article_url):
     seen = set()
     # og:image alone can be the station logo. Only article-scoped or explicitly
     # featured media are accepted; no arbitrary uploads, page banners or metadata.
+    # PIB serves its release photographs on a separate official static host.
+    # Some releases use legacy markup without semantic article containers.
+    pib_release = urllib.parse.urlsplit(article_url).hostname in ("pib.gov.in", "www.pib.gov.in") and bool(urllib.parse.parse_qs(urllib.parse.urlsplit(article_url).query).get("PRID"))
+    if pib_release:
+        legacy = PIBReleasePhotos()
+        legacy.feed(html)
+        parser.article.extend(legacy.photos)
     for raw in parser.featured + parser.article:
         if not raw:
             continue
@@ -279,6 +303,11 @@ def self_test():
     assert image_from_html('<article><img src="/Akashvani.png"></article>', base) is None
     assert image_from_html('<header><img src="/station.png"></header><article><img src="/station.png"></article>', base) is None
     assert image_from_html('<article><img src="https://evil.example/photo.jpg"></article>', base) is None
+    pib = "https://www.pib.gov.in/PressReleasePage.aspx?PRID=123"
+    photo = "https://static.pib.gov.in/WriteReadData/userfiles/image/PIC123.JPG"
+    assert image_from_html('<div><p><img src="'+photo+'"></p></div>', pib) == photo
+    assert image_from_html('<div><img src="'+photo+'"></div>', base) is None
+    assert image_from_html('<header><img src="'+photo+'"></header>', pib) is None
     one = "https://newsonair.gov.in/station.jpg"
     two = "https://newsonair.gov.in/event.jpg"
     assert distinct_images([[(one,"same"),(two,"unique")],[(one,"same")]]) == [two,None]
