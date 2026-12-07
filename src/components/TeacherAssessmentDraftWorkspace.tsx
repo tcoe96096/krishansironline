@@ -2,12 +2,13 @@ import React,{useEffect,useRef,useState} from 'react';
 import {requireSupabase} from '../lib/supabase';
 import {teacherAdvancedEnabled} from '../lib/teacherBetaFlags';
 import {teacherCall} from '../services/teacherManagement';
+import {TeacherAssessmentVisualBuilder} from './TeacherAssessmentVisualBuilder';
 import {assessmentDraftScopes,validateAssessmentDraft,type AssessmentScope} from '../lib/teacherAssessmentDraftModel';
 type Payload=ReturnType<typeof validateAssessmentDraft>;
 type Row={id:string;author_id:string;class_level:string;subject:string;payload:Payload;created_at:string};
 const cols='id,author_id,class_level,subject,payload,created_at';
 const key=(s:AssessmentScope)=>JSON.stringify([s.classLevel,s.subject]);
-const template=JSON.stringify({title:{en:'Sample test',hi:''},chapter:'Chapter 1',duration_minutes:30,questions:[{question:{en:'Sample question?',hi:''},options:{en:['A','B','C','D'],hi:['','','','']},explanation:{en:'',hi:''},marks:1,category:'factual'}],answer_key:[0]},null,2);
+const template=JSON.stringify({title:{en:'',hi:''},chapter:'',duration_minutes:30,questions:[{question:{en:'',hi:''},options:{en:['','','',''],hi:['','','','']},explanation:{en:'',hi:''},marks:1,category:'factual'}],answer_key:[-1]},null,2);
 function own(v:unknown,userId:string,scopes:AssessmentScope[]):v is Row{
  if(!v||typeof v!=='object')return false;const r=v as Record<string,unknown>;
  if(typeof r.id!=='string'||r.author_id!==userId||typeof r.created_at!=='string'||!scopes.some(s=>s.classLevel===r.class_level&&s.subject===r.subject))return false;
@@ -16,6 +17,7 @@ function own(v:unknown,userId:string,scopes:AssessmentScope[]):v is Row{
 export function TeacherAssessmentDraftWorkspace({userId}:{userId:string}){
  const [scopes,setScopes]=useState<AssessmentScope[]>([]),[rows,setRows]=useState<Row[]>([]),[chosen,setChosen]=useState(''),[raw,setRaw]=useState(template),[editing,setEditing]=useState<string|null>(null),[preview,setPreview]=useState<Payload|null>(null);
  const [ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[reload,setReload]=useState(0);
+ const [mode,setMode]=useState<'visual'|'json'>('visual');
  const lock=useRef(false);
  useEffect(()=>{if(!teacherAdvancedEnabled)return;let active=true;setReady(false);setScopes([]);setRows([]);setChosen('');setEditing(null);setRaw(template);setPreview(null);setError('');
  void(async()=>{try{const [caps,snapshot]=await Promise.all([teacherCall<unknown>('teacher_v2_beta_capabilities'),teacherCall<unknown>('teacher_v2_snapshot',{p_user_id:userId})]);const allowed=assessmentDraftScopes(snapshot,userId,caps,teacherAdvancedEnabled);if(!active)return;
@@ -38,7 +40,8 @@ export function TeacherAssessmentDraftWorkspace({userId}:{userId:string}){
  <button type="button" disabled={busy||!ready} onClick={()=>setReload(n=>n+1)}>Refresh access</button>
  {!ready&&<p role="status">Checking permissions…</p>}{error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}
  {ready&&scopes.length>0&&<><fieldset disabled={busy} className="space-y-2"><label className="block">Class and subject<select className="block w-full rounded border p-2" disabled={!!editing} value={chosen} onChange={e=>setChosen(e.target.value)}>{scopes.map(s=><option key={key(s)} value={key(s)}>Class {s.classLevel} · {s.subject}</option>)}</select></label>
- <label className="block">Test JSON (answer indexes 0–3)<textarea className="block w-full rounded border p-2 font-mono text-xs" rows={12} maxLength={500000} value={raw} onChange={e=>{setRaw(e.target.value);setPreview(null);}}/></label>
+ <div className="flex gap-2"><button type="button" aria-pressed={mode==='visual'} className="rounded border px-3 py-2" onClick={()=>setMode('visual')}>Visual builder</button><button type="button" aria-pressed={mode==='json'} className="rounded border px-3 py-2" onClick={()=>setMode('json')}>JSON import / edit</button></div>
+ {mode==='visual'?<TeacherAssessmentVisualBuilder raw={raw} onChange={value=>{setRaw(value);setPreview(null);}}/>:(<label className="block">Test JSON (answer indexes 0–3)<textarea className="block w-full rounded border p-2 font-mono text-xs" rows={12} maxLength={500000} value={raw} onChange={e=>{setRaw(e.target.value);setPreview(null);}}/></label>)}
  <div className="flex flex-wrap gap-3"><button type="button" onClick={()=>{try{setPreview(validate());setError('');}catch(e){setPreview(null);setError(e instanceof Error?e.message:'Invalid JSON');}}}>Validate &amp; Preview</button><button type="button" onClick={()=>void save()}>Save private draft</button>{editing&&<button type="button" onClick={reset}>Cancel edit</button>}</div></fieldset>
  {preview&&<div className="rounded border p-3"><h4>{preview.title.en||preview.title.hi}</h4><p>{preview.questions.length} questions · {preview.total_marks} marks · {preview.duration_minutes} minutes</p>{preview.questions.map((q,i)=><div key={i} className="mt-2 border-t pt-2"><p>{i+1}. {q.question.en} {q.question.hi}</p>{q.options.en.map((v,j)=><p key={j}>{j+1}. {v} {q.options.hi[j]} {preview.answer_key[i]===j?'✓':''}</p>)}</div>)}</div>}
  <h4 className="font-bold">My drafts</h4>{rows.map(r=><article key={r.id} className="rounded border p-2"><p>{r.payload.title.en||r.payload.title.hi} · Class {r.class_level} · {r.subject}</p><div className="flex gap-3"><button type="button" disabled={busy} onClick={()=>{setChosen(key({classLevel:r.class_level,subject:r.subject}));setEditing(r.id);setRaw(JSON.stringify(r.payload,null,2));setPreview(null);}}>Edit</button><button type="button" disabled={busy} onClick={()=>void remove(r)}>Delete</button></div></article>)}</>}</section>;
