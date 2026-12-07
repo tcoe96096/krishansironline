@@ -26,7 +26,7 @@ const teacherCallback=(target:TeacherArea)=>{
  * All mutations are still denied server-side until approved Teacher v2 activation.
  * This is NOT the separate teacher-beta Vite entrypoint.
  */
-export function TeacherSiteWorkspace({section,onNavigate}:{section:TeacherArea;onNavigate:(page:string)=>void}){
+export function TeacherSiteWorkspace({section,onNavigate,siteLogo}:{section:TeacherArea;onNavigate:(page:string)=>void;siteLogo?:string|null}){
  const {user,loading,configured,signOut}=useAuth();
  const [error,setError]=useState(''),[busy,setBusy]=useState(false),[sidebarCompact,setSidebarCompact]=useState(false);
  const active=teacherBetaEnabled;
@@ -72,7 +72,7 @@ export function TeacherSiteWorkspace({section,onNavigate}:{section:TeacherArea;o
    {active&&!loading&&user?<TeacherManagementV2 key={user.id}/>:<div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-md p-4"><h2 className="text-xl font-bold">Teacher Registration</h2><p className="mt-2 text-sm text-slate-600">{!active?'Registration चालू होने पर इसी पेज में आवेदन फॉर्म खुलेगा।':'आवेदन करने के लिए Google Login आवश्यक है।'}</p>{active&&!user&&!loading&&<button type="button" disabled={busy||!configured} onClick={()=>void signIn('teacherRegistration')} className={'mt-4 '+styles.action}>Login to register</button>}</div>}
   </section>}
   {section==='teacherDashboard'&&<section className="mt-4" aria-label="Teacher dashboard page">
-   {active&&!loading&&user?<div className="space-y-4"><TeacherDashboardData key={user.id} userId={user.id}/><TeacherMaterialDraftWorkspace key={'materials-'+user.id} userId={user.id}/><TeacherAssessmentDraftWorkspace key={'assessments-'+user.id} userId={user.id}/>{teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload={false}/>}</div>:<div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-md p-4"><h2 className="text-xl font-bold">Teacher Dashboard</h2><p className="mt-2 text-sm text-slate-600">{!active?'Backend Activation के बाद यहाँ Teacher Dashboard उपलब्ध होगा।':'Teacher Dashboard के लिए Login करें।'}</p>{active&&!user&&!loading&&<button type="button" disabled={busy||!configured} onClick={()=>void signIn('teacherDashboard')} className={'mt-4 '+styles.action}>Teacher Login</button>}</div>}
+   {active&&!loading&&user?<div className="space-y-4"><TeacherDashboardData key={user.id} userId={user.id} siteLogo={siteLogo}/><TeacherMaterialDraftWorkspace key={'materials-'+user.id} userId={user.id}/><TeacherAssessmentDraftWorkspace key={'assessments-'+user.id} userId={user.id}/>{teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload={false}/>}</div>:<div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-md p-4"><h2 className="text-xl font-bold">Teacher Dashboard</h2><p className="mt-2 text-sm text-slate-600">{!active?'Backend Activation के बाद यहाँ Teacher Dashboard उपलब्ध होगा।':'Teacher Dashboard के लिए Login करें।'}</p>{active&&!user&&!loading&&<button type="button" disabled={busy||!configured} onClick={()=>void signIn('teacherDashboard')} className={'mt-4 '+styles.action}>Teacher Login</button>}</div>}
   </section>}
   <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/80 bg-white/80 backdrop-blur-md p-3 text-xs text-slate-600"><ShieldCheck className="h-5 w-5 text-indigo-600"/> शिक्षक की स्वयं चुनी गई Classes और Subjects अधिकार नहीं हैं; Admin द्वारा स्वीकृत Assignment ही मान्य है।</div>
  </main></div></div>;
