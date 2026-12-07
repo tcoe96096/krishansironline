@@ -42,6 +42,13 @@ jobs:
       - name: TypeScript and lint check
         run: npm run lint
 
+      - name: Verify current affairs retention and photo archive
+        run: |
+          python3 scripts/retain_current_affairs_year.py --self-test
+          python3 scripts/backfill_current_affairs.py --self-test
+          python3 scripts/validate_current_affairs_archive.py
+          python3 scripts/publish_current_affairs_highlights.py --self-test
+
       - name: Build Vite preview
         run: npm run build
 
