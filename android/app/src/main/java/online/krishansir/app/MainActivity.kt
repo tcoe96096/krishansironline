@@ -10,11 +10,12 @@ import online.krishansir.shared.KsolApp
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val pdfRasterizer = AndroidPdfRasterizer(applicationContext)
         setContent {
             var canNavigateBack by remember { mutableStateOf(false) }
             var backRequest by remember { mutableIntStateOf(0) }
             BackHandler(enabled = canNavigateBack) { backRequest++ }
-            KsolApp(onExternalBack = { canNavigateBack = it }, backRequest = backRequest)
+            KsolApp(onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer)
         }
     }
 }

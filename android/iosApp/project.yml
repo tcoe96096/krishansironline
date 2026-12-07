@@ -11,6 +11,7 @@ targets:
       - KSOLApp.swift
       - SecureSessionVault.swift
       - GooglePkceMaterial.swift
+      - IOSPdfRasterizer.swift
       - Assets.xcassets
     settings:
       base:

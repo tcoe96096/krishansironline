@@ -27,6 +27,8 @@ import online.krishansir.shared.auth.VerifiedStudentSession
 import online.krishansir.shared.results.StudentResultClient
 import online.krishansir.shared.results.ResultDashboard
 import online.krishansir.shared.results.ResultPdfRenderer
+import online.krishansir.shared.results.NativePdfRasterizer
+import online.krishansir.shared.results.RasterizedPdfRenderer
 
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
@@ -77,8 +79,9 @@ private fun NavIcon(destination: Destination) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0) {
-    KsolContent(onExternalBack, backRequest, studentSession = null)
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null) {
+    val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
+    KsolContent(onExternalBack, backRequest, studentSession = null, pdfRenderer = renderer)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
