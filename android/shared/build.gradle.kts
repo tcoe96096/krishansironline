@@ -45,3 +45,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+
+compose.resources {
+    packageOfResClass = "online.krishansir.shared.resources"
+    generateResClass = always
+}

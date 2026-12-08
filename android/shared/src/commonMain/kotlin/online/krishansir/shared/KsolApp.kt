@@ -1,6 +1,12 @@
 package online.krishansir.shared
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.ImageBitmap
+import org.jetbrains.compose.resources.ExperimentalResourceApi
+import org.jetbrains.compose.resources.decodeToImageBitmap
+import online.krishansir.shared.resources.Res
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -152,9 +158,12 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
             topBar = {
                 TopAppBar(
                     title = {
-                        Column {
-                            Text("KSOL", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                            Text("Krishan Sir Online Learning", style = MaterialTheme.typography.labelSmall)
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+                            ApprovedHeaderLogo()
+                            Column(Modifier.weight(1f)) {
+                                Text("KSOL", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                Text("Krishan Sir Online Learning", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                            }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -322,4 +331,21 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
         }
     }
     if (!connected) Text("Development build • Live services not connected", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+}
+
+
+@OptIn(ExperimentalResourceApi::class)
+@Composable
+private fun ApprovedHeaderLogo() {
+    var logo by remember { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(Unit) {
+        logo = try {
+            Res.readBytes("files/branding/ksol-badge.png").decodeToImageBitmap()
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+          catch (_: Exception) { null }
+    }
+    logo?.let {
+        Image(it, contentDescription = "Krishan Sir Online Learning logo",
+            modifier = Modifier.size(42.dp), contentScale = ContentScale.Fit)
+    }
 }
