@@ -2,6 +2,7 @@
 from pathlib import Path
 import shutil
 import struct
+import hashlib
 
 root = Path(__file__).resolve().parents[1]
 source = root / "android" / "branding"
@@ -16,12 +17,14 @@ def validate(path):
     w, h = struct.unpack(">II", data[16:24])
     assert w == h and 512 <= w <= 2048, f"Invalid square logo: {path.name}"
 
+# The square launcher and round header are distinct, separately approved assets.
 validate(launcher)
-# Use the same approved artwork everywhere unless an explicit alternate badge is provided.
-if badge.is_file():
-    validate(badge)
-else:
-    badge = launcher
+validate(badge)
+for asset, expected in (
+    (launcher, "90fdc82b9b13bddbff7715ec98c22de1cc3f269fded459808e6f92b47466fe69"),
+    (badge, "db55ee98fe512d29298c1e3f8c682aa7350957283472bff1c5bcbde4a8c458d3"),
+):
+    assert hashlib.sha256(asset.read_bytes()).hexdigest() == expected, f"Incorrect approved artwork: {asset.name}"
 android = root / "android/app/src/main/res/drawable-nodpi"
 shutil.copyfile(launcher, android / "ksol_approved_logo.png")
 (android / "ksol_approved_logo.webp").unlink(missing_ok=True)

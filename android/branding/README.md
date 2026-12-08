@@ -1,9 +1,8 @@
-# Approved mobile logo
+# Final approved mobile logo assets
 
-The latest approved design is the dark-purple rounded-square KSOL artwork.
-Upload the original PNG as `launcher.png`. The same artwork is automatically used for the Android installation/launcher icon, Android 12+ splash screen, iOS icon, and shared in-app header. No redraw, recoloring or crop is performed by the preparation script. The optional `badge.png` is only for a separately approved alternate header image; do not add one for the current design.
+Use two separately approved original PNGs, without recoloring or redrawing:
 
-Current approved source: 1254 × 1254 RGB PNG.
-SHA-256: `90fdc82b9b13bddbff7715ec98c22de1cc3f269fded459808e6f92b47466fe69`.
+- `launcher.png`: dark-purple rounded-square design, Android launcher/install icon, Android 12+ splash, iOS app icon. SHA-256: `90fdc82b9b13bddbff7715ec98c22de1cc3f269fded459808e6f92b47466fe69`.
+- `badge.png`: round purple emblem, in-app header only. SHA-256: `db55ee98fe512d29298c1e3f8c682aa7350957283472bff1c5bcbde4a8c458d3`.
 
-Run `python3 scripts/prepare_mobile_branding.py` before a local build. CI runs the same script automatically when the artwork is committed. The iOS icon is resized to Apple's 1024 × 1024 format. Device OS launcher masks may change the visible outer corners. If no artwork has been uploaded, the previous icon remains in use.
+Upload both original files together to this folder. The CI script verifies their exact SHA-256 digests and copies them into separate native resources. Neither asset is a substitute for the other. If neither has been uploaded, the previous launcher stays in use. A partial upload fails the branding preparation step rather than mixing designs. No website or database change is needed. iOS resizes the launcher to Apple's required 1024 × 1024 format; OS icon masks may affect visible corners.
