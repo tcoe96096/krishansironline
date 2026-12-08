@@ -98,6 +98,11 @@ jobs:
           python3 scripts/publish_current_affairs_highlights.py --self-test
           python3 scripts/publish_current_affairs_highlights.py
 
+      - name: Generate read-only native app current affairs archive
+        run: |
+          python3 scripts/generate_mobile_current_affairs.py --self-test
+          python3 scripts/generate_mobile_current_affairs.py --output dist/mobile-data/current-affairs
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
