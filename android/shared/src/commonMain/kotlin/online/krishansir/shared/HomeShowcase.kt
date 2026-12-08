@@ -268,10 +268,11 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?) {
             .background(MaterialTheme.colorScheme.surfaceVariant)) {
             HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { i ->
                 val item = items[i]
-                val image by produceState<ImageBitmap?>(null, item.image) {
+                val decoded by produceState<ImageBitmap?>(null, item.image) {
                     value = null
                     value = withContext(Dispatchers.Default) { decodePoster(item) }
                 }
+                val image = decoded
                 if (image != null) {
                     Image(image, item.title, Modifier.fillMaxSize().clickable(
                         enabled = items.size > 1, role = Role.Button,
@@ -315,10 +316,11 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?) {
                             Text(item.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                             TextButton(onClick = { expanded = false }) { Text("Close") }
                         }
-                        val image by produceState<ImageBitmap?>(null, item.image) {
+                        val decoded by produceState<ImageBitmap?>(null, item.image) {
                             value = null
                             value = withContext(Dispatchers.Default) { decodePoster(item) }
                         }
+                        val image = decoded
                         if (image != null) Image(image, item.title, Modifier.fillMaxWidth().weight(1f), contentScale = ContentScale.Fit)
                         else Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { Text("Poster unavailable") }
                         item.href?.let { href -> TextButton(onClick = { linkFailed = runCatching { uri.openUri(href) }.isFailure }) { Text("Open website link") } }
