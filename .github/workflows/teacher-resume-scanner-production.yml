@@ -1,0 +1,52 @@
+name: Teacher resume scanner production control
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Probe restricted account or scan one pending batch'
+        required: true
+        default: probe
+        type: choice
+        options:
+          - probe
+          - production
+permissions:
+  contents: read
+concurrency:
+  group: teacher-resume-production-scanner
+  cancel-in-progress: false
+jobs:
+  controlled-scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: teacher-resume-scanner-production
+    steps:
+      - name: Check approved environment configuration
+        env:
+          KSOL_SCANNER_PUBLISHABLE_KEY: ${{ secrets.KSOL_SCANNER_PUBLISHABLE_KEY }}
+          KSOL_SCANNER_EMAIL: ${{ secrets.KSOL_SCANNER_EMAIL }}
+          KSOL_SCANNER_PASSWORD: ${{ secrets.KSOL_SCANNER_PASSWORD }}
+          KSOL_SCANNER_RUNTIME_APPROVED: ${{ vars.KSOL_SCANNER_RUNTIME_APPROVED }}
+        run: |
+          set -eu
+          if [ "$KSOL_SCANNER_RUNTIME_APPROVED" != "yes" ] || [ -z "$KSOL_SCANNER_PUBLISHABLE_KEY" ] || [ -z "$KSOL_SCANNER_EMAIL" ] || [ -z "$KSOL_SCANNER_PASSWORD" ]; then
+            echo "Approved runtime and restricted scanner credentials are required."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install scanner and update official definitions
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clamav clamav-freshclam
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam --stdout
+      - name: Run approved restricted scanner
+        env:
+          KSOL_SCANNER_MODE: ${{ inputs.mode }}
+          KSOL_SCANNER_PUBLISHABLE_KEY: ${{ secrets.KSOL_SCANNER_PUBLISHABLE_KEY }}
+          KSOL_SCANNER_EMAIL: ${{ secrets.KSOL_SCANNER_EMAIL }}
+          KSOL_SCANNER_PASSWORD: ${{ secrets.KSOL_SCANNER_PASSWORD }}
+        run: python3 scripts/teacher-resume-scanner.py

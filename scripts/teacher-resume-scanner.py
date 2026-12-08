@@ -39,10 +39,14 @@ def self_test():
         if scan(flagged)!="infected": raise RuntimeError("Detection self-test failed")
 def main():
     self_test()
-    if os.environ.get("KSOL_SCANNER_MODE")!="production": print("Scanner self-test passed; no database accessed."); return
+    mode=os.environ.get("KSOL_SCANNER_MODE","self-test")
+    if mode not in ("self-test","probe","production"): raise ValueError("Invalid scanner mode")
+    if mode=="self-test": print("Scanner self-test passed; no database accessed."); return
+    if not all(os.environ.get(k) for k in ("KSOL_SCANNER_PUBLISHABLE_KEY","KSOL_SCANNER_EMAIL","KSOL_SCANNER_PASSWORD")): raise ValueError("Missing scanner credentials")
     token=json.loads(request("/auth/v1/token?grant_type=password",payload={"email":os.environ["KSOL_SCANNER_EMAIL"],"password":os.environ["KSOL_SCANNER_PASSWORD"]}))["access_token"]
     rows=rpc("teacher_resume_scanner_queue",token,{})
     if not isinstance(rows,list) or len(rows)>10: raise ValueError("Invalid queue")
+    if mode=="probe": print("Restricted scanner login and queue authorization passed. No documents downloaded or changed."); return
     engine=subprocess.run(["clamscan","--version"],capture_output=True,timeout=15,check=True,text=True).stdout.strip()[:80]
     counts={"clean":0,"infected":0,"error":0}
     for row in rows:
