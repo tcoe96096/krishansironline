@@ -386,7 +386,7 @@ type StoreRelease = { version:string; url:string };
 function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
   const [releases,setReleases]=useState<{android:StoreRelease|null;ios:StoreRelease|null}>({android:null,ios:null});
   const [status,setStatus]=useState<'loading'|'ready'|'error'>('loading');
-  const [guide,setGuide]=useState<'android'|'ios'|null>('android');
+  const [guide,setGuide]=useState<'auto'|'android'|'ios'|null>('auto');
   const [refresh,setRefresh]=useState(0);
   const tr=(a:string,b:string)=>en?a:b;
   useEffect(()=>{
@@ -434,6 +434,8 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
       const android=github.status==='fulfilled'?officialAndroid(github.value):null;
       const ios=metadata.status==='fulfilled'?validate(metadata.value?.ios,'ios'):null;
       setReleases({android,ios});
+      if(android)setGuide(current=>current==='android'?null:current);
+      if(ios)setGuide(current=>current==='ios'?null:current);
       setStatus(github.status==='fulfilled'?'ready':'error');
     });
     return ()=>controller.abort();
@@ -489,6 +491,9 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
       </div>
     </div>
   </div>;
+  // Automatically display the temporary release notice only while Android is confirmed unpublished.
+  // Published links never open the notice. Guides remain available only on explicit request.
+  const activeGuide=guide==='auto'?(status==='ready'&&!releases.android?'android':null):guide;
   const platform=(ios:boolean)=>{
     const key=ios?'ios':'android';
     const release=releases[key];
@@ -499,10 +504,9 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
       <div className={'mb-2 grid h-[65px] w-[76px] place-items-center rounded-[50%] sm:h-[78px] sm:w-[94px] '+(ios?'bg-[#f1e9fc]':'bg-[#e7f9ed]')}>{platformLogo(ios)}</div>
       <h3 className="text-xl font-black tracking-tight sm:text-2xl">{ios?'Apple iOS':'Android'}</h3>
       <p className="mb-4 mt-1 min-h-[2.3em] text-[11px] leading-tight text-[#4e455b] sm:text-xs">{release?(ios?'v'+release.version:tr('Build ','बिल्ड ')+release.version):ios?tr('Safari web app available','Safari वेब ऐप उपलब्ध'):status==='loading'?tr('Checking…','जांच जारी…'):status==='error'?tr('Status unavailable — retry','स्थिति उपलब्ध नहीं — फिर जाँचें'):tr('Signed APK pending','Signed APK लंबित')}</p>
-      {release?<a href={release.url} className={buttonClass} onClick={()=>setGuide(key)}>{buttonText}</a>:<button type="button" aria-expanded={guide===key} onClick={()=>setGuide(guide===key?null:key)} className={buttonClass}>{buttonText}</button>}
+      {release?<a href={release.url} className={buttonClass} onClick={()=>setGuide(null)}>{buttonText}</a>:<button type="button" aria-expanded={activeGuide===key} onClick={()=>setGuide(activeGuide===key?null:key)} className={buttonClass}>{buttonText}</button>}
     </div>;
   };
-  const activeGuide=guide;
   return <section id="ksol-app-store" aria-labelledby="ksol-app-store-title" className="relative isolate overflow-hidden border-y border-[#dfd0f0] bg-[#f5effc] py-7 sm:py-10 xl:py-12" style={{background:'radial-gradient(ellipse at 49% 34%,#ffffff 0%,transparent 50%),radial-gradient(ellipse at 100% 0%,#d8c0f9 0%,transparent 58%),linear-gradient(130deg,#fcf9ff 0%,#f0e6fc 55%,#fbf7ff 100%)'}}>
     <svg aria-hidden="true" viewBox="0 0 1440 500" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 -z-10 h-full w-full">
       <defs><linearGradient id="ksol-wave-v4" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#e6d4fa"/><stop offset="1" stopColor="#9a6bd8"/></linearGradient></defs>
@@ -530,13 +534,13 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
           <div className="absolute bottom-9 left-[4%] right-[4%] h-7 rounded-[50%] border-2 border-white/80 bg-gradient-to-b from-[#f8f0ff] to-[#bd96e7] shadow-[0_2px_8px_#ffffffaa]"/>
           {phone(false)}{phone(true)}
         </div>
-        <div className="mt-1 flex items-center justify-center gap-2 text-center text-[10px] font-medium text-[#6b547e] sm:text-xs"><span aria-hidden="true" className="h-px w-8 bg-[#bba0d8]"/>{tr('App home screen preview (illustration)','ऐप होम स्क्रीन प्रीव्यू (सांकेतिक)')}<span aria-hidden="true" className="h-px w-8 bg-[#bba0d8]"/></div>
+        <span className="sr-only">{tr('Illustrative app home screen preview','ऐप होम स्क्रीन का सांकेतिक प्रीव्यू')}</span>
       </div>
       <div className="mx-auto w-full max-w-[520px] min-w-0 space-y-3">
         <div className="grid grid-cols-2 gap-3">{platform(false)}{platform(true)}</div>
         <div className="flex items-center justify-evenly gap-1 rounded-full border border-white bg-white/55 px-2 py-2 text-xs font-bold text-[#5a2488] shadow-sm sm:text-sm">
-          <button type="button" aria-expanded={guide==='android'} onClick={()=>setGuide(guide==='android'?null:'android')} className="flex items-center gap-1 rounded px-1 py-1 focus-visible:ring-2 focus-visible:ring-purple-700">{glyph('book')}{tr('Android guide','Android गाइड')}</button><span aria-hidden="true" className="h-5 w-px bg-[#bda0da]"/>
-          <button type="button" aria-expanded={guide==='ios'} onClick={()=>setGuide(guide==='ios'?null:'ios')} className="flex items-center gap-1 rounded px-1 py-1 focus-visible:ring-2 focus-visible:ring-purple-700">{glyph('book')}{tr('iOS guide','iOS गाइड')}</button>
+          <button type="button" aria-expanded={activeGuide==='android'} onClick={()=>setGuide(activeGuide==='android'?null:'android')} className="flex items-center gap-1 rounded px-1 py-1 focus-visible:ring-2 focus-visible:ring-purple-700">{glyph('book')}{tr('Android guide','Android गाइड')}</button><span aria-hidden="true" className="h-5 w-px bg-[#bda0da]"/>
+          <button type="button" aria-expanded={activeGuide==='ios'} onClick={()=>setGuide(activeGuide==='ios'?null:'ios')} className="flex items-center gap-1 rounded px-1 py-1 focus-visible:ring-2 focus-visible:ring-purple-700">{glyph('book')}{tr('iOS guide','iOS गाइड')}</button>
         </div>
         <div className="flex items-center justify-center gap-3"><span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-[#bba0d8]"/><button type="button" disabled={status==='loading'} onClick={()=>setRefresh(n=>n+1)} className="flex items-center gap-2 rounded px-2 py-1 text-base font-extrabold text-[#532181] disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-purple-700">{glyph('refresh','h-5 w-5')}{tr('Check updates','अपडेट जांचें')}</button><span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l from-transparent to-[#bba0d8]"/></div>
         <p role="status" className="text-center text-xs text-[#594b69]">{status==='loading'?tr('Checking release status…','रिलीज स्थिति जांच रहे हैं…'):status==='error'?tr('Release status unavailable. Try again.','रिलीज स्थिति उपलब्ध नहीं। पुनः जांचें।'):tr('Official release status checked.','आधिकारिक रिलीज स्थिति जांची गई।')}</p>
