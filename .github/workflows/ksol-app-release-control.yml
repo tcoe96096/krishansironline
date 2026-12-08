@@ -2,6 +2,14 @@ name: KSOL App Release Control (owner approval)
 on:
   workflow_dispatch:
     inputs:
+      operation:
+        description: "Signed device-test artifact (no release) or public publication"
+        type: choice
+        options:
+          - device_test
+          - publish
+        default: device_test
+        required: true
       candidate_sha:
         description: "Exact verified mobile branch commit SHA"
         type: string
@@ -11,7 +19,7 @@ on:
         type: string
         required: true
       confirmation:
-        description: "Type RELEASE KSOL after all acceptance checks"
+        description: "Type TEST KSOL for device testing or RELEASE KSOL for publication"
         type: string
         required: true
 permissions:
@@ -27,6 +35,8 @@ jobs:
     steps:
       - name: Require explicit release approval for this exact commit
         env:
+          OPERATION: ${{ inputs.operation }}
+          TEST_APPROVED_SHA: ${{ vars.KSOL_ANDROID_DEVICE_TEST_APPROVED_SHA }}
           RELEASE_GATE: ${{ vars.KSOL_ANDROID_RELEASE_GATE }}
           APPROVED_SHA: ${{ vars.KSOL_ANDROID_RELEASE_APPROVED_SHA }}
           CANDIDATE: ${{ inputs.candidate_sha }}
@@ -35,16 +45,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_REF" != "refs/heads/main" || "$RELEASE_GATE" != "GO" || "$APPROVED_SHA" != "$CANDIDATE" || "$CONFIRMATION" != "RELEASE KSOL" ]]; then
-            echo "::error::Public Android release is on HOLD. The owner must approve the exact tested app commit."
-            exit 1
-          fi
+          [[ "$GITHUB_REF" == "refs/heads/main" ]]
+          case "$OPERATION" in
+            device_test)
+              if [[ "$TEST_APPROVED_SHA" != "$CANDIDATE" || "$CONFIRMATION" != "TEST KSOL" ]]; then
+                echo "::error::Owner must approve the exact device-test candidate separately. This does not approve public publication."
+                exit 1
+              fi
+              ;;
+            publish)
+              if [[ "$RELEASE_GATE" != "GO" || "$APPROVED_SHA" != "$CANDIDATE" || "$CONFIRMATION" != "RELEASE KSOL" ]]; then
+                echo "::error::Public Android release is on HOLD. The owner must approve the exact tested app commit."
+                exit 1
+              fi
+              ;;
+            *) exit 1 ;;
+          esac
           [[ "$CANDIDATE" =~ ^[a-f0-9]{40}$ ]]
           [[ "$CODE" =~ ^[1-9][0-9]{0,8}$ ]] && [[ "$CODE" -ge 3 ]]
           head=$(gh api "repos/$GITHUB_REPOSITORY/branches/feature/ksol-global-mobile-design" --jq .commit.sha)
           [[ "$head" == "$CANDIDATE" ]]
-          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$CANDIDATE&per_page=100" --jq '[.workflow_runs[] | select(.name == "KSOL mobile debug builds" and .conclusion == "success")][0].id // empty')
-          [[ -n "$run" ]] || { echo "::error::Both mobile debug builds must pass for the exact release candidate."; exit 1; }
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$CANDIDATE&per_page=100" --jq '[.workflow_runs[] | select(.name == "KSOL mobile debug builds" and .head_branch == "feature/ksol-global-mobile-design")][0] // empty')
+          run=$(jq -er 'select(.status == "completed" and .conclusion == "success") | .id' <<< "$latest") || { echo "::error::The latest exact-candidate mobile debug run must pass."; exit 1; }
           jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100")
           for job in android ios; do
             jq -e --arg name "$job" '[.jobs[] | select(.name == $name and .status == "completed" and .conclusion == "success")] | length == 1' <<< "$jobs" >/dev/null
@@ -144,7 +166,28 @@ jobs:
           "$tools/aapt" dump badging KSOL.apk > "$RUNNER_TEMP/ksol-apk-badging.txt"
           grep -Fq "package: name='online.krishansir.app' versionCode='$KSOL_VERSION_CODE'" "$RUNNER_TEMP/ksol-apk-badging.txt"
           sha256sum KSOL.apk > KSOL.apk.sha256
+      - name: Confirm exact candidate before device-test export
+        if: inputs.operation == 'device_test'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches/feature/ksol-global-mobile-design" --jq .commit.sha)" == "$KSOL_CANDIDATE_SHA" ]]
+          sha256sum --check KSOL.apk.sha256
+          printf 'candidate=%s\\nversion_code=%s\\npurpose=device-test-only\\n' "$KSOL_CANDIDATE_SHA" "$KSOL_VERSION_CODE" > KSOL-device-test.txt
+      - name: Export signed device-test APK without publishing
+        if: inputs.operation == 'device_test'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ksol-signed-device-test-${{ inputs.version_code }}
+          path: |
+            KSOL.apk
+            KSOL.apk.sha256
+            KSOL-device-test.txt
+          if-no-files-found: error
+          retention-days: 3
       - name: Publish verified APK
+        if: inputs.operation == 'publish'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
