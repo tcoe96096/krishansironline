@@ -158,6 +158,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2347118",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "माय भारत 9 से 23 दिसंबर तक उत्तर प्रदेश के सभी 75 जिलों में ‘विकसित भारत युवा संवाद – नारी शक्ति संस्करण’ का आयोजन करेगा",
+      "hi": "माय भारत 9 से 23 दिसंबर तक उत्तर प्रदेश के सभी 75 जिलों में ‘विकसित भारत युवा संवाद – नारी शक्ति संस्करण’ का आयोजन करेगा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347118",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347118"
+    }
+  },
+  {
     "id": "pib-2347104",
     "date": "2026-12-08",
     "category": "National",
@@ -1205,6 +1231,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/three-security-personnel-killed-four-injured-in-pakistani-airstrikes-in-afghanistans-nimroz-province/"
+    }
+  },
+  {
+    "id": "air-en-538b0fff92618fa8a21195fd",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "PM Modi to embark on four-nation visit beginning Thursday",
+      "hi": "PM Modi to embark on four-nation visit beginning Thursday"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-embark-on-four-nation-visit-beginning-thursday/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-embark-on-four-nation-visit-beginning-thursday/"
     }
   },
   {
