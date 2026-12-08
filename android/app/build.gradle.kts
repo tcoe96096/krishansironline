@@ -22,6 +22,7 @@ android {
 kotlin { jvmToolchain(17) }
 dependencies {
     implementation(project(":shared"))
+    implementation("androidx.core:core:1.15.0")
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("org.jetbrains.compose.runtime:runtime:1.9.3")
 }

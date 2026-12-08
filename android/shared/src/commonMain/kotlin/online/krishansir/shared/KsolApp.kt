@@ -121,11 +121,11 @@ private fun NavIcon(destination: Destination) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null) {
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     val publicHome = remember { createPublicHomeCatalog() }
     DisposableEffect(publicHome) { onDispose { publicHome?.close() } }
-    KsolContent(onExternalBack, backRequest, studentSession = null, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode)
+    KsolContent(onExternalBack, backRequest, studentSession = null, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -139,7 +139,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     teacherSession: TeacherSessionController? = null, teacherBrowser: GoogleBrowserHandoff? = null, studentBrowser: GoogleBrowserHandoff? = null,
     profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null,
     examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null,
-    allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null) {
+    allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
@@ -153,7 +153,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     LaunchedEffect(backRequest) {
         if (backRequest > 0) selected = if (page == Destination.SETTINGS) Destination.PROFILE.name else Destination.HOME.name
     }
-    val appUpdates = rememberAndroidUpdates(androidVersionCode)
+    val appUpdates = rememberAndroidUpdates(androidVersionCode, androidApkTransfer)
     KsolTheme(darkMode = dark) {
         AndroidUpdatePrompt(appUpdates, page == Destination.HOME || page == Destination.PROFILE || page == Destination.SETTINGS)
         Scaffold(

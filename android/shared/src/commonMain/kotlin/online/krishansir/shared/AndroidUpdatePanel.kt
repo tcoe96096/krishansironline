@@ -41,7 +41,35 @@ internal fun parseAndroidRelease(raw: String): AndroidRelease? {
     }.maxByOrNull { it.code }
 }
 
-internal class AndroidUpdates(val installedCode: Int, private val client: HttpClient) {
+enum class ApkTransferState { WAITING_WIFI, DOWNLOADING, READY, FAILED, OFFLINE }
+interface AndroidApkTransfer {
+    suspend fun prepare(code: Int, url: String, allowMobileData: Boolean): ApkTransferState
+    suspend fun install(code: Int): String
+}
+
+internal class AndroidUpdates(val installedCode: Int, private val client: HttpClient, private val transfer: AndroidApkTransfer?) {
+    var transferState by mutableStateOf<ApkTransferState?>(null)
+        private set
+    var transferMessage by mutableStateOf("")
+        private set
+    private var transferBusy = false
+    suspend fun prepare(manual: Boolean = false) {
+        val release = available ?: return
+        val downloader = transfer ?: return
+        if (transferBusy) return
+        transferBusy = true
+        try {
+            transferState = downloader.prepare(release.code, release.link, manual)
+        } catch (e: CancellationException) { throw e }
+          catch (_: Exception) { transferState = ApkTransferState.FAILED }
+        finally { transferBusy = false }
+    }
+    suspend fun install() {
+        val code = available?.code ?: return
+        transferMessage = try { transfer?.install(code) ?: "Installer unavailable." }
+            catch (e: CancellationException) { throw e }
+            catch (_: Exception) { "Could not open Android installer. Try again." }
+    }
     var busy by mutableStateOf(false)
         private set
     var status by mutableStateOf("Checking the official KSOL release channel…")
@@ -68,19 +96,25 @@ internal class AndroidUpdates(val installedCode: Int, private val client: HttpCl
 }
 
 @Composable
-internal fun rememberAndroidUpdates(installedCode: Int?): AndroidUpdates? {
+internal fun rememberAndroidUpdates(installedCode: Int?, transfer: AndroidApkTransfer?): AndroidUpdates? {
     if (installedCode == null) return null
     val client = remember(installedCode) { HttpClient {
         expectSuccess = false
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
     } }
-    val updates = remember(installedCode, client) { AndroidUpdates(installedCode, client) }
+    val updates = remember(installedCode, client, transfer) { AndroidUpdates(installedCode, client, transfer) }
     DisposableEffect(client) { onDispose { client.close() } }
     LaunchedEffect(updates) {
         while (true) {
             updates.check()
             delay(30 * 60 * 1000L)
+        }
+    }
+    LaunchedEffect(updates, updates.available?.code) {
+        if (updates.available != null) while (true) {
+            updates.prepare()
+            delay(4000)
         }
     }
     return updates
@@ -89,19 +123,24 @@ internal fun rememberAndroidUpdates(installedCode: Int?): AndroidUpdates? {
 @Composable
 internal fun AndroidUpdatePrompt(updates: AndroidUpdates?, allowPrompt: Boolean) {
     var dismissedCode by rememberSaveable { mutableStateOf(0) }
+    var dismissedStage by rememberSaveable { mutableStateOf("") }
     val release = updates?.available ?: return
-    var failed by remember(release.code) { mutableStateOf(false) }
-    val uri = LocalUriHandler.current
-    if (!allowPrompt || release.code <= dismissedCode) return
+    val stage = updates.transferState ?: return
+    val scope = rememberCoroutineScope()
+    if (!allowPrompt || stage !in listOf(ApkTransferState.WAITING_WIFI, ApkTransferState.READY)) return
+    if (release.code == dismissedCode && stage.name == dismissedStage) return
+    val ready = stage == ApkTransferState.READY
+    val dismiss = { dismissedCode = release.code; dismissedStage = stage.name }
     AlertDialog(
-        onDismissRequest = { dismissedCode = release.code },
-        title = { Text("KSOL update available") },
-        text = { Text(if (failed) "Could not open download. Try again or use Settings." else "Build ${release.code} is available. Your current build is ${updates?.installedCode}. Android will ask you to approve installation.") },
+        onDismissRequest = dismiss,
+        title = { Text(if (ready) "KSOL update downloaded" else "KSOL update available") },
+        text = { Text(if (ready) "The verified APK is ready. Install when you have finished your work. Android may request permission."
+            else "Wi-Fi is not available. Wait for Wi-Fi, or approve downloading this update using mobile data. Data charges may apply.") },
         confirmButton = { TextButton(onClick = {
-            failed = runCatching { uri.openUri(release.link) }.isFailure
-            if (!failed) dismissedCode = release.code
-        }) { Text("Update now") } },
-        dismissButton = { TextButton(onClick = { dismissedCode = release.code }) { Text("Later") } }
+            dismiss()
+            scope.launch { if (ready) updates.install() else updates.prepare(manual = true) }
+        }) { Text(if (ready) "Install now" else "Use mobile data") } },
+        dismissButton = { TextButton(onClick = dismiss) { Text(if (ready) "Later" else "Wait for Wi-Fi") } }
     )
 }
 
@@ -115,20 +154,28 @@ internal fun AndroidUpdatePanel(updates: AndroidUpdates) {
             Text("App updates", style = MaterialTheme.typography.titleLarge)
             Text("Installed build: ${updates.installedCode}", style = MaterialTheme.typography.bodySmall)
             Text(updates.status, style = MaterialTheme.typography.bodyMedium)
-            Text("Checks automatically while the app is open.", style = MaterialTheme.typography.bodySmall)
+            Text("Auto-download on unmetered Wi-Fi. Mobile data requires your permission.", style = MaterialTheme.typography.bodySmall)
             Button(enabled = !updates.busy, modifier = Modifier.fillMaxWidth(), onClick = {
                 openFailed = false
-                scope.launch { updates.check() }
+                scope.launch { updates.check(); updates.prepare() }
             }) { Text(if (updates.busy) "Checking…" else "Check for updates") }
-            updates.available?.let { release ->
-                OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = {
-                    openFailed = runCatching { uri.openUri(release.link) }.isFailure
-                }) { Text("Download update APK") }
-                Text("Android will ask you to approve installation. The update must match the installed app signing certificate.",
-                    style = MaterialTheme.typography.bodySmall)
+            updates.available?.let {
+                when(updates.transferState) {
+                    ApkTransferState.WAITING_WIFI -> {
+                        Text("Waiting for Wi-Fi. Mobile data may incur charges.")
+                        OutlinedButton(onClick = { scope.launch { updates.prepare(true) } }, modifier = Modifier.fillMaxWidth()) { Text("Download using mobile data") }
+                    }
+                    ApkTransferState.DOWNLOADING -> { LinearProgressIndicator(Modifier.fillMaxWidth()); Text("Downloading update…") }
+                    ApkTransferState.READY -> Button(onClick = { scope.launch { updates.install() } }, modifier = Modifier.fillMaxWidth()) { Text("Install update") }
+                    ApkTransferState.FAILED -> OutlinedButton(onClick = { scope.launch { updates.prepare(true) } }, modifier = Modifier.fillMaxWidth()) { Text("Retry download (may use mobile data)") }
+                    ApkTransferState.OFFLINE -> Text("No internet. Waiting for Wi-Fi.")
+                    null -> Text("Preparing update…")
+                }
+                if (updates.transferMessage.isNotBlank()) Text(updates.transferMessage, style = MaterialTheme.typography.bodySmall)
+                Text("Downloaded APK is removed after a successful update when KSOL next opens. Account data is not deleted.", style = MaterialTheme.typography.bodySmall)
             }
             TextButton(onClick = { openFailed = runCatching { uri.openUri(releases) }.isFailure }) { Text("Official release page") }
-            if (openFailed) Text("Could not open download.", color = MaterialTheme.colorScheme.error)
+            if (openFailed) Text("Could not open release page.", color = MaterialTheme.colorScheme.error)
         }
     }
 }
