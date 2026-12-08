@@ -83,7 +83,7 @@ internal class KsolApkTransfer(private val context: Context, private val install
             code > installedCode && currentSigners.isNotEmpty() && signers(archive) == currentSigners
     }
 
-    override suspend fun prepare(code: Int, url: String, allowMobileData: Boolean): ApkTransferState = withContext(Dispatchers.IO) {
+    override suspend fun prepare(code: Int, url: String, allowMobileData: Boolean, retry: Boolean): ApkTransferState = withContext(Dispatchers.IO) {
         lock.withLock {
             if (!official(code, url)) return@withLock ApkTransferState.FAILED
             val (online, wifi) = network()
@@ -102,7 +102,7 @@ internal class KsolApkTransfer(private val context: Context, private val install
                     }
                     return@withLock ApkTransferState.INCOMPATIBLE
                 } else if (status == DownloadManager.STATUS_FAILED) {
-                    if (!allowMobileData) return@withLock ApkTransferState.FAILED
+                    if (!retry && !allowMobileData) return@withLock ApkTransferState.FAILED
                     clearRecord()
                 } else if (allowMobileData && !wifi && !prefs.getBoolean("mobile", false)) {
                     // Replace a Wi-Fi-only request only after explicit user consent.

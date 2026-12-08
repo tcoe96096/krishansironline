@@ -45,7 +45,7 @@ internal fun parseAndroidRelease(raw: String): AndroidRelease? {
 
 enum class ApkTransferState { WAITING_WIFI, DOWNLOADING, READY, FAILED, OFFLINE, INCOMPATIBLE }
 interface AndroidApkTransfer {
-    suspend fun prepare(code: Int, url: String, allowMobileData: Boolean): ApkTransferState
+    suspend fun prepare(code: Int, url: String, allowMobileData: Boolean, retry: Boolean = false): ApkTransferState
     suspend fun install(code: Int): String
 }
 
@@ -55,12 +55,12 @@ internal class AndroidUpdates(val installedCode: Int, private val client: HttpCl
     var transferMessage by mutableStateOf("")
         private set
     private val transferLock = Mutex()
-    suspend fun prepare(manual: Boolean = false) {
+    suspend fun prepare(manual: Boolean = false, retry: Boolean = false) {
         transferLock.withLock {
             val release = available ?: return@withLock
             val downloader = transfer ?: return@withLock
             try {
-                val next = downloader.prepare(release.code, release.link, manual)
+                val next = downloader.prepare(release.code, release.link, manual, retry)
                 if (available?.code == release.code) transferState = next
             } catch (e: CancellationException) { throw e }
               catch (_: Exception) { transferState = ApkTransferState.FAILED }
@@ -171,7 +171,11 @@ internal fun AndroidUpdatePanel(updates: AndroidUpdates) {
                     }
                     ApkTransferState.DOWNLOADING -> { LinearProgressIndicator(Modifier.fillMaxWidth()); Text("Downloading update…") }
                     ApkTransferState.READY -> Button(onClick = { scope.launch { updates.install() } }, modifier = Modifier.fillMaxWidth()) { Text("Install update") }
-                    ApkTransferState.FAILED -> OutlinedButton(onClick = { scope.launch { updates.prepare(true) } }, modifier = Modifier.fillMaxWidth()) { Text("Retry download (may use mobile data)") }
+                    ApkTransferState.FAILED -> {
+                        Text("Download failed. Retry on Wi-Fi, or explicitly permit mobile data.")
+                        OutlinedButton(onClick = { scope.launch { updates.prepare(retry = true) } }, modifier = Modifier.fillMaxWidth()) { Text("Retry on Wi-Fi only") }
+                        TextButton(onClick = { scope.launch { updates.prepare(manual = true, retry = true) } }, modifier = Modifier.fillMaxWidth()) { Text("Retry using mobile data") }
+                    }
                     ApkTransferState.OFFLINE -> Text("No internet. Waiting for Wi-Fi.")
                     ApkTransferState.INCOMPATIBLE -> Text("This APK does not match the installed app signing certificate or version. Contact KSOL support; do not uninstall or delete your data.", color = MaterialTheme.colorScheme.error)
                     null -> Text("Preparing update…")
