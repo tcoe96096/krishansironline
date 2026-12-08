@@ -38,6 +38,7 @@ import online.krishansir.shared.auth.StudentSessionController
 import online.krishansir.shared.auth.StudentSessionState
 import online.krishansir.shared.auth.TeacherSessionController
 import online.krishansir.shared.auth.TeacherPortal
+import online.krishansir.shared.auth.TeacherWebsiteWorkspace
 import online.krishansir.shared.auth.GoogleBrowserHandoff
 import online.krishansir.shared.dashboard.DashboardOverview
 import online.krishansir.shared.study.StudyLibrary
@@ -151,6 +152,10 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         if (!PublicHomeConfig.resultPilot) null
         else pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentResultClient(config, null, session) } }
     }
+    val pilotNotificationsFactory: ((VerifiedStudentSession) -> StudentNotificationClient)? = remember(pilotConfig) {
+        if (!PublicHomeConfig.noticePilot) null
+        else pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentNotificationClient(config, null, session) } }
+    }
     DisposableEffect(pilotAuth) { onDispose { pilotAuth?.close() } }
     LaunchedEffect(pilotStudent) {
         if (pilotStudent != null) while (true) {
@@ -162,7 +167,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
-    KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
+    KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -275,7 +280,10 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.TEACHER && teacherSession != null) {
                                     TeacherPortal(teacherSession,teacherBrowser)
                                     RegistrationEntry(false)
-                                } else if (page == Destination.STUDENT || page == Destination.TEACHER) {
+                                } else if (page == Destination.TEACHER) {
+                                    TeacherWebsiteWorkspace()
+                                    RegistrationEntry(false)
+                                } else if (page == Destination.STUDENT) {
                                     LoginScreen(student = page == Destination.STUDENT, controller = if (page == Destination.STUDENT) studentSession else null,
                                         browser = if(page == Destination.STUDENT) studentBrowser else null)
                                     val studentState = studentSession?.state?.collectAsState()?.value
@@ -288,7 +296,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         OutlinedButton(onClick = { navigate(Destination.STUDY) }, modifier = Modifier.fillMaxWidth()) { Text("Browse public study material") }
                                         WebsiteResourceLink("Open existing student portal", "https://krishansir.online/student-dashboard/")
                                     }
-                                    if(verifiedStudent || page == Destination.TEACHER) DashboardOverview(
+                                    if(verifiedStudent) DashboardOverview(
                                         student = page == Destination.STUDENT,
                                         openStudy = { navigate(Destination.STUDY) },
                                         openTests = { navigate(Destination.TESTS) },

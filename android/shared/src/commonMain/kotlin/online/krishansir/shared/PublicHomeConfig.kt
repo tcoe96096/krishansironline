@@ -10,6 +10,7 @@ internal object PublicHomeConfig {
     const val key = ""
     const val studentPilot = false
     const val resultPilot = false
+    const val noticePilot = false
 }
 
 internal fun createPublicHomeCatalog(): PublicCatalogClient? =

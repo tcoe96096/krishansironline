@@ -23,6 +23,7 @@ jobs:
           KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           KSOL_STUDENT_PILOT: ${{ vars.KSOL_MOBILE_STUDENT_PILOT }}
           KSOL_RESULT_PILOT: ${{ vars.KSOL_MOBILE_RESULT_PILOT }}
+          KSOL_NOTICE_PILOT: ${{ vars.KSOL_MOBILE_NOTICE_PILOT }}
         run: python3 scripts/configure_mobile_public_home.py
       - name: Validate mobile current affairs generator
         run: python3 scripts/generate_mobile_current_affairs.py --self-test
@@ -65,6 +66,7 @@ jobs:
           KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           KSOL_STUDENT_PILOT: ${{ vars.KSOL_MOBILE_STUDENT_PILOT }}
           KSOL_RESULT_PILOT: ${{ vars.KSOL_MOBILE_RESULT_PILOT }}
+          KSOL_NOTICE_PILOT: ${{ vars.KSOL_MOBILE_NOTICE_PILOT }}
         run: python3 scripts/configure_mobile_public_home.py
       - uses: actions/setup-java@v4
         with:

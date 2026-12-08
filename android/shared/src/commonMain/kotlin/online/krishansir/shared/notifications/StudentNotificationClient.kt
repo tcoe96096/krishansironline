@@ -18,9 +18,13 @@ internal sealed interface NoticeResponse {
 }
 
 /** Student inbox and own read receipts. Server RLS is authoritative for class, schedule and expiry. */
-internal class StudentNotificationClient(private val config: MobileAuthConfig,engine: HttpClientEngine,
+internal class StudentNotificationClient(private val config: MobileAuthConfig,engine: HttpClientEngine?,
     private val session: VerifiedStudentSession) {
-    private val client = HttpClient(engine) {
+    private val client = if (engine != null) HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
+    } else HttpClient {
         expectSuccess = false
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
@@ -46,7 +50,9 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
             parameter("limit",50)
         }
         check(response.status.isSuccess())
-        val rows = Json.parseToJsonElement(response.bodyAsText()).jsonArray
+        val raw = response.bodyAsText()
+        check(raw.length <= 1500000)
+        val rows = Json.parseToJsonElement(raw).jsonArray
         check(rows.size <= 50)
         val notices = rows.map { element ->
             val row = element.jsonObject
