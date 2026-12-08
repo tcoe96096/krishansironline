@@ -66,8 +66,7 @@ ALTER TABLE public.teacher_v2_material_drafts ADD CONSTRAINT teacher_v2_material
 ALTER TABLE public.teacher_v2_material_drafts DROP CONSTRAINT teacher_v2_material_drafts_scope_key_check;
 ALTER TABLE public.teacher_v2_material_reviews ADD CONSTRAINT teacher_v2_material_reviews_dynamic_scope_check CHECK (class_level IN ('6','7','8','9','10','11','12') OR class_level ~ '^exam:[a-z0-9][a-z0-9-]{0,62}$');
 ALTER TABLE public.teacher_v2_material_reviews DROP CONSTRAINT teacher_v2_material_reviews_scope_key_check;
-ALTER TABLE public.teacher_competitive_notes ADD CONSTRAINT teacher_competitive_notes_dynamic_id_check CHECK (exam_id ~ '^[a-z0-9][a-z0-9-]{0,62}
-);
+ALTER TABLE public.teacher_competitive_notes ADD CONSTRAINT teacher_competitive_notes_dynamic_id_check CHECK (exam_id ~ '^[a-z0-9][a-z0-9-]{0,62}$');
 ALTER TABLE public.teacher_competitive_notes DROP CONSTRAINT teacher_competitive_notes_exam_id_check;
 CREATE OR REPLACE FUNCTION public.teacher_v2_admin_edit_application(p_teacher_user_id uuid, p_expected_revision integer, p_profile jsonb, p_qualifications jsonb, p_scopes jsonb, p_reason text, p_submit boolean, p_edit_reason text)
  RETURNS integer
