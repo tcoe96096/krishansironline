@@ -333,7 +333,17 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.NOTIFICATIONS) {
                                     NotificationCenter(studentSession, notificationsFactory) { navigate(Destination.STUDENT) }
                                     PushSettings(pushStore)
-                                    if(notificationsFactory == null) WebsiteResourceLink("Student notifications on website", "https://krishansir.online/student-dashboard/")
+                                    WebsiteResourceLink("Student notifications on website", "https://krishansir.online/student-dashboard/")
+                                    OutlinedCard(Modifier.fillMaxWidth()) {
+                                        Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+                                            Text("Check latest learning updates", style = MaterialTheme.typography.titleMedium)
+                                            Text("Open the live content directly. These links do not represent new push notifications.", style = MaterialTheme.typography.bodySmall)
+                                            OutlinedButton(onClick = { navigate(Destination.TESTS) }, modifier = Modifier.fillMaxWidth()) { Text("Online tests") }
+                                            OutlinedButton(onClick = { navigate(Destination.STUDY) }, modifier = Modifier.fillMaxWidth()) { Text("Study material") }
+                                            OutlinedButton(onClick = { navigate(Destination.CURRENT) }, modifier = Modifier.fillMaxWidth()) { Text("Daily current affairs") }
+                                            OutlinedButton(onClick = { navigate(Destination.RESULTS) }, modifier = Modifier.fillMaxWidth()) { Text("My results and scorecards") }
+                                        }
+                                    }
                                 } else {
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

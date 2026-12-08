@@ -46,16 +46,41 @@ private fun Inbox(api: StudentNotificationClient) {
     var refresh by remember { mutableStateOf(0) }
     var language by remember { mutableStateOf("en") }
     var unreadOnly by remember { mutableStateOf(false) }
+    var sourceFilter by remember { mutableStateOf("all") }
+    var sourceMenu by remember { mutableStateOf(false) }
+    val categories = linkedMapOf("all" to "All updates", "test" to "Online tests",
+        "material" to "Study material", "question" to "Practice questions",
+        "announcements" to "Announcements")
     var opened by remember { mutableStateOf<String?>(null) }
     var marking by remember { mutableStateOf(false) }
     var receiptError by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    LaunchedEffect(api,refresh) { response = null; opened = null; receiptError = false; response = api.load() }
+    // Cancel an in-flight read before recording a receipt; reload after the write.
+    LaunchedEffect(api,refresh,marking) {
+        if (marking) return@LaunchedEffect
+        while (true) {
+            val latest = api.load()
+            response = latest
+            if (latest !is NoticeResponse.Loaded || latest.items.none { it.id == opened }) opened = null
+            delay(60000L)
+        }
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         FilterChip(selected = language=="en",onClick = { language="en" },label = { Text("English") })
         FilterChip(selected = language=="hi",onClick = { language="hi" },label = { Text("हिंदी") })
         OutlinedButton(onClick = { refresh++ }, enabled = !marking) { Text("Refresh") }
     }
+    Box {
+        OutlinedButton(onClick = { sourceMenu = true }) { Text(categories.getValue(sourceFilter)) }
+        DropdownMenu(expanded = sourceMenu, onDismissRequest = { sourceMenu = false }) {
+            categories.forEach { (key,label) ->
+                DropdownMenuItem(text = { Text(label) }, onClick = {
+                    sourceFilter = key; opened = null; sourceMenu = false
+                })
+            }
+        }
+    }
+    Text("Inbox refreshes every minute while open. Device push alerts are not active.",style = MaterialTheme.typography.labelSmall)
     fun localized(value: Map<String,String>) = value[language]?.takeIf { it.isNotBlank() }
         ?: value.values.firstOrNull { it.isNotBlank() }.orEmpty()
     if(receiptError) Text("Read status could not be saved. Reopen the notification to retry.",color = MaterialTheme.colorScheme.error)
@@ -65,7 +90,11 @@ private fun Inbox(api: StudentNotificationClient) {
         is NoticeResponse.Loaded -> {
             Text("Latest "+result.items.size+" · "+result.items.count { !it.read }+" unread")
             FilterChip(selected = unreadOnly,onClick = { unreadOnly = !unreadOnly },label = { Text("Unread only") })
-            val items = result.items.filter { !unreadOnly || !it.read }
+            val items = result.items.filter {
+                val matches = sourceFilter == "all" || it.source == sourceFilter ||
+                    (sourceFilter == "announcements" && it.source in setOf("manual","notice"))
+                matches && (!unreadOnly || !it.read || it.id == opened)
+            }
             if(items.isEmpty()) Text("No notifications to display.")
             items.forEach { item ->
                 ElevatedCard(onClick = {
