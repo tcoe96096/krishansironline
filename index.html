@@ -66,6 +66,11 @@
         zoom: var(--ksol-page-zoom);
       }
       html[data-ksol-page-zoom] { overflow-x: auto !important; }
+      html[data-ksol-page-zoom] body:not(.exam-mode-active) #ksol-main-navigation > div:first-child {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding-inline: 1.25rem;
+      }
       #ksol-page-zoom-controls {
         position: fixed; left: 8px; bottom: max(8px, env(safe-area-inset-bottom));
         z-index: 60; display: none; align-items: center; gap: 3px;
@@ -108,15 +113,15 @@
         var reset = controls.querySelector('[data-reset]');
         function apply() {
           var value = levels[index];
-          if (value === 100) {
-            delete html.dataset.ksolPageZoom;
-            html.style.removeProperty('--ksol-page-zoom');
-            html.style.removeProperty('--ksol-zoom-layout-width');
-          } else {
-            html.style.setProperty('--ksol-zoom-layout-width', html.clientWidth + 'px');
-            html.style.setProperty('--ksol-page-zoom', String(value / 100));
-            html.dataset.ksolPageZoom = 'true';
-          }
+          // Chrome's desktop-site layout viewport may still be only 980px.
+          // Fit a genuine 1280px canvas at the default setting; subsequent
+          // zoom steps scale this same canvas rather than narrowing its layout.
+          var viewportWidth = html.clientWidth;
+          var layoutWidth = Math.max(1280, viewportWidth);
+          var fit = viewportWidth / layoutWidth;
+          html.style.setProperty('--ksol-zoom-layout-width', layoutWidth + 'px');
+          html.style.setProperty('--ksol-page-zoom', String(fit * value / 100));
+          html.dataset.ksolPageZoom = 'true';
           reset.firstElementChild.textContent = value + '%';
           out.disabled = index === 0;
           inside.disabled = index === levels.length - 1;
@@ -129,7 +134,7 @@
           apply();
         });
         window.addEventListener('resize', function () {
-          if (levels[index] !== 100) apply();
+          apply();
         }, { passive: true });
         apply();
       })();
