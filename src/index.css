@@ -289,3 +289,31 @@ html[data-ksol-desktop-fit] {
     aspect-ratio: 1920 / 900 !important;
   }
 }
+
+/* Match the existing desktop poster sizing on native narrow desktop-site view. */
+@media (960px <= width < 1024px) {
+  :where(html[data-ksol-desktop-fit]) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) {
+    box-sizing: border-box;
+    width: auto !important;
+    max-width: 80rem !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  :where(html[data-ksol-desktop-fit]) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div,
+  :where(html[data-ksol-desktop-fit]) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  :where(html[data-ksol-desktop-fit]) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
+    aspect-ratio: 1920 / 900 !important;
+  }
+}
