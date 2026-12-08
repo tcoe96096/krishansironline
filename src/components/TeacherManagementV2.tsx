@@ -1,10 +1,11 @@
+import {useTeacherExamMaster} from './TeacherExamMaster';
 import {teacherBetaEnabled,teacherAdvancedEnabled,teacherPhotoUiEnabled,teacherResumeUiEnabled} from '../lib/teacherBetaFlags';
 import {TeacherPrivatePhotoV2} from './TeacherPrivatePhotoV2';
 import {TeacherPrivateResumeV2} from './TeacherPrivateResumeV2';
 import React,{useEffect,useState,useRef} from 'react';
 import {useAuth} from '../context/AuthContext';
 import {teacherCall,saveTeacherApplication,type TeacherSnapshot} from '../services/teacherManagement';
-import {TEACHER_CLASSES,TEACHER_EXAMS,teacherScopeLabel,TEACHER_SUBJECTS,TEACHER_WORK_TYPES,type TeacherAssignmentInput,type TeacherQualificationInput} from '../lib/teacherManagementValidation';
+import {TEACHER_CLASSES,teacherScopeLabel,TEACHER_SUBJECTS,TEACHER_WORK_TYPES,type TeacherAssignmentInput,type TeacherQualificationInput} from '../lib/teacherManagementValidation';
 import {isOwnTeacherSnapshot} from '../lib/teacherSnapshotValidation';
 
 const field='w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100';
@@ -14,18 +15,19 @@ function ScopeSlide({label,on,disabled=false,onToggle}:{label:string;on:boolean;
  <span className="min-w-0 break-words">{label}</span><span aria-hidden="true" className={'relative h-5 w-9 shrink-0 rounded-full transition-colors motion-reduce:transition-none '+(on?'bg-indigo-600':'bg-slate-300')}><span className={'absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform motion-reduce:transition-none '+(on?'translate-x-4':'translate-x-0')}/></span></button>;
 }
 function TeacherScopeSlides({value,onChange,allowAnalytics,allowAdvanced}:{value:TeacherAssignmentInput[];onChange:(v:TeacherAssignmentInput[])=>void;allowAnalytics:boolean;allowAdvanced:boolean}){
+ const examMaster=useTeacherExamMaster();
  const [classes,setClasses]=useState<string[]>([]),[subjects,setSubjects]=useState<string[]>([]),[works,setWorks]=useState<string[]>([]),[search,setSearch]=useState('');
  const allowed=TEACHER_WORK_TYPES.filter(t=>t==='materials.draft'||(t==='result.review'?allowAnalytics:teacherAdvancedEnabled&&allowAdvanced));
  const enabledWorks=works.filter(w=>allowed.some(t=>t===w));
  const keyOf=(x:TeacherAssignmentInput)=>JSON.stringify([x.classLevel,x.subject,x.workType]);
  const existing=new Set(value.map(keyOf));
- const additions=classes.flatMap(classLevel=>subjects.flatMap(subject=>enabledWorks.map(workType=>({classLevel,subject,workType})))).filter(x=>!existing.has(keyOf(x)));
+ const additions=classes.filter(c=>TEACHER_CLASSES.some(x=>x===c)||examMaster.active.some(e=>e.id===c)).flatMap(classLevel=>subjects.flatMap(subject=>enabledWorks.map(workType=>({classLevel,subject,workType})))).filter(x=>!existing.has(keyOf(x)));
  const toggle=(list:string[],item:string)=>list.includes(item)?list.filter(x=>x!==item):[...list,item];
  const groups=Array.from(new Set(value.map(x=>JSON.stringify([x.classLevel,x.subject]))));
  return <fieldset className="min-w-0 space-y-3 rounded-xl border border-indigo-100 bg-indigo-50/30 p-3"><legend className="px-1 text-sm font-bold text-indigo-950">Classes, subjects and work</legend>
  <p className="text-xs text-slate-600">Turn on the classes, subjects and work types you want, then add the selected combinations. Saved requests below can be switched off individually.</p>
  <section aria-label="Class selection"><h4 className="mb-2 text-sm font-bold text-indigo-950">1. Select classes <span className="font-normal text-slate-500">({classes.length})</span></h4><div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{TEACHER_CLASSES.map(c=><ScopeSlide key={c} label={'Class '+c} on={classes.includes(c)} onToggle={()=>setClasses(v=>toggle(v,c))}/>)}</div></section>
- <section aria-label="Competitive exam selection"><h4 className="mb-2 text-sm font-bold text-indigo-950">Competitive Exams</h4><div className="grid gap-2 sm:grid-cols-2">{TEACHER_EXAMS.map(e=><ScopeSlide key={e.id} label={e.label} on={classes.includes(e.id)} onToggle={()=>setClasses(v=>toggle(v,e.id))}/>)}</div></section>
+ <section aria-label="Competitive exam selection"><h4 className="mb-2 text-sm font-bold text-indigo-950">Competitive Exams</h4>{examMaster.error&&<p role="status" className="text-xs text-red-700">{examMaster.error}</p>}<div className="grid gap-2 sm:grid-cols-2">{examMaster.active.map(e=><ScopeSlide key={e.id} label={e.label} on={classes.includes(e.id)} onToggle={()=>setClasses(v=>toggle(v,e.id))}/>)}</div></section>
  <section aria-label="Subject selection"><h4 className="mb-2 text-sm font-bold text-indigo-950">2. Select subjects <span className="font-normal text-slate-500">({subjects.length})</span></h4><input aria-label="Search subjects" className="mb-2 w-full rounded-lg border border-indigo-100 bg-white px-3 py-2 text-sm" placeholder="Search subject…" value={search} onChange={e=>setSearch(e.target.value)}/><div className="grid max-h-60 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">{TEACHER_SUBJECTS.filter(t=>t.toLowerCase().includes(search.trim().toLowerCase())).map(t=><ScopeSlide key={t} label={t} on={subjects.includes(t)} onToggle={()=>setSubjects(v=>toggle(v,t))}/>)}</div>{subjects.length>0&&<p className="mt-2 break-words text-xs text-indigo-800">Selected: {subjects.join(', ')}</p>}</section>
  <section aria-label="Work selection"><h4 className="mb-2 text-sm font-bold text-indigo-950">3. Select work <span className="font-normal text-slate-500">({enabledWorks.length})</span></h4><div className="grid gap-2 sm:grid-cols-2">{TEACHER_WORK_TYPES.map(t=><ScopeSlide key={t} label={workLabels[t]+(allowed.includes(t)?'':' — unavailable')} on={enabledWorks.includes(t)} disabled={!allowed.includes(t)} onToggle={()=>setWorks(v=>toggle(v,t))}/>)}</div></section>
  <div className="flex flex-wrap items-center gap-2"><button type="button" disabled={!additions.length||value.length+additions.length>60} onClick={()=>{if(additions.length&&value.length+additions.length<=60){onChange([...value,...additions]);setClasses([]);setSubjects([]);setWorks([]);setSearch('');}}} className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-45">Add selected scopes</button><button type="button" onClick={()=>{setClasses([]);setSubjects([]);setWorks([]);setSearch('');}} className="rounded-lg border bg-white px-3 py-2 text-xs font-semibold">Clear selection</button><p role="status" className="text-xs text-slate-600">{additions.length} new combinations · {value.length}/60 requested{value.length+additions.length>60?' — limit exceeded':''}</p></div>
@@ -33,13 +35,14 @@ function TeacherScopeSlides({value,onChange,allowAnalytics,allowAdvanced}:{value
  <p className="text-xs text-slate-600">These are application requests only. They do not grant access. Save the form to persist your changes; Super Admin approval remains required.</p></fieldset>;
 }
 export function TeacherScopeEditor({value,onChange,allowAnalytics=false,allowAdvanced=false,compact=false,slideStyle=false}:{value:TeacherAssignmentInput[];onChange:(v:TeacherAssignmentInput[])=>void;allowAnalytics?:boolean;allowAdvanced?:boolean;compact?:boolean;slideStyle?:boolean}){
+ const examMaster=useTeacherExamMaster(!slideStyle&&!compact);
  const [level,setLevel]=useState('10'),[subject,setSubject]=useState('History'),[work,setWork]=useState('materials.draft');
  // The analytics selection is independently controlled by both the frontend and
  // the server-owned capability; enabling analytics never grants assessment editing.
  const permittedWorkTypes=TEACHER_WORK_TYPES.filter(type=>type==='materials.draft'||(type==='result.review'?allowAnalytics:teacherAdvancedEnabled&&allowAdvanced));
  if(slideStyle||compact)return <TeacherScopeSlides value={value} onChange={onChange} allowAnalytics={allowAnalytics} allowAdvanced={allowAdvanced}/>;
  return <fieldset className="space-y-2"><legend>{permittedWorkTypes.length>1?'Classes, subjects and work':'Classes and subjects'}</legend><div className="grid gap-2 sm:grid-cols-3">
- <select aria-label="Assignment class" className={field} value={level} onChange={e=>setLevel(e.target.value)}>{TEACHER_CLASSES.map(x=><option key={x}>{x}</option>)}<optgroup label="Competitive Exams">{TEACHER_EXAMS.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}</optgroup></select>
+ <select aria-label="Assignment class" className={field} value={level} onChange={e=>setLevel(e.target.value)}>{TEACHER_CLASSES.map(x=><option key={x}>{x}</option>)}<optgroup label="Competitive Exams">{examMaster.active.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}</optgroup></select>
  <select aria-label="Assignment subject" className={field} value={subject} onChange={e=>setSubject(e.target.value)}>{TEACHER_SUBJECTS.map(x=><option key={x}>{x}</option>)}</select>
  {permittedWorkTypes.length>1&&<select aria-label="Assignment work" className={field} value={permittedWorkTypes.includes(work as typeof permittedWorkTypes[number])?work:'materials.draft'} onChange={e=>setWork(e.target.value)}>{permittedWorkTypes.map(x=><option key={x}>{x}</option>)}</select>}</div>
  <button type="button" className="rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50" disabled={value.length>=60} onClick={()=>{const selectedWork=permittedWorkTypes.includes(work as typeof permittedWorkTypes[number])?work:'materials.draft';if(!value.some(x=>x.classLevel===level&&x.subject===subject&&x.workType===selectedWork))onChange([...value,{classLevel:level,subject,workType:selectedWork}]);}}>Add scope</button>
