@@ -5,6 +5,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import online.krishansir.shared.KsolSpace
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -15,7 +17,9 @@ import kotlinx.coroutines.launch
 internal fun LoginScreen(student: Boolean, controller: StudentSessionController? = null, browser: GoogleBrowserHandoff? = null) {
     var identifier by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    OutlinedCard(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+      Column(Modifier.padding(KsolSpace.lg), verticalArrangement = Arrangement.spacedBy(KsolSpace.md)) {
+        Text("SECURE ACCOUNT", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
         Text(if (student) "Student login" else "Teacher login", style = MaterialTheme.typography.titleLarge)
         if (student && controller != null) {
             BoundStudentLogin(controller,browser)
@@ -36,6 +40,7 @@ internal fun LoginScreen(student: Boolean, controller: StudentSessionController?
                 style = MaterialTheme.typography.bodySmall)
         }
         if(browser == null || controller == null || !student) Text("Google sign-in is not enabled.", style = MaterialTheme.typography.bodySmall)
+      }
     }
 }
 
@@ -57,8 +62,10 @@ private fun BoundStudentLogin(controller: StudentSessionController, browser: Goo
         }
     }
     if (state == StudentSessionState.SignedIn) {
-        Text("Student account verified.")
-        Text("Use the available learning modules from your dashboard.")
+        Surface(color = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+            Text("Student account verified", modifier = Modifier.padding(KsolSpace.md), style = MaterialTheme.typography.titleMedium)
+        }
+        Text("Use the available learning modules from your dashboard.", style = MaterialTheme.typography.bodyMedium)
         OutlinedButton(
             enabled = !busy,
             modifier = Modifier.fillMaxWidth(),
