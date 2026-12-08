@@ -115,6 +115,34 @@ internal class StudentAuthClient(
         }
     }
 
+    /** Recheck the existing token and exact active profile before restoring protected access. */
+    suspend fun revalidate(session: VerifiedStudentSession): Boolean {
+        if (session.isExpired()) return false
+        return try {
+            val identity = client.get(config.projectUrl + "/auth/v1/user") {
+                header("apikey", config.publishableKey)
+                bearerAuth(session.accessToken)
+            }
+            if (!identity.status.isSuccess()) return false
+            if (Json.parseToJsonElement(identity.bodyAsText()).jsonObject["id"]?.jsonPrimitive?.contentOrNull != session.userId) return false
+            val profile = client.get(config.projectUrl + "/rest/v1/student_profiles") {
+                parameter("select", "user_id,approval_status,account_status,deleted_at")
+                parameter("user_id", "eq.${session.userId}")
+                parameter("limit", "2")
+                header("apikey", config.publishableKey)
+                bearerAuth(session.accessToken)
+            }
+            if (!profile.status.isSuccess()) return false
+            val row = Json.parseToJsonElement(profile.bodyAsText()).jsonArray.singleOrNull()?.jsonObject ?: return false
+            row["user_id"]?.jsonPrimitive?.contentOrNull == session.userId &&
+                row["deleted_at"] == JsonNull &&
+                StudentLoginContract.isActive(row["approval_status"]?.jsonPrimitive?.contentOrNull,
+                    row["account_status"]?.jsonPrimitive?.contentOrNull, null) &&
+                !session.isExpired()
+        } catch (e: CancellationException) { throw e }
+          catch (_: Exception) { false }
+    }
+
     suspend fun signOut(session: VerifiedStudentSession): Boolean = revoke(session.accessToken)
 
     private suspend fun revoke(token: String): Boolean = try {

@@ -97,6 +97,18 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
         if (current.isExpired()) { clearSession(); null } else current
     }
 
+    /** Explicit server revalidation; failure removes local access before revocation. */
+    suspend fun refresh(): Boolean = lock.withLock {
+        val current = session ?: return@withLock false
+        try {
+            if (auth.revalidate(current)) true
+            else { clearSession(); false }
+        } catch (e: CancellationException) {
+            clearSession()
+            throw e
+        }
+    }
+
     suspend fun signOut(): Boolean = lock.withLock { clearSession() }
 
     private suspend fun clearSession(): Boolean {

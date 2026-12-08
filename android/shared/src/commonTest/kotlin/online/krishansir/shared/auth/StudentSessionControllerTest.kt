@@ -37,6 +37,31 @@ class StudentSessionControllerTest {
         } finally { client.close() }
     }
 
+    @Test fun refreshRejectsSuspendedStudentAndInvalidatesHandle() = runTest {
+        var active = true
+        var logouts = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> respond("""{"access_token":"fixture","expires_in":3600,"user":{"id":"$id"}}""")
+                "/auth/v1/user" -> respond("""{"id":"$id"}""")
+                "/rest/v1/student_profiles" -> respond("""[{"user_id":"$id","approval_status":"approved","account_status":"${if (active) "active" else "suspended"}","deleted_at":null}]""")
+                "/auth/v1/logout" -> { logouts++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client)
+            controller.signIn("9876543210", "fixture")
+            val handle = assertNotNull(controller.verifiedSession())
+            assertTrue(controller.refresh())
+            active = false
+            assertFalse(controller.refresh())
+            assertTrue(handle.isExpired())
+            assertFalse(controller.hasUnexpiredSession())
+            assertEquals(1, logouts)
+        } finally { client.close() }
+    }
+
     @Test fun missingExpiryFailsClosed() = runTest {
         var revoked = false
         val client = StudentAuthClient(config, MockEngine { request ->
