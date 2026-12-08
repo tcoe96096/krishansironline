@@ -12,10 +12,14 @@
         var view = params.get('view');
         var desktopAgent = !/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
         var platform = (navigator.userAgentData && navigator.userAgentData.platform) || '';
-        var phoneOrTablet = navigator.maxTouchPoints > 0 &&
-          matchMedia('(pointer: coarse)').matches &&
-          !matchMedia('(any-pointer: fine)').matches &&
-          !/Windows/i.test(platform || navigator.platform || '');
+        // Desktop-site UA can hide Android, so retain the touch/small-screen
+        // signal even if an external mouse is connected. Real PCs retain
+        // their browser's native page zoom and touchscreen pinch zoom.
+        var mobilePlatform = /Android|iOS/i.test(platform) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        var computerPlatform = /Windows|Win32|Win64/i.test(platform + ' ' + (navigator.platform || ''));
+        var phoneOrTablet = navigator.maxTouchPoints > 0 && !computerPlatform &&
+          (mobilePlatform || Math.min(screen.width, screen.height) < 800 ||
+           (matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches));
         if (phoneOrTablet && (view === 'desktop' || (view !== 'mobile' && desktopAgent))) {
           document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280, user-scalable=yes, minimum-scale=0.1, maximum-scale=5.0');
           document.documentElement.dataset.ksolDesktopFit = 'true';
