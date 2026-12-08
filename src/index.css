@@ -2,8 +2,6 @@
 @import "tailwindcss";
 
 @theme {
-  /* Android Chrome Desktop Site can use a 980px virtual viewport. */
-  --breakpoint-lg: 60rem;
   --font-sans: 'Poppins', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: 'Poppins', 'Noto Sans Devanagari', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
@@ -190,7 +188,7 @@ body.exam-mode-active .sticky[aria-label="Live examination status"] { top: 0 !im
    carousel inside the same viewport, even when a published visual edit
    has supplied a fixed desktop width. Preserve desktop and admin layouts. */
 /* Do not clip the browser's desktop canvas or its horizontal zoom/pan. */
-@media (max-width: 959px) {
+@media (max-width: 959px) and (pointer: coarse) {
   html:not([data-ksol-desktop-fit]):has(#root > div > main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) {
     overflow-x: clip;
   }
@@ -200,7 +198,7 @@ html[data-ksol-desktop-fit] {
   text-size-adjust: 100%;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px) and (pointer: coarse) {
   #root:has(> div > main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])),
   #root > div:has(> main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) {
     width: 100%;
@@ -253,8 +251,8 @@ html[data-ksol-desktop-fit] {
  
 /* Compact desktop navigation: all primary links remain visible at 960–1023px,
    including the 980px Android Chrome desktop viewport. Keep submenus intact. */
-@media (min-width: 960px) and (max-width: 1023px) {
-  #ksol-main-navigation > div:first-child {
+@media (min-width: 960px) and (max-width: 1023px) and (pointer: coarse) {
+  html[data-ksol-desktop-fit] #ksol-main-navigation > div:first-child {
     flex-wrap: wrap;
     justify-content: center;
     padding-inline: .5rem;
