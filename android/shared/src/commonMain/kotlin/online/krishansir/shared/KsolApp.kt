@@ -232,6 +232,26 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
             else selected = parentDestination(page).name
         }
     }
+    val noticeAuth = studentSession?.state?.collectAsState()?.value
+    var latestUnread by remember(studentSession, notificationsFactory, noticeAuth, page == Destination.NOTIFICATIONS) {
+        mutableStateOf<Int?>(null)
+    }
+    LaunchedEffect(studentSession, notificationsFactory, noticeAuth, page == Destination.NOTIFICATIONS) {
+        if (studentSession == null || notificationsFactory == null ||
+            noticeAuth != StudentSessionState.SignedIn || page == Destination.NOTIFICATIONS) return@LaunchedEffect
+        val session = studentSession.verifiedSession() ?: return@LaunchedEffect
+        val api = notificationsFactory(session)
+        try {
+            while (!session.isExpired()) {
+                latestUnread = api.latestUnreadCount()
+                kotlinx.coroutines.delay(60000L)
+            }
+        } finally {
+            latestUnread = null
+            api.close()
+        }
+    }
+    val displayedUnread = latestUnread.takeIf { noticeAuth == StudentSessionState.SignedIn }
     val appUpdates = rememberAndroidUpdates(androidVersionCode, androidApkTransfer)
     KsolTheme(darkMode = dark) {
         AndroidUpdatePrompt(appUpdates, !drawer.isOpen && (page == Destination.HOME || page == Destination.PROFILE || page == Destination.SETTINGS))
@@ -274,9 +294,14 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                         titleContentColor = Color.White, navigationIconContentColor = Color.White,
                         actionIconContentColor = Color.White),
                     actions = {
-                        IconButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.semantics { contentDescription = "Notifications" }) {
+                        IconButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.semantics {
+                            contentDescription = if (displayedUnread != null) "Notifications, $displayedUnread unread in latest 50" else "Notifications"
+                        }) {
                             Box(Modifier.size(KsolSpace.touch), contentAlignment = Alignment.Center) {
-                                NavIcon(Destination.NOTIFICATIONS)
+                                BadgedBox(badge = {
+                                    if (displayedUnread != null && displayedUnread > 0)
+                                        Badge { Text(displayedUnread.toString()) }
+                                }) { NavIcon(Destination.NOTIFICATIONS) }
                             }
                         }
                     },

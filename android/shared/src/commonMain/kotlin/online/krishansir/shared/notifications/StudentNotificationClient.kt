@@ -89,6 +89,45 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
         NoticeResponse.Loaded(notices.map { it.copy(read = it.id in readIds) })
     } catch(e: CancellationException) { throw e }
       catch(_: Exception) { NoticeResponse.Unavailable }
+    /** Latest 50 visible notifications only. No title/body transfer for the top-bar badge. */
+    suspend fun latestUnreadCount(): Int? = try {
+        val response = client.get(config.projectUrl + "/rest/v1/student_notifications") {
+            auth()
+            parameter("select", "id")
+            parameter("order", "published_at.desc,id.asc")
+            parameter("limit", 50)
+        }
+        check(response.status.isSuccess())
+        val raw = response.bodyAsText()
+        check(raw.length <= 16000)
+        val rows = Json.parseToJsonElement(raw).jsonArray
+        check(rows.size <= 50)
+        val ids = rows.map { it.jsonObject.text("id", 36) }
+        check(ids.distinct().size == ids.size && ids.all { TeacherAccessContract.uuid.matches(it) })
+        val reads = if (ids.isEmpty()) emptySet() else {
+            val receipts = client.get(config.projectUrl + "/rest/v1/student_notification_reads") {
+                auth()
+                parameter("select", "notification_id,student_id")
+                parameter("student_id", "eq." + session.userId)
+                parameter("notification_id", "in.(" + ids.joinToString(",") + ")")
+                parameter("limit", 50)
+            }
+            check(receipts.status.isSuccess())
+            val receiptBody = receipts.bodyAsText()
+            check(receiptBody.length <= 16000)
+            val records = Json.parseToJsonElement(receiptBody).jsonArray
+            check(records.size <= ids.size)
+            records.map { record ->
+                val row = record.jsonObject
+                check(row.text("student_id", 36) == session.userId)
+                row.text("notification_id", 36).also { check(it in ids) }
+            }.toSet().also { check(it.size == records.size) }
+        }
+        check(!session.isExpired())
+        ids.size - reads.size
+    } catch (e: CancellationException) { throw e }
+      catch (_: Exception) { null }
+
     /** Insert only after a fresh RLS-filtered visibility check; keep original receipt time. */
     suspend fun markRead(noticeId: String): Boolean {
         return try {

@@ -88,7 +88,7 @@ private fun Inbox(api: StudentNotificationClient) {
         null -> CircularProgressIndicator()
         NoticeResponse.Unavailable -> Text("Notifications unavailable. Refresh to retry.")
         is NoticeResponse.Loaded -> {
-            Text("Latest "+result.items.size+" · "+result.items.count { !it.read }+" unread")
+            Text("Latest "+result.items.size+" · "+result.items.count { !it.read }+" unread in this list")
             FilterChip(selected = unreadOnly,onClick = { unreadOnly = !unreadOnly },label = { Text("Unread only") })
             val items = result.items.filter {
                 val matches = sourceFilter == "all" || it.source == sourceFilter ||
