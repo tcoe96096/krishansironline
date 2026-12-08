@@ -103,6 +103,25 @@ jobs:
           python3 scripts/generate_mobile_current_affairs.py --self-test
           python3 scripts/generate_mobile_current_affairs.py --output dist/mobile-data/current-affairs
 
+      - name: Install release browser checker
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ksol-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/ksol-browser/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Required browser release gate (built production artifact)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4189 --bind 127.0.0.1 --directory dist >/tmp/ksol-release-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4189/ >/dev/null; then break; fi
+            sleep 1
+          done
+          export KSOL_PLAYWRIGHT_DIR="$RUNNER_TEMP/ksol-browser"
+          node scripts/production-browser-release-gate.mjs http://127.0.0.1:4189 --artifact
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
@@ -121,3 +140,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify-live:
+    name: Verify deployed public pages in browser
+    runs-on: ubuntu-latest
+    needs: deploy
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install release browser checker
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ksol-browser" --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/ksol-browser/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Verify live website (guest, no data mutations)
+        run: |
+          export KSOL_PLAYWRIGHT_DIR="$RUNNER_TEMP/ksol-browser"
+          node scripts/production-browser-release-gate.mjs https://krishansir.online --live
