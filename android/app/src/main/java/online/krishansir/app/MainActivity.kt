@@ -13,11 +13,13 @@ class MainActivity : ComponentActivity() {
         val pdfRasterizer = AndroidPdfRasterizer(applicationContext)
         val pdfExporter = AndroidPdfExporter(this)
         val pushStore = AndroidPushPreferenceStore(applicationContext)
+        @Suppress("DEPRECATION")
+        val installedVersion = packageManager.getPackageInfo(packageName, 0).versionCode
         setContent {
             var canNavigateBack by remember { mutableStateOf(false) }
             var backRequest by remember { mutableIntStateOf(0) }
             BackHandler(enabled = canNavigateBack) { backRequest++ }
-            KsolApp(onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore)
+            KsolApp(onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion)
         }
     }
 }

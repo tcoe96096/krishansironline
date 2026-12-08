@@ -1,0 +1,67 @@
+name: Publish signed KSOL Android test release
+on:
+  push:
+    tags: ['android-v*']
+permissions:
+  contents: write
+concurrency:
+  group: ksol-android-publish
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require final approved branding and release version
+        run: |
+          test -f android/branding/launcher.png
+          test -f android/branding/badge.png
+          python3 scripts/prepare_mobile_branding.py
+          [[ "$GITHUB_REF_NAME" =~ ^android-v([1-9][0-9]{0,8})$ ]]
+          code="${BASH_REMATCH[1]}"
+          [[ "$code" -gt 2 ]]
+          echo "KSOL_VERSION_CODE=$code" >> "$GITHUB_ENV"
+      - name: Configure read-only public website source
+        env:
+          KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
+          KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: python3 scripts/configure_mobile_public_home.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platforms;android-35 build-tools;35.0.0
+          accept-android-sdk-licenses: true
+      - name: Build and validate unsigned release
+        run: gradle -p android :app:assembleRelease :app:lintRelease :shared:testDebugUnitTest -PksolVersionCode="$KSOL_VERSION_CODE" -PksolVersionName="0.2.$KSOL_VERSION_CODE" --no-daemon
+      - name: Sign with owner-managed persistent key
+        env:
+          KEYSTORE_B64: ${{ secrets.KSOL_ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KSOL_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KSOL_ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KSOL_ANDROID_KEY_PASSWORD }}
+          EXPECTED_CERT: ${{ vars.KSOL_ANDROID_SIGNER_SHA256 }}
+        run: |
+          set -euo pipefail
+          test -n "$KEYSTORE_B64" && test -n "$KS_PASS" && test -n "$KEY_ALIAS" && test -n "$KEY_PASS"
+          [[ "$EXPECTED_CERT" =~ ^[a-fA-F0-9]{64}$ ]]
+          umask 077
+          keystore="$RUNNER_TEMP/ksol-release.jks"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keystore"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/zipalign" -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/KSOL-aligned.apk"
+          "$tools/apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out KSOL.apk "$RUNNER_TEMP/KSOL-aligned.apk"
+          cert=$("$tools/apksigner" verify --print-certs KSOL.apk | awk '/Signer #1 certificate SHA-256 digest:/ {print $NF}')
+          test "${cert,,}" = "${EXPECTED_CERT,,}"
+      - name: Publish verified APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" KSOL.apk --verify-tag --prerelease --title "KSOL Android test build $KSOL_VERSION_CODE" --notes "Signed test APK. Install only if the signing certificate matches your existing KSOL installation."

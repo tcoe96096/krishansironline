@@ -10,8 +10,8 @@ android {
         applicationId = "online.krishansir.app"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = providers.gradleProperty("ksolVersionCode").orNull?.toInt() ?: 2
+        versionName = providers.gradleProperty("ksolVersionName").orNull ?: "0.2.0"
     }
     buildFeatures { compose = true }
     compileOptions {
