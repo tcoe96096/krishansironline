@@ -28,6 +28,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalUriHandler
 import kotlinx.coroutines.launch
 import online.krishansir.shared.auth.LoginScreen
 import online.krishansir.shared.auth.RegistrationEntry
@@ -448,6 +449,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
 private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate: (Destination) -> Unit,
     openClass: (String) -> Unit, openExam: (String) -> Unit) {
     var expanded by rememberSaveable { mutableStateOf("") }
+    val uri = LocalUriHandler.current
+    var websiteFailed by remember { mutableStateOf(false) }
     val scheme = MaterialTheme.colorScheme
     ModalDrawerSheet(modifier = Modifier.widthIn(max = 310.dp), drawerContainerColor = scheme.surface) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(KsolSpace.sm),
@@ -504,7 +507,18 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
                 item("Competitive preparation") { navigate(Destination.COMPETITIVE) }
             }
             section("Current Affairs", Destination.CURRENT) {
-                item("Daily updates & monthly archive") { navigate(Destination.CURRENT) }
+                item("In-app news archive") { navigate(Destination.CURRENT) }
+                listOf("daily" to "Daily", "weekly" to "Weekly", "monthly" to "Monthly",
+                    "quarterly" to "Quarterly", "halfyearly" to "Half-yearly", "yearly" to "Yearly").forEach { (sectionKey, title) ->
+                    item("$title • website") {
+                        websiteFailed = runCatching {
+                            uri.openUri("https://krishansir.online/current-affairs/?section=" + sectionKey)
+                        }.isFailure
+                        if (!websiteFailed) close()
+                    }
+                }
+                if (websiteFailed) Text("Could not open the official website. Please retry.",
+                    style = MaterialTheme.typography.bodySmall, color = scheme.error)
             }
             section("My Account", Destination.PROFILE) {
                 item("Student Portal") { navigate(Destination.STUDENT) }

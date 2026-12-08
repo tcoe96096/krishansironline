@@ -1,6 +1,11 @@
 package online.krishansir.shared.catalog
 
 import io.ktor.client.HttpClient
+import io.ktor.client.statement.bodyAsChannel
+import io.ktor.utils.io.readRemaining
+import kotlinx.io.readByteArray
+import online.krishansir.shared.boundedPosterJpeg
+import online.krishansir.shared.study.PageImagePolicy
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.*
@@ -21,7 +26,19 @@ internal sealed interface CatalogResult<out T> {
 
 internal data class HomePoster(val id: String, val title: String, val image: String, val href: String?)
 internal data class HomePosterFeed(val posters: List<HomePoster>, val autoPlay: Boolean, val seconds: Int)
-internal data class HomeHeadline(val id: String, val title: String, val date: String, val source: String)
+internal data class HomeHeadline(val id: String, val title: String, val date: String, val source: String, val imageUrl: String? = null)
+
+private val headlinePhotoHosts = setOf("pib.gov.in", "www.pib.gov.in", "static.pib.gov.in",
+    "newsonair.gov.in", "www.newsonair.gov.in", "rbi.org.in", "www.rbi.org.in",
+    "website.rbi.org.in", "rbidocs.rbi.org.in")
+
+private fun safeHeadlinePhoto(value: String?): String? = value?.takeIf { it.length <= 2048 }?.let {
+    runCatching {
+        val url = Url(it)
+        url.toString().takeIf { url.protocol == URLProtocol.HTTPS && url.port == 443 &&
+            url.host in headlinePhotoHosts && url.user == null && url.password == null }
+    }.getOrNull()
+}
 
 internal class PublicCatalogClient(private val config: MobileAuthConfig, engine: HttpClientEngine? = null) {
     private val client = if (engine != null) HttpClient(engine) {
@@ -139,10 +156,28 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
             val row = entry as? JsonObject ?: return@mapNotNull null
             val title = row["title"] as? JsonObject ?: return@mapNotNull null
             HomeHeadline(row.text("id") ?: return@mapNotNull null, title.text("en") ?: title.text("hi") ?: return@mapNotNull null,
-                row.text("date") ?: return@mapNotNull null, row.text("source") ?: "")
+                row.text("date") ?: return@mapNotNull null, row.text("source") ?: "",
+                safeHeadlinePhoto((row["imageUrl"] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull))
         }
     } catch(e: CancellationException) { throw e }
       catch(_: Exception) { null }
+
+    /** Public editorial images only. No redirects, credentials, disk storage or unbounded download. */
+    suspend fun headlinePhoto(item: HomeHeadline): ByteArray? = try {
+        val url = safeHeadlinePhoto(item.imageUrl) ?: return null
+        client.prepareGet(url).execute { response ->
+            if (!response.status.isSuccess()) return@execute null
+            if ((response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) > 786432L) return@execute null
+            val mime = response.contentType()?.withoutParameters()?.toString()
+            if (mime != "image/jpeg" && mime != "image/png") return@execute null
+            val bytes = response.bodyAsChannel().readRemaining(786433L).readByteArray()
+            if (bytes.size > 786432) null
+            else if (mime == "image/jpeg" && boundedPosterJpeg(bytes, 786432)) bytes
+            else if (mime == "image/png" && PageImagePolicy.accepts(bytes)) bytes
+            else null
+        }
+    } catch (e: CancellationException) { throw e }
+      catch (_: Exception) { null }
 
     fun close() = client.close()
 }

@@ -31,8 +31,8 @@ import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 
 /** Reject unexpectedly large JPEG dimensions before passing bytes to the image decoder. */
-internal fun boundedPosterJpeg(bytes: ByteArray): Boolean {
-    if (bytes.size !in 4..135000 || (bytes[0].toInt() and 255) != 255 || (bytes[1].toInt() and 255) != 216) return false
+internal fun boundedPosterJpeg(bytes: ByteArray, maxBytes: Int = 135000): Boolean {
+    if (bytes.size !in 4..maxBytes || (bytes[0].toInt() and 255) != 255 || (bytes[1].toInt() and 255) != 216) return false
     fun u(i: Int) = bytes[i].toInt() and 255
     fun word(i: Int) = u(i)*256 + u(i+1)
     var pos = 2
@@ -140,11 +140,35 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
         key(news.map { it.id }) {
             ShowcasePager("Latest news", news.size, 7, true, 16f/9f) { i ->
                 val item = news[i]
-                Column(Modifier.fillMaxSize().padding(KsolSpace.lg), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
-                    Text(item.date + " · " + item.source, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, maxLines = 2)
-                    Text(item.title, style = MaterialTheme.typography.titleMedium, maxLines = 4)
-                    Spacer(Modifier.weight(1f))
-                    TextButton(onClick = openNews) { Text("Current affairs") }
+                val photo by produceState<ImageBitmap?>(null, item.id, item.imageUrl, catalog, headlinesStale) {
+                    value = null
+                    if (!headlinesStale) {
+                        val bytes = catalog.headlinePhoto(item)
+                        if (bytes != null) value = withContext(Dispatchers.Default) {
+                            runCatching { bytes.decodeToImageBitmap() }.getOrNull()
+                        }
+                    }
+                }
+                val image = photo
+                if (image != null) {
+                    Image(image, item.title, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                    Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
+                        color = Color(0xE61C142A), contentColor = Color.White) {
+                        Column(Modifier.padding(KsolSpace.sm), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(item.date + " · " + item.source, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                            Text(item.title, style = MaterialTheme.typography.titleMedium, maxLines = 3)
+                            TextButton(onClick = openNews, colors = ButtonDefaults.textButtonColors(contentColor = Color(0xFFFFDCC8))) {
+                                Text("Current affairs ›")
+                            }
+                        }
+                    }
+                } else {
+                    Column(Modifier.fillMaxSize().padding(KsolSpace.lg), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+                        Text(item.date + " · " + item.source, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, maxLines = 2)
+                        Text(item.title, style = MaterialTheme.typography.titleMedium, maxLines = 4)
+                        Spacer(Modifier.weight(1f))
+                        TextButton(onClick = openNews) { Text("Current affairs") }
+                    }
                 }
             }
         }
