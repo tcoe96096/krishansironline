@@ -98,6 +98,10 @@ internal fun TeacherPortal(controller: TeacherSessionController?, browser: Googl
             }
             Text("Read-only approved assignments. Exam labels are shown from server scope IDs. Work permissions and current exam names are enforced by the official website.",
                 style=MaterialTheme.typography.bodySmall)
+            TeacherWorkLinks(
+                materials = profile.scopes.any { it.workType == "materials.draft" },
+                tests = profile.scopes.any { it.workType == "assessment.draft" }
+            )
             WebsiteResourceLink("Open teacher workspace", "https://krishansir.online/teacher-dashboard/")
             OutlinedButton(enabled=!busy,onClick={
                 busy=true
