@@ -5,6 +5,7 @@ import {teacherDashboardSummary,type TeacherDashboardSummary} from '../src/lib/t
 import {TeacherPrivatePhotoV2} from '../src/components/TeacherPrivatePhotoV2';
 import {teacherPhotoUiEnabled} from '../src/lib/teacherBetaFlags';
 import {TeacherResumeScanSummary} from '../src/components/TeacherResumeScanSummary';
+import {TeacherEmployeeBarcode} from '../src/components/TeacherEmployeeBarcode';
 
 /** Print a body-level copy, outside the clipped ERP layout. No public links or extra data fetch. */
 function printEmployeeCard(){
@@ -96,6 +97,7 @@ export function TeacherDashboardData({userId,siteLogo,view='all'}:{userId:string
               <div className="shrink-0 rounded-xl border border-violet-200 bg-violet-50 p-1 [&>div]:h-24 [&>div]:w-20 [&>div]:rounded-lg">{teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload={false} compact/>}</div>
               <div className="min-w-0 flex-1"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Name of faculty</p><p className="mt-0.5 break-words text-lg font-extrabold leading-tight text-[#29154d]">{summary.displayName||'Teacher'}</p><p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Employee ID</p><p className="mt-0.5 break-all font-mono text-sm font-extrabold text-[#57318e]">{summary.employeeId}</p></div>
             </div>
+            <TeacherEmployeeBarcode employeeId={summary.employeeId}/>
             <div className="mt-4 flex items-center gap-2 rounded-lg bg-violet-50 px-3 py-2 text-[10px] font-medium leading-relaxed text-violet-900"><IdCard className="h-4 w-4 shrink-0"/>Digital identification · Valid subject to current faculty approval.</div>
           </div>
           <div className="flex items-center justify-between gap-2 bg-[#29154d] px-4 py-2.5 text-[10px] font-semibold text-violet-100"><span>Issued by KSOL</span><span>krishansir.online</span></div>
