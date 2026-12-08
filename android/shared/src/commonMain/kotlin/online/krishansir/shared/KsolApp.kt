@@ -32,6 +32,8 @@ import online.krishansir.shared.auth.RegistrationEntry
 import online.krishansir.shared.auth.StudentProfilePanel
 import online.krishansir.shared.auth.StudentProfileClient
 import online.krishansir.shared.auth.StudentAuthClient
+import online.krishansir.shared.auth.StudentRefreshVault
+import online.krishansir.shared.auth.VaultStudentRefreshStore
 import online.krishansir.shared.auth.StudentSessionController
 import online.krishansir.shared.auth.TeacherSessionController
 import online.krishansir.shared.auth.TeacherPortal
@@ -127,7 +129,7 @@ private fun NavIcon(destination: Destination) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null) {
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, studentVault: StudentRefreshVault? = null) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     val publicHome = remember { createPublicHomeCatalog() }
     val publicPages = remember { createPublicStudyPages() }
@@ -135,7 +137,12 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
     DisposableEffect(publicHome, publicPages, publicNews) { onDispose { publicHome?.close(); publicPages?.close(); publicNews.close() } }
     val pilotConfig = remember { createStudentPilotConfig() }
     val pilotAuth = remember(pilotConfig) { pilotConfig?.let { StudentAuthClient(it) } }
-    val pilotStudent = remember(pilotAuth) { pilotAuth?.let { StudentSessionController(it) } }
+    val pilotStudent = remember(pilotAuth, studentVault) { pilotAuth?.let { StudentSessionController(it, refreshStore = studentVault?.let(::VaultStudentRefreshStore)) } }
+    var pilotReady by remember(pilotStudent) { mutableStateOf(pilotStudent == null) }
+    LaunchedEffect(pilotStudent) {
+        pilotStudent?.restoreStoredSession()
+        pilotReady = true
+    }
     val pilotProfileFactory: ((VerifiedStudentSession) -> StudentProfileClient)? = remember(pilotConfig) {
         pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentProfileClient(config, null, session) } }
     }
@@ -145,6 +152,10 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
             kotlinx.coroutines.delay(1000L)
             pilotStudent.hasUnexpiredSession()
         }
+    }
+    if (!pilotReady) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        return
     }
     KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, profileFactory = pilotProfileFactory, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
 }

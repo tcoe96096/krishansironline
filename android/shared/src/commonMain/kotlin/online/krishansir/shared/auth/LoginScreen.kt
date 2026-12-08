@@ -5,6 +5,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import online.krishansir.shared.KsolSpace
 import androidx.compose.ui.text.input.KeyboardType
@@ -39,7 +40,18 @@ internal fun LoginScreen(student: Boolean, controller: StudentSessionController?
             Text("Live authentication is not enabled in this development build.",
                 style = MaterialTheme.typography.bodySmall)
         }
-        if(browser == null || controller == null || !student) Text("Google sign-in is not enabled.", style = MaterialTheme.typography.bodySmall)
+        if (browser == null || controller == null || !student) {
+            Text("Native Google sign-in is not enabled yet.", style = MaterialTheme.typography.bodySmall)
+            if (student) {
+                val website = LocalUriHandler.current
+                var failed by remember { mutableStateOf(false) }
+                OutlinedButton(onClick = {
+                    failed = runCatching { website.openUri("https://krishansir.online/student-dashboard/") }.isFailure
+                }, modifier = Modifier.fillMaxWidth()) { Text("Google login on KSOL website ↗") }
+                Text("Website login opens in your browser and does not sign in the native app.", style = MaterialTheme.typography.labelSmall)
+                if (failed) Text("Could not open the official website.", color = MaterialTheme.colorScheme.error)
+            }
+        }
       }
     }
 }
