@@ -66,7 +66,7 @@ internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient) 
 }
 
 @Composable
-private fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> Unit) {
+internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> Unit) {
     val pager = rememberPagerState(pageCount = { item.slideCount })
     val scope = rememberCoroutineScope()
     var downloadAllowed by remember(item.id) { mutableStateOf(false) }
