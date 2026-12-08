@@ -45,6 +45,10 @@ jobs:
           [[ "$head" == "$CANDIDATE" ]]
           run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$CANDIDATE&per_page=100" --jq '[.workflow_runs[] | select(.name == "KSOL mobile debug builds" and .conclusion == "success")][0].id // empty')
           [[ -n "$run" ]] || { echo "::error::Both mobile debug builds must pass for the exact release candidate."; exit 1; }
+          jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100")
+          for job in android ios; do
+            jq -e --arg name "$job" '[.jobs[] | select(.name == $name and .status == "completed" and .conclusion == "success")] | length == 1' <<< "$jobs" >/dev/null
+          done
           echo "KSOL_VERSION_CODE=$CODE" >> "$GITHUB_ENV"
           echo "KSOL_RELEASE_TAG=android-v$CODE" >> "$GITHUB_ENV"
           echo "KSOL_CANDIDATE_SHA=$CANDIDATE" >> "$GITHUB_ENV"
@@ -127,4 +131,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches/feature/ksol-global-mobile-design" --jq .commit.sha)" == "$KSOL_CANDIDATE_SHA" ]]
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$KSOL_RELEASE_TAG" >/dev/null 2>&1; then
+            echo "::error::Release tag already exists; refuse publication."
+            exit 1
+          fi
           gh release create "$KSOL_RELEASE_TAG" KSOL.apk KSOL.apk.sha256 --target "$KSOL_CANDIDATE_SHA" --prerelease --title "KSOL Android test build $KSOL_VERSION_CODE" --notes "Signed test APK. Install only if the signing certificate matches your existing KSOL installation."
