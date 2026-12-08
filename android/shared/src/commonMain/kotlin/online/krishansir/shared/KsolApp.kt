@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -79,6 +80,14 @@ private enum class Destination(val label: String, val description: String) {
     SUPPORT("Help & contact", "Support, feedback and assistance")
 }
 private val tabs = listOf(Destination.HOME, Destination.STUDY, Destination.TESTS, Destination.CURRENT, Destination.PROFILE)
+
+private fun parentDestination(page: Destination): Destination = when (page) {
+    Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS,
+    Destination.SETTINGS, Destination.ABOUT, Destination.SUPPORT -> Destination.PROFILE
+    Destination.CLASSES, Destination.BOOKS -> Destination.STUDY
+    Destination.COMPETITIVE -> Destination.TESTS
+    else -> Destination.HOME
+}
 
 @Composable
 private fun NavIcon(destination: Destination) {
@@ -197,7 +206,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     val navigate: (Destination) -> Unit = { if (it == Destination.STUDY) studyClass = "All"; selected = it.name }
     LaunchedEffect(page) { onExternalBack?.invoke(page != Destination.HOME) }
     LaunchedEffect(backRequest) {
-        if (backRequest > 0) selected = if (page == Destination.SETTINGS) Destination.PROFILE.name else Destination.HOME.name
+        if (backRequest > 0) selected = parentDestination(page).name
     }
     val appUpdates = rememberAndroidUpdates(androidVersionCode, androidApkTransfer)
     KsolTheme(darkMode = dark) {
@@ -211,7 +220,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             ApprovedHeaderLogo()
                             Column(Modifier.weight(1f)) {
                                 Text("KSOL", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                                Text("Krishan Sir Online Learning", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                                Text("Krishan Sir Online Learning", style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     },
@@ -224,7 +233,10 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                         }
                     },
                     navigationIcon = {
-                        if (page != Destination.HOME) TextButton(onClick = { navigate(if (page == Destination.SETTINGS) Destination.PROFILE else Destination.HOME) }) { Text("Back") }
+                        if (page != Destination.HOME) IconButton(
+                            onClick = { navigate(parentDestination(page)) },
+                            modifier = Modifier.semantics { contentDescription = "Back" }
+                        ) { Text("‹", style = MaterialTheme.typography.headlineMedium) }
                     }
                 )
             },
@@ -232,7 +244,13 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                 NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                     tabs.forEach { item ->
                         NavigationBarItem(selected = activeTab == item, onClick = { navigate(item) },
-                            icon = { NavIcon(item) }, label = { Text(item.label) })
+                            icon = { NavIcon(item) },
+                            label = { Text(item.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer
+                            ))
                     }
                 }
             }
@@ -245,19 +263,39 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                     if (page == Destination.HOME) {
                         WebsiteTopPoster(publicHome ?: catalog)
                     }
-                    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = KsolSpace.lg, vertical = KsolSpace.md)) {
-                        val availableWidth = maxWidth
-                        Column(Modifier.widthIn(max = KsolSpace.contentMax).fillMaxWidth().align(Alignment.TopCenter),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val horizontalPadding = if (maxWidth < 360.dp) KsolSpace.sm else KsolSpace.md
+                        val availableWidth = minOf(maxWidth - horizontalPadding * 2, KsolSpace.contentMax)
+                        Column(Modifier.padding(horizontal = horizontalPadding, vertical = KsolSpace.sm)
+                            .widthIn(max = KsolSpace.contentMax).fillMaxWidth().align(Alignment.TopCenter),
+                            verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                             if (page == Destination.HOME) {
                                 HomeShowcase(catalog, studyPages, openStudy = { navigate(Destination.STUDY) }, openNews = { navigate(Destination.CURRENT) })
                                 SignatureHome(availableWidth, navigate, connected = catalog != null)
                             } else {
-                                Text(page.label, style = MaterialTheme.typography.headlineMedium)
-                                Text(page.description, style = MaterialTheme.typography.bodyLarge)
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(page.label, style = MaterialTheme.typography.headlineMedium)
+                                    Text(page.description, style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
                                 if (page == Destination.PROFILE) {
                                     listOf(Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS, Destination.ABOUT, Destination.SUPPORT).forEach { item ->
-                                        OutlinedButton(onClick = { navigate(item) }, modifier = Modifier.fillMaxWidth()) { Text(item.label) }
+                                        OutlinedCard(onClick = { navigate(item) }, modifier = Modifier.fillMaxWidth()) {
+                                            Row(Modifier.padding(KsolSpace.md), verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(KsolSpace.md)) {
+                                                Surface(color = MaterialTheme.colorScheme.primaryContainer,
+                                                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                    shape = MaterialTheme.shapes.small) {
+                                                    Box(Modifier.size(KsolSpace.touch), contentAlignment = Alignment.Center) { NavIcon(item) }
+                                                }
+                                                Column(Modifier.weight(1f)) {
+                                                    Text(item.label, style = MaterialTheme.typography.titleMedium)
+                                                    Text(item.description, style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                }
+                                                Text("›", style = MaterialTheme.typography.titleLarge)
+                                            }
+                                        }
                                     }
                                     OutlinedCard(onClick = { navigate(Destination.SETTINGS) }, modifier = Modifier.fillMaxWidth()) {
                                         Row(Modifier.padding(KsolSpace.lg), verticalAlignment = Alignment.CenterVertically) {
@@ -366,9 +404,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
 private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate: (Destination) -> Unit, connected: Boolean) {
     var search by rememberSaveable { mutableStateOf("") }
     val scheme = MaterialTheme.colorScheme
-    Text("WELCOME TO KSOL", color = scheme.secondary, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
-    Text("Learning starts here.", style = MaterialTheme.typography.headlineMedium)
-    Text("Your gateway to free quality education.", color = scheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+    Text("Explore KSOL", style = MaterialTheme.typography.titleLarge)
     OutlinedTextField(
         value = search, onValueChange = { search = it },
         modifier = Modifier.fillMaxWidth(),
@@ -376,24 +412,20 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
         shape = MaterialTheme.shapes.medium,
         trailingIcon = { if (search.isNotEmpty()) TextButton(onClick = { search = "" }) { Text("Clear") } }
     )
-    Column(
-        Modifier.fillMaxWidth().background(
-            Brush.linearGradient(listOf(KsolBrand.purple, Color(0xFF7839B1))),
-            MaterialTheme.shapes.large
-        ).padding(KsolSpace.xl),
-        verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)
-    ) {
-        Text("LEARN • PRACTICE • SUCCEED", style = MaterialTheme.typography.labelMedium, color = Color(0xFFFFDCC8))
-        Text("Education for everyone.", style = MaterialTheme.typography.headlineMedium, color = Color.White)
-        Text("Welcome free online education", color = Color(0xFFF0DFFF), style = MaterialTheme.typography.bodyMedium)
-        Button(onClick = { navigate(Destination.STUDY) }, colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = KsolBrand.purple)) {
-            Text("Explore learning")
+    Surface(color = scheme.primaryContainer, contentColor = scheme.onPrimaryContainer,
+        shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(KsolSpace.md), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Free online education", style = MaterialTheme.typography.titleMedium)
+                Text("Learn · Practise · Succeed", style = MaterialTheme.typography.bodySmall)
+            }
+            TextButton(onClick = { navigate(Destination.STUDY) }) { Text("Explore") }
         }
     }
     Text("Quick access", style = MaterialTheme.typography.titleLarge)
     val modules = listOf(Destination.CLASSES, Destination.COMPETITIVE, Destination.STUDY, Destination.BOOKS, Destination.TESTS, Destination.CURRENT, Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.ABOUT, Destination.SUPPORT)
     val matches = modules.filter { it.label.contains(search.trim(), ignoreCase = true) || it.description.contains(search.trim(), ignoreCase = true) }
-    val columns = if (availableWidth >= 680.dp) 3 else if (availableWidth >= 300.dp) 2 else 1
+    val columns = if (availableWidth >= 660.dp) 3 else if (availableWidth >= 320.dp) 2 else 1
     if (matches.isEmpty()) Text("No matching learning modules. Try another search.", color = scheme.onSurfaceVariant)
     matches.chunked(columns).forEach { group ->
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
