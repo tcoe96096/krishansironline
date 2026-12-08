@@ -9,11 +9,42 @@ import {TEACHER_CLASSES,TEACHER_SUBJECTS,normalizeTeacherAssignments,type Teache
 import {isTeacherSnapshot} from '../lib/teacherSnapshotValidation';
 import {isTeacherQueueSummary,type TeacherQueueSummary} from '../lib/teacherQueueSummary';
 import {TeacherResumeScanSummary} from './TeacherResumeScanSummary';
+import {TeacherScopeEditor} from './TeacherManagementV2';
+import {validateTeacherProfile,validateTeacherQualifications,type TeacherQualificationInput} from '../lib/teacherManagementValidation';
+
+function AdminApplicationEdit({p,busy,allowAdvanced,allowAnalytics,onSave,onCancel}:{p:TeacherSnapshot;busy:boolean;allowAdvanced:boolean;allowAnalytics:boolean;onSave:(profile:Record<string,unknown>,qualifications:TeacherQualificationInput[],scopes:TeacherAssignmentInput[],reason:string,submit:boolean,editReason:string)=>Promise<void>;onCancel:()=>void}){
+ const [name,setName]=useState(p.display_name),[email,setEmail]=useState(p.contact_email||''),[phone,setPhone]=useState(p.phone||''),[years,setYears]=useState(p.experience_years===null?'':String(p.experience_years));
+ const [reason,setReason]=useState(p.application_reason||''),[editReason,setEditReason]=useState(''),[qualifications,setQualifications]=useState(p.qualifications),[scopes,setScopes]=useState(p.requested_scopes),[error,setError]=useState('');
+ const field='mt-1 block w-full rounded-lg border border-indigo-200 bg-white p-2 text-sm';
+ const save=async(submit:boolean)=>{
+  const profile={displayName:name,contactEmail:email,phone,experienceYears:years===''?null:Number(years)};
+  if(!validateTeacherProfile(profile)||!validateTeacherQualifications(qualifications)){setError('Check profile and qualification details before saving.');return;}
+  let normalized:TeacherAssignmentInput[];
+  try{normalized=normalizeTeacherAssignments(scopes);}catch(e){setError(e instanceof Error?e.message:'Invalid requested scopes.');return;}
+  if(editReason.trim().length<12||editReason.trim().length>1000||reason.trim().length>1000||(submit&&!normalized.length)){setError('Enter an edit reason (12–1000 characters) and at least one requested scope when submitting.');return;}
+  setError('');await onSave(profile,qualifications,normalized,reason,submit,editReason);
+ };
+ return <form className="space-y-3 rounded-xl border border-indigo-200 bg-indigo-50/40 p-4" onSubmit={e=>{e.preventDefault();void save(true);}} aria-label="Edit teacher registration">
+ <fieldset disabled={busy} className="space-y-3"><legend className="text-lg font-bold text-indigo-950">Edit / Complete Teacher Registration</legend><p className="text-sm text-slate-600">Only application details are editable. Saving creates a new revision and requires fresh identity verification before approval. Existing grants cannot be edited here.</p>
+ <div className="grid gap-3 sm:grid-cols-2">
+ <label>Full name<input className={field} maxLength={160} required value={name} onChange={e=>setName(e.target.value)}/></label>
+ <label>Contact email<input className={field} type="email" maxLength={254} value={email} onChange={e=>setEmail(e.target.value)}/></label>
+ <label>Phone<input className={field} maxLength={20} value={phone} onChange={e=>setPhone(e.target.value)}/></label>
+ <label>Experience (years)<input className={field} type="number" min={0} max={70} value={years} onChange={e=>setYears(e.target.value)}/></label></div>
+ <fieldset className="space-y-2 rounded-lg border bg-white p-3"><legend className="font-semibold">Qualifications</legend>{qualifications.map((q,i)=><div className="grid gap-2 sm:grid-cols-4" key={i}>{(['title','institution','year'] as const).map(k=><input key={k} className={field} aria-label={k+' '+(i+1)} type={k==='year'?'number':'text'} value={q[k]} onChange={e=>setQualifications(v=>v.map((x,n)=>n===i?{...x,[k]:k==='year'?Number(e.target.value):e.target.value}:x))}/>)}<button type="button" onClick={()=>setQualifications(v=>v.filter((_,n)=>n!==i))}>Remove</button></div>)}<button type="button" disabled={qualifications.length>=20} className="rounded-lg border px-3 py-2" onClick={()=>setQualifications(v=>[...v,{title:'',institution:'',year:new Date().getFullYear()}])}>Add qualification</button></fieldset>
+ <TeacherScopeEditor value={scopes} onChange={setScopes} allowAdvanced={allowAdvanced} allowAnalytics={allowAnalytics} compact/>
+ <label className="block">Application reason<textarea className={field} rows={2} maxLength={1000} value={reason} onChange={e=>setReason(e.target.value)}/></label>
+ <label className="block">Reason for Admin edit (audit record)<textarea className={field} required minLength={12} maxLength={1000} rows={2} value={editReason} onChange={e=>setEditReason(e.target.value)}/></label>
+ {error&&<p role="alert" className="text-red-800">{error}</p>}
+ <div className="flex flex-wrap gap-2"><button type="button" className="rounded-lg border border-indigo-600 bg-white px-3 py-2 font-semibold text-indigo-900" onClick={()=>void save(false)}>Save Draft</button><button type="submit" className="rounded-lg bg-indigo-700 px-3 py-2 font-semibold text-white">Save & Submit for Review</button><button type="button" className="rounded-lg border px-3 py-2" onClick={onCancel}>Cancel</button></div>
+ </fieldset></form>;
+}
 
 export function AdminTeacherDirectoryV2({demoMode=false}:{demoMode?:boolean}){
  const {user}=useAuth();
  const selectedRef=useRef<string|null>(null);
  const decisionInFlight=useRef(false);
+ const [editing,setEditing]=useState<string|null>(null);
  const [evidenceInspected,setEvidenceInspected]=useState(false);
  const [approvalNotice,setApprovalNotice]=useState('');
  const [statusFilter,setStatusFilter]=useState<'pending'|'draft'|'approved'|'rejected'|'suspended'|'all'>('pending');
@@ -21,7 +52,7 @@ export function AdminTeacherDirectoryV2({demoMode=false}:{demoMode?:boolean}){
  const [capabilities,setCapabilities]=useState<{registration:boolean;advanced:boolean;materials:boolean;analytics:boolean}|null>(null);
  const [queueSummary,setQueueSummary]=useState<TeacherQueueSummary|null>(null),[queueError,setQueueError]=useState(false);
  const [selected,setSelected]=useState<string|null>(null),[reason,setReason]=useState(''),[verificationRef,setVerificationRef]=useState(''),[verifiedRevision,setVerifiedRevision]=useState<number|null>(null),[scopes,setScopes]=useState<TeacherAssignmentInput[]>([]),[audit,setAudit]=useState<{id:string;action:string;reason:string;created_at:string}[]>([]);
- useEffect(()=>{let current=true;setReady(false);setCapabilities(null);setRows([]);setQueueSummary(null);setQueueError(false);setSelected(null);selectedRef.current=null;setEvidenceInspected(false);setReason('');setVerificationRef('');setVerifiedRevision(null);setScopes([]);setAudit([]);setError('');
+ useEffect(()=>{let current=true;setReady(false);setCapabilities(null);setRows([]);setQueueSummary(null);setQueueError(false);setSelected(null);setEditing(null);selectedRef.current=null;setEvidenceInspected(false);setReason('');setVerificationRef('');setVerifiedRevision(null);setScopes([]);setAudit([]);setError('');
  if(teacherBetaEnabled&&!demoMode&&user)void(async()=>{try{if(await teacherCall<boolean>('is_super_admin')!==true){if(current)setError('Super Admin authorization required.');return;}const [data,summary,caps]=await Promise.all([teacherCall<unknown>('teacher_v2_directory_filtered',{p_offset:page*25,p_search:query,p_status:statusFilter}),teacherCall<unknown>('teacher_v2_queue_summary').catch(()=>null),teacherCall<unknown>('teacher_v2_beta_capabilities').catch(()=>null)]);if(current){if(!Array.isArray(data)||!data.every(isTeacherSnapshot)){setError('Teacher directory returned an invalid response.');return;}setRows(data);if(caps&&typeof caps==='object'&&['registration','advanced','materials','analytics'].every(k=>typeof (caps as Record<string,unknown>)[k]==='boolean'))setCapabilities(caps as {registration:boolean;advanced:boolean;materials:boolean;analytics:boolean});setQueueSummary(isTeacherQueueSummary(summary)?summary:null);setQueueError(!isTeacherQueueSummary(summary));setReady(true);}}catch{if(current)setError('Teacher v2 directory awaits approved activation or access was denied.');}})();return()=>{current=false;};},[user?.id,demoMode,page,query,reload,statusFilter]);
  const act=async(fn:()=>Promise<unknown>)=>{if(decisionInFlight.current||reason.trim().length<12||reason.trim().length>1000)return;if(!window.confirm('Apply this audited teacher access decision?'))return;decisionInFlight.current=true;setBusy(true);setError('');try{await fn();setReload(n=>n+1);}catch(e){setError(e instanceof Error?e.message:'Decision failed.');}finally{decisionInFlight.current=false;setBusy(false);}};
  const recordVerification=async(teacherId:string,profileRevision:number)=>{
@@ -39,6 +70,18 @@ export function AdminTeacherDirectoryV2({demoMode=false}:{demoMode?:boolean}){
       throw new Error('Server verification record was not confirmed.');
     if(selectedRef.current===teacherId)setVerifiedRevision(profileRevision);
   }catch(e){if(selectedRef.current===teacherId)setError(e instanceof Error?e.message:'Verification denied.');}
+  finally{decisionInFlight.current=false;setBusy(false);}
+ };
+ const saveApplicationEdit=async(p:TeacherSnapshot,profile:Record<string,unknown>,qualifications:TeacherQualificationInput[],requested:TeacherAssignmentInput[],applicationReason:string,submit:boolean,editReason:string)=>{
+  if(decisionInFlight.current||editing!==p.user_id||capabilities?.registration!==true)return;
+  if(!window.confirm(submit?'Save these changes and submit the new revision for review?':'Save as draft and reopen the application for completion?'))return;
+  decisionInFlight.current=true;setBusy(true);setError('');setApprovalNotice('');
+  try{
+   const revision=await teacherCall<number>('teacher_v2_admin_edit_application',{p_teacher_user_id:p.user_id,p_expected_revision:p.revision,p_profile:profile,p_qualifications:qualifications,p_scopes:requested,p_reason:applicationReason,p_submit:submit,p_edit_reason:editReason});
+   if(!Number.isSafeInteger(revision)||revision<=p.revision)throw new Error('Server did not confirm the new revision. Refresh before retrying.');
+   setApprovalNotice(submit?'Updated application submitted. Fresh identity verification is required.':'Application saved as draft. Teacher can complete it from their account.');
+   setEditing(null);setStatusFilter(submit?'pending':'draft');setPage(0);setReload(n=>n+1);
+  }catch(e){setError('Application edit failed: '+(e instanceof Error?e.message:'Server unavailable.'));}
   finally{decisionInFlight.current=false;setBusy(false);}
  };
  const allowAdvanced=teacherAdvancedEnabled&&capabilities?.registration===true&&capabilities.advanced===true;
@@ -147,7 +190,9 @@ export function AdminTeacherDirectoryV2({demoMode=false}:{demoMode?:boolean}){
   {p.resumes.length>0&&<TeacherResumeScanSummary teacherUserId={p.user_id}/>}
   <p className="mt-2 text-xs text-slate-500">Metadata only. Private files are not opened or downloaded by the directory.</p>
  </section>
- <button disabled={busy} className="rounded-xl bg-sky-900 px-4 py-2 font-semibold text-white" onClick={()=>{if(decisionInFlight.current)return;setBulkNotice('');setApprovalNotice('');setEvidenceInspected(false);setRevokeIds([]);setSelected(p.user_id);selectedRef.current=p.user_id;setReason('');setVerificationRef('');setVerifiedRevision(null);setQuickClasses([]);setQuickWork([]);setQuickSubject('Social Science');setScopes([]); /* Never pre-authorize applicant-requested scopes; reviewer selects each grant. */setAudit([]);
+ {capabilities?.registration===true&&(p.status==='pending'||p.status==='rejected')&&<button type="button" disabled={busy||editing!==null} className="mr-2 rounded-xl border border-indigo-600 bg-white px-4 py-2 font-semibold text-indigo-900 disabled:opacity-50" onClick={()=>{setSelected(null);selectedRef.current=null;setEditing(p.user_id);setError('');setApprovalNotice('');}}>Edit / Complete Application</button>}
+ {editing===p.user_id&&<AdminApplicationEdit key={p.user_id+'-'+p.revision} p={p} busy={busy} allowAdvanced={allowAdvanced} allowAnalytics={allowAnalytics} onSave={(profile,qualifications,requested,applicationReason,submit,editReason)=>saveApplicationEdit(p,profile,qualifications,requested,applicationReason,submit,editReason)} onCancel={()=>setEditing(null)}/>}
+ <button disabled={busy||editing!==null} className="rounded-xl bg-sky-900 px-4 py-2 font-semibold text-white" onClick={()=>{if(decisionInFlight.current)return;setBulkNotice('');setApprovalNotice('');setEvidenceInspected(false);setRevokeIds([]);setSelected(p.user_id);selectedRef.current=p.user_id;setReason('');setVerificationRef('');setVerifiedRevision(null);setQuickClasses([]);setQuickWork([]);setQuickSubject('Social Science');setScopes([]); /* Never pre-authorize applicant-requested scopes; reviewer selects each grant. */setAudit([]);
  if(p.status==='pending'&&p.submitted_at)void teacherCall<unknown>('teacher_v2_verification_status',{
    p_teacher_user_id:p.user_id,p_profile_revision:p.revision
  }).then(recorded=>{if(selectedRef.current===p.user_id&&recorded===true)setVerifiedRevision(p.revision);})
