@@ -18,5 +18,9 @@ if os.environ.get("KSOL_STUDENT_PILOT", "") == "GO":
     assert "const val studentPilot = false" in source
     source = source.replace("const val studentPilot = false", "const val studentPilot = true")
     print("Student password sign-in pilot enabled; use authorized test accounts only.")
+if os.environ.get("KSOL_STUDENT_PILOT", "") == "GO" and os.environ.get("KSOL_RESULT_PILOT", "") == "GO":
+    assert "const val resultPilot = false" in source
+    source = source.replace("const val resultPilot = false", "const val resultPilot = true")
+    print("Authorized student result read/download pilot enabled; no result publishing.")
 path.write_text(source, encoding="utf-8")
 print("Browser-public website poster source configured.")

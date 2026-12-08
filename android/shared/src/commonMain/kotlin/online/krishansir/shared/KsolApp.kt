@@ -147,6 +147,10 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
     val pilotProfileFactory: ((VerifiedStudentSession) -> StudentProfileClient)? = remember(pilotConfig) {
         pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentProfileClient(config, null, session) } }
     }
+    val pilotResultsFactory: ((VerifiedStudentSession) -> StudentResultClient)? = remember(pilotConfig) {
+        if (!PublicHomeConfig.resultPilot) null
+        else pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentResultClient(config, null, session) } }
+    }
     DisposableEffect(pilotAuth) { onDispose { pilotAuth?.close() } }
     LaunchedEffect(pilotStudent) {
         if (pilotStudent != null) while (true) {
@@ -158,7 +162,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
-    KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, profileFactory = pilotProfileFactory, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
+    KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

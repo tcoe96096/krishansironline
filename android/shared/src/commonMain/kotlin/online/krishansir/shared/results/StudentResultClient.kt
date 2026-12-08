@@ -21,9 +21,13 @@ internal sealed interface ResultResponse<out T> {
 }
 
 /** Read-only student result adapter. No release, approval, generation or storage access. */
-internal class StudentResultClient(private val config: MobileAuthConfig, engine: HttpClientEngine,
+internal class StudentResultClient(private val config: MobileAuthConfig, engine: HttpClientEngine?,
     private val session: VerifiedStudentSession) {
-    private val client = HttpClient(engine) {
+    private val client = if (engine != null) HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 20000; connectTimeoutMillis = 10000 }
+    } else HttpClient {
         expectSuccess = false
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 20000; connectTimeoutMillis = 10000 }
@@ -52,7 +56,9 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
             parameter("offset",offset)
         }
         check(response.status.isSuccess())
-        val rows = Json.parseToJsonElement(response.bodyAsText()).jsonArray
+        val raw = response.bodyAsText()
+        check(raw.length <= 512000)
+        val rows = Json.parseToJsonElement(raw).jsonArray
         check(rows.size <= 50)
         val list = rows.map { element ->
             val row = element.jsonObject
