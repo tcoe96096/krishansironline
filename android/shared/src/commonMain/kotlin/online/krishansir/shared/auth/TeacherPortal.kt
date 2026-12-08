@@ -98,6 +98,10 @@ internal fun TeacherPortal(controller: TeacherSessionController?, browser: Googl
             }
             Text("Read-only approved assignments. Exam labels are shown from server scope IDs. Work permissions and current exam names are enforced by the official website.",
                 style=MaterialTheme.typography.bodySmall)
+            if (profile.scopes.any { it.workType in setOf("materials.draft", "assessment.draft") }) {
+                // Remove any previous summary whenever approval is refreshed or account changes.
+                key(current) { TeacherWorkProgressPanel(controller) }
+            }
             TeacherWorkLinks(
                 materials = profile.scopes.any { it.workType == "materials.draft" },
                 tests = profile.scopes.any { it.workType == "assessment.draft" }
@@ -130,6 +134,41 @@ internal fun TeacherPortal(controller: TeacherSessionController?, browser: Googl
             }
         }) { Text("Continue with Google") }
         if(browserFailed) Text("Sign-in was not completed.",style=MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun TeacherWorkProgressPanel(controller: TeacherSessionController) {
+    var progress by remember { mutableStateOf<TeacherWorkProgress?>(null) }
+    var requested by remember { mutableStateOf(false) }
+    var loading by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+            Text("My academic work", style = MaterialTheme.typography.titleMedium)
+            Text("Read-only counts of your own server-visible drafts and review records.", style = MaterialTheme.typography.bodySmall)
+            if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+            else if (requested && progress == null) Text("Work progress unavailable or not authorized. Use the website to verify.")
+            progress?.let { summary ->
+                if (summary.materials == null && summary.assessments == null) Text("No enabled draft workspace.")
+                listOf("Study material" to summary.materials, "Online tests" to summary.assessments).forEach { (label, counts) ->
+                    if (counts != null) {
+                        Text(label, fontWeight = FontWeight.SemiBold)
+                        Text("Drafts: " + counts.drafts + " · Pending: " + counts.pending)
+                        Text("Approved: " + counts.approved + " · Rejected: " + counts.rejected)
+                    }
+                }
+            }
+            OutlinedButton(enabled = !loading, modifier = Modifier.fillMaxWidth(), onClick = {
+                requested = true
+                progress = null
+                loading = true
+                scope.launch {
+                    try { progress = controller.workProgress() } finally { loading = false }
+                }
+            }) { Text(if (loading) "Checking…" else "Refresh work progress") }
+            Text("Counts reset when authorization refreshes. Edit or submit through the official website.", style = MaterialTheme.typography.labelSmall)
+        }
     }
 }
 

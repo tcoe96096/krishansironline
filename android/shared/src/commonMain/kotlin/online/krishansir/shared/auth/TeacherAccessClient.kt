@@ -16,6 +16,9 @@ internal sealed interface TeacherAccessResult {
     class Approved(val profile: ApprovedTeacher) : TeacherAccessResult
 }
 
+internal data class TeacherWorkCounts(val drafts: Long, val pending: Long, val approved: Long, val rejected: Long)
+internal data class TeacherWorkProgress(val materials: TeacherWorkCounts?, val assessments: TeacherWorkCounts?)
+
 /** Review-only authorization adapter, not an OAuth implementation.
  * Derives identity from authenticated /user rather than caller-supplied role or ID.
  */
@@ -51,6 +54,57 @@ internal class TeacherAccessClient(private val config: MobileAuthConfig, engine:
         } catch (e: CancellationException) { throw e }
           catch (_: Exception) { TeacherAccessResult.Unavailable }
     }
+    /** Read counts only, never draft content, review notes, answer keys or other teachers' data.
+     * Existing RLS remains authoritative; the native teacher runtime stays release-gated.
+     */
+    suspend fun workProgress(session: VerifiedGoogleSession): TeacherWorkProgress? {
+        if (session.isExpired() || !TeacherAccessContract.uuid.matches(session.userId)) return null
+        return try {
+            val before = (verify(session.token, session.userId) as? TeacherAccessResult.Approved)?.profile ?: return null
+            val response = client.post(config.projectUrl + "/rest/v1/rpc/teacher_v2_beta_capabilities") {
+                header("apikey", config.publishableKey)
+                bearerAuth(session.token)
+                contentType(ContentType.Application.Json)
+                setBody("{}")
+            }
+            if (!response.status.isSuccess()) return null
+            val caps = Json.parseToJsonElement(response.bodyAsText()) as? JsonObject ?: return null
+            if (caps["registration"] != JsonPrimitive(true) || caps["advanced"] != JsonPrimitive(true)) return null
+            val materials = caps["materials"] == JsonPrimitive(true) && before.scopes.any { it.workType == "materials.draft" }
+            val assessments = before.scopes.any { it.workType == "assessment.draft" }
+            suspend fun count(table: String, status: String? = null): Long {
+                check(!session.isExpired())
+                val result = client.head(config.projectUrl + "/rest/v1/" + table) {
+                    parameter("select", "id")
+                    parameter("author_id", "eq." + session.userId)
+                    parameter("limit", "1")
+                    if (status != null) parameter("status", "eq." + status)
+                    header("apikey", config.publishableKey)
+                    bearerAuth(session.token)
+                    header("Prefer", "count=exact")
+                }
+                check(result.status.isSuccess())
+                val range = result.headers["Content-Range"] ?: error("Missing exact count")
+                return range.substringAfterLast('/').toLongOrNull()?.takeIf { it >= 0 }
+                    ?: error("Invalid exact count")
+            }
+            suspend fun collect(prefix: String) = TeacherWorkCounts(
+                count(prefix + "_drafts"),
+                count(prefix + "_reviews", "pending"),
+                count(prefix + "_reviews", "approved"),
+                count(prefix + "_reviews", "rejected")
+            )
+            val result = TeacherWorkProgress(
+                if (materials) collect("teacher_v2_material") else null,
+                if (assessments) collect("teacher_v2_assessment") else null
+            )
+            val after = (verify(session.token, session.userId) as? TeacherAccessResult.Approved)?.profile
+            if (session.isExpired() || after == null || before.employeeId != after.employeeId ||
+                before.scopes.toSet() != after.scopes.toSet()) null else result
+        } catch (e: CancellationException) { throw e }
+          catch (_: Exception) { null }
+    }
+
     /** Owner-only private photo. No signed or public URL and no arbitrary storage path. */
     suspend fun ownPhoto(session: VerifiedGoogleSession): ByteArray? {
         if(session.isExpired() || !TeacherAccessContract.uuid.matches(session.userId)) return null

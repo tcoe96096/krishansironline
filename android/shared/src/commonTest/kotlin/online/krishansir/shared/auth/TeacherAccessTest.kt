@@ -23,6 +23,34 @@ class TeacherAccessTest {
         assertNull(TeacherAccessContract.approved(Json.parseToJsonElement(snapshot().replace("Social Science", "Unknown")), id))
     }
 
+    @Test fun workCountsAreOwnerFilteredAndDisabledCategoriesAreNotQueried() = runTest {
+        var countRequests = 0
+        val engine = MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/user" -> respond("""{"id":"$id"}""")
+                "/rest/v1/rpc/teacher_v2_snapshot" -> respond(snapshot())
+                "/rest/v1/rpc/teacher_v2_beta_capabilities" -> respond("""{"registration":true,"advanced":true,"materials":true}""")
+                "/rest/v1/teacher_v2_material_drafts", "/rest/v1/teacher_v2_material_reviews" -> {
+                    countRequests++
+                    assertEquals(HttpMethod.Head, request.method)
+                    assertEquals("eq.$id", request.url.parameters["author_id"])
+                    assertEquals("id", request.url.parameters["select"])
+                    assertEquals("count=exact", request.headers["Prefer"])
+                    respond("", headers = headersOf("Content-Range", "0-0/2"))
+                }
+                else -> error("Unexpected work request")
+            }
+        }
+        val client = TeacherAccessClient(MobileAuthConfig("https://fixture.supabase.co", "sb_publishable_fixture"), engine)
+        try {
+            val session = VerifiedGoogleSession(id, "fixture", kotlin.time.TimeSource.Monotonic.markNow() + kotlin.time.Duration.parse("1h"))
+            val result = assertNotNull(client.workProgress(session))
+            assertEquals(TeacherWorkCounts(2, 2, 2, 2), result.materials)
+            assertNull(result.assessments)
+            assertEquals(4, countRequests)
+        } finally { client.close() }
+    }
+
     @Test fun identityIsFetchedBeforeTeacherSnapshot() = runTest {
         var calls = 0
         val engine = MockEngine { request ->

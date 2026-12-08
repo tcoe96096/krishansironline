@@ -83,6 +83,12 @@ internal class TeacherSessionController(
             TeacherAccessResult.Unavailable -> { clear(); mutable.value = TeacherSessionState.Unavailable; false }
         }
     }
+    suspend fun workProgress(): TeacherWorkProgress? = lock.withLock {
+        val current = session ?: return@withLock null
+        if (current.isExpired()) { clear(); return@withLock null }
+        val progress = access.workProgress(current)
+        if (current.isExpired()) { clear(); null } else progress
+    }
     suspend fun ownPhoto(): ByteArray? = lock.withLock {
         val current=session ?: return@withLock null
         if(current.isExpired()) { clear(); return@withLock null }
