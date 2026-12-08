@@ -386,7 +386,7 @@ type StoreRelease = { version:string; url:string };
 function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
   const [releases,setReleases]=useState<{android:StoreRelease|null;ios:StoreRelease|null}>({android:null,ios:null});
   const [status,setStatus]=useState<'loading'|'ready'|'error'>('loading');
-  const [guide,setGuide]=useState<'android'|'ios'|null>(null);
+  const [guide,setGuide]=useState<'android'|'ios'|null>('android');
   const [refresh,setRefresh]=useState(0);
   const tr=(a:string,b:string)=>en?a:b;
   useEffect(()=>{
@@ -458,7 +458,7 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
       {release?<a href={release.url} className={buttonClass}>{buttonText}</a>:<button type="button" aria-expanded={guide===key} onClick={()=>setGuide(guide===key?null:key)} className={buttonClass}>{buttonText}</button>}
     </div>;
   };
-  const activeGuide=guide||(!releases.android?'android':null);
+  const activeGuide=guide;
   return <section id="ksol-app-store" aria-labelledby="ksol-app-store-title" className="relative isolate overflow-hidden border-y border-[#dfd0f0] bg-[#f5effc] py-7 sm:py-10 xl:py-12" style={{background:'radial-gradient(ellipse at 49% 34%,#ffffff 0%,transparent 50%),radial-gradient(ellipse at 100% 0%,#d8c0f9 0%,transparent 58%),linear-gradient(130deg,#fcf9ff 0%,#f0e6fc 55%,#fbf7ff 100%)'}}>
     <svg aria-hidden="true" viewBox="0 0 1440 500" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 -z-10 h-full w-full">
       <defs><linearGradient id="ksol-wave-v4" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#e6d4fa"/><stop offset="1" stopColor="#9a6bd8"/></linearGradient></defs>
