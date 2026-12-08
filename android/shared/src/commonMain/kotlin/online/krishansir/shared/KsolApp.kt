@@ -187,6 +187,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                         Column(Modifier.widthIn(max = KsolSpace.contentMax).fillMaxWidth().align(Alignment.TopCenter),
                             verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             if (page == Destination.HOME) {
+                                HomeShowcase(catalog, studyPages, openStudy = { navigate(Destination.STUDY) }, openNews = { navigate(Destination.CURRENT) })
                                 SignatureHome(availableWidth, navigate, connected = catalog != null)
                             } else {
                                 Text(page.label, style = MaterialTheme.typography.headlineMedium)
