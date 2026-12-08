@@ -32,13 +32,15 @@ internal fun parseAndroidRelease(raw: String): AndroidRelease? {
         val code = tagPattern.matchEntire(tag)?.groupValues?.get(1)?.toIntOrNull() ?: return@mapNotNull null
         val url = "$releases/download/$tag/KSOL.apk"
         val assets = row["assets"] as? JsonArray ?: return@mapNotNull null
-        if (assets.none { asset ->
-            val a = asset as? JsonObject ?: return@none false
-            a["name"] == JsonPrimitive("KSOL.apk") &&
-                a["browser_download_url"] == JsonPrimitive(url) &&
+        if (code < 3) return@mapNotNull null
+        fun validAsset(name: String, expectedUrl: String): Boolean {
+            val matching = assets.mapNotNull { it as? JsonObject }.filter { it["name"] == JsonPrimitive(name) }
+            val a = matching.singleOrNull() ?: return false
+            return a["browser_download_url"] == JsonPrimitive(expectedUrl) &&
                 a["state"] == JsonPrimitive("uploaded") &&
                 ((a["size"] as? JsonPrimitive)?.longOrNull ?: 0) > 0
-        }) return@mapNotNull null
+        }
+        if (!validAsset("KSOL.apk", url) || !validAsset("KSOL.apk.sha256", "$url.sha256")) return@mapNotNull null
         AndroidRelease(code, url)
     }.maxByOrNull { it.code }
 }
@@ -68,10 +70,18 @@ internal class AndroidUpdates(val installedCode: Int, private val client: HttpCl
     }
     suspend fun install() {
         val code = available?.code ?: return
+        if (busy) return
+        // Require an authoritative fresh release listing before launching the OS installer.
+        check()
+        if (available?.code != code || !releaseVerified) {
+            transferMessage = "The release could not be confirmed. Check for updates again."
+            return
+        }
         transferMessage = try { transfer?.install(code) ?: "Installer unavailable." }
             catch (e: CancellationException) { throw e }
             catch (_: Exception) { "Could not open Android installer. Try again." }
     }
+    private var releaseVerified = false
     var busy by mutableStateOf(false)
         private set
     var status by mutableStateOf("Checking the official KSOL release channel…")
@@ -81,6 +91,7 @@ internal class AndroidUpdates(val installedCode: Int, private val client: HttpCl
     suspend fun check() {
         if (busy) return
         busy = true
+        releaseVerified = false
         try {
             val response = client.get(api) { header("Accept", "application/vnd.github+json") }
             check(response.status.isSuccess())
@@ -88,13 +99,19 @@ internal class AndroidUpdates(val installedCode: Int, private val client: HttpCl
             val newer = latest?.takeIf { it.code > installedCode }
             if (newer?.code != available?.code) { transferState = null; transferMessage = "" }
             available = newer
+            releaseVerified = true
             status = when {
                 latest == null -> "No published Android release yet."
                 latest.code <= installedCode -> "No newer published version."
                 else -> "New build ${latest.code} available."
             }
         } catch (e: CancellationException) { throw e }
-          catch (_: Exception) { status = "Could not check updates. Try again." }
+          catch (_: Exception) {
+              available = null
+              transferState = null
+              transferMessage = ""
+              status = "Could not verify the official release. Try again."
+          }
         finally { busy = false }
     }
 }
