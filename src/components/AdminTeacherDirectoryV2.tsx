@@ -26,7 +26,7 @@ function AdminApplicationEdit({p,busy,allowAdvanced,allowAnalytics,onSave,onCanc
   if(editReason.trim().length<12||editReason.trim().length>1000||reason.trim().length>1000||(submit&&!normalized.length)){setError('Enter an edit reason (12–1000 characters) and at least one requested scope when submitting.');return;}
   setError('');await onSave(profile,qualifications,normalized,reason,submit,editReason);
  };
- return <form className="space-y-3 rounded-xl border border-indigo-200 bg-indigo-50/40 p-4" onSubmit={e=>{e.preventDefault();void save(true);}} aria-label="Edit teacher registration">
+ return <form className="space-y-3 rounded-xl border border-indigo-200 bg-indigo-50/40 p-4" onSubmit={e=>{e.preventDefault();void save(false);}} aria-label="Edit teacher registration">
  <fieldset disabled={busy} className="space-y-3"><legend className="text-lg font-bold text-indigo-950">Edit / Complete Teacher Registration</legend><p className="text-sm text-slate-600">Only application details are editable. Saving creates a new revision and requires fresh identity verification before approval. Existing grants cannot be edited here.</p>
  <div className="grid gap-3 sm:grid-cols-2">
  <label>Full name<input className={field} maxLength={160} required value={name} onChange={e=>setName(e.target.value)}/></label>
@@ -38,7 +38,7 @@ function AdminApplicationEdit({p,busy,allowAdvanced,allowAnalytics,onSave,onCanc
  <label className="block">Application reason<textarea className={field} rows={2} maxLength={1000} value={reason} onChange={e=>setReason(e.target.value)}/></label>
  <label className="block">Reason for Admin edit (audit record)<textarea className={field} required minLength={12} maxLength={1000} rows={2} value={editReason} onChange={e=>setEditReason(e.target.value)}/></label>
  {error&&<p role="alert" className="text-red-800">{error}</p>}
- <div className="flex flex-wrap gap-2"><button type="button" className="rounded-lg border border-indigo-600 bg-white px-3 py-2 font-semibold text-indigo-900" onClick={()=>void save(false)}>Save Draft</button><button type="submit" className="rounded-lg bg-indigo-700 px-3 py-2 font-semibold text-white">Save & Submit for Review</button><button type="button" className="rounded-lg border px-3 py-2" onClick={onCancel}>Cancel</button></div>
+ <div className="flex flex-wrap gap-2"><button type="submit" className="rounded-lg bg-indigo-700 px-3 py-2 font-semibold text-white">Save Draft &amp; Return to Teacher</button><p className="basis-full text-xs text-slate-600">Teacher must personally accept the declaration and submit the updated revision. Admin cannot consent on their behalf.</p><button type="button" className="rounded-lg border px-3 py-2" onClick={onCancel}>Cancel</button></div>
  </fieldset></form>;
 }
 
