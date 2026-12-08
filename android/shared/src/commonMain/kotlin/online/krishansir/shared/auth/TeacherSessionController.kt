@@ -74,7 +74,7 @@ internal class TeacherSessionController(
     suspend fun refresh(): Boolean = lock.withLock {
         val current = session ?: return@withLock false
         if(current.isExpired()) { clear(); return@withLock false }
-        when(val result = access.verify(current.token)) {
+        when(val result = access.verify(current.token, current.userId)) {
             is TeacherAccessResult.Approved -> {
                 if(current.isExpired()) { clear(); false }
                 else { mutable.value = TeacherSessionState.Approved(result.profile); true }

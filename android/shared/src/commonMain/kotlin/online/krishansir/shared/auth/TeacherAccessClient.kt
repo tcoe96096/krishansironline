@@ -25,7 +25,7 @@ internal class TeacherAccessClient(private val config: MobileAuthConfig, engine:
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
     }
-    suspend fun verify(accessToken: String): TeacherAccessResult {
+    suspend fun verify(accessToken: String, expectedUserId: String? = null): TeacherAccessResult {
         if (accessToken.isBlank()) return TeacherAccessResult.Denied
         return try {
             val user = client.get(config.projectUrl + "/auth/v1/user") {
@@ -36,6 +36,7 @@ internal class TeacherAccessClient(private val config: MobileAuthConfig, engine:
             if (!user.status.isSuccess()) return TeacherAccessResult.Unavailable
             val id = Json.parseToJsonElement(user.bodyAsText()).jsonObject["id"]?.jsonPrimitive?.contentOrNull
                 ?.takeIf { TeacherAccessContract.uuid.matches(it) } ?: return TeacherAccessResult.Denied
+            if (expectedUserId != null && id != expectedUserId) return TeacherAccessResult.Denied
             val response = client.post(config.projectUrl + "/rest/v1/rpc/teacher_v2_snapshot") {
                 header("apikey", config.publishableKey)
                 bearerAuth(accessToken)
@@ -54,7 +55,7 @@ internal class TeacherAccessClient(private val config: MobileAuthConfig, engine:
     suspend fun ownPhoto(session: VerifiedGoogleSession): ByteArray? {
         if(session.isExpired() || !TeacherAccessContract.uuid.matches(session.userId)) return null
         return try {
-            if(verify(session.token) !is TeacherAccessResult.Approved) return null
+            if(verify(session.token, session.userId) !is TeacherAccessResult.Approved) return null
             val caps=client.post(config.projectUrl+"/rest/v1/rpc/teacher_v2_beta_capabilities") {
                 header("apikey",config.publishableKey)
                 bearerAuth(session.token)

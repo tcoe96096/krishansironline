@@ -10,6 +10,9 @@ import kotlinx.coroutines.withContext
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
+import online.krishansir.shared.KsolSpace
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -42,25 +45,59 @@ internal fun TeacherPortal(controller: TeacherSessionController?, browser: Googl
     when(val current=state) {
         is TeacherSessionState.Approved -> {
             val profile = current.profile
-            OutlinedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
-                    key(current) { PrivateTeacherPhoto(controller) }
-                    Text(profile.displayName,style=MaterialTheme.typography.titleLarge)
-                    Text("Employee ID: "+profile.employeeId)
-                    Text("Approved teacher")
-                }
-            }
-            Text("Active assignments",style=MaterialTheme.typography.titleMedium)
-            if(profile.scopes.isEmpty()) Text("No active assignments.")
-            profile.scopes.forEach { assignment ->
-                OutlinedCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(10.dp)) {
-                        Text("Class "+assignment.classLevel+" · "+assignment.subject)
-                        Text(assignment.workType,style=MaterialTheme.typography.labelSmall)
+            var filter by remember(profile.employeeId) { mutableStateOf("All") }
+            val school = profile.scopes.filterNot { it.classLevel.startsWith("exam:") }
+            val exams = profile.scopes.filter { it.classLevel.startsWith("exam:") }
+            Surface(color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(KsolSpace.lg), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+                    Text("KSOL FACULTY WORKSPACE", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(KsolSpace.md)) {
+                        key(current) { PrivateTeacherPhoto(controller) }
+                        Column(Modifier.weight(1f)) {
+                            Text(profile.displayName,style=MaterialTheme.typography.titleLarge)
+                            Text("Employee ID: "+profile.employeeId, style=MaterialTheme.typography.bodySmall)
+                            Text("Approved teacher", fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             }
-            Text("Assignments shown here are display-only. Use the website to manage approved school and competitive-exam work.")
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+                TeacherMetric("Classes", school.map { it.classLevel }.distinct().size, Modifier.weight(1f)) { filter = "School" }
+                TeacherMetric("Exams", exams.map { it.classLevel }.distinct().size, Modifier.weight(1f)) { filter = "Exams" }
+                TeacherMetric("Assignments", profile.scopes.size, Modifier.weight(1f)) { filter = "All" }
+            }
+            Text("Approved assignments",style=MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("All", "School", "Exams").forEach { option ->
+                    FilterChip(selected = filter == option, onClick = { filter = option }, label = { Text(option) })
+                }
+            }
+            val visible = when(filter) { "School" -> school; "Exams" -> exams; else -> profile.scopes }
+            if(visible.isEmpty()) Text("No active assignments in this category.")
+            visible.groupBy { it.classLevel }.forEach { (level, assignments) ->
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(if (level.startsWith("exam:")) "Exam · " + level.removePrefix("exam:").replace('-', ' ') else "Class $level",
+                            style = MaterialTheme.typography.titleMedium)
+                        assignments.groupBy { it.subject }.forEach { (subject, works) ->
+                            Text(subject, fontWeight = FontWeight.SemiBold)
+                            works.forEach { assignment ->
+                                val label = when(assignment.workType) {
+                                    "materials.draft" -> "Prepare study material"
+                                    "materials.review" -> "Review study material"
+                                    "assessment.draft" -> "Prepare assessments"
+                                    "result.review" -> "Review results"
+                                    else -> assignment.workType
+                                }
+                                Text("• $label", style=MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
+            }
+            Text("Read-only approved assignments. Exam labels are shown from server scope IDs. Work permissions and current exam names are enforced by the official website.",
+                style=MaterialTheme.typography.bodySmall)
             WebsiteResourceLink("Open teacher workspace", "https://krishansir.online/teacher-dashboard/")
             OutlinedButton(enabled=!busy,onClick={
                 busy=true
@@ -89,6 +126,16 @@ internal fun TeacherPortal(controller: TeacherSessionController?, browser: Googl
             }
         }) { Text("Continue with Google") }
         if(browserFailed) Text("Sign-in was not completed.",style=MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun TeacherMetric(label: String, count: Int, modifier: Modifier, select: () -> Unit) {
+    OutlinedCard(onClick = select, modifier = modifier) {
+        Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(count.toString(), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+            Text(label, style = MaterialTheme.typography.labelSmall)
+        }
     }
 }
 
