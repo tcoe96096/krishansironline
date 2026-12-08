@@ -14,6 +14,8 @@ import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.*
 
 private const val releases = "https://github.com/tcoe96096/krishansironline/releases"
@@ -41,7 +43,7 @@ internal fun parseAndroidRelease(raw: String): AndroidRelease? {
     }.maxByOrNull { it.code }
 }
 
-enum class ApkTransferState { WAITING_WIFI, DOWNLOADING, READY, FAILED, OFFLINE }
+enum class ApkTransferState { WAITING_WIFI, DOWNLOADING, READY, FAILED, OFFLINE, INCOMPATIBLE }
 interface AndroidApkTransfer {
     suspend fun prepare(code: Int, url: String, allowMobileData: Boolean): ApkTransferState
     suspend fun install(code: Int): String
@@ -52,17 +54,17 @@ internal class AndroidUpdates(val installedCode: Int, private val client: HttpCl
         private set
     var transferMessage by mutableStateOf("")
         private set
-    private var transferBusy = false
+    private val transferLock = Mutex()
     suspend fun prepare(manual: Boolean = false) {
-        val release = available ?: return
-        val downloader = transfer ?: return
-        if (transferBusy) return
-        transferBusy = true
-        try {
-            transferState = downloader.prepare(release.code, release.link, manual)
-        } catch (e: CancellationException) { throw e }
-          catch (_: Exception) { transferState = ApkTransferState.FAILED }
-        finally { transferBusy = false }
+        transferLock.withLock {
+            val release = available ?: return@withLock
+            val downloader = transfer ?: return@withLock
+            try {
+                val next = downloader.prepare(release.code, release.link, manual)
+                if (available?.code == release.code) transferState = next
+            } catch (e: CancellationException) { throw e }
+              catch (_: Exception) { transferState = ApkTransferState.FAILED }
+        }
     }
     suspend fun install() {
         val code = available?.code ?: return
@@ -83,7 +85,9 @@ internal class AndroidUpdates(val installedCode: Int, private val client: HttpCl
             val response = client.get(api) { header("Accept", "application/vnd.github+json") }
             check(response.status.isSuccess())
             val latest = parseAndroidRelease(response.bodyAsText())
-            available = latest?.takeIf { it.code > installedCode }
+            val newer = latest?.takeIf { it.code > installedCode }
+            if (newer?.code != available?.code) { transferState = null; transferMessage = "" }
+            available = newer
             status = when {
                 latest == null -> "No published Android release yet."
                 latest.code <= installedCode -> "No newer published version."
@@ -169,6 +173,7 @@ internal fun AndroidUpdatePanel(updates: AndroidUpdates) {
                     ApkTransferState.READY -> Button(onClick = { scope.launch { updates.install() } }, modifier = Modifier.fillMaxWidth()) { Text("Install update") }
                     ApkTransferState.FAILED -> OutlinedButton(onClick = { scope.launch { updates.prepare(true) } }, modifier = Modifier.fillMaxWidth()) { Text("Retry download (may use mobile data)") }
                     ApkTransferState.OFFLINE -> Text("No internet. Waiting for Wi-Fi.")
+                    ApkTransferState.INCOMPATIBLE -> Text("This APK does not match the installed app signing certificate or version. Contact KSOL support; do not uninstall or delete your data.", color = MaterialTheme.colorScheme.error)
                     null -> Text("Preparing update…")
                 }
                 if (updates.transferMessage.isNotBlank()) Text(updates.transferMessage, style = MaterialTheme.typography.bodySmall)

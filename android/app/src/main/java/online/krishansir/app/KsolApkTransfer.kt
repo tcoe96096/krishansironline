@@ -24,11 +24,13 @@ internal class KsolApkTransfer(private val context: Context, private val install
     private val connectivity = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
     private val prefs = context.getSharedPreferences("ksol_apk_transfer", Context.MODE_PRIVATE)
     private val lock = Mutex()
+    private var verifiedFile: Triple<Int, Long, Long>? = null
     private val dir get() = File(requireNotNull(context.getExternalFilesDir(null)), "updates")
     private fun apk(code: Int) = File(dir, "KSOL-$code.apk")
     private fun recordCode() = prefs.getInt("code", 0)
     private fun recordId() = prefs.getLong("id", -1L)
     private fun clearRecord() {
+        verifiedFile = null
         val code = recordCode()
         val id = recordId()
         if (id >= 0) runCatching { manager.remove(id) }
@@ -91,9 +93,14 @@ internal class KsolApkTransfer(private val context: Context, private val install
                     if (cursor != null && cursor.moveToFirst()) cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)) else DownloadManager.STATUS_FAILED
                 }
                 if (status == DownloadManager.STATUS_SUCCESSFUL) {
-                    if (verify(code)) return@withLock ApkTransferState.READY
-                    if (!allowMobileData) return@withLock ApkTransferState.FAILED
-                    clearRecord()
+                    val file = apk(code)
+                    val stamp = Triple(code, file.length(), file.lastModified())
+                    if (file.isFile && verifiedFile == stamp) return@withLock ApkTransferState.READY
+                    if (verify(code)) {
+                        verifiedFile = stamp
+                        return@withLock ApkTransferState.READY
+                    }
+                    return@withLock ApkTransferState.INCOMPATIBLE
                 } else if (status == DownloadManager.STATUS_FAILED) {
                     if (!allowMobileData) return@withLock ApkTransferState.FAILED
                     clearRecord()
