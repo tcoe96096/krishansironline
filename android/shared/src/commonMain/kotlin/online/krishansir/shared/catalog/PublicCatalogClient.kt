@@ -19,6 +19,10 @@ internal sealed interface CatalogResult<out T> {
     data object Unavailable : CatalogResult<Nothing>
 }
 
+internal data class HomePoster(val id: String, val title: String, val image: String, val href: String?)
+internal data class HomePosterFeed(val posters: List<HomePoster>, val autoPlay: Boolean, val seconds: Int)
+internal data class HomeHeadline(val id: String, val title: String, val date: String, val source: String)
+
 internal class PublicCatalogClient(private val config: MobileAuthConfig, engine: HttpClientEngine) {
     private val client = HttpClient(engine) {
         expectSuccess = false
@@ -80,5 +84,60 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
         } catch (e: CancellationException) { throw e }
           catch (_: Exception) { CatalogResult.Unavailable }
     }
+    /** Same published website configuration used by Hero.tsx. No draft access. */
+    suspend fun homePosters(): HomePosterFeed? = try {
+        val response = client.get(config.projectUrl + "/rest/v1/site_config_versions") {
+            header("apikey", config.publishableKey)
+            parameter("select", "config->hero->sliderConfig")
+            parameter("status", "eq.published")
+            parameter("limit", 2)
+        }
+        check(response.status.isSuccess())
+        val raw = response.bodyAsText()
+        check(raw.length <= 2200000)
+        val rows = Json.parseToJsonElement(raw).jsonArray
+        check(rows.size <= 1)
+        val value = rows.singleOrNull()?.jsonObject?.get("sliderConfig")
+        val settings = when(value) {
+            is JsonObject -> value
+            is JsonPrimitive -> if(value.isString) Json.parseToJsonElement(value.content).jsonObject else null
+            else -> null
+        }
+        val slides = (settings?.get("slides") as? JsonArray).orEmpty().take(9).mapNotNull { entry ->
+            val row = entry as? JsonObject ?: return@mapNotNull null
+            if(row.flag("enabled") == false) return@mapNotNull null
+            val id = row.text("id")?.take(80) ?: return@mapNotNull null
+            val image = (row["image"] as? JsonPrimitive)?.contentOrNull ?: return@mapNotNull null
+            if(image.length > 180000 || !image.startsWith("data:image/jpeg;base64,/9j/") ||
+                !Regex("^[A-Za-z0-9+/]+={0,2}$").matches(image.substringAfter(','))) return@mapNotNull null
+            val href = row.text("href")?.let { candidate ->
+                runCatching {
+                    val url = Url(if(candidate.startsWith("/") && !candidate.startsWith("//")) "https://krishansir.online" + candidate else candidate)
+                    if(url.protocol == URLProtocol.HTTPS && url.host == "krishansir.online" && url.port == 443 && url.user == null && url.password == null &&
+                        url.encodedPath.split('/').getOrNull(1) in setOf("classes","online-tests","study-materials","all-exams","current-affairs","about","support","contact","results")) url.toString() else null
+                }.getOrNull()
+            }
+            HomePoster(id, row.text("title")?.take(150) ?: "KSOL poster", image, href)
+        }.distinctBy { it.id }
+        HomePosterFeed(slides, settings?.flag("autoPlay") != false, (settings?.num("seconds") ?: 5).coerceIn(3,15))
+    } catch(e: CancellationException) { throw e }
+      catch(_: Exception) { null }
+
+    /** Use the same public daily headlines as the website; never send project credentials here. */
+    suspend fun homeHeadlines(): List<HomeHeadline>? = try {
+        val response = client.get("https://krishansir.online/current-affairs-highlights.json")
+        check(response.status.isSuccess())
+        val raw = response.bodyAsText()
+        check(raw.length <= 2000000)
+        val rows = Json.parseToJsonElement(raw).jsonObject["items"]!!.jsonArray
+        rows.take(5).mapNotNull { entry ->
+            val row = entry as? JsonObject ?: return@mapNotNull null
+            val title = row["title"] as? JsonObject ?: return@mapNotNull null
+            HomeHeadline(row.text("id") ?: return@mapNotNull null, title.text("en") ?: title.text("hi") ?: return@mapNotNull null,
+                row.text("date") ?: return@mapNotNull null, row.text("source") ?: "")
+        }
+    } catch(e: CancellationException) { throw e }
+      catch(_: Exception) { null }
+
     fun close() = client.close()
 }
