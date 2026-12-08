@@ -1,4 +1,5 @@
 import React,{useCallback,useEffect,useState} from 'react';
+import {BadgeCheck,BookOpen,BriefcaseBusiness,FileCheck,GraduationCap,IdCard,Mail,Phone,Printer,RefreshCw,ShieldCheck,UserRound} from 'lucide-react';
 import {teacherCall} from '../src/services/teacherManagement';
 import {teacherDashboardSummary,type TeacherDashboardSummary} from '../src/lib/teacherDashboardModel';
 import {TeacherPrivatePhotoV2} from '../src/components/TeacherPrivatePhotoV2';
@@ -12,6 +13,7 @@ function printEmployeeCard(){
  document.getElementById('ksol-employee-print-sheet')?.remove();
  document.getElementById('ksol-employee-print-style')?.remove();
  const sheet=document.createElement('div');sheet.id='ksol-employee-print-sheet';
+ if(Array.from(card.querySelectorAll('img')).some(img=>!img.complete)){throw new Error('Images are still loading');}
  const copy=card.cloneNode(true) as HTMLElement;copy.removeAttribute('id');
  copy.querySelectorAll('button,style,[data-no-print]').forEach(node=>node.remove());
  sheet.appendChild(copy);
@@ -23,7 +25,7 @@ function printEmployeeCard(){
  html:has(#ksol-employee-print-sheet),body:has(> #ksol-employee-print-sheet){height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;position:static!important;margin:0!important;padding:0!important;background:white!important;transform:none!important}
  body:has(> #ksol-employee-print-sheet)>:not(#ksol-employee-print-sheet){display:none!important}
  #ksol-employee-print-sheet{display:block!important;position:static!important;width:100%!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important;visibility:visible!important}
- #ksol-employee-print-sheet>section{box-sizing:border-box!important;position:relative!important;width:105mm!important;max-width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0 auto!important;overflow:visible!important;break-inside:avoid!important;page-break-inside:avoid!important;box-shadow:none!important;border-radius:4mm!important;background:#382064!important;color:white!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ #ksol-employee-print-sheet>section{box-sizing:border-box!important;position:relative!important;width:105mm!important;max-width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0 auto!important;overflow:visible!important;break-inside:avoid!important;page-break-inside:avoid!important;box-shadow:none!important;border-radius:4mm!important;background:white!important;color:#29154d!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
  #ksol-employee-print-sheet>section *{visibility:visible!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
  #ksol-employee-print-sheet [data-card-decoration]{display:none!important}
  }
@@ -59,62 +61,57 @@ export function TeacherDashboardData({userId,siteLogo,view='all'}:{userId:string
       .finally(()=>{if(current)setLoading(false);});
     return ()=>{current=false;};
   },[userId,reload]);
-  return <section aria-label="Teacher verified profile details" className="rounded-2xl border border-white/80 bg-white/80 p-4 shadow-sm backdrop-blur-md sm:p-5">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <h3 className="text-lg font-extrabold text-indigo-950">{view==='id'?'Digital Employee ID':view==='profile'?'My Verified Profile':'My Verified Profile & Teaching Assignments'}</h3>
-      <button type="button" onClick={retry} disabled={loading}
-        className="rounded-xl border border-indigo-100 bg-white/80 px-4 py-2 text-xs font-bold text-indigo-900 disabled:cursor-not-allowed disabled:opacity-60">Refresh Profile</button>
+  const panel="min-w-0 rounded-xl border border-violet-100 bg-white p-4 shadow-sm";
+  const sectionTitle="flex items-center gap-2 text-sm font-extrabold text-[#382064]";
+  return <section aria-label="Teacher verified profile details" className="min-w-0 rounded-2xl border border-violet-100 bg-[#f8f7fc] p-3 sm:p-4">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-violet-700">Faculty services</p><h3 className="mt-1 text-xl font-extrabold text-[#29154d]">{view==='id'?'Digital Employee ID':view==='profile'?'My Verified Profile':'My Verified Profile & Teaching Assignments'}</h3></div>
+      <button type="button" onClick={retry} disabled={loading} className="inline-flex items-center gap-2 rounded-lg border border-violet-200 bg-white px-3 py-2 text-xs font-semibold text-[#382064] disabled:opacity-50"><RefreshCw className={'h-4 w-4 '+(loading?'motion-safe:animate-spin':'')}/>Refresh Profile</button>
     </div>
     {loading&&<p role="status" className="mt-4 text-sm text-slate-600">Checking your teacher record…</p>}
     {!loading&&error&&<p role="alert" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{error} No teacher assignments are being displayed.</p>}
-    {!loading&&summary&&!error&&<div className="mt-4 space-y-4">
-      {view!=='id'&&<><div className="flex flex-wrap items-center gap-4 rounded-2xl bg-gradient-to-br from-[#29154d] to-[#57318e] p-4 text-white sm:p-5">{teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload={false} compact/>}<div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-wider text-violet-200">KSOL Faculty · My Profile</p><h4 className="mt-1 break-words text-xl font-extrabold sm:text-2xl">{summary.displayName||'Teacher'}</h4><p className="mt-1 text-sm text-violet-100">{summary.statusLabel}</p>{summary.employeeId&&<p className="mt-2 break-all font-mono text-xs text-violet-200">{summary.employeeId}</p>}</div>{summary.status==='approved'&&<span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">Approved faculty</span>}</div><div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border border-indigo-100 bg-gradient-to-br from-indigo-50/90 to-violet-50/70 p-3">
-          <p className="text-xs font-bold text-slate-500">Registration / Verification Status</p>
-          <p role="status" className="mt-1 text-sm font-bold text-slate-900">{summary.statusLabel}</p>
+    {!loading&&summary&&!error&&<div className="mt-3 space-y-3">
+      {view!=='id'&&<div className="relative overflow-hidden rounded-2xl bg-[#29154d] text-white">
+        <div className="h-1 bg-[#ed8a35]"/>
+        <div className="flex flex-wrap items-center gap-4 p-4 sm:p-5">
+          {teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload={false} compact/>}
+          <div className="min-w-0 flex-1"><p className="text-[10px] font-bold uppercase tracking-widest text-violet-200">KSOL FACULTY · ACADEMIC PROFILE</p><h4 className="mt-1 break-words text-xl font-extrabold sm:text-2xl">{summary.displayName||'Teacher'}</h4><p role="status" className="mt-1 flex items-center gap-1.5 text-sm text-violet-100">{summary.status==='approved'&&<BadgeCheck className="h-4 w-4 shrink-0 text-emerald-300"/>}{summary.statusLabel}</p></div>
+          <div className="min-w-0 rounded-lg border border-white/20 bg-white/10 px-3 py-2"><p className="text-[10px] font-semibold uppercase tracking-wide text-violet-200">Employee ID</p><p className="mt-1 break-all font-mono text-sm font-bold">{summary.employeeId||'Not issued'}</p></div>
         </div>
-        <div className="rounded-xl border border-indigo-100 bg-gradient-to-br from-indigo-50/90 to-violet-50/70 p-3">
-          <p className="text-xs font-bold text-slate-500">Employee ID</p>
-          <p className="mt-1 break-all text-sm font-bold text-slate-900">{summary.employeeId||'Not issued'}</p>
+        <div className="grid grid-cols-3 divide-x divide-white/15 border-t border-white/15 bg-white/5 text-center">
+          {[['Qualifications',summary.qualifications.length],['Active assignments',summary.approvedScopes.length],['Verified resumes',summary.resumeRecords.filter(r=>r.status==='verified').length]].map(([label,value])=><div key={label} className="min-w-0 px-1 py-3"><p className="text-lg font-bold tabular-nums">{value}</p><p className="mt-0.5 text-[10px] text-violet-200 sm:text-xs">{label}</p></div>)}
         </div>
-      </div></>}
-      {view!=='profile'&&summary.employeeId&&summary.status==='approved'&&<section id="ksol-teacher-employee-card" aria-label="Digital Employee ID" className="relative mx-auto w-full max-w-[440px] overflow-hidden rounded-2xl border border-violet-200 bg-gradient-to-br from-[#29154d] via-[#57318e] to-[#4338ca] p-4 text-white shadow-md"><div data-card-decoration aria-hidden="true" className="pointer-events-none absolute -right-10 -top-14 h-40 w-40 rounded-full border-[24px] border-white/10"/><div className="relative flex items-center justify-between gap-2">{siteLogo&&<img key={siteLogo} src={siteLogo} alt="KSOL logo" className="h-12 w-12 shrink-0 rounded-full bg-white object-contain p-1" onError={event=>{event.currentTarget.style.display="none";}}/>}<div className="min-w-0 flex-1"><p className="text-xs font-bold tracking-wide text-indigo-100">KRISHAN SIR ONLINE LEARNING</p><h4 className="mt-1 text-lg font-extrabold">Digital Employee ID</h4></div><span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">Approved</span></div><div className="relative mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-white/25 bg-white/10 p-3">{teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload={false} compact/>}<div className="min-w-0 flex-1"><p className="text-xs text-indigo-100">Teaching faculty</p><p className="break-words text-lg font-bold">{summary.displayName||'Teacher'}</p><p className="mt-3 text-xs text-indigo-100">Employee number</p><p className="break-all font-mono text-base font-bold tracking-wide">{summary.employeeId}</p></div></div><p className="relative mt-3 text-xs text-indigo-100">Issued by KSOL · Access subject to current approved assignments</p><div data-no-print className="relative mt-4 flex flex-wrap items-center gap-2"><button type="button" className="rounded-lg bg-white px-4 py-2 text-xs font-bold text-indigo-950" onClick={()=>{setPrintError('');try{printEmployeeCard();}catch{setPrintError('Print could not be opened. Please try again.');}}}>Print / Save as PDF</button></div>{printError&&<p data-no-print role="alert" className="mt-2 text-xs text-white">{printError}</p>}</section>}
-      {view==='id'&&(!summary.employeeId||summary.status!=='approved')&&<p role="status">No active employee card is available.</p>}
-      {view!=='id'&&<><section aria-label="My verified account details" className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
-        <h4 className="border-b border-violet-100 pb-2 text-base font-bold text-violet-950">Personal &amp; Contact Details</h4>
-        <dl className="mt-3 grid gap-4 sm:grid-cols-2">
-          <div><dt className="text-xs font-semibold text-slate-500">Full name</dt><dd className="break-words text-sm text-slate-900">{summary.displayName||'Not provided'}</dd></div>
-          <div><dt className="text-xs font-semibold text-slate-500">Contact email</dt><dd className="break-all text-sm text-slate-900">{summary.contactEmail||'Not provided'}</dd></div>
-          <div><dt className="text-xs font-semibold text-slate-500">Phone</dt><dd className="text-sm text-slate-900">{summary.phone||'Not provided'}</dd></div>
-          <div><dt className="text-xs font-semibold text-slate-500">Experience</dt><dd className="text-sm text-slate-900">{summary.experienceYears===null?'Not provided':summary.experienceYears+' years'}</dd></div>
-        </dl>
-      </section>
-      <section aria-label="My qualifications" className="space-y-3 rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
-        <h4 className="text-sm font-bold text-slate-900">Qualifications</h4>
-        {summary.qualifications.length===0?<p className="text-sm text-slate-600">No qualifications saved.</p>:
-          <ul className="grid gap-2 sm:grid-cols-2">{summary.qualifications.map((q,i)=><li key={i} className="rounded-xl border border-violet-100 bg-violet-50/60 p-3"><p className="break-words text-sm font-bold text-violet-950">{q.title}</p><p className="mt-1 break-words text-xs text-slate-600">{q.institution}</p><p className="mt-1 text-xs font-semibold text-violet-700">{q.year}</p></li>)}</ul>}
-      </section>
-      <section aria-label="My resume records" className="space-y-3 rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
-        <h4 className="text-sm font-bold text-slate-900">Resume Records</h4>
-        {summary.resumeRecords.length===0?<p className="text-sm text-slate-600">No resume on record.</p>:
-          <ul className="space-y-2">{summary.resumeRecords.map(r=><li key={r.id} className="rounded-xl border border-slate-200 p-3 text-sm text-slate-800"><span className="break-all">{r.filename}</span><span className={"ml-2 inline-block rounded-full px-2 py-1 text-xs font-semibold "+(r.status==="verified"?"bg-emerald-50 text-emerald-800":r.status==="rejected"?"bg-rose-50 text-rose-800":"bg-amber-50 text-amber-800")}>Verification: {r.status}</span></li>)}</ul>}
-        {summary.resumeRecords.length>0&&<TeacherResumeScanSummary teacherUserId={userId}/>}
-        <p className="text-xs text-slate-500">Document details are read-only. Private files cannot be opened or uploaded from this dashboard.</p>
-      </section>
-      </>}
-      {view==='all'&&<div>
-        <h4 className="text-sm font-bold text-slate-900">Approved Class / Subject Assignments</h4>
-        {summary.approvedScopes.length===0?
-          <p role="status" className="mt-2 text-sm text-slate-600">No active approved assignments.</p>:
-          <ul aria-label="Approved teacher work assignments" className="mt-3 grid gap-3 sm:grid-cols-2">{summary.approvedScopes.map(scope=>
-            <li key={scope.id} className="rounded-xl border border-indigo-100 bg-gradient-to-br from-white to-indigo-50 px-3 py-3">
-              <p className="text-sm font-bold text-indigo-950">{scope.label}</p>
-              <p className="mt-1 text-xs font-semibold text-indigo-700">Approved work: {scope.workLabel}</p>
-            </li>)}
-          </ul>
-        }
-        <p className="mt-2 text-xs text-slate-500">Requested classes are not permissions. Only server-confirmed, active assignments for an approved teacher appear here. Study and Result editing remain gated by separate permissions.</p>
       </div>}
+      {view!=='profile'&&summary.employeeId&&summary.status==='approved'&&<div className="rounded-2xl border border-violet-100 bg-white p-3 sm:p-5">
+        <section id="ksol-teacher-employee-card" aria-label="Digital Employee ID" className="relative mx-auto w-full max-w-[450px] overflow-hidden rounded-2xl border border-violet-200 bg-white text-[#29154d] shadow-lg">
+          <div className="relative flex items-center gap-3 bg-[#29154d] px-4 py-3 text-white">
+            {siteLogo&&<img key={siteLogo} src={siteLogo} alt="KSOL logo" className="h-11 w-11 shrink-0 rounded-full bg-white object-contain p-1" onError={event=>{event.currentTarget.style.display="none";}}/>}
+            <div className="min-w-0 flex-1"><p className="text-[11px] font-extrabold leading-tight tracking-wide">KRISHAN SIR ONLINE LEARNING</p><p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-violet-200">Academic Management System</p></div>
+            <ShieldCheck aria-hidden="true" className="h-6 w-6 shrink-0 text-[#f2a45e]"/>
+          </div>
+          <div className="h-1 bg-[#ed8a35]"/>
+          <div className="relative px-4 py-4">
+            <div className="flex items-center justify-between gap-2"><h4 className="text-[11px] font-extrabold uppercase tracking-widest text-violet-800">Faculty identity card</h4><span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800"><BadgeCheck className="h-3.5 w-3.5"/>Approved</span></div>
+            <div className="mt-4 flex items-center gap-4">
+              <div className="shrink-0 rounded-xl border border-violet-200 bg-violet-50 p-1 [&>div]:h-24 [&>div]:w-20 [&>div]:rounded-lg">{teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload={false} compact/>}</div>
+              <div className="min-w-0 flex-1"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Name of faculty</p><p className="mt-0.5 break-words text-lg font-extrabold leading-tight text-[#29154d]">{summary.displayName||'Teacher'}</p><p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Employee ID</p><p className="mt-0.5 break-all font-mono text-sm font-extrabold text-[#57318e]">{summary.employeeId}</p></div>
+            </div>
+            <div className="mt-4 flex items-center gap-2 rounded-lg bg-violet-50 px-3 py-2 text-[10px] font-medium leading-relaxed text-violet-900"><IdCard className="h-4 w-4 shrink-0"/>Digital identification · Valid subject to current faculty approval.</div>
+          </div>
+          <div className="flex items-center justify-between gap-2 bg-[#29154d] px-4 py-2.5 text-[10px] font-semibold text-violet-100"><span>Issued by KSOL</span><span>krishansir.online</span></div>
+        </section>
+        <div data-no-print className="mt-4 flex flex-wrap items-center justify-center gap-2"><button type="button" className="inline-flex items-center gap-2 rounded-lg bg-[#57318e] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#43256e]" onClick={()=>{setPrintError('');try{printEmployeeCard();}catch{setPrintError('Print is unavailable or the photo is still loading. Please try again.');}}}><Printer className="h-4 w-4"/>Print / Save as PDF</button></div>
+        {printError&&<p data-no-print role="alert" className="mt-2 text-center text-xs text-rose-700">{printError}</p>}
+        <p data-no-print className="mt-3 text-center text-xs text-slate-500">Only the identity card is included in the print layout. It is not a government-issued identity document.</p>
+      </div>}
+      {view==='id'&&(!summary.employeeId||summary.status!=='approved')&&<p role="status" className="rounded-xl border border-violet-100 bg-white p-4 text-sm text-slate-600">No active employee card is available.</p>}
+      {view!=='id'&&<div className="grid items-start gap-3 lg:grid-cols-2">
+        <section aria-label="My verified account details" className={panel}><h4 className={sectionTitle}><UserRound className="h-5 w-5 text-violet-700"/>Personal &amp; Contact Details</h4><dl className="mt-3 grid gap-2 sm:grid-cols-2">
+        {([{label:'Full name',value:summary.displayName,Icon:UserRound},{label:'Contact email',value:summary.contactEmail,Icon:Mail},{label:'Phone',value:summary.phone,Icon:Phone},{label:'Experience',value:summary.experienceYears===null?null:summary.experienceYears+' years',Icon:BriefcaseBusiness}]).map(({label,value,Icon})=><div key={label} className="min-w-0 rounded-lg bg-[#f8f7fc] p-3"><dt className="flex items-center gap-1.5 text-xs font-semibold text-slate-500"><Icon className="h-3.5 w-3.5 shrink-0 text-violet-700"/>{label}</dt><dd className="mt-1 break-words text-sm font-semibold text-slate-900 [overflow-wrap:anywhere]">{value||'Not provided'}</dd></div>)}</dl></section>
+        <section aria-label="My qualifications" className={panel}><h4 className={sectionTitle}><GraduationCap className="h-5 w-5 text-violet-700"/>Educational Qualifications</h4>{summary.qualifications.length===0?<p className="mt-3 text-sm text-slate-600">No qualifications saved.</p>:<ul className="mt-3 space-y-2">{summary.qualifications.map((q,i)=><li key={i} className="flex items-center gap-3 rounded-lg border border-violet-100 p-3"><div className="rounded-lg bg-violet-50 p-2 text-violet-700"><GraduationCap className="h-5 w-5"/></div><div className="min-w-0 flex-1"><p className="break-words text-sm font-bold text-violet-950">{q.title}</p><p className="break-words text-xs text-slate-600">{q.institution}</p></div><span className="shrink-0 rounded-md bg-violet-50 px-2 py-1 text-xs font-semibold text-violet-800">{q.year}</span></li>)}</ul>}</section>
+        <section aria-label="My resume records" className={panel+" lg:col-span-2"}><h4 className={sectionTitle}><FileCheck className="h-5 w-5 text-violet-700"/>Documents &amp; Verification</h4>{summary.resumeRecords.length===0?<p className="mt-3 text-sm text-slate-600">No resume on record.</p>:<ul className="mt-3 space-y-2">{summary.resumeRecords.map(r=><li key={r.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-violet-100 p-3"><FileCheck className="h-5 w-5 shrink-0 text-violet-700"/><span className="min-w-0 flex-1 break-all text-sm font-semibold text-slate-800">{r.filename}</span><span className={"rounded-full px-2 py-1 text-xs font-semibold "+(r.status==="verified"?"bg-emerald-50 text-emerald-800":r.status==="rejected"?"bg-rose-50 text-rose-800":"bg-amber-50 text-amber-800")}>Verification: {r.status}</span></li>)}</ul>}{summary.resumeRecords.length>0&&<details className="mt-3 rounded-lg border border-violet-100 bg-[#f8f7fc] p-3"><summary className="cursor-pointer text-xs font-bold text-violet-900">View document security and scan records</summary><div className="mt-3"><TeacherResumeScanSummary teacherUserId={userId}/></div></details>}<p className="mt-3 text-xs text-slate-500">Private records are read-only in this workspace.</p></section>
+      </div>}
+      {view==='all'&&<section className={panel}><h4 className={sectionTitle}><BookOpen className="h-5 w-5 text-violet-700"/>Approved Class / Subject Assignments</h4>{summary.approvedScopes.length===0?<p role="status" className="mt-3 text-sm text-slate-600">No active approved assignments.</p>:<ul aria-label="Approved teacher work assignments" className="mt-3 grid gap-2 sm:grid-cols-2">{summary.approvedScopes.map(scope=><li key={scope.id} className="rounded-lg border border-violet-100 bg-violet-50/40 p-3"><p className="text-sm font-bold text-indigo-950">{scope.label}</p><p className="mt-1 text-xs text-violet-700">Approved work: {scope.workLabel}</p></li>)}</ul>}<p className="mt-3 text-xs text-slate-500">Only server-confirmed active permissions are displayed.</p></section>}
     </div>}
   </section>;
 }
