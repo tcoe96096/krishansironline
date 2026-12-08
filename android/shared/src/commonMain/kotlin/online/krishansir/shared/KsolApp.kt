@@ -329,7 +329,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     CurrentAffairsScreen(currentAffairs)
                                 } else if (page == Destination.RESULTS) {
                                     ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { navigate(Destination.STUDENT) }
-                                    if(resultsFactory == null) WebsiteResourceLink("Official results on KSOL website", "https://krishansir.online/results/")
+                                    WebsiteResourceLink("Official results on KSOL website", "https://krishansir.online/results/")
                                 } else if (page == Destination.NOTIFICATIONS) {
                                     NotificationCenter(studentSession, notificationsFactory) { navigate(Destination.STUDENT) }
                                     PushSettings(pushStore)

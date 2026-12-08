@@ -117,12 +117,17 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
     DisposableEffect(exporter) { onDispose { exporter?.cancel() } }
     fun savePdf() {
         val native = exporter ?: return
+        val expected = (version as? ResultResponse.Ok)?.value ?: return
         if(busy) return
         busy = true; exportMessage = ""
         scope.launch {
             try {
-                when(val response = api.pdf(attempt.id)) {
-                    ResultResponse.Unavailable -> exportMessage = "Download could not be authorized."
+                when(val response = api.pdf(attempt.id, expected)) {
+                    ResultResponse.Unavailable -> {
+                        page = null
+                        version = api.releasedVersion(attempt.id)
+                        exportMessage = "Download could not be authorized or the release changed. Preview the current version and retry."
+                    }
                     is ResultResponse.Ok -> {
                         val bytes = response.value
                         try {
@@ -145,11 +150,12 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
     LaunchedEffect(api,attempt.id) { version = api.releasedVersion(attempt.id) }
     fun preview(target: Int) {
         val native = renderer ?: return
+        val expected = (version as? ResultResponse.Ok)?.value ?: return
         if(busy || target < 0) return
         busy = true; error = false; page = null
         scope.launch {
             try {
-                val response = api.pdf(attempt.id)
+                val response = api.pdf(attempt.id, expected)
                 if(response is ResultResponse.Ok) {
                     val bytes = response.value
                     try {
@@ -158,7 +164,11 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                             index = target; page = rendered
                         } else error = true
                     } finally { bytes.fill(0) }
-                } else error = true
+                } else {
+                    error = true
+                    version = api.releasedVersion(attempt.id)
+                    index = 0
+                }
             } catch(e: CancellationException) { throw e }
               catch(_: Exception) { error = true }
             finally { busy = false }
@@ -198,7 +208,8 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                 }
                 if(exporter == null) Text("File export is not enabled.",style = MaterialTheme.typography.labelSmall)
                 else if((version as? ResultResponse.Ok)?.value != null) {
-                    OutlinedButton(onClick = { confirmExport = true }, enabled = !busy) { Text("Save official PDF") }
+                    OutlinedButton(onClick = { confirmExport = true }, enabled = !busy && (renderer == null || page != null)) { Text("Save official PDF") }
+                    if(renderer != null && page == null) Text("Preview the current released PDF before saving.",style = MaterialTheme.typography.labelSmall)
                 }
                 if(exportMessage.isNotEmpty()) Text(exportMessage,style = MaterialTheme.typography.bodySmall)
             }

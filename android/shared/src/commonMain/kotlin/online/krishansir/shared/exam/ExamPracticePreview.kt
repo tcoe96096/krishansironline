@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.delay
+import io.ktor.http.encodeURLParameter
 import online.krishansir.shared.catalog.*
 import kotlin.time.Duration.Companion.seconds
 
@@ -72,7 +73,12 @@ internal fun ExamPracticePreview(catalog: PublicCatalogClient?) {
                         Text(test.titleEn, style = MaterialTheme.typography.titleMedium)
                         Text((if(test.audience == "school") "Class "+test.classLevel else test.targetExam.orEmpty())+" · "+test.subject)
                         Text(test.durationMinutes.toString()+" minutes · "+test.totalMarks+" marks")
-                        Text("Official attempt unavailable in this build", style = MaterialTheme.typography.labelSmall)
+                        Text("Official attempts use the existing website login, timer and submission rules.", style = MaterialTheme.typography.labelSmall)
+                        OutlinedButton(onClick = {
+                            linkError = runCatching {
+                                uri.openUri("https://krishansir.online/online-tests/?testId=" + test.id.encodeURLParameter())
+                            }.isFailure
+                        }, modifier = Modifier.fillMaxWidth()) { Text("Open this official test") }
                     }
                 }
             }

@@ -96,8 +96,9 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
     suspend fun releasedVersion(attemptId: String): ResultResponse<Int?> = guarded { version(attemptId) }
 
     /** Fresh release check, then authorized Edge Function. Bytes stay in memory. */
-    suspend fun pdf(attemptId: String): ResultResponse<ByteArray> = guarded {
+    suspend fun pdf(attemptId: String, expectedVersion: Int? = null): ResultResponse<ByteArray> = guarded {
         val current = checkNotNull(version(attemptId))
+        check(expectedVersion == null || expectedVersion == current)
         val response = client.post(config.projectUrl + "/functions/v1/ksol-result-pdf-download") {
             auth()
             contentType(ContentType.Application.Json)
