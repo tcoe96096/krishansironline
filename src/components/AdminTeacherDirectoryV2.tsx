@@ -13,6 +13,7 @@ import {TeacherResumeScanSummary} from './TeacherResumeScanSummary';
 import {TeacherCleanResumeReview} from './TeacherCleanResumeReview';
 import {TeacherResumeScannerControl} from './TeacherResumeScannerControl';
 import {TeacherIdBrandControl} from './TeacherIdBrandControl';
+import {TeacherIdVerification} from './TeacherIdVerification';
 import {TeacherRegistrationEvidence} from './TeacherRegistrationEvidence';
 import {TeacherScopeEditor} from './TeacherManagementV2';
 import {validateTeacherProfile,validateTeacherQualifications,type TeacherQualificationInput} from '../lib/teacherManagementValidation';
@@ -176,6 +177,7 @@ export function AdminTeacherDirectoryV2({demoMode=false}:{demoMode?:boolean}){
  {ready&&<AdminExamMaster catalog={examMaster} disabled={busy||editing!==null||selected!==null} onChanged={()=>setReload(n=>n+1)}/>}
  {!ready?<p>{error||'Checking server authorization…'}</p>:<>
  <TeacherIdBrandControl/>
+ {ready&&<details className="rounded-xl border border-violet-200 bg-white p-3"><summary className="cursor-pointer font-bold text-violet-950">Verify Employee ID / Barcode</summary><div className="mt-2"><TeacherIdVerification key={user.id} userId={user.id}/></div></details>}
  <TeacherResumeScannerControl/>
  <p className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-950"><strong>Approval workflow:</strong> Open a submitted application, review the profile and photo, confirm independent identity evidence, select authorized class / subject assignments, and use Verify & Approve Teacher. Employee ID is issued by the server.</p>
  <section aria-label="Server teacher capability status" className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm"><h3 className="font-bold">Teacher module availability</h3>{!capabilities?<p role="status">Server availability could not be verified. Advanced grants are unavailable.</p>:<ul className="mt-2 grid gap-1 sm:grid-cols-2"><li>Registration: {capabilities.registration?'Enabled':'Disabled'}</li><li>Advanced grants: {allowAdvanced?'Enabled':'Disabled'}</li><li>Study material authoring (server): {capabilities.materials?'Enabled':'Disabled'}</li><li>Result review grants: {allowAnalytics?'Enabled':'Disabled'}</li></ul>}<p className="mt-2 text-xs text-slate-600">Module availability is not individual permission. Exact class, subject and work grants remain required.</p></section>

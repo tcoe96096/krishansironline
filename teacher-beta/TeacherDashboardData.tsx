@@ -117,7 +117,7 @@ export function TeacherDashboardData({userId,siteLogo,view='all'}:{userId:string
             <div className="flex h-[17%] shrink-0 items-center justify-center bg-[#29154d] text-white"><p className="font-extrabold uppercase tracking-widest" style={{fontSize:'3cqw'}}>Faculty verification &amp; card information</p></div>
             <div className="h-[1.6%] shrink-0 bg-[#ed8a35]"/>
             <div className="grid min-h-0 flex-1 grid-cols-[32%_1fr] gap-[3cqw] px-[3.5cqw] py-[2cqw]">
-              <div className="flex min-w-0 flex-col justify-center"><TeacherEmployeeQRCode employeeId={summary.employeeId}/><p className="mt-[1cqw] text-center leading-tight text-slate-600" style={{fontSize:'1.8cqw'}}>Reference only · not live verification</p></div>
+              <div className="flex min-w-0 flex-col justify-center"><TeacherEmployeeQRCode employeeId={summary.employeeId}/><p className="mt-[1cqw] text-center leading-tight text-slate-600" style={{fontSize:'1.8cqw'}}>Scan and sign in to verify</p></div>
               <div className="min-w-0">
                 <p className="font-bold text-violet-900" style={{fontSize:'2.3cqw'}}>Card information</p>
                 <p className="mt-[0.6cqw] text-slate-700" style={{fontSize:'2.1cqw'}}>Approval date: {cardAssets?.approved_at?new Date(cardAssets.approved_at).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'}):'Not recorded'}</p>
@@ -135,7 +135,7 @@ export function TeacherDashboardData({userId,siteLogo,view='all'}:{userId:string
         {assetError&&<p data-no-print role="alert" className="mt-2 text-center text-xs text-rose-700">Official branding could not be loaded. Refresh before printing.</p>}
         <div data-no-print className="mt-4 flex flex-wrap items-center justify-center gap-2"><button type="button" disabled={!cardAssets||assetError} className="inline-flex items-center gap-2 rounded-lg bg-[#57318e] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#43256e] disabled:opacity-50" onClick={()=>{setPrintError('');try{printEmployeeCard();}catch{setPrintError('Print is unavailable or the photo is still loading. Please try again.');}}}><Printer className="h-4 w-4"/>Print / Save as PDF</button></div>
         {printError&&<p data-no-print role="alert" className="mt-2 text-center text-xs text-rose-700">{printError}</p>}
-        <p data-no-print className="mt-3 text-center text-xs text-slate-500">Front and back on one A4 sheet · CR80 / ID-1 · 85.60 × 53.98 mm each · Print at 100% / Actual size, with browser headers and footers off. Codes contain only the employee ID, not live verification. This is not a government-issued identity document.</p>
+        <p data-no-print className="mt-3 text-center text-xs text-slate-500">Front and back on one A4 sheet · CR80 / ID-1 · 85.60 × 53.98 mm each · Print at 100% / Actual size, with browser headers and footers off. Linear code contains the employee ID; QR opens secure verification. Sign in with authorized access. This is not a government-issued identity document.</p>
       </div>}
       {view==='id'&&(!summary.employeeId||summary.status!=='approved')&&<p role="status" className="rounded-xl border border-violet-100 bg-white p-4 text-sm text-slate-600">No active employee card is available.</p>}
       {view!=='id'&&<div className="grid items-start gap-3 lg:grid-cols-2">
