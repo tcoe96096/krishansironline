@@ -1,7 +1,11 @@
 name: Publish signed KSOL Android test release
 on:
-  push:
-    tags: ['android-v*']
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: "Reserved: use the Admin App Release Control workflow on main"
+        required: true
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -12,6 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Require explicit release approval for this exact commit
+        env:
+          RELEASE_GATE: ${{ vars.KSOL_ANDROID_RELEASE_GATE }}
+          APPROVED_SHA: ${{ vars.KSOL_ANDROID_RELEASE_APPROVED_SHA }}
+        run: |
+          set -euo pipefail
+          if [[ "$RELEASE_GATE" != "GO" || "$APPROVED_SHA" != "$GITHUB_SHA" ]]; then
+            echo "::error::Public Android release is on HOLD. The owner must approve the exact tested app commit."
+            exit 1
+          fi
       - uses: actions/checkout@v4
       - name: Require final approved branding and release version
         run: |
