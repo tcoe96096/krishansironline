@@ -213,9 +213,22 @@ body.exam-mode-active .sticky[aria-label="Live examination status"] { top: 0 !im
     max-width: 100% !important;
     min-width: 0;
   }
-  main[data-ksol-page="home"] section:has(> div > [aria-roledescription="carousel"]) > div > [aria-roledescription="carousel"] {
+  /* The homepage poster must determine its own height on narrow screens.
+     Published desktop Studio dimensions must not reserve an empty panel below
+     it. Scope the reset to the hero shell, wrapper and carousel only; the
+     fullscreen dialog and all other homepage sections remain unchanged. */
+  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]),
+  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div,
+  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+  }
+  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
     overflow: hidden;
-    aspect-ratio: 1920 / 900;
+    aspect-ratio: 1920 / 900 !important;
   }
   main[data-ksol-page="home"] :is(#notices, section[aria-labelledby="home-knowledge-title"]) .grid {
     min-width: 0;
