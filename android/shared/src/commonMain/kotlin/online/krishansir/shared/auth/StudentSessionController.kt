@@ -104,8 +104,17 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
         val store = refreshStore ?: return@withLock false
         if (session != null || !storageCleared) return@withLock false
         mutableState.value = StudentSessionState.Busy
+        // A locked/unavailable device vault must not be destroyed merely because reading failed.
+        // No server exchange has occurred; allow an explicit retry without granting access.
+        val credential = try { store.read() }
+        catch (e: CancellationException) {
+            mutableState.value = StudentSessionState.SignedOut
+            throw e
+        } catch (_: Exception) {
+            mutableState.value = StudentSessionState.Unavailable
+            return@withLock false
+        }
         try {
-            val credential = store.read()
             if (credential == null) {
                 mutableState.value = StudentSessionState.SignedOut
                 return@withLock false

@@ -138,6 +138,16 @@ private fun BoundStudentLogin(controller: StudentSessionController, browser: Goo
             else -> ""
         }
         if (notice.isNotEmpty()) Text(notice, color = MaterialTheme.colorScheme.error)
+        if (state == StudentSessionState.Unavailable && !logoutWarning) {
+            TextButton(enabled = !busy, onClick = {
+                submitting = true
+                password = ""
+                scope.launch {
+                    try { controller.restoreStoredSession() }
+                    finally { submitting = false }
+                }
+            }) { Text("Retry secure session restore") }
+        }
         if (logoutWarning) {
             Text("Local access is blocked. Secure storage clearance or server sign-out could not be confirmed.")
             OutlinedButton(enabled = !busy, modifier = Modifier.fillMaxWidth(), onClick = {

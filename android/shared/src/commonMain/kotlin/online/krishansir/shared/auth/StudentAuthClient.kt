@@ -81,10 +81,11 @@ internal class StudentAuthClient(
     suspend fun signIn(identifier: String, password: String): StudentSignInResult {
         val email = try { StudentLoginContract.emailFor(identifier) }
         catch (_: IllegalArgumentException) { return StudentSignInResult.InvalidInput }
-        if (password.isEmpty()) return StudentSignInResult.InvalidInput
+        if (password.isEmpty() || password.length > 4096) return StudentSignInResult.InvalidInput
         var token: String? = null
         var accepted = false
         return try {
+            val requestedAt = TimeSource.Monotonic.markNow()
             val auth = client.post(config.projectUrl + "/auth/v1/token") {
                 parameter("grant_type", "password")
                 header("apikey", config.publishableKey)
@@ -104,7 +105,7 @@ internal class StudentAuthClient(
             token = accessToken
             val expiresIn = body["expires_in"]?.jsonPrimitive?.longOrNull
                 ?.takeIf { it in 1L..86400L } ?: return StudentSignInResult.Rejected
-            val deadline = TimeSource.Monotonic.markNow() + expiresIn.seconds
+            val deadline = requestedAt + expiresIn.seconds
             val id = body["user"]?.jsonObject?.get("id")?.jsonPrimitive?.contentOrNull
                 ?: return StudentSignInResult.Rejected
             if (!Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$").matches(id))
@@ -147,6 +148,7 @@ internal class StudentAuthClient(
         var issued: String? = null
         var accepted = false
         return try {
+            val requestedAt = TimeSource.Monotonic.markNow()
             val response = client.post(config.projectUrl + "/auth/v1/token") {
                 parameter("grant_type", "refresh_token")
                 header("apikey", config.publishableKey)
@@ -161,7 +163,7 @@ internal class StudentAuthClient(
             issued = access
             val lifetime = payload["expires_in"]?.jsonPrimitive?.longOrNull?.takeIf { it in 1L..86400L }
                 ?: return StudentSignInResult.Rejected
-            val deadline = TimeSource.Monotonic.markNow() + lifetime.seconds
+            val deadline = requestedAt + lifetime.seconds
             val id = payload["user"]?.jsonObject?.get("id")?.jsonPrimitive?.contentOrNull
             if (id != credential.userId) return StudentSignInResult.Rejected
             val rotated = studentRefreshCredential(config, credential.userId, payload)
