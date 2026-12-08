@@ -28,6 +28,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-8ab2d6800c5b655b27d00c11",
+    "date": "2026-12-08",
+    "category": "Economy",
+    "title": {
+      "en": "RBI issues Draft Amendment Directions for ‘Disclosure of Interest Rates on Loans by Regulated Entities’",
+      "hi": "RBI issues Draft Amendment Directions for ‘Disclosure of Interest Rates on Loans by Regulated Entities’"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64150",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64150"
+    }
+  },
+  {
     "id": "rbi-en-6d3f7a1f2ecc6effe6158e16",
     "date": "2026-12-08",
     "category": "Economy",
@@ -103,6 +129,162 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64149"
+    }
+  },
+  {
+    "id": "pib-2347022",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Message of the NHRC, India Chairperson, Justice V. Ramasubramanian for Human Rights Defenders",
+      "hi": "Message of the NHRC, India Chairperson, Justice V. Ramasubramanian for Human Rights Defenders"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347022",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347022"
+    }
+  },
+  {
+    "id": "pib-2347021",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Message of the NHRC, India Chairperson, Justice V. Ramasubramanian for Human Rights Defenders",
+      "hi": "Message of the NHRC, India Chairperson, Justice V. Ramasubramanian for Human Rights Defenders"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347021",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347021"
+    }
+  },
+  {
+    "id": "pib-2347017",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "संयुक्त दीक्षांत परेड 12 दिसंबर, 2026 को डुंडीगल स्थित वायु सेना अकादमी में आयोजित की जाएगी",
+      "hi": "संयुक्त दीक्षांत परेड 12 दिसंबर, 2026 को डुंडीगल स्थित वायु सेना अकादमी में आयोजित की जाएगी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347017",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347017"
+    }
+  },
+  {
+    "id": "pib-2347008",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Smart molecular films controlled by pH and ions can aid targeted drug delivery",
+      "hi": "Smart molecular films controlled by pH and ions can aid targeted drug delivery"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347008",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347008"
+    }
+  },
+  {
+    "id": "pib-2347005",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Digital India BHASHINI Division Signs MoU with Life Insurance Corporation of India (LIC) to Advance Voice first Multilingual AI and Expand Language Access in the Insurance Sector",
+      "hi": "Digital India BHASHINI Division Signs MoU with Life Insurance Corporation of India (LIC) to Advance Voice first Multilingual AI and Expand Language Access in the Insurance Sector"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347005",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347005"
+    }
+  },
+  {
+    "id": "pib-2347004",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "UIDAI Invites Startups, Enterprises & Innovators to Develop Scalable, People-Centric Solutions using Aadhaar Verifiable Credentials",
+      "hi": "UIDAI Invites Startups, Enterprises & Innovators to Develop Scalable, People-Centric Solutions using Aadhaar Verifiable Credentials"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347004",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347004"
     }
   },
   {
@@ -699,6 +881,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/nasa-releases-first-images-of-distant-galaxies-captured-by-nancy-grace-roman-space-telescope/"
+    }
+  },
+  {
+    "id": "air-en-3c9b99242fa0c1ce6e18a894",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Eight SIPs approved for ITI clusters across six states",
+      "hi": "Eight SIPs approved for ITI clusters across six states"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/eight-sips-approved-for-iti-clusters-across-six-states/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/eight-sips-approved-for-iti-clusters-across-six-states/"
     }
   },
   {
