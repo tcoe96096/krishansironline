@@ -106,7 +106,7 @@ function renderComponent(doc: Document, item: VisualComponent, parent: Element):
         const video = element as HTMLVideoElement;
         video.controls = true; video.preload = 'metadata'; video.src = url;
         video.style.cssText = 'width:100%;max-height:440px;background:#0f172a;border-radius:12px;margin:16px 0;';
-      } else element = make(doc, 'p', title + ' · Video URL required');
+      } else return; // Incomplete video blocks belong in the editor, never on public pages.
       break;
     }
     case 'pdf': {
