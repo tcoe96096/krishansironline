@@ -1,6 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
+/* Keep the original 64rem desktop breakpoint for every ordinary viewport.
+   The narrow native desktop-site viewport on a phone alone may use the
+   same large-screen utilities from 60rem. No runtime stylesheet rewriting. */
+@custom-variant lg {
+  @media (width >= 64rem) { @slot; }
+  @media (60rem <= width < 64rem) {
+    &:where(html[data-ksol-desktop-fit] *) { @slot; }
+  }
+}
+
 @theme {
   --font-sans: 'Poppins', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: 'Poppins', 'Noto Sans Devanagari', sans-serif;
@@ -197,34 +207,25 @@ html[data-ksol-desktop-fit] {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-/* Only mobile Request Desktop Site gets a full desktop-sized document.
-   The browser, not CSS zoom or transforms, owns the visual viewport. */
-html[data-ksol-desktop-fit] body {
-  min-width: 1280px;
-}
-html[data-ksol-desktop-fit] #root {
-  width: 100%;
-  min-width: 0;
-}
 
 @media (max-width: 1023px) and (pointer: coarse) {
-  #root:has(> div > main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])),
-  #root > div:has(> main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) {
+  :where(html:not([data-ksol-desktop-fit])) #root:has(> div > main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])),
+  :where(html:not([data-ksol-desktop-fit])) #root > div:has(> main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) {
     width: 100%;
     max-width: 100%;
     min-width: 0;
   }
-  #root > div:has(> main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) > :is(header, main, footer) {
+  :where(html:not([data-ksol-desktop-fit])) #root > div:has(> main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) > :is(header, main, footer) {
     box-sizing: border-box;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0;
   }
-  main[data-ksol-page="home"] > div,
-  main[data-ksol-page="home"] > div > :is(section, #notices),
-  main[data-ksol-page="home"] #notices > section,
-  main[data-ksol-page="home"] section:has(> div > [aria-roledescription="carousel"]) > div,
-  main[data-ksol-page="home"] section:has(> div > [aria-roledescription="carousel"]) > div > [aria-roledescription="carousel"] {
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div,
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > :is(section, #notices),
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] #notices > section,
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] section:has(> div > [aria-roledescription="carousel"]) > div,
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] section:has(> div > [aria-roledescription="carousel"]) > div > [aria-roledescription="carousel"] {
     box-sizing: border-box;
     width: 100% !important;
     max-width: 100% !important;
@@ -234,23 +235,23 @@ html[data-ksol-desktop-fit] #root {
      Published desktop Studio dimensions must not reserve an empty panel below
      it. Scope the reset to the hero shell, wrapper and carousel only; the
      fullscreen dialog and all other homepage sections remain unchanged. */
-  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]),
-  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div,
-  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]),
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div,
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
     margin-block: 0 !important;
     padding-block: 0 !important;
   }
-  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
     overflow: hidden;
     aspect-ratio: 1920 / 900 !important;
   }
-  main[data-ksol-page="home"] :is(#notices, section[aria-labelledby="home-knowledge-title"]) .grid {
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] :is(#notices, section[aria-labelledby="home-knowledge-title"]) .grid {
     min-width: 0;
   }
-  main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"]) [data-builder-component-id] {
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"]) [data-builder-component-id] {
     box-sizing: border-box;
     max-width: 100%;
     min-width: 0;
