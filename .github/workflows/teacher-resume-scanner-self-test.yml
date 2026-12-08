@@ -1,0 +1,28 @@
+name: Teacher resume scanner self-test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/teacher-resume-scanner.py'
+      - '.github/workflows/teacher-resume-scanner-self-test.yml'
+permissions:
+  contents: read
+jobs:
+  scanner-self-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install ClamAV and update official definitions
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clamav clamav-freshclam
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam --stdout
+      - name: Test clean and flagged fixtures only
+        env:
+          KSOL_SCANNER_MODE: self-test
+        run: python3 scripts/teacher-resume-scanner.py
