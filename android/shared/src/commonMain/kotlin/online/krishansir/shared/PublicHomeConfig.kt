@@ -2,6 +2,7 @@ package online.krishansir.shared
 
 import online.krishansir.shared.auth.MobileAuthConfig
 import online.krishansir.shared.catalog.PublicCatalogClient
+import online.krishansir.shared.study.StudyPageClient
 
 // Local builds remain disconnected. CI replaces these two public values only.
 internal object PublicHomeConfig {
@@ -12,3 +13,7 @@ internal object PublicHomeConfig {
 internal fun createPublicHomeCatalog(): PublicCatalogClient? =
     if (PublicHomeConfig.url.isBlank() || PublicHomeConfig.key.isBlank()) null
     else runCatching { PublicCatalogClient(MobileAuthConfig(PublicHomeConfig.url, PublicHomeConfig.key)) }.getOrNull()
+
+internal fun createPublicStudyPages(): StudyPageClient? =
+    if (PublicHomeConfig.url.isBlank() || PublicHomeConfig.key.isBlank()) null
+    else runCatching { StudyPageClient(MobileAuthConfig(PublicHomeConfig.url, PublicHomeConfig.key)) }.getOrNull()

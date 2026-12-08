@@ -16,10 +16,14 @@ internal data class NewsArticle(val id: String, val date: String, val category: 
     val automatic: Boolean)
 
 /** Proposed public feed is not live. No authenticated credentials or persistent cache. */
-internal class CurrentAffairsClient(engine: HttpClientEngine) {
+internal class CurrentAffairsClient(engine: HttpClientEngine? = null) {
     private val root = "https://krishansir.online/mobile-data/current-affairs/"
     private val monthPattern = Regex("^\\d{4}-(0[1-9]|1[0-2])$")
-    private val client = HttpClient(engine) {
+    private val client = if (engine != null) HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
+    } else HttpClient {
         expectSuccess = false
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }

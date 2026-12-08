@@ -28,7 +28,8 @@ internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient) 
     var active by remember { mutableStateOf<StudyItem?>(null) }
     var selectedClass by remember { mutableStateOf("All") }
     var query by remember { mutableStateOf("") }
-    LaunchedEffect(catalog, retry) { result = null; result = catalog.study() }
+    var offset by remember { mutableStateOf(0) }
+    LaunchedEffect(catalog, retry, offset) { result = null; result = catalog.study(offset) }
     OutlinedTextField(query, { query = it }, label = { Text("Search subject or chapter") },
         singleLine = true, modifier = Modifier.fillMaxWidth())
     var expanded by remember { mutableStateOf(false) }
@@ -49,8 +50,13 @@ internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient) 
         is CatalogResult.Loaded -> {
             val items = loaded.items.filter { (selectedClass == "All" || it.classLevel == selectedClass) &&
                 listOf(it.title,it.subject,it.chapter).any { field -> field.contains(query,ignoreCase = true) } }
-            Text("Showing first catalogue page · " + items.size + " matching items", style = MaterialTheme.typography.labelSmall)
-            if (items.isEmpty()) Text("No matching published material.")
+            Text("Catalogue page " + (offset/50+1) + " · " + items.size + " matching items on this page", style = MaterialTheme.typography.labelSmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(enabled = offset > 0, onClick = { offset -= 50 }) { Text("Previous") }
+                OutlinedButton(enabled = loaded.items.size == 50 && offset < 100000, onClick = { offset += 50 }) { Text("Next") }
+                TextButton(onClick = { retry++ }) { Text("Refresh") }
+            }
+            if (items.isEmpty()) Text("No matching published material on this page.")
             items.forEach { item ->
                 ElevatedCard(onClick = { active = item }, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

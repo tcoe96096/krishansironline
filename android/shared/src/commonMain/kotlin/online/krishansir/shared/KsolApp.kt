@@ -124,8 +124,10 @@ private fun NavIcon(destination: Destination) {
 fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     val publicHome = remember { createPublicHomeCatalog() }
-    DisposableEffect(publicHome) { onDispose { publicHome?.close() } }
-    KsolContent(onExternalBack, backRequest, studentSession = null, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
+    val publicPages = remember { createPublicStudyPages() }
+    val publicNews = remember { CurrentAffairsClient() }
+    DisposableEffect(publicHome, publicPages, publicNews) { onDispose { publicHome?.close(); publicPages?.close(); publicNews.close() } }
+    KsolContent(onExternalBack, backRequest, studentSession = null, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -345,7 +347,7 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
             Text("›", style = MaterialTheme.typography.titleLarge)
         }
     }
-    if (!connected) Text("Development build • Live services not connected", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+    if (!connected) Text("Development build • Public catalogue unavailable", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
 }
 
 

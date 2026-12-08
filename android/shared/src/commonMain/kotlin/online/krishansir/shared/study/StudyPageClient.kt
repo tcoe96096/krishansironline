@@ -27,8 +27,12 @@ internal object PageImagePolicy {
 }
 
 /** Only reads rendered pages. Original documents are deliberately not fetched. */
-internal class StudyPageClient(private val config: MobileAuthConfig, engine: HttpClientEngine) {
-    private val client = HttpClient(engine) {
+internal class StudyPageClient(private val config: MobileAuthConfig, engine: HttpClientEngine? = null) {
+    private val client = if (engine != null) HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 20000; connectTimeoutMillis = 10000 }
+    } else HttpClient {
         expectSuccess = false
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 20000; connectTimeoutMillis = 10000 }

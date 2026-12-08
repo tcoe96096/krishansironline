@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -30,7 +31,10 @@ internal fun ExamPracticePreview(catalog: PublicCatalogClient?) {
     var open by remember { mutableStateOf(false) }
     var result by remember(catalog) { mutableStateOf<CatalogResult<TestItem>?>(null) }
     var retry by remember { mutableStateOf(0) }
-    LaunchedEffect(catalog,retry) { if(catalog != null) { result = null; result = catalog.tests() } }
+    var offset by remember { mutableStateOf(0) }
+    val uri = LocalUriHandler.current
+    var linkError by remember { mutableStateOf(false) }
+    LaunchedEffect(catalog,retry,offset) { if(catalog != null) { result = null; result = catalog.tests(offset) } }
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Practice interface demo", style = MaterialTheme.typography.titleMedium)
@@ -46,7 +50,14 @@ internal fun ExamPracticePreview(catalog: PublicCatalogClient?) {
             OutlinedButton(onClick = { retry++ }) { Text("Retry") }
         }
         is CatalogResult.Loaded -> {
-            Text("Published tests · first page", style = MaterialTheme.typography.titleMedium)
+            Text("Published tests · page " + (offset/50+1), style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(enabled = offset > 0, onClick = { offset -= 50 }) { Text("Previous") }
+                OutlinedButton(enabled = data.items.size == 50 && offset < 100000, onClick = { offset += 50 }) { Text("Next") }
+                TextButton(onClick = { retry++ }) { Text("Refresh") }
+            }
+            OutlinedButton(onClick = { linkError = runCatching { uri.openUri("https://krishansir.online/online-tests/") }.isFailure }, modifier = Modifier.fillMaxWidth()) { Text("Open official website tests") }
+            if (linkError) Text("Could not open the website.")
             if(data.items.isEmpty()) Text("No published tests.")
             data.items.forEach { test ->
                 OutlinedCard(Modifier.fillMaxWidth()) {
