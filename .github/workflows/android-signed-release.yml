@@ -22,6 +22,29 @@ jobs:
           code="${BASH_REMATCH[1]}"
           [[ "$code" -gt 2 ]]
           echo "KSOL_VERSION_CODE=$code" >> "$GITHUB_ENV"
+      - name: Check release prerequisites before expensive build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEYSTORE_B64: ${{ secrets.KSOL_ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KSOL_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KSOL_ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KSOL_ANDROID_KEY_PASSWORD }}
+          EXPECTED_CERT: ${{ vars.KSOL_ANDROID_SIGNER_SHA256 }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$KEYSTORE_B64" || -z "$KS_PASS" || -z "$KEY_ALIAS" || -z "$KEY_PASS" || ! "$EXPECTED_CERT" =~ ^[a-fA-F0-9]{64}$ ]]; then
+            echo "::error::Permanent signing configuration incomplete. Configure the owner-managed signing secrets and certificate fingerprint."
+            exit 1
+          fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft == false) | .tag_name' > "$RUNNER_TEMP/published-ksol-tags.txt"
+          while IFS= read -r tag; do
+            if [[ "$tag" =~ ^android-v([1-9][0-9]{0,8})$ ]]; then
+              if (( BASH_REMATCH[1] >= KSOL_VERSION_CODE )); then
+                echo "::error::Android release version must be higher than every existing published Android release."
+                exit 1
+              fi
+            fi
+          done < "$RUNNER_TEMP/published-ksol-tags.txt"
       - name: Configure read-only public website source
         env:
           KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
@@ -60,8 +83,12 @@ jobs:
           "$tools/apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out KSOL.apk "$RUNNER_TEMP/KSOL-aligned.apk"
           cert=$("$tools/apksigner" verify --print-certs KSOL.apk | awk '/Signer #1 certificate SHA-256 digest:/ {print $NF}')
           test "${cert,,}" = "${EXPECTED_CERT,,}"
+          "$tools/zipalign" -c -p 4 KSOL.apk
+          "$tools/aapt" dump badging KSOL.apk > "$RUNNER_TEMP/ksol-apk-badging.txt"
+          grep -Fq "package: name='online.krishansir.app' versionCode='$KSOL_VERSION_CODE'" "$RUNNER_TEMP/ksol-apk-badging.txt"
+          sha256sum KSOL.apk > KSOL.apk.sha256
       - name: Publish verified APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" KSOL.apk --verify-tag --prerelease --title "KSOL Android test build $KSOL_VERSION_CODE" --notes "Signed test APK. Install only if the signing certificate matches your existing KSOL installation."
+          gh release create "$GITHUB_REF_NAME" KSOL.apk KSOL.apk.sha256 --verify-tag --prerelease --title "KSOL Android test build $KSOL_VERSION_CODE" --notes "Signed test APK. Install only if the signing certificate matches your existing KSOL installation."
