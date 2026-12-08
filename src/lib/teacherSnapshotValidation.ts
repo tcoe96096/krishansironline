@@ -10,7 +10,7 @@ const nullableText = (value:unknown):boolean => value===null||text(value);
 
 export function isTeacherSnapshot(value:unknown):value is TeacherSnapshot {
   if(!object(value))return false;
-  if(!text(value.user_id)||!text(value.display_name)||!text(value.status)||
+  if(!text(value.user_id)||(value.archived_at!==undefined&&!nullableText(value.archived_at))||(typeof value.archived_at==='string'&&!['rejected','suspended'].includes(String(value.status)))||(value.archive_kind!=null&&(!['deleted','terminated','dismissed'].includes(String(value.archive_kind))||typeof value.archived_at!=='string'))||!text(value.display_name)||!text(value.status)||
      !['pending','approved','rejected','suspended'].includes(value.status)||
      !nullableText(value.employee_id)||
      (value.employee_id!==null&&(!isValidTeacherEmployeeId(value.employee_id as string)||!['approved','suspended'].includes(value.status)))||

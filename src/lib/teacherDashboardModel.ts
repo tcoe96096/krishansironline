@@ -56,7 +56,7 @@ export function teacherDashboardSummary(value:unknown,userId:string):TeacherDash
     :[];
   return {
     displayName:value.display_name,
-    status,statusLabel,
+    status,statusLabel: value.archived_at?(value.archive_kind==='terminated'?'Teacher service terminated':value.archive_kind==='dismissed'?'Teacher dismissed':'Application archived'):statusLabel,
     employeeId:approved?value.employee_id:null,
     contactEmail:value.contact_email,
     phone:value.phone,
