@@ -28,6 +28,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import online.krishansir.shared.auth.LoginScreen
 import online.krishansir.shared.auth.RegistrationEntry
 import online.krishansir.shared.auth.StudentProfilePanel
@@ -79,7 +80,7 @@ private enum class Destination(val label: String, val description: String) {
     ABOUT("About KSOL", "Educator, mission and academic team"),
     SUPPORT("Help & contact", "Support, feedback and assistance")
 }
-private val tabs = listOf(Destination.HOME, Destination.STUDY, Destination.TESTS, Destination.CURRENT, Destination.PROFILE)
+private val tabs = listOf(Destination.HOME, Destination.STUDY, Destination.TESTS, Destination.PROFILE)
 
 private fun parentDestination(page: Destination): Destination = when (page) {
     Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS,
@@ -203,14 +204,46 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         else -> page
     }
     var studyClass by rememberSaveable { mutableStateOf("All") }
-    val navigate: (Destination) -> Unit = { if (it == Destination.STUDY) studyClass = "All"; selected = it.name }
-    LaunchedEffect(page) { onExternalBack?.invoke(page != Destination.HOME) }
+    var competitiveQuery by rememberSaveable { mutableStateOf("") }
+    val drawer = rememberDrawerState(DrawerValue.Closed)
+    val drawerScope = rememberCoroutineScope()
+    val navigate: (Destination) -> Unit = {
+        if (it == Destination.STUDY) studyClass = "All"
+        if (it == Destination.COMPETITIVE) competitiveQuery = ""
+        selected = it.name
+    }
+    LaunchedEffect(page, drawer.currentValue) { onExternalBack?.invoke(page != Destination.HOME || drawer.isOpen) }
     LaunchedEffect(backRequest) {
-        if (backRequest > 0) selected = parentDestination(page).name
+        if (backRequest > 0) {
+            if (drawer.isOpen) drawer.close()
+            else selected = parentDestination(page).name
+        }
     }
     val appUpdates = rememberAndroidUpdates(androidVersionCode, androidApkTransfer)
     KsolTheme(darkMode = dark) {
-        AndroidUpdatePrompt(appUpdates, page == Destination.HOME || page == Destination.PROFILE || page == Destination.SETTINGS)
+        AndroidUpdatePrompt(appUpdates, !drawer.isOpen && (page == Destination.HOME || page == Destination.PROFILE || page == Destination.SETTINGS))
+        ModalNavigationDrawer(
+            drawerState = drawer,
+            gesturesEnabled = drawer.isOpen,
+            drawerContent = {
+                KsolNavigationDrawer(page,
+                    close = { drawerScope.launch { drawer.close() } },
+                    navigate = { destination ->
+                        navigate(destination)
+                        drawerScope.launch { drawer.close() }
+                    },
+                    openClass = { level ->
+                        studyClass = level
+                        selected = Destination.STUDY.name
+                        drawerScope.launch { drawer.close() }
+                    },
+                    openExam = { query ->
+                        competitiveQuery = query
+                        selected = Destination.COMPETITIVE.name
+                        drawerScope.launch { drawer.close() }
+                    })
+            }
+        ) {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             topBar = {
@@ -224,7 +257,9 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             }
                         }
                     },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = KsolBrand.purple,
+                        titleContentColor = Color.White, navigationIconContentColor = Color.White,
+                        actionIconContentColor = Color.White),
                     actions = {
                         IconButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.semantics { contentDescription = "Notifications" }) {
                             Box(Modifier.size(KsolSpace.touch), contentAlignment = Alignment.Center) {
@@ -233,23 +268,30 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                         }
                     },
                     navigationIcon = {
-                        if (page != Destination.HOME) IconButton(
-                            onClick = { navigate(parentDestination(page)) },
-                            modifier = Modifier.semantics { contentDescription = "Back" }
-                        ) { Text("‹", style = MaterialTheme.typography.headlineMedium) }
+                        IconButton(onClick = { drawerScope.launch { drawer.open() } },
+                            modifier = Modifier.semantics { contentDescription = "Open navigation menu" }) {
+                            Canvas(Modifier.size(24.dp)) {
+                                val stroke = 2.dp.toPx()
+                                for (y in listOf(.25f,.5f,.75f))
+                                    drawLine(Color.White, Offset(size.width*.12f,size.height*y),
+                                        Offset(size.width*.88f,size.height*y),strokeWidth=stroke)
+                            }
+                        }
                     }
                 )
             },
             bottomBar = {
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                NavigationBar(containerColor = KsolBrand.purple) {
                     tabs.forEach { item ->
                         NavigationBarItem(selected = activeTab == item, onClick = { navigate(item) },
                             icon = { NavIcon(item) },
                             label = { Text(item.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer
+                                selectedIconColor = KsolBrand.purple,
+                                selectedTextColor = Color.White,
+                                unselectedIconColor = Color(0xFFE5D3F4),
+                                unselectedTextColor = Color(0xFFE5D3F4),
+                                indicatorColor = Color(0xFFFFDCC8)
                             ))
                     }
                 }
@@ -273,6 +315,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 HomeShowcase(catalog, studyPages, openStudy = { navigate(Destination.STUDY) }, openNews = { navigate(Destination.CURRENT) })
                                 SignatureHome(availableWidth, navigate, connected = catalog != null)
                             } else {
+                                if (page !in tabs) TextButton(onClick = { navigate(parentDestination(page)) }) { Text("‹ Back") }
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(page.label, style = MaterialTheme.typography.headlineMedium)
                                     Text(page.description, style = MaterialTheme.typography.bodySmall,
@@ -346,7 +389,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.CLASSES) {
                                     SchoolClassDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.COMPETITIVE) {
-                                    CompetitiveDirectory()
+                                    CompetitiveDirectory(competitiveQuery)
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory()
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
@@ -396,6 +439,88 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                 }
             }
         }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate: (Destination) -> Unit,
+    openClass: (String) -> Unit, openExam: (String) -> Unit) {
+    var expanded by rememberSaveable { mutableStateOf("") }
+    val scheme = MaterialTheme.colorScheme
+    ModalDrawerSheet(modifier = Modifier.widthIn(max = 310.dp), drawerContainerColor = scheme.surface) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(KsolSpace.sm),
+            verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Surface(color = KsolBrand.purple, contentColor = Color.White, shape = MaterialTheme.shapes.large,
+                modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(KsolSpace.md), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Welcome to KSOL", style = MaterialTheme.typography.titleMedium)
+                        Text("Free online education", style = MaterialTheme.typography.bodySmall, color = Color(0xFFFFDCC8))
+                    }
+                    IconButton(onClick = close, modifier = Modifier.semantics { contentDescription = "Close navigation menu" }) {
+                        Text("×", style = MaterialTheme.typography.headlineMedium)
+                    }
+                }
+            }
+            NavigationDrawerItem(label = { Text("Home") }, selected = page == Destination.HOME,
+                icon = { NavIcon(Destination.HOME) }, onClick = { navigate(Destination.HOME) })
+            HorizontalDivider()
+            @Composable fun section(label: String, icon: Destination, content: @Composable () -> Unit) {
+                NavigationDrawerItem(label = { Text(label, style = MaterialTheme.typography.titleSmall) },
+                    selected = expanded == label, icon = { NavIcon(icon) },
+                    badge = { Text(if (expanded == label) "−" else "+") },
+                    onClick = { expanded = if (expanded == label) "" else label })
+                if (expanded == label) Column(Modifier.padding(start = 26.dp, end = 4.dp)) { content() }
+            }
+            @Composable fun item(label: String, action: () -> Unit) {
+                TextButton(onClick = action, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Text("•", color = scheme.secondary)
+                        Text(label, Modifier.weight(1f), color = scheme.onSurface)
+                        Text("›", color = scheme.onSurfaceVariant)
+                    }
+                }
+            }
+            section("School Education", Destination.CLASSES) {
+                (6..12).forEach { level -> item("Class $level") { openClass(level.toString()) } }
+                item("All class resources") { navigate(Destination.CLASSES) }
+            }
+            section("Competitive Exams", Destination.COMPETITIVE) {
+                listOf("Teacher Recruitment", "Railways", "SSC", "State PCS", "UGC NET").forEach { name ->
+                    item(name) { openExam(name) }
+                }
+                item("All competitive exams") { navigate(Destination.COMPETITIVE) }
+            }
+            section("Study Material", Destination.STUDY) {
+                item("PPT, PDF & study library") { navigate(Destination.STUDY) }
+                item("NCERT Books") { navigate(Destination.BOOKS) }
+            }
+            section("Online Tests", Destination.TESTS) {
+                item("Published tests & attempts") { navigate(Destination.TESTS) }
+                item("Competitive preparation") { navigate(Destination.COMPETITIVE) }
+            }
+            section("Current Affairs", Destination.CURRENT) {
+                item("Daily updates & monthly archive") { navigate(Destination.CURRENT) }
+            }
+            section("My Account", Destination.PROFILE) {
+                item("Student Portal") { navigate(Destination.STUDENT) }
+                item("Teacher Portal") { navigate(Destination.TEACHER) }
+                item("My Results & Scorecards") { navigate(Destination.RESULTS) }
+            }
+            section("Settings", Destination.SETTINGS) {
+                item("Notifications") { navigate(Destination.NOTIFICATIONS) }
+                item("Appearance & App Updates") { navigate(Destination.SETTINGS) }
+                item("About KSOL") { navigate(Destination.ABOUT) }
+                item("Help & Support") { navigate(Destination.SUPPORT) }
+            }
+            HorizontalDivider()
+            Text("KSOL · Free Learning", modifier = Modifier.padding(KsolSpace.md),
+                style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+        }
     }
 }
 
@@ -423,7 +548,7 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
         }
     }
     Text("Quick access", style = MaterialTheme.typography.titleLarge)
-    val modules = listOf(Destination.CLASSES, Destination.COMPETITIVE, Destination.STUDY, Destination.BOOKS, Destination.TESTS, Destination.CURRENT, Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.ABOUT, Destination.SUPPORT)
+    val modules = listOf(Destination.CLASSES, Destination.TESTS, Destination.BOOKS, Destination.RESULTS)
     val matches = modules.filter { it.label.contains(search.trim(), ignoreCase = true) || it.description.contains(search.trim(), ignoreCase = true) }
     val columns = if (availableWidth >= 660.dp) 3 else if (availableWidth >= 320.dp) 2 else 1
     if (matches.isEmpty()) Text("No matching learning modules. Try another search.", color = scheme.onSurfaceVariant)

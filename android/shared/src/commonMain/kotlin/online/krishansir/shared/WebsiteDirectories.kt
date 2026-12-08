@@ -47,9 +47,9 @@ internal fun SchoolClassDirectory(openStudy:(String)->Unit) {
 }
 
 @Composable
-internal fun CompetitiveDirectory() {
+internal fun CompetitiveDirectory(initialQuery: String = "") {
     var hindi by remember { mutableStateOf(false) }
-    var query by remember { mutableStateOf("") }
+    var query by remember(initialQuery) { mutableStateOf(initialQuery) }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(!hindi, { hindi = false }, label = { Text("English") })
         FilterChip(hindi, { hindi = true }, label = { Text("हिंदी") })
