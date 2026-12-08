@@ -1,5 +1,7 @@
 name: Teacher resume scanner production control
 on:
+  schedule:
+    - cron: "23 */4 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -45,7 +47,7 @@ jobs:
           sudo freshclam --stdout
       - name: Run approved restricted scanner
         env:
-          KSOL_SCANNER_MODE: ${{ inputs.mode }}
+          KSOL_SCANNER_MODE: ${{ github.event_name == 'schedule' && 'production' || inputs.mode }}
           KSOL_SCANNER_PUBLISHABLE_KEY: ${{ secrets.KSOL_SCANNER_PUBLISHABLE_KEY }}
           KSOL_SCANNER_EMAIL: ${{ secrets.KSOL_SCANNER_EMAIL }}
           KSOL_SCANNER_PASSWORD: ${{ secrets.KSOL_SCANNER_PASSWORD }}

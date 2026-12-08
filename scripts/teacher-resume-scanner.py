@@ -66,6 +66,7 @@ def main():
         except Exception: status="error"
         if rpc("teacher_resume_scanner_attest",token,{"p_id":ident,"p_result":status,"p_sha256":digest,"p_engine":engine}) is not True: raise RuntimeError("Scan record not confirmed")
         counts[status]+=1
+    if rpc("teacher_resume_scanner_heartbeat",token,{"p_clean":counts["clean"],"p_infected":counts["infected"],"p_error":counts["error"]}) is not True: raise RuntimeError("Scanner heartbeat not confirmed")
     print("Scan batch counts:",json.dumps(counts))
 if __name__=="__main__":
     try: main()

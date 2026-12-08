@@ -11,6 +11,7 @@ import {isTeacherSnapshot} from '../lib/teacherSnapshotValidation';
 import {isTeacherQueueSummary,type TeacherQueueSummary} from '../lib/teacherQueueSummary';
 import {TeacherResumeScanSummary} from './TeacherResumeScanSummary';
 import {TeacherCleanResumeReview} from './TeacherCleanResumeReview';
+import {TeacherResumeScannerControl} from './TeacherResumeScannerControl';
 import {TeacherRegistrationEvidence} from './TeacherRegistrationEvidence';
 import {TeacherScopeEditor} from './TeacherManagementV2';
 import {validateTeacherProfile,validateTeacherQualifications,type TeacherQualificationInput} from '../lib/teacherManagementValidation';
@@ -172,6 +173,7 @@ export function AdminTeacherDirectoryV2({demoMode=false}:{demoMode?:boolean}){
  return <section className="my-2 min-w-0 space-y-4 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50/60 via-white to-violet-50/40 p-3 shadow-sm sm:p-4" aria-label="Teacher Directory v2"><header className="rounded-xl bg-gradient-to-r from-indigo-950 to-indigo-700 p-4 text-white"><p className="text-xs font-semibold uppercase tracking-widest text-indigo-200">Super Admin workspace</p><h2 className="mt-1 text-2xl font-bold text-white">Teacher Applications & Directory</h2><p className="mt-1 text-sm text-indigo-100">Review applications, verify identities, and assign approved teaching scopes.</p></header>
  {ready&&<AdminExamMaster catalog={examMaster} disabled={busy||editing!==null||selected!==null} onChanged={()=>setReload(n=>n+1)}/>}
  {!ready?<p>{error||'Checking server authorization…'}</p>:<>
+ <TeacherResumeScannerControl/>
  <p className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-950"><strong>Approval workflow:</strong> Open a submitted application, review the profile and photo, confirm independent identity evidence, select authorized class / subject assignments, and use Verify & Approve Teacher. Employee ID is issued by the server.</p>
  <section aria-label="Server teacher capability status" className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm"><h3 className="font-bold">Teacher module availability</h3>{!capabilities?<p role="status">Server availability could not be verified. Advanced grants are unavailable.</p>:<ul className="mt-2 grid gap-1 sm:grid-cols-2"><li>Registration: {capabilities.registration?'Enabled':'Disabled'}</li><li>Advanced grants: {allowAdvanced?'Enabled':'Disabled'}</li><li>Study material authoring (server): {capabilities.materials?'Enabled':'Disabled'}</li><li>Result review grants: {allowAnalytics?'Enabled':'Disabled'}</li></ul>}<p className="mt-2 text-xs text-slate-600">Module availability is not individual permission. Exact class, subject and work grants remain required.</p></section>
  {queueSummary&&<section aria-label="Teacher application queue summary" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
