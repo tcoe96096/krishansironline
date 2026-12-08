@@ -4,9 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <script>
-      // An explicit desktop-fit URL works even in regular mobile browser mode.
-      // Let the browser calculate the initial fit of a full desktop canvas.
-      // Native Request Desktop Site may ignore author viewport metadata.
+      // Identify native mobile Desktop Site for the scoped CSS fallback.
+      // Do not change the viewport or native zoom.
       (function () {
         var params = new URLSearchParams(window.location.search);
         var view = params.get('view');
@@ -20,8 +19,8 @@
         var phoneOrTablet = navigator.maxTouchPoints > 0 && !computerPlatform &&
           (mobilePlatform || Math.min(screen.width, screen.height) < 800 ||
            (matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches));
-        if (phoneOrTablet && (view === 'desktop' || (view !== 'mobile' && desktopAgent))) {
-          document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280, user-scalable=yes');
+        // Use Chrome's native desktop viewport, without forcing a width or scale.
+        if (phoneOrTablet && view !== 'mobile' && desktopAgent) {
           document.documentElement.dataset.ksolDesktopFit = 'true';
         }
       })();
