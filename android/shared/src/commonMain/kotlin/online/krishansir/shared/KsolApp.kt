@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import online.krishansir.shared.auth.LoginScreen
@@ -121,13 +120,11 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         else -> page
     }
     val navigate: (Destination) -> Unit = { selected = it.name }
-    val scheme = if (dark) darkColorScheme(primary = Color(0xFFA8C7FF), secondary = Color(0xFFFFB3B6))
-        else lightColorScheme(primary = Color(0xFF153D77), secondary = Color(0xFFB32632))
     LaunchedEffect(page) { onExternalBack?.invoke(page != Destination.HOME) }
     LaunchedEffect(backRequest) {
         if (backRequest > 0) selected = Destination.HOME.name
     }
-    MaterialTheme(colorScheme = scheme) {
+    KsolTheme(darkMode = dark) {
         Scaffold(
             topBar = {
                 TopAppBar(
