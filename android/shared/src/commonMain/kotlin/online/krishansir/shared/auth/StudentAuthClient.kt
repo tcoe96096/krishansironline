@@ -27,12 +27,25 @@ internal class MobileAuthConfig(val projectUrl: String, val publishableKey: Stri
 internal class VerifiedStudentSession(
     val userId: String,
     internal val accessToken: String,
-    private val deadline: TimeMark
+    private val deadline: TimeMark,
+    internal val refreshCredential: StudentRefreshCredential? = null
 ) {
     private val invalidated = MutableStateFlow(false)
     fun isExpired(): Boolean = invalidated.value || deadline.hasPassedNow()
     internal fun invalidate() { invalidated.value = true }
     override fun toString(): String = "VerifiedStudentSession(redacted)"
+}
+
+/** Opaque, environment-bound refresh material; never log or persist a password. */
+internal class StudentRefreshCredential(val projectUrl: String, val userId: String, internal val token: String) {
+    override fun toString() = "StudentRefreshCredential(redacted)"
+}
+
+internal fun studentRefreshCredential(config: MobileAuthConfig, id: String, payload: JsonObject): StudentRefreshCredential? {
+    val refresh = (payload["refresh_token"] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull
+        ?.takeIf { it.isNotBlank() && it.length <= 16384 && it.none { c -> c.isWhitespace() || c.isISOControl() } }
+        ?: return null
+    return StudentRefreshCredential(config.projectUrl, id, refresh)
 }
 
 internal sealed interface StudentSignInResult {
@@ -105,7 +118,7 @@ internal class StudentAuthClient(
                 !StudentLoginContract.isActive(approval, status, null)) return StudentSignInResult.Rejected
             if (deadline.hasPassedNow()) return StudentSignInResult.Rejected
             accepted = true
-            StudentSignInResult.Verified(VerifiedStudentSession(id, accessToken, deadline))
+            StudentSignInResult.Verified(VerifiedStudentSession(id, accessToken, deadline, studentRefreshCredential(config, id, body)))
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -113,6 +126,48 @@ internal class StudentAuthClient(
         } finally {
             if (!accepted) token?.let { withContext(NonCancellable) { revoke(it) } }
         }
+    }
+
+    /** Exchange a stored refresh credential for a fresh session. Never trust a persisted deadline.
+     * Caller must serialize restoration and replace rotated material atomically before enabling persistence.
+     */
+    suspend fun restore(credential: StudentRefreshCredential): StudentSignInResult {
+        if (credential.projectUrl != config.projectUrl ||
+            !TeacherAccessContract.uuid.matches(credential.userId) ||
+            credential.token.isBlank() || credential.token.length > 16384 ||
+            credential.token.any { it.isWhitespace() || it.isISOControl() }) return StudentSignInResult.Rejected
+        var issued: String? = null
+        var accepted = false
+        return try {
+            val response = client.post(config.projectUrl + "/auth/v1/token") {
+                parameter("grant_type", "refresh_token")
+                header("apikey", config.publishableKey)
+                contentType(ContentType.Application.Json)
+                setBody(buildJsonObject { put("refresh_token", credential.token) }.toString())
+            }
+            if (response.status.value in listOf(400, 401, 403)) return StudentSignInResult.Rejected
+            if (!response.status.isSuccess()) return StudentSignInResult.Unavailable
+            val payload = Json.parseToJsonElement(response.bodyAsText()).jsonObject
+            val access = payload["access_token"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
+                ?: return StudentSignInResult.Rejected
+            issued = access
+            val lifetime = payload["expires_in"]?.jsonPrimitive?.longOrNull?.takeIf { it in 1L..86400L }
+                ?: return StudentSignInResult.Rejected
+            val deadline = TimeSource.Monotonic.markNow() + lifetime.seconds
+            val id = payload["user"]?.jsonObject?.get("id")?.jsonPrimitive?.contentOrNull
+            if (id != credential.userId) return StudentSignInResult.Rejected
+            val rotated = studentRefreshCredential(config, credential.userId, payload)
+                ?: return StudentSignInResult.Rejected
+            val session = VerifiedStudentSession(credential.userId, access, deadline, rotated)
+            if (!revalidate(session)) {
+                session.invalidate()
+                return StudentSignInResult.Rejected
+            }
+            accepted = true
+            StudentSignInResult.Verified(session)
+        } catch (e: CancellationException) { throw e }
+          catch (_: Exception) { StudentSignInResult.Unavailable }
+        finally { if (!accepted) issued?.let { withContext(NonCancellable) { revoke(it) } } }
     }
 
     /** Recheck the existing token and exact active profile before restoring protected access. */

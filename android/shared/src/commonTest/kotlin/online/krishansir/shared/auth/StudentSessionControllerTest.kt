@@ -79,4 +79,73 @@ class StudentSessionControllerTest {
             assertTrue(revoked)
         } finally { client.close() }
     }
+
+    @Test fun restoreExchangesCredentialAndRevalidatesExactStudent() = runTest {
+        var calls = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            calls++
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> {
+                    assertEquals("refresh_token", request.url.parameters["grant_type"])
+                    respond("""{"access_token":"fresh-access","refresh_token":"fresh-refresh","expires_in":3600,"user":{"id":"$id"}}""")
+                }
+                "/auth/v1/user" -> {
+                    assertEquals("Bearer fresh-access", request.headers[HttpHeaders.Authorization])
+                    respond("""{"id":"$id"}""")
+                }
+                "/rest/v1/student_profiles" -> respond("""[{"user_id":"$id","approval_status":"approved","account_status":"active","deleted_at":null}]""")
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val result = assertIs<StudentSignInResult.Verified>(
+                client.restore(StudentRefreshCredential(config.projectUrl, id, "old-refresh")))
+            assertEquals(id, result.session.userId)
+            assertEquals("fresh-refresh", result.session.refreshCredential?.token)
+            assertFalse(result.session.isExpired())
+            assertEquals(3, calls)
+        } finally { client.close() }
+    }
+
+    @Test fun restoreDeniesForeignIdentityAndRevokesIssuedToken() = runTest {
+        var logouts = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> respond("""{"access_token":"fresh-access","refresh_token":"fresh-refresh","expires_in":3600,"user":{"id":"22222222-2222-4222-8222-222222222222"}}""")
+                "/auth/v1/logout" -> { logouts++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            assertEquals(StudentSignInResult.Rejected,
+                client.restore(StudentRefreshCredential(config.projectUrl, id, "old-refresh")))
+            assertEquals(1, logouts)
+        } finally { client.close() }
+    }
+
+    @Test fun restoreRejectsForeignEnvironmentWithoutNetwork() = runTest {
+        val client = StudentAuthClient(config, MockEngine { error("No request allowed") })
+        try {
+            assertEquals(StudentSignInResult.Rejected,
+                client.restore(StudentRefreshCredential("https://foreign.supabase.co", id, "old-refresh")))
+        } finally { client.close() }
+    }
+
+    @Test fun restoreRejectsSuspendedProfileAndRevokesIssuedToken() = runTest {
+        var logouts = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> respond("""{"access_token":"fresh-access","refresh_token":"fresh-refresh","expires_in":3600,"user":{"id":"$id"}}""")
+                "/auth/v1/user" -> respond("""{"id":"$id"}""")
+                "/rest/v1/student_profiles" -> respond("""[{"user_id":"$id","approval_status":"approved","account_status":"suspended","deleted_at":null}]""")
+                "/auth/v1/logout" -> { logouts++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            assertEquals(StudentSignInResult.Rejected,
+                client.restore(StudentRefreshCredential(config.projectUrl, id, "old-refresh")))
+            assertEquals(1, logouts)
+        } finally { client.close() }
+    }
 }

@@ -85,7 +85,7 @@ internal class GoogleCodeExchangeClient(private val config: MobileAuthConfig, en
                     if (row["user_id"]?.jsonPrimitive?.contentOrNull != id || row["deleted_at"] != JsonNull ||
                         !StudentLoginContract.isActive(row["approval_status"]?.jsonPrimitive?.contentOrNull,
                             row["account_status"]?.jsonPrimitive?.contentOrNull, null)) return GoogleExchangeResult.Denied
-                    GoogleExchangeResult.Student(VerifiedStudentSession(id, access, deadline))
+                    GoogleExchangeResult.Student(VerifiedStudentSession(id, access, deadline, studentRefreshCredential(config, id, payload)))
                 }
                 GoogleAccountTarget.Teacher -> {
                     val profile = client.post(config.projectUrl + "/rest/v1/rpc/teacher_v2_snapshot") {
