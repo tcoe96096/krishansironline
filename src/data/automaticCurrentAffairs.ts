@@ -80,6 +80,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-569be95c957f01dfaea50abc",
+    "date": "2026-12-08",
+    "category": "Economy",
+    "title": {
+      "en": "State Government Securities - Full Auction Result",
+      "hi": "State Government Securities - Full Auction Result"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64151",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64151"
+    }
+  },
+  {
     "id": "rbi-en-4862d3cdbd522088c7377aee",
     "date": "2026-12-08",
     "category": "Economy",
@@ -129,6 +155,266 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64149"
+    }
+  },
+  {
+    "id": "pib-2347089",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "भारतीय नौसेना ने द्वितीय स्वदेशी डाइविंग सपोर्ट क्राफ्ट डीएससी ए21 को नौसेना में शामिल किया",
+      "hi": "भारतीय नौसेना ने द्वितीय स्वदेशी डाइविंग सपोर्ट क्राफ्ट डीएससी ए21 को नौसेना में शामिल किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347089",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347089"
+    }
+  },
+  {
+    "id": "pib-2347062",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "MY Bharat to organise ‘Viksit Bharat Yuva Samvad – Nari Shakti Edition’ across 75 districts of Uttar Pradesh from December 9 to 23",
+      "hi": "MY Bharat to organise ‘Viksit Bharat Yuva Samvad – Nari Shakti Edition’ across 75 districts of Uttar Pradesh from December 9 to 23"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347062",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347062"
+    }
+  },
+  {
+    "id": "pib-2347056",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय मानव अधिकार आयोग के अध्यक्ष न्यायमूर्ति वी. रामासुब्रमणियन का मानव अधिकार संरक्षकों के लिए संदेश",
+      "hi": "राष्ट्रीय मानव अधिकार आयोग के अध्यक्ष न्यायमूर्ति वी. रामासुब्रमणियन का मानव अधिकार संरक्षकों के लिए संदेश"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347056",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347056"
+    }
+  },
+  {
+    "id": "pib-2347050",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "PLI-MD 2.0 Boosts Domestic Medical Device Manufacturing through Flexible Investment and Eligibility Norms",
+      "hi": "PLI-MD 2.0 Boosts Domestic Medical Device Manufacturing through Flexible Investment and Eligibility Norms"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347050",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347050"
+    }
+  },
+  {
+    "id": "pib-2347049",
+    "date": "2026-12-08",
+    "category": "Sports",
+    "title": {
+      "en": "Union Sports Minister Dr. Mandaviya Announces Vision of 1,000 Accredited Academies Within Two Years",
+      "hi": "Union Sports Minister Dr. Mandaviya Announces Vision of 1,000 Accredited Academies Within Two Years"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347049",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347049"
+    }
+  },
+  {
+    "id": "pib-2347048",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "पीएच और आयनों के नियंत्रण से संचालित स्मार्ट आणविक फिल्में लक्षित औषधि वितरण में हो सकती हैं सहायक",
+      "hi": "पीएच और आयनों के नियंत्रण से संचालित स्मार्ट आणविक फिल्में लक्षित औषधि वितरण में हो सकती हैं सहायक"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347048",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347048"
+    }
+  },
+  {
+    "id": "pib-2347044",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "INDIAN NAVY COMMISSIONS DSC A21, THE SECOND INDIGENOUS DIVING SUPPORT CRAFT",
+      "hi": "INDIAN NAVY COMMISSIONS DSC A21, THE SECOND INDIGENOUS DIVING SUPPORT CRAFT"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347044",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347044"
+    }
+  },
+  {
+    "id": "pib-2347038",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "डिजिटल इंडिया भाषिणी डिवीजन ने बीमा क्षेत्र में आवाज़ आधारित बहुभाषी एआई को बढ़ावा देने और भाषाई पहुंच बढ़ाने के लिए भारतीय जीवन बीमा निगम (एलआईसी) के साथ समझौता ज्ञापन पर हस्ताक्षर किए",
+      "hi": "डिजिटल इंडिया भाषिणी डिवीजन ने बीमा क्षेत्र में आवाज़ आधारित बहुभाषी एआई को बढ़ावा देने और भाषाई पहुंच बढ़ाने के लिए भारतीय जीवन बीमा निगम (एलआईसी) के साथ समझौता ज्ञापन पर हस्ताक्षर किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347038",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347038"
+    }
+  },
+  {
+    "id": "pib-2347034",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "MoHUA के SBM-U 2.0 के तहत जम्मू के गुरुद्वारे में शुरू हुई गीले कचरे से खाद बनाने की अनूठी पहल",
+      "hi": "MoHUA के SBM-U 2.0 के तहत जम्मू के गुरुद्वारे में शुरू हुई गीले कचरे से खाद बनाने की अनूठी पहल"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347034",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347034"
+    }
+  },
+  {
+    "id": "pib-2347030",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "यूआईडीएआई ने आधार वेरिफिएबल क्रेडेंशियल्स के माध्यम से व्यापक स्तर पर उपयोगी जन-केंद्रित समाधान विकसित करने के लिए स्टार्टअप, उद्यमों और नवोन्मेषकों को आमंत्रित किया",
+      "hi": "यूआईडीएआई ने आधार वेरिफिएबल क्रेडेंशियल्स के माध्यम से व्यापक स्तर पर उपयोगी जन-केंद्रित समाधान विकसित करने के लिए स्टार्टअप, उद्यमों और नवोन्मेषकों को आमंत्रित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347030",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347030"
     }
   },
   {
@@ -654,6 +940,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-e15b6d2beeba64dff5d9cb5c",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Asian markets up, European indices trading flat 3 mins ago 1",
+      "hi": "Asian markets up, European indices trading flat 3 mins ago 1"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/asian-markets-up-european-indices-trading-flat/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/asian-markets-up-european-indices-trading-flat/"
+    }
+  },
+  {
     "id": "air-en-da3b0008284e9b1669b126d3",
     "date": "2026-12-08",
     "category": "International",
@@ -937,6 +1249,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/union-minister-piyush-goyal-says-womens-reservation-will-strengthen-political-empowerment/"
+    }
+  },
+  {
+    "id": "air-en-0a24d12e5ab72e47c13356b0",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "India pitches for water-secure and sustainable future at UN Water Conference in Abu Dhabi",
+      "hi": "India pitches for water-secure and sustainable future at UN Water Conference in Abu Dhabi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-pitches-for-water-secure-and-sustainable-future-at-un-water-conference-in-abu-dhabi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-pitches-for-water-secure-and-sustainable-future-at-un-water-conference-in-abu-dhabi/"
     }
   },
   {
