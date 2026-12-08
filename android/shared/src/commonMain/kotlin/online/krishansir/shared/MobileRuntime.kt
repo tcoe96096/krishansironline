@@ -1,6 +1,13 @@
 package online.krishansir.shared
 
 import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import io.ktor.client.engine.HttpClientEngine
 import online.krishansir.shared.auth.*
 import online.krishansir.shared.catalog.*
@@ -27,6 +34,17 @@ internal class MobileRuntime(
     private val studentExchange = GoogleCodeExchangeClient(config,engine())
     val students = StudentSessionController(auth,GooglePkceFlow(config),studentExchange,
         studentVault?.let { VaultStudentRefreshStore(it) })
+    private val initializationLock = Mutex()
+    private var initialStudentCheckDone = false
+
+    /** Only the configured runtime may restore; never duplicate refresh exchange on recomposition. */
+    suspend fun initializeStudentSession() = initializationLock.withLock {
+        if (!initialStudentCheckDone) {
+            students.restoreStoredSession()
+            initialStudentCheckDone = true
+        }
+    }
+
     private val teacherExchange = GoogleCodeExchangeClient(config,engine())
     private val teacherAccess = TeacherAccessClient(config,engine())
     val teachers = TeacherSessionController(GooglePkceFlow(config),teacherExchange,teacherAccess)
@@ -76,7 +94,16 @@ internal fun ConfiguredKsolApp(
 ) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     key(runtime) {
-        KsolContent(onExternalBack,backRequest,
+        var ready by remember { mutableStateOf(false) }
+        LaunchedEffect(runtime) {
+            runtime.initializeStudentSession()
+            ready = true
+        }
+        if (!ready) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        } else KsolContent(onExternalBack,backRequest,
             studentSession = runtime.students,
             teacherSession = runtime.teachers,
             teacherBrowser = teacherBrowser,

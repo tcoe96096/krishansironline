@@ -112,6 +112,15 @@ private fun BoundStudentLogin(controller: StudentSessionController, browser: Goo
             else -> ""
         }
         if (notice.isNotEmpty()) Text(notice, color = MaterialTheme.colorScheme.error)
-        if (logoutWarning) Text("Signed out on this device. Server session revocation could not be confirmed.")
+        if (logoutWarning) {
+            Text("Local access is blocked. Secure storage clearance or server sign-out could not be confirmed.")
+            OutlinedButton(enabled = !busy, modifier = Modifier.fillMaxWidth(), onClick = {
+                submitting = true
+                scope.launch {
+                    try { logoutWarning = !controller.signOut() }
+                    finally { submitting = false }
+                }
+            }) { Text("Retry local cleanup") }
+        }
     }
 }
