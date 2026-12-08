@@ -393,6 +393,8 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
   useEffect(()=>{
     const controller=new AbortController();
     setStatus('loading');
+    setReleases({android:null,ios:null});
+    const timeout=window.setTimeout(()=>{controller.abort();setStatus('error');},15000);
     const validate=(value:unknown,platform:'android'|'ios'):StoreRelease|null=>{
       if(!value||typeof value!=='object')return null;
       const item=value as Partial<StoreRelease>;
@@ -420,8 +422,10 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
         const match=/^android-v([1-9][0-9]{0,8})$/.exec(row.tag_name);
         if(!match||!Array.isArray(row.assets))continue;
         const code=Number(match[1]);
+        if(code<3)continue;
         const url='https://github.com/tcoe96096/krishansironline/releases/download/'+row.tag_name+'/KSOL.apk';
-        if(!row.assets.some((asset:any)=>asset?.name==='KSOL.apk'&&asset?.state==='uploaded'&&asset?.browser_download_url===url&&Number(asset.size)>0))continue;
+        const complete=(name:string,downloadUrl:string)=>row.assets.filter((asset:any)=>asset?.name===name&&asset?.state==='uploaded'&&asset?.browser_download_url===downloadUrl&&Number(asset.size)>0).length===1;
+        if(!complete('KSOL.apk',url)||!complete('KSOL.apk.sha256',url+'.sha256'))continue;
         if(!latest||code>latest.code)latest={code,release:{version:match[1],url}};
       }
       return latest?.release??null;
@@ -438,8 +442,8 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
       if(android)setGuide(current=>current==='android'?null:current);
       if(ios)setGuide(current=>current==='ios'?null:current);
       setStatus(github.status==='fulfilled'?'ready':'error');
-    });
-    return ()=>controller.abort();
+    }).finally(()=>window.clearTimeout(timeout));
+    return ()=>{window.clearTimeout(timeout);controller.abort();};
   },[refresh]);
   // Use exactly the same published logo as Header; never an AI rendition or a different fallback image.
   const [logoFailed,setLogoFailed]=useState(false);
