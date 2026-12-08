@@ -118,7 +118,7 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
     fun savePdf() {
         val native = exporter ?: return
         val expected = (version as? ResultResponse.Ok)?.value ?: return
-        if(busy) return
+        if(busy || page == null) return
         busy = true; exportMessage = ""
         scope.launch {
             try {
@@ -147,7 +147,16 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
             finally { busy = false }
         }
     }
-    LaunchedEffect(api,attempt.id) { version = api.releasedVersion(attempt.id) }
+    var refreshVersion by remember { mutableStateOf(0) }
+    LaunchedEffect(api,attempt.id,refreshVersion) {
+        page = null
+        index = 0
+        confirmExport = false
+        error = false
+        exportMessage = ""
+        version = null
+        version = api.releasedVersion(attempt.id)
+    }
     fun preview(target: Int) {
         val native = renderer ?: return
         val expected = (version as? ResultResponse.Ok)?.value ?: return
@@ -174,13 +183,13 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
             finally { busy = false }
         }
     }
-    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = { if (!busy) close() }, properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().safeDrawingPadding().padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("Official scorecard", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                    TextButton(onClick = close) { Text("Close") }
+                    TextButton(onClick = close, enabled = !busy) { Text("Close") }
                 }
                 when(val status = version) {
                     null -> CircularProgressIndicator()
@@ -195,6 +204,7 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                         }
                     }
                 }
+                TextButton(enabled = !busy && version != null, onClick = { refreshVersion++ }) { Text("Check current release") }
                 if(busy) CircularProgressIndicator()
                 if(error) Text("Preview could not be authorized or rendered.")
                 page?.let { rendered ->
@@ -208,8 +218,8 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                 }
                 if(exporter == null) Text("File export is not enabled.",style = MaterialTheme.typography.labelSmall)
                 else if((version as? ResultResponse.Ok)?.value != null) {
-                    OutlinedButton(onClick = { confirmExport = true }, enabled = !busy && (renderer == null || page != null)) { Text("Save official PDF") }
-                    if(renderer != null && page == null) Text("Preview the current released PDF before saving.",style = MaterialTheme.typography.labelSmall)
+                    OutlinedButton(onClick = { confirmExport = true }, enabled = !busy && page != null) { Text("Save official PDF") }
+                    if(page == null) Text(if(renderer == null) "Use the official website to preview and save your scorecard." else "Preview the current released PDF before saving.",style = MaterialTheme.typography.labelSmall)
                 }
                 if(exportMessage.isNotEmpty()) Text(exportMessage,style = MaterialTheme.typography.bodySmall)
             }

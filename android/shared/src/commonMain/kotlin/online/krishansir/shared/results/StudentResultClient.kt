@@ -108,8 +108,16 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
         check(response.contentType()?.withoutParameters() == ContentType.Application.Pdf)
         check((response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0) <= 10485760)
         val bytes = response.body<ByteArray>()
-        check(bytes.size in 8..10485760 && bytes.copyOfRange(0,5).contentEquals("%PDF-".encodeToByteArray()))
-        bytes
+        var accepted = false
+        try {
+            check(bytes.size in 8..10485760 && bytes.copyOfRange(0,5).contentEquals("%PDF-".encodeToByteArray()))
+            // Reject a release revoked or replaced while the PDF was being transferred.
+            check(!session.isExpired() && version(attemptId) == current && !session.isExpired())
+            accepted = true
+            bytes
+        } finally {
+            if (!accepted) bytes.fill(0)
+        }
     }
     fun close() = client.close()
 }

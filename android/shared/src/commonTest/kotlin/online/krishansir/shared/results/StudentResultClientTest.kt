@@ -32,6 +32,21 @@ class StudentResultClientTest {
         try { assertIs<ResultResponse.Unavailable>(api.history()) }
         finally { api.close() }
     }
+    @Test fun replacedReleaseDuringTransferIsRejected() = runTest {
+        var checks = 0
+        val api = client(MockEngine { req ->
+            when(req.url.encodedPath.substringAfterLast('/')) {
+                "ksol_my_released_result_version" -> { checks++; respond(if (checks == 1) "1" else "2") }
+                "ksol-result-pdf-download" -> respond("%PDF-fixture",headers=headersOf(HttpHeaders.ContentType,"application/pdf"))
+                else -> error("Unexpected endpoint")
+            }
+        })
+        try {
+            assertIs<ResultResponse.Unavailable>(api.pdf(attempt, 1))
+            assertEquals(2, checks)
+        } finally { api.close() }
+    }
+
     @Test fun authorizedVersionThenPdf() = runTest {
         val api = client(MockEngine { req ->
             assertEquals("Bearer fixture",req.headers[HttpHeaders.Authorization])
