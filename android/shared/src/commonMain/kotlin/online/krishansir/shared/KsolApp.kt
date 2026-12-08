@@ -62,6 +62,7 @@ private enum class Destination(val label: String, val description: String) {
     TESTS("Tests", "School and competitive examinations"),
     CURRENT("Updates", "Current affairs and general awareness"),
     PROFILE("Profile", "Student and teacher accounts"),
+    SETTINGS("Settings", "Manage appearance, notifications and app updates"),
     STUDENT("Student portal", "Student dashboard and learning progress"),
     TEACHER("Teacher portal", "Teacher dashboard and assigned classes"),
     RESULTS("Results", "Scorecards and result PDFs"),
@@ -144,13 +145,13 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
     val dark = when (theme) { "Dark" -> true; "Light" -> false; else -> isSystemInDarkTheme() }
     val activeTab = when(page) {
-        Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS -> Destination.PROFILE
+        Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS, Destination.SETTINGS -> Destination.PROFILE
         else -> page
     }
     val navigate: (Destination) -> Unit = { selected = it.name }
     LaunchedEffect(page) { onExternalBack?.invoke(page != Destination.HOME) }
     LaunchedEffect(backRequest) {
-        if (backRequest > 0) selected = Destination.HOME.name
+        if (backRequest > 0) selected = if (page == Destination.SETTINGS) Destination.PROFILE.name else Destination.HOME.name
     }
     KsolTheme(darkMode = dark) {
         Scaffold(
@@ -175,7 +176,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                         }
                     },
                     navigationIcon = {
-                        if (page != Destination.HOME) TextButton(onClick = { navigate(Destination.HOME) }) { Text("Back") }
+                        if (page != Destination.HOME) TextButton(onClick = { navigate(if (page == Destination.SETTINGS) Destination.PROFILE else Destination.HOME) }) { Text("Back") }
                     }
                 )
             },
@@ -210,6 +211,16 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     listOf(Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS).forEach { item ->
                                         OutlinedButton(onClick = { navigate(item) }, modifier = Modifier.fillMaxWidth()) { Text(item.label) }
                                     }
+                                    OutlinedCard(onClick = { navigate(Destination.SETTINGS) }, modifier = Modifier.fillMaxWidth()) {
+                                        Row(Modifier.padding(KsolSpace.lg), verticalAlignment = Alignment.CenterVertically) {
+                                            Column(Modifier.weight(1f)) {
+                                                Text("Settings", style = MaterialTheme.typography.titleMedium)
+                                                Text("Appearance and app updates", style = MaterialTheme.typography.bodySmall)
+                                            }
+                                            Text("›", style = MaterialTheme.typography.titleLarge)
+                                        }
+                                    }
+                                } else if (page == Destination.SETTINGS) {
                                     if (androidVersionCode != null) AndroidUpdatePanel(androidVersionCode)
                                     Text("Appearance", style = MaterialTheme.typography.titleMedium)
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -217,6 +228,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                             FilterChip(selected = theme == mode, onClick = { theme = mode }, label = { Text(mode) })
                                         }
                                     }
+                                    OutlinedButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.fillMaxWidth()) { Text("Notifications") }
                                 } else if (page == Destination.TEACHER && teacherSession != null) {
                                     TeacherPortal(teacherSession,teacherBrowser)
                                     RegistrationEntry(false)
