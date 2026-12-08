@@ -16,6 +16,12 @@ import {TeacherDashboardData} from '../../teacher-beta/TeacherDashboardData';
 import {TeacherPrivatePhotoV2} from './TeacherPrivatePhotoV2';
 
 type Panel='overview'|'assignments'|'materials'|'tests'|'review'|'id'|'profile'|'notifications'|'settings';
+// App workspace links choose a display panel only; permissions remain server-derived.
+function requestedFacultyPanel():Panel{
+ const values=new URLSearchParams(window.location.search).getAll('panel');
+ const allowed:Panel[]=['assignments','materials','tests','review','id','profile','notifications','settings'];
+ return values.length===1&&allowed.includes(values[0] as Panel)?values[0] as Panel:'overview';
+}
 const menu=[
  {id:'overview',en:'Overview',hi:'डैशबोर्ड',icon:LayoutDashboard},{id:'assignments',en:'Assignments',hi:'कार्य एवं अधिकार',icon:Layers},
  {id:'materials',en:'Study Material',hi:'अध्ययन सामग्री',icon:BookOpen},{id:'tests',en:'Online Tests',hi:'ऑनलाइन टेस्ट',icon:ClipboardList},
@@ -31,9 +37,9 @@ const primary='inline-flex min-h-10 items-center justify-center gap-2 rounded-lg
 export function TeacherFacultyERP({userId,siteLogo,onNavigate,onSignOut}:{userId:string;siteLogo?:string|null;onNavigate:(page:string)=>void;onSignOut:()=>Promise<unknown>}){
  const {language,setLanguage}=useLanguage(),en=language==='en';
  const tr=(a:string,b:string)=>en?a:b;
- const [page,setPage]=useState<Panel>('overview'),[compact,setCompact]=useState(false),[filter,setFilter]=useState<'all'|'school'|'exams'>('all');
+ const [page,setPage]=useState<Panel>(requestedFacultyPanel),[compact,setCompact]=useState(false),[filter,setFilter]=useState<'all'|'school'|'exams'>('all');
  const [snapshot,setSnapshot]=useState<TeacherSnapshot|null>(null),[caps,setCaps]=useState<unknown>(null),[ready,setReady]=useState(false),[loading,setLoading]=useState(true),[error,setError]=useState(''),[reload,setReload]=useState(0);
- const [visited,setVisited]=useState<{materials:boolean;tests:boolean}>({materials:false,tests:false});
+ const [visited,setVisited]=useState<{materials:boolean;tests:boolean}>(()=>({materials:page==='materials'||page==='review',tests:page==='tests'||page==='review'}));
  const [stats,setStats]=useState<WorkStats|null>(null),[statsLoading,setStatsLoading]=useState(false),[statsError,setStatsError]=useState(false),[signingOut,setSigningOut]=useState(false);
  // Fetch labels through the existing authenticated catalog, including archived labels for history.
  useTeacherExamMaster(ready);
@@ -52,6 +58,7 @@ export function TeacherFacultyERP({userId,siteLogo,onNavigate,onSignOut}:{userId
  const review=materials||tests;
  const allowed=(p:Panel)=>p==='materials'?materials:p==='tests'?tests:p==='review'?review:p==='id'?!!(approved&&summary?.employeeId):p==='assignments'?!!approved:true;
  const currentPage=allowed(page)?page:'overview';
+ useEffect(()=>{if(ready&&!loading&&!allowed(page))setPage('overview');},[ready,loading,page,approved,materials,tests,review,summary?.employeeId]);
  const go=(p:Panel)=>{if(!allowed(p))return;setVisited(v=>({materials:v.materials||p==='materials'||(p==='review'&&materials),tests:v.tests||p==='tests'||(p==='review'&&tests)}));setPage(p);};
  const refresh=()=>{if((visited.materials||visited.tests)&&!window.confirm('Refresh access and workspace data? Unsaved editor contents may be cleared.'))return;setVisited({materials:false,tests:false});setPage('overview');setReload(n=>n+1);};
  useEffect(()=>{if(!ready||!approved||!review||!['overview','notifications'].includes(currentPage)){return;}let current=true;setStatsLoading(true);setStatsError(false);
