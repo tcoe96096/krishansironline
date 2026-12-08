@@ -259,3 +259,43 @@ html[data-ksol-desktop-fit] {
     gap: .25rem;
   }
 }
+
+/* KSOL desktop poster width contract: Studio's pixel-width overrides must
+   not anchor a full-width homepage poster to the left when browser page zoom
+   increases the CSS viewport. Do not change the artwork or fullscreen dialog. */
+@media (min-width: 1024px) {
+  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]),
+  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div,
+  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
+    aspect-ratio: 1920 / 900 !important;
+  }
+}
+
+/* Native Chrome desktop-site may retain a 980px layout viewport despite
+   the viewport metadata. Apply compact desktop variants only on opted-in
+   phones/tablets, never change the shared desktop breakpoint. */
+@media (min-width: 960px) and (max-width: 1023px) {
+  html[data-ksol-desktop-fit] :is(header [class~="lg:hidden"],#ksol-main-navigation [class~="lg:hidden"]) { display: none !important; }
+  html[data-ksol-desktop-fit] header [class~="lg:inline"] { display: inline !important; }
+  html[data-ksol-desktop-fit] header [class~="lg:inline-flex"] { display: inline-flex !important; }
+  html[data-ksol-desktop-fit] #ksol-main-navigation { display: block !important; }
+  html[data-ksol-desktop-fit] #ksol-main-navigation > div:first-child { display: flex !important; flex-wrap: nowrap; justify-content: space-between; }
+  html[data-ksol-desktop-fit] main[data-ksol-page="home"] [class~="lg:grid-cols-5"] { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  html[data-ksol-desktop-fit] main[data-ksol-page="home"] [class~="lg:grid-cols-7"] { grid-template-columns: repeat(7,minmax(0,1fr)); }
+  html[data-ksol-desktop-fit] main[data-ksol-page="home"] #notices [class~="lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)]"] { grid-template-columns: minmax(0,3fr) minmax(0,7fr); }
+  html[data-ksol-desktop-fit] main[data-ksol-page="home"] #notices [class~="lg:relative"] { position: relative; align-self: stretch; }
+  html[data-ksol-desktop-fit] main[data-ksol-page="home"] #notices [class~="lg:absolute"] { position: absolute; inset: 0; }
+  html[data-ksol-desktop-fit] main[data-ksol-page="home"] #notices [class~="lg:flex-1"] { flex: 1 1 0%; }
+  html[data-ksol-desktop-fit] main[data-ksol-page="home"] #notices [class~="lg:max-h-none"] { max-height: none; }
+  html[data-ksol-desktop-fit] main[data-ksol-page="home"] #notices [class~="lg:max-h-[42%]"] { max-height: 42%; flex-shrink: 0; }
+}
