@@ -16,8 +16,12 @@ def validate(path):
     w, h = struct.unpack(">II", data[16:24])
     assert w == h and 512 <= w <= 2048, f"Invalid square logo: {path.name}"
 
-for p in (launcher, badge):
-    validate(p)
+validate(launcher)
+# Use the same approved artwork everywhere unless an explicit alternate badge is provided.
+if badge.is_file():
+    validate(badge)
+else:
+    badge = launcher
 android = root / "android/app/src/main/res/drawable-nodpi"
 shutil.copyfile(launcher, android / "ksol_approved_logo.png")
 (android / "ksol_approved_logo.webp").unlink(missing_ok=True)
