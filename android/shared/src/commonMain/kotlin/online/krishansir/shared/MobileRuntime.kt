@@ -11,19 +11,22 @@ import online.krishansir.shared.notifications.*
 
 /** Explicit integration entry for an approved isolated test environment.
  * Never call from the shipping default entry without a separate release decision.
- * A distinct engine is owned by each adapter. No service-role key or persisted session.
+ * A distinct engine is owned by each adapter. Optional student vault is explicitly injected.
+ * No service-role key; default runtime remains memory-only.
  */
 internal class MobileRuntime(
     private val config: MobileAuthConfig,
     private val engine: () -> HttpClientEngine,
     enableNews: Boolean = false,
     enableOfficialResume: Boolean = false,
-    val enableOfficialStart: Boolean = false
+    val enableOfficialStart: Boolean = false,
+    studentVault: StudentRefreshVault? = null
 ) {
     init { require(!enableOfficialStart || enableOfficialResume) }
     private val auth = StudentAuthClient(config,engine())
     private val studentExchange = GoogleCodeExchangeClient(config,engine())
-    val students = StudentSessionController(auth,GooglePkceFlow(config),studentExchange)
+    val students = StudentSessionController(auth,GooglePkceFlow(config),studentExchange,
+        studentVault?.let { VaultStudentRefreshStore(it) })
     private val teacherExchange = GoogleCodeExchangeClient(config,engine())
     private val teacherAccess = TeacherAccessClient(config,engine())
     val teachers = TeacherSessionController(GooglePkceFlow(config),teacherExchange,teacherAccess)

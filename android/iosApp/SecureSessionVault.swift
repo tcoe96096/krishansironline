@@ -1,8 +1,9 @@
 import Foundation
 import Security
+import KSOLShared
 
 /// Review-only vault. Not called by production or prototype login.
-final class SecureSessionVault {
+final class SecureSessionVault: NSObject, StudentRefreshVault {
     enum VaultError: Error {
         case invalidSize
         case invalidData
@@ -17,6 +18,24 @@ final class SecureSessionVault {
             kSecAttrAccount as String: "session",
             kSecAttrSynchronizable as String: false
         ]
+    }
+
+    func readEncoded() -> String? {
+        do {
+            guard var data = try read() else { return "" }
+            defer { data.resetBytes(in: 0..<data.count) }
+            return String(data: data, encoding: .utf8)
+        } catch { return nil }
+    }
+
+    func writeEncoded(value: String) -> Bool {
+        var data = Data(value.utf8)
+        defer { data.resetBytes(in: 0..<data.count) }
+        do { try write(data); return true } catch { return false }
+    }
+
+    func clearEncoded() -> Bool {
+        do { try clear(); return true } catch { return false }
     }
 
     func write(_ value: Data) throws {

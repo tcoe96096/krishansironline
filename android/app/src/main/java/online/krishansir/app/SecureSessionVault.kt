@@ -4,6 +4,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.AtomicFile
+import online.krishansir.shared.auth.StudentRefreshVault
 import java.io.File
 import java.io.FileNotFoundException
 import java.security.KeyStore
@@ -12,8 +13,8 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-/** Review-only vault. No production session controller calls this class. */
-internal class SecureSessionVault(context: Context) {
+/** Review-only vault adapter. No production session controller calls this class. */
+internal class SecureSessionVault(context: Context) : StudentRefreshVault {
     private val file = AtomicFile(File(context.applicationContext.noBackupFilesDir, "ksol-student-session-v1"))
     private val alias = "ksol.student.session.v1"
     private val store get() = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -31,6 +32,21 @@ internal class SecureSessionVault(context: Context) {
                 .build())
         }.generateKey()
     }
+
+    override fun readEncoded(): String? = try {
+        val bytes = read()
+        if (bytes == null) "" else try {
+            require(bytes.isNotEmpty())
+            bytes.decodeToString(throwOnInvalidSequence = true)
+        } finally { bytes.fill(0) }
+    } catch (_: Exception) { null }
+
+    override fun writeEncoded(value: String): Boolean = try {
+        val bytes = value.encodeToByteArray()
+        try { write(bytes); true } finally { bytes.fill(0) }
+    } catch (_: Exception) { false }
+
+    override fun clearEncoded(): Boolean = try { clear(); true } catch (_: Exception) { false }
 
     /** Opaque session bytes only, never a password. Caller must clear input buffers. */
     @Synchronized
