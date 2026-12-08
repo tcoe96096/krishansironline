@@ -6,18 +6,16 @@ import {TeacherPrivatePhotoV2} from '../src/components/TeacherPrivatePhotoV2';
 import {teacherPhotoUiEnabled} from '../src/lib/teacherBetaFlags';
 import {TeacherResumeScanSummary} from '../src/components/TeacherResumeScanSummary';
 import {TeacherEmployeeBarcode,TeacherEmployeeQRCode} from '../src/components/TeacherEmployeeBarcode';
+import {readTeacherIdAssets,type TeacherIdAssets} from '../src/services/teacherIdCardAssets';
 
 /** Print a body-level copy, outside the clipped ERP layout. No public links or extra data fetch. */
 function printEmployeeCard(){
- const card=document.getElementById('ksol-teacher-employee-card');
- if(!card)return;
+ const cards=[document.getElementById('ksol-teacher-employee-card'),document.getElementById('ksol-teacher-employee-card-back')];
+ if(cards.some(card=>!card))throw Error('Card sides not available');
  document.getElementById('ksol-employee-print-sheet')?.remove();
  document.getElementById('ksol-employee-print-style')?.remove();
  const sheet=document.createElement('div');sheet.id='ksol-employee-print-sheet';
- if(Array.from(card.querySelectorAll('img')).some(img=>!img.complete)){throw new Error('Images are still loading');}
- const copy=card.cloneNode(true) as HTMLElement;copy.removeAttribute('id');
- copy.querySelectorAll('button,style,[data-no-print]').forEach(node=>node.remove());
- sheet.appendChild(copy);
+ for(const card of cards){if(!card)continue;if(Array.from(card.querySelectorAll('img')).some(img=>!img.complete)){throw new Error('Images are still loading');}const copy=card.cloneNode(true) as HTMLElement;copy.removeAttribute('id');copy.querySelectorAll('button,style,[data-no-print]').forEach(node=>node.remove());sheet.appendChild(copy);}
  const style=document.createElement('style');style.id='ksol-employee-print-style';
  style.textContent=`
  #ksol-employee-print-sheet{display:none}
@@ -27,6 +25,7 @@ function printEmployeeCard(){
  body:has(> #ksol-employee-print-sheet)>:not(#ksol-employee-print-sheet){display:none!important}
  #ksol-employee-print-sheet{display:block!important;position:static!important;width:100%!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important;visibility:visible!important}
  #ksol-employee-print-sheet>section{box-sizing:border-box!important;position:relative!important;width:85.60mm!important;max-width:85.60mm!important;min-height:53.98mm!important;height:53.98mm!important;max-height:53.98mm!important;aspect-ratio:85.60 / 53.98!important;container-type:inline-size!important;margin:0 auto!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important;box-shadow:none!important;border-radius:3.18mm!important;background:white!important;color:#29154d!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ #ksol-employee-print-sheet>section+section{margin-top:6mm!important}
  #ksol-employee-print-sheet>section *{visibility:visible!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
  #ksol-employee-print-sheet [data-card-decoration]{display:none!important}
  }
@@ -46,6 +45,9 @@ export function TeacherDashboardData({userId,siteLogo,view='all'}:{userId:string
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState('');
   const [printError,setPrintError]=useState('');
+  const [cardAssets,setCardAssets]=useState<TeacherIdAssets|null>(null);
+  const [assetError,setAssetError]=useState(false);
+  useEffect(()=>{let active=true;setCardAssets(null);setAssetError(false);if(view!=='profile'&&summary?.status==='approved'&&summary.employeeId)void readTeacherIdAssets().then(v=>{if(active)setCardAssets(v);}).catch(()=>{if(active)setAssetError(true);});return()=>{active=false;};},[userId,view,summary,reload]);
   const [reload,setReload]=useState(0);
   const retry=useCallback(()=>setReload(i=>i+1),[]);
   useEffect(()=>()=>{document.getElementById('ksol-employee-print-sheet')?.remove();document.getElementById('ksol-employee-print-style')?.remove();},[userId,view]);
@@ -92,24 +94,48 @@ export function TeacherDashboardData({userId,siteLogo,view='all'}:{userId:string
               <ShieldCheck aria-hidden="true" className="h-[5.5cqw] w-[5.5cqw] shrink-0 text-[#f2a45e]"/>
             </div>
             <div className="h-[1.6%] shrink-0 bg-[#ed8a35]"/>
-            <div className="grid min-h-0 flex-1 grid-cols-[19%_1fr_25%] items-center gap-[2cqw] px-[3.5cqw] py-[1.3cqw]">
+            <div className="grid min-h-0 flex-1 grid-cols-[23%_1fr] items-center gap-[2cqw] px-[3.5cqw] py-[1.3cqw]">
               <div className="flex min-w-0 items-center justify-center rounded-[1.5cqw] border border-violet-200 bg-violet-50 [&>div]:!h-[21cqw] [&>div]:!w-[16cqw] [&>div]:!rounded-[1.2cqw]">{teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload={false} compact/>}</div>
               <div className="min-w-0">
                 <p className="font-semibold uppercase tracking-wide text-slate-500" style={{fontSize:'1.9cqw'}}>Name of faculty</p>
                 <p className="break-words font-extrabold leading-tight [overflow-wrap:anywhere]" style={{fontSize:summary.displayName&&summary.displayName.length>65?'2.05cqw':summary.displayName&&summary.displayName.length>35?'2.7cqw':'3.6cqw'}}>{summary.displayName||'Teacher'}</p>
                 <p className="mt-[1.2cqw] font-semibold uppercase tracking-wide text-slate-500" style={{fontSize:'1.9cqw'}}>Employee ID</p>
                 <p className="break-all font-mono font-extrabold leading-tight text-[#57318e]" style={{fontSize:'2.7cqw'}}>{summary.employeeId}</p>
-                <p className="mt-[1cqw] flex items-center gap-[0.8cqw] font-bold text-emerald-800" style={{fontSize:'2.2cqw'}}><BadgeCheck className="h-[3cqw] w-[3cqw] shrink-0"/>Approved faculty</p>
+                <p className="mt-[0.7cqw] truncate text-slate-700" style={{fontSize:'2.2cqw'}}>{cardAssets?.subjects.length?cardAssets.subjects.join(" · "):"Teaching faculty"}</p>
+                <p className="truncate text-slate-700" style={{fontSize:'2.1cqw'}}>{summary.qualifications.map(q=>q.title).join(" · ")||"Qualification not recorded"}</p>
+                <p className="mt-[0.6cqw] flex items-center gap-[0.8cqw] font-bold text-emerald-800" style={{fontSize:'2.2cqw'}}><BadgeCheck className="h-[3cqw] w-[3cqw] shrink-0"/>Approved faculty</p>
               </div>
-              <TeacherEmployeeQRCode employeeId={summary.employeeId}/>
+
             </div>
             <div className="h-[22%] shrink-0 px-[10cqw] pb-[1cqw]"><TeacherEmployeeBarcode employeeId={summary.employeeId} compact/></div>
             <div className="flex h-[10%] shrink-0 items-center justify-between gap-[1cqw] bg-[#29154d] px-[3.5cqw] font-semibold text-violet-100" style={{fontSize:'2cqw'}}><span>Issued by KSOL · Subject to current approval</span><span className="shrink-0">krishansir.online</span></div>
           </div>
         </section>
-        <div data-no-print className="mt-4 flex flex-wrap items-center justify-center gap-2"><button type="button" className="inline-flex items-center gap-2 rounded-lg bg-[#57318e] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#43256e]" onClick={()=>{setPrintError('');try{printEmployeeCard();}catch{setPrintError('Print is unavailable or the photo is still loading. Please try again.');}}}><Printer className="h-4 w-4"/>Print / Save as PDF</button></div>
+        <p data-no-print className="mb-2 mt-4 text-center text-xs font-bold uppercase tracking-widest text-violet-700">Back side</p>
+        <section id="ksol-teacher-employee-card-back" aria-label="Faculty ID back side" className="ksol-id-card relative mx-auto w-full max-w-[540px] overflow-hidden rounded-[3.7%] border border-violet-200 bg-white text-[#29154d] shadow-lg" style={{aspectRatio:'85.60 / 53.98',containerType:'inline-size'}}>
+          <div className="absolute inset-0 flex flex-col">
+            <div className="flex h-[17%] shrink-0 items-center justify-center bg-[#29154d] text-white"><p className="font-extrabold uppercase tracking-widest" style={{fontSize:'3cqw'}}>Faculty verification &amp; card information</p></div>
+            <div className="h-[1.6%] shrink-0 bg-[#ed8a35]"/>
+            <div className="grid min-h-0 flex-1 grid-cols-[32%_1fr] gap-[3cqw] px-[3.5cqw] py-[2cqw]">
+              <div className="flex min-w-0 flex-col justify-center"><TeacherEmployeeQRCode employeeId={summary.employeeId}/><p className="mt-[1cqw] text-center leading-tight text-slate-600" style={{fontSize:'1.8cqw'}}>Reference only · not live verification</p></div>
+              <div className="min-w-0">
+                <p className="font-bold text-violet-900" style={{fontSize:'2.3cqw'}}>Card information</p>
+                <p className="mt-[0.6cqw] text-slate-700" style={{fontSize:'2.1cqw'}}>Approval date: {cardAssets?.approved_at?new Date(cardAssets.approved_at).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'}):'Not recorded'}</p>
+                <p className="text-slate-700" style={{fontSize:'2.1cqw'}}>Validity: Subject to current approval</p>
+                <div className="mt-[1cqw] border-t border-violet-100 pt-[1cqw] text-slate-600" style={{fontSize:'2cqw',lineHeight:1.35}}>Non-transferable · Authorized KSOL faculty only.<br/>Report loss to the administration.</div>
+                <div className="mt-[1cqw] grid grid-cols-2 items-end gap-[2cqw] text-center">
+                  <div>{cardAssets?.stamp?<img src={cardAssets.stamp} alt="Official KSOL stamp" className="mx-auto h-[12cqw] w-full object-contain"/>:<div className="flex h-[12cqw] items-center justify-center text-slate-500" style={{fontSize:'1.9cqw'}}>Not uploaded</div>}<p className="border-t border-violet-100 font-semibold" style={{fontSize:'1.9cqw'}}>Official stamp</p></div>
+                  <div>{cardAssets?.signature?<img src={cardAssets.signature} alt="Authorized KSOL signature" className="mx-auto h-[12cqw] w-full object-contain"/>:<div className="flex h-[12cqw] items-center justify-center text-slate-500" style={{fontSize:'1.9cqw'}}>Not uploaded</div>}<p className="border-t border-violet-100 font-semibold" style={{fontSize:'1.9cqw'}}>Authorized signatory</p></div>
+                </div>
+              </div>
+            </div>
+            <div className="flex h-[10%] shrink-0 items-center justify-center bg-[#29154d] font-semibold text-white" style={{fontSize:'2.1cqw'}}>KRISHAN SIR ONLINE LEARNING · krishansir.online</div>
+          </div>
+        </section>
+        {assetError&&<p data-no-print role="alert" className="mt-2 text-center text-xs text-rose-700">Official branding could not be loaded. Refresh before printing.</p>}
+        <div data-no-print className="mt-4 flex flex-wrap items-center justify-center gap-2"><button type="button" disabled={!cardAssets||assetError} className="inline-flex items-center gap-2 rounded-lg bg-[#57318e] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#43256e] disabled:opacity-50" onClick={()=>{setPrintError('');try{printEmployeeCard();}catch{setPrintError('Print is unavailable or the photo is still loading. Please try again.');}}}><Printer className="h-4 w-4"/>Print / Save as PDF</button></div>
         {printError&&<p data-no-print role="alert" className="mt-2 text-center text-xs text-rose-700">{printError}</p>}
-        <p data-no-print className="mt-3 text-center text-xs text-slate-500">CR80 / ID-1 · 85.60 × 53.98 mm · Print at 100% / Actual size, with browser headers and footers off. Codes contain only the employee ID, not live verification. This is not a government-issued identity document.</p>
+        <p data-no-print className="mt-3 text-center text-xs text-slate-500">Front and back on one A4 sheet · CR80 / ID-1 · 85.60 × 53.98 mm each · Print at 100% / Actual size, with browser headers and footers off. Codes contain only the employee ID, not live verification. This is not a government-issued identity document.</p>
       </div>}
       {view==='id'&&(!summary.employeeId||summary.status!=='approved')&&<p role="status" className="rounded-xl border border-violet-100 bg-white p-4 text-sm text-slate-600">No active employee card is available.</p>}
       {view!=='id'&&<div className="grid items-start gap-3 lg:grid-cols-2">
