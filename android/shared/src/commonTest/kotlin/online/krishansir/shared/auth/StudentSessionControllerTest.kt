@@ -148,4 +148,79 @@ class StudentSessionControllerTest {
             assertEquals(1, logouts)
         } finally { client.close() }
     }
+
+    private class FixtureStore(var credential: StudentRefreshCredential? = null) : StudentRefreshStore {
+        var failWrite = false
+        var failClear = false
+        override fun read() = credential
+        override fun write(credential: StudentRefreshCredential) {
+            if (failWrite) error("fixture write failed")
+            this.credential = credential
+        }
+        override fun clear() {
+            if (failClear) error("fixture clear failed")
+            credential = null
+        }
+    }
+
+    @Test fun storedSessionRotatesBeforeAccessAndLogoutClearsIt() = runTest {
+        val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> respond("""{"access_token":"fresh-access","refresh_token":"fresh-refresh","expires_in":3600,"user":{"id":"$id"}}""")
+                "/auth/v1/user" -> respond("""{"id":"$id"}""")
+                "/rest/v1/student_profiles" -> respond("""[{"user_id":"$id","approval_status":"approved","account_status":"active","deleted_at":null}]""")
+                "/auth/v1/logout" -> respond("", HttpStatusCode.NoContent)
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client, refreshStore = store)
+            assertFalse(controller.hasUnexpiredSession())
+            assertTrue(controller.restoreStoredSession())
+            assertEquals("fresh-refresh", store.credential?.token)
+            assertTrue(controller.hasUnexpiredSession())
+            val handle = assertNotNull(controller.verifiedSession())
+            assertTrue(controller.signOut())
+            assertNull(store.credential)
+            assertTrue(handle.isExpired())
+        } finally { client.close() }
+    }
+
+    @Test fun failedRotationNeverPublishesRestoredSession() = runTest {
+        val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+        store.failWrite = true
+        var logouts = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> respond("""{"access_token":"fresh-access","refresh_token":"fresh-refresh","expires_in":3600,"user":{"id":"$id"}}""")
+                "/auth/v1/user" -> respond("""{"id":"$id"}""")
+                "/rest/v1/student_profiles" -> respond("""[{"user_id":"$id","approval_status":"approved","account_status":"active","deleted_at":null}]""")
+                "/auth/v1/logout" -> { logouts++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client, refreshStore = store)
+            assertFalse(controller.restoreStoredSession())
+            assertEquals(StudentSessionState.Unavailable, controller.state.value)
+            assertNull(controller.verifiedSession())
+            assertNull(store.credential)
+            assertEquals(1, logouts)
+        } finally { client.close() }
+    }
+
+    @Test fun failedStoreClearBlocksAccountSwitchAndNetwork() = runTest {
+        val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+        store.failClear = true
+        val client = StudentAuthClient(config, MockEngine { error("No request allowed") })
+        try {
+            val controller = StudentSessionController(client, refreshStore = store)
+            controller.signIn("9876543210", "fixture")
+            assertEquals(StudentSessionState.Unavailable, controller.state.value)
+            assertFalse(controller.restoreStoredSession())
+            assertFalse(controller.hasUnexpiredSession())
+            assertFalse(controller.signOut())
+        } finally { client.close() }
+    }
 }

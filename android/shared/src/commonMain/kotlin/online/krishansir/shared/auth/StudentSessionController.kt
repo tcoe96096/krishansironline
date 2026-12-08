@@ -17,29 +17,42 @@ internal sealed interface StudentSessionState {
     data object SignedIn : StudentSessionState
 }
 
-/** Memory-only session; call hasUnexpiredSession before protected navigation.
- * Server-side RLS is still mandatory. No credential persistence or production binding.
+/** Optional platform-backed store for opaque refresh material only.
+ * Implementations must atomically replace the credential and throw on any storage failure.
+ * No access token, password, or locally calculated expiry may be persisted.
+ */
+internal interface StudentRefreshStore {
+    fun read(): StudentRefreshCredential?
+    fun write(credential: StudentRefreshCredential)
+    fun clear()
+}
+
+/** Server-verified session; optional secure persistence is explicitly injected.
+ * Server-side RLS remains mandatory. Default controller remains memory-only.
  */
 internal class StudentSessionController(private val auth: StudentAuthClient,
     private val googleFlow: GooglePkceFlow? = null,
-    private val googleExchange: GoogleCodeExchangeClient? = null) {
+    private val googleExchange: GoogleCodeExchangeClient? = null,
+    private val refreshStore: StudentRefreshStore? = null) {
     private val lock = Mutex()
     private var session: VerifiedStudentSession? = null
+    private var storageCleared = true
     private val mutableState = MutableStateFlow<StudentSessionState>(StudentSessionState.SignedOut)
     val state = mutableState.asStateFlow()
 
     suspend fun signIn(identifier: String, password: String) = lock.withLock {
         clearSession()
+        if (!storageCleared) {
+            mutableState.value = StudentSessionState.Unavailable
+            return@withLock
+        }
         mutableState.value = StudentSessionState.Busy
         try {
             mutableState.value = when (val result = auth.signIn(identifier, password)) {
                 StudentSignInResult.InvalidInput -> StudentSessionState.InvalidInput
                 StudentSignInResult.Rejected -> StudentSessionState.Rejected
                 StudentSignInResult.Unavailable -> StudentSessionState.Unavailable
-                is StudentSignInResult.Verified -> {
-                    session = result.session
-                    StudentSessionState.SignedIn
-                }
+                is StudentSignInResult.Verified -> publish(result.session)
             }
         } catch (e: CancellationException) {
             clearSession()
@@ -52,6 +65,10 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
         val flow = googleFlow ?: return@withLock false
         val exchange = googleExchange ?: return@withLock false
         clearSession()
+        if (!storageCleared) {
+            mutableState.value = StudentSessionState.Unavailable
+            return@withLock false
+        }
         mutableState.value = StudentSessionState.Busy
         try {
             val material = browser.material()
@@ -62,9 +79,8 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
             if(request == null) { mutableState.value = StudentSessionState.Rejected; return@withLock false }
             when(val result = exchange.exchange(request)) {
                 is GoogleExchangeResult.Student -> {
-                    session = result.session
-                    mutableState.value = StudentSessionState.SignedIn
-                    true
+                    mutableState.value = publish(result.session)
+                    mutableState.value == StudentSessionState.SignedIn
                 }
                 is GoogleExchangeResult.Teacher -> {
                     withContext(NonCancellable) { exchange.revoke(result.session.token) }
@@ -81,6 +97,59 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
             mutableState.value = StudentSessionState.Unavailable
             false
         } finally { flow.cancel() }
+    }
+
+    /** Restore only after a fresh server exchange and atomic replacement of rotated material. */
+    suspend fun restoreStoredSession(): Boolean = lock.withLock {
+        val store = refreshStore ?: return@withLock false
+        if (session != null || !storageCleared) return@withLock false
+        mutableState.value = StudentSessionState.Busy
+        try {
+            val credential = store.read()
+            if (credential == null) {
+                mutableState.value = StudentSessionState.SignedOut
+                return@withLock false
+            }
+            val result = auth.restore(credential)
+            mutableState.value = when (result) {
+                is StudentSignInResult.Verified -> publish(result.session)
+                else -> {
+                    clearSession()
+                    if (result == StudentSignInResult.Rejected && storageCleared)
+                        StudentSessionState.Rejected else StudentSessionState.Unavailable
+                }
+            }
+            mutableState.value == StudentSessionState.SignedIn
+        } catch (e: CancellationException) {
+            clearSession()
+            throw e
+        } catch (_: Exception) {
+            clearSession()
+            mutableState.value = StudentSessionState.Unavailable
+            false
+        }
+    }
+
+    private suspend fun publish(verified: VerifiedStudentSession): StudentSessionState {
+        // Keep the verified handle private until the optional storage update succeeds.
+        session = verified
+        try {
+            refreshStore?.let { store ->
+                val credential = verified.refreshCredential
+                if (credential == null) store.clear() else store.write(credential)
+            }
+        } catch (e: CancellationException) {
+            clearSession()
+            throw e
+        } catch (_: Exception) {
+            clearSession()
+            return StudentSessionState.Unavailable
+        }
+        if (verified.isExpired()) {
+            clearSession()
+            return StudentSessionState.Rejected
+        }
+        return StudentSessionState.SignedIn
     }
 
     suspend fun hasUnexpiredSession(): Boolean = lock.withLock {
@@ -117,6 +186,11 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
         previous?.invalidate()
         session = null
         mutableState.value = StudentSessionState.SignedOut
-        return previous?.let { withContext(NonCancellable) { auth.signOut(it) } } ?: true
+        storageCleared = try {
+            refreshStore?.clear()
+            true
+        } catch (_: Exception) { false }
+        val revoked = previous?.let { withContext(NonCancellable) { auth.signOut(it) } } ?: true
+        return storageCleared && revoked
     }
 }
