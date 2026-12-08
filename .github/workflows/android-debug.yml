@@ -2,15 +2,15 @@ name: KSOL mobile debug builds
 on:
   push:
     branches: [feature/ksol-native-android, feature/ksol-mobile-ui, feature/ksol-mobile-branding, feature/ksol-mobile-auth, feature/ksol-global-mobile-design]
-    paths: ['android/**', '.github/workflows/android-debug.yml', 'scripts/generate_mobile_current_affairs.py']
+    paths: ['android/**', '.github/workflows/android-debug.yml', 'scripts/generate_mobile_current_affairs.py', 'scripts/configure_mobile_public_home.py']
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: ksol-mobile-${{ github.ref }}
-  cancel-in-progress: false
 jobs:
   android:
+    concurrency:
+      group: ksol-android-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -46,6 +46,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
   ios:
+    concurrency:
+      group: ksol-ios-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: macos-15
     timeout-minutes: 40
     steps:
