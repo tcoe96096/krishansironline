@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import online.krishansir.shared.catalog.*
@@ -29,7 +30,14 @@ internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient, 
     var selectedClass by remember(initialClass) { mutableStateOf(initialClass) }
     var query by remember { mutableStateOf("") }
     var offset by remember { mutableStateOf(0) }
-    LaunchedEffect(catalog, retry, offset, selectedClass) { result = null; result = catalog.study(offset, selectedClass.takeUnless { it == "All" }) }
+    LaunchedEffect(catalog, retry, offset, selectedClass, active?.id) {
+        if (active != null) return@LaunchedEffect
+        result = null
+        while (true) {
+            result = catalog.study(offset, selectedClass.takeUnless { it == "All" })
+            delay(120000L)
+        }
+    }
     OutlinedTextField(query, { query = it }, label = { Text("Search subject or chapter") },
         singleLine = true, modifier = Modifier.fillMaxWidth())
     var expanded by remember { mutableStateOf(false) }

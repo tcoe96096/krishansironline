@@ -34,7 +34,14 @@ internal fun ExamPracticePreview(catalog: PublicCatalogClient?) {
     var offset by remember { mutableStateOf(0) }
     val uri = LocalUriHandler.current
     var linkError by remember { mutableStateOf(false) }
-    LaunchedEffect(catalog,retry,offset) { if(catalog != null) { result = null; result = catalog.tests(offset) } }
+    LaunchedEffect(catalog, retry, offset, open) {
+        if (catalog == null || open) return@LaunchedEffect
+        result = null
+        while (true) {
+            result = catalog.tests(offset)
+            delay(120000L)
+        }
+    }
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Practice interface demo", style = MaterialTheme.typography.titleMedium)

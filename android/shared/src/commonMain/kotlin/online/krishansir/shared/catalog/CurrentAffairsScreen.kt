@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
@@ -27,11 +28,22 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
     var linkError by remember { mutableStateOf(false) }
     LaunchedEffect(api,retry) {
         loadingIndex = true
-        index = null; data = null; month = ""
-        val loaded = api.index()
-        index = loaded
-        month = loaded?.months?.firstOrNull()?.month.orEmpty()
-        loadingIndex = false
+        while (true) {
+            val loaded = api.index()
+            val selected = month
+            val previousLatest = index?.months?.firstOrNull()?.month
+            val latest = loaded?.months?.firstOrNull()?.month.orEmpty()
+            if (loaded == null) {
+                index = null
+                data = null
+            } else {
+                month = if (selected.isBlank() || selected == previousLatest ||
+                    loaded.months.none { it.month == selected }) latest else selected
+                index = loaded
+            }
+            loadingIndex = false
+            delay(300000L)
+        }
     }
     val archive = index
     if(archive == null) {
@@ -43,11 +55,25 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
         return
     }
     LaunchedEffect(api,archive,month,retry) {
-        data = null; category = ""; page = 0
-        if(month.isNotEmpty()) {
-            val requestedMonth = month
-            val loaded = api.month(archive,requestedMonth)
-            data = requestedMonth to loaded
+        val requestedMonth = month
+        if (data?.first != requestedMonth) {
+            data = null; category = ""; page = 0
+        }
+        if (requestedMonth.isNotEmpty() && archive.months.any { it.month == requestedMonth }) {
+            while (true) {
+                val loaded = api.month(archive, requestedMonth)
+                data = requestedMonth to loaded
+                if (loaded is CatalogResult.Loaded) {
+                    if (category.isNotBlank() && loaded.items.none { it.category == category }) category = ""
+                    val count = loaded.items.count {
+                        (category.isBlank() || it.category == category) &&
+                        (search.isBlank() || (it.titles[language] ?: it.titles.values.firstOrNull().orEmpty()).contains(search, true) ||
+                            (it.summaries[language] ?: it.summaries.values.firstOrNull().orEmpty()).contains(search, true))
+                    }
+                    page = page.coerceAtMost(((count - 1).coerceAtLeast(0)) / 20)
+                }
+                delay(300000L)
+            }
         }
     }
     Text("Archive: "+archive.retentionStart+" to "+archive.asOf,style = MaterialTheme.typography.bodySmall)
