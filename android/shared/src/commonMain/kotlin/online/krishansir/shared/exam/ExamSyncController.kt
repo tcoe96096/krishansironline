@@ -21,6 +21,8 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
     private val mutable=MutableStateFlow(ExamSyncState(DraftSync.Ready,saved,exam.revision,exam.remainingSeconds()))
     val state=mutable.asStateFlow()
     val questions: List<ExamQuestion> get() = exam.questions
+    // Immutable monotonic deadline: rendering must not wait behind a network save lock.
+    fun countdownSeconds(): Long = exam.remainingSeconds()
     private fun publish(phase: DraftSync,result: ServerExamResult?=null) {
         mutable.value=ExamSyncState(phase,exam.answers(),exam.revision,exam.remainingSeconds(),result)
     }

@@ -118,7 +118,23 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit) {
     var busy by remember(exam) { mutableStateOf(false) }
     var confirm by remember { mutableStateOf(false) }
     var exit by remember { mutableStateOf(false) }
-    val editable=state.phase==DraftSync.Ready && state.remainingSeconds>0 && !busy
+    var countdown by remember(exam) { mutableStateOf(exam.countdownSeconds()) }
+    val editable=state.phase==DraftSync.Ready && countdown>0 && !busy
+    LaunchedEffect(exam) {
+        while (true) {
+            countdown = exam.countdownSeconds()
+            if (countdown == 0L || exam.state.value.phase == DraftSync.Confirmed) break
+            delay(250L)
+        }
+    }
+    // Only read the terminal record after an uncertain outcome; never replay a submit.
+    val needsReconciliation = state.phase in setOf(DraftSync.Conflict, DraftSync.Unavailable, DraftSync.AwaitingServer)
+    LaunchedEffect(exam, needsReconciliation) {
+        if (needsReconciliation) repeat(6) {
+            delay(10000L)
+            if (exam.reconcile()) return@LaunchedEffect
+        }
+    }
     fun answer(option:Int?) {
         if(!editable) return
         val index=position
@@ -135,20 +151,29 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit) {
             delay(500L)
         }
     }
-    Dialog(onDismissRequest={if(!busy) exit=true},properties=DialogProperties(usePlatformDefaultWidth=false)) {
+    LaunchedEffect(editable) { if (!editable) confirm = false }
+    Dialog(onDismissRequest={if(!busy && state.phase!=DraftSync.Finalizing) exit=true},
+        properties=DialogProperties(usePlatformDefaultWidth=false, dismissOnClickOutside=false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().safeDrawingPadding().padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
                     Text("KSOL Examination",Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
-                    val left=state.remainingSeconds
-                    Text((left/60).toString().padStart(2,'0')+":"+(left%60).toString().padStart(2,'0'))
+                    val left=countdown
+                    Surface(color=if(left<=60L) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.primaryContainer,
+                        shape=MaterialTheme.shapes.small) {
+                        Text((left/60).toString().padStart(2,'0')+":"+(left%60).toString().padStart(2,'0'),
+                            Modifier.padding(horizontal=10.dp,vertical=6.dp),style=MaterialTheme.typography.titleMedium)
+                    }
                 }
                 Text("Server draft revision "+state.acknowledgedRevision+" · "+state.phase.name)
+                if(countdown==0L && state.phase!=DraftSync.Confirmed)
+                    Text("Time ended. Answers are locked; awaiting the official server result.",color=MaterialTheme.colorScheme.error)
                 if(state.phase==DraftSync.Confirmed) {
                     val result=state.result
                     Text("Server confirmed: "+result?.status)
                     if(result?.status=="submitted" && result.score!=null && result.total!=null)
                         Text("Score: "+result.score+" / "+result.total)
+                    else Text("No verified score is available for this terminal status. Check official results on the website.")
                     Button(onClick=close) { Text("Close") }
                 } else {
                     val question=exam.questions[position]
@@ -179,7 +204,7 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit) {
                         }
                     }
                     if(state.phase in setOf(DraftSync.Conflict,DraftSync.Unavailable,DraftSync.AwaitingServer)) {
-                        Text("Answers locked. Check server status or close and reopen from saved draft.",color=MaterialTheme.colorScheme.error)
+                        Text("Answers locked. Checking the server result periodically for up to six checks. You can also check manually or reopen from the saved draft.",color=MaterialTheme.colorScheme.error)
                         OutlinedButton(enabled=!busy,onClick={
                             busy=true
                             scope.launch { try { exam.reconcile() } finally { busy=false } }
@@ -205,5 +230,5 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit) {
         }) { Text("Submit") }},dismissButton={TextButton(onClick={confirm=false}) { Text("Continue") }})
     if(exit) AlertDialog(onDismissRequest={exit=false},title={Text("Leave examination?")},
         text={Text("The server deadline continues. Only acknowledged answers are retained.")},
-        confirmButton={TextButton(onClick=close) { Text("Leave") }},dismissButton={TextButton(onClick={exit=false}) { Text("Stay") }})
+        confirmButton={TextButton(enabled=!busy&&state.phase!=DraftSync.Finalizing,onClick={exit=false;close()}) { Text("Leave") }},dismissButton={TextButton(onClick={exit=false}) { Text("Stay") }})
 }
