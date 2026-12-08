@@ -416,68 +416,87 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
   const brand=(className:string)=>logo&&!logoFailed
     ? <img key={logo} src={logo} alt="Krishan Sir Online Learning logo" className={className+' bg-white object-contain'} onError={()=>setLogoFailed(true)}/>
     : <span aria-hidden="true" className={className+' grid place-items-center bg-white text-[8px] font-bold text-[#39135e]'}>KSOL</span>;
-  const phone=(ios:boolean)=><div className={'relative z-10 w-[clamp(112px,42vw,170px)] shrink-0 rounded-[23px] border-2 border-[#756783] bg-gradient-to-br from-[#1a1420] via-[#60536b] to-[#17121d] p-[4px] shadow-[0_12px_24px_#39204c55,inset_0_0_0_1px_#d8c9df] sm:w-[180px] xl:w-[172px] 2xl:w-[184px] '+(ios?'rotate-[2deg]':'-rotate-[2deg]')}>
-    <div className="overflow-hidden rounded-[17px] bg-white text-[9px] leading-tight text-[#361754] sm:text-[11px]">
-      <div className="relative flex h-12 items-end justify-between bg-[#632c9b] px-2 pb-1.5 text-white sm:h-14">
-        <span className="absolute left-2 top-1 text-[8px]">9:41</span>
-        <span className={'absolute left-1/2 top-1 -translate-x-1/2 bg-[#17101e] '+(ios?'h-1.5 w-8 rounded-full':'h-1 w-1 rounded-full')}/>
-        <span>☰</span>{brand("h-7 w-7 rounded-full sm:h-8 sm:w-8")}<span>◉</span>
-      </div>
-      <div className="space-y-2 p-2">
-        <div className="relative flex h-[70px] flex-col justify-center overflow-hidden rounded-md bg-gradient-to-br from-[#41206f] to-[#9c65d0] p-2 text-white sm:h-[85px]">
-          <span className="text-[6px] font-semibold sm:text-[7px]">KRISHAN SIR ONLINE</span><strong className="mt-1 text-[10px] leading-tight sm:text-xs">FREE ONLINE<br/>EDUCATION</strong><span className="mt-1 text-[6px] sm:text-[7px]">Learn • Practice • Achieve</span>
-          {brand("absolute right-1 top-1 h-6 w-6 rounded-full sm:h-7 sm:w-7")}
+  const glyph=(name:'download'|'book'|'refresh'|'shield'|'cap'|'bolt',className='h-4 w-4')=><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {name==='download'?<><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 15v5h16v-5"/></>:name==='book'?<><path d="M12 6C9 3 5 3 2 5v15c4-2 7-2 10 1 3-3 6-3 10-1V5c-3-2-7-2-10 1Z"/><path d="M12 6v15"/></>:name==='refresh'?<><path d="M20 10a8 8 0 0 0-14-5L3 8m0-5v5h5M4 14a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></>:name==='shield'?<><path d="m12 2 9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m8 12 3 3 5-6"/></>:name==='cap'?<><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v6c4 3 8 3 12 0v-6m4-2v7"/></>:<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>}
+  </svg>;
+  const platformLogo=(ios:boolean)=>ios?<svg aria-hidden="true" viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14"><path fill="#15121b" d="M17.1 12.3c0-2 1-3.5 2.9-4.6-1-1.5-2.6-2.2-4.7-2.4-2-.2-3.5 1.2-4.5 1.2-1 0-2.6-1.1-4.2-1.1C3.3 5.5 1 8.1 1 12.5c0 4 2.9 9.5 5.6 9.5 1.2 0 2.1-.9 4-.9 2 0 2.7.9 4.1.9 2.1 0 4.1-3.5 4.9-5.8-1.6-.7-2.5-2.1-2.5-3.9zM14.2 3.6C15.2 2.4 15.8 1 15.6 0c-1.3.1-2.8.9-3.7 1.9-1 1.1-1.5 2.4-1.4 3.6 1.4.1 2.8-.7 3.7-1.9z"/></svg>:<svg aria-hidden="true" viewBox="0 0 44 44" className="h-12 w-12 sm:h-14 sm:w-14"><path d="M3 31 A19 19 0 0 1 41 31 Z" fill="#16a34a"/><path d="M10 16 L6 8 M34 16 L38 8" stroke="#16a34a" strokeWidth="2.7" strokeLinecap="round"/><circle cx="13" cy="22" r="1.8" fill="white"/><circle cx="31" cy="22" r="1.8" fill="white"/></svg>;
+  const phone=(ios:boolean)=><div className={'relative z-10 w-[clamp(108px,39vw,181px)] shrink-0 rounded-[25px] border border-[#83758f] bg-gradient-to-br from-[#f6eaf3] via-[#4d4355] to-[#b8a3b8] p-[3px] shadow-[0_18px_26px_#3e235f55,0_2px_5px_#120a1d80] sm:w-[190px] xl:w-[clamp(150px,12.4vw,194px)] '+(ios?'rotate-[6deg] -translate-y-2':'-rotate-[6deg] translate-y-1')}>
+    <div className="relative rounded-[23px] bg-[#17121e] p-[4px] ring-1 ring-[#30263c]">
+      <span className="absolute -right-[6px] top-[19%] h-9 w-[3px] rounded-r bg-[#5e5266]"/>
+      <div className="overflow-hidden rounded-[19px] bg-white text-[8px] leading-tight text-[#21152f] sm:text-[11px]">
+        <div className="relative flex h-12 items-end justify-between bg-gradient-to-r from-[#451179] to-[#7b32b1] px-2 pb-1.5 text-white sm:h-[58px]">
+          <span className="absolute left-2 top-2 text-[7px] font-semibold">9:41</span>
+          <span className="absolute right-2 top-2 text-[7px]">▴ ▰</span>
+          <span className={'absolute left-1/2 top-1.5 -translate-x-1/2 bg-[#160c22] '+(ios?'h-2.5 w-9 rounded-full':'h-1.5 w-1.5 rounded-full')}/>
+          <span>☰</span>{brand("h-7 w-7 rounded-full sm:h-8 sm:w-8")}<span>◉</span>
         </div>
-        <strong>Latest PPT / PDF</strong>
-        <div className="grid grid-cols-2 gap-1"><div className="rounded bg-[#e8dcfc] py-3 text-center font-bold">PPT</div><div className="rounded bg-[#dceaff] py-3 text-center font-bold text-[#345ca3]">PDF</div></div>
-        <strong>Latest Current Affairs</strong>
-        <div className="flex items-center gap-1 rounded bg-[#f0eafa] p-2"><span className="rounded bg-[#9bc4ce] p-1 text-white">◎</span><span>Daily News Updates<br/><span className="text-[7px] text-slate-600">Today's important news</span></span></div>
-        <strong>Video Lessons</strong><div className="grid grid-cols-2 gap-1"><span className="rounded bg-[#694099] py-3 text-center text-white">▶</span><span className="rounded bg-[#9c73c1] py-3 text-center text-white">▶</span></div>
+        <div className="space-y-1.5 p-1.5 sm:space-y-2 sm:p-2">
+          <div className="relative flex h-[68px] flex-col justify-center overflow-hidden rounded-md bg-gradient-to-br from-[#3b1267] via-[#7834a7] to-[#a567d2] p-2 text-white sm:h-[85px]">
+            <span className="text-[6px] font-semibold sm:text-[7px]">KRISHAN SIR ONLINE</span><strong className="mt-1 text-[10px] leading-tight sm:text-[13px]">FREE ONLINE<br/>EDUCATION</strong><span className="mt-1 text-[6px] sm:text-[7px]">Learn • Practice • Achieve</span>
+            {brand("absolute right-1 top-1 h-6 w-6 rounded-full sm:h-7 sm:w-7")}
+          </div>
+          <strong>Latest PPT / PDF</strong>
+          <div className="grid grid-cols-2 gap-1"><div className="rounded-md bg-[#e8dcfc] py-2.5 text-center font-bold sm:py-3">PPT</div><div className="rounded-md bg-[#dceaff] py-2.5 text-center font-bold text-[#345ca3] sm:py-3">PDF</div></div>
+          <strong>Latest Current Affairs</strong>
+          <div className="flex items-center gap-1 rounded-md bg-[#f0eafa] p-1.5"><span className="rounded bg-[#8ebec5] p-1.5 text-white">◉</span><span>Daily News Updates<br/><span className="text-[6px] text-slate-600 sm:text-[8px]">Today's important news</span></span></div>
+          <strong>Video Lessons</strong><div className="grid grid-cols-2 gap-1"><span className="rounded-md bg-gradient-to-br from-[#5a168b] to-[#8640b4] py-3 text-center text-white">▶</span><span className="rounded-md bg-gradient-to-br from-[#8d40bc] to-[#b074d5] py-3 text-center text-white">▶</span></div>
+        </div>
+        <div className="flex items-center justify-around gap-0.5 border-t border-[#e9e1f2] px-1 py-2 text-[7px] font-semibold sm:text-[8px]"><span className="rounded-full bg-[#8336b4] px-1.5 py-1 text-white">Home</span><span>Tests</span><span>Study</span><span>Profile</span></div>
       </div>
-      <div className="flex justify-around border-t border-[#e9e1f2] py-2 text-[8px] font-semibold"><span>Home</span><span>Tests</span><span>Study</span><span>Profile</span></div>
     </div>
   </div>;
-  return <section id="ksol-app-store" aria-labelledby="ksol-app-store-title" className="relative isolate overflow-hidden border-y border-[#dfd0f0] bg-[#f5effc] py-6 sm:py-9">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{background:'radial-gradient(ellipse at 52% 36%, #fff 0%, transparent 40%),radial-gradient(ellipse at 100% 0%, #d9c5f7 0%, transparent 52%),linear-gradient(135deg,#fbf8ff,#eee3fb 60%,#faf6ff)'}}/>
-    <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-20 -z-10 h-40 w-[70%] -rotate-6 rounded-[50%] bg-gradient-to-r from-[#d3b7f2]/40 to-[#ad82e3]/50"/>
-    <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 -z-10 h-40 w-[65%] rotate-6 rounded-[50%] border-t-2 border-white/80 bg-[#e4d4fa]/70"/>
-    <div className="mx-auto grid max-w-[1440px] items-center gap-5 px-3 sm:px-6 xl:grid-cols-[minmax(0,1fr)_minmax(380px,1.15fr)_minmax(0,1fr)] xl:gap-6">
-      <div className="text-center xl:text-left">
-        <div className="mb-2 flex items-center justify-center gap-2 xl:justify-start">{brand("h-16 w-16 shrink-0 rounded-full border-2 border-white shadow-md sm:h-[72px] sm:w-[72px]")}<div className="text-left"><p className="text-[10px] font-bold tracking-widest text-[#7447a4]">KRISHAN SIR ONLINE</p><h2 id="ksol-app-store-title" className="text-xl font-extrabold text-[#39135e] sm:text-2xl">KSOL APP STORE</h2></div></div>
-        <h3 className="mt-4 text-[clamp(1.5rem,3vw,2.65rem)] font-extrabold leading-tight tracking-tight text-[#301148]"><span className="block">{tr('Your Education.','आपकी शिक्षा।')}</span><span className="mt-1 inline-block rounded-r-2xl rounded-bl-2xl bg-gradient-to-r from-[#a552dd] via-[#7431ac] to-[#44136f] px-3 py-1 italic text-white shadow-sm">{tr('Your Mobile.','आपके मोबाइल पर।')}</span></h3>
-        <p className="mt-2 text-sm text-[#69527f]">{tr('One App. Unlimited Learning. Absolutely Free.','एक ऐप। असीमित अध्ययन। पूरी तरह मुफ्त।')}</p>
-        <p className="mt-4 inline-block rounded-full border border-white/90 bg-white/60 px-3 py-2 text-xs font-semibold text-[#63338e] shadow-sm">{tr('Official platform • Free education • Easy updates','आधिकारिक प्लेटफॉर्म • मुफ्त शिक्षा • आसान अपडेट')}</p>
+  const platform=(ios:boolean)=>{
+    const key=ios?'ios':'android';
+    const release=releases[key];
+    const buttonClass='flex min-h-[44px] w-full items-center justify-center gap-1 rounded-xl px-1.5 py-2.5 text-[12px] font-extrabold text-white shadow-[0_4px_10px_#32204425] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6628a0] sm:text-sm '+(ios?'bg-gradient-to-b from-[#443d55] to-[#171320]':'bg-gradient-to-b from-[#19b34e] to-[#067233]');
+    const buttonText=<>{glyph('download','h-4 w-4 shrink-0')}<span>{tr('Install App','ऐप इंस्टॉल करें')}</span><span aria-hidden="true">›</span></>;
+    return <div className={'relative isolate flex min-w-0 flex-col items-center overflow-hidden rounded-[24px] border border-white bg-white/85 px-2.5 py-4 text-center shadow-[0_12px_28px_#39205d22] sm:px-4 sm:py-6 '+(ios?'text-[#22182d]':'text-[#123e25]')}>
+      <div aria-hidden="true" className={'absolute -bottom-5 -right-4 -z-10 h-16 w-[135%] -rotate-12 rounded-[50%] '+(ios?'bg-gradient-to-r from-[#f1e8ff] to-[#d5b6f5]':'bg-gradient-to-r from-[#effff5] to-[#c4f0d5]')}/>
+      <div className={'mb-2 grid h-[65px] w-[76px] place-items-center rounded-[50%] sm:h-[78px] sm:w-[94px] '+(ios?'bg-[#f1e9fc]':'bg-[#e7f9ed]')}>{platformLogo(ios)}</div>
+      <h3 className="text-xl font-black tracking-tight sm:text-2xl">{ios?'Apple iOS':'Android'}</h3>
+      <p className="mb-4 mt-1 min-h-[2.3em] text-[11px] leading-tight text-[#4e455b] sm:text-xs">{status==='loading'?tr('Checking…','जांच जारी…'):status==='error'?tr('Status unavailable','स्थिति उपलब्ध नहीं'):release?'v'+release.version:ios?tr('Web shortcut available','वेब शॉर्टकट उपलब्ध'):tr('Release pending','रिलीज लंबित')}</p>
+      {release?<a href={release.url} className={buttonClass}>{buttonText}</a>:<button type="button" aria-expanded={guide===key} onClick={()=>setGuide(guide===key?null:key)} className={buttonClass}>{buttonText}</button>}
+    </div>;
+  };
+  const activeGuide=guide||(!releases.android?'android':null);
+  return <section id="ksol-app-store" aria-labelledby="ksol-app-store-title" className="relative isolate overflow-hidden border-y border-[#dfd0f0] bg-[#f5effc] py-7 sm:py-10 xl:py-12" style={{background:'radial-gradient(ellipse at 49% 34%,#ffffff 0%,transparent 50%),radial-gradient(ellipse at 100% 0%,#d8c0f9 0%,transparent 58%),linear-gradient(130deg,#fcf9ff 0%,#f0e6fc 55%,#fbf7ff 100%)'}}>
+    <svg aria-hidden="true" viewBox="0 0 1440 500" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 -z-10 h-full w-full">
+      <defs><linearGradient id="ksol-wave-v4" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#e6d4fa"/><stop offset="1" stopColor="#9a6bd8"/></linearGradient></defs>
+      <path d="M0 414C230 490 380 380 590 438S1060 530 1440 397V500H0Z" fill="url(#ksol-wave-v4)" opacity=".38"/>
+      <path d="M0 459C245 415 410 511 680 478S1160 382 1440 463V500H0Z" fill="#b995ea" opacity=".27"/>
+      <path d="M0 459C245 415 410 511 680 478S1160 382 1440 463" fill="none" stroke="white" strokeWidth="2" opacity=".85"/>
+      <path d="M530 85Q810 -40 1180 24" fill="none" stroke="white" strokeWidth="2" opacity=".75"/>
+      <path d="M780 0Q420 100 495 400" fill="none" stroke="white" opacity=".45"/>
+    </svg>
+    <div className="mx-auto grid max-w-[1600px] items-center gap-6 px-4 sm:px-8 xl:grid-cols-[minmax(0,1fr)_minmax(365px,1.08fr)_minmax(0,1fr)] xl:gap-6">
+      <div className="relative text-center xl:text-left">
+        <div className="mb-5 flex items-center justify-center gap-3 xl:justify-start">{brand("h-[76px] w-[76px] shrink-0 rounded-full border-2 border-white shadow-md sm:h-[88px] sm:w-[88px]")}<div className="min-w-0 border-l border-[#8e5ab5] pl-3 text-left"><p className="text-[10px] font-bold tracking-[0.15em] text-[#7447a4] sm:text-xs">KRISHAN SIR ONLINE</p><h2 id="ksol-app-store-title" className="text-[clamp(1.1rem,2.05vw,2rem)] font-black leading-tight tracking-tight text-[#39135e]">KSOL APP STORE</h2></div></div>
+        <h3 className="text-[clamp(1.75rem,3.65vw,3.3rem)] font-black italic leading-[1.16] tracking-tight text-[#280942]"><span className="block">{tr('Your Education.','आपकी शिक्षा।')}</span><span className="relative mt-1 inline-block rounded-tl-[30px] rounded-br-[30px] bg-gradient-to-r from-[#a94fe4] via-[#7331aa] to-[#4b177d] px-3 py-1.5 text-white shadow-[0_4px_13px_#67319b25]">{tr('Your Mobile.','आपके मोबाइल पर।')}</span></h3>
+        <div aria-hidden="true" className="mx-auto mt-2 h-[3px] w-3/5 rounded-full bg-gradient-to-r from-transparent via-[#d69a45] to-transparent xl:ml-8"/>
+        <p className="mt-5 text-base leading-relaxed text-[#5d4b74] sm:text-lg">{tr('One App. Unlimited Learning.','एक ऐप। असीमित अध्ययन।')}<br/>{tr('Absolutely Free.','पूरी तरह मुफ्त।')}</p>
+        <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-full border border-white bg-white/55 px-3 py-2.5 text-[11px] font-bold text-[#58258a] shadow-sm xl:justify-start">
+          <span className="flex items-center gap-1">{glyph('shield')}{tr('Official platform','आधिकारिक प्लेटफॉर्म')}</span><span className="flex items-center gap-1">{glyph('cap')}{tr('Free education','मुफ्त शिक्षा')}</span><span className="flex items-center gap-1">{glyph('bolt')}{tr('Easy updates','आसान अपडेट')}</span>
+        </div>
+        <svg aria-hidden="true" viewBox="0 0 180 76" className="pointer-events-none mt-4 hidden h-14 w-32 opacity-80 xl:block"><path d="M90 65C63 43 33 47 6 58l14-37C46 14 70 25 90 48c20-23 44-34 70-27l14 37c-27-11-57-15-84 7Z" fill="#c6a0e9"/><path d="M90 61C63 38 40 35 16 48l14-36C54 7 77 24 90 48c13-24 36-41 60-36l14 36c-24-13-47-10-74 13Z" fill="#fff"/><path d="M90 48v13M28 28q34-5 56 20m68-20q-34-5-56 20" fill="none" stroke="#e2cff7" strokeWidth="2"/></svg>
       </div>
-      <div aria-label={tr('Illustrative app home screen preview','ऐप होम स्क्रीन का सांकेतिक प्रीव्यू')} className="relative flex flex-col items-center">
-        <div aria-hidden="true" className="relative flex w-full max-w-[410px] items-center justify-center gap-2 rounded-full bg-[radial-gradient(ellipse_at_center,_#dfcdf7,_transparent_72%)] px-1 pb-8 pt-3 sm:gap-4">
-          <div className="absolute bottom-1 left-[6%] right-[6%] h-10 rounded-[50%] bg-gradient-to-r from-[#c9a9ee] via-[#e9d8ff] to-[#a87ad9] shadow-[0_12px_24px_#8041b344]"/>
-          <div className="absolute bottom-5 left-[6%] right-[6%] h-5 rounded-[50%] border-2 border-white/80 bg-gradient-to-b from-white to-[#dec9fa]"/>
+      <div className="relative min-w-0">
+        <div aria-hidden="true" className="relative mx-auto flex w-full max-w-[440px] items-center justify-center gap-1 px-2 pb-12 pt-5 sm:gap-3">
+          <div className="absolute inset-x-4 top-6 bottom-5 rounded-full bg-[radial-gradient(ellipse_at_center,_#d4b3fa_0%,_transparent_72%)]"/>
+          <div className="absolute bottom-4 left-[4%] right-[4%] h-12 rounded-[50%] bg-gradient-to-r from-[#a579d9] via-[#d8b8f6] to-[#a171d1] shadow-[0_15px_28px_#7732b04d,inset_0_-2px_4px_#f6e9ff]"/>
+          <div className="absolute bottom-9 left-[4%] right-[4%] h-7 rounded-[50%] border-2 border-white/80 bg-gradient-to-b from-[#f8f0ff] to-[#bd96e7] shadow-[0_2px_8px_#ffffffaa]"/>
           {phone(false)}{phone(true)}
         </div>
-        <div className="flex w-full max-w-[380px] justify-around text-xs font-bold text-[#4e286d]"><span>Android</span><span>iPhone</span></div><span className="mt-1 text-[10px] text-[#765e8c]">{tr('App home screen preview (illustration)','ऐप होम स्क्रीन प्रीव्यू (सांकेतिक)')}</span>
+        <div className="mt-1 flex items-center justify-center gap-2 text-center text-[10px] font-medium text-[#6b547e] sm:text-xs"><span aria-hidden="true" className="h-px w-8 bg-[#bba0d8]"/>{tr('App home screen preview (illustration)','ऐप होम स्क्रीन प्रीव्यू (सांकेतिक)')}<span aria-hidden="true" className="h-px w-8 bg-[#bba0d8]"/></div>
       </div>
-      <div className="min-w-0 space-y-2">
-        <div className="grid grid-cols-2 gap-2">
-          <div className="flex min-w-0 flex-col items-center rounded-2xl border-2 border-white bg-gradient-to-b from-white via-white to-[#d7f3e3] p-3 text-center shadow-[0_8px_22px_#38214d16]">
-            <svg aria-hidden="true" viewBox="0 0 44 44" className="mb-1 h-12 w-12 rounded-full bg-white/80 p-1 sm:h-14 sm:w-14"><path d="M3 29 A19 19 0 0 1 41 29 Z" fill="#239c60"/><path d="M10 14 L6 6 M34 14 L38 6" stroke="#239c60" strokeWidth="2.7" strokeLinecap="round"/><circle cx="13" cy="20" r="1.8" fill="white"/><circle cx="31" cy="20" r="1.8" fill="white"/></svg>
-            <h3 className="text-base font-extrabold text-[#183a29]">Android</h3>
-            <p className="mb-2 text-[10px] text-slate-600">{releases.android?'v'+releases.android.version:tr('Release pending','रिलीज लंबित')}</p>
-            {releases.android?<a href={releases.android.url} className="mt-auto w-full rounded-xl bg-gradient-to-b from-[#17a34a] to-[#087339] px-1 py-2.5 text-xs font-bold text-white shadow-sm focus-visible:ring-2 focus-visible:ring-green-700">{tr("↓ Install App","↓ ऐप इंस्टॉल करें")}</a>:<button type="button" onClick={()=>setGuide(guide==='android'?null:'android')} className="mt-auto w-full rounded-xl bg-gradient-to-b from-[#17a34a] to-[#087339] px-1 py-2.5 text-xs font-bold text-white shadow-sm focus-visible:ring-2 focus-visible:ring-green-700">{tr('↓ Install App','↓ ऐप इंस्टॉल करें')}</button>}
-          </div>
-          <div className="flex min-w-0 flex-col items-center rounded-2xl border-2 border-white bg-gradient-to-b from-white via-white to-[#e7d7fa] p-3 text-center shadow-[0_8px_22px_#38214d16]">
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="mb-1 h-12 w-12 rounded-full bg-white/80 p-1 sm:h-14 sm:w-14"><path fill="#18151d" d="M17.1 12.3c0-2 1-3.5 2.9-4.6-1-1.5-2.6-2.2-4.7-2.4-2-.2-3.5 1.2-4.5 1.2-1 0-2.6-1.1-4.2-1.1C3.3 5.5 1 8.1 1 12.5c0 4 2.9 9.5 5.6 9.5 1.2 0 2.1-.9 4-.9 2 0 2.7.9 4.1.9 2.1 0 4.1-3.5 4.9-5.8-1.6-.7-2.5-2.1-2.5-3.9zM14.2 3.6C15.2 2.4 15.8 1 15.6 0c-1.3.1-2.8.9-3.7 1.9-1 1.1-1.5 2.4-1.4 3.6 1.4.1 2.8-.7 3.7-1.9z"/></svg>
-            <h3 className="text-base font-extrabold text-[#20172a]">Apple iOS</h3>
-            <p className="mb-2 text-[10px] text-slate-600">{releases.ios?'v'+releases.ios.version:tr('Web shortcut available','वेब शॉर्टकट उपलब्ध')}</p>
-            {releases.ios?<a href={releases.ios.url} className="mt-auto w-full rounded-xl bg-gradient-to-b from-[#42394e] to-[#211a2c] px-1 py-2.5 text-xs font-bold text-white shadow-sm focus-visible:ring-2 focus-visible:ring-purple-700">{tr("↓ Install App","↓ ऐप इंस्टॉल करें")}</a>:<button type="button" onClick={()=>setGuide(guide==='ios'?null:'ios')} className="mt-auto w-full rounded-xl bg-gradient-to-b from-[#42394e] to-[#211a2c] px-1 py-2.5 text-xs font-bold text-white shadow-sm focus-visible:ring-2 focus-visible:ring-purple-700">{tr('↓ Install App','↓ ऐप इंस्टॉल करें')}</button>}
-          </div>
+      <div className="mx-auto w-full max-w-[520px] min-w-0 space-y-3">
+        <div className="grid grid-cols-2 gap-3">{platform(false)}{platform(true)}</div>
+        <div className="flex items-center justify-evenly gap-1 rounded-full border border-white bg-white/55 px-2 py-2 text-xs font-bold text-[#5a2488] shadow-sm sm:text-sm">
+          <button type="button" aria-expanded={guide==='android'} onClick={()=>setGuide(guide==='android'?null:'android')} className="flex items-center gap-1 rounded px-1 py-1 focus-visible:ring-2 focus-visible:ring-purple-700">{glyph('book')}{tr('Android guide','Android गाइड')}</button><span aria-hidden="true" className="h-5 w-px bg-[#bda0da]"/>
+          <button type="button" aria-expanded={guide==='ios'} onClick={()=>setGuide(guide==='ios'?null:'ios')} className="flex items-center gap-1 rounded px-1 py-1 focus-visible:ring-2 focus-visible:ring-purple-700">{glyph('book')}{tr('iOS guide','iOS गाइड')}</button>
         </div>
-        <div className="flex flex-wrap justify-center gap-1 rounded-2xl border border-white bg-white/50 p-1 text-xs font-bold text-[#65319c]">
-          <button type="button" onClick={()=>setGuide(guide==='android'?null:'android')} className="rounded px-2 py-1 underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-purple-700">{tr('Android guide','Android गाइड')}</button>
-          <button type="button" onClick={()=>setGuide(guide==='ios'?null:'ios')} className="rounded px-2 py-1 underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-purple-700">{tr('iOS guide','iOS गाइड')}</button>
-          <button type="button" disabled={status==='loading'} onClick={()=>setRefresh(n=>n+1)} className="rounded px-2 py-1 underline-offset-2 hover:underline disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-purple-700">{tr('Check updates','अपडेट जांचें')}</button>
-        </div>
-        <p role="status" className="text-center text-[11px] text-[#69527f]">{status==='loading'?tr('Checking release status…','रिलीज स्थिति जांच रहे हैं…'):status==='error'?tr('Release status unavailable. Try again.','रिलीज स्थिति उपलब्ध नहीं। पुनः जांचें।'):tr('Official release status checked.','आधिकारिक रिलीज स्थिति जांची गई।')}</p>
-        {guide&&<div className="rounded-lg border border-[#e0d3ef] bg-white p-3 text-xs leading-relaxed text-[#493363]">{guide==='ios'?tr('Open krishansir.online in Safari → Share → Add to Home Screen. This is a website shortcut; native iOS release is separate.','Safari में krishansir.online खोलें → Share → Add to Home Screen। यह वेबसाइट शॉर्टकट है; नेटिव iOS रिलीज अलग होगी।'):tr('The Android app is not yet available. Once the official signed APK is published, select Install App and follow Android’s installation prompts.','Android ऐप अभी उपलब्ध नहीं है। आधिकारिक signed APK प्रकाशित होने पर Install App चुनें और Android के इंस्टॉल निर्देशों का पालन करें।')}</div>}
+        <div className="flex items-center justify-center gap-3"><span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-[#bba0d8]"/><button type="button" disabled={status==='loading'} onClick={()=>setRefresh(n=>n+1)} className="flex items-center gap-2 rounded px-2 py-1 text-base font-extrabold text-[#532181] disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-purple-700">{glyph('refresh','h-5 w-5')}{tr('Check updates','अपडेट जांचें')}</button><span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l from-transparent to-[#bba0d8]"/></div>
+        <p role="status" className="text-center text-xs text-[#594b69]">{status==='loading'?tr('Checking release status…','रिलीज स्थिति जांच रहे हैं…'):status==='error'?tr('Release status unavailable. Try again.','रिलीज स्थिति उपलब्ध नहीं। पुनः जांचें।'):tr('Official release status checked.','आधिकारिक रिलीज स्थिति जांची गई।')}</p>
+        {activeGuide&&<div className="flex items-center gap-3 rounded-[20px] border border-white bg-white/75 p-3 text-xs leading-relaxed text-[#30243e] shadow-[0_6px_18px_#42255e10]"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#eee1fc] text-[#6a269b]">{glyph('download','h-6 w-6')}</span><p>{activeGuide==='ios'?releases.ios?tr('Select Install App to open the official iOS distribution link.','आधिकारिक iOS लिंक खोलने के लिए Install App चुनें।'):tr('Open krishansir.online in Safari → Share → Add to Home Screen. This is a website shortcut; native iOS release is separate.','Safari में krishansir.online खोलें → Share → Add to Home Screen। यह वेबसाइट शॉर्टकट है; नेटिव iOS रिलीज अलग होगी।'):releases.android?tr('Select Install App to download the official APK and follow Android’s installation prompts.','आधिकारिक APK डाउनलोड करने के लिए Install App चुनें और Android के इंस्टॉल निर्देशों का पालन करें।'):tr('When the official signed APK is published, select Install App and follow Android’s installation prompts. Until then, use the website.','आधिकारिक signed APK प्रकाशित होने पर Install App चुनें और Android के इंस्टॉल निर्देशों का पालन करें। तब तक वेबसाइट का उपयोग करें।')}</p></div>}
       </div>
     </div>
   </section>;
