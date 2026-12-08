@@ -416,45 +416,45 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
   const brand=(className:string)=>logo&&!logoFailed
     ? <img key={logo} src={logo} alt="Krishan Sir Online Learning logo" className={className+' bg-white object-contain'} onError={()=>setLogoFailed(true)}/>
     : <span aria-hidden="true" className={className+' grid place-items-center bg-white text-[8px] font-bold text-[#39135e]'}>KSOL</span>;
-  const phone=(ios:boolean)=><div className={'relative z-10 w-[116px] shrink-0 rounded-[21px] border-2 border-[#756783] bg-gradient-to-br from-[#1a1420] via-[#60536b] to-[#17121d] p-[4px] shadow-[0_12px_24px_#39204c55,inset_0_0_0_1px_#d8c9df] sm:w-[148px] '+(ios?'rotate-[5deg] -translate-y-1':'-rotate-[5deg] translate-y-1')}>
-    <div className="overflow-hidden rounded-[15px] bg-white text-[7px] leading-tight text-[#361754] sm:text-[9px]">
-      <div className="relative flex h-10 items-end justify-between bg-[#632c9b] px-2 pb-1 text-white">
-        <span className="absolute left-2 top-1 text-[6px]">9:41</span>
+  const phone=(ios:boolean)=><div className={'relative z-10 w-[clamp(112px,42vw,170px)] shrink-0 rounded-[23px] border-2 border-[#756783] bg-gradient-to-br from-[#1a1420] via-[#60536b] to-[#17121d] p-[4px] shadow-[0_12px_24px_#39204c55,inset_0_0_0_1px_#d8c9df] sm:w-[180px] xl:w-[172px] 2xl:w-[184px] '+(ios?'rotate-[2deg]':'-rotate-[2deg]')}>
+    <div className="overflow-hidden rounded-[17px] bg-white text-[9px] leading-tight text-[#361754] sm:text-[11px]">
+      <div className="relative flex h-12 items-end justify-between bg-[#632c9b] px-2 pb-1.5 text-white sm:h-14">
+        <span className="absolute left-2 top-1 text-[8px]">9:41</span>
         <span className={'absolute left-1/2 top-1 -translate-x-1/2 bg-[#17101e] '+(ios?'h-1.5 w-8 rounded-full':'h-1 w-1 rounded-full')}/>
-        <span>☰</span>{brand("h-5 w-5 rounded-full")}<span>◉</span>
+        <span>☰</span>{brand("h-7 w-7 rounded-full sm:h-8 sm:w-8")}<span>◉</span>
       </div>
-      <div className="space-y-1.5 p-1.5">
-        <div className="relative flex h-12 flex-col justify-center overflow-hidden rounded bg-gradient-to-br from-[#41206f] to-[#9c65d0] p-1.5 text-white sm:h-14">
-          <span className="text-[5px]">KRISHAN SIR ONLINE</span><strong className="text-[8px] leading-tight">FREE ONLINE<br/>EDUCATION</strong><span className="mt-1 text-[5px]">Learn • Practice • Achieve</span>
-          {brand("absolute right-1 top-1 h-5 w-5 rounded-full")}
+      <div className="space-y-2 p-2">
+        <div className="relative flex h-[70px] flex-col justify-center overflow-hidden rounded-md bg-gradient-to-br from-[#41206f] to-[#9c65d0] p-2 text-white sm:h-[85px]">
+          <span className="text-[6px] font-semibold sm:text-[7px]">KRISHAN SIR ONLINE</span><strong className="mt-1 text-[10px] leading-tight sm:text-xs">FREE ONLINE<br/>EDUCATION</strong><span className="mt-1 text-[6px] sm:text-[7px]">Learn • Practice • Achieve</span>
+          {brand("absolute right-1 top-1 h-6 w-6 rounded-full sm:h-7 sm:w-7")}
         </div>
         <strong>Latest PPT / PDF</strong>
-        <div className="grid grid-cols-2 gap-1"><div className="rounded bg-[#e8dcfc] py-2 text-center font-bold">PPT</div><div className="rounded bg-[#dceaff] py-2 text-center font-bold text-[#345ca3]">PDF</div></div>
+        <div className="grid grid-cols-2 gap-1"><div className="rounded bg-[#e8dcfc] py-3 text-center font-bold">PPT</div><div className="rounded bg-[#dceaff] py-3 text-center font-bold text-[#345ca3]">PDF</div></div>
         <strong>Latest Current Affairs</strong>
-        <div className="flex items-center gap-1 rounded bg-[#f0eafa] p-1"><span className="rounded bg-[#9bc4ce] p-1 text-white">◎</span><span>Daily News Updates<br/><span className="text-[5px] text-slate-500">Today's important news</span></span></div>
-        <strong>Video Lessons</strong><div className="grid grid-cols-2 gap-1"><span className="rounded bg-[#694099] py-2 text-center text-white">▶</span><span className="rounded bg-[#9c73c1] py-2 text-center text-white">▶</span></div>
+        <div className="flex items-center gap-1 rounded bg-[#f0eafa] p-2"><span className="rounded bg-[#9bc4ce] p-1 text-white">◎</span><span>Daily News Updates<br/><span className="text-[7px] text-slate-600">Today's important news</span></span></div>
+        <strong>Video Lessons</strong><div className="grid grid-cols-2 gap-1"><span className="rounded bg-[#694099] py-3 text-center text-white">▶</span><span className="rounded bg-[#9c73c1] py-3 text-center text-white">▶</span></div>
       </div>
-      <div className="flex justify-around border-t border-[#e9e1f2] py-1 text-[6px] font-semibold"><span>Home</span><span>Tests</span><span>Study</span><span>Profile</span></div>
+      <div className="flex justify-around border-t border-[#e9e1f2] py-2 text-[8px] font-semibold"><span>Home</span><span>Tests</span><span>Study</span><span>Profile</span></div>
     </div>
   </div>;
   return <section id="ksol-app-store" aria-labelledby="ksol-app-store-title" className="relative isolate overflow-hidden border-y border-[#dfd0f0] bg-[#f5effc] py-6 sm:py-9">
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{background:'radial-gradient(ellipse at 52% 36%, #fff 0%, transparent 40%),radial-gradient(ellipse at 100% 0%, #d9c5f7 0%, transparent 52%),linear-gradient(135deg,#fbf8ff,#eee3fb 60%,#faf6ff)'}}/>
     <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-20 -z-10 h-40 w-[70%] -rotate-6 rounded-[50%] bg-gradient-to-r from-[#d3b7f2]/40 to-[#ad82e3]/50"/>
     <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 -z-10 h-40 w-[65%] rotate-6 rounded-[50%] border-t-2 border-white/80 bg-[#e4d4fa]/70"/>
-    <div className="mx-auto grid max-w-7xl items-center gap-5 px-3 sm:px-6 lg:grid-cols-[1fr_1.05fr_1fr] lg:gap-6">
-      <div className="text-center lg:text-left">
-        <div className="mb-2 flex items-center justify-center gap-2 lg:justify-start">{brand("h-16 w-16 shrink-0 rounded-full border-2 border-white shadow-md sm:h-[72px] sm:w-[72px]")}<div className="text-left"><p className="text-[10px] font-bold tracking-widest text-[#7447a4]">KRISHAN SIR ONLINE</p><h2 id="ksol-app-store-title" className="text-xl font-extrabold text-[#39135e] sm:text-2xl">KSOL APP STORE</h2></div></div>
+    <div className="mx-auto grid max-w-[1440px] items-center gap-5 px-3 sm:px-6 xl:grid-cols-[minmax(0,1fr)_minmax(380px,1.15fr)_minmax(0,1fr)] xl:gap-6">
+      <div className="text-center xl:text-left">
+        <div className="mb-2 flex items-center justify-center gap-2 xl:justify-start">{brand("h-16 w-16 shrink-0 rounded-full border-2 border-white shadow-md sm:h-[72px] sm:w-[72px]")}<div className="text-left"><p className="text-[10px] font-bold tracking-widest text-[#7447a4]">KRISHAN SIR ONLINE</p><h2 id="ksol-app-store-title" className="text-xl font-extrabold text-[#39135e] sm:text-2xl">KSOL APP STORE</h2></div></div>
         <h3 className="mt-4 text-[clamp(1.5rem,3vw,2.65rem)] font-extrabold leading-tight tracking-tight text-[#301148]"><span className="block">{tr('Your Education.','आपकी शिक्षा।')}</span><span className="mt-1 inline-block rounded-r-2xl rounded-bl-2xl bg-gradient-to-r from-[#a552dd] via-[#7431ac] to-[#44136f] px-3 py-1 italic text-white shadow-sm">{tr('Your Mobile.','आपके मोबाइल पर।')}</span></h3>
         <p className="mt-2 text-sm text-[#69527f]">{tr('One App. Unlimited Learning. Absolutely Free.','एक ऐप। असीमित अध्ययन। पूरी तरह मुफ्त।')}</p>
         <p className="mt-4 inline-block rounded-full border border-white/90 bg-white/60 px-3 py-2 text-xs font-semibold text-[#63338e] shadow-sm">{tr('Official platform • Free education • Easy updates','आधिकारिक प्लेटफॉर्म • मुफ्त शिक्षा • आसान अपडेट')}</p>
       </div>
       <div aria-label={tr('Illustrative app home screen preview','ऐप होम स्क्रीन का सांकेतिक प्रीव्यू')} className="relative flex flex-col items-center">
-        <div aria-hidden="true" className="relative flex items-center justify-center gap-2 rounded-full bg-[radial-gradient(ellipse_at_center,_#dfcdf7,_transparent_72%)] px-2 pb-7 pt-3 sm:gap-3">
+        <div aria-hidden="true" className="relative flex w-full max-w-[410px] items-center justify-center gap-2 rounded-full bg-[radial-gradient(ellipse_at_center,_#dfcdf7,_transparent_72%)] px-1 pb-8 pt-3 sm:gap-4">
           <div className="absolute bottom-1 left-[6%] right-[6%] h-10 rounded-[50%] bg-gradient-to-r from-[#c9a9ee] via-[#e9d8ff] to-[#a87ad9] shadow-[0_12px_24px_#8041b344]"/>
           <div className="absolute bottom-5 left-[6%] right-[6%] h-5 rounded-[50%] border-2 border-white/80 bg-gradient-to-b from-white to-[#dec9fa]"/>
           {phone(false)}{phone(true)}
         </div>
-        <span className="text-[10px] text-[#765e8c]">{tr('App home screen preview (illustration)','ऐप होम स्क्रीन प्रीव्यू (सांकेतिक)')}</span>
+        <div className="flex w-full max-w-[380px] justify-around text-xs font-bold text-[#4e286d]"><span>Android</span><span>iPhone</span></div><span className="mt-1 text-[10px] text-[#765e8c]">{tr('App home screen preview (illustration)','ऐप होम स्क्रीन प्रीव्यू (सांकेतिक)')}</span>
       </div>
       <div className="min-w-0 space-y-2">
         <div className="grid grid-cols-2 gap-2">
