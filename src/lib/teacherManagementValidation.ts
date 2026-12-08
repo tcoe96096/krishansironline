@@ -107,3 +107,10 @@ export function validateTeacherRequestedWorkTypes(workTypes:readonly string[]):b
 export function usesTeacherV2Assignments(profile:{status:string;employee_id:string|null}|null):boolean {
   return profile!==null;
 }
+
+/** Map the exact approval scope to existing student-registration exam names. Shared catalogues retain the approved subject. */
+export const teacherExamTestTargets=(key:string):readonly string[]=>({
+ 'exam:htet':['HTET'],'exam:ctet':['CTET'],'exam:ugc-net-political-science':['UGC NET / JRF'],'exam:ugc-net-education':['UGC NET / JRF'],
+ 'exam:upsc-hpsc':['UPSC','HPSC'],'exam:teacher-recruitment':['Teaching Recruitment'],'exam:railways':['Railway'],'exam:ssc':['SSC'],
+ 'exam:state-pcs':['HPSC'],'exam:banking':['Banking'],'exam:haryana-cet':['Haryana CET']
+} as Record<string,string[]>)[key]??[];
