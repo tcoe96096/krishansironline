@@ -158,6 +158,318 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2347162",
+    "date": "2026-12-08",
+    "category": "Haryana State",
+    "title": {
+      "en": "Indigenous Anti-Drone and Sensor Technologies developed by CSIR-CSIO Chandigarh contributing to India’s Strategic Preparedness for Digital Warfare: Dr. Jitendra Singh",
+      "hi": "Indigenous Anti-Drone and Sensor Technologies developed by CSIR-CSIO Chandigarh contributing to India’s Strategic Preparedness for Digital Warfare: Dr. Jitendra Singh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347162",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347162"
+    }
+  },
+  {
+    "id": "pib-2347161",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय मानवाधिकार आयोग (एनएचआरसी), भारत ने उच्चतम न्यायालय विधिक सेवा समिति के सहयोग से नई दिल्ली स्थित अपने परिसर में विधिक सहायता केंद्र शुरू किया",
+      "hi": "राष्ट्रीय मानवाधिकार आयोग (एनएचआरसी), भारत ने उच्चतम न्यायालय विधिक सेवा समिति के सहयोग से नई दिल्ली स्थित अपने परिसर में विधिक सहायता केंद्र शुरू किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347161",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347161"
+    }
+  },
+  {
+    "id": "pib-2347158",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "UK Parliamentary Delegation calls on Vice-President of India and Chairman, Rajya Sabha",
+      "hi": "UK Parliamentary Delegation calls on Vice-President of India and Chairman, Rajya Sabha"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347158",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347158"
+    }
+  },
+  {
+    "id": "pib-2347154",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Minister of State for Textiles Shri Pabitra Margherita Inaugurates Master Creation-2 and Launches National Handicrafts Week, Showcasing 116 National Awardee Artisans",
+      "hi": "Minister of State for Textiles Shri Pabitra Margherita Inaugurates Master Creation-2 and Launches National Handicrafts Week, Showcasing 116 National Awardee Artisans"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347154",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347154"
+    }
+  },
+  {
+    "id": "pib-2347152",
+    "date": "2026-12-08",
+    "category": "Economy",
+    "title": {
+      "en": "India-EU Workshop on Hydrogen Valleys Strengthens Cooperation on Green Hydrogen Technologies under the Trade and Technology Council",
+      "hi": "India-EU Workshop on Hydrogen Valleys Strengthens Cooperation on Green Hydrogen Technologies under the Trade and Technology Council"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347152",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347152"
+    }
+  },
+  {
+    "id": "pib-2347148",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "LOK SABHA SPEAKER CALLS FOR UNWAVERING VIGILANCE AGAINST NARCOTICS, SMUGGLING AND OTHER UNLAWFUL CROSS-BORDER ACTIVITIES",
+      "hi": "LOK SABHA SPEAKER CALLS FOR UNWAVERING VIGILANCE AGAINST NARCOTICS, SMUGGLING AND OTHER UNLAWFUL CROSS-BORDER ACTIVITIES"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347148",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347148"
+    }
+  },
+  {
+    "id": "pib-2347144",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "पीएलआई-एमडी 2.0 लचीले निवेश और पात्रता संबंधी मानदंडों के माध्यम से घरेलू चिकित्सा उपकरण विनिर्माण को दे रहा है बढ़ावा",
+      "hi": "पीएलआई-एमडी 2.0 लचीले निवेश और पात्रता संबंधी मानदंडों के माध्यम से घरेलू चिकित्सा उपकरण विनिर्माण को दे रहा है बढ़ावा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347144",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347144"
+    }
+  },
+  {
+    "id": "pib-2347143",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "India and US Strengthen Partnership to Promote Ayurveda and Yoga Globally",
+      "hi": "India and US Strengthen Partnership to Promote Ayurveda and Yoga Globally"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347143",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347143"
+    }
+  },
+  {
+    "id": "pib-2347142",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "रक्षा मंत्री श्री राजनाथ सिंह ने सीएसआर कॉन्क्लेव में कॉर्पोरेट क्षेत्र से कहा-पूर्व सैनिकों और उनके परिवारों के कल्याण के लिए वैधानिक दायित्वों से आगे बढ़ें और 'सामूहिक सामाजिक जिम्मेदारी' की भावना को अपनाएं",
+      "hi": "रक्षा मंत्री श्री राजनाथ सिंह ने सीएसआर कॉन्क्लेव में कॉर्पोरेट क्षेत्र से कहा-पूर्व सैनिकों और उनके परिवारों के कल्याण के लिए वैधानिक दायित्वों से आगे बढ़ें और 'सामूहिक सामाजिक जिम्मेदारी' की भावना को अपनाएं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347142",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347142"
+    }
+  },
+  {
+    "id": "pib-2347141",
+    "date": "2026-12-08",
+    "category": "Sports",
+    "title": {
+      "en": "केंद्रीय खेल मंत्री डॉ. मनसुख मांडविया ने दो वर्षों के भीतर 1,000 मान्यता प्राप्त खेल अकादमियां स्थापित करने का लक्ष्य रखा",
+      "hi": "केंद्रीय खेल मंत्री डॉ. मनसुख मांडविया ने दो वर्षों के भीतर 1,000 मान्यता प्राप्त खेल अकादमियां स्थापित करने का लक्ष्य रखा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347141",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347141"
+    }
+  },
+  {
+    "id": "pib-2347137",
+    "date": "2026-12-08",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "NHRC, India in collaboration with the Supreme Court Legal Services Committee starts a Legal Aid Centre at its premises in New Delhi",
+      "hi": "NHRC, India in collaboration with the Supreme Court Legal Services Committee starts a Legal Aid Centre at its premises in New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347137",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347137"
+    }
+  },
+  {
+    "id": "pib-2347131",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "DoNER Minister Jyotiraditya M. Scindia Announces Strategic MoU to Connect Northeast Farmers with Global Fragrance, Flavours and Cosmetics Industry",
+      "hi": "DoNER Minister Jyotiraditya M. Scindia Announces Strategic MoU to Connect Northeast Farmers with Global Fragrance, Flavours and Cosmetics Industry"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347131",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347131"
+    }
+  },
+  {
     "id": "pib-2347118",
     "date": "2026-12-08",
     "category": "National",
@@ -1026,6 +1338,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-eb0ef55a59a35afb3226eb33",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "India rejects Pakistan’s baseless allegations regarding attack in Balochistan: MEA",
+      "hi": "India rejects Pakistan’s baseless allegations regarding attack in Balochistan: MEA"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-rejects-pakistans-baseless-allegations-regarding-attack-in-balochistan-mea/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-rejects-pakistans-baseless-allegations-regarding-attack-in-balochistan-mea/"
+    }
+  },
+  {
     "id": "air-en-e15b6d2beeba64dff5d9cb5c",
     "date": "2026-12-08",
     "category": "National",
@@ -1179,6 +1517,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/centre-asks-customs-to-release-alcohol-consignments-from-uk-under-ceta/"
+    }
+  },
+  {
+    "id": "air-en-809a287585e8625b1fa1982a",
+    "date": "2026-12-08",
+    "category": "Sports",
+    "title": {
+      "en": "36 mins ago | Sports 20 Govt to establish 1000 accredited academies for athletes across the country",
+      "hi": "36 mins ago | Sports 20 Govt to establish 1000 accredited academies for athletes across the country"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-to-establish-1000-accredited-academies-for-athletes-across-the-country/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-to-establish-1000-accredited-academies-for-athletes-across-the-country/"
     }
   },
   {
@@ -1390,6 +1754,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-32a55fd1dbc072dbe4871700",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Protest in Bangladesh demanding resignation of Jamaat MP over alleged communal remarks",
+      "hi": "Protest in Bangladesh demanding resignation of Jamaat MP over alleged communal remarks"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/protest-in-bangladesh-demanding-resignation-of-jamaat-mp-over-alleged-communal-remarks/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/protest-in-bangladesh-demanding-resignation-of-jamaat-mp-over-alleged-communal-remarks/"
+    }
+  },
+  {
     "id": "air-en-2f2d33dceaf613daea1a535c",
     "date": "2026-12-08",
     "category": "National",
@@ -1413,6 +1803,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/dialogue-and-diplomacy-only-ways-to-achieve-lasting-peace-says-union-minister-kiren-rijiju/"
+    }
+  },
+  {
+    "id": "air-en-1932a194ef10a75738d53ffa",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Oil prices up 37 mins ago 13",
+      "hi": "Oil prices up 37 mins ago 13"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/oil-prices-up-9/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/oil-prices-up-9/"
     }
   },
   {
@@ -1777,6 +2193,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64141"
+    }
+  },
+  {
+    "id": "pib-2347140",
+    "date": "2026-12-07",
+    "category": "Government Schemes",
+    "title": {
+      "en": "व्यापक छात्रवृत्ति योजनाओं के माध्यम से उच्च शिक्षा तक पहुंच का विस्तार कर रहा है सामाजिक न्याय एवं अधिकारिता मंत्रालय",
+      "hi": "व्यापक छात्रवृत्ति योजनाओं के माध्यम से उच्च शिक्षा तक पहुंच का विस्तार कर रहा है सामाजिक न्याय एवं अधिकारिता मंत्रालय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347140",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347140"
     }
   },
   {
