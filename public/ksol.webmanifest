@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Krishan Sir Online Learning",
+  "short_name": "KSOL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f5fc",
+  "theme_color": "#4c117e",
+  "icons": [
+    {
+      "src": "images/file_0000000037ec8208af2a0ed280e2faf8.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
