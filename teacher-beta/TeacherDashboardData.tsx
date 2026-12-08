@@ -1,11 +1,11 @@
 import React,{useCallback,useEffect,useState} from 'react';
-import {BadgeCheck,BookOpen,BriefcaseBusiness,FileCheck,GraduationCap,IdCard,Mail,Phone,Printer,RefreshCw,ShieldCheck,UserRound} from 'lucide-react';
+import {BadgeCheck,BookOpen,BriefcaseBusiness,FileCheck,GraduationCap,Mail,Phone,Printer,RefreshCw,ShieldCheck,UserRound} from 'lucide-react';
 import {teacherCall} from '../src/services/teacherManagement';
 import {teacherDashboardSummary,type TeacherDashboardSummary} from '../src/lib/teacherDashboardModel';
 import {TeacherPrivatePhotoV2} from '../src/components/TeacherPrivatePhotoV2';
 import {teacherPhotoUiEnabled} from '../src/lib/teacherBetaFlags';
 import {TeacherResumeScanSummary} from '../src/components/TeacherResumeScanSummary';
-import {TeacherEmployeeBarcode} from '../src/components/TeacherEmployeeBarcode';
+import {TeacherEmployeeBarcode,TeacherEmployeeQRCode} from '../src/components/TeacherEmployeeBarcode';
 
 /** Print a body-level copy, outside the clipped ERP layout. No public links or extra data fetch. */
 function printEmployeeCard(){
@@ -26,7 +26,7 @@ function printEmployeeCard(){
  html:has(#ksol-employee-print-sheet),body:has(> #ksol-employee-print-sheet){height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;position:static!important;margin:0!important;padding:0!important;background:white!important;transform:none!important}
  body:has(> #ksol-employee-print-sheet)>:not(#ksol-employee-print-sheet){display:none!important}
  #ksol-employee-print-sheet{display:block!important;position:static!important;width:100%!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important;visibility:visible!important}
- #ksol-employee-print-sheet>section{box-sizing:border-box!important;position:relative!important;width:105mm!important;max-width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0 auto!important;overflow:visible!important;break-inside:avoid!important;page-break-inside:avoid!important;box-shadow:none!important;border-radius:4mm!important;background:white!important;color:#29154d!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ #ksol-employee-print-sheet>section{box-sizing:border-box!important;position:relative!important;width:85.60mm!important;max-width:85.60mm!important;min-height:53.98mm!important;height:53.98mm!important;max-height:53.98mm!important;aspect-ratio:85.60 / 53.98!important;container-type:inline-size!important;margin:0 auto!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important;box-shadow:none!important;border-radius:3.18mm!important;background:white!important;color:#29154d!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
  #ksol-employee-print-sheet>section *{visibility:visible!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
  #ksol-employee-print-sheet [data-card-decoration]{display:none!important}
  }
@@ -84,27 +84,32 @@ export function TeacherDashboardData({userId,siteLogo,view='all'}:{userId:string
         </div>
       </div>}
       {view!=='profile'&&summary.employeeId&&summary.status==='approved'&&<div className="rounded-2xl border border-violet-100 bg-white p-3 sm:p-5">
-        <section id="ksol-teacher-employee-card" aria-label="Digital Employee ID" className="relative mx-auto w-full max-w-[450px] overflow-hidden rounded-2xl border border-violet-200 bg-white text-[#29154d] shadow-lg">
-          <div className="relative flex items-center gap-3 bg-[#29154d] px-4 py-3 text-white">
-            {siteLogo&&<img key={siteLogo} src={siteLogo} alt="KSOL logo" className="h-11 w-11 shrink-0 rounded-full bg-white object-contain p-1" onError={event=>{event.currentTarget.style.display="none";}}/>}
-            <div className="min-w-0 flex-1"><p className="text-[11px] font-extrabold leading-tight tracking-wide">KRISHAN SIR ONLINE LEARNING</p><p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-violet-200">Academic Management System</p></div>
-            <ShieldCheck aria-hidden="true" className="h-6 w-6 shrink-0 text-[#f2a45e]"/>
-          </div>
-          <div className="h-1 bg-[#ed8a35]"/>
-          <div className="relative px-4 py-4">
-            <div className="flex items-center justify-between gap-2"><h4 className="text-[11px] font-extrabold uppercase tracking-widest text-violet-800">Faculty identity card</h4><span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800"><BadgeCheck className="h-3.5 w-3.5"/>Approved</span></div>
-            <div className="mt-4 flex items-center gap-4">
-              <div className="shrink-0 rounded-xl border border-violet-200 bg-violet-50 p-1 [&>div]:h-24 [&>div]:w-20 [&>div]:rounded-lg">{teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload={false} compact/>}</div>
-              <div className="min-w-0 flex-1"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Name of faculty</p><p className="mt-0.5 break-words text-lg font-extrabold leading-tight text-[#29154d]">{summary.displayName||'Teacher'}</p><p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Employee ID</p><p className="mt-0.5 break-all font-mono text-sm font-extrabold text-[#57318e]">{summary.employeeId}</p></div>
+        <section id="ksol-teacher-employee-card" aria-label="Digital Employee ID" className="ksol-id-card relative mx-auto w-full max-w-[540px] overflow-hidden rounded-[3.7%] border border-violet-200 bg-white text-[#29154d] shadow-lg" style={{aspectRatio:'85.60 / 53.98',containerType:'inline-size'}}>
+          <div className="absolute inset-0 flex flex-col">
+            <div className="flex h-[20%] shrink-0 items-center gap-[2cqw] bg-[#29154d] px-[3.5cqw] text-white">
+              {siteLogo&&<img key={siteLogo} src={siteLogo} alt="KSOL logo" className="h-[9cqw] w-[9cqw] shrink-0 rounded-full bg-white object-contain p-[0.6cqw]" onError={event=>{event.currentTarget.style.display="none";}}/>}
+              <div className="min-w-0 flex-1"><p className="font-extrabold leading-tight" style={{fontSize:'3.2cqw'}}>KRISHAN SIR ONLINE LEARNING</p><p className="mt-[0.4cqw] font-semibold uppercase tracking-wide text-violet-200" style={{fontSize:'1.9cqw'}}>Faculty identity card</p></div>
+              <ShieldCheck aria-hidden="true" className="h-[5.5cqw] w-[5.5cqw] shrink-0 text-[#f2a45e]"/>
             </div>
-            <TeacherEmployeeBarcode employeeId={summary.employeeId}/>
-            <div className="mt-4 flex items-center gap-2 rounded-lg bg-violet-50 px-3 py-2 text-[10px] font-medium leading-relaxed text-violet-900"><IdCard className="h-4 w-4 shrink-0"/>Digital identification · Valid subject to current faculty approval.</div>
+            <div className="h-[1.6%] shrink-0 bg-[#ed8a35]"/>
+            <div className="grid min-h-0 flex-1 grid-cols-[19%_1fr_25%] items-center gap-[2cqw] px-[3.5cqw] py-[1.3cqw]">
+              <div className="flex min-w-0 items-center justify-center rounded-[1.5cqw] border border-violet-200 bg-violet-50 [&>div]:!h-[21cqw] [&>div]:!w-[16cqw] [&>div]:!rounded-[1.2cqw]">{teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload={false} compact/>}</div>
+              <div className="min-w-0">
+                <p className="font-semibold uppercase tracking-wide text-slate-500" style={{fontSize:'1.9cqw'}}>Name of faculty</p>
+                <p className="break-words font-extrabold leading-tight [overflow-wrap:anywhere]" style={{fontSize:summary.displayName&&summary.displayName.length>65?'2.05cqw':summary.displayName&&summary.displayName.length>35?'2.7cqw':'3.6cqw'}}>{summary.displayName||'Teacher'}</p>
+                <p className="mt-[1.2cqw] font-semibold uppercase tracking-wide text-slate-500" style={{fontSize:'1.9cqw'}}>Employee ID</p>
+                <p className="break-all font-mono font-extrabold leading-tight text-[#57318e]" style={{fontSize:'2.7cqw'}}>{summary.employeeId}</p>
+                <p className="mt-[1cqw] flex items-center gap-[0.8cqw] font-bold text-emerald-800" style={{fontSize:'2.2cqw'}}><BadgeCheck className="h-[3cqw] w-[3cqw] shrink-0"/>Approved faculty</p>
+              </div>
+              <TeacherEmployeeQRCode employeeId={summary.employeeId}/>
+            </div>
+            <div className="h-[22%] shrink-0 px-[10cqw] pb-[1cqw]"><TeacherEmployeeBarcode employeeId={summary.employeeId} compact/></div>
+            <div className="flex h-[10%] shrink-0 items-center justify-between gap-[1cqw] bg-[#29154d] px-[3.5cqw] font-semibold text-violet-100" style={{fontSize:'2cqw'}}><span>Issued by KSOL · Subject to current approval</span><span className="shrink-0">krishansir.online</span></div>
           </div>
-          <div className="flex items-center justify-between gap-2 bg-[#29154d] px-4 py-2.5 text-[10px] font-semibold text-violet-100"><span>Issued by KSOL</span><span>krishansir.online</span></div>
         </section>
         <div data-no-print className="mt-4 flex flex-wrap items-center justify-center gap-2"><button type="button" className="inline-flex items-center gap-2 rounded-lg bg-[#57318e] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#43256e]" onClick={()=>{setPrintError('');try{printEmployeeCard();}catch{setPrintError('Print is unavailable or the photo is still loading. Please try again.');}}}><Printer className="h-4 w-4"/>Print / Save as PDF</button></div>
         {printError&&<p data-no-print role="alert" className="mt-2 text-center text-xs text-rose-700">{printError}</p>}
-        <p data-no-print className="mt-3 text-center text-xs text-slate-500">Only the identity card is included in the print layout. It is not a government-issued identity document.</p>
+        <p data-no-print className="mt-3 text-center text-xs text-slate-500">CR80 / ID-1 · 85.60 × 53.98 mm · Print at 100% / Actual size, with browser headers and footers off. Codes contain only the employee ID, not live verification. This is not a government-issued identity document.</p>
       </div>}
       {view==='id'&&(!summary.employeeId||summary.status!=='approved')&&<p role="status" className="rounded-xl border border-violet-100 bg-white p-4 text-sm text-slate-600">No active employee card is available.</p>}
       {view!=='id'&&<div className="grid items-start gap-3 lg:grid-cols-2">
