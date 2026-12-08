@@ -258,16 +258,26 @@ html[data-ksol-desktop-fit] #root {
   }
 }
  
-/* KSOL desktop poster width contract: Studio's pixel-width overrides must
-   not anchor a full-width homepage poster to the left when browser page zoom
-   increases the CSS viewport. Do not change the artwork or fullscreen dialog. */
+/* Desktop poster follows the same responsive content-width limit as the
+   other max-w-7xl desktop sections. It must shrink with native browser
+   zoom, stay centered, and never be stretched across an oversized viewport.
+   Only the normal homepage poster is affected, not its fullscreen dialog. */
 @media (min-width: 1024px) {
-  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]),
+  main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) {
+    box-sizing: border-box;
+    width: auto !important;
+    max-width: 80rem !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
   main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div,
   main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
     box-sizing: border-box;
     width: 100% !important;
-    max-width: none !important;
+    max-width: 100% !important;
     min-width: 0 !important;
     margin-inline: auto !important;
     height: auto !important;
@@ -278,4 +288,3 @@ html[data-ksol-desktop-fit] #root {
     aspect-ratio: 1920 / 900 !important;
   }
 }
-
