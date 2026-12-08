@@ -3,6 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=5.0" />
+    <script>
+      // An explicit desktop-fit URL works even in regular mobile browser mode.
+      // Let the browser calculate the initial fit of a full desktop canvas.
+      // Native Request Desktop Site may ignore author viewport metadata.
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var view = params.get('view');
+        var touch = navigator.maxTouchPoints > 0;
+        var desktopAgent = !/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
+        var smallScreen = Math.min(screen.width, screen.height) < 800;
+        if (view === 'desktop' || (view !== 'mobile' && touch && desktopAgent && smallScreen)) {
+          document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280, user-scalable=yes, minimum-scale=0.1, maximum-scale=5.0');
+          document.documentElement.dataset.ksolDesktopFit = 'true';
+        }
+      })();
+    </script>
     <title>Krishan Sir – Online Learning | Bilingual Education & Exam Preparation</title>
     <meta name="description" content="Krishan Sir Online Learning: free bilingual Hindi-English study materials, Classes 6–12, Social Science, Political Science, online tests and competitive exam preparation." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
