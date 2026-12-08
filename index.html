@@ -63,7 +63,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   </head>
   <body class="bg-slate-50 text-slate-800 antialiased font-sans selection:bg-amber-100 selection:text-amber-900">
-    <div id="root"></div>
+    <div id="root"><main id="ksol-boot-fallback" style="max-width:440px;margin:12vh auto;padding:24px;font-family:system-ui,sans-serif;color:#29154d;text-align:center"><h1 style="font-size:22px;font-weight:700">KRISHAN SIR ONLINE LEARNING</h1><p id="ksol-boot-status" role="status">Loading website… / वेबसाइट लोड हो रही है…</p><button id="ksol-boot-retry" type="button" hidden style="background:#57318e;color:white;border:0;border-radius:8px;padding:12px 20px;cursor:pointer;font-weight:600">Reload / पुनः खोलें</button><noscript><p>Enable JavaScript to use this website. / कृपया JavaScript चालू करें।</p></noscript></main></div>
+    <script>
+      (function(){
+        function showFailure(){
+          var status=document.getElementById('ksol-boot-status');
+          var retry=document.getElementById('ksol-boot-retry');
+          if(status)status.textContent='Website could not finish loading. Please reload. / वेबसाइट पूरी तरह लोड नहीं हुई। पुनः खोलें।';
+          if(retry)retry.hidden=false;
+        }
+        var retry=document.getElementById('ksol-boot-retry');
+        if(retry)retry.addEventListener('click',function(){window.location.reload();});
+        window.addEventListener('error',function(event){if(event.target instanceof HTMLScriptElement||event.target===window)showFailure();},true);
+        window.addEventListener('vite:preloadError',showFailure);
+        window.setTimeout(showFailure,15000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

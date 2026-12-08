@@ -67,12 +67,11 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>(() => {
-    const saved = localStorage.getItem('krishan_portal_lang');
-    return (saved === 'hi' || saved === 'en') ? saved : 'en';
+    try { const saved = localStorage.getItem('krishan_portal_lang'); return (saved === 'hi' || saved === 'en') ? saved : 'en'; } catch { return 'en'; }
   });
 
   useEffect(() => {
-    localStorage.setItem('krishan_portal_lang', language);
+    try { localStorage.setItem('krishan_portal_lang', language); } catch { /* Keep language usable when browser storage is blocked. */ }
   }, [language]);
 
   const toggleLanguage = () => {
