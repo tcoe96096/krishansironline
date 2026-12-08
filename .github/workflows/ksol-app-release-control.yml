@@ -89,7 +89,24 @@ jobs:
         env:
           KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
           KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
-        run: python3 scripts/configure_mobile_public_home.py
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, sys
+          url = os.environ.get("KSOL_PUBLIC_HOME_URL", "").strip()
+          key = os.environ.get("KSOL_PUBLIC_HOME_KEY", "").strip()
+          if not re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", url) or not re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]+", key):
+              sys.exit("::error::Public website data configuration missing or invalid. Refusing disconnected APK release.")
+          PY
+          python3 scripts/configure_mobile_public_home.py
+          python3 - <<'PY'
+          import pathlib, re, sys
+          source = pathlib.Path("android/shared/src/commonMain/kotlin/online/krishansir/shared/PublicHomeConfig.kt").read_text()
+          if not re.search(r'const val url = "https://[a-z0-9]+\.supabase\.co"', source) or not re.search(r'const val key = "sb_publishable_[A-Za-z0-9_-]+"', source):
+              sys.exit("::error::Public configuration injection was not applied.")
+          if any(f"const val {flag} = false" not in source for flag in ("studentPilot", "resultPilot", "noticePilot")):
+              sys.exit("::error::Unapproved private mobile pilot configuration.")
+          PY
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
