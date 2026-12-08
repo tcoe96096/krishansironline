@@ -31,6 +31,7 @@ import online.krishansir.shared.auth.LoginScreen
 import online.krishansir.shared.auth.RegistrationEntry
 import online.krishansir.shared.auth.StudentProfilePanel
 import online.krishansir.shared.auth.StudentProfileClient
+import online.krishansir.shared.auth.StudentAuthClient
 import online.krishansir.shared.auth.StudentSessionController
 import online.krishansir.shared.auth.TeacherSessionController
 import online.krishansir.shared.auth.TeacherPortal
@@ -132,7 +133,20 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
     val publicPages = remember { createPublicStudyPages() }
     val publicNews = remember { CurrentAffairsClient() }
     DisposableEffect(publicHome, publicPages, publicNews) { onDispose { publicHome?.close(); publicPages?.close(); publicNews.close() } }
-    KsolContent(onExternalBack, backRequest, studentSession = null, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
+    val pilotConfig = remember { createStudentPilotConfig() }
+    val pilotAuth = remember(pilotConfig) { pilotConfig?.let { StudentAuthClient(it) } }
+    val pilotStudent = remember(pilotAuth) { pilotAuth?.let { StudentSessionController(it) } }
+    val pilotProfileFactory: ((VerifiedStudentSession) -> StudentProfileClient)? = remember(pilotConfig) {
+        pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentProfileClient(config, null, session) } }
+    }
+    DisposableEffect(pilotAuth) { onDispose { pilotAuth?.close() } }
+    LaunchedEffect(pilotStudent) {
+        if (pilotStudent != null) while (true) {
+            kotlinx.coroutines.delay(1000L)
+            pilotStudent.hasUnexpiredSession()
+        }
+    }
+    KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, profileFactory = pilotProfileFactory, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

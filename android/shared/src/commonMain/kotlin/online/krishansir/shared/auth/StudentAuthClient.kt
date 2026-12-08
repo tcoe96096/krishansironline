@@ -58,9 +58,17 @@ internal sealed interface StudentSignInResult {
 /** No storage, no refresh-token persistence, no UI or production endpoint binding. */
 internal class StudentAuthClient(
     private val config: MobileAuthConfig,
-    engine: HttpClientEngine
+    engine: HttpClientEngine? = null
 ) {
-    private val client = HttpClient(engine) {
+    private val client = if (engine != null) HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) {
+            requestTimeoutMillis = 15000
+            connectTimeoutMillis = 10000
+            socketTimeoutMillis = 15000
+        }
+    } else HttpClient {
         expectSuccess = false
         followRedirects = false
         install(HttpTimeout) {

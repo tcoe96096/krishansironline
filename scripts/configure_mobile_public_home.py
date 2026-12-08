@@ -13,5 +13,10 @@ path = Path("android/shared/src/commonMain/kotlin/online/krishansir/shared/Publi
 source = path.read_text(encoding="utf-8")
 assert 'const val url = ""' in source and 'const val key = ""' in source
 source = source.replace('const val url = ""', f'const val url = "{url}"').replace('const val key = ""', f'const val key = "{key}"')
+# Only the debug workflow can supply this opt-in. Signed release keeps it off.
+if os.environ.get("KSOL_STUDENT_PILOT", "") == "GO":
+    assert "const val studentPilot = false" in source
+    source = source.replace("const val studentPilot = false", "const val studentPilot = true")
+    print("Student password sign-in pilot enabled; use authorized test accounts only.")
 path.write_text(source, encoding="utf-8")
 print("Browser-public website poster source configured.")

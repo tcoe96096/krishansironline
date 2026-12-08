@@ -8,6 +8,7 @@ import online.krishansir.shared.study.StudyPageClient
 internal object PublicHomeConfig {
     const val url = ""
     const val key = ""
+    const val studentPilot = false
 }
 
 internal fun createPublicHomeCatalog(): PublicCatalogClient? =
@@ -17,3 +18,8 @@ internal fun createPublicHomeCatalog(): PublicCatalogClient? =
 internal fun createPublicStudyPages(): StudyPageClient? =
     if (PublicHomeConfig.url.isBlank() || PublicHomeConfig.key.isBlank()) null
     else runCatching { StudyPageClient(MobileAuthConfig(PublicHomeConfig.url, PublicHomeConfig.key)) }.getOrNull()
+
+/** Explicit development-only opt-in. No private endpoints are enabled by default. */
+internal fun createStudentPilotConfig(): MobileAuthConfig? =
+    if (!PublicHomeConfig.studentPilot) null
+    else runCatching { MobileAuthConfig(PublicHomeConfig.url, PublicHomeConfig.key) }.getOrNull()

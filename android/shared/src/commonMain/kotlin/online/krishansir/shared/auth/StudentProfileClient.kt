@@ -42,9 +42,13 @@ internal object StudentProfileContract {
             (listOfNotNull(field("target_exam",120))+extras).distinct(),field("state",80),field("district",80))
     }
 }
-internal class StudentProfileClient(private val config: MobileAuthConfig,engine: HttpClientEngine,
+internal class StudentProfileClient(private val config: MobileAuthConfig,engine: HttpClientEngine?,
     private val session: VerifiedStudentSession) {
-    private val client=HttpClient(engine) {
+    private val client=if (engine != null) HttpClient(engine) {
+        expectSuccess=false
+        followRedirects=false
+        install(HttpTimeout) { requestTimeoutMillis=15000; connectTimeoutMillis=10000 }
+    } else HttpClient {
         expectSuccess=false
         followRedirects=false
         install(HttpTimeout) { requestTimeoutMillis=15000; connectTimeoutMillis=10000 }
