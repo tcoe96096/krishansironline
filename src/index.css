@@ -2,6 +2,8 @@
 @import "tailwindcss";
 
 @theme {
+  /* Android Chrome Desktop Site can use a 980px virtual viewport. */
+  --breakpoint-lg: 60rem;
   --font-sans: 'Poppins', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: 'Poppins', 'Noto Sans Devanagari', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
@@ -238,5 +240,16 @@ body.exam-mode-active .sticky[aria-label="Live examination status"] { top: 0 !im
     max-width: 100%;
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+}
+ 
+/* Compact desktop navigation: all primary links remain visible at 960–1023px,
+   including the 980px Android Chrome desktop viewport. Keep submenus intact. */
+@media (min-width: 960px) and (max-width: 1023px) {
+  #ksol-main-navigation > div:first-child {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: .5rem;
+    gap: .25rem;
   }
 }
