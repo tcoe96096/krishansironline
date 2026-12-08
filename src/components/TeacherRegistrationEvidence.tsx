@@ -1,0 +1,25 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {PenLine,LockKeyhole} from 'lucide-react';
+import {teacherCall} from '../services/teacherManagement';
+export const TEACHER_DECLARATION_VERSION='KSOL-TEACHER-2026-12-08-v1';
+type Evidence={signature:string|null;signature_updated_at:string|null;declaration_version:string|null;accepted_at:string|null;revision:number;signature_matches_declaration:boolean};
+export function TeacherRegistrationEvidence({userId,canUpload=false,hasDraft=true,revision}:{userId:string;canUpload?:boolean;hasDraft?:boolean;revision?:number}){
+ const input=useRef<HTMLInputElement>(null),[evidence,setEvidence]=useState<Evidence|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[reload,setReload]=useState(0);
+ const [loaded,setLoaded]=useState(false);
+ useEffect(()=>{let active=true;setEvidence(null);setLoaded(false);setError('');if(!hasDraft){setLoaded(true);return;}void teacherCall<Evidence|null>('teacher_v2_registration_evidence',{p_user_id:userId}).then(e=>{if(active){setEvidence(e);setLoaded(true);}}).catch(()=>{if(active)setError('Signature / declaration service unavailable.');});return()=>{active=false;};},[userId,hasDraft,revision,reload]);
+ const upload=async(file:File|null)=>{
+  if(!file||!canUpload||!hasDraft||busy)return;setBusy(true);setError('');
+  let bitmap:ImageBitmap|null=null;
+  try{
+   if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size<1||file.size>1024*1024)throw Error('Choose a JPG, PNG or WebP signature up to 1 MB.');
+   bitmap=await createImageBitmap(file);if(bitmap.width*bitmap.height>12000000||bitmap.width<1||bitmap.height<1)throw Error('Unsupported image dimensions.');
+   const scale=Math.min(1,800/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   const ctx=canvas.getContext('2d');if(!ctx)throw Error('Image conversion unavailable.');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+   const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Conversion failed')),'image/webp',0.82));if(blob.type!=='image/webp'||blob.size>262144)throw Error('Use a smaller signature image.');
+   const bytes=new Uint8Array(await blob.arrayBuffer());let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);
+   const confirmed=await teacherCall<boolean>('teacher_v2_upload_signature',{p_webp_base64:btoa(binary)});if(confirmed!==true)throw Error('Upload was not confirmed.');setReload(n=>n+1);
+  }catch(e){setError(e instanceof Error?e.message:'Signature upload failed.');}finally{bitmap?.close();setBusy(false);}
+ };
+ const image=evidence?.signature?.replace(/\s/g,'')??'';
+ return <section aria-label="Private signature and declaration" className="min-w-0 rounded-xl border border-violet-200 bg-white p-3"><h4 className="flex items-center gap-2 text-sm font-bold text-[#29154d]"><PenLine className="h-5 w-5 text-violet-700"/> Handwritten signature</h4><div className="mt-3 flex min-h-20 items-center justify-center rounded-lg border border-dashed border-violet-200 bg-white p-2">{image&&/^[A-Za-z0-9+/]+={0,2}$/.test(image)&&image.length<=349528?<img alt="Private uploaded signature" className="max-h-24 max-w-full object-contain" src={'data:image/webp;base64,'+image}/>:<span className="text-xs text-slate-500">No signature on record</span>}</div><p className="mt-2 text-xs text-slate-600">JPG, PNG, WebP · Max 1 MB. Handwritten image only, not a certified digital signature.</p>{canUpload&&hasDraft?<><button type="button" disabled={busy||!loaded} onClick={()=>input.current?.click()} className="mt-2 rounded-lg bg-[#57318e] px-3 py-2 text-xs font-semibold text-white disabled:opacity-50">{busy?'Uploading…':image?'Replace signature':'Upload signature'}</button><input ref={input} aria-label="Upload private signature" type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={e=>{const file=e.target.files?.[0]??null;e.target.value='';void upload(file);}}/></>:!hasDraft?<p className="mt-2 text-xs text-slate-600">Save your application draft to unlock signature upload.</p>:null}<p className="mt-2 flex items-center gap-1 text-xs text-slate-500"><LockKeyhole className="h-3 w-3"/> Private: applicant and authorized Super Admin only.</p>{error&&<p role="alert" className="mt-2 text-xs text-rose-700">{error}</p>}{hasDraft&&loaded&&<div className="mt-2 border-t border-violet-100 pt-2 text-xs text-slate-600">{evidence?.accepted_at?<><p>Declaration accepted: {new Date(evidence.accepted_at).toLocaleString()}</p><p>Revision: {evidence.revision} · {evidence.declaration_version}</p><p>{evidence.signature_matches_declaration?'Signature matches declaration record.':'No matching signature recorded for this declaration.'}</p></>:<p>No declaration recorded for this application revision.</p>}</div>}</section>;
+}
