@@ -60,9 +60,10 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
             level, row.text("subject") ?: return null, row.num("duration_minutes")?.takeIf { it in 1..1440 } ?: return null,
             row.num("total_marks")?.takeIf { it in 1..100000 } ?: return null, audience, target)
     }
-    suspend fun study(offset: Int = 0): CatalogResult<StudyItem> = fetch("ksol_presentations",
+    suspend fun study(offset: Int = 0, classLevel: String? = null): CatalogResult<StudyItem> = fetch("ksol_presentations",
         "id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format",
-        mapOf("published" to "eq.true", "status" to "eq.ready", "order" to "created_at.desc,id.asc"), offset, ::material)
+        mapOf("published" to "eq.true", "status" to "eq.ready", "order" to "created_at.desc,id.asc") +
+            (classLevel?.takeIf { it in (6..12).map(Int::toString) }?.let { mapOf("class_level" to "eq.$it") } ?: emptyMap()), offset, ::material)
     suspend fun tests(offset: Int = 0): CatalogResult<TestItem> = fetch("tests",
         "id,title,class_level,audience_type,target_exam,subject,duration_minutes,total_marks,is_published",
         mapOf("is_published" to "eq.true", "order" to "class_level.asc,id.asc"), offset, ::test)

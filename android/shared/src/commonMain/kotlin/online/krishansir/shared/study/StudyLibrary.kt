@@ -22,14 +22,14 @@ import online.krishansir.shared.catalog.*
 import org.jetbrains.compose.resources.decodeToImageBitmap
 
 @Composable
-internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient) {
+internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient, initialClass: String = "All") {
     var result by remember { mutableStateOf<CatalogResult<StudyItem>?>(null) }
     var retry by remember { mutableStateOf(0) }
     var active by remember { mutableStateOf<StudyItem?>(null) }
-    var selectedClass by remember { mutableStateOf("All") }
+    var selectedClass by remember(initialClass) { mutableStateOf(initialClass) }
     var query by remember { mutableStateOf("") }
     var offset by remember { mutableStateOf(0) }
-    LaunchedEffect(catalog, retry, offset) { result = null; result = catalog.study(offset) }
+    LaunchedEffect(catalog, retry, offset, selectedClass) { result = null; result = catalog.study(offset, selectedClass.takeUnless { it == "All" }) }
     OutlinedTextField(query, { query = it }, label = { Text("Search subject or chapter") },
         singleLine = true, modifier = Modifier.fillMaxWidth())
     var expanded by remember { mutableStateOf(false) }
@@ -37,7 +37,7 @@ internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient) 
         OutlinedButton(onClick = { expanded = true }) { Text("Class: " + selectedClass) }
         DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
             (listOf("All") + (6..12).map { it.toString() }).forEach { level ->
-                DropdownMenuItem(text = { Text(level) }, onClick = { selectedClass = level; expanded = false })
+                DropdownMenuItem(text = { Text(level) }, onClick = { selectedClass = level; offset = 0; expanded = false })
             }
         }
     }

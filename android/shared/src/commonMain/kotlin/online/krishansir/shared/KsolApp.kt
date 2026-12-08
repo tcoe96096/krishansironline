@@ -66,7 +66,12 @@ private enum class Destination(val label: String, val description: String) {
     STUDENT("Student portal", "Student dashboard and learning progress"),
     TEACHER("Teacher portal", "Teacher dashboard and assigned classes"),
     RESULTS("Results", "Scorecards and result PDFs"),
-    NOTIFICATIONS("Notifications", "Announcements and learning updates")
+    NOTIFICATIONS("Notifications", "Announcements and learning updates"),
+    CLASSES("Classes", "School learning • Classes 6–12"),
+    COMPETITIVE("Competitive exams", "Exam-wise preparation"),
+    BOOKS("NCERT Books", "Official textbooks • Classes 1–12"),
+    ABOUT("About KSOL", "Educator, mission and academic team"),
+    SUPPORT("Help & contact", "Support, feedback and assistance")
 }
 private val tabs = listOf(Destination.HOME, Destination.STUDY, Destination.TESTS, Destination.CURRENT, Destination.PROFILE)
 
@@ -148,9 +153,13 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     val dark = when (theme) { "Dark" -> true; "Light" -> false; else -> isSystemInDarkTheme() }
     val activeTab = when(page) {
         Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS, Destination.SETTINGS -> Destination.PROFILE
+        Destination.CLASSES, Destination.BOOKS -> Destination.STUDY
+        Destination.COMPETITIVE -> Destination.TESTS
+        Destination.ABOUT, Destination.SUPPORT -> Destination.PROFILE
         else -> page
     }
-    val navigate: (Destination) -> Unit = { selected = it.name }
+    var studyClass by rememberSaveable { mutableStateOf("All") }
+    val navigate: (Destination) -> Unit = { if (it == Destination.STUDY) studyClass = "All"; selected = it.name }
     LaunchedEffect(page) { onExternalBack?.invoke(page != Destination.HOME) }
     LaunchedEffect(backRequest) {
         if (backRequest > 0) selected = if (page == Destination.SETTINGS) Destination.PROFILE.name else Destination.HOME.name
@@ -212,7 +221,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 Text(page.label, style = MaterialTheme.typography.headlineMedium)
                                 Text(page.description, style = MaterialTheme.typography.bodyLarge)
                                 if (page == Destination.PROFILE) {
-                                    listOf(Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS).forEach { item ->
+                                    listOf(Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS, Destination.ABOUT, Destination.SUPPORT).forEach { item ->
                                         OutlinedButton(onClick = { navigate(item) }, modifier = Modifier.fillMaxWidth()) { Text(item.label) }
                                     }
                                     OutlinedCard(onClick = { navigate(Destination.SETTINGS) }, modifier = Modifier.fillMaxWidth()) {
@@ -248,9 +257,24 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         openGk = { navigate(Destination.CURRENT) },
                                         openResults = { navigate(Destination.RESULTS) }
                                     )
-                                } else if (page == Destination.STUDY && catalog != null && studyPages != null) {
-                                    StudyLibrary(catalog, studyPages)
+                                } else if (page == Destination.CLASSES) {
+                                    SchoolClassDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
+                                } else if (page == Destination.COMPETITIVE) {
+                                    CompetitiveDirectory()
+                                } else if (page == Destination.BOOKS) {
+                                    OfficialBookDirectory()
+                                } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
+                                    WebsiteInformation(page == Destination.ABOUT)
+                                } else if (page == Destination.STUDY) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        OutlinedButton(onClick = { navigate(Destination.CLASSES) }) { Text("Classes 6–12") }
+                                        OutlinedButton(onClick = { navigate(Destination.BOOKS) }) { Text("NCERT Books") }
+                                    }
+                                    if (catalog != null && studyPages != null) StudyLibrary(catalog, studyPages, studyClass)
+                                    else Text("Public study catalogue unavailable. Try the official website.")
+                                    WebsiteResourceLink("Website study materials", "https://krishansir.online/study-materials/")
                                 } else if (page == Destination.TESTS) {
+                                    OutlinedButton(onClick = { navigate(Destination.COMPETITIVE) }, modifier = Modifier.fillMaxWidth()) { Text("Explore competitive exams") }
                                     OfficialExamPanel(studentSession,examFactory,catalog,allowOfficialStart)
                                     ExamPracticePreview(catalog)
                                 } else if (page == Destination.CURRENT) {
@@ -307,7 +331,7 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
         }
     }
     Text("Quick access", style = MaterialTheme.typography.titleLarge)
-    val modules = listOf(Destination.STUDY, Destination.TESTS, Destination.CURRENT, Destination.STUDENT, Destination.TEACHER, Destination.RESULTS)
+    val modules = listOf(Destination.CLASSES, Destination.COMPETITIVE, Destination.STUDY, Destination.BOOKS, Destination.TESTS, Destination.CURRENT, Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.ABOUT, Destination.SUPPORT)
     val matches = modules.filter { it.label.contains(search.trim(), ignoreCase = true) || it.description.contains(search.trim(), ignoreCase = true) }
     val columns = if (availableWidth >= 680.dp) 3 else if (availableWidth >= 300.dp) 2 else 1
     if (matches.isEmpty()) Text("No matching learning modules. Try another search.", color = scheme.onSurfaceVariant)
