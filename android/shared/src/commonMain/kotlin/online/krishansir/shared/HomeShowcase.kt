@@ -18,7 +18,10 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
+import kotlin.time.TimeSource
 import kotlinx.coroutines.launch
 import online.krishansir.shared.catalog.*
 import online.krishansir.shared.study.StudyPageClient
@@ -73,9 +76,11 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
     var materials by remember(catalog) { mutableStateOf<List<StudyItem>?>(null) }
     var headlines by remember(catalog) { mutableStateOf<List<HomeHeadline>?>(null) }
     var refresh by remember { mutableStateOf(0) }
+    var headlinesStale by remember(catalog) { mutableStateOf(false) }
+    var lastHeadlineSuccess by remember(catalog) { mutableStateOf<kotlin.time.TimeMark?>(null) }
     LaunchedEffect(catalog, refresh) {
         while(true) {
-            materials = when(val result = catalog.study()) {
+            materials = when(val result = catalog.study(limit = 4)) {
                 is CatalogResult.Loaded -> result.items.take(4)
                 else -> null
             }
@@ -84,7 +89,16 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
     }
     LaunchedEffect(catalog, refresh) {
         while(true) {
-            headlines = catalog.homeHeadlines()
+            val fresh = catalog.homeHeadlines()
+            if (fresh != null) {
+                headlines = fresh
+                headlinesStale = false
+                lastHeadlineSuccess = TimeSource.Monotonic.markNow()
+            } else {
+                val recent = lastHeadlineSuccess?.elapsedNow()?.inWholeSeconds?.let { it < 600 } == true
+                if (!recent) headlines = null
+                headlinesStale = recent && headlines != null
+            }
             delay(60000)
         }
     }
@@ -101,7 +115,10 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
                 var image by remember(item.id, pages) { mutableStateOf<ImageBitmap?>(null) }
                 var finished by remember(item.id, pages) { mutableStateOf(false) }
                 LaunchedEffect(item, pages) {
-                    image = pages.page(item, 1)?.let { runCatching { it.decodeToImageBitmap() }.getOrNull() }
+                    val bytes = pages.page(item, 1)
+                    image = if (bytes == null) null else withContext(Dispatchers.Default) {
+                        runCatching { bytes.decodeToImageBitmap() }.getOrNull()
+                    }
                     finished = true
                 }
                 if (image != null) Image(image!!, item.title, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
@@ -119,6 +136,7 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
     TextButton(onClick = openStudy) { Text("All study materials") }
     val news = headlines.orEmpty()
     if (news.isNotEmpty()) {
+        if (headlinesStale) Text("Last fetched headlines · offline or refresh unavailable", style = MaterialTheme.typography.labelSmall)
         key(news.map { it.id }) {
             ShowcasePager("Latest news", news.size, 7, true, 16f/9f) { i ->
                 val item = news[i]
@@ -131,7 +149,7 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
             }
         }
     }
-    if (materials == null || headlines == null) {
+    if (materials == null || headlines == null || headlinesStale) {
         TextButton(onClick = { refresh++ }) { Text("Refresh website highlights") }
     }
     if (linkFailed) Text("Could not open website link.", color = MaterialTheme.colorScheme.error)
@@ -226,7 +244,10 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?) {
             .background(MaterialTheme.colorScheme.surfaceVariant)) {
             HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { i ->
                 val item = items[i]
-                val image = remember(item.image) { decodePoster(item) }
+                val image by produceState<ImageBitmap?>(null, item.image) {
+                    value = null
+                    value = withContext(Dispatchers.Default) { decodePoster(item) }
+                }
                 if (image != null) {
                     Image(image, item.title, Modifier.fillMaxSize().clickable(
                         enabled = items.size > 1, role = Role.Button,
@@ -270,7 +291,10 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?) {
                             Text(item.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                             TextButton(onClick = { expanded = false }) { Text("Close") }
                         }
-                        val image = remember(item.image) { decodePoster(item) }
+                        val image by produceState<ImageBitmap?>(null, item.image) {
+                            value = null
+                            value = withContext(Dispatchers.Default) { decodePoster(item) }
+                        }
                         if (image != null) Image(image, item.title, Modifier.fillMaxWidth().weight(1f), contentScale = ContentScale.Fit)
                         else Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { Text("Poster unavailable") }
                         item.href?.let { href -> TextButton(onClick = { linkFailed = runCatching { uri.openUri(href) }.isFailure }) { Text("Open website link") } }

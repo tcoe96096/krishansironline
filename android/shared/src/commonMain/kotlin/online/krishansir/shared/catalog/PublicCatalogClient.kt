@@ -60,21 +60,21 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
             level, row.text("subject") ?: return null, row.num("duration_minutes")?.takeIf { it in 1..1440 } ?: return null,
             row.num("total_marks")?.takeIf { it in 1..100000 } ?: return null, audience, target)
     }
-    suspend fun study(offset: Int = 0, classLevel: String? = null): CatalogResult<StudyItem> = fetch("ksol_presentations",
+    suspend fun study(offset: Int = 0, classLevel: String? = null, limit: Int = 50): CatalogResult<StudyItem> = fetch("ksol_presentations",
         "id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format",
         mapOf("published" to "eq.true", "status" to "eq.ready", "order" to "created_at.desc,id.asc") +
-            (classLevel?.takeIf { it in (6..12).map(Int::toString) }?.let { mapOf("class_level" to "eq.$it") } ?: emptyMap()), offset, ::material)
+            (classLevel?.takeIf { it in (6..12).map(Int::toString) }?.let { mapOf("class_level" to "eq.$it") } ?: emptyMap()), offset, limit, ::material)
     suspend fun tests(offset: Int = 0): CatalogResult<TestItem> = fetch("tests",
         "id,title,class_level,audience_type,target_exam,subject,duration_minutes,total_marks,is_published",
-        mapOf("is_published" to "eq.true", "order" to "class_level.asc,id.asc"), offset, ::test)
-    private suspend fun <T> fetch(table: String, columns: String, filters: Map<String,String>, offset: Int,
+        mapOf("is_published" to "eq.true", "order" to "class_level.asc,id.asc"), offset, 50, ::test)
+    private suspend fun <T> fetch(table: String, columns: String, filters: Map<String,String>, offset: Int, limit: Int,
         parse: (JsonObject) -> T?): CatalogResult<T> {
-        require(offset in 0..100000)
+        require(offset in 0..100000 && limit in 1..50)
         return try {
             val response = client.get(config.projectUrl + "/rest/v1/" + table) {
                 header("apikey", config.publishableKey)
                 parameter("select", columns)
-                parameter("limit", 50)
+                parameter("limit", limit)
                 parameter("offset", offset)
                 filters.forEach { (key,value) -> parameter(key,value) }
             }
@@ -82,7 +82,7 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
             val body = response.bodyAsText()
             if (body.length > 512000) return CatalogResult.Unavailable
             val rows = Json.parseToJsonElement(body) as? JsonArray ?: return CatalogResult.Unavailable
-            if (rows.size > 50) return CatalogResult.Unavailable
+            if (rows.size > limit) return CatalogResult.Unavailable
             val parsed = rows.map { parse(it as? JsonObject ?: return CatalogResult.Unavailable)
                 ?: return CatalogResult.Unavailable }
             CatalogResult.Loaded(parsed)
