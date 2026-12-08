@@ -48,7 +48,7 @@ jobs:
       VITE_TEACHER_BETA_ENABLED: 'true'
       VITE_TEACHER_ADVANCED_ENABLED: 'true'
       VITE_TEACHER_RESULT_ANALYTICS_ENABLED: 'false'
-      VITE_TEACHER_RESUME_ENABLED: 'false'
+      VITE_TEACHER_RESUME_ENABLED: 'true'
       VITE_TEACHER_PHOTO_ENABLED: 'true'
     steps:
       - name: Checkout repository
