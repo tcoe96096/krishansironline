@@ -13,7 +13,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 internal fun StudentProfilePanel(controller: StudentSessionController?,
-    factory: ((VerifiedStudentSession)->StudentProfileClient)?) {
+    factory: ((VerifiedStudentSession)->StudentProfileClient)?, openClass: ((String)->Unit)? = null) {
     if(controller==null || factory==null) return
     val state by controller.state.collectAsState()
     var session by remember(controller) { mutableStateOf<VerifiedStudentSession?>(null) }
@@ -58,7 +58,10 @@ internal fun StudentProfilePanel(controller: StudentSessionController?,
                         }
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         if(p.category=="school") {
-                            p.classLevel?.let { Text("Class: "+it) }
+                            p.classLevel?.let { level ->
+                                Text("Class: "+level)
+                                if(openClass != null) Button(onClick={openClass(level)},modifier=Modifier.fillMaxWidth()) { Text("Open my class study materials") }
+                            }
                             p.school?.let { Text("School: "+it) }
                             p.board?.let { Text("Board: "+it) }
                         }

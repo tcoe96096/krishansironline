@@ -113,6 +113,13 @@ private fun BoundStudentLogin(controller: StudentSessionController, browser: Goo
                 }
             }
         ) { Text(if (busy) "Please wait" else "Sign in") }
+        val recoveryUri = LocalUriHandler.current
+        var recoveryError by remember { mutableStateOf(false) }
+        TextButton(enabled = !busy, onClick = {
+            password = ""
+            recoveryError = runCatching { recoveryUri.openUri("https://krishansir.online/student-dashboard/") }.isFailure
+        }) { Text("Account recovery / help on website") }
+        if(recoveryError) Text("Unable to open the official website.", color = MaterialTheme.colorScheme.error)
         if(browser != null) OutlinedButton(
             enabled = !busy, modifier = Modifier.fillMaxWidth(),
             onClick = {

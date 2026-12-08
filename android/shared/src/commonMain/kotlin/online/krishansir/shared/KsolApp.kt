@@ -35,6 +35,7 @@ import online.krishansir.shared.auth.StudentAuthClient
 import online.krishansir.shared.auth.StudentRefreshVault
 import online.krishansir.shared.auth.VaultStudentRefreshStore
 import online.krishansir.shared.auth.StudentSessionController
+import online.krishansir.shared.auth.StudentSessionState
 import online.krishansir.shared.auth.TeacherSessionController
 import online.krishansir.shared.auth.TeacherPortal
 import online.krishansir.shared.auth.GoogleBrowserHandoff
@@ -273,14 +274,24 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.STUDENT || page == Destination.TEACHER) {
                                     LoginScreen(student = page == Destination.STUDENT, controller = if (page == Destination.STUDENT) studentSession else null,
                                         browser = if(page == Destination.STUDENT) studentBrowser else null)
-                                    if(page == Destination.STUDENT) StudentProfilePanel(studentSession,profileFactory)
-                                    RegistrationEntry(page == Destination.STUDENT)
-                                    DashboardOverview(
+                                    val studentState = studentSession?.state?.collectAsState()?.value
+                                    val verifiedStudent = page == Destination.STUDENT && studentState == StudentSessionState.SignedIn
+                                    if(page == Destination.STUDENT) StudentProfilePanel(studentSession,profileFactory,
+                                        openClass = { level -> studyClass = level; selected = Destination.STUDY.name })
+                                    if(!verifiedStudent) RegistrationEntry(page == Destination.STUDENT)
+                                    if(page == Destination.STUDENT && !verifiedStudent) {
+                                        Text("Sign in to your verified account to access your personal learning dashboard.", style = MaterialTheme.typography.bodyMedium)
+                                        OutlinedButton(onClick = { navigate(Destination.STUDY) }, modifier = Modifier.fillMaxWidth()) { Text("Browse public study material") }
+                                        WebsiteResourceLink("Open existing student portal", "https://krishansir.online/student-dashboard/")
+                                    }
+                                    if(verifiedStudent || page == Destination.TEACHER) DashboardOverview(
                                         student = page == Destination.STUDENT,
                                         openStudy = { navigate(Destination.STUDY) },
                                         openTests = { navigate(Destination.TESTS) },
                                         openGk = { navigate(Destination.CURRENT) },
-                                        openResults = { navigate(Destination.RESULTS) }
+                                        openResults = { navigate(Destination.RESULTS) },
+                                        openNotifications = { navigate(Destination.NOTIFICATIONS) },
+                                        openSettings = { navigate(Destination.SETTINGS) }
                                     )
                                 } else if (page == Destination.CLASSES) {
                                     SchoolClassDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
@@ -306,9 +317,11 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     CurrentAffairsScreen(currentAffairs)
                                 } else if (page == Destination.RESULTS) {
                                     ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { navigate(Destination.STUDENT) }
+                                    if(resultsFactory == null) WebsiteResourceLink("Official results on KSOL website", "https://krishansir.online/results/")
                                 } else if (page == Destination.NOTIFICATIONS) {
                                     NotificationCenter(studentSession, notificationsFactory) { navigate(Destination.STUDENT) }
                                     PushSettings(pushStore)
+                                    if(notificationsFactory == null) WebsiteResourceLink("Student notifications on website", "https://krishansir.online/student-dashboard/")
                                 } else {
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

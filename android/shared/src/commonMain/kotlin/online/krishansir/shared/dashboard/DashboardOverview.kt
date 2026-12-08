@@ -17,7 +17,9 @@ internal fun DashboardOverview(
     openStudy: () -> Unit,
     openTests: () -> Unit,
     openGk: () -> Unit,
-    openResults: () -> Unit
+    openResults: () -> Unit,
+    openNotifications: (() -> Unit)? = null,
+    openSettings: (() -> Unit)? = null
 ) {
     val colors = MaterialTheme.colorScheme
     HorizontalDivider(color = colors.outlineVariant)
@@ -39,7 +41,9 @@ internal fun DashboardOverview(
             DashboardModule("Study material", "NCERT, PPT and PDF", "01", openStudy),
             DashboardModule("Online tests", "School and competitive tests", "02", openTests),
             DashboardModule("Current affairs", "Daily GK and revision", "03", openGk),
-            DashboardModule("Results", "Scorecards and result PDFs", "04", openResults)
+            DashboardModule("Results", "Scorecards and result PDFs", "04", openResults),
+            DashboardModule("Notifications", "Announcements and updates", "05", openNotifications),
+            DashboardModule("Settings", "Appearance and app updates", "06", openSettings)
         ))
         OutlinedCard(onClick = openResults, modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.outlinedCardColors(containerColor = colors.surface)) {
