@@ -1,6 +1,12 @@
 package online.krishansir.shared
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -64,16 +70,9 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
         }
         return
     }
-    var posterFeed by remember(catalog) { mutableStateOf<HomePosterFeed?>(null) }
     var materials by remember(catalog) { mutableStateOf<List<StudyItem>?>(null) }
     var headlines by remember(catalog) { mutableStateOf<List<HomeHeadline>?>(null) }
     var refresh by remember { mutableStateOf(0) }
-    LaunchedEffect(catalog, refresh) {
-        while(true) {
-            posterFeed = catalog.homePosters()
-            delay(60000)
-        }
-    }
     LaunchedEffect(catalog, refresh) {
         while(true) {
             materials = when(val result = catalog.study()) {
@@ -91,25 +90,6 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
     }
     val uri = LocalUriHandler.current
     var linkFailed by remember { mutableStateOf(false) }
-    val feed = posterFeed
-    if (feed != null && feed.posters.isNotEmpty()) {
-        val items = feed.posters
-        key(items.map { it.id }) {
-            ShowcasePager("Latest posters", items.size, feed.seconds, feed.autoPlay, 1920f/900f) { i ->
-                val item = items[i]
-                val image = remember(item.image) { decodePoster(item) }
-                if(image != null) Image(image, item.title, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-                else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Poster preview unavailable") }
-                item.href?.let { href ->
-                    TextButton(onClick = { linkFailed = runCatching { uri.openUri(href) }.isFailure }, modifier = Modifier.align(Alignment.BottomEnd)) {
-                        Surface(color = MaterialTheme.colorScheme.surface, shape = MaterialTheme.shapes.small) {
-                            Text("Open", modifier = Modifier.padding(8.dp))
-                        }
-                    }
-                }
-            }
-        }
-    }
     var activeStudy by remember { mutableStateOf<StudyItem?>(null) }
     val study = materials.orEmpty()
     val selectedStudy = activeStudy?.let { selected -> study.firstOrNull { it.id == selected.id } }
@@ -151,7 +131,7 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
             }
         }
     }
-    if (feed == null || materials == null || headlines == null) {
+    if (materials == null || headlines == null) {
         TextButton(onClick = { refresh++ }) { Text("Refresh website highlights") }
     }
     if (linkFailed) Text("Could not open website link.", color = MaterialTheme.colorScheme.error)
@@ -194,6 +174,110 @@ private fun ShowcasePager(title: String, count: Int, seconds: Int, autoPlay: Boo
             Text("${pager.currentPage+1}/$count", style = MaterialTheme.typography.labelMedium)
             if(autoPlay) TextButton(onClick = { playing = !playing }) { Text(if(playing) "Pause" else "Play") }
             TextButton(onClick = { scope.launch { pager.scrollToPage((pager.currentPage+1)%count) } }) { Text("Next") }
+        }
+    }
+}
+
+
+/** Full-width, first content block. Same published poster data, original aspect, no zoom animation. */
+@Composable
+internal fun WebsiteTopPoster(catalog: PublicCatalogClient?) {
+    if (catalog == null) {
+        Text("Website poster connection unavailable", modifier = Modifier.padding(KsolSpace.lg),
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        return
+    }
+    var feed by remember(catalog) { mutableStateOf<HomePosterFeed?>(null) }
+    var loaded by remember(catalog) { mutableStateOf(false) }
+    var retry by remember { mutableStateOf(0) }
+    LaunchedEffect(catalog, retry) {
+        while (true) {
+            feed = catalog.homePosters()
+            loaded = true
+            delay(60000L)
+        }
+    }
+    val published = feed
+    if (published == null) {
+        Surface(color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.fillMaxWidth()) {
+            Box(Modifier.fillMaxWidth().aspectRatio(1920f / 900f), contentAlignment = Alignment.Center) {
+                if (!loaded) CircularProgressIndicator()
+                else TextButton(onClick = { retry++ }) { Text("Retry loading website posters") }
+            }
+        }
+        return
+    }
+    val items = published.posters
+    if (items.isEmpty()) return
+    key(items.map { it.id }) {
+        val pager = rememberPagerState(pageCount = { items.size })
+        val scope = rememberCoroutineScope()
+        var playing by remember(published.autoPlay) { mutableStateOf(published.autoPlay) }
+        var expanded by remember { mutableStateOf(false) }
+        var linkFailed by remember { mutableStateOf(false) }
+        val uri = LocalUriHandler.current
+        LaunchedEffect(playing, expanded, published.seconds, items.size) {
+            while (playing && !expanded && items.size > 1) {
+                delay(published.seconds * 1000L)
+                if (!pager.isScrollInProgress) pager.animateScrollToPage((pager.currentPage + 1) % items.size)
+            }
+        }
+        Box(Modifier.fillMaxWidth().aspectRatio(1920f / 900f)
+            .background(MaterialTheme.colorScheme.surfaceVariant)) {
+            HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { i ->
+                val item = items[i]
+                val image = remember(item.image) { decodePoster(item) }
+                if (image != null) {
+                    Image(image, item.title, Modifier.fillMaxSize().clickable(
+                        enabled = items.size > 1, role = Role.Button,
+                        onClickLabel = if (playing) "Pause slideshow" else "Play slideshow"
+                    ) { playing = !playing }, contentScale = ContentScale.Fit)
+                } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text("Poster preview unavailable")
+                }
+            }
+            Row(Modifier.align(Alignment.TopEnd).padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Surface(color = Color(0xCC29233B), contentColor = Color.White, shape = MaterialTheme.shapes.small) {
+                    Text("${pager.currentPage + 1}/${items.size}", modifier = Modifier.padding(8.dp),
+                        style = MaterialTheme.typography.labelSmall)
+                }
+                Button(onClick = { expanded = true }, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xCC29233B), contentColor = Color.White)) { Text("Full view") }
+            }
+            if (items.size > 1) Row(Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                listOf("Prev", if (playing) "Pause" else "Play", "Next").forEachIndexed { index, label ->
+                    Button(onClick = {
+                        when(index) {
+                            0 -> scope.launch { pager.animateScrollToPage((pager.currentPage + items.size - 1) % items.size) }
+                            1 -> playing = !playing
+                            else -> scope.launch { pager.animateScrollToPage((pager.currentPage + 1) % items.size) }
+                        }
+                    }, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xCC29233B), contentColor = Color.White)) {
+                        Text(label, style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+            }
+        }
+        if (expanded) {
+            val item = items[pager.currentPage.coerceIn(0, items.lastIndex)]
+            Dialog(onDismissRequest = { expanded = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+                    Column(Modifier.fillMaxSize().padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Text(item.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                            TextButton(onClick = { expanded = false }) { Text("Close") }
+                        }
+                        val image = remember(item.image) { decodePoster(item) }
+                        if (image != null) Image(image, item.title, Modifier.fillMaxWidth().weight(1f), contentScale = ContentScale.Fit)
+                        else Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { Text("Poster unavailable") }
+                        item.href?.let { href -> TextButton(onClick = { linkFailed = runCatching { uri.openUri(href) }.isFailure }) { Text("Open website link") } }
+                        if (linkFailed) Text("Could not open website link.", color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            }
         }
     }
 }

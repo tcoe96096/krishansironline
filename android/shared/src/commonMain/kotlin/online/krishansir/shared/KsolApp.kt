@@ -116,7 +116,9 @@ private fun NavIcon(destination: Destination) {
 @Composable
 fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
-    KsolContent(onExternalBack, backRequest, studentSession = null, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore)
+    val publicHome = remember { createPublicHomeCatalog() }
+    DisposableEffect(publicHome) { onDispose { publicHome?.close() } }
+    KsolContent(onExternalBack, backRequest, studentSession = null, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -130,7 +132,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     teacherSession: TeacherSessionController? = null, teacherBrowser: GoogleBrowserHandoff? = null, studentBrowser: GoogleBrowserHandoff? = null,
     profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null,
     examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null,
-    allowOfficialStart: Boolean = false) {
+    allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
@@ -179,10 +181,13 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         ) { insets ->
             key(page) {
                 Column(
-                    Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState()).padding(horizontal = KsolSpace.lg, vertical = KsolSpace.md),
+                    Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    if (page == Destination.HOME) {
+                        WebsiteTopPoster(publicHome ?: catalog)
+                    }
+                    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = KsolSpace.lg, vertical = KsolSpace.md)) {
                         val availableWidth = maxWidth
                         Column(Modifier.widthIn(max = KsolSpace.contentMax).fillMaxWidth().align(Alignment.TopCenter),
                             verticalArrangement = Arrangement.spacedBy(12.dp)) {

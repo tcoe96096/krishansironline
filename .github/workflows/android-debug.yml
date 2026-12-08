@@ -15,6 +15,11 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Configure read-only public website poster source
+        env:
+          KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
+          KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: python3 scripts/configure_mobile_public_home.py
       - name: Validate mobile current affairs generator
         run: python3 scripts/generate_mobile_current_affairs.py --self-test
       - uses: actions/setup-java@v4
@@ -45,6 +50,11 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Configure read-only public website poster source
+        env:
+          KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
+          KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: python3 scripts/configure_mobile_public_home.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

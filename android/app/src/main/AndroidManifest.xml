@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
     <application android:label="KSOL" android:icon="@drawable/ksol_approved_logo" android:allowBackup="false" android:supportsRtl="true" android:theme="@style/Theme.KSOL">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>

@@ -23,8 +23,12 @@ internal data class HomePoster(val id: String, val title: String, val image: Str
 internal data class HomePosterFeed(val posters: List<HomePoster>, val autoPlay: Boolean, val seconds: Int)
 internal data class HomeHeadline(val id: String, val title: String, val date: String, val source: String)
 
-internal class PublicCatalogClient(private val config: MobileAuthConfig, engine: HttpClientEngine) {
-    private val client = HttpClient(engine) {
+internal class PublicCatalogClient(private val config: MobileAuthConfig, engine: HttpClientEngine? = null) {
+    private val client = if (engine != null) HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
+    } else HttpClient {
         expectSuccess = false
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
@@ -88,7 +92,7 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
     suspend fun homePosters(): HomePosterFeed? = try {
         val response = client.get(config.projectUrl + "/rest/v1/site_config_versions") {
             header("apikey", config.publishableKey)
-            parameter("select", "config->hero->sliderConfig")
+            parameter("select", "sliderConfig:config->hero->sliderConfig")
             parameter("status", "eq.published")
             parameter("limit", 2)
         }
