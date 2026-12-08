@@ -1,3 +1,4 @@
+import {teacherScopeLabel} from './teacherManagementValidation';
 import {isTeacherSnapshot} from './teacherSnapshotValidation';
 
 export type TeacherDashboardSummary = {
@@ -48,7 +49,7 @@ export function teacherDashboardSummary(value:unknown,userId:string):TeacherDash
     .filter(scope=>scope.status==='active')
     .map(scope=>({
       id:scope.id,
-      label:'Class '+scope.class_level+' · '+scope.subject,
+      label:teacherScopeLabel(scope.class_level)+' · '+scope.subject,
       workType:scope.work_type,
       workLabel:TEACHER_WORK_LABELS[scope.work_type]??'Unknown work assignment',
     }))

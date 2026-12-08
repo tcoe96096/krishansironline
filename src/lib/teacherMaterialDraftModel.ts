@@ -1,3 +1,4 @@
+import {TEACHER_CLASSES} from './teacherManagementValidation';
 import {isOwnTeacherSnapshot} from './teacherSnapshotValidation';
 
 export type MaterialScope={classLevel:string;subject:string};
@@ -5,7 +6,7 @@ export type MaterialDraft={id:string;author_id:string;class_level:string;subject
 export function materialDraftScopes(snapshot:unknown,userId:string,caps:unknown,enabled:boolean):MaterialScope[]{
  if(!enabled||!caps||typeof caps!=='object'||(caps as Record<string,unknown>).registration!==true||(caps as Record<string,unknown>).materials!==true||!isOwnTeacherSnapshot(snapshot,userId)||snapshot.status!=='approved')return [];
  const seen=new Set<string>();
- return snapshot.assignments.filter(a=>a.status==='active'&&a.work_type==='materials.draft').flatMap(a=>{
+ return snapshot.assignments.filter(a=>TEACHER_CLASSES.some(c=>c===a.class_level)&&a.status==='active'&&a.work_type==='materials.draft').flatMap(a=>{
   const key=JSON.stringify([a.class_level,a.subject]);if(seen.has(key))return [];seen.add(key);
   return [{classLevel:a.class_level,subject:a.subject}];
  });

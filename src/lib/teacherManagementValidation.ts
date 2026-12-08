@@ -3,6 +3,9 @@
  * Authorization and uniqueness must be enforced by the reviewed server migration.
  */
 export const TEACHER_CLASSES = ['6','7','8','9','10','11','12'] as const;
+export const TEACHER_EXAMS = [{"id":"exam:htet","label":"HTET – PRT / TGT / PGT"},{"id":"exam:ctet","label":"CTET – Paper I & II"},{"id":"exam:ugc-net-political-science","label":"UGC NET – Political Science"},{"id":"exam:ugc-net-education","label":"UGC NET – Education"},{"id":"exam:upsc-hpsc","label":"UPSC / HPSC – General Studies"},{"id":"exam:teacher-recruitment","label":"Teacher Recruitment"},{"id":"exam:railways","label":"Railways"},{"id":"exam:ssc","label":"SSC"},{"id":"exam:state-pcs","label":"State PCS"},{"id":"exam:banking","label":"Banking"},{"id":"exam:haryana-cet","label":"Haryana CET"}] as const;
+export const TEACHER_SCOPE_KEYS:readonly string[] = [...TEACHER_CLASSES,...TEACHER_EXAMS.map(e=>e.id)];
+export const teacherScopeLabel=(key:string)=>TEACHER_EXAMS.find(e=>e.id===key)?.label??('Class '+key);
 export const TEACHER_SUBJECTS = ['Hindi','English','Sanskrit','Punjabi','Urdu','Bengali','Gujarati','Marathi','Tamil','Telugu','Kannada','Malayalam','Odia','Assamese','French','German','Spanish','Arabic','Persian','Mathematics','Science','Social Science','Physics','Chemistry','Biology','Computer Science','Political Science','History','Geography','Economics','Accountancy','Business Studies','Psychology','Physical Education','Fine Arts','Other'] as const;
 export const TEACHER_WORK_TYPES = ['materials.draft','materials.review','assessment.draft','result.review'] as const;
 export type TeacherClass = typeof TEACHER_CLASSES[number];
@@ -20,7 +23,7 @@ export function normalizeTeacherAssignments(inputs:readonly TeacherAssignmentInp
     const classLevel=input.classLevel.trim();
     const subject=input.subject.trim();
     const workType=input.workType.trim();
-    if(!TEACHER_CLASSES.some(value=>value===classLevel)||
+    if(!TEACHER_SCOPE_KEYS.includes(classLevel)||
        !TEACHER_SUBJECTS.some(value=>value===subject)||
        !TEACHER_WORK_TYPES.some(value=>value===workType))throw new Error('Invalid teacher assignment.');
     const key=JSON.stringify([classLevel,subject,workType]);

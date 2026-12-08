@@ -1,10 +1,11 @@
+import {TEACHER_CLASSES} from './teacherManagementValidation';
 import {testRequiredSlots} from './testSubjectLanguage';
 import {isOwnTeacherSnapshot} from './teacherSnapshotValidation';
 export type AssessmentScope={classLevel:string;subject:string};
 export function assessmentDraftScopes(snapshot:unknown,userId:string,caps:unknown,enabled:boolean):AssessmentScope[]{
  if(!enabled||!caps||typeof caps!=='object'||(caps as Record<string,unknown>).registration!==true||(caps as Record<string,unknown>).advanced!==true||!isOwnTeacherSnapshot(snapshot,userId)||snapshot.status!=='approved')return [];
  const seen=new Set<string>();
- return snapshot.assignments.filter(a=>a.status==='active'&&a.work_type==='assessment.draft').flatMap(a=>{const key=JSON.stringify([a.class_level,a.subject]);if(seen.has(key))return [];seen.add(key);return [{classLevel:a.class_level,subject:a.subject}];});
+ return snapshot.assignments.filter(a=>TEACHER_CLASSES.some(c=>c===a.class_level)&&a.status==='active'&&a.work_type==='assessment.draft').flatMap(a=>{const key=JSON.stringify([a.class_level,a.subject]);if(seen.has(key))return [];seen.add(key);return [{classLevel:a.class_level,subject:a.subject}];});
 }
 type Bilingual={en:string;hi:string};
 type Question={question:Bilingual;options:{en:string[];hi:string[]};explanation:Bilingual;marks:number;category:'factual'|'conceptual'};
