@@ -137,4 +137,17 @@ jobs:
             echo "::error::Release tag already exists; refuse publication."
             exit 1
           fi
-          gh release create "$KSOL_RELEASE_TAG" KSOL.apk KSOL.apk.sha256 --target "$KSOL_CANDIDATE_SHA" --prerelease --title "KSOL Android test build $KSOL_VERSION_CODE" --notes "Signed test APK. Install only if the signing certificate matches your existing KSOL installation."
+          # Stage both files in a draft. A failed upload must never expose an incomplete package.
+          gh release create "$KSOL_RELEASE_TAG" KSOL.apk KSOL.apk.sha256 --target "$KSOL_CANDIDATE_SHA" --draft --prerelease --title "KSOL Android test build $KSOL_VERSION_CODE" --notes "Signed test APK. Install only if the signing certificate matches your existing KSOL installation."
+          release=$(gh release view "$KSOL_RELEASE_TAG" --json isDraft,assets,tagName,targetCommitish)
+          jq -e --arg tag "$KSOL_RELEASE_TAG" --arg sha "$KSOL_CANDIDATE_SHA" \
+            '.isDraft == true and .tagName == $tag and .targetCommitish == $sha and ([.assets[] | select(.name == "KSOL.apk" and .size > 0)] | length == 1) and ([.assets[] | select(.name == "KSOL.apk.sha256" and .size > 0)] | length == 1)' <<< "$release" >/dev/null
+          verify_dir=$(mktemp -d "$RUNNER_TEMP/ksol-release-verify.XXXXXX")
+          trap 'rm -rf "$verify_dir"' EXIT
+          gh release download "$KSOL_RELEASE_TAG" --pattern KSOL.apk --pattern KSOL.apk.sha256 --dir "$verify_dir"
+          cmp KSOL.apk "$verify_dir/KSOL.apk"
+          cmp KSOL.apk.sha256 "$verify_dir/KSOL.apk.sha256"
+          (cd "$verify_dir" && sha256sum --check KSOL.apk.sha256)
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches/feature/ksol-global-mobile-design" --jq .commit.sha)" == "$KSOL_CANDIDATE_SHA" ]]
+          gh release edit "$KSOL_RELEASE_TAG" --draft=false --prerelease
+          echo "Verified signed APK and checksum published after owner approval."
