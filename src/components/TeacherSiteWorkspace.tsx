@@ -2,12 +2,9 @@ import React,{useState} from 'react';
 import {GraduationCap,ClipboardCheck,LogIn,LayoutDashboard,LogOut,ShieldCheck} from 'lucide-react';
 import {useAuth} from '../context/AuthContext';
 import {requireSupabase} from '../lib/supabase';
-import {teacherBetaEnabled,teacherPhotoUiEnabled} from '../lib/teacherBetaFlags';
-import {TeacherPrivatePhotoV2} from './TeacherPrivatePhotoV2';
+import {teacherBetaEnabled} from '../lib/teacherBetaFlags';
+import {TeacherFacultyERP} from './TeacherFacultyERP';
 import {TeacherManagementV2} from './TeacherManagementV2';
-import {TeacherMaterialDraftWorkspace} from './TeacherMaterialDraftWorkspace';
-import {TeacherAssessmentDraftWorkspace} from './TeacherAssessmentDraftWorkspace';
-import {TeacherDashboardData} from '../../teacher-beta/TeacherDashboardData';
 
 type TeacherArea='teacher'|'teacherRegistration'|'teacherLogin'|'teacherDashboard';
 const styles={
@@ -47,6 +44,7 @@ export function TeacherSiteWorkspace({section,onNavigate,siteLogo}:{section:Teac
   }catch(e){setError(e instanceof Error?e.message:'Teacher Login could not start.');}
   finally{setBusy(false);}
  };
+ if(section==='teacherDashboard'&&active&&!loading&&user)return <TeacherFacultyERP key={user.id} userId={user.id} siteLogo={siteLogo} onNavigate={onNavigate} onSignOut={signOut}/>;
  return <div className="mx-auto w-full max-w-7xl rounded-2xl bg-gradient-to-br from-[#eef2ff] via-[#f8fafc] to-[#ede9fe] px-3 py-3 sm:px-5 sm:py-4">
   <section className="rounded-2xl border border-white/30 bg-gradient-to-r from-[#343d75] via-[#6366b5] to-[#7c3aed] px-4 py-4 text-white shadow-sm sm:px-6" aria-label="Teacher Management portal">
    <p className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide text-indigo-100"><GraduationCap className="h-5 w-5"/> KSOL · ACADEMIC WORKSPACE</p><h1 className="text-xl font-extrabold sm:text-2xl">{section==='teacherRegistration'?'Teacher Registration':section==='teacherLogin'?'Teacher Login':section==='teacherDashboard'?'Teacher Dashboard':'Teacher Management'}</h1>
@@ -72,7 +70,7 @@ export function TeacherSiteWorkspace({section,onNavigate,siteLogo}:{section:Teac
    {active&&!loading&&user?<TeacherManagementV2 key={user.id}/>:<div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-md p-4"><h2 className="text-xl font-bold">Teacher Registration</h2><p className="mt-2 text-sm text-slate-600">{!active?'Registration चालू होने पर इसी पेज में आवेदन फॉर्म खुलेगा।':'आवेदन करने के लिए Google Login आवश्यक है।'}</p>{active&&!user&&!loading&&<button type="button" disabled={busy||!configured} onClick={()=>void signIn('teacherRegistration')} className={'mt-4 '+styles.action}>Login to register</button>}</div>}
   </section>}
   {section==='teacherDashboard'&&<section className="mt-4" aria-label="Teacher dashboard page">
-   {active&&!loading&&user?<div className="space-y-4"><TeacherDashboardData key={user.id} userId={user.id} siteLogo={siteLogo}/><TeacherMaterialDraftWorkspace key={'materials-'+user.id} userId={user.id}/><TeacherAssessmentDraftWorkspace key={'assessments-'+user.id} userId={user.id}/>{teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload={false}/>}</div>:<div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-md p-4"><h2 className="text-xl font-bold">Teacher Dashboard</h2><p className="mt-2 text-sm text-slate-600">{!active?'Backend Activation के बाद यहाँ Teacher Dashboard उपलब्ध होगा।':'Teacher Dashboard के लिए Login करें।'}</p>{active&&!user&&!loading&&<button type="button" disabled={busy||!configured} onClick={()=>void signIn('teacherDashboard')} className={'mt-4 '+styles.action}>Teacher Login</button>}</div>}
+   {<div className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-md p-4"><h2 className="text-xl font-bold">Teacher Dashboard</h2><p className="mt-2 text-sm text-slate-600">{!active?'Backend Activation के बाद यहाँ Teacher Dashboard उपलब्ध होगा।':'Teacher Dashboard के लिए Login करें।'}</p>{active&&!user&&!loading&&<button type="button" disabled={busy||!configured} onClick={()=>void signIn('teacherDashboard')} className={'mt-4 '+styles.action}>Teacher Login</button>}</div>}
   </section>}
   <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/80 bg-white/80 backdrop-blur-md p-3 text-xs text-slate-600"><ShieldCheck className="h-5 w-5 text-indigo-600"/> शिक्षक की स्वयं चुनी गई Classes और Subjects अधिकार नहीं हैं; Admin द्वारा स्वीकृत Assignment ही मान्य है।</div>
  </main></div></div>;

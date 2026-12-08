@@ -13,7 +13,7 @@ const scopeKey=(s:MaterialScope)=>JSON.stringify([s.classLevel,s.subject]);
 
 // Draft-only. The existing database RLS independently enforces ownership, active
 // assignment, registration and material-authoring capability on every request.
-export function TeacherMaterialDraftWorkspace({userId}:{userId:string}){
+export function TeacherMaterialDraftWorkspace({userId,view='all'}:{userId:string;view?:'all'|'editor'|'review'}){
  const [scopes,setScopes]=useState<MaterialScope[]>([]),[rows,setRows]=useState<MaterialDraft[]>([]);
  const [chosen,setChosen]=useState(''),[editing,setEditing]=useState<string|null>(null);
  const [chapter,setChapter]=useState(''),[title,setTitle]=useState(''),[notes,setNotes]=useState('');
@@ -70,7 +70,7 @@ export function TeacherMaterialDraftWorkspace({userId}:{userId:string}){
  {error&&<p role="alert" className="text-sm text-rose-800">{error}</p>}
  {notice&&<p role="status" className="text-sm text-teal-800">{notice}</p>}
  {ready&&scopes.length>0&&<>
- <form onSubmit={e=>{e.preventDefault();void save();}} className="space-y-3 rounded-xl border p-3">
+ <div className={view==='review'?'hidden':'space-y-3'}><form onSubmit={e=>{e.preventDefault();void save();}} className="space-y-3 rounded-xl border p-3">
  <h4 className="font-bold">{editing?'Edit study material draft':'Create study material draft'}</h4>
  <fieldset disabled={busy} className="grid gap-3">
  <label>Approved class / exam and subject<select className={input} disabled={!!editing||busy} value={chosen} onChange={e=>setChosen(e.target.value)}>{scopes.map(s=><option key={scopeKey(s)} value={scopeKey(s)}>{teacherScopeLabel(s.classLevel)} · {s.subject}</option>)}</select></label>
@@ -82,7 +82,7 @@ export function TeacherMaterialDraftWorkspace({userId}:{userId:string}){
  <h4 className="font-bold">My latest 100 drafts</h4>
  {!rows.length&&<p className="text-sm">No drafts in your current assignments.</p>}
  {rows.map(row=><article key={row.id} className="rounded-xl border p-3"><p className="font-semibold break-words">{row.title}</p><p className="text-xs">{teacherScopeLabel(row.class_level)} · {row.subject} · {row.chapter}</p><div className="mt-2 flex gap-3"><button type="button" disabled={busy} onClick={()=>{setChosen(scopeKey({classLevel:row.class_level,subject:row.subject}));setEditing(row.id);setChapter(row.chapter);setTitle(row.title);setNotes(row.notes);}}>Edit draft</button><button type="button" disabled={busy} onClick={()=>void remove(row)}>Delete draft</button></div></article>)}
- <TeacherMaterialReviewWorkspace key={userId} userId={userId} scopes={scopes} drafts={rows}/>
+ </div><div className={view==='editor'?'hidden':'space-y-3'}><TeacherMaterialReviewWorkspace key={userId} userId={userId} scopes={scopes} drafts={rows}/></div>
  </>}
  </section>;
 }
