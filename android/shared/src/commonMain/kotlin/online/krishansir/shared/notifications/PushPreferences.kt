@@ -7,11 +7,13 @@ internal data class PushPreferences(
     val studyMaterial: Boolean = true,
     val currentAffairs: Boolean = true,
     val results: Boolean = true,
-    val announcements: Boolean = true
+    val announcements: Boolean = true,
+    val practiceQuestions: Boolean = false
 ) {
     fun allows(category: String): Boolean = enabled && when(category) {
         "test" -> tests
         "material" -> studyMaterial
+        "question" -> practiceQuestions
         "current_affairs" -> currentAffairs
         "result" -> results
         "manual", "notice" -> announcements

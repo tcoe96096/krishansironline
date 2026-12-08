@@ -26,6 +26,7 @@ internal fun PushSettings(store: PushPreferenceStore?) {
             val enabled = store != null && value.enabled
             PreferenceSwitch("New online tests",value.tests,enabled) { change(value.copy(tests=it)) }
             PreferenceSwitch("Study material",value.studyMaterial,enabled) { change(value.copy(studyMaterial=it)) }
+            PreferenceSwitch("Practice questions",value.practiceQuestions,enabled) { change(value.copy(practiceQuestions=it)) }
             PreferenceSwitch("Daily current affairs",value.currentAffairs,enabled) { change(value.copy(currentAffairs=it)) }
             PreferenceSwitch("Result updates",value.results,enabled) { change(value.copy(results=it)) }
             PreferenceSwitch("Admin announcements",value.announcements,enabled) { change(value.copy(announcements=it)) }
