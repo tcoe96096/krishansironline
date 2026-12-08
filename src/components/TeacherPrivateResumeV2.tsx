@@ -20,11 +20,11 @@ export function TeacherPrivateResumeV2({onUploaded}:{onUploaded:()=>void}){
   }catch(e){setStatus(e instanceof Error?e.message:'Resume upload was not confirmed.');}
   finally{setBusy(false);}
  }
- return <section aria-label="Private teacher resume upload" className="rounded-2xl border border-slate-200 bg-sky-50 p-4">
+ return <section aria-label="Private teacher resume upload" className="min-w-0 rounded-xl border border-violet-200 bg-white p-3">
    <h3 className="text-sm font-bold text-slate-900">Upload Resume / Biodata</h3>
    <p className="mt-1 text-xs text-slate-700">PDF or DOCX only, up to 5 MB. Available after saving an editable registration draft.</p>
    <button type="button" disabled={busy} onClick={()=>fileInput.current?.click()}
-    className="mt-3 rounded-lg bg-sky-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+    className="mt-3 rounded-lg bg-[#57318e] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
     Select and upload private resume
    </button>
    <input ref={fileInput} aria-label="Select private teacher resume" type="file" className="sr-only"

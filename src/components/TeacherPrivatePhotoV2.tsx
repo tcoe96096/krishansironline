@@ -25,14 +25,14 @@ export function TeacherPrivatePhotoV2({canUpload=false,compact=false}:{canUpload
   finally{setBusy(false);}
  };
  if(compact)return <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-white/70 bg-indigo-900 text-white">{photo?<img src={photo} alt="My registered teacher photo" className="h-full w-full object-cover"/>:<span className="text-xs">No photo</span>}</div>;
- return <section aria-label="Private teacher profile photo" className="rounded-2xl border border-white/80 bg-white/80 p-3 shadow-sm backdrop-blur-md">
-  <h3 className="text-sm font-bold text-slate-900">My private registration photo</h3>
-  <div className="mt-3 flex items-center gap-4">
-   <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-indigo-700 text-white shadow-sm">
+ return <section aria-label="Private teacher profile photo" className="min-w-0 rounded-xl border border-violet-200 bg-white p-3">
+  <h3 className="text-sm font-bold text-slate-900">Profile photograph</h3>
+  <div className="mt-3 flex flex-wrap items-center gap-3">
+   <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-white bg-[#57318e] text-white shadow-sm">
     {photo?<img src={photo} alt="My registered teacher photo" className="h-full w-full object-cover"/>:<span className="text-xs">No photo</span>}
    </div>
-   <div className="space-y-2">
-    {canUpload?<><button type="button" disabled={busy} className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50" onClick={()=>input.current?.click()}>Upload private photo</button>
+   <div className="min-w-0 flex-1 space-y-2">
+    {canUpload?<><button type="button" disabled={busy} className="rounded-lg bg-[#57318e] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50" onClick={()=>input.current?.click()}>{photo?"Replace photo":"Upload private photo"}</button>
      <input ref={input} aria-label="Upload registered teacher photo" className="sr-only" type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={e=>{const file=e.target.files?.[0]||null;e.target.value='';void upload(file);}}/>
      <p className="text-xs text-slate-600">JPG, PNG or WebP up to 3 MB. Image is converted to WebP without original metadata.</p></>:
      <p className="text-xs text-slate-600">To change this photo, use an editable registration draft. Approval is managed independently.</p>}
