@@ -47,8 +47,8 @@ export function TeacherDashboardData({userId,siteLogo,view='all'}:{userId:string
   const [printError,setPrintError]=useState('');
   const [cardAssets,setCardAssets]=useState<TeacherIdAssets|null>(null);
   const [assetError,setAssetError]=useState(false);
-  useEffect(()=>{let active=true;setCardAssets(null);setAssetError(false);if(view!=='profile'&&summary?.status==='approved'&&summary.employeeId)void readTeacherIdAssets().then(v=>{if(active)setCardAssets(v);}).catch(()=>{if(active)setAssetError(true);});return()=>{active=false;};},[userId,view,summary,reload]);
   const [reload,setReload]=useState(0);
+  useEffect(()=>{let active=true;setCardAssets(null);setAssetError(false);if(view!=='profile'&&summary?.status==='approved'&&summary.employeeId)void readTeacherIdAssets().then(v=>{if(active)setCardAssets(v);}).catch(()=>{if(active)setAssetError(true);});return()=>{active=false;};},[userId,view,summary,reload]);
   const retry=useCallback(()=>setReload(i=>i+1),[]);
   useEffect(()=>()=>{document.getElementById('ksol-employee-print-sheet')?.remove();document.getElementById('ksol-employee-print-style')?.remove();},[userId,view]);
   useEffect(()=>{
