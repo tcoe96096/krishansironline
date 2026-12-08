@@ -16,13 +16,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import online.krishansir.shared.catalog.*
 import online.krishansir.shared.study.StudyPageClient
+import online.krishansir.shared.study.StudyReader
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 
 /** Reject unexpectedly large JPEG dimensions before passing bytes to the image decoder. */
 internal fun boundedPosterJpeg(bytes: ByteArray): Boolean {
-    if (bytes.size !in 4..135000 || bytes[0].toInt() and 255 != 255 || bytes[1].toInt() and 255 != 216) return false
+    if (bytes.size !in 4..135000 || (bytes[0].toInt() and 255) != 255 || (bytes[1].toInt() and 255) != 216) return false
     fun u(i: Int) = bytes[i].toInt() and 255
     fun word(i: Int) = u(i)*256 + u(i+1)
     var pos = 2
@@ -109,7 +110,10 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
             }
         }
     }
+    var activeStudy by remember { mutableStateOf<StudyItem?>(null) }
     val study = materials.orEmpty()
+    val selectedStudy = activeStudy?.let { selected -> study.firstOrNull { it.id == selected.id } }
+    if (selectedStudy != null && pages != null) StudyReader(selectedStudy, pages) { activeStudy = null }
     if (study.isNotEmpty() && pages != null) {
         key(study.map { it.id }) {
             ShowcasePager("Latest study material", study.size, 7, true, 16f/9f) { i ->
@@ -124,14 +128,15 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
                 else Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
                     Text(item.title + if (finished) " · Cover unavailable" else " · Loading cover")
                 }
-                TextButton(onClick = openStudy, modifier = Modifier.align(Alignment.BottomEnd)) {
+                TextButton(onClick = { activeStudy = item }, modifier = Modifier.align(Alignment.BottomEnd)) {
                     Surface(color = MaterialTheme.colorScheme.surface, shape = MaterialTheme.shapes.small) {
-                        Text("Open library", modifier = Modifier.padding(8.dp))
+                        Text("Full view", modifier = Modifier.padding(8.dp))
                     }
                 }
             }
         }
     }
+    TextButton(onClick = openStudy) { Text("All study materials") }
     val news = headlines.orEmpty()
     if (news.isNotEmpty()) {
         key(news.map { it.id }) {
