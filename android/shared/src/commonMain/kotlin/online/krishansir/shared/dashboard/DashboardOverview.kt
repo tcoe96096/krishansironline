@@ -3,10 +3,13 @@ package online.krishansir.shared.dashboard
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import online.krishansir.shared.KsolSpace
 
-private data class DashboardModule(val title: String, val description: String, val open: (() -> Unit)? = null)
+private data class DashboardModule(val title: String, val description: String, val marker: String, val open: (() -> Unit)? = null)
 
 @Composable
 internal fun DashboardOverview(
@@ -16,41 +19,69 @@ internal fun DashboardOverview(
     openGk: () -> Unit,
     openResults: () -> Unit
 ) {
-    HorizontalDivider()
-    Text(if (student) "Student dashboard" else "Teacher dashboard",
+    val colors = MaterialTheme.colorScheme
+    HorizontalDivider(color = colors.outlineVariant)
+    Text(if (student) "YOUR LEARNING SPACE" else "TEACHING WORKSPACE",
+        style = MaterialTheme.typography.labelMedium, color = colors.secondary, fontWeight = FontWeight.Bold)
+    Text(if (student) "Learning dashboard" else "Teacher dashboard",
         style = MaterialTheme.typography.titleLarge)
-    Text("Layout preview · No personal data or permissions loaded",
-        style = MaterialTheme.typography.labelMedium)
     if (student) {
-        DashboardCard("My profile", "Account details will appear after live verification.")
+        Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = colors.primaryContainer),
+            shape = MaterialTheme.shapes.large) {
+            Column(Modifier.padding(KsolSpace.lg), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+                Text("Learn at your own pace", style = MaterialTheme.typography.titleLarge, color = colors.onPrimaryContainer)
+                Text("Find study resources, practise questions and review your results.", color = colors.onPrimaryContainer)
+                Button(onClick = openStudy) { Text("Explore study material") }
+            }
+        }
+        Text("Quick access", style = MaterialTheme.typography.titleMedium)
         DashboardGrid(listOf(
-            DashboardModule("Study material", "NCERT, PPT and PDF", openStudy),
-            DashboardModule("Online tests", "School and competitive tests", openTests),
-            DashboardModule("Current affairs", "Daily GK and revision", openGk),
-            DashboardModule("Results", "Scorecards and result PDFs", openResults)
+            DashboardModule("Study material", "NCERT, PPT and PDF", "01", openStudy),
+            DashboardModule("Online tests", "School and competitive tests", "02", openTests),
+            DashboardModule("Current affairs", "Daily GK and revision", "03", openGk),
+            DashboardModule("Results", "Scorecards and result PDFs", "04", openResults)
         ))
-        DashboardCard("My examinations", "Attempt history and progress are not connected.")
+        OutlinedCard(onClick = openResults, modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.outlinedCardColors(containerColor = colors.surface)) {
+            Row(Modifier.padding(KsolSpace.lg), horizontalArrangement = Arrangement.spacedBy(KsolSpace.md),
+                verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("My performance", style = MaterialTheme.typography.titleMedium)
+                    Text("Open Results to check verified scorecards. No progress estimate is shown here.",
+                        style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                }
+                Text("›", style = MaterialTheme.typography.titleLarge, color = colors.primary)
+            }
+        }
     } else {
-        DashboardCard("Teacher profile", "Name, photo, Employee ID and approval status will appear after verification.")
+        Text("Layout preview · No personal data or permissions loaded", style = MaterialTheme.typography.labelMedium)
         DashboardGrid(listOf(
-            DashboardModule("Assigned classes", "Approved class and subject allocations"),
-            DashboardModule("Study material", "Create and submit teaching material"),
-            DashboardModule("Assessments", "Draft assigned examinations"),
-            DashboardModule("Result review", "Review results where authorized")
+            DashboardModule("Assigned classes", "Approved class and subject allocations", "01"),
+            DashboardModule("Study material", "Create and submit teaching material", "02"),
+            DashboardModule("Assessments", "Draft assigned examinations", "03"),
+            DashboardModule("Result review", "Review results where authorized", "04")
         ))
-        DashboardCard("Work assignments", "No assignments displayed until server authorization.")
+        Text("No assignments displayed until server authorization.", style = MaterialTheme.typography.bodySmall)
     }
 }
 
 @Composable
 private fun DashboardGrid(items: List<DashboardModule>) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val columns = if (maxWidth >= 340.dp) 2 else 1
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val columns = if (maxWidth >= 300.dp) 2 else 1
+        Column(verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
             items.chunked(columns).forEach { group ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                     group.forEach { item ->
-                        DashboardCard(item.title, item.description, Modifier.weight(1f), item.open)
+                        val open = item.open
+                        if (open != null) {
+                            OutlinedCard(onClick = open, modifier = Modifier.weight(1f),
+                                colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                                ModuleContent(item)
+                            }
+                        } else {
+                            OutlinedCard(modifier = Modifier.weight(1f)) { ModuleContent(item) }
+                        }
                     }
                     repeat(columns - group.size) { Spacer(Modifier.weight(1f)) }
                 }
@@ -60,20 +91,21 @@ private fun DashboardGrid(items: List<DashboardModule>) {
 }
 
 @Composable
-private fun DashboardCard(title: String, description: String, modifier: Modifier = Modifier.fillMaxWidth(),
-    open: (() -> Unit)? = null) {
-    if (open != null) {
-        ElevatedCard(onClick = open, modifier = modifier) { ModuleContent(title, description, true) }
-    } else {
-        OutlinedCard(modifier = modifier) { ModuleContent(title, description, false) }
+private fun ModuleContent(item: DashboardModule) {
+    val colors = MaterialTheme.colorScheme
+    val tint = when(item.marker) {
+        "02" -> colors.secondaryContainer to colors.onSecondaryContainer
+        "03" -> colors.tertiaryContainer to colors.onTertiaryContainer
+        else -> colors.primaryContainer to colors.onPrimaryContainer
     }
-}
-
-@Composable
-private fun ModuleContent(title: String, description: String, navigable: Boolean) {
-    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        Text(title, style = MaterialTheme.typography.titleMedium)
-        Text(description, style = MaterialTheme.typography.bodySmall)
-        if (!navigable) Text("Not connected", style = MaterialTheme.typography.labelSmall)
+    Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+        Surface(color = tint.first, contentColor = tint.second, shape = MaterialTheme.shapes.small) {
+            Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                Text(item.marker, style = MaterialTheme.typography.labelLarge)
+            }
+        }
+        Text(item.title, style = MaterialTheme.typography.titleMedium)
+        Text(item.description, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        if (item.open == null) Text("Not connected", style = MaterialTheme.typography.labelSmall)
     }
 }
