@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
+import online.krishansir.shared.KsolSpace
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -32,17 +35,28 @@ internal fun StudentProfilePanel(controller: StudentSessionController?,
         var refresh by remember { mutableStateOf(0) }
         var openFailed by remember { mutableStateOf(false) }
         LaunchedEffect(api,refresh) { result=null; result=api.load() }
-        OutlinedCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
-                Text("My profile",style=MaterialTheme.typography.titleLarge)
+        OutlinedCard(Modifier.fillMaxWidth(), colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+            Column(Modifier.padding(KsolSpace.lg),verticalArrangement=Arrangement.spacedBy(KsolSpace.sm)) {
+                Text("MY ACCOUNT",style=MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
+                Text("Student profile",style=MaterialTheme.typography.titleLarge)
                 when(val response=result) {
                     null -> CircularProgressIndicator()
                     ProfileResponse.Denied -> Text("Account access could not be confirmed.")
                     ProfileResponse.Unavailable -> Text("Profile unavailable. Refresh to retry.")
                     is ProfileResponse.Verified -> {
                         val p=response.profile
-                        Text(p.name,style=MaterialTheme.typography.titleMedium)
-                        Text("Category: "+p.category)
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(KsolSpace.md)) {
+                            Surface(color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer, shape = MaterialTheme.shapes.medium) {
+                                Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                                    Text(p.name.trim().firstOrNull()?.uppercase() ?: "S", style = MaterialTheme.typography.titleLarge)
+                                }
+                            }
+                            Column(Modifier.weight(1f)) {
+                                Text(p.name,style=MaterialTheme.typography.titleMedium)
+                                Text(if (p.category == "school") "School student" else if (p.category == "competitive") "Competitive learner" else "Student", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         if(p.category=="school") {
                             p.classLevel?.let { Text("Class: "+it) }
                             p.school?.let { Text("School: "+it) }
@@ -53,7 +67,7 @@ internal fun StudentProfilePanel(controller: StudentSessionController?,
                         p.district?.let { Text("District: "+it) }
                         OutlinedButton(onClick={
                             openFailed=runCatching { browser.openUri("https://krishansir.online/student-dashboard/?panel=settings") }.isFailure
-                        }) { Text("Manage profile settings on website") }
+                        }, modifier = Modifier.fillMaxWidth()) { Text("Manage profile settings on website") }
                         if(openFailed) Text("Could not open settings.")
                         Text("Existing website eligibility rules apply. Refresh here after changes.",style=MaterialTheme.typography.labelSmall)
                     }
