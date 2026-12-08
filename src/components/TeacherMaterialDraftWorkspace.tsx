@@ -1,3 +1,4 @@
+import {teacherScopeLabel} from '../lib/teacherManagementValidation';
 import React,{useEffect,useRef,useState} from 'react';
 import {requireSupabase} from '../lib/supabase';
 import {teacherCall} from '../services/teacherManagement';
@@ -72,7 +73,7 @@ export function TeacherMaterialDraftWorkspace({userId}:{userId:string}){
  <form onSubmit={e=>{e.preventDefault();void save();}} className="space-y-3 rounded-xl border p-3">
  <h4 className="font-bold">{editing?'Edit study material draft':'Create study material draft'}</h4>
  <fieldset disabled={busy} className="grid gap-3">
- <label>Approved class and subject<select className={input} disabled={!!editing||busy} value={chosen} onChange={e=>setChosen(e.target.value)}>{scopes.map(s=><option key={scopeKey(s)} value={scopeKey(s)}>Class {s.classLevel} · {s.subject}</option>)}</select></label>
+ <label>Approved class / exam and subject<select className={input} disabled={!!editing||busy} value={chosen} onChange={e=>setChosen(e.target.value)}>{scopes.map(s=><option key={scopeKey(s)} value={scopeKey(s)}>{teacherScopeLabel(s.classLevel)} · {s.subject}</option>)}</select></label>
  <label>Chapter<input className={input} required maxLength={160} value={chapter} onChange={e=>setChapter(e.target.value)}/></label>
  <label>Title<input className={input} required maxLength={200} value={title} onChange={e=>setTitle(e.target.value)}/></label>
  <label>Notes<textarea className={input} rows={6} maxLength={20000} value={notes} onChange={e=>setNotes(e.target.value)}/></label>
@@ -80,7 +81,7 @@ export function TeacherMaterialDraftWorkspace({userId}:{userId:string}){
  </fieldset></form>
  <h4 className="font-bold">My latest 100 drafts</h4>
  {!rows.length&&<p className="text-sm">No drafts in your current assignments.</p>}
- {rows.map(row=><article key={row.id} className="rounded-xl border p-3"><p className="font-semibold break-words">{row.title}</p><p className="text-xs">Class {row.class_level} · {row.subject} · {row.chapter}</p><div className="mt-2 flex gap-3"><button type="button" disabled={busy} onClick={()=>{setChosen(scopeKey({classLevel:row.class_level,subject:row.subject}));setEditing(row.id);setChapter(row.chapter);setTitle(row.title);setNotes(row.notes);}}>Edit draft</button><button type="button" disabled={busy} onClick={()=>void remove(row)}>Delete draft</button></div></article>)}
+ {rows.map(row=><article key={row.id} className="rounded-xl border p-3"><p className="font-semibold break-words">{row.title}</p><p className="text-xs">{teacherScopeLabel(row.class_level)} · {row.subject} · {row.chapter}</p><div className="mt-2 flex gap-3"><button type="button" disabled={busy} onClick={()=>{setChosen(scopeKey({classLevel:row.class_level,subject:row.subject}));setEditing(row.id);setChapter(row.chapter);setTitle(row.title);setNotes(row.notes);}}>Edit draft</button><button type="button" disabled={busy} onClick={()=>void remove(row)}>Delete draft</button></div></article>)}
  <TeacherMaterialReviewWorkspace key={userId} userId={userId} scopes={scopes} drafts={rows}/>
  </>}
  </section>;

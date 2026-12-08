@@ -1,3 +1,4 @@
+import {TEACHER_CLASSES} from '../lib/teacherManagementValidation';
 import React,{useEffect,useState} from 'react';
 import {requireSupabase} from '../lib/supabase';
 import {teacherCall} from '../services/teacherManagement';
@@ -16,7 +17,7 @@ export function ApprovedTeacherMaterialImport({userId,disabled,onImport}:{userId
   const caps=await teacherCall<Record<string,unknown>>('teacher_v2_beta_capabilities');
   if(caps?.registration!==true||caps.materials!==true)return;
   if(active)setReady(true);
-  const {data,error:failure}=await requireSupabase().from('teacher_v2_material_reviews').select(reviewColumns).eq('status','approved').order('submitted_at',{ascending:false}).order('id',{ascending:false}).range(page*25,page*25+24);
+  const {data,error:failure}=await requireSupabase().from('teacher_v2_material_reviews').select(reviewColumns).eq('status','approved').in('class_level',[...TEACHER_CLASSES]).order('submitted_at',{ascending:false}).order('id',{ascending:false}).range(page*25,page*25+24);
   if(failure||!Array.isArray(data)||!data.every(r=>isMaterialReview(r)&&r.status==='approved'))throw new Error('Review queue unavailable.');
   if(active)setRows(data);
  }catch{if(active)setError('Approved teacher material could not be loaded. Existing upload remains available.');}finally{if(active)setLoading(false);}})();return()=>{active=false;};
@@ -33,7 +34,7 @@ export function ApprovedTeacherMaterialImport({userId,disabled,onImport}:{userId
   }catch(e){setError(e instanceof Error?e.message:'Could not prepare Word draft.');}
  };
  return <section className="space-y-2 rounded-xl border border-sky-200 bg-sky-50 p-3" aria-label="Import approved teacher material">
- <h3 className="font-bold text-sky-950">Import approved teacher notes</h3><p className="text-xs text-slate-600">Prepare a Word source from the approved snapshot. Nothing is uploaded or published until you explicitly select Upload Material. Conversion and preview use the existing library.</p>
+ <h3 className="font-bold text-sky-950">Import approved teacher notes</h3><p className="text-xs text-slate-600">School material only. Competitive exam drafts remain in the review workspace until exam-specific publication is connected. Prepare a Word source from the approved snapshot. Nothing is uploaded or published until you explicitly select Upload Material. Conversion and preview use the existing library.</p>
  {loading&&<p role="status">Loading approved submissions…</p>}{error&&<p role="alert">{error}</p>}
  <label className="block text-sm">Approved submission<select className="mt-1 w-full rounded border bg-white p-2" disabled={disabled||loading} value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Choose approved notes</option>{rows.map(r=><option key={r.id} value={r.id}>Class {r.class_level} · {r.subject} · {r.title}</option>)}</select></label>
  {row&&<div className="max-h-48 overflow-auto whitespace-pre-wrap break-words rounded border bg-white p-2 text-sm">{row.notes}</div>}
