@@ -2,6 +2,708 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-b5089c8ae05b794baf8280e6",
+    "date": "2026-12-08",
+    "category": "Economy",
+    "title": {
+      "en": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 08, 2026",
+      "hi": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 08, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64147",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64147"
+    }
+  },
+  {
+    "id": "rbi-en-6d3f7a1f2ecc6effe6158e16",
+    "date": "2026-12-08",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 07, 2026",
+      "hi": "Money Market Operations as on December 07, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64146",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64146"
+    }
+  },
+  {
+    "id": "rbi-en-4862d3cdbd522088c7377aee",
+    "date": "2026-12-08",
+    "category": "Economy",
+    "title": {
+      "en": "Result of Yield/Price Based Auction of State Government Securities",
+      "hi": "Result of Yield/Price Based Auction of State Government Securities"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64148",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64148"
+    }
+  },
+  {
+    "id": "rbi-en-0d1f179f2520fcbc82ecaee1",
+    "date": "2026-12-08",
+    "category": "Economy",
+    "title": {
+      "en": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Mogaveera Co-operative Bank Ltd., Bombay – Extension of Period",
+      "hi": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Mogaveera Co-operative Bank Ltd., Bombay – Extension of Period"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64149",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64149"
+    }
+  },
+  {
+    "id": "pib-2346985",
+    "date": "2026-12-08",
+    "category": "Government Schemes",
+    "title": {
+      "en": "पीएम-सेतु के अंतर्गत आईटीआई के आधुनिकीकरण के लिए स्वीकृत निवेश योजनाओं का आंकड़ा 5,400 करोड़ रुपये के पार; राष्ट्रीय संचालन समिति ने 1,769 करोड़ रुपये की आठ नई रणनीतिक निवेश योजनाओं को स्वीकृति दी",
+      "hi": "पीएम-सेतु के अंतर्गत आईटीआई के आधुनिकीकरण के लिए स्वीकृत निवेश योजनाओं का आंकड़ा 5,400 करोड़ रुपये के पार; राष्ट्रीय संचालन समिति ने 1,769 करोड़ रुपये की आठ नई रणनीतिक निवेश योजनाओं को स्वीकृति दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346985",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346985"
+    }
+  },
+  {
+    "id": "pib-2346971",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "CURTAIN RAISER, COMBINED GRADUATION PARADE AT AIR FORCE ACADEMY, DUNDIGAL ON 12 DECEMBER 2026",
+      "hi": "CURTAIN RAISER, COMBINED GRADUATION PARADE AT AIR FORCE ACADEMY, DUNDIGAL ON 12 DECEMBER 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346971",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346971"
+    }
+  },
+  {
+    "id": "pib-2346960",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "मुख्य श्रम आयुक्त (केंद्रीय) ने श्रम संहिताओं के प्रभावी कार्यान्वयन और अनुषंगी कंपनियों में श्रम अनुपालन को सुदृढ़ करने के लिए कोल इंडिया लिमिटेड के साथ बैठक की",
+      "hi": "मुख्य श्रम आयुक्त (केंद्रीय) ने श्रम संहिताओं के प्रभावी कार्यान्वयन और अनुषंगी कंपनियों में श्रम अनुपालन को सुदृढ़ करने के लिए कोल इंडिया लिमिटेड के साथ बैठक की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346960",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346960"
+    }
+  },
+  {
+    "id": "pib-2346956",
+    "date": "2026-12-08",
+    "category": "Important Days",
+    "title": {
+      "en": "अंतरराष्ट्रीय नागरिक उड्डयन दिवस पर मुख्य श्रम आयुक्त (केंद्रीय) के क्षेत्रीय अधिकारियों ने जीएमआर एयरो टावर्स में प्रौद्योगिकी आधारित हवाई अड्डा संचालन का प्रत्यक्ष अनुभव प्राप्त किया",
+      "hi": "अंतरराष्ट्रीय नागरिक उड्डयन दिवस पर मुख्य श्रम आयुक्त (केंद्रीय) के क्षेत्रीय अधिकारियों ने जीएमआर एयरो टावर्स में प्रौद्योगिकी आधारित हवाई अड्डा संचालन का प्रत्यक्ष अनुभव प्राप्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346956",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346956"
+    }
+  },
+  {
+    "id": "pib-2346954",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "PM-SETU Crosses ₹5,400 Crore in Approved Investment Plans for ITI Modernisation; Eight New Strategic Investment Plans Worth ₹1,769 Crore Cleared in National Steering Committee",
+      "hi": "PM-SETU Crosses ₹5,400 Crore in Approved Investment Plans for ITI Modernisation; Eight New Strategic Investment Plans Worth ₹1,769 Crore Cleared in National Steering Committee"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346954",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346954"
+    }
+  },
+  {
+    "id": "pib-2346933",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने साहस, शौर्य और दृढ़ता के महत्व को दर्शाने वाले संस्कृत सुभाषित को साझा किया",
+      "hi": "प्रधानमंत्री ने साहस, शौर्य और दृढ़ता के महत्व को दर्शाने वाले संस्कृत सुभाषित को साझा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346933",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346933"
+    }
+  },
+  {
+    "id": "pib-2346911",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री 10 से 17 दिसंबर, 2026 के दौरान चेक गणराज्य, कनाडा, अमरीका और बेल्जियम की यात्रा करेंगे",
+      "hi": "प्रधानमंत्री 10 से 17 दिसंबर, 2026 के दौरान चेक गणराज्य, कनाडा, अमरीका और बेल्जियम की यात्रा करेंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346911",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346911"
+    }
+  },
+  {
+    "id": "pib-2346907",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "टीटीबी-डीएसटी ने अगली पीढ़ी की मेटल थ्री-डी प्रिंटिंग तकनीक को आगे बढ़ाने के लिए थिंकमेटल के साथ 6.7 करोड़ रुपये के अनुसंधान, विकास और नवाचार सहयोग का समझौता किया है",
+      "hi": "टीटीबी-डीएसटी ने अगली पीढ़ी की मेटल थ्री-डी प्रिंटिंग तकनीक को आगे बढ़ाने के लिए थिंकमेटल के साथ 6.7 करोड़ रुपये के अनुसंधान, विकास और नवाचार सहयोग का समझौता किया है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346907",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346907"
+    }
+  },
+  {
+    "id": "pib-2346886",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Chief Labour Commissioner (Central) engages with Coal India Limited to strengthen implementation of Labour Codes and enhance labour compliance across subsidiaries",
+      "hi": "Chief Labour Commissioner (Central) engages with Coal India Limited to strengthen implementation of Labour Codes and enhance labour compliance across subsidiaries"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346886",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346886"
+    }
+  },
+  {
+    "id": "pib-2346876",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares Sanskrit Subhashitam emphasising the importance of courage, valour and steadfastness",
+      "hi": "Prime Minister shares Sanskrit Subhashitam emphasising the importance of courage, valour and steadfastness"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346876",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346876"
+    }
+  },
+  {
+    "id": "pib-2346874",
+    "date": "2026-12-08",
+    "category": "Education & Science",
+    "title": {
+      "en": "TDB-DST signs agreement with ThinkMetal for ₹6.7 crore RDI support to advance next-generation metal 3D printing technology",
+      "hi": "TDB-DST signs agreement with ThinkMetal for ₹6.7 crore RDI support to advance next-generation metal 3D printing technology"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346874",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346874"
+    }
+  },
+  {
+    "id": "pib-2346869",
+    "date": "2026-12-08",
+    "category": "Important Days",
+    "title": {
+      "en": "Chief Labour Commissioner (Central) Field Officers Get First-Hand Exposure to Technology-Driven Airport Operations at GMR Aero Towers on International Civil Aviation Day",
+      "hi": "Chief Labour Commissioner (Central) Field Officers Get First-Hand Exposure to Technology-Driven Airport Operations at GMR Aero Towers on International Civil Aviation Day"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346869",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346869"
+    }
+  },
+  {
+    "id": "pib-2346862",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Visit of Prime Minister to the Czech Republic, Canada, the United States of America and Belgium (10-17 December 2026)",
+      "hi": "Visit of Prime Minister to the Czech Republic, Canada, the United States of America and Belgium (10-17 December 2026)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346862",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346862"
+    }
+  },
+  {
+    "id": "air-en-da3b0008284e9b1669b126d3",
+    "date": "2026-12-08",
+    "category": "International",
+    "title": {
+      "en": "2 hours ago | International 152 US President Trump warns government shutdown could force withdrawal of troops from overseas bases",
+      "hi": "2 hours ago | International 152 US President Trump warns government shutdown could force withdrawal of troops from overseas bases"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-president-trump-warns-government-shutdown-could-force-withdrawal-of-troops-from-overseas-bases/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-president-trump-warns-government-shutdown-could-force-withdrawal-of-troops-from-overseas-bases/"
+    }
+  },
+  {
+    "id": "air-en-cd9aa284cf566e9684b8125f",
+    "date": "2026-12-08",
+    "category": "Sports",
+    "title": {
+      "en": "Jammu and Kashmir win fifth Indian Deaf Cricket Association National Championship in New Delhi 2 hours ago 39",
+      "hi": "Jammu and Kashmir win fifth Indian Deaf Cricket Association National Championship in New Delhi 2 hours ago 39"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/jammu-and-kashmir-win-fifth-indian-deaf-cricket-association-national-championship-in-new-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/jammu-and-kashmir-win-fifth-indian-deaf-cricket-association-national-championship-in-new-delhi/"
+    }
+  },
+  {
+    "id": "air-en-b1c70f0822b2245667cae5bc",
+    "date": "2026-12-08",
+    "category": "Sports",
+    "title": {
+      "en": "Gukesh defeats Sindarov in Game 11 of World Chess Championship 2026 8 hours ago 224",
+      "hi": "Gukesh defeats Sindarov in Game 11 of World Chess Championship 2026 8 hours ago 224"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/gukesh-defeats-sindarov-in-game-11-of-world-chess-championship-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/gukesh-defeats-sindarov-in-game-11-of-world-chess-championship-2026/"
+    }
+  },
+  {
+    "id": "air-en-b1ae43f26995f84f761d96a1",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "PM Modi to address Sadhbhavna Rally in Punjab’s Moga today",
+      "hi": "PM Modi to address Sadhbhavna Rally in Punjab’s Moga today"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-address-sadhbhavna-rally-in-punjabs-moga-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-address-sadhbhavna-rally-in-punjabs-moga-today/"
+    }
+  },
+  {
+    "id": "air-en-7f3ca9ceb1d793f9cbe81d9b",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Indian Navy commissions second indigenously built Diving Support Craft DSC A21 in Mumbai",
+      "hi": "Indian Navy commissions second indigenously built Diving Support Craft DSC A21 in Mumbai"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-navy-commissions-second-indigenously-built-diving-support-craft-dsc-a21-in-mumbai/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-navy-commissions-second-indigenously-built-diving-support-craft-dsc-a21-in-mumbai/"
+    }
+  },
+  {
+    "id": "air-en-7b5faf1dd261385bd61e4eca",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Three security personnel killed, four injured in Pakistani airstrikes in Afghanistan’s Nimroz province",
+      "hi": "Three security personnel killed, four injured in Pakistani airstrikes in Afghanistan’s Nimroz province"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/three-security-personnel-killed-four-injured-in-pakistani-airstrikes-in-afghanistans-nimroz-province/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/three-security-personnel-killed-four-injured-in-pakistani-airstrikes-in-afghanistans-nimroz-province/"
+    }
+  },
+  {
+    "id": "air-en-527596af955b2831430cbe63",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "India joins UN Group of Friends for Freedom of Navigation as core member",
+      "hi": "India joins UN Group of Friends for Freedom of Navigation as core member"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-joins-un-group-of-friends-for-freedom-of-navigation-as-core-member/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-joins-un-group-of-friends-for-freedom-of-navigation-as-core-member/"
+    }
+  },
+  {
+    "id": "air-en-4b9fe4a7353d28dea279218e",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "2 hours ago | National 43 Minimum temperature likely to dip by 2-4°C in northwest India next two days, predicts IMD",
+      "hi": "2 hours ago | National 43 Minimum temperature likely to dip by 2-4°C in northwest India next two days, predicts IMD"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-forecasts-dense-fog-over-haryana-chandigarh-delhi-odisha-and-punjab-tomorrow/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-forecasts-dense-fog-over-haryana-chandigarh-delhi-odisha-and-punjab-tomorrow/"
+    }
+  },
+  {
+    "id": "air-en-3e4088700f586db008c1dba6",
+    "date": "2026-12-08",
+    "category": "International",
+    "title": {
+      "en": "2 hours ago | International 55 NASA releases first images of distant galaxies captured by Nancy Grace Roman Space Telescope",
+      "hi": "2 hours ago | International 55 NASA releases first images of distant galaxies captured by Nancy Grace Roman Space Telescope"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nasa-releases-first-images-of-distant-galaxies-captured-by-nancy-grace-roman-space-telescope/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nasa-releases-first-images-of-distant-galaxies-captured-by-nancy-grace-roman-space-telescope/"
+    }
+  },
+  {
+    "id": "air-en-3b6691b8d6b8efd88cd437b7",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Piyush Goyal says women’s reservation will strengthen political empowerment",
+      "hi": "Union Minister Piyush Goyal says women’s reservation will strengthen political empowerment"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-piyush-goyal-says-womens-reservation-will-strengthen-political-empowerment/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-piyush-goyal-says-womens-reservation-will-strengthen-political-empowerment/"
+    }
+  },
+  {
     "id": "rbi-en-d33e5403bb210004d40fcc06",
     "date": "2026-12-07",
     "category": "Economy",
@@ -337,6 +1039,136 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64141"
+    }
+  },
+  {
+    "id": "pib-2346978",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "श्रम संवाद: महाराष्ट्र के नंदुरबार और धुले क्षेत्र में श्रम संहिताओं पर क्षेत्रीय क्षमता विकास एवं जागरूकता कार्यक्रम आयोजित",
+      "hi": "श्रम संवाद: महाराष्ट्र के नंदुरबार और धुले क्षेत्र में श्रम संहिताओं पर क्षेत्रीय क्षमता विकास एवं जागरूकता कार्यक्रम आयोजित"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346978",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346978"
+    }
+  },
+  {
+    "id": "pib-2346922",
+    "date": "2026-12-07",
+    "category": "Education & Science",
+    "title": {
+      "en": "सीएसआईआर-सीआरआरआई ने विशाखापत्तनम में राष्ट्रीय सड़क विज्ञान लाने के लिए जीवीएमसी और वीएमआरडीए के साथ समझौता ज्ञापनों पर हस्ताक्षर किए",
+      "hi": "सीएसआईआर-सीआरआरआई ने विशाखापत्तनम में राष्ट्रीय सड़क विज्ञान लाने के लिए जीवीएमसी और वीएमआरडीए के साथ समझौता ज्ञापनों पर हस्ताक्षर किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346922",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346922"
+    }
+  },
+  {
+    "id": "pib-2346894",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "Shram Samvad: Nandurbar and Dhule Region Level Capacity-Building and Awareness Programme on Labour Codes in Maharashtra on December 7",
+      "hi": "Shram Samvad: Nandurbar and Dhule Region Level Capacity-Building and Awareness Programme on Labour Codes in Maharashtra on December 7"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346894",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346894"
+    }
+  },
+  {
+    "id": "pib-2346841",
+    "date": "2026-12-07",
+    "category": "Economy",
+    "title": {
+      "en": "वाणिज्य और उद्योग मंत्री श्री पीयूष गोयल ने आईआईएफटी के स्नातकों से आग्रह किया कि वे वैश्विक व्यापार विशेषज्ञता का लाभ उठाकर भारत के व्यापारिक संबंधों को मजबूत करें",
+      "hi": "वाणिज्य और उद्योग मंत्री श्री पीयूष गोयल ने आईआईएफटी के स्नातकों से आग्रह किया कि वे वैश्विक व्यापार विशेषज्ञता का लाभ उठाकर भारत के व्यापारिक संबंधों को मजबूत करें"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346841",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346841"
+    }
+  },
+  {
+    "id": "pib-2346840",
+    "date": "2026-12-07",
+    "category": "National",
+    "title": {
+      "en": "श्रम एवं रोजगार मंत्रालय ने लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की भारत की ऐतिहासिक उपलब्धि का उत्सव मनाया",
+      "hi": "श्रम एवं रोजगार मंत्रालय ने लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की भारत की ऐतिहासिक उपलब्धि का उत्सव मनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346840",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346840"
     }
   },
   {
@@ -3437,6 +4269,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-clinch-five-silver-and-two-bronze-medals-on-final-day-of-asian-rowing-championship/"
+    }
+  },
+  {
+    "id": "pib-2346970",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "पीडीयूएनएएसएस और आईसी सेंटर फॉर गवर्नेंस ने ईपीएफओ के वरिष्ठ अधिकारियों के लिए ‘लोक सेवा में नैतिकता’ विषय पर पांच दिवसीय कार्यक्रम आयोजित किया",
+      "hi": "पीडीयूएनएएसएस और आईसी सेंटर फॉर गवर्नेंस ने ईपीएफओ के वरिष्ठ अधिकारियों के लिए ‘लोक सेवा में नैतिकता’ विषय पर पांच दिवसीय कार्यक्रम आयोजित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346970",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346970"
+    }
+  },
+  {
+    "id": "pib-2346910",
+    "date": "2026-12-06",
+    "category": "National",
+    "title": {
+      "en": "PDUNASS and IC Centre for Governance organise five-day programme on “Ethics in Public Service” for senior EPFO officers",
+      "hi": "PDUNASS and IC Centre for Governance organise five-day programme on “Ethics in Public Service” for senior EPFO officers"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346910",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346910"
     }
   },
   {
@@ -9820,6 +10704,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2346965",
+    "date": "2026-12-03",
+    "category": "National",
+    "title": {
+      "en": "श्रम संवाद: श्रम संहिताओं पर चंद्रपुर जिला स्तरीय क्षमता निर्माण एवं जागरूकता कार्यक्रम",
+      "hi": "श्रम संवाद: श्रम संहिताओं पर चंद्रपुर जिला स्तरीय क्षमता निर्माण एवं जागरूकता कार्यक्रम"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346965",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346965"
+    }
+  },
+  {
+    "id": "pib-2346899",
+    "date": "2026-12-03",
+    "category": "National",
+    "title": {
+      "en": "Shram Samvad: Chandrapur District Level Capacity-Building and Awareness Programme on Labour Codes",
+      "hi": "Shram Samvad: Chandrapur District Level Capacity-Building and Awareness Programme on Labour Codes"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346899",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346899"
+    }
+  },
+  {
     "id": "pib-2345592",
     "date": "2026-12-03",
     "category": "National",
@@ -12273,6 +13209,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2345006",
       "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2345023"
+    }
+  },
+  {
+    "id": "pib-2346995",
+    "date": "2026-12-02",
+    "category": "National",
+    "title": {
+      "en": "श्रम संवाद: श्रम संहिताओं पर अमरावती जिला स्तरीय क्षमता विकास एवं जागरूकता कार्यक्रम",
+      "hi": "श्रम संवाद: श्रम संहिताओं पर अमरावती जिला स्तरीय क्षमता विकास एवं जागरूकता कार्यक्रम"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346995",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346995"
+    }
+  },
+  {
+    "id": "pib-2346915",
+    "date": "2026-12-02",
+    "category": "National",
+    "title": {
+      "en": "Shram Samvad: Amravati District Level Capacity-Building and Awareness Programme on Labour Codes",
+      "hi": "Shram Samvad: Amravati District Level Capacity-Building and Awareness Programme on Labour Codes"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346915",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2346915"
     }
   },
   {
