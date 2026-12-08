@@ -194,7 +194,11 @@ internal fun AndroidUpdatePanel(updates: AndroidUpdates) {
                         TextButton(onClick = { scope.launch { updates.prepare(manual = true, retry = true) } }, modifier = Modifier.fillMaxWidth()) { Text("Retry using mobile data") }
                     }
                     ApkTransferState.OFFLINE -> Text("No internet. Waiting for Wi-Fi.")
-                    ApkTransferState.INCOMPATIBLE -> Text("This APK does not match the installed app signing certificate or version. Contact KSOL support; do not uninstall or delete your data.", color = MaterialTheme.colorScheme.error)
+                    ApkTransferState.INCOMPATIBLE -> {
+                        Text("APK checksum, signing certificate or version could not be verified. Do not uninstall or delete your data.", color = MaterialTheme.colorScheme.error)
+                        OutlinedButton(onClick = { scope.launch { updates.prepare(retry = true) } }, modifier = Modifier.fillMaxWidth()) { Text("Re-download on Wi-Fi only") }
+                        TextButton(onClick = { scope.launch { updates.prepare(manual = true, retry = true) } }, modifier = Modifier.fillMaxWidth()) { Text("Re-download using mobile data") }
+                    }
                     null -> Text("Preparing update…")
                 }
                 if (updates.transferMessage.isNotBlank()) Text(updates.transferMessage, style = MaterialTheme.typography.bodySmall)

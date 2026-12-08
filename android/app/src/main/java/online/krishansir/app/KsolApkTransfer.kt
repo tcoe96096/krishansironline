@@ -18,23 +18,42 @@ import kotlinx.coroutines.sync.withLock
 import online.krishansir.shared.AndroidApkTransfer
 import online.krishansir.shared.ApkTransferState
 import java.io.File
+import java.security.MessageDigest
 
 internal class KsolApkTransfer(private val context: Context, private val installedCode: Int) : AndroidApkTransfer {
     private val manager = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
     private val connectivity = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
     private val prefs = context.getSharedPreferences("ksol_apk_transfer", Context.MODE_PRIVATE)
     private val lock = Mutex()
-    private var verifiedFile: Triple<Int, Long, Long>? = null
+    private data class VerifiedFiles(val code: Int, val apkSize: Long, val apkModified: Long,
+        val checksumSize: Long, val checksumModified: Long)
+    private var verifiedFile: VerifiedFiles? = null
     private val dir get() = File(requireNotNull(context.getExternalFilesDir(null)), "updates")
     private fun apk(code: Int) = File(dir, "KSOL-$code.apk")
     private fun recordCode() = prefs.getInt("code", 0)
+    private fun checksum(code: Int) = File(dir, "KSOL-$code.apk.sha256")
     private fun recordId() = prefs.getLong("id", -1L)
+    private fun checksumId() = prefs.getLong("checksum_id", -1L)
+    private fun status(id: Long): Int = manager.query(DownloadManager.Query().setFilterById(id)).use { cursor ->
+        if (cursor != null && cursor.moveToFirst()) cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+        else DownloadManager.STATUS_FAILED
+    }
+    private fun stamp(code: Int): VerifiedFiles {
+        val file = apk(code)
+        val digest = checksum(code)
+        return VerifiedFiles(code, file.length(), file.lastModified(), digest.length(), digest.lastModified())
+    }
     private fun clearRecord() {
         verifiedFile = null
         val code = recordCode()
         val id = recordId()
+        val digestId = checksumId()
         if (id >= 0) runCatching { manager.remove(id) }
-        if (code > 0) runCatching { apk(code).delete() }
+        if (digestId >= 0) runCatching { manager.remove(digestId) }
+        if (code > 0) {
+            runCatching { apk(code).delete() }
+            runCatching { checksum(code).delete() }
+        }
         prefs.edit().clear().commit()
     }
 
@@ -43,7 +62,7 @@ internal class KsolApkTransfer(private val context: Context, private val install
         runCatching {
             if (recordCode() in 1..installedCode) clearRecord()
             dir.listFiles()?.forEach { file ->
-                val code = Regex("^KSOL-([0-9]+)[.]apk$").matchEntire(file.name)?.groupValues?.get(1)?.toIntOrNull()
+                val code = Regex("^KSOL-([0-9]+)[.]apk([.]sha256)?$").matchEntire(file.name)?.groupValues?.get(1)?.toIntOrNull()
                 if (code != null && code <= installedCode && file.isFile) file.delete()
             }
         }
@@ -70,10 +89,44 @@ internal class KsolApkTransfer(private val context: Context, private val install
         return signatures.orEmpty().map { it.toCharsString() }.toSet()
     }
 
+    private fun matchesChecksum(code: Int): Boolean {
+        val digestFile = checksum(code)
+        val file = apk(code)
+        if (!digestFile.isFile || digestFile.length() !in 1L..256L ||
+            !file.isFile || file.length() !in 1L..536870912L) return false
+        val raw = digestFile.inputStream().use { input ->
+            val buffer = ByteArray(257)
+            var n = 0
+            while (n < buffer.size) {
+                val read = input.read(buffer, n, buffer.size - n)
+                if (read < 0) break
+                n += read
+            }
+            if (n == buffer.size) return false
+            String(buffer, 0, n, Charsets.US_ASCII)
+        }
+        val expected = Regex("^([a-fA-F0-9]{64})  KSOL[.]apk\\r?\\n?$")
+            .matchEntire(raw)?.groupValues?.get(1)?.lowercase() ?: return false
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buffer = ByteArray(65536)
+            var total = 0L
+            while (true) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                total += read
+                if (total > 536870912L) return false
+                digest.update(buffer, 0, read)
+            }
+        }
+        val actual = digest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
+        return actual == expected
+    }
+
     @Suppress("DEPRECATION")
     private fun verify(code: Int): Boolean {
         val file = apk(code)
-        if (!file.isFile || file.length() <= 0) return false
+        if (!matchesChecksum(code)) return false
         val pm = context.packageManager
         val flags = if (Build.VERSION.SDK_INT >= 28) PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES
         val archive = pm.getPackageArchiveInfo(file.absolutePath, flags) ?: return false
@@ -87,21 +140,20 @@ internal class KsolApkTransfer(private val context: Context, private val install
         lock.withLock {
             if (!official(code, url)) return@withLock ApkTransferState.FAILED
             val (online, wifi) = network()
-            if (recordCode() != 0 && recordCode() != code) clearRecord()
-            if (recordId() >= 0) {
-                val status = manager.query(DownloadManager.Query().setFilterById(recordId())).use { cursor ->
-                    if (cursor != null && cursor.moveToFirst()) cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)) else DownloadManager.STATUS_FAILED
-                }
-                if (status == DownloadManager.STATUS_SUCCESSFUL) {
-                    val file = apk(code)
-                    val stamp = Triple(code, file.length(), file.lastModified())
-                    if (file.isFile && verifiedFile == stamp) return@withLock ApkTransferState.READY
-                    if (verify(code)) {
-                        verifiedFile = stamp
+            if (recordCode() != 0 && (recordCode() != code || recordId() < 0 || checksumId() < 0)) clearRecord()
+            if (recordId() >= 0 && checksumId() >= 0) {
+                val status = status(recordId())
+                val digestStatus = status(checksumId())
+                if (status == DownloadManager.STATUS_SUCCESSFUL && digestStatus == DownloadManager.STATUS_SUCCESSFUL) {
+                    val currentStamp = stamp(code)
+                    if (apk(code).isFile && checksum(code).isFile && verifiedFile == currentStamp) return@withLock ApkTransferState.READY
+                    if (verify(code) && stamp(code) == currentStamp) {
+                        verifiedFile = currentStamp
                         return@withLock ApkTransferState.READY
                     }
-                    return@withLock ApkTransferState.INCOMPATIBLE
-                } else if (status == DownloadManager.STATUS_FAILED) {
+                    if (!retry && !allowMobileData) return@withLock ApkTransferState.INCOMPATIBLE
+                    clearRecord()
+                } else if (status == DownloadManager.STATUS_FAILED || digestStatus == DownloadManager.STATUS_FAILED) {
                     if (!retry && !allowMobileData) return@withLock ApkTransferState.FAILED
                     clearRecord()
                 } else if (allowMobileData && !wifi && !prefs.getBoolean("mobile", false)) {
@@ -117,23 +169,37 @@ internal class KsolApkTransfer(private val context: Context, private val install
             if (!wifi && !allowMobileData) return@withLock ApkTransferState.WAITING_WIFI
             dir.mkdirs()
             apk(code).delete()
-            val request = DownloadManager.Request(Uri.parse(url))
+            checksum(code).delete()
+            fun request(link: String, name: String, mime: String) = DownloadManager.Request(Uri.parse(link))
                 .setTitle("KSOL app update")
-                .setDescription("Downloading official APK")
-                .setMimeType("application/vnd.android.package-archive")
+                .setDescription("Downloading official release files")
+                .setMimeType(mime)
                 .setAllowedOverMetered(allowMobileData)
                 .setAllowedOverRoaming(false)
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
-                .setDestinationInExternalFilesDir(context, null, "updates/KSOL-$code.apk")
-            if (!allowMobileData) request.setAllowedNetworkTypes(DownloadManager.Request.NETWORK_WIFI)
-            val id = manager.enqueue(request)
-            prefs.edit().putInt("code", code).putLong("id", id).putBoolean("mobile", allowMobileData).commit()
-            ApkTransferState.DOWNLOADING
+                .setDestinationInExternalFilesDir(context, null, "updates/" + name)
+                .apply { if (!allowMobileData) setAllowedNetworkTypes(DownloadManager.Request.NETWORK_WIFI) }
+            var id = -1L
+            var digestId = -1L
+            try {
+                id = manager.enqueue(request(url, "KSOL-$code.apk", "application/vnd.android.package-archive"))
+                digestId = manager.enqueue(request("$url.sha256", "KSOL-$code.apk.sha256", "text/plain"))
+                check(prefs.edit().putInt("code", code).putLong("id", id).putLong("checksum_id", digestId)
+                    .putBoolean("mobile", allowMobileData).commit())
+                ApkTransferState.DOWNLOADING
+            } catch (_: Exception) {
+                if (id >= 0) runCatching { manager.remove(id) }
+                if (digestId >= 0) runCatching { manager.remove(digestId) }
+                clearRecord()
+                ApkTransferState.FAILED
+            }
         }
     }
 
     override suspend fun install(code: Int): String {
-        val verified = withContext(Dispatchers.IO) { lock.withLock { recordCode() == code && verify(code) } }
+        val verified = withContext(Dispatchers.IO) { lock.withLock { recordCode() == code && recordId() >= 0 && checksumId() >= 0 &&
+            status(recordId()) == DownloadManager.STATUS_SUCCESSFUL && status(checksumId()) == DownloadManager.STATUS_SUCCESSFUL &&
+            verify(code) } }
         if (!verified) return "APK verification failed. The existing app was not changed."
         return withContext(Dispatchers.Main) {
             if (Build.VERSION.SDK_INT >= 26 && !context.packageManager.canRequestPackageInstalls()) {
