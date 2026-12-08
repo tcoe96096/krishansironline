@@ -38,7 +38,10 @@ export function AdminCurrentAffairsAutomation({demoMode=false}:{demoMode?:boolea
   const sortedDates=[...dates].sort();
   return {oldest:sortedDates[0]||'',latest:sortedDates[sortedDates.length-1]||'',days:dates.size,categories:categories.size,records:unique.size,bilingual:editions.filter(x=>x.languages.size===2).length,details:editions.filter(x=>x.details.size>0).length,months:[...months].sort(([a],[b])=>a.localeCompare(b))};
  },[]);
- const latest=coverage.latest;
+ const bundleLatest=[coverage.latest,...DAILY_AFFAIRS.map(item=>item.date)].sort().at(-1)||'';
+ const [published,setPublished]=React.useState<{latestSourceDate:string|null;automaticCount:number;reviewedCount:number}|null>(null);
+ const [publishError,setPublishError]=React.useState('');
+ const latest=published?.latestSourceDate??bundleLatest;
  const [runs,setRuns]=React.useState<WorkflowRun[]>([]);
  const [workflowState,setWorkflowState]=React.useState('');
  const [checking,setChecking]=React.useState(false);
@@ -49,7 +52,8 @@ export function AdminCurrentAffairsAutomation({demoMode=false}:{demoMode?:boolea
  const [notice,setNotice]=React.useState('');
  const [requestedAt,setRequestedAt]=React.useState(0);
  const today=istDate(new Date());
- const fresh=latest===today;
+ const fresh=published?.latestSourceDate===today;
+ const bundleBehind=Boolean(published&&(published.latestSourceDate!==bundleLatest||published.automaticCount!==AUTOMATIC_AFFAIRS.length||published.reviewedCount!==DAILY_AFFAIRS.length));
  const latestRun=runs[0];
  const activeRun=runs.find(run=>run.status!=='completed');
  const lastSuccess=runs.find(run=>outcome(run)==='success');
@@ -73,6 +77,19 @@ export function AdminCurrentAffairsAutomation({demoMode=false}:{demoMode?:boolea
  },[demoMode,refresh]);
  React.useEffect(()=>{
   if(demoMode)return;
+  const controller=new AbortController();
+  let active=true;
+  const timeout=window.setTimeout(()=>controller.abort(),10000);
+  void fetch('/current-affairs-edition.json?t='+Date.now(),{cache:'no-store',credentials:'omit',signal:controller.signal}).then(async response=>{
+   if(!response.ok)throw new Error('Published metadata unavailable (HTTP '+response.status+').');
+   const data=await response.json();
+   if(!(data.latestSourceDate===null||typeof data.latestSourceDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(data.latestSourceDate))||!Number.isSafeInteger(data.automaticCount)||!Number.isSafeInteger(data.reviewedCount))throw new Error('Invalid published metadata.');
+   if(active){setPublished(data);setPublishError('');}
+  }).catch(()=>{if(active){setPublished(null);setPublishError('Live edition verification unavailable. Showing loaded website data only.');}}).finally(()=>window.clearTimeout(timeout));
+  return()=>{active=false;window.clearTimeout(timeout);controller.abort();};
+ },[demoMode,refresh]);
+ React.useEffect(()=>{
+  if(demoMode)return;
   const timer=window.setInterval(()=>setRefresh(n=>n+1),activeRun||pendingRequest?20000:60000);
   return()=>window.clearInterval(timer);
  },[demoMode,Boolean(activeRun),pendingRequest]);
@@ -91,8 +108,8 @@ export function AdminCurrentAffairsAutomation({demoMode=false}:{demoMode?:boolea
   finally{setDispatching(false);setRefresh(n=>n+1);}
  };
  const metrics=[
-  ['Independent official records',AUTOMATIC_AFFAIRS.length],
-  ['Reviewed current affairs',DAILY_AFFAIRS.length],
+  ['Independent official records',published?.automaticCount??AUTOMATIC_AFFAIRS.length],
+  ['Reviewed current affairs',published?.reviewedCount??DAILY_AFFAIRS.length],
   ['Automatic practice questions',AUTOMATIC_QUESTIONS.length],
   ['Static GK questions',GK_ENTRIES.length+OBSERVANCE_GK.length],
  ];
@@ -104,16 +121,19 @@ export function AdminCurrentAffairsAutomation({demoMode=false}:{demoMode?:boolea
   {!demoMode&&<div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-3">
    <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold text-slate-900">Automation control centre</h3><button type="button" disabled={checking} onClick={()=>setRefresh(n=>n+1)} className={linkClass+' disabled:opacity-50'}>{checking?'Checking…':'Refresh status'}</button></div>
    <div className="grid gap-2 sm:grid-cols-2">
-    <div className={'rounded-lg border p-3 '+(fresh?'border-emerald-200 bg-emerald-50':'border-amber-200 bg-amber-50')}><p className="text-xs font-semibold">Published edition (IST)</p><p className="font-bold">{fresh?'Today’s source date available':'Today’s source date not published'}</p><p className="text-xs">Today: {today} · Website: {latest||'No records'}</p></div>
+    <div className={'rounded-lg border p-3 '+(fresh?'border-emerald-200 bg-emerald-50':'border-amber-200 bg-amber-50')}><p className="text-xs font-semibold">Published edition (IST)</p><p className="font-bold">{!published?'Live edition not verified':fresh?'Today’s source date available':'Today’s source date not published'}</p><p className="text-xs">Today: {today} · Website: {latest||'No records'}</p></div>
     <div className={'rounded-lg border p-3 '+(latestRun&&failed(latestRun)?'border-rose-200 bg-rose-50':'border-slate-200 bg-white')}><p className="text-xs font-semibold">Latest GitHub run</p><p className="font-bold">{checkError?'Live status unavailable':latestRun?outcome(latestRun).replaceAll('_',' '):checking?'Checking…':'No run returned'}</p>{latestRun&&<p className="text-xs">{formatAutomationTime(latestRun.updated_at)} · {latestRun.event}</p>}</div>
    </div>
+   {publishError&&<p role="alert" className="text-xs text-amber-800">{publishError}</p>}
+   {published&&<p className="text-xs text-slate-600">Live website verified: {published.automaticCount} automatic records · {published.reviewedCount} reviewed records.</p>}
+   {bundleBehind&&<div className="flex flex-wrap items-center gap-2 text-xs text-amber-900"><span>New website edition is available; reload to load the latest archive and questions.</span><button type="button" className={linkClass} onClick={()=>window.location.reload()}>Reload latest edition</button></div>}
    {checkError&&<p role="alert" className="text-xs text-amber-800">{checkError} Previous run data may be stale. Use GitHub history to verify.</p>}
    {lastSuccess&&<p className="text-xs text-slate-600">Latest successful GitHub run in recent history: {formatAutomationTime(lastSuccess.updated_at)}</p>}
    <div className="flex flex-wrap gap-2"><button type="button" onClick={()=>void dispatch()} disabled={dispatching||Boolean(activeRun)||pendingRequest||Boolean(workflowState&&workflowState!=='active')} className="rounded-lg bg-sky-800 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{dispatching?'Requesting…':activeRun?'Update running / queued':pendingRequest?'Update requested':latestRun&&failed(latestRun)?'Retry update now':'Update now'}</button>
    {latestRun&&<a href={repo+'/actions/runs/'+latestRun.id} target="_blank" rel="noopener noreferrer" className={linkClass}>Latest run / error logs ↗</a>}</div>
    {notice&&<p role="status" className="text-sm font-semibold text-slate-800">{notice}</p>}
    {runs.length>0&&<details><summary className="cursor-pointer text-sm font-bold">Recent automation history ({runs.length})</summary><div className="mt-2 space-y-1">{runs.map(run=><a key={run.id} href={repo+'/actions/runs/'+run.id} target="_blank" rel="noopener noreferrer" className="flex flex-wrap justify-between gap-2 rounded border bg-white p-2 text-xs"><span>{formatAutomationTime(run.created_at)} · {run.event}</span><strong className={failed(run)?'text-rose-700':outcome(run)==='success'?'text-emerald-700':'text-slate-700'}>{outcome(run).replaceAll('_',' ')} ↗</strong></a>)}</div></details>}
-   <p className="text-xs text-slate-600">{checkedAt?'Last checked: '+formatAutomationTime(checkedAt)+' · ':''}Automatically checks GitHub every minute (20 seconds during an update). A successful run does not guarantee today’s data has reached the website; reload after Pages publishes.</p>
+   <p className="text-xs text-slate-600">{checkedAt?'Last checked: '+formatAutomationTime(checkedAt)+' · ':''}Automatically checks GitHub every minute (20 seconds during an update). Live website edition is verified independently of the workflow result. Archive detail counts reflect the currently loaded page.</p>
   </div>}
   {!demoMode&&<details open className="rounded-xl border border-slate-200 p-3 space-y-3">
    <summary className="font-bold text-sm cursor-pointer">Archive coverage &amp; content quality</summary>
