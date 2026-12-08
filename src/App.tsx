@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
-import { CompetitiveExamPage, EXAM_CATALOG, DEFAULT_EXAM } from './components/CompetitiveExamPage';
+import { CompetitiveExamPage, usePublicExamCatalog, DEFAULT_EXAM } from './components/CompetitiveExamPage';
 import { FloatingStudentLogin } from './components/FloatingStudentLogin';
 import { AuthModal } from './components/AuthModal';
 import {studentGoogleCallbackPending} from './components/GoogleStudentRegistration';
@@ -671,8 +671,9 @@ const MainApp: React.FC = () => {
     return value && ['6', '7', '8', '9', '10', '11', '12'].includes(value) ? value : undefined;
   };
   const [selectedClassForTests, setSelectedClassForTests] = useState<string | undefined>(readTestClassFilter);
-  const examIds: readonly string[] = EXAM_CATALOG.map(e=>e.id);
-  const readExamFilter = () => { const raw = new URLSearchParams(window.location.search).get('exam'); const value=raw==='tgt-social-science'?'teacher-recruitment':raw; return value && examIds.includes(value) ? value : DEFAULT_EXAM; };
+  const publicExams=usePublicExamCatalog();
+  const examIds: readonly string[] = publicExams.catalog.map(e=>e.id);
+  const readExamFilter = () => { const raw = new URLSearchParams(window.location.search).get('exam'); const value=raw==='tgt-social-science'?'teacher-recruitment':raw; return value && /^[a-z0-9][a-z0-9-]{0,62}$/.test(value) ? value : DEFAULT_EXAM; };
   const [selectedExam, setSelectedExam] = useState(readExamFilter);
   const affairsSections=['daily','weekly','monthly','quarterly','halfyearly','yearly','gk','one','mcq','exam','notes'];
   const readAffairsSection=()=>{const value=new URLSearchParams(window.location.search).get('section');return value&&affairsSections.includes(value)?value:'daily';};
@@ -729,7 +730,7 @@ const MainApp: React.FC = () => {
     if (targetPage === 'tests') setSelectedClassForTests(testExam ? 'Exam: '+testExam : testClass);
     const studentPanel=targetPage==='studentDashboard'&&filterClass&&['overview','study','tests','results','updates','profile','settings'].includes(filterClass)?filterClass:undefined;
     const requestedExam=filterClass==='tgt-social-science'?'teacher-recruitment':filterClass;
-    const examFilter = targetPage === 'exams' && requestedExam && examIds.includes(requestedExam) ? requestedExam : DEFAULT_EXAM;
+    const examFilter = targetPage === 'exams' && requestedExam && examIds.includes(requestedExam) ? requestedExam : (examIds[0]||DEFAULT_EXAM);
     if (targetPage === 'exams') setSelectedExam(examFilter);
     const affairsFilter=targetPage==='affairs'&&filterClass&&affairsSections.includes(filterClass)?filterClass:'daily';
     if(targetPage==='affairs')setSelectedAffairsSection(affairsFilter);
@@ -758,6 +759,7 @@ const MainApp: React.FC = () => {
       {activePage !== 'admin' && activePage !== 'adminPreview' && <Header
         activeSection={activePage}
         siteLogo={siteLogo}
+        examCatalog={publicExams.catalog}
         onNavigate={navigateTo}
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenAuth={() => setIsAuthOpen(true)}
@@ -982,7 +984,7 @@ const MainApp: React.FC = () => {
         )}
 
         {/* ==================== PAGE 3: ONLINE TESTS (ऑनलाइन टेस्ट) ==================== */}
-        {activePage === 'exams' && <CompetitiveExamPage key={selectedExam} examId={selectedExam} language={language} onNavigate={navigateTo} />}
+        {activePage === 'exams' && <CompetitiveExamPage key={selectedExam} examId={selectedExam} language={language} onNavigate={navigateTo} catalog={publicExams.catalog} loading={publicExams.loading} error={publicExams.error} />}
 
         {activePage === 'tests' && (
           <div>

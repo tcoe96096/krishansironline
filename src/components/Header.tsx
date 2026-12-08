@@ -3,11 +3,12 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { Search, Menu, X, Home, Layers, BookOpen, Laptop, Newspaper, Info, Headset, UserRound, GraduationCap, ChevronDown, FileText, Globe, LayoutDashboard, Settings, LogOut } from 'lucide-react';
 import { getPublishedWebsiteConfig } from '../services/siteConfigService';
-import { EXAM_CATALOG } from './CompetitiveExamPage';
+import { EXAM_CATALOG, type PublicExamEntry } from './CompetitiveExamPage';
 
 interface HeaderProps {
   activeSection: string;
   siteLogo?:string|null;
+  examCatalog?:readonly PublicExamEntry[];
   onNavigate: (section: string, panel?: string) => void;
   onOpenSearch: () => void;
   onOpenAuth: () => void;
@@ -16,7 +17,7 @@ interface HeaderProps {
 type NavMenuKind = 'classes'|'exams'|'affairs'|'about'|'support';
 type NavMenuKey = `${NavMenuKind}-${'desktop'|'mobile'}`;
 
-export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpenSearch, onOpenAuth, siteLogo }) => {
+export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpenSearch, onOpenAuth, siteLogo, examCatalog=EXAM_CATALOG }) => {
   const { language, toggleLanguage } = useLanguage();
   const { user, profile, profileLoading, signOut } = useAuth();
   const studentDisplayName = profile?.student_name || user?.user_metadata?.full_name || user?.user_metadata?.name || (profileLoading ? (language === 'en' ? 'Loading…' : 'लोड हो रहा है…') : (language === 'en' ? 'Student' : 'विद्यार्थी'));
@@ -116,7 +117,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     const expanded=examMenu===menuKey;
     const menuId='ksol-'+kind+'-'+mode;
     const Icon=kind==='classes'?BookOpen:kind==='exams'?GraduationCap:kind==='affairs'?Newspaper:kind==='about'?Info:Headset;
-    const catalog=kind==='classes'?classCatalog:kind==='exams'?EXAM_CATALOG:kind==='affairs'?affairsCatalog:kind==='about'?aboutCatalog:supportCatalog;
+    const catalog=kind==='classes'?classCatalog:kind==='exams'?examCatalog:kind==='affairs'?affairsCatalog:kind==='about'?aboutCatalog:supportCatalog;
     const label=kind==='classes'?(en?'Classes':'कक्षाएँ'):kind==='exams'?(en?'Competitive Exams':'प्रतियोगी परीक्षाएँ'):kind==='affairs'?(en?'Current Affairs':'करेंट अफेयर्स'):kind==='about'?(en?'About':'परिचय'):(en?'Support':'सहायता');
     return <div key={kind} ref={expanded?(mobile?mobileExamRef:desktopExamRef):undefined} className={mobile?'relative col-span-2 min-w-0':'relative min-w-0'}>
       <button ref={expanded?(mobile?mobileExamButton:desktopExamButton):undefined} type="button" aria-expanded={expanded} aria-controls={menuId} aria-current={navActive(kind)?'page':undefined} onClick={()=>{setExamMenu(current=>current===menuKey?null:menuKey);setAccountMenuOpen(false);}} className={navClass(kind)+' w-full '+(mobile?'justify-start '+(navActive(kind)?'':'bg-[#481477]'):'whitespace-nowrap !px-2')}><Icon className="h-4 w-4 shrink-0" aria-hidden="true"/><span>{label}</span><ChevronDown className={'ml-auto h-3.5 w-3.5 shrink-0 transition-transform duration-200 motion-reduce:transition-none '+(expanded?'rotate-180':'')} aria-hidden="true"/></button>
