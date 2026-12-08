@@ -15,8 +15,14 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Python for logo conversion
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Prepare approved launcher and in-app logo
-        run: python3 scripts/prepare_mobile_branding.py
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 scripts/prepare_mobile_branding.py
       - name: Configure read-only public website poster source
         env:
           KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
@@ -58,8 +64,14 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Python for logo conversion
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Prepare approved launcher and in-app logo
-        run: python3 scripts/prepare_mobile_branding.py
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 scripts/prepare_mobile_branding.py
       - name: Configure read-only public website poster source
         env:
           KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
