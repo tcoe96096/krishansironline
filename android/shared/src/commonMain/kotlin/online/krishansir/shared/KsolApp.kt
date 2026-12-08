@@ -169,9 +169,21 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
     }
     DisposableEffect(pilotAuth) { onDispose { pilotAuth?.close() } }
     LaunchedEffect(pilotStudent) {
-        if (pilotStudent != null) while (true) {
-            kotlinx.coroutines.delay(1000L)
-            pilotStudent.hasUnexpiredSession()
+        if (pilotStudent != null) {
+            var lastVerified: VerifiedStudentSession? = null
+            var nextCheck: kotlin.time.TimeMark? = null
+            while (true) {
+                kotlinx.coroutines.delay(1000L)
+                val session = pilotStudent.verifiedSession()
+                if (session !== lastVerified) {
+                    lastVerified = session
+                    nextCheck = if (session == null) null else kotlin.time.TimeSource.Monotonic.markNow()
+                }
+                if (session != null && (nextCheck?.elapsedNow()?.inWholeSeconds ?: 0L) >= 60L) {
+                    pilotStudent.refreshIfCurrent(session)
+                    nextCheck = kotlin.time.TimeSource.Monotonic.markNow()
+                }
+            }
         }
     }
     if (!pilotReady) {

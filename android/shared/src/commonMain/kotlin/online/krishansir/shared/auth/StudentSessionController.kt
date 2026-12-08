@@ -178,12 +178,26 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
     /** Explicit server revalidation; failure removes local access before revocation. */
     suspend fun refresh(): Boolean = lock.withLock {
         val current = session ?: return@withLock false
-        try {
-            if (auth.revalidate(current)) true
+        revalidateLocked(current)
+    }
+
+    /** A delayed periodic check cannot revalidate or revoke a replacement account. */
+    suspend fun refreshIfCurrent(expected: VerifiedStudentSession): Boolean = lock.withLock {
+        val current = session ?: return@withLock false
+        if (current !== expected) return@withLock false
+        revalidateLocked(current)
+    }
+
+    private suspend fun revalidateLocked(current: VerifiedStudentSession): Boolean {
+        return try {
+            if (!current.isExpired() && auth.revalidate(current) && !current.isExpired()) true
             else { clearSession(); false }
         } catch (e: CancellationException) {
             clearSession()
             throw e
+        } catch (_: Exception) {
+            clearSession()
+            false
         }
     }
 

@@ -16,8 +16,6 @@ import kotlinx.coroutines.launch
 
 @Composable
 internal fun LoginScreen(student: Boolean, controller: StudentSessionController? = null, browser: GoogleBrowserHandoff? = null) {
-    var identifier by remember { mutableStateOf("") }
-    var message by remember { mutableStateOf("") }
     OutlinedCard(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface)) {
       Column(Modifier.padding(KsolSpace.lg), verticalArrangement = Arrangement.spacedBy(KsolSpace.md)) {
         Text("SECURE ACCOUNT", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
@@ -25,29 +23,17 @@ internal fun LoginScreen(student: Boolean, controller: StudentSessionController?
         if (student && controller != null) {
             BoundStudentLogin(controller,browser)
         } else {
-            Text("Use your existing KSOL account once secure authentication is enabled.")
-            if (student) {
-                OutlinedTextField(value = identifier, onValueChange = { identifier = it; message = "" },
-                    label = { Text("Email or mobile number") }, singleLine = true,
-                    modifier = Modifier.fillMaxWidth())
-                OutlinedButton(onClick = {
-                    message = runCatching { StudentLoginContract.emailFor(identifier) }
-                        .fold({ "Identifier format is valid. No login request was sent." },
-                            { it.message ?: "Invalid identifier." })
-                }, enabled = identifier.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check format") }
-                if (message.isNotEmpty()) Text(message, style = MaterialTheme.typography.bodySmall)
-            }
-            Text("Live authentication is not enabled in this development build.",
-                style = MaterialTheme.typography.bodySmall)
+            Text("Sign in with your existing KSOL account on the official website. Native sign-in is not enabled for this build.", style = MaterialTheme.typography.bodyMedium)
         }
         if (browser == null || controller == null || !student) {
             Text("Native Google sign-in is not enabled yet.", style = MaterialTheme.typography.bodySmall)
             if (student) {
                 val website = LocalUriHandler.current
                 var failed by remember { mutableStateOf(false) }
-                OutlinedButton(onClick = {
+                Button(onClick = {
                     failed = runCatching { website.openUri("https://krishansir.online/student-dashboard/") }.isFailure
-                }, modifier = Modifier.fillMaxWidth()) { Text("Google login on KSOL website ↗") }
+                }, modifier = Modifier.fillMaxWidth()) { Text("Sign in on KSOL website ↗") }
+                Text("Use your existing account or Google login on the website.", style = MaterialTheme.typography.bodySmall)
                 Text("Website login opens in your browser and does not sign in the native app.", style = MaterialTheme.typography.labelSmall)
                 if (failed) Text("Could not open the official website.", color = MaterialTheme.colorScheme.error)
             }
