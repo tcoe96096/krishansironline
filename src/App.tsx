@@ -824,7 +824,7 @@ const MainApp: React.FC = () => {
                     {language==='en'?<>Explore <span className="text-[#173f85]">Competitive Exams</span></>:<>प्रतियोगी <span className="text-[#173f85]">परीक्षाएँ चुनें</span></>}
                   </h2>
                   <div className="mx-auto mt-3 grid max-w-5xl grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-3">
-                    {EXAM_CATALOG.filter((exam,index,catalog)=>!exam.id.startsWith('ugc-net')||index===catalog.findIndex(item=>item.id.startsWith('ugc-net'))).map(exam=>{
+                    {publicExams.catalog.filter((exam,index,catalog)=>!exam.id.startsWith('ugc-net')||index===catalog.findIndex(item=>item.id.startsWith('ugc-net'))).map(exam=>{
                       const isNet=exam.id.startsWith('ugc-net');
                       const appearance=exam.id==='htet'?{Icon:GraduationCap,tone:'bg-blue-700',ring:'bg-blue-100',name:'HTET',detail:'PRT / TGT / PGT',detailHi:'PRT / TGT / PGT'}:
                         exam.id==='ctet'?{Icon:BookOpen,tone:'bg-teal-700',ring:'bg-teal-100',name:'CTET',detail:'Paper I & II',detailHi:'पेपर I एवं II'}:
