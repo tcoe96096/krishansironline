@@ -20,9 +20,13 @@ class GooglePkceFlowTest {
         assertNull(flow.accept(url.replace(nonce, "wrong")))
         assertNull(flow.accept(url + "&code=second"))
         assertNull(flow.accept(url + "#access_token=unexpected"))
+        assertNull(flow.accept(url + "&extra=unexpected"))
+        assertNull(flow.accept(url + "\n"))
         val exchange = assertNotNull(flow.accept(url))
         assertEquals(GoogleAccountTarget.Teacher, exchange.target)
         assertEquals(verifier, exchange.verifier)
+        assertTrue(exchange.claim())
+        assertFalse(exchange.claim())
         assertNull(flow.accept(url))
     }
 

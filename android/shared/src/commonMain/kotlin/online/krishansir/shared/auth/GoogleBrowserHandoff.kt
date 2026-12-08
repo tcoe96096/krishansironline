@@ -16,7 +16,7 @@ internal suspend fun TeacherSessionController.signInWithBrowser(browser: GoogleB
     try {
         val material = browser.material() ?: return false
         val url = begin(material.verifier,material.challenge,material.nonce) ?: return false
-        val callback = browser.authorize(url) ?: return false
+        val callback = kotlinx.coroutines.withTimeoutOrNull(300000L) { browser.authorize(url) } ?: return false
         accepted = accept(callback)
         return accepted
     } finally {

@@ -33,9 +33,11 @@ internal class GoogleCodeExchangeClient(private val config: MobileAuthConfig, en
         install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
     }
     suspend fun exchange(request: GooglePkceFlow.Exchange): GoogleExchangeResult {
+        if (!request.claim()) return GoogleExchangeResult.Denied
         var token: String? = null
         var accepted = false
         return try {
+            val requestedAt = TimeSource.Monotonic.markNow()
             val response = client.post(config.projectUrl + "/auth/v1/token") {
                 parameter("grant_type", "pkce")
                 header("apikey", config.publishableKey)
@@ -53,7 +55,7 @@ internal class GoogleCodeExchangeClient(private val config: MobileAuthConfig, en
             token = access
             val lifetime = payload["expires_in"]?.jsonPrimitive?.longOrNull?.takeIf { it in 1L..86400L }
                 ?: return GoogleExchangeResult.Denied
-            val deadline = TimeSource.Monotonic.markNow() + lifetime.seconds
+            val deadline = requestedAt + lifetime.seconds
             val user = client.get(config.projectUrl + "/auth/v1/user") {
                 header("apikey", config.publishableKey)
                 bearerAuth(access)

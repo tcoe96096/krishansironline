@@ -2,6 +2,7 @@ package online.krishansir.shared.auth
 
 import io.ktor.http.*
 import kotlin.time.TimeSource
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.time.Duration.Companion.minutes
 
 internal enum class GoogleAccountTarget { Student, Teacher }
@@ -19,7 +20,11 @@ internal class GooglePkceFlow(private val config: MobileAuthConfig) {
     private class Pending(val verifier: String, val nonce: String, val target: GoogleAccountTarget,
         val deadline: kotlin.time.TimeMark)
     private var pending: Pending? = null
-    internal class Exchange(val code: String, val verifier: String, val target: GoogleAccountTarget) {
+    internal class Exchange(val code: String, val verifier: String, val target: GoogleAccountTarget,
+        private val deadline: kotlin.time.TimeMark) {
+        private val claimed = MutableStateFlow(false)
+        /** Even an internal retry must not send an already-consumed authorization code. */
+        fun claim(): Boolean = !deadline.hasPassedNow() && claimed.compareAndSet(false, true)
         override fun toString() = "Exchange(redacted)"
     }
 
@@ -40,13 +45,14 @@ internal class GooglePkceFlow(private val config: MobileAuthConfig) {
     fun accept(callback: String): Exchange? {
         val request = pending ?: return null
         if (request.deadline.hasPassedNow()) { cancel(); return null }
-        if (callback.length > 2048 || !callback.startsWith(CALLBACK + "?") || '#' in callback) return null
+        if (callback.length > 2048 || !callback.startsWith(CALLBACK + "?") || '#' in callback ||
+            callback.any { it.isWhitespace() || it.isISOControl() }) return null
         val url = runCatching { Url(callback) }.getOrNull() ?: return null
         val params = url.parameters
         if (params.names() != setOf("ksol_nonce", "code")) return null
         if (params.getAll("ksol_nonce")?.singleOrNull() != request.nonce) return null
         val code = params.getAll("code")?.singleOrNull()?.takeIf { codePattern.matches(it) } ?: return null
         cancel()
-        return Exchange(code, request.verifier, request.target)
+        return Exchange(code, request.verifier, request.target, request.deadline)
     }
 }
