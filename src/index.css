@@ -189,10 +189,18 @@ body.exam-mode-active .sticky[aria-label="Live examination status"] { top: 0 !im
 /* Public mobile/tablet viewport contract: keep the page shell and home
    carousel inside the same viewport, even when a published visual edit
    has supplied a fixed desktop width. Preserve desktop and admin layouts. */
-@media (max-width: 1023px) {
-  html:has(#root > div > main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) {
+/* Do not clip the browser's desktop canvas or its horizontal zoom/pan. */
+@media (max-width: 959px) {
+  html:not([data-ksol-desktop-fit]):has(#root > div > main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) {
     overflow-x: clip;
   }
+}
+html[data-ksol-desktop-fit] {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (max-width: 1023px) {
   #root:has(> div > main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])),
   #root > div:has(> main[data-ksol-page]:not([data-ksol-page="admin"], [data-ksol-page="adminPreview"])) {
     width: 100%;
