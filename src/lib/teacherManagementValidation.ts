@@ -116,4 +116,8 @@ export const teacherExamTestTargets=(key:string):readonly string[]=>({
  'exam:htet':['HTET'],'exam:ctet':['CTET'],'exam:ugc-net-political-science':['UGC NET / JRF'],'exam:ugc-net-education':['UGC NET / JRF'],
  'exam:upsc-hpsc':['UPSC','HPSC'],'exam:teacher-recruitment':['Teaching Recruitment'],'exam:railways':['Railway'],'exam:ssc':['SSC'],
  'exam:state-pcs':['HPSC'],'exam:banking':['Banking'],'exam:haryana-cet':['Haryana CET']
-} as Record<string,string[]>)[key]??[];
+} as Record<string,string[]>)[key]??(isTeacherScopeKey(key)&&key.startsWith('exam:')?[key]:[]);
+
+export const LEGACY_TEST_TARGETS:readonly string[]=['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'];
+export const examTargetLabel=(target:string)=>target.startsWith('exam:')?teacherScopeLabel(target):target;
+export function activeExamTargets(catalog:readonly {id:string}[]):string[]{const active=new Set(catalog.flatMap(e=>[...teacherExamTestTargets('exam:'+e.id)]));return [...LEGACY_TEST_TARGETS.filter(t=>t==='Other'||active.has(t)),...Array.from(active).filter(t=>!LEGACY_TEST_TARGETS.includes(t))];}

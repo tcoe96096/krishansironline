@@ -1,3 +1,4 @@
+import {LEGACY_TEST_TARGETS} from './lib/teacherManagementValidation';
 import React, { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
@@ -661,12 +662,14 @@ const MainApp: React.FC = () => {
     root.style.scrollBehavior=previous;
   },[activePage,schoolClass]);
   const [selectedClassForMaterials, setSelectedClassForMaterials] = useState<ClassLevel>(()=>readSchoolClass()||'9');
-  const testExamTargets = ["UPSC","HPSC","SSC","UGC NET / JRF","HTET","CTET","Haryana CET","Teaching Recruitment","Banking","Railway","Other"];
+  const testExamTargets = LEGACY_TEST_TARGETS;
+  const isDynamicExamTarget=(value:string|null|undefined):value is string=>typeof value==='string'&&/^exam:[a-z0-9][a-z0-9-]{0,62}$/.test(value);
   const readTestClassFilter = (): string | undefined => {
     const params = new URLSearchParams(window.location.search);
     const target = params.get('exam');
     const canonical = testExamTargets.find(exam => exam.toLowerCase() === target?.trim().toLowerCase());
     if (canonical) return 'Exam: '+canonical;
+    if(isDynamicExamTarget(target))return 'Exam: '+target;
     const value = params.get('class');
     return value && ['6', '7', '8', '9', '10', '11', '12'].includes(value) ? value : undefined;
   };
@@ -726,7 +729,7 @@ const MainApp: React.FC = () => {
     setActivePage(targetPage);
     const targetPath = `${basePath}${pageToPath[targetPage]}`;
     const testClass = targetPage === 'tests' && filterClass && ['6', '7', '8', '9', '10', '11', '12'].includes(filterClass) ? filterClass as ClassLevel : undefined;
-    const testExam = targetPage === 'tests' && filterClass && testExamTargets.includes(filterClass) ? filterClass : undefined;
+    const testExam = targetPage === 'tests' && filterClass && (testExamTargets.includes(filterClass)||isDynamicExamTarget(filterClass)) ? filterClass : undefined;
     if (targetPage === 'tests') setSelectedClassForTests(testExam ? 'Exam: '+testExam : testClass);
     const studentPanel=targetPage==='studentDashboard'&&filterClass&&['overview','study','tests','results','updates','profile','settings'].includes(filterClass)?filterClass:undefined;
     const requestedExam=filterClass==='tgt-social-science'?'teacher-recruitment':filterClass;

@@ -1,3 +1,5 @@
+import {usePublicExamCatalog} from './CompetitiveExamPage';
+import {activeExamTargets,examTargetLabel} from '../lib/teacherManagementValidation';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity, AlertCircle, ArrowUpRight, BookOpen, CalendarDays, ChevronDown,
@@ -137,7 +139,8 @@ export const AdminStudentManagement: React.FC = () => {
   const [classFilter, setClassFilter] = useState('all');
   const [categoryFilter,setCategoryFilter]=useState('all');
   const [examFilter,setExamFilter]=useState('all');
-  const examOptions=['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'];
+  const publicExams=usePublicExamCatalog();
+  const examOptions=Array.from(new Set([...activeExamTargets(publicExams.catalog),...['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other']]));
   const [categorySettings,setCategorySettings]=useState<Record<string,boolean>>({});
   const [categorySettingsBusy,setCategorySettingsBusy]=useState(false);
   const [categorySettingsMessage,setCategorySettingsMessage]=useState('');
@@ -554,7 +557,7 @@ export const AdminStudentManagement: React.FC = () => {
         <div className="mt-4 grid gap-2 md:grid-cols-2 xl:grid-cols-[1fr_150px_170px_110px_150px]">
           <label className="relative block"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={search} maxLength={100} onChange={event => setSearch(event.target.value)} placeholder="नाम, रोल नंबर, स्कूल, जिला या पूर्ण Student ID खोजें" className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-3 text-sm outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100" /></label>
           <label><select value={categoryFilter} onChange={e=>{setCategoryFilter(e.target.value);setClassFilter('all');setExamFilter('all');}} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-semibold"><option value="all">All learners</option><option value="school">School</option><option value="competitive">Competitive</option><option value="higher">College</option><option value="general">General</option></select></label>
-          <label><select aria-label="Filter by target examination" value={examFilter} onChange={e=>{setExamFilter(e.target.value);if(e.target.value!=='all'){setCategoryFilter('competitive');setClassFilter('all');}}} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-semibold"><option value="all">All target exams</option>{examOptions.map(x=><option key={x}>{x}</option>)}</select></label>
+          <label><select aria-label="Filter by target examination" value={examFilter} onChange={e=>{setExamFilter(e.target.value);if(e.target.value!=='all'){setCategoryFilter('competitive');setClassFilter('all');}}} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-semibold"><option value="all">All target exams</option>{examOptions.map(x=><option key={x} value={x}>{examTargetLabel(x)}</option>)}</select></label>
           <label className="relative"><select value={classFilter} onChange={event => setClassFilter(event.target.value)} className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3 py-3 pr-9 text-sm font-semibold text-slate-700"><option value="all">सभी कक्षाएँ</option>{CLASSES.map(level => <option key={level} value={level}>Class {level}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /></label>
           <label className="relative"><select value={districtFilter} onChange={event => setDistrictFilter(event.target.value)} className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3 py-3 pr-9 text-sm font-semibold text-slate-700"><option value="all">सभी जिले</option>{districts.map(district => <option key={district} value={district}>{district}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /></label>
         </div>

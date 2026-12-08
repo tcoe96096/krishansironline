@@ -1,3 +1,5 @@
+import {usePublicExamCatalog} from './CompetitiveExamPage';
+import {activeExamTargets,examTargetLabel} from '../lib/teacherManagementValidation';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {testRequiredSlots,testSubjectLanguage,testContentDirection} from '../lib/testSubjectLanguage';
 import { useAuth } from '../context/AuthContext';
@@ -315,6 +317,8 @@ export const AdminTestManagement: React.FC = () => {
   const [classLevel, setClassLevel] = useState('10');
   const [audience,setAudience]=useState<'school'|'competitive'>('school');
   const [targetExam,setTargetExam]=useState('');
+  const publicExams=usePublicExamCatalog();
+  const targetOptions=Array.from(new Set([...(publicExams.loading||publicExams.error?[]:activeExamTargets(publicExams.catalog)),...(targetExam?[targetExam]:[])]));
   const [subject, setSubject] = useState('Social Science');
   const slots=testRequiredSlots(subject), subjectLanguage=testSubjectLanguage(subject);
   const [chapter, setChapter] = useState('');
@@ -769,7 +773,7 @@ export const AdminTestManagement: React.FC = () => {
         {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">Test Title (English)<input value={title.en} onChange={e=>setTitle(v=>({...v,en:e.target.value}))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>}
         {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">टेस्ट शीर्षक ({subjectLanguage?.name||'Hindi'})<input value={title.hi} onChange={e=>setTitle(v=>({...v,hi:e.target.value}))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>}
         <label className="text-xs font-semibold text-slate-600">Test audience<select value={audience} onChange={e=>setAudience(e.target.value as typeof audience)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm"><option value="school">School Student</option><option value="competitive">Competitive Exam Aspirant</option></select></label>
-        {audience==='school'?<label className="text-xs font-semibold text-slate-600">Class<select value={classLevel} onChange={e=>setClassLevel(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm">{['6','7','8','9','10','11','12'].map(x=><option key={x} value={x}>Class {x}</option>)}</select></label>:<label className="text-xs font-semibold text-slate-600">Target examination<select value={targetExam} onChange={e=>setTargetExam(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm"><option value="">Select examination</option>{['UPSC','HPSC','SSC','UGC NET / JRF','HTET','CTET','Haryana CET','Teaching Recruitment','Banking','Railway','Other'].map(x=><option key={x}>{x}</option>)}</select><span className="mt-1 block text-[10px] text-amber-700">Choose the examination whose aspirants may attempt this test.</span></label>}
+        {audience==='school'?<label className="text-xs font-semibold text-slate-600">Class<select value={classLevel} onChange={e=>setClassLevel(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm">{['6','7','8','9','10','11','12'].map(x=><option key={x} value={x}>Class {x}</option>)}</select></label>:<label className="text-xs font-semibold text-slate-600">Target examination<select value={targetExam} onChange={e=>setTargetExam(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm"><option value="">Select examination</option>{targetOptions.map(x=><option key={x} value={x}>{examTargetLabel(x)}</option>)}</select><span className="mt-1 block text-[10px] text-amber-700">Choose the examination whose aspirants may attempt this test.</span></label>}
         <label className="text-xs font-semibold text-slate-600">Subject<input value={subject} onChange={e=>setSubject(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
         <label className="text-xs font-semibold text-slate-600">Chapter / अध्याय<input value={chapter} onChange={e=>setChapter(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
         <label className="text-xs font-semibold text-slate-600">Duration (minutes)<input type="number" min="1" max="600" value={duration} onChange={e=>setDuration(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
