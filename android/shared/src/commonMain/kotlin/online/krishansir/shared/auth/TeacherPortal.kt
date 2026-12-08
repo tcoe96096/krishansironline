@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import online.krishansir.shared.WebsiteResourceLink
 
 @Composable
 internal fun TeacherPortal(controller: TeacherSessionController?, browser: GoogleBrowserHandoff? = null) {
@@ -28,6 +29,14 @@ internal fun TeacherPortal(controller: TeacherSessionController?, browser: Googl
     LaunchedEffect(controller,state is TeacherSessionState.Approved) {
         if(state is TeacherSessionState.Approved) {
             while(controller.hasSession()) { delay(1000L) }
+        }
+    }
+    LaunchedEffect(controller, state is TeacherSessionState.Approved) {
+        if (state is TeacherSessionState.Approved) {
+            while (true) {
+                delay(60000L)
+                if (!controller.refresh()) break
+            }
         }
     }
     when(val current=state) {
@@ -51,7 +60,8 @@ internal fun TeacherPortal(controller: TeacherSessionController?, browser: Googl
                     }
                 }
             }
-            Text("Assignments are display-only; editing and assessment tools are not connected.")
+            Text("Assignments shown here are display-only. Use the website to manage approved school and competitive-exam work.")
+            WebsiteResourceLink("Open teacher workspace", "https://krishansir.online/teacher-dashboard/")
             OutlinedButton(enabled=!busy,onClick={
                 busy=true
                 scope.launch { try { controller.refresh() } finally { busy=false } }
@@ -66,6 +76,9 @@ internal fun TeacherPortal(controller: TeacherSessionController?, browser: Googl
         TeacherSessionState.Denied -> Text("Teacher access not approved.")
         TeacherSessionState.Unavailable -> Text("Teacher verification unavailable.")
         TeacherSessionState.SignedOut -> Text(if(browser == null) "Google sign-in is not enabled in this build." else "Use your verified Google account.")
+    }
+    if (state !is TeacherSessionState.Approved) {
+        WebsiteResourceLink("Check approval or continue on website", "https://krishansir.online/teacher-dashboard/")
     }
     if(browser != null && state !is TeacherSessionState.Approved && state != TeacherSessionState.Waiting && state != TeacherSessionState.Busy) {
         Button(enabled=!busy,modifier=Modifier.fillMaxWidth(),onClick={

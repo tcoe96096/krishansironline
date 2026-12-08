@@ -294,8 +294,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     if(page == Destination.STUDENT && !verifiedStudent) {
                                         Text("Sign in to your verified account to access your personal learning dashboard.", style = MaterialTheme.typography.bodyMedium)
                                         OutlinedButton(onClick = { navigate(Destination.STUDY) }, modifier = Modifier.fillMaxWidth()) { Text("Browse public study material") }
-                                        WebsiteResourceLink("Open existing student portal", "https://krishansir.online/student-dashboard/")
                                     }
+                                    WebsiteResourceLink("Open official student portal", "https://krishansir.online/student-dashboard/")
                                     if(verifiedStudent) DashboardOverview(
                                         student = page == Destination.STUDENT,
                                         openStudy = { navigate(Destination.STUDY) },

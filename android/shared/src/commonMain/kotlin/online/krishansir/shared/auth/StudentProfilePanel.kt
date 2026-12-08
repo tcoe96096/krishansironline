@@ -34,7 +34,14 @@ internal fun StudentProfilePanel(controller: StudentSessionController?,
         var result by remember { mutableStateOf<ProfileResponse?>(null) }
         var refresh by remember { mutableStateOf(0) }
         var openFailed by remember { mutableStateOf(false) }
-        LaunchedEffect(api,refresh) { result=null; result=api.load() }
+        LaunchedEffect(api,refresh) {
+            result = null
+            while (!current.isExpired()) {
+                result = api.load()
+                delay(60000L)
+            }
+            result = null
+        }
         OutlinedCard(Modifier.fillMaxWidth(), colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface)) {
             Column(Modifier.padding(KsolSpace.lg),verticalArrangement=Arrangement.spacedBy(KsolSpace.sm)) {
                 Text("MY ACCOUNT",style=MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
@@ -72,7 +79,7 @@ internal fun StudentProfilePanel(controller: StudentSessionController?,
                             openFailed=runCatching { browser.openUri("https://krishansir.online/student-dashboard/?panel=settings") }.isFailure
                         }, modifier = Modifier.fillMaxWidth()) { Text("Manage profile settings on website") }
                         if(openFailed) Text("Could not open settings.")
-                        Text("Existing website eligibility rules apply. Refresh here after changes.",style=MaterialTheme.typography.labelSmall)
+                        Text("Existing website eligibility rules apply. This profile refreshes every minute while open.",style=MaterialTheme.typography.labelSmall)
                     }
                 }
                 TextButton(onClick={refresh++}) { Text("Refresh profile") }
