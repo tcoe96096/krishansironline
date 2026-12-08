@@ -158,6 +158,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2347104",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Move beyond statutory obligations & embrace ‘Collective Social Responsibility’ spirit for welfare of ex-servicemen & their families: Raksha Mantri to corporate sector at CSR Conclave",
+      "hi": "Move beyond statutory obligations & embrace ‘Collective Social Responsibility’ spirit for welfare of ex-servicemen & their families: Raksha Mantri to corporate sector at CSR Conclave"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347104",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347104"
+    }
+  },
+  {
     "id": "pib-2347089",
     "date": "2026-12-08",
     "category": "National",
@@ -948,6 +974,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f4b99baed882b7fec1215764",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Indian High Commission in Maldives cautions its citizens of anticipated severe weather conditions",
+      "hi": "Indian High Commission in Maldives cautions its citizens of anticipated severe weather conditions"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-high-commission-in-maldives-cautions-its-citizens-of-anticipated-severe-weather-conditions/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-high-commission-in-maldives-cautions-its-citizens-of-anticipated-severe-weather-conditions/"
+    }
+  },
+  {
     "id": "air-en-e15b6d2beeba64dff5d9cb5c",
     "date": "2026-12-08",
     "category": "National",
@@ -1075,6 +1127,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-to-address-sadhbhavna-rally-in-punjabs-moga-today/"
+    }
+  },
+  {
+    "id": "air-en-a8c7d7614977899540c6f6a7",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Centre asks customs to release alcohol consignments from UK under CETA 20 mins ago 6",
+      "hi": "Centre asks customs to release alcohol consignments from UK under CETA 20 mins ago 6"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/centre-asks-customs-to-release-alcohol-consignments-from-uk-under-ceta/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/centre-asks-customs-to-release-alcohol-consignments-from-uk-under-ceta/"
     }
   },
   {
@@ -1257,6 +1335,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/union-minister-piyush-goyal-says-womens-reservation-will-strengthen-political-empowerment/"
+    }
+  },
+  {
+    "id": "air-en-2f2d33dceaf613daea1a535c",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Dialogue and diplomacy only ways to achieve lasting peace, says Union Minister Kiren Rijiju",
+      "hi": "Dialogue and diplomacy only ways to achieve lasting peace, says Union Minister Kiren Rijiju"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/dialogue-and-diplomacy-only-ways-to-achieve-lasting-peace-says-union-minister-kiren-rijiju/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/dialogue-and-diplomacy-only-ways-to-achieve-lasting-peace-says-union-minister-kiren-rijiju/"
     }
   },
   {
