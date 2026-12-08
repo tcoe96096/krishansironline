@@ -153,7 +153,9 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     LaunchedEffect(backRequest) {
         if (backRequest > 0) selected = if (page == Destination.SETTINGS) Destination.PROFILE.name else Destination.HOME.name
     }
+    val appUpdates = rememberAndroidUpdates(androidVersionCode)
     KsolTheme(darkMode = dark) {
+        AndroidUpdatePrompt(appUpdates, page == Destination.HOME || page == Destination.PROFILE || page == Destination.SETTINGS)
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             topBar = {
@@ -221,7 +223,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         }
                                     }
                                 } else if (page == Destination.SETTINGS) {
-                                    if (androidVersionCode != null) AndroidUpdatePanel(androidVersionCode)
+                                    if (appUpdates != null) AndroidUpdatePanel(appUpdates)
                                     Text("Appearance", style = MaterialTheme.typography.titleMedium)
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         listOf("System", "Light", "Dark").forEach { mode ->
