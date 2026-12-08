@@ -414,34 +414,48 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
   const [logoFailed,setLogoFailed]=useState(false);
   useEffect(()=>setLogoFailed(false),[logo]);
   const brand=(className:string)=>logo&&!logoFailed
-    ? <img key={logo} src={logo} alt="Krishan Sir Online Learning logo" className={className+' bg-white object-contain'} onError={()=>setLogoFailed(true)}/>
+    ? <img key={logo} src={logo} alt="Krishan Sir Online Learning logo" className={className+' bg-white object-contain shrink-0'} decoding="sync" draggable={false} style={{imageRendering:"auto",filter:"none",opacity:1}} onError={()=>setLogoFailed(true)}/>
     : <span aria-hidden="true" className={className+' grid place-items-center bg-white text-[8px] font-bold text-[#39135e]'}>KSOL</span>;
   const glyph=(name:'download'|'book'|'refresh'|'shield'|'cap'|'bolt',className='h-4 w-4')=><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className}>
     {name==='download'?<><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 15v5h16v-5"/></>:name==='book'?<><path d="M12 6C9 3 5 3 2 5v15c4-2 7-2 10 1 3-3 6-3 10-1V5c-3-2-7-2-10 1Z"/><path d="M12 6v15"/></>:name==='refresh'?<><path d="M20 10a8 8 0 0 0-14-5L3 8m0-5v5h5M4 14a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></>:name==='shield'?<><path d="m12 2 9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m8 12 3 3 5-6"/></>:name==='cap'?<><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v6c4 3 8 3 12 0v-6m4-2v7"/></>:<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>}
   </svg>;
   const platformLogo=(ios:boolean)=>ios?<svg aria-hidden="true" viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14"><path fill="#15121b" d="M17.1 12.3c0-2 1-3.5 2.9-4.6-1-1.5-2.6-2.2-4.7-2.4-2-.2-3.5 1.2-4.5 1.2-1 0-2.6-1.1-4.2-1.1C3.3 5.5 1 8.1 1 12.5c0 4 2.9 9.5 5.6 9.5 1.2 0 2.1-.9 4-.9 2 0 2.7.9 4.1.9 2.1 0 4.1-3.5 4.9-5.8-1.6-.7-2.5-2.1-2.5-3.9zM14.2 3.6C15.2 2.4 15.8 1 15.6 0c-1.3.1-2.8.9-3.7 1.9-1 1.1-1.5 2.4-1.4 3.6 1.4.1 2.8-.7 3.7-1.9z"/></svg>:<svg aria-hidden="true" viewBox="0 0 44 44" className="h-12 w-12 sm:h-14 sm:w-14"><path d="M3 31 A19 19 0 0 1 41 31 Z" fill="#16a34a"/><path d="M10 16 L6 8 M34 16 L38 8" stroke="#16a34a" strokeWidth="2.7" strokeLinecap="round"/><circle cx="13" cy="22" r="1.8" fill="white"/><circle cx="31" cy="22" r="1.8" fill="white"/></svg>;
-  const phone=(ios:boolean)=><div className={'relative z-10 w-[clamp(108px,39vw,181px)] shrink-0 rounded-[25px] border border-[#83758f] bg-gradient-to-br from-[#f6eaf3] via-[#4d4355] to-[#b8a3b8] p-[3px] shadow-[0_18px_26px_#3e235f55,0_2px_5px_#120a1d80] sm:w-[190px] xl:w-[clamp(150px,12.4vw,194px)] '+(ios?'rotate-[6deg] -translate-y-2':'-rotate-[6deg] translate-y-1')}>
-    <div className="relative rounded-[23px] bg-[#17121e] p-[4px] ring-1 ring-[#30263c]">
-      <span className="absolute -right-[6px] top-[19%] h-9 w-[3px] rounded-r bg-[#5e5266]"/>
-      <div className="overflow-hidden rounded-[19px] bg-white text-[8px] leading-tight text-[#21152f] sm:text-[11px]">
-        <div className="relative flex h-12 items-end justify-between bg-gradient-to-r from-[#451179] to-[#7b32b1] px-2 pb-1.5 text-white sm:h-[58px]">
-          <span className="absolute left-2 top-2 text-[7px] font-semibold">9:41</span>
-          <span className="absolute right-2 top-2 text-[7px]">▴ ▰</span>
-          <span className={'absolute left-1/2 top-1.5 -translate-x-1/2 bg-[#160c22] '+(ios?'h-2.5 w-9 rounded-full':'h-1.5 w-1.5 rounded-full')}/>
-          <span>☰</span>{brand("h-7 w-7 rounded-full sm:h-8 sm:w-8")}<span>◉</span>
-        </div>
-        <div className="space-y-1.5 p-1.5 sm:space-y-2 sm:p-2">
-          <div className="relative flex h-[68px] flex-col justify-center overflow-hidden rounded-md bg-gradient-to-br from-[#3b1267] via-[#7834a7] to-[#a567d2] p-2 text-white sm:h-[85px]">
-            <span className="text-[6px] font-semibold sm:text-[7px]">KRISHAN SIR ONLINE</span><strong className="mt-1 text-[10px] leading-tight sm:text-[13px]">FREE ONLINE<br/>EDUCATION</strong><span className="mt-1 text-[6px] sm:text-[7px]">Learn • Practice • Achieve</span>
-            {brand("absolute right-1 top-1 h-6 w-6 rounded-full sm:h-7 sm:w-7")}
+  const phone=(ios:boolean)=><div className="relative z-10 w-[46%] max-w-[208px] shrink-0" style={{aspectRatio:'9 / 19.5',transform:ios?'translateY(-7px)':'translateY(3px)'}}>
+    {/* Photorealistic-style device shell, without rasterising the app UI or original logo. */}
+    <div aria-hidden="true" className="absolute -left-[2px] top-[21%] h-[13%] w-[3px] rounded-l-sm bg-gradient-to-r from-[#3b3441] to-[#b7aab9]"/>
+    <div aria-hidden="true" className="absolute -right-[2px] top-[27%] h-[11%] w-[3px] rounded-r-sm bg-gradient-to-l from-[#3b3441] to-[#b7aab9]"/>
+    <div className="relative h-full w-full p-[3px]" style={{borderRadius:ios?'17% / 8%':'12% / 6%',background:ios?'linear-gradient(110deg,#514951 0%,#e4dce4 5%,#796b7c 10%,#312b33 27%,#b6a7b6 67%,#f4ebf0 91%,#4e424f 100%)':'linear-gradient(115deg,#4d5661 0%,#cdd5dd 4%,#777e88 9%,#252832 35%,#6c737d 74%,#dbe1e6 95%,#454a55 100%)',boxShadow:'0 16px 26px #27133945, 0 4px 7px #120a1d66, inset 0 0 0 1px #ffffff77'}}>
+      <div className="relative h-full w-full bg-[#111016] p-[3px]" style={{borderRadius:'inherit',boxShadow:'inset 0 0 0 1px #0a0810'}}>
+        <div className="relative flex h-full w-full flex-col overflow-hidden bg-white text-[clamp(7px,1.9vw,10px)] leading-tight text-[#23152f]" style={{borderRadius:ios?'14% / 6.6%':'9% / 4.3%'}}>
+          <div className="relative shrink-0 bg-gradient-to-br from-[#421077] via-[#65219b] to-[#7a39b2] px-2 pb-1.5 text-white">
+            <div className="relative flex h-5 items-center justify-between px-0.5 text-[7px] font-semibold sm:h-6 sm:text-[9px]">
+              <span>9:41</span>
+              {ios?<span className="absolute left-1/2 top-[4px] h-[10px] w-[31%] -translate-x-1/2 rounded-full bg-[#08090c] shadow-inner sm:h-[12px]"><span className="absolute right-1 top-[2px] h-[5px] w-[5px] rounded-full bg-[#202937] ring-1 ring-[#0b0f17]"/></span>:<span className="absolute left-1/2 top-[5px] h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-[#08090c] ring-1 ring-[#2b2636]"><span className="absolute left-[2px] top-[2px] h-[2px] w-[2px] rounded-full bg-[#465366]"/></span>}
+              <svg aria-hidden="true" viewBox="0 0 37 12" className="h-[9px] w-[27px] shrink-0 fill-current sm:w-[34px]"><path d="M0 11V8h2v3zm4 0V5h2v6zm4 0V2h2v9zM14 5q5-5 10 0l-1 1q-4-4-8 0zm2 3q3-3 6 0l-1 1q-2-2-4 0zM19 11l-1-1h2z"/><rect x="26" y="2" width="9" height="8" rx="2" fill="none" stroke="currentColor"/><rect x="27.5" y="3.5" width="6" height="5" rx="1"/><path d="M36 4v4h1V4z"/></svg>
+            </div>
+            <div className="flex items-center justify-between">
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 fill-none stroke-current sm:h-4 sm:w-4" strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              {brand("h-[29px] w-[29px] rounded-full ring-1 ring-white/90 sm:h-[40px] sm:w-[40px]")}
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 fill-none stroke-current sm:h-4 sm:w-4" strokeWidth="1.8"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2z"/></svg>
+            </div>
           </div>
-          <strong>Latest PPT / PDF</strong>
-          <div className="grid grid-cols-2 gap-1"><div className="rounded-md bg-[#e8dcfc] py-2.5 text-center font-bold sm:py-3">PPT</div><div className="rounded-md bg-[#dceaff] py-2.5 text-center font-bold text-[#345ca3] sm:py-3">PDF</div></div>
-          <strong>Latest Current Affairs</strong>
-          <div className="flex items-center gap-1 rounded-md bg-[#f0eafa] p-1.5"><span className="rounded bg-[#8ebec5] p-1.5 text-white">◉</span><span>Daily News Updates<br/><span className="text-[6px] text-slate-600 sm:text-[8px]">Today's important news</span></span></div>
-          <strong>Video Lessons</strong><div className="grid grid-cols-2 gap-1"><span className="rounded-md bg-gradient-to-br from-[#5a168b] to-[#8640b4] py-3 text-center text-white">▶</span><span className="rounded-md bg-gradient-to-br from-[#8d40bc] to-[#b074d5] py-3 text-center text-white">▶</span></div>
+          <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-hidden p-1.5 sm:gap-2 sm:p-2">
+            <div className="relative flex min-h-[48px] flex-1 flex-col justify-center overflow-hidden rounded-md bg-gradient-to-br from-[#3b1267] via-[#7834a7] to-[#a567d2] p-1.5 text-white sm:min-h-[68px] sm:p-2">
+              <div className="pr-[23px] sm:pr-[32px]"><span className="block text-[5px] font-semibold tracking-wide sm:text-[7px]">KRISHAN SIR ONLINE</span><strong className="mt-1 block text-[9px] leading-tight sm:text-[12px]">FREE ONLINE<br/>EDUCATION</strong></div>
+              <span className="mt-1 text-[5px] sm:text-[7px]">Learn • Practice • Achieve</span>
+              {brand("absolute right-1 top-1 h-[24px] w-[24px] rounded-full ring-1 ring-white/90 sm:h-[33px] sm:w-[33px]")}
+            </div>
+            <strong className="shrink-0">Latest PPT / PDF</strong>
+            <div className="grid shrink-0 grid-cols-2 gap-1"><div className="rounded-md bg-[#e8dcfc] py-2 text-center font-bold sm:py-2.5">PPT</div><div className="rounded-md bg-[#dceaff] py-2 text-center font-bold text-[#345ca3] sm:py-2.5">PDF</div></div>
+            <strong className="shrink-0">Latest Current Affairs</strong>
+            <div className="flex shrink-0 items-center gap-1 rounded-md bg-[#f0eafa] p-1.5"><span className="grid h-5 w-5 shrink-0 place-items-center rounded bg-[#8ebec5] text-white sm:h-6 sm:w-6">◎</span><span className="min-w-0 leading-tight">Daily News Updates<br/><span className="text-[5px] text-slate-600 sm:text-[7px]">Today's important news</span></span></div>
+            <strong className="shrink-0">Video Lessons</strong><div className="grid shrink-0 grid-cols-2 gap-1"><span className="rounded-md bg-gradient-to-br from-[#5a168b] to-[#8640b4] py-2 text-center text-white sm:py-3">▶</span><span className="rounded-md bg-gradient-to-br from-[#8d40bc] to-[#b074d5] py-2 text-center text-white sm:py-3">▶</span></div>
+          </div>
+          <div className="shrink-0 border-t border-[#e9e1f2] bg-white px-1 pt-1">
+            <div className="flex items-center justify-around gap-0.5 text-[6px] font-semibold sm:text-[8px]"><span className="rounded-full bg-[#8336b4] px-1.5 py-1 text-white">Home</span><span>Tests</span><span>Study</span><span>Profile</span></div>
+            <div className="mx-auto my-1 h-[2px] w-[29%] rounded-full bg-[#332c38]"/>
+          </div>
         </div>
-        <div className="flex items-center justify-around gap-0.5 border-t border-[#e9e1f2] px-1 py-2 text-[7px] font-semibold sm:text-[8px]"><span className="rounded-full bg-[#8336b4] px-1.5 py-1 text-white">Home</span><span>Tests</span><span>Study</span><span>Profile</span></div>
       </div>
     </div>
   </div>;
@@ -470,7 +484,7 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
     </svg>
     <div className="mx-auto grid max-w-[1600px] items-center gap-6 px-4 sm:px-8 xl:grid-cols-[minmax(0,1fr)_minmax(365px,1.08fr)_minmax(0,1fr)] xl:gap-6">
       <div className="relative text-center xl:text-left">
-        <div className="mb-5 flex items-center justify-center gap-3 xl:justify-start">{brand("h-[76px] w-[76px] shrink-0 rounded-full border-2 border-white shadow-md sm:h-[88px] sm:w-[88px]")}<div className="min-w-0 border-l border-[#8e5ab5] pl-3 text-left"><p className="text-[10px] font-bold tracking-[0.15em] text-[#7447a4] sm:text-xs">KRISHAN SIR ONLINE</p><h2 id="ksol-app-store-title" className="text-[clamp(1.1rem,2.05vw,2rem)] font-black leading-tight tracking-tight text-[#39135e]">KSOL APP STORE</h2></div></div>
+        <div className="mb-5 flex items-center justify-center gap-3 xl:justify-start">{brand("h-[88px] w-[88px] shrink-0 rounded-full border-2 border-white shadow-sm sm:h-[104px] sm:w-[104px]")}<div className="min-w-0 border-l border-[#8e5ab5] pl-3 text-left"><p className="text-[10px] font-bold tracking-[0.15em] text-[#7447a4] sm:text-xs">KRISHAN SIR ONLINE</p><h2 id="ksol-app-store-title" className="text-[clamp(1.1rem,2.05vw,2rem)] font-black leading-tight tracking-tight text-[#39135e]">KSOL APP STORE</h2></div></div>
         <h3 className="text-[clamp(1.75rem,3.65vw,3.3rem)] font-black italic leading-[1.16] tracking-tight text-[#280942]"><span className="block">{tr('Your Education.','आपकी शिक्षा।')}</span><span className="relative mt-1 inline-block rounded-tl-[30px] rounded-br-[30px] bg-gradient-to-r from-[#a94fe4] via-[#7331aa] to-[#4b177d] px-3 py-1.5 text-white shadow-[0_4px_13px_#67319b25]">{tr('Your Mobile.','आपके मोबाइल पर।')}</span></h3>
         <div aria-hidden="true" className="mx-auto mt-2 h-[3px] w-3/5 rounded-full bg-gradient-to-r from-transparent via-[#d69a45] to-transparent xl:ml-8"/>
         <p className="mt-5 text-base leading-relaxed text-[#5d4b74] sm:text-lg">{tr('One App. Unlimited Learning.','एक ऐप। असीमित अध्ययन।')}<br/>{tr('Absolutely Free.','पूरी तरह मुफ्त।')}</p>
@@ -480,7 +494,7 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
         <svg aria-hidden="true" viewBox="0 0 180 76" className="pointer-events-none mt-4 hidden h-14 w-32 opacity-80 xl:block"><path d="M90 65C63 43 33 47 6 58l14-37C46 14 70 25 90 48c20-23 44-34 70-27l14 37c-27-11-57-15-84 7Z" fill="#c6a0e9"/><path d="M90 61C63 38 40 35 16 48l14-36C54 7 77 24 90 48c13-24 36-41 60-36l14 36c-24-13-47-10-74 13Z" fill="#fff"/><path d="M90 48v13M28 28q34-5 56 20m68-20q-34-5-56 20" fill="none" stroke="#e2cff7" strokeWidth="2"/></svg>
       </div>
       <div className="relative min-w-0">
-        <div aria-hidden="true" className="relative mx-auto flex w-full max-w-[440px] items-center justify-center gap-1 px-2 pb-12 pt-5 sm:gap-3">
+        <div aria-hidden="true" className="relative mx-auto flex w-full max-w-[460px] items-center justify-center gap-2 px-2 pb-10 pt-5 sm:gap-3">
           <div className="absolute inset-x-4 top-6 bottom-5 rounded-full bg-[radial-gradient(ellipse_at_center,_#d4b3fa_0%,_transparent_72%)]"/>
           <div className="absolute bottom-4 left-[4%] right-[4%] h-12 rounded-[50%] bg-gradient-to-r from-[#a579d9] via-[#d8b8f6] to-[#a171d1] shadow-[0_15px_28px_#7732b04d,inset_0_-2px_4px_#f6e9ff]"/>
           <div className="absolute bottom-9 left-[4%] right-[4%] h-7 rounded-[50%] border-2 border-white/80 bg-gradient-to-b from-[#f8f0ff] to-[#bd96e7] shadow-[0_2px_8px_#ffffffaa]"/>
