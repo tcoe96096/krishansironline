@@ -381,6 +381,96 @@ const VALID_PAGES: PageId[] = [
   ...publicInfoPages.map(p=>p.id),
 ];
 
+
+type StoreRelease = { version:string; url:string };
+function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
+  const [releases,setReleases]=useState<{android:StoreRelease|null;ios:StoreRelease|null}>({android:null,ios:null});
+  const [status,setStatus]=useState<'loading'|'ready'|'error'>('loading');
+  const [guide,setGuide]=useState<'android'|'ios'|null>(null);
+  const [refresh,setRefresh]=useState(0);
+  const tr=(a:string,b:string)=>en?a:b;
+  useEffect(()=>{
+    const controller=new AbortController();
+    setStatus('loading');
+    const validate=(value:unknown,platform:'android'|'ios'):StoreRelease|null=>{
+      if(!value||typeof value!=='object')return null;
+      const item=value as Partial<StoreRelease>;
+      if(typeof item.version!=='string'||!item.version.trim()||typeof item.url!=='string')return null;
+      try{
+        const url=new URL(item.url);
+        if(url.protocol!=='https:'||url.username||url.password)return null;
+        if(platform==='android'&&!(url.hostname==='github.com'&&url.pathname.startsWith('/tcoe96096/krishansironline/releases/download/')&&url.pathname.endsWith('.apk')))return null;
+        if(platform==='ios'&&url.hostname!=='apps.apple.com'&&url.hostname!=='testflight.apple.com')return null;
+        return {version:item.version.slice(0,50),url:url.href};
+      }catch{return null;}
+    };
+    fetch(import.meta.env.BASE_URL+'ksol-app-release.json',{cache:'no-store',signal:controller.signal})
+      .then(response=>{if(!response.ok)throw Error('Release metadata unavailable');return response.json();})
+      .then(data=>{if(!controller.signal.aborted){setReleases({android:validate(data?.android,'android'),ios:validate(data?.ios,'ios')});setStatus('ready');}})
+      .catch(()=>{if(!controller.signal.aborted){setReleases({android:null,ios:null});setStatus('error');}});
+    return ()=>controller.abort();
+  },[refresh]);
+  const icon=logo||import.meta.env.BASE_URL+'images/file_0000000037ec8208af2a0ed280e2faf8.png';
+  const phone=(ios:boolean)=><div className={'relative w-[116px] shrink-0 rounded-[21px] border-2 border-[#b7a7c8] bg-[#21192d] p-[4px] shadow-xl sm:w-[138px] '+(ios?'rotate-[5deg] -translate-y-1':'-rotate-[5deg] translate-y-1')}>
+    <div className="overflow-hidden rounded-[15px] bg-white text-[7px] leading-tight text-[#361754] sm:text-[8px]">
+      <div className="relative flex h-10 items-end justify-between bg-[#632c9b] px-2 pb-1 text-white">
+        <span className="absolute left-2 top-1 text-[6px]">9:41</span>
+        <span className={'absolute left-1/2 top-1 -translate-x-1/2 bg-[#17101e] '+(ios?'h-1.5 w-8 rounded-full':'h-1 w-1 rounded-full')}/>
+        <span>☰</span><img src={icon} alt="" className="h-5 w-5 rounded-full object-contain"/><span>◉</span>
+      </div>
+      <div className="space-y-1.5 p-1.5">
+        <div className="relative flex h-12 flex-col justify-center overflow-hidden rounded bg-gradient-to-br from-[#41206f] to-[#9c65d0] p-1.5 text-white sm:h-14">
+          <span className="text-[5px]">KRISHAN SIR ONLINE</span><strong className="text-[8px] leading-tight">FREE ONLINE<br/>EDUCATION</strong><span className="mt-1 text-[5px]">Learn • Practice • Achieve</span>
+          <img src={icon} alt="" className="absolute right-1 top-1 h-5 w-5 rounded-full object-contain opacity-80"/>
+        </div>
+        <strong>Latest PPT / PDF</strong>
+        <div className="grid grid-cols-2 gap-1"><div className="rounded bg-[#e8dcfc] py-2 text-center font-bold">PPT</div><div className="rounded bg-[#dceaff] py-2 text-center font-bold text-[#345ca3]">PDF</div></div>
+        <strong>Latest Current Affairs</strong>
+        <div className="flex items-center gap-1 rounded bg-[#f0eafa] p-1"><span className="rounded bg-[#9bc4ce] p-1 text-white">◎</span><span>Daily News Updates<br/><span className="text-[5px] text-slate-500">Today's important news</span></span></div>
+        <strong>Video Lessons</strong><div className="grid grid-cols-2 gap-1"><span className="rounded bg-[#694099] py-2 text-center text-white">▶</span><span className="rounded bg-[#9c73c1] py-2 text-center text-white">▶</span></div>
+      </div>
+      <div className="flex justify-around border-t border-[#e9e1f2] py-1 text-[6px] font-semibold"><span>Home</span><span>Tests</span><span>Study</span><span>Profile</span></div>
+    </div>
+  </div>;
+  return <section id="ksol-app-store" aria-labelledby="ksol-app-store-title" className="border-y border-[#dfd0f0] bg-gradient-to-br from-[#f9f6ff] via-[#f0e9fc] to-[#fff] py-5 sm:py-7">
+    <div className="mx-auto grid max-w-7xl items-center gap-5 px-3 sm:px-6 lg:grid-cols-[1fr_1fr_1fr] lg:gap-7">
+      <div className="text-center lg:text-left">
+        <div className="mb-2 flex items-center justify-center gap-2 lg:justify-start"><img src={icon} alt="" className="h-12 w-12 rounded-xl object-contain"/><div className="text-left"><p className="text-[10px] font-bold tracking-widest text-[#7447a4]">KRISHAN SIR ONLINE</p><h2 id="ksol-app-store-title" className="text-xl font-extrabold text-[#39135e] sm:text-2xl">KSOL APP STORE</h2></div></div>
+        <h3 className="text-xl font-extrabold leading-tight text-[#301148] sm:text-3xl">{tr('Your Education. Your Mobile.','आपकी शिक्षा। आपके मोबाइल पर।')}</h3>
+        <p className="mt-2 text-sm text-[#69527f]">{tr('One App. Unlimited Learning. Absolutely Free.','एक ऐप। असीमित अध्ययन। पूरी तरह मुफ्त।')}</p>
+        <p className="mt-3 text-xs font-semibold text-[#63338e]">{tr('Official platform • Free education • Easy updates','आधिकारिक प्लेटफॉर्म • मुफ्त शिक्षा • आसान अपडेट')}</p>
+      </div>
+      <div aria-label={tr('Illustrative app home screen preview','ऐप होम स्क्रीन का सांकेतिक प्रीव्यू')} className="relative flex flex-col items-center">
+        <div aria-hidden="true" className="flex items-center justify-center gap-3 rounded-full bg-[radial-gradient(ellipse_at_center,_#dfcdf7,_transparent_72%)] px-3 py-4 sm:gap-4">{phone(false)}{phone(true)}</div>
+        <span className="text-[10px] text-[#765e8c]">{tr('App home screen preview (illustration)','ऐप होम स्क्रीन प्रीव्यू (सांकेतिक)')}</span>
+      </div>
+      <div className="min-w-0 space-y-2">
+        <div className="grid grid-cols-2 gap-2">
+          <div className="flex min-w-0 flex-col items-center rounded-xl border border-[#c5e4d1] bg-white p-2 text-center shadow-sm">
+            <svg aria-hidden="true" viewBox="0 0 44 44" className="h-11 w-11"><path d="M3 29 A19 19 0 0 1 41 29 Z" fill="#239c60"/><path d="M10 14 L6 6 M34 14 L38 6" stroke="#239c60" strokeWidth="2.7" strokeLinecap="round"/><circle cx="13" cy="20" r="1.8" fill="white"/><circle cx="31" cy="20" r="1.8" fill="white"/></svg>
+            <h3 className="text-base font-extrabold text-[#183a29]">Android</h3>
+            <p className="mb-2 text-[10px] text-slate-600">{releases.android?'v'+releases.android.version:tr('Release pending','रिलीज लंबित')}</p>
+            {releases.android?<a href={releases.android.url} className="mt-auto w-full rounded-lg bg-[#198754] px-1 py-2 text-xs font-bold text-white focus-visible:ring-2 focus-visible:ring-green-700">Download APK</a>:<button type="button" onClick={()=>setGuide(guide==='android'?null:'android')} className="mt-auto w-full rounded-lg bg-[#198754] px-1 py-2 text-xs font-bold text-white focus-visible:ring-2 focus-visible:ring-green-700">{tr('Install guide','इंस्टॉल गाइड')}</button>}
+          </div>
+          <div className="flex min-w-0 flex-col items-center rounded-xl border border-[#d9cde7] bg-white p-2 text-center shadow-sm">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-11 w-11"><path fill="#18151d" d="M17.1 12.3c0-2 1-3.5 2.9-4.6-1-1.5-2.6-2.2-4.7-2.4-2-.2-3.5 1.2-4.5 1.2-1 0-2.6-1.1-4.2-1.1C3.3 5.5 1 8.1 1 12.5c0 4 2.9 9.5 5.6 9.5 1.2 0 2.1-.9 4-.9 2 0 2.7.9 4.1.9 2.1 0 4.1-3.5 4.9-5.8-1.6-.7-2.5-2.1-2.5-3.9zM14.2 3.6C15.2 2.4 15.8 1 15.6 0c-1.3.1-2.8.9-3.7 1.9-1 1.1-1.5 2.4-1.4 3.6 1.4.1 2.8-.7 3.7-1.9z"/></svg>
+            <h3 className="text-base font-extrabold text-[#20172a]">Apple iOS</h3>
+            <p className="mb-2 text-[10px] text-slate-600">{releases.ios?'v'+releases.ios.version:tr('Web shortcut available','वेब शॉर्टकट उपलब्ध')}</p>
+            {releases.ios?<a href={releases.ios.url} className="mt-auto w-full rounded-lg bg-[#211a2c] px-1 py-2 text-xs font-bold text-white focus-visible:ring-2 focus-visible:ring-purple-700">Get iOS App</a>:<button type="button" onClick={()=>setGuide(guide==='ios'?null:'ios')} className="mt-auto w-full rounded-lg bg-[#211a2c] px-1 py-2 text-xs font-bold text-white focus-visible:ring-2 focus-visible:ring-purple-700">{tr('Install on iOS','iOS पर इंस्टॉल')}</button>}
+          </div>
+        </div>
+        <div className="flex flex-wrap justify-center gap-2 text-xs font-bold text-[#65319c]">
+          <button type="button" onClick={()=>setGuide(guide==='android'?null:'android')} className="rounded px-2 py-1 underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-purple-700">{tr('Android guide','Android गाइड')}</button>
+          <button type="button" onClick={()=>setGuide(guide==='ios'?null:'ios')} className="rounded px-2 py-1 underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-purple-700">{tr('iOS guide','iOS गाइड')}</button>
+          <button type="button" disabled={status==='loading'} onClick={()=>setRefresh(n=>n+1)} className="rounded px-2 py-1 underline-offset-2 hover:underline disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-purple-700">{tr('Check updates','अपडेट जांचें')}</button>
+        </div>
+        <p role="status" className="text-center text-[11px] text-[#69527f]">{status==='loading'?tr('Checking release status…','रिलीज स्थिति जांच रहे हैं…'):status==='error'?tr('Release status unavailable. Try again.','रिलीज स्थिति उपलब्ध नहीं। पुनः जांचें।'):tr('Official release status checked.','आधिकारिक रिलीज स्थिति जांची गई।')}</p>
+        {guide&&<div className="rounded-lg border border-[#e0d3ef] bg-white p-3 text-xs leading-relaxed text-[#493363]">{guide==='ios'?tr('Open krishansir.online in Safari → Share → Add to Home Screen. This is a website shortcut; native iOS release is separate.','Safari में krishansir.online खोलें → Share → Add to Home Screen। यह वेबसाइट शॉर्टकट है; नेटिव iOS रिलीज अलग होगी।'):tr('When the official signed APK is published, use Download APK here, then follow Android’s install prompts. Until then, use the website.','आधिकारिक signed APK प्रकाशित होने पर यहां Download APK चुनें और Android के इंस्टॉल निर्देशों का पालन करें। तब तक वेबसाइट का उपयोग करें।')}</div>}
+      </div>
+    </div>
+  </section>;
+}
+
 const MainApp: React.FC = () => {
   const { language, t } = useLanguage();
   const { user, profile, profileLoading, isAdmin, adminLoading } = useAuth();
@@ -990,6 +1080,9 @@ const MainApp: React.FC = () => {
         <PublishedStudioRuntime config={publishedConfig}
           pageId={publishedCustomPage ? publishedCustomPage.id : activePage} />
       </main>
+
+      {/* KSOL App Store — home only, immediately above existing footer */}
+      {activePage === 'home' && !publishedCustomPage && homeSections.appStore !== false && <KSOLAppStore en={language==='en'} logo={siteLogo} />}
 
       {/* Footer */}
       {activePage !== 'admin' && activePage !== 'adminPreview' && <Footer onNavigate={navigateTo} />}
