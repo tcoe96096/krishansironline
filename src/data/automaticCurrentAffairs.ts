@@ -28,6 +28,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-bff3ae127365471261cf4d0b",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Second Meeting of Payments Regulatory Board",
+      "hi": "Second Meeting of Payments Regulatory Board"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64162",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64162"
+    }
+  },
+  {
+    "id": "rbi-en-bdb36a2cb4764a29c2c90736",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Reserve Money and Money Supply for the fortnight ended on November 30, 2026",
+      "hi": "Reserve Money and Money Supply for the fortnight ended on November 30, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64157",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64157"
+    }
+  },
+  {
+    "id": "rbi-en-af58ffcb4db1d5f812233e8c",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series VII due on December 10, 2026",
+      "hi": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series VII due on December 10, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64161",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64161"
+    }
+  },
+  {
     "id": "rbi-en-975da060c1064b36ce9fa931",
     "date": "2026-12-09",
     "category": "Economy",
@@ -129,6 +207,734 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64156"
+    }
+  },
+  {
+    "id": "rbi-en-151cbf8e4b1c2cb05d4e068e",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Amanath Co-operative Bank Ltd., Bangalore - Extension of Period",
+      "hi": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Amanath Co-operative Bank Ltd., Bangalore - Extension of Period"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64159",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64159"
+    }
+  },
+  {
+    "id": "rbi-en-00b5a0949b004945d38d6899",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Kanaka Pattana Sahakara Bank Niyamita, Davangere - Extension of Period",
+      "hi": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Kanaka Pattana Sahakara Bank Niyamita, Davangere - Extension of Period"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64158",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64158"
+    }
+  },
+  {
+    "id": "rbi-en-004ea03dffa35cfd8effbe98",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – The U.P Civil Secretariat Primary Co-operative Bank Ltd., Vidhan Bhawan, Lucknow, U.P – Extension of period",
+      "hi": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – The U.P Civil Secretariat Primary Co-operative Bank Ltd., Vidhan Bhawan, Lucknow, U.P – Extension of period"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64160",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64160"
+    }
+  },
+  {
+    "id": "pib-2347655",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Minimum Support Price for Copra 2027",
+      "hi": "Minimum Support Price for Copra 2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347655",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347655"
+    }
+  },
+  {
+    "id": "pib-2347652",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "गुजरात के कच्छ क्षेत्र से प्राप्त एम्बर में संरक्षित प्राचीन पुष्प के जीवाश्म ने पुष्पीय पौधों के विकासक्रम के नए रहस्य उजागर किए",
+      "hi": "गुजरात के कच्छ क्षेत्र से प्राप्त एम्बर में संरक्षित प्राचीन पुष्प के जीवाश्म ने पुष्पीय पौधों के विकासक्रम के नए रहस्य उजागर किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347652",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347652"
+    }
+  },
+  {
+    "id": "pib-2347651",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Conference on a decade of IBC charts the next phase of insolvency reforms in India",
+      "hi": "Conference on a decade of IBC charts the next phase of insolvency reforms in India"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347651",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347651"
+    }
+  },
+  {
+    "id": "pib-2347649",
+    "date": "2026-12-09",
+    "category": "Important Days",
+    "title": {
+      "en": "लोकपाल ने युवाओं की भागीदारी के साथ अंतरराष्ट्रीय भ्रष्टाचार-विरोधी दिवस मनाया",
+      "hi": "लोकपाल ने युवाओं की भागीदारी के साथ अंतरराष्ट्रीय भ्रष्टाचार-विरोधी दिवस मनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347649",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347649"
+    }
+  },
+  {
+    "id": "pib-2347620",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "पारिस्थितिक दृष्टिकोणों के माध्यम से शहरी जल सुरक्षा को सुदृढ़ बनाना: भारत ने संयुक्त राष्ट्र जल सम्मेलन 2026 में प्रमुख पहलों को साझा किया",
+      "hi": "पारिस्थितिक दृष्टिकोणों के माध्यम से शहरी जल सुरक्षा को सुदृढ़ बनाना: भारत ने संयुक्त राष्ट्र जल सम्मेलन 2026 में प्रमुख पहलों को साझा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347620",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347620"
+    }
+  },
+  {
+    "id": "pib-2347608",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Three Indian Antiquities Repatriated from Australia, Handed Over to ASI",
+      "hi": "Three Indian Antiquities Repatriated from Australia, Handed Over to ASI"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347608",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347608"
+    }
+  },
+  {
+    "id": "pib-2347597",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय मानवाधिकार आयोग ने पंजाब के बरनाला जिले में बंद सरकारी स्वास्थ्य केंद्र के बाहर गर्भवती महिला द्वारा बच्चे को जन्म देने की खबर पर स्वतः संज्ञान लिया",
+      "hi": "राष्ट्रीय मानवाधिकार आयोग ने पंजाब के बरनाला जिले में बंद सरकारी स्वास्थ्य केंद्र के बाहर गर्भवती महिला द्वारा बच्चे को जन्म देने की खबर पर स्वतः संज्ञान लिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347597",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347597"
+    }
+  },
+  {
+    "id": "pib-2347595",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "सरकार चंडीगढ़ और अहमदाबाद में सीबीएफसी के दो नए कार्यालय खोलेगी; 30 वर्षों के बाद नेटवर्क का पहली बार विस्तार",
+      "hi": "सरकार चंडीगढ़ और अहमदाबाद में सीबीएफसी के दो नए कार्यालय खोलेगी; 30 वर्षों के बाद नेटवर्क का पहली बार विस्तार"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347595",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347595"
+    }
+  },
+  {
+    "id": "pib-2347584",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Dr Jitendra Singh inaugurates Kendriya Bhandar Café and Mega Store at Pushpa Bhawan",
+      "hi": "Dr Jitendra Singh inaugurates Kendriya Bhandar Café and Mega Store at Pushpa Bhawan"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347584",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347584"
+    }
+  },
+  {
+    "id": "pib-2347580",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Union Cabinet Approves Sagarmala 2.0 with ₹8,872.85 Crore Outlay to Boost Port-led Development & Maritime Infrastructure",
+      "hi": "Union Cabinet Approves Sagarmala 2.0 with ₹8,872.85 Crore Outlay to Boost Port-led Development & Maritime Infrastructure"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347580",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347580"
+    }
+  },
+  {
+    "id": "pib-2347572",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "लोक सभा और राज्य विधान सभाओं में महिलाओं को एक-तिहाई प्रतिनिधित्व प्रदान करने वाला भारत का ऐतिहासिक कानून समावेशी लोकतंत्र के प्रति उसकी प्रतिबद्धता को दर्शाता है: लोकसभा अध्यक्ष",
+      "hi": "लोक सभा और राज्य विधान सभाओं में महिलाओं को एक-तिहाई प्रतिनिधित्व प्रदान करने वाला भारत का ऐतिहासिक कानून समावेशी लोकतंत्र के प्रति उसकी प्रतिबद्धता को दर्शाता है: लोकसभा अध्यक्ष"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347572",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347572"
+    }
+  },
+  {
+    "id": "pib-2347569",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "INDIA’S LANDMARK LEGISLATION PROVIDING FOR ONE-THIRD REPRESENTATION FOR WOMEN IN LOK SABHA AND STATE ASSEMBLIES REFLECTS ITS COMMITMENT TO INCLUSIVE DEMOCRACY: LOK SABHA SPEAKER",
+      "hi": "INDIA’S LANDMARK LEGISLATION PROVIDING FOR ONE-THIRD REPRESENTATION FOR WOMEN IN LOK SABHA AND STATE ASSEMBLIES REFLECTS ITS COMMITMENT TO INCLUSIVE DEMOCRACY: LOK SABHA SPEAKER"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347569",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347569"
+    }
+  },
+  {
+    "id": "pib-2347568",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "NHRC, India takes suo motu cognizance of the reported delivery of a baby by a pregnant woman outside a locked Government health centre in Barnala district of Punjab",
+      "hi": "NHRC, India takes suo motu cognizance of the reported delivery of a baby by a pregnant woman outside a locked Government health centre in Barnala district of Punjab"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347568",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347568"
+    }
+  },
+  {
+    "id": "pib-2347565",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "NHRC, India takes suo motu cognizance of the reported deaths of 42 students during last 3 years in the residential schools, colleges and hostels run by Karnataka Government",
+      "hi": "NHRC, India takes suo motu cognizance of the reported deaths of 42 students during last 3 years in the residential schools, colleges and hostels run by Karnataka Government"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347565",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347565"
+    }
+  },
+  {
+    "id": "pib-2347555",
+    "date": "2026-12-09",
+    "category": "Haryana State",
+    "title": {
+      "en": "Govt to Open Two New CBFC Offices at Chandigarh and Ahmedabad; First Expansion of its Network after 30 years",
+      "hi": "Govt to Open Two New CBFC Offices at Chandigarh and Ahmedabad; First Expansion of its Network after 30 years"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347555",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347555"
+    }
+  },
+  {
+    "id": "pib-2347525",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय विधि एवं न्याय मंत्री श्री अर्जुन राम मेघवाल ने वीडियो कॉन्फ्रेंसिंग के माध्यम से शंघाई सहयोग संगठन (एससीओ) के न्याय मंत्रियों की 13वीं बैठक को संबोधित किया",
+      "hi": "केंद्रीय विधि एवं न्याय मंत्री श्री अर्जुन राम मेघवाल ने वीडियो कॉन्फ्रेंसिंग के माध्यम से शंघाई सहयोग संगठन (एससीओ) के न्याय मंत्रियों की 13वीं बैठक को संबोधित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347525",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347525"
+    }
+  },
+  {
+    "id": "pib-2347524",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्रिमंडल ने 2027 सीजन के लिए खोपरा के न्यूनतम समर्थन मूल्य (एमएसपी) को मंजूरी दी",
+      "hi": "केंद्रीय मंत्रिमंडल ने 2027 सीजन के लिए खोपरा के न्यूनतम समर्थन मूल्य (एमएसपी) को मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347524",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347524"
+    }
+  },
+  {
+    "id": "pib-2347522",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्रिमंडल ने 2027 सीजन के लिए खोपरा के न्यूनतम समर्थन मूल्य (एमएसपी) को मंजूरी दी",
+      "hi": "केंद्रीय मंत्रिमंडल ने 2027 सीजन के लिए खोपरा के न्यूनतम समर्थन मूल्य (एमएसपी) को मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347522",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347522"
+    }
+  },
+  {
+    "id": "pib-2347521",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय मानवाधिकार आयोग (एनएचआरसी) के अध्यक्ष न्यायमूर्ति वी. रामासुब्रमणियन का मानवाधिकार दिवस की पूर्व संध्या पर संदेश",
+      "hi": "राष्ट्रीय मानवाधिकार आयोग (एनएचआरसी) के अध्यक्ष न्यायमूर्ति वी. रामासुब्रमणियन का मानवाधिकार दिवस की पूर्व संध्या पर संदेश"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347521",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347521"
+    }
+  },
+  {
+    "id": "pib-2347520",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने सत्य, धर्म, न्याय और सभी प्राणियों के प्रति असीम करुणा उजागर करने वाला संस्कृत सुभाषितम साझा किया",
+      "hi": "प्रधानमंत्री ने सत्य, धर्म, न्याय और सभी प्राणियों के प्रति असीम करुणा उजागर करने वाला संस्कृत सुभाषितम साझा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347520",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347520"
+    }
+  },
+  {
+    "id": "pib-2347519",
+    "date": "2026-12-09",
+    "category": "Government Schemes",
+    "title": {
+      "en": "केंद्रीय मंत्रिमंडल ने पश्चिम बंगाल और झारखंड राज्यों के 3 जिलों को कवर करने वाली एक मल्टीट्रैकिंग परियोजना को मंजूरी दी, जिससे भारतीय रेलवे के मौजूदा नेटवर्क में लगभग 59 किलोमीटर की वृद्धि होगी",
+      "hi": "केंद्रीय मंत्रिमंडल ने पश्चिम बंगाल और झारखंड राज्यों के 3 जिलों को कवर करने वाली एक मल्टीट्रैकिंग परियोजना को मंजूरी दी, जिससे भारतीय रेलवे के मौजूदा नेटवर्क में लगभग 59 किलोमीटर की वृद्धि होगी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347519",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347519"
+    }
+  },
+  {
+    "id": "pib-2347518",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Strengthening Urban Water Security through Ecological Approaches: India Shares Key Initiatives at UN Water Conference 2026",
+      "hi": "Strengthening Urban Water Security through Ecological Approaches: India Shares Key Initiatives at UN Water Conference 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347518",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347518"
+    }
+  },
+  {
+    "id": "pib-2347517",
+    "date": "2026-12-09",
+    "category": "Government Schemes",
+    "title": {
+      "en": "केंद्रीय मंत्रिमंडल ने पश्चिम बंगाल और झारखंड राज्यों के 3 जिलों को कवर करने वाली एक मल्टीट्रैकिंग परियोजना को मंजूरी दी, जिससे भारतीय रेलवे के मौजूदा नेटवर्क में लगभग 59 किलोमीटर की वृद्धि होगी",
+      "hi": "केंद्रीय मंत्रिमंडल ने पश्चिम बंगाल और झारखंड राज्यों के 3 जिलों को कवर करने वाली एक मल्टीट्रैकिंग परियोजना को मंजूरी दी, जिससे भारतीय रेलवे के मौजूदा नेटवर्क में लगभग 59 किलोमीटर की वृद्धि होगी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347517",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347517"
+    }
+  },
+  {
+    "id": "pib-2347516",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्रिमंडल ने 10 वर्षों (वित्त वर्ष 2026-27 से वित्त वर्ष 2035-36) की अवधि के लिए कुल 8,872 करोड़ रुपये के परिव्यय के साथ सागरमाला 2.0 को मंजूरी दी",
+      "hi": "केंद्रीय मंत्रिमंडल ने 10 वर्षों (वित्त वर्ष 2026-27 से वित्त वर्ष 2035-36) की अवधि के लिए कुल 8,872 करोड़ रुपये के परिव्यय के साथ सागरमाला 2.0 को मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347516",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347516"
+    }
+  },
+  {
+    "id": "pib-2347515",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्रिमंडल ने 10 वर्षों (वित्त वर्ष 2026-27 से वित्त वर्ष 2035-36) की अवधि के लिए कुल 8,872 करोड़ रुपये के परिव्यय के साथ सागरमाला 2.0 को मंजूरी दी",
+      "hi": "केंद्रीय मंत्रिमंडल ने 10 वर्षों (वित्त वर्ष 2026-27 से वित्त वर्ष 2035-36) की अवधि के लिए कुल 8,872 करोड़ रुपये के परिव्यय के साथ सागरमाला 2.0 को मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347515",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347515"
     }
   },
   {
@@ -1384,6 +2190,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-e850cdd82d72491bd816a786",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Nitin Gadkari calls on Nepal’s Prime Minister Balendra Shah in Kathmandu",
+      "hi": "Union Minister Nitin Gadkari calls on Nepal’s Prime Minister Balendra Shah in Kathmandu"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-nitin-gadkari-calls-on-nepals-prime-minister-balendra-shah-in-kathmandu/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-nitin-gadkari-calls-on-nepals-prime-minister-balendra-shah-in-kathmandu/"
+    }
+  },
+  {
     "id": "air-en-cf7f4ef94ee28d41de2f2b11",
     "date": "2026-12-09",
     "category": "National",
@@ -1433,6 +2265,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/lakshya-sen-and-pv-sindhu-to-begin-indias-campaign-at-bwf-world-tour-finals-in-china-today/"
+    }
+  },
+  {
+    "id": "air-en-b27266b2a2f07fe5c745cb1b",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "EAM Jaishankar addresses Second Aravalli Summit organised by JNU in New Delhi",
+      "hi": "EAM Jaishankar addresses Second Aravalli Summit organised by JNU in New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/eam-jaishankar-addresses-second-aravalli-summit-organised-by-jnu-in-new-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/eam-jaishankar-addresses-second-aravalli-summit-organised-by-jnu-in-new-delhi/"
     }
   },
   {
@@ -1589,6 +2447,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-reaffirms-commitment-to-equitable-access-to-next-generation-tb-vaccines-at-global-summit/"
+    }
+  },
+  {
+    "id": "air-en-6b29f95304f91def108282c1",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Australia hands over 3 antiquities repatriated to India",
+      "hi": "Australia hands over 3 antiquities repatriated to India"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/australia-hands-over-3-antiquities-repatriated-to-india/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/australia-hands-over-3-antiquities-repatriated-to-india/"
     }
   },
   {
