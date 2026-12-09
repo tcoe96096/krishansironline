@@ -1,6 +1,8 @@
 {
-  "lastAttemptAt": "2026-12-08T23:32:52+00:00",
-  "lastSuccessfulAt": "2026-12-08T23:32:52+00:00",
+  "lastAttemptAt": "2026-12-09T04:37:56+00:00",
+  "lastSuccessfulAt": "2026-12-09T04:37:56+00:00",
   "status": "success",
-  "runId": "48187504240"
+  "runId": "48229766849",
+  "latestSourceDate": "2026-12-09",
+  "todayRecordCount": 11
 }
