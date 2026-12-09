@@ -2,6 +2,292 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-7ea90cf42555326ac8cdac5b",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 08, 2026",
+      "hi": "Money Market Operations as on December 08, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64152",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64152"
+    }
+  },
+  {
+    "id": "pib-2347301",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "A New Push for Construction Equipment Manufacturing",
+      "hi": "A New Push for Construction Equipment Manufacturing"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347301",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347301"
+    }
+  },
+  {
+    "id": "pib-2347299",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Union Minister of State for Tribal Affairs Shri Durgadas Uikey Inaugurates Janjatiya Pratibha Samagam 2026 at IIT Delhi",
+      "hi": "Union Minister of State for Tribal Affairs Shri Durgadas Uikey Inaugurates Janjatiya Pratibha Samagam 2026 at IIT Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347299",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347299"
+    }
+  },
+  {
+    "id": "air-en-cf7f4ef94ee28d41de2f2b11",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "India and Belgium review cooperation in defence, semiconductors, AI, critical minerals and counter-terrorism",
+      "hi": "India and Belgium review cooperation in defence, semiconductors, AI, critical minerals and counter-terrorism"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-and-belgium-review-cooperation-in-defence-semiconductors-ai-critical-minerals-and-counter-terrorism/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-and-belgium-review-cooperation-in-defence-semiconductors-ai-critical-minerals-and-counter-terrorism/"
+    }
+  },
+  {
+    "id": "air-en-b0ee743a1dd34ddbb3dd72c5",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Cyclonic Storm Kaani likely to intensify into severe cyclonic storm, move towards Maldives",
+      "hi": "Cyclonic Storm Kaani likely to intensify into severe cyclonic storm, move towards Maldives"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/cyclonic-storm-kaani-likely-to-intensify-into-severe-cyclonic-storm-move-towards-maldives/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/cyclonic-storm-kaani-likely-to-intensify-into-severe-cyclonic-storm-move-towards-maldives/"
+    }
+  },
+  {
+    "id": "air-en-83a14efb5e8361096f835e6b",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "NIA court declares LeT chief Hafiz Saeed and commander Zaki-ur-Rehman Lakhvi proclaimed offenders in 26/11 Mumbai terror attacks",
+      "hi": "NIA court declares LeT chief Hafiz Saeed and commander Zaki-ur-Rehman Lakhvi proclaimed offenders in 26/11 Mumbai terror attacks"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nia-court-declares-let-chief-hafiz-saeed-and-commander-zaki-ur-rehman-lakhvi-proclaimed-offenders-in-26-11-mumbai-terror-attacks/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nia-court-declares-let-chief-hafiz-saeed-and-commander-zaki-ur-rehman-lakhvi-proclaimed-offenders-in-26-11-mumbai-terror-attacks/"
+    }
+  },
+  {
+    "id": "air-en-77116a263dd29d16bc5ff981",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "2 hours ago | Regional News 112 New coral species zooxanthellate scleractinian discovered in Lakshadweep",
+      "hi": "2 hours ago | Regional News 112 New coral species zooxanthellate scleractinian discovered in Lakshadweep"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/new-coral-species-zooxanthellate-scleractinian-discovered-in-lakshadweep/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/new-coral-species-zooxanthellate-scleractinian-discovered-in-lakshadweep/"
+    }
+  },
+  {
+    "id": "air-en-6efb63ec8dd7ecc244ed4c59",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "India reaffirms commitment to equitable access to next-generation TB vaccines at global summit",
+      "hi": "India reaffirms commitment to equitable access to next-generation TB vaccines at global summit"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-reaffirms-commitment-to-equitable-access-to-next-generation-tb-vaccines-at-global-summit/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-reaffirms-commitment-to-equitable-access-to-next-generation-tb-vaccines-at-global-summit/"
+    }
+  },
+  {
+    "id": "air-en-2985ea39756a97f53e4d7e52",
+    "date": "2026-12-09",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "LS Speaker Om Birla calls Constitution a living document embodying India’s unity, dignity and collective aspirations",
+      "hi": "LS Speaker Om Birla calls Constitution a living document embodying India’s unity, dignity and collective aspirations"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/ls-speaker-om-birla-calls-constitution-a-living-document-embodying-indias-unity-dignity-and-collective-aspirations/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/ls-speaker-om-birla-calls-constitution-a-living-document-embodying-indias-unity-dignity-and-collective-aspirations/"
+    }
+  },
+  {
+    "id": "air-en-1f46a55fc518246a0e125b42",
+    "date": "2026-12-09",
+    "category": "Sports",
+    "title": {
+      "en": "Gyaneshwari Yadav sets three national records in women’s 53kg weightlifting category at Olympic qualifier in Doha 3 hours ago 60",
+      "hi": "Gyaneshwari Yadav sets three national records in women’s 53kg weightlifting category at Olympic qualifier in Doha 3 hours ago 60"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/gyaneshwari-yadav-sets-three-national-records-in-womens-53kg-weightlifting-category-at-olympic-qualifier-in-doha/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/gyaneshwari-yadav-sets-three-national-records-in-womens-53kg-weightlifting-category-at-olympic-qualifier-in-doha/"
+    }
+  },
+  {
+    "id": "air-en-17531cab11c57ee02489f3f4",
+    "date": "2026-12-09",
+    "category": "International",
+    "title": {
+      "en": "2 hours ago | International 230 India stresses need for greater global cooperation in urban river management at UN Water Conference",
+      "hi": "2 hours ago | International 230 India stresses need for greater global cooperation in urban river management at UN Water Conference"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-stresses-need-for-greater-global-cooperation-in-urban-river-management-at-un-water-conference/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-stresses-need-for-greater-global-cooperation-in-urban-river-management-at-un-water-conference/"
+    }
+  },
+  {
     "id": "rbi-en-b5089c8ae05b794baf8280e6",
     "date": "2026-12-08",
     "category": "Economy",
@@ -155,6 +441,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64149"
+    }
+  },
+  {
+    "id": "pib-2347298",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "“दिल्ली में कला और वास्तुकला के बिएनाले का आयोजन हर साल किया जाएगा, भारतीय ज्ञान परंपरा की समग्र अभिव्यक्ति के लिए आईजीएनसीए एक सशक्त मंच है” : केंद्रीय मंत्री श्री गजेन्द्र सिंह शेखावत",
+      "hi": "“दिल्ली में कला और वास्तुकला के बिएनाले का आयोजन हर साल किया जाएगा, भारतीय ज्ञान परंपरा की समग्र अभिव्यक्ति के लिए आईजीएनसीए एक सशक्त मंच है” : केंद्रीय मंत्री श्री गजेन्द्र सिंह शेखावत"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347298",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347298"
+    }
+  },
+  {
+    "id": "pib-2347297",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय प्राणी उद्यान की ओर से वन हेल्थ (एकीकृत स्वास्थ्य) के प्रति जागरूकता बढ़ाने के लिए एक जागरुकता कार्यशाला और स्वास्थ्य जांच शिविर का आयोजन किया गया",
+      "hi": "राष्ट्रीय प्राणी उद्यान की ओर से वन हेल्थ (एकीकृत स्वास्थ्य) के प्रति जागरूकता बढ़ाने के लिए एक जागरुकता कार्यशाला और स्वास्थ्य जांच शिविर का आयोजन किया गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347297",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347297"
+    }
+  },
+  {
+    "id": "pib-2347295",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "शराब की लत से लेकर स्वस्थ होने तथा आर्थिक रूप से सशक्त बनने तक",
+      "hi": "शराब की लत से लेकर स्वस्थ होने तथा आर्थिक रूप से सशक्त बनने तक"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347295",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347295"
     }
   },
   {
