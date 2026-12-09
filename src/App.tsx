@@ -632,6 +632,7 @@ const MainApp: React.FC = () => {
   const [activePage, setActivePage] = useState<PageId>(() =>
     typeof window !== 'undefined' ? readPageFromLocation() : 'home'
   );
+  const isFacultyPage=['teacher','teacherRegistration','teacherLogin','teacherDashboard'].includes(activePage);
   // Shareable custom-page route that works with static GitHub Pages hosting.
   // A custom page appears ONLY when included in the published configuration.
   const customSlug = new URLSearchParams(window.location.search).get('studio-page') || '';
@@ -728,6 +729,12 @@ const MainApp: React.FC = () => {
 
     if(pageId==='polity'){pageId='materials';filterClass='polity';}
     const targetPage = VALID_PAGES.includes(pageId as PageId) ? (pageId as PageId) : 'home';
+    const targetFaculty=['teacher','teacherRegistration','teacherLogin','teacherDashboard'].includes(targetPage);
+    if(targetFaculty&&!isFacultyPage){
+      const next=targetPage==='teacherDashboard'&&filterClass&&['overview','profile','settings','id','assignments','materials','tests','review','notifications'].includes(filterClass)?'?panel='+encodeURIComponent(filterClass):'';
+      window.open(basePath+pageToPath[targetPage]+next,'_blank','noopener,noreferrer');
+      return;
+    }
     const classJump=activePage==='home'&&targetPage==='classes'&&Boolean(parseSchoolClass(filterClass));
     if(classJump)classJumpPending.current=true;
     setActivePage(targetPage);
@@ -760,6 +767,8 @@ const MainApp: React.FC = () => {
     navigateTo(action, classLevel);
   };
 
+  // Faculty routes intentionally use only the faculty shell, never public/student chrome.
+  if(isFacultyPage)return <main data-ksol-page={activePage} className="min-h-screen w-full bg-[#f7f5fc] text-slate-800"><Suspense fallback={<AffairsLoading en={language==='en'}/>}><TeacherSiteWorkspace section={activePage as 'teacher'|'teacherRegistration'|'teacherLogin'|'teacherDashboard'} onNavigate={navigateTo} siteLogo={siteLogo}/></Suspense></main>;
   return (
     <div className="min-h-screen flex flex-col bg-[#f8f5fc] text-[#29233b]">
       {/* Top Header with navigation to all pages */}
@@ -778,7 +787,6 @@ const MainApp: React.FC = () => {
       <main className={'flex-1 '+(activePage!=='home'&&activePage!=='admin'&&activePage!=='adminPreview'&&!publishedCustomPage?'ksol-page-theme':'')} data-ksol-page={activePage}>
         <Suspense fallback={<AffairsLoading en={language==='en'}/>}>
         {activePage === 'studentDashboard' && (user && profile ? <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8"><StudentDashboard /></div> : <div className="mx-auto max-w-3xl px-4 py-16 text-center"><h2 className="text-xl font-extrabold text-slate-900">विद्यार्थी लॉगिन आवश्यक है</h2><p className="mt-2 text-sm text-slate-600">अपना Student Account खोलने के लिए लॉगिन करें।</p><button onClick={() => setIsAuthOpen(true)} className="mt-5 rounded-xl bg-sky-900 px-5 py-3 text-sm font-bold text-white">Student Login</button></div>)}
-        {(['teacher', 'teacherRegistration', 'teacherLogin', 'teacherDashboard'] as PageId[]).includes(activePage) && <TeacherSiteWorkspace section={activePage as 'teacher'|'teacherRegistration'|'teacherLogin'|'teacherDashboard'} onNavigate={navigateTo} siteLogo={siteLogo} />}
         {publicInfoPages.some(p=>p.id===activePage) && <PublicInfoPage key={activePage} pageId={activePage as InfoPageId} />}
         {activePage === 'admin' && <AdminDashboard onBackToWebsite={() => navigateTo('home')} />}
         {activePage === 'adminPreview' && <AdminDashboard demoMode onBackToWebsite={() => navigateTo('home')} />}

@@ -48,10 +48,13 @@ try{
     if(!artifact)url.searchParams.set('_ksol_check',process.env.GITHUB_SHA?.slice(0,12)||'release');
     const response=await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:30000});
     assert.ok(response?.ok(),'HTML response failed: '+response?.status());
-    await page.locator('header a[aria-label="Krishan Sir home"]').waitFor({state:'visible',timeout:20000});
+    const faculty=['teacher','teacherRegistration','teacherLogin','teacherDashboard'].includes(r.id);
+    if(!faculty)await page.locator('header a[aria-label="Krishan Sir home"]').waitFor({state:'visible',timeout:20000});
     const main=page.locator('main[data-ksol-page="'+r.id+'"]');
     await main.waitFor({state:'visible',timeout:15000});
     if(r.selector)await page.locator(r.selector).first().waitFor({state:'visible',timeout:20000});
+    if(faculty){assert.equal(await page.locator('#ksol-main-navigation').count(),0,'Public navigation leaked into faculty workspace');assert.equal(await page.locator('header a[aria-label="Krishan Sir home"]').count(),0,'Public header leaked into faculty workspace');assert.equal(await page.locator('footer').count(),0,'Public footer leaked into faculty workspace');}
+    if(r.id==='home'){const entry=page.locator('a[target="_blank"][href$="teacher-login/"]').first();if(width>=1024)await entry.waitFor({state:'visible',timeout:10000});assert.ok(await entry.count(),'Teacher login new-tab link missing');}
     if(artifact&&r.id==='home')await page.locator('#home-competitive-heading').waitFor({state:'visible',timeout:15000});
     // Allow asynchronous render/effects to surface errors before accepting.
     await page.waitForTimeout(1400);
