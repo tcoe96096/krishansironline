@@ -288,6 +288,240 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2347687",
+    "date": "2026-12-09",
+    "category": "Education & Science",
+    "title": {
+      "en": "Technology Advisory Group deliberates on strengthening India’s Neurotechnology ecosystem",
+      "hi": "Technology Advisory Group deliberates on strengthening India’s Neurotechnology ecosystem"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347687",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347687"
+    }
+  },
+  {
+    "id": "pib-2347684",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्रिमंडल ने बंदरगाह आधारित विकास और समुद्री अवसंरचना को बढ़ावा देने के लिए 8,872.85 करोड़ रुपये के परिव्यय के साथ सागरमाला 2.0 को मंजूरी दी",
+      "hi": "केंद्रीय मंत्रिमंडल ने बंदरगाह आधारित विकास और समुद्री अवसंरचना को बढ़ावा देने के लिए 8,872.85 करोड़ रुपये के परिव्यय के साथ सागरमाला 2.0 को मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347684",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347684"
+    }
+  },
+  {
+    "id": "pib-2347681",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Nation to Take Pledge for a Drug-Free India on First ‘Nasha Mukti Sankalp Diwas’ December 10 Tomorrow",
+      "hi": "Nation to Take Pledge for a Drug-Free India on First ‘Nasha Mukti Sankalp Diwas’ December 10 Tomorrow"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347681",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347681"
+    }
+  },
+  {
+    "id": "pib-2347679",
+    "date": "2026-12-09",
+    "category": "Government Schemes",
+    "title": {
+      "en": "मंत्रिमण्डल ने 16वें वित्त आयोग चक्र (वित्त वर्ष 2026-27 से 2030-31) के दौरान पूर्वोत्तर क्षेत्र विकास मंत्रालय की केंद्रीय क्षेत्र की योजनाओं को जारी रखने की मंजूरी दी",
+      "hi": "मंत्रिमण्डल ने 16वें वित्त आयोग चक्र (वित्त वर्ष 2026-27 से 2030-31) के दौरान पूर्वोत्तर क्षेत्र विकास मंत्रालय की केंद्रीय क्षेत्र की योजनाओं को जारी रखने की मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347679",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347679"
+    }
+  },
+  {
+    "id": "pib-2347678",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय मानवाधिकार आयोग ने कर्नाटक सरकार द्वारा संचालित आवासीय विद्यालयों, महाविद्यालयों और छात्रावासों में पिछले तीन वर्षों के दौरान 42 विद्यार्थियों की कथित मृत्यु के मामले में स्वतः संज्ञान लिया",
+      "hi": "राष्ट्रीय मानवाधिकार आयोग ने कर्नाटक सरकार द्वारा संचालित आवासीय विद्यालयों, महाविद्यालयों और छात्रावासों में पिछले तीन वर्षों के दौरान 42 विद्यार्थियों की कथित मृत्यु के मामले में स्वतः संज्ञान लिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347678",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347678"
+    }
+  },
+  {
+    "id": "pib-2347675",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Around 150 students participated in educational and creative activities organised by National Book Trust at Namo Ghat",
+      "hi": "Around 150 students participated in educational and creative activities organised by National Book Trust at Namo Ghat"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347675",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347675"
+    }
+  },
+  {
+    "id": "pib-2347670",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Shri Shivraj Singh Chouhan Meets Delegation of Arecanut Farmers from Karnataka; Directs Officials to Curb Illegal Smuggling and Protect Farmers' Interests",
+      "hi": "Union Minister Shri Shivraj Singh Chouhan Meets Delegation of Arecanut Farmers from Karnataka; Directs Officials to Curb Illegal Smuggling and Protect Farmers' Interests"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347670",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347670"
+    }
+  },
+  {
+    "id": "pib-2347667",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Odisha to host 11th World Ayurveda Congress and National Arogya Expo from December 10 to 13",
+      "hi": "Odisha to host 11th World Ayurveda Congress and National Arogya Expo from December 10 to 13"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347667",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347667"
+    }
+  },
+  {
+    "id": "pib-2347664",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "डॉ. जितेंद्र सिंह ने पुष्प भवन में केंद्रीय भंडार कैफे और मेगा स्टोर का उद्घाटन किया",
+      "hi": "डॉ. जितेंद्र सिंह ने पुष्प भवन में केंद्रीय भंडार कैफे और मेगा स्टोर का उद्घाटन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347664",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347664"
+    }
+  },
+  {
     "id": "pib-2347655",
     "date": "2026-12-09",
     "category": "National",
