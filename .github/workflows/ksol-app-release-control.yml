@@ -36,6 +36,8 @@ jobs:
       - name: Require explicit release approval for this exact commit
         env:
           OPERATION: ${{ inputs.operation }}
+          TESTED_RUN: ${{ vars.KSOL_ANDROID_TESTED_RUN_ID }}
+          TESTED_DIGEST: ${{ vars.KSOL_ANDROID_TESTED_APK_SHA256 }}
           TEST_APPROVED_SHA: ${{ vars.KSOL_ANDROID_DEVICE_TEST_APPROVED_SHA }}
           RELEASE_GATE: ${{ vars.KSOL_ANDROID_RELEASE_GATE }}
           APPROVED_SHA: ${{ vars.KSOL_ANDROID_RELEASE_APPROVED_SHA }}
@@ -58,6 +60,7 @@ jobs:
                 echo "::error::Public Android release is on HOLD. The owner must approve the exact tested app commit."
                 exit 1
               fi
+              [[ "$TESTED_RUN" =~ ^[1-9][0-9]{0,18}$ && "$TESTED_DIGEST" =~ ^[a-fA-F0-9]{64}$ ]] || { echo "::error::Owner must approve the tested signed artifact run and exact APK SHA-256."; exit 1; }
               ;;
             *) exit 1 ;;
           esac
@@ -86,6 +89,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$KSOL_CANDIDATE_SHA"
       - name: Check release prerequisites before expensive build
         env:
+          OPERATION: ${{ inputs.operation }}
           GH_TOKEN: ${{ github.token }}
           KEYSTORE_B64: ${{ secrets.KSOL_ANDROID_KEYSTORE_BASE64 }}
           KS_PASS: ${{ secrets.KSOL_ANDROID_KEYSTORE_PASSWORD }}
@@ -94,7 +98,7 @@ jobs:
           EXPECTED_CERT: ${{ vars.KSOL_ANDROID_SIGNER_SHA256 }}
         run: |
           set -euo pipefail
-          if [[ -z "$KEYSTORE_B64" || -z "$KS_PASS" || -z "$KEY_ALIAS" || -z "$KEY_PASS" || ! "$EXPECTED_CERT" =~ ^[a-fA-F0-9]{64}$ ]]; then
+          if [[ ! "$EXPECTED_CERT" =~ ^[a-fA-F0-9]{64}$ ]] || { [[ "$OPERATION" == "device_test" ]] && [[ -z "$KEYSTORE_B64" || -z "$KS_PASS" || -z "$KEY_ALIAS" || -z "$KEY_PASS" ]]; }; then
             echo "::error::Permanent signing configuration incomplete. Configure the owner-managed signing secrets and certificate fingerprint."
             exit 1
           fi
@@ -108,6 +112,7 @@ jobs:
             fi
           done < "$RUNNER_TEMP/published-ksol-tags.txt"
       - name: Configure read-only public website source
+        if: inputs.operation == 'device_test'
         env:
           KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
           KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
@@ -134,6 +139,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+        if: inputs.operation == 'device_test'
         with:
           gradle-version: '8.11.1'
       - uses: android-actions/setup-android@v3
@@ -141,8 +147,10 @@ jobs:
           packages: platforms;android-35 build-tools;35.0.0
           accept-android-sdk-licenses: true
       - name: Build and validate unsigned release
+        if: inputs.operation == 'device_test'
         run: gradle -p android :app:assembleRelease :app:lintRelease :shared:testDebugUnitTest -PksolVersionCode="$KSOL_VERSION_CODE" -PksolVersionName="0.2.$KSOL_VERSION_CODE" --no-daemon
       - name: Sign with owner-managed persistent key
+        if: inputs.operation == 'device_test'
         env:
           KEYSTORE_B64: ${{ secrets.KSOL_ANDROID_KEYSTORE_BASE64 }}
           KS_PASS: ${{ secrets.KSOL_ANDROID_KEYSTORE_PASSWORD }}
@@ -174,7 +182,7 @@ jobs:
           set -euo pipefail
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches/feature/ksol-global-mobile-design" --jq .commit.sha)" == "$KSOL_CANDIDATE_SHA" ]]
           sha256sum --check KSOL.apk.sha256
-          printf 'candidate=%s\\nversion_code=%s\\npurpose=device-test-only\\n' "$KSOL_CANDIDATE_SHA" "$KSOL_VERSION_CODE" > KSOL-device-test.txt
+          printf 'candidate=%s\nversion_code=%s\npurpose=device-test-only\n' "$KSOL_CANDIDATE_SHA" "$KSOL_VERSION_CODE" > KSOL-device-test.txt
       - name: Export signed device-test APK without publishing
         if: inputs.operation == 'device_test'
         uses: actions/upload-artifact@v4
@@ -186,6 +194,40 @@ jobs:
             KSOL-device-test.txt
           if-no-files-found: error
           retention-days: 3
+      - name: Retrieve and verify exact owner-tested signed APK
+        if: inputs.operation == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_RUN: ${{ vars.KSOL_ANDROID_TESTED_RUN_ID }}
+          TESTED_DIGEST: ${{ vars.KSOL_ANDROID_TESTED_APK_SHA256 }}
+          EXPECTED_CERT: ${{ vars.KSOL_ANDROID_SIGNER_SHA256 }}
+        run: |
+          set -euo pipefail
+          [[ "$TESTED_RUN" =~ ^[1-9][0-9]{0,18}$ && "$TESTED_DIGEST" =~ ^[a-fA-F0-9]{64}$ ]]
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TESTED_RUN")
+          jq -e '.path == ".github/workflows/ksol-app-release-control.yml" and .head_branch == "main" and .event == "workflow_dispatch" and .status == "completed" and .conclusion == "success"' <<< "$run" >/dev/null
+          artifact_name="ksol-signed-device-test-$KSOL_VERSION_CODE"
+          artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TESTED_RUN/artifacts?per_page=100")
+          jq -e --arg name "$artifact_name" '[.artifacts[] | select(.name == $name and .expired == false and .size_in_bytes > 0)] | length == 1' <<< "$artifacts" >/dev/null
+          test_dir=$(mktemp -d "$RUNNER_TEMP/ksol-tested.XXXXXX")
+          trap 'rm -rf "$test_dir"' EXIT
+          gh run download "$TESTED_RUN" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$test_dir"
+          printf 'candidate=%s\nversion_code=%s\npurpose=device-test-only\n' "$KSOL_CANDIDATE_SHA" "$KSOL_VERSION_CODE" > "$RUNNER_TEMP/ksol-expected-test.txt"
+          cmp "$test_dir/KSOL-device-test.txt" "$RUNNER_TEMP/ksol-expected-test.txt"
+          test -f "$test_dir/KSOL.apk" && test ! -L "$test_dir/KSOL.apk"
+          test -f "$test_dir/KSOL.apk.sha256" && test ! -L "$test_dir/KSOL.apk.sha256"
+          actual=$(sha256sum "$test_dir/KSOL.apk" | awk '{print $1}')
+          [[ "$actual" == "${TESTED_DIGEST,,}" ]]
+          printf '%s  KSOL.apk\n' "$actual" > "$RUNNER_TEMP/ksol-expected-sha.txt"
+          cmp "$test_dir/KSOL.apk.sha256" "$RUNNER_TEMP/ksol-expected-sha.txt"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          cert=$("$tools/apksigner" verify --print-certs "$test_dir/KSOL.apk" | awk '/Signer #1 certificate SHA-256 digest:/ {print $NF}')
+          [[ "${cert,,}" == "${EXPECTED_CERT,,}" ]]
+          "$tools/zipalign" -c -p 4 "$test_dir/KSOL.apk"
+          "$tools/aapt" dump badging "$test_dir/KSOL.apk" > "$RUNNER_TEMP/ksol-tested-badging.txt"
+          grep -Fq "package: name='online.krishansir.app' versionCode='$KSOL_VERSION_CODE'" "$RUNNER_TEMP/ksol-tested-badging.txt"
+          cp "$test_dir/KSOL.apk" "$test_dir/KSOL.apk.sha256" .
+          sha256sum --check KSOL.apk.sha256
       - name: Publish verified APK
         if: inputs.operation == 'publish'
         env:
