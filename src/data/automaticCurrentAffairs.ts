@@ -2,6 +2,58 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-f21f80aa7a9c53d815b1438f",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off",
+      "hi": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64155",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64155"
+    }
+  },
+  {
+    "id": "rbi-en-975da060c1064b36ce9fa931",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – The Gujarat Rajya Karmachari Co-op. Bank Ltd., Ahmedabad – Extension of Period",
+      "hi": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – The Gujarat Rajya Karmachari Co-op. Bank Ltd., Ahmedabad – Extension of Period"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64153",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64153"
+    }
+  },
+  {
     "id": "rbi-en-7ea90cf42555326ac8cdac5b",
     "date": "2026-12-09",
     "category": "Economy",
@@ -25,6 +77,1176 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64152"
+    }
+  },
+  {
+    "id": "rbi-en-6aa6b0b48186c966a15d8ff5",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Report of the Expert Committee on Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) on Quantum Technology",
+      "hi": "Report of the Expert Committee on Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) on Quantum Technology"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64154",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64154"
+    }
+  },
+  {
+    "id": "rbi-en-52ad9ae5457b10315631c1f2",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Treasury Bills: Full Auction Result",
+      "hi": "Treasury Bills: Full Auction Result"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64156",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64156"
+    }
+  },
+  {
+    "id": "pib-2347512",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Union Cabinet approves the continuation of Central Sector Schemes of the Ministry of DoNER during the 16th FC Cycle (FY 2026-27 to FY 2030-31)",
+      "hi": "Union Cabinet approves the continuation of Central Sector Schemes of the Ministry of DoNER during the 16th FC Cycle (FY 2026-27 to FY 2030-31)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347512",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347512"
+    }
+  },
+  {
+    "id": "pib-2347509",
+    "date": "2026-12-09",
+    "category": "Important Days",
+    "title": {
+      "en": "Lokpal of India commemorates International Anti-Corruption Day through engagement with youth",
+      "hi": "Lokpal of India commemorates International Anti-Corruption Day through engagement with youth"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347509",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347509"
+    }
+  },
+  {
+    "id": "pib-2347507",
+    "date": "2026-12-09",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "भारत के उपराष्ट्रपति ने रोमानिया की सीनेट के अध्यक्ष से भेंट की : द्विपक्षीय संबंधों और संसदीय सहयोग को सुदृढ़ करने पर चर्चा हुई",
+      "hi": "भारत के उपराष्ट्रपति ने रोमानिया की सीनेट के अध्यक्ष से भेंट की : द्विपक्षीय संबंधों और संसदीय सहयोग को सुदृढ़ करने पर चर्चा हुई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347507",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347507"
+    }
+  },
+  {
+    "id": "pib-2347506",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Ancient flower fossil from Gujarat amber reveals new clues to evolution of flowering plants",
+      "hi": "Ancient flower fossil from Gujarat amber reveals new clues to evolution of flowering plants"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347506",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347506"
+    }
+  },
+  {
+    "id": "pib-2347487",
+    "date": "2026-12-09",
+    "category": "Culture",
+    "title": {
+      "en": "कैबिनेट ने भारत की विरासत के स्वरूप को बदलने के लिए राष्ट्रीय विरासत सार्वजनिक-निजी भागीदारी नीति को मंजूरी दी",
+      "hi": "कैबिनेट ने भारत की विरासत के स्वरूप को बदलने के लिए राष्ट्रीय विरासत सार्वजनिक-निजी भागीदारी नीति को मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347487",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347487"
+    }
+  },
+  {
+    "id": "pib-2347485",
+    "date": "2026-12-09",
+    "category": "Government Schemes",
+    "title": {
+      "en": "केंद्रीय मंत्रिमंडल ने 16वें वित्त आयोग चक्र (वित्त वर्ष 2026-27 से 2030-31) के दौरान पूर्वोत्तर क्षेत्र विकास मंत्रालय की केंद्रीय क्षेत्र की योजनाओं को जारी रखने की मंजूरी दी",
+      "hi": "केंद्रीय मंत्रिमंडल ने 16वें वित्त आयोग चक्र (वित्त वर्ष 2026-27 से 2030-31) के दौरान पूर्वोत्तर क्षेत्र विकास मंत्रालय की केंद्रीय क्षेत्र की योजनाओं को जारी रखने की मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347485",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347485"
+    }
+  },
+  {
+    "id": "pib-2347482",
+    "date": "2026-12-09",
+    "category": "Government Schemes",
+    "title": {
+      "en": "केंद्रीय मंत्रिमंडल ने 16वें वित्त आयोग चक्र (वित्त वर्ष 2026-27 से 2030-31) के दौरान पूर्वोत्तर क्षेत्र विकास मंत्रालय की केंद्रीय क्षेत्र की योजनाओं को जारी रखने की मंजूरी दी",
+      "hi": "केंद्रीय मंत्रिमंडल ने 16वें वित्त आयोग चक्र (वित्त वर्ष 2026-27 से 2030-31) के दौरान पूर्वोत्तर क्षेत्र विकास मंत्रालय की केंद्रीय क्षेत्र की योजनाओं को जारी रखने की मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347482",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347482"
+    }
+  },
+  {
+    "id": "pib-2347475",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Union Minister for Law and Justice Shri Arjun Ram Meghwal addresses the 13th Meeting of SCO Ministers of Justice via Video Conferencing",
+      "hi": "Union Minister for Law and Justice Shri Arjun Ram Meghwal addresses the 13th Meeting of SCO Ministers of Justice via Video Conferencing"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347475",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347475"
+    }
+  },
+  {
+    "id": "pib-2347469",
+    "date": "2026-12-09",
+    "category": "Culture",
+    "title": {
+      "en": "कैबिनेट ने भारत की विरासत के स्वरूप को बदलने के लिए राष्ट्रीय विरासत सार्वजनिक-निजी भागीदारी नीति को मंजूरी दी",
+      "hi": "कैबिनेट ने भारत की विरासत के स्वरूप को बदलने के लिए राष्ट्रीय विरासत सार्वजनिक-निजी भागीदारी नीति को मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347469",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347469"
+    }
+  },
+  {
+    "id": "pib-2347458",
+    "date": "2026-12-09",
+    "category": "Education & Science",
+    "title": {
+      "en": "राष्ट्रीय होम्योपैथी आयोग ने होम्योपैथी शिक्षा और विद्यार्थी विकास को सुदृढ़ करने के लिए चार प्रमुख पहलों को मंजूरी दी",
+      "hi": "राष्ट्रीय होम्योपैथी आयोग ने होम्योपैथी शिक्षा और विद्यार्थी विकास को सुदृढ़ करने के लिए चार प्रमुख पहलों को मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347458",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347458"
+    }
+  },
+  {
+    "id": "pib-2347455",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares Sanskrit Subhashitam highlighting truth, righteousness, justice, and profound compassion towards all",
+      "hi": "Prime Minister shares Sanskrit Subhashitam highlighting truth, righteousness, justice, and profound compassion towards all"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347455",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347455"
+    }
+  },
+  {
+    "id": "pib-2347453",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय स्वास्थ्य मंत्रालय ने 30 जनवरी, 2026 से पहले ऑटिज्म स्पेक्ट्रम डिसऑर्डर के लिए स्टेम सेल थेरेपी प्राप्त करने वाले मरीजों के पंजीकरण पर सार्वजनिक सूचना जारी की",
+      "hi": "केंद्रीय स्वास्थ्य मंत्रालय ने 30 जनवरी, 2026 से पहले ऑटिज्म स्पेक्ट्रम डिसऑर्डर के लिए स्टेम सेल थेरेपी प्राप्त करने वाले मरीजों के पंजीकरण पर सार्वजनिक सूचना जारी की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347453",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347453"
+    }
+  },
+  {
+    "id": "pib-2347450",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Cabinet approves Minimum Support Price (MSP) for Copra for 2027 Season",
+      "hi": "Cabinet approves Minimum Support Price (MSP) for Copra for 2027 Season"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347450",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347450"
+    }
+  },
+  {
+    "id": "pib-2347448",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Cabinet approves Minimum Support Price (MSP) for Copra for 2027 Season",
+      "hi": "Cabinet approves Minimum Support Price (MSP) for Copra for 2027 Season"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347448",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347448"
+    }
+  },
+  {
+    "id": "pib-2347444",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Cabinet approves one multitracking project covering 03 Districts across the States of West Bengal and Jharkhand, increasing the existing network of Indian Railways by about 59 Kms",
+      "hi": "Cabinet approves one multitracking project covering 03 Districts across the States of West Bengal and Jharkhand, increasing the existing network of Indian Railways by about 59 Kms"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347444",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347444"
+    }
+  },
+  {
+    "id": "pib-2347441",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Cabinet approves one multitracking project covering 03 Districts across the States of West Bengal and Jharkhand, increasing the existing network of Indian Railways by about 59 Kms",
+      "hi": "Cabinet approves one multitracking project covering 03 Districts across the States of West Bengal and Jharkhand, increasing the existing network of Indian Railways by about 59 Kms"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347441",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347441"
+    }
+  },
+  {
+    "id": "pib-2347436",
+    "date": "2026-12-09",
+    "category": "Culture",
+    "title": {
+      "en": "Cabinet approves National Policy for Heritage Public-Private Partnerships to transform India's heritage landscape",
+      "hi": "Cabinet approves National Policy for Heritage Public-Private Partnerships to transform India's heritage landscape"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347436",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347436"
+    }
+  },
+  {
+    "id": "pib-2347434",
+    "date": "2026-12-09",
+    "category": "Culture",
+    "title": {
+      "en": "Cabinet approves National Policy for Heritage Public-Private Partnerships to transform India's heritage landscape",
+      "hi": "Cabinet approves National Policy for Heritage Public-Private Partnerships to transform India's heritage landscape"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347434",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347434"
+    }
+  },
+  {
+    "id": "pib-2347432",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Cabinet approves Sagarmala 2.0 with a total outlay of Rs.8,872 crore for the period of 10 years (FY 2026-27 to FY 2035-36)",
+      "hi": "Cabinet approves Sagarmala 2.0 with a total outlay of Rs.8,872 crore for the period of 10 years (FY 2026-27 to FY 2035-36)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347432",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347432"
+    }
+  },
+  {
+    "id": "pib-2347430",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Cabinet approves Sagarmala 2.0 with a total outlay of Rs.8,872 crore for the period of 10 years (FY 2026-27 to FY 2035-36)",
+      "hi": "Cabinet approves Sagarmala 2.0 with a total outlay of Rs.8,872 crore for the period of 10 years (FY 2026-27 to FY 2035-36)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347430",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347430"
+    }
+  },
+  {
+    "id": "pib-2347427",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "आत्मनिर्भर भारत : रक्षा मंत्रालय ने 32 भारतीय तटरक्षक डोर्नियर विमानों के लिए उन्नत इलेक्ट्रो ऑप्टिकल इन्फ्रारेड प्रणाली की खरीद, स्थापना और एकीकरण के लिए हिंदुस्तान एयरोनॉटिक्स के साथ 650 करोड़ रुपये का अनुबंध किया",
+      "hi": "आत्मनिर्भर भारत : रक्षा मंत्रालय ने 32 भारतीय तटरक्षक डोर्नियर विमानों के लिए उन्नत इलेक्ट्रो ऑप्टिकल इन्फ्रारेड प्रणाली की खरीद, स्थापना और एकीकरण के लिए हिंदुस्तान एयरोनॉटिक्स के साथ 650 करोड़ रुपये का अनुबंध किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347427",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347427"
+    }
+  },
+  {
+    "id": "pib-2347426",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Cabinet approves continuation of the Central Sector Schemes of the Ministry of Development of North Eastern Region (MDoNER) during the 16th Finance Commission Cycle (FY 2026-27 to FY 2030-31)",
+      "hi": "Cabinet approves continuation of the Central Sector Schemes of the Ministry of Development of North Eastern Region (MDoNER) during the 16th Finance Commission Cycle (FY 2026-27 to FY 2030-31)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347426",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347426"
+    }
+  },
+  {
+    "id": "pib-2347422",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Cabinet approves continuation of the Central Sector Schemes of the Ministry of Development of North Eastern Region (MDoNER) during the 16th Finance Commission Cycle (FY 2026-27 to FY 2030-31)",
+      "hi": "Cabinet approves continuation of the Central Sector Schemes of the Ministry of Development of North Eastern Region (MDoNER) during the 16th Finance Commission Cycle (FY 2026-27 to FY 2030-31)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347422",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347422"
+    }
+  },
+  {
+    "id": "pib-2347419",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Message of the NHRC, India Chairperson, Justice V. Ramasubramanian on the eve of Human Rights Day",
+      "hi": "Message of the NHRC, India Chairperson, Justice V. Ramasubramanian on the eve of Human Rights Day"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347419",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347419"
+    }
+  },
+  {
+    "id": "pib-2347414",
+    "date": "2026-12-09",
+    "category": "Sports",
+    "title": {
+      "en": "खेलो इंडिया युवा खेल 2026 का भव्य उद्घाटन समारोह 11 दिसंबर को हैदराबाद में होगा",
+      "hi": "खेलो इंडिया युवा खेल 2026 का भव्य उद्घाटन समारोह 11 दिसंबर को हैदराबाद में होगा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347414",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347414"
+    }
+  },
+  {
+    "id": "pib-2347395",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Union Health Ministry Issues Public Notice on Registration of Patients Who Received Stem Cell Therapy for Autism Spectrum Disorder Prior to 30 January 2026",
+      "hi": "Union Health Ministry Issues Public Notice on Registration of Patients Who Received Stem Cell Therapy for Autism Spectrum Disorder Prior to 30 January 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347395",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347395"
+    }
+  },
+  {
+    "id": "pib-2347394",
+    "date": "2026-12-09",
+    "category": "Education & Science",
+    "title": {
+      "en": "National Commission for Homoeopathy Approves Four Major Initiatives to Strengthen Homoeopathic Education and Student Development",
+      "hi": "National Commission for Homoeopathy Approves Four Major Initiatives to Strengthen Homoeopathic Education and Student Development"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347394",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347394"
+    }
+  },
+  {
+    "id": "pib-2347385",
+    "date": "2026-12-09",
+    "category": "International",
+    "title": {
+      "en": "Vice-President of India meets President of the Senate of Romania; discusses strengthening bilateral ties and parliamentary cooperation",
+      "hi": "Vice-President of India meets President of the Senate of Romania; discusses strengthening bilateral ties and parliamentary cooperation"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347385",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347385"
+    }
+  },
+  {
+    "id": "pib-2347383",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Khelo India Youth Games 2026 to Begin in Hyderabad on December 11 with Grand Opening Ceremony",
+      "hi": "Khelo India Youth Games 2026 to Begin in Hyderabad on December 11 with Grand Opening Ceremony"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347383",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347383"
+    }
+  },
+  {
+    "id": "pib-2347380",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Aatmanirbhar Bharat: MoD inks Rs 650 crore contract with HAL for procurement, installation & integration of upgraded Electro Optical Infra-Red system on 32 ICG Dornier aircraft",
+      "hi": "Aatmanirbhar Bharat: MoD inks Rs 650 crore contract with HAL for procurement, installation & integration of upgraded Electro Optical Infra-Red system on 32 ICG Dornier aircraft"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347380",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347380"
+    }
+  },
+  {
+    "id": "pib-2347379",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "जीईएम ने दिल्ली-अमृतसर-कटरा एक्सप्रेसवे के किनारे गैर-ईंधन खुदरा सुविधाओं के विकास के लिए इंडियन ऑयल कॉर्पोरेशन लिमिटेड की फॉरवर्ड नीलामी को सुगम बनाया",
+      "hi": "जीईएम ने दिल्ली-अमृतसर-कटरा एक्सप्रेसवे के किनारे गैर-ईंधन खुदरा सुविधाओं के विकास के लिए इंडियन ऑयल कॉर्पोरेशन लिमिटेड की फॉरवर्ड नीलामी को सुगम बनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347379",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347379"
+    }
+  },
+  {
+    "id": "pib-2347377",
+    "date": "2026-12-09",
+    "category": "Government Schemes",
+    "title": {
+      "en": "पीएम-सेतु योजना के तहत 955 करोड़ रुपये की आईटीआई आधुनिकीकरण परियोजनाओं के लिए चार शेयरधारक समझौतों पर हस्ताक्षर किए गए",
+      "hi": "पीएम-सेतु योजना के तहत 955 करोड़ रुपये की आईटीआई आधुनिकीकरण परियोजनाओं के लिए चार शेयरधारक समझौतों पर हस्ताक्षर किए गए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347377",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347377"
+    }
+  },
+  {
+    "id": "pib-2347376",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "समुद्री सहयोग को मजबूत करने के लिए भारतीय तटरक्षक बल और रॉयल ओमान पुलिस तटरक्षक बल के बीच 7वीं उच्चस्तरीय बैठक संपन्न",
+      "hi": "समुद्री सहयोग को मजबूत करने के लिए भारतीय तटरक्षक बल और रॉयल ओमान पुलिस तटरक्षक बल के बीच 7वीं उच्चस्तरीय बैठक संपन्न"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347376",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347376"
+    }
+  },
+  {
+    "id": "pib-2347369",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "16वें वित्त आयोग की सिफारिशों के कार्यान्वयन पर ग्रामीण स्थानीय निकायों को अनुदान के लिए दूसरी क्षेत्रीय कार्यशाला 10 दिसंबर, 2026 को कोलकाता में आयोजित होगी",
+      "hi": "16वें वित्त आयोग की सिफारिशों के कार्यान्वयन पर ग्रामीण स्थानीय निकायों को अनुदान के लिए दूसरी क्षेत्रीय कार्यशाला 10 दिसंबर, 2026 को कोलकाता में आयोजित होगी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347369",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347369"
+    }
+  },
+  {
+    "id": "pib-2347367",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "GeM Facilitates Indian Oil Corporation Limited Forward Auction for Development of Non-Fuel Retail Facilities Along Delhi–Amritsar–Katra Expressway",
+      "hi": "GeM Facilitates Indian Oil Corporation Limited Forward Auction for Development of Non-Fuel Retail Facilities Along Delhi–Amritsar–Katra Expressway"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347367",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347367"
+    }
+  },
+  {
+    "id": "pib-2347351",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "जनजातीय कार्य राज्य मंत्री श्री दुर्गादास उइके ने आईआईटी दिल्ली में जनजातीय प्रतिभा समागम-2026 का उद्घाटन किया",
+      "hi": "जनजातीय कार्य राज्य मंत्री श्री दुर्गादास उइके ने आईआईटी दिल्ली में जनजातीय प्रतिभा समागम-2026 का उद्घाटन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347351",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347351"
+    }
+  },
+  {
+    "id": "pib-2347349",
+    "date": "2026-12-09",
+    "category": "Education & Science",
+    "title": {
+      "en": "केंद्रीय शिक्षा मंत्री ने गरीबी उन्मूलन में शिक्षा की भूमिका पर संवाद का नेतृत्व किया",
+      "hi": "केंद्रीय शिक्षा मंत्री ने गरीबी उन्मूलन में शिक्षा की भूमिका पर संवाद का नेतृत्व किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347349",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347349"
+    }
+  },
+  {
+    "id": "pib-2347346",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Indian Coast Guard and Royal Oman Police Coast Guard Hold 7th High-Level Meeting to Strengthen Maritime Cooperation",
+      "hi": "Indian Coast Guard and Royal Oman Police Coast Guard Hold 7th High-Level Meeting to Strengthen Maritime Cooperation"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347346",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347346"
+    }
+  },
+  {
+    "id": "pib-2347344",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Four Shareholders' Agreements Signed Under PM-SETU for ITI Transformation Projects Worth ₹955 Crore",
+      "hi": "Four Shareholders' Agreements Signed Under PM-SETU for ITI Transformation Projects Worth ₹955 Crore"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347344",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347344"
+    }
+  },
+  {
+    "id": "pib-2347323",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Second Regional Workshop on Implementation of 16th Finance Commission Recommendations for Rural Local Body Grants to be held in Kolkata on 10th December 2026",
+      "hi": "Second Regional Workshop on Implementation of 16th Finance Commission Recommendations for Rural Local Body Grants to be held in Kolkata on 10th December 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347323",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347323"
+    }
+  },
+  {
+    "id": "pib-2347318",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "मुख्य श्रम आयुक्त (केंद्रीय) ने श्रम संहिताओं के कार्यान्वयन को सुदृढ़ करने और अपने सभी प्रतिष्ठानों में श्रम कानूनों के अनुपालन को बढ़ावा देने के लिए भारतीय खाद्य निगम के साथ विचार-विमर्श किया",
+      "hi": "मुख्य श्रम आयुक्त (केंद्रीय) ने श्रम संहिताओं के कार्यान्वयन को सुदृढ़ करने और अपने सभी प्रतिष्ठानों में श्रम कानूनों के अनुपालन को बढ़ावा देने के लिए भारतीय खाद्य निगम के साथ विचार-विमर्श किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347318",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347318"
+    }
+  },
+  {
+    "id": "pib-2347312",
+    "date": "2026-12-09",
+    "category": "Education & Science",
+    "title": {
+      "en": "Union Minister for Education leads dialogue on education’s role in poverty reduction",
+      "hi": "Union Minister for Education leads dialogue on education’s role in poverty reduction"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347312",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347312"
+    }
+  },
+  {
+    "id": "pib-2347303",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Chief Labour Commissioner (Central) engaged with Food Corporation of India to strengthen implementation of Labour Codes and enhance labour compliance across its establishments",
+      "hi": "Chief Labour Commissioner (Central) engaged with Food Corporation of India to strengthen implementation of Labour Codes and enhance labour compliance across its establishments"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347303",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347303"
     }
   },
   {
@@ -110,6 +1332,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-feb6f597636466bc95f25f23",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "3 hours ago | Regional News 59 Police arrest three members of banned Maoist outfit TSPC in Jharkhand’s Latehar district",
+      "hi": "3 hours ago | Regional News 59 Police arrest three members of banned Maoist outfit TSPC in Jharkhand’s Latehar district"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/police-arrest-three-members-of-banned-maoist-outfit-tspc-in-jharkhands-latehar-district/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/police-arrest-three-members-of-banned-maoist-outfit-tspc-in-jharkhands-latehar-district/"
+    }
+  },
+  {
+    "id": "air-en-eaa97ef4c78bddf5a9faae35",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "India and Oman hold 7th Coast Guard high-level meeting in New Delhi to strengthen maritime cooperation",
+      "hi": "India and Oman hold 7th Coast Guard high-level meeting in New Delhi to strengthen maritime cooperation"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-and-oman-hold-7th-coast-guard-high-level-meeting-in-new-delhi-to-strengthen-maritime-cooperation/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-and-oman-hold-7th-coast-guard-high-level-meeting-in-new-delhi-to-strengthen-maritime-cooperation/"
+    }
+  },
+  {
     "id": "air-en-cf7f4ef94ee28d41de2f2b11",
     "date": "2026-12-09",
     "category": "National",
@@ -133,6 +1407,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-and-belgium-review-cooperation-in-defence-semiconductors-ai-critical-minerals-and-counter-terrorism/"
+    }
+  },
+  {
+    "id": "air-en-bdffb222d868008d849253de",
+    "date": "2026-12-09",
+    "category": "Sports",
+    "title": {
+      "en": "3 hours ago | Sports 88 Lakshya Sen and PV Sindhu to begin India’s campaign at BWF World Tour Finals in China today",
+      "hi": "3 hours ago | Sports 88 Lakshya Sen and PV Sindhu to begin India’s campaign at BWF World Tour Finals in China today"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/lakshya-sen-and-pv-sindhu-to-begin-indias-campaign-at-bwf-world-tour-finals-in-china-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/lakshya-sen-and-pv-sindhu-to-begin-indias-campaign-at-bwf-world-tour-finals-in-china-today/"
     }
   },
   {
@@ -188,6 +1488,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-8342d395405eb0a1c36d1c9f",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Defence Ministry signs contract with HAL for procurement, installation & integration of upgraded EO/IR system on 32 Indian Coast Guard Dornier aircraft",
+      "hi": "Defence Ministry signs contract with HAL for procurement, installation & integration of upgraded EO/IR system on 32 Indian Coast Guard Dornier aircraft"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/defence-ministry-signs-contract-with-hal-for-procurement-installation-integration-of-upgraded-eo-ir-system-on-32-indian-coast-guard-dornier-aircraft/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/defence-ministry-signs-contract-with-hal-for-procurement-installation-integration-of-upgraded-eo-ir-system-on-32-indian-coast-guard-dornier-aircraft/"
+    }
+  },
+  {
     "id": "air-en-77116a263dd29d16bc5ff981",
     "date": "2026-12-09",
     "category": "National",
@@ -214,6 +1540,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-765c4408bf3e5088c16d0160",
+    "date": "2026-12-09",
+    "category": "Economy",
+    "title": {
+      "en": "Cabinet approves continuation of Central Sector Schemes of Ministry of DoNER during 16th Finance Commission Cycle",
+      "hi": "Cabinet approves continuation of Central Sector Schemes of Ministry of DoNER during 16th Finance Commission Cycle"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/cabinet-approves-continuation-of-central-sector-schemes-of-ministry-of-doner-during-16th-finance-commission-cycle/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/cabinet-approves-continuation-of-central-sector-schemes-of-ministry-of-doner-during-16th-finance-commission-cycle/"
+    }
+  },
+  {
     "id": "air-en-6efb63ec8dd7ecc244ed4c59",
     "date": "2026-12-09",
     "category": "National",
@@ -237,6 +1589,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-reaffirms-commitment-to-equitable-access-to-next-generation-tb-vaccines-at-global-summit/"
+    }
+  },
+  {
+    "id": "air-en-60deda1f453db25bffc14036",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "BJP accuses opposition parties of being involved in appeasement politics",
+      "hi": "BJP accuses opposition parties of being involved in appeasement politics"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bjp-accuses-opposition-parties-of-being-involved-in-appeasement-politics/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bjp-accuses-opposition-parties-of-being-involved-in-appeasement-politics/"
+    }
+  },
+  {
+    "id": "air-en-4362ab62a636af78d5b48683",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Kiren Rijiju represents India at High-Level Conference on Humanity in War in Jordan",
+      "hi": "Union Minister Kiren Rijiju represents India at High-Level Conference on Humanity in War in Jordan"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-kiren-rijiju-represents-india-at-high-level-conference-on-humanity-in-war-in-jordan/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-kiren-rijiju-represents-india-at-high-level-conference-on-humanity-in-war-in-jordan/"
+    }
+  },
+  {
+    "id": "air-en-425a8de17783311c693b6dc7",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "NADA bans junior Commonwealth weightlifting champion Sairaj Pardeshi for four years over failed dope test 6 hours ago 105",
+      "hi": "NADA bans junior Commonwealth weightlifting champion Sairaj Pardeshi for four years over failed dope test 6 hours ago 105"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nada-bans-junior-commonwealth-weightlifting-champion-sairaj-pardeshi-for-four-years-over-failed-dope-test/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nada-bans-junior-commonwealth-weightlifting-champion-sairaj-pardeshi-for-four-years-over-failed-dope-test/"
     }
   },
   {
@@ -315,6 +1745,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-stresses-need-for-greater-global-cooperation-in-urban-river-management-at-un-water-conference/"
+    }
+  },
+  {
+    "id": "air-en-0e4090b25a66ca6527ac52ff",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "India and Romania explore cooperation in AI, emerging technologies, renewable energy and defence co-production",
+      "hi": "India and Romania explore cooperation in AI, emerging technologies, renewable energy and defence co-production"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-and-romania-explore-cooperation-in-ai-emerging-technologies-renewable-energy-and-defence-co-production/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-and-romania-explore-cooperation-in-ai-emerging-technologies-renewable-energy-and-defence-co-production/"
+    }
+  },
+  {
+    "id": "air-en-0b519b2d5a75bdc90e57199e",
+    "date": "2026-12-09",
+    "category": "National",
+    "title": {
+      "en": "3 hours ago | Business 116 ADB raises India’s FY27 growth forecast to 7.1%, retains 7.1% projection for FY28",
+      "hi": "3 hours ago | Business 116 ADB raises India’s FY27 growth forecast to 7.1%, retains 7.1% projection for FY28"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/adb-raises-indias-fy26-growth-forecast-to-7-1-citing-strong-consumption-and-infrastructure-investment/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/adb-raises-indias-fy26-growth-forecast-to-7-1-citing-strong-consumption-and-infrastructure-investment/"
     }
   },
   {
@@ -471,6 +1953,136 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64149"
+    }
+  },
+  {
+    "id": "pib-2347459",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "Tripura Chief Minister meets the Prime Minister",
+      "hi": "Tripura Chief Minister meets the Prime Minister"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347459",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347459"
+    }
+  },
+  {
+    "id": "pib-2347345",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "लोक सभा अध्यक्ष ने मादक पदार्थों, तस्करी और अन्य गैर-कानूनी सीमा-पार गतिविधियों के विरुद्ध अटूट सतर्कता बरतने का आह्वान किया",
+      "hi": "लोक सभा अध्यक्ष ने मादक पदार्थों, तस्करी और अन्य गैर-कानूनी सीमा-पार गतिविधियों के विरुद्ध अटूट सतर्कता बरतने का आह्वान किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347345",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347345"
+    }
+  },
+  {
+    "id": "pib-2347306",
+    "date": "2026-12-08",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "वस्त्र राज्य मंत्री श्री पबित्रा मार्गेरिटा ने मास्टर क्रिएशन-2 का उद्घाटन किया; 116 राष्ट्रीय पुरस्कार विजेता कारीगरों की कृतियों की प्रदर्शनी के साथ राष्ट्रीय हस्तशिल्प सप्ताह का शुभारंभ किया",
+      "hi": "वस्त्र राज्य मंत्री श्री पबित्रा मार्गेरिटा ने मास्टर क्रिएशन-2 का उद्घाटन किया; 116 राष्ट्रीय पुरस्कार विजेता कारीगरों की कृतियों की प्रदर्शनी के साथ राष्ट्रीय हस्तशिल्प सप्ताह का शुभारंभ किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347306",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347306"
+    }
+  },
+  {
+    "id": "pib-2347305",
+    "date": "2026-12-08",
+    "category": "Economy",
+    "title": {
+      "en": "हाइड्रोजन वैली पर भारत-यूरोपीय संघ की कार्यशाला ने व्यापार और प्रौद्योगिकी परिषद के तहत हरित हाइड्रोजन प्रौद्योगिकियों में सहयोग को मजबूत किया",
+      "hi": "हाइड्रोजन वैली पर भारत-यूरोपीय संघ की कार्यशाला ने व्यापार और प्रौद्योगिकी परिषद के तहत हरित हाइड्रोजन प्रौद्योगिकियों में सहयोग को मजबूत किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347305",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347305"
+    }
+  },
+  {
+    "id": "pib-2347304",
+    "date": "2026-12-08",
+    "category": "National",
+    "title": {
+      "en": "सीसीआई ने हैदराबाद इंस्टीट्यूट ऑफ ऑन्कोलॉजी प्राइवेट लिमिटेड द्वारा क्लियरमेडी हेल्थकेयर प्राइवेट लिमिटेड की कुछ हिस्सेदारी के अधिग्रहण तथा संबंधित लेन-देन को मंजूरी दी",
+      "hi": "सीसीआई ने हैदराबाद इंस्टीट्यूट ऑफ ऑन्कोलॉजी प्राइवेट लिमिटेड द्वारा क्लियरमेडी हेल्थकेयर प्राइवेट लिमिटेड की कुछ हिस्सेदारी के अधिग्रहण तथा संबंधित लेन-देन को मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347304",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347304"
     }
   },
   {
