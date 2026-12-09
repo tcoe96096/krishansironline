@@ -104,6 +104,6 @@ export function TeacherSiteWorkspace({section,onNavigate,siteLogo}:{section:Teac
 
   </section>
  </div>}
- <footer className="relative border-t border-orange-300/70 bg-[#2b104e]/90 px-4 py-3 text-center text-xs font-medium text-violet-100 sm:text-sm"><GraduationCap className="mr-2 inline h-5 w-5 text-orange-300"/>© Krishan Sir Online Learning (KSOL)<GraduationCap className="ml-2 inline h-5 w-5 text-orange-300"/></footer>
+ <div className="relative border-t border-orange-300/70 bg-[#2b104e]/90 px-4 py-3 text-center text-xs font-medium text-violet-100 sm:text-sm"><GraduationCap className="mr-2 inline h-5 w-5 text-orange-300"/>© Krishan Sir Online Learning (KSOL)<GraduationCap className="ml-2 inline h-5 w-5 text-orange-300"/></div>
  </div>;
 }
