@@ -297,8 +297,10 @@ def collect_extra(today):
             rows.update(items)
         except Exception as exc:
             print(f"WARNING: {source} {lang} unavailable: {exc}",file=sys.stderr,flush=True)
-        if source=="air" and not items:
-            rows.update(air_html_fallback(lang,today,hosts,label))
+        if source=="air" and not any(row["date"] == today.isoformat() for row in items.values()):
+            # A reachable RSS feed can still contain only yesterday's news.
+            for key, row in air_html_fallback(lang,today,hosts,label).items():
+                rows.setdefault(key,row)
     return rows
 
 def collect():
@@ -317,10 +319,13 @@ def collect():
         except Exception as exc:
             print(f"{lang} feed unavailable: {exc}",file=sys.stderr)
             feeds[lang]={}
-        if not feeds[lang]:
-            feeds[lang]=archive_fallback(lang,today)
-        if not feeds[lang]:
-            try: feeds[lang]=list_fallback(lang,today)
+        if not any(row["date"] == today.isoformat() for row in feeds[lang].values()):
+            for key, row in archive_fallback(lang,today).items():
+                feeds[lang].setdefault(key,row)
+        if not any(row["date"] == today.isoformat() for row in feeds[lang].values()):
+            try:
+                for key, row in list_fallback(lang,today).items():
+                    feeds[lang].setdefault(key,row)
             except Exception as exc: print(f"{lang} official listing unavailable: {exc}",file=sys.stderr)
     extra=collect_extra(today)
     if not any(feeds.values()) and not extra: raise RuntimeError("No eligible official source releases; existing archive unchanged")
