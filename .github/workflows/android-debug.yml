@@ -2,7 +2,7 @@ name: KSOL mobile debug builds
 on:
   push:
     branches: [feature/ksol-native-android, feature/ksol-mobile-ui, feature/ksol-mobile-branding, feature/ksol-mobile-auth, feature/ksol-global-mobile-design]
-    paths: ['android/**', '.github/workflows/android-debug.yml', 'scripts/generate_mobile_current_affairs.py', 'scripts/configure_mobile_public_home.py', 'scripts/prepare_mobile_branding.py']
+    paths: ['android/**', '.github/workflows/android-debug.yml', 'scripts/generate_mobile_current_affairs.py', 'scripts/configure_mobile_public_home.py', 'scripts/prepare_mobile_branding.py', 'scripts/prepare_mobile_build_identity.py', 'scripts/verify_mobile_apk_branding.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,8 @@ jobs:
         run: |
           python3 -m pip install Pillow==11.3.0
           python3 scripts/prepare_mobile_branding.py
+      - name: Stamp exact debug build identity
+        run: python3 scripts/prepare_mobile_build_identity.py --sha "$GITHUB_SHA" --label "debug-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
       - name: Configure read-only public website poster source
         env:
           KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
@@ -49,11 +51,24 @@ jobs:
         run: |
           command -v sdkmanager
           sdkmanager --version
-      - run: gradle -p android :app:assembleDebug :app:lintDebug :shared:testDebugUnitTest --no-daemon
+      - name: Build identifiable Android debug package
+        run: gradle -p android :app:assembleDebug :app:lintDebug :shared:testDebugUnitTest -PksolVersionName="0.2.0-debug-${GITHUB_SHA:0:12}-$GITHUB_RUN_ATTEMPT" --no-daemon
+      - name: Verify packaged logo assets and APK identity
+        run: |
+          set -euo pipefail
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          python3 scripts/verify_mobile_apk_branding.py "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/ksol-badging.txt"
+          grep -F "package: name='online.krishansir.app' versionCode='2' versionName='0.2.0-debug-${GITHUB_SHA:0:12}-$GITHUB_RUN_ATTEMPT'" "$RUNNER_TEMP/ksol-badging.txt"
+          printf 'commit=%s\nrun=%s\nattempt=%s\nversion=0.2.0-debug-%s-%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${GITHUB_SHA:0:12}" "$GITHUB_RUN_ATTEMPT" > android/app/build/outputs/apk/debug/KSOL-build.txt
+          (cd android/app/build/outputs/apk/debug && sha256sum app-debug.apk > app-debug.apk.sha256)
       - uses: actions/upload-artifact@v4
         with:
           name: ksol-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/debug/KSOL-build.txt
+            android/app/build/outputs/apk/debug/app-debug.apk.sha256
           if-no-files-found: error
           retention-days: 7
   ios:
@@ -72,6 +87,8 @@ jobs:
         run: |
           python3 -m pip install Pillow==11.3.0
           python3 scripts/prepare_mobile_branding.py
+      - name: Stamp exact debug build identity
+        run: python3 scripts/prepare_mobile_build_identity.py --sha "$GITHUB_SHA" --label "debug-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
       - name: Configure read-only public website poster source
         env:
           KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}

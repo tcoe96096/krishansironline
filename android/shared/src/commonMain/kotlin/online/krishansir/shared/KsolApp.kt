@@ -389,6 +389,14 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     }
                                 } else if (page == Destination.SETTINGS) {
                                     if (appUpdates != null) AndroidUpdatePanel(appUpdates)
+                                    OutlinedCard(Modifier.fillMaxWidth()) {
+                                        Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                            Text("Installed app build", style = MaterialTheme.typography.titleMedium)
+                                            Text(MobileBuildIdentity.label, style = MaterialTheme.typography.bodyMedium)
+                                            Text("Commit: " + MobileBuildIdentity.sha, style = MaterialTheme.typography.labelSmall)
+                                            Text("This identifies the code installed on this device, not the website's current version.", style = MaterialTheme.typography.bodySmall)
+                                        }
+                                    }
                                     Text("Appearance", style = MaterialTheme.typography.titleMedium)
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         listOf("System", "Light", "Dark").forEach { mode ->
