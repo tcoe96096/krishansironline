@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  # Finish the active production deployment; newer pushes can replace pending runs.
+  cancel-in-progress: false
 
 jobs:
   build:
