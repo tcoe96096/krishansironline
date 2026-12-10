@@ -26,5 +26,18 @@ if os.environ.get("KSOL_STUDENT_PILOT", "") == "GO" and os.environ.get("KSOL_NOT
     assert "const val noticePilot = false" in source
     source = source.replace("const val noticePilot = false", "const val noticePilot = true")
     print("Authorized student inbox and own read receipts pilot enabled.")
+# Native exams have independent gates; neither is available to signed releases.
+if os.environ.get("KSOL_EXAM_START", "") == "GO" and os.environ.get("KSOL_EXAM_RESUME", "") != "GO":
+    raise SystemExit("Native start requires the resume gate.")
+if os.environ.get("KSOL_EXAM_RESUME", "") == "GO":
+    if os.environ.get("KSOL_STUDENT_PILOT", "") != "GO":
+        raise SystemExit("Native exams require verified student sign-in.")
+    assert "const val officialExamResume = false" in source
+    source = source.replace("const val officialExamResume = false", "const val officialExamResume = true")
+    print("Native resume enabled for authorized debug validation only.")
+    if os.environ.get("KSOL_EXAM_START", "") == "GO":
+        assert "const val officialExamStart = false" in source
+        source = source.replace("const val officialExamStart = false", "const val officialExamStart = true")
+        print("Native start enabled for authorized debug validation only.")
 path.write_text(source, encoding="utf-8")
 print("Browser-public website poster source configured.")
