@@ -4,6 +4,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -138,39 +142,7 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
     if (news.isNotEmpty()) {
         if (headlinesStale) Text("Last fetched headlines · offline or refresh unavailable", style = MaterialTheme.typography.labelSmall)
         key(news.map { it.id }) {
-            ShowcasePager("Latest news", news.size, 7, true, 16f/9f) { i ->
-                val item = news[i]
-                val photo by produceState<ImageBitmap?>(null, item.id, item.imageUrl, catalog, headlinesStale) {
-                    value = null
-                    if (!headlinesStale) {
-                        val bytes = catalog.headlinePhoto(item)
-                        if (bytes != null) value = withContext(Dispatchers.Default) {
-                            runCatching { bytes.decodeToImageBitmap() }.getOrNull()
-                        }
-                    }
-                }
-                val image = photo
-                if (image != null) {
-                    Image(image, item.title, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-                    Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
-                        color = Color(0xE61C142A), contentColor = Color.White) {
-                        Column(Modifier.padding(KsolSpace.sm), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(item.date + " · " + item.source, style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                            Text(item.title, style = MaterialTheme.typography.titleMedium, maxLines = 3)
-                            TextButton(onClick = openNews, colors = ButtonDefaults.textButtonColors(contentColor = Color(0xFFFFDCC8))) {
-                                Text("Current affairs ›")
-                            }
-                        }
-                    }
-                } else {
-                    Column(Modifier.fillMaxSize().padding(KsolSpace.lg), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
-                        Text(item.date + " · " + item.source, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, maxLines = 2)
-                        Text(item.title, style = MaterialTheme.typography.titleMedium, maxLines = 4)
-                        Spacer(Modifier.weight(1f))
-                        TextButton(onClick = openNews) { Text("Current affairs") }
-                    }
-                }
-            }
+            HomeNewsPager(news.take(5), catalog, headlinesStale, openNews)
         }
     }
     if (materials == null || headlines == null || headlinesStale) {
@@ -188,6 +160,78 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
                 Text("Open website learning resources", style = MaterialTheme.typography.bodySmall)
             }
             Text("›", style = MaterialTheme.typography.titleLarge)
+        }
+    }
+}
+
+/** Dedicated tall news frame; other homepage carousels retain their original layout. */
+@Composable
+private fun HomeNewsPager(news: List<HomeHeadline>, catalog: PublicCatalogClient, stale: Boolean, openNews: () -> Unit) {
+    if (news.isEmpty()) return
+    val pager = rememberPagerState(pageCount = { news.size })
+    val scope = rememberCoroutineScope()
+    var playing by remember { mutableStateOf(true) }
+    LaunchedEffect(playing, news.size, stale) {
+        while (playing && !stale && news.size > 1) {
+            delay(7000L)
+            if (!pager.isScrollInProgress) {
+                val next = (pager.currentPage + 1) % news.size
+                if (next == 0) pager.scrollToPage(0) else pager.animateScrollToPage(next)
+            }
+        }
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween) {
+        Text("Latest news", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+        if (news.size > 1) TextButton(onClick = { playing = !playing }, enabled = !stale) {
+            Text(if (playing) "Pause" else "Play", style = MaterialTheme.typography.labelMedium)
+        }
+    }
+    OutlinedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+        Box(Modifier.fillMaxWidth().aspectRatio(5f / 4f).background(MaterialTheme.colorScheme.surfaceVariant)) {
+            HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { index ->
+                val item = news[index]
+                val image by produceState<ImageBitmap?>(null, item.id, item.imageUrl, catalog, stale) {
+                    if (!stale) {
+                        value = null
+                        val bytes = catalog.headlinePhoto(item)
+                        if (bytes != null) value = withContext(Dispatchers.Default) {
+                            runCatching { bytes.decodeToImageBitmap() }.getOrNull()
+                        }
+                    }
+                }
+                Box(Modifier.fillMaxSize().clickable(role = Role.Button, onClickLabel = "Open current affairs", onClick = openNews)) {
+                    val photo = image
+                    if (photo != null) {
+                        Image(photo, item.title, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                    }
+                    val shade = if (photo != null) listOf(Color.Transparent, Color(0xC91A1227), Color(0xED1A1227))
+                        else listOf(Color.Transparent, Color(0xE64C117E), Color(0xFF35104F))
+                    Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                        .background(Brush.verticalGradient(shade))
+                        .padding(start = 12.dp, end = 12.dp, top = 32.dp, bottom = 36.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(item.date + " · " + item.source, color = Color(0xFFFFDCC8),
+                            style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(item.title, color = Color.White, style = MaterialTheme.typography.titleMedium,
+                            maxLines = 4, overflow = TextOverflow.Ellipsis)
+                        Text("Current affairs ›", color = Color(0xFFFFDCC8), style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+            }
+            if (news.size > 1) Row(Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+                news.indices.forEach { index ->
+                    val selected = pager.currentPage == index
+                    Box(Modifier.size(34.dp, 28.dp).clickable(role = Role.Button,
+                        onClickLabel = "News slide ${index + 1}") {
+                        scope.launch { pager.animateScrollToPage(index) }
+                    }, contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(if (selected) 9.dp else 6.dp).clip(CircleShape)
+                            .background(if (selected) Color(0xFFFFB574) else Color(0xFFD8CDE4)))
+                    }
+                }
+            }
         }
     }
 }
