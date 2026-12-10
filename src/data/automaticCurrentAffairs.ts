@@ -262,6 +262,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2348090",
+    "date": "2026-12-10",
+    "category": "National",
+    "title": {
+      "en": "Development Commissioner (Handicrafts), Ministry of Textiles, presents ‘Craftkatha 2.0’ in collaboration with AIACA",
+      "hi": "Development Commissioner (Handicrafts), Ministry of Textiles, presents ‘Craftkatha 2.0’ in collaboration with AIACA"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348090",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348090"
+    }
+  },
+  {
+    "id": "pib-2348079",
+    "date": "2026-12-10",
+    "category": "National",
+    "title": {
+      "en": "नीति आयोग ने “ट्रेड वॉच क्वार्टरली” का दसवां संस्करण जारी किया",
+      "hi": "नीति आयोग ने “ट्रेड वॉच क्वार्टरली” का दसवां संस्करण जारी किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348079",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348079"
+    }
+  },
+  {
+    "id": "pib-2348077",
+    "date": "2026-12-10",
+    "category": "National",
+    "title": {
+      "en": "Food Security and Consumer Protection Play a Key Role in India's Poverty Reduction: Shri Pralhad Joshi",
+      "hi": "Food Security and Consumer Protection Play a Key Role in India's Poverty Reduction: Shri Pralhad Joshi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348077",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348077"
+    }
+  },
+  {
     "id": "pib-2348041",
     "date": "2026-12-10",
     "category": "Government Schemes",
@@ -2454,6 +2532,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-ef61d45d9909006098729653",
+    "date": "2026-12-10",
+    "category": "National",
+    "title": {
+      "en": "India calls for greater agility in resolving cases of attacks against UN peacekeepers",
+      "hi": "India calls for greater agility in resolving cases of attacks against UN peacekeepers"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-calls-for-greater-agility-in-resolving-cases-of-attacks-against-un-peacekeepers/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-calls-for-greater-agility-in-resolving-cases-of-attacks-against-un-peacekeepers/"
+    }
+  },
+  {
     "id": "air-en-df404c98eccc549529f8a49c",
     "date": "2026-12-10",
     "category": "National",
@@ -2867,6 +2971,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/union-cabinet-approves-ratification-of-un-high-seas-treaty-for-conservation-of-marine-biodiversity-in-international-waters/"
+    }
+  },
+  {
+    "id": "air-en-31035490b29da375dd9d9a08",
+    "date": "2026-12-10",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "NRAI named Sports Federation of Year at CII Sports Business Awards 2026-27",
+      "hi": "NRAI named Sports Federation of Year at CII Sports Business Awards 2026-27"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nrai-named-sports-federation-of-year-at-cii-sports-business-awards-2026-27/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nrai-named-sports-federation-of-year-at-cii-sports-business-awards-2026-27/"
+    }
+  },
+  {
+    "id": "air-en-176634ceeb72bbcba77c1bec",
+    "date": "2026-12-10",
+    "category": "National",
+    "title": {
+      "en": "India and Kenya co-chair 5th Joint Defence Cooperation Committee Meeting in New Delhi",
+      "hi": "India and Kenya co-chair 5th Joint Defence Cooperation Committee Meeting in New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-and-kenya-co-chair-5th-joint-defence-cooperation-committee-meeting-in-new-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-and-kenya-co-chair-5th-joint-defence-cooperation-committee-meeting-in-new-delhi/"
     }
   },
   {
