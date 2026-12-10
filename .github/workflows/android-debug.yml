@@ -157,7 +157,10 @@ jobs:
           xcodebuild -project KSOL.xcodeproj -scheme KSOL -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           app=build/Build/Products/Debug-iphonesimulator/KSOL.app
           lipo -info "$app/KSOL"
-          lipo -verify_arch arm64 "$app/KSOL"
+          # Query Mach-O slices explicitly; avoid lipo -verify_arch argument-order ambiguity.
+          architectures="$(xcrun lipo -archs "$app/KSOL")"
+          printf 'Simulator executable architectures: %s\n' "$architectures"
+          printf '%s\n' "$architectures" | tr ' ' '\n' | grep -Fx arm64
           test -s "$app/ksol_classroom_intro.mp4"
           if ! codesign --verify "$app"; then codesign --force --sign - "$app"; fi
           ditto -c -k --keepParent "$app" KSOL-simulator.zip
