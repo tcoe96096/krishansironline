@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 
@@ -47,26 +49,55 @@ internal fun SchoolClassDirectory(openStudy:(String)->Unit) {
 }
 
 @Composable
-internal fun CompetitiveDirectory(initialQuery: String = "") {
+internal fun CompetitiveDirectory(initialQuery: String = "", openTests: (String) -> Unit = {}) {
     var hindi by remember { mutableStateOf(false) }
     var query by remember(initialQuery) { mutableStateOf(initialQuery) }
+    var selected by remember { mutableStateOf<ExamDirectoryEntry?>(null) }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(!hindi, { hindi = false }, label = { Text("English") })
         FilterChip(hindi, { hindi = true }, label = { Text("हिंदी") })
     }
-    OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Search exam") })
-    val entries = examDirectory.filter { it.title.contains(query,true) || it.hindi.contains(query,true) || it.topics.contains(query,true) || it.topicsHindi.contains(query,true) }
-    if(entries.isEmpty()) Text("No matching exams.")
-    entries.forEach { exam ->
-        OutlinedCard(Modifier.fillMaxWidth()) {
+    val detail = selected
+    if (detail != null) {
+        TextButton(onClick = { selected = null }) { Text(if (hindi) "‹ सभी परीक्षाएँ" else "‹ All exams") }
+        ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(if(hindi) exam.hindi else exam.title, style = MaterialTheme.typography.titleMedium)
-                Text(if(hindi) exam.topicsHindi else exam.topics, style = MaterialTheme.typography.bodySmall)
-                WebsiteResourceLink(if(hindi) "वेबसाइट पर पाठ्यक्रम व तैयारी" else "Website syllabus & preparation", "https://krishansir.online/all-exams/?exam=" + exam.id)
+                Text(if(hindi) detail.hindi else detail.title, style = MaterialTheme.typography.titleMedium)
+                Text(if(hindi) "पाठ्यक्रम" else "Syllabus", style = MaterialTheme.typography.labelLarge)
+                Text(if(hindi) detail.topicsHindi else detail.topics, style = MaterialTheme.typography.bodySmall)
+                Button(onClick = { openTests(detail.id) }, modifier = Modifier.fillMaxWidth()) {
+                    Text(if(hindi) "ऑनलाइन टेस्ट" else "Online tests")
+                }
             }
         }
+        return
     }
-    Text("Exam directory from the website catalogue; live syllabus, updates and previous papers open on the website.", style = MaterialTheme.typography.labelSmall)
+    OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true,
+        label = { Text(if(hindi) "परीक्षा खोजें" else "Search exam") })
+    val entries = examDirectory.filter { it.title.contains(query,true) || it.hindi.contains(query,true) || it.topics.contains(query,true) || it.topicsHindi.contains(query,true) || it.id.contains(query,true) }
+    if(entries.isEmpty()) Text(if(hindi) "कोई परीक्षा नहीं मिली।" else "No matching exams.")
+    entries.chunked(2).forEach { pair ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            pair.forEach { exam ->
+                ElevatedCard(onClick = { selected = exam }, modifier = Modifier.weight(1f),
+                    colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 3.dp)) {
+                    Column(Modifier.fillMaxWidth().padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.medium) {
+                            Text(exam.title.substringBefore(" ").take(5), Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                        }
+                        Text(if(hindi) exam.hindi else exam.title, style = MaterialTheme.typography.titleSmall,
+                            minLines = 2, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(if(hindi) "देखें ›" else "Explore ›", color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+            }
+            if (pair.size == 1) Spacer(Modifier.weight(1f))
+        }
+    }
 }
 
 @Composable

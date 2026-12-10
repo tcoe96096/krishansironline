@@ -50,7 +50,6 @@ import online.krishansir.shared.study.StudyPageClient
 import online.krishansir.shared.catalog.PublicCatalogClient
 import online.krishansir.shared.catalog.CurrentAffairsClient
 import online.krishansir.shared.catalog.CurrentAffairsScreen
-import online.krishansir.shared.exam.ExamPracticePreview
 import online.krishansir.shared.exam.ExamDraftClient
 import online.krishansir.shared.exam.OfficialExamPanel
 import online.krishansir.shared.auth.VerifiedStudentSession
@@ -164,6 +163,10 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         if (!PublicHomeConfig.resultPilot) null
         else pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentResultClient(config, null, session) } }
     }
+    val pilotExamFactory: ((VerifiedStudentSession) -> ExamDraftClient)? = remember(pilotConfig) {
+        if (!PublicHomeConfig.officialExamResume) null
+        else pilotConfig?.let { config -> { session: VerifiedStudentSession -> ExamDraftClient(config, null, session) } }
+    }
     val pilotNotificationsFactory: ((VerifiedStudentSession) -> StudentNotificationClient)? = remember(pilotConfig) {
         if (!PublicHomeConfig.noticePilot) null
         else pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentNotificationClient(config, null, session) } }
@@ -199,7 +202,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         }
     }
     Box(Modifier.fillMaxSize().onGloballyPositioned { firstLayout = true }) {
-        KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
+        KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
     }
 }
 
@@ -228,6 +231,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     }
     var studyClass by rememberSaveable { mutableStateOf("All") }
     var competitiveQuery by rememberSaveable { mutableStateOf("") }
+    var testFilter by rememberSaveable { mutableStateOf("all") }
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val drawerScope = rememberCoroutineScope()
     val navigate: (Destination) -> Unit = {
@@ -347,7 +351,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         ) { insets ->
             key(page) {
                 Column(
-                    Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState()),
+                    Modifier.fillMaxSize().padding(insets).consumeWindowInsets(insets).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     if (page == Destination.HOME) {
@@ -365,7 +369,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             } else {
                                 if (page !in tabs) TextButton(onClick = { navigate(parentDestination(page)) }) { Text("‹ Back") }
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Text(page.label, style = MaterialTheme.typography.headlineMedium)
+                                    Text(page.label, style = if (page == Destination.TESTS || page == Destination.COMPETITIVE) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium)
                                     Text(page.description, style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
@@ -445,7 +449,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.CLASSES) {
                                     SchoolClassDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.COMPETITIVE) {
-                                    CompetitiveDirectory(competitiveQuery)
+                                    CompetitiveDirectory(competitiveQuery) { examId -> testFilter = examId; selected = Destination.TESTS.name }
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory()
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
@@ -459,9 +463,28 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     else Text("Public study catalogue unavailable. Try the official website.")
                                     WebsiteResourceLink("Website study materials", "https://krishansir.online/study-materials/")
                                 } else if (page == Destination.TESTS) {
-                                    OutlinedButton(onClick = { navigate(Destination.COMPETITIVE) }, modifier = Modifier.fillMaxWidth()) { Text("Explore competitive exams") }
-                                    OfficialExamPanel(studentSession,examFactory,catalog,allowOfficialStart)
-                                    ExamPracticePreview(catalog)
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        ElevatedCard(onClick = { testFilter = "school" }, modifier = Modifier.weight(1f)) {
+                                            Column(Modifier.padding(12.dp)) {
+                                                Text("School tests", style = MaterialTheme.typography.titleSmall)
+                                                Text("Class-wise ›", style = MaterialTheme.typography.labelSmall)
+                                            }
+                                        }
+                                        ElevatedCard(onClick = { navigate(Destination.COMPETITIVE) }, modifier = Modifier.weight(1f)) {
+                                            Column(Modifier.padding(12.dp)) {
+                                                Text("Competitive tests", style = MaterialTheme.typography.titleSmall)
+                                                Text("Exam-wise ›", style = MaterialTheme.typography.labelSmall)
+                                            }
+                                        }
+                                    }
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        FilterChip(testFilter == "all", { testFilter = "all" }, label = { Text("All") })
+                                        FilterChip(testFilter == "school", { testFilter = "school" }, label = { Text("School") })
+                                        FilterChip(testFilter != "all" && testFilter != "school", { testFilter = "competitive" }, label = { Text("Competitive") })
+                                    }
+                                    if (testFilter !in setOf("all", "school", "competitive")) Text(testFilter.replace('-', ' ').uppercase(), style = MaterialTheme.typography.labelLarge)
+                                    OfficialExamPanel(studentSession,examFactory,catalog,allowOfficialStart,
+                                        filter = testFilter, onLogin = { navigate(Destination.STUDENT) })
                                 } else if (page == Destination.CURRENT) {
                                     CurrentAffairsScreen(currentAffairs)
                                 } else if (page == Destination.RESULTS) {

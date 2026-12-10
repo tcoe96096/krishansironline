@@ -30,10 +30,15 @@ internal sealed interface ExamRpcResult<out T> {
 
 /** Review-only server adapter. Uses the existing draft RPCs; no legacy fallback. */
 @OptIn(ExperimentalTime::class)
-internal class ExamDraftClient(private val config: MobileAuthConfig, engine: HttpClientEngine,
+internal class ExamDraftClient(private val config: MobileAuthConfig, engine: HttpClientEngine?,
     private val session: VerifiedStudentSession) {
     private val mutex = Mutex()
-    private val client = HttpClient(engine) {
+    private val client = if (engine != null) HttpClient(engine) {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
+    }
+    else HttpClient {
         expectSuccess = false
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }

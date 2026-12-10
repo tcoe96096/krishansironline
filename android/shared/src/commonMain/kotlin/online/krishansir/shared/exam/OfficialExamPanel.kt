@@ -18,24 +18,34 @@ import kotlinx.coroutines.launch
 import online.krishansir.shared.auth.*
 import online.krishansir.shared.catalog.*
 
-/** Optional isolated integration. New starts require a separate explicit gate. */
+/** Published metadata is public; only the authenticated, explicitly enabled server contract starts an attempt. */
 @Composable
 internal fun OfficialExamPanel(students:StudentSessionController?,
-    factory:((VerifiedStudentSession)->ExamDraftClient)?,catalog:PublicCatalogClient?=null,allowStart:Boolean=false) {
-    if(students==null || factory==null) return
-    val auth by students.state.collectAsState()
+    factory:((VerifiedStudentSession)->ExamDraftClient)?,catalog:PublicCatalogClient?=null,
+    allowStart:Boolean=false, filter:String="all", onLogin:()->Unit={}) {
+    val auth = students?.state?.collectAsState()?.value
     var verified by remember(students) { mutableStateOf<VerifiedStudentSession?>(null) }
+    var language by remember { mutableStateOf("en") }
     LaunchedEffect(students,auth) {
         verified=null
-        if(auth==StudentSessionState.SignedIn) {
+        if(students!=null && auth==StudentSessionState.SignedIn) {
             verified=students.verifiedSession()
             while(students.hasUnexpiredSession()) delay(500L)
             verified=null
         }
     }
     val session=verified
-    if(auth!=StudentSessionState.SignedIn || session==null || session.isExpired()) {
-        Text("Sign in to view your existing official attempts.")
+    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        FilterChip(language=="en",{language="en"},label={Text("English")})
+        FilterChip(language=="hi",{language="hi"},label={Text("हिंदी")})
+    }
+    if(factory==null || session==null || session.isExpired()) {
+        val signedIn=auth==StudentSessionState.SignedIn
+        PublishedNativeTests(catalog,filter,language,
+            enabled=!signedIn && students!=null,
+            actionLabel=if(!signedIn && students!=null) "Sign in to start" else "Start unavailable",
+            onStart={onLogin()})
+        if(factory==null) Text("Native official attempts are not enabled in this build.",style=MaterialTheme.typography.bodySmall)
         return
     }
     key(session) {
@@ -47,67 +57,106 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
         var open by remember { mutableStateOf<ExamSyncController?>(null) }
         var opening by remember { mutableStateOf(false) }
         var error by remember { mutableStateOf(false) }
-        var language by remember { mutableStateOf("en") }
-        LaunchedEffect(api,refresh) { attempts=null; attempts=api.activeAttempts() }
-        Text("Resume existing official exam",style=MaterialTheme.typography.titleLarge)
-        Text(if(allowStart) "The server enforces eligibility and attempt limits. Time continues when you leave." else "New official attempts are not enabled in this build. Server time continues when you leave.")
-        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected=language=="en",onClick={language="en"},enabled=!opening,label={Text("English")})
-            FilterChip(selected=language=="hi",onClick={language="hi"},enabled=!opening,label={Text("हिंदी")})
-        }
-        when(val result=attempts) {
-            null -> CircularProgressIndicator()
-            is ExamRpcResult.Ok -> {
-                if(result.value.isEmpty()) Text("No in-progress attempts found.")
-                result.value.forEach { attempt ->
-                    OutlinedButton(enabled=!opening,onClick={
-                        opening=true;error=false
-                        scope.launch {
-                            try {
-                                open=ExamSyncController.resumeFromServer(api,attempt,language)
-                                error=open==null
-                            } finally { opening=false }
-                        }
-                    },modifier=Modifier.fillMaxWidth()) { Text("Resume "+attempt.testId) }
-                }
-            }
-            else -> Text("Could not verify your attempts.")
-        }
-        if(error) Text("Snapshot unavailable or deadline passed. Check your results on the website.")
-        TextButton(enabled=!opening,onClick={refresh++}) { Text("Refresh attempts") }
-        if(allowStart && catalog!=null) {
-            var tests by remember(catalog) { mutableStateOf<CatalogResult<TestItem>?>(null) }
-            var selected by remember { mutableStateOf<TestItem?>(null) }
-            var uncertain by remember { mutableStateOf(false) }
-            LaunchedEffect(catalog,refresh) { tests=null;tests=catalog.tests() }
-            Text("Start a published test",style=MaterialTheme.typography.titleMedium)
-            when(val list=tests) {
-                null -> CircularProgressIndicator()
-                CatalogResult.Unavailable -> Text("Test catalogue unavailable.")
-                is CatalogResult.Loaded -> list.items.forEach { test ->
-                    OutlinedButton(enabled=!opening&&!uncertain&&open==null,onClick={selected=test},modifier=Modifier.fillMaxWidth()) {
-                        Text((if(language=="hi") test.titleHi else test.titleEn)+" · "+test.durationMinutes+" min")
+        var uncertain by remember { mutableStateOf(false) }
+        var selected by remember { mutableStateOf<TestItem?>(null) }
+        LaunchedEffect(api,refresh) { attempts=api.activeAttempts() }
+        val result=attempts
+        if(result is ExamRpcResult.Ok && result.value.isNotEmpty()) {
+            Text("Resume examination",style=MaterialTheme.typography.titleMedium)
+            result.value.forEach { attempt ->
+                OutlinedButton(enabled=!opening&&open==null,onClick={
+                    opening=true;error=false
+                    scope.launch {
+                        try { open=ExamSyncController.resumeFromServer(api,attempt,language);error=open==null }
+                        finally { opening=false }
                     }
-                }
+                },modifier=Modifier.fillMaxWidth()) { Text("Resume "+attempt.testId) }
             }
-            if(uncertain) Text("Start could not be confirmed. Refresh attempts or check the website before starting again.",color=MaterialTheme.colorScheme.error)
-            selected?.let { test ->
-                AlertDialog(onDismissRequest={selected=null},title={Text("Start official examination?")},
-                    text={Text("The server timer may begin immediately. Attempt limits apply.")},
-                    confirmButton={TextButton(onClick={
-                        selected=null;opening=true;error=false
-                        scope.launch {
-                            try {
-                                open=ExamSyncController.startFromServer(api,test.id,language)
-                                uncertain=open==null
-                                if(uncertain) refresh++
-                            } finally { opening=false }
-                        }
-                    }) { Text("Start") }},dismissButton={TextButton(onClick={selected=null}) { Text("Cancel") }})
-            }
+        } else if(result!=null && result !is ExamRpcResult.Ok) {
+            Text("Could not verify your attempts.")
+            TextButton(onClick={refresh++}) { Text("Retry") }
+        }
+        if(error) Text("Attempt unavailable or deadline passed. Check your results in the Results tab.")
+        if(uncertain) Text("Start could not be confirmed. Reopen the existing attempt if available; do not start again.",color=MaterialTheme.colorScheme.error)
+        PublishedNativeTests(catalog,filter,language,
+            enabled=allowStart&&!opening&&!uncertain&&open==null&&result is ExamRpcResult.Ok,
+            actionLabel=if(allowStart) "Start test" else "Start unavailable",
+            onStart={selected=it})
+        selected?.let { test ->
+            AlertDialog(onDismissRequest={selected=null},title={Text("Start official examination?")},
+                text={Text("The server timer starts immediately. Attempt limits apply.")},
+                confirmButton={TextButton(onClick={
+                    selected=null;opening=true;error=false
+                    scope.launch {
+                        try { open=ExamSyncController.startFromServer(api,test.id,language)
+                            uncertain=open==null
+                            if(uncertain) refresh++
+                        } finally { opening=false }
+                    }
+                }) { Text("Start") }},dismissButton={TextButton(onClick={selected=null}) { Text("Cancel") }})
         }
         open?.let { exam -> OfficialExamDialog(exam) { open=null;refresh++ } }
     }
+}
+
+private fun matchesTest(test:TestItem, filter:String):Boolean {
+    if(filter=="all") return true
+    if(filter=="school" || filter=="competitive") return test.audience==filter
+    if(test.audience!="competitive") return false
+    fun normalized(value:String)=value.lowercase().filter { it.isLetterOrDigit() }
+    val target=normalized(test.targetExam.orEmpty())
+    val wanted=normalized(filter)
+    if(target==wanted) return true
+    return when(filter) {
+        "htet","ctet","ssc","railways","banking","haryana-cet" -> target.startsWith(wanted)
+        "ugc-net-political-science","ugc-net-education" -> target=="ugcnet" &&
+            normalized(test.subject)==wanted.removePrefix("ugcnet")
+        else -> false
+    }
+}
+
+@Composable
+private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, language:String,
+    enabled:Boolean, actionLabel:String, onStart:(TestItem)->Unit) {
+    var items by remember(catalog) { mutableStateOf<List<TestItem>>(emptyList()) }
+    var loaded by remember(catalog) { mutableStateOf(false) }
+    var failed by remember(catalog) { mutableStateOf(false) }
+    var more by remember(catalog) { mutableStateOf(false) }
+    var offset by remember(catalog) { mutableStateOf(0) }
+    var retry by remember { mutableStateOf(0) }
+    LaunchedEffect(catalog,offset,retry) {
+        if(catalog==null) { failed=true;return@LaunchedEffect }
+        failed=false
+        when(val response=catalog.tests(offset)) {
+            is CatalogResult.Loaded -> {
+                items=if(offset==0) response.items else (items+response.items).distinctBy { it.id }
+                more=response.items.size==50
+                loaded=true
+            }
+            CatalogResult.Unavailable -> failed=true
+        }
+    }
+    Text(if(language=="hi") "प्रकाशित टेस्ट" else "Published tests",style=MaterialTheme.typography.titleMedium)
+    val visible=items.filter { matchesTest(it,filter) }
+    if(failed) {
+        Text("Test catalogue unavailable.")
+        TextButton(onClick={retry++}) { Text("Retry") }
+    } else if(!loaded) LinearProgressIndicator(Modifier.fillMaxWidth())
+    else if(visible.isEmpty()&&!more) Text(if(language=="hi") "कोई प्रकाशित टेस्ट नहीं है।" else "No matching published tests.")
+    visible.forEach { test ->
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(10.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                Text(if(language=="hi") test.titleHi else test.titleEn,style=MaterialTheme.typography.titleSmall)
+                Text((if(test.audience=="school") "Class "+test.classLevel else test.targetExam.orEmpty())+" · "+test.subject,
+                    style=MaterialTheme.typography.bodySmall)
+                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+                    Text(test.durationMinutes.toString()+" min · "+test.totalMarks+" marks",Modifier.weight(1f),style=MaterialTheme.typography.labelSmall)
+                    Button(enabled=enabled,onClick={onStart(test)}) { Text(actionLabel) }
+                }
+            }
+        }
+    }
+    if(more && !failed) OutlinedButton(onClick={offset+=50;more=false},modifier=Modifier.fillMaxWidth()) { Text("More tests") }
 }
 
 @Composable
@@ -173,7 +222,7 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit) {
                     Text("Server confirmed: "+result?.status)
                     if(result?.status=="submitted" && result.score!=null && result.total!=null)
                         Text("Score: "+result.score+" / "+result.total)
-                    else Text("No verified score is available for this terminal status. Check official results on the website.")
+                    else Text("No verified score is available for this terminal status. Check your Results tab.")
                     Button(onClick=close) { Text("Close") }
                 } else {
                     val question=exam.questions[position]
