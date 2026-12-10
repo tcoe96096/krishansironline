@@ -82,9 +82,8 @@ const TeacherSiteWorkspace=lazy(()=>import('./components/TeacherSiteWorkspace').
 // Load the large historical news archive only on a learning hub that needs it.
 const CurrentAffairsView = lazy(()=>import('./components/CurrentAffairsView').then(m=>({default:m.CurrentAffairsView})));
 const AffairsLoading=({en}:{en:boolean})=>{
-  const [visible,setVisible]=useState(false);
-  useEffect(()=>{const timer=window.setTimeout(()=>setVisible(true),350);return()=>window.clearTimeout(timer);},[]);
-  return <div role="status" aria-busy="true" className="mx-auto max-w-7xl px-4 py-8 text-center text-sm font-semibold text-sky-900"><span className={visible?'':'sr-only'}><span className="mr-2 inline-block h-4 w-4 rounded-full border-2 border-sky-200 border-t-sky-800 motion-safe:animate-spin" aria-hidden="true"/>{en?'Loading study hub…':'अध्ययन केंद्र लोड हो रहा है…'}</span></div>;
+
+  return <div role="status" aria-busy="true" className="mx-auto max-w-7xl px-4 py-8 text-center text-sm font-semibold text-sky-900"><span className="sr-only"><span className="mr-2 inline-block h-4 w-4 rounded-full border-2 border-sky-200 border-t-sky-800 motion-safe:animate-spin" aria-hidden="true"/>{en?'Loading study hub…':'अध्ययन केंद्र लोड हो रहा है…'}</span></div>;
 };
 
 
@@ -1245,7 +1244,7 @@ const MainApp: React.FC = () => {
       {activePage !== 'admin' && activePage !== 'adminPreview' && <Footer onNavigate={navigateTo} publishedHeader={publishedConfig?.header??null} />}
 
       {/* Global Search Modal */}
-      {isSearchOpen && <Suspense fallback={<div role="status" className="fixed bottom-4 right-4 z-50 rounded-lg bg-white px-3 py-2 text-xs text-[#4c117e] shadow">{language==='en'?'Opening search…':'खोज खुल रही है…'}</div>}><SearchModal
+      {isSearchOpen && <Suspense fallback={<div role="status" className="sr-only">{language==='en'?'Opening search…':'खोज खुल रही है…'}</div>}><SearchModal
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
         onNavigate={navigateTo}
