@@ -46,11 +46,12 @@ export function AdminNotificationBell({demoMode,userId,onNavigate}:{demoMode:boo
    }catch{if(active)setCounts(empty);}
    finally{window.clearTimeout(timeout);running=false;if(active)setBusy(false);}
   };
-  void load();
+  // Optional badge metrics must not compete with the initial dashboard load.
+  const startup=window.setTimeout(()=>void load(),refresh>0?0:2000);
   const timer=window.setInterval(()=>void load(),60000);
   const resume=()=>{if(document.visibilityState==='visible')void load();};
   document.addEventListener('visibilitychange',resume);
-  return()=>{active=false;controller?.abort();window.clearInterval(timer);document.removeEventListener('visibilitychange',resume);};
+  return()=>{active=false;controller?.abort();window.clearTimeout(startup);window.clearInterval(timer);document.removeEventListener('visibilitychange',resume);};
  },[demoMode,userId,refresh]);
  const total=(counts.tickets??0)+(counts.pending??0);
  const incomplete=counts.tickets===null||counts.pending===null;
