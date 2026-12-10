@@ -2,6 +2,188 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2347800",
+    "date": "2026-12-10",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister's Departure Statement",
+      "hi": "Prime Minister's Departure Statement"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347800",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347800"
+    }
+  },
+  {
+    "id": "air-en-d8f6cc33f34015523f95f5a0",
+    "date": "2026-12-10",
+    "category": "Sports",
+    "title": {
+      "en": "Sports Minister Mansukh Mandaviya and Telangana CM to inaugurate Khelo India Youth Games in Hyderabad tomorrow 1 hour ago 49",
+      "hi": "Sports Minister Mansukh Mandaviya and Telangana CM to inaugurate Khelo India Youth Games in Hyderabad tomorrow 1 hour ago 49"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/sports-minister-mansukh-mandaviya-and-telangana-cm-to-inaugurate-khelo-india-youth-games-tomorrow/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/sports-minister-mansukh-mandaviya-and-telangana-cm-to-inaugurate-khelo-india-youth-games-tomorrow/"
+    }
+  },
+  {
+    "id": "air-en-b0df3c723528f1a696f89667",
+    "date": "2026-12-10",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "Deputy NSA Pavan Kapoor appointed as next Foreign Secretary",
+      "hi": "Deputy NSA Pavan Kapoor appointed as next Foreign Secretary"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/deputy-nsa-pavan-kapoor-appointed-as-next-foreign-secretary/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/deputy-nsa-pavan-kapoor-appointed-as-next-foreign-secretary/"
+    }
+  },
+  {
+    "id": "air-en-714b1a8cf7e2b9f30b936d97",
+    "date": "2026-12-10",
+    "category": "Economy",
+    "title": {
+      "en": "Cabinet approves India-Myanmar Coastal Shipping Agreement to boost maritime connectivity and bilateral trade",
+      "hi": "Cabinet approves India-Myanmar Coastal Shipping Agreement to boost maritime connectivity and bilateral trade"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/cabinet-approves-india-myanmar-coastal-shipping-agreement-to-boost-maritime-connectivity-and-bilateral-trade/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/cabinet-approves-india-myanmar-coastal-shipping-agreement-to-boost-maritime-connectivity-and-bilateral-trade/"
+    }
+  },
+  {
+    "id": "air-en-599c4702fe8a6469af467f64",
+    "date": "2026-12-10",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Chhattisgarh Assembly ratifies Constitution (132nd Amendment) Bill on women’s reservation and delimitation 40 mins ago 28",
+      "hi": "Chhattisgarh Assembly ratifies Constitution (132nd Amendment) Bill on women’s reservation and delimitation 40 mins ago 28"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/chhattisgarh-assembly-ratifies-constitution-132nd-amendment-bill-on-womens-reservation-and-delimitation/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/chhattisgarh-assembly-ratifies-constitution-132nd-amendment-bill-on-womens-reservation-and-delimitation/"
+    }
+  },
+  {
+    "id": "air-en-454ac826ff13639ea5d032bf",
+    "date": "2026-12-10",
+    "category": "National",
+    "title": {
+      "en": "PM Modi embarks on four-nation visit to Czech Republic, Canada, US and Belgium to strengthen strategic and economic ties",
+      "hi": "PM Modi embarks on four-nation visit to Czech Republic, Canada, US and Belgium to strengthen strategic and economic ties"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-embarks-on-four-nation-visit-to-czech-republic-canada-us-and-belgium-to-strengthen-strategic-and-economic-ties/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-embarks-on-four-nation-visit-to-czech-republic-canada-us-and-belgium-to-strengthen-strategic-and-economic-ties/"
+    }
+  },
+  {
+    "id": "air-en-05f5301c7e35af573e7d8b57",
+    "date": "2026-12-10",
+    "category": "Sports",
+    "title": {
+      "en": "45 mins ago | Sports 32 India win five gold and two silver medals at Fazza Dubai Para Archery World Series",
+      "hi": "45 mins ago | Sports 32 India win five gold and two silver medals at Fazza Dubai Para Archery World Series"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-win-five-gold-and-two-silver-medals-at-fazza-dubai-para-archery-world-series/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-win-five-gold-and-two-silver-medals-at-fazza-dubai-para-archery-world-series/"
+    }
+  },
+  {
     "id": "rbi-en-f21f80aa7a9c53d815b1438f",
     "date": "2026-12-09",
     "category": "Economy",
