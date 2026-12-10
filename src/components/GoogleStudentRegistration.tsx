@@ -100,7 +100,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   if(profileLoading||adminLoading)return <p role="status">{en?'Checking account…':'खाते की जाँच हो रही है…'}</p>;
   if(eligible&&!isAdmin)return <button type="button" onClick={()=>{clearStudentGoogleCallback();onDone();}} className="rounded-lg bg-teal-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button>;
   if(profile||isAdmin||!verifiedGoogle)return <div className="space-y-3"><p role="alert">{en?'This account is not eligible for new student registration. Use the appropriate portal or contact support.':'यह खाता नए विद्यार्थी पंजीकरण के लिए पात्र नहीं है। संबंधित पोर्टल या सहायता से संपर्क करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
-  if(universalEnabled&&categoryLoading)return <p role="status">{en?'Loading registration categories…':'पंजीकरण श्रेणियाँ लोड हो रही हैं…'}</p>;
+  if(universalEnabled&&categoryLoading)return <p role="status" className="sr-only">{en?'Loading registration categories…':'पंजीकरण श्रेणियाँ लोड हो रही हैं…'}</p>;
   if(universalEnabled&&categoryError)return <div role="alert" className="space-y-2"><p>{en?'Registration settings could not be loaded.':'पंजीकरण सेटिंग लोड नहीं हो सकी।'}</p><button type="button" className="rounded-lg border px-4 py-2" onClick={()=>setCategoryRefresh(x=>x+1)}>{en?'Retry':'दोबारा प्रयास करें'}</button></div>;
   const categories=[
     {id:'school',icon:School,title:en?'School Student':'स्कूली विद्यार्थी',description:en?'Classes 6–12':'कक्षा 6–12'},
