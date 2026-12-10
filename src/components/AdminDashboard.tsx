@@ -1,23 +1,23 @@
-import { AdminAppReleaseControl } from './AdminAppReleaseControl';
+
 import { AdminNotificationBell } from './AdminNotificationBell';
 import React, { useEffect, useState, lazy, Suspense } from 'react';
 import { requireSupabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
-import { AdminWebsitePublishing } from './AdminWebsitePublishing';
-import { AdminSystemModules } from './AdminSystemModules';
-import { AdminHomepageSliderPanel } from './AdminHomepageSliderPanel';
 
-import { AdminVisualStudio } from './AdminVisualStudio';
-import { AdminAcademicManagement } from './AdminAcademicManagement';
-import { AdminStudyPresentations } from './AdminStudyPresentations';
-import { AdminFlashcardManagement } from './AdminFlashcardManagement';
-import { AdminTestManagement } from './AdminTestManagement';
-import { AdminMockTestSeries } from './AdminMockTestSeries';
-import { AdminTestResults } from './AdminTestResults';
-import { AdminCommunicationManagement } from './AdminCommunicationManagement';
-import { AdminNotificationManagement } from './AdminNotificationManagement';
-import { AdminStudentManagement } from './AdminStudentManagement';
-import { AdminTeacherDirectoryV2 } from './AdminTeacherDirectoryV2';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import { teacherBetaEnabled } from '../lib/teacherBetaFlags';
 import {
   Activity, ArrowLeft, BookOpen, BookMarked, ChevronDown, ChevronRight,
@@ -26,6 +26,21 @@ import {
   Megaphone, Database, LockKeyhole, PanelLeftClose, PanelLeftOpen, History, Images
 } from 'lucide-react';
 
+const AdminAppReleaseControl=lazy(()=>import('./AdminAppReleaseControl').then(m=>({default:m.AdminAppReleaseControl})));
+const AdminWebsitePublishing=lazy(()=>import('./AdminWebsitePublishing').then(m=>({default:m.AdminWebsitePublishing})));
+const AdminSystemModules=lazy(()=>import('./AdminSystemModules').then(m=>({default:m.AdminSystemModules})));
+const AdminHomepageSliderPanel=lazy(()=>import('./AdminHomepageSliderPanel').then(m=>({default:m.AdminHomepageSliderPanel})));
+const AdminVisualStudio=lazy(()=>import('./AdminVisualStudio').then(m=>({default:m.AdminVisualStudio})));
+const AdminAcademicManagement=lazy(()=>import('./AdminAcademicManagement').then(m=>({default:m.AdminAcademicManagement})));
+const AdminStudyPresentations=lazy(()=>import('./AdminStudyPresentations').then(m=>({default:m.AdminStudyPresentations})));
+const AdminFlashcardManagement=lazy(()=>import('./AdminFlashcardManagement').then(m=>({default:m.AdminFlashcardManagement})));
+const AdminTestManagement=lazy(()=>import('./AdminTestManagement').then(m=>({default:m.AdminTestManagement})));
+const AdminMockTestSeries=lazy(()=>import('./AdminMockTestSeries').then(m=>({default:m.AdminMockTestSeries})));
+const AdminTestResults=lazy(()=>import('./AdminTestResults').then(m=>({default:m.AdminTestResults})));
+const AdminCommunicationManagement=lazy(()=>import('./AdminCommunicationManagement').then(m=>({default:m.AdminCommunicationManagement})));
+const AdminNotificationManagement=lazy(()=>import('./AdminNotificationManagement').then(m=>({default:m.AdminNotificationManagement})));
+const AdminStudentManagement=lazy(()=>import('./AdminStudentManagement').then(m=>({default:m.AdminStudentManagement})));
+const AdminTeacherDirectoryV2=lazy(()=>import('./AdminTeacherDirectoryV2').then(m=>({default:m.AdminTeacherDirectoryV2})));
 const AdminCurrentAffairsAutomation=lazy(()=>import('./AdminCurrentAffairsAutomation').then(m=>({default:m.AdminCurrentAffairsAutomation})));
 
 type ModuleId =
@@ -95,7 +110,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
   const [overviewLoading, setOverviewLoading] = useState(false);
 
   useEffect(() => {
-    if (demoMode || !user || !isAdmin) return;
+    if (demoMode || !user || !isAdmin || active!=='overview') return;
     let active = true;
     setOverviewLoading(true);
     void (async () => {
@@ -119,7 +134,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
       setOverviewLoading(false);
     });
     return () => { active = false; };
-  }, [demoMode, user?.id, isAdmin]);
+  }, [demoMode, user?.id, isAdmin, active]);
   const selected = modules.find((item) => item.id === active) ?? modules[0];
   const filtered = modules.filter((item) => (item.label + ' ' + item.labelHi).toLowerCase().includes(query.toLowerCase()));
 
@@ -162,6 +177,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
         </header>
 
         <main className="mx-auto max-w-[1600px] p-4 sm:p-7">
+          <Suspense fallback={<p role="status" className="rounded-xl border bg-white p-4 text-sm text-slate-600">Loading module… / मॉड्यूल खुल रहा है…</p>}>
           {active === 'overview' ? <>
             <div className="mb-7 flex flex-col justify-between gap-3 md:flex-row md:items-end"><div><p className="text-xs font-semibold text-slate-500">Welcome to your administration workspace</p><h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Platform Overview</h2><p className="mt-2 max-w-2xl text-sm text-slate-500">एक ही स्थान से Student Platform, Academic Content और Website Operations का प्रबंधन।</p></div><span className={`inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-bold ${overviewCounts.students !== null && overviewCounts.publishedTests !== null ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}><Activity className="h-3.5 w-3.5" />{demoMode ? 'UI Demo · No live data' : overviewLoading ? 'Connecting to database…' : overviewCounts.students !== null && overviewCounts.publishedTests !== null ? 'Live database connected' : 'Some data modules unavailable'}</span></div>
             <div className="mb-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[{label:'Total Students',value:overviewLoading?'…':overviewCounts.students===null?'—':overviewCounts.students,detail:'Student profiles in Preview database',icon:Users},{label:'Published Tests',value:overviewLoading?'…':overviewCounts.publishedTests===null?'—':overviewCounts.publishedTests,detail:'Published tests in Preview database',icon:ClipboardList},{label:'Study Materials',value:'—',detail:'Materials table is not configured in this Preview database',icon:BookMarked},{label:'Pending Requests',value:'—',detail:'Requests table is not configured in this Preview database',icon:Headphones}].map((card) => { const Icon = card.icon; return <div key={card.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex items-center justify-between"><span className="text-xs font-semibold text-slate-500">{card.label}</span><span className="grid h-9 w-9 place-items-center rounded-xl bg-sky-50 text-sky-900"><Icon className="h-4 w-4" /></span></div><p className="mt-4 text-3xl font-extrabold text-slate-900">{card.value}</p><p className="mt-1 text-[10px] text-slate-400">{card.detail}</p></div>; })}</div>
@@ -177,6 +193,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
             </div>
           </div><div className="rounded-2xl border border-amber-200 bg-amber-50 p-5"><div className="flex items-center gap-2 text-amber-900"><Shield className="h-4 w-4" /><h3 className="text-xs font-extrabold">Safety & Approval Workflow</h3></div><p className="mt-2 text-xs leading-5 text-amber-900/80">Draft → Preview → Super Admin Approval → Publish. Live website changes केवल स्वीकृत प्रक्रिया से होंगे।</p><p className="mt-2 text-[10px] font-semibold text-amber-800">Test Draft और Admin Publish उपलब्ध हैं; अन्य Modules का Data Integration चरणबद्ध रूप से जोड़ा जाएगा।</p></div></section></div>
           </> : active === 'appRelease' ? <AdminAppReleaseControl demoMode={demoMode} /> : active === 'website' ? <><Suspense fallback={<p role="status" className="rounded-xl border bg-white p-4 text-sm text-slate-600">Loading Current Affairs archive metrics…</p>}><AdminCurrentAffairsAutomation demoMode={demoMode}/></Suspense><AdminWebsitePublishing demoMode={demoMode} onOpenVisualStudio={() => setActive('visualStudio')} /></> : active === 'homepageSlider' ? <AdminHomepageSliderPanel demoMode={demoMode} /> : active === 'visualStudio' ? <AdminVisualStudio /> : active === 'academic' ? <><AdminAcademicManagement /><AdminFlashcardManagement /></> : active === 'materials' ? <AdminStudyPresentations demoMode={demoMode} /> : active === 'tests' ? <><AdminTestManagement /><AdminMockTestSeries /></> : active === 'reports' ? <AdminTestResults demoMode={demoMode} /> : active === 'communication' ? <><AdminCommunicationManagement demoMode={demoMode} /><AdminNotificationManagement demoMode={demoMode} /></> : active === 'students' ? <AdminStudentManagement /> : active === 'staff' ? <section aria-label="Teacher Management administration" className="space-y-5"><header className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><p className="text-xs font-bold uppercase tracking-wider text-teal-700">Staff &amp; Permissions</p><h2 className="mt-2 text-2xl font-extrabold text-slate-900">Teacher Management</h2><p className="mt-2 text-sm text-slate-600">Teacher applications, independent verification, Employee ID, multiple class/subject assignments and audited access decisions.</p></header>{teacherBetaEnabled ? <AdminTeacherDirectoryV2 demoMode={demoMode}/> : <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">Teacher registration and approval will appear here after secured database activation. No permissions can be granted yet.</p>}</section> : <AdminSystemModules key={active} module={active} demoMode={demoMode} onNavigate={setActive} />}
+          </Suspense>
         </main>
       </div>
     </div>
