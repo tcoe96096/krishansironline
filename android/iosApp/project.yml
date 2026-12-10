@@ -9,6 +9,9 @@ targets:
     platform: iOS
     sources:
       - KSOLApp.swift
+      - ClassroomSplash.swift
+      - path: ClassroomAssets
+        buildPhase: resources
       - SecureSessionVault.swift
       - GooglePkceMaterial.swift
       - IOSPdfRasterizer.swift

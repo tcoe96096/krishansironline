@@ -5,13 +5,14 @@ import KSOLShared
 @main
 struct KSOLApp: App {
     var body: some Scene {
-        WindowGroup { ComposeRoot() }
+        WindowGroup { ClassroomRoot() }
     }
 }
 
 struct ComposeRoot: UIViewControllerRepresentable {
+    let startupReady: StartupReadyListener
     func makeUIViewController(context: Context) -> UIViewController {
-        MainViewControllerKt.MainViewController(rasterizer: IOSPdfRasterizer(), exporter: IOSPdfExporter(), pushStore: IOSPushPreferenceStore())
+        MainViewControllerKt.MainViewController(rasterizer: IOSPdfRasterizer(), exporter: IOSPdfExporter(), pushStore: IOSPushPreferenceStore(), startupReady: startupReady)
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}

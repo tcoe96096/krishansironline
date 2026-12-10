@@ -1,6 +1,8 @@
 package online.krishansir.app
 
 import android.os.Bundle
+import android.view.ViewGroup
+import online.krishansir.shared.StartupReadyListener
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
@@ -8,16 +10,27 @@ import androidx.compose.runtime.*
 import online.krishansir.shared.KsolApp
 
 class MainActivity : ComponentActivity() {
+    private var classroomSplash: ClassroomSplashView? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val pdfRasterizer = AndroidPdfRasterizer(applicationContext)
         val pdfExporter = AndroidPdfExporter(this)
         val pushStore = AndroidPushPreferenceStore(applicationContext)
+        val splash = if (savedInstanceState == null) ClassroomSplashView(this) else null
+        classroomSplash = splash
         setContent {
             var canNavigateBack by remember { mutableStateOf(false) }
             var backRequest by remember { mutableIntStateOf(0) }
             BackHandler(enabled = canNavigateBack) { backRequest++ }
-            KsolApp(onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore)
+            KsolApp(onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, startupReady = StartupReadyListener { splash?.finish() })
         }
+        if (splash != null) addContentView(splash, ViewGroup.LayoutParams(-1, -1))
+    }
+
+    override fun onDestroy() {
+        classroomSplash?.dispose()
+        classroomSplash = null
+        super.onDestroy()
     }
 }

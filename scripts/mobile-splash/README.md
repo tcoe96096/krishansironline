@@ -1,11 +1,7 @@
-# Approved KSOL startup animation V2
+# Digital Smart Classroom (approved design 3)
 
-This directory stages the approved splash for the existing Android/iOS **debug** build workflow. No website deployment, signing, live services or public release are enabled by this change.
+Replaces the previous V2 ZIP integration. Native Android MediaPlayer and iOS AVPlayer play a local clip without network or audio. The separate readiness indicator remains indeterminate until the first shared home layout/frame, then completes and fades. The clip holds its last frame if loading takes longer. Missing/invalid playback falls back to the repository-approved logo. Existing configured authentication entry is not enabled by this change.
 
-Upload the exact generated file `KSOL_Splash_Integration_v2.zip` to this directory on the `feature/ksol-mobile-auth` branch. The existing workflow will prepare the same local resources for both platforms, using a pinned SHA-256 and refusing changed source anchors. Without the archive, the build is unchanged. Do not rename the file or extract it into this folder.
+Upload the exact `ksol_classroom_intro.mp4` to this directory on the `feature/ksol-mobile-auth` branch. This is the chosen Classroom video with only its baked-in fake loading footer removed. The existing debug workflow copies it to both resource folders after verifying SHA-256 `476da12d0bab2fa6ee4d167df59e1ed532a9961aec288df6eb9c59eec48fbb02`. For a local build run `python3 scripts/mobile-splash/prepare.py` first. No V2 ZIP is needed.
 
-Expected SHA-256: `de3b8966ca16614d3766a1539ba8bde4e297b3f163fc9221105bdc655d17fb70`.
-
-The package uses seven locally bundled artwork frames and shared Compose crossfades, with a separate progress line that finishes only on real readiness. The unconfigured debug shell does not deliberately wait for the entire 6.5-second preview; its first real layout signals readiness. The configured runtime uses its existing student-session initialization gate. The MP4 is a reference preview and is not played by the native implementation. OS-level launch screens remain platform-controlled.
-
-Build and device verification are required after the archive is added; this is not evidence that the currently installed app has been updated. Keep public release on hold.
+Video is aspect-fit on a full-screen matching dark background, so the logo is not cropped. OS-controlled launch screen remains separate. Very fast startup may show only a brief intro rather than the full six seconds; no artificial six-second delay. No production release, signing or website changes. Verify on actual devices after both debug builds pass.
