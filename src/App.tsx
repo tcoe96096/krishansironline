@@ -19,14 +19,14 @@ import { ClassLearningPage, parseSchoolClass } from './components/ClassLearningP
 
 
 
-import { AboutTeacher } from './components/AboutTeacher';
+
 import { KSOLIntroduction, KSOLVisionMission, KSOLValuesAndCommitment } from './components/KSOLAboutContent';
-import { ContactSection } from './components/ContactSection';
+
 
 import { Footer } from './components/Footer';
 
 
-import { SearchModal } from './components/SearchModal';
+
 import { PageHeaderBanner } from './components/PageHeaderBanner';
 import { PublicInfoPage } from './components/PublicInfoPage';
 import { publicInfoPages, type InfoPageId } from './data/publicInfo';
@@ -67,6 +67,10 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 
+// Keep dedicated routes and on-demand search out of the public homepage bundle.
+const AboutTeacher=lazy(()=>import('./components/AboutTeacher').then(m=>({default:m.AboutTeacher})));
+const ContactSection=lazy(()=>import('./components/ContactSection').then(m=>({default:m.ContactSection})));
+const SearchModal=lazy(()=>import('./components/SearchModal').then(m=>({default:m.SearchModal})));
 // Keep private workspaces and dedicated study routes out of the public homepage bundle.
 const StudentDashboard=lazy(()=>import('./components/StudentDashboard').then(m=>({default:m.StudentDashboard})));
 const OnlineTestEngine=lazy(()=>import('./components/OnlineTestEngine').then(m=>({default:m.OnlineTestEngine})));
@@ -668,6 +672,14 @@ const MainApp: React.FC = () => {
   const readPolitySection=()=>new URLSearchParams(window.location.search).get('section')==='polity'||window.location.pathname.replace(/\/$/,'').endsWith('/constitution')||window.location.hash==='#polity';
   const [showPolity,setShowPolity]=useState(readPolitySection);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  useEffect(()=>{
+    const onSearchKey=(event:KeyboardEvent)=>{
+      if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'&&!document.body.classList.contains('exam-mode-active')){event.preventDefault();setIsSearchOpen(true);}
+      if(event.key==='Escape')setIsSearchOpen(false);
+    };
+    window.addEventListener('keydown',onSearchKey);
+    return()=>window.removeEventListener('keydown',onSearchKey);
+  },[]);
   const [isAuthOpen, setIsAuthOpen] = useState(()=>activePage==='studentDashboard'&&(studentGoogleCallbackPending()||legacyLinkPending()));
   // Presentation-layer gate only; server-side authorization remains independent.
   const requiresStudentGoogleVerification=legacyGoogleVerificationRequired&&!!user&&!profileLoading&&!adminLoading&&!isAdmin&&profile?.user_id===user.id&&profile.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user);
@@ -1204,11 +1216,11 @@ const MainApp: React.FC = () => {
       {activePage !== 'admin' && activePage !== 'adminPreview' && <Footer onNavigate={navigateTo} />}
 
       {/* Global Search Modal */}
-      <SearchModal
+      {isSearchOpen && <Suspense fallback={<div role="status" className="fixed bottom-4 right-4 z-50 rounded-lg bg-white px-3 py-2 text-xs text-[#4c117e] shadow">{language==='en'?'Opening search…':'खोज खुल रही है…'}</div>}><SearchModal
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
         onNavigate={navigateTo}
-      />
+      /></Suspense>}
       <AuthModal isOpen={isAuthOpen||requiresStudentGoogleVerification} onClose={(outcome = 'cancel') => { if(requiresStudentGoogleVerification&&outcome==='cancel')return;setIsAuthOpen(false); setTestLoginOutcome(previous => ({ sequence: previous.sequence + 1, outcome })); }} />
     </div>
   );
