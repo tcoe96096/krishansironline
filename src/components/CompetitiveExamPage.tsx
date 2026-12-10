@@ -99,10 +99,11 @@ function loadPublicExamCatalog():Promise<PublicExamEntry[]>{
  })().catch(error=>{publicExamCache=null;throw error;}).finally(()=>{publicExamRequest=null;});
  return publicExamRequest;
 }
-export function usePublicExamCatalog(){
+export function usePublicExamCatalog(enabled=true){
  const initial=publicExamCache&&Date.now()-publicExamCache.savedAt<EXAM_CACHE_MS?publicExamCache.entries:null;
  const [catalog,setCatalog]=useState<PublicExamEntry[]>(()=>initial??[]),[loading,setLoading]=useState(!initial),[error,setError]=useState(false);
  useEffect(()=>{
+  if(!enabled)return;
   let live=true,inFlight=false;
   const refresh=()=>{
    if(!live||inFlight||document.hidden)return;
@@ -111,7 +112,7 @@ export function usePublicExamCatalog(){
   };
   refresh();window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',refresh);
   return()=>{live=false;window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);};
- },[]);
+ },[enabled]);
  return {catalog,loading,error};
 }
 export const DEFAULT_EXAM = 'htet';
