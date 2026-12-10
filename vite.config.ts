@@ -24,6 +24,10 @@ const seoPages = [
   { slug: 'admin', title: 'Admin Control Center | Krishan Sir', description: 'Restricted administration portal for authorized website administrators.' },
 ];
 
+// Keep account routes out of public search discovery. The teacher entry is not a public learning page.
+const privateSeoSlugs = new Set(['admin', 'teacher', 'teacher-login', 'teacher-dashboard', 'teacher-registration', 'student-dashboard']);
+const publicSeoPages = seoPages.filter(page => !privateSeoSlugs.has(page.slug));
+
 const generateSeoPages = () => ({
   name: 'generate-seo-friendly-pages',
   writeBundle() {
@@ -39,6 +43,11 @@ const generateSeoPages = () => ({
       const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(info.title.en)+' | Krishan Sir Online</title><link rel="canonical" href="https://krishansir.online/'+info.slug+'/"><style>body{font-family:system-ui,sans-serif;line-height:1.7;margin:0;background:#f8fafc;color:#172033}main{max-width:850px;margin:auto;padding:24px}a{color:#075985}h2{font-size:1.2rem}p{overflow-wrap:anywhere}</style></head><body><main><nav><a href="/">Home</a> · <a href="/'+info.slug+'/">Interactive bilingual policy</a> · <a href="/ksol-encrypted-backup.html">Encrypted Backup</a></nav><p>Version 1.0 · Updated 2026-11-24</p>'+body+'<p>Contact: <a href="mailto:krishansir.online@gmail.com">krishansir.online@gmail.com</a></p></main></body></html>';
       writeFileSync(path.resolve(__dirname,'dist',filename),html);
     }
+    // Build the sitemap from the same registry used to generate canonical pages.
+    // Include only indexable, real public routes, not redirects or account pages.
+    const urls = ['https://krishansir.online/', ...publicSeoPages.map(page => `https://krishansir.online/${page.slug}/`)];
+    const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...new Set(urls)].map(url => '  <url><loc>'+escapeHtml(url)+'</loc></url>').join('\n') + '\n</urlset>\n';
+    writeFileSync(path.resolve(__dirname, 'dist/sitemap.xml'), sitemap);
     // Preserve shared legacy URLs without publishing standalone duplicate pages.
     for (const [slug, target] of [['constitution','/study-materials/?section=polity'],['contact','/support/']]) {
       const directory = path.resolve(__dirname, 'dist', slug);
@@ -54,7 +63,7 @@ const generateSeoPages = () => ({
         .replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${canonical}" />`)
         .replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${page.title}" />`)
         .replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${page.description}" />`);
-      if (['admin', 'teacher-login', 'teacher-dashboard', 'teacher-registration', 'student-dashboard'].includes(page.slug)) {
+      if (privateSeoSlugs.has(page.slug)) {
         html = html.replace(/<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex, nofollow" />');
       }
       // WebSite site-name markup belongs on the homepage, not each generated route.
