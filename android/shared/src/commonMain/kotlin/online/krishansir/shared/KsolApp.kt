@@ -232,6 +232,16 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     var studyClass by rememberSaveable { mutableStateOf("All") }
     var competitiveQuery by rememberSaveable { mutableStateOf("") }
     var testFilter by rememberSaveable { mutableStateOf("all") }
+    var returnToTestsAfterLogin by rememberSaveable { mutableStateOf(false) }
+    val examLoginState = studentSession?.state?.collectAsState()?.value
+    LaunchedEffect(page, examLoginState, returnToTestsAfterLogin) {
+        if (returnToTestsAfterLogin && page == Destination.STUDENT && examLoginState == StudentSessionState.SignedIn) {
+            returnToTestsAfterLogin = false
+            selected = Destination.TESTS.name
+        } else if (returnToTestsAfterLogin && page != Destination.STUDENT) {
+            returnToTestsAfterLogin = false
+        }
+    }
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val drawerScope = rememberCoroutineScope()
     val navigate: (Destination) -> Unit = {
@@ -484,7 +494,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     }
                                     if (testFilter !in setOf("all", "school", "competitive")) Text(testFilter.replace('-', ' ').uppercase(), style = MaterialTheme.typography.labelLarge)
                                     OfficialExamPanel(studentSession,examFactory,catalog,allowOfficialStart,
-                                        filter = testFilter, onLogin = { navigate(Destination.STUDENT) })
+                                        filter = testFilter, onLogin = { returnToTestsAfterLogin = true; navigate(Destination.STUDENT) },
+                                        onResults = { navigate(Destination.RESULTS) })
                                 } else if (page == Destination.CURRENT) {
                                     CurrentAffairsScreen(currentAffairs)
                                 } else if (page == Destination.RESULTS) {

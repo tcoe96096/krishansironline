@@ -22,7 +22,7 @@ import online.krishansir.shared.catalog.*
 @Composable
 internal fun OfficialExamPanel(students:StudentSessionController?,
     factory:((VerifiedStudentSession)->ExamDraftClient)?,catalog:PublicCatalogClient?=null,
-    allowStart:Boolean=false, filter:String="all", onLogin:()->Unit={}) {
+    allowStart:Boolean=false, filter:String="all", onLogin:()->Unit={}, onResults:()->Unit={}) {
     val auth = students?.state?.collectAsState()?.value
     var verified by remember(students) { mutableStateOf<VerifiedStudentSession?>(null) }
     var language by remember { mutableStateOf("en") }
@@ -95,7 +95,7 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
                     }
                 }) { Text("Start") }},dismissButton={TextButton(onClick={selected=null}) { Text("Cancel") }})
         }
-        open?.let { exam -> OfficialExamDialog(exam) { open=null;refresh++ } }
+        open?.let { exam -> OfficialExamDialog(exam, close={ open=null;refresh++ }, onResults={ open=null;onResults() }) }
     }
 }
 
@@ -124,6 +124,7 @@ private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, la
     var more by remember(catalog) { mutableStateOf(false) }
     var offset by remember(catalog) { mutableStateOf(0) }
     var retry by remember { mutableStateOf(0) }
+    var search by remember(filter) { mutableStateOf("") }
     LaunchedEffect(catalog,offset,retry) {
         if(catalog==null) { failed=true;return@LaunchedEffect }
         failed=false
@@ -137,7 +138,10 @@ private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, la
         }
     }
     Text(if(language=="hi") "प्रकाशित टेस्ट" else "Published tests",style=MaterialTheme.typography.titleMedium)
-    val visible=items.filter { matchesTest(it,filter) }
+    OutlinedTextField(value=search,onValueChange={search=it},singleLine=true,modifier=Modifier.fillMaxWidth(),
+        label={Text(if(language=="hi") "टेस्ट खोजें" else "Search tests")})
+    val visible=items.filter { matchesTest(it,filter) && (it.titleEn.contains(search,true) || it.titleHi.contains(search,true) || it.subject.contains(search,true)) }
+    if(loaded) TextButton(onClick={offset=0;retry++;more=false}) { Text(if(language=="hi") "सूची अपडेट करें" else "Refresh tests") }
     if(failed) {
         Text("Test catalogue unavailable.")
         TextButton(onClick={retry++}) { Text("Retry") }
@@ -160,7 +164,7 @@ private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, la
 }
 
 @Composable
-private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit) {
+private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:()->Unit) {
     val state by exam.state.collectAsState()
     val scope=rememberCoroutineScope()
     var position by remember(exam) { mutableStateOf(0) }
@@ -214,7 +218,13 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit) {
                             Modifier.padding(horizontal=10.dp,vertical=6.dp),style=MaterialTheme.typography.titleMedium)
                     }
                 }
-                Text("Server draft revision "+state.acknowledgedRevision+" · "+state.phase.name)
+                Text(when(state.phase) {
+                    DraftSync.Ready -> "Answers saved"
+                    DraftSync.Saving -> "Saving answers…"
+                    DraftSync.Confirmed -> "Result confirmed"
+                    DraftSync.Finalizing -> "Submitting test…"
+                    else -> "Checking server status"
+                }, style=MaterialTheme.typography.labelMedium, color=MaterialTheme.colorScheme.onSurfaceVariant)
                 if(countdown==0L && state.phase!=DraftSync.Confirmed)
                     Text("Time ended. Answers are locked; awaiting the official server result.",color=MaterialTheme.colorScheme.error)
                 if(state.phase==DraftSync.Confirmed) {
@@ -223,7 +233,8 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit) {
                     if(result?.status=="submitted" && result.score!=null && result.total!=null)
                         Text("Score: "+result.score+" / "+result.total)
                     else Text("No verified score is available for this terminal status. Check your Results tab.")
-                    Button(onClick=close) { Text("Close") }
+                    Button(onClick=onResults, modifier=Modifier.fillMaxWidth()) { Text("My results & scorecards") }
+                    OutlinedButton(onClick=close, modifier=Modifier.fillMaxWidth()) { Text("Back to tests") }
                 } else {
                     val question=exam.questions[position]
                     Text("Question "+(position+1)+" / "+exam.questions.size+" · "+state.answers.size+" answered")
