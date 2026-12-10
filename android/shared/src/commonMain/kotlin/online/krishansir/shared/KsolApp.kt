@@ -23,6 +23,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -142,7 +143,7 @@ private fun NavIcon(destination: Destination) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, studentVault: StudentRefreshVault? = null) {
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, studentVault: StudentRefreshVault? = null, startupReady: StartupReadyListener? = null) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     val publicHome = remember { createPublicHomeCatalog() }
     val publicPages = remember { createPublicStudyPages() }
@@ -190,7 +191,16 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
-    KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
+    var firstLayout by remember { mutableStateOf(false) }
+    LaunchedEffect(firstLayout, startupReady) {
+        if (firstLayout && startupReady != null) {
+            withFrameNanos { }
+            startupReady.onReady()
+        }
+    }
+    Box(Modifier.fillMaxSize().onGloballyPositioned { firstLayout = true }) {
+        KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer)
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

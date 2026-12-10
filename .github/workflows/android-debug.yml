@@ -2,7 +2,7 @@ name: KSOL mobile debug builds
 on:
   push:
     branches: [feature/ksol-native-android, feature/ksol-mobile-ui, feature/ksol-mobile-branding, feature/ksol-mobile-auth, feature/ksol-global-mobile-design]
-    paths: ['android/**', '.github/workflows/android-debug.yml', 'scripts/generate_mobile_current_affairs.py', 'scripts/configure_mobile_public_home.py', 'scripts/prepare_mobile_branding.py', 'scripts/prepare_mobile_build_identity.py', 'scripts/verify_mobile_apk_branding.py']
+    paths: ['android/**', '.github/workflows/android-debug.yml', 'scripts/generate_mobile_current_affairs.py', 'scripts/configure_mobile_public_home.py', 'scripts/prepare_mobile_branding.py', 'scripts/prepare_mobile_build_identity.py', 'scripts/verify_mobile_apk_branding.py', 'scripts/mobile-splash/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,7 +11,7 @@ jobs:
     concurrency:
       group: ksol-android-${{ github.ref }}
       cancel-in-progress: false
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +23,29 @@ jobs:
         run: |
           python3 -m pip install Pillow==11.3.0
           python3 scripts/prepare_mobile_branding.py
+      - name: Ensure FFmpeg for approved uploaded preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            if ! (sudo apt-get update && sudo apt-get install -y ffmpeg); then
+              # Independent fallback when the runner's apt repository is unavailable.
+              python3 -m venv "$RUNNER_TEMP/ksol-ffmpeg"
+              "$RUNNER_TEMP/ksol-ffmpeg/bin/python" -m pip install --disable-pip-version-check imageio-ffmpeg==0.6.0
+              binary=$("$RUNNER_TEMP/ksol-ffmpeg/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+              mkdir -p "$RUNNER_TEMP/ksol-tools"
+              ln -sf "$binary" "$RUNNER_TEMP/ksol-tools/ffmpeg"
+              export PATH="$RUNNER_TEMP/ksol-tools:$PATH"
+              echo "$RUNNER_TEMP/ksol-tools" >> "$GITHUB_PATH"
+            fi
+          fi
+          ffmpeg -version
+          ffmpeg -hide_banner -filters > "$RUNNER_TEMP/ksol-ffmpeg-filters.txt" 2>&1
+          grep -q 'delogo' "$RUNNER_TEMP/ksol-ffmpeg-filters.txt"
+          ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt" 2>&1
+          grep -q 'libx264' "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt"
+      - name: Prepare approved website-theme startup video
+        run: python3 scripts/mobile-splash/prepare.py
       - name: Stamp exact debug build identity
         run: python3 scripts/prepare_mobile_build_identity.py --sha "$GITHUB_SHA" --label "debug-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
       - name: Configure read-only public website poster source
@@ -87,6 +110,10 @@ jobs:
         run: |
           python3 -m pip install Pillow==11.3.0
           python3 scripts/prepare_mobile_branding.py
+      - name: Ensure FFmpeg for approved uploaded preview
+        run: command -v ffmpeg >/dev/null || brew install ffmpeg
+      - name: Prepare approved website-theme startup video
+        run: python3 scripts/mobile-splash/prepare.py
       - name: Stamp exact debug build identity
         run: python3 scripts/prepare_mobile_build_identity.py --sha "$GITHUB_SHA" --label "debug-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
       - name: Configure read-only public website poster source
@@ -124,7 +151,23 @@ jobs:
           swift generate-app-icon.swift
           xcodegen generate
           xcodebuild -project KSOL.xcodeproj -scheme KSOL -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/KSOL.app KSOL-simulator.zip
+          app=build/Build/Products/Debug-iphonesimulator/KSOL.app
+          lipo -info "$app/KSOL"
+          lipo -verify_arch arm64 "$app/KSOL"
+          test -s "$app/ksol_classroom_intro.mp4"
+          if ! codesign --verify "$app"; then codesign --force --sign - "$app"; fi
+          ditto -c -k --keepParent "$app" KSOL-simulator.zip
+      - name: Install and launch iOS simulator package
+        working-directory: android/iosApp
+        run: bash smoke-launch.sh
+      - name: Upload iOS launch diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ksol-ios-launch-diagnostics
+          path: android/iosApp/launch-diagnostics/
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: ksol-ios-simulator

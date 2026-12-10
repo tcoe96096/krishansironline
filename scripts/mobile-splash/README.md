@@ -1,0 +1,5 @@
+# Final native startup on the global mobile design branch
+
+Base: 1f3a48a26c5e6711e0dd61aa73cf82ca36a5e48f, the successful December 9 global-design build (Android artifact 15.32 MB). Preserve existing poster feed, student pilot, account vault, updates, navigation, build identity and original separately approved launcher/header branding. Do not merge the older mobile-auth branch wholesale.
+
+The verified uploaded website-theme video is reused by exact Git blob cf11eee22df765658e66e04eda11b22453335309. The build removes its baked progress line using FFmpeg, copies it to both platforms, and refuses to proceed if it is absent. Native playback is muted and aspect-fit. The startup overlay waits for the existing pilot readiness gate and first shared home layout/frame; no mandatory ten-second delay. The iOS fallback uses the approved square launcher. Existing mobile branding checks remain enabled. iOS simulator ZIP must pass a local launch smoke check before artifact upload. Appetize testing remains separate; no public release or website/database change.
