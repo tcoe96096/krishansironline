@@ -109,11 +109,13 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   const [covers,setCovers]=useState<Record<string,string>>({});
   const coverRef=useRef<HTMLElement>(null);
   const [nearView,setNearView]=useState(false);
+  const [catalogueActivated,setCatalogueActivated]=useState(false);
+  const nearViewRef=useRef(false);
   const [inView,setInView]=useState(false);
   useEffect(()=>{
     const node=coverRef.current;
-    if(!node||typeof IntersectionObserver==='undefined'){setNearView(true);setInView(true);return;}
-    const near=new IntersectionObserver(entries=>setNearView(entries.some(e=>e.isIntersecting)),{rootMargin:'120px'});
+    if(!node||typeof IntersectionObserver==='undefined'){nearViewRef.current=true;setNearView(true);setCatalogueActivated(true);setInView(true);return;}
+    const near=new IntersectionObserver(entries=>{const close=entries.some(e=>e.isIntersecting);nearViewRef.current=close;setNearView(close);if(close)setCatalogueActivated(true);},{rootMargin:'300px'});
     const visible=new IntersectionObserver(entries=>setInView(entries.some(e=>e.isIntersecting)),{threshold:0.05});
     near.observe(node);visible.observe(node);return()=>{near.disconnect();visible.disconnect();};
   },[]);
@@ -128,16 +130,17 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   const [coverFailed,setCoverFailed]=useState(false);
   const [activeId,setActiveId]=useState<string|null>(null);
   useEffect(()=>{
+    if(!catalogueActivated)return;
     let alive=true,inFlight=false,lastStarted=0;
     const refresh=async()=>{
-      if(!alive||inFlight||Date.now()-lastStarted<60000)return;
+      if(!alive||inFlight||!nearViewRef.current||Date.now()-lastStarted<60000)return;
       inFlight=true;lastStarted=Date.now();
       try{
         const {data,error}=await requireSupabase().from('ksol_presentations')
-          .select('*').eq('published',true).eq('status','ready')
+          .select('id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format,created_at,updated_at').eq('published',true).eq('status','ready')
           .order('created_at',{ascending:false}).order('id',{ascending:false}).limit(4);
         if(error)throw error;
-        if(alive){setItems((data??[]) as Presentation[]);setCatalogueFailed(false);}
+        if(alive){const next=(data??[]) as Presentation[];setItems(previous=>JSON.stringify(previous)===JSON.stringify(next)?previous:next);setCatalogueFailed(false);}
       }catch{if(alive)setCatalogueFailed(true);}
       finally{inFlight=false;if(alive)setLoading(false);}
     };
@@ -147,7 +150,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
     window.addEventListener('focus',visibleRefresh);
     document.addEventListener('visibilitychange',visibleRefresh);
     return()=>{alive=false;window.clearInterval(timer);window.removeEventListener('focus',visibleRefresh);document.removeEventListener('visibilitychange',visibleRefresh);};
-  },[]);
+  },[catalogueActivated]);
   const catalogueKey=items.map(coverKey).join('|');
   useEffect(()=>{
     let alive=true,inFlight=false;
