@@ -83,15 +83,34 @@ export const EXAM_CATALOG = [
   }
 ] as const;
 export type PublicExamEntry={id:string;title:string;hi:string;topics:string;topicsHi:string};
-export function usePublicExamCatalog(){
- const [catalog,setCatalog]=useState<PublicExamEntry[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(false);
- useEffect(()=>{let live=true;let request=0;const refresh=()=>{const seq=++request;void(async()=>{try{
+// Cache only public exam labels, never student or faculty account records.
+let publicExamCache:{entries:PublicExamEntry[];savedAt:number}|null=null;
+let publicExamRequest:Promise<PublicExamEntry[]>|null=null;
+const EXAM_CACHE_MS=60000;
+function loadPublicExamCatalog():Promise<PublicExamEntry[]>{
+ if(publicExamRequest)return publicExamRequest;
+ if(publicExamCache&&Date.now()-publicExamCache.savedAt<EXAM_CACHE_MS)return Promise.resolve(publicExamCache.entries);
+ publicExamRequest=(async()=>{
  const {data,error}=await requireSupabase().from('teacher_exam_master').select('scope_key,label,active').eq('active',true).order('label').range(0,499);
  if(error||!Array.isArray(data)||!data.every(r=>typeof r.scope_key==='string'&&/^exam:[a-z0-9][a-z0-9-]{0,62}$/.test(r.scope_key)&&typeof r.label==='string'&&r.active===true))throw Error('Exam catalog unavailable');
  const entries:PublicExamEntry[]=data.map(r=>{const id=r.scope_key.slice(5),original=EXAM_CATALOG.find(e=>e.id===id);rememberTeacherExamLabel(r.scope_key,r.label);return {id,title:r.label,hi:original?.title===r.label?original.hi:r.label,topics:original?.topics??'',topicsHi:original?.topicsHi??''};});
- if(live&&seq===request){setCatalog(entries);setError(false);}
- }catch{if(live&&seq===request){setCatalog([]);setError(true);}}finally{if(live&&seq===request)setLoading(false);}})();};
- refresh();window.addEventListener('focus',refresh);return()=>{live=false;window.removeEventListener('focus',refresh);};
+ publicExamCache={entries,savedAt:Date.now()};
+ return entries;
+ })().catch(error=>{publicExamCache=null;throw error;}).finally(()=>{publicExamRequest=null;});
+ return publicExamRequest;
+}
+export function usePublicExamCatalog(){
+ const initial=publicExamCache&&Date.now()-publicExamCache.savedAt<EXAM_CACHE_MS?publicExamCache.entries:null;
+ const [catalog,setCatalog]=useState<PublicExamEntry[]>(()=>initial??[]),[loading,setLoading]=useState(!initial),[error,setError]=useState(false);
+ useEffect(()=>{
+  let live=true,inFlight=false;
+  const refresh=()=>{
+   if(!live||inFlight||document.hidden)return;
+   inFlight=true;
+   void loadPublicExamCatalog().then(entries=>{if(live){setCatalog(entries);setError(false);}}).catch(()=>{if(live){setCatalog([]);setError(true);}}).finally(()=>{inFlight=false;if(live)setLoading(false);});
+  };
+  refresh();window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',refresh);
+  return()=>{live=false;window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);};
  },[]);
  return {catalog,loading,error};
 }
