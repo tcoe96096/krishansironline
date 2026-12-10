@@ -21,6 +21,7 @@ export const AboutTeacher: React.FC = () => {
                 <img
                   src={`${import.meta.env.BASE_URL}${import.meta.env.PROD?'images/ksol-teacher-optimized.webp':'images/krishan-sir.png'}`}
                   alt="Krishan Sir – TGT Social Science"
+                  decoding="async"
                   className="w-full h-full object-cover object-[24%_28%] group-hover:scale-105 transition-transform duration-300"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
@@ -134,6 +135,7 @@ export const AboutTeacher: React.FC = () => {
               <img
                 src={`${import.meta.env.BASE_URL}${import.meta.env.PROD?'images/ksol-teacher-optimized.webp':'images/krishan-sir.png'}`}
                 alt="Krishan Sir with Study Essentials and Educational Resources"
+                loading="lazy" decoding="async"
                 className="w-full h-full object-cover object-center"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
