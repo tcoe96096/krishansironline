@@ -137,7 +137,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
       inFlight=true;lastStarted=Date.now();
       try{
         const {data,error}=await requireSupabase().from('ksol_presentations')
-          .select('id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format,created_at,updated_at').eq('published',true).eq('status','ready')
+          .select('*').eq('published',true).eq('status','ready')
           .order('created_at',{ascending:false}).order('id',{ascending:false}).limit(4);
         if(error)throw error;
         if(alive){const next=(data??[]) as Presentation[];setItems(previous=>JSON.stringify(previous)===JSON.stringify(next)?previous:next);setCatalogueFailed(false);}
