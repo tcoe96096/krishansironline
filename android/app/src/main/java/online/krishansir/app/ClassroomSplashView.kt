@@ -21,8 +21,9 @@ import android.widget.TextView
 
 /** Local-only native video. Missing or broken media leaves the approved logo visible. */
 internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
-    private val bg = Color.rgb(23, 21, 37)
-    private val gold = Color.rgb(223, 185, 125)
+    private val bg = Color.rgb(215, 201, 220)
+    private val purple = Color.rgb(76, 17, 126)
+    private val orange = Color.rgb(196, 71, 8)
     private val video = TextureView(context)
     private val logo = ImageView(context)
     private val progress = ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal)
@@ -84,13 +85,13 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
         }
         caption.text = "Preparing your learning space"
         caption.textSize = 14f
-        caption.setTextColor(Color.rgb(230, 217, 244))
+        caption.setTextColor(purple)
         caption.gravity = Gravity.CENTER
         addView(caption, LayoutParams(-1, dp(36)))
         progress.isIndeterminate = true
-        progress.indeterminateTintList = ColorStateList.valueOf(gold)
-        progress.progressTintList = ColorStateList.valueOf(gold)
-        progress.progressBackgroundTintList = ColorStateList.valueOf(Color.rgb(64, 52, 79))
+        progress.indeterminateTintList = ColorStateList.valueOf(orange)
+        progress.progressTintList = ColorStateList.valueOf(purple)
+        progress.progressBackgroundTintList = ColorStateList.valueOf(Color.rgb(223, 210, 239))
         val line = LayoutParams(-1, dp(12)).apply { setMargins(dp(46), dp(4), dp(46), dp(30)) }
         addView(progress, line)
     }

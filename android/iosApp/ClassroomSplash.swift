@@ -29,8 +29,9 @@ struct ClassroomRoot: View {
     }
 }
 
-private let classroomBG = Color(red: 23/255, green: 21/255, blue: 37/255)
-private let classroomGold = Color(red: 223/255, green: 185/255, blue: 125/255)
+private let classroomBG = Color(red: 215/255, green: 201/255, blue: 220/255)
+private let classroomPurple = Color(red: 76/255, green: 17/255, blue: 126/255)
+private let classroomOrange = Color(red: 196/255, green: 71/255, blue: 8/255)
 
 private struct ClassroomSplash: View {
     let ready: Bool
@@ -41,12 +42,12 @@ private struct ClassroomSplash: View {
             VStack(spacing: 12) {
                 ClassroomVideo().frame(maxWidth: .infinity, maxHeight: .infinity)
                 Text(ready ? "Welcome to Krishan Sir Online Learning" : "Preparing your learning space")
-                    .font(.system(size: 14)).foregroundColor(Color(red: 0.9, green: 0.85, blue: 0.96))
+                    .font(.system(size: 14)).foregroundColor(classroomPurple)
                     .multilineTextAlignment(.center)
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
-                        Capsule().fill(Color(red: 0.25, green: 0.20, blue: 0.31))
-                        Capsule().fill(classroomGold)
+                        Capsule().fill(Color(red: 223/255, green: 210/255, blue: 239/255))
+                        Capsule().fill(LinearGradient(colors: [classroomPurple, classroomOrange], startPoint: .leading, endPoint: .trailing))
                             .frame(width: ready ? geo.size.width : geo.size.width * 0.28)
                             .offset(x: ready ? 0 : (moving ? geo.size.width * 0.72 : 0))
                     }.clipped()
@@ -74,7 +75,7 @@ private final class ClassroomPlayerView: UIView {
     private var readyObserver: NSKeyValueObservation?
     init() {
         super.init(frame: .zero)
-        backgroundColor = UIColor(red: 23/255, green: 21/255, blue: 37/255, alpha: 1)
+        backgroundColor = UIColor(red: 215/255, green: 201/255, blue: 220/255, alpha: 1)
         logo.contentMode = .scaleAspectFit
         if let url = Bundle.main.url(forResource: "ksol_classroom_logo", withExtension: "webp") {
             logo.image = UIImage(contentsOfFile: url.path)
