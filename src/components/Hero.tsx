@@ -73,10 +73,12 @@ export const Hero:React.FC<HeroProps>=({config,configReady=true})=>{
   const touch=useRef<{x:number;y:number}|null>(null);
   useEffect(()=>{const update=()=>setHidden(document.hidden);document.addEventListener('visibilitychange',update);return()=>document.removeEventListener('visibilitychange',update);},[]);
   useEffect(()=>{
-    let active=true,request=0;
+    let active=true,request=0,inFlight=false,lastStarted=0;
     setAutoSlides([]);
     if(!settings.autoTests&&!settings.autoMaterials&&!settings.autoNotices)return;
     const refresh=async()=>{
+      if(!active||inFlight||Date.now()-lastStarted<60000)return;
+      inFlight=true;lastStarted=Date.now();
       const seq=++request;
       try{
         const client=requireSupabase();
@@ -85,11 +87,13 @@ export const Hero:React.FC<HeroProps>=({config,configReady=true})=>{
           settings.autoMaterials?(async()=>{const {data,error}=await client.from('ksol_presentations').select('id,title,subject,class_level').eq('published',true).eq('status','ready').order('created_at',{ascending:false}).limit(1);if(error)throw error;const t=data?.[0];return t?{id:'material-'+t.id,title:t.title,subtitle:t.subject+' · Class '+t.class_level,href:'/study-materials/',kind:'material'} as DisplaySlide:null;})():Promise.resolve(null),
           settings.autoNotices?(async()=>{const {data,error}=await client.from('site_notices').select('id,title,details,link,starts_at,expires_at').eq('is_published',true).eq('show_on_homepage',true).order('published_at',{ascending:false}).limit(15);if(error)throw error;const now=Date.now(),n=data?.find(x=>(!x.starts_at||Date.parse(x.starts_at)<=now)&&(!x.expires_at||Date.parse(x.expires_at)>now));return n?{id:'notice-'+n.id,title:localized(n.title,en),subtitle:localized(n.details,en).slice(0,200),href:safeSlideHref(n.link),kind:'notice'} as DisplaySlide:null;})():Promise.resolve(null)
         ]);
-        if(active&&seq===request)setAutoSlides(results.flatMap(r=>r.status==='fulfilled'&&r.value?[r.value]:[]));
-      }catch{if(active&&seq===request)setAutoSlides([]);}
+        if(active&&seq===request){const next=results.flatMap(r=>r.status==='fulfilled'&&r.value?[r.value]:[]);setAutoSlides(previous=>JSON.stringify(previous)===JSON.stringify(next)?previous:next);}
+      }catch{if(active&&seq===request)setAutoSlides([]);}finally{inFlight=false;}
     };
-    void refresh();const timer=window.setInterval(()=>{if(!document.hidden)void refresh();},60000);
-    return()=>{active=false;window.clearInterval(timer);};
+    void refresh();const whenVisible=()=>{if(!document.hidden)void refresh();};
+    const timer=window.setInterval(whenVisible,60000);
+    document.addEventListener('visibilitychange',whenVisible);
+    return()=>{active=false;window.clearInterval(timer);document.removeEventListener('visibilitychange',whenVisible);};
   },[settings.autoTests,settings.autoMaterials,settings.autoNotices,en]);
   const slides:DisplaySlide[]=[...settings.slides.filter(s=>s.enabled).map(s=>({...s,kind:'photo' as const})),...autoSlides].slice(0,10);
   const count=slides.length,index=count?current%count:0,slide=slides[index] as DisplaySlide|undefined;
