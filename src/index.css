@@ -230,23 +230,6 @@ html[data-ksol-desktop-fit] {
     max-width: 100% !important;
     min-width: 0;
   }
-  /* The homepage poster must determine its own height on narrow screens.
-     Published desktop Studio dimensions must not reserve an empty panel below
-     it. Scope the reset to the hero shell, wrapper and carousel only; the
-     fullscreen dialog and all other homepage sections remain unchanged. */
-  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]),
-  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div,
-  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    margin-block: 0 !important;
-    padding-block: 0 !important;
-  }
-  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
-    overflow: hidden;
-    aspect-ratio: 1920 / 900 !important;
-  }
   :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] :is(#notices, section[aria-labelledby="home-knowledge-title"]) .grid {
     min-width: 0;
   }
@@ -258,6 +241,32 @@ html[data-ksol-desktop-fit] {
   }
 }
  
+/* Mobile poster sizing is independent of touch/mouse detection. Native
+   desktop-site view retains its existing desktop layout. */
+@media (max-width: 1023px) {
+  /* The homepage poster must determine its own height on narrow screens regardless of pointer type.
+     Published desktop Studio dimensions must not reserve an empty panel below
+     it. Scope the reset to the hero shell, wrapper and carousel only; the
+     fullscreen dialog and all other homepage sections remain unchanged. */
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]),
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div,
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  :where(html:not([data-ksol-desktop-fit])) main[data-ksol-page="home"] > div > section:has(> div > [role="region"][aria-roledescription="carousel"]) > div > [role="region"][aria-roledescription="carousel"] {
+    overflow: hidden;
+    aspect-ratio: 1920 / 900 !important;
+  }
+}
+
 /* Desktop poster follows the same responsive content-width limit as the
    other max-w-7xl desktop sections. It must shrink with native browser
    zoom, stay centered, and never be stretched across an oversized viewport.
