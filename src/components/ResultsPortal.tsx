@@ -126,7 +126,7 @@ export const ResultsPortal: React.FC = () => {
             {!error && !loading && catalogueFailed && visibleAttempts.length>0 && <p role="status" className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{isEnglish?'Test titles are temporarily unavailable. Your saved scores are shown below.':'टेस्ट के शीर्षक अभी उपलब्ध नहीं हैं। आपके सुरक्षित अंक नीचे दिए गए हैं।'}</p>}
             {!loading && !error && profile?.user_id===user.id && <FixedArtworkResultCard key={user.id} studentId={user.id} profile={profile} email={user.email} phone={user.phone} attempts={attempts} testTitle={testTitle}/>}
             {loading ? (
-              <p role="status" className="py-8 text-center text-sm text-slate-500">{isEnglish ? 'Loading your results…' : 'आपके परिणाम लोड हो रहे हैं…'}</p>
+              <p role="status" className="sr-only">{isEnglish ? 'Loading your results…' : 'आपके परिणाम लोड हो रहे हैं…'}</p>
             ) : error ? null : visibleAttempts.length === 0 ? (
               <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6 text-center">
                 <Clock className="w-7 h-7 text-amber-700 mx-auto mb-2" />
