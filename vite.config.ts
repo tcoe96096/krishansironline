@@ -4,7 +4,7 @@ import path from 'path';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 
-import { publicInfoPages } from './src/data/publicInfo';
+import { publicInfoPages, learningLinks } from './src/data/publicInfo';
 
 const seoPages = [
   ...publicInfoPages.map(p=>({slug:p.slug,title:p.title.en.replace(/&/g,'&amp;')+' | Krishan Sir',description:'Public information and learning support from Krishan Sir Online Learning.'})),
@@ -36,6 +36,11 @@ const generateSeoPages = () => ({
     const template = readFileSync(indexPath, 'utf8');
     // Keep the original OAuth consent-screen URLs working and aligned with the new policy text.
     const escapeHtml = (value: string) => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    // A usable, public no-JavaScript alternative; normal React rendering is unchanged.
+    const publicLinks = learningLinks.filter(link=>!privateSeoSlugs.has(link.slug));
+    const nav = '<nav aria-label="Public learning pages"><ul style="text-align:left">'+publicLinks.map(link=>'<li><a href="/'+escapeHtml(link.slug)+(link.slug?'/':'')+'">'+escapeHtml(link.title.hi)+' / '+escapeHtml(link.title.en)+'</a></li>').join('')+'</ul></nav>';
+    const withNoScript = (html:string, content:string) => html.replace(/<noscript>[\s\S]*?<\/noscript>/,()=>'<noscript>'+content+'<p>Interactive features require JavaScript. / इंटरैक्टिव सुविधाओं के लिए JavaScript आवश्यक है।</p>'+nav+'</noscript>');
+    writeFileSync(indexPath,withNoScript(template,'<h1>Krishan Sir Online Learning</h1><p>निःशुल्क द्विभाषी शिक्षा, कक्षा 6–12, ऑनलाइन टेस्ट, प्रतियोगी परीक्षाएँ और अध्ययन सामग्री।</p><p lang="en">Free bilingual education, classes 6–12, online tests, competitive exams and study materials.</p>'));
     for (const [id, filename] of [['privacy','privacy-policy.html'],['terms','terms-of-service.html']] as const) {
       const info = publicInfoPages.find(p=>p.id===id);
       if (!info) throw new Error('Missing legacy policy: '+id);
@@ -68,6 +73,18 @@ const generateSeoPages = () => ({
       }
       // WebSite site-name markup belongs on the homepage, not each generated route.
       html = html.replace(/<script type="application\/ld\+json">\s*\{\s*"@context":\s*"https:\/\/schema\.org",\s*"@type":\s*"WebSite",[\s\S]*?<\/script>/, '');
+      if (!privateSeoSlugs.has(page.slug)) {
+        const info = publicInfoPages.find(p=>p.slug===page.slug);
+        const link = publicLinks.find(p=>p.slug===page.slug);
+        const name = info?.title.en ?? link?.title.en ?? page.title.split(' | ')[0];
+        const breadcrumb = {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
+          {'@type':'ListItem',position:1,name:'Home',item:'https://krishansir.online/'},
+          {'@type':'ListItem',position:2,name,item:canonical}
+        ]};
+        html = html.replace('</head>',()=>'<script type="application/ld+json">'+JSON.stringify(breadcrumb).replace(/</g,'\\u003c')+'</script>\n</head>');
+        const body = info ? (['hi','en'] as const).map(lang=>'<section lang="'+lang+'"><h2>'+escapeHtml(info.title[lang])+'</h2>'+info.sections.map(s=>'<h3>'+escapeHtml(s.title[lang])+'</h3><p>'+escapeHtml(s.text[lang])+'</p>').join('')+'</section>').join('') : '<p lang="en">'+escapeHtml(page.description)+'</p>';
+        html = withNoScript(html,'<h1>'+escapeHtml(link?.title.hi ?? info?.title.hi ?? name)+' / '+escapeHtml(name)+'</h1>'+body);
+      }
       const directory = path.resolve(__dirname, 'dist', page.slug);
       mkdirSync(directory, { recursive: true });
       writeFileSync(path.join(directory, 'index.html'), html);
