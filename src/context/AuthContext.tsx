@@ -60,6 +60,7 @@ type AuthContextValue = {
   configured: boolean;
   isAdmin: boolean;
   adminLoading: boolean;
+  adminVerificationError: boolean;
   signInWithGoogle: () => Promise<void>;
   refreshProfile: () => Promise<void>;
   signInWithMobile: (identifier: string, password: string) => Promise<void>;
@@ -89,6 +90,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [profileLoading, setProfileLoading] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [adminLoading, setAdminLoading] = useState(false);
+  const [adminVerificationError,setAdminVerificationError]=useState(false);
   const [adminOwner,setAdminOwner]=useState<string|null>(null);
   const [profileOwner,setProfileOwner]=useState<string|null>(null);
   const profileRequest=useRef(0);
@@ -216,12 +218,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setIsAdmin(false);
       setAdminOwner(null);
       setAdminLoading(false);
+      setAdminVerificationError(false);
       return;
     }
     const owner=session.user.id;
+    const controller=new AbortController();
+    const timeout=window.setTimeout(()=>controller.abort(),12000);
     setAdminLoading(true);
     setAdminOwner(null);
     setIsAdmin(false);
+    setAdminVerificationError(false);
     void (async () => {
       try {
         const { data, error } = await requireSupabase()
@@ -230,22 +236,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           .eq('user_id', session.user.id)
           .in('role', ['admin', 'super_admin'])
           .limit(1)
+          .abortSignal(controller.signal)
           .maybeSingle();
         if (!active||currentOwner.current!==owner) return;
         if (error) {
           console.error('Unable to verify admin role:', error.message);
           setIsAdmin(false);
+          setAdminVerificationError(true);
         } else {
           setIsAdmin(Boolean(data));
+          setAdminVerificationError(false);
         }
         setAdminOwner(owner);
       } catch {
-        if(active&&currentOwner.current===owner){setIsAdmin(false);setAdminOwner(owner);}
+        if(active&&currentOwner.current===owner){setIsAdmin(false);setAdminVerificationError(true);setAdminOwner(owner);}
       } finally {
+        window.clearTimeout(timeout);
         if (active&&currentOwner.current===owner) setAdminLoading(false);
       }
     })();
-    return () => { active = false; };
+    return () => { active = false; window.clearTimeout(timeout); controller.abort(); };
   }, [session?.user?.id]);
 
   const signInWithGoogle = useCallback(async () => {
@@ -355,6 +365,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     profileLoading:!!currentUserId&&(profileLoading||profileOwner!==currentUserId),
     isAdmin:!!currentUserId&&adminOwner===currentUserId&&isAdmin,
     adminLoading:!!currentUserId&&(adminLoading||adminOwner!==currentUserId),
+    adminVerificationError:!!currentUserId&&adminOwner===currentUserId&&adminVerificationError,
     signInWithGoogle,
     configured: (() => {
       try { requireSupabase(); return true; } catch { return false; }
@@ -363,7 +374,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     signInWithMobile,
     registerStudent,
     signOut,
-  }), [session, profile, loading, profileLoading, isAdmin, adminLoading, currentUserId, profileOwner, adminOwner, signInWithGoogle, refreshProfile, signInWithMobile, registerStudent, signOut]);
+  }), [session, profile, loading, profileLoading, isAdmin, adminLoading, adminVerificationError, currentUserId, profileOwner, adminOwner, signInWithGoogle, refreshProfile, signInWithMobile, registerStudent, signOut]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
