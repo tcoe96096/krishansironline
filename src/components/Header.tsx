@@ -32,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
   const isStudentAccount=confirmedAccount?.kind==='none'&&!profileLoading&&Boolean(profile&&profile.user_id===user?.id);
   const facultyBase=import.meta.env.BASE_URL+'teacher-dashboard/';
   const facultyEntry=import.meta.env.BASE_URL+(user?'teacher-dashboard/':'teacher-login/');
-  const studentDisplayName = profile?.student_name || user?.user_metadata?.full_name || user?.user_metadata?.name || (profileLoading ? (language === 'en' ? 'Loading…' : 'लोड हो रहा है…') : (language === 'en' ? 'Student' : 'विद्यार्थी'));
+  const studentDisplayName = profile?.student_name || user?.user_metadata?.full_name || user?.user_metadata?.name || (language === 'en' ? 'Student' : 'विद्यार्थी');
   const accountDisplayName=isFacultyAccount?(confirmedAccount?.name||'Faculty'):isStudentAccount?studentDisplayName:(user?.user_metadata?.full_name||user?.user_metadata?.name||(language==='en'?'Account':'खाता'));
   const [logoFailed,setLogoFailed]=useState(false);
   useEffect(()=>setLogoFailed(false),[siteLogo]);
