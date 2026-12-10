@@ -5,22 +5,24 @@ import { BookOpen, ArrowUp, Mail, ShieldCheck } from 'lucide-react';
 import { getPublishedWebsiteConfig } from '../services/siteConfigService';
 import { learningLinks, infoLinks, publicHref, SUPPORT_EMAIL } from '../data/publicInfo';
 
-interface FooterProps { onNavigate: (section: string) => void; }
+interface FooterProps { onNavigate: (section: string) => void; publishedHeader?:Record<string,string>|null; }
 const groups = [
   {en:'Quick Links',hi:'त्वरित लिंक',ids:['home','classes','tests','materials','exams','affairs']},
   {en:'Student & Teacher Support',hi:'विद्यार्थी एवं शिक्षक सहायता',ids:['studentDashboard','teacher','results','examPolicy']},
   {en:'Legal & Privacy',hi:'कानूनी एवं गोपनीयता',ids:['privacy','terms','childSafety','disclaimer','copyright','cookies','dataDeletion']},
   {en:'About & Contact',hi:'परिचय एवं संपर्क',ids:['about','contact','help','feedback','grievance','accessibility','sitemap']},
 ];
-export const Footer: React.FC<FooterProps> = () => {
+export const Footer: React.FC<FooterProps> = ({publishedHeader}) => {
   const {language} = useLanguage();
   const en = language === 'en';
-  const [siteHeader,setSiteHeader] = useState<Record<string,string>>({});
+  const [fallbackHeader,setSiteHeader] = useState<Record<string,string>>({});
+  const siteHeader=publishedHeader===undefined?fallbackHeader:publishedHeader??{};
   useEffect(()=>{
+    if(publishedHeader!==undefined)return;
     let active=true;
     void getPublishedWebsiteConfig().then(config=>{if(active&&config?.header)setSiteHeader(config.header)}).catch(error=>console.warn('Published footer configuration unavailable:',error));
     return ()=>{active=false};
-  },[]);
+  },[publishedHeader]);
   const links=[...learningLinks,...infoLinks];
   return <footer className="border-t-[3px] border-[#c44708] bg-gradient-to-r from-[#36075f] via-[#4c117e] to-[#3b0968] text-[#f0e5fa]">
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
