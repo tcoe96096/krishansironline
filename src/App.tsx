@@ -580,15 +580,20 @@ const MainApp: React.FC = () => {
   const [publishedConfigReady,setPublishedConfigReady]=useState(false);
   const [siteLogo,setSiteLogo]=useState<string|null>(readCachedSiteLogo);
   useEffect(() => {
-    let active = true,lastStarted=0,appliedKey:string|undefined;
+    let active = true,lastStarted=0,inFlight=false,pending=false,appliedKey:string|undefined;
     const refreshPublishedSections = () => {
-      lastStarted=Date.now();
+      if(!active)return;
+      if(inFlight){pending=true;return;}
+      inFlight=true;lastStarted=Date.now();
       void getPublishedWebsiteConfig().then((config) => {
         if (!active) return;
         const key=JSON.stringify(config);
         if(key!==appliedKey){appliedKey=key;setPublishedConfig(config);setSiteLogo(rememberPublishedSiteLogo(config));setHomeSections(config?.sections??{});}
         setPublishedConfigReady(true);
-      }).catch((error) => console.warn('Published homepage section settings unavailable:', error));
+      }).catch((error) => console.warn('Published homepage section settings unavailable:', error)).finally(()=>{
+        inFlight=false;
+        if(active&&pending){pending=false;refreshPublishedSections();}
+      });
     };
     refreshPublishedSections();
     // Cron publishes in the database even while a browser is open; polling
@@ -805,6 +810,7 @@ const MainApp: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-[#f8f5fc] text-[#29233b]">
       {/* Top Header with navigation to all pages */}
       {activePage !== 'admin' && activePage !== 'adminPreview' && <Header
+        publishedHeader={publishedConfig?.header??null}
         activeSection={activePage}
         siteLogo={siteLogo}
         examCatalog={publicExams.catalog}
@@ -1213,7 +1219,7 @@ const MainApp: React.FC = () => {
       {activePage === 'home' && !publishedCustomPage && homeSections.appStore !== false && <KSOLAppStore en={language==='en'} logo={siteLogo} />}
 
       {/* Footer */}
-      {activePage !== 'admin' && activePage !== 'adminPreview' && <Footer onNavigate={navigateTo} />}
+      {activePage !== 'admin' && activePage !== 'adminPreview' && <Footer onNavigate={navigateTo} publishedHeader={publishedConfig?.header??null} />}
 
       {/* Global Search Modal */}
       {isSearchOpen && <Suspense fallback={<div role="status" className="fixed bottom-4 right-4 z-50 rounded-lg bg-white px-3 py-2 text-xs text-[#4c117e] shadow">{language==='en'?'Opening search…':'खोज खुल रही है…'}</div>}><SearchModal
