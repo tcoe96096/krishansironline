@@ -1,134 +1,14 @@
-name: KSOL mobile debug builds
+# Retired mobile branch; the active application is feature/ksol-global-mobile-design.
+# No automatic builds or distributable app artifacts are produced on this legacy branch.
+name: KSOL legacy mobile branch retired
 on:
-  push:
-    branches: [feature/ksol-native-android, feature/ksol-mobile-ui, feature/ksol-mobile-branding, feature/ksol-mobile-auth]
-    paths: ['android/**', '.github/workflows/android-debug.yml', 'scripts/generate_mobile_current_affairs.py', 'scripts/mobile-splash/**']
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: ksol-mobile-${{ github.ref }}
-  cancel-in-progress: false
 jobs:
-  android:
+  retired:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - name: Ensure FFmpeg for approved uploaded preview
-        shell: bash
+      - name: Identify retired branch
         run: |
-          set -euo pipefail
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            if ! (sudo apt-get update && sudo apt-get install -y ffmpeg); then
-              # Independent fallback when the runner's apt repository is unavailable.
-              python3 -m venv "$RUNNER_TEMP/ksol-ffmpeg"
-              "$RUNNER_TEMP/ksol-ffmpeg/bin/python" -m pip install --disable-pip-version-check imageio-ffmpeg==0.6.0
-              binary=$("$RUNNER_TEMP/ksol-ffmpeg/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
-              mkdir -p "$RUNNER_TEMP/ksol-tools"
-              ln -sf "$binary" "$RUNNER_TEMP/ksol-tools/ffmpeg"
-              export PATH="$RUNNER_TEMP/ksol-tools:$PATH"
-              echo "$RUNNER_TEMP/ksol-tools" >> "$GITHUB_PATH"
-            fi
-          fi
-          ffmpeg -version
-          ffmpeg -hide_banner -filters > "$RUNNER_TEMP/ksol-ffmpeg-filters.txt" 2>&1
-          grep -q 'delogo' "$RUNNER_TEMP/ksol-ffmpeg-filters.txt"
-          ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt" 2>&1
-          grep -q 'libx264' "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt"
-      - name: Prepare approved website-theme startup video
-        run: python3 scripts/mobile-splash/prepare.py
-      - name: Validate mobile current affairs generator
-        run: python3 scripts/generate_mobile_current_affairs.py --self-test
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.11.1'
-      - name: Set up Android SDK command-line tools
-        uses: android-actions/setup-android@v3
-        with:
-          packages: platforms;android-35 build-tools;35.0.0
-          accept-android-sdk-licenses: true
-      - name: Verify Android SDK
-        run: |
-          command -v sdkmanager
-          sdkmanager --version
-      - run: gradle -p android :app:assembleDebug :app:lintDebug :shared:testDebugUnitTest --no-daemon
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ksol-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 7
-  ios:
-    runs-on: macos-15
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - name: Ensure FFmpeg for approved uploaded preview
-        run: command -v ffmpeg >/dev/null || brew install ffmpeg
-      - name: Prepare approved website-theme startup video
-        run: python3 scripts/mobile-splash/prepare.py
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.11.1'
-      - name: Select compatible Xcode
-        run: |
-          sudo xcode-select -s /Applications/Xcode_26.0.1.app/Contents/Developer
-          xcodebuild -version
-      - name: Set up Android SDK command-line tools
-        uses: android-actions/setup-android@v3
-        with:
-          packages: platforms;android-35 build-tools;35.0.0
-          accept-android-sdk-licenses: true
-      - name: Verify Android SDK
-        run: |
-          command -v sdkmanager
-          sdkmanager --version
-      - run: brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
-      - name: Build unsigned simulator app
-        working-directory: android/iosApp
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import hashlib
-          import shutil
-          logo = Path("../../scripts/mobile-splash/KSOL_Original_Logo.webp")
-          if logo.is_file():
-              assert hashlib.sha256(logo.read_bytes()).hexdigest() == "f3efeb9a95e669cb2dd4bfc69e7df520badbc49423f780965ab6745d8fcb8f9e", "Original logo checksum mismatch"
-              shutil.copyfile(logo, "ClassroomAssets/ksol_classroom_logo.webp")
-          PY
-          swift generate-app-icon.swift
-          xcodegen generate
-          xcodebuild -project KSOL.xcodeproj -scheme KSOL -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-          app=build/Build/Products/Debug-iphonesimulator/KSOL.app
-          lipo -info "$app/KSOL"
-          lipo -verify_arch arm64 "$app/KSOL"
-          if ! codesign --verify "$app"; then
-            codesign --force --sign - "$app"
-          fi
-          ditto -c -k --keepParent "$app" KSOL-simulator.zip
-      - name: Install and launch iOS simulator package
-        working-directory: android/iosApp
-        run: bash smoke-launch.sh
-      - name: Upload iOS launch diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ksol-ios-launch-diagnostics
-          path: android/iosApp/launch-diagnostics/
-          if-no-files-found: ignore
-          retention-days: 7
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ksol-ios-simulator
-          path: android/iosApp/KSOL-simulator.zip
-          if-no-files-found: error
-          retention-days: 7
+          echo "::notice::This legacy mobile branch is retired. Use feature/ksol-global-mobile-design for Android and iOS."
