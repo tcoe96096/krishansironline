@@ -1,6 +1,6 @@
 import {usePublicExamCatalog} from './CompetitiveExamPage';
 import {activeExamTargets,examTargetLabel} from '../lib/teacherManagementValidation';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, ClipboardCheck, RefreshCw, UserRound, MapPin, Trophy, PlayCircle, Clock3, GraduationCap, Sparkles, ArrowRight, Target, Bookmark, Brain, CalendarCheck, Settings, LayoutDashboard, Bell } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {indiaDistricts} from '../data/indiaDistricts';
@@ -168,28 +168,44 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     } finally { setSavingTest(null); }
   };
 
+  const dashboardRequest=useRef(false);
+  const dashboardActive=useRef(false);
+  const dashboardGeneration=useRef(0);
   const loadDashboard = async () => {
+    if(dashboardRequest.current||!dashboardActive.current)return;
+    dashboardRequest.current=true;
+    const generation=++dashboardGeneration.current;
+    const current=()=>dashboardActive.current&&dashboardGeneration.current===generation;
     setLoading(true); setError('');
     try {
       const [history, catalogue] = await Promise.all([getMyTestAttempts(), getPublishedTests()]);
+      if(!current())return;
       setAttempts(history.filter(a=>a.student_id===ownerId)); setTests(catalogue);
-      // Bookmarks are optional: a missing Pro Learning table must not hide published exams.
-      const saved = await getMyBookmarks().catch((bookmarkError) => {
-        console.warn('Bookmarks are temporarily unavailable:', bookmarkError);
-        return [] as Awaited<ReturnType<typeof getMyBookmarks>>;
-      });
-      setSavedTests(saved.filter(item => item.item_type === 'test').map(item => item.item_id));
-      // Progress storage may not be deployed in Preview yet; keep tests and dashboard usable.
-      const progress = await getMyLearningProgress().catch((progressError) => {
-        console.warn('Learning progress is temporarily unavailable:', progressError);
-        return [] as StudentLearningProgress[];
-      });
+      // Optional features load concurrently, without changing their existing authorization checks.
+      const [saved,progress] = await Promise.all([
+        getMyBookmarks().catch((bookmarkError) => {
+          console.warn('Bookmarks are temporarily unavailable:', bookmarkError);
+          return [] as Awaited<ReturnType<typeof getMyBookmarks>>;
+        }),
+        getMyLearningProgress().catch((progressError) => {
+          console.warn('Learning progress is temporarily unavailable:', progressError);
+          return [] as StudentLearningProgress[];
+        })
+      ]);
+      if(!current())return;
+      setSavedTests(saved.filter(item=>item.item_type==='test').map(item=>item.item_id));
       setLearningProgress(progress.filter(row=>row.student_id===ownerId));
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'डैशबोर्ड डेटा लोड नहीं हो सका।');
-    } finally { setLoading(false); }
+      if(current())setError(cause instanceof Error ? cause.message : 'डैशबोर्ड डेटा लोड नहीं हो सका।');
+    } finally {
+      if(current()){dashboardRequest.current=false;setLoading(false);}
+    }
   };
-  useEffect(() => { void loadDashboard(); }, []);
+  useEffect(() => {
+    dashboardActive.current=true;
+    void loadDashboard();
+    return()=>{dashboardActive.current=false;dashboardGeneration.current++;dashboardRequest.current=false;};
+  }, []);
 
   const completed = attempts.filter(x => x.status === 'submitted');
   const inProgress = attempts.filter(x => x.status === 'in_progress' && Number.isFinite(Date.parse(x.expires_at)) && Date.parse(x.expires_at)>Date.now());
