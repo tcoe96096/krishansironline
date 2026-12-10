@@ -71,7 +71,7 @@ export const LiveAdminContent: React.FC<Props> = ({ section }) => {
     return () => { active = false; };
   }, [section]);
 
-  if (loading) return <div className="text-xs text-slate-400 py-2">Loading latest updates…</div>;
+  if (loading) return <div role="status" className="sr-only">Loading latest updates…</div>;
   if (error) return <div className="text-xs text-slate-400 py-2">Live updates are temporarily unavailable.</div>;
   if (!items.length) return null;
 
