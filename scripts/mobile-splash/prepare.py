@@ -5,6 +5,7 @@ import hashlib
 import shutil
 import subprocess
 import tempfile
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -28,6 +29,19 @@ def install(source):
         if hashlib.sha256(target.read_bytes()).digest() != hashlib.sha256(source.read_bytes()).digest():
             raise SystemExit(f"Video copy verification failed: {target}")
     print("Approved startup clip bundled for Android and iOS; copies verified.")
+    if "--android-motion" in sys.argv:
+        from PIL import Image
+        motion = TARGETS[0].with_name("ksol_classroom_motion.webp")
+        subprocess.run([
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin",
+            "-i", str(source), "-an", "-vf", "fps=20,scale=360:-2:flags=lanczos",
+            "-c:v", "libwebp_anim", "-quality", "76", "-compression_level", "4",
+            "-loop", "0", "-y", str(motion)
+        ], check=True)
+        with Image.open(motion) as img:
+            if not img.is_animated or img.n_frames < 150:
+                raise SystemExit("Startup motion backup has insufficient frames")
+            print(f"Startup motion backup: {img.n_frames} frames, {img.size}")
 
 def main():
     if APP.is_file():

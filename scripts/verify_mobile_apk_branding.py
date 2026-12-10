@@ -44,3 +44,14 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
     if hashlib.sha256(apk.read(intro_paths[0])).digest() != hashlib.sha256(source.read_bytes()).digest():
         raise SystemExit("Packaged startup video does not match approved prepared clip")
     print("Startup MP4: exact prepared video verified inside APK")
+
+    motion_paths = [p for p in apk.namelist() if p.rsplit("/", 1)[-1] == "ksol_classroom_motion.webp"]
+    motion = root / "android/app/src/main/res/raw/ksol_classroom_motion.webp"
+    if len(motion_paths) != 1 or not motion.is_file():
+        raise SystemExit("Missing packaged startup motion backup")
+    if hashlib.sha256(apk.read(motion_paths[0])).digest() != hashlib.sha256(motion.read_bytes()).digest():
+        raise SystemExit("Packaged motion backup differs")
+    with Image.open(BytesIO(apk.read(motion_paths[0]))) as img:
+        if not img.is_animated or img.n_frames < 150:
+            raise SystemExit("Packaged backup is not animated")
+        print(f"Startup motion backup verified: {img.n_frames} frames")

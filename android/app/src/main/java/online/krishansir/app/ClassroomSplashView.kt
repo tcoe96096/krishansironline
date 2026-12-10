@@ -7,7 +7,12 @@ import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.SurfaceTexture
 import android.media.MediaPlayer
-import android.net.Uri
+import android.graphics.ImageDecoder
+import android.graphics.drawable.AnimatedImageDrawable
+import android.graphics.drawable.Animatable2
+import android.graphics.drawable.Drawable
+import android.os.Build
+import android.util.Log
 import android.view.Gravity
 import android.view.Surface
 import android.view.TextureView
@@ -26,6 +31,11 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
     private val orange = Color.rgb(196, 71, 8)
     private val video = TextureView(context)
     private val logo = ImageView(context)
+    private val motion = ImageView(context)
+    private var animatedBackup: AnimatedImageDrawable? = null
+    private var backupActive = false
+    private var frameCount = 0
+    private val backupDeadline = Runnable { markVideoDone() }
     private val progress = ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal)
     private val caption = TextView(context)
     private var player: MediaPlayer? = null
@@ -55,10 +65,14 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
         if (id != 0) logo.setImageResource(id)
         logo.scaleType = ImageView.ScaleType.FIT_CENTER
         artwork.addView(logo, FrameLayout.LayoutParams(dp(230), dp(230), Gravity.CENTER))
-        val resource = resources.getIdentifier("ksol_classroom_intro", "raw", context.packageName)
+        // Compile-time resource reference: packaging must include the actual clip.
+        val resource = R.raw.ksol_classroom_intro
         if (resource != 0) {
             video.alpha = 1f
             artwork.addView(video, FrameLayout.LayoutParams(-1, -1))
+            motion.scaleType = ImageView.ScaleType.FIT_CENTER
+            motion.visibility = View.INVISIBLE
+            artwork.addView(motion, FrameLayout.LayoutParams(-1, -1))
             logo.bringToFront()
             video.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
                 override fun onSurfaceTextureAvailable(texture: SurfaceTexture, width: Int, height: Int) {
@@ -68,28 +82,58 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
                         val p = MediaPlayer()
                         player = p
                         p.setSurface(surface)
-                        p.setDataSource(context, Uri.parse("android.resource://"+context.packageName+"/"+resource))
+                        resources.openRawResourceFd(resource).use { fd ->
+                            requireNotNull(fd) { "Missing uncompressed startup MP4" }
+                            p.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+                        }
                         p.setVolume(0f, 0f)
                         p.isLooping = false
-                        p.setOnPreparedListener { if (!finished && !finishing && !videoDone) { fitVideo(); it.start() } }
+                        p.setOnPreparedListener {
+                            if (!finished && !finishing && !videoDone && !backupActive) {
+                                fitVideo()
+                                try {
+                                    it.start()
+                                    Log.i("KSOLStartup", "MP4 player started")
+                                } catch (e: Exception) {
+                                    Log.w("KSOLStartup", "MP4 start failed", e)
+                                    fallback()
+                                }
+                            }
+                        }
                         p.setOnVideoSizeChangedListener { _, _, _ -> fitVideo() }
                         p.setOnInfoListener { _, what, _ ->
-                            if (what == MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START && !finished) {
-                                renderedFrame = true
-                                removeCallbacks(firstFrameDeadline)
-                                video.alpha = 1f
-                                logo.visibility = View.INVISIBLE
-                            }
+                            if (what == MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START) showVideoFrame()
                             false
                         }
-                        p.setOnCompletionListener { markVideoDone() }
-                        p.setOnErrorListener { _, _, _ -> fallback(); true }
+                        p.setOnCompletionListener {
+                            if (!backupActive) {
+                                if (renderedFrame) {
+                                    Log.i("KSOLStartup", "MP4 completed")
+                                    markVideoDone()
+                                } else fallback()
+                            }
+                        }
+                        p.setOnErrorListener { _, what, extra ->
+                            Log.w("KSOLStartup", "MP4 decoder error: $what/$extra")
+                            fallback()
+                            true
+                        }
                         p.prepareAsync()
-                    } catch (_: Exception) { fallback() }
+                    } catch (e: Exception) {
+                        Log.w("KSOLStartup", "MP4 source or surface failed", e)
+                        fallback()
+                    }
                 }
                 override fun onSurfaceTextureSizeChanged(texture: SurfaceTexture, width: Int, height: Int) = fitVideo()
                 override fun onSurfaceTextureDestroyed(texture: SurfaceTexture): Boolean { releaseMedia(); return true }
-                override fun onSurfaceTextureUpdated(texture: SurfaceTexture) = Unit
+                override fun onSurfaceTextureUpdated(texture: SurfaceTexture) {
+                    if (finished || videoDone || backupActive) return
+                    if (texture.timestamp != 0L && runCatching { player?.isPlaying == true }.getOrDefault(false)) {
+                        showVideoFrame()
+                        frameCount++
+                        if (frameCount == 3) Log.i("KSOLStartup", "MP4 moving frames confirmed")
+                    }
+                }
             }
             postDelayed(firstFrameDeadline, 4000L)
             postDelayed(playbackDeadline, 15000L)
@@ -122,6 +166,15 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
         video.setTransform(Matrix().apply { setScale(vw*scale/w, vh*scale/h, w/2, h/2) })
     }
 
+    private fun showVideoFrame() {
+        if (finished || videoDone || backupActive || renderedFrame) return
+        renderedFrame = true
+        removeCallbacks(firstFrameDeadline)
+        video.alpha = 1f
+        logo.visibility = View.INVISIBLE
+        Log.i("KSOLStartup", "MP4 first frame")
+    }
+
     private fun releaseMedia() {
         player?.release()
         player = null
@@ -130,15 +183,49 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
     }
 
     private fun fallback() {
+        if (finished || videoDone || backupActive) return
+        backupActive = true
+        removeCallbacks(firstFrameDeadline)
+        removeCallbacks(playbackDeadline)
         releaseMedia()
         video.alpha = 0f
+        if (Build.VERSION.SDK_INT >= 28 && startAnimatedBackup()) return
+        Log.w("KSOLStartup", "Animated backup unavailable; using launcher")
         logo.visibility = View.VISIBLE
         markVideoDone()
+    }
+
+    // Decoder-independent animation derived from the same approved video.
+    @android.annotation.TargetApi(28)
+    private fun startAnimatedBackup(): Boolean = try {
+        val drawable = ImageDecoder.decodeDrawable(
+            ImageDecoder.createSource(resources, R.raw.ksol_classroom_motion)
+        ) as AnimatedImageDrawable
+        animatedBackup = drawable
+        drawable.repeatCount = 0
+        drawable.registerAnimationCallback(object : Animatable2.AnimationCallback() {
+            override fun onAnimationEnd(drawable: Drawable?) {
+                Log.i("KSOLStartup", "Animated backup completed")
+                markVideoDone()
+            }
+        })
+        motion.setImageDrawable(drawable)
+        motion.visibility = View.VISIBLE
+        logo.visibility = View.INVISIBLE
+        drawable.start()
+        Log.i("KSOLStartup", "Animated backup started")
+        postDelayed(backupDeadline, 12000L)
+        true
+    } catch (e: Exception) {
+        Log.w("KSOLStartup", "Animated backup failed", e)
+        motion.visibility = View.INVISIBLE
+        false
     }
 
     private fun markVideoDone() {
         if (finished || videoDone) return
         videoDone = true
+        removeCallbacks(backupDeadline)
         removeCallbacks(firstFrameDeadline)
         removeCallbacks(playbackDeadline)
         dismissIfReady()
@@ -168,9 +255,19 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
         }.start()
     }
 
+    @android.annotation.TargetApi(28)
+    private fun stopAnimatedBackup() {
+        animatedBackup?.clearAnimationCallbacks()
+        animatedBackup?.stop()
+        animatedBackup = null
+        motion.setImageDrawable(null)
+    }
+
     fun dispose() {
         if (finished) return
         finished = true
+        removeCallbacks(backupDeadline)
+        if (Build.VERSION.SDK_INT >= 28) stopAnimatedBackup()
         removeCallbacks(firstFrameDeadline)
         removeCallbacks(playbackDeadline)
         progressAnimator?.cancel()

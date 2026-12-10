@@ -45,7 +45,7 @@ jobs:
           ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt" 2>&1
           grep -q 'libx264' "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt"
       - name: Prepare approved website-theme startup video
-        run: python3 scripts/mobile-splash/prepare.py
+        run: python3 scripts/mobile-splash/prepare.py --android-motion
       - name: Stamp exact debug build identity
         run: python3 scripts/prepare_mobile_build_identity.py --sha "$GITHUB_SHA" --label "debug-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
       - name: Configure read-only public website poster source
