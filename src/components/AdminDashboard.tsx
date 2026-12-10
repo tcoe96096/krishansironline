@@ -71,7 +71,7 @@ const modules: { id: ModuleId; label: string; labelHi: string; group: string; ic
 type Props = { onBackToWebsite: () => void; demoMode?: boolean };
 
 export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = false }) => {
-  const { user, isAdmin, adminLoading, loading, signOut, signInWithGoogle } = useAuth();
+  const { user, isAdmin, adminLoading, adminVerificationError, loading, signOut, signInWithGoogle } = useAuth();
   const [loginBusy, setLoginBusy] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [accessDelayed, setAccessDelayed] = useState(false);
@@ -160,6 +160,10 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
 
   if (!demoMode && !user) {
     return <div className="min-h-screen grid place-items-center bg-slate-100 p-5"><div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm"><div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-sky-50 text-sky-900"><ShieldCheck className="h-7 w-7" /></div><h1 className="mt-5 text-2xl font-extrabold text-slate-900">Admin Login</h1><p className="mt-2 text-sm leading-6 text-slate-600">इस सुरक्षित क्षेत्र में प्रवेश के लिए अधिकृत Admin Google account से लॉगिन करें।</p><button onClick={() => void handleAdminLogin()} disabled={loginBusy} className="mt-6 w-full rounded-xl bg-sky-900 px-5 py-3 text-sm font-bold text-white hover:bg-sky-800 disabled:cursor-wait disabled:opacity-60">{loginBusy ? 'Google से जोड़ा जा रहा है…' : 'Continue with Google · Admin Login'}</button>{loginError && <p role="alert" className="mt-3 rounded-lg bg-rose-50 p-3 text-xs text-rose-700">{loginError}</p>}<p className="mt-3 text-xs leading-5 text-slate-500">केवल database में अधिकृत Admin Role वाले Google account को Dashboard access मिलेगा। Student registration यहाँ उपलब्ध नहीं है।</p><button onClick={onBackToWebsite} className="mt-3 text-sm font-semibold text-slate-600 hover:text-sky-900">← वापस वेबसाइट पर जाएँ</button></div></div>;
+  }
+
+  if (!demoMode && adminVerificationError) {
+    return <div className="min-h-screen grid place-items-center bg-[#f8f5fc] p-6"><div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm"><Shield className="mx-auto h-9 w-9 text-[#4c117e]" /><h1 className="mt-3 font-bold text-slate-900">Admin verification unavailable</h1><p role="alert" className="mt-2 text-sm text-slate-600">नेटवर्क या डेटाबेस से Admin Role की पुष्टि नहीं हो सकी। आपकी अनुमति में कोई बदलाव नहीं हुआ है।</p><button onClick={()=>window.location.reload()} className="mt-4 w-full rounded-xl bg-[#4c117e] px-4 py-2.5 text-sm font-bold text-white">Retry / पुनः प्रयास</button><button onClick={onBackToWebsite} className="mt-3 text-sm font-semibold text-slate-600">Back to Website</button></div></div>;
   }
 
   if (!demoMode && !isAdmin) {
