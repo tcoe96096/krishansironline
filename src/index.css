@@ -325,3 +325,27 @@ html[data-ksol-desktop-fit] {
     aspect-ratio: 1920 / 900 !important;
   }
 }
+
+/* Home lower-section desktop alignment */
+/* Match the existing app-store 1600px content rail. Preserve mobile
+   stacks and native zoom; section backgrounds remain full width. */
+@media (min-width: 1024px) {
+  main[data-ksol-page="home"] > div > section:has(> div[style*="hero-background.webp"]) > div:last-child,
+  main[data-ksol-page="home"] > div > section[class*="bg-[#36075f]"] > div.max-w-7xl.flex,
+  #ksol-app-store > div.grid,
+  #root > div:has(> main[data-ksol-page="home"]) > footer > div:first-child,
+  #root > div:has(> main[data-ksol-page="home"]) > footer > div:last-child > div {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100rem;
+    margin-inline: auto;
+  }
+  /* Fill the decorative layer instead of rendering a small rectangular
+     background image at the far-right edge on wide or zoomed-out screens. */
+  main[data-ksol-page="home"] > div > section > div[style*="hero-background.webp"] {
+    background-size: cover;
+    background-position: center right;
+    mask-image: linear-gradient(to right, transparent, black 65%);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 65%);
+  }
+}
