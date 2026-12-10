@@ -35,8 +35,10 @@ const LatestTestLaunches: React.FC = () => {
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   useEffect(() => {
     let active = true;
-    let request = 0;
+    let request = 0, inFlight = false, lastStarted = 0;
     const refresh = async () => {
+      if (!active || inFlight || Date.now()-lastStarted<60000) return;
+      inFlight = true; lastStarted = Date.now();
       const current = ++request;
       try {
         const { data, error } = await requireSupabase().from('tests')
@@ -46,12 +48,12 @@ const LatestTestLaunches: React.FC = () => {
         if (error) throw error;
         if (active && current === request) { setTests(data ?? []); setStatus('ready'); }
       } catch {
-        if (active && current === request) { setStatus('error'); }
-      }
+        if (active && current === request) { setStatus(previous=>previous==='ready'?'ready':'error'); }
+      } finally { inFlight=false; }
     };
     const refreshVisible = () => { if (document.visibilityState === 'visible') void refresh(); };
     void refresh();
-    const timer = window.setInterval(refreshVisible, 30000);
+    const timer = window.setInterval(refreshVisible, 60000);
     window.addEventListener('focus', refreshVisible);
     document.addEventListener('visibilitychange', refreshVisible);
     return () => { active = false; window.clearInterval(timer); window.removeEventListener('focus', refreshVisible); document.removeEventListener('visibilitychange', refreshVisible); };
@@ -126,10 +128,10 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   const [coverFailed,setCoverFailed]=useState(false);
   const [activeId,setActiveId]=useState<string|null>(null);
   useEffect(()=>{
-    let alive=true,inFlight=false;
+    let alive=true,inFlight=false,lastStarted=0;
     const refresh=async()=>{
-      if(!alive||inFlight)return;
-      inFlight=true;
+      if(!alive||inFlight||Date.now()-lastStarted<60000)return;
+      inFlight=true;lastStarted=Date.now();
       try{
         const {data,error}=await requireSupabase().from('ksol_presentations')
           .select('*').eq('published',true).eq('status','ready')
@@ -141,7 +143,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
     };
     const visibleRefresh=()=>{if(document.visibilityState==='visible')void refresh();};
     void refresh();
-    const timer=window.setInterval(visibleRefresh,15000);
+    const timer=window.setInterval(visibleRefresh,60000);
     window.addEventListener('focus',visibleRefresh);
     document.addEventListener('visibilitychange',visibleRefresh);
     return()=>{alive=false;window.clearInterval(timer);window.removeEventListener('focus',visibleRefresh);document.removeEventListener('visibilitychange',visibleRefresh);};
@@ -182,7 +184,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
     };
     void preload();
     const retry=()=>{if(document.visibilityState==='visible')void preload();};
-    const timer=window.setInterval(retry,10000);
+    const timer=window.setInterval(retry,30000);
     document.addEventListener('visibilitychange',retry);
     return()=>{alive=false;window.clearInterval(timer);document.removeEventListener('visibilitychange',retry);};
   },[catalogueKey,nearView]);
@@ -278,8 +280,7 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setError(false);
+    // Keep the published content visible during background revalidation.
     void (async () => {
       try {
         const { data, error: queryError } = await requireSupabase()
@@ -293,6 +294,7 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
           .limit(200);
         if (queryError) throw queryError;
         if (!active) return;
+        setError(false);
         setNotices((data ?? []).map((row: any) => ({
           id: row.id,
           title: row.title ?? {},
@@ -324,10 +326,13 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
           setRefreshKey((key) => key + 1);
         })
         .subscribe();
+      let lastRefresh=Date.now();
       const refreshWhenVisible = () => {
-        if (document.visibilityState === 'visible') setRefreshKey((key) => key + 1);
+        if (document.visibilityState === 'visible' && Date.now()-lastRefresh>=60000) {
+          lastRefresh=Date.now(); setRefreshKey((key) => key + 1);
+        }
       };
-      const noticeTimer = window.setInterval(refreshWhenVisible, 30000);
+      const noticeTimer = window.setInterval(refreshWhenVisible, 60000);
       window.addEventListener('focus', refreshWhenVisible);
       document.addEventListener('visibilitychange', refreshWhenVisible);
       return () => {
@@ -400,7 +405,7 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
             </header>
             <div role="region" aria-labelledby="announcements-heading" tabIndex={0} className="min-h-0 min-w-0 max-h-60 overflow-y-auto overflow-x-hidden pr-1 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 lg:max-h-none">
         {loading && !visibleNotices.length && <p className="py-3 text-sm text-slate-500">{language === 'en' ? 'Loading announcements…' : 'सूचनाएँ लोड हो रही हैं…'}</p>}
-        {error && <p role="status" className="py-2 text-xs text-slate-600">{language === 'en' ? 'Announcements temporarily unavailable. Retrying automatically.' : 'सूचनाएँ अभी उपलब्ध नहीं हैं। पुनः प्रयास जारी है।'}</p>}
+        {error && !visibleNotices.length && <p role="status" className="py-2 text-xs text-slate-600">{language === 'en' ? 'Announcements temporarily unavailable. Retrying automatically.' : 'सूचनाएँ अभी उपलब्ध नहीं हैं। पुनः प्रयास जारी है।'}</p>}
         {!loading && !error && !visibleNotices.length && <p className="py-1.5 text-xs text-slate-500">{language==='en'?'No announcements at present.':'वर्तमान में कोई नई सूचना नहीं है।'}</p>}
         {visibleNotices.length > 0 && (
           <div className="ml-2 mt-2">
