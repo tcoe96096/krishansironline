@@ -74,6 +74,14 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
   const { user, isAdmin, adminLoading, loading, signOut, signInWithGoogle } = useAuth();
   const [loginBusy, setLoginBusy] = useState(false);
   const [loginError, setLoginError] = useState('');
+  const [accessDelayed, setAccessDelayed] = useState(false);
+  const accessPending = !demoMode && (loading || adminLoading);
+  useEffect(() => {
+    setAccessDelayed(false);
+    if (!accessPending) return;
+    const timeout = window.setTimeout(() => setAccessDelayed(true), 10000);
+    return () => window.clearTimeout(timeout);
+  }, [accessPending]);
   const handleAdminLogin = async () => {
     setLoginBusy(true);
     setLoginError('');
@@ -112,12 +120,15 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
   useEffect(() => {
     if (demoMode || !user || !isAdmin || active!=='overview') return;
     let active = true;
+    const controller = new AbortController();
     setOverviewLoading(true);
-    void (async () => {
+    const timeout = window.setTimeout(() => controller.abort(), 10000);
+    // Let the authenticated dashboard shell paint before optional metrics.
+    const start = window.setTimeout(() => void (async () => {
       const client = requireSupabase();
       const [studentsResult, testsResult] = await Promise.all([
-        client.from('student_profiles').select('user_id', { count: 'exact', head: true }),
-        client.from('tests').select('id', { count: 'exact', head: true }).eq('is_published', true),
+        client.from('student_profiles').select('user_id', { count: 'exact', head: true }).abortSignal(controller.signal),
+        client.from('tests').select('id', { count: 'exact', head: true }).eq('is_published', true).abortSignal(controller.signal),
       ]);
       if (!active) return;
       setOverviewCounts({
@@ -132,14 +143,19 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
       console.error('Unable to load admin overview:', error);
       setOverviewCounts({ students: null, publishedTests: null });
       setOverviewLoading(false);
-    });
-    return () => { active = false; };
+    }).finally(() => window.clearTimeout(timeout)), 350);
+    return () => {
+      active = false;
+      window.clearTimeout(start);
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
   }, [demoMode, user?.id, isAdmin, active]);
   const selected = modules.find((item) => item.id === active) ?? modules[0];
   const filtered = modules.filter((item) => (item.label + ' ' + item.labelHi).toLowerCase().includes(query.toLowerCase()));
 
-  if (!demoMode && (loading || adminLoading)) {
-    return <div className="min-h-screen grid place-items-center bg-slate-100 p-6"><div className="rounded-2xl bg-white p-8 text-center shadow-sm"><div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-sky-100 border-t-sky-800" /><p className="text-sm font-semibold text-slate-700">Admin access सत्यापित किया जा रहा है…</p></div></div>;
+  if (accessPending) {
+    return <div className="min-h-screen grid place-items-center bg-[#f8f5fc] p-6"><div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">{accessDelayed ? <><Shield className="mx-auto h-9 w-9 text-[#4c117e]" /><h1 className="mt-3 font-bold text-slate-900">Admin verification is taking longer</h1><p role="status" className="mt-2 text-sm text-slate-600">सुरक्षित कनेक्शन की पुष्टि नहीं हुई है। फिर से प्रयास करें।</p><button onClick={() => window.location.reload()} className="mt-4 w-full rounded-xl bg-[#4c117e] px-4 py-2.5 text-sm font-bold text-white">Retry / पुनः प्रयास</button><button onClick={onBackToWebsite} className="mt-3 text-sm font-semibold text-slate-600">Back to Website</button></> : <div role="status" aria-label="Verifying admin access" className="space-y-3 motion-safe:animate-pulse"><div className="mx-auto h-11 w-11 rounded-xl bg-purple-100" /><div className="mx-auto h-3 w-2/3 rounded bg-slate-100" /><div className="mx-auto h-3 w-1/2 rounded bg-slate-100" /></div>}</div></div>;
   }
 
   if (!demoMode && !user) {
@@ -177,7 +193,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
         </header>
 
         <main className="mx-auto max-w-[1600px] p-4 sm:p-7">
-          <Suspense fallback={<p role="status" className="sr-only">Loading module… / मॉड्यूल खुल रहा है…</p>}>
+          <Suspense fallback={<div role="status" aria-label="Opening admin module" className="space-y-4 motion-safe:animate-pulse"><div className="h-16 rounded-xl bg-white border border-slate-100" /><div className="grid gap-4 sm:grid-cols-2"><div className="h-32 rounded-xl bg-white border border-slate-100" /><div className="h-32 rounded-xl bg-white border border-slate-100" /></div></div>}>
           {active === 'overview' ? <>
             <div className="mb-7 flex flex-col justify-between gap-3 md:flex-row md:items-end"><div><p className="text-xs font-semibold text-slate-500">Welcome to your administration workspace</p><h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Platform Overview</h2><p className="mt-2 max-w-2xl text-sm text-slate-500">एक ही स्थान से Student Platform, Academic Content और Website Operations का प्रबंधन।</p></div><span className={`inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-bold ${overviewCounts.students !== null && overviewCounts.publishedTests !== null ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}><Activity className="h-3.5 w-3.5" />{demoMode ? 'UI Demo · No live data' : overviewLoading ? 'Connecting to database…' : overviewCounts.students !== null && overviewCounts.publishedTests !== null ? 'Live database connected' : 'Some data modules unavailable'}</span></div>
             <div className="mb-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[{label:'Total Students',value:overviewLoading?'…':overviewCounts.students===null?'—':overviewCounts.students,detail:'Student profiles in Preview database',icon:Users},{label:'Published Tests',value:overviewLoading?'…':overviewCounts.publishedTests===null?'—':overviewCounts.publishedTests,detail:'Published tests in Preview database',icon:ClipboardList},{label:'Study Materials',value:'—',detail:'Materials table is not configured in this Preview database',icon:BookMarked},{label:'Pending Requests',value:'—',detail:'Requests table is not configured in this Preview database',icon:Headphones}].map((card) => { const Icon = card.icon; return <div key={card.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex items-center justify-between"><span className="text-xs font-semibold text-slate-500">{card.label}</span><span className="grid h-9 w-9 place-items-center rounded-xl bg-sky-50 text-sky-900"><Icon className="h-4 w-4" /></span></div><p className="mt-4 text-3xl font-extrabold text-slate-900">{card.value}</p><p className="mt-1 text-[10px] text-slate-400">{card.detail}</p></div>; })}</div>
