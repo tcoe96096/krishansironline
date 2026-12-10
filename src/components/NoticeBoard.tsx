@@ -91,7 +91,7 @@ const LatestTestLaunches: React.FC = () => {
       <a href={base+'/online-tests/'} className="inline-flex min-h-10 shrink-0 items-center gap-1 text-sm font-semibold text-teal-800 hover:underline">{language==='en'?'All tests':'सभी टेस्ट'}<ChevronRight className="h-4 w-4" aria-hidden="true"/></a>
     </header>
     <div role="region" aria-labelledby="new-test-launch-heading" tabIndex={0} className="min-h-0 max-h-80 overflow-y-auto overflow-x-hidden pr-1 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 lg:max-h-none lg:flex-1">
-    {status==='loading'&&<p role="status" className="py-3 text-sm text-slate-500">{language==='en'?'Loading tests…':'टेस्ट लोड हो रहे हैं…'}</p>}
+    {status==='loading'&&<p role="status" className="sr-only">{language==='en'?'Loading tests…':'टेस्ट लोड हो रहे हैं…'}</p>}
     {status==='error'&&<p role="status" className="py-3 text-sm text-slate-600">{language==='en'?'Test updates temporarily unavailable.':'टेस्ट अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
     {status==='ready'&&!tests.length&&<p className="py-3 text-sm text-slate-500">{language==='en'?'No published tests yet.':'अभी कोई प्रकाशित टेस्ट नहीं है।'}</p>}
     <ol className="ml-2 mt-1 list-none">{tests.map((test,index)=>renderTest(test,index<4))}</ol>
@@ -254,7 +254,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
       {current?<div className={'absolute inset-0 overflow-hidden '+(animated?motion:'')}>
         {animated&&previous&&<div key={'out:'+coverKey(previous)+':'+currentKey} aria-hidden="true" className="ksol-cover-exit absolute inset-0 bg-white"><img src={covers[coverKey(previous)]} alt="" draggable={false} className="h-full w-full object-contain"/></div>}
         <div key={'in:'+currentKey} className={'absolute inset-0 bg-white '+(animated?'ksol-cover-enter':'')}><img src={covers[currentKey]} alt={current.title} draggable={false} className="h-full w-full object-contain"/></div>
-      </div>:<span className="absolute inset-0 flex items-center justify-center px-4 text-center text-sm text-slate-600">{loading?(en?'Loading study materials…':'अध्ययन सामग्री लोड हो रही है…'):catalogueFailed?(en?'Study materials temporarily unavailable. Retrying automatically.':'अध्ययन सामग्री अभी उपलब्ध नहीं है। पुनः प्रयास जारी है।'):items.length?(coverFailed?(en?'Cover temporarily unavailable. Retrying automatically.':'कवर अभी उपलब्ध नहीं है। पुनः प्रयास जारी है।'):(en?'Preparing preview…':'पूर्वावलोकन तैयार हो रहा है…')):(en?'New published study materials will appear here.':'नई प्रकाशित अध्ययन सामग्री यहाँ दिखाई देगी।')}</span>}
+      </div>:<span className="absolute inset-0 flex items-center justify-center px-4 text-center text-sm text-slate-600">{loading?<span role="status" className="sr-only">{en?'Loading study materials…':'अध्ययन सामग्री लोड हो रही है…'}</span>:catalogueFailed?(en?'Study materials temporarily unavailable. Retrying automatically.':'अध्ययन सामग्री अभी उपलब्ध नहीं है। पुनः प्रयास जारी है।'):items.length?(coverFailed?(en?'Cover temporarily unavailable. Retrying automatically.':'कवर अभी उपलब्ध नहीं है। पुनः प्रयास जारी है।'):<span role="status" className="sr-only">{en?'Preparing preview…':'पूर्वावलोकन तैयार हो रहा है…'}</span>):(en?'New published study materials will appear here.':'नई प्रकाशित अध्ययन सामग्री यहाँ दिखाई देगी।')}</span>}
     </button>
     {preview&&<button type="button" onClick={()=>setActiveId(preview.id)} aria-label={en?'Open full view':'पूरा दृश्य खोलें'} className="absolute left-2 top-2 z-20 flex items-center gap-1 rounded-lg bg-slate-950/85 px-2.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-sky-900 focus-visible:ring-2 focus-visible:ring-white"><Maximize size={15}/>{en?'Full View':'पूरा दृश्य'}</button>}
     {items.length>1&&<>
@@ -407,7 +407,7 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
               <h2 id="announcements-heading" className="text-lg font-extrabold text-[#4c117e]">{language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}</h2>
             </header>
             <div role="region" aria-labelledby="announcements-heading" tabIndex={0} className="min-h-0 min-w-0 max-h-60 overflow-y-auto overflow-x-hidden pr-1 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600 lg:max-h-none">
-        {loading && !visibleNotices.length && <p className="py-3 text-sm text-slate-500">{language === 'en' ? 'Loading announcements…' : 'सूचनाएँ लोड हो रही हैं…'}</p>}
+        {loading && !visibleNotices.length && <p role="status" className="sr-only">{language === 'en' ? 'Loading announcements…' : 'सूचनाएँ लोड हो रही हैं…'}</p>}
         {error && !visibleNotices.length && <p role="status" className="py-2 text-xs text-slate-600">{language === 'en' ? 'Announcements temporarily unavailable. Retrying automatically.' : 'सूचनाएँ अभी उपलब्ध नहीं हैं। पुनः प्रयास जारी है।'}</p>}
         {!loading && !error && !visibleNotices.length && <p className="py-1.5 text-xs text-slate-500">{language==='en'?'No announcements at present.':'वर्तमान में कोई नई सूचना नहीं है।'}</p>}
         {visibleNotices.length > 0 && (
