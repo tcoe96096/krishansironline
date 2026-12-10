@@ -91,9 +91,31 @@ const AffairsLoading=({en}:{en:boolean})=>{
 
 
 type HomeHubHeadline = {id:string;date:string;category:string;title:{en:string;hi:string};summary:{en:string;hi:string};relevance:{en:string;hi:string};source:string;sourceUrl:string;languages?:('en'|'hi')[];sourceLinks?:{en?:string;hi?:string};imageUrl?:string|null;imageCredit?:string|null};
+// Cache the static, public news JSON only. Never cache sessions, test attempts or private data.
+const HOME_NEWS_CACHE='ksol-public-news-session-v1';
+const HOME_NEWS_TTL=300000;
+type CachedHomeNews={savedAt:number;items:HomeHubHeadline[];importantItems:HomeHubHeadline[]};
+function readHomeNewsCache():CachedHomeNews|null{
+ try{
+  const raw=sessionStorage.getItem(HOME_NEWS_CACHE);
+  if(!raw||raw.length>500000)return null;
+  const value=JSON.parse(raw) as CachedHomeNews;
+  const age=Date.now()-value.savedAt;
+  if(!Number.isFinite(age)||age<0||age>=HOME_NEWS_TTL||!Array.isArray(value.items)||!value.items.length||value.items.length>5||!Array.isArray(value.importantItems))return null;
+  return value;
+ }catch{return null;}
+}
+function rememberHomeNews(items:HomeHubHeadline[],importantItems:HomeHubHeadline[]){
+ try{
+  const raw=JSON.stringify({savedAt:Date.now(),items,importantItems});
+  if(raw.length<=500000)sessionStorage.setItem(HOME_NEWS_CACHE,raw);
+  else sessionStorage.removeItem(HOME_NEWS_CACHE);
+ }catch{/* browser storage is optional */}
+}
 function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}) {
-  const [headlines,setHeadlines]=useState<HomeHubHeadline[]>([]);
-  const [loaded,setLoaded]=useState(false);
+  const [initialNews]=useState(readHomeNewsCache);
+  const [headlines,setHeadlines]=useState<HomeHubHeadline[]>(()=>initialNews?.items??[]);
+  const [loaded,setLoaded]=useState(Boolean(initialNews));
   const [selected,setSelected]=useState(0);
   const [pendingNews,setPendingNews]=useState<number|null>(null);
   const [playing,setPlaying]=useState(true);
@@ -156,14 +178,14 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
     };
   },[]);
 
-  const [importantRows,setImportantRows]=useState<HomeHubHeadline[]>([]);
-  const [importantLoaded,setImportantLoaded]=useState(false);
+  const [importantRows,setImportantRows]=useState<HomeHubHeadline[]>(()=>initialNews?.importantItems??[]);
+  const [importantLoaded,setImportantLoaded]=useState(Boolean(initialNews));
   const [importantPeriod,setImportantPeriod]=useState<1|7>(1);
   useEffect(()=>{
     let active=true;
     const controller=new AbortController();
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setPlaying(false);
-    let editionKey='';
+    let editionKey=initialNews?JSON.stringify(initialNews.items):'';
     let loadingEdition=false,lastStarted=0;
     const load=async()=>{
       if(loadingEdition||Date.now()-lastStarted<60000)return;
@@ -176,7 +198,8 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
         if(!Array.isArray(feed.items)||!feed.items.length)throw new Error('No highlights');
         const nextItems=feed.items.slice(0,5) as HomeHubHeadline[];
         const nextKey=JSON.stringify(nextItems);
-        if(active){if(editionKey!==nextKey){editionKey=nextKey;setSelected(0);setPendingNews(null);setReadyImages({});setFailedImages({});setHeadlines(nextItems);}setImportantRows(Array.isArray(feed.importantItems)?feed.importantItems:[]);}
+        const nextImportant:HomeHubHeadline[]=Array.isArray(feed.importantItems)?feed.importantItems:[];
+        if(active){rememberHomeNews(nextItems,nextImportant);if(editionKey!==nextKey){editionKey=nextKey;setSelected(0);setPendingNews(null);setReadyImages({});setFailedImages({});setHeadlines(nextItems);}setImportantRows(previous=>JSON.stringify(previous)===JSON.stringify(nextImportant)?previous:nextImportant);}
       }catch{
         if(!active||editionKey)return;
         try{
