@@ -77,7 +77,11 @@ const AdminDashboard=lazy(()=>import('./components/AdminDashboard').then(m=>({de
 const TeacherSiteWorkspace=lazy(()=>import('./components/TeacherSiteWorkspace').then(m=>({default:m.TeacherSiteWorkspace})));
 // Load the large historical news archive only on a learning hub that needs it.
 const CurrentAffairsView = lazy(()=>import('./components/CurrentAffairsView').then(m=>({default:m.CurrentAffairsView})));
-const AffairsLoading=({en}:{en:boolean})=><div role="status" className="mx-auto max-w-7xl px-4 py-8 text-center text-sm font-semibold text-sky-900"><span className="mr-2 inline-block h-4 w-4 rounded-full border-2 border-sky-200 border-t-sky-800 motion-safe:animate-spin" aria-hidden="true"/>{en?'Loading study hub…':'अध्ययन केंद्र लोड हो रहा है…'}</div>;
+const AffairsLoading=({en}:{en:boolean})=>{
+  const [visible,setVisible]=useState(false);
+  useEffect(()=>{const timer=window.setTimeout(()=>setVisible(true),350);return()=>window.clearTimeout(timer);},[]);
+  return <div role="status" aria-busy="true" className="mx-auto max-w-7xl px-4 py-8 text-center text-sm font-semibold text-sky-900"><span className={visible?'':'sr-only'}><span className="mr-2 inline-block h-4 w-4 rounded-full border-2 border-sky-200 border-t-sky-800 motion-safe:animate-spin" aria-hidden="true"/>{en?'Loading study hub…':'अध्ययन केंद्र लोड हो रहा है…'}</span></div>;
+};
 
 
 
@@ -156,13 +160,13 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
     const controller=new AbortController();
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setPlaying(false);
     let editionKey='';
-    let loadingEdition=false;
+    let loadingEdition=false,lastStarted=0;
     const load=async()=>{
-      if(loadingEdition)return;
-      loadingEdition=true;
+      if(loadingEdition||Date.now()-lastStarted<60000)return;
+      loadingEdition=true;lastStarted=Date.now();
       try{
         const url=new URL('current-affairs-highlights.json',new URL(import.meta.env.BASE_URL,window.location.origin));
-        const res=await fetch(url,{cache:'no-store',signal:controller.signal});
+        const res=await fetch(url,{cache:'no-cache',signal:controller.signal});
         if(!res.ok)throw new Error('Highlights unavailable');
         const feed=await res.json();
         if(!Array.isArray(feed.items)||!feed.items.length)throw new Error('No highlights');
@@ -389,8 +393,17 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
   const [status,setStatus]=useState<'loading'|'ready'|'error'>('loading');
   const [guide,setGuide]=useState<'auto'|'android'|'ios'|null>('auto');
   const [refresh,setRefresh]=useState(0);
+  const storeRef=useRef<HTMLElement>(null);
+  const [storeNear,setStoreNear]=useState(false);
+  useEffect(()=>{
+    const node=storeRef.current;
+    if(!node||typeof IntersectionObserver==='undefined'){setStoreNear(true);return;}
+    const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){setStoreNear(true);observer.disconnect();}},{rootMargin:'300px'});
+    observer.observe(node);return()=>observer.disconnect();
+  },[]);
   const tr=(a:string,b:string)=>en?a:b;
   useEffect(()=>{
+    if(!storeNear)return;
     const controller=new AbortController();
     setStatus('loading');
     setReleases({android:null,ios:null});
@@ -444,7 +457,7 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
       setStatus(github.status==='fulfilled'?'ready':'error');
     }).finally(()=>window.clearTimeout(timeout));
     return ()=>{window.clearTimeout(timeout);controller.abort();};
-  },[refresh]);
+  },[refresh,storeNear]);
   // Use exactly the same published logo as Header; never an AI rendition or a different fallback image.
   const [logoFailed,setLogoFailed]=useState(false);
   useEffect(()=>setLogoFailed(false),[logo]);
@@ -512,7 +525,7 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
       {release?<a href={release.url} className={buttonClass} onClick={()=>setGuide(null)}>{buttonText}</a>:<button type="button" aria-expanded={activeGuide===key} onClick={()=>setGuide(activeGuide===key?null:key)} className={buttonClass}>{buttonText}</button>}
     </div>;
   };
-  return <section id="ksol-app-store" aria-labelledby="ksol-app-store-title" className="relative isolate overflow-hidden border-y border-[#dfd0f0] bg-[#f5effc] py-7 sm:py-10 xl:py-12" style={{background:'radial-gradient(ellipse at 49% 34%,#ffffff 0%,transparent 50%),radial-gradient(ellipse at 100% 0%,#d8c0f9 0%,transparent 58%),linear-gradient(130deg,#fcf9ff 0%,#f0e6fc 55%,#fbf7ff 100%)'}}>
+  return <section ref={storeRef} id="ksol-app-store" aria-labelledby="ksol-app-store-title" className="relative isolate overflow-hidden border-y border-[#dfd0f0] bg-[#f5effc] py-7 sm:py-10 xl:py-12" style={{background:'radial-gradient(ellipse at 49% 34%,#ffffff 0%,transparent 50%),radial-gradient(ellipse at 100% 0%,#d8c0f9 0%,transparent 58%),linear-gradient(130deg,#fcf9ff 0%,#f0e6fc 55%,#fbf7ff 100%)'}}>
     <svg aria-hidden="true" viewBox="0 0 1440 500" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 -z-10 h-full w-full">
       <defs><linearGradient id="ksol-wave-v4" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#e6d4fa"/><stop offset="1" stopColor="#9a6bd8"/></linearGradient></defs>
       <path d="M0 414C230 490 380 380 590 438S1060 530 1440 397V500H0Z" fill="url(#ksol-wave-v4)" opacity=".38"/>
@@ -563,16 +576,22 @@ const MainApp: React.FC = () => {
   const [publishedConfigReady,setPublishedConfigReady]=useState(false);
   const [siteLogo,setSiteLogo]=useState<string|null>(readCachedSiteLogo);
   useEffect(() => {
-    let active = true;
+    let active = true,lastStarted=0,appliedKey:string|undefined;
     const refreshPublishedSections = () => {
+      lastStarted=Date.now();
       void getPublishedWebsiteConfig().then((config) => {
-        if (active) { setPublishedConfig(config); setPublishedConfigReady(true); setSiteLogo(rememberPublishedSiteLogo(config)); if (config?.sections) setHomeSections(config.sections); }
+        if (!active) return;
+        const key=JSON.stringify(config);
+        if(key!==appliedKey){appliedKey=key;setPublishedConfig(config);setSiteLogo(rememberPublishedSiteLogo(config));setHomeSections(config?.sections??{});}
+        setPublishedConfigReady(true);
       }).catch((error) => console.warn('Published homepage section settings unavailable:', error));
     };
     refreshPublishedSections();
     // Cron publishes in the database even while a browser is open; polling
     // complements Realtime when the deployment's publication is not enabled.
-    const poll = window.setInterval(refreshPublishedSections, 60000);
+    const refreshWhenVisible=()=>{if(!document.hidden&&Date.now()-lastStarted>=60000)refreshPublishedSections();};
+    const poll = window.setInterval(refreshWhenVisible, 60000);
+    document.addEventListener('visibilitychange',refreshWhenVisible);
     let unsubscribe = () => {};
     try {
       unsubscribe = subscribeToWebsiteConfigChanges(refreshPublishedSections);
@@ -582,6 +601,7 @@ const MainApp: React.FC = () => {
     return () => {
       active = false;
       window.clearInterval(poll);
+      document.removeEventListener('visibilitychange',refreshWhenVisible);
       unsubscribe();
     };
   }, []);
