@@ -3,7 +3,14 @@ import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
 
-let source = URL(fileURLWithPath: "../app/src/main/res/drawable-nodpi/ksol_approved_logo.webp")
+let original = URL(fileURLWithPath: "../../scripts/mobile-splash/KSOL_Original_Logo.webp")
+let legacy = URL(fileURLWithPath: "../app/src/main/res/drawable-nodpi/ksol_approved_logo.webp")
+let hasOriginal = FileManager.default.fileExists(atPath: original.path)
+let source = hasOriginal ? original : legacy
+if !hasOriginal {
+    print("::warning::New original logo not uploaded; using existing logo asset.")
+}
+print("Generating iOS app icon from: \(source.lastPathComponent)")
 guard let imageSource = CGImageSourceCreateWithURL(source as CFURL, nil),
       let image = CGImageSourceCreateImageAtIndex(imageSource, 0, nil),
       image.width > 0, image.height > 0 else { fatalError("Approved logo could not be decoded") }
@@ -15,7 +22,7 @@ guard let context = CGContext(data: nil, width: side, height: side, bitsPerCompo
 context.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
 context.fill(CGRect(x: 0, y: 0, width: canvas, height: canvas))
 context.interpolationQuality = .high
-let scale = 880.0 / CGFloat(max(image.width, image.height))
+let scale = 1024.0 / CGFloat(max(image.width, image.height))
 let w = CGFloat(image.width) * scale
 let h = CGFloat(image.height) * scale
 context.draw(image, in: CGRect(x: (canvas-w)/2, y: (canvas-h)/2, width: w, height: h))
