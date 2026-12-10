@@ -11,6 +11,7 @@ import { EXAM_CATALOG, type PublicExamEntry } from './CompetitiveExamPage';
 interface HeaderProps {
   activeSection: string;
   siteLogo?:string|null;
+  publishedHeader?:Record<string,string>|null;
   examCatalog?:readonly PublicExamEntry[];
   onNavigate: (section: string, panel?: string) => void;
   onOpenSearch: () => void;
@@ -20,7 +21,7 @@ interface HeaderProps {
 type NavMenuKind = 'classes'|'exams'|'affairs'|'about'|'support';
 type NavMenuKey = `${NavMenuKind}-${'desktop'|'mobile'}`;
 
-export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpenSearch, onOpenAuth, siteLogo, examCatalog=EXAM_CATALOG }) => {
+export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpenSearch, onOpenAuth, siteLogo, examCatalog=EXAM_CATALOG, publishedHeader }) => {
   const { language, toggleLanguage } = useLanguage();
   const { user, profile, profileLoading, signOut } = useAuth();
   // Account presentation is derived from the authenticated teacher record, never user metadata.
@@ -35,12 +36,14 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
   const accountDisplayName=isFacultyAccount?(confirmedAccount?.name||'Faculty'):isStudentAccount?studentDisplayName:(user?.user_metadata?.full_name||user?.user_metadata?.name||(language==='en'?'Account':'खाता'));
   const [logoFailed,setLogoFailed]=useState(false);
   useEffect(()=>setLogoFailed(false),[siteLogo]);
-  const [siteHeader, setSiteHeader] = useState<Record<string, string>>({});
+  const [fallbackHeader, setSiteHeader] = useState<Record<string, string>>({});
+  const siteHeader=publishedHeader===undefined?fallbackHeader:publishedHeader??{};
   useEffect(() => {
+    if(publishedHeader!==undefined)return;
     let active = true;
     void getPublishedWebsiteConfig().then((config) => { if (active && config?.header) setSiteHeader(config.header); }).catch((error) => console.warn('Published header configuration unavailable:', error));
     return () => { active = false; };
-  }, []);
+  }, [publishedHeader]);
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
   const [accountMenuOpen,setAccountMenuOpen]=useState(false);
   const [examMenu,setExamMenu]=useState<NavMenuKey|null>(null);
