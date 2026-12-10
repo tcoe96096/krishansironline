@@ -326,26 +326,46 @@ html[data-ksol-desktop-fit] {
   }
 }
 
-/* Home lower-section desktop alignment */
-/* Match the existing app-store 1600px content rail. Preserve mobile
-   stacks and native zoom; section backgrounds remain full width. */
+/* Home lower-section desktop alignment: use the same 80rem rail as
+   the poster, class cards and other standard desktop content. Keep the
+   full-width section backgrounds and native browser zoom. */
 @media (min-width: 1024px) {
+  #root > div:has(> main[data-ksol-page="home"]),
+  #root > div > main[data-ksol-page="home"],
+  main[data-ksol-page="home"] > div.space-y-0,
+  main[data-ksol-page="home"] > div > section:has(> div[style*="hero-background.webp"]),
+  main[data-ksol-page="home"] > div > section[class*="bg-[#36075f]"],
+  #ksol-app-store,
+  #root > div:has(> main[data-ksol-page="home"]) > footer {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
   main[data-ksol-page="home"] > div > section:has(> div[style*="hero-background.webp"]) > div:last-child,
   main[data-ksol-page="home"] > div > section[class*="bg-[#36075f]"] > div.max-w-7xl.flex,
   #ksol-app-store > div.grid,
   #root > div:has(> main[data-ksol-page="home"]) > footer > div:first-child,
   #root > div:has(> main[data-ksol-page="home"]) > footer > div:last-child > div {
     box-sizing: border-box;
-    width: 100%;
-    max-width: 100rem;
-    margin-inline: auto;
+    min-width: 0 !important;
+    width: min(100%, 80rem) !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    padding-inline: clamp(1rem, 2vw, 2rem) !important;
   }
-  /* Fill the decorative layer instead of rendering a small rectangular
-     background image at the far-right edge on wide or zoomed-out screens. */
   main[data-ksol-page="home"] > div > section > div[style*="hero-background.webp"] {
-    background-size: cover;
+    background-size: contain;
     background-position: center right;
-    mask-image: linear-gradient(to right, transparent, black 65%);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 65%);
+    opacity: .35;
+    mask-image: radial-gradient(ellipse at 70% 50%, black 20%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse at 70% 50%, black 20%, transparent 72%);
+  }
+}
+@media (min-width: 1280px) {
+  #ksol-app-store > div.grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+  #ksol-app-store > div.grid > div {
+    min-width: 0;
   }
 }
