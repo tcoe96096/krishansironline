@@ -54,7 +54,11 @@ const generateSeoPages = () => ({
         .replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${canonical}" />`)
         .replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${page.title}" />`)
         .replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${page.description}" />`);
-      if (['admin', 'teacher-login', 'teacher-dashboard', 'teacher-registration'].includes(page.slug) || page.slug === 'student-dashboard') html = html.replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n</head>');
+      if (['admin', 'teacher-login', 'teacher-dashboard', 'teacher-registration', 'student-dashboard'].includes(page.slug)) {
+        html = html.replace(/<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex, nofollow" />');
+      }
+      // WebSite site-name markup belongs on the homepage, not each generated route.
+      html = html.replace(/<script type="application\/ld\+json">\s*\{\s*"@context":\s*"https:\/\/schema\.org",\s*"@type":\s*"WebSite",[\s\S]*?<\/script>/, '');
       const directory = path.resolve(__dirname, 'dist', page.slug);
       mkdirSync(directory, { recursive: true });
       writeFileSync(path.join(directory, 'index.html'), html);
