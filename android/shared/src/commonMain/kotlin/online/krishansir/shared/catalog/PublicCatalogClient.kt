@@ -69,13 +69,13 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
         if (row.flag("is_published") != true) return null
         val title = row["title"] as? JsonObject ?: return null
         val audience = row.text("audience_type")?.takeIf { it in setOf("school","competitive") } ?: return null
-        val level = row.text("class_level") ?: return null
+        val level = row.text("class_level").orEmpty()
         val target = row.text("target_exam")
         if (audience == "school" && level !in (6..12).map(Int::toString)) return null
         if (audience == "competitive" && target == null) return null
         return TestItem(row.text("id")?.takeIf { it.length <= 200 } ?: return null, title.text("en") ?: return null, title.text("hi") ?: return null,
             level, row.text("subject") ?: return null, row.num("duration_minutes")?.takeIf { it in 1..1440 } ?: return null,
-            row.num("total_marks")?.takeIf { it in 1..100000 } ?: return null, audience, target)
+            (row["total_marks"] as? JsonPrimitive)?.doubleOrNull?.takeIf { it in 1.0..100000.0 && it == it.toInt().toDouble() }?.toInt() ?: return null, audience, target)
     }
     suspend fun study(offset: Int = 0, classLevel: String? = null, limit: Int = 50): CatalogResult<StudyItem> = fetch("ksol_presentations",
         "id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format",

@@ -34,4 +34,15 @@ class PublicCatalogTest {
         })
         try { assertIs<CatalogResult.Unavailable>(client.tests()) } finally { client.close() }
     }
+    @Test fun competitiveTestAcceptsNullClassAndDecimalWholeMarks() = runTest {
+        val client = PublicCatalogClient(config, MockEngine {
+            respond("""[{"id":"htet-fixture","title":{"en":"HTET","hi":"एचटेट"},"class_level":null,"subject":"Teaching","duration_minutes":30,"total_marks":40.00,"audience_type":"competitive","target_exam":"HTET","is_published":true}]""")
+        })
+        try {
+            val item = assertIs<CatalogResult.Loaded<TestItem>>(client.tests()).items.single()
+            assertEquals("HTET", item.targetExam)
+            assertEquals("", item.classLevel)
+            assertEquals(40, item.totalMarks)
+        } finally { client.close() }
+    }
 }
