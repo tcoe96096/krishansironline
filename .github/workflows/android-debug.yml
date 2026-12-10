@@ -11,12 +11,31 @@ concurrency:
   cancel-in-progress: false
 jobs:
   android:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Ensure FFmpeg for approved uploaded preview
-        run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            if ! (sudo apt-get update && sudo apt-get install -y ffmpeg); then
+              # Independent fallback when the runner's apt repository is unavailable.
+              python3 -m venv "$RUNNER_TEMP/ksol-ffmpeg"
+              "$RUNNER_TEMP/ksol-ffmpeg/bin/python" -m pip install --disable-pip-version-check imageio-ffmpeg==0.6.0
+              binary=$("$RUNNER_TEMP/ksol-ffmpeg/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+              mkdir -p "$RUNNER_TEMP/ksol-tools"
+              ln -sf "$binary" "$RUNNER_TEMP/ksol-tools/ffmpeg"
+              export PATH="$RUNNER_TEMP/ksol-tools:$PATH"
+              echo "$RUNNER_TEMP/ksol-tools" >> "$GITHUB_PATH"
+            fi
+          fi
+          ffmpeg -version
+          ffmpeg -hide_banner -filters > "$RUNNER_TEMP/ksol-ffmpeg-filters.txt" 2>&1
+          grep -q 'delogo' "$RUNNER_TEMP/ksol-ffmpeg-filters.txt"
+          ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt" 2>&1
+          grep -q 'libx264' "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt"
       - name: Prepare approved website-theme startup video
         run: python3 scripts/mobile-splash/prepare.py
       - name: Validate mobile current affairs generator
