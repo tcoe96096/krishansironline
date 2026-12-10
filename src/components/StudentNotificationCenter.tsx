@@ -71,7 +71,7 @@ export const StudentNotificationCenter: React.FC = () => {
         <div className="flex items-center gap-2"><span className="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-extrabold text-amber-800">{unread} {language === 'hi' ? 'नई' : 'unread'}</span><button onClick={() => void load()} disabled={loading} className="rounded-lg border border-slate-200 p-2 text-slate-500" title="Refresh"><RefreshCw className="h-4 w-4"/></button></div>
       </div>
       {error && <p role="alert" className="mb-3 rounded-lg bg-rose-50 p-2.5 text-xs text-rose-700">{error}</p>}
-      {loading ? <div className="flex items-center gap-2 py-6 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin"/>Loading…</div> : items.length === 0 ? <div className="rounded-xl border border-dashed border-slate-200 py-7 text-center"><Bell className="mx-auto h-6 w-6 text-slate-300"/><p className="mt-2 text-sm text-slate-500">{language === 'hi' ? 'अभी कोई नई सूचना उपलब्ध नहीं है।' : 'No notifications yet.'}</p></div> : <div className="space-y-2">{items.map((item) => {
+      {loading ? <div role="status" className="sr-only"><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true"/>Loading…</div> : items.length === 0 ? <div className="rounded-xl border border-dashed border-slate-200 py-7 text-center"><Bell className="mx-auto h-6 w-6 text-slate-300"/><p className="mt-2 text-sm text-slate-500">{language === 'hi' ? 'अभी कोई नई सूचना उपलब्ध नहीं है।' : 'No notifications yet.'}</p></div> : <div className="space-y-2">{items.map((item) => {
         const isRead = readIds.has(item.id);
         const isOpen = expanded === item.id;
         return <article key={item.id} className={'rounded-xl border p-3 ' + (isRead ? 'border-slate-100 bg-white' : 'border-sky-100 bg-sky-50/50')}>
