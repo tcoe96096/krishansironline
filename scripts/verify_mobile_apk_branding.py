@@ -3,6 +3,7 @@ from pathlib import Path
 from io import BytesIO
 import sys
 import zipfile
+import hashlib
 from PIL import Image, ImageChops
 
 root = Path(__file__).resolve().parents[1]
@@ -35,3 +36,11 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         if len(paths) != 1:
             raise SystemExit(f"{label}: expected exactly one packaged asset, found {paths}")
         check_pixels(original, apk.read(paths[0]), label)
+
+    intro_paths = [p for p in apk.namelist() if p.rsplit("/", 1)[-1] == "ksol_classroom_intro.mp4"]
+    source = root / "android/app/src/main/res/raw/ksol_classroom_intro.mp4"
+    if len(intro_paths) != 1 or not source.is_file():
+        raise SystemExit("Missing or duplicate packaged startup video")
+    if hashlib.sha256(apk.read(intro_paths[0])).digest() != hashlib.sha256(source.read_bytes()).digest():
+        raise SystemExit("Packaged startup video does not match approved prepared clip")
+    print("Startup MP4: exact prepared video verified inside APK")

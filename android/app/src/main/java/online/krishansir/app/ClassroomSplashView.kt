@@ -33,6 +33,11 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
     private var finished = false
     private var finishing = false
     private var progressAnimator: ValueAnimator? = null
+    private var appReady = false
+    private var videoDone = false
+    private var renderedFrame = false
+    private val firstFrameDeadline = Runnable { if (!renderedFrame && !videoDone) fallback() }
+    private val playbackDeadline = Runnable { if (!videoDone) fallback() }
 
     init {
         orientation = VERTICAL
@@ -52,11 +57,12 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
         artwork.addView(logo, FrameLayout.LayoutParams(dp(230), dp(230), Gravity.CENTER))
         val resource = resources.getIdentifier("ksol_classroom_intro", "raw", context.packageName)
         if (resource != 0) {
-            video.alpha = 0f
+            video.alpha = 1f
             artwork.addView(video, FrameLayout.LayoutParams(-1, -1))
+            logo.bringToFront()
             video.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
                 override fun onSurfaceTextureAvailable(texture: SurfaceTexture, width: Int, height: Int) {
-                    if (finished || finishing) return
+                    if (finished || finishing || videoDone) return
                     try {
                         surface = Surface(texture)
                         val p = MediaPlayer()
@@ -65,15 +71,18 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
                         p.setDataSource(context, Uri.parse("android.resource://"+context.packageName+"/"+resource))
                         p.setVolume(0f, 0f)
                         p.isLooping = false
-                        p.setOnPreparedListener { if (!finished && !finishing) { fitVideo(); it.start() } }
+                        p.setOnPreparedListener { if (!finished && !finishing && !videoDone) { fitVideo(); it.start() } }
                         p.setOnVideoSizeChangedListener { _, _, _ -> fitVideo() }
                         p.setOnInfoListener { _, what, _ ->
                             if (what == MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START && !finished) {
+                                renderedFrame = true
+                                removeCallbacks(firstFrameDeadline)
                                 video.alpha = 1f
                                 logo.visibility = View.INVISIBLE
                             }
                             false
                         }
+                        p.setOnCompletionListener { markVideoDone() }
                         p.setOnErrorListener { _, _, _ -> fallback(); true }
                         p.prepareAsync()
                     } catch (_: Exception) { fallback() }
@@ -82,6 +91,10 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
                 override fun onSurfaceTextureDestroyed(texture: SurfaceTexture): Boolean { releaseMedia(); return true }
                 override fun onSurfaceTextureUpdated(texture: SurfaceTexture) = Unit
             }
+            postDelayed(firstFrameDeadline, 4000L)
+            postDelayed(playbackDeadline, 15000L)
+        } else {
+            videoDone = true
         }
         caption.text = "Preparing your learning space"
         caption.textSize = 14f
@@ -120,11 +133,21 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
         releaseMedia()
         video.alpha = 0f
         logo.visibility = View.VISIBLE
+        markVideoDone()
     }
 
+    private fun markVideoDone() {
+        if (finished || videoDone) return
+        videoDone = true
+        removeCallbacks(firstFrameDeadline)
+        removeCallbacks(playbackDeadline)
+        dismissIfReady()
+    }
+
+    // Readiness completes the real loading line, not the intro playback.
     fun finish() {
-        if (finished || finishing) return
-        finishing = true
+        if (finished || appReady) return
+        appReady = true
         caption.text = "Welcome to Krishan Sir Online Learning"
         progress.isIndeterminate = false
         progress.max = 100
@@ -133,6 +156,12 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
             addUpdateListener { progress.progress = it.animatedValue as Int }
             start()
         }
+        dismissIfReady()
+    }
+
+    private fun dismissIfReady() {
+        if (finished || finishing || !appReady || !videoDone) return
+        finishing = true
         animate().alpha(0f).setDuration(220L).withEndAction {
             dispose()
             (parent as? ViewGroup)?.removeView(this)
@@ -142,6 +171,8 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
     fun dispose() {
         if (finished) return
         finished = true
+        removeCallbacks(firstFrameDeadline)
+        removeCallbacks(playbackDeadline)
         progressAnimator?.cancel()
         animate().cancel()
         releaseMedia()

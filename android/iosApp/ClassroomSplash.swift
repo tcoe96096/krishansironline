@@ -12,18 +12,32 @@ final class ClassroomReady: NSObject, StartupReadyListener {
 struct ClassroomRoot: View {
     @State private var ready = false
     @State private var visible = true
+    @State private var videoDone = false
+
+    private func dismissIfReady() {
+        guard ready && videoDone && visible else { return }
+        withAnimation(.easeOut(duration: 0.22)) { visible = false }
+    }
+
     var body: some View {
         ZStack {
             ComposeRoot(startupReady: ClassroomReady {
                 guard !ready else { return }
                 withAnimation(.easeOut(duration: 0.15)) { ready = true }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
-                    withAnimation(.easeOut(duration: 0.22)) { visible = false }
-                }
+                dismissIfReady()
             })
             if visible {
-                ClassroomSplash(ready: ready)
+                ClassroomSplash(ready: ready, onFinished: {
+                    videoDone = true
+                    dismissIfReady()
+                })
                     .transition(.opacity)
+            }
+        }
+        .onAppear {
+            // Safety ceiling for a stalled decoder, not a fixed loading delay.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 15) {
+                if visible && !videoDone { videoDone = true; dismissIfReady() }
             }
         }
     }
@@ -35,12 +49,13 @@ private let classroomOrange = Color(red: 196/255, green: 71/255, blue: 8/255)
 
 private struct ClassroomSplash: View {
     let ready: Bool
+    let onFinished: () -> Void
     @State private var moving = false
     var body: some View {
         ZStack {
             classroomBG.ignoresSafeArea()
             VStack(spacing: 12) {
-                ClassroomVideo().frame(maxWidth: .infinity, maxHeight: .infinity)
+                ClassroomVideo(onFinished: onFinished).frame(maxWidth: .infinity, maxHeight: .infinity)
                 Text(ready ? "Welcome to Krishan Sir Online Learning" : "Preparing your learning space")
                     .font(.system(size: 14)).foregroundColor(classroomPurple)
                     .multilineTextAlignment(.center)
@@ -62,7 +77,8 @@ private struct ClassroomSplash: View {
 }
 
 private struct ClassroomVideo: UIViewRepresentable {
-    func makeUIView(context: Context) -> ClassroomPlayerView { ClassroomPlayerView() }
+    let onFinished: () -> Void
+    func makeUIView(context: Context) -> ClassroomPlayerView { ClassroomPlayerView(onFinished: onFinished) }
     func updateUIView(_ uiView: ClassroomPlayerView, context: Context) {}
     static func dismantleUIView(_ uiView: ClassroomPlayerView, coordinator: ()) { uiView.stop() }
 }
@@ -73,7 +89,12 @@ private final class ClassroomPlayerView: UIView {
     private var player: AVPlayer?
     private var observer: NSKeyValueObservation?
     private var readyObserver: NSKeyValueObservation?
-    init() {
+    private var completionObserver: NSObjectProtocol?
+    private var ended = false
+    private var renderedFrame = false
+    private let onFinished: () -> Void
+    init(onFinished: @escaping () -> Void) {
+        self.onFinished = onFinished
         super.init(frame: .zero)
         backgroundColor = UIColor(red: 215/255, green: 201/255, blue: 220/255, alpha: 1)
         logo.contentMode = .scaleAspectFit
@@ -81,7 +102,10 @@ private final class ClassroomPlayerView: UIView {
             logo.image = UIImage(contentsOfFile: url.path)
         }
         addSubview(logo)
-        guard let url = Bundle.main.url(forResource: "ksol_classroom_intro", withExtension: "mp4") else { return }
+        guard let url = Bundle.main.url(forResource: "ksol_classroom_intro", withExtension: "mp4") else {
+            DispatchQueue.main.async { [weak self] in self?.endPlayback(failed: true) }
+            return
+        }
         let p = AVPlayer(url: url)
         player = p
         p.isMuted = true
@@ -93,12 +117,20 @@ private final class ClassroomPlayerView: UIView {
         readyObserver = playerLayer.observe(\.isReadyForDisplay, options: [.initial, .new]) { [weak self] layer, _ in
             DispatchQueue.main.async {
                 guard let self = self, layer.isReadyForDisplay, self.player != nil else { return }
+                self.renderedFrame = true
                 self.playerLayer.opacity = 1
                 self.logo.isHidden = true
             }
         }
         observer = p.currentItem?.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
-            if item.status == .failed { DispatchQueue.main.async { self?.stop(); self?.logo.isHidden = false } }
+            if item.status == .failed { DispatchQueue.main.async { self?.endPlayback(failed: true) } }
+        }
+        completionObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: p.currentItem, queue: .main) { [weak self] _ in
+            self?.endPlayback(failed: false)
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in
+            guard let self = self, !self.renderedFrame, !self.ended else { return }
+            self.endPlayback(failed: true)
         }
         p.play()
     }
@@ -109,7 +141,14 @@ private final class ClassroomPlayerView: UIView {
         logo.frame = CGRect(x: (bounds.width-size)/2, y: (bounds.height-size)/2, width: size, height: size)
         playerLayer.frame = bounds
     }
+    private func endPlayback(failed: Bool) {
+        guard !ended else { return }
+        ended = true
+        if failed { stop(); logo.isHidden = false }
+        onFinished()
+    }
     func stop() {
+        if let token = completionObserver { NotificationCenter.default.removeObserver(token); completionObserver = nil }
         observer?.invalidate(); observer = nil
         readyObserver?.invalidate(); readyObserver = nil
         player?.pause(); player = nil
