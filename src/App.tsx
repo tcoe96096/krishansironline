@@ -601,41 +601,7 @@ const MainApp: React.FC = () => {
   const [publishedConfig, setPublishedConfig] = useState<WebsiteConfig | null>(null);
   const [publishedConfigReady,setPublishedConfigReady]=useState(false);
   const [siteLogo,setSiteLogo]=useState<string|null>(readCachedSiteLogo);
-  useEffect(() => {
-    let active = true,lastStarted=0,inFlight=false,pending=false,appliedKey:string|undefined;
-    const refreshPublishedSections = () => {
-      if(!active)return;
-      if(inFlight){pending=true;return;}
-      inFlight=true;lastStarted=Date.now();
-      void getPublishedWebsiteConfig().then((config) => {
-        if (!active) return;
-        const key=JSON.stringify(config);
-        if(key!==appliedKey){appliedKey=key;setPublishedConfig(config);setSiteLogo(rememberPublishedSiteLogo(config));setHomeSections(config?.sections??{});}
-        setPublishedConfigReady(true);
-      }).catch((error) => console.warn('Published homepage section settings unavailable:', error)).finally(()=>{
-        inFlight=false;
-        if(active&&pending){pending=false;refreshPublishedSections();}
-      });
-    };
-    refreshPublishedSections();
-    // Cron publishes in the database even while a browser is open; polling
-    // complements Realtime when the deployment's publication is not enabled.
-    const refreshWhenVisible=()=>{if(!document.hidden&&Date.now()-lastStarted>=60000)refreshPublishedSections();};
-    const poll = window.setInterval(refreshWhenVisible, 60000);
-    document.addEventListener('visibilitychange',refreshWhenVisible);
-    let unsubscribe = () => {};
-    try {
-      unsubscribe = subscribeToWebsiteConfigChanges(refreshPublishedSections);
-    } catch (error) {
-      console.warn('Homepage configuration realtime subscription unavailable:', error);
-    }
-    return () => {
-      active = false;
-      window.clearInterval(poll);
-      document.removeEventListener('visibilitychange',refreshWhenVisible);
-      unsubscribe();
-    };
-  }, []);
+
 
   useEffect(()=>{if(!siteLogo)return;for(const link of document.querySelectorAll<HTMLLinkElement>('link[rel="icon"],link[rel="apple-touch-icon"]')){link.href=siteLogo;if(siteLogo.startsWith('data:image/jpeg'))link.type='image/jpeg';}},[siteLogo]);
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -684,6 +650,43 @@ const MainApp: React.FC = () => {
     typeof window !== 'undefined' ? readPageFromLocation() : 'home'
   );
   const isFacultyPage=['teacher','teacherRegistration','teacherLogin','teacherDashboard'].includes(activePage);
+  const isLiveAdminPage=activePage==='admin';
+  useEffect(() => {
+    if(isLiveAdminPage)return;
+    let active = true,lastStarted=0,inFlight=false,pending=false,appliedKey:string|undefined;
+    const refreshPublishedSections = () => {
+      if(!active)return;
+      if(inFlight){pending=true;return;}
+      inFlight=true;lastStarted=Date.now();
+      void getPublishedWebsiteConfig().then((config) => {
+        if (!active) return;
+        const key=JSON.stringify(config);
+        if(key!==appliedKey){appliedKey=key;setPublishedConfig(config);setSiteLogo(rememberPublishedSiteLogo(config));setHomeSections(config?.sections??{});}
+        setPublishedConfigReady(true);
+      }).catch((error) => console.warn('Published homepage section settings unavailable:', error)).finally(()=>{
+        inFlight=false;
+        if(active&&pending){pending=false;refreshPublishedSections();}
+      });
+    };
+    refreshPublishedSections();
+    // Cron publishes in the database even while a browser is open; polling
+    // complements Realtime when the deployment's publication is not enabled.
+    const refreshWhenVisible=()=>{if(!document.hidden&&Date.now()-lastStarted>=60000)refreshPublishedSections();};
+    const poll = window.setInterval(refreshWhenVisible, 60000);
+    document.addEventListener('visibilitychange',refreshWhenVisible);
+    let unsubscribe = () => {};
+    try {
+      unsubscribe = subscribeToWebsiteConfigChanges(refreshPublishedSections);
+    } catch (error) {
+      console.warn('Homepage configuration realtime subscription unavailable:', error);
+    }
+    return () => {
+      active = false;
+      window.clearInterval(poll);
+      document.removeEventListener('visibilitychange',refreshWhenVisible);
+      unsubscribe();
+    };
+  }, [isLiveAdminPage]);
   // Shareable custom-page route that works with static GitHub Pages hosting.
   // A custom page appears ONLY when included in the published configuration.
   const customSlug = new URLSearchParams(window.location.search).get('studio-page') || '';
@@ -738,7 +741,7 @@ const MainApp: React.FC = () => {
     return value && ['6', '7', '8', '9', '10', '11', '12'].includes(value) ? value : undefined;
   };
   const [selectedClassForTests, setSelectedClassForTests] = useState<string | undefined>(readTestClassFilter);
-  const publicExams=usePublicExamCatalog();
+  const publicExams=usePublicExamCatalog(!isLiveAdminPage);
   const examIds: readonly string[] = publicExams.catalog.map(e=>e.id);
   const readExamFilter = () => { const raw = new URLSearchParams(window.location.search).get('exam'); const value=raw==='tgt-social-science'?'teacher-recruitment':raw; return value && /^[a-z0-9][a-z0-9-]{0,62}$/.test(value) ? value : DEFAULT_EXAM; };
   const [selectedExam, setSelectedExam] = useState(readExamFilter);
