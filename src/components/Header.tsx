@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { publicHref, infoLinks } from '../data/publicInfo';
 import { Search, Menu, X, Home, Layers, BookOpen, Laptop, Newspaper, Info, Headset, UserRound, GraduationCap, ChevronDown, FileText, Globe, LayoutDashboard, Settings, LogOut } from 'lucide-react';
 import { getPublishedWebsiteConfig } from '../services/siteConfigService';
 import {teacherCall} from '../services/teacherManagement';
@@ -92,6 +93,17 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     {id:'support',label:en?'Support':'सहायता',short:en?'Support':'सहायता',icon:Headset}
   ];
   const handleNavClick=(id:string,panel?:string)=>{closeMenus();setAccountMenuError('');onNavigate(id,panel);};
+  const publicNavHref=(id:string,panel?:string)=>{
+    const slugs:Record<string,string>={home:'',classes:'classes',materials:'study-materials',tests:'online-tests',exams:'all-exams',affairs:'current-affairs',about:'about',contact:'support',support:'support'};
+    const slug=slugs[id]??infoLinks.find(link=>link.id===id)?.slug;
+    if(slug===undefined)throw new Error('Unknown public navigation: '+id);
+    const param=id==='classes'?'class':id==='exams'?'exam':id==='affairs'||id==='about'?'section':null;
+    return publicHref(slug)+(param&&panel?'?'+param+'='+encodeURIComponent(panel):'');
+  };
+  const handlePublicLink=(event:React.MouseEvent<HTMLAnchorElement>,id:string,panel?:string)=>{
+    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();handleNavClick(id,panel);
+  };
   const menuItem='flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-[#f1e5fc] focus-visible:ring-2 focus-visible:ring-[#793bb0]';
   const toolButton='inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#e4c7fa] bg-white px-2 text-[#35095b] hover:bg-[#f2e7ff] focus-visible:ring-2 focus-visible:ring-[#ffab55] lg:h-9 lg:px-3';
   const navActive=(id:string)=>activeSection===id||(id==='support'&&['contact','help','feedback','grievance','examPolicy','accessibility'].includes(activeSection));
@@ -139,8 +151,8 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
       <div id={menuId} aria-hidden={!expanded} className={(mobile?'grid transition-[grid-template-rows,opacity] duration-200 motion-reduce:transition-none '+(expanded?'grid-rows-[1fr] opacity-100':'grid-rows-[0fr] opacity-0 invisible'):'absolute '+((kind==='exams'||kind==='classes')?'left-0':'right-0')+' top-full z-50 mt-1 '+(kind==='affairs'?'w-[26rem] max-w-[90vw]':'w-max min-w-full max-w-[min(20rem,90vw)]')+' origin-top transition-all duration-200 motion-reduce:transition-none '+(expanded?'visible translate-y-0 opacity-100':'invisible -translate-y-1 opacity-0'))}>
         <div className="min-h-0 overflow-hidden"><div className={'rounded-lg border border-[#d8bfee] bg-white p-2 shadow-lg '+((kind==='affairs'||kind==='exams'||kind==='classes')?(mobile?'max-h-[38dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin]':'max-h-[65dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin]'):'')}>
           {kind==='affairs'?<div className="grid grid-cols-2 gap-2">
-            {[{label:en?'Current Affairs':'करेंट अफेयर्स',items:affairsCatalog.slice(0,6)},{label:en?'Study & Practice':'अध्ययन एवं अभ्यास',items:affairsCatalog.slice(6)}].map(group=><div key={group.label} className="min-w-0"><p className="border-b border-sky-100 px-2 pb-1.5 text-xs font-bold text-[#4c117e]">{group.label}</p>{group.items.map(item=><button key={item.id} tabIndex={expanded?0:-1} type="button" className={menuItem+' min-w-0 whitespace-normal !px-2 !py-1.5 !text-xs'} onClick={()=>handleNavClick('affairs',item.id)}><Icon className="h-4 w-4 shrink-0 text-[#a93a05]" aria-hidden="true"/><span className="min-w-0 flex-1">{en?item.title:item.hi}</span></button>)}</div>)}
-          </div>:catalog.map(item=><button key={item.id} tabIndex={expanded?0:-1} type="button" className={menuItem+' min-w-0 whitespace-normal !text-xs'} onClick={()=>kind==='support'?handleNavClick(item.id):handleNavClick(kind,item.id)}><Icon className="h-4 w-4 shrink-0 text-[#a93a05]" aria-hidden="true"/><span className="min-w-0 flex-1">{en?item.title:item.hi}</span></button>)}</div></div>
+            {[{label:en?'Current Affairs':'करेंट अफेयर्स',items:affairsCatalog.slice(0,6)},{label:en?'Study & Practice':'अध्ययन एवं अभ्यास',items:affairsCatalog.slice(6)}].map(group=><div key={group.label} className="min-w-0"><p className="border-b border-sky-100 px-2 pb-1.5 text-xs font-bold text-[#4c117e]">{group.label}</p>{group.items.map(item=><a key={item.id} tabIndex={expanded?0:-1} href={publicNavHref('affairs',item.id)} className={menuItem+' min-w-0 whitespace-normal !px-2 !py-1.5 !text-xs'} onClick={event=>handlePublicLink(event,'affairs',item.id)}><Icon className="h-4 w-4 shrink-0 text-[#a93a05]" aria-hidden="true"/><span className="min-w-0 flex-1">{en?item.title:item.hi}</span></a>)}</div>)}
+          </div>:catalog.map(item=><a key={item.id} tabIndex={expanded?0:-1} href={kind==='support'?publicNavHref(item.id):publicNavHref(kind,item.id)} className={menuItem+' min-w-0 whitespace-normal !text-xs'} onClick={event=>kind==='support'?handlePublicLink(event,item.id):handlePublicLink(event,kind,item.id)}><Icon className="h-4 w-4 shrink-0 text-[#a93a05]" aria-hidden="true"/><span className="min-w-0 flex-1">{en?item.title:item.hi}</span></a>)}</div></div>
       </div>
     </div>;
   };
@@ -150,7 +162,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     </div>
     <div className="relative isolate overflow-visible bg-gradient-to-r from-[#36075f] via-[#4c117e] to-[#3b0968]">
       <div className="mx-auto flex min-w-0 max-w-7xl items-center justify-between gap-1.5 px-2 py-1 sm:gap-3 sm:px-5">
-        <a href={import.meta.env.BASE_URL} onClick={e=>{e.preventDefault();handleNavClick('home');}} aria-label={en?'Krishan Sir home':'मुख्य पृष्ठ'} className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+        <a href={import.meta.env.BASE_URL} onClick={e=>handlePublicLink(e,'home')} aria-label={en?'Krishan Sir home':'मुख्य पृष्ठ'} className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           {siteLogo&&!logoFailed?<img key={siteLogo} src={siteLogo} alt="Krishan Sir Online Learning logo" className="h-9 w-9 shrink-0 rounded-full border-2 border-white bg-white object-contain shadow-md ring-2 ring-[#ffab55]/90 min-[400px]:h-11 min-[400px]:w-11 sm:h-[58px] sm:w-[58px]" onError={()=>setLogoFailed(true)}/>:<span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-sky-200 bg-white text-[10px] font-bold text-sky-900 sm:h-[58px] sm:w-[58px]">KSOL</span>}
           <span className="min-w-0">
             <span className="block text-[clamp(1rem,3.2vw,2rem)] font-extrabold leading-[1.02] tracking-[-.04em] text-white">{siteHeader.brand||'Krishan Sir'}</span>
@@ -186,9 +198,9 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     </div>
     <nav id="ksol-main-navigation" aria-label="Main navigation" className={'border-y border-[#6d3499] bg-[#35075f] '+(mobileMenuOpen?'block':'hidden lg:block')}>
       <div className="mx-auto hidden max-w-7xl items-center justify-between gap-1 px-5 py-0.5 lg:flex">
-        {navLinks.map(item=>item.id==='classes'||item.id==='exams'||item.id==='affairs'||item.id==='about'||item.id==='support'?renderNavSelect(item.id,false):<button key={item.id} type="button" aria-current={navActive(item.id)?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' whitespace-nowrap !px-1.5 xl:!px-3'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}
+        {navLinks.map(item=>item.id==='classes'||item.id==='exams'||item.id==='affairs'||item.id==='about'||item.id==='support'?renderNavSelect(item.id,false):<a key={item.id} href={publicNavHref(item.id)} aria-current={navActive(item.id)?'page':undefined} onClick={event=>handlePublicLink(event,item.id)} className={navClass(item.id)+' whitespace-nowrap !px-1.5 xl:!px-3'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</a>)}
       </div>
-      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#6d3499] bg-[#35075f] p-2 lg:hidden">{navLinks.map(item=>item.id==='classes'||item.id==='exams'||item.id==='affairs'||item.id==='about'||item.id==='support'?renderNavSelect(item.id,true):<button key={item.id} type="button" aria-current={navActive(item.id)?'page':undefined} onClick={()=>handleNavClick(item.id)} className={navClass(item.id)+' justify-start '+(navActive(item.id)?'':'bg-[#481477]')}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</button>)}<a href={facultyEntry} target="_blank" rel="noopener noreferrer" onClick={closeMenus} className="flex min-h-10 items-center gap-2 rounded-md border border-white/50 bg-[#481477] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</a></div>}
+      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#6d3499] bg-[#35075f] p-2 lg:hidden">{navLinks.map(item=>item.id==='classes'||item.id==='exams'||item.id==='affairs'||item.id==='about'||item.id==='support'?renderNavSelect(item.id,true):<a key={item.id} href={publicNavHref(item.id)} aria-current={navActive(item.id)?'page':undefined} onClick={event=>handlePublicLink(event,item.id)} className={navClass(item.id)+' justify-start '+(navActive(item.id)?'':'bg-[#481477]')}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</a>)}<a href={facultyEntry} target="_blank" rel="noopener noreferrer" onClick={closeMenus} className="flex min-h-10 items-center gap-2 rounded-md border border-white/50 bg-[#481477] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</a></div>}
     </nav>
   </header>;
 };
