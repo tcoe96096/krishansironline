@@ -270,7 +270,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
     </>}
     </div>
     {catalogueFailed&&current&&<p className="px-3 pb-2 text-xs text-slate-500" role="status">{en?'Updates temporarily unavailable.':'नए अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
-    {active&&<React.Suspense fallback={<div role="status" className="py-2 text-center text-sm">{en?'Loading viewer…':'व्यूअर लोड हो रहा है…'}</div>}><PresentationViewer key={active.id+':'+active.updated_at} item={active} en={en} onClose={()=>setActiveId(null)}/></React.Suspense>}
+    {active&&<React.Suspense fallback={<div role="status" className="sr-only">{en?'Loading viewer…':'व्यूअर लोड हो रहा है…'}</div>}><PresentationViewer key={active.id+':'+active.updated_at} item={active} en={en} onClose={()=>setActiveId(null)}/></React.Suspense>}
   </aside>;
 };
 
