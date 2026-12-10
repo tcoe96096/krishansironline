@@ -3,6 +3,8 @@ package online.krishansir.shared
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.shape.CircleShape
@@ -66,7 +68,7 @@ private fun decodePoster(item: HomePoster): ImageBitmap? = runCatching {
 }.getOrNull()
 
 @Composable
-internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?, openStudy: () -> Unit, openNews: () -> Unit) {
+internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?, openStudy: () -> Unit, openNews: () -> Unit, newsArchive: CurrentAffairsClient? = null) {
     if (catalog == null) {
         OutlinedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(KsolSpace.md)) {
@@ -138,11 +140,15 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
         }
     }
     TextButton(onClick = openStudy) { Text("All study materials") }
+    var selectedNews by remember { mutableStateOf<HomeHeadline?>(null) }
+    selectedNews?.let { headline ->
+        HeadlineDetail(headline, newsArchive, close = { selectedNews = null }, openArchive = { selectedNews = null; openNews() })
+    }
     val news = headlines.orEmpty()
     if (news.isNotEmpty()) {
         if (headlinesStale) Text("Last fetched headlines · offline or refresh unavailable", style = MaterialTheme.typography.labelSmall)
         key(news.map { it.id }) {
-            HomeNewsPager(news.take(5), catalog, headlinesStale, openNews)
+            HomeNewsPager(news.take(5), catalog, headlinesStale, selectedNews != null) { selectedNews = it }
         }
     }
     if (materials == null || headlines == null || headlinesStale) {
@@ -166,13 +172,13 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
 
 /** Dedicated tall news frame; other homepage carousels retain their original layout. */
 @Composable
-private fun HomeNewsPager(news: List<HomeHeadline>, catalog: PublicCatalogClient, stale: Boolean, openNews: () -> Unit) {
+private fun HomeNewsPager(news: List<HomeHeadline>, catalog: PublicCatalogClient, stale: Boolean, reading: Boolean, openNews: (HomeHeadline) -> Unit) {
     if (news.isEmpty()) return
     val pager = rememberPagerState(pageCount = { news.size })
     val scope = rememberCoroutineScope()
     var playing by remember { mutableStateOf(true) }
-    LaunchedEffect(playing, news.size, stale) {
-        while (playing && !stale && news.size > 1) {
+    LaunchedEffect(playing, news.size, stale, reading) {
+        while (playing && !stale && !reading && news.size > 1) {
             delay(7000L)
             if (!pager.isScrollInProgress) {
                 val next = (pager.currentPage + 1) % news.size
@@ -200,7 +206,7 @@ private fun HomeNewsPager(news: List<HomeHeadline>, catalog: PublicCatalogClient
                         }
                     }
                 }
-                Box(Modifier.fillMaxSize().clickable(role = Role.Button, onClickLabel = "Open current affairs", onClick = openNews)) {
+                Box(Modifier.fillMaxSize().clickable(role = Role.Button, onClickLabel = "Read this headline", onClick = { openNews(item) })) {
                     val photo = image
                     if (photo != null) {
                         Image(photo, item.title, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
@@ -215,7 +221,7 @@ private fun HomeNewsPager(news: List<HomeHeadline>, catalog: PublicCatalogClient
                             style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(item.title, color = Color.White, style = MaterialTheme.typography.titleMedium,
                             maxLines = 4, overflow = TextOverflow.Ellipsis)
-                        Text("Current affairs ›", color = Color(0xFFFFDCC8), style = MaterialTheme.typography.labelMedium)
+                        Text("Read more ›", color = Color(0xFFFFDCC8), style = MaterialTheme.typography.labelMedium)
                     }
                 }
             }
@@ -231,6 +237,65 @@ private fun HomeNewsPager(news: List<HomeHeadline>, catalog: PublicCatalogClient
                             .background(if (selected) Color(0xFFFFB574) else Color(0xFFD8CDE4)))
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Read the tapped story by its exact archive identity, never a guessed article. */
+@Composable
+private fun HeadlineDetail(headline: HomeHeadline, api: CurrentAffairsClient?, close: () -> Unit, openArchive: () -> Unit) {
+    var article by remember(headline.id, headline.date) { mutableStateOf<NewsArticle?>(null) }
+    var loading by remember(headline.id, headline.date) { mutableStateOf(true) }
+    var retry by remember { mutableStateOf(0) }
+    var language by remember(headline.id) { mutableStateOf("en") }
+    LaunchedEffect(headline.id, headline.date, api, retry) {
+        loading = true
+        article = null
+        if (api != null) {
+            val index = api.index()
+            val month = headline.date.take(7)
+            if (index != null && index.months.any { it.month == month }) {
+                val result = api.month(index, month)
+                if (result is CatalogResult.Loaded) {
+                    article = result.items.singleOrNull { it.id == headline.id && it.date == headline.date }
+                }
+            }
+        }
+        loading = false
+    }
+    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+            Column(Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Current affairs", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    TextButton(onClick = close) { Text("Close") }
+                }
+                val story = article
+                if (story != null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(language == "en", { language = "en" }, label = { Text("English") }, enabled = "en" in story.titles)
+                    FilterChip(language == "hi", { language = "hi" }, label = { Text("हिंदी") }, enabled = "hi" in story.titles)
+                }
+                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(headline.date + " · " + headline.source, style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.secondary)
+                    Text(story?.titles?.get(language) ?: story?.titles?.values?.firstOrNull() ?: headline.title,
+                        style = MaterialTheme.typography.headlineSmall)
+                    if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+                    else if (story != null) {
+                        Text(story.category, style = MaterialTheme.typography.labelMedium)
+                        Text(story.summaries[language] ?: story.summaries.values.firstOrNull().orEmpty(),
+                            style = MaterialTheme.typography.bodyLarge)
+                        Text(if (story.automatic) "Automated digest" else "Reviewed archive",
+                            style = MaterialTheme.typography.labelSmall)
+                    } else {
+                        Text("The matching archived summary is not available yet. The original headline is shown above.")
+                        TextButton(onClick = { retry++ }) { Text("Retry") }
+                    }
+                }
+                OutlinedButton(onClick = openArchive, modifier = Modifier.fillMaxWidth()) { Text("All current affairs") }
             }
         }
     }
