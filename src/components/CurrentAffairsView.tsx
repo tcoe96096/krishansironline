@@ -452,6 +452,8 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       .ad-headline{font-size:24pt;font-weight:900;line-height:1.15;color:#ffca74}
       .back-contact{width:100%;border-top:1px solid #ffb54e;padding-top:3mm;font-size:12pt;line-height:1.4}
       .inline-ad{display:flex;align-items:center;gap:4mm;background:linear-gradient(120deg,#43106e,#7038a4);border:1px solid #f4a025;border-radius:2mm;color:white;padding:3mm;min-height:24mm;margin-top:3mm;box-shadow:0 1mm 0 #9d6dc7}.inline-ad img{width:16mm;height:16mm;object-fit:contain;background:white;border-radius:50%}.inline-ad strong{display:block;font-size:12pt}.inline-ad a{color:#ffca74;font-size:12pt;font-weight:bold}.inline-ad p{font-size:9pt}
+      .approved-art{position:absolute;inset:0;overflow:hidden;isolation:isolate}.approved-art .art-source{position:absolute!important;max-width:none!important;max-height:none!important;object-fit:fill!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;flex:none!important}.approved-art .art-logo{position:absolute!important;object-fit:contain!important;border-radius:50%!important;background:white!important;border:.35mm solid #ffbc51!important;box-shadow:0 .5mm 1mm #35115455!important;max-width:none!important;max-height:none!important}.art-text{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;font-weight:800;line-height:1.12;color:#fff;padding:.6mm 1mm;box-sizing:border-box;overflow-wrap:anywhere}
+      .art-cover,.art-back{padding:0!important;border:0!important;background:white!important}.art-cover .art-text,.art-back .art-text{font-size:12pt}.art-cover .art-year{font-size:24pt;font-style:italic;background:linear-gradient(#da481b,#9c1003);border-radius:2mm}.art-cover .art-edition{background:linear-gradient(#7020a0,#35084e);font-size:12pt}.art-cover .art-period{background:linear-gradient(#fdfbff,#e5d7f5);color:#25053c;font-size:10pt}.art-cover .art-count{background:linear-gradient(#9c3be0,#4a086b);border-radius:2mm;font-size:10pt}.art-back .art-contact{background:linear-gradient(#4e096d,#330549);font-size:10pt}.art-header{height:15mm;min-height:15mm;padding:0!important;border:0!important;background:transparent!important}.art-footer{height:12mm;min-height:12mm;padding:0!important;border:0!important;background:transparent!important}.art-footer .art-phone{background:linear-gradient(#911bb4,#50066d);font-size:9pt}.art-footer .art-page{background:linear-gradient(#fff,#f6e8fb);color:#301046;font-size:8.5pt;border-radius:2mm}.art-ad{position:relative;height:49mm;min-height:49mm;padding:0!important;border:0!important;background:none!important;overflow:hidden}.art-ad .art-link{background:#4c117e;color:#fff;font-size:9pt;border-radius:1mm;text-decoration:none}
       .book-template{display:none}.toolbar{position:sticky;top:0;z-index:10;background:white;padding:10px;text-align:center;display:flex;gap:12px;align-items:center;justify-content:center}.toolbar button{background:#42116c;color:white;border:0;border-radius:6px;padding:10px 16px;font-weight:bold;cursor:pointer}.toolbar button:disabled{opacity:.5}
       @media print{html,body{background:white}.toolbar,.book-template{display:none!important}.book-sheet,.cover,.back-cover{margin:0;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}.back-cover{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
     `;
@@ -519,22 +521,51 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     const featuresList=en?['Competitive exams','Online mock tests','Study material','Current affairs & GK','Previous year papers','Exam updates']:['प्रतियोगी परीक्षाएँ','ऑनलाइन मॉक टेस्ट','अध्ययन सामग्री','करेंट अफेयर्स एवं GK','पूर्व वर्ष के प्रश्नपत्र','परीक्षा अपडेट'];
     const glyphs=['◈','✓','▤','◎','▥','✦'];
     let contact=resolvePublicContact(publishedHeader),brandUrl=logoUrl;
+    // Optional approved source artwork, used directly rather than redrawn. Keep fallback
+    // layout until the actual artwork file has been published on the website.
+    const artUrl=new URL(import.meta.env.BASE_URL+'images/revision-booklet-art.webp',window.location.origin).href;
+    let approvedArt=false;
+    type Crop=[number,number,number,number];
+    const artFrame=(host:HTMLElement,crop:Crop,cls:string)=>{
+      host.classList.add(cls);host.replaceChildren();const frame=add('div','',host,'approved-art');
+      const [x,y,w,h]=crop,img=doc.createElement('img');img.src=artUrl;img.alt='';img.className='art-source';img.setAttribute('aria-hidden','true');
+      Object.assign(img.style,{width:1536/w*100+'%',height:1024/h*100+'%',left:-x/w*100+'%',top:-y/h*100+'%'});frame.appendChild(img);return frame;
+    };
+    const place=(el:HTMLElement,crop:Crop,region:Crop)=>{const [x,y,w,h]=crop,[rx,ry,rw,rh]=region;Object.assign(el.style,{position:'absolute',left:(rx-x)/w*100+'%',top:(ry-y)/h*100+'%',width:rw/w*100+'%',height:rh/h*100+'%'});return el;};
+    const artLogo=(frame:HTMLElement,crop:Crop,region:Crop)=>{const img=doc.createElement('img');img.src=brandUrl;img.alt='KSOL';img.className='art-logo';frame.appendChild(img);place(img,crop,region);};
+    const artText=(frame:HTMLElement,crop:Crop,region:Crop,value:string,cls:string)=>place(add('span',value,frame,'art-text '+cls),crop,region);
+    const artFront=()=>{
+      const crop:Crop=[15,9,487,725],frame=artFrame(cover,crop,'art-cover');artLogo(frame,crop,[69,18,111,109]);
+      const names:Record<string,string>={daily:'DAILY EDITION',weekly:'WEEKLY EDITION',monthly:'MONTHLY EDITION',quarterly:'QUARTERLY EDITION',halfyearly:'HALF-YEARLY EDITION',yearly:'ANNUAL EDITION'};
+      artText(frame,crop,[132,399,207,33],names[edition]||'REVISION EDITION','art-edition');
+      artText(frame,crop,[135,432,198,29],period,'art-period');
+      artText(frame,crop,[345,392,117,53],today.slice(0,4),'art-year');
+      if(!pdfQuestions.length)artText(frame,crop,[65,566,255,29],en?'Topic-wise revision':'विषयवार पुनरावृत्ति','art-count');
+      artText(frame,crop,[65,603,266,28],filtered.length+' '+(en?'topics':'विषय')+' • '+pdfQuestions.length+' MCQs','art-count');
+    };
     const picture=(parent:HTMLElement,cls:string,decorative=false)=>{const img=doc.createElement('img');img.src=brandUrl;img.alt=decorative?'':'KSOL';img.className=cls;if(decorative)img.setAttribute('aria-hidden','true');parent.appendChild(img);return img;};
     const website=(parent:HTMLElement)=>source('https://krishansir.online/','www.krishansir.online',parent);
     const paginate=()=>{
       const pages:{sheet:HTMLElement;body:HTMLElement;number:HTMLElement}[]=[];
       const newPage=()=>{
         const sheet=add('section','',doc.body,'book-sheet');picture(sheet,'book-watermark',true);
-        const head=add('header','',sheet,'book-header');picture(head,'');add('strong','KRISHAN SIR ONLINE LEARNING',head);add('span',en?'Current Affairs • Revision':'करेंट अफेयर्स • रिवीजन',head);
+        const head=add('header','',sheet,'book-header');
+        if(approvedArt){const crop:Crop=[19,815,576,58],frame=artFrame(head,crop,'art-header');artLogo(frame,crop,[42,818,61,52]);}
+        else{picture(head,'');add('strong','KRISHAN SIR ONLINE LEARNING',head);add('span',en?'Current Affairs • Revision':'करेंट अफेयर्स • रिवीजन',head);}
         const body=add('main','',sheet,'book-content');
-        const foot=add('footer','',sheet,'book-footer');website(foot);add('span',contact.contactPhone,foot);const number=add('span','000 / 000',foot,'page-number');const p={sheet,body,number};pages.push(p);return p;
+        const foot=add('footer','',sheet,'book-footer');let number:HTMLElement;
+        if(approvedArt){const crop:Crop=[25,947,570,50],frame=artFrame(foot,crop,'art-footer');artText(frame,crop,[315,957,143,29],contact.contactPhone,'art-phone');number=artText(frame,crop,[474,959,99,25],'000 / 000','art-page');}
+        else{website(foot);add('span',contact.contactPhone,foot);number=add('span','000 / 000',foot,'page-number');}
+        const p={sheet,body,number};pages.push(p);return p;
       };
       const fits=(p:ReturnType<typeof newPage>)=>p.body.scrollHeight<=p.body.clientHeight;
       const remaining=(p:ReturnType<typeof newPage>)=>p.body.getBoundingClientRect().bottom-(p.body.lastElementChild?.getBoundingClientRect().bottom??p.body.getBoundingClientRect().top);
       let lastAd=-4;
       const tryAd=(p:ReturnType<typeof newPage>)=>{
         if(!p.body.children.length||pages.length-lastAd<3||remaining(p)<110)return;
-        const ad=add('aside','',p.body,'inline-ad');picture(ad,'');const copy=add('div','',ad);add('strong',en?'FREE ONLINE EDUCATION':'निःशुल्क ऑनलाइन शिक्षा',copy);website(copy);add('p',en?'Mock Tests • Study Material • Current Affairs • Exam Updates':'मॉक टेस्ट • अध्ययन सामग्री • करेंट अफेयर्स • परीक्षा अपडेट',copy);
+        const ad=add('aside','',p.body,'inline-ad');
+        if(approvedArt){const crop:Crop=[919,808,602,197],frame=artFrame(ad,crop,'art-ad');artLogo(frame,crop,[1188,811,91,78]);const link=doc.createElement('a');link.href='https://krishansir.online/';link.textContent='www.krishansir.online';link.className='art-text art-link';frame.appendChild(link);place(link,crop,[1196,984,302,19]);}
+        else{picture(ad,'');const copy=add('div','',ad);add('strong',en?'FREE ONLINE EDUCATION':'निःशुल्क ऑनलाइन शिक्षा',copy);website(copy);add('p',en?'Mock Tests • Study Material • Current Affairs • Exam Updates':'मॉक टेस्ट • अध्ययन सामग्री • करेंट अफेयर्स • परीक्षा अपडेट',copy);}
         if(!fits(p))ad.remove();else lastAd=pages.length;
       };
       // Index stays on a physical sheet; copy actual section page numbers after pagination.
@@ -566,6 +597,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       add('div',en?'YOUR SUCCESS. OUR MISSION.':'आपकी सफलता, हमारा उद्देश्य',back,'ad-headline');add('p',en?'Free online education for every learner':'हर विद्यार्थी के लिए निःशुल्क ऑनलाइन शिक्षा',back);
       const tiles=add('div','',back,'ad-grid');featuresList.forEach((label,i)=>{const tile=add('div','',tiles,'ad-tile');add('span',glyphs[i],tile,'ad-icon');add('span',label,tile);});
       website(back);const details=add('div','',back,'back-contact');add('p',contact.contactPhone+' | '+contact.contactEmail,details);add('p',en?contact.contactAddressEn:contact.contactAddressHi,details);
+      if(approvedArt){const crop:Crop=[1039,7,489,724],frame=artFrame(back,crop,'art-back');artLogo(frame,crop,[1117,17,100,90]);artText(frame,crop,[1082,658,437,33],contact.contactPhone+' | '+contact.contactEmail,'art-contact');artText(frame,crop,[1082,691,437,34],en?contact.contactAddressEn:contact.contactAddressHi,'art-contact');}
       pages.forEach((p,i)=>p.number.textContent=(en?'Page ':'पृष्ठ ')+(i+2)+' / '+(pages.length+2));
       status.textContent=(pages.length+2)+(en?' pages ready':' पृष्ठ तैयार');btn.disabled=false;
     };
@@ -573,7 +605,9 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       try{const config=await Promise.race([getPublishedWebsiteConfig(),new Promise<null>(resolve=>window.setTimeout(()=>resolve(null),4000))]);if(config){contact=resolvePublicContact(config.header);brandUrl=new URL(resolveSiteLogo(config),window.location.origin).href;logo.src=brandUrl;}}catch{/* use loaded public settings */}
       const imageReady=logo.complete?Promise.resolve():new Promise<void>(resolve=>{logo.addEventListener('load',()=>resolve(),{once:true});logo.addEventListener('error',()=>resolve(),{once:true});});
       await Promise.race([Promise.all([imageReady,doc.fonts.ready]),new Promise(resolve=>window.setTimeout(resolve,4000))]);
-      if(!win.closed)paginate();
+      const artProbe=new win.Image();
+      approvedArt=await Promise.race([new Promise<boolean>(resolve=>{artProbe.onload=()=>resolve(artProbe.naturalWidth===1536&&artProbe.naturalHeight===1024);artProbe.onerror=()=>resolve(false);artProbe.src=artUrl;}),new Promise<boolean>(resolve=>window.setTimeout(()=>resolve(false),3500))]);
+      if(!win.closed){if(approvedArt)artFront();paginate();}
     })().catch(error=>{status.textContent=error instanceof Error?error.message:String(error);btn.disabled=true;});
     win.focus();
   };
