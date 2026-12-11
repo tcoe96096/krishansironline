@@ -293,10 +293,32 @@ def air_html_fallback(lang,today,hosts,label):
             date=datetime.strptime(m.group(1),"%B %d, %Y").date().isoformat()
             if not (today-timedelta(days=7)).isoformat()<=date<=today.isoformat(): return None
             key="air-"+lang+"-"+hashlib.sha256(url.encode()).hexdigest()[:24]
-            return {"id":key,"date":date,"category":category(title),"title":{"en":title,"hi":title},
+            result={"id":key,"date":date,"category":category(title),"title":{"en":title,"hi":title},
                 "summary":{"en":"Read the original official release for details.","hi":"विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"},
                 "relevance":{"en":"Automatically collected official headline; topic classification is rule-based.","hi":"स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"},
                 "source":label,"sourceUrl":url,"automatic":True,"languages":[lang],"sourceLinks":{lang:url}}
+            # Read the exact WordPress post, not the listing or unrelated news.
+            slug=urllib.parse.unquote(urllib.parse.urlsplit(url).path.rstrip("/").split("/")[-1])
+            endpoint=root+"wp-json/wp/v2/posts?"+urllib.parse.urlencode({"slug":slug,"per_page":1,"_fields":"slug,date,title,excerpt,content,link"})
+            try:
+                req=urllib.request.Request(endpoint,headers={"User-Agent":"KSOL-Education/1.0","Accept":"application/json"})
+                with urllib.request.urlopen(req,timeout=8) as response:
+                    if urllib.parse.urlsplit(response.geturl()).hostname not in hosts: raise ValueError("Unexpected source host")
+                    data=response.read(1_000_001)
+                    if len(data)>1_000_000: raise ValueError("Oversized response")
+                for post in json.loads(data):
+                    if post.get("slug")!=slug or str(post.get("date",""))[:10]!=date: continue
+                    post_link=extra_url(post.get("link",""),hosts)
+                    if not post_link or urllib.parse.urlsplit(post_link).path.rstrip("/")!=urllib.parse.urlsplit(url).path.rstrip("/"): continue
+                    actual=clean_extra_title(post.get("title",{}).get("rendered",""))
+                    if actual and len(actual)<=500:
+                        result["title"]={"en":actual,"hi":actual}
+                        result["category"]=category(actual)
+                    detail=extra_excerpt(post.get("excerpt",{}).get("rendered",""),lang,actual) or extra_excerpt(post.get("content",{}).get("rendered",""),lang,actual)
+                    if detail: result["summary"][lang]=detail
+                    break
+            except Exception: pass
+            return result
         except Exception: return None
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows={row["id"]:row for row in pool.map(get,list(candidates.items())[:16]) if row}
