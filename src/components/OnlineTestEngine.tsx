@@ -175,7 +175,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const [testClassFilter, setTestClassFilter] = useState(initialClassFilter || 'all');
   const [catalogueScope, setCatalogueScope] = useState<'my' | 'all'>('all');
   const [testChapterFilter, setTestChapterFilter] = useState('all');
-  const [catalogueSort, setCatalogueSort] = useState('class');
+  const [catalogueSort, setCatalogueSort] = useState('priority');
   const [cataloguePage, setCataloguePage] = useState(1);
   const [catalogueRetry, setCatalogueRetry] = useState(0);
   const cataloguePageSize = 12;
@@ -213,9 +213,10 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     if (catalogueSort === 'duration') return a.durationMinutes - b.durationMinutes;
     if (catalogueSort === 'marks') return b.totalMarks - a.totalMarks;
     if (catalogueSort === 'title') return (catalogueEn ? a.title.en : a.title.hi).localeCompare(catalogueEn ? b.title.en : b.title.hi, catalogueEn ? 'en' : 'hi');
+    if(catalogueSort==='priority')return Number(b.audienceType==='competitive')-Number(a.audienceType==='competitive');
     return String(a.classLevel).localeCompare(String(b.classLevel), undefined, { numeric: true });
   });
-  const testClassOptions = [...new Set(catalogueBase.map(catalogueGroup))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const testClassOptions = [...new Set(catalogueBase.map(catalogueGroup))].sort((a, b) => Number(b.startsWith('Exam: '))-Number(a.startsWith('Exam: ')) || a.localeCompare(b, undefined, { numeric: true }));
   const testSubjectOptions = [...new Set(classTests.map(test => test.subject))].sort();
   const testChapterOptions = [...new Set(subjectTests.map(test => test.chapter).filter(Boolean))].sort();
   const cataloguePageCount = Math.max(1, Math.ceil(filteredTests.length / cataloguePageSize));
@@ -223,7 +224,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const pageTests = filteredTests.slice((effectiveCataloguePage - 1) * cataloguePageSize, effectiveCataloguePage * cataloguePageSize);
   const resetCatalogueFilters = () => {
     setTestSearch(''); setTestClassFilter('all'); setTestSubjectFilter('all');
-    setTestChapterFilter('all'); setCatalogueSort('class'); setCataloguePage(1);
+    setTestChapterFilter('all'); setCatalogueSort('priority'); setCataloguePage(1);
   };
   useEffect(() => {
     setTestClassFilter(initialClassFilter || 'all');
@@ -1166,7 +1167,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
             <select value={testSubjectFilter} onChange={event => { setTestSubjectFilter(event.target.value); setTestChapterFilter('all'); }} aria-label={catalogueEn ? 'Filter by subject' : 'विषय फ़िल्टर'} className="h-11 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-700"><option value="all">{catalogueEn ? 'All Subjects' : 'सभी विषय'}</option>{testSubjectOptions.map(subject => <option key={subject} value={subject}>{subject}</option>)}</select>
             <select value={testChapterFilter} onChange={event => setTestChapterFilter(event.target.value)} aria-label={catalogueEn ? 'Filter by chapter' : 'अध्याय फ़िल्टर'} className="h-11 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-700"><option value="all">{catalogueEn ? 'All Chapters' : 'सभी अध्याय'}</option>{testChapterOptions.map(chapter => <option key={chapter} value={chapter}>{chapter}</option>)}</select>
             <select value={catalogueSort} onChange={event => setCatalogueSort(event.target.value)} aria-label={catalogueEn ? 'Sort tests' : 'टेस्ट क्रम'} className="h-11 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-700">
-              <option value="class">{catalogueEn ? 'Sort: Class' : 'क्रम: कक्षा'}</option><option value="title">{catalogueEn ? 'Sort: Title' : 'क्रम: शीर्षक'}</option><option value="duration">{catalogueEn ? 'Shortest first' : 'कम समय पहले'}</option><option value="marks">{catalogueEn ? 'Highest marks' : 'अधिक अंक पहले'}</option>
+              <option value="priority">{catalogueEn ? 'Competitive exams first' : 'प्रतियोगी परीक्षाएँ पहले'}</option><option value="class">{catalogueEn ? 'Sort: Class' : 'क्रम: कक्षा'}</option><option value="title">{catalogueEn ? 'Sort: Title' : 'क्रम: शीर्षक'}</option><option value="duration">{catalogueEn ? 'Shortest first' : 'कम समय पहले'}</option><option value="marks">{catalogueEn ? 'Highest marks' : 'अधिक अंक पहले'}</option>
             </select>
           </div>
           {catalogueActionMessage && <p role="alert" className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-900">{catalogueActionMessage}</p>}
