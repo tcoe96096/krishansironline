@@ -62,7 +62,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Reserve Bank of India imposes monetary penalty on SRG Housing Finance Limited"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Reserve Bank of India (RBI) has, by an order dated December 08, 2026, imposed a monetary penalty of ₹4.50 Lakh (Rupees Four Lakh Fifty…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -140,7 +140,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Reserve Bank of India imposes monetary penalty on Globe Fincap Limited"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Reserve Bank of India (RBI) has, by an order dated December 08, 2026, imposed a monetary penalty of ₹4.50 lakh (Rupees Four Lakh Fifty…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -166,7 +166,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "RBI cancels Certificate of Registration of 36 NBFCs"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Reserve Bank of India, in exercise of powers conferred on it under Section 45-IA (6) of the Reserve Bank of India Act, 1934, has…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -218,7 +218,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 14, 2026"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: On a review of current and evolving liquidity conditions in the near term, it has been decided to conduct a Variable Rate Repo (VRR) auction…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -244,7 +244,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Reserve Bank of India (RBI) has, by an order dated December 7, 2026, imposed a monetary penalty of ₹6.00 lakh (Rupees Six Lakh only)…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -270,7 +270,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Auction of 91-Day, 182-Day and 364-Day Treasury Bills"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Reserve Bank of India announces the auction of Government of India Treasury Bills as per the following details: Sr.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -296,7 +296,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "RBI issues Draft Amendment Directions on ‘Internal Grievance Redress Mechanism’"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Reserve Bank has, from time to time, issued instructions to Regulated Entities (REs) on various aspects of customer service and grievance redress.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -322,7 +322,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Auction of State Government Securities"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The following State Governments have offered to sell stock by way of auction, for an aggregate amount of ₹30,475 Crore (Face Value).",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -348,7 +348,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "27 NBFCs surrender their Certificate of Registration to the RBI"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The following 27 Non-Banking Financial Companies (NBFC) have surrendered the Certificate of Registration (CoR) granted to them by the Reserve Bank of India (RBI).",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -374,7 +374,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Reserve Bank of India - Liabilities and Assets* (₹ Crore) Item 2025 2026 Variation Dec.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -389,6 +389,214 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180"
+    }
+  },
+  {
+    "id": "pib-2348578",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय मानव अधिकार आयोग, भारत ने ओडिशा के सुबर्णपुर जिले के एक सरकारी विद्यालय के छात्रावास में दो छात्रों की संदिग्ध परिस्थितियों में हुई मौत के मामले का स्वतः संज्ञान लिया",
+      "hi": "राष्ट्रीय मानव अधिकार आयोग, भारत ने ओडिशा के सुबर्णपुर जिले के एक सरकारी विद्यालय के छात्रावास में दो छात्रों की संदिग्ध परिस्थितियों में हुई मौत के मामले का स्वतः संज्ञान लिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348578",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348578"
+    }
+  },
+  {
+    "id": "pib-2348569",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Defence Secretary Shri Rajesh Kumar Singh Graces Finals of All India DAD Quiz Contest 2026",
+      "hi": "Defence Secretary Shri Rajesh Kumar Singh Graces Finals of All India DAD Quiz Contest 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348569",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348569"
+    }
+  },
+  {
+    "id": "pib-2348566",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah says, drug cartels have no space to hide now",
+      "hi": "Union Home Minister and Minister of Cooperation Shri Amit Shah says, drug cartels have no space to hide now"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348566",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348566"
+    }
+  },
+  {
+    "id": "pib-2348565",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "काशी तमिल संगमम 5.0 के तहत नमो घाट पर आयोजित रचनात्मक गतिविधियों में 150 से अधिक छात्रों ने भाग लिया",
+      "hi": "काशी तमिल संगमम 5.0 के तहत नमो घाट पर आयोजित रचनात्मक गतिविधियों में 150 से अधिक छात्रों ने भाग लिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348565",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348565"
+    }
+  },
+  {
+    "id": "pib-2348558",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "‘काशी तमिल संगमम 5.0’ का 14वां दिन - आध्यात्मिक प्रतिनिधियों सहित प्रतिनिधियों का 7वां समूह बीएचयू में आयोजित अकादमिक सत्र में शामिल हुआ",
+      "hi": "‘काशी तमिल संगमम 5.0’ का 14वां दिन - आध्यात्मिक प्रतिनिधियों सहित प्रतिनिधियों का 7वां समूह बीएचयू में आयोजित अकादमिक सत्र में शामिल हुआ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348558",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348558"
+    }
+  },
+  {
+    "id": "pib-2348557",
+    "date": "2026-12-11",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "राष्ट्रपति श्रीमती द्रौपदी मुर्मु ने वर्ष 2025 के लिए शिल्प गुरु और राष्ट्रीय हस्तशिल्प पुरस्कार प्रदान किए",
+      "hi": "राष्ट्रपति श्रीमती द्रौपदी मुर्मु ने वर्ष 2025 के लिए शिल्प गुरु और राष्ट्रीय हस्तशिल्प पुरस्कार प्रदान किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348557",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348557"
+    }
+  },
+  {
+    "id": "pib-2348556",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "CAQM reviews Winter Action Plan implementation in Ghaziabad and Hapur; Calls for Measurable Progress in Pollution Control",
+      "hi": "CAQM reviews Winter Action Plan implementation in Ghaziabad and Hapur; Calls for Measurable Progress in Pollution Control"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348556",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348556"
+    }
+  },
+  {
+    "id": "pib-2348552",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "DRI seizes over 22 kg narcotic drugs in two operations in North-East; three persons arrested",
+      "hi": "DRI seizes over 22 kg narcotic drugs in two operations in North-East; three persons arrested"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348552",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348552"
     }
   },
   {
@@ -3232,6 +3440,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-3fb644b4be09f24944ac0375",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "41 mins ago | Regional News 33 Gujarat’s Dholavira named UN Best Tourism Village of 2026",
+      "hi": "41 mins ago | Regional News 33 Gujarat’s Dholavira named UN Best Tourism Village of 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/gujarats-dholavira-named-un-tourisms-best-tourism-village-of-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/gujarats-dholavira-named-un-tourisms-best-tourism-village-of-2026/"
+    }
+  },
+  {
     "id": "air-en-2712a04946c4bbeea89d6bef",
     "date": "2026-12-11",
     "category": "National",
@@ -3281,6 +3515,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-to-arrive-in-canada-today-on-a-two-day-official-visit/"
+    }
+  },
+  {
+    "id": "air-en-06e07f2d300f761ffd3f1c16",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Third round of FTA talks between India and Israel concludes successfully",
+      "hi": "Third round of FTA talks between India and Israel concludes successfully"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/third-round-of-fta-talks-between-india-and-israel-concludes-successfully/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/third-round-of-fta-talks-between-india-and-israel-concludes-successfully/"
     }
   },
   {
