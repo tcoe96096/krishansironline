@@ -12,6 +12,9 @@ import android.graphics.drawable.AnimatedImageDrawable
 import android.graphics.drawable.Animatable2
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import androidx.annotation.WorkerThread
 import android.util.Log
 import android.view.Gravity
 import android.view.Surface
@@ -36,6 +39,12 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
     private var backupActive = false
     private var frameCount = 0
     private val backupDeadline = Runnable { markVideoDone() }
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val decodeDeadline = Runnable {
+        Log.w("KSOLStartup", "Animated backup decode timed out")
+        logo.visibility = View.VISIBLE
+        markVideoDone()
+    }
     private val progress = ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal)
     private val caption = TextView(context)
     private var player: MediaPlayer? = null
@@ -76,7 +85,7 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
             logo.bringToFront()
             video.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
                 override fun onSurfaceTextureAvailable(texture: SurfaceTexture, width: Int, height: Int) {
-                    if (finished || finishing || videoDone) return
+                    if (finished || finishing || videoDone || backupActive) return
                     try {
                         surface = Surface(texture)
                         val p = MediaPlayer()
@@ -189,42 +198,73 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
         removeCallbacks(playbackDeadline)
         releaseMedia()
         video.alpha = 0f
-        if (Build.VERSION.SDK_INT >= 28 && startAnimatedBackup()) return
+        if (Build.VERSION.SDK_INT >= 28) {
+            startAnimatedBackup()
+            return
+        }
         Log.w("KSOLStartup", "Animated backup unavailable; using launcher")
         logo.visibility = View.VISIBLE
         markVideoDone()
     }
 
-    // Decoder-independent animation derived from the same approved video.
+    // ImageDecoder is a worker-thread API. Only attach/start the result on the UI thread.
     @android.annotation.TargetApi(28)
-    private fun startAnimatedBackup(): Boolean = try {
-        val drawable = ImageDecoder.decodeDrawable(
-            ImageDecoder.createSource(resources, R.raw.ksol_classroom_motion)
-        ) as AnimatedImageDrawable
-        animatedBackup = drawable
-        drawable.repeatCount = 0
-        drawable.registerAnimationCallback(object : Animatable2.AnimationCallback() {
-            override fun onAnimationEnd(drawable: Drawable?) {
-                Log.i("KSOLStartup", "Animated backup completed")
-                markVideoDone()
+    private fun startAnimatedBackup() {
+        postDelayed(decodeDeadline, 5000L)
+        object : Thread("KSOL-intro-decode") {
+            @WorkerThread
+            override fun run() {
+                val decoded = runCatching {
+                    ImageDecoder.decodeDrawable(
+                        ImageDecoder.createSource(resources, R.raw.ksol_classroom_motion)
+                    ) as AnimatedImageDrawable
+                }
+                mainHandler.post {
+                    removeCallbacks(decodeDeadline)
+                    if (finished || videoDone || !backupActive) return@post
+                    decoded.fold(
+                        onSuccess = { attachAnimatedBackup(it) },
+                        onFailure = {
+                            Log.w("KSOLStartup", "Animated backup decode failed", it)
+                            logo.visibility = View.VISIBLE
+                            markVideoDone()
+                        }
+                    )
+                }
             }
-        })
-        motion.setImageDrawable(drawable)
-        motion.visibility = View.VISIBLE
-        logo.visibility = View.INVISIBLE
-        drawable.start()
-        Log.i("KSOLStartup", "Animated backup started")
-        postDelayed(backupDeadline, 12000L)
-        true
-    } catch (e: Exception) {
-        Log.w("KSOLStartup", "Animated backup failed", e)
-        motion.visibility = View.INVISIBLE
-        false
+        }.start()
+    }
+
+    @android.annotation.TargetApi(28)
+    private fun attachAnimatedBackup(drawable: AnimatedImageDrawable) {
+        try {
+            animatedBackup = drawable
+            drawable.repeatCount = 0
+            drawable.registerAnimationCallback(object : Animatable2.AnimationCallback() {
+                override fun onAnimationEnd(drawable: Drawable?) {
+                    Log.i("KSOLStartup", "Animated backup completed")
+                    markVideoDone()
+                }
+            })
+            motion.setImageDrawable(drawable)
+            motion.visibility = View.VISIBLE
+            logo.visibility = View.INVISIBLE
+            drawable.start()
+            Log.i("KSOLStartup", "Animated backup started")
+            postDelayed(backupDeadline, 12000L)
+        } catch (e: Exception) {
+            Log.w("KSOLStartup", "Animated backup start failed", e)
+            stopAnimatedBackup()
+            motion.visibility = View.INVISIBLE
+            logo.visibility = View.VISIBLE
+            markVideoDone()
+        }
     }
 
     private fun markVideoDone() {
         if (finished || videoDone) return
         videoDone = true
+        removeCallbacks(decodeDeadline)
         removeCallbacks(backupDeadline)
         removeCallbacks(firstFrameDeadline)
         removeCallbacks(playbackDeadline)
@@ -266,6 +306,8 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
     fun dispose() {
         if (finished) return
         finished = true
+        removeCallbacks(decodeDeadline)
+        mainHandler.removeCallbacksAndMessages(null)
         removeCallbacks(backupDeadline)
         if (Build.VERSION.SDK_INT >= 28) stopAnimatedBackup()
         removeCallbacks(firstFrameDeadline)
