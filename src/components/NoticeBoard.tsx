@@ -407,7 +407,7 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
 
   return (
     <section className="relative isolate w-full overflow-hidden border-b border-slate-200 bg-white py-2 sm:py-3">
-      <div className="relative grid w-full min-w-0 grid-cols-1 gap-0 divide-y divide-slate-200 bg-white md:grid-cols-2 md:items-stretch md:divide-y-0 lg:h-[clamp(340px,29vw,460px)] lg:grid-cols-[minmax(0,26fr)_minmax(0,26fr)_minmax(0,48fr)]">
+      <div className="relative mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 gap-0 divide-y divide-slate-200 bg-white md:grid-cols-2 md:items-stretch md:divide-y-0 lg:h-[calc(min(27vw,21.6rem)_+_28px)] lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[minmax(0,26fr)_minmax(0,26fr)_minmax(0,48fr)]">
 
           <section aria-labelledby="announcements-heading" className="flex min-h-0 min-w-0 flex-col overflow-hidden px-2 py-1 sm:px-3 md:border-r md:border-slate-200">
             <header className="flex min-h-12 shrink-0 items-center gap-2 rounded-sm border-b-2 border-orange-400 bg-[#4c117e] px-2 py-2 text-white">
