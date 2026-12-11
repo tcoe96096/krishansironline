@@ -1,0 +1,29 @@
+{
+  "checkedAt": null,
+  "items": [
+    {
+      "exam": "ctet",
+      "title": "CTET December 2026 — Admit Card",
+      "hi": "CTET दिसंबर 2026 — प्रवेश पत्र",
+      "url": "https://ctet.nic.in/admit-card-ctet-dec-2026-link1/",
+      "date": "2026-12-09",
+      "authority": "CBSE"
+    },
+    {
+      "exam": "ctet",
+      "title": "CTET December 2026 — Examination instructions",
+      "hi": "CTET दिसंबर 2026 — परीक्षा निर्देश",
+      "url": "https://ctet.nic.in/press-release-dos-and-donts-for-candidates-for-ctet-dec-2026/",
+      "date": "2026-12-06",
+      "authority": "CBSE"
+    },
+    {
+      "exam": "ugc-net",
+      "title": "UGC NET December 2026 — Application correction notice",
+      "hi": "UGC NET दिसंबर 2026 — आवेदन सुधार सूचना",
+      "url": "https://ugcnet.nta.nic.in/document-category/public-notices-2026/",
+      "date": null,
+      "authority": "NTA"
+    }
+  ]
+}
