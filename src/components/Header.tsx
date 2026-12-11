@@ -156,7 +156,8 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
       </div>
     </div>;
   };
-  return <header ref={headerRef} onFocusCapture={()=>setHeaderHiddenOnScroll(false)} className={'sticky top-0 z-40 bg-[#36075f] shadow-sm transition-transform duration-[150ms] ease-out motion-reduce:transition-none '+(headerHiddenOnScroll&&!openMenu?'-translate-y-full':'translate-y-0')}>
+  const showFloatingLanguage=headerHiddenOnScroll&&!openMenu;
+  return <><header ref={headerRef} onFocusCapture={()=>setHeaderHiddenOnScroll(false)} className={'sticky top-0 z-40 bg-[#36075f] shadow-sm transition-transform duration-[150ms] ease-out motion-reduce:transition-none '+(headerHiddenOnScroll&&!openMenu?'-translate-y-full':'translate-y-0')}>
     <div className="bg-[#210638] px-2 py-0.5 text-center text-[10px] font-semibold leading-4 text-white sm:text-xs">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-1.5"><span className="font-extrabold text-[#ffab55] motion-safe:animate-pulse">{en?'WELCOME FREE ONLINE EDUCATION':'स्वागत है • निःशुल्क ऑनलाइन शिक्षा'}</span><span className="font-semibold text-white">{en?'• Classes 6–12 • Competitive Exams':'• कक्षा 6–12 • प्रतियोगी परीक्षाएँ'}</span></div>
     </div>
@@ -202,5 +203,10 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
       </div>
       {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#6d3499] bg-[#35075f] p-2 lg:hidden">{navLinks.map(item=>item.id==='classes'||item.id==='exams'||item.id==='affairs'||item.id==='about'||item.id==='support'?renderNavSelect(item.id,true):<a key={item.id} href={publicNavHref(item.id)} aria-current={navActive(item.id)?'page':undefined} onClick={event=>handlePublicLink(event,item.id)} className={navClass(item.id)+' justify-start '+(navActive(item.id)?'':'bg-[#481477]')}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</a>)}<a href={facultyEntry} target="_blank" rel="noopener noreferrer" onClick={closeMenus} className="flex min-h-10 items-center gap-2 rounded-md border border-white/50 bg-[#481477] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</a></div>}
     </nav>
-  </header>;
+  </header>
+    {/* Keep the compact switch outside the transformed masthead so it stays viewport-fixed. */}
+    <div role="group" aria-label={en?'Select language':'भाषा चुनें'} aria-hidden={!showFloatingLanguage} className={'fixed right-[max(8px,env(safe-area-inset-right))] top-[max(8px,env(safe-area-inset-top))] z-[39] flex h-7 w-[68px] items-center rounded-full border border-[#d9c5ef] bg-[#f1e9fa]/95 p-[2px] shadow-md backdrop-blur-sm transition-[opacity,transform,visibility] duration-150 motion-reduce:transition-none sm:h-[30px] sm:w-[76px] print:hidden [body.exam-mode-active_&]:hidden '+(showFloatingLanguage?'visible translate-y-0 opacity-100 delay-150 motion-reduce:delay-0':'invisible -translate-y-1 opacity-0 pointer-events-none')}>
+      {([['hi','हि','हिन्दी'],['en','EN','English']] as const).map(([code,label,fullLabel])=><button key={code} type="button" tabIndex={showFloatingLanguage?0:-1} lang={code} aria-label={fullLabel} aria-pressed={language===code} onClick={()=>{if(language!==code)toggleLanguage();}} className={'flex h-full min-w-0 flex-1 items-center justify-center rounded-full text-xs font-bold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#c44708] '+(language===code?'bg-[#6325a3] text-white':'text-[#6325a3] hover:bg-white')}>{label}</button>)}
+    </div>
+  </>;
 };
