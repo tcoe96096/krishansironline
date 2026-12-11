@@ -172,7 +172,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const focusedTestId = initialTestId && dismissedLink !== initialTestId ? initialTestId : undefined;
   useEffect(() => { setDismissedLink(undefined); }, [initialTestId]);
   const [testClassFilter, setTestClassFilter] = useState(initialClassFilter || 'all');
-  const [catalogueScope, setCatalogueScope] = useState<'my' | 'all'>('my');
+  const [catalogueScope, setCatalogueScope] = useState<'my' | 'all'>('all');
   const [testChapterFilter, setTestChapterFilter] = useState('all');
   const [catalogueSort, setCatalogueSort] = useState('class');
   const [cataloguePage, setCataloguePage] = useState(1);
@@ -182,10 +182,10 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const [testSubjectFilter, setTestSubjectFilter] = useState('all');
   const [catalogueLoading, setCatalogueLoading] = useState(true);
   const [catalogueError, setCatalogueError] = useState('');
-  // Authenticated students see only tests published for their canonical profile class.
+  // Registered category is a preference, not a test access restriction.
   // Only database-published tests are exposed in the portal. Legacy local question
   // banks contain answer keys and must never be bundled into this student-facing route.
-  const eligibleForTest=(test:OnlineTest)=>{
+  const matchesPreferredCategory=(test:OnlineTest)=>{
     if(!profile)return false;
     if(test.audienceType==='competitive'){
       const targets=[profile.target_exam,...(profile.additional_target_exams||[])].filter(Boolean).map(x=>String(x).trim().toLowerCase());
@@ -193,9 +193,10 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     }
     return (!profile.learner_type||profile.learner_type==='school')&&String(profile.class_level)===String(test.classLevel);
   };
+  const eligibleForTest=(test:OnlineTest)=>!!user&&!!profile&&profile.user_id===user.id&&databaseTests.some(t=>t.id===test.id);
   const catalogueGroup=(test:OnlineTest)=>test.audienceType==='competitive'?'Exam: '+(test.targetExam||'Competitive'):String(test.classLevel);
   const availableTests = user && profile
-    ? databaseTests.filter(eligibleForTest)
+    ? databaseTests.filter(matchesPreferredCategory)
     : databaseTests;
   const myClassScope = !!user && !!profile && catalogueScope === 'my';
   const catalogueBase = focusedTestId ? databaseTests.filter(test => test.id === focusedTestId) : myClassScope ? availableTests : databaseTests;
@@ -226,7 +227,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   useEffect(() => {
     setTestClassFilter(initialClassFilter || 'all');
     setTestSubjectFilter('all'); setTestChapterFilter('all'); setCataloguePage(1);
-    setCatalogueScope(initialClassFilter ? 'all' : 'my');
+    setCatalogueScope('all');
   }, [initialClassFilter]);
   useEffect(() => {
     setTestSubjectFilter('all'); setTestChapterFilter('all'); setCataloguePage(1);
@@ -429,20 +430,20 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
 
   // Keep the selected assessment inside the authenticated student's published class catalogue.
   useEffect(() => {
-    if (!catalogueLoading && user && profile && availableTests.length > 0 &&
-        !availableTests.some((test) => test.id === selectedTest.id)) {
-      setSelectedTest(availableTests[0]);
+    if (!catalogueLoading && user && profile && databaseTests.length > 0 &&
+        !databaseTests.some((test) => test.id === selectedTest.id)) {
+      setSelectedTest(databaseTests[0]);
     }
   }, [catalogueLoading, user?.id, profile?.class_level, databaseTests, selectedTest.id]);
 
   // Deep links from Student Dashboard / Mock Test Series select the requested published test.
-  // Authenticated students are still restricted to their profile class via availableTests.
+  // Published tests in every category may be opened via deep link.
   useEffect(() => {
     if (!initialTestId) { appliedDeepLink.current = ''; return; }
     if (catalogueLoading || authLoading || profileLoading || isTestActive || restoredSession || catalogueStartIntent || pendingGuestTest || catalogueStartGuard.current) return;
     const linkKey = (user?.id || 'visitor') + ':' + initialTestId;
     if (appliedDeepLink.current === linkKey) return;
-    const match = availableTests.find((test) => test.id === initialTestId);
+    const match = databaseTests.find((test) => test.id === initialTestId);
     if (match) {
       appliedDeepLink.current = linkKey;
       if (selectedTest.id !== match.id) setSelectedTest(match);
@@ -685,8 +686,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
       return;
     }
     const competitive=profile.learner_type==='competitive';
-    const studentClass = competitive?(profile.target_exam||'Competitive'):`${profile.class_level}th`;
-    if (!profile.student_name.trim() || (competitive?!profile.target_exam:((!!profile.learner_type&&profile.learner_type!=='school')||!['6th', '7th', '8th', '9th', '10th', '11th', '12th'].includes(studentClass)))) {
+    const studentClass = competitive?(profile.target_exam||'Competitive'):profile.class_level?`${profile.class_level}th`:profile.course||profile.learning_interest||'General learner';
+    if (!profile.student_name.trim()) {
       setStudentDetails(null);
       setIsTestActive(false);
       setLoginError('आपके विद्यार्थी प्रोफाइल का विवरण अधूरा है। कृपया स्कूल प्रशासन से संपर्क करें।');
@@ -712,7 +713,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
       return;
     }
     if (!eligibleForTest(selectedTest)) {
-      setLoginError('यह टेस्ट आपके खाते की कक्षा या लक्षित परीक्षा के लिए निर्धारित नहीं है।');
+      setLoginError('यह प्रकाशित टेस्ट उपलब्ध नहीं है।');
       return;
     }
     try {
@@ -833,7 +834,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     if (!pendingGuestTest || loginOutcome.sequence <= pendingGuestTest.requestedAt) return;
     if (loginOutcome.outcome === 'cancel') { setPendingGuestTest(null); return; }
     if (!user || authLoading || profileLoading || catalogueLoading || !profile || profile.user_id !== user.id) return;
-    if (!studentDetails && profile.student_name?.trim() && (profile.learner_type==='competitive'?!!profile.target_exam:(!profile.learner_type||profile.learner_type==='school')&&['6','7','8','9','10','11','12'].includes(String(profile.class_level)))) return;
+    if (!studentDetails && profile.student_name?.trim()) return;
     const test = databaseTests.find(row => row.id === pendingGuestTest.id);
     setPendingGuestTest(null);
     if (test && !catalogueError) openCatalogueStart(test);
@@ -1248,7 +1249,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="truncate text-sm font-bold text-slate-900">{studentDetails.studentName}</span>
-                  <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-800">{profile?.learner_type==='competitive'?(catalogueEn?'Exam ':'परीक्षा '):'Class '}{selectedTest.audienceType==='competitive'?examTargetLabel(selectedTest.targetExam||studentDetails.studentClass):studentDetails.studentClass}</span>
+                  <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-800">{selectedTest.audienceType==='competitive'?(catalogueEn?'Exam ':'परीक्षा '):(catalogueEn?'Class ':'कक्षा ')}{selectedTest.audienceType==='competitive'?examTargetLabel(selectedTest.targetExam||'Competitive'):selectedTest.classLevel}</span>
                   <span className="text-[11px] font-medium text-slate-500">Roll No. <span className="font-mono font-bold text-slate-700">{studentDetails.rollNo}</span></span>
                 </div>
                 <p className="mt-0.5 text-xs font-semibold text-slate-600 break-words">{questionLang === 'en' ? selectedTest.title.en : selectedTest.title.hi}</p>
@@ -1895,7 +1896,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               {/* Student details line */}
               <div className="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1">
                 <p>
-                  <b>विद्यार्थी:</b> {studentDetails.studentName} | <b>{profile?.learner_type==='competitive'?'परीक्षा:':'कक्षा:'}</b> {selectedTest.audienceType==='competitive'?examTargetLabel(selectedTest.targetExam||studentDetails.studentClass):studentDetails.studentClass}{selectedTest.audienceType!=='competitive'&&<> | <b>रोल नंबर:</b> {studentDetails.rollNo}</>}
+                  <b>विद्यार्थी:</b> {studentDetails.studentName} | <b>{selectedTest.audienceType==='competitive'?'परीक्षा:':'कक्षा:'}</b> {selectedTest.audienceType==='competitive'?examTargetLabel(selectedTest.targetExam||'Competitive'):selectedTest.classLevel}{selectedTest.audienceType!=='competitive'&&<> | <b>रोल नंबर:</b> {studentDetails.rollNo}</>}
                 </p>
                 <p>
                   <b>मोबाइल:</b> {studentDetails.mobile} | <b>विद्यालय:</b> {studentDetails.school}
