@@ -73,10 +73,13 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
         ResultResponse.Unavailable -> Text("Result history could not be verified. Refresh to retry.")
         is ResultResponse.Ok -> {
             if(result.value.isEmpty()) Text("No results on this page.")
-            result.value.forEach { attempt ->
+            Text("Results by examination category", style = MaterialTheme.typography.titleMedium)
+            result.value.groupBy { it.category?.trim()?.lowercase() ?: "unknown:"+it.testId }.values.forEach { group ->
+                Text(group.first().category ?: "Category unavailable", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                group.forEach { attempt ->
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Examination: "+attempt.testId, style = MaterialTheme.typography.titleMedium)
+                        Text(attempt.title ?: attempt.testId, style = MaterialTheme.typography.titleMedium)
                         Text(attempt.startedAt, style = MaterialTheme.typography.bodySmall)
                         Text(when(attempt.status) {
                             "submitted" -> "Submitted"
@@ -93,6 +96,7 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
                         }
                     }
                 }
+            }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 TextButton(onClick = { offset -= 50 }, enabled = offset >= 50) { Text("Previous page") }
@@ -188,7 +192,7 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
             Column(Modifier.fillMaxSize().safeDrawingPadding().padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Official scorecard", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    Text(attempt.category?.let { "Official scorecard · $it" } ?: "Official scorecard", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                     TextButton(onClick = close, enabled = !busy) { Text("Close") }
                 }
                 when(val status = version) {
