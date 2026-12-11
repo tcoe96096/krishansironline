@@ -93,31 +93,42 @@ const AffairsLoading=({en}:{en:boolean})=>{
 
 const HTET_MISSION_ID = 'htet-2026-common-mock-test-01';
 const HTET_MISSION_LINK = '/online-tests/?exam=HTET&testId=' + HTET_MISSION_ID;
-function HtetMissionCard({ en, logo, posterImage }: {en:boolean;logo:string|null;posterImage:unknown}) {
- const [published,setPublished] = useState(false);
+const HTET_SERIES_LINK = '/all-exams/?exam=htet#htet-mission-success';
+type HtetSeriesTest = { id:string; title:{en?:string;hi?:string}; total_marks:number; duration_minutes:number; chapter:string };
+function HtetMissionCard({ en, logo, posterImage, showTests=false }: {en:boolean;logo:string|null;posterImage:unknown;showTests?:boolean}) {
+ const [seriesTests,setSeriesTests] = useState<HtetSeriesTest[]>([]);
+ const [loaded,setLoaded] = useState(false);
+ const published=seriesTests.some(t=>t.id===HTET_MISSION_ID);
  const [qr,setQr] = useState('');
  const poster=isSlideImage(posterImage)?posterImage:undefined;
  useEffect(()=>{
    let active=true;
-   void Promise.resolve().then(()=>requireSupabase().from('tests').select('id').eq('id',HTET_MISSION_ID).eq('is_published',true).maybeSingle()).then(({data,error})=>{if(active)setPublished(!error&&!!data);}).catch(()=>{if(active)setPublished(false);});
+   void Promise.resolve().then(()=>requireSupabase().from('tests').select('id,title,total_marks,duration_minutes,chapter').eq('audience_type','competitive').eq('target_exam','HTET').eq('is_published',true).like('chapter','HTET Mission Success 2026%').order('chapter',{ascending:true})).then(({data,error})=>{if(active){setSeriesTests(!error&&Array.isArray(data)?data as HtetSeriesTest[]:[]);setLoaded(!error);}}).catch(()=>{if(active)setLoaded(false);});
    void import('qrcode').then(m=>m.default.toDataURL('https://krishansir.online'+HTET_MISSION_LINK,{width:180,margin:4,errorCorrectionLevel:'M'})).then(value=>{if(active)setQr(value);}).catch(()=>{});
    return()=>{active=false;};
  },[]);
- const href=import.meta.env.BASE_URL.replace(/\/$/,'')+HTET_MISSION_LINK;
+ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+ const href=base+HTET_MISSION_LINK;
+ const seriesHref=base+HTET_SERIES_LINK;
  return <section id="htet-mission-success" aria-label="HTET Mission Success 2026" className="mx-auto w-full max-w-[420px] px-3 py-2 sm:px-2">
    <div className="overflow-hidden rounded-xl border border-red-200 bg-gradient-to-br from-red-950 via-red-700 to-orange-600 text-white shadow-md">
-     {poster?<a href={published?href:'#htet-mission-success'} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={en?'HTET Mission Success 2026':'HTET मिशन सक्सेस 2026'}><img src={poster} alt="HTET Mission Success 2026 – Mega Free Test Series" className="block aspect-[3/2] w-full bg-red-950 object-contain" loading="lazy" decoding="async"/></a>:
+     {poster?<a href={seriesHref} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={en?'HTET Mission Success 2026':'HTET मिशन सक्सेस 2026'}><img src={poster} alt="HTET Mission Success 2026 – Mega Free Test Series" className="block aspect-[3/2] w-full bg-red-950 object-contain" loading="lazy" decoding="async"/></a>:
        <div className="relative flex items-center gap-3 px-3 py-4">
         {logo&&<img src={logo} alt="Krishan Sir Online Learning" className="h-14 w-14 shrink-0 rounded-full bg-white object-contain ring-2 ring-amber-300" loading="lazy" decoding="async"/>}
         <div className="min-w-0 flex-1 text-center sm:text-left"><div className="text-xs font-bold uppercase tracking-wider text-amber-200">KRISHAN SIR ONLINE LEARNING</div><h2 className="mt-1 text-xl font-black tracking-tight text-white">HTET Mission Success 2026</h2><p className="mt-1 text-xs font-extrabold uppercase text-amber-300">Mega Free Test Series</p><p className="mt-1 text-xs sm:text-sm">PRT · TGT · PGT</p></div>
        </div>}
      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/20 bg-white/95 px-3 py-2 text-slate-900">
-       <div className="min-w-0 flex-1"><h3 className="text-sm font-black text-red-900 sm:text-base">{en?'Common Subjects – Mock Test 01':'सामान्य विषय – मॉडल टेस्ट 01'}</h3><p className="mt-1 text-xs font-semibold text-slate-700">90 {en?'questions':'प्रश्न'} · 90 {en?'marks':'अंक'} · 90 {en?'minutes':'मिनट'}</p><p className="mt-1 text-xs text-slate-600">{en?'Bilingual · Detailed solutions after final attempt':'द्विभाषी · अंतिम प्रयास के बाद विस्तृत समाधान'}</p></div>
+       <div className="min-w-0 flex-1"><h3 className="text-sm font-black text-red-900 sm:text-base">{en?'Common Subjects – Mock Test 01':'सामान्य विषय – मॉडल टेस्ट 01'}</h3><p className="mt-1 text-xs font-semibold text-slate-700">90 {en?'questions':'प्रश्न'} · 90 {en?'marks':'अंक'} · 90 {en?'minutes':'मिनट'}</p><p className="mt-1 text-xs text-slate-600">{en?'Bilingual · Detailed solutions after final attempt':'द्विभाषी · अंतिम प्रयास के बाद विस्तृत समाधान'}</p>{!showTests&&<a className="mt-1 inline-block text-xs font-bold text-red-800 underline" href={seriesHref}>{en?'View all series tests':'सीरीज़ के सभी टेस्ट देखें'}</a>}</div>
        <div className="flex items-center gap-2">
         {qr&&<img src={qr} alt={en?'Scan QR to open HTET Mock Test 01':'HTET मॉडल टेस्ट 01 खोलने का QR कोड'} width={76} height={76} className="h-[76px] w-[76px] rounded border border-slate-200 bg-white" decoding="async"/>}
         {published?<a href={href} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-red-700 px-4 py-2 text-sm font-bold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-900">{en?'Start Test':'टेस्ट शुरू करें'}</a>:<span className="rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900">{en?'Coming soon':'शीघ्र उपलब्ध'}</span>}
        </div>
      </div>
+     {showTests&&<div className="space-y-2 border-t border-red-100 bg-white p-3 text-slate-900">
+       <h3 className="text-sm font-bold text-red-950">{en?'All series tests':'सीरीज़ के सभी टेस्ट'}</h3>
+       {seriesTests.map(t=><a key={t.id} href={base+'/online-tests/?'+new URLSearchParams({exam:'HTET',testId:t.id}).toString()} className="flex items-center justify-between gap-2 rounded-lg border border-red-100 px-3 py-2 text-xs hover:bg-red-50"><span className="min-w-0"><b className="block break-words">{(en?t.title?.en:t.title?.hi)||t.title?.en||t.id}</b><span className="text-slate-500">{t.total_marks} {en?'marks':'अंक'} · {t.duration_minutes} {en?'min':'मिनट'}</span></span><ArrowRight className="h-4 w-4 shrink-0 text-red-800"/></a>)}
+       {loaded&&seriesTests.length===0&&<p className="text-xs text-slate-500">{en?'Tests will appear here after publication.':'प्रकाशित होने पर टेस्ट यहाँ दिखाई देंगे।'}</p>}
+     </div>}
    </div>
  </section>;
 }
@@ -1096,7 +1107,7 @@ const MainApp: React.FC = () => {
         )}
 
         {/* ==================== PAGE 3: ONLINE TESTS (ऑनलाइन टेस्ट) ==================== */}
-        {activePage === 'exams' && <>{String(selectedExam).toLowerCase()==='htet'&&<HtetMissionCard en={language==='en'} logo={siteLogo} posterImage={publishedConfig?.hero?.htetMissionPoster} />}<CompetitiveExamPage key={selectedExam} examId={selectedExam} language={language} onNavigate={navigateTo} catalog={publicExams.catalog} loading={publicExams.loading} error={publicExams.error} /></>}
+        {activePage === 'exams' && <>{String(selectedExam).toLowerCase()==='htet'&&<HtetMissionCard en={language==='en'} logo={siteLogo} posterImage={publishedConfig?.hero?.htetMissionPoster} showTests />}<CompetitiveExamPage key={selectedExam} examId={selectedExam} language={language} onNavigate={navigateTo} catalog={publicExams.catalog} loading={publicExams.loading} error={publicExams.error} /></>}
 
         {activePage === 'tests' && (
           <div>
