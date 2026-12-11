@@ -231,6 +231,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const testChapterOptions = [...new Set(subjectTests.map(test => test.chapter).filter(Boolean))].sort();
   const competitiveTests = filteredTests.filter(test=>test.audienceType==='competitive');
   const schoolTests = filteredTests.filter(test=>test.audienceType!=='competitive');
+  const visibleMobileCatalogue = competitiveTests.length===0&&schoolTests.length>0?'school':schoolTests.length===0&&competitiveTests.length>0?'competitive':mobileCatalogue;
   const resetPages = () => { setCompetitivePage(1); setSchoolPage(1); };
   const resetGroups = () => { setCompetitiveGroup('all'); setSchoolGroup('all'); resetPages(); };
   const resetCatalogueFilters = () => {
@@ -1184,7 +1185,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
           </div>
           {catalogueActionMessage && <p role="alert" className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-900">{catalogueActionMessage}</p>}
           {!focusedTestId && <div className="mb-2 flex rounded-lg bg-violet-100 p-1 lg:hidden" role="group" aria-label={catalogueEn?'Exam category':'परीक्षा श्रेणी'}>
-            {(['competitive','school'] as const).map(kind=><button key={kind} type="button" aria-pressed={mobileCatalogue===kind} onClick={()=>setMobileCatalogue(kind)} className={'flex-1 rounded-md px-2 py-2 text-xs font-bold '+(mobileCatalogue===kind?'bg-violet-900 text-white shadow-sm':'text-violet-900')}>{kind==='competitive'?(catalogueEn?'Competitive':'प्रतियोगी परीक्षा'):(catalogueEn?'School':'स्कूल टेस्ट')}</button>)}
+            {(['competitive','school'] as const).map(kind=><button key={kind} type="button" aria-pressed={visibleMobileCatalogue===kind} onClick={()=>setMobileCatalogue(kind)} className={'flex-1 rounded-md px-2 py-2 text-xs font-bold '+(visibleMobileCatalogue===kind?'bg-violet-900 text-white shadow-sm':'text-violet-900')}>{kind==='competitive'?(catalogueEn?'Competitive':'प्रतियोगी परीक्षा'):(catalogueEn?'School':'स्कूल टेस्ट')}</button>)}
           </div>}
           <div className={'grid min-w-0 items-stretch gap-3 '+(focusedTestId?'grid-cols-1':'grid-cols-1 lg:grid-cols-2')}>
           {(['competitive','school'] as const).map(kind=>{
@@ -1197,20 +1198,9 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
             const page=Math.min(competitive?competitivePage:schoolPage,pageCount);
             const setPage=competitive?setCompetitivePage:setSchoolPage;
             const pageRows=rows.slice((page-1)*cataloguePageSize,page*cataloguePageSize);
-            if(focusedTestId&&!rows.length)return null;
-            return <section key={kind} aria-label={competitive?(catalogueEn?'Competitive exams':'प्रतियोगी परीक्षाएँ'):(catalogueEn?'School tests':'स्कूल टेस्ट')} className={'min-w-0 overflow-hidden rounded-xl border bg-white flex-col '+(competitive?'border-violet-200 ':'border-orange-200 ')+(focusedTestId||mobileCatalogue===kind?'flex':'hidden lg:flex')}>
-              <header className={'flex items-center gap-3 px-3 py-2.5 text-white shadow-sm '+(competitive?'bg-gradient-to-r from-violet-950 via-purple-900 to-violet-700':'bg-gradient-to-r from-orange-900 via-orange-700 to-orange-600')}>
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/15 shadow-[0_4px_0_rgba(0,0,0,.24),inset_0_1px_2px_rgba(255,255,255,.35)]">{competitive?<Trophy className="h-6 w-6 text-amber-200" aria-hidden="true"/>:<BookOpen className="h-6 w-6 text-orange-100" aria-hidden="true"/>}</div>
-                <div className="min-w-0 flex-1"><h2 className="text-sm font-extrabold sm:text-base">{competitive?(catalogueEn?'Competitive Exams':'प्रतियोगी परीक्षाएँ'):(catalogueEn?'School Tests':'स्कूल टेस्ट')}</h2><p className="text-[11px] text-white/85">{catalogueEn?'Digital exam studio':'डिजिटल परीक्षा स्टूडियो'}</p></div>
-                <span className="text-xs font-bold tabular-nums">{rows.length} {catalogueEn?'tests':'टेस्ट'}</span>
-              </header>
-              {!focusedTestId && <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-3 py-2">
-                <select aria-label={competitive?(catalogueEn?'Competitive exam filter':'प्रतियोगी परीक्षा फ़िल्टर'):(catalogueEn?'School class filter':'स्कूल कक्षा फ़िल्टर')} value={group} onChange={e=>{(competitive?setCompetitiveGroup:setSchoolGroup)(e.target.value);setPage(1);}} className="min-w-0 max-w-[70%] rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700"><option value="all">{competitive?(catalogueEn?'All exams':'सभी परीक्षाएँ'):(catalogueEn?'All classes':'सभी कक्षाएँ')}</option>{options.map(option=><option key={option} value={option}>{competitive?examTargetLabel(option.slice(6)):(catalogueEn?'Class ':'कक्षा ')+option}</option>)}</select>
-                <span className="whitespace-nowrap text-[11px] text-slate-500">{catalogueSort==='latest'?(catalogueEn?'Newest first ↓':'नवीनतम पहले ↓'):(catalogueEn?'Filtered list':'चयनित सूची')}</span>
-              </div>}
-              <div className="min-h-0 flex-1 divide-y divide-slate-100 lg:max-h-[70vh] lg:overflow-y-auto">
-              {!catalogueLoading&&!rows.length&&<p className="px-3 py-6 text-center text-xs text-slate-500">{catalogueEn?'No matching tests':'कोई टेस्ट उपलब्ध नहीं'}</p>}
-              {pageRows.map((test) => {
+            const missionRows=pageRows.filter(isHtetMissionTest);
+            const renderRow=(test:CatalogueTest)=>{
+
               const isSelected = selectedTest.id === test.id;
               const missionTest = isHtetMissionTest(test);
               const age=Date.now()-newestTime(test);
@@ -1260,7 +1250,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                   <p className="mt-1 flex flex-wrap gap-x-2 text-[11px] font-semibold text-slate-600"><span>{test.questions.length} {catalogueEn?'questions':'प्रश्न'}</span><span>· {test.totalMarks} {catalogueEn?'marks':'अंक'}</span><span>· {test.durationMinutes} {catalogueEn?'min':'मिनट'}</span></p>
                   </div>
                   <span className={'mt-1 flex min-h-9 shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-bold '+(competitive?'bg-violet-100 text-violet-900 group-hover:bg-violet-200':'bg-orange-100 text-orange-900 group-hover:bg-orange-200')}>
-                    <span className="sr-only">{starting?(catalogueEn?'Opening…':'खुल रहा है…'):actionLabel}</span>
+                    <span className="text-[10px]">{starting?'…':!canStart?(catalogueEn?'Locked':'बंद'):resumable?(catalogueEn?'Resume':'जारी रखें'):needsRegistration?(catalogueEn?'Sign up':'पंजीकरण'):(catalogueEn?'Start':'शुरू करें')}</span>
                     {canStart?<Play className="h-4 w-4" aria-hidden="true"/>:<Lock className="h-4 w-4" aria-hidden="true"/>}
                   </span>
                   </button>
@@ -1278,7 +1268,21 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                   {isSelected && loginError && !exhausted && <p role="alert" className="mx-3 mb-3 text-xs font-semibold text-rose-700">{displayLoginError}</p>}
                 </article>
               );
-            })}
+            };
+            if(focusedTestId&&!rows.length)return null;
+            return <section key={kind} aria-label={competitive?(catalogueEn?'Competitive exams':'प्रतियोगी परीक्षाएँ'):(catalogueEn?'School tests':'स्कूल टेस्ट')} className={'min-w-0 overflow-hidden rounded-xl border bg-white flex-col '+(competitive?'border-violet-200 ':'border-orange-200 ')+(focusedTestId||visibleMobileCatalogue===kind?'flex':'hidden lg:flex')}>
+              <header className={'flex items-center gap-3 px-3 py-2.5 text-white shadow-sm '+(competitive?'bg-gradient-to-r from-violet-950 via-purple-900 to-violet-700':'bg-gradient-to-r from-orange-900 via-orange-700 to-orange-600')}>
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/15 shadow-[0_4px_0_rgba(0,0,0,.24),inset_0_1px_2px_rgba(255,255,255,.35)]">{competitive?<Trophy className="h-6 w-6 text-amber-200" aria-hidden="true"/>:<BookOpen className="h-6 w-6 text-orange-100" aria-hidden="true"/>}</div>
+                <div className="min-w-0 flex-1"><h2 className="text-sm font-extrabold sm:text-base">{competitive?(catalogueEn?'Competitive Exams':'प्रतियोगी परीक्षाएँ'):(catalogueEn?'School Tests':'स्कूल टेस्ट')}</h2><p className="text-[11px] text-white/85">{catalogueEn?'Digital exam studio':'डिजिटल परीक्षा स्टूडियो'}</p></div>
+                <span className="text-xs font-bold tabular-nums">{rows.length} {catalogueEn?'tests':'टेस्ट'}</span>
+              </header>
+              {!focusedTestId && <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-3 py-2">
+                <select aria-label={competitive?(catalogueEn?'Competitive exam filter':'प्रतियोगी परीक्षा फ़िल्टर'):(catalogueEn?'School class filter':'स्कूल कक्षा फ़िल्टर')} value={group} onChange={e=>{(competitive?setCompetitiveGroup:setSchoolGroup)(e.target.value);setPage(1);}} className="min-w-0 max-w-[70%] rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700"><option value="all">{competitive?(catalogueEn?'All exams':'सभी परीक्षाएँ'):(catalogueEn?'All classes':'सभी कक्षाएँ')}</option>{options.map(option=><option key={option} value={option}>{competitive?examTargetLabel(option.slice(6)):(catalogueEn?'Class ':'कक्षा ')+option}</option>)}</select>
+                <span className="whitespace-nowrap text-[11px] text-slate-500">{catalogueSort==='latest'?(catalogueEn?'Newest first ↓':'नवीनतम पहले ↓'):(catalogueEn?'Filtered list':'चयनित सूची')}</span>
+              </div>}
+              <div className="min-h-0 flex-1 divide-y divide-slate-100 lg:max-h-[70vh] lg:overflow-y-auto">
+              {!catalogueLoading&&!rows.length&&<p className="px-3 py-6 text-center text-xs text-slate-500">{catalogueEn?'No matching tests':'कोई टेस्ट उपलब्ध नहीं'}</p>}
+              {pageRows.map(test=>!focusedTestId&&missionRows.length>1&&isHtetMissionTest(test)?test.id===missionRows[0].id?<details key="htet-mission-series" className="bg-white" open><summary className="cursor-pointer bg-violet-50 px-3 py-2 text-xs font-bold text-violet-900">HTET Mission Success 2026 · {missionRows.length} {catalogueEn?'tests':'टेस्ट'}</summary><div className="divide-y divide-slate-100">{missionRows.map(renderRow)}</div></details>:null:renderRow(test))}
               </div>
               {pageCount>1&&<nav className="flex items-center justify-between gap-2 border-t border-slate-100 px-3 py-2 text-xs" aria-label={catalogueEn?'Test list pages':'टेस्ट सूची पृष्ठ'}><button type="button" disabled={page===1} onClick={()=>setPage(page-1)} className="font-bold text-violet-800 disabled:opacity-40">{catalogueEn?'Previous':'पिछला'}</button><span>{page} / {pageCount}</span><button type="button" disabled={page===pageCount} onClick={()=>setPage(page+1)} className="font-bold text-violet-800 disabled:opacity-40">{catalogueEn?'Next':'अगला'}</button></nav>}
             </section>;
