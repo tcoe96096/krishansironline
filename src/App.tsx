@@ -12,7 +12,6 @@ import { useAuth } from './context/AuthContext';
 import { Hero } from './components/Hero';
 import { isSlideImage } from './services/homeSlider';
 import { requireSupabase } from './lib/supabase';
-import { OriginalWelcomeFrame } from './components/OriginalWelcomeFrame';
 import { NoticeBoard } from './components/NoticeBoard';
 import { QuickAccessCards } from './components/QuickAccessCards';
 import { ClassSelector } from './components/ClassSelector';
@@ -933,181 +932,12 @@ const MainApp: React.FC = () => {
         {/* ==================== PAGE 1: HOME ==================== */}
         {activePage === 'home' && !publishedCustomPage && (
           <div className="space-y-0">
-            {/* Independent photo and poster carousel */}
+            <h1 className="sr-only">{language==='en'?'Krishan Sir Online Learning':'कृष्ण सर ऑनलाइन लर्निंग'}</h1>
             <Hero onNavigate={navigateTo} config={publishedConfig} configReady={publishedConfigReady} />
-
-            {/* Latest Announcements & Notice Board */}
-{homeSections.notices !== false && (
-            <div id="notices">
-              <NoticeBoard onNavigate={navigateTo} />
-            </div>
-
-
-            )}
-
-
-
-            {/* Competitive exam directory: one UGC NET entry on the homepage. */}
-            {homeSections.pathways !== false && (
-              <section className="relative isolate flex flex-col justify-center overflow-hidden border-b border-sky-200 bg-[#d9eafa] bg-cover bg-no-repeat bg-[position:center_65%] py-4 sm:py-5 lg:min-h-[clamp(390px,31vw,570px)]" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/competitive-career-pathways.webp")'}} aria-labelledby="home-competitive-heading">
-                <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-12 xl:px-20">
-                  <h2 id="home-competitive-heading" className="text-center text-xl font-extrabold tracking-tight text-[#123c67] font-display sm:text-3xl">
-                    {language==='en'?<>Explore <span className="text-[#173f85]">Competitive Exams</span></>:<>प्रतियोगी <span className="text-[#173f85]">परीक्षाएँ चुनें</span></>}
-                  </h2>
-                  <div className="mx-auto mt-3 grid max-w-5xl grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-3">
-                    {publicExams.catalog.filter((exam,index,catalog)=>!exam.id.startsWith('ugc-net')||index===catalog.findIndex(item=>item.id.startsWith('ugc-net'))).map(exam=>{
-                      const isNet=exam.id.startsWith('ugc-net');
-                      const appearance=exam.id==='htet'?{Icon:GraduationCap,tone:'bg-blue-700',ring:'bg-blue-100',name:'HTET',detail:'PRT / TGT / PGT',detailHi:'PRT / TGT / PGT'}:
-                        exam.id==='ctet'?{Icon:BookOpen,tone:'bg-teal-700',ring:'bg-teal-100',name:'CTET',detail:'Paper I & II',detailHi:'पेपर I एवं II'}:
-                        isNet?{Icon:Award,tone:'bg-violet-700',ring:'bg-violet-100',name:'UGC NET',detail:'',detailHi:''}:
-                        exam.id==='upsc-hpsc'?{Icon:Landmark,tone:'bg-orange-700',ring:'bg-orange-100',name:'UPSC / HPSC',detail:'General Studies',detailHi:'सामान्य अध्ययन'}:
-                        exam.id==='teacher-recruitment'?{Icon:UserRound,tone:'bg-sky-700',ring:'bg-sky-100',name:language==='en'?'Teacher Recruitment':'शिक्षक भर्ती',detail:'PRT / TGT / PGT',detailHi:'PRT / TGT / PGT'}:
-                        exam.id==='railways'?{Icon:TrainFront,tone:'bg-rose-700',ring:'bg-rose-100',name:language==='en'?'Railways':'रेलवे',detail:'RRB',detailHi:'RRB'}:
-                        exam.id==='ssc'?{Icon:ClipboardCheck,tone:'bg-cyan-700',ring:'bg-cyan-100',name:'SSC',detail:'CGL / CHSL / MTS',detailHi:'CGL / CHSL / MTS'}:
-                        exam.id==='state-pcs'?{Icon:Landmark,tone:'bg-emerald-700',ring:'bg-emerald-100',name:language==='en'?'State PCS':'राज्य PCS',detail:language==='en'?'State services':'राज्य सेवाएँ',detailHi:'राज्य सेवाएँ'}:
-                        exam.id==='banking'?{Icon:Wallet,tone:'bg-fuchsia-700',ring:'bg-fuchsia-100',name:language==='en'?'Banking':'बैंकिंग',detail:'IBPS / SBI',detailHi:'IBPS / SBI'}:
-                        exam.id==='haryana-cet'?{Icon:FileText,tone:'bg-amber-700',ring:'bg-amber-100',name:language==='en'?'Haryana CET':'हरियाणा CET',detail:'Group C / D',detailHi:'Group C / D'}:
-                        {Icon:BookOpen,tone:'bg-indigo-700',ring:'bg-indigo-100',name:language==='en'?exam.title:exam.hi,detail:'',detailHi:''};
-                      const Icon=appearance.Icon;
-                      const detail=language==='en'?appearance.detail:appearance.detailHi;
-                      return <a key={exam.id} href={basePath+pageToPath.exams+'?exam='+encodeURIComponent(exam.id)} onClick={event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();navigateTo('exams',exam.id);}}} className="group flex min-w-0 flex-col items-center rounded-xl border border-white/60 bg-white/[.16] px-2 py-2.5 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,.45)] backdrop-blur-[2px] transition-colors hover:bg-white/[.25] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3">
-                        <span className={'grid h-12 w-12 place-items-center rounded-full ring-1 ring-white/90 sm:h-14 sm:w-14 '+appearance.ring}>
-                          <span className={'grid h-10 w-10 place-items-center rounded-full text-white shadow-sm ring-1 ring-white/80 sm:h-12 sm:w-12 '+appearance.tone}><Icon className="h-6 w-6" aria-hidden="true"/></span>
-                        </span>
-                        <span className="mt-1.5 flex min-h-[2.5rem] items-center justify-center break-words text-xs font-extrabold leading-4 text-[#08274e] sm:text-sm sm:leading-5">{appearance.name}</span>
-                        <span className="min-h-4 text-[10px] font-medium leading-4 text-[#12304e] sm:text-[11px]">{detail.replace(/ \/ /g,' • ')}</span>
-                        <span className={'mt-2 inline-flex min-h-7 w-full max-w-[130px] items-center justify-center gap-1 rounded-full px-2 text-[11px] font-bold text-white shadow-sm group-hover:brightness-110 sm:text-xs '+appearance.tone}>{language==='en'?'Explore':'देखें'}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true"/></span>
-                      </a>;
-                    })}
-                  </div>
-                </div>
-              </section>
-            )}
-
-            {/* Current Affairs & GK — directly before Quick Access */}
+            {homeSections.notices !== false && <div id="notices"><NoticeBoard onNavigate={navigateTo} /></div>}
             {homeSections.learningHubs !== false && <HomeKnowledgeHub en={language==='en'} onOpen={section=>navigateTo('affairs',section)} />}
-
-                        {/* 8 Quick Access Cards to Dedicated Pages */}
-{homeSections.quickAccess !== false && (
-            <QuickAccessCards onNavigate={navigateTo} />
-
-
-            )}
-
-                        {/* Home Showcase: Classes 6 to 12 Quick Jump */}
-            {homeSections.classes !== false && (
-              <section aria-labelledby="home-classes-heading" className="relative isolate overflow-hidden border-b border-sky-100 py-7 sm:py-10" style={{background:'radial-gradient(ellipse at 50% 40%,#ffffff 0%,#f3f8ff 56%,#dcecff 100%)'}}>
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-                  <GraduationCap className="absolute left-[3%] top-3 h-14 w-14 -rotate-12 text-sky-800/15 sm:h-20 sm:w-20"/>
-                  <Atom className="absolute left-[65%] top-4 h-12 w-12 text-indigo-700/15 sm:h-16 sm:w-16"/>
-                  <BookOpen className="absolute right-[4%] top-2 h-16 w-16 rotate-12 text-sky-800/15 sm:h-24 sm:w-24"/>
-                  <svg className="absolute bottom-0 h-20 w-full sm:h-28" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 86 Q180 8 380 78 T780 73 T1120 62 T1440 80 V120 H0Z" fill="#d3e6fc" opacity=".7"/><path d="M0 108 Q270 49 460 103 T900 94 T1440 96 V120 H0Z" fill="#bfd8f6" opacity=".5"/></svg>
-                </div>
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                  <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end sm:mb-8">
-                    <div>
-                      <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-sky-100/90 px-3 py-1 text-xs font-bold text-sky-900"><BookOpen className="h-4 w-4" aria-hidden="true"/>{language==='en'?'Class-wise Portal':'कक्षावार अध्ययन पोर्टल'}</div>
-                      <h2 id="home-classes-heading" className="font-display text-2xl font-extrabold tracking-tight text-[#102b5b] sm:text-3xl">{language==='en'?'Explore by Class (6 to 12)':'अपनी कक्षा चुनें (6 से 12)'}</h2>
-                      <p className="mt-1 text-sm text-slate-600">{language==='en'?'Jump directly into your syllabus, chapter notes, and online tests.':'सीधे अपने पाठ्यक्रम, अध्यायवार नोट्स और ऑनलाइन टेस्ट तक पहुंचें।'}</p>
-                    </div>
-                    <button type="button" onClick={()=>navigateTo('classes')} className="inline-flex min-h-10 shrink-0 items-center gap-2 self-start rounded-full bg-gradient-to-r from-[#075678] to-[#0082a6] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800 md:self-auto"><span>{language==='en'?'View Full Curriculum Page':'पूरा पाठ्यक्रम पृष्ठ देखें'}</span><ArrowRight className="h-4 w-4" aria-hidden="true"/></button>
-                  </div>
-                  <div className="grid grid-cols-2 gap-x-3 gap-y-6 pb-4 sm:grid-cols-4 lg:grid-cols-7 lg:gap-x-3">
-                    {([
-                      {lvl:'6',dark:'#034267',light:'#168fc6',accent:'#f8d16b',Icon:Lightbulb},
-                      {lvl:'7',dark:'#164d2a',light:'#469947',accent:'#b7df69',Icon:Globe},
-                      {lvl:'8',dark:'#492171',light:'#9251c9',accent:'#dfb5ff',Icon:FlaskConical},
-                      {lvl:'9',dark:'#a33a09',light:'#f78728',accent:'#ffe09a',Icon:DraftingCompass},
-                      {lvl:'10',dark:'#00445c',light:'#1696a9',accent:'#9ce5e0',Icon:Dna},
-                      {lvl:'11',dark:'#751b46',light:'#c74880',accent:'#ffb4cf',Icon:Atom},
-                      {lvl:'12',dark:'#25215f',light:'#5b58aa',accent:'#c6baff',Icon:Telescope},
-                    ] as const).map(({lvl,dark,light,accent,Icon})=>(
-                      <div key={lvl} className="group relative min-w-0 pt-1 pb-3" style={{filter:'drop-shadow(0 8px 7px rgba(25,54,90,.18))',perspective:'900px'}}>
-                        <a href={basePath+pageToPath.classes+'?class='+encodeURIComponent(lvl)} aria-label={(language==='en'?'Open Class ':'कक्षा खोलें ')+lvl} className="absolute inset-0 z-20 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-800" onClick={event=>{
-                          if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-                          event.preventDefault();
-                          const cover=event.currentTarget.parentElement?.querySelector<HTMLElement>('[data-class-book-cover]');
-                          if(!cover||window.matchMedia('(prefers-reduced-motion: reduce)').matches||typeof cover.animate!=='function'){navigateTo('classes',lvl);return;}
-                          if(cover.dataset.opening==='true')return;
-                          cover.dataset.opening='true';
-                          const book=event.currentTarget.parentElement;
-                          cover.style.transformOrigin='left center';
-                          if(book)book.style.zIndex='40';
-                          const controls=book?.querySelector<HTMLElement>('[data-class-book-actions]');
-                          if(controls)controls.style.visibility='hidden';
-                          const angle=-180;
-                          const animation=cover.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+angle+'deg)'}],{duration:460,easing:'cubic-bezier(0.22,0.61,0.36,1)',fill:'forwards'});
-                          void animation.finished.then(()=>{if(cover.isConnected)navigateTo('classes',lvl);}).catch(()=>{delete cover.dataset.opening;if(book)book.style.zIndex='';if(controls)controls.style.visibility='';});
-                        }} />
-                        <div aria-hidden="true" className="absolute inset-x-0 bottom-2 h-8 rounded-[8px]" style={{background:dark}}/>
-                        <div aria-hidden="true" className="absolute bottom-[11px] left-3 right-1.5 h-[15px] rounded-l-md rounded-r-sm border-y border-[#dbbd8d]" style={{background:'repeating-linear-gradient(0deg,#f4e1bd 0px,#f4e1bd 2px,#d9bc89 3px,#fff1d3 4px)'}}/>
-                        <div aria-hidden="true" className="absolute bottom-0 left-[24%] z-10 h-6 w-4" style={{background:accent,clipPath:'polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)'}}/>
-                        <div aria-hidden="true" className="pointer-events-none absolute inset-x-1 top-1 bottom-6 rounded-md border border-[#c9b58e] bg-[#fff8e8]" style={{boxShadow:'inset 3px 0 8px #d7c3a0',backgroundImage:'repeating-linear-gradient(0deg,transparent 0px,transparent 13px,rgba(130,100,55,.16) 14px,transparent 15px)'}}/>
-                        <div data-class-book-cover className="relative z-[1] origin-left mb-3" style={{transformStyle:'preserve-3d'}}>
-                        <div className="relative flex min-h-[210px] flex-col items-center overflow-hidden rounded-l-[10px] rounded-r-md border border-white/20 px-2 pb-4 pl-4 pt-4 text-center sm:min-h-[235px] lg:min-h-[225px]" style={{background:'linear-gradient(140deg,'+light+' 0%,'+dark+' 100%)',boxShadow:'inset 2px 2px 5px rgba(255,255,255,.22), inset -3px -3px 8px rgba(0,0,0,.2)',backfaceVisibility:'hidden'}}>
-                          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-3 rounded-l-[10px]" style={{background:'linear-gradient(90deg,'+dark+',rgba(255,255,255,.18),'+dark+')',boxShadow:'2px 0 3px rgba(0,0,0,.2)'}}/>
-                          <div aria-hidden="true" className="pointer-events-none absolute left-0 top-5 h-2.5 w-3 border-y-2" style={{borderColor:accent}}/>
-                          <div aria-hidden="true" className="pointer-events-none absolute bottom-5 left-0 h-2.5 w-3 border-y-2" style={{borderColor:accent}}/>
-                          <div aria-hidden="true" className="pointer-events-none absolute inset-y-2 left-4 right-2 rounded-sm border border-white/25"/>
-                          <div className="relative flex items-center justify-center gap-1 text-white"><span aria-hidden="true" className="text-xl" style={{color:accent}}>❧</span><span aria-hidden="true" className="text-3xl font-black leading-none sm:text-4xl">{lvl}</span><span aria-hidden="true" className="rotate-180 text-xl" style={{color:accent}}>❧</span></div>
-                          <h3 className="relative mt-2 rounded-full bg-[#fff0d1] px-3 py-1 text-sm font-extrabold shadow-sm sm:text-base" style={{color:dark}}>{language==='en'?'Class '+lvl:'कक्षा '+lvl}</h3>
-                          <div aria-hidden="true" className="relative my-3 grid h-[64px] w-full place-items-center sm:h-[78px]">
-                            <div className="absolute h-16 w-16 rounded-full bg-white/10 sm:h-20 sm:w-20"/>
-                            <Icon className="relative h-12 w-12 drop-shadow-md sm:h-14 sm:w-14" strokeWidth={1.7} style={{color:accent}}/>
-                            <Sparkles className="absolute right-[12%] top-0 h-4 w-4 text-white/80"/>
-                          </div>
-                          <div aria-hidden="true" className="mt-auto min-h-8 w-full"/>
-                        </div>
-                        <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-md border border-[#c9b58e] bg-[#fff8e8]" style={{transform:'rotateY(180deg)',backfaceVisibility:'hidden',boxShadow:'inset -4px 0 10px #d7c3a0',backgroundImage:'repeating-linear-gradient(0deg,transparent 0px,transparent 13px,rgba(130,100,55,.16) 14px,transparent 15px)'}}/>
-                        </div>
-                        <div data-class-book-actions className="absolute inset-x-2 bottom-[40px] left-4 z-30 flex flex-wrap justify-center gap-1">
-                            <button type="button" onClick={()=>handleClassAction(lvl,'materials')} aria-label={(language==='en'?'Notes for Class ':'कक्षा के नोट्स ')+lvl} className="inline-flex min-h-8 flex-1 items-center justify-center gap-0.5 rounded-full bg-[#f2f8ff] px-1.5 py-1 text-[10px] font-bold text-sky-950 shadow-sm hover:bg-sky-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true"/>{language==='en'?'Notes':'नोट्स'}</button>
-                            <button type="button" onClick={()=>handleClassAction(lvl,'tests')} aria-label={(language==='en'?'Tests for Class ':'कक्षा के टेस्ट ')+lvl} className="inline-flex min-h-8 flex-1 items-center justify-center gap-0.5 rounded-full bg-[#fff0d1] px-1.5 py-1 text-[10px] font-bold text-amber-950 shadow-sm hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><ClipboardCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true"/>{language==='en'?'Tests':'टेस्ट'}</button>
-                          </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            )}
-
-
-
-            {/* Original Welcome and teacher profile, independent of poster carousel */}
-            {homeSections.teacher !== false ? (
-              <OriginalWelcomeFrame onNavigate={navigateTo} config={publishedConfig} />
-            ) : <h1 className="sr-only">{language==='en'?'Krishan Sir Online Learning':'कृष्ण सर ऑनलाइन लर्निंग'}</h1>}
-
-                        {/* Home Doubts CTA Banner */}
-{homeSections.doubtDesk !== false && (
-            <section className="py-10 bg-[#36075f] text-white">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-                <div>
-                  <div className="flex items-center gap-2 text-amber-300 text-xs font-bold mb-1">
-                    <MessageSquare className="w-4 h-4" />
-                    <span>{language === 'en' ? 'Student Doubt Desk' : 'विद्यार्थी शंका समाधान केंद्र'}</span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold font-display">
-                    {language === 'en' ? 'Have a Question or Exam Doubt?' : 'क्या आपको किसी पाठ में कोई शंका है?'}
-                  </h3>
-                  <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-xl">
-                    {language === 'en'
-                      ? 'Submit your academic query directly to Krishan Sir and receive personalized guidance for your studies.'
-                      : 'अपना प्रश्न सीधे कृष्ण सर को भेजें और अपनी परीक्षा तैयारी में व्यक्तिगत मार्गदर्शन पाएं।'}
-                  </p>
-                </div>
-                <button
-                  onClick={() => navigateTo('contact')}
-                  className="px-6 py-3 rounded-xl bg-[#c44708] hover:bg-[#a93a05] text-white font-bold text-xs shadow-md transition-colors shrink-0"
-                >
-                  {language === 'en' ? 'Ask Doubt / Contact Now' : 'शंका पूछें / संपर्क करें'}
-                </button>
-              </div>
-            </section>
-
-            )}
-
-                      </div>
+            {homeSections.quickAccess !== false && <QuickAccessCards onNavigate={navigateTo} />}
+          </div>
         )}
 
         {/* ==================== PAGE 2: CLASSES (कक्षा 6 से 12) ==================== */}
@@ -1306,8 +1136,6 @@ const MainApp: React.FC = () => {
           pageId={publishedCustomPage ? publishedCustomPage.id : activePage} />
       </main>
 
-      {/* KSOL App Store — home only, immediately above existing footer */}
-      {activePage === 'home' && !publishedCustomPage && homeSections.appStore !== false && <KSOLAppStore en={language==='en'} logo={siteLogo} />}
 
       {/* Footer */}
       {activePage !== 'admin' && activePage !== 'adminPreview' && <Footer onNavigate={navigateTo} publishedHeader={publishedConfig?.header??null} />}
