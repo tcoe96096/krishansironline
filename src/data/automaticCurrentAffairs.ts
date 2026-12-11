@@ -54,6 +54,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-aff4927fe3e8967ec612da02",
+    "date": "2026-12-11",
+    "category": "Economy",
+    "title": {
+      "en": "Government Stock - Full Auction Results",
+      "hi": "Government Stock - Full Auction Results"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64179",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64179"
+    }
+  },
+  {
     "id": "rbi-en-a5e17f22163f722732027900",
     "date": "2026-12-11",
     "category": "Economy",
@@ -103,6 +129,370 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64176"
+    }
+  },
+  {
+    "id": "pib-2348326",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "कार्मिक एवं प्रशिक्षण विभाग द्वारा विशेष अभियान 6.0 का सफल समापन",
+      "hi": "कार्मिक एवं प्रशिक्षण विभाग द्वारा विशेष अभियान 6.0 का सफल समापन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348326",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348326"
+    }
+  },
+  {
+    "id": "pib-2348324",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister meets with the President of the Czech Republic",
+      "hi": "Prime Minister meets with the President of the Czech Republic"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348324",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348324"
+    }
+  },
+  {
+    "id": "pib-2348323",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "केंद्र और राज्य सरकार राजस्थान में औद्योगिक विकास को गति देने के लिए मिलकर कार्य कर रही हैं: केंद्रीय वाणिज्य एवं उद्योग मंत्री श्री पीयूष गोयल",
+      "hi": "केंद्र और राज्य सरकार राजस्थान में औद्योगिक विकास को गति देने के लिए मिलकर कार्य कर रही हैं: केंद्रीय वाणिज्य एवं उद्योग मंत्री श्री पीयूष गोयल"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348323",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348323"
+    }
+  },
+  {
+    "id": "pib-2348298",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय ऊर्जा संरक्षण दिवस 2026, 14 दिसंबर को मनाया जाएगा",
+      "hi": "राष्ट्रीय ऊर्जा संरक्षण दिवस 2026, 14 दिसंबर को मनाया जाएगा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348298",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348298"
+    }
+  },
+  {
+    "id": "pib-2348287",
+    "date": "2026-12-11",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "भारत की राष्ट्रपति ने वर्ष 2025 के राष्ट्रीय हस्तशिल्प पुरस्कार प्रदान किए",
+      "hi": "भारत की राष्ट्रपति ने वर्ष 2025 के राष्ट्रीय हस्तशिल्प पुरस्कार प्रदान किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348287",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348287"
+    }
+  },
+  {
+    "id": "pib-2348283",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Dholavira in Gujarat Recognised as Best Tourism Village 2026 by UN Tourism",
+      "hi": "Dholavira in Gujarat Recognised as Best Tourism Village 2026 by UN Tourism"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348283",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348283"
+    }
+  },
+  {
+    "id": "pib-2348282",
+    "date": "2026-12-11",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "PRESIDENT OF INDIA PRESENTS SHILP GURU AND NATIONAL HANDICRAFTS AWARDS FOR THE YEAR 2025",
+      "hi": "PRESIDENT OF INDIA PRESENTS SHILP GURU AND NATIONAL HANDICRAFTS AWARDS FOR THE YEAR 2025"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348282",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348282"
+    }
+  },
+  {
+    "id": "pib-2348281",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "भारत की राष्ट्रपति ने श्री प्रणब मुखर्जी की जयंती पर पुष्पांजलि अर्पित की",
+      "hi": "भारत की राष्ट्रपति ने श्री प्रणब मुखर्जी की जयंती पर पुष्पांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348281",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348281"
+    }
+  },
+  {
+    "id": "pib-2348280",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "PRESIDENT OF INDIA PAYS FLORAL TRIBUTES TO SHRI PRANAB MUKHERJEE ON HIS BIRTH ANNIVERSARY",
+      "hi": "PRESIDENT OF INDIA PAYS FLORAL TRIBUTES TO SHRI PRANAB MUKHERJEE ON HIS BIRTH ANNIVERSARY"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348280",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348280"
+    }
+  },
+  {
+    "id": "pib-2348278",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Government of India and ADB sign three loan agreements worth over $366 million for development projects in Karnataka, Nagaland and Sikkim",
+      "hi": "Government of India and ADB sign three loan agreements worth over $366 million for development projects in Karnataka, Nagaland and Sikkim"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348278",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348278"
+    }
+  },
+  {
+    "id": "pib-2348274",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह बिहार के दरभंगा में रैयाम और सकरी सहकारी चीनी मिलों की स्थापना का शिलान्यास करेंगे",
+      "hi": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह बिहार के दरभंगा में रैयाम और सकरी सहकारी चीनी मिलों की स्थापना का शिलान्यास करेंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348274",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348274"
+    }
+  },
+  {
+    "id": "pib-2348272",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah to lay the foundation stones for the establishment of Rayam and Sakri Cooperative Sugar Mills in Darbhanga, Bihar",
+      "hi": "Union Home Minister and Minister of Cooperation Shri Amit Shah to lay the foundation stones for the establishment of Rayam and Sakri Cooperative Sugar Mills in Darbhanga, Bihar"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348272",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348272"
+    }
+  },
+  {
+    "id": "pib-2348265",
+    "date": "2026-12-11",
+    "category": "Culture",
+    "title": {
+      "en": "Ministry of Tribal Affairs to Organise National Tribal Food Festival in Ooty, Tamil Nadu, on 12–13 December 2026",
+      "hi": "Ministry of Tribal Affairs to Organise National Tribal Food Festival in Ooty, Tamil Nadu, on 12–13 December 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348265",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348265"
+    }
+  },
+  {
+    "id": "pib-2348258",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "1.75 Lakh Tonnes of Essential Commodities Transported to Mizoram",
+      "hi": "1.75 Lakh Tonnes of Essential Commodities Transported to Mizoram"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348258",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348258"
     }
   },
   {
@@ -808,6 +1198,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f9f8666ad6e2451b79f642be",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "BJP alleges collapse of law and order in Punjab over AAP MLA’s death",
+      "hi": "BJP alleges collapse of law and order in Punjab over AAP MLA’s death"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bjp-alleges-collapse-of-law-and-order-in-punjab-over-aap-mlas-death/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bjp-alleges-collapse-of-law-and-order-in-punjab-over-aap-mlas-death/"
+    }
+  },
+  {
     "id": "air-en-f7d6b839df7bb25634c2029b",
     "date": "2026-12-11",
     "category": "Awards & Honours",
@@ -912,6 +1328,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-cdb8e0585e7a2a9e8fc9f5a9",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "NITI Aayog launches Quantum Risk Assessment Framework to address cyber security risks",
+      "hi": "NITI Aayog launches Quantum Risk Assessment Framework to address cyber security risks"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/niti-aayog-launches-quantum-risk-assessment-framework-to-address-cyber-security-risks/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/niti-aayog-launches-quantum-risk-assessment-framework-to-address-cyber-security-risks/"
+    }
+  },
+  {
     "id": "air-en-b010189d4b9b4b4c7555f342",
     "date": "2026-12-11",
     "category": "National",
@@ -935,6 +1377,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/indias-port-capacity-rises-to-2818-million-tonnes-in-2025-26-union-minister-sarbananda-sonowal/"
+    }
+  },
+  {
+    "id": "air-en-a6729621b8518aa7162d5cf2",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister Modi describes talks with Czech counterpart Andrej Babis as productive; launches Joint Action Plan to strengthen cooperation in emerging technologies",
+      "hi": "Prime Minister Modi describes talks with Czech counterpart Andrej Babis as productive; launches Joint Action Plan to strengthen cooperation in emerging technologies"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/prime-minister-modi-describes-talks-with-czech-counterpart-andrej-babis-as-productive-launches-joint-action-plan-to-strengthen-cooperation-in-emerging-technologies/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/prime-minister-modi-describes-talks-with-czech-counterpart-andrej-babis-as-productive-launches-joint-action-plan-to-strengthen-cooperation-in-emerging-technologies/"
+    }
+  },
+  {
+    "id": "air-en-92bd3b01902a62b8a9512eff",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Iran’s IRGC says captured 3rd US Army unmanned submersible",
+      "hi": "Iran’s IRGC says captured 3rd US Army unmanned submersible"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/irans-irgc-says-captured-3rd-us-army-unmanned-submersible/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/irans-irgc-says-captured-3rd-us-army-unmanned-submersible/"
     }
   },
   {
@@ -990,6 +1484,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-67ca08cb76b4809d41674c86",
+    "date": "2026-12-11",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "Railway Minister to present Ati Vishisht Rail Seva Puraskar to honour personnel for outstanding service and achievements",
+      "hi": "Railway Minister to present Ati Vishisht Rail Seva Puraskar to honour personnel for outstanding service and achievements"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/railway-minister-to-present-ati-vishisht-rail-seva-puraskar-to-honour-personnel-for-outstanding-service-and-achievements/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/railway-minister-to-present-ati-vishisht-rail-seva-puraskar-to-honour-personnel-for-outstanding-service-and-achievements/"
+    }
+  },
+  {
     "id": "air-en-63288ab7bc5cc8e7e878b2a6",
     "date": "2026-12-11",
     "category": "National",
@@ -1039,6 +1559,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/8th-khelo-india-youth-games-to-begin-in-hyderabad-today/"
+    }
+  },
+  {
+    "id": "air-en-22414862e2e2cb304c88850a",
+    "date": "2026-12-11",
+    "category": "International",
+    "title": {
+      "en": "2 hours ago | International 241 PM Modi to arrive in Canada today on a two-day official visit",
+      "hi": "2 hours ago | International 241 PM Modi to arrive in Canada today on a two-day official visit"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-arrive-in-canada-today-on-a-two-day-official-visit/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-arrive-in-canada-today-on-a-two-day-official-visit/"
     }
   },
   {
