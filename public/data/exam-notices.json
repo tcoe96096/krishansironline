@@ -1,8 +1,30 @@
 {
-  "checkedAt": "2026-12-11T16:24:31+00:00",
+  "checkedAt": "2026-12-11T16:39:42+00:00",
   "sources": {
     "ctet": "success",
-    "ugc-net": "unavailable"
+    "ugc-net": "success",
+    "htet": "unavailable",
+    "ssc": "unavailable",
+    "railways": "unavailable",
+    "haryana-cet": "unavailable",
+    "state-pcs": "unavailable",
+    "teacher-recruitment": "unavailable",
+    "upsc-hpsc": "unavailable",
+    "banking": "success"
+  },
+  "sourceDetails": {
+    "ctet:CBSE": "success",
+    "ugc-net:NTA": "success",
+    "htet:BSEH": "unavailable",
+    "ssc:SSC": "unavailable",
+    "railways:RRB Chandigarh": "unavailable",
+    "haryana-cet:HSSC": "unavailable",
+    "state-pcs:HPSC": "unavailable",
+    "teacher-recruitment:HPSC": "unavailable",
+    "teacher-recruitment:HSSC": "unavailable",
+    "upsc-hpsc:HPSC": "unavailable",
+    "upsc-hpsc:UPSC": "unavailable",
+    "banking:IBPS": "success"
   },
   "items": [
     {
@@ -37,6 +59,132 @@
       "url": "https://ugcnet.nta.nic.in/document-category/public-notices-2026/",
       "date": null,
       "authority": "NTA"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://ugcnet.nta.nic.in/ugc-net-december-2026-admit-card-released/",
+      "title": "UGC-NET December 2026 Admit Card Released!",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://ugcnet.nta.nic.in/ugc-net-dec-2026-correction-window-live/",
+      "title": "UGC-NET Dec 2026 Correction window live!",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://ugcnet.nta.nic.in/ugc-net-dec-2026-application-form-live/",
+      "title": "UGC-NET Dec 2026 Application form live!",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://ugcnet.nta.nic.in/advance-city-intimation-for-ugc-net-december-2026-is-live/",
+      "title": "Advance City Intimation for UGC-NET December 2026 is live!",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/12/20261208672015002.pdf",
+      "title": "Release of Admit Card for UGC-NET December 2026-reg.",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/12/20261201655219007.pdf",
+      "title": "Opening of Portal for Submission of Scribe details by Eligible PwD/PwBD candidates for UGC-NET December 2026-reg.",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/11/20261125928720756.pdf",
+      "title": "Advance Intimation of Examination City for UGC-NET December 2026 – reg.",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/11/202611191150926021.pdf",
+      "title": "Public Notice for Subject-wise schedule of UGC-NET December 2026 Examination-Reg.",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/11/20261102472201336.pdf",
+      "title": "Public Notice regarding Correction in particulars of the Online Application Form for UGC-NET December 2026",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/11/202611011602362868.pdf",
+      "title": "Extension of Last Date for Successful Transaction of Examination Fee for UGC-NET December 2026 Examination – Reg.",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/10/20261027659788738.pdf",
+      "title": "Extension of Last Date for Submission of Online Application Form for UGC-NET December 2026 Examination – Reg.",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/10/202610161905649093.pdf",
+      "title": "Corrigendum to the Information Bulletin of UGC-NET December 2026 Examination – reg",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "banking",
+      "authority": "IBPS",
+      "url": "https://www.ibps.in/wp-content/uploads/SPL-XIV-Notice-15.1.2026.pdf",
+      "title": "15 Jan 26 Notice dated 15.01.2026 in connection with CRP-SPL-XIV",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "banking",
+      "authority": "IBPS",
+      "url": "https://www.ibps.in/wp-content/uploads/PO-MT-XIV-Notice-15.1.2026.pdf",
+      "title": "15 Jan 26 Notice dated 15.01.2026 in connection with CRP-PO/MT-XIV",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
     }
   ]
 }
