@@ -42,6 +42,7 @@ import {
 
 
 const ACTIVE_TEST_SESSION_KEY = 'krishan_sir_active_test_session';
+const isHtetMissionTest = (test: OnlineTest) => test.audienceType==='competitive' && String(test.targetExam||'').toUpperCase()==='HTET' && String(test.chapter||'').startsWith('HTET Mission Success 2026');
 const EMPTY_TEST: OnlineTest = {
   id: '',
   title: { en: 'Select a published test', hi: 'प्रकाशित टेस्ट चुनें' },
@@ -1172,6 +1173,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
           <div className={'grid grid-cols-1 gap-3 '+(focusedTestId?'max-w-xl':'sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4')}>
             {pageTests.map((test) => {
               const isSelected = selectedTest.id === test.id;
+              const missionTest = isHtetMissionTest(test);
               const needsRegistration = !user || !profile;
               const eligible = needsRegistration || eligibleForTest(test);
               const starting = !!user && ((catalogueStartIntent?.owner === user.id && catalogueStartIntent.testId === test.id) || (submissionStatus.loading && isSelected));
@@ -1188,7 +1190,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               const date = sortedAttempts[0]?.submitted_at || sortedAttempts[0]?.started_at;
               const score = (row:TestAttempt) => row.score===null || row.total_marks===null ? '—' : row.score+'/'+row.total_marks;
               return (
-                <article key={test.id} className="relative flex h-full min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm transition hover:border-sky-400 hover:shadow-md">
+                <article key={test.id} className={'relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-white shadow-sm transition hover:shadow-md '+(missionTest?'border-red-200 hover:border-red-500':'border-slate-200 hover:border-sky-400')}>
+                  {missionTest&&<div className="bg-gradient-to-br from-red-950 via-red-700 to-orange-600 px-3 py-3 text-white"><p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-100">Mega Free Test Series</p><h2 className="text-base font-black">HTET Mission Success 2026</h2><p className="text-xs font-semibold text-amber-100">PRT · TGT · PGT</p></div>}
                   <button type="button"
                     aria-label={(catalogueEn ? test.title.en : test.title.hi) + ' — ' + actionLabel}
                     onClick={() => openCatalogueStart(test)}
@@ -1196,10 +1199,10 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                     className="group flex flex-1 w-full min-w-0 flex-col rounded-xl p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed">
                   <div className="flex min-w-0 items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <span className="inline-flex rounded-lg bg-sky-900 px-2.5 py-1 text-[11px] font-bold text-white">
+                      <span className={'inline-flex rounded-lg px-2.5 py-1 text-[11px] font-bold text-white '+(missionTest?'bg-red-800':'bg-sky-900')}>
                         {test.audienceType==='competitive'?examTargetLabel(test.targetExam||'Competitive'):'Class '+test.classLevel}
                       </span>
-                      <span className="ml-2 text-xs font-semibold text-sky-800">{test.subject}</span>
+                      <span className={'ml-2 text-xs font-semibold '+(missionTest?'text-red-800':'text-sky-800')}>{test.subject}</span>
                       <h3 className="mt-1.5 text-sm leading-snug font-extrabold text-slate-900 break-words">{catalogueEn ? test.title.en : test.title.hi}</h3>
                       <p className="mt-0.5 text-xs leading-snug text-slate-600 break-words">{catalogueEn ? test.title.hi : test.title.en}</p>
                       {limit > 1 && <p className="mt-1 text-[11px] font-medium text-slate-600">{catalogueEn ? 'Attempt limit: ' : 'अधिकतम प्रयास: '}{limit}</p>}
@@ -1213,7 +1216,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                     </div>
                   </div>
                   <div className="mt-auto w-full pt-2"><div className="grid grid-cols-3 divide-x divide-slate-200 rounded-lg bg-slate-50 py-1.5 text-center text-xs"><div><div className="font-bold text-slate-900">{test.questions.length}</div><div className="text-[10px] text-slate-500">{catalogueEn ? "Questions" : "प्रश्न"}</div></div><div><div className="font-bold text-slate-900">{test.totalMarks}</div><div className="text-[10px] text-slate-500">{catalogueEn ? "Marks" : "अंक"}</div></div><div><div className="font-bold text-slate-900">{test.durationMinutes}</div><div className="text-[10px] text-slate-500">{catalogueEn ? "Minutes" : "मिनट"}</div></div></div></div>
-                    <span className="mt-3 flex min-h-10 w-full items-center justify-between border-t border-slate-200 pt-2 text-sm font-extrabold text-sky-800 group-hover:text-sky-950">
+                    <span className={'mt-3 flex min-h-10 w-full items-center justify-between text-sm font-extrabold '+(missionTest?'rounded-lg bg-red-700 px-3 py-2 text-white group-hover:bg-red-800':'border-t border-slate-200 pt-2 text-sky-800 group-hover:text-sky-950')}>
                       <span>{starting ? (catalogueEn ? 'Opening…' : 'खुल रहा है…') : actionLabel}</span>
                       {canStart ? <ChevronRight className="h-4 w-4" aria-hidden="true"/> : <Lock className="h-4 w-4" aria-hidden="true"/>}
                     </span>

@@ -95,12 +95,21 @@ const HTET_MISSION_ID = 'htet-2026-common-mock-test-01';
 const HTET_MISSION_LINK = '/online-tests/?exam=HTET&testId=' + HTET_MISSION_ID;
 const HTET_SERIES_LINK = '/all-exams/?exam=htet#htet-mission-success';
 type HtetSeriesTest = { id:string; title:{en?:string;hi?:string}; total_marks:number; duration_minutes:number; chapter:string };
-function HtetMissionCard({ en, logo, posterImage, showTests=false }: {en:boolean;logo:string|null;posterImage:unknown;showTests?:boolean}) {
+const HTET_POSTER_CACHE = 'ksol-htet-mission-poster-v1';
+function readHtetPoster():string|undefined {
+ try {const value=localStorage.getItem(HTET_POSTER_CACHE);return isSlideImage(value)?value:undefined;} catch {return undefined;}
+}
+function HtetMissionCard({ en, posterImage, configReady, showTests=false }: {en:boolean;posterImage:unknown;configReady:boolean;showTests?:boolean}) {
+ const [cachedPoster]=useState(readHtetPoster);
  const [seriesTests,setSeriesTests] = useState<HtetSeriesTest[]>([]);
  const [loaded,setLoaded] = useState(false);
  const published=seriesTests.some(t=>t.id===HTET_MISSION_ID);
  const [qr,setQr] = useState('');
- const poster=isSlideImage(posterImage)?posterImage:undefined;
+ const poster=isSlideImage(posterImage)?posterImage:!configReady?cachedPoster:undefined;
+ useEffect(()=>{
+   if(!configReady)return;
+   try {if(isSlideImage(posterImage))localStorage.setItem(HTET_POSTER_CACHE,posterImage);else localStorage.removeItem(HTET_POSTER_CACHE);} catch {/* optional cache */}
+ },[configReady,posterImage]);
  useEffect(()=>{
    let active=true;
    void Promise.resolve().then(()=>requireSupabase().from('tests').select('id,title,total_marks,duration_minutes,chapter').eq('audience_type','competitive').eq('target_exam','HTET').eq('is_published',true).like('chapter','HTET Mission Success 2026%').order('chapter',{ascending:true})).then(({data,error})=>{if(active){setSeriesTests(!error&&Array.isArray(data)?data as HtetSeriesTest[]:[]);setLoaded(!error);}}).catch(()=>{if(active)setLoaded(false);});
@@ -112,16 +121,12 @@ function HtetMissionCard({ en, logo, posterImage, showTests=false }: {en:boolean
  const seriesHref=base+HTET_SERIES_LINK;
  return <section id="htet-mission-success" aria-label="HTET Mission Success 2026" className="mx-auto w-full max-w-[420px] px-3 py-2 sm:px-2">
    <div className="overflow-hidden rounded-xl border border-red-200 bg-gradient-to-br from-red-950 via-red-700 to-orange-600 text-white shadow-md">
-     {poster?<a href={seriesHref} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={en?'HTET Mission Success 2026':'HTET मिशन सक्सेस 2026'}><img src={poster} alt="HTET Mission Success 2026 – Mega Free Test Series" className="block aspect-[3/2] w-full bg-red-950 object-contain" loading="lazy" decoding="async"/></a>:
-       <div className="relative flex items-center gap-3 px-3 py-4">
-        {logo&&<img src={logo} alt="Krishan Sir Online Learning" className="h-14 w-14 shrink-0 rounded-full bg-white object-contain ring-2 ring-amber-300" loading="lazy" decoding="async"/>}
-        <div className="min-w-0 flex-1 text-center sm:text-left"><div className="text-xs font-bold uppercase tracking-wider text-amber-200">KRISHAN SIR ONLINE LEARNING</div><h2 className="mt-1 text-xl font-black tracking-tight text-white">HTET Mission Success 2026</h2><p className="mt-1 text-xs font-extrabold uppercase text-amber-300">Mega Free Test Series</p><p className="mt-1 text-xs sm:text-sm">PRT · TGT · PGT</p></div>
-       </div>}
+     {poster?<a href={seriesHref} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={en?'HTET Mission Success 2026':'HTET मिशन सक्सेस 2026'}><img src={poster} alt="HTET Mission Success 2026 – Mega Free Test Series" className="block aspect-[3/2] w-full bg-red-950 object-contain" loading="eager" fetchPriority="high" decoding="async"/></a>:!configReady?<div className="aspect-[3/2] w-full bg-red-950" aria-hidden="true"/>:<div className="bg-red-950 px-4 py-3 text-white"><h2 className="text-base font-extrabold">HTET Mission Success 2026</h2><p className="text-xs text-amber-100">Mega Free Test Series · PRT / TGT / PGT</p></div>}
      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/20 bg-white/95 px-3 py-2 text-slate-900">
        <div className="min-w-0 flex-1"><h3 className="text-sm font-black text-red-900 sm:text-base">{en?'Common Subjects – Mock Test 01':'सामान्य विषय – मॉडल टेस्ट 01'}</h3><p className="mt-1 text-xs font-semibold text-slate-700">90 {en?'questions':'प्रश्न'} · 90 {en?'marks':'अंक'} · 90 {en?'minutes':'मिनट'}</p><p className="mt-1 text-xs text-slate-600">{en?'Bilingual · Detailed solutions after final attempt':'द्विभाषी · अंतिम प्रयास के बाद विस्तृत समाधान'}</p>{!showTests&&<a className="mt-1 inline-block text-xs font-bold text-red-800 underline" href={seriesHref}>{en?'View all series tests':'सीरीज़ के सभी टेस्ट देखें'}</a>}</div>
        <div className="flex items-center gap-2">
-        {!poster&&qr&&<img src={qr} alt={en?'Scan QR to open the full HTET Mission Success series':'पूरी HTET मिशन सक्सेस सीरीज़ खोलने का QR कोड'} width={76} height={76} className="h-[76px] w-[76px] rounded border border-slate-200 bg-white" decoding="async"/>}
-        {published?<a href={href} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-red-700 px-4 py-2 text-sm font-bold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-900">{en?'Start Test':'टेस्ट शुरू करें'}</a>:<span className="rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900">{en?'Coming soon':'शीघ्र उपलब्ध'}</span>}
+        {configReady&&!poster&&qr&&<img src={qr} alt={en?'Scan QR to open the full HTET Mission Success series':'पूरी HTET मिशन सक्सेस सीरीज़ खोलने का QR कोड'} width={76} height={76} className="h-[76px] w-[76px] rounded border border-slate-200 bg-white" decoding="async"/>}
+        {published?<a href={href} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-red-700 px-4 py-2 text-sm font-bold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-900">{en?'Start Test':'टेस्ट शुरू करें'}</a>:loaded?<span className="rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900">{en?'Coming soon':'शीघ्र उपलब्ध'}</span>:null}
        </div>
      </div>
      {showTests&&<div className="space-y-2 border-t border-red-100 bg-white p-3 text-slate-900">
@@ -1118,7 +1123,7 @@ const MainApp: React.FC = () => {
         )}
 
         {/* ==================== PAGE 3: ONLINE TESTS (ऑनलाइन टेस्ट) ==================== */}
-        {activePage === 'exams' && <>{String(selectedExam).toLowerCase()==='htet'&&<HtetMissionCard en={language==='en'} logo={siteLogo} posterImage={publishedConfig?.hero?.htetMissionPoster} showTests />}<CompetitiveExamPage key={selectedExam} examId={selectedExam} language={language} onNavigate={navigateTo} catalog={publicExams.catalog} loading={publicExams.loading} error={publicExams.error} /></>}
+        {activePage === 'exams' && <>{String(selectedExam).toLowerCase()==='htet'&&<HtetMissionCard en={language==='en'} posterImage={publishedConfig?.hero?.htetMissionPoster} configReady={publishedConfigReady} showTests />}<CompetitiveExamPage key={selectedExam} examId={selectedExam} language={language} onNavigate={navigateTo} catalog={publicExams.catalog} loading={publicExams.loading} error={publicExams.error} /></>}
 
         {activePage === 'tests' && (
           <div>
