@@ -59,7 +59,7 @@ const buildTestShare = (test: TestRow) => {
 
 // Store the original image separately for each test; no shared poster or automatic rewriting.
 type PosterArea = {x:number;y:number;size:number};
-type SavedTestPoster = {testId:string;file:Blob;name:string;area:PosterArea|null};
+type SavedTestPoster = {testId:string;file:Blob;name:string;area:PosterArea|null;qrPercent?:number};
 const POSTER_DB='ksol-per-test-posters-v1';
 const openPosterDB=():Promise<IDBDatabase>=>new Promise((resolve,reject)=>{
   const request=indexedDB.open(POSTER_DB,1);
@@ -130,7 +130,8 @@ async function createTestPoster(test:TestRow,record:SavedTestPoster):Promise<Blo
     const qr=document.createElement('canvas');
     await QRCode.toCanvas(qr,url,{errorCorrectionLevel:'M',margin:4,scale:8,color:{dark:'#000000',light:'#ffffff'}});
     const modules=qr.width/8;
-    const scale=Math.floor(area.size/modules);
+    const percent=Math.max(40,Math.min(100,record.qrPercent??100));
+    const scale=Math.floor(area.size*percent/100/modules);
     if(scale<2)throw new Error('QR space is too small to scan. Use a larger QR space on the original poster.');
     const side=modules*scale;
     ctx.fillStyle='#fff';ctx.fillRect(area.x,area.y,area.size,area.size);
@@ -141,11 +142,13 @@ async function createTestPoster(test:TestRow,record:SavedTestPoster):Promise<Blo
   });
 }
 
-const PosterAreaOutline:React.FC<{area:PosterArea;imageUrl:string}>=({area,imageUrl})=>{
+const PosterAreaOutline:React.FC<{area:PosterArea;imageUrl:string;url:string;percent:number}>=({area,imageUrl,url,percent})=>{
   const [dims,setDims]=useState<{w:number;h:number}|null>(null);
   useEffect(()=>{let active=true;setDims(null);void loadPosterImage(imageUrl).then(img=>{if(active)setDims({w:img.naturalWidth,h:img.naturalHeight});}).catch(()=>{});return()=>{active=false;};},[imageUrl]);
+  const [qr,setQr]=useState('');
+  useEffect(()=>{let active=true;setQr('');void import('qrcode').then(m=>m.default.toDataURL(url,{margin:4,scale:8,errorCorrectionLevel:'M'})).then(src=>{if(active)setQr(src);}).catch(()=>{});return()=>{active=false;};},[url]);
   if(!dims)return null;
-  return <span aria-hidden="true" className="pointer-events-none absolute border-2 border-dashed border-emerald-500 bg-white/10" style={{left:100*area.x/dims.w+'%',top:100*area.y/dims.h+'%',width:100*area.size/dims.w+'%',height:100*area.size/dims.h+'%'}}/>;
+  return <span aria-hidden="true" className="pointer-events-none absolute grid place-items-center border-2 border-dashed border-emerald-500 bg-white" style={{left:100*area.x/dims.w+'%',top:100*area.y/dims.h+'%',width:100*area.size/dims.w+'%',height:100*area.size/dims.h+'%'}}>{qr&&<img src={qr} alt="" style={{width:percent+'%',height:percent+'%',objectFit:'contain',imageRendering:'pixelated'}}/>}</span>;
 };
 const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const [feedback, setFeedback] = useState('');
@@ -156,6 +159,12 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   const [originalUrl,setOriginalUrl]=useState('');
   const [storageBusy,setStorageBusy]=useState(true);
   const [renderVersion,setRenderVersion]=useState(0);
+  const [draftArea,setDraftArea]=useState<PosterArea|null>(null);
+  const [draftPercent,setDraftPercent]=useState(100);
+  const [imageDims,setImageDims]=useState<{w:number;h:number}|null>(null);
+  useEffect(()=>{setDraftArea(original?.area??null);setDraftPercent(original?.qrPercent??100);},[original]);
+  useEffect(()=>{setImageDims(null);},[originalUrl]);
+  const adjustmentDirty=JSON.stringify(draftArea)!==JSON.stringify(original?.area??null)||draftPercent!==(original?.qrPercent??100);
   useEffect(()=>{
     let active=true;setOriginal(null);setStorageBusy(true);
     void readTestPoster(test.id).then(value=>{if(active)setOriginal(value);}).catch(()=>{if(active)setFeedback('Saved poster storage unavailable.');}).finally(()=>{if(active)setStorageBusy(false);});
@@ -172,15 +181,21 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
     catch(e){setFeedback(e instanceof Error?e.message:'Poster upload failed.');}
     finally{setStorageBusy(false);}
   };
-  const placeQR=async(event:React.MouseEvent<HTMLImageElement>)=>{
+  const placeQR=(event:React.MouseEvent<HTMLImageElement>)=>{
     if(!original||storageBusy||busy)return;
     const img=event.currentTarget,rect=img.getBoundingClientRect();
     const x=(event.clientX-rect.left)/rect.width*img.naturalWidth,y=(event.clientY-rect.top)/rect.height*img.naturalHeight;
-    const size=original.area?.size||Math.round(Math.min(img.naturalWidth,img.naturalHeight)*.23);
-    const updated={...original,area:squareArea(x,y,size,img.naturalWidth,img.naturalHeight)};
+    const size=draftArea?.size||Math.round(Math.min(img.naturalWidth,img.naturalHeight)*.23);
+    setDraftArea(squareArea(x,y,size,img.naturalWidth,img.naturalHeight));
+  };
+  const resizeQRBox=(size:number)=>{if(draftArea&&imageDims&&Number.isFinite(size))setDraftArea(squareArea(draftArea.x+draftArea.size/2,draftArea.y+draftArea.size/2,size,imageDims.w,imageDims.h));};
+  const moveQRBox=(axis:'x'|'y',value:number)=>{if(draftArea&&imageDims&&Number.isFinite(value)){const limit=(axis==='x'?imageDims.w:imageDims.h)-draftArea.size;setDraftArea({...draftArea,[axis]:Math.max(0,Math.min(limit,Math.round(value)))});}};
+  const applyQR=async()=>{
+    if(!original||!draftArea||storageBusy||busy)return;
+    const updated={...original,area:draftArea,qrPercent:draftPercent};
     setStorageBusy(true);
-    try{await writeTestPoster(test.id,updated);setOriginal(updated);setPoster(null);setFeedback('QR location saved. Preparing poster automatically…');}
-    catch(e){setFeedback(e instanceof Error?e.message:'Could not save QR location.');}
+    try{await writeTestPoster(test.id,updated);setOriginal(updated);setPoster(null);setFeedback('QR size and position saved. Preparing poster automatically…');}
+    catch(e){setFeedback(e instanceof Error?e.message:'Could not save QR settings.');}
     finally{setStorageBusy(false);}
   };
   const removeOriginal=async()=>{
@@ -265,7 +280,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
       <button type="button" onClick={()=>void copy(message,'Details')} className={actionClass}>Copy Details</button>
       <a href={url} target="_blank" rel="noopener noreferrer" className={actionClass}>Open Test</a>
       <a href={'https://wa.me/?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800">WhatsApp Text Share</a>
-      <button type="button" disabled={busy||storageBusy||!original?.area} onClick={()=>setRenderVersion(v=>v+1)} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{busy?'Generating…':'Generate Poster QR'}</button>
+      <button type="button" disabled={busy||storageBusy||adjustmentDirty||!original?.area} onClick={()=>setRenderVersion(v=>v+1)} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{busy?'Generating…':'Generate Poster QR'}</button>
     </div>
     <div className="mt-2 min-w-0 rounded-lg border border-sky-200 bg-white p-2 text-xs text-slate-600">
       <p className="font-bold text-sky-900">Poster for this test / इस टेस्ट का पोस्टर</p>
@@ -273,15 +288,24 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
       <input type="file" accept="image/png,image/jpeg,image/webp" disabled={storageBusy||busy} className="mt-2 block w-full text-xs" onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void uploadOriginal(file);}}/>
       {storageBusy&&<p className="mt-1">Loading / saving poster…</p>}
       {original&&originalUrl&&<div className="mt-2 space-y-2"><p className="break-all font-semibold">{original.name}</p>
-        <p>{original.area?'QR position saved. Tap another empty space only if needed.':'QR स्थान अपने आप नहीं मिला। पोस्टर में खाली QR वाले स्थान पर एक बार क्लिक करें।'}</p>
+        <p>{draftArea?'Adjust the white box and QR separately. Cover the complete old QR, if present.':'QR स्थान अपने आप नहीं मिला। पोस्टर में खाली QR वाले स्थान पर क्लिक करें।'}</p>
         <div className="relative mx-auto w-fit max-w-full">
-          <img src={originalUrl} alt="Original uploaded poster; tap QR space" onClick={e=>void placeQR(e)} className="block max-h-[420px] max-w-full cursor-crosshair rounded-lg"/>
-          {original.area&&<PosterAreaOutline area={original.area} imageUrl={originalUrl}/>}
+          <img src={originalUrl} alt="Original uploaded poster; tap QR space" onLoad={e=>setImageDims({w:e.currentTarget.naturalWidth,h:e.currentTarget.naturalHeight})} onClick={placeQR} className="block max-h-[420px] max-w-full cursor-crosshair rounded-lg"/>
+          {draftArea&&<PosterAreaOutline area={draftArea} imageUrl={originalUrl} url={url} percent={draftPercent}/>}
         </div>
+        {draftArea&&imageDims&&<fieldset disabled={storageBusy||busy} className="space-y-2 rounded-lg border border-purple-200 bg-purple-50 p-3">
+          <legend className="px-1 font-bold text-purple-950">Adjustable QR Studio / QR आकार व स्थान</legend>
+          <label className="block font-semibold">White box size: {draftArea.size} px<input aria-label="White box size" type="range" min={Math.min(96,draftArea.size,imageDims.w,imageDims.h)} max={Math.min(imageDims.w,imageDims.h)} step={1} value={draftArea.size} onChange={e=>resizeQRBox(Number(e.target.value))} className="block w-full accent-purple-700"/></label>
+          <label className="block font-semibold">QR size inside box: {draftPercent}%<input aria-label="QR size inside white box" type="range" min={40} max={100} step={1} value={draftPercent} onChange={e=>setDraftPercent(Number(e.target.value))} className="block w-full accent-purple-700"/></label>
+          <div className="grid grid-cols-2 gap-2"><label>Left (px)<input type="number" min={0} max={imageDims.w-draftArea.size} value={draftArea.x} onChange={e=>moveQRBox('x',Number(e.target.value))} className="block w-full rounded border p-2"/></label><label>Top (px)<input type="number" min={0} max={imageDims.h-draftArea.size} value={draftArea.y} onChange={e=>moveQRBox('y',Number(e.target.value))} className="block w-full rounded border p-2"/></label></div>
+          <p>Auto Fit keeps the QR square with its required white margin. Use the white box slider to match the poster frame; the original design stays untouched outside that box.</p>
+          <div className="flex flex-wrap gap-2"><button type="button" className={actionClass} onClick={()=>setDraftPercent(100)}>Auto Fit QR</button><button type="button" className={actionClass} onClick={()=>{setDraftArea(original.area);setDraftPercent(original.qrPercent??100);}}>Reset</button><button type="button" disabled={!adjustmentDirty} onClick={()=>void applyQR()} className="rounded-lg bg-purple-800 px-3 py-2 font-bold text-white disabled:opacity-50">Apply QR &amp; Generate</button></div>
+          {adjustmentDirty&&<p className="font-semibold text-amber-800">Unsaved adjustment — apply before downloading or sharing.</p>}
+        </fieldset>}
         <button type="button" disabled={storageBusy||busy} onClick={()=>void removeOriginal()} className="text-xs font-bold text-sky-800 underline disabled:opacity-50">Remove this test’s poster</button>
       </div>}
     </div>
-    {poster && posterUrl && <div className="mt-3 rounded-lg border border-sky-200 bg-white p-3">
+    {poster && posterUrl && !adjustmentDirty && <div className="mt-3 rounded-lg border border-sky-200 bg-white p-3">
       <img src={posterUrl} alt="Branded online test promotion poster" className="mx-auto max-h-[420px] max-w-full rounded-lg object-contain"/>
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" onClick={()=>void sharePoster()} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white">Share Poster + Details</button>
