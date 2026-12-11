@@ -52,6 +52,14 @@ def excerpt(page,language,expected_date,expected_id):
             if not sentence.endswith((".","।","!","?")): continue
             if re.search(r"https?://|www\.|click here|read more|copyright|visitor|^\W|^[*]",sentence,re.I): continue
             return LABEL[language]+sentence
+        # Long official paragraphs may contain no eligible standalone sentence.
+        # Keep a clearly marked, verbatim short excerpt, never an inferred summary.
+        if len(paragraph.split())>=12 and not re.search(r"https?://|www\.|click here|read more|copyright|visitor|^\W",paragraph,re.I):
+            words=paragraph.split()[:25]
+            while words and len(" ".join(words))>235: words.pop()
+            snippet=" ".join(words)
+            if len(words)>=10 and len(snippet)>=55:
+                return LABEL[language]+snippet.rstrip(".,;:।")+"…"
     return None
 
 def save(rows):
@@ -63,7 +71,7 @@ def select_candidates(groups,now,limit=180):
     """Give recent releases priority, then rotate across month, language and topic."""
     if limit<=0: return []
     todo=sorted(groups,key=lambda k:(k[2],k[1],k[0]),reverse=True)
-    recent=todo[:min(12,limit)]
+    recent=todo[:min(24,max(1,limit//3))]
     buckets={}
     for key in todo[len(recent):]:
         category=groups[key][0]["category"]
