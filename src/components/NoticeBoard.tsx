@@ -112,6 +112,21 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   const [catalogueActivated,setCatalogueActivated]=useState(false);
   const nearViewRef=useRef(false);
   const [inView,setInView]=useState(false);
+  const [controlsVisible,setControlsVisible]=useState(false);
+  const screenRef=useRef<HTMLDivElement>(null);
+  const controlsTimer=useRef<number|undefined>(undefined);
+  const hideControls=React.useCallback(()=>{
+    window.clearTimeout(controlsTimer.current);
+    setControlsVisible(false);
+  },[]);
+  const showControls=React.useCallback(()=>{
+    setControlsVisible(true);
+    window.clearTimeout(controlsTimer.current);
+    controlsTimer.current=window.setTimeout(()=>{
+      // Keep keyboard-focused controls visible until focus leaves the board.
+      if(!screenRef.current?.querySelector(':focus-visible'))setControlsVisible(false);
+    },3000);
+  },[]);
   useEffect(()=>{
     const node=coverRef.current;
     if(!node||typeof IntersectionObserver==='undefined'){nearViewRef.current=true;setNearView(true);setCatalogueActivated(true);setInView(true);return;}
@@ -228,11 +243,16 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
     const start=touchOrigin.current,touch=event.changedTouches[0];touchOrigin.current=null;
     if(!start||!touch||ready.length<2)return;
     const dx=touch.clientX-start.x,dy=touch.clientY-start.y;
-    if(Math.abs(dx)>=40&&Math.abs(dx)>Math.abs(dy)*1.5){suppressTapUntil.current=Date.now()+800;move(dx<0?1:-1);}
+    if(Math.abs(dx)>=40&&Math.abs(dx)>Math.abs(dy)*1.5){suppressTapUntil.current=Date.now()+800;move(dx<0?1:-1);showControls();}
   };
   const animated=Boolean(previous&&current&&position.current===currentKey&&position.previous!==currentKey);
   const motion=position.direction===1?'ksol-cover-forward':'ksol-cover-backward';
   const preview=current??items[0];
+  const hasPreview=Boolean(preview);
+  useEffect(()=>{
+    if(inView&&hasPreview&&!activeId)showControls();else hideControls();
+    return()=>window.clearTimeout(controlsTimer.current);
+  },[inView,hasPreview,activeId,showControls,hideControls]);
   return <aside ref={coverRef} aria-label={en?'Latest study materials':'नवीनतम अध्ययन सामग्री'} className="flex min-h-0 min-w-0 flex-col px-2 py-1 md:col-span-2 lg:col-span-1 lg:pl-3 lg:pr-1">
     <style>{`
       @keyframes ksolCoverInRight{from{transform:translateX(100%)}to{transform:translateX(0)}}
@@ -246,27 +266,29 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
       @media(prefers-reduced-motion:reduce){.ksol-cover-enter,.ksol-cover-exit{animation:none!important}.ksol-cover-exit{visibility:hidden}}
     `}</style>
     <div className="relative flex w-full min-h-0 flex-col overflow-hidden lg:flex-1" style={{background:"linear-gradient(155deg,#424852 0%,#242932 12%,#171b22 65%,#2c323b 100%)",border:"1px solid #555d68",borderRadius:12,padding:"clamp(5px,0.55vw,9px)",paddingBottom:0,boxShadow:"0 4px 9px rgba(15,23,42,.28), inset 0 1px 1px rgba(255,255,255,.24), inset 0 -1px 2px rgba(0,0,0,.7)"}}>
-    <div className="group relative isolate aspect-video w-full overflow-hidden lg:min-h-0 lg:flex-1 lg:aspect-auto" style={{background:"#101419",border:"1px solid #080a0e",borderRadius:5,boxShadow:"0 0 0 1px #343a42,inset 0 0 4px rgba(0,0,0,.45)"}} aria-roledescription="carousel">
-    <button type="button" disabled={!preview} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={()=>{touchOrigin.current=null;}} onClick={()=>{if(preview&&Date.now()>=suppressTapUntil.current)setActiveId(preview.id);}} aria-label={preview?(en?'Open material: ':'सामग्री खोलें: ')+preview.title:(en?'Study material preview':'अध्ययन सामग्री पूर्वावलोकन')} className="absolute inset-0 block h-full w-full touch-pan-y touch-pinch-zoom overflow-hidden bg-[#101419] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600">
+    <div ref={screenRef} onPointerEnter={e=>{if(e.pointerType==="mouse")showControls();}} onPointerMove={e=>{if(e.pointerType==="mouse")showControls();}} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))showControls();}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))hideControls();}} className="group relative isolate aspect-video w-full overflow-hidden lg:min-h-0 lg:flex-1 lg:aspect-auto" style={{background:"#101419",border:"1px solid #080a0e",borderRadius:5,boxShadow:"0 0 0 1px #343a42,inset 0 0 4px rgba(0,0,0,.45)"}} aria-roledescription="carousel">
+    <button type="button" disabled={!preview} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={()=>{touchOrigin.current=null;}} onClick={e=>{if(!preview||Date.now()<suppressTapUntil.current)return;if(!controlsVisible&&e.detail!==0){showControls();return;}setActiveId(preview.id);}} aria-label={preview?(en?'Open material: ':'सामग्री खोलें: ')+preview.title:(en?'Study material preview':'अध्ययन सामग्री पूर्वावलोकन')} className="absolute inset-0 block h-full w-full touch-pan-y touch-pinch-zoom overflow-hidden bg-[#101419] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-600">
       {current?<div className={'absolute inset-0 overflow-hidden '+(animated?motion:'')}>
         {animated&&previous&&<div key={'out:'+coverKey(previous)+':'+currentKey} aria-hidden="true" className="ksol-cover-exit absolute inset-0 bg-[#101419]"><img src={covers[coverKey(previous)]} alt="" draggable={false} className="h-full w-full object-contain"/></div>}
         <div key={'in:'+currentKey} className={'absolute inset-0 bg-[#101419] '+(animated?'ksol-cover-enter':'')}><img src={covers[currentKey]} alt={current.title} draggable={false} className="h-full w-full object-contain"/></div>
       </div>:<span className="absolute inset-0 flex items-center justify-center px-4 text-center text-sm text-slate-300">{loading?<span role="status" className="sr-only">{en?'Loading study materials…':'अध्ययन सामग्री लोड हो रही है…'}</span>:catalogueFailed?(en?'Study materials temporarily unavailable. Retrying automatically.':'अध्ययन सामग्री अभी उपलब्ध नहीं है। पुनः प्रयास जारी है।'):items.length?(coverFailed?(en?'Cover temporarily unavailable. Retrying automatically.':'कवर अभी उपलब्ध नहीं है। पुनः प्रयास जारी है।'):<span role="status" className="sr-only">{en?'Preparing preview…':'पूर्वावलोकन तैयार हो रहा है…'}</span>):(en?'New published study materials will appear here.':'नई प्रकाशित अध्ययन सामग्री यहाँ दिखाई देगी।')}</span>}
     </button>
-    {preview&&<button type="button" onClick={()=>setActiveId(preview.id)} aria-label={en?'Open full view':'पूरा दृश्य खोलें'} className="absolute left-2 top-2 z-20 flex items-center gap-1 rounded-lg bg-slate-950/85 px-2.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-sky-900 focus-visible:ring-2 focus-visible:ring-white"><Maximize size={15}/>{en?'Full View':'पूरा दृश्य'}</button>}
+    <div className="ksol-board-controls pointer-events-none absolute inset-0 z-10 transition-opacity duration-200 motion-reduce:transition-none" data-visible={controlsVisible} style={{opacity:controlsVisible?1:0,visibility:controlsVisible?"visible":"hidden",transition:"opacity 200ms ease, visibility 200ms"}} inert={!controlsVisible}>
+    {preview&&<button type="button" onClick={()=>{showControls();setActiveId(preview.id);}} aria-label={en?'Open full view':'पूरा दृश्य खोलें'} className="pointer-events-auto absolute left-2 top-2 z-20 flex items-center gap-1 rounded-lg bg-slate-950/85 px-2.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-sky-900 focus-visible:ring-2 focus-visible:ring-white"><Maximize size={15}/>{en?'Full View':'पूरा दृश्य'}</button>}
     {items.length>1&&<>
       <div className="pointer-events-none absolute right-2 top-2 z-10 flex items-center gap-1.5 sm:right-3 sm:top-3">
         {current&&<span className="rounded-full bg-slate-950/65 px-2 py-1 text-[10px] font-semibold tabular-nums text-white shadow-sm sm:text-xs" aria-label={en?'Current slide':'वर्तमान स्लाइड'}>{items.findIndex(p=>p.id===current.id)+1}/{items.length}</span>}
-        <button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?(en?'Resume slideshow':'स्लाइड शो चलाएँ'):(en?'Pause slideshow':'स्लाइड शो रोकें')} aria-pressed={paused} className="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-slate-950/65 text-white shadow-sm hover:bg-slate-950/85 focus-visible:ring-2 focus-visible:ring-white">{paused?<Play size={14}/>:<Pause size={14}/>}</button>
+        <button type="button" onClick={()=>{setPaused(p=>!p);showControls();}} aria-label={paused?(en?'Resume slideshow':'स्लाइड शो चलाएँ'):(en?'Pause slideshow':'स्लाइड शो रोकें')} aria-pressed={paused} className="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-slate-950/65 text-white shadow-sm hover:bg-slate-950/85 focus-visible:ring-2 focus-visible:ring-white">{paused?<Play size={14}/>:<Pause size={14}/>}</button>
       </div>
-      <button type="button" onClick={()=>move(-1)} disabled={ready.length<2} aria-label={en?'Previous cover':'पिछला कवर'} className="absolute left-2 top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-slate-950/55 text-white shadow-sm hover:bg-slate-950/80 focus-visible:ring-2 focus-visible:ring-white disabled:opacity-30"><ChevronLeft size={21}/></button>
-      <button type="button" onClick={()=>move(1)} disabled={ready.length<2} aria-label={en?'Next cover':'अगला कवर'} className="absolute right-2 top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-slate-950/55 text-white shadow-sm hover:bg-slate-950/80 focus-visible:ring-2 focus-visible:ring-white disabled:opacity-30"><ChevronRight size={21}/></button>
-      <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 items-center gap-0.5 rounded-full bg-slate-950/60 px-1.5 shadow-sm" role="group" aria-label={en?'Choose cover':'कवर चुनें'}>
-        {items.map(p=><button type="button" key={p.id} disabled={!covers[coverKey(p)]} onClick={()=>select(coverKey(p),ready.findIndex(x=>x.id===p.id)>currentIndex?1:-1)} aria-label={p.title} aria-pressed={coverKey(p)===currentKey} className="grid h-8 min-w-8 place-items-center rounded-full px-1.5 focus-visible:ring-2 focus-visible:ring-white disabled:opacity-30"><span aria-hidden="true" className={'block h-1.5 rounded-full transition-[width,background-color] duration-300 '+(coverKey(p)===currentKey?'w-5 bg-white':'w-1.5 bg-white/55')}/></button>)}
+      <button type="button" onClick={()=>{move(-1);showControls();}} disabled={ready.length<2} aria-label={en?'Previous cover':'पिछला कवर'} className="pointer-events-auto absolute left-2 top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-slate-950/55 text-white shadow-sm hover:bg-slate-950/80 focus-visible:ring-2 focus-visible:ring-white disabled:opacity-30"><ChevronLeft size={21}/></button>
+      <button type="button" onClick={()=>{move(1);showControls();}} disabled={ready.length<2} aria-label={en?'Next cover':'अगला कवर'} className="pointer-events-auto absolute right-2 top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-slate-950/55 text-white shadow-sm hover:bg-slate-950/80 focus-visible:ring-2 focus-visible:ring-white disabled:opacity-30"><ChevronRight size={21}/></button>
+      <div className="pointer-events-auto absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 items-center gap-0.5 rounded-full bg-slate-950/60 px-1.5 shadow-sm" role="group" aria-label={en?'Choose cover':'कवर चुनें'}>
+        {items.map(p=><button type="button" key={p.id} disabled={!covers[coverKey(p)]} onClick={()=>{select(coverKey(p),ready.findIndex(x=>x.id===p.id)>currentIndex?1:-1);showControls();}} aria-label={p.title} aria-pressed={coverKey(p)===currentKey} className="grid h-8 min-w-8 place-items-center rounded-full px-1.5 focus-visible:ring-2 focus-visible:ring-white disabled:opacity-30"><span aria-hidden="true" className={'block h-1.5 rounded-full transition-[width,background-color] duration-300 '+(coverKey(p)===currentKey?'w-5 bg-white':'w-1.5 bg-white/55')}/></button>)}
       </div>
     </>}
     </div>
-    <div className="grid min-h-9 shrink-0 grid-cols-[auto_minmax(0,1fr)_minmax(0,auto)] items-center gap-1.5 px-1 py-1.5 text-white sm:gap-2" style={{borderTop:"1px solid rgba(255,255,255,.06)"}}><span aria-hidden="true" className="flex items-center gap-1 text-[9px] font-semibold tracking-wider text-slate-300"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"/> KSOL</span><h2 className="min-w-0 text-center text-[11px] font-extrabold leading-tight text-white sm:text-sm">{en?'Latest Study Materials':'नवीनतम अध्ययन सामग्री'}</h2><button type="button" onClick={()=>onNavigate('materials')} className="min-h-8 text-right text-[10px] font-semibold leading-tight text-[#ffd397] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:text-xs">{en?'All Study Materials':'सभी अध्ययन सामग्री'} ›</button></div>
+    </div>
+    <div className="grid min-h-6 shrink-0 grid-cols-[auto_minmax(0,1fr)_minmax(0,auto)] items-center gap-1 px-1 py-0 text-white sm:gap-2" style={{borderTop:"1px solid rgba(255,255,255,.06)"}}><span aria-hidden="true" className="flex items-center gap-1 text-[9px] font-semibold tracking-wider text-slate-300"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"/> KSOL</span><h2 className="min-w-0 text-center text-[10px] font-semibold leading-tight text-white sm:text-xs">{en?'Latest Study Materials':'नवीनतम अध्ययन सामग्री'}</h2><button type="button" onClick={()=>onNavigate('materials')} className="min-h-6 text-right text-[9px] font-medium leading-tight text-[#ffd397] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:text-[11px]">{en?'All Study Materials':'सभी अध्ययन सामग्री'} ›</button></div>
     </div>
     {catalogueFailed&&current&&<p className="px-3 pb-2 text-xs text-slate-500" role="status">{en?'Updates temporarily unavailable.':'नए अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
     {active&&<React.Suspense fallback={<div role="status" className="sr-only">{en?'Loading viewer…':'व्यूअर लोड हो रहा है…'}</div>}><PresentationViewer key={active.id+':'+active.updated_at} item={active} en={en} onClose={()=>setActiveId(null)}/></React.Suspense>}
