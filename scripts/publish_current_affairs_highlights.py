@@ -268,7 +268,7 @@ def photo_pool(chosen, reviewed, automatic):
         ids.add(row["id"])
         urls.add(row["sourceUrl"].rstrip("/"))
         titles.update(title_keys)
-        if len(candidates) >= 18:
+        if len(candidates) >= 24:
             break
     return candidates
 
@@ -339,10 +339,16 @@ def main():
         item["imageUrl"] = image
         item["imageCredit"] = row["source"].split(" — ")[0] if image else None
         output.append(item)
+    # Publish additional verified photos for the compact newsroom list, not only the five homepage highlights.
+    photo_items = [
+        {"id": row["id"], "date": row["date"], "imageUrl": image,
+         "imageCredit": row["source"].split(" — ")[0]}
+        for row, image in zip(candidates, images) if image
+    ]
     target = ROOT / "dist/current-affairs-highlights.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps({"editionDate": chosen[0]["date"] if chosen else None, "items":output, "importantItems":recent, "imageCount":sum(bool(x["imageUrl"]) for x in output), "generatedAt":datetime.now(timezone.utc).isoformat()}, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Highlights: {len(output)}; available publisher photos: {sum(bool(x['imageUrl']) for x in output)}")
+    target.write_text(json.dumps({"editionDate": chosen[0]["date"] if chosen else None, "items":output, "photoItems":photo_items, "importantItems":recent, "imageCount":sum(bool(x["imageUrl"]) for x in output), "generatedAt":datetime.now(timezone.utc).isoformat()}, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Highlights: {len(output)}; available publisher photos: {sum(bool(x['imageUrl']) for x in output)}; newsroom photos: {len(photo_items)}")
 
 def self_test():
     assert valid_image_bytes(b"\xff\xd8\xffexample\xff\xd9", "image/jpeg")
