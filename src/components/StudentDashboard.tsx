@@ -70,6 +70,8 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   },[]);
   const choosePanel=(panel:SchoolTab)=>{setSchoolTab(panel);setSettingsOpen(false);if(window.location.pathname.endsWith('/student-dashboard/')){const url=new URL(window.location.href);url.searchParams.set('panel',panel);window.history.replaceState(null,'',url.toString());}};
   const [subjectFilter,setSubjectFilter]=useState('all');
+  const [browseClass,setBrowseClass]=useState('');
+  const activeBrowseClass=browseClass||(['6','7','8','9','10','11','12'].includes(String(profile?.class_level))?String(profile?.class_level):'10');
   const [contact,setContact]=useState<{opted_in:boolean;masked_mobile:string;contact_kind:string}|null>(null);
   const [contactBusy,setContactBusy]=useState(false);
   const [contactMessage,setContactMessage]=useState('');
@@ -217,7 +219,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const completed=submitted.filter(a=>primaryIds.has(a.test_id));
   const available=profile?[...primaryTests,...tests.filter(t=>!primaryIds.has(t.id))]:[];
   const schoolSubjects=Array.from(new Set(available.map(t=>t.subject).filter(Boolean))).sort((a,b)=>a.localeCompare(b));
-  const visibleTests=isSchool&&subjectFilter!=='all'?available.filter(t=>t.subject===subjectFilter):available;
+  const visibleTests=subjectFilter!=='all'?available.filter(t=>t.subject===subjectFilter):available;
   const schoolTabs=[{id:'overview',icon:LayoutDashboard,en:'Overview',hi:'होम'},{id:'study',icon:BookOpen,en:'Study',hi:'अध्ययन'},{id:'tests',icon:ClipboardCheck,en:'Tests',hi:'टेस्ट'},{id:'results',icon:Trophy,en:'Results',hi:'परिणाम'},{id:'updates',icon:Bell,en:'Updates',hi:'सूचनाएँ'}] as const;
   const average = completed.length ? Math.round(completed.reduce((s,x) => s + Number(x.percentage || 0),0) / completed.length) : 0;
   // Attempts are fetched newest-first; retain the newest status for each test.
@@ -323,16 +325,18 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     </section>
 </div>
     <div className={isSchool&&schoolTab!=='study'?'hidden':'space-y-3'}>
-    {profile&&isSchool&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}>
+    {profile&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials':'अध्ययन सामग्री'}>
       <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-lg font-extrabold text-slate-900">{language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}</h4><a href={`${import.meta.env.BASE_URL}study-materials/`} className="text-xs font-bold text-sky-800 hover:underline">{language==='en'?'All study materials':'सभी अध्ययन सामग्री'} ›</a></div>
-      <PresentationLibrary key={String(profile.class_level)} classLevel={String(profile.class_level)} subject="all" search="" language={language} studentOwnerId={ownerId} onProgressSaved={()=>{void getMyLearningProgress().then(rows=>setLearningProgress(rows.filter(row=>row.student_id===ownerId))).catch(()=>{});}}/>
+      <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Browse class':'कक्षा चुनें'}<select value={activeBrowseClass} onChange={e=>setBrowseClass(e.target.value)} className="rounded-lg border border-slate-200 bg-white p-2">{['6','7','8','9','10','11','12'].map(level=><option key={level} value={level}>{language==='en'?'Class ':'कक्षा '}{level}</option>)}</select></label>
+      <a className="inline-block text-xs font-bold text-sky-800 hover:underline" href={import.meta.env.BASE_URL+'all-exams/'}>{language==='en'?'Competitive exam resources':'प्रतियोगी परीक्षा की अध्ययन सामग्री'} ›</a>
+      <PresentationLibrary key={activeBrowseClass} classLevel={activeBrowseClass} subject="all" search="" language={language} studentOwnerId={ownerId} onProgressSaved={()=>{void getMyLearningProgress().then(rows=>setLearningProgress(rows.filter(row=>row.student_id===ownerId))).catch(()=>{});}}/>
     </section>}
 {isSchool&&<StudentProLearningTools classLevel={profile?.class_level} />}
     {!isSchool&&profile&&<section className="rounded-2xl border bg-white p-4 space-y-3"><h4 className="font-extrabold">{language==='en'?'Your learning resources':'आपके अध्ययन संसाधन'}</h4><p className="text-sm text-slate-600">{language==='en'?'Explore available public resources. Find your published exam-specific tests below.':'उपलब्ध सार्वजनिक अध्ययन संसाधन देखें। अपनी परीक्षा के प्रकाशित ऑनलाइन टेस्ट नीचे देखें।'}</p><div className="flex flex-wrap gap-2">{[['all-exams/','Explore exams','परीक्षाएँ देखें'],['current-affairs/','Current affairs','समसामयिकी'],['constitution/','Constitution','संविधान'],['study-materials/','Study materials','अध्ययन सामग्री']].map(([href,en,hi])=><a key={href} href={import.meta.env.BASE_URL+href} className="rounded-lg bg-sky-50 px-3 py-2 text-sm font-bold text-sky-800">{language==='en'?en:hi}</a>)}</div></section>}
 </div>
     <div className={isSchool&&schoolTab!=='tests'?'hidden':'space-y-3'}>
     <div className="flex items-center justify-between gap-3"><div><h4 className="text-lg font-extrabold text-slate-900">सभी उपलब्ध टेस्ट</h4><p className="text-xs text-slate-500">सभी कक्षाओं और परीक्षाओं के प्रकाशित टेस्ट</p></div><button type="button" onClick={()=>void loadDashboard()} disabled={loading} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-sky-800 disabled:opacity-50">↻ रिफ्रेश</button></div>
-    {isSchool&&schoolSubjects.length>0&&<label className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Subject':'विषय'}<select value={subjectFilter} onChange={e=>setSubjectFilter(e.target.value)} className="min-h-10 flex-1 rounded-lg border border-slate-200 bg-white px-2 text-sm"><option value="all">{language==='en'?'All subjects':'सभी विषय'}</option>{schoolSubjects.map(x=><option key={x} value={x}>{x}</option>)}</select></label>}
+    {schoolSubjects.length>0&&<label className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Subject':'विषय'}<select value={subjectFilter} onChange={e=>setSubjectFilter(e.target.value)} className="min-h-10 flex-1 rounded-lg border border-slate-200 bg-white px-2 text-sm"><option value="all">{language==='en'?'All subjects':'सभी विषय'}</option>{schoolSubjects.map(x=><option key={x} value={x}>{x}</option>)}</select></label>}
     {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
     {loading ? <p role="status" className="sr-only">टेस्ट लोड हो रहे हैं…</p> : error && tests.length === 0 ? <p role="status" className="rounded-xl border border-rose-100 bg-rose-50 p-4 text-sm text-rose-700">टेस्ट सूची अभी उपलब्ध नहीं है। ऊपर रिफ्रेश दबाकर फिर प्रयास करें। / Tests unavailable. Please retry.</p> : visibleTests.length === 0 ? <p className="rounded-xl border border-dashed border-slate-300 p-5 text-sm text-slate-500">अभी कोई प्रकाशित टेस्ट उपलब्ध नहीं है।</p> :
       <div className="grid gap-3 md:grid-cols-2">{visibleTests.map(test => {
@@ -344,7 +348,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
           <a href={`${import.meta.env.BASE_URL}online-tests/?testId=${encodeURIComponent(test.id)}`} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0b3979] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#124887]"><PlayCircle className="h-4 w-4"/>{attempt&&inProgress.some(a=>a.id===attempt.id)?'टेस्ट जारी रखें':attempt?.status==='submitted'?'टेस्ट विवरण देखें':attempt?.status==='in_progress'||attempt?.status==='expired'?'टेस्ट की स्थिति देखें':'टेस्ट शुरू करें'}</a>
         </article>;
       })}</div>}
-    {isSchool&&<StudentMockTestSeries classLevel={profile?.class_level} />}
+    {profile&&<section className="space-y-2"><label className="flex items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Mock series class':'मॉक टेस्ट की कक्षा'}<select value={activeBrowseClass} onChange={e=>setBrowseClass(e.target.value)} className="rounded-lg border border-slate-200 bg-white p-2">{['6','7','8','9','10','11','12'].map(level=><option key={level} value={level}>{language==='en'?'Class ':'कक्षा '}{level}</option>)}</select></label><StudentMockTestSeries classLevel={activeBrowseClass}/></section>}
 </div>
     <div className={isSchool&&schoolTab!=='results'?'hidden':'space-y-3'}>
       {<a href={import.meta.env.BASE_URL+'results/'} className="flex items-center justify-between gap-2 rounded-xl border border-sky-200 bg-sky-50 p-3 text-sm font-bold text-sky-900"><span className="flex items-center gap-2"><Trophy className="h-4 w-4"/>{language==='en'?'Results & Report Cards':'परिणाम एवं रिपोर्ट कार्ड'}</span><ArrowRight className="h-4 w-4"/></a>}
