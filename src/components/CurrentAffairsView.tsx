@@ -415,7 +415,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     if(filtered.length>300&&!window.confirm(en?'This selection contains '+filtered.length+' news items and may create a very large PDF. Continue?':'इस चयन में '+filtered.length+' समाचार हैं। PDF बहुत बड़ी हो सकती है। जारी रखें?'))return;
     const win = window.open('', '_blank');
     if (!win) { window.alert(en?'Allow pop-ups to print or save notes.':'नोट्स के लिए पॉप-अप की अनुमति दें।'); return; }
-    const doc=win.document;
+    const doc=win.document;doc.open();doc.write('<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>');doc.close();
     doc.title='KSOL Current Affairs & General Awareness — Revision';
     doc.documentElement.lang=en?'en':'hi';
     const style=doc.createElement('style');
@@ -433,7 +433,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       article{break-inside:avoid;border-bottom:1px solid #dbe3ed;padding:8px 0;margin-bottom:3px}section>h2{break-after:avoid} .chapter{margin:18px 0}
       .quiz,.answers{break-before:page}.option{margin-left:12px}.answer{font-weight:bold;color:#12664d}.footer{margin-top:20px;text-align:center;border-top:2px solid #123e65;padding:10px 0;color:#475569;font-size:9pt}
       .toolbar{position:sticky;top:0;display:flex;justify-content:flex-end;background:white;padding:8px;border-bottom:1px solid #ddd}.toolbar button{background:#123e65;color:white;border:0;border-radius:6px;padding:10px 18px;font-weight:bold;cursor:pointer}
-      @media print{body{padding:0;margin:0;max-width:none}.toolbar{display:none}.cover{min-height:245mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+      @media print{body{padding:0;margin:0;max-width:none}.toolbar{display:none}.cover{height:250mm;min-height:0;max-height:250mm;box-sizing:border-box;padding:12mm 10mm;gap:5mm;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}.cover h1{font-size:24pt;margin:2mm 0}.cover p{margin:1mm 0}.cover img{flex-shrink:0}.cover .rule{flex-shrink:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
     `;
     doc.head.appendChild(style);
     const add=(tag:string,value:string,parent:HTMLElement=doc.body,cls='')=>{const el=doc.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el;};
@@ -500,44 +500,50 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     if(!printableNotes.length)return;
     const win=window.open('','_blank');
     if(!win){window.alert(en?'Allow pop-ups to print or save notes.':'नोट्स के लिए पॉप-अप की अनुमति दें।');return;}
-    const doc=win.document;
+    const doc=win.document;doc.open();doc.write('<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>');doc.close();
     doc.title=en?'Current Affairs – Study Notes':'करेंट अफेयर्स – अध्ययन नोट्स';
     doc.documentElement.lang=en?'en':'hi';
     const style=doc.createElement('style');
     style.textContent=`
-      @page{size:A4;margin:36mm 10mm 41mm}
+      @page{size:A4;margin:0}
       *{box-sizing:border-box}
-      body{font-family:Arial,"Nirmala UI","Noto Sans Devanagari",Mangal,sans-serif;color:#171717;line-height:1.58;font-size:11pt;margin:20px auto;max-width:850px;padding:0 12px}
-      h1,h2,h3{overflow-wrap:anywhere;line-height:1.4;break-after:avoid}
-      h1{font-size:20pt;color:#42116c;margin:0 0 2mm;text-align:center}
-      .period{font-size:10pt;color:#444;text-align:center;margin:0 0 5mm}
-      h2{font-size:14pt;color:#42116c;border-bottom:1px solid #a89bb8;padding-bottom:1.5mm;margin:5mm 0 2mm}
-      h3{font-size:11.5pt;color:#222;margin:0 0 1mm}
-      article{break-inside:avoid;page-break-inside:avoid;margin:0 0 3mm;padding:0 0 2mm;border-bottom:1px solid #e3e3e3}
+      html,body{margin:0;padding:0}
+      body{font-family:Arial,"Nirmala UI","Noto Sans Devanagari",Mangal,sans-serif;color:#171717;line-height:1.48;font-size:11pt;background:#e5e7eb}
+      .notes-sheet{position:relative;display:flex;flex-direction:column;width:210mm;height:296mm;padding:7mm 10mm 6mm;margin:8mm auto;background:white;overflow:hidden;isolation:isolate}
+      .notes-watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190mm;height:270mm;object-fit:contain;opacity:.075;pointer-events:none;z-index:0}
+      .notes-brand,.notes-content,.notes-footer{position:relative;z-index:1}
+      .notes-brand{flex:none;display:flex;align-items:center;gap:5mm;padding:0 0 3mm;border-bottom:2pt solid #c44708;background:white;margin-bottom:3mm}
+      .notes-brand img{width:25mm;height:25mm;object-fit:contain;flex:none}
+      .notes-brand-copy{text-align:center;flex:1;min-width:0}
+      .notes-brand strong{font-size:19pt;color:#42116c}
+      h1,h2,h3{overflow-wrap:anywhere;line-height:1.3;margin:0}
+      .notes-brand h1{font-size:15pt;color:#42116c;margin:1mm 0}
+      .period{font-size:10pt;color:#444;margin:0}
+      .notes-content{flex:1;min-height:0;overflow:hidden;display:flow-root}
+      h2{font-size:14pt;color:#42116c;border-bottom:1px solid #a89bb8;padding:1mm 0;margin:2mm 0}
+      h3{font-size:11.5pt;margin:0 0 1mm}
+      article{display:flow-root;margin:0;padding:2mm 0 3mm;border-bottom:1px solid #e3e3e3;break-inside:avoid}
       p{margin:1mm 0;overflow-wrap:anywhere;orphans:3;widows:3}
       .date{font-size:9pt;color:#555;margin:0 0 1mm}
-      .focus{font-size:10.5pt;padding-left:3mm;border-left:2px solid #a89bb8}
-      .notes-brand{display:flex;align-items:center;justify-content:center;gap:5mm;margin:0 0 4mm;padding:3mm 0;border-bottom:2pt solid #c44708;background:white;z-index:2;width:100%}.notes-brand-copy{text-align:center;flex:1}.notes-brand-copy h1{font-size:16pt;margin:1mm 0}.notes-brand-copy .period{margin:0}
-      .notes-brand img{width:24mm;height:24mm;object-fit:contain;flex:none}
-      .notes-brand strong{font-size:19pt;color:#42116c}
-      .notes-watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:190mm;height:270mm;object-fit:contain;opacity:.075;pointer-events:none;z-index:0}
-      .notes-content{position:relative;z-index:1}
-      .notes-footer{position:relative;margin-top:5mm;padding:2mm 0 0;border-top:1.5pt solid #42116c;text-align:center;font-size:10pt;line-height:1.25;color:#352045;background:white;z-index:2;overflow-wrap:anywhere}
-      .notes-footer p{margin:.5mm 0}
-      .notes-footer strong{color:#42116c;font-size:13pt}
+      .notes-footer{flex:none;margin-top:3mm;padding:2mm 0 0;border-top:1.5pt solid #42116c;text-align:center;font-size:10pt;line-height:1.25;color:#352045;background:white;overflow-wrap:anywhere}
+      .notes-footer p{margin:.6mm 0}
+      .notes-footer strong{color:#42116c;font-size:12pt}
       .notes-footer a{color:#42116c;text-decoration:none;font-weight:bold}
-      .toolbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+      .page-number{font-size:8pt;color:#555;text-align:right}
+      .toolbar{display:flex;justify-content:center;gap:10px;align-items:center;padding:10px;background:white;position:sticky;top:0;z-index:10}
       .toolbar button{background:#42116c;color:white;border:0;border-radius:6px;padding:10px 16px;cursor:pointer}
-      @media print{body{padding:0;margin:0;max-width:none}.toolbar{display:none}.notes-brand{position:fixed;top:-32mm;left:0;right:0;height:29mm;margin:0;padding:1mm 0}.notes-watermark{top:50%;width:190mm;height:260mm}.notes-footer{position:fixed;bottom:-36mm;left:0;right:0;margin:0;min-height:31mm;padding:2mm 0;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+      .toolbar button:disabled{opacity:.5;cursor:wait}
+      .notes-template{display:none}
+      @media print{html,body{background:white}.toolbar,.notes-template{display:none!important}.notes-sheet{margin:0;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}.notes-sheet:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
     `;
     doc.head.appendChild(style);
     const add=(tag:string,value:string,parent:HTMLElement=doc.body,cls='')=>{const el=doc.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el;};
     const period=refined?capsuleStart(today,edition as CapsuleEdition)+' – '+today:calendarDate||(morningEdition?periodLabel(today,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):date==='all'?(en?'Selected archive':'चयनित अवधि'):activePeriod?periodLabel(activePeriod,edition,en):'');
-    const toolbar=add('div','',doc.body,'toolbar');const button=doc.createElement('button');button.textContent=en?'Print / Save PDF':'प्रिंट / PDF सहेजें';button.onclick=()=>win.print();toolbar.appendChild(button);
+    const toolbar=add('div','',doc.body,'toolbar');const status=add('span',en?'Preparing pages…':'पृष्ठ तैयार हो रहे हैं…',toolbar);const button=doc.createElement('button');button.textContent=en?'Print / Save PDF':'प्रिंट / PDF सहेजें';button.onclick=()=>win.print();toolbar.appendChild(button);
     const asset=(path:string)=>new URL(import.meta.env.BASE_URL+path,window.location.origin).href;
-    const watermark=doc.createElement('img');watermark.className='notes-watermark';watermark.src=siteLogo||asset(import.meta.env.PROD?'images/ksol-logo-optimized.webp':'images/file_0000000037ec8208af2a0ed280e2faf8.png');watermark.alt='';watermark.setAttribute('aria-hidden','true');watermark.onerror=()=>{watermark.src=asset('images/file_0000000037ec8208af2a0ed280e2faf8.png');watermark.onerror=null;};doc.body.appendChild(watermark);
-    const content=add('main','',doc.body,'notes-content');
-    const brand=add('header','',doc.body,'notes-brand');doc.body.insertBefore(brand,content);
+    const watermark=doc.createElement('img');watermark.className='notes-watermark';watermark.src=siteLogo||asset(import.meta.env.PROD?'images/ksol-logo-optimized.webp':'images/file_0000000037ec8208af2a0ed280e2faf8.png');watermark.alt='';watermark.setAttribute('aria-hidden','true');watermark.onerror=()=>{watermark.src=asset('images/file_0000000037ec8208af2a0ed280e2faf8.png');watermark.onerror=null;};const template=add('div','',doc.body,'notes-template');template.appendChild(watermark);
+    const content=add('main','',template,'notes-content');
+    const brand=add('header','',template,'notes-brand');template.insertBefore(brand,content);
     const logo=doc.createElement('img');logo.alt='KSOL';logo.src=siteLogo||asset(import.meta.env.PROD?'images/ksol-logo-optimized.webp':'images/file_0000000037ec8208af2a0ed280e2faf8.png');logo.onerror=()=>{logo.src=asset('images/file_0000000037ec8208af2a0ed280e2faf8.png');logo.onerror=null;};brand.appendChild(logo);
     const brandCopy=add('div','',brand,'notes-brand-copy');
     add('strong','KRISHAN SIR ONLINE LEARNING',brandCopy);
@@ -563,21 +569,54 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
         }
       }
     }
-    const footer=add('footer','',doc.body,'notes-footer');
+    const footer=add('footer','',template,'notes-footer');
     add('strong','KRISHAN SIR ONLINE LEARNING',footer);
     const siteLine=add('p','',footer);const site=doc.createElement('a');site.href='https://krishansir.online/';site.textContent='www.krishansir.online';siteLine.appendChild(site);
     add('p',en?'Free online education · Competitive exams · Mock tests · Study material · Current affairs':'निःशुल्क ऑनलाइन शिक्षा · प्रतियोगी परीक्षाएँ · मॉक टेस्ट · अध्ययन सामग्री · करेंट अफेयर्स',footer);
     const contactLine=add('p','',footer),addressLine=add('p','',footer);
     const setContact=(header?:Record<string,string>|null)=>{const c=resolvePublicContact(header);contactLine.textContent='Krishan Sir  |  '+c.contactPhone+'  |  '+c.contactEmail;addressLine.textContent=(en?'Institutional address: ':'संस्थागत पता: ')+(en?c.contactAddressEn:c.contactAddressHi);};
     setContact(publishedHeader);
-    // Wait for both branding images before enabling browser printing.
+    // Each physical sheet has its own in-flow header, measured content area and footer.
+    // No print-fixed elements or negative offsets: they can overlay flowing text in Chromium.
     button.disabled=true;
     const ready=(img:HTMLImageElement)=>img.complete?Promise.resolve():new Promise<void>(resolve=>{img.addEventListener('load',()=>resolve(),{once:true});img.addEventListener('error',()=>resolve(),{once:true});});
+    const paginate=()=>{
+      doc.querySelectorAll('.notes-sheet').forEach(page=>page.remove());
+      const pages:{sheet:HTMLElement;body:HTMLElement;number:HTMLElement}[]=[];
+      const newPage=()=>{
+        const sheet=add('section','',doc.body,'notes-sheet');
+        sheet.appendChild(watermark.cloneNode(true));sheet.appendChild(brand.cloneNode(true));
+        const body=add('main','',sheet,'notes-content');
+        const foot=footer.cloneNode(true) as HTMLElement;sheet.appendChild(foot);
+        const pageNumber=add('div','',foot,'page-number');pageNumber.textContent='000 / 000';
+        const page={sheet,body,number:pageNumber};pages.push(page);return page;
+      };
+      const fits=(page:ReturnType<typeof newPage>)=>page.body.scrollHeight<=page.body.clientHeight;
+      let page=newPage();
+      for(const chapter of Array.from(content.children)){
+        const heading=chapter.querySelector('h2');let first=true;
+        for(const article of Array.from(chapter.querySelectorAll('article'))){
+          const block=article.cloneNode(true) as HTMLElement;
+          let headingCopy:Node|null=first&&heading?heading.cloneNode(true):null;
+          if(headingCopy)page.body.appendChild(headingCopy);page.body.appendChild(block);
+          if(!fits(page)){
+            block.remove();if(headingCopy)headingCopy.parentNode?.removeChild(headingCopy);
+            if(page.body.children.length){page=newPage();}
+            headingCopy=heading?heading.cloneNode(true):null;if(headingCopy)page.body.appendChild(headingCopy);page.body.appendChild(block);
+            // Unusually long bilingual records must never be silently clipped.
+            if(!fits(page))throw new Error(en?'A study note exceeds the printable page area. Choose a single language or smaller selection.':'एक अध्ययन नोट पृष्ठ से बड़ा है। एक भाषा या छोटा चयन चुनें।');
+          }
+          first=false;
+        }
+      }
+      pages.forEach((p,index)=>{p.number.textContent=String(index+1)+' / '+pages.length;});
+      status.textContent=pages.length+(en?' pages ready':' पृष्ठ तैयार');button.disabled=false;
+    };
     void (async()=>{
-      // Refresh the published configuration for every new PDF, even if the page has been open for hours.
-      try{const config=await getPublishedWebsiteConfig();if(config){setContact(config.header);const latestLogo=new URL(resolveSiteLogo(config),window.location.origin).href;logo.src=latestLogo;watermark.src=latestLogo;}}catch{/* Retain the most recently loaded public contact and logo. */}
-      await Promise.all([ready(logo),ready(watermark)]);
-    })().finally(()=>{button.disabled=false;});
+      try{const config=await Promise.race([getPublishedWebsiteConfig(),new Promise<null>(resolve=>window.setTimeout(()=>resolve(null),4000))]);if(config){setContact(config.header);const latestLogo=new URL(resolveSiteLogo(config),window.location.origin).href;logo.src=latestLogo;watermark.src=latestLogo;}}catch{/* Keep loaded public settings. */}
+      await Promise.race([Promise.all([ready(logo),ready(watermark),doc.fonts.ready]),new Promise(resolve=>window.setTimeout(resolve,4000))]);
+      if(!win.closed)paginate();
+    })().catch(error=>{status.textContent=error instanceof Error?error.message:String(error);button.disabled=true;});
     win.focus();
   };
 
