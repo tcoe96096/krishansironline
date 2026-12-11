@@ -757,6 +757,18 @@ const MainApp: React.FC = () => {
   const [isAuthOpen, setIsAuthOpen] = useState(()=>activePage==='studentDashboard'&&(studentGoogleCallbackPending()||legacyLinkPending()));
   // Presentation-layer gate only; server-side authorization remains independent.
   const requiresStudentGoogleVerification=legacyGoogleVerificationRequired&&!!user&&!profileLoading&&!adminLoading&&!isAdmin&&profile?.user_id===user.id&&profile.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user);
+  const [authInitialMode, setAuthInitialMode] = useState<'login' | 'register'>('login');
+  const requestTestRegistration = (testId?: string) => {
+    if (testId) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('testId', testId);
+        sessionStorage.setItem('ksol.pending-test-return', url.pathname + url.search);
+      } catch { /* The in-page registration flow remains available. */ }
+    }
+    setAuthInitialMode('register');
+    setIsAuthOpen(true);
+  };
   const [testLoginOutcome, setTestLoginOutcome] = useState<{ sequence: number; outcome: 'success' | 'cancel' }>({ sequence: 0, outcome: 'cancel' });
   const readSchoolClass=()=>parseSchoolClass(new URLSearchParams(window.location.search).get('class'));
   const [schoolClass,setSchoolClass]=useState<ClassLevel|undefined>(readSchoolClass);
@@ -1111,7 +1123,7 @@ const MainApp: React.FC = () => {
         {activePage === 'tests' && (
           <div>
             <PageHeaderBanner titleEn="Online Tests" titleHi="ऑनलाइन टेस्ट" subtitleEn="" subtitleHi="" badgeEn="" badgeHi="" icon={ClipboardCheck} onBackHome={()=>navigateTo('home')}/>
-            <OnlineTestEngine initialClassFilter={selectedClassForTests} initialTestId={new URLSearchParams(window.location.search).get('testId') || undefined} onRequestLogin={() => setIsAuthOpen(true)} loginOutcome={testLoginOutcome} />
+            <OnlineTestEngine initialClassFilter={selectedClassForTests} initialTestId={new URLSearchParams(window.location.search).get('testId') || undefined} onRequestLogin={requestTestRegistration} loginOutcome={testLoginOutcome} />
           </div>
         )}
 
@@ -1296,7 +1308,7 @@ const MainApp: React.FC = () => {
         onClose={() => setIsSearchOpen(false)}
         onNavigate={navigateTo}
       /></Suspense>}
-      <AuthModal isOpen={isAuthOpen||requiresStudentGoogleVerification} onClose={(outcome = 'cancel') => { if(requiresStudentGoogleVerification&&outcome==='cancel')return;setIsAuthOpen(false); setTestLoginOutcome(previous => ({ sequence: previous.sequence + 1, outcome })); }} />
+      <AuthModal isOpen={isAuthOpen||requiresStudentGoogleVerification} initialMode={authInitialMode} onClose={(outcome = 'cancel') => { if(requiresStudentGoogleVerification&&outcome==='cancel')return;setIsAuthOpen(false);setAuthInitialMode('login'); setTestLoginOutcome(previous => ({ sequence: previous.sequence + 1, outcome })); try { const pending = sessionStorage.getItem('ksol.pending-test-return'); sessionStorage.removeItem('ksol.pending-test-return'); if (outcome==='success' && activePage==='studentDashboard' && pending) { const target = new URL(pending, window.location.origin); if (target.origin===window.location.origin && /\/online-tests\/?$/.test(target.pathname) && target.searchParams.get('testId')) window.location.replace(target.pathname + target.search); } } catch { /* Do not interrupt a successful sign-in. */ } }} />
     </div>
   );
 };
