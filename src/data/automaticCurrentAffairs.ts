@@ -392,6 +392,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2348586",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने कहा, अब ड्रग कार्टेल के पास छिपने की कोई जगह नहीं बची है",
+      "hi": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने कहा, अब ड्रग कार्टेल के पास छिपने की कोई जगह नहीं बची है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348586",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348586"
+    }
+  },
+  {
+    "id": "pib-2348583",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "विश्व आयुर्वेद कांग्रेस 2026 में आयुष पैवेलियन पारंपरिक स्वास्थ्य देखभाल की विचारधारा को लोगों के करीब ला रहा है",
+      "hi": "विश्व आयुर्वेद कांग्रेस 2026 में आयुष पैवेलियन पारंपरिक स्वास्थ्य देखभाल की विचारधारा को लोगों के करीब ला रहा है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348583",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348583"
+    }
+  },
+  {
     "id": "pib-2348578",
     "date": "2026-12-11",
     "category": "National",
@@ -3032,7 +3084,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "3 hours ago | International 177 Niagara Falls lit up in Tricolour ahead of PM Modi’s Canada visit"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: In a special gesture marking Prime Minister Narendra Modi’s visit to Canada, the iconic Niagara Falls lit up in the colours of the Indian Tricolour.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -3110,7 +3162,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "19 mins ago | National 27 India and Saudi Arabia discuss Haj management and facilitation of Indian pilgrims"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Minority Affairs Minister Kiren Rijiju today held a bilateral meeting with Saudi Arabia’s Minister of Hajj and Umrah, Dr Tawfig Al-Rabiah, in New Delhi to…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -3266,7 +3318,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "2028 to be celebrated as India-Romania Year of Innovation, says President Murmu"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: A parliamentary delegation from Romania, led by President of Romanian Senate, Mircea Abrudean, called on President Droupadi Murmu today at Rashtrapati Bhavan.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -3396,7 +3448,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "IMF approves $105bn fund for Nepal as relief amid devastating floods"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The International Monetary Fund (IMF) has approved 105 million US dollars in emergency financial assistance for Nepal to support relief and reconstruction following the devastating…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -3422,7 +3474,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Uzbekistan’s Javokhir Sindarov crowned new World Chess Champion 7 hours ago 210"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Uzbekistan’s Javokhir Sindarov was crowned the new World Chess Champion after drawing the 13th game against defending champion D.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -3448,7 +3500,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "41 mins ago | Regional News 33 Gujarat’s Dholavira named UN Best Tourism Village of 2026"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: UN Tourism has recognised Dholavira village in Gujarat as the Best Tourism Village-2026.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -3474,7 +3526,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "8th Khelo India Youth Games to begin in Hyderabad today 52 mins ago 26"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The 8th edition of the Khelo India Youth Games 2026 will begin in Hyderabad today, with a grand inaugural ceremony scheduled to be held at…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -3500,7 +3552,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "2 hours ago | International 241 PM Modi to arrive in Canada today on a two-day official visit"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Narendra Modi will begin his two-day visit to Canada today.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -3526,7 +3578,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Third round of FTA talks between India and Israel concludes successfully"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: India and Israel have successfully concluded the third round of negotiations for the bilateral Free Trade Agreement, held in Jerusalem from 6th to 9th of…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -3552,7 +3604,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "India clinches seventh SABA Championship title with 121-64 win over Bhutan 3 mins ago 4"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Indian men’s basketball team won the 10th SABA Championship title with a commanding 121-64 victory over Bhutan in its final round-robin encounter in Chennai.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
