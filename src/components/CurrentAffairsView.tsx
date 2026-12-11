@@ -6,6 +6,7 @@ import { AUTOMATIC_AFFAIRS } from '../data/automaticAffairsArchive';
 import { GK_ENTRIES, type GKEntry } from '../data/generalAwareness';
 import { AUTOMATIC_QUESTIONS, officialReleaseLink, type AutomaticQuestion } from '../data/automaticAwareness';
 import { OBSERVANCE_GK } from '../data/observanceGK';
+import { capsuleStart, selectCapsule, linkedGK, examTags, type CapsuleEdition } from '../data/refinedCurrentAffairs';
 import { Calendar, Globe, Search, ExternalLink, Bookmark, CheckCircle2, Share2, RefreshCw, SlidersHorizontal, Languages, Landmark, GraduationCap, TrendingUp, Leaf, Trophy, Palette, Award, MapPin, FileText, Users, Newspaper, LayoutGrid, List, BookOpen, X } from 'lucide-react';
 
 const formatAutomationTime=(value:string|null,locale:string='en-IN')=>value?new Intl.DateTimeFormat(locale,{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date(value)):'—';
@@ -177,6 +178,8 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     {key:'notes',en:'Revision / PDF',hi:'रिवीजन / PDF'},
   ] as const;
   const [edition, setEdition] = useState<Edition>(()=>editions.some(e=>e.key===section)?section as Edition:'daily');
+  const [capsuleTab,setCapsuleTab]=useState<'notes'|'one'|'mcq'>('notes');
+  const refined=edition!=='daily'&&(mode==='news'||mode==='notes');
   const sharedParams=()=>new URLSearchParams(window.location.search);
   const [calendarDate,setCalendarDate]=useState(()=>{const value=section?sharedParams().get('date')||'':'';return /^\d{4}-\d{2}-\d{2}$/.test(value)?value:'';});
   const [sharedNews,setSharedNews]=useState(()=>section?sharedParams().get('news')?.slice(0,250)||'':'');
@@ -232,7 +235,8 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
   const hasLanguage=(item:DisplayAffair,lang:'en'|'hi')=>!item.automatic||Boolean(item.languages?.includes(lang)&&item.sourceLinks?.[lang]);
   const sourceLink=(item:DisplayAffair,lang:'en'|'hi'=sourceLanguage(item))=>item.automatic?officialReleaseLink(item.sourceLinks?.[lang]||item.sourceUrl,lang):item.sourceUrl;
   const hasDetails=(item:DisplayAffair,lang:'en'|'hi'=sourceLanguage(item))=>!item.automatic||item.summary[lang].startsWith(lang==='en'?'Official source excerpt: ':'मूल सरकारी विज्ञप्ति का अंश: ');
-  const editionItems = useMemo(()=>items.filter(item=>(searchArchive&&search.trim()?true:calendarDate?item.date===calendarDate:date==='all'||(date==='recent'?item.date>=recentStart&&item.date<=today:morningEdition?item.date>=dailyStart&&item.date<=today:newsPeriods.get(item.date)===activePeriod))&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage,calendarDate,recentStart,today,morningEdition,dailyStart,searchArchive,search]);
+  const capsuleRows=useMemo(()=>refined?selectCapsule(items,edition as CapsuleEdition,today,currentSourceLanguage):[],[items,refined,edition,today,currentSourceLanguage]);
+  const editionItems = useMemo(()=>refined?capsuleRows:items.filter(item=>(searchArchive&&search.trim()?true:calendarDate?item.date===calendarDate:date==='all'||(date==='recent'?item.date>=recentStart&&item.date<=today:morningEdition?item.date>=dailyStart&&item.date<=today:newsPeriods.get(item.date)===activePeriod))&&(!detailOnly||hasDetails(item))),[items,date,newsPeriods,activePeriod,detailOnly,currentSourceLanguage,calendarDate,recentStart,today,morningEdition,dailyStart,searchArchive,search,refined,capsuleRows]);
   // Count deduplicated news and actual represented dates rather than claiming complete archive coverage.
   const archiveCoverage=useMemo(()=>{
     const history=items.filter(item=>item.date>='2026-06-05'&&item.date<='2026-12-05');
@@ -304,9 +308,9 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
   },[gkItems]);
   const counts=isGK?gkCounts:categoryCounts;
   const filtered=useMemo(()=>editionItems.filter(item=>
-    (!sharedNews||item.id===sharedNews||Object.values(item.sourceLinks||{}).some(url=>{try{return sharedNews==='pib-'+new URL(url).searchParams.get('PRID');}catch{return false;}}))&&(!savedOnly||savedNewsIds.has(item.id))&&(!unreadOnly||!readIds.has(item.id))&&(!reviewedOnly||!item.automatic)&&(category==='all'||item.category===category)&&
+    (!refined||exam==='all'||examTags(item).includes(exam))&&(!sharedNews||item.id===sharedNews||Object.values(item.sourceLinks||{}).some(url=>{try{return sharedNews==='pib-'+new URL(url).searchParams.get('PRID');}catch{return false;}}))&&(!savedOnly||savedNewsIds.has(item.id))&&(!unreadOnly||!readIds.has(item.id))&&(!reviewedOnly||!item.automatic)&&(category==='all'||item.category===category)&&
     (!query||[item.title.en,item.title.hi,item.summary.en,item.summary.hi,item.category].join(' ').toLowerCase().includes(query))
-  ),[editionItems,category,query,savedOnly,savedNewsIds,sharedNews,unreadOnly,readIds,reviewedOnly]);
+  ),[editionItems,category,query,savedOnly,savedNewsIds,sharedNews,unreadOnly,readIds,reviewedOnly,refined,exam]);
   // Photo metadata is regenerated with every scheduled news deployment.
   // Match only the exact source record and publication date; never reuse another story's photo.
   const [newsPhotos,setNewsPhotos]=useState<Record<string,{url:string;credit:string;rank:number;date:string}>>({});
@@ -341,7 +345,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     return()=>{active=false;controller.abort();window.clearInterval(timer);document.removeEventListener('visibilitychange',visible);};
   },[]);
   const photoFor=(item:DisplayAffair)=>{const photo=newsPhotos[item.id];return photo?.date===item.date&&failedNewsPhotos[item.id]!==photo.url?photo:undefined;};
-  const newsroom=mode==='news'&&category==='all'&&!query&&!sharedNews&&!savedOnly&&!unreadOnly&&!reviewedOnly&&!calendarDate&&!readingId;
+  const newsroom=!refined&&mode==='news'&&category==='all'&&!query&&!sharedNews&&!savedOnly&&!unreadOnly&&!reviewedOnly&&!calendarDate&&!readingId;
   const featured=newsroom?[...filtered].sort((a,b)=>b.date.localeCompare(a.date)||Number(Boolean(photoFor(b)))-Number(Boolean(photoFor(a)))||Number(hasDetails(b))-Number(hasDetails(a))||(photoFor(a)?.rank??999)-(photoFor(b)?.rank??999)).slice(0,5):[];
   const featuredIds=new Set(featured.map(item=>item.id));
   const feedItems=newsroom?filtered.filter(item=>!featuredIds.has(item.id)):filtered;
@@ -400,8 +404,9 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     const links=new Set(filtered.map(item=>sourceLink(item)));
     const current=sourcePractice.filter(q=>links.has(q.sourceUrl));
     const staticItems=pdfIncludeGK?staticBank.filter(q=>(category==='all'||q.category===category)&&(!savedOnly||savedQuestionIds.has(q.id))&&(!query||[q.question.en,q.question.hi,q.explanation.en,q.explanation.hi,q.category].join(' ').toLowerCase().includes(query))):[];
-    return [...current,...staticItems];
-  },[filtered,sourcePractice,pdfIncludeGK,staticBank,category,savedOnly,savedQuestionIds,query,currentSourceLanguage]);
+    const related=refined?Array.from(new Map(filtered.flatMap(linkedGK).map(q=>[q.id,q])).values()):[];
+    return Array.from(new Map([...current,...related,...staticItems].map(q=>[q.id,q])).values());
+  },[filtered,sourcePractice,pdfIncludeGK,staticBank,category,savedOnly,savedQuestionIds,query,currentSourceLanguage,refined]);
   const pdfQuestions=pdfIncludeMCQ?revisionQuestions.slice(0,pdfQuestionLimit):[];
   const printNotes = () => {
     if(!filtered.length&&!pdfQuestions.length)return;
@@ -431,7 +436,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     doc.head.appendChild(style);
     const add=(tag:string,value:string,parent:HTMLElement=doc.body,cls='')=>{const el=doc.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el;};
     const source=(url:string,label:string,parent:HTMLElement)=>{const link=doc.createElement('a');link.href=url;link.textContent=label;parent.appendChild(link);};
-    const period=calendarDate||(morningEdition?periodLabel(today,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):date==='all'?(en?'Full selected archive':'पूरा चयनित संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):'');
+    const period=refined?capsuleStart(today,edition as CapsuleEdition)+' – '+today:calendarDate||(morningEdition?periodLabel(today,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):date==='all'?(en?'Full selected archive':'पूरा चयनित संग्रह'):activePeriod?periodLabel(activePeriod,edition,en):'');
     const topic=categories.find(c=>c[0]===category)?.[en?1:2]||category;
     const groups=categories.filter(c=>c[0]!=='all').map(c=>({label:c[en?1:2],items:filtered.filter(item=>item.category===c[0])})).filter(g=>g.items.length);
     const cover=add('section','',doc.body,'cover');
@@ -461,6 +466,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
         if(!item.automatic||hasDetails(item))add('p',item.summary[lang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''),el);
         if(item.eventDate&&item.eventDate!==item.date)add('p',(en?'Event date: ':'घटना की तिथि: ')+item.eventDate,el,'meta');
         if(!item.automatic)add('p',(en?'Exam relevance: ':'परीक्षा उपयोगिता: ')+item.relevance[lang],el);
+        if(refined){add('p',(en?'Exam focus: ':'परीक्षा फोकस: ')+examTags(item).join(' · '),el,'meta');for(const fact of linkedGK(item)){add('p',fact.explanation[currentSourceLanguage],el);source(fact.sourceUrl,fact.source,el);}}
         source(sourceLink(item),(en?'Source: ':'स्रोत: ')+item.source,el);
         if(bilingual){
           const otherLang=lang==='en'?'hi':'en';
@@ -485,6 +491,37 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     const toolbar=add('div','',doc.body,'toolbar');const btn=doc.createElement('button');btn.textContent=en?'Print / Save as PDF':'प्रिंट / PDF सहेजें';btn.onclick=()=>win.print();toolbar.appendChild(btn);doc.body.prepend(toolbar);
     win.focus();
   };
+
+  if(refined){
+    const names:Record<CapsuleEdition,[string,string]>={weekly:['7 Days','7 दिन'],monthly:['30 Days','30 दिन'],quarterly:['3 Months','3 महीने'],halfyearly:['6 Months','6 महीने'],yearly:['1 Year','1 वर्ष']};
+    const label=names[edition as CapsuleEdition][en?0:1];
+    const start=capsuleStart(today,edition as CapsuleEdition);
+    const chooseEdition=(next:Edition)=>{setExam('all');setCategory('all');setSearch('');setLimit(30);setCapsuleTab('notes');setSavedOnly(false);setSharedNews('');setCalendarDate('');setDate('latest');setMode('news');setEdition(next);if(onSectionChange)onSectionChange(next);};
+    return <section id="affairs" className="bg-slate-50 py-3"><div className="mx-auto max-w-7xl space-y-3 px-3 sm:px-5">
+      <header className="rounded-xl bg-gradient-to-r from-[#290943] via-[#4c117e] to-[#7136a1] p-4 text-white shadow-md sm:p-5">
+        <p className="text-xs font-bold tracking-wider text-orange-200">KRISHAN SIR ONLINE LEARNING</p><h2 className="text-2xl font-extrabold sm:text-3xl">{en?'Current Affairs Study Centre':'करेंट अफेयर्स अध्ययन केंद्र'}</h2><p className="mt-1 text-sm text-purple-100">{label} · {start} – {today} · {en?'Competitive exam capsule':'प्रतियोगी परीक्षा कैप्सूल'}</p>
+        <nav className="mt-3 flex flex-wrap gap-1.5" aria-label={en?'Study periods':'अध्ययन अवधि'}>{editions.map(e=><button key={e.key} type="button" aria-pressed={edition===e.key} onClick={()=>chooseEdition(e.key)} className={'rounded-md px-3 py-2 text-xs font-bold '+(edition===e.key?'bg-[#b94708] text-white':'bg-white/15 text-white hover:bg-white/25')}>{e.key==='daily'?(en?'Daily News':'दैनिक समाचार'):names[e.key as CapsuleEdition][en?0:1]}</button>)}</nav>
+      </header>
+      <div className="grid grid-cols-3 gap-2">{[[capsuleRows.length,en?'Selected topics':'चयनित विषय'],[new Set(filtered.flatMap(linkedGK).map(q=>q.id)).size,en?'Linked GK facts':'संबंधित GK तथ्य'],[revisionQuestions.length,en?'Practice questions':'अभ्यास प्रश्न']].map(([n,t])=><div key={String(t)} className="rounded-lg border border-purple-100 bg-white p-3"><strong className="text-xl text-purple-900">{n}</strong><p className="text-xs text-slate-600">{t}</p></div>)}</div>
+      {newEditionAvailable&&<button type="button" onClick={()=>window.location.reload()} className="rounded-md bg-purple-100 px-3 py-2 text-sm font-bold text-purple-950">{en?'New published edition available · Refresh':'नया प्रकाशित संस्करण उपलब्ध · रीफ्रेश करें'}</button>}
+      <div className="flex flex-wrap gap-1.5 rounded-lg border bg-white p-2">{(['notes','one','mcq'] as const).map((tab,i)=><button key={tab} type="button" aria-pressed={capsuleTab===tab} onClick={()=>{setCapsuleTab(tab);setLimit(30);}} className={'rounded-md px-3 py-2 text-sm font-bold '+(capsuleTab===tab?'bg-[#4c117e] text-white':'text-purple-900 hover:bg-purple-50')}>{(en?['Study Notes','One Liners','MCQs']:['अध्ययन नोट्स','एक पंक्ति','अभ्यास प्रश्न'])[i]}</button>)}<button type="button" disabled={!filtered.length} onClick={printNotes} className="ml-auto rounded-md border border-purple-200 px-3 py-2 text-sm font-bold text-purple-900 disabled:opacity-50">{en?'Print / PDF':'प्रिंट / PDF'}</button></div>
+      <div className="flex flex-wrap gap-2 rounded-lg border bg-white p-2">
+       <input type="search" value={search} onChange={e=>{setSearch(e.target.value);setLimit(30);}} placeholder={en?'Search study topics':'अध्ययन विषय खोजें'} className="min-w-[150px] flex-1 rounded-md border p-2 text-sm"/>
+       <select aria-label={en?'Subject':'विषय'} value={category} onChange={e=>{setCategory(e.target.value);setLimit(30);}} className="rounded-md border p-2 text-sm">{categories.map(c=><option key={c[0]} value={c[0]}>{c[en?1:2]}</option>)}</select>
+       <select aria-label={en?'Competitive exam':'प्रतियोगी परीक्षा'} value={exam} onChange={e=>{setExam(e.target.value);setLimit(30);}} className="rounded-md border p-2 text-sm">{['all','Teacher Recruitment','Railways','SSC','State PCS','UGC NET','Haryana CET'].map(x=><option key={x} value={x}>{x==='all'?(en?'All exams':'सभी परीक्षाएँ'):x}</option>)}</select>
+      </div>
+      <p className="text-xs text-slate-600">{en?'Automatically selected from available official records and linked verified GK. Exam tags are topic-based; source languages are preserved.':'उपलब्ध आधिकारिक रिकॉर्ड और सत्यापित GK से स्वतः चयन। परीक्षा टैग विषय आधारित हैं; स्रोत की मूल भाषा सुरक्षित है।'} · {filtered.length} {en?'topics':'विषय'}</p>
+      {capsuleTab==='mcq'?<div className="grid gap-2 md:grid-cols-2">{revisionQuestions.slice(0,limit).map(q=><article key={q.id} className="space-y-2 rounded-lg border bg-white p-3"><h3 className="font-bold text-purple-950">{q.question[currentSourceLanguage]}</h3>{q.options.map((o,i)=><button key={i} type="button" disabled={answers[q.id]!==undefined} onClick={()=>answerPractice(q,i)} className={'block w-full rounded border p-2 text-left text-sm '+(answers[q.id]!==undefined&&i===q.correct?'border-emerald-500 bg-emerald-50':answers[q.id]===i?'border-red-400 bg-red-50':'bg-slate-50')}>{String.fromCharCode(65+i)}. {o[currentSourceLanguage]}</button>)}{answers[q.id]!==undefined&&<p className="text-sm text-slate-700">{q.explanation[currentSourceLanguage]}</p>}<a href={q.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-purple-800 underline">{q.source}</a></article>)}{!revisionQuestions.length&&<p className="text-sm">{en?'No verified linked questions yet.':'अभी संबंधित सत्यापित प्रश्न उपलब्ध नहीं हैं।'}</p>}</div>:<div className="space-y-2">{filtered.slice(0,limit).map((item,index)=>{
+       const lang=sourceLanguage(item),facts=linkedGK(item),showChapter=index===0||filtered[index-1].category!==item.category;
+       return <React.Fragment key={item.id}>{showChapter&&<h3 className="border-b border-purple-200 pb-1 pt-2 font-extrabold text-purple-950">{categories.find(c=>c[0]===item.category)?.[en?1:2]||item.category}</h3>}<article lang={lang} className="space-y-2 rounded-lg border border-purple-100 bg-white p-3 shadow-sm"><div className="flex flex-wrap items-center justify-between gap-1 text-xs text-slate-500"><span>{item.date} · {item.source}</span><button type="button" aria-label={en?'Save topic':'विषय सहेजें'} onClick={()=>toggleSaved('savedNews',item.id)} className="text-purple-900"><Bookmark className="h-4 w-4" fill={savedNewsIds.has(item.id)?'currentColor':'none'}/></button></div><h4 className="font-extrabold text-[#42116c]">{item.title[lang]}</h4>
+       {capsuleTab==='notes'&&hasDetails(item)&&<><h5 className="text-xs font-bold text-orange-800">{en?'Current context':'समसामयिक संदर्भ'}</h5><p className="text-sm leading-relaxed text-slate-700">{newsSummary(item)}</p></>}
+       {facts.length>0&&<><h5 className="text-xs font-bold text-purple-900">{en?'Related verified GK':'संबंधित सत्यापित GK'}</h5><ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">{facts.map(q=><li key={q.id}>{q.explanation[currentSourceLanguage]} <a href={q.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-purple-800 underline">{en?'Source':'स्रोत'}</a></li>)}</ul></>}
+       {capsuleTab==='notes'&&!item.automatic&&<p className="rounded bg-purple-50 p-2 text-sm text-purple-950">{item.relevance[lang]}</p>}
+       <div className="flex flex-wrap items-center gap-2 text-xs"><span className="text-slate-600">{examTags(item).join(' · ')}</span><a className="ml-auto font-bold text-purple-900 underline" href={sourceLink(item)} target="_blank" rel="noopener noreferrer">{en?'Official source':'मूल स्रोत'}</a></div></article></React.Fragment>;
+      })}{!filtered.length&&<p className="rounded border bg-white p-4 text-sm">{en?'No qualifying verified study topics in this selection.':'इस चयन में योग्य सत्यापित अध्ययन विषय उपलब्ध नहीं हैं।'}</p>}</div>}
+      {(capsuleTab==='mcq'?revisionQuestions.length:filtered.length)>limit&&<button type="button" onClick={()=>setLimit(v=>v+30)} className="mx-auto block rounded-md bg-[#b94708] px-4 py-2 text-sm font-bold text-white">{en?'Load more':'और देखें'}</button>}
+    </div></section>;
+  }
 
   return (
     <section id="affairs" className="py-2 sm:py-3 scroll-mt-24 bg-slate-50 border-b border-slate-200">
@@ -512,7 +549,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
         {isGK&&!activeQuiz && <p className="text-xs font-bold text-slate-600 mb-3">{activeCount} {en?'available study questions':'उपलब्ध अध्ययन प्रश्न'}</p>}
         {!activeQuiz&&<div className="bg-white rounded-xl border border-slate-200 p-2 sm:p-2.5 mb-3 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            {!isGK&&<select aria-label={en?'Edition':'संस्करण'} value={edition} onChange={e=>{const next=e.target.value as Edition;if(onSectionChange&&mode==='news'){onSectionChange(next);return;}clearShared();setCalendarDate('');setEdition(next);setDate('latest');setCategory('all');setLimit(30);}} className="h-11 min-w-0 rounded-md border border-slate-300 bg-white px-2 text-sm font-semibold text-sky-900">{editions.map(e=><option key={e.key} value={e.key}>{en?e.en+' edition':e.hi+' संस्करण'}</option>)}</select>}
+            {!isGK&&<select aria-label={en?'Edition':'संस्करण'} value={edition} onChange={e=>{const next=e.target.value as Edition;if(onSectionChange&&mode==='news'){onSectionChange(next);return;}clearShared();setCalendarDate('');setEdition(next);setDate('latest');setCategory('all');setLimit(30);}} className="h-11 min-w-0 rounded-md border border-slate-300 bg-white px-2 text-sm font-semibold text-sky-900">{editions.map(e=><option key={e.key} value={e.key}>{e.key==='daily'?(en?'Daily News':'दैनिक समाचार'):({weekly:en?'7 Days':'7 दिन',monthly:en?'30 Days':'30 दिन',quarterly:en?'3 Months':'3 महीने',halfyearly:en?'6 Months':'6 महीने',yearly:en?'1 Year':'1 वर्ष'}[e.key])}</option>)}</select>}
             <label className="relative min-w-[130px] flex-1"><Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"/><input type="search" aria-label={isGK?(en?'Search questions':'प्रश्न खोजें'):(en?'Search current affairs':'समाचार खोजें')} value={search} onChange={e=>{setSearch(e.target.value);setLimit(30);}} placeholder={isGK?(en?'Search questions…':'प्रश्न खोजें…'):(en?'Search selected period…':'चुनी अवधि में खोजें…')} className="h-11 w-full rounded-md border border-slate-300 pl-9 pr-3 text-sm"/></label>
             {!isGK && <select aria-label={en ? 'Select period' : 'अवधि चुनें'} value={date!=='latest'&&date!=='all'&&date!=='recent'&&!periods.includes(date)?'latest':date} onChange={e => {clearShared();setSearchArchive(false);setCalendarDate('');setDate(e.target.value);setCategory('all');setLimit(30);}} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
               <option value="latest">{edition==='daily'?(en?'Today’s daily edition':'आज का दैनिक संस्करण'):(en?'Latest available edition':'नवीनतम उपलब्ध संस्करण')}</option>
