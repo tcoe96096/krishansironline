@@ -119,7 +119,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
 
   useEffect(() => {
     if (demoMode || !user || !isAdmin || active!=='overview') return;
-    let active = true;
+    let requestActive = true;
     const controller = new AbortController();
     setOverviewLoading(true);
     const timeout = window.setTimeout(() => controller.abort(), 10000);
@@ -130,7 +130,7 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
         client.from('student_profiles').select('user_id', { count: 'exact', head: true }).abortSignal(controller.signal),
         client.from('tests').select('id', { count: 'exact', head: true }).eq('is_published', true).abortSignal(controller.signal),
       ]);
-      if (!active) return;
+      if (!requestActive) return;
       setOverviewCounts({
         students: studentsResult.error ? null : (studentsResult.count ?? 0),
         publishedTests: testsResult.error ? null : (testsResult.count ?? 0),
@@ -139,13 +139,13 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
       if (testsResult.error) console.error('Unable to load published test count:', testsResult.error.message);
       setOverviewLoading(false);
     })().catch((error) => {
-      if (!active) return;
+      if (!requestActive) return;
       console.error('Unable to load admin overview:', error);
       setOverviewCounts({ students: null, publishedTests: null });
       setOverviewLoading(false);
     }).finally(() => window.clearTimeout(timeout)), 350);
     return () => {
-      active = false;
+      requestActive = false;
       window.clearTimeout(start);
       window.clearTimeout(timeout);
       controller.abort();
