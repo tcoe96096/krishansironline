@@ -503,7 +503,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     doc.documentElement.lang=en?'en':'hi';
     const style=doc.createElement('style');
     style.textContent=`
-      @page{size:A4;margin:14mm 15mm}
+      @page{size:A4;margin:14mm 15mm 32mm}
       *{box-sizing:border-box}
       body{font-family:Arial,"Nirmala UI","Noto Sans Devanagari",Mangal,sans-serif;color:#171717;line-height:1.58;font-size:11pt;margin:20px auto;max-width:850px;padding:0 12px}
       h1,h2,h3{overflow-wrap:anywhere;line-height:1.4;break-after:avoid}
@@ -515,20 +515,35 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       p{margin:1mm 0;overflow-wrap:anywhere;orphans:3;widows:3}
       .date{font-size:9pt;color:#555;margin:0 0 1mm}
       .focus{font-size:10.5pt;padding-left:3mm;border-left:2px solid #a89bb8}
+      .notes-brand{display:flex;align-items:center;justify-content:center;gap:3mm;margin:0 0 3mm;padding-bottom:2mm;border-bottom:1px solid #c44708}
+      .notes-brand img{width:17mm;height:17mm;object-fit:contain}
+      .notes-brand strong{font-size:13pt;color:#42116c}
+      .notes-watermark{position:fixed;top:43%;left:50%;transform:translate(-50%,-50%);width:92mm;height:110mm;object-fit:contain;opacity:.075;filter:grayscale(1);pointer-events:none;z-index:0}
+      .notes-content{position:relative;z-index:1}
+      .notes-footer{position:relative;margin-top:5mm;padding:2mm 0 0;border-top:1.5pt solid #42116c;text-align:center;font-size:8pt;line-height:1.35;color:#352045;background:transparent;z-index:2}
+      .notes-footer p{margin:.5mm 0}
+      .notes-footer strong{color:#42116c;font-size:10pt}
+      .notes-footer a{color:#42116c;text-decoration:none;font-weight:bold}
       .toolbar{display:flex;justify-content:flex-end;margin-bottom:12px}
       .toolbar button{background:#42116c;color:white;border:0;border-radius:6px;padding:10px 16px;cursor:pointer}
-      @media print{body{padding:0;margin:0;max-width:none}.toolbar{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+      @media print{body{padding:0;margin:0;max-width:none}.toolbar{display:none}.notes-footer{position:fixed;bottom:-25mm;left:0;right:0;margin:0;min-height:20mm;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
     `;
     doc.head.appendChild(style);
     const add=(tag:string,value:string,parent:HTMLElement=doc.body,cls='')=>{const el=doc.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el;};
     const period=refined?capsuleStart(today,edition as CapsuleEdition)+' – '+today:calendarDate||(morningEdition?periodLabel(today,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):date==='all'?(en?'Selected archive':'चयनित अवधि'):activePeriod?periodLabel(activePeriod,edition,en):'');
     const toolbar=add('div','',doc.body,'toolbar');const button=doc.createElement('button');button.textContent=en?'Print / Save PDF':'प्रिंट / PDF सहेजें';button.onclick=()=>win.print();toolbar.appendChild(button);
-    add('h1',en?'Current Affairs – Study Notes':'करेंट अफेयर्स – अध्ययन नोट्स');
-    add('p',period,doc.body,'period');
+    const asset=(path:string)=>new URL(import.meta.env.BASE_URL+path,window.location.origin).href;
+    const watermark=doc.createElement('img');watermark.className='notes-watermark';watermark.src=asset(import.meta.env.PROD?'images/ksol-teacher-optimized.webp':'images/krishan-sir.png');watermark.alt='';watermark.setAttribute('aria-hidden','true');watermark.onerror=()=>{watermark.src=asset('images/krishan-sir.png');watermark.onerror=null;};doc.body.appendChild(watermark);
+    const content=add('main','',doc.body,'notes-content');
+    const brand=add('header','',content,'notes-brand');
+    const logo=doc.createElement('img');logo.alt='KSOL';logo.src=siteLogo||asset(import.meta.env.PROD?'images/ksol-logo-optimized.webp':'images/file_0000000037ec8208af2a0ed280e2faf8.png');logo.onerror=()=>{logo.src=asset('images/file_0000000037ec8208af2a0ed280e2faf8.png');logo.onerror=null;};brand.appendChild(logo);
+    add('strong','KRISHAN SIR ONLINE LEARNING',brand);
+    add('h1',en?'Current Affairs – Study Notes':'करेंट अफेयर्स – अध्ययन नोट्स',content);
+    add('p',period,content,'period');
     const groups=categories.filter(c=>c[0]!=='all').map(c=>({label:c[en?1:2],items:printableNotes.filter(item=>item.category===c[0]).sort((a,b)=>b.date.localeCompare(a.date))})).filter(g=>g.items.length);
     let number=0;
     for(const group of groups){
-      const chapter=add('section','');add('h2',group.label,chapter);
+      const chapter=add('section','',content);add('h2',group.label,chapter);
       for(const item of group.items){
         const lang=sourceLanguage(item),el=add('article','',chapter);el.lang=lang;
         add('h3',String(++number)+'. '+item.title[lang],el);
@@ -545,6 +560,16 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
         }
       }
     }
+    const footer=add('footer','',doc.body,'notes-footer');
+    add('strong','KRISHAN SIR ONLINE LEARNING',footer);
+    const siteLine=add('p','',footer);const site=doc.createElement('a');site.href='https://krishansir.online/';site.textContent='www.krishansir.online';siteLine.appendChild(site);
+    add('p',en?'Free online education · Competitive exams · Mock tests · Study material · Current affairs':'निःशुल्क ऑनलाइन शिक्षा · प्रतियोगी परीक्षाएँ · मॉक टेस्ट · अध्ययन सामग्री · करेंट अफेयर्स',footer);
+    add('p','Krishan Sir  |  +91 98125 34934  |  krishansir.online@gmail.com',footer);
+    add('p',en?'Institutional address: GGHS, Dhanger, District & Tehsil Fatehabad, Haryana, India – 125048':'संस्थागत पता: राजकीय कन्या उच्च विद्यालय, ढांगर, जिला एवं तहसील फतेहाबाद, हरियाणा, भारत – 125048',footer);
+    // Wait for both branding images before enabling browser printing.
+    button.disabled=true;
+    const ready=(img:HTMLImageElement)=>img.complete?Promise.resolve():new Promise<void>(resolve=>{img.addEventListener('load',()=>resolve(),{once:true});img.addEventListener('error',()=>resolve(),{once:true});});
+    void Promise.all([ready(logo),ready(watermark)]).finally(()=>{button.disabled=false;});
     win.focus();
   };
 
