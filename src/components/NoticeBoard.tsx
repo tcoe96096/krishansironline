@@ -67,18 +67,18 @@ const LatestTestLaunches: React.FC = () => {
     return base+'/online-tests/?'+params.toString();
   };
   const renderTest = (test: LaunchTest, isNew: boolean) => (
-    <li key={test.id} className="min-w-0 border-b border-slate-100 last:border-0">
-      <a href={testHref(test)} className="group flex min-w-0 items-start gap-2 px-1 py-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600 hover:bg-purple-50/60">
-        <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center text-[#4c117e]"><ClipboardCheck className="h-5 w-5"/></span>
+    <li key={test.id} className="min-w-0 border-b border-slate-200 last:border-0">
+      <a href={testHref(test)} className="group flex min-w-0 items-start gap-2.5 px-1 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600 hover:bg-[#f8f5fc]">
+        <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center border-l-2 border-purple-300 bg-[#f6f1fa] text-[#4c117e]"><ClipboardCheck className="h-5 w-5"/></span>
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium leading-tight text-[#4c117e]">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] font-medium leading-tight text-[#4c117e]">
             <span>{test.audience_type==='competitive'?test.target_exam:'Class '+test.class_level} · {test.subject}</span>
             {isNew&&<span className="ksol-launch-new text-[10px] font-bold tracking-wide text-red-700">NEW</span>}
           </div>
-          <h4 className="mt-0.5 break-words text-[13px] font-semibold leading-snug text-slate-900 sm:text-sm">{localized(test.title,language)}</h4>
-          <div className="mt-1 flex flex-wrap items-center justify-between gap-x-1 gap-y-1 text-[11px] text-slate-600">
+          <h4 className="mt-1 break-words text-[13px] font-semibold leading-snug text-slate-900 sm:text-sm">{localized(test.title,language)}</h4>
+          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-slate-600">
             <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1"><span className="inline-flex items-center gap-0.5"><ClipboardCheck className="h-3 w-3" aria-hidden="true"/>{test.total_marks} {language==='en'?'Marks':'अंक'}</span><span className="inline-flex items-center gap-0.5"><Clock className="h-3 w-3" aria-hidden="true"/>{test.duration_minutes} {language==='en'?'min':'मिनट'}</span></span>
-            <span className="inline-flex items-center font-semibold text-[#4c117e] group-hover:underline">{language==='en'?'Start Test':'टेस्ट शुरू करें'}<ChevronRight className="h-3.5 w-3.5" aria-hidden="true"/></span>
+            <span className="inline-flex items-center gap-0.5 font-semibold text-[#4c117e] group-hover:underline">{language==='en'?'Start Test':'टेस्ट शुरू करें'}<ChevronRight className="h-3.5 w-3.5" aria-hidden="true"/></span>
           </div>
         </div>
       </a>
@@ -233,7 +233,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   const animated=Boolean(previous&&current&&position.current===currentKey&&position.previous!==currentKey);
   const motion=position.direction===1?'ksol-cover-forward':'ksol-cover-backward';
   const preview=current??items[0];
-  return <aside ref={coverRef} aria-label={en?'Latest study materials':'नवीनतम अध्ययन सामग्री'} className="flex min-h-0 min-w-0 flex-col px-1 py-1 sm:px-2 md:col-span-2 lg:col-span-1">
+  return <aside ref={coverRef} aria-label={en?'Latest study materials':'नवीनतम अध्ययन सामग्री'} className="flex min-h-0 min-w-0 flex-col px-2 py-1 md:col-span-2 lg:col-span-1 lg:pl-3 lg:pr-1">
     <style>{`
       @keyframes ksolCoverInRight{from{transform:translateX(100%)}to{transform:translateX(0)}}
       @keyframes ksolCoverOutLeft{from{transform:translateX(0)}to{transform:translateX(-100%)}}
@@ -384,10 +384,8 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
   };
 
   return (
-    <section className="relative isolate overflow-hidden border-y border-slate-200 bg-[#f8f7fb] py-4 sm:py-5">
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 -z-10 w-[clamp(105px,15vw,320px)] max-w-[30%] opacity-10" style={{aspectRatio:'320 / 219',backgroundImage:'url("'+import.meta.env.BASE_URL+'images/education-original-art.avif")',backgroundSize:'200% auto',backgroundPosition:'left bottom',backgroundRepeat:'no-repeat',maskImage:'linear-gradient(to right,#000 0%,#000 76%,transparent 100%)'}}/>
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 -z-10 w-[clamp(105px,15vw,320px)] max-w-[30%] opacity-10" style={{aspectRatio:'320 / 219',backgroundImage:'url("'+import.meta.env.BASE_URL+'images/education-original-art.avif")',backgroundSize:'200% auto',backgroundPosition:'right bottom',backgroundRepeat:'no-repeat',maskImage:'linear-gradient(to left,#000 0%,#000 76%,transparent 100%)'}}/>
-      <div className="relative mx-auto grid w-[calc(100%_-_20px)] max-w-[1440px] grid-cols-1 gap-0 divide-y divide-slate-200 bg-white px-2 sm:w-[calc(100%_-_32px)] sm:px-3 md:grid-cols-2 md:items-stretch md:divide-y-0 lg:min-h-[320px] lg:h-[clamp(340px,29vw,420px)] lg:grid-cols-[minmax(0,27fr)_minmax(0,27fr)_minmax(0,46fr)] lg:px-3 xl:w-[94%]">
+    <section className="relative isolate w-full overflow-hidden border-b border-slate-200 bg-white py-2 sm:py-3">
+      <div className="relative grid w-full min-w-0 grid-cols-1 gap-0 divide-y divide-slate-200 bg-white md:grid-cols-2 md:items-stretch md:divide-y-0 lg:h-[clamp(340px,29vw,460px)] lg:grid-cols-[minmax(0,26fr)_minmax(0,26fr)_minmax(0,48fr)]">
 
           <section aria-labelledby="announcements-heading" className="flex min-h-0 min-w-0 flex-col overflow-hidden px-2 py-1 sm:px-3 md:border-r md:border-slate-200">
             <header className="flex min-h-12 shrink-0 items-center gap-2 rounded-sm border-b-2 border-orange-400 bg-[#4c117e] px-2 py-2 text-white">
@@ -399,28 +397,28 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
               {loading && !visibleNotices.length && <p role="status" className="sr-only">{language === 'en' ? 'Loading announcements…' : 'सूचनाएँ लोड हो रही हैं…'}</p>}
               {error && !visibleNotices.length && <p role="status" className="p-2 text-xs text-slate-600">{language === 'en' ? 'Announcements temporarily unavailable. Retrying automatically.' : 'सूचनाएँ अभी उपलब्ध नहीं हैं। पुनः प्रयास जारी है।'}</p>}
               {!loading && !error && !visibleNotices.length && <p className="p-2 text-xs text-slate-500">{language==='en'?'No announcements at present.':'वर्तमान में कोई नई सूचना नहीं है।'}</p>}
-              <div className="ml-1 mt-2 border-l-2 border-[#d9c6e8] pl-3">
+              <div className="ml-1.5 mt-2 border-l-2 border-[#d9c6e8] pl-3">
               {visibleNotices.map(notice=>{
                 const title=localized(notice.title,language),details=localized(notice.details,language);
                 const isHtet=notice.link==='https://krishansir.online/all-exams/?exam=htet#htet-mission-success';
                 const age=notice.publishedAt?Date.now()-new Date(notice.publishedAt).getTime():Infinity;
                 const isNew=age>=0&&age<7*24*60*60*1000;
                 const NoticeIcon=notice.category==='Exam'?GraduationCap:notice.category==='Test'||notice.category==='Result'?ClipboardCheck:Bell;
-                return <article key={notice.id} className={'relative mb-2 min-w-0 border-b border-slate-200 px-2 py-2.5 '+(notice.isPinned?'border-t-2 border-t-orange-400 bg-gradient-to-br from-[#f5ecfa] to-[#fff7e7]':'')}>
+                return <article key={notice.id} className={'relative mb-2 min-w-0 border-b border-slate-200 px-2.5 py-3 '+(notice.isPinned?'border-t-2 border-t-orange-400 bg-gradient-to-br from-[#f2e8fa] via-[#fcf8ff] to-[#fff5df]':'hover:bg-purple-50/40')}>
                   <span aria-hidden="true" className={'absolute -left-[19px] top-4 h-3 w-3 rounded-full border-2 border-white '+(notice.isPinned?'bg-orange-500':'bg-purple-500')}/>
-                  <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] leading-tight">
+                  <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] leading-tight">
                     {isNew&&<span className="font-bold tracking-wide text-red-700">{isHtet?'NEW LAUNCH':'NEW'}</span>}
                     <span className="font-medium text-slate-600">{notice.category}</span>{notice.date&&<span className="ml-auto whitespace-nowrap text-[10px] text-slate-600">{notice.date}</span>}
                     {notice.isPinned&&<span className="inline-flex items-center gap-0.5 font-semibold text-orange-800"><Pin className="h-3 w-3" aria-hidden="true"/>{language==='en'?'Featured':'प्रमुख'}</span>}
                   </div>
                   <div className="flex min-w-0 items-start gap-2">
-                    <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center text-[#4c117e]"><NoticeIcon className="h-5 w-5"/></span>
+                    <span aria-hidden="true" className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center text-[#4c117e]"><NoticeIcon className="h-5 w-5"/></span>
                     <div className="min-w-0 flex-1">
-                      <h3 className={'break-words text-[13px] font-semibold leading-snug sm:text-sm '+(isHtet?'text-[#4c117e]':'text-slate-900')}>{title||(language==='en'?'Announcement':'सूचना')}</h3>
-                      {details&&<p className="mt-1 break-words whitespace-pre-line text-xs font-normal leading-relaxed text-slate-700">{details}</p>}
+                      <h3 className={'break-words font-semibold leading-snug '+(notice.isPinned?'text-base text-[#4c117e]':'text-sm text-slate-900')}>{title||(language==='en'?'Announcement':'सूचना')}</h3>
+                      {details&&<p className="mt-2 break-words whitespace-pre-line text-xs font-normal leading-relaxed text-slate-700">{details}</p>}
                     </div>
                   </div>
-                  {notice.link&&<button type="button" onClick={()=>openNoticeLink(notice.link)} className="mt-1.5 flex min-h-8 w-full items-center justify-between gap-1 border-t border-purple-200 py-1 text-xs font-semibold text-[#4c117e] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700"><span>{isHtet?(language==='en'?'Explore Test Series':'टेस्ट सीरीज़ देखें'):(language==='en'?'Open Resource':'संसाधन देखें')}</span><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#4c117e] text-white"><ChevronRight className="h-4 w-4" aria-hidden="true"/></span></button>}
+                  {notice.link&&<button type="button" onClick={()=>openNoticeLink(notice.link)} className="mt-2 flex min-h-9 w-full items-center justify-between gap-1 border-t border-purple-200 pt-2 text-xs font-semibold text-[#4c117e] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700"><span>{isHtet?(language==='en'?'Explore Test Series':'टेस्ट सीरीज़ देखें'):(language==='en'?'Open Resource':'संसाधन देखें')}</span><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#4c117e] text-white"><ChevronRight className="h-4 w-4" aria-hidden="true"/></span></button>}
                 </article>;
               })}
               </div>
