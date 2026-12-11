@@ -7,7 +7,7 @@ import type {TestAttempt} from '../services/testService';
 import {publicHref} from '../data/publicInfo';
 
 const artwork=import.meta.env.BASE_URL+'images/ksol-result-report-template-final.png';
-type Props={studentId:string;profile:StudentProfile;email?:string;phone?:string;attempts:TestAttempt[];testTitle:(id:string)=>string};
+type Props={studentId:string;profile:StudentProfile;email?:string;phone?:string;attempts:TestAttempt[];testTitle:(id:string)=>string;resultCategory?:string};
 const safe=(value:unknown)=>typeof value==='string'&&value.trim()?value.trim():'—';
 const valid=(a:TestAttempt)=>a.status==='submitted'&&a.score!==null&&a.total_marks!==null&&Number.isFinite(a.score)&&Number.isFinite(a.total_marks)&&a.total_marks>0&&a.score>=0&&a.score<=a.total_marks;
 const text=(value:unknown,x:number,y:number,width:number,size=24,center=false,weight=600)=>{
@@ -37,7 +37,7 @@ function Barcode({reference}:{reference:string}){
 }
 
 /** Private account overview, not an official PDF or public verification endpoint. */
-export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,testTitle}:Props){
+export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,testTitle,resultCategory}:Props){
  const reportRef=useRef<HTMLElement>(null);
  const [printBusy,setPrintBusy]=useState(false);
  const [printStatus,setPrintStatus]=useState('');
@@ -129,7 +129,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  const alias=/^student\.(\d+)@login\.krishansir\.online$/i.exec(email??'');
  const contactEmail=alias?'—':safe(email);
  const contactPhone=safe(phone||alias?.[1]);
- const course=profile.learner_type==='competitive'?profile.target_exam:profile.class_level?'Class '+profile.class_level:profile.course;
+ const course=resultCategory||(profile.learner_type==='competitive'?profile.target_exam:profile.class_level?'Class '+profile.class_level:profile.course);
  const school=profile.learner_type&&profile.learner_type!=='school'?'—':safe(profile.school_name);
  const pages=Array.from({length:Math.ceil(rows.length/5)},(_,i)=>rows.slice(i*5,i*5+5));
  return <section ref={reportRef} className="mb-5 space-y-4" aria-label="Private result report card">
