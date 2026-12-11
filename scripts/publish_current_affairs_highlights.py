@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish five dated source-linked highlights and publisher-provided image URLs."""
+"""Publish ten dated source-linked highlights and publisher-provided image URLs."""
 import argparse
 import hashlib
 from collections import Counter
@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HOSTS = {"pib.gov.in", "www.pib.gov.in", "static.pib.gov.in", "newsonair.gov.in", "www.newsonair.gov.in",
          "rbi.org.in", "www.rbi.org.in", "website.rbi.org.in", "rbidocs.rbi.org.in"}
 IST = timezone(timedelta(hours=5, minutes=30))
+HOME_HIGHLIGHT_LIMIT = 10
+PHOTO_CANDIDATE_LIMIT = 36
 
 def safe_url(raw, base=""):
     try:
@@ -239,12 +241,12 @@ def select(reviewed, automatic, today):
         if row["category"] not in categories:
             selected.append(row)
             categories.add(row["category"])
-        if len(selected) == 5:
+        if len(selected) == HOME_HIGHLIGHT_LIMIT:
             return selected
     for row in edition:
         if row not in selected:
             selected.append(row)
-        if len(selected) == 5:
+        if len(selected) == HOME_HIGHLIGHT_LIMIT:
             break
     return selected
 
@@ -268,7 +270,7 @@ def photo_pool(chosen, reviewed, automatic):
         ids.add(row["id"])
         urls.add(row["sourceUrl"].rstrip("/"))
         titles.update(title_keys)
-        if len(candidates) >= 24:
+        if len(candidates) >= PHOTO_CANDIDATE_LIMIT:
             break
     return candidates
 
@@ -282,17 +284,17 @@ def photo_selection(pool, images, chosen):
         if image and row["category"] not in categories:
             selected.append((row, image))
             categories.add(row["category"])
-            if len(selected) == 5:
+            if len(selected) == HOME_HIGHLIGHT_LIMIT:
                 return selected
     for row, image in pairs:
         if image and not any(r["id"] == row["id"] for r, _ in selected):
             selected.append((row, image))
-            if len(selected) == 5:
+            if len(selected) == HOME_HIGHLIGHT_LIMIT:
                 return selected
     for row in chosen:
         if not any(r["id"] == row["id"] for r, _ in selected):
             selected.append((row, None))
-            if len(selected) == 5:
+            if len(selected) == HOME_HIGHLIGHT_LIMIT:
                 break
     return selected
 
@@ -378,6 +380,9 @@ def self_test():
     assert photo_pool([row], [row, extra], []) == [row, extra]
     assert photo_selection([row, extra], [None, two], [row]) == [(extra, two), (row, None)]
     assert photo_selection([row, extra], [None, None], [row]) == [(row, None)]
+    samples = [dict(row, id=str(i), title={"en":f"Distinct report {i}"}, sourceUrl=f"https://newsonair.gov.in/report-{i}/") for i in range(12)]
+    assert len(select(samples, [], "2026-12-06")) == HOME_HIGHLIGHT_LIMIT
+    assert len(photo_selection(samples, [f"https://newsonair.gov.in/photo-{i}.jpg" for i in range(12)], samples[:10])) == HOME_HIGHLIGHT_LIMIT
     print("Highlight image and date checks passed.")
 
 if __name__ == "__main__":
