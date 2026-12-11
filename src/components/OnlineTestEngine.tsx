@@ -1,3 +1,4 @@
+import { requireSupabase } from '../lib/supabase';
 import {examTargetLabel} from '../lib/teacherManagementValidation';
 import {testSubjectLanguage,testContentDirection} from '../lib/testSubjectLanguage';
 import React, { useState, useEffect, useRef } from 'react';
@@ -102,6 +103,52 @@ interface OnlineTestEngineProps {
   initialTestId?: string;
   onRequestLogin: () => void;
   loginOutcome: { sequence: number; outcome: 'success' | 'cancel' };
+}
+
+const HTET_MISSION_TEST_ID = 'htet-2026-common-mock-test-01';
+type HtetReviewPayload = { key: number[]; explanations: { en: string; hi: string }[]; answers: Record<string, number | null> };
+function HtetMissionReview({ attemptId, studentId, questions, language }: { attemptId: string; studentId: string; questions: Question[]; language: string }) {
+  const [review, setReview] = useState<{scope: string; data: HtetReviewPayload} | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const scope = studentId + ':' + attemptId;
+  const count = questions.length;
+  const hi = language === 'hi';
+  useEffect(() => {
+    let active = true;
+    setReview(null); setFailed(false);
+    async function load() {
+      try {
+        const db = requireSupabase();
+        const [content, attempt] = await Promise.all([
+          db.from('htet_mission_review_content').select('answer_key,explanations').eq('test_id', HTET_MISSION_TEST_ID).maybeSingle(),
+          db.from('test_attempts').select('answers,status,score,submitted_at').eq('id', attemptId).eq('student_id', studentId).eq('test_id', HTET_MISSION_TEST_ID).maybeSingle()
+        ]);
+        if (content.error || attempt.error || !content.data || !attempt.data || !['submitted','expired'].includes(attempt.data.status) || attempt.data.score === null || !attempt.data.submitted_at) throw new Error('Review unavailable');
+        const key = content.data.answer_key;
+        const explanations = content.data.explanations;
+        const answers = attempt.data.answers;
+        if (!Array.isArray(key) || key.length !== count || !key.every((v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < 4) || !Array.isArray(explanations) || explanations.length !== count || !explanations.every(v => v && typeof v.en === 'string' && typeof v.hi === 'string') || !answers || typeof answers !== 'object' || Array.isArray(answers)) throw new Error('Invalid review');
+        if (active) setReview({scope, data:{key,explanations,answers}});
+      } catch { if (active) setFailed(true); }
+    }
+    void load();
+    return () => { active = false; };
+  }, [attemptId,studentId,count,scope,retry]);
+  if (!review || review.scope !== scope) return <section className="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-700">{failed ? <>{hi?'उत्तर समीक्षा अभी उपलब्ध नहीं है।':'Answer review is currently unavailable.'} <button type="button" onClick={()=>setRetry(v=>v+1)} className="ml-2 font-bold text-purple-700">{hi?'पुनः प्रयास करें':'Retry'}</button></> : (hi?'उत्तर समीक्षा प्राप्त की जा रही है…':'Retrieving your answer review…')}</section>;
+  return <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
+    <h3 className="text-lg font-bold text-purple-950">{hi?'विस्तृत उत्तर एवं समाधान':'Detailed answers and explanations'}</h3>
+    {questions.map((q,i) => {
+      const correct=review.data.key[i], picked=review.data.answers[String(i)];
+      const options=hi?q.options.hi:q.options.en;
+      return <article key={q.id||i} className="rounded-xl border border-slate-200 p-3 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold"><span>Q{i+1}</span><span className={picked===correct?'text-emerald-700':picked==null?'text-slate-500':'text-red-700'}>{picked===correct?(hi?'सही':'Correct'):picked==null?(hi?'छोड़ा गया':'Skipped'):(hi?'गलत':'Incorrect')}</span></div>
+        <p className="whitespace-pre-line text-sm font-bold text-slate-900">{hi?q.question.hi:q.question.en}</p>
+        {options.map((option,j)=><div key={j} className={'rounded-lg border p-2 text-sm '+(j===correct?'border-emerald-300 bg-emerald-50 text-emerald-950':j===picked?'border-red-300 bg-red-50 text-red-950':'border-slate-200 text-slate-700')}><span>{String.fromCharCode(65+j)}. {option}</span>{j===correct&&<span className="ml-2 font-bold">{hi?'✓ सही उत्तर':'✓ Correct answer'}</span>}{j===picked&&<span className="ml-2 font-bold">{hi?'आपका उत्तर':'Your answer'}</span>}</div>)}
+        <p className="whitespace-pre-line rounded-lg bg-purple-50 p-3 text-sm text-purple-950"><b>{hi?'व्याख्या: ':'Explanation: '}</b>{hi?review.data.explanations[i].hi:review.data.explanations[i].en}</p>
+      </article>;
+    })}
+  </section>;
 }
 
 export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClassFilter, initialTestId, onRequestLogin, loginOutcome }) => {
@@ -1931,7 +1978,9 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               </div>
             </div>
 
-            {isDatabaseTest ? (
+            {isDatabaseTest && selectedTest.id === HTET_MISSION_TEST_ID && serverResult && user ? (
+              <HtetMissionReview key={user.id + ':' + serverResult.id} attemptId={serverResult.id} studentId={user.id} questions={questionsList} language={questionLang} />
+            ) : isDatabaseTest ? (
               <div className="bg-sky-50 rounded-3xl border border-sky-200 p-6 sm:p-8 text-center">
                 <ShieldCheck className="w-8 h-8 text-sky-700 mx-auto mb-2" />
                 <h3 className="font-bold text-sky-950">आपका परिणाम सुरक्षित रूप से जाँचा गया है।</h3>
