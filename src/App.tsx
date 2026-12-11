@@ -140,7 +140,8 @@ function HtetMissionCard({ en, posterImage, configReady, showTests=false }: {en:
 
 type HomeHubHeadline = {id:string;date:string;category:string;title:{en:string;hi:string};summary:{en:string;hi:string};relevance:{en:string;hi:string};source:string;sourceUrl:string;languages?:('en'|'hi')[];sourceLinks?:{en?:string;hi?:string};imageUrl?:string|null;imageCredit?:string|null};
 // Cache the static, public news JSON only. Never cache sessions, test attempts or private data.
-const HOME_NEWS_CACHE='ksol-public-news-session-v1';
+const HOME_NEWS_CACHE='ksol-public-news-session-v2';
+const HOME_HIGHLIGHT_LIMIT=10;
 const HOME_NEWS_TTL=300000;
 type CachedHomeNews={savedAt:number;items:HomeHubHeadline[];importantItems:HomeHubHeadline[]};
 function readHomeNewsCache():CachedHomeNews|null{
@@ -149,7 +150,7 @@ function readHomeNewsCache():CachedHomeNews|null{
   if(!raw||raw.length>500000)return null;
   const value=JSON.parse(raw) as CachedHomeNews;
   const age=Date.now()-value.savedAt;
-  if(!Number.isFinite(age)||age<0||age>=HOME_NEWS_TTL||!Array.isArray(value.items)||!value.items.length||value.items.length>5||!Array.isArray(value.importantItems))return null;
+  if(!Number.isFinite(age)||age<0||age>=HOME_NEWS_TTL||!Array.isArray(value.items)||!value.items.length||value.items.length>HOME_HIGHLIGHT_LIMIT||!Array.isArray(value.importantItems))return null;
   return value;
  }catch{return null;}
 }
@@ -244,7 +245,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
         if(!res.ok)throw new Error('Highlights unavailable');
         const feed=await res.json();
         if(!Array.isArray(feed.items)||!feed.items.length)throw new Error('No highlights');
-        const nextItems=feed.items.slice(0,5) as HomeHubHeadline[];
+        const nextItems=feed.items.slice(0,HOME_HIGHLIGHT_LIMIT) as HomeHubHeadline[];
         const nextKey=JSON.stringify(nextItems);
         const nextImportant:HomeHubHeadline[]=Array.isArray(feed.importantItems)?feed.importantItems:[];
         if(active){rememberHomeNews(nextItems,nextImportant);if(editionKey!==nextKey){editionKey=nextKey;setSelected(0);setPendingNews(null);setReadyImages({});setFailedImages({});setHeadlines(nextItems);}setImportantRows(previous=>JSON.stringify(previous)===JSON.stringify(nextImportant)?previous:nextImportant);}
@@ -257,8 +258,8 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
           const rows=[...reviewed.DAILY_AFFAIRS].filter(item=>item.date<=today).sort((a,b)=>b.date.localeCompare(a.date)).filter(item=>{const key=item.sourceUrl.replace(/\/$/,'');if(seen.has(key))return false;seen.add(key);return true;});
           const featured:HomeHubHeadline[]=[];
           const latest=rows[0]?.date;
-          for(const item of rows.filter(item=>item.date===latest)){if(!featured.some(row=>row.category===item.category))featured.push(item);if(featured.length===5)break;}
-          for(const item of rows){if(featured.length>=5)break;if(!featured.some(row=>row.id===item.id))featured.push(item);}
+          for(const item of rows.filter(item=>item.date===latest)){if(!featured.some(row=>row.category===item.category))featured.push(item);if(featured.length===HOME_HIGHLIGHT_LIMIT)break;}
+          for(const item of rows){if(featured.length>=HOME_HIGHLIGHT_LIMIT)break;if(!featured.some(row=>row.id===item.id))featured.push(item);}
           if(active){setHeadlines(featured);setImportantRows(rows);}
         }catch{/* The hub links remain usable. */}
       }finally{loadingEdition=false;if(active){setLoaded(true);setImportantLoaded(true);}}
@@ -386,7 +387,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
                 <div className="flex min-w-0 items-center justify-between gap-2 overflow-hidden whitespace-nowrap"><a href={sourceLink} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-[#fed7aa] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">{t('Read original news','मूल समाचार पढ़ें')}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true"/></a><span className="min-w-0 truncate text-[10px] text-white/85">{story.source.split(' — ')[0]}</span></div>
               </div>:<p role="status" className="flex h-[100px] items-end pb-2 text-sm text-white">{loaded?t('Open the hub for available news.','उपलब्ध समाचार हब में देखें।'):<span className="sr-only">{t('Loading daily highlights…','दैनिक हाइलाइट्स लोड हो रही हैं…')}</span>}</p>}
               <div className="flex h-8 min-w-0 items-center justify-between gap-1 border-t border-white/20">
-                <div className="flex h-7 shrink-0 items-center gap-0.5">{headlines.map((item,i)=><button key={item.id} type="button" onClick={()=>requestNews(i)} aria-label={t('Show highlight ','हाइलाइट दिखाएं ')+(i+1)} aria-current={selected===i?'true':undefined} className="flex h-7 w-5 shrink-0 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><span className={'block h-2.5 w-2.5 rounded-full transition-colors motion-reduce:transition-none '+(selected===i?'bg-white':'bg-white/45 hover:bg-white/75')}/></button>)}</div>
+                <div className="flex h-7 min-w-0 flex-1 items-center gap-0.5">{headlines.map((item,i)=><button key={item.id} type="button" onClick={()=>requestNews(i)} aria-label={t('Show highlight ','हाइलाइट दिखाएं ')+(i+1)} aria-current={selected===i?'true':undefined} className="flex h-7 min-w-0 max-w-5 flex-1 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><span className={'block h-1.5 w-1.5 max-w-full rounded-full transition-colors motion-reduce:transition-none sm:h-2 sm:w-2 '+(selected===i?'bg-white':'bg-white/45 hover:bg-white/75')}/></button>)}</div>
                 <div className="flex shrink-0 items-center gap-1"><button type="button" onClick={()=>move(-1)} aria-label={t('Previous highlight','पिछली खबर')} className="flex h-7 w-7 items-center justify-center text-white hover:text-[#fed7aa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowLeft className="h-4 w-4"/></button><button type="button" onClick={()=>setPlaying(p=>!p)} aria-label={playing?t('Pause slideshow','स्लाइड शो रोकें'):t('Play slideshow','स्लाइड शो चलाएं')} className="h-7 w-7 shrink-0 text-xs font-bold text-white hover:text-[#fed7aa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">{playing?'Ⅱ':'▶'}</button><button type="button" onClick={()=>move(1)} aria-label={t('Next highlight','अगली खबर')} className="flex h-7 w-7 items-center justify-center text-white hover:text-[#fed7aa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowRight className="h-4 w-4"/></button></div>
               </div>
             </div>
