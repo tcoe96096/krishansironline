@@ -20,7 +20,7 @@ export const ResultsPortal: React.FC = () => {
   const testFilter = new URLSearchParams(window.location.search).get('testId');
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
   const visibleAttempts = attempts.filter(row=>row.student_id===user?.id && (!testFilter || row.test_id===testFilter));
-  const [tests, setTests] = useState<Pick<PublishedTest,'id'|'title'>[]>([]);
+  const [tests, setTests] = useState<Pick<PublishedTest,'id'|'title'|'audience_type'|'class_level'|'target_exam'>[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [catalogueFailed, setCatalogueFailed] = useState(false);
@@ -67,9 +67,9 @@ export const ResultsPortal: React.FC = () => {
     void (async () => {
       try {
         const {data,error:catalogueError} = await requireSupabase().from('tests')
-          .select('id,title').eq('is_published',true);
+          .select('id,title,audience_type,class_level,target_exam').eq('is_published',true);
         if (catalogueError) throw catalogueError;
-        if (active) setTests((data??[]) as Pick<PublishedTest,'id'|'title'>[]);
+        if (active) setTests((data??[]) as Pick<PublishedTest,'id'|'title'|'audience_type'|'class_level'|'target_exam'>[]);
       } catch {
         if (active) setCatalogueFailed(true);
       }
@@ -88,6 +88,11 @@ export const ResultsPortal: React.FC = () => {
     return isEnglish ? (test?.title?.en || test?.title?.hi || 'Test result') : (test?.title?.hi || test?.title?.en || 'टेस्ट परिणाम');
   };
 
+  const categoryFor = (id:string) => { const t=tests.find(x=>x.id===id); return !t ? {key:'unknown:'+id,label:testTitle(id)} : t.audience_type==='competitive' ? {key:'exam:'+(t.target_exam||'Competitive').trim().toLowerCase(),label:t.target_exam||'Competitive'} : {key:'class:'+t.class_level,label:(isEnglish?'Class ':'कक्षा ')+t.class_level}; };
+  const primaryKeys = profile?.learner_type==='competitive' ? [profile.target_exam,...(profile.additional_target_exams||[])].filter(Boolean).map(x=>'exam:'+String(x).trim().toLowerCase()) : (!profile?.learner_type||profile.learner_type==='school')&&profile?.class_level ? ['class:'+profile.class_level] : [];
+  const groups = new Map<string,{label:string;rows:TestAttempt[]}>();
+  for(const a of visibleAttempts){const cat=categoryFor(a.test_id);const existing=groups.get(cat.key);if(existing)existing.rows.push(a);else groups.set(cat.key,{label:cat.label,rows:[a]});}
+  const orderedGroups=Array.from(groups.entries()).sort(([a],[b])=>Number(primaryKeys.includes(b))-Number(primaryKeys.includes(a)));
   const formatDate = (value: string | null) => value
     ? new Date(value).toLocaleString(isEnglish ? 'en-IN' : 'hi-IN', { dateStyle: 'medium', timeStyle: 'short' })
     : (isEnglish ? 'Not submitted' : 'जमा नहीं हुआ');
@@ -124,7 +129,7 @@ export const ResultsPortal: React.FC = () => {
 
             {error && <p role="alert" className="mb-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{isEnglish?'Results could not be loaded. Please refresh.':'परिणाम लोड नहीं हो सके। कृपया रिफ्रेश करें।'}</p>}
             {!error && !loading && catalogueFailed && visibleAttempts.length>0 && <p role="status" className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{isEnglish?'Test titles are temporarily unavailable. Your saved scores are shown below.':'टेस्ट के शीर्षक अभी उपलब्ध नहीं हैं। आपके सुरक्षित अंक नीचे दिए गए हैं।'}</p>}
-            {!loading && !error && profile?.user_id===user.id && <FixedArtworkResultCard key={user.id} studentId={user.id} profile={profile} email={user.email} phone={user.phone} attempts={attempts} testTitle={testTitle}/>}
+            {!loading && !error && profile?.user_id===user.id && !catalogueFailed && orderedGroups.map(([key,group])=> <section key={key} className="mb-5 space-y-2"><h3 className="text-sm font-bold text-purple-900">{primaryKeys.includes(key)?(isEnglish?'My category':'मेरी श्रेणी'):(isEnglish?'Other category':'अन्य श्रेणी')} · {group.label}</h3><FixedArtworkResultCard key={user.id+':'+key} studentId={user.id} profile={profile} email={user.email} phone={user.phone} attempts={group.rows} testTitle={testTitle} resultCategory={group.label}/></section>)}
             {loading ? (
               <p role="status" className="sr-only">{isEnglish ? 'Loading your results…' : 'आपके परिणाम लोड हो रहे हैं…'}</p>
             ) : error ? null : visibleAttempts.length === 0 ? (
@@ -145,7 +150,7 @@ export const ResultsPortal: React.FC = () => {
                         <div className="min-w-0">
                           <h3 className="font-bold text-slate-900">{testTitle(attempt.test_id)}</h3>
                           <p className="mt-1 text-xs text-slate-500">
-                            {isEnglish ? 'Attempt' : 'प्रयास'} {attempt.attempt_number} · {formatDate(attempt.submitted_at || attempt.started_at)}
+                            {categoryFor(attempt.test_id).label} · {isEnglish ? 'Attempt' : 'प्रयास'} {attempt.attempt_number} · {formatDate(attempt.submitted_at || attempt.started_at)}
                           </p>
                         </div>
                         <span className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-bold ${submitted ? 'bg-emerald-50 text-emerald-800' : inProgress ? 'bg-amber-50 text-amber-800' : 'bg-slate-100 text-slate-600'}`}>
