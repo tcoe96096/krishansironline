@@ -508,11 +508,11 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       @page{size:A4;margin:0}
       *{box-sizing:border-box}
       html,body{margin:0;padding:0}
-      body{font-family:Arial,"Nirmala UI","Noto Sans Devanagari",Mangal,sans-serif;color:#171717;line-height:1.48;font-size:11pt;background:#e5e7eb}
-      .notes-sheet{position:relative;display:flex;flex-direction:column;width:210mm;height:296mm;padding:7mm 10mm 6mm;margin:8mm auto;background:white;overflow:hidden;isolation:isolate}
+      body{font-family:Arial,"Nirmala UI","Noto Sans Devanagari",Mangal,sans-serif;color:#171717;line-height:1.36;font-size:11pt;background:#e5e7eb}
+      .notes-sheet{position:relative;display:flex;flex-direction:column;width:210mm;height:296mm;padding:6mm 8mm 6mm;margin:8mm auto;background:white;overflow:hidden;isolation:isolate}
       .notes-watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190mm;height:270mm;object-fit:contain;opacity:.075;pointer-events:none;z-index:0}
       .notes-brand,.notes-content,.notes-footer{position:relative;z-index:1}
-      .notes-brand{flex:none;display:flex;align-items:center;gap:5mm;padding:0 0 3mm;border-bottom:2pt solid #c44708;background:white;margin-bottom:3mm}
+      .notes-brand{flex:none;display:flex;align-items:center;gap:5mm;padding:0 0 2mm;border-bottom:2pt solid #c44708;background:white;margin-bottom:1.5mm}
       .notes-brand img{width:25mm;height:25mm;object-fit:contain;flex:none}
       .notes-brand-copy{text-align:center;flex:1;min-width:0}
       .notes-brand strong{font-size:19pt;color:#42116c}
@@ -520,12 +520,12 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       .notes-brand h1{font-size:15pt;color:#42116c;margin:1mm 0}
       .period{font-size:10pt;color:#444;margin:0}
       .notes-content{flex:1;min-height:0;overflow:hidden;display:flow-root}
-      h2{font-size:14pt;color:#42116c;border-bottom:1px solid #a89bb8;padding:1mm 0;margin:2mm 0}
-      h3{font-size:11.5pt;margin:0 0 1mm}
-      article{display:flow-root;margin:0;padding:2mm 0 3mm;border-bottom:1px solid #e3e3e3;break-inside:avoid}
-      p{margin:1mm 0;overflow-wrap:anywhere;orphans:3;widows:3}
-      .date{font-size:9pt;color:#555;margin:0 0 1mm}
-      .notes-footer{flex:none;margin-top:3mm;padding:2mm 0 0;border-top:1.5pt solid #42116c;text-align:center;font-size:10pt;line-height:1.25;color:#352045;background:white;overflow-wrap:anywhere}
+      h2{font-size:13pt;color:#42116c;border-bottom:.6pt solid #a89bb8;padding:.5mm 0;margin:1.4mm 0 .7mm}
+      h3{font-size:11.5pt;line-height:1.32;margin:0 0 .5mm}
+      article{display:flow-root;margin:0;padding:.9mm 0 1mm;border-bottom:.5pt solid #e3e3e3;break-inside:avoid}
+      p{margin:.35mm 0;overflow-wrap:anywhere;orphans:3;widows:3}.notes-content article p:last-child{margin-bottom:0}
+      .date{display:inline-block;font-size:9pt;line-height:1.2;font-weight:500;color:#555;margin-inline-start:1.5mm;white-space:nowrap;vertical-align:baseline}.notes-content h2:first-child{margin-top:0}.notes-content article div h3{margin-top:.6mm}
+      .notes-footer{flex:none;margin-top:2mm;padding:1.5mm 0 0;border-top:1.5pt solid #42116c;text-align:center;font-size:10pt;line-height:1.25;color:#352045;background:white;overflow-wrap:anywhere}
       .notes-footer p{margin:.6mm 0}
       .notes-footer strong{color:#42116c;font-size:12pt}
       .notes-footer a{color:#42116c;text-decoration:none;font-weight:bold}
@@ -555,8 +555,10 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       const chapter=add('section','',content);add('h2',group.label,chapter);
       for(const item of group.items){
         const lang=sourceLanguage(item),el=add('article','',chapter);el.lang=lang;
-        add('h3',String(++number)+'. '+item.title[lang],el);
-        add('p',periodLabel(item.eventDate||item.date,'daily',en),el,'date');
+        const title=add('h3',String(++number)+'. '+item.title[lang],el);
+        // Keep the date inline with the heading, using the last available title line.
+        title.appendChild(doc.createTextNode(' '));
+        add('span','('+periodLabel(item.eventDate||item.date,'daily',en)+')',title,'date');
         add('p',item.summary[lang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''),el);
 
         if(bilingual){
