@@ -420,20 +420,40 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     doc.documentElement.lang=en?'en':'hi';
     const style=doc.createElement('style');
     style.textContent=`
-      @page{size:A4;margin:15mm 14mm 16mm}
-      *{box-sizing:border-box}
-      body{font-family:Arial,"Nirmala UI","Noto Sans Devanagari",Mangal,sans-serif;color:#172b43;line-height:1.55;font-size:11pt;margin:22px auto;max-width:850px;padding:0 14px}
-      h1,h2,h3{line-height:1.3;overflow-wrap:anywhere;color:#123e65}
-      h1{font-size:28pt}h2{font-size:18pt;border-bottom:2px solid #087f8c;padding-bottom:5px}h3{font-size:12pt;margin:5px 0}
-      p{margin:4px 0;overflow-wrap:anywhere}a{color:#124b80;font-size:9pt;overflow-wrap:anywhere}
-      .cover{min-height:225mm;border:2px solid #123e65;border-top:12px solid #123e65;padding:20mm 12mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10mm;break-after:page}
-      .cover img{width:85px;height:85px;object-fit:contain;border-radius:50%}.brand{color:#087f8c;font-size:17pt;font-weight:bold}
-      .subtitle{font-size:15pt;color:#334155}.meta{font-size:10pt;color:#475569}.rule{height:3px;width:65%;background:#087f8c}
-      .index{break-after:page}table{width:100%;border-collapse:collapse}th,td{padding:6px 9px;text-align:left;border-bottom:1px solid #cbd5e1}th{background:#eaf3fb;color:#123e65}
-      article{break-inside:avoid;border-bottom:1px solid #dbe3ed;padding:8px 0;margin-bottom:3px}section>h2{break-after:avoid} .chapter{margin:18px 0}
-      .quiz,.answers{break-before:page}.option{margin-left:12px}.answer{font-weight:bold;color:#12664d}.footer{margin-top:20px;text-align:center;border-top:2px solid #123e65;padding:10px 0;color:#475569;font-size:9pt}
-      .toolbar{position:sticky;top:0;display:flex;justify-content:flex-end;background:white;padding:8px;border-bottom:1px solid #ddd}.toolbar button{background:#123e65;color:white;border:0;border-radius:6px;padding:10px 18px;font-weight:bold;cursor:pointer}
-      @media print{body{padding:0;margin:0;max-width:none}.toolbar{display:none}.cover{height:250mm;min-height:0;max-height:250mm;box-sizing:border-box;padding:12mm 10mm;gap:5mm;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}.cover h1{font-size:24pt;margin:2mm 0}.cover p{margin:1mm 0}.cover img{flex-shrink:0}.cover .rule{flex-shrink:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+      @page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0}
+      body{font-family:Arial,"Nirmala UI","Noto Sans Devanagari",Mangal,sans-serif;font-size:11pt;line-height:1.36;color:#211c2a;background:#e8e3ef}
+      .book-sheet,.cover,.back-cover{width:210mm;height:296mm;overflow:hidden;position:relative;margin:6mm auto;isolation:isolate}
+      .book-sheet{display:flex;flex-direction:column;padding:7mm 8mm;background:white}
+      .book-header,.book-footer,.book-content{position:relative;z-index:1}
+      .book-header{flex:none;display:flex;align-items:center;gap:3mm;min-height:14mm;border-radius:2mm;overflow:hidden;background:linear-gradient(155deg,#8b47b8 0%,#481477 38%,#26053f 100%);border-bottom:1.2mm solid #f58a22;box-shadow:0 1mm 1.5mm #39125433;color:white;padding:1mm 2mm;margin-bottom:2mm}
+      .book-header img{height:11mm;width:11mm;object-fit:contain;background:white;border-radius:50%;flex:none}
+      .book-header strong{font-size:11pt;line-height:1.15;flex:1;min-width:0}
+      .book-header span{font-size:9pt;text-align:right;background:linear-gradient(#ffdb83,#f49319);color:#3f1261;font-weight:bold;padding:1mm 2mm;border-radius:1.5mm}
+      .book-footer{flex:none;display:flex;gap:2mm;align-items:center;justify-content:space-between;min-height:9mm;border-radius:1.5mm;background:linear-gradient(160deg,#7431aa,#39105c 60%,#270641);border-top:.8mm solid #ff9b32;color:white;font-size:8.5pt;padding:1.2mm 2mm;margin-top:2mm;box-shadow:0 .7mm 1mm #39125433}
+      .book-footer a{color:white;font-weight:bold;font-size:9pt}.page-number{white-space:nowrap;background:#ffc362;color:#381058;padding:.7mm 2mm;border-radius:1mm;font-weight:bold}
+      .book-content{flex:1;min-height:0;overflow:hidden;display:flow-root}.book-watermark{position:absolute;left:50%;top:50%;width:190mm;height:270mm;object-fit:contain;transform:translate(-50%,-50%);opacity:.055;z-index:0;pointer-events:none}
+      h1,h2,h3,p{overflow-wrap:anywhere}h2,h3{line-height:1.3;margin:0}h2{font-size:13pt;background:linear-gradient(100deg,#491378,#7938aa);color:white;border-left:2mm solid #f58a22;border-radius:1mm;padding:1.3mm 2mm;margin:1.4mm 0 .8mm}h2:first-child{margin-top:0}
+      h3{font-size:11.5pt;color:#38105d;margin:.3mm 0 .5mm}p{margin:.35mm 0}a{font-size:8.5pt;color:#4c117e;overflow-wrap:anywhere}
+      article{display:flow-root;padding:1mm 0 1.2mm;border-bottom:.5pt solid #d7cde1;margin:0}article .meta{color:#666;font-size:8.5pt}.option{padding-left:3mm}.answer{font-weight:bold;color:#12664d}
+      table{width:100%;border-collapse:collapse;font-size:10.5pt}th,td{padding:1.7mm 2mm;text-align:left;border-bottom:.4pt solid #d7cde1}th{background:#eee2f7;color:#42116c}.index-note{font-size:9pt;color:#555;margin-top:2mm}
+      .cover,.back-cover{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:13mm 12mm;background:radial-gradient(ellipse at 85% 12%,#a54fe4 0%,transparent 38%),linear-gradient(145deg,#26043f,#4c117e 55%,#220435);color:white;border:3mm solid #f4a025}
+      .cover:before,.back-cover:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,transparent 0 13mm,#ffffff08 13mm 13.3mm);pointer-events:none}
+      .cover-logo{width:35mm;height:35mm;object-fit:contain;border-radius:50%;background:white;border:1mm solid #ffb74d;box-shadow:0 2mm 3mm #17012b88}
+      .cover .brand,.back-cover .brand{font-weight:900;font-size:20pt;line-height:1.18;text-shadow:0 1mm 1mm #1f0339}
+      .cover h1{font-size:34pt;line-height:1.15;margin:0;font-weight:900;color:#fff;text-shadow:0 1mm 0 #b8a1d2,0 2mm 0 #411164,0 3mm 3mm #180126}
+      .cover .subtitle{font-size:20pt;font-weight:900;background:linear-gradient(#ffdb82,#f99213);color:#35104f;padding:3mm 5mm;border-radius:3mm;box-shadow:0 2mm 0 #a34a04,0 3mm 3mm #1d022e}
+      .cover .meta{font-size:12pt;color:#fff}.cover .period{font-size:14pt;font-weight:bold;border:1px solid #ffb54e;border-radius:2mm;padding:2mm 5mm;background:#ffffff15}
+      .cover a,.back-cover a{font-size:16pt;color:#ffe2a5;text-decoration:none;font-weight:bold}
+      .cover .rule{width:75%;height:1mm;background:#ffb54e}
+      .cover-features{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:2mm}
+      .cover-features span{padding:2mm 3mm;border:1px solid #b77be9;border-radius:2mm;background:linear-gradient(#7533aa,#43136d);font-weight:bold;font-size:10pt;box-shadow:0 1mm 0 #26053f}
+      .edition-year{color:#ffbc60;font-size:28pt;font-weight:900;text-shadow:0 1mm 1mm #25053d}
+      .ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;width:100%}.ad-tile{display:flex;align-items:center;gap:3mm;background:linear-gradient(155deg,#fff,#eee1fb);padding:4mm 3mm;border-radius:3mm;color:#42116c;text-align:left;min-height:19mm;box-shadow:0 1.5mm 0 #b386d8,0 3mm 3mm #17012566;font-weight:bold;font-size:13pt}.ad-icon{background:linear-gradient(#ffd170,#f38611);border-radius:2mm;padding:2mm;font-size:18pt;line-height:1;box-shadow:0 .8mm 0 #ba5400}
+      .ad-headline{font-size:24pt;font-weight:900;line-height:1.15;color:#ffca74}
+      .back-contact{width:100%;border-top:1px solid #ffb54e;padding-top:3mm;font-size:12pt;line-height:1.4}
+      .inline-ad{display:flex;align-items:center;gap:4mm;background:linear-gradient(120deg,#43106e,#7038a4);border:1px solid #f4a025;border-radius:2mm;color:white;padding:3mm;min-height:24mm;margin-top:3mm;box-shadow:0 1mm 0 #9d6dc7}.inline-ad img{width:16mm;height:16mm;object-fit:contain;background:white;border-radius:50%}.inline-ad strong{display:block;font-size:12pt}.inline-ad a{color:#ffca74;font-size:12pt;font-weight:bold}.inline-ad p{font-size:9pt}
+      .book-template{display:none}.toolbar{position:sticky;top:0;z-index:10;background:white;padding:10px;text-align:center;display:flex;gap:12px;align-items:center;justify-content:center}.toolbar button{background:#42116c;color:white;border:0;border-radius:6px;padding:10px 16px;font-weight:bold;cursor:pointer}.toolbar button:disabled{opacity:.5}
+      @media print{html,body{background:white}.toolbar,.book-template{display:none!important}.book-sheet,.cover,.back-cover{margin:0;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}.back-cover{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
     `;
     doc.head.appendChild(style);
     const add=(tag:string,value:string,parent:HTMLElement=doc.body,cls='')=>{const el=doc.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el;};
@@ -442,25 +462,31 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     const topic=categories.find(c=>c[0]===category)?.[en?1:2]||category;
     const groups=categories.filter(c=>c[0]!=='all').map(c=>({label:c[en?1:2],items:filtered.filter(item=>item.category===c[0])})).filter(g=>g.items.length);
     const cover=add('section','',doc.body,'cover');
-    if(siteLogo){const logo=doc.createElement('img');logo.src=new URL(siteLogo,window.location.origin).href;logo.alt='KSOL';logo.onerror=()=>{logo.style.display='none';};cover.appendChild(logo);}
+    const logoUrl=new URL(siteLogo||resolveSiteLogo(null),window.location.origin).href;
+    const logo=doc.createElement('img');logo.src=logoUrl;logo.alt='KSOL';logo.className='cover-logo';cover.appendChild(logo);
     add('div','Krishan Sir Online Learning',cover,'brand');
     add('div','',cover,'rule');
     add('h1',en?'Current Affairs & General Awareness':'करेंट अफेयर्स एवं सामान्य जागरूकता',cover);
     add('p',en?'Revision Booklet':'रिवीजन अध्ययन-पुस्तिका',cover,'subtitle');
-    add('p',period,cover,'subtitle');add('p',topic,cover,'meta');
+    add('p',period,cover,'period');add('p',topic,cover,'meta');
+    add('div',today.slice(0,4),cover,'edition-year');
     add('p',(en?'News: ':'समाचार: ')+filtered.length+'  •  MCQ: '+pdfQuestions.length,cover,'meta');
     if(filtered.length){const ordered=filtered.map(x=>x.date).sort();add('p',(en?'Actual news coverage: ':'वास्तविक समाचार अवधि: ')+ordered[0]+' – '+ordered[ordered.length-1],cover,'meta');}
+    const features=add('div','',cover,'cover-features');
+    for(const label of (en?['Exam-oriented notes','Important facts','Quick revision',...(pdfQuestions.length?['MCQ practice & answers']:[])]:['परीक्षा आधारित नोट्स','महत्वपूर्ण तथ्य','त्वरित पुनरावृत्ति',...(pdfQuestions.length?['अभ्यास प्रश्न एवं उत्तर']:[])]))add('span',label,features);
     add('p',en?'Free online education · Learn • Practice • Revise':'निःशुल्क ऑनलाइन शिक्षा · पढ़ें • अभ्यास करें • दोहराएँ',cover);
     source('https://krishansir.online/','krishansir.online',cover);
-    const index=add('section','',doc.body,'index');
+    const template=add('div','',doc.body,'book-template');
+    const index=add('section','',template,'index');
     add('h2',en?'Contents':'अनुक्रमणिका',index);
     const table=doc.createElement('table');index.appendChild(table);
     const header=table.insertRow();for(const value of [en?'Section':'खंड',en?'Items':'सामग्री']){const th=doc.createElement('th');th.textContent=value;header.appendChild(th);}
-    for(const group of groups){const row=table.insertRow();row.insertCell().textContent=group.label;row.insertCell().textContent=String(group.items.length);}
-    if(pdfQuestions.length)for(const label of [en?'Practice MCQ':'अभ्यास प्रश्न',en?'Answer key & explanations':'उत्तरमाला एवं व्याख्या']){const row=table.insertRow();row.insertCell().textContent=label;row.insertCell().textContent=String(pdfQuestions.length);}
+    const pageCells=new Map<string,HTMLTableCellElement>();header.appendChild(doc.createElement('th')).textContent=en?'Page':'पृष्ठ';
+    for(const group of groups){const row=table.insertRow();row.insertCell().textContent=group.label;row.insertCell().textContent=String(group.items.length);pageCells.set(group.label,row.insertCell());}
+    if(pdfQuestions.length)for(const label of [en?'Practice MCQ':'अभ्यास प्रश्न',en?'Answer key & explanations':'उत्तरमाला एवं व्याख्या']){const row=table.insertRow();row.insertCell().textContent=label;row.insertCell().textContent=String(pdfQuestions.length);pageCells.set(label,row.insertCell());}
     add('p',en?'Source-linked compilation of available records only; headline-only items are clearly marked. Questions reflect the selected news and optional static GK, not an official examination.':'केवल उपलब्ध स्रोत-सहित रिकॉर्ड का संकलन। केवल शीर्षक वाले समाचार स्पष्ट चिह्नित हैं। प्रश्न चयनित समाचार एवं वैकल्पिक स्थायी GK पर आधारित हैं, आधिकारिक परीक्षा नहीं।',index,'meta');
     for(const group of groups){
-      const chapter=add('section','',doc.body,'chapter');add('h2',group.label,chapter);
+      const chapter=add('section','',template,'chapter');add('h2',group.label,chapter);
       for(const item of group.items){
         const lang=sourceLanguage(item),el=add('article','',chapter);el.lang=lang;
         add('p',item.date+' · '+(item.automatic?(hasDetails(item)?(en?'Official excerpt':'मूल सरकारी अंश'):(en?'Headline only':'केवल शीर्षक')):(en?'Reviewed note':'समीक्षित नोट')),el,'meta');
@@ -484,13 +510,71 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       }
     }
     if(pdfQuestions.length){
-      const quiz=add('section','',doc.body,'quiz');add('h2',en?'Practice MCQ':'अभ्यास प्रश्न',quiz);
+      const quiz=add('section','',template,'quiz');add('h2',en?'Practice MCQ':'अभ्यास प्रश्न',quiz);
       pdfQuestions.forEach((q,i)=>{const el=add('article','',quiz);add('h3',(i+1)+'. '+q.question[en?'en':'hi'],el);q.options.forEach((o,j)=>add('p',String.fromCharCode(65+j)+'. '+o[en?'en':'hi'],el,'option'));});
-      const answersSection=add('section','',doc.body,'answers');add('h2',en?'Answer key & explanations':'उत्तरमाला एवं व्याख्या',answersSection);
+      const answersSection=add('section','',template,'answers');add('h2',en?'Answer key & explanations':'उत्तरमाला एवं व्याख्या',answersSection);
       pdfQuestions.forEach((q,i)=>{const el=add('article','',answersSection);add('p',(i+1)+'. '+String.fromCharCode(65+q.correct)+' — '+q.options[q.correct][en?'en':'hi'],el,'answer');add('p',q.explanation[en?'en':'hi'],el);source(q.sourceUrl,q.source,el);});
     }
-    const footer=add('footer','Krishan Sir Online Learning • ',doc.body,'footer');source('https://krishansir.online/','krishansir.online',footer);
-    const toolbar=add('div','',doc.body,'toolbar');const btn=doc.createElement('button');btn.textContent=en?'Print / Save as PDF':'प्रिंट / PDF सहेजें';btn.onclick=()=>win.print();toolbar.appendChild(btn);doc.body.prepend(toolbar);
+    const toolbar=add('div','',doc.body,'toolbar');const status=add('span',en?'Preparing booklet…':'बुकलेट तैयार हो रही है…',toolbar);const btn=doc.createElement('button');btn.textContent=en?'Print / Save as PDF':'प्रिंट / PDF सहेजें';btn.onclick=()=>win.print();btn.disabled=true;toolbar.appendChild(btn);doc.body.prepend(toolbar);
+    const featuresList=en?['Competitive exams','Online mock tests','Study material','Current affairs & GK','Previous year papers','Exam updates']:['प्रतियोगी परीक्षाएँ','ऑनलाइन मॉक टेस्ट','अध्ययन सामग्री','करेंट अफेयर्स एवं GK','पूर्व वर्ष के प्रश्नपत्र','परीक्षा अपडेट'];
+    const glyphs=['◈','✓','▤','◎','▥','✦'];
+    let contact=resolvePublicContact(publishedHeader),brandUrl=logoUrl;
+    const picture=(parent:HTMLElement,cls:string,decorative=false)=>{const img=doc.createElement('img');img.src=brandUrl;img.alt=decorative?'':'KSOL';img.className=cls;if(decorative)img.setAttribute('aria-hidden','true');parent.appendChild(img);return img;};
+    const website=(parent:HTMLElement)=>source('https://krishansir.online/','www.krishansir.online',parent);
+    const paginate=()=>{
+      const pages:{sheet:HTMLElement;body:HTMLElement;number:HTMLElement}[]=[];
+      const newPage=()=>{
+        const sheet=add('section','',doc.body,'book-sheet');picture(sheet,'book-watermark',true);
+        const head=add('header','',sheet,'book-header');picture(head,'');add('strong','KRISHAN SIR ONLINE LEARNING',head);add('span',en?'Current Affairs • Revision':'करेंट अफेयर्स • रिवीजन',head);
+        const body=add('main','',sheet,'book-content');
+        const foot=add('footer','',sheet,'book-footer');website(foot);add('span',contact.contactPhone,foot);const number=add('span','000 / 000',foot,'page-number');const p={sheet,body,number};pages.push(p);return p;
+      };
+      const fits=(p:ReturnType<typeof newPage>)=>p.body.scrollHeight<=p.body.clientHeight;
+      const remaining=(p:ReturnType<typeof newPage>)=>p.body.clientHeight-p.body.scrollHeight;
+      let lastAd=-4;
+      const tryAd=(p:ReturnType<typeof newPage>)=>{
+        if(!p.body.children.length||pages.length-lastAd<3||remaining(p)<110)return;
+        const ad=add('aside','',p.body,'inline-ad');picture(ad,'');const copy=add('div','',ad);add('strong',en?'FREE ONLINE EDUCATION':'निःशुल्क ऑनलाइन शिक्षा',copy);website(copy);add('p',en?'Mock Tests • Study Material • Current Affairs • Exam Updates':'मॉक टेस्ट • अध्ययन सामग्री • करेंट अफेयर्स • परीक्षा अपडेट',copy);
+        if(!fits(p))ad.remove();else lastAd=pages.length;
+      };
+      // Index stays on a physical sheet; copy actual section page numbers after pagination.
+      const indexPage=newPage();const indexCopy=index.cloneNode(true) as HTMLElement;indexPage.body.appendChild(indexCopy);
+      if(!fits(indexPage))throw new Error(en?'Contents page is too long.':'अनुक्रमणिका पृष्ठ से बड़ी है।');
+      let page:ReturnType<typeof newPage>|null=null;
+      for(const section of Array.from(template.children).filter(el=>el!==index)){
+        const title=section.querySelector('h2');if(!title)continue;
+        if((section.classList.contains('quiz')||section.classList.contains('answers'))&&page){tryAd(page);page=null;}
+        let first=true;
+        for(const article of Array.from(section.querySelectorAll('article'))){
+          if(!page)page=newPage();
+          const block=article.cloneNode(true) as HTMLElement;
+          let head=first?title.cloneNode(true):null;
+          if(head)page.body.appendChild(head);page.body.appendChild(block);
+          if(!fits(page)){
+            block.remove();if(head)head.parentNode?.removeChild(head);
+            if(page.body.children.length){tryAd(page);page=newPage();}
+            head=title.cloneNode(true);page.body.appendChild(head);page.body.appendChild(block);
+            if(!fits(page))throw new Error(en?'A booklet entry exceeds one page. Select a smaller language or question set.':'एक प्रविष्टि पृष्ठ से बड़ी है। एक भाषा या छोटा चयन चुनें।');
+          }
+          if(first){const cell=pageCells.get(title.textContent||'');if(cell)cell.textContent=String(pages.length+1);}
+          first=false;
+        }
+      }
+      if(page)tryAd(page);
+      const copiedCells=indexCopy.querySelectorAll('tr');const originalRows=index.querySelectorAll('tr');originalRows.forEach((row,i)=>{const val=row.lastElementChild?.textContent;if(i&&copiedCells[i]?.lastElementChild)copiedCells[i].lastElementChild!.textContent=val||'—';});
+      const back=add('section','',doc.body,'back-cover');picture(back,'cover-logo');add('div','KRISHAN SIR ONLINE LEARNING',back,'brand');
+      add('div',en?'YOUR SUCCESS. OUR MISSION.':'आपकी सफलता, हमारा उद्देश्य',back,'ad-headline');add('p',en?'Free online education for every learner':'हर विद्यार्थी के लिए निःशुल्क ऑनलाइन शिक्षा',back);
+      const tiles=add('div','',back,'ad-grid');featuresList.forEach((label,i)=>{const tile=add('div','',tiles,'ad-tile');add('span',glyphs[i],tile,'ad-icon');add('span',label,tile);});
+      website(back);const details=add('div','',back,'back-contact');add('p',contact.contactPhone+' | '+contact.contactEmail,details);add('p',en?contact.contactAddressEn:contact.contactAddressHi,details);
+      pages.forEach((p,i)=>p.number.textContent=(en?'Page ':'पृष्ठ ')+(i+2)+' / '+(pages.length+2));
+      status.textContent=(pages.length+2)+(en?' pages ready':' पृष्ठ तैयार');btn.disabled=false;
+    };
+    void(async()=>{
+      try{const config=await Promise.race([getPublishedWebsiteConfig(),new Promise<null>(resolve=>window.setTimeout(()=>resolve(null),4000))]);if(config){contact=resolvePublicContact(config.header);brandUrl=new URL(resolveSiteLogo(config),window.location.origin).href;logo.src=brandUrl;}}catch{/* use loaded public settings */}
+      const imageReady=logo.complete?Promise.resolve():new Promise<void>(resolve=>{logo.addEventListener('load',()=>resolve(),{once:true});logo.addEventListener('error',()=>resolve(),{once:true});});
+      await Promise.race([Promise.all([imageReady,doc.fonts.ready]),new Promise(resolve=>window.setTimeout(resolve,4000))]);
+      if(!win.closed)paginate();
+    })().catch(error=>{status.textContent=error instanceof Error?error.message:String(error);btn.disabled=true;});
     win.focus();
   };
 
