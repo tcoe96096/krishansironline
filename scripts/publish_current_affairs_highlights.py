@@ -299,7 +299,7 @@ def photo_selection(pool, images, chosen):
     return selected
 
 def compact_recent(reviewed, automatic, today):
-    # Preserve the homepage's existing ranking but publish a bounded seven-day feed.
+    # Prioritize publication date, then exam relevance and verified detail within each day.
     start = (datetime.fromisoformat(today) - timedelta(days=6)).date().isoformat()
     preferred = {"Haryana State","Constitution & Polity","International","Economy","Education & Science","Government Schemes","Reports & Indices","Appointments & Obituaries","Awards & Honours","Environment","Sports","Important Days"}
     weighted = []
@@ -307,10 +307,13 @@ def compact_recent(reviewed, automatic, today):
         for row in records:
             if not start <= row["date"] <= today or not safe_url(row.get("sourceUrl", "")) or not any(row.get("title", {}).values()):
                 continue
-            score = (4 if curated else 0) + (3 if row["category"] in preferred else 0)
+            title = " ".join(row.get("title", {}).values())
+            routine = bool(re.search(r"auction results?|underwriting auction|money market operations|government stock|extension of period|cut.off yield|नीलामी परिणाम", title, re.I))
+            details = curated or any(v.startswith(("Official source excerpt: ", "मूल सरकारी विज्ञप्ति का अंश: ")) for v in row.get("summary", {}).values())
+            score = (3 if row["category"] in preferred else 0) + (2 if details else 0) + (1 if curated else 0) - (5 if routine else 0)
             weighted.append((score, row))
     weighted.sort(key=lambda pair: pair[1]["id"])
-    weighted.sort(key=lambda pair: (pair[0], pair[1]["date"]), reverse=True)
+    weighted.sort(key=lambda pair: (pair[1]["date"], pair[0]), reverse=True)
     # Retain the top candidates for each day and category, so today's tab and
     # category diversity survive even when the weekly archive is very large.
     seen = set()
@@ -376,6 +379,8 @@ def self_test():
     assert not select([row],[], "2026-12-05")
     assert compact_recent([row], [], "2026-12-06") == [row]
     assert not compact_recent([row], [], "2026-12-13")
+    newer = dict(row, id="new", date="2026-12-11", title={"en":"New official announcement"}, sourceUrl="https://newsonair.gov.in/new/")
+    assert [r["id"] for r in compact_recent([row], [newer], "2026-12-11")] == ["new", "1"]
     extra = dict(row, id="2", title={"en":"Another report"}, sourceUrl="https://newsonair.gov.in/another/")
     assert photo_pool([row], [row, extra], []) == [row, extra]
     assert photo_selection([row, extra], [None, two], [row]) == [(extra, two), (row, None)]
