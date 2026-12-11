@@ -211,16 +211,35 @@ def extra_url(raw,hosts):
     if u.path in ("","/","/hi/","/feed/","/hi/feed/"): return None
     return urllib.parse.urlunsplit(("https",u.hostname,u.path,u.query,""))
 
+def clean_extra_title(title):
+    return re.sub(r"\s+\d+\s+(?:minutes?|hours?|days?)\s+ago(?:\s+\d[\d,]*)?\s*$", "", plain(title), flags=re.I).strip()
+
+def extra_excerpt(raw, lang, title):
+    # Small attributed extract, not an inferred article or a copied full story.
+    text=plain(raw)
+    if not text or re.search(r"read more|click here|the post .* appeared first",text,re.I): return None
+    if norm(text)==norm(title): return None
+    if lang=="hi" and not re.search(r"[\u0900-\u097f]",text): return None
+    if lang=="en" and (not re.search(r"[A-Za-z]",text) or re.search(r"[\u0900-\u097f]",text)): return None
+    for sentence in re.split(r"(?<=[.!?।])\s+",text):
+        words=sentence.split()
+        if len(words)<10 or norm(sentence)==norm(title): continue
+        clip=" ".join(words[:25])
+        if len(clip)<55: continue
+        if len(words)>25: clip=clip.rstrip(".,;:।")+"…"
+        return ("Official source excerpt: " if lang=="en" else "मूल सरकारी विज्ञप्ति का अंश: ")+clip
+    return None
+
 def parse_extra(data,source,lang,hosts,label,today):
     import hashlib
     root=ET.fromstring(data)
     for node in root.iter(): node.tag=node.tag.rsplit("}",1)[-1]
     rows={}
     for item in root.findall(".//item"):
-        title=plain(item.findtext("title"))
+        title=clean_extra_title(item.findtext("title"))
         url=extra_url(item.findtext("link") or "",hosts)
         date=day(item.findtext("pubDate") or item.findtext("date") or item.findtext("published") or "")
-        if not url or not 15<=len(title)<=500 or not date or not (today-timedelta(days=7)).isoformat()<=date<=today.isoformat(): continue
+        if not url or not 5<=len(title)<=500 or not date or not (today-timedelta(days=7)).isoformat()<=date<=today.isoformat(): continue
         if lang=="hi" and not re.search(r"[\u0900-\u097f]",title): continue
         if lang=="en" and (not re.search(r"[A-Za-z]",title) or re.search(r"[\u0900-\u097f]",title)): continue
         key=source+"-"+lang+"-"+hashlib.sha256(url.encode()).hexdigest()[:24]
@@ -228,6 +247,8 @@ def parse_extra(data,source,lang,hosts,label,today):
             "title":{"en":title,"hi":title},"summary":{"en":"Read the original official release for details.","hi":"विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"},
             "relevance":{"en":"Automatically collected official headline; topic classification is rule-based.","hi":"स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"},
             "source":label,"sourceUrl":url,"automatic":True,"languages":[lang],"sourceLinks":{lang:url}}
+        excerpt=extra_excerpt(item.findtext("description") or item.findtext("encoded") or "",lang,title)
+        if excerpt: rows[key]["summary"][lang]=excerpt
     return rows
 
 def air_html_fallback(lang,today,hosts,label):
@@ -252,8 +273,9 @@ def air_html_fallback(lang,today,hosts,label):
         return {}
     candidates={}
     for raw,title in listing.links:
+        title=clean_extra_title(title)
         url=extra_url(urllib.parse.urljoin(root,raw),hosts)
-        if not url or not 20<=len(title)<=250 or title.endswith(("…","...")): continue
+        if not url or not 5<=len(title)<=250 or title.endswith(("…","...")): continue
         p=urllib.parse.urlsplit(url)
         if p.query or p.path.startswith(("/category/","/tag/","/wp-","/author/")): continue
         if "-" not in p.path.rstrip("/").split("/")[-1]: continue
@@ -378,9 +400,25 @@ def collect():
             rows[key]=row
             changed+=1
     for key,row in extra.items():
-        if key in rows or norm(row["title"][row["languages"][0]]) in curated_titles: continue
+        lang=row["languages"][0]
+        if norm(row["title"][lang]) in curated_titles: continue
+        prior=rows.get(key)
+        if prior:
+            if prior["date"]!=row["date"] or prior["sourceUrl"]!=row["sourceUrl"]: continue
+            revised=dict(prior, title={k:clean_extra_title(v) for k,v in row["title"].items()}, summary=dict(prior["summary"]),category=row["category"])
+            if row["summary"][lang].startswith(("Official source excerpt: ","मूल सरकारी विज्ञप्ति का अंश: ")):
+                revised["summary"][lang]=row["summary"][lang]
+            if revised!=prior: rows[key]=revised;changed+=1
+            continue
         rows[key]=row
         changed+=1
+    # Clean historical Akashvani listing suffixes as well.
+    for key,row in list(rows.items()):
+        if not key.startswith("air-"): continue
+        title={k:clean_extra_title(v) for k,v in row["title"].items()}
+        if title!=row["title"]:
+            rows[key]=dict(row,title=title,category=category(title[row["languages"][0]]))
+            changed+=1
     allrows=sorted(rows.values(),key=lambda x:(x["date"],x["id"]),reverse=True)
     if changed:
         temp=OUTPUT.with_suffix(".tmp")
@@ -413,6 +451,9 @@ def self_test():
     extra_test=parse_extra(extra_fixture,"rbi","en",{"rbi.org.in"},"RBI",date(2026,12,6))
     assert len(extra_test)==1 and next(iter(extra_test.values()))["languages"]==["en"]
     assert not parse_extra(extra_fixture,"rbi","en",{"rbi.org.in"},"RBI",date(2026,12,5))
+    assert clean_extra_title("Oil prices down 3 hours ago 865")=="Oil prices down"
+    assert clean_extra_title("Inflation falls to 3 percent")=="Inflation falls to 3 percent"
+    assert extra_excerpt("The central bank published the latest official monetary policy statement on Sunday.","en","Monetary policy").startswith("Official source excerpt: ")
     print("RSS parser, live archive dates, multi-source validation and classification tests passed.")
 
 if __name__=="__main__":
