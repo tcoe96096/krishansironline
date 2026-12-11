@@ -1132,7 +1132,7 @@ const MainApp: React.FC = () => {
         {activePage === 'affairs' && (
           <div>
             <PageHeaderBanner titleEn="Current Affairs & GK Hub" titleHi="करेंट अफेयर्स एवं जीके हब" subtitleEn="" subtitleHi="" badgeEn="" badgeHi="" icon={BookOpen} onBackHome={()=>navigateTo('home')}/>
-            <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView key={selectedAffairsSection+affairsRoute} section={selectedAffairsSection} siteLogo={siteLogo} onSectionChange={section=>navigateTo('affairs',section)} /></Suspense>
+            <Suspense fallback={<AffairsLoading en={language==='en'}/>}><CurrentAffairsView key={selectedAffairsSection+affairsRoute} section={selectedAffairsSection} siteLogo={siteLogo} publishedHeader={publishedConfig?.header??null} onSectionChange={section=>navigateTo('affairs',section)} /></Suspense>
           </div>
         )}
 
@@ -1199,7 +1199,7 @@ const MainApp: React.FC = () => {
             <nav aria-label={language==='en'?'Support services':'सहायता सेवाएँ'} className="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-3 py-3 sm:grid-cols-3 sm:px-6">
               {[{id:'help',en:'Technical Help & FAQ',hi:'तकनीकी सहायता व प्रश्नोत्तर'},{id:'examPolicy',en:'Exam & Result Support',hi:'परीक्षा एवं परिणाम सहायता'},{id:'feedback',en:'Feedback & Suggestions',hi:'सुझाव एवं प्रतिक्रिया'},{id:'grievance',en:'Complaint / Grievance',hi:'शिकायत निवारण'},{id:'accessibility',en:'Accessibility Support',hi:'सुगम्यता सहायता'}].map(item=><button key={item.id} type="button" onClick={()=>navigateTo(item.id)} className="min-h-10 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-sky-900 hover:bg-sky-100 sm:text-sm">{language==='en'?item.en:item.hi}</button>)}
             </nav>
-            <ContactSection />
+            <ContactSection publishedHeader={publishedConfig?.header??null} />
           </div>
         )}
 
