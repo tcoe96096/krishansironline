@@ -806,6 +806,8 @@ const MainApp: React.FC = () => {
   const examIds: readonly string[] = publicExams.catalog.map(e=>e.id);
   const readExamFilter = () => { const raw = new URLSearchParams(window.location.search).get('exam'); const value=raw==='tgt-social-science'?'teacher-recruitment':raw; return value && /^[a-z0-9][a-z0-9-]{0,62}$/.test(value) ? value : DEFAULT_EXAM; };
   const [selectedExam, setSelectedExam] = useState(readExamFilter);
+  const readExamTab=(): 'materials'|'syllabus'=>new URLSearchParams(window.location.search).get('section')==='materials'?'materials':'syllabus';
+  const [selectedExamTab,setSelectedExamTab]=useState(readExamTab);
   const affairsSections=['daily','weekly','monthly','quarterly','halfyearly','yearly','gk','one','mcq','exam','notes'];
   const readAffairsSection=()=>{const value=new URLSearchParams(window.location.search).get('section');return value&&affairsSections.includes(value)?value:'daily';};
   const [selectedAffairsSection,setSelectedAffairsSection]=useState(readAffairsSection);
@@ -823,6 +825,7 @@ const MainApp: React.FC = () => {
       setShowPolity(readPolitySection());
       setSelectedClassForTests(readTestClassFilter());
       setSelectedExam(readExamFilter());
+      setSelectedExamTab(readExamTab());
       setSelectedAffairsSection(readAffairsSection());
       setAffairsRoute(window.location.search);
     };
@@ -866,9 +869,11 @@ const MainApp: React.FC = () => {
     const testExam = targetPage === 'tests' && filterClass && (testExamTargets.includes(filterClass)||isDynamicExamTarget(filterClass)) ? filterClass : undefined;
     if (targetPage === 'tests') setSelectedClassForTests(testExam ? 'Exam: '+testExam : testClass);
     const studentPanel=targetPage==='studentDashboard'&&filterClass&&['overview','study','tests','results','updates','profile','settings'].includes(filterClass)?filterClass:undefined;
-    const requestedExam=filterClass==='tgt-social-science'?'teacher-recruitment':filterClass;
+    const examMaterials=targetPage==='exams'&&Boolean(filterClass?.endsWith(':materials'));
+    const requestedExamId=examMaterials?filterClass?.slice(0,-10):filterClass;
+    const requestedExam=requestedExamId==='tgt-social-science'?'teacher-recruitment':requestedExamId;
     const examFilter = targetPage === 'exams' && requestedExam && examIds.includes(requestedExam) ? requestedExam : (examIds[0]||DEFAULT_EXAM);
-    if (targetPage === 'exams') setSelectedExam(examFilter);
+    if (targetPage === 'exams') {setSelectedExam(examFilter);setSelectedExamTab(examMaterials?'materials':'syllabus');}
     const affairsFilter=targetPage==='affairs'&&filterClass&&affairsSections.includes(filterClass)?filterClass:'daily';
     if(targetPage==='affairs')setSelectedAffairsSection(affairsFilter);
     const nextAboutPanel=targetPage==='about'&&filterClass&&aboutPanels.includes(filterClass)?filterClass:'overview';
@@ -879,7 +884,7 @@ const MainApp: React.FC = () => {
     }
     const requestedSchoolClass=parseSchoolClass(filterClass);
     if(targetPage==='classes')setSchoolClass(requestedSchoolClass);
-    const destination = testExam ? targetPath + '?exam=' + encodeURIComponent(testExam) : testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter) : targetPage==='affairs'?targetPath+'?section='+encodeURIComponent(affairsFilter):targetPage==='about'?targetPath+'?section='+encodeURIComponent(nextAboutPanel):targetPage==='materials'&&filterClass==='polity'?targetPath+'?section=polity':(targetPage==='classes'||targetPage==='materials')&&requestedSchoolClass?targetPath+'?class='+encodeURIComponent(requestedSchoolClass):targetPath;
+    const destination = testExam ? targetPath + '?exam=' + encodeURIComponent(testExam) : testClass ? targetPath + '?class=' + encodeURIComponent(testClass) : studentPanel ? targetPath+'?panel='+encodeURIComponent(studentPanel) : targetPage==='exams' ? targetPath+'?exam='+encodeURIComponent(examFilter)+(examMaterials?'&section=materials':'') : targetPage==='affairs'?targetPath+'?section='+encodeURIComponent(affairsFilter):targetPage==='about'?targetPath+'?section='+encodeURIComponent(nextAboutPanel):targetPage==='materials'&&filterClass==='polity'?targetPath+'?section=polity':(targetPage==='classes'||targetPage==='materials')&&requestedSchoolClass?targetPath+'?class='+encodeURIComponent(requestedSchoolClass):targetPath;
     if (targetPage==='classes'||targetPage==='about'||targetPage==='materials'||targetPage==='tests'||targetPage==='studentDashboard'||targetPage==='exams'||targetPage==='affairs' ? window.location.pathname+window.location.search!==destination : window.location.pathname!==targetPath) window.history.pushState(null,'',destination);
     if(targetPage==='affairs')setAffairsRoute(window.location.search);
     if(targetPage==='studentDashboard')window.dispatchEvent(new Event('ksol:student-panel'));
@@ -942,16 +947,6 @@ const MainApp: React.FC = () => {
 
 
 
-            {/* Current Affairs & GK — directly before Quick Access */}
-            {homeSections.learningHubs !== false && <HomeKnowledgeHub en={language==='en'} onOpen={section=>navigateTo('affairs',section)} />}
-
-                        {/* 8 Quick Access Cards to Dedicated Pages */}
-{homeSections.quickAccess !== false && (
-            <QuickAccessCards onNavigate={navigateTo} />
-
-
-            )}
-
             {/* Competitive exam directory: one UGC NET entry on the homepage. */}
             {homeSections.pathways !== false && (
               <section className="relative isolate flex flex-col justify-center overflow-hidden border-b border-sky-200 bg-[#d9eafa] bg-cover bg-no-repeat bg-[position:center_65%] py-4 sm:py-5 lg:min-h-[clamp(390px,31vw,570px)]" style={{backgroundImage:'url("'+import.meta.env.BASE_URL+'images/competitive-career-pathways.webp")'}} aria-labelledby="home-competitive-heading">
@@ -987,6 +982,16 @@ const MainApp: React.FC = () => {
                   </div>
                 </div>
               </section>
+            )}
+
+            {/* Current Affairs & GK — directly before Quick Access */}
+            {homeSections.learningHubs !== false && <HomeKnowledgeHub en={language==='en'} onOpen={section=>navigateTo('affairs',section)} />}
+
+                        {/* 8 Quick Access Cards to Dedicated Pages */}
+{homeSections.quickAccess !== false && (
+            <QuickAccessCards onNavigate={navigateTo} />
+
+
             )}
 
                         {/* Home Showcase: Classes 6 to 12 Quick Jump */}
@@ -1123,7 +1128,7 @@ const MainApp: React.FC = () => {
         )}
 
         {/* ==================== PAGE 3: ONLINE TESTS (ऑनलाइन टेस्ट) ==================== */}
-        {activePage === 'exams' && <>{String(selectedExam).toLowerCase()==='htet'&&<HtetMissionCard en={language==='en'} posterImage={publishedConfig?.hero?.htetMissionPoster} configReady={publishedConfigReady} showTests />}<CompetitiveExamPage key={selectedExam} examId={selectedExam} language={language} onNavigate={navigateTo} catalog={publicExams.catalog} loading={publicExams.loading} error={publicExams.error} /></>}
+        {activePage === 'exams' && <>{String(selectedExam).toLowerCase()==='htet'&&<HtetMissionCard en={language==='en'} posterImage={publishedConfig?.hero?.htetMissionPoster} configReady={publishedConfigReady} showTests />}<CompetitiveExamPage key={selectedExam+':'+selectedExamTab} initialTab={selectedExamTab} examId={selectedExam} language={language} onNavigate={navigateTo} catalog={publicExams.catalog} loading={publicExams.loading} error={publicExams.error} /></>}
 
         {activePage === 'tests' && (
           <div>
@@ -1246,6 +1251,14 @@ const MainApp: React.FC = () => {
                     {t('nav.home')}
                   </button>
                   <button
+                    onClick={() => navigateTo('exams')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                      activePage === 'exams' ? 'bg-[#c44708] text-white border-[#c44708]' : 'bg-[#4c117e] hover:bg-[#602496] text-white border-[#4c117e]'
+                    }`}
+                  >
+                    {language === 'en' ? 'Competitive Exams' : 'प्रतियोगी परीक्षाएँ'}
+                  </button>
+                  <button
                     onClick={() => navigateTo('classes')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                       activePage === 'classes' ? 'bg-sky-900 text-white border-sky-900' : 'bg-white hover:bg-slate-200 text-slate-800 border-slate-200'
@@ -1268,14 +1281,6 @@ const MainApp: React.FC = () => {
                     }`}
                   >
                     {t('nav.materials')}
-                  </button>
-                  <button
-                    onClick={() => navigateTo('exams')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
-                      activePage === 'exams' ? 'bg-sky-900 text-white border-sky-900' : 'bg-white hover:bg-slate-200 text-slate-800 border-slate-200'
-                    }`}
-                  >
-                    {language === 'en' ? 'Competitive Exams' : 'प्रतियोगी परीक्षाएँ'}
                   </button>
                   <button
                     onClick={() => navigateTo('affairs')}
