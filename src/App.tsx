@@ -140,7 +140,7 @@ function HtetMissionCard({ en, posterImage, configReady, showTests=false }: {en:
 
 type HomeHubHeadline = {id:string;date:string;category:string;title:{en:string;hi:string};summary:{en:string;hi:string};relevance:{en:string;hi:string};source:string;sourceUrl:string;languages?:('en'|'hi')[];sourceLinks?:{en?:string;hi?:string};imageUrl?:string|null;imageCredit?:string|null};
 // Cache the static, public news JSON only. Never cache sessions, test attempts or private data.
-const HOME_NEWS_CACHE='ksol-public-news-session-v2';
+const HOME_NEWS_CACHE='ksol-public-news-session-v3';
 const HOME_HIGHLIGHT_LIMIT=10;
 const HOME_NEWS_TTL=300000;
 type CachedHomeNews={savedAt:number;items:HomeHubHeadline[];importantItems:HomeHubHeadline[]};
@@ -339,7 +339,16 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   const seenIds=new Set(headlines.map(x=>x.id));
   const seenSources=new Set(headlines.flatMap(x=>[x.sourceUrl,...Object.values(x.sourceLinks||{}).filter((v):v is string=>typeof v==='string')]).map(sourceKey));
   const seenTitles=new Set(headlines.flatMap(x=>[x.title.en,x.title.hi]).filter(Boolean).map(titleKey));
-  const uniqueImportant=importantRows.filter(row=>{
+  // Date-first selection: older curated items must never displace newer eligible reports.
+  const priorityTopics=new Set(['Haryana State','Constitution & Polity','International','Economy','Education & Science','Government Schemes','Reports & Indices','Appointments & Obituaries','Awards & Honours','Environment','Sports','Important Days']);
+  const examPriority=(row:HomeHubHeadline)=>{
+    const headline=row.title.en+' '+row.title.hi;
+    const routine=/auction results?|underwriting auction|money market operations|government stock|extension of period|cut.off yield|नीलामी परिणाम/i.test(headline);
+    const summary=row.summary?.[languageOf(row)]||'';
+    const detail=summary&&!/Read the original official release for details|विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें/.test(summary);
+    return (priorityTopics.has(row.category)?3:0)+(detail?2:0)+(/reviewed source-linked/i.test(row.source)?1:0)-(routine?5:0);
+  };
+  const uniqueImportant=[...importantRows].sort((a,b)=>b.date.localeCompare(a.date)||examPriority(b)-examPriority(a)).filter(row=>{
     if(row.date<importantStart||row.date>currentDay||seenIds.has(row.id))return false;
     const links=[row.sourceUrl,...Object.values(row.sourceLinks||{}).filter((v):v is string=>typeof v==='string')].map(sourceKey);
     const titles=[row.title.en,row.title.hi].filter(Boolean).map(titleKey);
@@ -347,9 +356,14 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
     seenIds.add(row.id);links.forEach(x=>seenSources.add(x));titles.forEach(x=>seenTitles.add(x));return true;
   });
   const importantItems:HomeHubHeadline[]=[];
-  const pickedCategories=new Set<string>();
-  for(const row of uniqueImportant){if(!pickedCategories.has(row.category)){importantItems.push(row);pickedCategories.add(row.category);}if(importantItems.length===8)break;}
-  for(const row of uniqueImportant){if(importantItems.length>=8)break;if(!importantItems.some(x=>x.id===row.id))importantItems.push(row);}
+  // Diversify categories inside each date before proceeding to an older date.
+  for(const day of [...new Set(uniqueImportant.map(row=>row.date))]){
+    const dayRows=uniqueImportant.filter(row=>row.date===day);
+    const pickedCategories=new Set<string>();
+    for(const row of dayRows){if(importantItems.length>=8)break;if(!pickedCategories.has(row.category)){importantItems.push(row);pickedCategories.add(row.category);}}
+    for(const row of dayRows){if(importantItems.length>=8)break;if(!importantItems.some(x=>x.id===row.id))importantItems.push(row);}
+    if(importantItems.length>=8)break;
+  }
   const periods=[['daily','Daily','दैनिक'],['weekly','Weekly','साप्ताहिक'],['monthly','Monthly','मासिक'],['quarterly','Quarterly','त्रैमासिक'],['halfyearly','Half-yearly','अर्धवार्षिक'],['yearly','Yearly','वार्षिक']];
   const modules=[{key:'daily',Icon:Newspaper,label:t('News','समाचार'),detail:t('Latest headlines','नवीनतम समाचार'),tone:'text-[#800000]'},{key:'daily',Icon:Activity,label:t('Current Affairs','करंट अफेयर्स'),detail:t('Daily analysis','दैनिक विश्लेषण'),tone:'text-[#800000]'},{key:'gk',Icon:Brain,label:t('General Awareness','सामान्य जागरूकता'),detail:t('Knowledge bank','ज्ञान बैंक'),tone:'text-[#800000]'}];
   const focus='focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#793bb0]';
