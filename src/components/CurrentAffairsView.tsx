@@ -530,7 +530,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
         const foot=add('footer','',sheet,'book-footer');website(foot);add('span',contact.contactPhone,foot);const number=add('span','000 / 000',foot,'page-number');const p={sheet,body,number};pages.push(p);return p;
       };
       const fits=(p:ReturnType<typeof newPage>)=>p.body.scrollHeight<=p.body.clientHeight;
-      const remaining=(p:ReturnType<typeof newPage>)=>p.body.clientHeight-p.body.scrollHeight;
+      const remaining=(p:ReturnType<typeof newPage>)=>p.body.getBoundingClientRect().bottom-(p.body.lastElementChild?.getBoundingClientRect().bottom??p.body.getBoundingClientRect().top);
       let lastAd=-4;
       const tryAd=(p:ReturnType<typeof newPage>)=>{
         if(!p.body.children.length||pages.length-lastAd<3||remaining(p)<110)return;
