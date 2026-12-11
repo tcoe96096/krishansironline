@@ -240,6 +240,24 @@ function ExamPreparationOutline({exam,en}:{exam:PublicExamEntry;en:boolean}){
  return <div className="space-y-2"><p className="text-xs leading-relaxed text-slate-600">{en?'KSOL preparation roadmap. Not a substitute for the official exam-specific syllabus and notification.':'KSOL तैयारी रूपरेखा। यह आधिकारिक परीक्षा-विशिष्ट पाठ्यक्रम एवं सूचना का विकल्प नहीं है।'}</p><div className="divide-y divide-violet-100 rounded-lg border border-violet-100">{rows.map((r,i)=><article key={i} className="flex gap-3 px-3 py-3"><span className="h-fit shrink-0 rounded-md bg-violet-100 px-2 py-1 text-xs font-bold tabular-nums text-[#4c117e]">{String(i+1).padStart(2,'0')}</span><div className="min-w-0"><h3 className="text-sm font-bold text-[#4c117e]">{en?r[0]:r[1]}</h3><p className="mt-1 text-sm leading-relaxed text-slate-700">{en?r[2]:r[3]}</p></div></article>)}</div></div>;
 }
 
+
+type ExamNotice={exam:string;title:string;hi?:string|null;url:string;date?:string|null;discoveredAt?:string;authority:string};
+type NoticeFeed={checkedAt:string|null;items:ExamNotice[];sources?:Record<string,string>};
+function ExamNoticeList({examId,en}:{examId:string;en:boolean}){
+ const key=examId.startsWith('ugc-net')?'ugc-net':examId;
+ const [feed,setFeed]=useState<NoticeFeed|null>(null);
+ const [failed,setFailed]=useState(false);
+ useEffect(()=>{let live=true;setFeed(null);setFailed(false);void fetch(import.meta.env.BASE_URL+'data/exam-notices.json').then(r=>{if(!r.ok)throw Error('Notice feed unavailable');return r.json();}).then((v:NoticeFeed)=>{if(!Array.isArray(v.items))throw Error('Invalid notice feed');if(live)setFeed(v);}).catch(()=>{if(live)setFailed(true);});return()=>{live=false;};},[key]);
+ if(!['ctet','ugc-net'].includes(key))return null;
+ if(failed)return <p className="text-xs text-slate-600">{en?'Notice list unavailable; use the official links below.':'सूचना सूची उपलब्ध नहीं है; नीचे आधिकारिक लिंक देखें।'}</p>;
+ const entries=(feed?.items??[]).filter(n=>{try{const u=new URL(n.url);return n.exam===key&&u.protocol==='https:'&&u.hostname===(key==='ctet'?'ctet.nic.in':'ugcnet.nta.nic.in');}catch{return false;}}).sort((a,b)=>(b.date??b.discoveredAt??'').localeCompare(a.date??a.discoveredAt??'')).slice(0,15);
+ return <div className="space-y-2">
+ {feed?.sources?.[key]==='unavailable'&&<p className="text-xs text-amber-900">{en?'Latest source check unavailable; saved notices retained.':'नवीनतम स्रोत जाँच असफल; पिछली सूचनाएँ सुरक्षित हैं।'}</p>}
+ {entries.map(n=><a key={n.url} href={n.url} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 rounded-lg border border-violet-100 border-l-4 border-l-[#7734a7] px-3 py-2.5 hover:bg-violet-50"><Bell className="mt-1 h-4 w-4 shrink-0 text-[#a83b08]"/><div className="min-w-0"><p className="text-xs font-semibold text-slate-500">{n.authority} · {n.date??(n.discoveredAt?(en?'Found ':'प्राप्त ')+n.discoveredAt:(en?'See official notice for date':'तिथि आधिकारिक सूचना में देखें'))}</p><h3 className="break-words text-sm font-bold text-[#4c117e]">{en?n.title:n.hi||n.title}</h3></div></a>)}
+ {feed?.checkedAt&&<p className="text-xs text-slate-500">{en?'Last source check: ':'अंतिम स्रोत जाँच: '}{new Date(feed.checkedAt).toLocaleString(en?'en-IN':'hi-IN',{timeZone:'Asia/Kolkata'})}</p>}
+ </div>;
+}
+
 export function CompetitiveExamPage({examId,language,onNavigate,catalog=EXAM_CATALOG,loading=false,error=false,initialTab='syllabus'}:{initialTab?:Tab;examId:string;language:string;onNavigate:(page:string,panel?:string)=>void;catalog?:readonly PublicExamEntry[];loading?:boolean;error?:boolean}){
   const match=catalog.find(e=>e.id===(examId==='tgt-social-science'?'teacher-recruitment':examId));
   const exam=match??EXAM_CATALOG[0];
@@ -265,6 +283,7 @@ export function CompetitiveExamPage({examId,language,onNavigate,catalog=EXAM_CAT
           <h2 className="border-b-2 border-orange-100 pb-2 text-lg font-extrabold tracking-tight text-[#4c117e]">{htet?level+' – ':''}{en?tabs.find(t=>t.id===tab)?.en:tabs.find(t=>t.id===tab)?.hi}</h2>
           {tab==='syllabus'&&(htet?<><div className="grid grid-cols-3 gap-2">{[['150',en?'Questions':'प्रश्न'],['150',en?'Marks':'अंक'],['150 min',en?'Duration':'समय']].map(([n,label])=><div key={label} className="rounded-lg bg-sky-50 p-3 text-center"><p className="text-lg font-extrabold text-[#4c117e]">{n}</p><p className="text-xs text-slate-600">{label}</p></div>)}</div><p className="rounded-md bg-amber-50 p-2 text-xs text-amber-900">{en?'Independent KSOL preparation guide, not an official chapter-by-chapter syllabus. Check BSEH for the latest instructions.':'KSOL की स्वतंत्र तैयारी मार्गदर्शिका; बोर्ड का आधिकारिक अध्यायवार पाठ्यक्रम नहीं। नवीनतम निर्देश BSEH से जाँचें।'}</p><div className="space-y-2">{items.map(item=><details key={level+item.title} className="group rounded-lg border border-slate-200"><summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-3 text-sm font-bold text-[#4c117e] [&::-webkit-details-marker]:hidden"><span>{item.title}</span><ChevronDown className="h-4 w-4 shrink-0 transition group-open:rotate-180"/></summary><div className={'p-3 '+contentClass} dangerouslySetInnerHTML={{__html:item.body}}/></details>)}</div><a className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#c44708] px-4 py-2 text-sm font-bold text-white" href={import.meta.env.BASE_URL+'competitive-exams/htet/'}><FileText className="h-4 w-4"/>{en?'Read complete bilingual guide':'पूरी द्विभाषी मार्गदर्शिका पढ़ें'}</a></>:<ExamPreparationOutline exam={exam} en={en}/>)}
           {tab==='syllabus'&&!htet&&!exam.topics&&<p className="text-sm text-slate-500">{en?'Syllabus details have not been published yet.':'पाठ्यक्रम का विवरण अभी प्रकाशित नहीं हुआ है।'}</p>}
+          {tab==='updates'&&<ExamNoticeList key={exam.id} examId={exam.id} en={en}/>}
           {(tab==='syllabus'||tab==='papers'||tab==='updates')&&<OfficialResourcePanel examId={exam.id} tab={tab} en={en}/>}
           {tab==='materials'&&<div className="space-y-3"><StarterLearningNotes examId={exam.id} en={en}/><PublishedCompetitiveNotes key={exam.id} examId={exam.id} en={en}/><button type="button" onClick={()=>onNavigate('materials')} className="min-h-10 rounded-lg bg-[#c44708] px-4 text-sm font-bold text-white">{en?'Open general study library':'सामान्य अध्ययन सामग्री'}</button></div>}
           {tab==='tests'&&<PublishedExamTests key={exam.id} examId={exam.id} en={en} onNavigate={onNavigate}/>} 
