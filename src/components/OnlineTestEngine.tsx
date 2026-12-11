@@ -1215,7 +1215,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               const resumable = !!active;
               const completed = !!latestResult;
               const historyLabel = resumable ? (catalogueEn ? 'In progress' : 'जारी है') : completed ? (catalogueEn ? 'Completed' : 'पूर्ण') : expired ? (catalogueEn ? 'Time expired' : 'समय समाप्त') : (catalogueEn ? 'Not started' : 'शुरू नहीं हुआ');
-              const actionLabel = needsRegistration ? (catalogueEn?'Sign up to start':'पंजीकरण करके टेस्ट दें') : !eligible ? (catalogueEn?'Audience restricted':'श्रेणी प्रतिबंधित') : user && !historyReady ? (catalogueEn?'Checking attempts…':'प्रयासों की जाँच…') : exhausted ? (completed ? (catalogueEn?'Completed':'परीक्षा पूर्ण') : (catalogueEn?'Time expired / No attempts left':'समय समाप्त / प्रयास शेष नहीं')) : resumable ? (catalogueEn?'Resume test':'टेस्ट जारी रखें') : completed ? (catalogueEn?'Retake test':'दोबारा टेस्ट दें') : expired ? (catalogueEn?'Retry test':'पुनः प्रयास करें') : (catalogueEn?'Start test':'टेस्ट शुरू करें');
+              const actionLabel = needsRegistration ? (catalogueEn?'Start Test':'टेस्ट शुरू करें') : !eligible ? (catalogueEn?'Audience restricted':'श्रेणी प्रतिबंधित') : user && !historyReady ? (catalogueEn?'Checking attempts…':'प्रयासों की जाँच…') : exhausted ? (completed ? (catalogueEn?'Completed':'परीक्षा पूर्ण') : (catalogueEn?'Time expired / No attempts left':'समय समाप्त / प्रयास शेष नहीं')) : resumable ? (catalogueEn?'Resume test':'टेस्ट जारी रखें') : completed ? (catalogueEn?'Retake test':'दोबारा टेस्ट दें') : expired ? (catalogueEn?'Retry test':'पुनः प्रयास करें') : (catalogueEn?'Start test':'टेस्ट शुरू करें');
               const canStart = eligible && (needsRegistration || (historyReady && !exhausted));
               const resultHref = publicHref('results')+'?testId='+encodeURIComponent(test.id);
               const date = sortedAttempts[0]?.submitted_at || sortedAttempts[0]?.started_at;
@@ -1250,7 +1250,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                   <p className="mt-1 flex flex-wrap gap-x-2 text-[11px] font-semibold text-slate-600"><span>{test.questions.length} {catalogueEn?'questions':'प्रश्न'}</span><span>· {test.totalMarks} {catalogueEn?'marks':'अंक'}</span><span>· {test.durationMinutes} {catalogueEn?'min':'मिनट'}</span></p>
                   </div>
                   <span className={'mt-1 flex min-h-9 shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-bold '+(competitive?'bg-violet-100 text-violet-900 group-hover:bg-violet-200':'bg-orange-100 text-orange-900 group-hover:bg-orange-200')}>
-                    <span className="text-[10px]">{starting?'…':!canStart?(catalogueEn?'Locked':'बंद'):resumable?(catalogueEn?'Resume':'जारी रखें'):needsRegistration?(catalogueEn?'Sign up':'पंजीकरण'):(catalogueEn?'Start':'शुरू करें')}</span>
+                    <span className="text-[10px]">{starting?'…':!canStart?(catalogueEn?'Locked':'बंद'):resumable?(catalogueEn?'Resume':'जारी रखें'):(catalogueEn?'Start Test':'टेस्ट शुरू करें')}</span>
                     {canStart?<Play className="h-4 w-4" aria-hidden="true"/>:<Lock className="h-4 w-4" aria-hidden="true"/>}
                   </span>
                   </button>
