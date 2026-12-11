@@ -84,13 +84,13 @@ const LatestTestLaunches: React.FC = () => {
       </a>
     </li>
   );
-  return <section className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-teal-200 bg-white shadow-sm lg:flex-1" aria-labelledby="new-test-launch-heading">
+  return <section className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-teal-200 bg-white shadow-sm" aria-labelledby="new-test-launch-heading">
     <style>{`@keyframes ksolLaunchNewPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } } @media (prefers-reduced-motion: no-preference) { .ksol-launch-new { animation: ksolLaunchNewPulse 1.4s ease-in-out infinite; } }`}</style>
     <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-1 gap-y-1 bg-gradient-to-r from-teal-900 to-teal-700 px-2.5 py-2 text-white">
       <h3 id="new-test-launch-heading" className="flex min-w-0 items-center gap-1.5 text-sm font-extrabold sm:text-base"><Activity className="h-5 w-5 shrink-0" aria-hidden="true"/>{language==='en'?'Latest Test Updates':'नवीनतम टेस्ट अपडेट्स'}</h3>
       <a href={base+'/online-tests/'} className="inline-flex min-h-8 shrink-0 items-center gap-0.5 text-xs font-semibold text-white hover:underline">{language==='en'?'All tests':'सभी टेस्ट'}<ChevronRight className="h-3.5 w-3.5" aria-hidden="true"/></a>
     </header>
-    <div role="region" aria-labelledby="new-test-launch-heading" tabIndex={0} className="min-h-0 max-h-80 overflow-y-auto overflow-x-hidden px-1.5 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-600 lg:max-h-none lg:flex-1">
+    <div role="region" aria-labelledby="new-test-launch-heading" tabIndex={0} className="min-h-0 max-h-80 overflow-y-auto overflow-x-hidden px-1.5 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-600 md:max-h-none md:flex-1">
     {status==='loading'&&<p role="status" className="sr-only">{language==='en'?'Loading tests…':'टेस्ट लोड हो रहे हैं…'}</p>}
     {status==='error'&&<p role="status" className="py-3 text-sm text-slate-600">{language==='en'?'Test updates temporarily unavailable.':'टेस्ट अपडेट अभी उपलब्ध नहीं हैं।'}</p>}
     {status==='ready'&&!tests.length&&<p className="py-3 text-sm text-slate-500">{language==='en'?'No published tests yet.':'अभी कोई प्रकाशित टेस्ट नहीं है।'}</p>}
@@ -388,16 +388,15 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
     <section className="relative isolate overflow-hidden border-b border-sky-100 bg-[#edf7ff] py-5 sm:py-6" style={{backgroundImage:'linear-gradient(135deg,#dceaff,#f6faff 48%,#d4eeff)'}}>
       <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 -z-10 w-[clamp(105px,15vw,320px)] max-w-[30%] opacity-40 md:opacity-75 xl:opacity-100" style={{aspectRatio:'320 / 219',backgroundImage:'url("'+import.meta.env.BASE_URL+'images/education-original-art.avif")',backgroundSize:'200% auto',backgroundPosition:'left bottom',backgroundRepeat:'no-repeat',maskImage:'linear-gradient(to right,#000 0%,#000 76%,transparent 100%)'}}/>
       <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 -z-10 w-[clamp(105px,15vw,320px)] max-w-[30%] opacity-40 md:opacity-75 xl:opacity-100" style={{aspectRatio:'320 / 219',backgroundImage:'url("'+import.meta.env.BASE_URL+'images/education-original-art.avif")',backgroundSize:'200% auto',backgroundPosition:'right bottom',backgroundRepeat:'no-repeat',maskImage:'linear-gradient(to left,#000 0%,#000 76%,transparent 100%)'}}/>
-      <div className="relative mx-auto w-full max-w-7xl px-2.5 sm:px-4 lg:px-6 xl:w-[76%] grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] items-start gap-3 sm:gap-4">
-        <div className="min-w-0 lg:relative lg:self-stretch">
-          <div className="flex min-h-0 min-w-0 flex-col gap-2 lg:absolute lg:inset-0">
-          <section aria-labelledby="announcements-heading" className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-purple-200 bg-white shadow-sm lg:max-h-[52%] lg:shrink-0">
+      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 px-2.5 sm:gap-4 sm:px-4 lg:px-6 xl:w-[76%]">
+        <div className="grid min-w-0 grid-cols-1 gap-3 md:h-[320px] md:grid-cols-2 md:items-stretch">
+          <section aria-labelledby="announcements-heading" className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-purple-200 bg-white shadow-sm">
             <header className="flex shrink-0 items-center gap-1.5 bg-gradient-to-r from-[#4c117e] to-[#7334a1] px-2.5 py-2.5 text-white">
               <Megaphone className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true"/>
               <h2 id="announcements-heading" className="min-w-0 flex-1 text-sm font-extrabold sm:text-base">{language === 'en' ? 'Announcements & Notices' : 'सूचनाएँ एवं घोषणाएँ'}</h2>
               <BellRing className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true"/>
             </header>
-            <div role="region" aria-labelledby="announcements-heading" tabIndex={0} className="min-h-0 min-w-0 max-h-64 overflow-y-auto overflow-x-hidden p-1.5 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600 lg:max-h-none">
+            <div role="region" aria-labelledby="announcements-heading" tabIndex={0} className="min-h-0 min-w-0 max-h-64 overflow-y-auto overflow-x-hidden p-1.5 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600 md:max-h-none md:flex-1">
               {loading && !visibleNotices.length && <p role="status" className="sr-only">{language === 'en' ? 'Loading announcements…' : 'सूचनाएँ लोड हो रही हैं…'}</p>}
               {error && !visibleNotices.length && <p role="status" className="p-2 text-xs text-slate-600">{language === 'en' ? 'Announcements temporarily unavailable. Retrying automatically.' : 'सूचनाएँ अभी उपलब्ध नहीं हैं। पुनः प्रयास जारी है।'}</p>}
               {!loading && !error && !visibleNotices.length && <p className="p-2 text-xs text-slate-500">{language==='en'?'No announcements at present.':'वर्तमान में कोई नई सूचना नहीं है।'}</p>}
@@ -429,9 +428,8 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
             </div>
           </section>
           <LatestTestLaunches />
-          </div>
         </div>
-        <LatestPresentationCovers onNavigate={onNavigate} />
+        <div className="mx-auto w-full min-w-0 lg:w-[70%]"><LatestPresentationCovers onNavigate={onNavigate} /></div>
       </div>
     </section>
   );
