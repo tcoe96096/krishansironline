@@ -7,7 +7,7 @@ import { learningLinks, infoLinks, publicHref, SUPPORT_EMAIL } from '../data/pub
 
 interface FooterProps { onNavigate: (section: string) => void; publishedHeader?:Record<string,string>|null; }
 const groups = [
-  {en:'Quick Links',hi:'त्वरित लिंक',ids:['home','classes','tests','materials','exams','affairs']},
+  {en:'Quick Links',hi:'त्वरित लिंक',ids:['home','exams','tests','materials','classes','affairs']},
   {en:'Student & Teacher Support',hi:'विद्यार्थी एवं शिक्षक सहायता',ids:['studentDashboard','teacher','results','examPolicy']},
   {en:'Legal & Privacy',hi:'कानूनी एवं गोपनीयता',ids:['privacy','terms','childSafety','disclaimer','copyright','cookies','dataDeletion']},
   {en:'About & Contact',hi:'परिचय एवं संपर्क',ids:['about','contact','help','feedback','grievance','accessibility','sitemap']},
@@ -36,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({publishedHeader}) => {
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:gap-8">
         {groups.map(g=><nav key={g.en} aria-label={en?g.en:g.hi} className="min-w-0">
           <h2 className="mb-3 text-xs font-extrabold uppercase tracking-wide text-[#ffab55]">{en?g.en:g.hi}</h2>
-          <ul className="space-y-1">{g.ids.map(id=>{const link=links.find(l=>l.id===id);return link?<li key={id}><a href={publicHref(link.slug)} className="inline-block min-h-8 break-words py-1.5 text-xs leading-relaxed text-[#f0e5fa] hover:text-[#ffcf9d] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffab55]">{link.title[language]}</a></li>:null})}</ul>
+          <ul className="space-y-1">{g.ids.map(id=>{const link=links.find(l=>l.id===id);return link?<li key={id}><a href={publicHref(link.slug)} className={'inline-block min-h-8 break-words py-1.5 text-xs leading-relaxed hover:text-[#ffcf9d] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffab55] '+(id==='exams'?'font-extrabold text-[#ffcf9d]':'text-[#f0e5fa]')}>{link.title[language]}</a></li>:null})}</ul>
           {g.en==='About & Contact'&&<div className="mt-3 space-y-2 border-t border-white/10 pt-3"><p className="text-xs font-bold text-white">{TEACHER_INFO.name}</p><a href={'mailto:'+SUPPORT_EMAIL} className="flex min-w-0 items-start gap-1.5 text-xs text-[#ffcf9d] hover:underline"><Mail className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true"/><span className="break-all">{SUPPORT_EMAIL}</span></a></div>}
         </nav>)}
       </div>
