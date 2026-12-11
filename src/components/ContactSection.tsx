@@ -1,10 +1,11 @@
 import { SupportTickets } from './SupportTickets';
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { SUPPORT_EMAIL } from '../data/publicInfo';
+import { resolvePublicContact } from '../data/publicContact';
 import { Mail, Phone, Send, CheckCircle2, MessageSquare, School, HelpCircle } from 'lucide-react';
 
-export const ContactSection: React.FC = () => {
+export const ContactSection: React.FC<{publishedHeader?:Record<string,string>|null}> = ({publishedHeader}) => {
+  const contact=resolvePublicContact(publishedHeader);
   const { language } = useLanguage();
   const [classLevel, setClassLevel] = useState('10');
   const [subject, setSubject] = useState('Social Science');
@@ -15,7 +16,7 @@ export const ContactSection: React.FC = () => {
     e.preventDefault();
     if (!message.trim()) return;
     const body = ['Class: '+classLevel,'Subject: '+subject,'',message.trim()].join('\n');
-    window.location.href = 'mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('Academic question')+'&body='+encodeURIComponent(body);
+    window.location.href = 'mailto:'+contact.contactEmail+'?subject='+encodeURIComponent('Academic question')+'&body='+encodeURIComponent(body);
     setSubmitted(true);
   };
 
@@ -41,22 +42,14 @@ export const ContactSection: React.FC = () => {
 
               <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
                 <div>
-                  <div className="font-bold text-slate-900">
-                    Government Girls High School (GGHS), Dhanger
-                  </div>
-                  <div className="text-slate-500">
-                    Village: Dhanger, Tehsil: Fatehabad
-                  </div>
-                  <div className="text-slate-500">
-                    District: Fatehabad, Haryana, India · PIN: 125048
-                  </div>
+                  <div className="font-bold text-slate-900">{language==='en'?contact.contactAddressEn:contact.contactAddressHi}</div>
                 </div>
 
                 <div className="pt-3 border-t border-slate-100">
                   <div className="font-bold text-slate-900">Website Owner & Teacher:</div>
                   <div className="text-slate-700">Krishan Kumar (TGT Social Science)</div>
                   <div className="text-slate-500 text-xs">Independent Educational Learning Portal</div>
-                  <a href="tel:9812534934" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-sky-800 hover:text-sky-950"><Phone className="w-4 h-4" /> 9812534934</a>\n                  <a href="mailto:krishansir.online@gmail.com" className="mt-2 flex items-center gap-2 text-sm font-semibold text-sky-800 hover:text-sky-950"><Mail className="w-4 h-4" /> krishansir.online@gmail.com</a>
+                  <a href={'tel:'+contact.contactPhone.replace(/[^+\d]/g,'')} className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-sky-800 hover:text-sky-950"><Phone className="w-4 h-4" /> {contact.contactPhone}</a>                  <a href={'mailto:'+contact.contactEmail} className="mt-2 flex items-center gap-2 text-sm font-semibold text-sky-800 hover:text-sky-950"><Mail className="w-4 h-4" /> {contact.contactEmail}</a>
                 </div>
               </div>
 
