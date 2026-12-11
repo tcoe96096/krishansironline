@@ -172,7 +172,7 @@ function OfficialResourcePanel({examId,tab,en}:{examId:string;tab:ResourceTab;en
  if(!links.length)return null;
  return <section className="space-y-2 rounded-xl border border-violet-200 bg-violet-50/40 p-3" aria-label={en?'Official resources':'आधिकारिक संसाधन'}>
  <div className="flex items-center gap-2 text-sm font-extrabold text-[#4c117e]"><FileText className="h-4 w-4"/>{en?'Official resource centre':'आधिकारिक संसाधन केंद्र'}</div>
- <p className="text-xs leading-relaxed text-slate-600">{en?'External official sources. Select the exact exam, year, subject and notification. These are not locally hosted papers or automatically imported notices.':'बाहरी आधिकारिक स्रोत। सही परीक्षा, वर्ष, विषय और अधिसूचना चुनें। ये स्थानीय प्रश्नपत्र या स्वतः आयातित सूचनाएँ नहीं हैं।'}</p>
+ <p className="text-xs leading-relaxed text-slate-600">{en?'External official sources. Select the exact exam, year, subject and notification. These links open the source website; the notice feed above lists collected notices when available.':'बाहरी आधिकारिक स्रोत। सही परीक्षा, वर्ष, विषय और अधिसूचना चुनें। ये लिंक स्रोत वेबसाइट खोलते हैं; उपलब्ध होने पर प्राप्त सूचनाएँ ऊपर दिखाई जाती हैं।'}</p>
  {links.map(r=><a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-between gap-3 rounded-lg border border-violet-100 bg-white px-3 py-2 hover:border-violet-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700"><span className="min-w-0"><span className="block text-[10px] font-bold uppercase tracking-wide text-slate-500">{r.authority}</span><span className="block break-words text-sm font-semibold text-[#4c117e]">{en?r.label:r.hi}</span></span><span className="shrink-0 text-xs font-bold text-[#a83b08]">{en?'Open ↗':'खोलें ↗'}</span></a>)}
  </section>;
 }
@@ -243,16 +243,18 @@ function ExamPreparationOutline({exam,en}:{exam:PublicExamEntry;en:boolean}){
 
 type ExamNotice={exam:string;title:string;hi?:string|null;url:string;date?:string|null;discoveredAt?:string;authority:string};
 type NoticeFeed={checkedAt:string|null;items:ExamNotice[];sources?:Record<string,string>};
+const examNoticeHosts:Record<string,string[]>={"ctet":["ctet.nic.in","cdnbbsr.s3waas.gov.in"],"ugc-net":["ugcnet.nta.nic.in","cdnbbsr.s3waas.gov.in"],"htet":["bseh.org.in","www.bseh.org.in"],"ssc":["ssc.gov.in"],"railways":["www.rrbcdg.gov.in","rrbcdg.gov.in"],"haryana-cet":["www.hssc.gov.in","hssc.gov.in"],"state-pcs":["hpsc.gov.in","www.hpsc.gov.in"],"teacher-recruitment":["hpsc.gov.in","www.hpsc.gov.in","hssc.gov.in","www.hssc.gov.in"],"banking":["ibps.in","www.ibps.in"],"upsc-hpsc":["hpsc.gov.in","www.hpsc.gov.in","upsc.gov.in","www.upsc.gov.in"]};
 function ExamNoticeList({examId,en}:{examId:string;en:boolean}){
  const key=examId.startsWith('ugc-net')?'ugc-net':examId;
  const [feed,setFeed]=useState<NoticeFeed|null>(null);
  const [failed,setFailed]=useState(false);
  useEffect(()=>{let live=true;setFeed(null);setFailed(false);void fetch(import.meta.env.BASE_URL+'data/exam-notices.json').then(r=>{if(!r.ok)throw Error('Notice feed unavailable');return r.json();}).then((v:NoticeFeed)=>{if(!Array.isArray(v.items))throw Error('Invalid notice feed');if(live)setFeed(v);}).catch(()=>{if(live)setFailed(true);});return()=>{live=false;};},[key]);
- if(!['ctet','ugc-net'].includes(key))return null;
+ if(!examNoticeHosts[key])return null;
  if(failed)return <p className="text-xs text-slate-600">{en?'Notice list unavailable; use the official links below.':'सूचना सूची उपलब्ध नहीं है; नीचे आधिकारिक लिंक देखें।'}</p>;
- const entries=(feed?.items??[]).filter(n=>{try{const u=new URL(n.url);return n.exam===key&&u.protocol==='https:'&&u.hostname===(key==='ctet'?'ctet.nic.in':'ugcnet.nta.nic.in');}catch{return false;}}).sort((a,b)=>(b.date??b.discoveredAt??'').localeCompare(a.date??a.discoveredAt??'')).slice(0,15);
+ const entries=(feed?.items??[]).filter(n=>{try{const u=new URL(n.url);return n.exam===key&&u.protocol==='https:'&&examNoticeHosts[key].includes(u.hostname)&&!u.username&&!u.password;}catch{return false;}}).sort((a,b)=>(b.date??b.discoveredAt??'').localeCompare(a.date??a.discoveredAt??'')).slice(0,15);
  return <div className="space-y-2">
  {feed?.sources?.[key]==='unavailable'&&<p className="text-xs text-amber-900">{en?'Latest source check unavailable; saved notices retained.':'नवीनतम स्रोत जाँच असफल; पिछली सूचनाएँ सुरक्षित हैं।'}</p>}
+ {feed&&entries.length===0&&<p className="text-xs text-slate-600">{en?'No matching notices collected yet. Consult the official links below.':'अभी संबंधित सूचनाएँ प्राप्त नहीं हुई हैं। नीचे आधिकारिक लिंक देखें।'}</p>}
  {entries.map(n=><a key={n.url} href={n.url} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 rounded-lg border border-violet-100 border-l-4 border-l-[#7734a7] px-3 py-2.5 hover:bg-violet-50"><Bell className="mt-1 h-4 w-4 shrink-0 text-[#a83b08]"/><div className="min-w-0"><p className="text-xs font-semibold text-slate-500">{n.authority} · {n.date??(n.discoveredAt?(en?'Found ':'प्राप्त ')+n.discoveredAt:(en?'See official notice for date':'तिथि आधिकारिक सूचना में देखें'))}</p><h3 className="break-words text-sm font-bold text-[#4c117e]">{en?n.title:n.hi||n.title}</h3></div></a>)}
  {feed?.checkedAt&&<p className="text-xs text-slate-500">{en?'Last source check: ':'अंतिम स्रोत जाँच: '}{new Date(feed.checkedAt).toLocaleString(en?'en-IN':'hi-IN',{timeZone:'Asia/Kolkata'})}</p>}
  </div>;
