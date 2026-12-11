@@ -33,6 +33,19 @@ export const Hero:React.FC<HeroProps>=({config,configReady=true})=>{
   const [preloadId,setPreloadId]=useState<string|null>(null);
   const [inView,setInView]=useState(true);
   const carouselRef=useRef<HTMLDivElement>(null);
+  const [controlsVisible,setControlsVisible]=useState(false);
+  const controlsTimer=useRef<number|undefined>(undefined);
+  const hideControls=React.useCallback(()=>{
+    window.clearTimeout(controlsTimer.current);
+    setControlsVisible(false);
+  },[]);
+  const showControls=React.useCallback(()=>{
+    setControlsVisible(true);
+    window.clearTimeout(controlsTimer.current);
+    controlsTimer.current=window.setTimeout(()=>{
+      if(!carouselRef.current?.matches(':focus-visible')&&!carouselRef.current?.querySelector(':focus-visible'))setControlsVisible(false);
+    },3000);
+  },[]);
   useEffect(()=>{
     const node=carouselRef.current;
     if(!node||typeof IntersectionObserver==='undefined')return;
@@ -97,6 +110,11 @@ export const Hero:React.FC<HeroProps>=({config,configReady=true})=>{
   },[settings.autoTests,settings.autoMaterials,settings.autoNotices,en]);
   const slides:DisplaySlide[]=[...settings.slides.filter(s=>s.enabled).map(s=>({...s,kind:'photo' as const})),...autoSlides].slice(0,10);
   const count=slides.length,index=count?current%count:0,slide=slides[index] as DisplaySlide|undefined;
+  const hasPoster=Boolean(slide);
+  useEffect(()=>{
+    if(inView&&hasPoster&&!expanded&&!hidden)showControls();else hideControls();
+    return()=>window.clearTimeout(controlsTimer.current);
+  },[inView,hasPoster,expanded,hidden,showControls,hideControls]);
   const knownSize=slide?imageSizes[slide.id]:undefined;
   const imageRatio=slide?.image&&knownSize&&knownSize.source===slide.image?knownSize.ratio:undefined;
   // Keep the carousel frame stable across all poster sizes and automatic updates.
@@ -150,8 +168,19 @@ export const Hero:React.FC<HeroProps>=({config,configReady=true})=>{
   return <section aria-label={en?'Homepage welcome and latest updates':'मुख्य पृष्ठ स्वागत एवं नवीनतम अपडेट'} className="border-b border-[#dfd2ef] bg-gradient-to-r from-[#e8dcf8] via-[#faf7ff] to-[#e8dcf8]">
     <div className="relative w-full min-w-0">
       <div ref={carouselRef} role="region" aria-roledescription="carousel" aria-label={en?'Homepage photo and poster slider':'फोटो एवं पोस्टर स्लाइडर'} tabIndex={0}
-        onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}}}
-        onTouchStart={e=>{if(e.touches.length!==1){touch.current=null;return;}const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY};}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){swipeAt.current=Date.now();move(dx>0?-1:1);}}}
+        onPointerEnter={e=>{if(e.pointerType==='mouse')showControls();}}
+        onPointerMove={e=>{if(e.pointerType==='mouse')showControls();}}
+        onFocusCapture={e=>{if(e.target.matches(':focus-visible'))showControls();}}
+        onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))hideControls();}}
+        onClickCapture={e=>{
+          if(Date.now()-swipeAt.current<400)return;
+          const target=e.target as HTMLElement;
+          // Actual slide links remain usable; a first tap on the idle poster only reveals its controls.
+          if(!controlsVisible&&e.detail!==0&&!target.closest('a')){e.preventDefault();e.stopPropagation();showControls();}
+          else showControls();
+        }}
+        onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showControls();move(e.key==='ArrowLeft'?-1:1);}}}
+        onTouchStart={e=>{if(e.touches.length!==1){touch.current=null;return;}const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY};}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){swipeAt.current=Date.now();showControls();move(dx>0?-1:1);}}}
         className="relative isolate w-full min-w-0 overflow-hidden bg-[#f0e7fc]" style={{aspectRatio:frameRatio,touchAction:'pan-y pinch-zoom'}}>
         {/* Mount the active and incoming posters plus the outgoing layer during a fade.
             Decode other destinations on demand rather than rasterizing every poster on startup. */}
@@ -164,9 +193,11 @@ export const Hero:React.FC<HeroProps>=({config,configReady=true})=>{
           </div>;
         })}
         <style>{`@keyframes ksolHeroFade{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){[aria-roledescription="carousel"]>div{animation:none!important;transition:none!important;}}`}</style>
-        {count>1&&<><button type="button" aria-label={en?'Previous slide':'पिछली स्लाइड'} onClick={()=>move(-1)} className={control+' absolute z-20 left-2 top-1/2 -translate-y-1/2'}><ChevronLeft className="h-5 w-5"/></button><button type="button" aria-label={en?'Next slide':'अगली स्लाइड'} onClick={()=>move(1)} className={control+' absolute z-20 right-2 top-1/2 -translate-y-1/2'}><ChevronRight className="h-5 w-5"/></button></>}
-        <div className="absolute right-1 top-1 sm:right-2 sm:top-2 z-20 flex items-center gap-1"><span className="rounded-full bg-black/70 px-2 py-1 text-xs font-semibold text-white">{index+1}/{count}</span>{count>1&&<button type="button" onClick={togglePlayback} aria-label={paused?(en?'Play slideshow':'स्लाइड शो चलाएँ'):(en?'Pause slideshow':'स्लाइड शो रोकें')} className={control}>{paused?<Play className="h-4 w-4"/>:<Pause className="h-4 w-4"/>}</button>}<button type="button" onClick={openPreview} aria-label={en?'Full screen preview':'पूर्ण स्क्रीन पूर्वावलोकन'} className={control}><Maximize className="h-4 w-4"/></button></div>
-        {count>1&&<div className="absolute z-20 bottom-1 sm:bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full bg-black/55 px-2 py-1">{slides.map((s,i)=><button key={s.id} type="button" aria-label={'Slide '+(i+1)} aria-current={i===index?'true':undefined} onClick={()=>void choose(i)} className={'h-2.5 min-w-2.5 sm:h-3 sm:min-w-3 rounded-full border border-white/60 '+(i===index?'bg-white':'bg-transparent')}/>)}</div>}
+        <div className="pointer-events-none absolute inset-0 z-20 motion-reduce:transition-none" data-poster-controls-visible={controlsVisible} inert={!controlsVisible} style={{opacity:controlsVisible?1:0,visibility:controlsVisible?'visible':'hidden',transition:reducedMotion?'none':'opacity 200ms ease, visibility 200ms'}}>
+        {count>1&&<><button type="button" aria-label={en?'Previous slide':'पिछली स्लाइड'} onClick={()=>move(-1)} className={control+' pointer-events-auto absolute z-20 left-2 top-1/2 -translate-y-1/2'}><ChevronLeft className="h-5 w-5"/></button><button type="button" aria-label={en?'Next slide':'अगली स्लाइड'} onClick={()=>move(1)} className={control+' pointer-events-auto absolute z-20 right-2 top-1/2 -translate-y-1/2'}><ChevronRight className="h-5 w-5"/></button></>}
+        <div className="pointer-events-auto absolute right-1 top-1 sm:right-2 sm:top-2 z-20 flex items-center gap-1"><span className="rounded-full bg-black/70 px-2 py-1 text-xs font-semibold text-white">{index+1}/{count}</span>{count>1&&<button type="button" onClick={togglePlayback} aria-label={paused?(en?'Play slideshow':'स्लाइड शो चलाएँ'):(en?'Pause slideshow':'स्लाइड शो रोकें')} className={control}>{paused?<Play className="h-4 w-4"/>:<Pause className="h-4 w-4"/>}</button>}<button type="button" onClick={openPreview} aria-label={en?'Full screen preview':'पूर्ण स्क्रीन पूर्वावलोकन'} className={control}><Maximize className="h-4 w-4"/></button></div>
+        {count>1&&<div className="pointer-events-auto absolute z-20 bottom-1 sm:bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full bg-black/55 px-2 py-1">{slides.map((s,i)=><button key={s.id} type="button" aria-label={'Slide '+(i+1)} aria-current={i===index?'true':undefined} onClick={()=>void choose(i)} className={'h-2.5 min-w-2.5 sm:h-3 sm:min-w-3 rounded-full border border-white/60 '+(i===index?'bg-white':'bg-transparent')}/>)}</div>}
+        </div>
       </div>
       <dialog ref={dialog} onClose={()=>{setExpanded(false);setZoom(1);}} className="fixed inset-0 m-auto h-[94dvh] w-[96vw] max-w-none overflow-hidden rounded-xl bg-slate-950 p-0 text-white backdrop:bg-black/85">
         {expanded&&<div className="flex h-full flex-col">
