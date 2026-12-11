@@ -8,6 +8,7 @@ import {teacherCall} from '../services/teacherManagement';
 import {isOwnTeacherSnapshot} from '../lib/teacherSnapshotValidation';
 import {teacherBetaEnabled} from '../lib/teacherBetaFlags';
 import { EXAM_CATALOG, type PublicExamEntry } from './CompetitiveExamPage';
+import {teacherExamTestTargets,examTargetLabel} from '../lib/teacherManagementValidation';
 
 interface HeaderProps {
   activeSection: string;
@@ -19,7 +20,7 @@ interface HeaderProps {
   onOpenAuth: () => void;
 }
 
-type NavMenuKind = 'classes'|'exams'|'affairs'|'about'|'support';
+type NavMenuKind = 'classes'|'exams'|'materials'|'tests'|'affairs'|'about'|'support';
 type NavMenuKey = `${NavMenuKind}-${'desktop'|'mobile'}`;
 
 export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpenSearch, onOpenAuth, siteLogo, examCatalog=EXAM_CATALOG, publishedHeader }) => {
@@ -86,10 +87,10 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
   useEffect(()=>{closeMenus();setHeaderHiddenOnScroll(false);},[activeSection,user?.id]);
   const navLinks=[
     {id:'home',label:en?'Home':'होम',short:en?'Home':'होम',icon:Home},
+    {id:'exams',label:en?'Competitive Exams':'प्रतियोगी परीक्षाएँ',short:en?'Exams':'परीक्षाएँ',icon:GraduationCap},
     {id:'classes',label:en?'Classes':'कक्षाएँ',short:en?'Classes':'कक्षाएँ',icon:BookOpen},
     {id:'materials',label:en?'Study Materials':'अध्ययन सामग्री',short:en?'Study':'अध्ययन',icon:Layers},
     {id:'tests',label:en?'Online Tests':'ऑनलाइन टेस्ट',short:en?'Tests':'टेस्ट',icon:Laptop},
-    {id:'exams',label:en?'Competitive Exams':'प्रतियोगी परीक्षाएँ',short:en?'Exams':'परीक्षाएँ',icon:GraduationCap},
     {id:'affairs',label:en?'Current Affairs':'करेंट अफेयर्स',short:en?'Affairs':'समसामयिकी',icon:Newspaper},
     {id:'about',label:en?'About':'परिचय',short:en?'About':'परिचय',icon:Info},
     {id:'support',label:en?'Support':'सहायता',short:en?'Support':'सहायता',icon:Headset}
@@ -99,7 +100,9 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     const slugs:Record<string,string>={home:'',classes:'classes',materials:'study-materials',tests:'online-tests',exams:'all-exams',affairs:'current-affairs',about:'about',contact:'support',support:'support'};
     const slug=slugs[id]??infoLinks.find(link=>link.id===id)?.slug;
     if(slug===undefined)throw new Error('Unknown public navigation: '+id);
-    const param=id==='classes'?'class':id==='exams'?'exam':id==='affairs'||id==='about'?'section':null;
+    if(id==='exams'&&panel?.endsWith(':materials'))return publicHref(slug)+'?exam='+encodeURIComponent(panel.slice(0,-10))+'&section=materials';
+    if(id==='materials'&&panel==='polity')return publicHref(slug)+'?section=polity';
+    const param=id==='classes'||id==='materials'?'class':id==='exams'?'exam':id==='tests'?(panel&&/^[6-9]$|^1[0-2]$/.test(panel)?'class':'exam'):id==='affairs'||id==='about'?'section':null;
     return publicHref(slug)+(param&&panel?'?'+param+'='+encodeURIComponent(panel):'');
   };
   const handlePublicLink=(event:React.MouseEvent<HTMLAnchorElement>,id:string,panel?:string)=>{
@@ -109,7 +112,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
   const menuItem='flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-[#f1e5fc] focus-visible:ring-2 focus-visible:ring-[#793bb0]';
   const toolButton='inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#e4c7fa] bg-white px-2 text-[#35095b] hover:bg-[#f2e7ff] focus-visible:ring-2 focus-visible:ring-[#ffab55] lg:h-9 lg:px-3';
   const navActive=(id:string)=>activeSection===id||(id==='support'&&['contact','help','feedback','grievance','examPolicy','accessibility'].includes(activeSection));
-  const navClass=(id:string)=>'flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-[#ffab55] '+(navActive(id)?'bg-[#c44708] text-white':'text-white hover:bg-[#602496]');
+  const navClass=(id:string)=>'flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-[#ffab55] '+(navActive(id)?'bg-[#c44708] text-white':id==='exams'?'border border-[#ffab55]/80 bg-[#602496] text-[#fff4e6] hover:bg-[#773bb1]':'text-white hover:bg-[#602496]');
   const affairsCatalog = [
     {id:'daily',title:'Daily Current Affairs',hi:'दैनिक करेंट अफेयर्स'},
     {id:'weekly',title:'Weekly Current Affairs',hi:'साप्ताहिक करेंट अफेयर्स'},
@@ -140,19 +143,29 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     {id:'accessibility',title:'Accessibility Support',hi:'सुगम्यता सहायता'},
   ];
   const classCatalog=['6','7','8','9','10','11','12'].map(id=>({id,title:'Class '+id,hi:'कक्षा '+id}));
+  type ResourceLink={id:string;title:string;hi:string;page:string;panel?:string};
+  const resourceGroups=(kind:'materials'|'tests')=>{
+    const competitive:ResourceLink[]=kind==='materials'?examCatalog.map(exam=>({id:exam.id,title:exam.title,hi:exam.hi,page:'exams',panel:exam.id+':materials'})):[...new Set(examCatalog.flatMap(exam=>[...teacherExamTestTargets('exam:'+exam.id)]))].map(target=>({id:target,title:examTargetLabel(target),hi:examTargetLabel(target),page:'tests',panel:target}));
+    const school:ResourceLink[]=classCatalog.map(item=>({...item,page:kind,panel:item.id}));
+    if(kind==='materials')school.push({id:'polity',title:'Political Science',hi:'राजनीति विज्ञान',page:'materials',panel:'polity'});
+    return [{label:en?'Competitive Exams':'प्रतियोगी परीक्षाएँ',items:competitive},{label:en?'School & Other Resources':'स्कूल एवं अन्य संसाधन',items:school}];
+  };
   const renderNavSelect = (kind:NavMenuKind,mobile:boolean) => {
     const mode=mobile?'mobile':'desktop';
     const menuKey:NavMenuKey=`${kind}-${mode}`;
     const expanded=examMenu===menuKey;
     const menuId='ksol-'+kind+'-'+mode;
-    const Icon=kind==='classes'?BookOpen:kind==='exams'?GraduationCap:kind==='affairs'?Newspaper:kind==='about'?Info:Headset;
+    const Icon=kind==='materials'?Layers:kind==='tests'?Laptop:kind==='classes'?BookOpen:kind==='exams'?GraduationCap:kind==='affairs'?Newspaper:kind==='about'?Info:Headset;
     const catalog=kind==='classes'?classCatalog:kind==='exams'?examCatalog:kind==='affairs'?affairsCatalog:kind==='about'?aboutCatalog:supportCatalog;
-    const label=kind==='classes'?(en?'Classes':'कक्षाएँ'):kind==='exams'?(en?'Competitive Exams':'प्रतियोगी परीक्षाएँ'):kind==='affairs'?(en?'Current Affairs':'करेंट अफेयर्स'):kind==='about'?(en?'About':'परिचय'):(en?'Support':'सहायता');
+    const label=kind==='materials'?(en?'Study Materials':'अध्ययन सामग्री'):kind==='tests'?(en?'Online Tests':'ऑनलाइन टेस्ट'):kind==='classes'?(en?'Classes':'कक्षाएँ'):kind==='exams'?(en?'Competitive Exams':'प्रतियोगी परीक्षाएँ'):kind==='affairs'?(en?'Current Affairs':'करेंट अफेयर्स'):kind==='about'?(en?'About':'परिचय'):(en?'Support':'सहायता');
     return <div key={kind} ref={expanded?(mobile?mobileExamRef:desktopExamRef):undefined} className={mobile?'relative col-span-2 min-w-0':'relative min-w-0'}>
       <button ref={expanded?(mobile?mobileExamButton:desktopExamButton):undefined} type="button" aria-expanded={expanded} aria-controls={menuId} aria-current={navActive(kind)?'page':undefined} onClick={()=>{setExamMenu(current=>current===menuKey?null:menuKey);setAccountMenuOpen(false);}} className={navClass(kind)+' w-full '+(mobile?'justify-start '+(navActive(kind)?'':'bg-[#481477]'):'whitespace-nowrap !px-2')}><Icon className="h-4 w-4 shrink-0" aria-hidden="true"/><span>{label}</span><ChevronDown className={'ml-auto h-3.5 w-3.5 shrink-0 transition-transform duration-200 motion-reduce:transition-none '+(expanded?'rotate-180':'')} aria-hidden="true"/></button>
-      <div id={menuId} aria-hidden={!expanded} className={(mobile?'grid transition-[grid-template-rows,opacity] duration-200 motion-reduce:transition-none '+(expanded?'grid-rows-[1fr] opacity-100':'grid-rows-[0fr] opacity-0 invisible'):'absolute '+((kind==='exams'||kind==='classes')?'left-0':'right-0')+' top-full z-50 mt-1 '+(kind==='affairs'?'w-[26rem] max-w-[90vw]':'w-max min-w-full max-w-[min(20rem,90vw)]')+' origin-top transition-all duration-200 motion-reduce:transition-none '+(expanded?'visible translate-y-0 opacity-100':'invisible -translate-y-1 opacity-0'))}>
-        <div className="min-h-0 overflow-hidden"><div className={'rounded-lg border border-[#d8bfee] bg-white p-2 shadow-lg '+((kind==='affairs'||kind==='exams'||kind==='classes')?(mobile?'max-h-[38dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin]':'max-h-[65dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin]'):'')}>
-          {kind==='affairs'?<div className="grid grid-cols-2 gap-2">
+      <div id={menuId} aria-hidden={!expanded} className={(mobile?'grid transition-[grid-template-rows,opacity] duration-200 motion-reduce:transition-none '+(expanded?'grid-rows-[1fr] opacity-100':'grid-rows-[0fr] opacity-0 invisible'):'absolute '+((kind==='exams'||kind==='classes'||kind==='materials'||kind==='tests')?'left-0':'right-0')+' top-full z-50 mt-1 '+(kind==='affairs'||kind==='materials'||kind==='tests'?'w-[26rem] max-w-[90vw]':'w-max min-w-full max-w-[min(20rem,90vw)]')+' origin-top transition-all duration-200 motion-reduce:transition-none '+(expanded?'visible translate-y-0 opacity-100':'invisible -translate-y-1 opacity-0'))}>
+        <div className="min-h-0 overflow-hidden"><div className={'rounded-lg border border-[#d8bfee] bg-white p-2 shadow-lg '+((kind==='affairs'||kind==='exams'||kind==='classes'||kind==='materials'||kind==='tests')?(mobile?'max-h-[38dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin]':'max-h-[65dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin]'):'')}>
+          {kind==='materials'||kind==='tests'?<div>
+            <a tabIndex={expanded?0:-1} href={publicNavHref(kind)} onClick={event=>handlePublicLink(event,kind)} className={menuItem+' mb-1 bg-[#f1e5fc] !text-[#4c117e]'}><Icon className="h-4 w-4 shrink-0" aria-hidden="true"/>{kind==='materials'?(en?'All Study Materials':'सभी अध्ययन सामग्री'):(en?'All Online Tests':'सभी ऑनलाइन टेस्ट')}</a>
+            <div className="grid grid-cols-2 gap-2">{resourceGroups(kind).map(group=><div key={group.label} className="min-w-0"><p className="border-b border-[#dfd2ef] px-2 py-1 text-xs font-extrabold text-[#4c117e]">{group.label}</p>{group.items.map(item=><a key={item.id} tabIndex={expanded?0:-1} href={publicNavHref(item.page,item.panel)} onClick={event=>handlePublicLink(event,item.page,item.panel)} className={menuItem+' min-w-0 whitespace-normal !px-2 !py-1.5 !text-xs'}><span className="min-w-0 flex-1">{en?item.title:item.hi}</span></a>)}</div>)}</div>
+          </div>:kind==='affairs'?<div className="grid grid-cols-2 gap-2">
             {[{label:en?'Current Affairs':'करेंट अफेयर्स',items:affairsCatalog.slice(0,6)},{label:en?'Study & Practice':'अध्ययन एवं अभ्यास',items:affairsCatalog.slice(6)}].map(group=><div key={group.label} className="min-w-0"><p className="border-b border-sky-100 px-2 pb-1.5 text-xs font-bold text-[#4c117e]">{group.label}</p>{group.items.map(item=><a key={item.id} tabIndex={expanded?0:-1} href={publicNavHref('affairs',item.id)} className={menuItem+' min-w-0 whitespace-normal !px-2 !py-1.5 !text-xs'} onClick={event=>handlePublicLink(event,'affairs',item.id)}><Icon className="h-4 w-4 shrink-0 text-[#a93a05]" aria-hidden="true"/><span className="min-w-0 flex-1">{en?item.title:item.hi}</span></a>)}</div>)}
           </div>:catalog.map(item=><a key={item.id} tabIndex={expanded?0:-1} href={kind==='support'?publicNavHref(item.id):publicNavHref(kind,item.id)} className={menuItem+' min-w-0 whitespace-normal !text-xs'} onClick={event=>kind==='support'?handlePublicLink(event,item.id):handlePublicLink(event,kind,item.id)}><Icon className="h-4 w-4 shrink-0 text-[#a93a05]" aria-hidden="true"/><span className="min-w-0 flex-1">{en?item.title:item.hi}</span></a>)}</div></div>
       </div>
@@ -208,9 +221,9 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     </div>
     <nav id="ksol-main-navigation" aria-label="Main navigation" className={'border-y border-[#6d3499] bg-[#35075f] '+(mobileMenuOpen?'block':'hidden lg:block')}>
       <div className="mx-auto hidden max-w-7xl items-center justify-between gap-1 px-5 py-0.5 lg:flex">
-        {navLinks.map(item=>item.id==='classes'||item.id==='exams'||item.id==='affairs'||item.id==='about'||item.id==='support'?renderNavSelect(item.id,false):<a key={item.id} href={publicNavHref(item.id)} aria-current={navActive(item.id)?'page':undefined} onClick={event=>handlePublicLink(event,item.id)} className={navClass(item.id)+' whitespace-nowrap !px-1.5 xl:!px-3'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</a>)}
+        {navLinks.map(item=>item.id==='classes'||item.id==='exams'||item.id==='materials'||item.id==='tests'||item.id==='affairs'||item.id==='about'||item.id==='support'?renderNavSelect(item.id,false):<a key={item.id} href={publicNavHref(item.id)} aria-current={navActive(item.id)?'page':undefined} onClick={event=>handlePublicLink(event,item.id)} className={navClass(item.id)+' whitespace-nowrap !px-1.5 xl:!px-3'}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</a>)}
       </div>
-      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#6d3499] bg-[#35075f] p-2 lg:hidden">{navLinks.map(item=>item.id==='classes'||item.id==='exams'||item.id==='affairs'||item.id==='about'||item.id==='support'?renderNavSelect(item.id,true):<a key={item.id} href={publicNavHref(item.id)} aria-current={navActive(item.id)?'page':undefined} onClick={event=>handlePublicLink(event,item.id)} className={navClass(item.id)+' justify-start '+(navActive(item.id)?'':'bg-[#481477]')}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</a>)}<a href={facultyEntry} target="_blank" rel="noopener noreferrer" onClick={closeMenus} className="flex min-h-10 items-center gap-2 rounded-md border border-white/50 bg-[#481477] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</a></div>}
+      {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#6d3499] bg-[#35075f] p-2 lg:hidden">{navLinks.map(item=>item.id==='classes'||item.id==='exams'||item.id==='materials'||item.id==='tests'||item.id==='affairs'||item.id==='about'||item.id==='support'?renderNavSelect(item.id,true):<a key={item.id} href={publicNavHref(item.id)} aria-current={navActive(item.id)?'page':undefined} onClick={event=>handlePublicLink(event,item.id)} className={navClass(item.id)+' justify-start '+(navActive(item.id)?'':'bg-[#481477]')}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</a>)}<a href={facultyEntry} target="_blank" rel="noopener noreferrer" onClick={closeMenus} className="flex min-h-10 items-center gap-2 rounded-md border border-white/50 bg-[#481477] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</a></div>}
     </nav>
   </header>
     {/* Reveal by widening the clipped viewport, not by translating a blurred layer over the poster. */}
