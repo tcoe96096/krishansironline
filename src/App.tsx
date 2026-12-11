@@ -120,7 +120,7 @@ function HtetMissionCard({ en, logo, posterImage, showTests=false }: {en:boolean
      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/20 bg-white/95 px-3 py-2 text-slate-900">
        <div className="min-w-0 flex-1"><h3 className="text-sm font-black text-red-900 sm:text-base">{en?'Common Subjects – Mock Test 01':'सामान्य विषय – मॉडल टेस्ट 01'}</h3><p className="mt-1 text-xs font-semibold text-slate-700">90 {en?'questions':'प्रश्न'} · 90 {en?'marks':'अंक'} · 90 {en?'minutes':'मिनट'}</p><p className="mt-1 text-xs text-slate-600">{en?'Bilingual · Detailed solutions after final attempt':'द्विभाषी · अंतिम प्रयास के बाद विस्तृत समाधान'}</p>{!showTests&&<a className="mt-1 inline-block text-xs font-bold text-red-800 underline" href={seriesHref}>{en?'View all series tests':'सीरीज़ के सभी टेस्ट देखें'}</a>}</div>
        <div className="flex items-center gap-2">
-        {qr&&<img src={qr} alt={en?'Scan QR to open the full HTET Mission Success series':'पूरी HTET मिशन सक्सेस सीरीज़ खोलने का QR कोड'} width={76} height={76} className="h-[76px] w-[76px] rounded border border-slate-200 bg-white" decoding="async"/>}
+        {!poster&&qr&&<img src={qr} alt={en?'Scan QR to open the full HTET Mission Success series':'पूरी HTET मिशन सक्सेस सीरीज़ खोलने का QR कोड'} width={76} height={76} className="h-[76px] w-[76px] rounded border border-slate-200 bg-white" decoding="async"/>}
         {published?<a href={href} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-red-700 px-4 py-2 text-sm font-bold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-900">{en?'Start Test':'टेस्ट शुरू करें'}</a>:<span className="rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900">{en?'Coming soon':'शीघ्र उपलब्ध'}</span>}
        </div>
      </div>
@@ -913,7 +913,6 @@ const MainApp: React.FC = () => {
           <div className="space-y-0">
             {/* Independent photo and poster carousel */}
             <Hero onNavigate={navigateTo} config={publishedConfig} configReady={publishedConfigReady} />
-            <HtetMissionCard en={language==='en'} logo={siteLogo} posterImage={publishedConfig?.hero?.htetMissionPoster} />
 
             {/* Latest Announcements & Notice Board */}
 {homeSections.notices !== false && (
