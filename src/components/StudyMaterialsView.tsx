@@ -26,7 +26,7 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({ initialC
   const [publishedSubjects,setPublishedSubjects]=useState<string[]>([]);
   const subjectOptions=[...new Set([...PPT_SUBJECTS,...publishedSubjects])].sort((a,b)=>a.localeCompare(b));
   const [activeChapter, setActiveChapter] = useState<StudyChapter | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => (new URLSearchParams(window.location.search).get('q') || '').slice(0, 200));
 
   useEffect(() => {
     if (restoreScrollTop === null || !readerRef.current) return;
