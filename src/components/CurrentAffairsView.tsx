@@ -432,9 +432,9 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       .book-footer{flex:none;display:flex;gap:2mm;align-items:center;justify-content:space-between;min-height:9mm;border-radius:1.5mm;background:linear-gradient(160deg,#7431aa,#39105c 60%,#270641);border-top:.8mm solid #ff9b32;color:white;font-size:8.5pt;padding:1.2mm 2mm;margin-top:2mm;box-shadow:0 .7mm 1mm #39125433}
       .book-footer a{color:white;font-weight:bold;font-size:9pt}.page-number{white-space:nowrap;background:#ffc362;color:#381058;padding:.7mm 2mm;border-radius:1mm;font-weight:bold}
       .book-content{flex:1;min-height:0;overflow:hidden;display:flow-root}.book-watermark{position:absolute;left:50%;top:50%;width:190mm;height:270mm;object-fit:contain;transform:translate(-50%,-50%);opacity:.055;z-index:0;pointer-events:none}
-      h1,h2,h3,p{overflow-wrap:anywhere}h2,h3{line-height:1.3;margin:0}h2{font-size:13pt;background:linear-gradient(100deg,#491378,#7938aa);color:white;border-left:2mm solid #f58a22;border-radius:1mm;padding:1.3mm 2mm;margin:1.4mm 0 .8mm}h2:first-child{margin-top:0}
-      h3{font-size:11.5pt;color:#38105d;margin:.3mm 0 .5mm}p{margin:.35mm 0}a{font-size:8.5pt;color:#4c117e;overflow-wrap:anywhere}
-      article{display:flow-root;padding:1mm 0 1.2mm;border-bottom:.5pt solid #d7cde1;margin:0}article .meta{color:#666;font-size:8.5pt}.option{padding-left:3mm}.answer{font-weight:bold;color:#12664d}
+      h1,h2,h3,p{overflow-wrap:anywhere}h2,h3{line-height:1.3;margin:0}h2{font-size:15pt;font-weight:800;background:linear-gradient(100deg,#491378,#7938aa);color:white;border-left:2mm solid #f58a22;border-radius:1mm;padding:1.3mm 2mm;margin:1.4mm 0 .8mm}h2:first-child{margin-top:0}
+      h3{font-size:12.5pt;font-weight:700;color:#38105d;margin:.3mm 0 .6mm}p{margin:.35mm 0}a{font-size:8.5pt;color:#4c117e;overflow-wrap:anywhere}
+      article{display:flow-root;padding:1mm 0 1.2mm;border-bottom:.5pt solid #d7cde1;margin:0}article .meta{color:#666;font-size:9pt}.book-content article p{font-size:11pt;line-height:1.4}.book-content article .note-date{font-size:9pt;font-weight:500;color:#a34b0d;white-space:nowrap;margin-left:2mm}.book-content article .headline-only{font-size:9pt;color:#666;font-weight:400}.book-content article .translation{margin-top:1.5mm}.book-content article .translation h3{font-size:12pt}.book-content article .gk-fact{margin-top:.8mm}.option{padding-left:3mm}.book-content article .answer{font-size:12pt;font-weight:bold;color:#12664d}
       table{width:100%;border-collapse:collapse;font-size:10.5pt}th,td{padding:1.7mm 2mm;text-align:left;border-bottom:.4pt solid #d7cde1}th{background:#eee2f7;color:#42116c}.index-note{font-size:9pt;color:#555;margin-top:2mm}
       .cover,.back-cover{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:13mm 12mm;background:radial-gradient(ellipse at 85% 12%,#a54fe4 0%,transparent 38%),linear-gradient(145deg,#26043f,#4c117e 55%,#220435);color:white;border:3mm solid #f4a025}
       .cover:before,.back-cover:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,transparent 0 13mm,#ffffff08 13mm 13.3mm);pointer-events:none}
@@ -486,28 +486,23 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     const pageCells=new Map<string,HTMLTableCellElement>();header.appendChild(doc.createElement('th')).textContent=en?'Page':'पृष्ठ';
     for(const group of groups){const row=table.insertRow();row.insertCell().textContent=group.label;row.insertCell().textContent=String(group.items.length);pageCells.set(group.label,row.insertCell());}
     if(pdfQuestions.length)for(const label of [en?'Practice MCQ':'अभ्यास प्रश्न',en?'Answer key & explanations':'उत्तरमाला एवं व्याख्या']){const row=table.insertRow();row.insertCell().textContent=label;row.insertCell().textContent=String(pdfQuestions.length);pageCells.set(label,row.insertCell());}
-    add('p',en?'Source-linked compilation of available records only; headline-only items are clearly marked. Questions reflect the selected news and optional static GK, not an official examination.':'केवल उपलब्ध स्रोत-सहित रिकॉर्ड का संकलन। केवल शीर्षक वाले समाचार स्पष्ट चिह्नित हैं। प्रश्न चयनित समाचार एवं वैकल्पिक स्थायी GK पर आधारित हैं, आधिकारिक परीक्षा नहीं।',index,'meta');
     for(const group of groups){
       const chapter=add('section','',template,'chapter');add('h2',group.label,chapter);
       for(const item of group.items){
         const lang=sourceLanguage(item),el=add('article','',chapter);el.lang=lang;
-        add('p',item.date+' · '+(item.automatic?(hasDetails(item)?(en?'Official excerpt':'मूल सरकारी अंश'):(en?'Headline only':'केवल शीर्षक')):(en?'Reviewed note':'समीक्षित नोट')),el,'meta');
-        add('h3',item.title[lang],el);
-        if(!item.automatic||hasDetails(item))add('p',item.summary[lang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''),el);
-        if(item.eventDate&&item.eventDate!==item.date)add('p',(en?'Event date: ':'घटना की तिथि: ')+item.eventDate,el,'meta');
-        if(!item.automatic)add('p',(en?'Exam relevance: ':'परीक्षा उपयोगिता: ')+item.relevance[lang],el);
-        if(refined){add('p',(en?'Exam focus: ':'परीक्षा फोकस: ')+examTags(item).join(' · '),el,'meta');for(const fact of linkedGK(item)){add('p',fact.explanation[currentSourceLanguage],el);source(fact.sourceUrl,fact.source,el);}}
-        source(sourceLink(item),(en?'Source: ':'स्रोत: ')+item.source,el);
+        const title=add('h3',item.title[lang],el);
+        add('span',item.eventDate||item.date,title,'note-date');
+        if(!item.automatic||hasDetails(item,lang))add('p',item.summary[lang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''),el);
+        else add('span',lang==='en'?' · Headline only':' · केवल शीर्षक',title,'headline-only');
+        if(refined)for(const fact of linkedGK(item)){add('p',fact.explanation[lang],el,'gk-fact');}
         if(bilingual){
           const otherLang=lang==='en'?'hi':'en';
-          const translation=add('div','',el);translation.lang=otherLang;
-          add('p',otherLang==='en'?'English':'हिंदी',translation,'meta');
           if(hasLanguage(item,otherLang)){
-            add('h3',item.title[otherLang],translation);
+            const translation=add('div','',el,'translation');translation.lang=otherLang;
+            const translatedTitle=add('h3',item.title[otherLang],translation);
             if(hasDetails(item,otherLang))add('p',item.summary[otherLang].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''),translation);
-            else add('p',otherLang==='en'?'Official headline only':'केवल आधिकारिक शीर्षक',translation,'meta');
-            source(sourceLink(item,otherLang),otherLang==='en'?'Original source':'मूल स्रोत',translation);
-          }else add('p',otherLang==='en'?'Verified English version unavailable':'सत्यापित हिंदी संस्करण उपलब्ध नहीं',translation,'meta');
+            else add('span',otherLang==='en'?' · Headline only':' · केवल शीर्षक',translatedTitle,'headline-only');
+          }
         }
       }
     }
@@ -515,7 +510,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       const quiz=add('section','',template,'quiz');add('h2',en?'Practice MCQ':'अभ्यास प्रश्न',quiz);
       pdfQuestions.forEach((q,i)=>{const el=add('article','',quiz);add('h3',(i+1)+'. '+q.question[en?'en':'hi'],el);q.options.forEach((o,j)=>add('p',String.fromCharCode(65+j)+'. '+o[en?'en':'hi'],el,'option'));});
       const answersSection=add('section','',template,'answers');add('h2',en?'Answer key & explanations':'उत्तरमाला एवं व्याख्या',answersSection);
-      pdfQuestions.forEach((q,i)=>{const el=add('article','',answersSection);add('p',(i+1)+'. '+String.fromCharCode(65+q.correct)+' — '+q.options[q.correct][en?'en':'hi'],el,'answer');add('p',q.explanation[en?'en':'hi'],el);source(q.sourceUrl,q.source,el);});
+      pdfQuestions.forEach((q,i)=>{const el=add('article','',answersSection);add('p',(i+1)+'. '+String.fromCharCode(65+q.correct)+' — '+q.options[q.correct][en?'en':'hi'],el,'answer');add('p',q.explanation[en?'en':'hi'],el);});
     }
     const toolbar=add('div','',doc.body,'toolbar');const status=add('span',en?'Preparing booklet…':'बुकलेट तैयार हो रही है…',toolbar);const btn=doc.createElement('button');btn.textContent=en?'Print / Save as PDF':'प्रिंट / PDF सहेजें';btn.onclick=()=>win.print();btn.disabled=true;toolbar.appendChild(btn);doc.body.prepend(toolbar);
     const featuresList=en?['Competitive exams','Online mock tests','Study material','Current affairs & GK','Previous year papers','Exam updates']:['प्रतियोगी परीक्षाएँ','ऑनलाइन मॉक टेस्ट','अध्ययन सामग्री','करेंट अफेयर्स एवं GK','पूर्व वर्ष के प्रश्नपत्र','परीक्षा अपडेट'];
