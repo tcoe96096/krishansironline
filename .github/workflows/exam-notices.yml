@@ -1,0 +1,46 @@
+name: Official competitive exam notices
+on:
+  schedule:
+    - cron: '40 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/exam-notices.yml'
+      - 'scripts/collect_exam_notices.py'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ksol-exam-notices
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Collect and publish official notice links
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            git checkout --detach --force FETCH_HEAD
+            python3 scripts/collect_exam_notices.py
+            git add public/data/exam-notices.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh official examination notices"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
+      - name: Deploy through existing Pages workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
