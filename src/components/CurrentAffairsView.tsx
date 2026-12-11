@@ -1,3 +1,5 @@
+import { resolvePublicContact } from '../data/publicContact';
+import { getPublishedWebsiteConfig, resolveSiteLogo } from '../services/siteConfigService';
 import automationStatus from '../data/currentAffairsStatus.json';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
@@ -104,8 +106,8 @@ function loadStudyProgress():StudyProgress{
   }catch{return emptyProgress();}
 }
 
-interface CurrentAffairsProps { section?:string; siteLogo?:string|null; onSectionChange?:(section:string)=>void }
-export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteLogo,onSectionChange}) => {
+interface CurrentAffairsProps { section?:string; siteLogo?:string|null; publishedHeader?:Record<string,string>|null; onSectionChange?:(section:string)=>void }
+export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteLogo,publishedHeader,onSectionChange}) => {
   const { language } = useLanguage();
   const en = language === 'en';
   const [progress,setProgress]=useState<StudyProgress>(loadStudyProgress);
@@ -503,7 +505,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     doc.documentElement.lang=en?'en':'hi';
     const style=doc.createElement('style');
     style.textContent=`
-      @page{size:A4;margin:14mm 15mm 32mm}
+      @page{size:A4;margin:36mm 10mm 41mm}
       *{box-sizing:border-box}
       body{font-family:Arial,"Nirmala UI","Noto Sans Devanagari",Mangal,sans-serif;color:#171717;line-height:1.58;font-size:11pt;margin:20px auto;max-width:850px;padding:0 12px}
       h1,h2,h3{overflow-wrap:anywhere;line-height:1.4;break-after:avoid}
@@ -515,31 +517,32 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       p{margin:1mm 0;overflow-wrap:anywhere;orphans:3;widows:3}
       .date{font-size:9pt;color:#555;margin:0 0 1mm}
       .focus{font-size:10.5pt;padding-left:3mm;border-left:2px solid #a89bb8}
-      .notes-brand{display:flex;align-items:center;justify-content:center;gap:3mm;margin:0 0 3mm;padding-bottom:2mm;border-bottom:1px solid #c44708}
-      .notes-brand img{width:17mm;height:17mm;object-fit:contain}
-      .notes-brand strong{font-size:13pt;color:#42116c}
-      .notes-watermark{position:fixed;top:43%;left:50%;transform:translate(-50%,-50%);width:92mm;height:110mm;object-fit:contain;opacity:.075;filter:grayscale(1);pointer-events:none;z-index:0}
+      .notes-brand{display:flex;align-items:center;justify-content:center;gap:5mm;margin:0 0 4mm;padding:3mm 0;border-bottom:2pt solid #c44708;background:white;z-index:2;width:100%}.notes-brand-copy{text-align:center;flex:1}.notes-brand-copy h1{font-size:16pt;margin:1mm 0}.notes-brand-copy .period{margin:0}
+      .notes-brand img{width:24mm;height:24mm;object-fit:contain;flex:none}
+      .notes-brand strong{font-size:19pt;color:#42116c}
+      .notes-watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:190mm;height:270mm;object-fit:contain;opacity:.075;pointer-events:none;z-index:0}
       .notes-content{position:relative;z-index:1}
-      .notes-footer{position:relative;margin-top:5mm;padding:2mm 0 0;border-top:1.5pt solid #42116c;text-align:center;font-size:8pt;line-height:1.35;color:#352045;background:transparent;z-index:2}
+      .notes-footer{position:relative;margin-top:5mm;padding:2mm 0 0;border-top:1.5pt solid #42116c;text-align:center;font-size:10pt;line-height:1.25;color:#352045;background:white;z-index:2;overflow-wrap:anywhere}
       .notes-footer p{margin:.5mm 0}
-      .notes-footer strong{color:#42116c;font-size:10pt}
+      .notes-footer strong{color:#42116c;font-size:13pt}
       .notes-footer a{color:#42116c;text-decoration:none;font-weight:bold}
       .toolbar{display:flex;justify-content:flex-end;margin-bottom:12px}
       .toolbar button{background:#42116c;color:white;border:0;border-radius:6px;padding:10px 16px;cursor:pointer}
-      @media print{body{padding:0;margin:0;max-width:none}.toolbar{display:none}.notes-footer{position:fixed;bottom:-25mm;left:0;right:0;margin:0;min-height:20mm;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+      @media print{body{padding:0;margin:0;max-width:none}.toolbar{display:none}.notes-brand{position:fixed;top:-32mm;left:0;right:0;height:29mm;margin:0;padding:1mm 0}.notes-watermark{top:50%;width:190mm;height:260mm}.notes-footer{position:fixed;bottom:-36mm;left:0;right:0;margin:0;min-height:31mm;padding:2mm 0;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
     `;
     doc.head.appendChild(style);
     const add=(tag:string,value:string,parent:HTMLElement=doc.body,cls='')=>{const el=doc.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.appendChild(el);return el;};
     const period=refined?capsuleStart(today,edition as CapsuleEdition)+' – '+today:calendarDate||(morningEdition?periodLabel(today,'daily',en):date==='recent'?(en?'Last 7 days':'पिछले 7 दिन'):date==='all'?(en?'Selected archive':'चयनित अवधि'):activePeriod?periodLabel(activePeriod,edition,en):'');
     const toolbar=add('div','',doc.body,'toolbar');const button=doc.createElement('button');button.textContent=en?'Print / Save PDF':'प्रिंट / PDF सहेजें';button.onclick=()=>win.print();toolbar.appendChild(button);
     const asset=(path:string)=>new URL(import.meta.env.BASE_URL+path,window.location.origin).href;
-    const watermark=doc.createElement('img');watermark.className='notes-watermark';watermark.src=asset(import.meta.env.PROD?'images/ksol-teacher-optimized.webp':'images/krishan-sir.png');watermark.alt='';watermark.setAttribute('aria-hidden','true');watermark.onerror=()=>{watermark.src=asset('images/krishan-sir.png');watermark.onerror=null;};doc.body.appendChild(watermark);
+    const watermark=doc.createElement('img');watermark.className='notes-watermark';watermark.src=siteLogo||asset(import.meta.env.PROD?'images/ksol-logo-optimized.webp':'images/file_0000000037ec8208af2a0ed280e2faf8.png');watermark.alt='';watermark.setAttribute('aria-hidden','true');watermark.onerror=()=>{watermark.src=asset('images/file_0000000037ec8208af2a0ed280e2faf8.png');watermark.onerror=null;};doc.body.appendChild(watermark);
     const content=add('main','',doc.body,'notes-content');
-    const brand=add('header','',content,'notes-brand');
+    const brand=add('header','',doc.body,'notes-brand');doc.body.insertBefore(brand,content);
     const logo=doc.createElement('img');logo.alt='KSOL';logo.src=siteLogo||asset(import.meta.env.PROD?'images/ksol-logo-optimized.webp':'images/file_0000000037ec8208af2a0ed280e2faf8.png');logo.onerror=()=>{logo.src=asset('images/file_0000000037ec8208af2a0ed280e2faf8.png');logo.onerror=null;};brand.appendChild(logo);
-    add('strong','KRISHAN SIR ONLINE LEARNING',brand);
-    add('h1',en?'Current Affairs – Study Notes':'करेंट अफेयर्स – अध्ययन नोट्स',content);
-    add('p',period,content,'period');
+    const brandCopy=add('div','',brand,'notes-brand-copy');
+    add('strong','KRISHAN SIR ONLINE LEARNING',brandCopy);
+    add('h1',en?'Current Affairs – Study Notes':'करेंट अफेयर्स – अध्ययन नोट्स',brandCopy);
+    add('p',period,brandCopy,'period');
     const groups=categories.filter(c=>c[0]!=='all').map(c=>({label:c[en?1:2],items:printableNotes.filter(item=>item.category===c[0]).sort((a,b)=>b.date.localeCompare(a.date))})).filter(g=>g.items.length);
     let number=0;
     for(const group of groups){
@@ -564,12 +567,17 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     add('strong','KRISHAN SIR ONLINE LEARNING',footer);
     const siteLine=add('p','',footer);const site=doc.createElement('a');site.href='https://krishansir.online/';site.textContent='www.krishansir.online';siteLine.appendChild(site);
     add('p',en?'Free online education · Competitive exams · Mock tests · Study material · Current affairs':'निःशुल्क ऑनलाइन शिक्षा · प्रतियोगी परीक्षाएँ · मॉक टेस्ट · अध्ययन सामग्री · करेंट अफेयर्स',footer);
-    add('p','Krishan Sir  |  +91 98125 34934  |  krishansir.online@gmail.com',footer);
-    add('p',en?'Institutional address: GGHS, Dhanger, District & Tehsil Fatehabad, Haryana, India – 125048':'संस्थागत पता: राजकीय कन्या उच्च विद्यालय, ढांगर, जिला एवं तहसील फतेहाबाद, हरियाणा, भारत – 125048',footer);
+    const contactLine=add('p','',footer),addressLine=add('p','',footer);
+    const setContact=(header?:Record<string,string>|null)=>{const c=resolvePublicContact(header);contactLine.textContent='Krishan Sir  |  '+c.contactPhone+'  |  '+c.contactEmail;addressLine.textContent=(en?'Institutional address: ':'संस्थागत पता: ')+(en?c.contactAddressEn:c.contactAddressHi);};
+    setContact(publishedHeader);
     // Wait for both branding images before enabling browser printing.
     button.disabled=true;
     const ready=(img:HTMLImageElement)=>img.complete?Promise.resolve():new Promise<void>(resolve=>{img.addEventListener('load',()=>resolve(),{once:true});img.addEventListener('error',()=>resolve(),{once:true});});
-    void Promise.all([ready(logo),ready(watermark)]).finally(()=>{button.disabled=false;});
+    void (async()=>{
+      // Refresh the published configuration for every new PDF, even if the page has been open for hours.
+      try{const config=await getPublishedWebsiteConfig();if(config){setContact(config.header);const latestLogo=new URL(resolveSiteLogo(config),window.location.origin).href;logo.src=latestLogo;watermark.src=latestLogo;}}catch{/* Retain the most recently loaded public contact and logo. */}
+      await Promise.all([ready(logo),ready(watermark)]);
+    })().finally(()=>{button.disabled=false;});
     win.focus();
   };
 
