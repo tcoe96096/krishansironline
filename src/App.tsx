@@ -1059,34 +1059,7 @@ const MainApp: React.FC = () => {
               <OriginalWelcomeFrame onNavigate={navigateTo} config={publishedConfig} secondaryHeading />
             ) : null}
 
-                        {/* Home Doubts CTA Banner */}
-{homeSections.doubtDesk !== false && (
-            <section className="py-10 bg-[#36075f] text-white">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-                <div>
-                  <div className="flex items-center gap-2 text-amber-300 text-xs font-bold mb-1">
-                    <MessageSquare className="w-4 h-4" />
-                    <span>{language === 'en' ? 'Student Doubt Desk' : 'विद्यार्थी शंका समाधान केंद्र'}</span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold font-display">
-                    {language === 'en' ? 'Have a Question or Exam Doubt?' : 'क्या आपको किसी पाठ में कोई शंका है?'}
-                  </h3>
-                  <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-xl">
-                    {language === 'en'
-                      ? 'Submit your academic query directly to Krishan Sir and receive personalized guidance for your studies.'
-                      : 'अपना प्रश्न सीधे कृष्ण सर को भेजें और अपनी परीक्षा तैयारी में व्यक्तिगत मार्गदर्शन पाएं।'}
-                  </p>
-                </div>
-                <button
-                  onClick={() => navigateTo('contact')}
-                  className="px-6 py-3 rounded-xl bg-[#c44708] hover:bg-[#a93a05] text-white font-bold text-xs shadow-md transition-colors shrink-0"
-                >
-                  {language === 'en' ? 'Ask Doubt / Contact Now' : 'शंका पूछें / संपर्क करें'}
-                </button>
-              </div>
-            </section>
-
-            )}
+                        
           </div>
         )}
 
