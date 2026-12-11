@@ -197,6 +197,38 @@ function StarterLearningNotes({examId,en}:{examId:string;en:boolean}){
  </section>;
 }
 
+
+type ExamTestSummary={id:string;title:{en?:string;hi?:string};subject:string;chapter:string;target_exam:string;total_marks:number;duration_minutes:number;updated_at:string};
+function PublishedExamTests({examId,en,onNavigate}:{examId:string;en:boolean;onNavigate:(page:string,panel?:string)=>void}){
+ const targets=teacherExamTestTargets('exam:'+examId);
+ const [rows,setRows]=useState<ExamTestSummary[]>([]),[status,setStatus]=useState<'loading'|'ready'|'error'>('loading');
+ useEffect(()=>{
+  let live=true;
+  setStatus('loading');setRows([]);
+  const examTargets=[...teacherExamTestTargets('exam:'+examId)];
+  if(!examTargets.length){setStatus('ready');return;}
+  void(async()=>{try{
+    const {data,error}=await requireSupabase().from('tests').select('id,title,subject,chapter,target_exam,total_marks,duration_minutes,updated_at').eq('is_published',true).eq('audience_type','competitive').in('target_exam',examTargets).order('updated_at',{ascending:false,nullsFirst:false}).order('id',{ascending:true}).limit(30);
+    if(error||!Array.isArray(data))throw Error('Catalogue unavailable');
+    if(live){setRows(data as ExamTestSummary[]);setStatus('ready');}
+  }catch{if(live)setStatus('error');}})();
+  return()=>{live=false;};
+ },[examId]);
+ const root=import.meta.env.BASE_URL.replace(/\/$/,'');
+ const shared=examId.startsWith('ugc-net');
+ return <div className="space-y-2">
+  {shared&&<p className="text-xs text-slate-600">{en?'Shared UGC NET / JRF catalogue — check the subject shown on each test.':'साझा UGC NET / JRF टेस्ट सूची — प्रत्येक टेस्ट का विषय देखें।'}</p>}
+  {status==='loading'?<p role="status" className="sr-only">{en?'Loading published tests':'प्रकाशित टेस्ट लोड हो रहे हैं'}</p>:status==='error'?<p role="alert" className="rounded-lg bg-amber-50 p-2 text-xs text-amber-900">{en?'Test list temporarily unavailable. Open the existing catalogue below.':'टेस्ट सूची अभी उपलब्ध नहीं है। नीचे मौजूदा टेस्ट सूची खोलें।'}</p>:rows.length===0?<p className="rounded-lg bg-violet-50 p-3 text-sm text-slate-600">{en?'No tests published for this examination yet.':'इस परीक्षा के लिए अभी टेस्ट प्रकाशित नहीं हैं।'}</p>:<div className="overflow-hidden rounded-lg border border-violet-100">
+   {rows.map((t,i)=><article key={t.id} className="flex flex-wrap items-center gap-2 border-b border-violet-100 px-3 py-2.5 last:border-b-0 hover:bg-violet-50/50">
+    <span className="shrink-0 rounded-md bg-violet-100 px-2 py-1 text-xs font-bold tabular-nums text-[#4c117e]">{String(i+1).padStart(2,'0')}</span>
+    <div className="min-w-0 flex-1"><h3 className="break-words text-sm font-bold text-[#4c117e]">{(en?t.title?.en:t.title?.hi)||t.title?.en||t.title?.hi||t.id}</h3><p className="mt-0.5 break-words text-xs text-slate-600">{[t.subject,t.chapter].filter(Boolean).join(' · ')}</p><p className="mt-1 text-xs font-medium tabular-nums text-slate-700">{t.total_marks} {en?'marks':'अंक'} · {t.duration_minutes} {en?'min':'मिनट'}</p></div>
+    <a href={root+'/online-tests/?'+new URLSearchParams({exam:t.target_exam,testId:t.id}).toString()} className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-[#a83b08] px-3 text-xs font-bold text-white hover:bg-[#883007] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700">{en?'Start Test':'टेस्ट शुरू करें'}</a>
+   </article>)}
+  </div>}
+  <div className="flex flex-wrap gap-2">{targets.map(target=><button key={target} type="button" onClick={()=>onNavigate('tests',target)} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-violet-200 bg-white px-3 text-xs font-bold text-[#4c117e] hover:bg-violet-50"><Laptop className="h-4 w-4"/>{examTargetLabel(target)} · {en?'All tests':'सभी टेस्ट'}</button>)}</div>
+ </div>;
+}
+
 export function CompetitiveExamPage({examId,language,onNavigate,catalog=EXAM_CATALOG,loading=false,error=false,initialTab='syllabus'}:{initialTab?:Tab;examId:string;language:string;onNavigate:(page:string,panel?:string)=>void;catalog?:readonly PublicExamEntry[];loading?:boolean;error?:boolean}){
   const match=catalog.find(e=>e.id===(examId==='tgt-social-science'?'teacher-recruitment':examId));
   const exam=match??EXAM_CATALOG[0];
@@ -224,7 +256,7 @@ export function CompetitiveExamPage({examId,language,onNavigate,catalog=EXAM_CAT
           {tab==='syllabus'&&!htet&&!exam.topics&&<p className="text-sm text-slate-500">{en?'Syllabus details have not been published yet.':'पाठ्यक्रम का विवरण अभी प्रकाशित नहीं हुआ है।'}</p>}
           {(tab==='syllabus'||tab==='papers'||tab==='updates')&&<OfficialResourcePanel examId={exam.id} tab={tab} en={en}/>}
           {tab==='materials'&&<div className="space-y-3"><StarterLearningNotes examId={exam.id} en={en}/><PublishedCompetitiveNotes key={exam.id} examId={exam.id} en={en}/><button type="button" onClick={()=>onNavigate('materials')} className="min-h-10 rounded-lg bg-[#c44708] px-4 text-sm font-bold text-white">{en?'Open general study library':'सामान्य अध्ययन सामग्री'}</button></div>}
-          {tab==='tests'&&<div className="space-y-3"><p className="text-sm text-slate-600">{en?'Open the published test catalogue filtered to your target examination. Login and existing eligibility rules apply to attempts.':'अपनी लक्षित परीक्षा के प्रकाशित टेस्ट देखें। टेस्ट देने के लिए लॉगिन और मौजूदा पात्रता नियम लागू रहेंगे।'}</p>{exam.id.startsWith('ugc-net')&&<p className="text-xs text-slate-500">{en?'Both UGC NET subjects currently share the UGC NET / JRF catalogue. Use the subject filter to narrow results.':'दोनों UGC NET विषयों की अभी एक ही UGC NET / JRF टेस्ट सूची है। विषय फ़िल्टर से चुनें।'}</p>}{exam.id==='state-pcs'&&<p className="text-xs text-slate-500">{en?'HPSC tests are linked here for Haryana. Separate test categories for other states are not available yet.':'हरियाणा के लिए HPSC टेस्ट यहाँ जुड़े हैं। अन्य राज्यों की अलग टेस्ट श्रेणियाँ अभी उपलब्ध नहीं हैं।'}</p>}<div className="flex flex-wrap gap-2">{teacherExamTestTargets('exam:'+exam.id).map(target=><button key={target} type="button" onClick={()=>onNavigate('tests',target)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#c44708] px-4 text-sm font-bold text-white"><Laptop className="h-4 w-4"/>{examTargetLabel(target)} {en?'Tests':'टेस्ट'}</button>)}</div></div>}
+          {tab==='tests'&&<PublishedExamTests key={exam.id} examId={exam.id} en={en} onNavigate={onNavigate}/>} 
           {tab==='papers'&&htet&&<div className="space-y-3"><p className="text-sm text-slate-600">{en?'Original BSEH papers and answer keys. Open the year below and select Level I (PRT), II (TGT) or III (PGT), then the relevant subject and set. These are official external documents, not online scored tests.':'मूल BSEH प्रश्नपत्र एवं उत्तर कुंजी। वर्ष चुनकर Level I (PRT), II (TGT) या III (PGT), विषय और सेट चुनें। ये बोर्ड के बाहरी दस्तावेज हैं, ऑनलाइन अंकित टेस्ट नहीं।'}</p>{[{year:2024,paper:'https://bseh.org.in/htet-old-question-paper-sample-2024',key:'https://bseh.org.in/answerkeyhtet24new'},{year:2023,paper:'https://bseh.org.in/htet-old-question-paper-sample-2023',key:'https://bseh.org.in/final-answer-key-of-htet-exam-dec-2023'},{year:2022,paper:'https://bseh.org.in/htet-old-question-paper-sample-2022',key:'https://bseh.org.in/final-answer-key-of-htet2022'}].map(row=><article key={row.year} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-violet-100 border-l-4 border-l-[#7734a7] bg-violet-50/30 px-3 py-2.5"><div><h3 className="font-bold text-[#4c117e]">HTET {row.year}</h3><p className="text-xs text-slate-500">{level} · {en?'Official BSEH archive':'बोर्ड के मूल प्रश्नपत्र'}</p></div><div className="flex flex-wrap gap-2"><a href={row.paper} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-lg bg-[#c44708] px-3 text-xs font-bold text-white">{en?'Question papers':'प्रश्नपत्र'}</a><a href={row.key} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-lg border border-sky-200 px-3 text-xs font-bold text-sky-900">{en?'Answer keys':'उत्तर कुंजी'}</a></div></article>)}<a className="inline-flex text-sm font-semibold text-sky-800 underline" href="https://bseh.org.in/htet-old-question-paper" target="_blank" rel="noreferrer">{en?'View BSEH full archive':'बोर्ड का पूरा संग्रह देखें'}</a><p className="text-xs text-slate-500">{en?'Match year, level, subject and paper set before checking answers.':'उत्तर मिलाने से पहले वर्ष, स्तर, विषय और पेपर सेट का मिलान करें।'}</p></div>}
           {((tab==='papers'&&!htet&&!resources[exam.id]?.papers?.length)||tab==='videos')&&<p className="rounded-lg bg-slate-50 p-4 text-sm text-slate-600">{en?'No resources published in this section yet.':'इस सेक्शन में अभी सामग्री प्रकाशित नहीं है।'}</p>}
           {tab==='updates'&&(htet?<div className="space-y-2 text-sm"><p>{level}: {date} · {time}</p><a className="font-semibold text-sky-800 underline" href={OFFICIAL} target="_blank" rel="noreferrer">{en?'BSEH examination schedule':'BSEH परीक्षा कार्यक्रम'}</a></div>:!resources[exam.id]?.updates?.length?<p className="text-sm text-slate-600">{en?'No exam-specific updates published yet.':'अभी परीक्षा-विशेष सूचना प्रकाशित नहीं है।'}</p>:null)}
