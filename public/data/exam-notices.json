@@ -1,5 +1,9 @@
 {
-  "checkedAt": null,
+  "checkedAt": "2026-12-11T16:24:31+00:00",
+  "sources": {
+    "ctet": "success",
+    "ugc-net": "unavailable"
+  },
   "items": [
     {
       "exam": "ctet",
@@ -16,6 +20,15 @@
       "url": "https://ctet.nic.in/press-release-dos-and-donts-for-candidates-for-ctet-dec-2026/",
       "date": "2026-12-06",
       "authority": "CBSE"
+    },
+    {
+      "exam": "ctet",
+      "authority": "CBSE",
+      "url": "https://ctet.nic.in/admit-card-ctet-dec-2026-link2/",
+      "title": "Admit Card: CTET Dec-2026 (link2)",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-11"
     },
     {
       "exam": "ugc-net",
