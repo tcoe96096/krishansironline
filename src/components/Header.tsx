@@ -54,6 +54,8 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
   const mobileExamButton=useRef<HTMLButtonElement>(null);
   const [accountMenuError,setAccountMenuError]=useState('');
   const [headerHiddenOnScroll,setHeaderHiddenOnScroll]=useState(false);
+  const [floatingLanguageExpanded,setFloatingLanguageExpanded]=useState(false);
+  const floatingLanguageRef=useRef<HTMLDivElement>(null);
   const headerRef=useRef<HTMLElement>(null);
   const lastScrollY=useRef(0);
   const accountButton=useRef<HTMLButtonElement>(null);
@@ -157,6 +159,13 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
     </div>;
   };
   const showFloatingLanguage=headerHiddenOnScroll&&!openMenu;
+  useEffect(()=>{if(!showFloatingLanguage)setFloatingLanguageExpanded(false);},[showFloatingLanguage]);
+  useEffect(()=>{
+    if(!floatingLanguageExpanded)return;
+    const dismiss=(event:PointerEvent)=>{if(event.target instanceof Node&&!floatingLanguageRef.current?.contains(event.target))setFloatingLanguageExpanded(false);};
+    document.addEventListener('pointerdown',dismiss);
+    return()=>document.removeEventListener('pointerdown',dismiss);
+  },[floatingLanguageExpanded]);
   return <><header ref={headerRef} onFocusCapture={()=>setHeaderHiddenOnScroll(false)} className={'sticky top-0 z-40 bg-[#36075f] shadow-sm transition-transform duration-[150ms] ease-out motion-reduce:transition-none '+(headerHiddenOnScroll&&!openMenu?'-translate-y-full':'translate-y-0')}>
     <div className="bg-[#210638] px-2 py-0.5 text-center text-[10px] font-semibold leading-4 text-white sm:text-xs">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-1.5"><span className="font-extrabold text-[#ffab55] motion-safe:animate-pulse">{en?'WELCOME FREE ONLINE EDUCATION':'स्वागत है • निःशुल्क ऑनलाइन शिक्षा'}</span><span className="font-semibold text-white">{en?'• Classes 6–12 • Competitive Exams':'• कक्षा 6–12 • प्रतियोगी परीक्षाएँ'}</span></div>
@@ -204,9 +213,17 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
       {mobileMenuOpen&&<div className="grid max-h-[55dvh] grid-cols-2 gap-1.5 overflow-y-auto border-t border-[#6d3499] bg-[#35075f] p-2 lg:hidden">{navLinks.map(item=>item.id==='classes'||item.id==='exams'||item.id==='affairs'||item.id==='about'||item.id==='support'?renderNavSelect(item.id,true):<a key={item.id} href={publicNavHref(item.id)} aria-current={navActive(item.id)?'page':undefined} onClick={event=>handlePublicLink(event,item.id)} className={navClass(item.id)+' justify-start '+(navActive(item.id)?'':'bg-[#481477]')}><item.icon className="h-4 w-4 shrink-0"/>{item.label}</a>)}<a href={facultyEntry} target="_blank" rel="noopener noreferrer" onClick={closeMenus} className="flex min-h-10 items-center gap-2 rounded-md border border-white/50 bg-[#481477] px-2 text-xs font-bold text-white"><GraduationCap className="h-4 w-4"/>{en?'Teacher Portal':'शिक्षक पोर्टल'}</a></div>}
     </nav>
   </header>
-    {/* Keep the compact switch outside the transformed masthead so it stays viewport-fixed. */}
-    <div role="group" aria-label={en?'Select language':'भाषा चुनें'} aria-hidden={!showFloatingLanguage} className={'fixed right-0 top-[max(8px,env(safe-area-inset-top))] z-[39] flex h-7 w-[68px] items-center rounded-l-full rounded-r-none border border-r-0 border-[#d9c5ef] bg-[#f1e9fa]/95 p-[2px] shadow-md backdrop-blur-sm transition-[transform,translate,visibility] duration-300 ease-[cubic-bezier(0.2,0.75,0.25,1)] motion-reduce:transition-none sm:h-[30px] sm:w-[76px] print:hidden [body.exam-mode-active_&]:hidden '+(showFloatingLanguage?'visible translate-x-0':'invisible translate-x-full pointer-events-none')}>
-      {([['hi','हि','हिन्दी'],['en','EN','English']] as const).map(([code,label,fullLabel])=><button key={code} type="button" tabIndex={showFloatingLanguage?0:-1} lang={code} aria-label={fullLabel} aria-pressed={language===code} onClick={()=>{if(language!==code)toggleLanguage();}} className={'flex h-full min-w-0 flex-1 items-center justify-center rounded-full text-xs font-bold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#c44708] '+(language===code?'bg-[#6325a3] text-white':'text-[#6325a3] hover:bg-white')}>{label}</button>)}
+    {/* Clip the moving pill at the screen edge without introducing horizontal page overflow. */}
+    <div className="pointer-events-none fixed right-0 top-[max(8px,env(safe-area-inset-top))] z-[39] w-[68px] overflow-hidden sm:w-[76px] print:hidden [body.exam-mode-active_&]:hidden">
+      <div ref={floatingLanguageRef} role="group" aria-label={en?'Select language':'भाषा चुनें'} aria-hidden={!showFloatingLanguage}
+        onPointerEnter={event=>{if(event.pointerType==='mouse')setFloatingLanguageExpanded(true);}}
+        onPointerLeave={event=>{if(event.pointerType==='mouse'&&!floatingLanguageRef.current?.querySelector(':focus-visible'))setFloatingLanguageExpanded(false);}}
+        onFocusCapture={event=>{if(event.target.matches(':focus-visible'))setFloatingLanguageExpanded(true);}}
+        onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setFloatingLanguageExpanded(false);}}
+        onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();floatingLanguageRef.current?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')?.focus();setFloatingLanguageExpanded(false);}}}
+        className={'flex h-7 w-full items-center rounded-l-full border border-r-0 border-[#d9c5ef] bg-[#f1e9fa]/95 p-[2px] backdrop-blur-sm transition-[transform,translate,visibility] duration-300 ease-[cubic-bezier(0.2,0.75,0.25,1)] motion-reduce:transition-none sm:h-[30px] '+(showFloatingLanguage?'visible pointer-events-auto '+(floatingLanguageExpanded?'translate-x-0':'translate-x-1/2'):'invisible translate-x-full pointer-events-none')}>
+        {([['hi','हि','हिन्दी'],['en','EN','English']] as const).map(([code,label,fullLabel])=><button key={code} type="button" tabIndex={showFloatingLanguage&&(floatingLanguageExpanded||language===code)?0:-1} lang={code} aria-label={fullLabel} aria-pressed={language===code} aria-expanded={language===code?floatingLanguageExpanded:undefined} onClick={()=>{if(language===code){setFloatingLanguageExpanded(true);return;}toggleLanguage();setFloatingLanguageExpanded(false);}} className={'flex h-full min-w-0 flex-1 items-center justify-center rounded-full text-xs font-bold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#ffab55] '+(language===code?'order-first bg-[#6325a3] text-white':'order-last text-[#6325a3] hover:bg-white')}>{label}</button>)}
+      </div>
     </div>
   </>;
 };
