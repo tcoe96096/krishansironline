@@ -2,6 +2,734 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-f34b083d556c533c4889204b",
+    "date": "2026-12-11",
+    "category": "Economy",
+    "title": {
+      "en": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., Niphad, Tal. Niphad, Dist. Nashik – Extension of Period",
+      "hi": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., Niphad, Tal. Niphad, Dist. Nashik – Extension of Period"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64177",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64177"
+    }
+  },
+  {
+    "id": "rbi-en-ced5b7ec735ddc5dddbfc7f7",
+    "date": "2026-12-11",
+    "category": "Economy",
+    "title": {
+      "en": "Government Stock - Auction Results: Cut-off",
+      "hi": "Government Stock - Auction Results: Cut-off"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64178",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64178"
+    }
+  },
+  {
+    "id": "rbi-en-a5e17f22163f722732027900",
+    "date": "2026-12-11",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 10, 2026",
+      "hi": "Money Market Operations as on December 10, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64175",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64175"
+    }
+  },
+  {
+    "id": "rbi-en-7fe6056dca19c2f3f03e28c4",
+    "date": "2026-12-11",
+    "category": "Economy",
+    "title": {
+      "en": "Result of Underwriting Auction conducted on December 11, 2026",
+      "hi": "Result of Underwriting Auction conducted on December 11, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64176",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64176"
+    }
+  },
+  {
+    "id": "pib-2348241",
+    "date": "2026-12-11",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "श्री अश्विनी वैष्णव कल रेल कर्मचारियों को 71वां अति विशिष्ट रेल सेवा पुरस्कार-2026 और उत्कृष्ट प्रदर्शन करने वाले रेलवे जोनों को शील्ड प्रदान करेंगे",
+      "hi": "श्री अश्विनी वैष्णव कल रेल कर्मचारियों को 71वां अति विशिष्ट रेल सेवा पुरस्कार-2026 और उत्कृष्ट प्रदर्शन करने वाले रेलवे जोनों को शील्ड प्रदान करेंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348241",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348241"
+    }
+  },
+  {
+    "id": "pib-2348231",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने श्री प्रणब मुखर्जी की जयंती पर उन्हें श्रद्धांजलि अर्पित की",
+      "hi": "प्रधानमंत्री ने श्री प्रणब मुखर्जी की जयंती पर उन्हें श्रद्धांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348231",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348231"
+    }
+  },
+  {
+    "id": "pib-2348229",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने आत्मविश्वास, साहस और अटूट संकल्प की भावना पर बल देते हुए संस्कृत सुभाषितम् साझा किया",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने आत्मविश्वास, साहस और अटूट संकल्प की भावना पर बल देते हुए संस्कृत सुभाषितम् साझा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348229",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348229"
+    }
+  },
+  {
+    "id": "pib-2348226",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने महाकवि सुब्रमण्यम भारती की जयंती पर उन्हें श्रद्धांजलि अर्पित की",
+      "hi": "प्रधानमंत्री ने महाकवि सुब्रमण्यम भारती की जयंती पर उन्हें श्रद्धांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348226",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348226"
+    }
+  },
+  {
+    "id": "pib-2348223",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने इजरायल के प्रधानमंत्री बनने पर श्री गादी आइजेनकोट को बधाई दी",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने इजरायल के प्रधानमंत्री बनने पर श्री गादी आइजेनकोट को बधाई दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348223",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348223"
+    }
+  },
+  {
+    "id": "pib-2348220",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "National Energy Conservation Day 2026 to be Celebrated on December 14",
+      "hi": "National Energy Conservation Day 2026 to be Celebrated on December 14"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348220",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348220"
+    }
+  },
+  {
+    "id": "pib-2348216",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Successful Conclusion of Special Campaign 6.0 by Department of Personnel & Training",
+      "hi": "Successful Conclusion of Special Campaign 6.0 by Department of Personnel & Training"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348216",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348216"
+    }
+  },
+  {
+    "id": "pib-2348179",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "नए एम्स शोध और नवाचार के प्रमुख केंद्रों के रूप में उभर कर देश के स्वास्थ्य शोध तंत्र को कर रहे हैं मजबूत",
+      "hi": "नए एम्स शोध और नवाचार के प्रमुख केंद्रों के रूप में उभर कर देश के स्वास्थ्य शोध तंत्र को कर रहे हैं मजबूत"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348179",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348179"
+    }
+  },
+  {
+    "id": "pib-2348174",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares Sanskrit Subhashitam emphasizing on confidence, courage and an unwavering spirit of determination",
+      "hi": "Prime Minister shares Sanskrit Subhashitam emphasizing on confidence, courage and an unwavering spirit of determination"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348174",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348174"
+    }
+  },
+  {
+    "id": "pib-2348173",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister pays tribute to Shri Pranab Mukherjee on his birth anniversary",
+      "hi": "Prime Minister pays tribute to Shri Pranab Mukherjee on his birth anniversary"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348173",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348173"
+    }
+  },
+  {
+    "id": "pib-2348170",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister congratulates Mr. Gadi Eisenkot on becoming the Prime Minister of Israel",
+      "hi": "Prime Minister congratulates Mr. Gadi Eisenkot on becoming the Prime Minister of Israel"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348170",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348170"
+    }
+  },
+  {
+    "id": "pib-2348169",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister pays homage to Mahakavi Subramania Bharati on his Jayanti",
+      "hi": "Prime Minister pays homage to Mahakavi Subramania Bharati on his Jayanti"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348169",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348169"
+    }
+  },
+  {
+    "id": "pib-2348156",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने आधुनिक तमिल साहित्य के निर्माता, सुब्रमण्यम भारती जी को उनकी जयंती पर श्रद्धांजलि दी",
+      "hi": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने आधुनिक तमिल साहित्य के निर्माता, सुब्रमण्यम भारती जी को उनकी जयंती पर श्रद्धांजलि दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348156",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348156"
+    }
+  },
+  {
+    "id": "pib-2348154",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah pays tributes to the architect of modern Tamil literature, Subramania Bharathi Ji, on his Jayanti",
+      "hi": "Union Home Minister and Minister of Cooperation Shri Amit Shah pays tributes to the architect of modern Tamil literature, Subramania Bharathi Ji, on his Jayanti"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348154",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348154"
+    }
+  },
+  {
+    "id": "pib-2348153",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Centre and Rajasthan Government Working Together to Accelerate Industrial Development in the State: Commerce and Industry Minister Shri Piyush Goyal",
+      "hi": "Centre and Rajasthan Government Working Together to Accelerate Industrial Development in the State: Commerce and Industry Minister Shri Piyush Goyal"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348153",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348153"
+    }
+  },
+  {
+    "id": "pib-2348149",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Shri Ashwini Vaishnaw to Confer 71st Ati Vishisht Rail Seva Puraskar 2026 on Railway Employees and Shields to Best-Performing Railway Zones Tomorrow",
+      "hi": "Shri Ashwini Vaishnaw to Confer 71st Ati Vishisht Rail Seva Puraskar 2026 on Railway Employees and Shields to Best-Performing Railway Zones Tomorrow"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348149",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348149"
+    }
+  },
+  {
+    "id": "pib-2348130",
+    "date": "2026-12-11",
+    "category": "Education & Science",
+    "title": {
+      "en": "New AIIMS Emerging as Beacons of Research and Innovation, Strengthening India’s Healthcare Research Ecosystem",
+      "hi": "New AIIMS Emerging as Beacons of Research and Innovation, Strengthening India’s Healthcare Research Ecosystem"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348130",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348130"
+    }
+  },
+  {
+    "id": "pib-2348129",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "भारत-चेक गणराज्य संयुक्त वक्तव्य",
+      "hi": "भारत-चेक गणराज्य संयुक्त वक्तव्य"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348129",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348129"
+    }
+  },
+  {
+    "id": "pib-2348128",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी की चेक गणराज्य के प्रधानमंत्री से मुलाकात",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी की चेक गणराज्य के प्रधानमंत्री से मुलाकात"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348128",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348128"
+    }
+  },
+  {
+    "id": "pib-2348127",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "भारत में “माइस”(MICE) पर्यटन",
+      "hi": "भारत में “माइस”(MICE) पर्यटन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348127",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348127"
+    }
+  },
+  {
+    "id": "pib-2348125",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "MICE Tourism in India",
+      "hi": "MICE Tourism in India"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348125",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348125"
+    }
+  },
+  {
+    "id": "pib-2348124",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री की चेक गणराज्य की यात्रा के दौरान प्राप्‍त उपलब्धियों की सूची",
+      "hi": "प्रधानमंत्री की चेक गणराज्य की यात्रा के दौरान प्राप्‍त उपलब्धियों की सूची"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348124",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348124"
+    }
+  },
+  {
+    "id": "pib-2348115",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister meets with Prime Minister of the Czech Republic",
+      "hi": "Prime Minister meets with Prime Minister of the Czech Republic"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348115",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348115"
+    }
+  },
+  {
+    "id": "pib-2348114",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "India-Czech Republic Joint Statement",
+      "hi": "India-Czech Republic Joint Statement"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348114",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348114"
+    }
+  },
+  {
     "id": "pib-2348113",
     "date": "2026-12-11",
     "category": "National",
@@ -77,6 +805,266 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348111"
+    }
+  },
+  {
+    "id": "air-en-f7d6b839df7bb25634c2029b",
+    "date": "2026-12-11",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "President confers Shilp Guru and National Handicrafts Awards 2025",
+      "hi": "President confers Shilp Guru and National Handicrafts Awards 2025"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-confers-shilp-guru-and-national-handicrafts-awards-2025/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-confers-shilp-guru-and-national-handicrafts-awards-2025/"
+    }
+  },
+  {
+    "id": "air-en-e8af8840ab006cd9d2c3413b",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Thai PM survives no-confidence vote",
+      "hi": "Thai PM survives no-confidence vote"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/thai-pm-survives-no-confidence-vote/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/thai-pm-survives-no-confidence-vote/"
+    }
+  },
+  {
+    "id": "air-en-db711d9ff4cbedd8408dee2c",
+    "date": "2026-12-11",
+    "category": "International",
+    "title": {
+      "en": "32 mins ago | International 62 India condemns Pakistan at UNSC for blocking Afghanistan’s access to international ports",
+      "hi": "32 mins ago | International 62 India condemns Pakistan at UNSC for blocking Afghanistan’s access to international ports"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-condemns-pakistan-at-unsc-for-blocking-afghanistans-access-to-international-ports/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-condemns-pakistan-at-unsc-for-blocking-afghanistans-access-to-international-ports/"
+    }
+  },
+  {
+    "id": "air-en-d042ccf661ff79ae12532523",
+    "date": "2026-12-11",
+    "category": "International",
+    "title": {
+      "en": "18 mins ago | International 136 Cyclone Kaani to weaken by tomorrow; over 5,600 evacuated in Maldives",
+      "hi": "18 mins ago | International 136 Cyclone Kaani to weaken by tomorrow; over 5,600 evacuated in Maldives"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/cyclone-kaani-to-weaken-by-tomorrow-over-5600-evacuated-in-maldives/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/cyclone-kaani-to-weaken-by-tomorrow-over-5600-evacuated-in-maldives/"
+    }
+  },
+  {
+    "id": "air-en-b010189d4b9b4b4c7555f342",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "India’s port capacity rises to 2,818 million tonnes in 2025-26: Union Minister Sarbananda Sonowal",
+      "hi": "India’s port capacity rises to 2,818 million tonnes in 2025-26: Union Minister Sarbananda Sonowal"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indias-port-capacity-rises-to-2818-million-tonnes-in-2025-26-union-minister-sarbananda-sonowal/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indias-port-capacity-rises-to-2818-million-tonnes-in-2025-26-union-minister-sarbananda-sonowal/"
+    }
+  },
+  {
+    "id": "air-en-7d2a2cda39f225a11c38325d",
+    "date": "2026-12-11",
+    "category": "Economy",
+    "title": {
+      "en": "Infrastructure development key to trade, industrial growth and employment: Transport Minister",
+      "hi": "Infrastructure development key to trade, industrial growth and employment: Transport Minister"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/infrastructure-development-key-to-trade-industrial-growth-and-employment-transport-minister/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/infrastructure-development-key-to-trade-industrial-growth-and-employment-transport-minister/"
+    }
+  },
+  {
+    "id": "air-en-7555a48f6a00d6a1284aaee6",
+    "date": "2026-12-11",
+    "category": "International",
+    "title": {
+      "en": "5 hours ago | International 179 PM Modi to arrive in Canada today on two-day official visit",
+      "hi": "5 hours ago | International 179 PM Modi to arrive in Canada today on two-day official visit"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-arrive-in-canada-today-on-two-day-official-visit/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-arrive-in-canada-today-on-two-day-official-visit/"
+    }
+  },
+  {
+    "id": "air-en-63288ab7bc5cc8e7e878b2a6",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Uzbekistan’s Javokhir Sindarov crowned new World Chess Champion 7 hours ago 210",
+      "hi": "Uzbekistan’s Javokhir Sindarov crowned new World Chess Champion 7 hours ago 210"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/uzbekistans-javokhir-sindarov-crowned-new-world-chess-champion/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/uzbekistans-javokhir-sindarov-crowned-new-world-chess-champion/"
+    }
+  },
+  {
+    "id": "air-en-2712a04946c4bbeea89d6bef",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "8th Khelo India Youth Games to begin in Hyderabad today 52 mins ago 26",
+      "hi": "8th Khelo India Youth Games to begin in Hyderabad today 52 mins ago 26"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/8th-khelo-india-youth-games-to-begin-in-hyderabad-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/8th-khelo-india-youth-games-to-begin-in-hyderabad-today/"
+    }
+  },
+  {
+    "id": "air-en-038508c76f39b1b193d1aa04",
+    "date": "2026-12-11",
+    "category": "Sports",
+    "title": {
+      "en": "India clinches seventh SABA Championship title with 121-64 win over Bhutan 3 mins ago 4",
+      "hi": "India clinches seventh SABA Championship title with 121-64 win over Bhutan 3 mins ago 4"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-clinches-seventh-saba-championship-title-with-121-64-win-over-bhutan/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-clinches-seventh-saba-championship-title-with-121-64-win-over-bhutan/"
     }
   },
   {
@@ -337,6 +1325,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64174"
+    }
+  },
+  {
+    "id": "pib-2348126",
+    "date": "2026-12-10",
+    "category": "National",
+    "title": {
+      "en": "भारत में गरीबी कम करने में खाद्य सुरक्षा और उपभोक्ता संरक्षण महत्वपूर्ण भूमिका निभाते हैं: श्री प्रल्हाद जोशी",
+      "hi": "भारत में गरीबी कम करने में खाद्य सुरक्षा और उपभोक्ता संरक्षण महत्वपूर्ण भूमिका निभाते हैं: श्री प्रल्हाद जोशी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348126",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348126"
+    }
+  },
+  {
+    "id": "pib-2348117",
+    "date": "2026-12-10",
+    "category": "National",
+    "title": {
+      "en": "वस्त्र मंत्रालय के विकास आयुक्त (हस्तशिल्प) ने एआईएसीए के सहयोग से ‘क्राफ्टकथा 2.0’ का आयोजन किया",
+      "hi": "वस्त्र मंत्रालय के विकास आयुक्त (हस्तशिल्प) ने एआईएसीए के सहयोग से ‘क्राफ्टकथा 2.0’ का आयोजन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348117",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348117"
+    }
+  },
+  {
+    "id": "pib-2348116",
+    "date": "2026-12-10",
+    "category": "National",
+    "title": {
+      "en": "मैसेजिंग ऐप प्रदाताओं को सिम बाइंडिंग का चरणबद्ध कार्यान्वयन सुनिश्चित करने के निर्देश",
+      "hi": "मैसेजिंग ऐप प्रदाताओं को सिम बाइंडिंग का चरणबद्ध कार्यान्वयन सुनिश्चित करने के निर्देश"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348116",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348116"
     }
   },
   {
