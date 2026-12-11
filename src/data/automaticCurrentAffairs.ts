@@ -392,6 +392,396 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2348645",
+    "date": "2026-12-11",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Scheme for Residential Education for Students in High Schools in Targeted Areas (SHRESHTA)",
+      "hi": "Scheme for Residential Education for Students in High Schools in Targeted Areas (SHRESHTA)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348645",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348645"
+    }
+  },
+  {
+    "id": "pib-2348644",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "DRI seizes 4.95 kg 24-carat gold in eight capsules and two additional wax pouches at Mumbai",
+      "hi": "DRI seizes 4.95 kg 24-carat gold in eight capsules and two additional wax pouches at Mumbai"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348644",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348644"
+    }
+  },
+  {
+    "id": "pib-2348643",
+    "date": "2026-12-11",
+    "category": "International",
+    "title": {
+      "en": "DRI seizes nearly 10 kg foreign-origin gold in capsules and gold bars forms in two separate cases at Chennai airport; 13 held",
+      "hi": "DRI seizes nearly 10 kg foreign-origin gold in capsules and gold bars forms in two separate cases at Chennai airport; 13 held"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348643",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348643"
+    }
+  },
+  {
+    "id": "pib-2348641",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "DRI seizes 3.5 kg gold in wax form at Mumbai; four arrested",
+      "hi": "DRI seizes 3.5 kg gold in wax form at Mumbai; four arrested"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348641",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348641"
+    }
+  },
+  {
+    "id": "pib-2348640",
+    "date": "2026-12-11",
+    "category": "International",
+    "title": {
+      "en": "DRI seizes 48 foreign-origin gold bars of 5.6 kg at IGI Airport; two arrested",
+      "hi": "DRI seizes 48 foreign-origin gold bars of 5.6 kg at IGI Airport; two arrested"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348640",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348640"
+    }
+  },
+  {
+    "id": "pib-2348636",
+    "date": "2026-12-11",
+    "category": "Government Schemes",
+    "title": {
+      "en": "National Action for Mechanised Sanitation Ecosystem (NAMASTE) Scheme",
+      "hi": "National Action for Mechanised Sanitation Ecosystem (NAMASTE) Scheme"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348636",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348636"
+    }
+  },
+  {
+    "id": "pib-2348635",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Legislative Department Observes ‘Nasha Mukt Sankalp Diwas’",
+      "hi": "Legislative Department Observes ‘Nasha Mukt Sankalp Diwas’"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348635",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348635"
+    }
+  },
+  {
+    "id": "pib-2348634",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Bharatiya Bhasha Utsav 2026 celebrated at National Bal Bhavan, New Delhi",
+      "hi": "Bharatiya Bhasha Utsav 2026 celebrated at National Bal Bhavan, New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348634",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348634"
+    }
+  },
+  {
+    "id": "pib-2348632",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "PM Modi Urges Young Athletes to Compete with Courage and Sportsmanship as Khelo India Youth Games 2026 Begin in Hyderabad",
+      "hi": "PM Modi Urges Young Athletes to Compete with Courage and Sportsmanship as Khelo India Youth Games 2026 Begin in Hyderabad"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348632",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348632"
+    }
+  },
+  {
+    "id": "pib-2348630",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "रक्षा सचिव राजेश कुमार सिंह ने अखिल भारतीय डीएडी प्रश्नोत्तरी प्रतियोगिता 2026 के फाइनल समारोह में भाग लिया",
+      "hi": "रक्षा सचिव राजेश कुमार सिंह ने अखिल भारतीय डीएडी प्रश्नोत्तरी प्रतियोगिता 2026 के फाइनल समारोह में भाग लिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348630",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348630"
+    }
+  },
+  {
+    "id": "pib-2348629",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Nasha Mukt Bharat Abhiyaan (NMBA)",
+      "hi": "Nasha Mukt Bharat Abhiyaan (NMBA)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348629",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348629"
+    }
+  },
+  {
+    "id": "pib-2348609",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "डीआरआई ने पूर्वोत्तर के दो अभियानों में 22 किलोग्राम से अधिक नशीली दवाएं जब्त कीं; तीन लोग गिरफ्तार किये गये",
+      "hi": "डीआरआई ने पूर्वोत्तर के दो अभियानों में 22 किलोग्राम से अधिक नशीली दवाएं जब्त कीं; तीन लोग गिरफ्तार किये गये"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348609",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348609"
+    }
+  },
+  {
+    "id": "pib-2348608",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "सीएक्यूएम ने गाजियाबाद और हापुड़ में विंटर एक्शन प्लान के क्रियान्वयन की समीक्षा की; प्रदूषण नियंत्रण के लिए ठोस प्रगति सुनिश्चित करने के निर्देश दिए",
+      "hi": "सीएक्यूएम ने गाजियाबाद और हापुड़ में विंटर एक्शन प्लान के क्रियान्वयन की समीक्षा की; प्रदूषण नियंत्रण के लिए ठोस प्रगति सुनिश्चित करने के निर्देश दिए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348608",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348608"
+    }
+  },
+  {
+    "id": "pib-2348605",
+    "date": "2026-12-11",
+    "category": "Economy",
+    "title": {
+      "en": "National Commissions, Finance and Development",
+      "hi": "National Commissions, Finance and Development"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348605",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348605"
+    }
+  },
+  {
+    "id": "pib-2348589",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "भारतीय सेना ने ‘इनो-योद्धा 2026-27’ के दौरान सैनिकों द्वारा विकसित नवाचारों का प्रदर्शन किया",
+      "hi": "भारतीय सेना ने ‘इनो-योद्धा 2026-27’ के दौरान सैनिकों द्वारा विकसित नवाचारों का प्रदर्शन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348589",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348589"
+    }
+  },
+  {
     "id": "pib-2348586",
     "date": "2026-12-11",
     "category": "National",
@@ -3362,6 +3752,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-90768f21d0145c1a36437009",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Dense Fog conditions predicted over Northern and Northeastern states",
+      "hi": "Dense Fog conditions predicted over Northern and Northeastern states"
+    },
+    "summary": {
+      "en": "Official source excerpt: The India Meteorological Department (IMD) has forecast cold day conditions over Himachal Pradesh and Uttarakhand tomorrow.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/dense-fog-conditions-predicted-over-northern-and-northeastern-states/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/dense-fog-conditions-predicted-over-northern-and-northeastern-states/"
+    }
+  },
+  {
     "id": "air-en-7d2a2cda39f225a11c38325d",
     "date": "2026-12-11",
     "category": "Economy",
@@ -3492,6 +3908,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-551569e02b5e7db3a2257efd",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Khelo India Youth Games 2026 begins with grand ceremony in Hyderabad",
+      "hi": "Khelo India Youth Games 2026 begins with grand ceremony in Hyderabad"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Khelo India Youth Games 2026 kicked off at the Lal Bahadur Shastri Stadium today in Hyderabad.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/khelo-india-youth-games-2026-begins-with-grand-ceremony-in-hyderabad/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/khelo-india-youth-games-2026-begins-with-grand-ceremony-in-hyderabad/"
+    }
+  },
+  {
+    "id": "air-en-53a3a614ab0b4e8e6a3ff413",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "HM Amit Shah says govt will eradicate drug cartels from India by Dec 2029",
+      "hi": "HM Amit Shah says govt will eradicate drug cartels from India by Dec 2029"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Home Minister Amit Shah today said that the Government will eradicate every drug cartel from India by 31st of December 2029.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/hm-amit-shah-says-govt-will-eradicate-drug-cartels-from-india-by-dec-2029/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/hm-amit-shah-says-govt-will-eradicate-drug-cartels-from-india-by-dec-2029/"
+    }
+  },
+  {
+    "id": "air-en-52c0696686d8a14924322632",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Cyclone Kanni weakens; Maldives to resume suspended flights gradually",
+      "hi": "Cyclone Kanni weakens; Maldives to resume suspended flights gradually"
+    },
+    "summary": {
+      "en": "Official source excerpt: Cyclone Kaani, which recently passed directly over the Maldives, has now moved away from the island nation.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/cyclone-kanni-weakens-maldives-to-resume-suspended-flights-gradually/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/cyclone-kanni-weakens-maldives-to-resume-suspended-flights-gradually/"
+    }
+  },
+  {
     "id": "air-en-3fb644b4be09f24944ac0375",
     "date": "2026-12-11",
     "category": "National",
@@ -3619,6 +4113,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-clinches-seventh-saba-championship-title-with-121-64-win-over-bhutan/"
+    }
+  },
+  {
+    "id": "air-en-00d6b7f17886d7a75b87a5ce",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "Five more states ratify legislation related to Women’s reservation and delimitation",
+      "hi": "Five more states ratify legislation related to Women’s reservation and delimitation"
+    },
+    "summary": {
+      "en": "Official source excerpt: Delhi Legislative Assembly today ratified the Constitution (132nd Amendment) Bill, 2026 related to women’s reservation and delimitation of constituencies through voice vote.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/fivemore-states-ratify-legislation-related-to-womens-reservation-and-delimitation/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/fivemore-states-ratify-legislation-related-to-womens-reservation-and-delimitation/"
     }
   },
   {
