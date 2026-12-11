@@ -37,12 +37,18 @@ import {
   LogOut,
   KeyRound,
   BarChart3,
-  X
+  X,
+  GraduationCap,
+  BookOpen,
+  Play,
+  Trophy
 } from 'lucide-react';
 
 
 const ACTIVE_TEST_SESSION_KEY = 'krishan_sir_active_test_session';
 const isHtetMissionTest = (test: OnlineTest) => test.audienceType==='competitive' && String(test.targetExam||'').toUpperCase()==='HTET' && String(test.chapter||'').startsWith('HTET Mission Success 2026');
+type CatalogueTest = OnlineTest & { updatedAt?: string };
+const newestTime = (test: CatalogueTest) => Date.parse(test.updatedAt || '') || 0;
 const EMPTY_TEST: OnlineTest = {
   id: '',
   title: { en: 'Select a published test', hi: 'प्रकाशित टेस्ट चुनें' },
@@ -166,7 +172,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     };
   }, []);
 
-  const [databaseTests, setDatabaseTests] = useState<OnlineTest[]>([]);
+  const [databaseTests, setDatabaseTests] = useState<CatalogueTest[]>([]);
   const [isOnline, setIsOnline] = useState<boolean>(() => typeof navigator === 'undefined' ? true : navigator.onLine);
   const [testSearch, setTestSearch] = useState('');
   const [dismissedLink, setDismissedLink] = useState<string | undefined>();
@@ -175,8 +181,12 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const [testClassFilter, setTestClassFilter] = useState(initialClassFilter || 'all');
   const [catalogueScope, setCatalogueScope] = useState<'my' | 'all'>('all');
   const [testChapterFilter, setTestChapterFilter] = useState('all');
-  const [catalogueSort, setCatalogueSort] = useState('priority');
-  const [cataloguePage, setCataloguePage] = useState(1);
+  const [catalogueSort, setCatalogueSort] = useState('latest');
+  const [schoolPage, setSchoolPage] = useState(1);
+  const [competitivePage, setCompetitivePage] = useState(1);
+  const [mobileCatalogue, setMobileCatalogue] = useState<'competitive'|'school'>('competitive');
+  const [schoolGroup, setSchoolGroup] = useState('all');
+  const [competitiveGroup, setCompetitiveGroup] = useState('all');
   const [catalogueRetry, setCatalogueRetry] = useState(0);
   const cataloguePageSize = 12;
   const catalogueEn = language === 'en';
@@ -213,29 +223,30 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     if (catalogueSort === 'duration') return a.durationMinutes - b.durationMinutes;
     if (catalogueSort === 'marks') return b.totalMarks - a.totalMarks;
     if (catalogueSort === 'title') return (catalogueEn ? a.title.en : a.title.hi).localeCompare(catalogueEn ? b.title.en : b.title.hi, catalogueEn ? 'en' : 'hi');
-    if(catalogueSort==='priority')return Number(b.audienceType==='competitive')-Number(a.audienceType==='competitive');
+    if(catalogueSort==='latest')return newestTime(b)-newestTime(a)||a.id.localeCompare(b.id);
     return String(a.classLevel).localeCompare(String(b.classLevel), undefined, { numeric: true });
   });
   const testClassOptions = [...new Set(catalogueBase.map(catalogueGroup))].sort((a, b) => Number(b.startsWith('Exam: '))-Number(a.startsWith('Exam: ')) || a.localeCompare(b, undefined, { numeric: true }));
   const testSubjectOptions = [...new Set(classTests.map(test => test.subject))].sort();
   const testChapterOptions = [...new Set(subjectTests.map(test => test.chapter).filter(Boolean))].sort();
-  const cataloguePageCount = Math.max(1, Math.ceil(filteredTests.length / cataloguePageSize));
-  const effectiveCataloguePage = Math.min(cataloguePage, cataloguePageCount);
-  const pageTests = filteredTests.slice((effectiveCataloguePage - 1) * cataloguePageSize, effectiveCataloguePage * cataloguePageSize);
+  const competitiveTests = filteredTests.filter(test=>test.audienceType==='competitive');
+  const schoolTests = filteredTests.filter(test=>test.audienceType!=='competitive');
+  const resetPages = () => { setCompetitivePage(1); setSchoolPage(1); };
+  const resetGroups = () => { setCompetitiveGroup('all'); setSchoolGroup('all'); resetPages(); };
   const resetCatalogueFilters = () => {
     setTestSearch(''); setTestClassFilter('all'); setTestSubjectFilter('all');
-    setTestChapterFilter('all'); setCatalogueSort('priority'); setCataloguePage(1);
+    setTestChapterFilter('all'); setCatalogueSort('latest'); resetGroups();
   };
   useEffect(() => {
     setTestClassFilter(initialClassFilter || 'all');
-    setTestSubjectFilter('all'); setTestChapterFilter('all'); setCataloguePage(1);
+    setTestSubjectFilter('all'); setTestChapterFilter('all'); resetGroups();
     setCatalogueScope('all');
   }, [initialClassFilter]);
   useEffect(() => {
-    setTestSubjectFilter('all'); setTestChapterFilter('all'); setCataloguePage(1);
+    setTestSubjectFilter('all'); setTestChapterFilter('all'); resetGroups();
   }, [user?.id, profile?.class_level]);
   useEffect(() => {
-    setCataloguePage(1);
+    resetGroups();
   }, [testSearch, effectiveClassFilter, testSubjectFilter, testChapterFilter, catalogueSort, catalogueScope]);
   // Browser storage is a recovery aid only; the authenticated profile and database attempt remain authoritative.
   const [restoredSession, setRestoredSession] = useState<PersistedTestSession | null>(() => readPersistedTestSession());
@@ -402,8 +413,9 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
         setCatalogueLoading(true);
         setCatalogueError('');
         const rows = await getPublishedTests();
-        const mapped: OnlineTest[] = rows.map((test: PublishedTest) => ({
+        const mapped: CatalogueTest[] = rows.map((test: PublishedTest) => ({
           id: test.id,
+          updatedAt: test.updated_at,
           title: test.title,
           classLevel: (test.class_level||'competitive') as OnlineTest['classLevel'],
           audienceType:test.audience_type||'school',targetExam:test.target_exam,
@@ -1167,14 +1179,42 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
             <select value={testSubjectFilter} onChange={event => { setTestSubjectFilter(event.target.value); setTestChapterFilter('all'); }} aria-label={catalogueEn ? 'Filter by subject' : 'विषय फ़िल्टर'} className="h-11 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-700"><option value="all">{catalogueEn ? 'All Subjects' : 'सभी विषय'}</option>{testSubjectOptions.map(subject => <option key={subject} value={subject}>{subject}</option>)}</select>
             <select value={testChapterFilter} onChange={event => setTestChapterFilter(event.target.value)} aria-label={catalogueEn ? 'Filter by chapter' : 'अध्याय फ़िल्टर'} className="h-11 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-700"><option value="all">{catalogueEn ? 'All Chapters' : 'सभी अध्याय'}</option>{testChapterOptions.map(chapter => <option key={chapter} value={chapter}>{chapter}</option>)}</select>
             <select value={catalogueSort} onChange={event => setCatalogueSort(event.target.value)} aria-label={catalogueEn ? 'Sort tests' : 'टेस्ट क्रम'} className="h-11 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-700">
-              <option value="priority">{catalogueEn ? 'Competitive exams first' : 'प्रतियोगी परीक्षाएँ पहले'}</option><option value="class">{catalogueEn ? 'Sort: Class' : 'क्रम: कक्षा'}</option><option value="title">{catalogueEn ? 'Sort: Title' : 'क्रम: शीर्षक'}</option><option value="duration">{catalogueEn ? 'Shortest first' : 'कम समय पहले'}</option><option value="marks">{catalogueEn ? 'Highest marks' : 'अधिक अंक पहले'}</option>
+              <option value="latest">{catalogueEn ? 'Newest first' : 'नवीनतम पहले'}</option><option value="class">{catalogueEn ? 'Sort: Class' : 'क्रम: कक्षा'}</option><option value="title">{catalogueEn ? 'Sort: Title' : 'क्रम: शीर्षक'}</option><option value="duration">{catalogueEn ? 'Shortest first' : 'कम समय पहले'}</option><option value="marks">{catalogueEn ? 'Highest marks' : 'अधिक अंक पहले'}</option>
             </select>
           </div>
           {catalogueActionMessage && <p role="alert" className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-900">{catalogueActionMessage}</p>}
-          <div className={'grid grid-cols-1 gap-3 '+(focusedTestId?'max-w-xl':'sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4')}>
-            {pageTests.map((test) => {
+          {!focusedTestId && <div className="mb-2 flex rounded-lg bg-violet-100 p-1 lg:hidden" role="group" aria-label={catalogueEn?'Exam category':'परीक्षा श्रेणी'}>
+            {(['competitive','school'] as const).map(kind=><button key={kind} type="button" aria-pressed={mobileCatalogue===kind} onClick={()=>setMobileCatalogue(kind)} className={'flex-1 rounded-md px-2 py-2 text-xs font-bold '+(mobileCatalogue===kind?'bg-violet-900 text-white shadow-sm':'text-violet-900')}>{kind==='competitive'?(catalogueEn?'Competitive':'प्रतियोगी परीक्षा'):(catalogueEn?'School':'स्कूल टेस्ट')}</button>)}
+          </div>}
+          <div className={'grid min-w-0 items-stretch gap-3 '+(focusedTestId?'grid-cols-1':'grid-cols-1 lg:grid-cols-2')}>
+          {(['competitive','school'] as const).map(kind=>{
+            const competitive=kind==='competitive';
+            const source=competitive?competitiveTests:schoolTests;
+            const group=competitive?competitiveGroup:schoolGroup;
+            const options=[...new Set(source.map(catalogueGroup))];
+            const rows=source.filter(test=>focusedTestId||group==='all'||catalogueGroup(test)===group);
+            const pageCount=Math.max(1,Math.ceil(rows.length/cataloguePageSize));
+            const page=Math.min(competitive?competitivePage:schoolPage,pageCount);
+            const setPage=competitive?setCompetitivePage:setSchoolPage;
+            const pageRows=rows.slice((page-1)*cataloguePageSize,page*cataloguePageSize);
+            if(focusedTestId&&!rows.length)return null;
+            return <section key={kind} aria-label={competitive?(catalogueEn?'Competitive exams':'प्रतियोगी परीक्षाएँ'):(catalogueEn?'School tests':'स्कूल टेस्ट')} className={'min-w-0 overflow-hidden rounded-xl border bg-white flex-col '+(competitive?'border-violet-200 ':'border-orange-200 ')+(focusedTestId||mobileCatalogue===kind?'flex':'hidden lg:flex')}>
+              <header className={'flex items-center gap-3 px-3 py-2.5 text-white shadow-sm '+(competitive?'bg-gradient-to-r from-violet-950 via-purple-900 to-violet-700':'bg-gradient-to-r from-orange-900 via-orange-700 to-orange-600')}>
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/15 shadow-[0_4px_0_rgba(0,0,0,.24),inset_0_1px_2px_rgba(255,255,255,.35)]">{competitive?<Trophy className="h-6 w-6 text-amber-200" aria-hidden="true"/>:<BookOpen className="h-6 w-6 text-orange-100" aria-hidden="true"/>}</div>
+                <div className="min-w-0 flex-1"><h2 className="text-sm font-extrabold sm:text-base">{competitive?(catalogueEn?'Competitive Exams':'प्रतियोगी परीक्षाएँ'):(catalogueEn?'School Tests':'स्कूल टेस्ट')}</h2><p className="text-[11px] text-white/85">{catalogueEn?'Digital exam studio':'डिजिटल परीक्षा स्टूडियो'}</p></div>
+                <span className="text-xs font-bold tabular-nums">{rows.length} {catalogueEn?'tests':'टेस्ट'}</span>
+              </header>
+              {!focusedTestId && <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-3 py-2">
+                <select aria-label={competitive?(catalogueEn?'Competitive exam filter':'प्रतियोगी परीक्षा फ़िल्टर'):(catalogueEn?'School class filter':'स्कूल कक्षा फ़िल्टर')} value={group} onChange={e=>{(competitive?setCompetitiveGroup:setSchoolGroup)(e.target.value);setPage(1);}} className="min-w-0 max-w-[70%] rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700"><option value="all">{competitive?(catalogueEn?'All exams':'सभी परीक्षाएँ'):(catalogueEn?'All classes':'सभी कक्षाएँ')}</option>{options.map(option=><option key={option} value={option}>{competitive?examTargetLabel(option.slice(6)):(catalogueEn?'Class ':'कक्षा ')+option}</option>)}</select>
+                <span className="whitespace-nowrap text-[11px] text-slate-500">{catalogueSort==='latest'?(catalogueEn?'Newest first ↓':'नवीनतम पहले ↓'):(catalogueEn?'Filtered list':'चयनित सूची')}</span>
+              </div>}
+              <div className="min-h-0 flex-1 divide-y divide-slate-100 lg:max-h-[70vh] lg:overflow-y-auto">
+              {!catalogueLoading&&!rows.length&&<p className="px-3 py-6 text-center text-xs text-slate-500">{catalogueEn?'No matching tests':'कोई टेस्ट उपलब्ध नहीं'}</p>}
+              {pageRows.map((test) => {
               const isSelected = selectedTest.id === test.id;
               const missionTest = isHtetMissionTest(test);
+              const age=Date.now()-newestTime(test);
+              const fresh=newestTime(test)>0&&age>=0&&age<7*86400000;
               const needsRegistration = !user || !profile;
               const eligible = needsRegistration || eligibleForTest(test);
               const starting = !!user && ((catalogueStartIntent?.owner === user.id && catalogueStartIntent.testId === test.id) || (submissionStatus.loading && isSelected));
@@ -1191,21 +1231,22 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               const date = sortedAttempts[0]?.submitted_at || sortedAttempts[0]?.started_at;
               const score = (row:TestAttempt) => row.score===null || row.total_marks===null ? '—' : row.score+'/'+row.total_marks;
               return (
-                <article key={test.id} className={'relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-white shadow-sm transition hover:shadow-md '+(missionTest?'border-red-200 hover:border-red-500':'border-slate-200 hover:border-sky-400')}>
-                  {missionTest&&<div className="bg-gradient-to-br from-red-950 via-red-700 to-orange-600 px-3 py-3 text-white"><p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-100">Mega Free Test Series</p><h2 className="text-base font-black">HTET Mission Success 2026</h2><p className="text-xs font-semibold text-amber-100">PRT · TGT · PGT</p></div>}
+                <article key={test.id} className="relative min-w-0 bg-white px-2 py-1.5 transition-colors hover:bg-violet-50/40">
                   <button type="button"
                     aria-label={(catalogueEn ? test.title.en : test.title.hi) + ' — ' + actionLabel}
                     onClick={() => openCatalogueStart(test)}
                     disabled={authLoading || profileLoading || submissionStatus.loading || catalogueLoading || !!catalogueError || !!catalogueStartIntent || !canStart}
-                    className="group flex flex-1 w-full min-w-0 flex-col rounded-xl p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed">
+                    className="group flex w-full min-w-0 items-start gap-2 p-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600 disabled:cursor-not-allowed">
+                  <span className={'mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white shadow-[0_3px_0_rgba(0,0,0,.2),inset_0_1px_2px_rgba(255,255,255,.4)] '+(competitive?'bg-gradient-to-br from-violet-500 to-violet-900':'bg-gradient-to-br from-orange-400 to-orange-700')}>{competitive?<GraduationCap className="h-5 w-5" aria-hidden="true"/>:<BookOpen className="h-5 w-5" aria-hidden="true"/>}</span>
+                  <div className="min-w-0 flex-1">
                   <div className="flex min-w-0 items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <span className={'inline-flex rounded-lg px-2.5 py-1 text-[11px] font-bold text-white '+(missionTest?'bg-red-800':'bg-sky-900')}>
+                      <span className={'text-[10px] font-extrabold '+(competitive?'text-violet-800':'text-orange-800')}>
                         {test.audienceType==='competitive'?examTargetLabel(test.targetExam||'Competitive'):'Class '+test.classLevel}
                       </span>
-                      <span className={'ml-2 text-xs font-semibold '+(missionTest?'text-red-800':'text-sky-800')}>{test.subject}</span>
-                      <h3 className="mt-1.5 text-sm leading-snug font-extrabold text-slate-900 break-words">{catalogueEn ? test.title.en : test.title.hi}</h3>
-                      <p className="mt-0.5 text-xs leading-snug text-slate-600 break-words">{catalogueEn ? test.title.hi : test.title.en}</p>
+                      <span className="ml-2 text-[11px] font-medium text-slate-600">{test.subject}</span>{fresh&&<span className="ml-2 text-[10px] font-extrabold text-red-600">NEW</span>}
+                      <h3 className="mt-0.5 break-words text-sm font-bold leading-snug text-violet-950">{catalogueEn ? test.title.en : test.title.hi}</h3>
+                      <p className="mt-0.5 text-xs leading-snug text-slate-600 break-words">{catalogueEn ? test.title.hi : test.title.en}</p>{missionTest&&<p className="text-[10px] font-bold text-violet-700">HTET Mission Success 2026 · PRT / TGT / PGT</p>}
                       {limit > 1 && <p className="mt-1 text-[11px] font-medium text-slate-600">{catalogueEn ? 'Attempt limit: ' : 'अधिकतम प्रयास: '}{limit}</p>}
                       {historyReady && <div className="mt-2 space-y-2">
                         <div className="flex flex-wrap items-center gap-2 text-[11px]"><span className={`rounded-md px-2 py-1 font-bold ${resumable?'bg-amber-100 text-amber-900':completed?'bg-emerald-100 text-emerald-800':expired?'bg-amber-50 text-amber-900':'bg-slate-100 text-slate-700'}`}>{historyLabel}</span>{limit > 1 && <><span className="font-semibold text-slate-600">{catalogueEn?'Attempts used: ':'प्रयोग किए गए प्रयास: '}{used}/{limit}</span><span className="font-semibold text-slate-600">{catalogueEn?'New attempts left: ':'नए प्रयास शेष: '}{remainingAttempts}</span></>}</div>
@@ -1216,11 +1257,12 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                       {!needsRegistration && eligible && !historyReady && <p className="mt-1 text-[11px] text-slate-500">{ownCatalogueHistory?.status === 'error' ? (catalogueEn ? 'Attempt history unavailable. Use Refresh above.' : 'प्रयासों की जानकारी उपलब्ध नहीं। ऊपर रिफ्रेश करें।') : (catalogueEn ? 'Checking attempts…' : 'प्रयासों की जाँच…')}</p>}
                     </div>
                   </div>
-                  <div className="mt-auto w-full pt-2"><div className="grid grid-cols-3 divide-x divide-slate-200 rounded-lg bg-slate-50 py-1.5 text-center text-xs"><div><div className="font-bold text-slate-900">{test.questions.length}</div><div className="text-[10px] text-slate-500">{catalogueEn ? "Questions" : "प्रश्न"}</div></div><div><div className="font-bold text-slate-900">{test.totalMarks}</div><div className="text-[10px] text-slate-500">{catalogueEn ? "Marks" : "अंक"}</div></div><div><div className="font-bold text-slate-900">{test.durationMinutes}</div><div className="text-[10px] text-slate-500">{catalogueEn ? "Minutes" : "मिनट"}</div></div></div></div>
-                    <span className={'mt-3 flex min-h-10 w-full items-center justify-between text-sm font-extrabold '+(missionTest?'rounded-lg bg-red-700 px-3 py-2 text-white group-hover:bg-red-800':'border-t border-slate-200 pt-2 text-sky-800 group-hover:text-sky-950')}>
-                      <span>{starting ? (catalogueEn ? 'Opening…' : 'खुल रहा है…') : actionLabel}</span>
-                      {canStart ? <ChevronRight className="h-4 w-4" aria-hidden="true"/> : <Lock className="h-4 w-4" aria-hidden="true"/>}
-                    </span>
+                  <p className="mt-1 flex flex-wrap gap-x-2 text-[11px] font-semibold text-slate-600"><span>{test.questions.length} {catalogueEn?'questions':'प्रश्न'}</span><span>· {test.totalMarks} {catalogueEn?'marks':'अंक'}</span><span>· {test.durationMinutes} {catalogueEn?'min':'मिनट'}</span></p>
+                  </div>
+                  <span className={'mt-1 flex min-h-9 shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-bold '+(competitive?'bg-violet-100 text-violet-900 group-hover:bg-violet-200':'bg-orange-100 text-orange-900 group-hover:bg-orange-200')}>
+                    <span className="sr-only">{starting?(catalogueEn?'Opening…':'खुल रहा है…'):actionLabel}</span>
+                    {canStart?<Play className="h-4 w-4" aria-hidden="true"/>:<Lock className="h-4 w-4" aria-hidden="true"/>}
+                  </span>
                   </button>
                   {historyReady && used>0 && <div className="mx-3 mb-3 space-y-2">
                     {exhausted && <p className="rounded-lg bg-amber-50 p-2 text-xs leading-relaxed text-amber-900">{completed?(catalogueEn?'Test completed. View your result below.':'आपकी परीक्षा पूर्ण हो गई है। परिणाम नीचे देखें।'):(catalogueEn?'Time expired or no attempts remain. Contact support if needed.':'समय समाप्त हो गया है या कोई प्रयास शेष नहीं है। जरूरत होने पर सहायता लें।')}</p>}
@@ -1228,8 +1270,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                     {(completed || (limit > 1 && !resumable)) && <a href={resultHref} className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white hover:bg-sky-800"><BarChart3 className="h-4 w-4" aria-hidden="true"/>{completed?(catalogueEn?'View result':'परिणाम देखें'):(catalogueEn?'Attempt history':'प्रयास इतिहास')}</a>}
                     {exhausted && !completed && <a href={publicHref('help-centre')} className="block text-center text-xs font-semibold text-sky-900 underline">{catalogueEn?'Get help':'सहायता लें'}</a>}
                   </div>}
-                  <details className="mx-3 mb-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
-                    <summary className="cursor-pointer font-semibold text-sky-900">{catalogueEn ? 'Test instructions' : 'परीक्षा निर्देश'}</summary>
+                  <details className="ml-12 mr-1 pb-1 text-[11px] text-slate-700">
+                    <summary className="cursor-pointer font-semibold text-violet-800">{catalogueEn ? 'Test instructions' : 'परीक्षा निर्देश'}</summary>
                     {test.chapter && <p className="mt-2 break-words text-slate-600">{catalogueEn ? 'Chapter: ' : 'अध्याय: '}{test.chapter}</p>}
                     <ul className="mt-2 list-disc space-y-1 pl-4"><li>{catalogueEn ? `Allowed attempts: ${limit}. The countdown continues even if you leave or close the test. Resume before the deadline.` : `अनुमत प्रयास: ${limit}। टेस्ट बंद करने या बाहर जाने पर भी समय चलता रहेगा। समय रहते वापस आकर टेस्ट जारी रखें।`}</li>{(catalogueEn ? test.instructions.en : test.instructions.hi).map((instruction,index) => <li key={index}>{instruction}</li>)}</ul>
                   </details>
@@ -1237,6 +1279,10 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                 </article>
               );
             })}
+              </div>
+              {pageCount>1&&<nav className="flex items-center justify-between gap-2 border-t border-slate-100 px-3 py-2 text-xs" aria-label={catalogueEn?'Test list pages':'टेस्ट सूची पृष्ठ'}><button type="button" disabled={page===1} onClick={()=>setPage(page-1)} className="font-bold text-violet-800 disabled:opacity-40">{catalogueEn?'Previous':'पिछला'}</button><span>{page} / {pageCount}</span><button type="button" disabled={page===pageCount} onClick={()=>setPage(page+1)} className="font-bold text-violet-800 disabled:opacity-40">{catalogueEn?'Next':'अगला'}</button></nav>}
+            </section>;
+          })}
           </div>
           {!catalogueLoading && !catalogueError && focusedTestId && !filteredTests.length && <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{catalogueEn?'This linked test is unavailable or no longer published. Use Browse all tests to choose another test.':'इस लिंक का टेस्ट उपलब्ध नहीं है या अब प्रकाशित नहीं है। अन्य टेस्ट के लिए सभी टेस्ट देखें चुनें।'}</div>}
           {!catalogueLoading && !catalogueError && !focusedTestId && filteredTests.length === 0 && (
@@ -1246,11 +1292,6 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               {catalogueBase.length > 0 && <button type="button" onClick={resetCatalogueFilters} className="mt-3 rounded-lg bg-sky-900 px-4 py-2 text-sm font-bold text-white">{catalogueEn ? 'Clear filters' : 'फ़िल्टर हटाएँ'}</button>}
             </div>
           )}
-          {cataloguePageCount > 1 && <nav aria-label={catalogueEn ? 'Test library pages' : 'टेस्ट सूची के पृष्ठ'} className="mt-4 flex items-center justify-between gap-2">
-            <button type="button" disabled={effectiveCataloguePage === 1} onClick={() => setCataloguePage(effectiveCataloguePage - 1)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-sky-900 disabled:opacity-40">{catalogueEn ? 'Previous' : 'पिछला'}</button>
-            <span className="text-xs text-slate-600">{effectiveCataloguePage} / {cataloguePageCount}</span>
-            <button type="button" disabled={effectiveCataloguePage === cataloguePageCount} onClick={() => setCataloguePage(effectiveCataloguePage + 1)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-sky-900 disabled:opacity-40">{catalogueEn ? 'Next' : 'अगला'}</button>
-          </nav>}
         </div>
 
         {/* Candidate identity and layout controls belong only to a confirmed exam. */}
