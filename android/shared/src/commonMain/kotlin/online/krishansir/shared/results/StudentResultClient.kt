@@ -14,7 +14,8 @@ import online.krishansir.shared.auth.VerifiedStudentSession
 import online.krishansir.shared.auth.TeacherAccessContract
 
 internal data class ResultAttempt(val id: String, val testId: String, val status: String,
-    val startedAt: String, val score: Double?, val total: Double?)
+    val startedAt: String, val score: Double?, val total: Double?,
+    val category: String? = null, val title: String? = null)
 internal sealed interface ResultResponse<out T> {
     data class Ok<T>(val value: T) : ResultResponse<T>
     data object Unavailable : ResultResponse<Nothing>
@@ -49,7 +50,7 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
         check(offset in 0..100000)
         val response = client.get(config.projectUrl + "/rest/v1/test_attempts") {
             auth()
-            parameter("select","id,student_id,test_id,status,started_at,score,total_marks")
+            parameter("select","id,student_id,test_id,status,started_at,score,total_marks,tests!test_attempts_test_id_fkey(audience_type,class_level,target_exam,title)")
             parameter("student_id","eq."+session.userId)
             parameter("order","started_at.desc,id.asc")
             parameter("limit",50)
@@ -72,8 +73,19 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
             val total = row["total_marks"]?.jsonPrimitive?.doubleOrNull
             val validScore = status == "submitted" && score != null && total != null &&
                 score.isFinite() && total.isFinite() && total > 0 && score in 0.0..total
+            // Published test metadata is optional; the owned score remains authoritative.
+            val test = row["tests"] as? JsonObject
+            fun metadata(key: String) = (test?.get(key) as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() }
+            val category = when(metadata("audience_type")) {
+                "school" -> metadata("class_level")?.let { "Class " + it }
+                "competitive" -> metadata("target_exam")
+                else -> null
+            }
+            val names = test?.get("title") as? JsonObject
+            val title = (names?.get("en") as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() }
+                ?: (names?.get("hi") as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() }
             ResultAttempt(id,text("test_id"),status,text("started_at"),
-                if(validScore) score else null,if(validScore) total else null)
+                if(validScore) score else null,if(validScore) total else null,category,title)
         }
         check(list.map { it.id }.distinct().size == list.size)
         list
