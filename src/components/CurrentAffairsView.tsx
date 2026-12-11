@@ -307,35 +307,51 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
     (!sharedNews||item.id===sharedNews||Object.values(item.sourceLinks||{}).some(url=>{try{return sharedNews==='pib-'+new URL(url).searchParams.get('PRID');}catch{return false;}}))&&(!savedOnly||savedNewsIds.has(item.id))&&(!unreadOnly||!readIds.has(item.id))&&(!reviewedOnly||!item.automatic)&&(category==='all'||item.category===category)&&
     (!query||[item.title.en,item.title.hi,item.summary.en,item.summary.hi,item.category].join(' ').toLowerCase().includes(query))
   ),[editionItems,category,query,savedOnly,savedNewsIds,sharedNews,unreadOnly,readIds,reviewedOnly]);
-  // Use the same source-linked photo feed as the homepage. Never substitute an unrelated photo.
-  const [newsPhotos,setNewsPhotos]=useState<Record<string,{url:string;credit:string;rank:number}>>({});
-  const [failedNewsPhotos,setFailedNewsPhotos]=useState<Record<string,boolean>>({});
+  // Photo metadata is regenerated with every scheduled news deployment.
+  // Match only the exact source record and publication date; never reuse another story's photo.
+  const [newsPhotos,setNewsPhotos]=useState<Record<string,{url:string;credit:string;rank:number;date:string}>>({});
+  const [failedNewsPhotos,setFailedNewsPhotos]=useState<Record<string,string>>({});
   useEffect(()=>{
+    let active=true;
+    let busy=false;
     const controller=new AbortController();
-    fetch(new URL('current-affairs-highlights.json',new URL(import.meta.env.BASE_URL,window.location.origin)),{signal:controller.signal,cache:'no-cache'})
-      .then(res=>res.ok?res.json():null).then(feed=>{
-        if(!Array.isArray(feed?.items))return;
-        const photos:Record<string,{url:string;credit:string;rank:number}>={};
-        feed.items.slice(0,5).forEach((item:{id?:unknown;imageUrl?:unknown;imageCredit?:unknown;source?:unknown},rank:number)=>{
-          if(typeof item.id!=='string'||typeof item.imageUrl!=='string')return;
+    const refresh=async()=>{
+      if(busy||!active)return;
+      busy=true;
+      try{
+        const response=await fetch(new URL('current-affairs-highlights.json',new URL(import.meta.env.BASE_URL,window.location.origin)),{signal:controller.signal,cache:'no-store'});
+        if(!response.ok)return;
+        const feed=await response.json();
+        if(!Array.isArray(feed.items))return;
+        const photos:Record<string,{url:string;credit:string;rank:number;date:string}>={};
+        const records=[...feed.items.slice(0,5),...(Array.isArray(feed.photoItems)?feed.photoItems.slice(0,40):[])];
+        records.forEach((item:{id?:unknown;date?:unknown;imageUrl?:unknown;imageCredit?:unknown;source?:unknown},rank:number)=>{
+          if(typeof item.id!=='string'||typeof item.date!=='string'||typeof item.imageUrl!=='string'||photos[item.id])return;
           try{const url=new URL(item.imageUrl,window.location.origin);if(url.protocol!=='https:'&&url.origin!==window.location.origin)return;
-            photos[item.id]={url:url.href,credit:typeof item.imageCredit==='string'?item.imageCredit:String(item.source||''),rank};}catch{/* Invalid photo URL */}
+            photos[item.id]={url:url.href,credit:typeof item.imageCredit==='string'?item.imageCredit:String(item.source||''),rank,date:item.date};}catch{/* Invalid photo URL */}
         });
-        if(!controller.signal.aborted)setNewsPhotos(photos);
-      }).catch(()=>{});
-    return()=>controller.abort();
+        if(active)setNewsPhotos(photos);
+      }catch{/* Keep existing photos if a temporary network failure occurs. */}
+      finally{busy=false;}
+    };
+    const visible=()=>{if(document.visibilityState==='visible')void refresh();};
+    void refresh();
+    const timer=window.setInterval(visible,180000);
+    document.addEventListener('visibilitychange',visible);
+    return()=>{active=false;controller.abort();window.clearInterval(timer);document.removeEventListener('visibilitychange',visible);};
   },[]);
+  const photoFor=(item:DisplayAffair)=>{const photo=newsPhotos[item.id];return photo?.date===item.date&&failedNewsPhotos[item.id]!==photo.url?photo:undefined;};
   const newsroom=mode==='news'&&category==='all'&&!query&&!sharedNews&&!savedOnly&&!unreadOnly&&!reviewedOnly&&!calendarDate&&!readingId;
-  const featured=newsroom?[...filtered].sort((a,b)=>b.date.localeCompare(a.date)||Number(hasDetails(b))-Number(hasDetails(a))||(newsPhotos[a.id]?.rank??99)-(newsPhotos[b.id]?.rank??99)).slice(0,5):[];
+  const featured=newsroom?[...filtered].sort((a,b)=>b.date.localeCompare(a.date)||Number(Boolean(photoFor(b)))-Number(Boolean(photoFor(a)))||(photoFor(a)?.rank??999)-(photoFor(b)?.rank??999)||Number(hasDetails(b))-Number(hasDetails(a))).slice(0,5):[];
   const featuredIds=new Set(featured.map(item=>item.id));
   const feedItems=newsroom?filtered.filter(item=>!featuredIds.has(item.id)):filtered;
   const newsSummary=(item:DisplayAffair)=>hasDetails(item)?item.summary[sourceLanguage(item)].replace(/^(Official source excerpt: |मूल सरकारी विज्ञप्ति का अंश: )/,''):(en?'Full details are available from the linked official source.':'विस्तृत जानकारी के लिए मूल सरकारी स्रोत पढ़ें।');
   const storyVisual=(item:DisplayAffair,large=false)=>{
     const [Icon,tone]=topicVisuals[item.category as keyof typeof topicVisuals]||[Newspaper,'bg-slate-100 text-slate-700'];
-    const photo=newsPhotos[item.id];
+    const photo=photoFor(item);
     return <div className={`relative overflow-hidden rounded-lg bg-gradient-to-br from-[#351054] to-[#7547a7] ${large?'min-h-[160px] sm:min-h-[200px]':'h-24 sm:h-28'}`}>
       <div aria-hidden="true" className="absolute inset-0 grid place-items-center"><Globe className="absolute h-40 w-40 text-white/10"/><Icon className="h-14 w-14 text-white/80"/><span className="absolute bottom-2 left-2 text-[10px] text-white/80">{en?'Topic illustration':'विषय चित्र'}</span></div>
-      {photo&&!failedNewsPhotos[item.id]&&<><img src={photo.url} alt={item.title[sourceLanguage(item)]} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailedNewsPhotos(old=>({...old,[item.id]:true}))} className="absolute inset-0 h-full w-full object-cover"/><span className="absolute bottom-1 right-1 max-w-[95%] truncate rounded bg-black/70 px-1.5 text-[10px] text-white">{photo.credit}</span></>}
+      {photo&&<><img src={photo.url} alt={item.title[sourceLanguage(item)]} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailedNewsPhotos(old=>({...old,[item.id]:photo.url}))} className="absolute inset-0 h-full w-full object-cover"/><span className="absolute bottom-1 right-1 max-w-[95%] truncate rounded bg-black/70 px-1.5 text-[10px] text-white">{photo.credit}</span></>}
       <span className={`absolute left-2 top-2 rounded px-2 py-1 text-[10px] font-bold ${tone}`}>{categories.find(c=>c[0]===item.category)?.[en?1:2]||item.category}</span>
     </div>;
   };
