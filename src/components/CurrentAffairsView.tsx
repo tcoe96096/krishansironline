@@ -605,7 +605,7 @@ export const CurrentAffairsView: React.FC<CurrentAffairsProps> = ({section,siteL
       try{const config=await Promise.race([getPublishedWebsiteConfig(),new Promise<null>(resolve=>window.setTimeout(()=>resolve(null),4000))]);if(config){contact=resolvePublicContact(config.header);brandUrl=new URL(resolveSiteLogo(config),window.location.origin).href;logo.src=brandUrl;}}catch{/* use loaded public settings */}
       const imageReady=logo.complete?Promise.resolve():new Promise<void>(resolve=>{logo.addEventListener('load',()=>resolve(),{once:true});logo.addEventListener('error',()=>resolve(),{once:true});});
       await Promise.race([Promise.all([imageReady,doc.fonts.ready]),new Promise(resolve=>window.setTimeout(resolve,4000))]);
-      const artProbe=new win.Image();
+      const artProbe=doc.createElement('img');
       approvedArt=await Promise.race([new Promise<boolean>(resolve=>{artProbe.onload=()=>resolve(artProbe.naturalWidth===1536&&artProbe.naturalHeight===1024);artProbe.onerror=()=>resolve(false);artProbe.src=artUrl;}),new Promise<boolean>(resolve=>window.setTimeout(()=>resolve(false),3500))]);
       if(!win.closed){if(approvedArt)artFront();paginate();}
     })().catch(error=>{status.textContent=error instanceof Error?error.message:String(error);btn.disabled=true;});
