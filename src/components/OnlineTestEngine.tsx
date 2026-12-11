@@ -101,7 +101,7 @@ const readPersistedTestSession = (): PersistedTestSession | null => {
 interface OnlineTestEngineProps {
   initialClassFilter?: string;
   initialTestId?: string;
-  onRequestLogin: () => void;
+  onRequestLogin: (testId?: string) => void;
   loginOutcome: { sequence: number; outcome: 'success' | 'cancel' };
 }
 
@@ -351,6 +351,14 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const [catalogueActionMessage, setCatalogueActionMessage] = useState('');
   const catalogueStartGuard = useRef(false);
   const appliedDeepLink = useRef('');
+  const signupDeepLink = useRef('');
+  useEffect(() => {
+    if (!focusedTestId) { signupDeepLink.current = ''; return; }
+    if (authLoading || profileLoading || catalogueLoading || catalogueError || isTestActive || restoredSession || (user && profile) || signupDeepLink.current === focusedTestId) return;
+    if (!databaseTests.some(test => test.id === focusedTestId)) return;
+    signupDeepLink.current = focusedTestId;
+    onRequestLogin(focusedTestId);
+  }, [focusedTestId, authLoading, profileLoading, catalogueLoading, catalogueError, isTestActive, restoredSession, user, profile, databaseTests, onRequestLogin]);
   useEffect(() => {
     setCatalogueStartIntent(null);
     setCatalogueActionMessage('');
@@ -682,7 +690,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     if (!profile || profile.user_id !== user.id) {
       setStudentDetails(null);
       setIsTestActive(false);
-      setLoginError('आपका विद्यार्थी प्रोफाइल database में उपलब्ध नहीं है। कृपया स्कूल प्रशासन से संपर्क करें।');
+      setLoginError('');
       return;
     }
     const competitive=profile.learner_type==='competitive';
@@ -709,7 +717,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const handleStudentLogin = async () => {
     setLoginError('');
     if (!user || !studentDetails || !profile || profile.user_id !== user.id) {
-      onRequestLogin();
+      onRequestLogin(selectedTest.id);
       return;
     }
     if (!eligibleForTest(selectedTest)) {
@@ -810,9 +818,10 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
       setCatalogueActionMessage(catalogueEn ? 'Resume the saved test before choosing another test.' : 'दूसरी परीक्षा से पहले सुरक्षित परीक्षा जारी रखें।');
       return;
     }
-    if (!user) {
+    if (!user || !profile) {
+      signupDeepLink.current = test.id;
       setPendingGuestTest({ id: test.id, requestedAt: loginOutcome.sequence });
-      onRequestLogin();
+      onRequestLogin(test.id);
       return;
     }
     if (!profile || profile.user_id !== user.id || !eligibleForTest(test) || !studentDetails) {
@@ -1163,17 +1172,18 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
           <div className={'grid grid-cols-1 gap-3 '+(focusedTestId?'max-w-xl':'sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4')}>
             {pageTests.map((test) => {
               const isSelected = selectedTest.id === test.id;
-              const eligible = !user || eligibleForTest(test);
+              const needsRegistration = !user || !profile;
+              const eligible = needsRegistration || eligibleForTest(test);
               const starting = !!user && ((catalogueStartIntent?.owner === user.id && catalogueStartIntent.testId === test.id) || (submissionStatus.loading && isSelected));
-              const historyReady = eligible && !!user && ownCatalogueHistory?.status === 'ready';
+              const historyReady = eligible && !needsRegistration && ownCatalogueHistory?.status === 'ready';
               const attempts = historyReady ? (ownCatalogueHistory?.attempts || []).filter(row => row.test_id === test.id) : [];
               const limit = Math.max(1, Number(test.attemptLimit || 1));
               const {remaining:remainingAttempts,used,active,latestResult,bestResult,expired,exhausted,attempts:sortedAttempts} = summarizeTestAttempts(attempts,limit);
               const resumable = !!active;
               const completed = !!latestResult;
               const historyLabel = resumable ? (catalogueEn ? 'In progress' : 'जारी है') : completed ? (catalogueEn ? 'Completed' : 'पूर्ण') : expired ? (catalogueEn ? 'Time expired' : 'समय समाप्त') : (catalogueEn ? 'Not started' : 'शुरू नहीं हुआ');
-              const actionLabel = !eligible ? (catalogueEn?'Audience restricted':'श्रेणी प्रतिबंधित') : user && !historyReady ? (catalogueEn?'Checking attempts…':'प्रयासों की जाँच…') : exhausted ? (completed ? (catalogueEn?'Completed':'परीक्षा पूर्ण') : (catalogueEn?'Time expired / No attempts left':'समय समाप्त / प्रयास शेष नहीं')) : resumable ? (catalogueEn?'Resume test':'टेस्ट जारी रखें') : completed ? (catalogueEn?'Retake test':'दोबारा टेस्ट दें') : expired ? (catalogueEn?'Retry test':'पुनः प्रयास करें') : (catalogueEn?'Start test':'टेस्ट शुरू करें');
-              const canStart = eligible && (!user || (historyReady && !exhausted));
+              const actionLabel = needsRegistration ? (catalogueEn?'Sign up to start':'पंजीकरण करके टेस्ट दें') : !eligible ? (catalogueEn?'Audience restricted':'श्रेणी प्रतिबंधित') : user && !historyReady ? (catalogueEn?'Checking attempts…':'प्रयासों की जाँच…') : exhausted ? (completed ? (catalogueEn?'Completed':'परीक्षा पूर्ण') : (catalogueEn?'Time expired / No attempts left':'समय समाप्त / प्रयास शेष नहीं')) : resumable ? (catalogueEn?'Resume test':'टेस्ट जारी रखें') : completed ? (catalogueEn?'Retake test':'दोबारा टेस्ट दें') : expired ? (catalogueEn?'Retry test':'पुनः प्रयास करें') : (catalogueEn?'Start test':'टेस्ट शुरू करें');
+              const canStart = eligible && (needsRegistration || (historyReady && !exhausted));
               const resultHref = publicHref('results')+'?testId='+encodeURIComponent(test.id);
               const date = sortedAttempts[0]?.submitted_at || sortedAttempts[0]?.started_at;
               const score = (row:TestAttempt) => row.score===null || row.total_marks===null ? '—' : row.score+'/'+row.total_marks;
@@ -1199,7 +1209,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                         {date && Number.isFinite(Date.parse(date)) && <p className="text-[11px] text-slate-600">{catalogueEn?'Last attempt: ':'अंतिम प्रयास: '}{new Date(date).toLocaleDateString(catalogueEn?'en-IN':'hi-IN')}</p>}
                         {latestResult && <p className="text-xs font-semibold text-emerald-800">{catalogueEn?'Latest score: ':'अंतिम अंक: '}{score(latestResult)}{bestResult?' · '+(catalogueEn?'Best: ':'सर्वश्रेष्ठ: ')+score(bestResult):''}</p>}
                       </div>}
-                      {!!user && eligible && !historyReady && <p className="mt-1 text-[11px] text-slate-500">{ownCatalogueHistory?.status === 'error' ? (catalogueEn ? 'Attempt history unavailable. Use Refresh above.' : 'प्रयासों की जानकारी उपलब्ध नहीं। ऊपर रिफ्रेश करें।') : (catalogueEn ? 'Checking attempts…' : 'प्रयासों की जाँच…')}</p>}
+                      {!needsRegistration && eligible && !historyReady && <p className="mt-1 text-[11px] text-slate-500">{ownCatalogueHistory?.status === 'error' ? (catalogueEn ? 'Attempt history unavailable. Use Refresh above.' : 'प्रयासों की जानकारी उपलब्ध नहीं। ऊपर रिफ्रेश करें।') : (catalogueEn ? 'Checking attempts…' : 'प्रयासों की जाँच…')}</p>}
                     </div>
                   </div>
                   <div className="mt-auto w-full pt-2"><div className="grid grid-cols-3 divide-x divide-slate-200 rounded-lg bg-slate-50 py-1.5 text-center text-xs"><div><div className="font-bold text-slate-900">{test.questions.length}</div><div className="text-[10px] text-slate-500">{catalogueEn ? "Questions" : "प्रश्न"}</div></div><div><div className="font-bold text-slate-900">{test.totalMarks}</div><div className="text-[10px] text-slate-500">{catalogueEn ? "Marks" : "अंक"}</div></div><div><div className="font-bold text-slate-900">{test.durationMinutes}</div><div className="text-[10px] text-slate-500">{catalogueEn ? "Minutes" : "मिनट"}</div></div></div></div>
