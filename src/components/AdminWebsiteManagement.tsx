@@ -1,3 +1,4 @@
+import { PUBLIC_CONTACT_DEFAULTS } from '../data/publicContact';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AdminHomeSlider } from './AdminHomeSlider';
 import { getWebsiteConfigVersions, publishWebsiteConfig, saveWebsiteConfigDraft, type WebsiteConfigVersion } from '../services/siteConfigService';
@@ -64,6 +65,7 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
     sliderConfig: '',
   });
   const [header, setHeader] = useState({
+    ...PUBLIC_CONTACT_DEFAULTS,
     ticker: 'FREE Online Learning • Classes 6–12 • Competitive Exams',
     brand: 'Krishan Sir',
     subBrand: 'Online Learning',
@@ -192,7 +194,7 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
       secondaryCtaEn: 'Study Materials', secondaryCtaHi: 'अध्ययन सामग्री',
       sliderConfig: hero.sliderConfig,
     });
-    setHeader({ ticker: 'FREE Online Learning • Classes 6–12 • Competitive Exams', brand: 'Krishan Sir', subBrand: 'Online Learning', footer: 'Learn • Practice • Improve • Succeed', aboutMissionEn: '', aboutMissionHi: '', aboutTeamEn: '', aboutTeamHi: '', supportIntroEn: '', supportIntroHi: '' });
+    setHeader(current=>({ ...current, ticker: 'FREE Online Learning • Classes 6–12 • Competitive Exams', brand: 'Krishan Sir', subBrand: 'Online Learning', footer: 'Learn • Practice • Improve • Succeed', aboutMissionEn: '', aboutMissionHi: '', aboutTeamEn: '', aboutTeamHi: '', supportIntroEn: '', supportIntroHi: '' }));
     setSections({ notices: true, studentDashboard: true, quickAccess: true, pathways: true, classes: true, learningHubs: true, teacher: true, doubtDesk: true });
     setPalette('navy');
     setDraftId(null);
@@ -268,6 +270,11 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
               {field('Website Name', header.brand, (value) => updateHeader('brand', value))}
               {field('Brand Subtitle', header.subBrand, (value) => updateHeader('subBrand', value))}
               {field('Footer Tagline', header.footer, (value) => updateHeader('footer', value))}
+              <div className="border-t pt-3"><h3 className="text-sm font-bold text-sky-900">Public Contact & PDF Branding</h3><p className="text-xs text-slate-600">Save Draft → Publish Live. Support page and newly generated Current Affairs notes PDFs use the same published contact details.</p></div>
+              {field('Institutional address (English)',header.contactAddressEn,value=>updateHeader('contactAddressEn',value),true)}
+              {field('Institutional address (Hindi)',header.contactAddressHi,value=>updateHeader('contactAddressHi',value),true)}
+              {field('Public contact number',header.contactPhone,value=>updateHeader('contactPhone',value))}
+              {field('Public support email',header.contactEmail,value=>updateHeader('contactEmail',value))}
               <div className="border-t border-slate-200 pt-3"><h3 className="text-sm font-bold text-sky-900">About & Support — bilingual content</h3><p className="mt-1 text-xs text-slate-500">Blank fields retain the existing default content. Save Draft and Publish Live to apply changes.</p></div>
               {field('Vision & Mission (English)', header.aboutMissionEn, value=>updateHeader('aboutMissionEn',value))}
               {field('Vision & Mission (Hindi)', header.aboutMissionHi, value=>updateHeader('aboutMissionHi',value))}
