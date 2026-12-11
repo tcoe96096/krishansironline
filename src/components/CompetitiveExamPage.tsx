@@ -139,11 +139,11 @@ function PublishedCompetitiveNotes({examId,en}:{examId:string;en:boolean}){
  return <section className="space-y-3" aria-label="Published exam notes"><h3 className="font-bold text-[#4c117e]">{en?'Exam Study Notes':'परीक्षा अध्ययन सामग्री'}</h3>{loading?<p role="status" className="sr-only">{en?'Loading notes…':'अध्ययन सामग्री लोड हो रही है…'}</p>:error?<p role="alert">{en?'Notes are temporarily unavailable.':'अध्ययन सामग्री अभी उपलब्ध नहीं है।'}</p>:!rows.length?<p className="text-sm text-slate-500">{en?'No published notes on this page.':'इस पृष्ठ पर प्रकाशित नोट्स उपलब्ध नहीं हैं।'}</p>:rows.map(r=><details key={r.review_id} className="rounded-xl border border-violet-100 bg-white p-3"><summary className="cursor-pointer font-semibold break-words text-[#4c117e]">{r.title}<span className="block text-xs font-normal text-slate-600">{r.subject} · {r.chapter}</span></summary><p className="mt-3 whitespace-pre-wrap break-words text-sm text-slate-800">{r.notes}</p></details>)}<div className="flex gap-2"><button type="button" disabled={loading||page===0} onClick={()=>setPage(v=>v-1)} className="rounded border px-3 py-1 disabled:opacity-40">{en?'Previous':'पिछला'}</button><button type="button" disabled={loading||rows.length<20} onClick={()=>setPage(v=>v+1)} className="rounded border px-3 py-1 disabled:opacity-40">{en?'Next':'अगला'}</button></div></section>;
 }
 
-export function CompetitiveExamPage({examId,language,onNavigate,catalog=EXAM_CATALOG,loading=false,error=false}:{examId:string;language:string;onNavigate:(page:string,panel?:string)=>void;catalog?:readonly PublicExamEntry[];loading?:boolean;error?:boolean}){
+export function CompetitiveExamPage({examId,language,onNavigate,catalog=EXAM_CATALOG,loading=false,error=false,initialTab='syllabus'}:{initialTab?:Tab;examId:string;language:string;onNavigate:(page:string,panel?:string)=>void;catalog?:readonly PublicExamEntry[];loading?:boolean;error?:boolean}){
   const match=catalog.find(e=>e.id===(examId==='tgt-social-science'?'teacher-recruitment':examId));
   const exam=match??EXAM_CATALOG[0];
   const en=language==='en',htet=exam.id==='htet';
-  const [tab,setTab]=useState<Tab>('syllabus');
+  const [tab,setTab]=useState<Tab>(initialTab);
   const [level,setLevel]=useState<Level>('PRT');
   const title=htet&&exam.title===EXAM_CATALOG[0].title?'HTET 2026':en?exam.title:exam.hi;
   const date=level==='PGT'?'26 Dec 2026':'27 Dec 2026';
