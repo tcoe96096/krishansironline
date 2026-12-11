@@ -104,7 +104,7 @@ function HtetMissionCard({ en, logo, posterImage, showTests=false }: {en:boolean
  useEffect(()=>{
    let active=true;
    void Promise.resolve().then(()=>requireSupabase().from('tests').select('id,title,total_marks,duration_minutes,chapter').eq('audience_type','competitive').eq('target_exam','HTET').eq('is_published',true).like('chapter','HTET Mission Success 2026%').order('chapter',{ascending:true})).then(({data,error})=>{if(active){setSeriesTests(!error&&Array.isArray(data)?data as HtetSeriesTest[]:[]);setLoaded(!error);}}).catch(()=>{if(active)setLoaded(false);});
-   void import('qrcode').then(m=>m.default.toDataURL('https://krishansir.online'+HTET_MISSION_LINK,{width:180,margin:4,errorCorrectionLevel:'M'})).then(value=>{if(active)setQr(value);}).catch(()=>{});
+   void import('qrcode').then(m=>m.default.toDataURL('https://krishansir.online'+HTET_SERIES_LINK,{width:180,margin:4,errorCorrectionLevel:'M'})).then(value=>{if(active)setQr(value);}).catch(()=>{});
    return()=>{active=false;};
  },[]);
  const base=import.meta.env.BASE_URL.replace(/\/$/,'');
@@ -120,7 +120,7 @@ function HtetMissionCard({ en, logo, posterImage, showTests=false }: {en:boolean
      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/20 bg-white/95 px-3 py-2 text-slate-900">
        <div className="min-w-0 flex-1"><h3 className="text-sm font-black text-red-900 sm:text-base">{en?'Common Subjects – Mock Test 01':'सामान्य विषय – मॉडल टेस्ट 01'}</h3><p className="mt-1 text-xs font-semibold text-slate-700">90 {en?'questions':'प्रश्न'} · 90 {en?'marks':'अंक'} · 90 {en?'minutes':'मिनट'}</p><p className="mt-1 text-xs text-slate-600">{en?'Bilingual · Detailed solutions after final attempt':'द्विभाषी · अंतिम प्रयास के बाद विस्तृत समाधान'}</p>{!showTests&&<a className="mt-1 inline-block text-xs font-bold text-red-800 underline" href={seriesHref}>{en?'View all series tests':'सीरीज़ के सभी टेस्ट देखें'}</a>}</div>
        <div className="flex items-center gap-2">
-        {qr&&<img src={qr} alt={en?'Scan QR to open HTET Mock Test 01':'HTET मॉडल टेस्ट 01 खोलने का QR कोड'} width={76} height={76} className="h-[76px] w-[76px] rounded border border-slate-200 bg-white" decoding="async"/>}
+        {qr&&<img src={qr} alt={en?'Scan QR to open the full HTET Mission Success series':'पूरी HTET मिशन सक्सेस सीरीज़ खोलने का QR कोड'} width={76} height={76} className="h-[76px] w-[76px] rounded border border-slate-200 bg-white" decoding="async"/>}
         {published?<a href={href} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-red-700 px-4 py-2 text-sm font-bold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-900">{en?'Start Test':'टेस्ट शुरू करें'}</a>:<span className="rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900">{en?'Coming soon':'शीघ्र उपलब्ध'}</span>}
        </div>
      </div>
