@@ -975,17 +975,7 @@ const MainApp: React.FC = () => {
               </section>
             )}
 
-            {/* Current Affairs & GK — directly before Quick Access */}
-            {homeSections.learningHubs !== false && <HomeKnowledgeHub en={language==='en'} onOpen={section=>navigateTo('affairs',section)} />}
-
-                        {/* 8 Quick Access Cards to Dedicated Pages */}
-{homeSections.quickAccess !== false && (
-            <QuickAccessCards onNavigate={navigateTo} />
-
-
-            )}
-
-                        {/* Home Showcase: Classes 6 to 12 Quick Jump */}
+            {/* Home Showcase: Classes 6 to 12 Quick Jump */}
             {homeSections.classes !== false && (
               <section aria-labelledby="home-classes-heading" className="relative isolate overflow-hidden border-b border-sky-100 py-7 sm:py-10" style={{background:'radial-gradient(ellipse at 50% 40%,#ffffff 0%,#f3f8ff 56%,#dcecff 100%)'}}>
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
