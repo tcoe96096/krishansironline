@@ -150,6 +150,9 @@ export function AdminCurrentAffairsAutomation({demoMode=false}:{demoMode?:boolea
    <a href={variables} target="_blank" rel="noopener noreferrer" className={linkClass}>ON / OFF Settings ↗</a>
    <a href={workflow} target="_blank" rel="noopener noreferrer" className={linkClass}>Run history &amp; errors ↗</a>
    <a href="/current-affairs/" className={linkClass}>Open published section ↗</a>
+   <a href={repo+'/edit/main/src/data/dailyCurrentAffairs.ts'} target="_blank" rel="noopener noreferrer" className={linkClass}>Edit educational notes ↗</a>
+   <a href={repo+'/edit/main/src/data/generalAwareness.ts'} target="_blank" rel="noopener noreferrer" className={linkClass}>Edit linked GK / MCQs ↗</a>
+   <p className="w-full text-xs text-slate-600">Study capsules are generated automatically from official records, independently of these optional edits. GitHub-authorized editors may update the protected educational source files; the collector does not overwrite them. No review or approval step is required for scheduled news collection.</p>
   </div><p className="text-xs leading-relaxed text-slate-600">If direct update is unavailable, open Actions and select Run workflow on main. To pause only this collector, set repository Actions variable <code>KSOL_RSS_ENABLED</code> to <code>false</code>; set it to <code>true</code> to resume. These operations require GitHub authorization. No GitHub token is stored in the browser. Existing reviewed content remains visible when paused.</p></>}
   {demoMode&&<p className="text-xs text-slate-500">Demo mode: management links disabled.</p>}
  </section>;
