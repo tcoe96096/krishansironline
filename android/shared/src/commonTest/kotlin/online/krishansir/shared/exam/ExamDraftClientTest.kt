@@ -56,4 +56,64 @@ class ExamDraftClientTest {
         try { assertIs<ExamRpcResult.Conflict>(api.finish(attempt,questions,ExamSession.Submission(mapOf(0 to 1),1,false))) }
         finally { api.close() }
     }
+
+    private suspend fun checkInterruptedSave(
+        answer: Int, revision: Long, shouldRecover: Boolean,
+        now: String = "2026-12-07T17:28:00Z", manual: Boolean = false, conflict: Boolean = false
+    ) {
+        val calls = mutableListOf<String>()
+        var reads = 0
+        val api = client(MockEngine { request ->
+            calls.add(request.url.encodedPath.substringAfterLast('/'))
+            when (calls.last()) {
+                "read_test_attempt_draft" -> {
+                    reads++
+                    val values = if (reads == 1) "{}" else """{"0":$answer}"""
+                    val rev = if (reads == 1) 1L else revision
+                    val time = if (reads == 1) "2026-12-07T17:27:00Z" else now
+                    respond("""{"answers":$values,"revision":$rev,"server_now":"$time","expires_at":"${attempt.expiresAt}"}""")
+                }
+                "save_test_attempt_draft" -> if (conflict) respond("""{"conflict":true,"revision":2}""")
+                    else respond("", HttpStatusCode.ServiceUnavailable)
+                "test_attempts" -> respond("""[{"id":"${attempt.id}","student_id":"$student","test_id":"${attempt.testId}","status":"in_progress"}]""")
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = assertNotNull(ExamSyncController.resume(api, attempt, questions))
+            assertTrue(controller.answer(0, 1))
+            assertFalse(if (manual) controller.finish() else controller.autosave())
+            val locked = when {
+                manual -> DraftSync.AwaitingServer
+                conflict -> DraftSync.Conflict
+                else -> DraftSync.Unavailable
+            }
+            assertEquals(locked, controller.state.value.phase)
+            val before = controller.countdownSeconds()
+            assertEquals(shouldRecover, controller.reconcile())
+            val state = controller.state.value
+            assertEquals(if (shouldRecover) DraftSync.Ready else locked, state.phase)
+            assertEquals(shouldRecover, state.answersAcknowledged)
+            assertEquals(if (shouldRecover) 2L else 1L, state.acknowledgedRevision)
+            assertEquals(mapOf(0 to 1), state.answers)
+            assertTrue(controller.countdownSeconds() <= before)
+            assertEquals(if (manual || conflict) 1 else 2, reads)
+            assertEquals(1, calls.count { it == "save_test_attempt_draft" })
+            assertFalse("finish_test_attempt_draft" in calls)
+        } finally { api.close() }
+    }
+
+    @Test fun lostAcknowledgementCanRecoverWithoutAnotherWrite() = runTest {
+        checkInterruptedSave(1, 2, true)
+    }
+    @Test fun mismatchedStaleSkippedOrExpiredDraftStaysLocked() = runTest {
+        checkInterruptedSave(0, 2, false)
+        checkInterruptedSave(1, 1, false)
+        checkInterruptedSave(1, 3, false)
+        checkInterruptedSave(1, 2, false, now = "2026-12-07T17:30:00Z")
+    }
+    @Test fun conflictAndAmbiguousSubmissionNeverAutoResume() = runTest {
+        checkInterruptedSave(1, 2, false, manual = true)
+        checkInterruptedSave(1, 2, false, conflict = true)
+    }
 }

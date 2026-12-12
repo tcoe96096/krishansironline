@@ -86,10 +86,25 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
                 if(terminal!=null) {
                     publish(DraftSync.Confirmed,terminal)
                     true
-                } else false
+                } else recoverAcknowledgement()
             }
             else -> false
         }
+    }
+    // Called under the controller mutex after verifying the owned attempt is still active.
+    // Only the exact next revision can acknowledge a save whose response was lost.
+    private suspend fun recoverAcknowledgement(): Boolean {
+        if (mutable.value.phase != DraftSync.Unavailable || countdownSeconds() <= 0L) return false
+        val revision = exam.revision
+        val answers = exam.answers()
+        if (answers == saved || revision == Long.MAX_VALUE) return false
+        val draft = (api.read(attempt, exam.questions) as? ExamRpcResult.Ok)?.value ?: return false
+        if (draft.revision != revision + 1L || draft.answers != answers ||
+            draft.remaining <= kotlin.time.Duration.ZERO || countdownSeconds() <= 0L) return false
+        if (!exam.acknowledgeSave(revision, draft.revision)) return false
+        saved = answers
+        publish(DraftSync.Ready)
+        return true
     }
     /** Reload only a failed save. Never reopen a submitted or ambiguous finish. */
     suspend fun reloadSavedDraft(): ExamSyncController? = mutex.withLock {

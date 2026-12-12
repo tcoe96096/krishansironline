@@ -301,7 +301,9 @@ private fun OfficialExamDialog(exam:ExamSyncController,restored:(ExamSyncControl
             delay(500L)
         }
     }
-    LaunchedEffect(editable) { if (!editable) confirm = false }
+    LaunchedEffect(editable) {
+        if (!editable) confirm = false else recoveryFailed = false
+    }
     Dialog(onDismissRequest={if(!busy && state.phase!=DraftSync.Finalizing) exit=true},
         properties=DialogProperties(usePlatformDefaultWidth=false, dismissOnClickOutside=false)) {
         Surface(Modifier.fillMaxSize()) {
