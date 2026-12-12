@@ -108,8 +108,6 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
             delay(60000)
         }
     }
-    val uri = LocalUriHandler.current
-    var linkFailed by remember { mutableStateOf(false) }
     var activeStudy by remember { mutableStateOf<StudyItem?>(null) }
     val study = materials.orEmpty()
     val selectedStudy = activeStudy?.let { selected -> study.firstOrNull { it.id == selected.id } }
@@ -153,20 +151,6 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
     }
     if (materials == null || headlines == null || headlinesStale) {
         TextButton(onClick = { refresh++ }) { Text("Refresh website highlights") }
-    }
-    if (linkFailed) Text("Could not open website link.", color = MaterialTheme.colorScheme.error)
-    // The website has optional chapter videos, not a currently verified published homepage video.
-    // The library is reachable without introducing an empty or autoplaying player.
-    OutlinedCard(onClick = {
-        linkFailed = runCatching { uri.openUri("https://krishansir.online/study-materials/") }.isFailure
-    }, modifier = Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(KsolSpace.md), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("Video lessons", style = MaterialTheme.typography.titleMedium)
-                Text("Open website learning resources", style = MaterialTheme.typography.bodySmall)
-            }
-            Text("›", style = MaterialTheme.typography.titleLarge)
-        }
     }
 }
 

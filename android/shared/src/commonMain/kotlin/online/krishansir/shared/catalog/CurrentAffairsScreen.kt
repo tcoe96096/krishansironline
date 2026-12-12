@@ -8,8 +8,34 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
+private val newsPeriods = listOf("daily" to "Daily", "weekly" to "Weekly", "monthly" to "Monthly",
+    "quarterly" to "Quarterly", "halfyearly" to "Half-yearly", "yearly" to "Yearly")
+
+// Calendar periods use the archive's verified date, not the device clock.
+internal fun newsPeriodStart(asOf: String, retentionStart: String, period: String): String {
+    if (period == "yearly") return retentionStart
+    var year = asOf.substring(0, 4).toInt()
+    var month = asOf.substring(5, 7).toInt()
+    var day = asOf.substring(8, 10).toInt()
+    fun previousMonth() { if (month == 1) { year--; month = 12 } else month-- }
+    fun daysInMonth(): Int = when (month) {
+        2 -> if (year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)) 29 else 28
+        4, 6, 9, 11 -> 30
+        else -> 31
+    }
+    when (period) {
+        "weekly" -> repeat(6) { if (day == 1) { previousMonth(); day = daysInMonth() } else day-- }
+        "monthly", "quarterly", "halfyearly" -> {
+            repeat(when (period) { "quarterly" -> 2; "halfyearly" -> 5; else -> 0 }) { previousMonth() }
+            day = 1
+        }
+    }
+    val start = year.toString().padStart(4, '0') + "-" + month.toString().padStart(2, '0') + "-" + day.toString().padStart(2, '0')
+    return maxOf(start, retentionStart)
+}
+
 @Composable
-internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
+internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: String = "daily") {
     if(api == null) {
         Text("Current affairs feed is not connected in this development build.")
         Text("Daily updates and a rolling one-year archive will appear here after publication.")
@@ -18,7 +44,8 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
     var index by remember(api) { mutableStateOf<NewsIndex?>(null) }
     var loadingIndex by remember(api) { mutableStateOf(true) }
     var retry by remember(api) { mutableStateOf(0) }
-    var month by remember(api) { mutableStateOf("") }
+    var period by remember(api, initialPeriod) { mutableStateOf(initialPeriod.takeIf { key -> newsPeriods.any { it.first == key } } ?: "daily") }
+    var month by remember(api, period) { mutableStateOf("") }
     var data by remember(api) { mutableStateOf<Pair<String, CatalogResult<NewsArticle>>?>(null) }
     var language by remember { mutableStateOf("en") }
     var category by remember { mutableStateOf("") }
@@ -26,19 +53,23 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
     var page by remember { mutableStateOf(0) }
     val uri = LocalUriHandler.current
     var linkError by remember { mutableStateOf(false) }
-    LaunchedEffect(api,retry) {
+    LaunchedEffect(api,retry,period) {
         loadingIndex = true
         while (true) {
             val loaded = api.index()
             val selected = month
             val previousLatest = index?.months?.firstOrNull()?.month
-            val latest = loaded?.months?.firstOrNull()?.month.orEmpty()
+            val eligible = loaded?.let { archive ->
+                val first = newsPeriodStart(archive.asOf, archive.retentionStart, period).take(7)
+                archive.months.filter { it.month >= first }
+            }.orEmpty()
+            val latest = eligible.firstOrNull()?.month.orEmpty()
             if (loaded == null) {
                 index = null
                 data = null
             } else {
                 month = if (selected.isBlank() || selected == previousLatest ||
-                    loaded.months.none { it.month == selected }) latest else selected
+                    eligible.none { it.month == selected }) latest else selected
                 index = loaded
             }
             loadingIndex = false
@@ -54,7 +85,9 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
         }
         return
     }
-    LaunchedEffect(api,archive,month,retry) {
+    val start = newsPeriodStart(archive.asOf, archive.retentionStart, period)
+    val eligibleMonths = archive.months.filter { it.month >= start.take(7) }
+    LaunchedEffect(api,archive,month,retry,period) {
         val requestedMonth = month
         if (data?.first != requestedMonth) {
             data = null; category = ""; page = 0
@@ -66,6 +99,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
                 if (loaded is CatalogResult.Loaded) {
                     if (category.isNotBlank() && loaded.items.none { it.category == category }) category = ""
                     val count = loaded.items.count {
+                        it.date in start..archive.asOf &&
                         (category.isBlank() || it.category == category) &&
                         (search.isBlank() || (it.titles[language] ?: it.titles.values.firstOrNull().orEmpty()).contains(search, true) ||
                             (it.summaries[language] ?: it.summaries.values.firstOrNull().orEmpty()).contains(search, true))
@@ -76,13 +110,26 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
             }
         }
     }
-    Text("Archive: "+archive.retentionStart+" to "+archive.asOf,style = MaterialTheme.typography.bodySmall)
+    newsPeriods.chunked(3).forEach { group ->
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            group.forEach { (key, title) ->
+                FilterChip(selected = period == key, onClick = {
+                    if (period != key) { period = key; category = ""; page = 0; data = null }
+                }, label = { Text(title) })
+            }
+        }
+    }
+    Text("Published archive: $start to ${archive.asOf}", style = MaterialTheme.typography.bodySmall)
+    if (eligibleMonths.isEmpty()) {
+        Text("No published articles for this period.")
+        return
+    }
     Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        val position = archive.months.indexOfFirst { it.month == month }
-        OutlinedButton(onClick = { month = archive.months[position+1].month },
-            enabled = position >= 0 && position+1 < archive.months.size) { Text("Older") }
+        val position = eligibleMonths.indexOfFirst { it.month == month }
+        OutlinedButton(onClick = { month = eligibleMonths[position+1].month },
+            enabled = position >= 0 && position+1 < eligibleMonths.size) { Text("Older") }
         Text(month,Modifier.weight(1f).padding(top=12.dp))
-        OutlinedButton(onClick = { month = archive.months[position-1].month },enabled = position > 0) { Text("Newer") }
+        OutlinedButton(onClick = { month = eligibleMonths[position-1].month },enabled = position > 0) { Text("Newer") }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         FilterChip(selected=language=="en",onClick={language="en";page=0},label={Text("English")})
@@ -99,7 +146,8 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
             OutlinedButton(onClick={retry++}) { Text("Retry") }
         }
         is CatalogResult.Loaded -> {
-            val categories = result.items.map { it.category }.distinct().sorted()
+            val periodItems = result.items.filter { it.date in start..archive.asOf }
+            val categories = periodItems.map { it.category }.distinct().sorted()
             var menu by remember { mutableStateOf(false) }
             Box {
                 OutlinedButton(onClick={menu=true}) { Text(category.ifBlank { "All categories" }) }
@@ -111,7 +159,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?) {
                     }
                 }
             }
-            val items = result.items.filter {
+            val items = periodItems.filter {
                 (category.isBlank() || it.category==category) &&
                     (search.isBlank() || localized(it.titles).contains(search,true) || localized(it.summaries).contains(search,true))
             }

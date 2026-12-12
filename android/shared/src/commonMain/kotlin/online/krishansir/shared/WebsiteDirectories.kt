@@ -41,8 +41,7 @@ internal fun SchoolClassDirectory(openStudy:(String)->Unit) {
         OutlinedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Class $level · कक्षा $level", style = MaterialTheme.typography.titleMedium)
-                Button(onClick = { openStudy(level.toString()) }, modifier = Modifier.fillMaxWidth()) { Text("Native study materials") }
-                WebsiteResourceLink("Class $level website · subjects and chapters", "https://krishansir.online/classes/?class=$level")
+                Button(onClick = { openStudy(level.toString()) }, modifier = Modifier.fillMaxWidth()) { Text("Study materials · Subjects & chapters") }
             }
         }
     }

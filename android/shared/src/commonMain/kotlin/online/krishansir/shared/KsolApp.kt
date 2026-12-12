@@ -29,7 +29,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.platform.LocalUriHandler
 import kotlinx.coroutines.launch
 import online.krishansir.shared.auth.LoginScreen
 import online.krishansir.shared.auth.RegistrationEntry
@@ -220,7 +219,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, androidUpdateForeground: Boolean = true) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
-    val page = Destination.entries.firstOrNull { it.name == selected } ?: Destination.HOME
+    val page = Destination.entries.firstOrNull { it.name == selected && it != Destination.TEACHER } ?: Destination.HOME
     val dark = when (theme) { "Dark" -> true; "Light" -> false; else -> isSystemInDarkTheme() }
     val activeTab = when(page) {
         Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS, Destination.SETTINGS -> Destination.PROFILE
@@ -229,6 +228,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         Destination.ABOUT, Destination.SUPPORT -> Destination.PROFILE
         else -> page
     }
+    var newsPeriod by rememberSaveable { mutableStateOf("daily") }
     var studyClass by rememberSaveable { mutableStateOf("All") }
     var competitiveQuery by rememberSaveable { mutableStateOf("") }
     var testFilter by rememberSaveable { mutableStateOf("all") }
@@ -248,6 +248,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     val drawerScope = rememberCoroutineScope()
     val navigate: (Destination) -> Unit = {
         if (it != Destination.TESTS && it != Destination.STUDENT) focusedTestId = null
+        if (it == Destination.CURRENT) newsPeriod = "daily"
         if (it == Destination.STUDY) studyClass = "All"
         if (it == Destination.COMPETITIVE) competitiveQuery = ""
         selected = it.name
@@ -290,6 +291,11 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                     close = { drawerScope.launch { drawer.close() } },
                     navigate = { destination ->
                         navigate(destination)
+                        drawerScope.launch { drawer.close() }
+                    },
+                    openNewsPeriod = { period ->
+                        newsPeriod = period
+                        selected = Destination.CURRENT.name
                         drawerScope.launch { drawer.close() }
                     },
                     openClass = { level ->
@@ -393,7 +399,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                                 if (page == Destination.PROFILE) {
-                                    listOf(Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS, Destination.ABOUT, Destination.SUPPORT).forEach { item ->
+                                    listOf(Destination.STUDENT, Destination.RESULTS, Destination.NOTIFICATIONS, Destination.ABOUT, Destination.SUPPORT).forEach { item ->
                                         OutlinedCard(onClick = { navigate(item) }, modifier = Modifier.fillMaxWidth()) {
                                             Row(Modifier.padding(KsolSpace.md), verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.spacedBy(KsolSpace.md)) {
@@ -455,7 +461,6 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         Text("Sign in to your verified account to access your personal learning dashboard.", style = MaterialTheme.typography.bodyMedium)
                                         OutlinedButton(onClick = { navigate(Destination.STUDY) }, modifier = Modifier.fillMaxWidth()) { Text("Browse public study material") }
                                     }
-                                    WebsiteResourceLink("Open official student portal", "https://krishansir.online/student-dashboard/")
                                     if(verifiedStudent) DashboardOverview(
                                         student = page == Destination.STUDENT,
                                         openStudy = { navigate(Destination.STUDY) },
@@ -479,8 +484,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         OutlinedButton(onClick = { navigate(Destination.BOOKS) }) { Text("NCERT Books") }
                                     }
                                     if (catalog != null && studyPages != null) StudyLibrary(catalog, studyPages, studyClass)
-                                    else Text("Public study catalogue unavailable. Try the official website.")
-                                    WebsiteResourceLink("Website study materials", "https://krishansir.online/study-materials/")
+                                    else Text("Study library is not connected in this build.")
                                 } else if (page == Destination.TESTS) {
                                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         ElevatedCard(onClick = { focusedTestId = null; testFilter = "school" }, modifier = Modifier.weight(1f)) {
@@ -508,14 +512,12 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         onLogin = { id -> focusedTestId = id; returnToTestsAfterLogin = true; navigate(Destination.STUDENT) },
                                         onResults = { navigate(Destination.RESULTS) })
                                 } else if (page == Destination.CURRENT) {
-                                    CurrentAffairsScreen(currentAffairs)
+                                    CurrentAffairsScreen(currentAffairs, newsPeriod)
                                 } else if (page == Destination.RESULTS) {
                                     ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { navigate(Destination.STUDENT) }
-                                    WebsiteResourceLink("Official results on KSOL website", "https://krishansir.online/results/")
                                 } else if (page == Destination.NOTIFICATIONS) {
                                     NotificationCenter(studentSession, notificationsFactory) { navigate(Destination.STUDENT) }
                                     PushSettings(pushStore)
-                                    WebsiteResourceLink("Student notifications on website", "https://krishansir.online/student-dashboard/")
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                                             Text("Check latest learning updates", style = MaterialTheme.typography.titleMedium)
@@ -547,10 +549,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate: (Destination) -> Unit,
-    openClass: (String) -> Unit, openExam: (String) -> Unit) {
+    openClass: (String) -> Unit, openExam: (String) -> Unit, openNewsPeriod: (String) -> Unit) {
     var expanded by rememberSaveable { mutableStateOf("") }
-    val uri = LocalUriHandler.current
-    var websiteFailed by remember { mutableStateOf(false) }
     val scheme = MaterialTheme.colorScheme
     ModalDrawerSheet(modifier = Modifier.widthIn(max = 310.dp), drawerContainerColor = scheme.surface) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(KsolSpace.sm),
@@ -610,19 +610,11 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
                 item("In-app news archive") { navigate(Destination.CURRENT) }
                 listOf("daily" to "Daily", "weekly" to "Weekly", "monthly" to "Monthly",
                     "quarterly" to "Quarterly", "halfyearly" to "Half-yearly", "yearly" to "Yearly").forEach { (sectionKey, title) ->
-                    item("$title • website") {
-                        websiteFailed = runCatching {
-                            uri.openUri("https://krishansir.online/current-affairs/?section=" + sectionKey)
-                        }.isFailure
-                        if (!websiteFailed) close()
-                    }
+                    item(title) { openNewsPeriod(sectionKey) }
                 }
-                if (websiteFailed) Text("Could not open the official website. Please retry.",
-                    style = MaterialTheme.typography.bodySmall, color = scheme.error)
             }
             section("My Account", Destination.PROFILE) {
                 item("Student Portal") { navigate(Destination.STUDENT) }
-                item("Teacher Portal") { navigate(Destination.TEACHER) }
                 item("My Results & Scorecards") { navigate(Destination.RESULTS) }
             }
             section("Settings", Destination.SETTINGS) {
