@@ -223,4 +223,40 @@ class StudentSessionControllerTest {
             assertFalse(controller.signOut())
         } finally { client.close() }
     }
+
+    @Test fun temporaryRevalidationOutageBlocksAccessButAllowsExplicitSecureRestore() = runTest {
+        val store=FixtureStore()
+        var unavailable=false
+        var logouts=0
+        val client=StudentAuthClient(config,MockEngine { request ->
+            when(request.url.encodedPath){
+                "/auth/v1/token" -> if(request.url.parameters["grant_type"]=="refresh_token")
+                    respond("""{"access_token":"restored","refresh_token":"rotated","expires_in":3600,"user":{"id":"$id"}}""")
+                    else respond("""{"access_token":"fixture","refresh_token":"initial","expires_in":3600,"user":{"id":"$id"}}""")
+                "/auth/v1/user" -> if(unavailable) respond("",HttpStatusCode.ServiceUnavailable) else respond("""{"id":"$id"}""")
+                "/rest/v1/student_profiles" -> respond("""[{"user_id":"$id","approval_status":"approved","account_status":"active","deleted_at":null}]""")
+                "/auth/v1/logout" -> {logouts++;respond("",HttpStatusCode.NoContent)}
+                else -> error("Unexpected request")
+            }
+        })
+        try{
+            val controller=StudentSessionController(client,refreshStore=store)
+            controller.signIn("9876543210","fixture")
+            val old=assertNotNull(controller.verifiedSession())
+            unavailable=true
+            assertFalse(controller.refresh())
+            assertEquals(StudentSessionState.Unavailable,controller.state.value)
+            assertTrue(old.isExpired())
+            assertNull(controller.verifiedSession())
+            assertEquals("initial",store.credential?.token)
+            assertEquals(0,logouts)
+            unavailable=false
+            assertTrue(controller.restoreStoredSession())
+            assertEquals("rotated",store.credential?.token)
+            assertEquals(id,controller.verifiedSession()?.userId)
+            assertTrue(controller.signOut())
+            assertNull(store.credential)
+            assertEquals(1,logouts)
+        }finally{client.close()}
+    }
 }

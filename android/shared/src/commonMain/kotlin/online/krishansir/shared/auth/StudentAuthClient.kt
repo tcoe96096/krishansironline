@@ -55,6 +55,8 @@ internal sealed interface StudentSignInResult {
     class Verified(val session: VerifiedStudentSession) : StudentSignInResult
 }
 
+internal enum class StudentRevalidation { Verified, Denied, Unavailable }
+
 /** No storage, no refresh-token persistence, no UI or production endpoint binding. */
 internal class StudentAuthClient(
     private val config: MobileAuthConfig,
@@ -180,32 +182,38 @@ internal class StudentAuthClient(
         finally { if (!accepted) issued?.let { withContext(NonCancellable) { revoke(it) } } }
     }
 
-    /** Recheck the existing token and exact active profile before restoring protected access. */
-    suspend fun revalidate(session: VerifiedStudentSession): Boolean {
-        if (session.isExpired()) return false
+    /** Distinguish a definitive denial from a temporary inability to verify. */
+    suspend fun revalidate(session: VerifiedStudentSession): Boolean =
+        revalidateStatus(session) == StudentRevalidation.Verified
+
+    suspend fun revalidateStatus(session: VerifiedStudentSession): StudentRevalidation {
+        if(session.isExpired()) return StudentRevalidation.Denied
+        fun failure(status: HttpStatusCode): StudentRevalidation =
+            if(status.value in setOf(400,401,403,404)) StudentRevalidation.Denied else StudentRevalidation.Unavailable
         return try {
             val identity = client.get(config.projectUrl + "/auth/v1/user") {
                 header("apikey", config.publishableKey)
                 bearerAuth(session.accessToken)
             }
-            if (!identity.status.isSuccess()) return false
-            if (Json.parseToJsonElement(identity.bodyAsText()).jsonObject["id"]?.jsonPrimitive?.contentOrNull != session.userId) return false
+            if (!identity.status.isSuccess()) return failure(identity.status)
+            if (Json.parseToJsonElement(identity.bodyAsText()).jsonObject["id"]?.jsonPrimitive?.contentOrNull != session.userId)
+                return StudentRevalidation.Denied
             val profile = client.get(config.projectUrl + "/rest/v1/student_profiles") {
                 parameter("select", "user_id,approval_status,account_status,deleted_at")
-                parameter("user_id", "eq.${session.userId}")
+                parameter("user_id", "eq."+session.userId)
                 parameter("limit", "2")
                 header("apikey", config.publishableKey)
                 bearerAuth(session.accessToken)
             }
-            if (!profile.status.isSuccess()) return false
-            val row = Json.parseToJsonElement(profile.bodyAsText()).jsonArray.singleOrNull()?.jsonObject ?: return false
-            row["user_id"]?.jsonPrimitive?.contentOrNull == session.userId &&
+            if (!profile.status.isSuccess()) return failure(profile.status)
+            val row = Json.parseToJsonElement(profile.bodyAsText()).jsonArray.singleOrNull()?.jsonObject ?: return StudentRevalidation.Denied
+            if(row["user_id"]?.jsonPrimitive?.contentOrNull == session.userId &&
                 row["deleted_at"] == JsonNull &&
                 StudentLoginContract.isActive(row["approval_status"]?.jsonPrimitive?.contentOrNull,
                     row["account_status"]?.jsonPrimitive?.contentOrNull, null) &&
-                !session.isExpired()
-        } catch (e: CancellationException) { throw e }
-          catch (_: Exception) { false }
+                !session.isExpired()) StudentRevalidation.Verified else StudentRevalidation.Denied
+        } catch(e:CancellationException){throw e}
+          catch(_:Exception){StudentRevalidation.Unavailable}
     }
 
     suspend fun signOut(session: VerifiedStudentSession): Boolean = revoke(session.accessToken)

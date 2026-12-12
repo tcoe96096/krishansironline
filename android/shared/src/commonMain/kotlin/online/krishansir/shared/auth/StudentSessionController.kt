@@ -36,6 +36,8 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
     private val refreshStore: StudentRefreshStore? = null) {
     private val lock = Mutex()
     private var session: VerifiedStudentSession? = null
+    // Invalidated handle retained only for explicit cleanup; never returned to protected clients.
+    private var paused: VerifiedStudentSession? = null
     private var storageCleared = true
     private val mutableState = MutableStateFlow<StudentSessionState>(StudentSessionState.SignedOut)
     val state = mutableState.asStateFlow()
@@ -142,6 +144,7 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
     private suspend fun publish(verified: VerifiedStudentSession): StudentSessionState {
         // Keep the verified handle private until the optional storage update succeeds.
         session = verified
+        paused = null
         try {
             refreshStore?.let { store ->
                 val credential = verified.refreshCredential
@@ -190,8 +193,21 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
 
     private suspend fun revalidateLocked(current: VerifiedStudentSession): Boolean {
         return try {
-            if (!current.isExpired() && auth.revalidate(current) && !current.isExpired()) true
-            else { clearSession(); false }
+            when(auth.revalidateStatus(current)) {
+                StudentRevalidation.Verified -> if(!current.isExpired()) true else { clearSession();false }
+                StudentRevalidation.Denied -> { clearSession();false }
+                StudentRevalidation.Unavailable -> {
+                    if(refreshStore!=null && current.refreshCredential!=null && !current.isExpired()) {
+                        // Fail closed immediately. Preserve the existing vault credential only for
+                        // an explicit fresh server exchange after connectivity recovers.
+                        current.invalidate()
+                        paused=current
+                        session=null
+                        mutableState.value=StudentSessionState.Unavailable
+                    } else clearSession()
+                    false
+                }
+            }
         } catch (e: CancellationException) {
             clearSession()
             throw e
@@ -205,9 +221,10 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
 
     private suspend fun clearSession(): Boolean {
         googleFlow?.cancel()
-        val previous = session
+        val previous = session ?: paused
         previous?.invalidate()
         session = null
+        paused = null
         mutableState.value = StudentSessionState.SignedOut
         storageCleared = try {
             refreshStore?.clear()
