@@ -20,7 +20,7 @@ export function validateCompleteReview(v:any,attemptId:string,ownerId:string):Co
  }
  return v as CompleteTestReview;
 }
-const W=1240,H=1754,LEFT=72,RIGHT=W-72,TOP=230,BOTTOM=H-146;
+const W=1240,H=1754,LEFT=72,RIGHT=W-72,TOP=230,BOTTOM=H-166;
 const encoder=new TextEncoder();
 const enc=(s:string)=>encoder.encode(s);
 function makePdf(pages:Uint8Array[]):Blob{
@@ -43,11 +43,14 @@ function makePdf(pages:Uint8Array[]):Blob{
 }
 function image(src:string):Promise<HTMLImageElement>{return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Official logo could not be loaded.'));img.src=src;});}
 const jpeg=(canvas:HTMLCanvasElement)=>new Promise<Uint8Array>((resolve,reject)=>canvas.toBlob(blob=>{if(!blob)reject(Error('PDF page could not be rendered.'));else void blob.arrayBuffer().then(b=>resolve(new Uint8Array(b)),reject);},'image/jpeg',0.92));
-export async function generateCompleteTestPdf(review:CompleteTestReview,language:Lang):Promise<Blob>{
+export async function generateCompleteTestPdf(review:CompleteTestReview,language:Lang,onProgress?:(done:number,total:number)=>void,stillActive:()=>boolean=()=>true):Promise<Blob>{
+ const ensureActive=()=>{if(!stillActive())throw Error('PDF generation cancelled.');};
+ ensureActive();
  const config=await getPublishedWebsiteConfig();
  const logo=await image(resolveSiteLogo(config));
  const contact=resolvePublicContact(config?.header);
  await document.fonts?.ready;
+ ensureActive();
  const en=language==='en',slots=testRequiredSlots(review.subject),rtl=testContentDirection(review.subject)==='rtl';
  const tr=(a:string,b:string)=>en?a:b;
  const title=slots.map(slot=>text(review.title?.[slot])).filter(Boolean).filter((v,i,all)=>all.indexOf(v)===i).join(' / ')||review.subject;
@@ -55,10 +58,11 @@ export async function generateCompleteTestPdf(review:CompleteTestReview,language
  const pages:Uint8Array[]=[];
  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('PDF renderer unavailable.');
- let y=TOP,page=0;
+ let y=TOP,page=0,currentQuestion=0;
  const font=(size:number,bold=false)=>{ctx.font=(bold?'700 ':'400 ')+size+'px "Noto Sans Devanagari","Noto Sans",Arial,sans-serif';};
  function drawLogo(x:number,y:number,w:number,h:number){const ratio=Math.min(w/logo.naturalWidth,h/logo.naturalHeight),dw=logo.naturalWidth*ratio,dh=logo.naturalHeight*ratio;ctx!.drawImage(logo,x+(w-dw)/2,y+(h-dh)/2,dw,dh);}
- function short(value:string,max:number,size:number,bold=false){font(size,bold);let s=value;while(s.length&&ctx!.measureText(s).width>max)s=s.slice(0,-1);return s===value?s:s+'…';}
+ function fit(value:string,max:number,size:number,bold=false){font(size,bold);while(size>14&&ctx!.measureText(value).width>max)font(--size,bold);ctx!.fillText(value,LEFT,fitBaseline,max);}
+ let fitBaseline=0;
  function start(){
   page++;ctx!.fillStyle='#fff';ctx!.fillRect(0,0,W,H);
   ctx!.save();ctx!.globalAlpha=.075;drawLogo(335,580,570,570);ctx!.restore();
@@ -67,14 +71,14 @@ export async function generateCompleteTestPdf(review:CompleteTestReview,language
   ctx!.direction='ltr';ctx!.textAlign='left';ctx!.fillStyle='#fff';font(31,true);ctx!.fillText('KRISHAN SIR ONLINE LEARNING',LEFT+116,58);
   font(24,true);ctx!.fillText(tr('COMPLETE TEST REVIEW','सम्पूर्ण टेस्ट उत्तर एवं समाधान'),LEFT+116,92);
   ctx!.fillStyle='#c2410c';ctx!.fillRect(0,144,W,7);
-  ctx!.fillStyle='#172554';font(22,true);ctx!.fillText(short(review.student_name+'  |  '+(review.target_exam||review.class_level)+'  |  '+review.subject,RIGHT-LEFT,22,true),LEFT,181);
-  font(20);ctx!.fillText(short(title,RIGHT-LEFT,20),LEFT,211);
-  ctx!.fillStyle='#172554';ctx!.fillRect(0,H-118,W,118);ctx!.fillStyle='#fbbf24';font(23,true);ctx!.fillText('KRISHANSIR.ONLINE  •  FREE ONLINE EDUCATION',LEFT,H-84);
-  ctx!.fillStyle='#fff';font(20);ctx!.fillText(tr('Online tests • Study material • Current affairs','ऑनलाइन टेस्ट • अध्ययन सामग्री • करेंट अफेयर्स'),LEFT,H-53);
-  ctx!.fillText(short((en?contact.contactAddressEn:contact.contactAddressHi)+'  |  '+contact.contactEmail,RIGHT-LEFT-100,19),LEFT,H-24);ctx!.textAlign='right';ctx!.fillText(String(page),RIGHT,H-24);ctx!.textAlign='left';
+  ctx!.fillStyle='#172554';font(22,true);fitBaseline=181;fit(review.student_name+'  |  '+(review.target_exam||review.class_level)+'  |  '+review.subject,RIGHT-LEFT,22,true);
+  fitBaseline=211;fit(title,RIGHT-LEFT,20);
+  ctx!.fillStyle='#172554';ctx!.fillRect(0,H-140,W,140);ctx!.fillStyle='#fbbf24';font(23,true);ctx!.fillText('KRISHANSIR.ONLINE  •  FREE ONLINE EDUCATION',LEFT,H-106);
+  ctx!.fillStyle='#fff';font(20);ctx!.fillText(tr('Online tests • Study material • Current affairs','ऑनलाइन टेस्ट • अध्ययन सामग्री • करेंट अफेयर्स'),LEFT,H-76);
+  fitBaseline=H-48;fit(en?contact.contactAddressEn:contact.contactAddressHi,RIGHT-LEFT,20);fitBaseline=H-20;fit(contact.contactEmail,RIGHT-LEFT-110,19);ctx!.textAlign='right';ctx!.fillText(String(page),RIGHT,H-20);ctx!.textAlign='left';
   y=TOP;
  }
- async function next(){pages.push(await jpeg(canvas));start();}
+ async function next(continuation=false){ensureActive();pages.push(await jpeg(canvas));ensureActive();start();if(continuation&&currentQuestion){font(20,true);ctx!.fillStyle='#4338ca';ctx!.fillText('Q'+currentQuestion+' · '+tr('continued','जारी'),LEFT,y+20);y+=34;}}
  const wrap=(value:string,max:number,size:number,bold:boolean)=>{
   font(size,bold);const out:string[]=[];
   for(const paragraph of value.split(/\r?\n/)){
@@ -90,7 +94,7 @@ export async function generateCompleteTestPdf(review:CompleteTestReview,language
  };
  async function block(value:string,color='#172033',size=25,bold=false,indent=0,dir:'ltr'|'rtl'='ltr'){
   const lines=wrap(value,RIGHT-LEFT-indent,size,bold),step=Math.ceil(size*1.45);
-  for(const line of lines){if(y+step>BOTTOM)await next();font(size,bold);ctx!.fillStyle=color;ctx!.direction=dir;ctx!.textAlign=dir==='rtl'?'right':'left';ctx!.fillText(line,dir==='rtl'?RIGHT-indent:LEFT+indent,y+size);y+=step;}
+  for(const line of lines){if(y+step>BOTTOM)await next(true);font(size,bold);ctx!.fillStyle=color;ctx!.direction=dir;ctx!.textAlign=dir==='rtl'?'right':'left';ctx!.fillText(line,dir==='rtl'?RIGHT-indent:LEFT+indent,y+size);y+=step;}
   ctx!.direction='ltr';ctx!.textAlign='left';
  }
  try{
@@ -102,7 +106,18 @@ export async function generateCompleteTestPdf(review:CompleteTestReview,language
  await block(tr('Answered: ','उत्तर दिए: ')+answered+'  |  '+tr('Correct: ','सही: ')+correct+'  |  '+tr('Incorrect: ','गलत: ')+(answered-correct)+'  |  '+tr('Skipped: ','छोड़े: ')+(review.questions.length-answered),'#0e7490',23,true);
  y+=18;
  for(let i=0;i<review.questions.length;i++){
-  const q=review.questions[i];if(y+145>BOTTOM)await next();
+  ensureActive();const q=review.questions[i];currentQuestion=i+1;
+  const estimates:[string,number,boolean,number][]=[];
+  const addEstimate=(value:string,size:number,bold=false,indent=0)=>estimates.push([value,size,bold,indent]);
+  addEstimate('Q'+currentQuestion+' · '+tr('INCORRECT','अनुत्तरित'),23,true);
+  for(const slot of slots)addEstimate(text(q.question[slot]),25,true);
+  for(let j=0;j<q.options[slots[0]]!.length;j++)addEstimate(String.fromCharCode(65+j)+'. '+slots.map(slot=>text(q.options[slot]?.[j])).filter(Boolean).filter((v,k,all)=>all.indexOf(v)===k).join(' / '),23,true,18);
+  const answerEstimate=(index:number|null)=>index==null?tr('Not attempted','उत्तर नहीं दिया'):slots.map(slot=>text(q.options[slot]?.[index])).filter(Boolean).join(' / ');
+  addEstimate(tr('Your answer: ','आपका उत्तर: ')+answerEstimate(q.selected),23,true);
+  addEstimate(tr('Correct answer: ','सही उत्तर: ')+answerEstimate(q.correct),23,true);
+  for(const slot of slots)addEstimate((slot==='en'?'Explanation: ':'व्याख्या: ')+(text(q.explanation?.[slot])||tr('Not provided in the original test.','मूल टेस्ट में उपलब्ध नहीं है।')),23);
+  const estimated=28+estimates.reduce((sum,[v,size,bold,indent])=>sum+wrap(v,RIGHT-LEFT-indent,size,bold).length*Math.ceil(size*1.45),0);
+  if(y+145>BOTTOM||(estimated<=BOTTOM-TOP&&y+estimated>BOTTOM))await next();
   ctx!.strokeStyle='#cbd5e1';ctx!.lineWidth=2;ctx!.beginPath();ctx!.moveTo(LEFT,y);ctx!.lineTo(RIGHT,y);ctx!.stroke();y+=10;
   const status=q.selected==null?tr('UNANSWERED','अनुत्तरित'):q.selected===q.correct?tr('CORRECT','सही'):tr('INCORRECT','गलत');
   const tone=q.selected==null?'#475569':q.selected===q.correct?'#047857':'#b91c1c';
@@ -117,8 +132,8 @@ export async function generateCompleteTestPdf(review:CompleteTestReview,language
   await block(tr('Your answer: ','आपका उत्तर: ')+(q.selected==null?tr('Not attempted','उत्तर नहीं दिया'):optionText(q.selected)),tone,23,true,0,rtl?'rtl':'ltr');
   await block(tr('Correct answer: ','सही उत्तर: ')+optionText(q.correct),'#047857',23,true,0,rtl?'rtl':'ltr');
   for(const slot of slots){const e=text(q.explanation?.[slot]);await block((slot==='en'?'Explanation: ':'व्याख्या: ')+(e||tr('Not provided in the original test.','मूल टेस्ट में उपलब्ध नहीं है।')),'#334155',23,false,0,rtl?'rtl':'ltr');}
-  y+=18;
+  y+=18;onProgress?.(i+1,review.questions.length);
  }
- pages.push(await jpeg(canvas));return makePdf(pages);
+ ensureActive();pages.push(await jpeg(canvas));ensureActive();return makePdf(pages);
  }finally{canvas.width=1;canvas.height=1;}
 }
