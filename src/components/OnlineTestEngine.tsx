@@ -16,7 +16,6 @@ import {
   XCircle,
   AlertCircle,
   RotateCcw,
-  Printer,
   ChevronRight,
   ChevronLeft,
   Bookmark,
@@ -2027,14 +2026,13 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                   <span>Re-attempt {totalQuestions} MCQ Test / पुनः टेस्ट दें</span>
                 </button>}
 
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="px-6 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+                <a
+                  href={publicHref('results')}
+                  className="px-6 py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-2"
                 >
-                  <Printer className="w-4 h-4" />
-                  <span>Print Scorecard / प्रिंट निकालें</span>
-                </button>
+                  <BarChart3 className="w-4 h-4" aria-hidden="true" />
+                  <span>{questionLang === 'hi' ? 'रिजल्ट एवं रिपोर्ट कार्ड देखें' : 'View Results & Report Card'}</span>
+                </a>
               </div>
             </div>
 
