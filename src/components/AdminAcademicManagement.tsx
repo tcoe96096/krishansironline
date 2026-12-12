@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import {saveAdminWorkspaceDraft,loadAdminWorkspaceDraft} from '../services/adminWorkspaceDrafts';
 import {
   GraduationCap, BookOpen, Layers3, ListTree, Plus, Search, Pencil,
   Save, X, CheckCircle2, Info, ChevronRight, BookMarked, FileText,
@@ -196,6 +197,9 @@ export const AdminAcademicManagement: React.FC = () => {
   const [dataset, setDataset] = useState<Dataset>('chapters');
   const [message, setMessage] = useState('');
   const [draftSaved, setDraftSaved] = useState(false);
+  const [cloudBusy,setCloudBusy]=useState(false);
+  const saveCloud=async()=>{if(cloudBusy||!window.confirm('Save this academic workspace to your private cloud draft? It replaces only your previous cloud draft, not live content.'))return;setCloudBusy(true);try{await saveAdminWorkspaceDraft('academic',{version:2,data});setMessage('Private academic cloud draft saved. Live catalogue unchanged.');}catch(e){setMessage(e instanceof Error?e.message:'Cloud save unavailable');}finally{setCloudBusy(false)}};
+  const restoreCloud=async()=>{if(cloudBusy||!window.confirm('Load your private cloud draft into this workspace? Unsaved local changes will be replaced.'))return;setCloudBusy(true);try{const draft=await loadAdminWorkspaceDraft('academic');if(!draft)throw new Error('No cloud draft found.');const next=hydrateWorkspace(draft.payload.data);if(!next)throw new Error('Invalid cloud draft.');setData(next);setDraftSaved(false);setMessage('Cloud draft loaded. Review before further edits. Live catalogue unchanged.');}catch(e){setMessage(e instanceof Error?e.message:'Cloud restore unavailable');}finally{setCloudBusy(false)}};
   const [importSummary, setImportSummary] = useState('');
   const [showHistory, setShowHistory] = useState(true);
 
@@ -534,8 +538,8 @@ export const AdminAcademicManagement: React.FC = () => {
       <div className="flex flex-col justify-between gap-2 border-b border-blue-200 bg-white px-2 py-1.5 xl:flex-row xl:items-end">
         <div><div className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[.16em] text-sky-700"><GraduationCap className="h-3.5 w-3.5" />Academic Management</div><h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">Academic Structure</h2><p className="mt-1 max-w-3xl text-sm leading-6 text-slate-500">Academic Session, Classes, Courses, Subjects, Chapters, syllabus, materials और assessments को एक संरचना में व्यवस्थित करें।</p></div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-[10px] font-bold text-amber-800"><Info className="h-3.5 w-3.5" />Local Preview Draft · No database writes</span>
-          <button onClick={saveDraft} className="inline-flex items-center gap-2 rounded-xl bg-sky-900 px-2 py-1.5 text-xs font-bold text-white hover:bg-sky-800"><Save className="h-4 w-4" />Save Draft</button>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-[10px] font-bold text-amber-800"><Info className="h-3.5 w-3.5" />Draft workspace · Not published</span>
+          <button onClick={saveDraft} className="inline-flex items-center gap-2 rounded-xl bg-sky-900 px-2 py-1.5 text-xs font-bold text-white hover:bg-sky-800"><Save className="h-4 w-4" />Save Local Draft</button><button type="button" onClick={()=>void saveCloud()} disabled={cloudBusy} className="bg-[#195ca5] px-2 py-1.5 text-xs font-bold text-white disabled:opacity-50">Save Cloud Draft</button><button type="button" onClick={()=>void restoreCloud()} disabled={cloudBusy} className="border border-blue-200 bg-white px-2 py-1.5 text-xs font-bold text-blue-900 disabled:opacity-50">Load Cloud Draft</button>
           <button onClick={() => { if(!window.confirm("Reset this browser’s academic draft? Live content will not change."))return;setData(initialWorkspace()); window.localStorage.removeItem(STORAGE_KEY); window.localStorage.removeItem(LEGACY_STORAGE_KEY); setDraftSaved(false); setMessage('Local draft cleared; bundled website source data reloaded.'); }} className="inline-flex items-center gap-2 rounded-sm border border-blue-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"><RotateCcw className="h-4 w-4" />Reset Draft</button>
         </div>
       </div>
