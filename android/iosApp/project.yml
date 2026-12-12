@@ -17,6 +17,11 @@ targets:
       - IOSPdfRasterizer.swift
       - IOSPdfExporter.swift
       - Assets.xcassets
+    # Compose checks the actual bundled Info.plist; use an explicit Boolean.
+    info:
+      path: Info.plist
+      properties:
+        CADisableMinimumFrameDurationOnPhone: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: online.krishansir.app
