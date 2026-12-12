@@ -87,6 +87,14 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
     suspend fun tests(offset: Int = 0, limit: Int = 50): CatalogResult<TestItem> = fetch("tests",
         "id,title,class_level,audience_type,target_exam,subject,duration_minutes,total_marks,is_published",
         mapOf("is_published" to "eq.true", "order" to "updated_at.desc.nullslast,id.asc"), offset, limit, ::test)
+    suspend fun publishedTest(id: String): CatalogResult<TestItem> {
+        if (id.isBlank() || id.length > 200 || id.any { it.isISOControl() }) return CatalogResult.Unavailable
+        return fetch("tests",
+            "id,title,class_level,audience_type,target_exam,subject,duration_minutes,total_marks,is_published",
+            mapOf("is_published" to "eq.true", "id" to "eq.$id"), 0, 1) { row ->
+            test(row)?.takeIf { it.id == id }
+        }
+    }
     private suspend fun <T> fetch(table: String, columns: String, filters: Map<String,String>, offset: Int, limit: Int,
         parse: (JsonObject) -> T?): CatalogResult<T> {
         require(offset in 0..100000 && limit in 1..50)

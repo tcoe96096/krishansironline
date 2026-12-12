@@ -51,6 +51,15 @@ class PublicCatalogTest {
             assertNull(notice.link)
         } finally { client.close() }
     }
+    @Test fun selectedTestRequiresExactPublishedId() = runTest {
+        val client = PublicCatalogClient(config, MockEngine { request ->
+            assertEquals("eq.true", request.url.parameters["is_published"])
+            assertEquals("eq.$id", request.url.parameters["id"])
+            assertEquals("1", request.url.parameters["limit"])
+            respond("""[{"id":"wrong-id","title":{"en":"Fixture","hi":"परीक्षा"},"class_level":"10","subject":"English","duration_minutes":30,"total_marks":40,"audience_type":"school","is_published":true}]""")
+        })
+        try { assertIs<CatalogResult.Unavailable>(client.publishedTest(id)) } finally { client.close() }
+    }
     @Test fun latestTestFeedUsesPublishedMetadataAndBoundedPage() = runTest {
         val client = PublicCatalogClient(config, MockEngine { request ->
             assertEquals("eq.true", request.url.parameters["is_published"])

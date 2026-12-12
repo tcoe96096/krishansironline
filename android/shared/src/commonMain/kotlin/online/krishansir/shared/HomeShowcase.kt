@@ -243,7 +243,7 @@ internal fun HomeAnnouncements(catalog: PublicCatalogClient?, openTests: () -> U
 
 /** Four most recently updated published tests, refreshed while the home screen is visible. */
 @Composable
-internal fun HomeLatestTests(catalog: PublicCatalogClient?, openTests: () -> Unit) {
+internal fun HomeLatestTests(catalog: PublicCatalogClient?, openTests: () -> Unit, openTest: (String) -> Unit) {
     if (catalog == null) return
     var tests by remember(catalog) { mutableStateOf<List<TestItem>>(emptyList()) }
     var stale by remember(catalog) { mutableStateOf(false) }
@@ -279,8 +279,11 @@ internal fun HomeLatestTests(catalog: PublicCatalogClient?, openTests: () -> Uni
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(item.titleEn, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val category = if (item.audience == "school") "Class " + item.classLevel else item.targetExam.orEmpty()
-                    Text("$category · ${item.durationMinutes} min · ${item.totalMarks} marks", style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text("$category · ${item.durationMinutes} min · ${item.totalMarks} marks", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        TextButton(onClick = { openTest(item.id) }) { Text("Start test") }
+                    }
                 }
             }
         }

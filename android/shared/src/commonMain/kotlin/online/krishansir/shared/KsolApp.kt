@@ -232,6 +232,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     var studyClass by rememberSaveable { mutableStateOf("All") }
     var competitiveQuery by rememberSaveable { mutableStateOf("") }
     var testFilter by rememberSaveable { mutableStateOf("all") }
+    var focusedTestId by rememberSaveable { mutableStateOf<String?>(null) }
     var returnToTestsAfterLogin by rememberSaveable { mutableStateOf(false) }
     val examLoginState = studentSession?.state?.collectAsState()?.value
     LaunchedEffect(page, examLoginState, returnToTestsAfterLogin) {
@@ -240,11 +241,13 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
             selected = Destination.TESTS.name
         } else if (returnToTestsAfterLogin && page != Destination.STUDENT) {
             returnToTestsAfterLogin = false
+            if (page != Destination.TESTS) focusedTestId = null
         }
     }
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val drawerScope = rememberCoroutineScope()
     val navigate: (Destination) -> Unit = {
+        if (it != Destination.TESTS && it != Destination.STUDENT) focusedTestId = null
         if (it == Destination.STUDY) studyClass = "All"
         if (it == Destination.COMPETITIVE) competitiveQuery = ""
         selected = it.name
@@ -375,9 +378,11 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                             if (page == Destination.HOME) {
                                 HomeAnnouncements(publicHome ?: catalog,
-                                    openTests = { testFilter = "all"; navigate(Destination.TESTS) },
+                                    openTests = { focusedTestId = null; testFilter = "all"; navigate(Destination.TESTS) },
                                     openExams = { navigate(Destination.COMPETITIVE) })
-                                HomeLatestTests(publicHome ?: catalog) { testFilter = "all"; navigate(Destination.TESTS) }
+                                HomeLatestTests(publicHome ?: catalog,
+                                    openTests = { focusedTestId = null; testFilter = "all"; navigate(Destination.TESTS) },
+                                    openTest = { id -> focusedTestId = id; testFilter = "all"; navigate(Destination.TESTS) })
                                 HomeShowcase(catalog, studyPages, openStudy = { navigate(Destination.STUDY) }, openNews = { navigate(Destination.CURRENT) }, newsArchive = currentAffairs)
                                 SignatureHome(availableWidth, navigate, connected = catalog != null)
                             } else {
@@ -463,7 +468,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.CLASSES) {
                                     SchoolClassDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.COMPETITIVE) {
-                                    CompetitiveDirectory(competitiveQuery) { examId -> testFilter = examId; selected = Destination.TESTS.name }
+                                    CompetitiveDirectory(competitiveQuery) { examId -> focusedTestId = null; testFilter = examId; selected = Destination.TESTS.name }
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory()
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
@@ -478,7 +483,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     WebsiteResourceLink("Website study materials", "https://krishansir.online/study-materials/")
                                 } else if (page == Destination.TESTS) {
                                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        ElevatedCard(onClick = { testFilter = "school" }, modifier = Modifier.weight(1f)) {
+                                        ElevatedCard(onClick = { focusedTestId = null; testFilter = "school" }, modifier = Modifier.weight(1f)) {
                                             Column(Modifier.padding(12.dp)) {
                                                 Text("School tests", style = MaterialTheme.typography.titleSmall)
                                                 Text("Class-wise ›", style = MaterialTheme.typography.labelSmall)
@@ -492,13 +497,15 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         }
                                     }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        FilterChip(testFilter == "all", { testFilter = "all" }, label = { Text("All") })
-                                        FilterChip(testFilter == "school", { testFilter = "school" }, label = { Text("School") })
-                                        FilterChip(testFilter != "all" && testFilter != "school", { testFilter = "competitive" }, label = { Text("Competitive") })
+                                        FilterChip(testFilter == "all", { focusedTestId = null; testFilter = "all" }, label = { Text("All") })
+                                        FilterChip(testFilter == "school", { focusedTestId = null; testFilter = "school" }, label = { Text("School") })
+                                        FilterChip(testFilter != "all" && testFilter != "school", { focusedTestId = null; testFilter = "competitive" }, label = { Text("Competitive") })
                                     }
                                     if (testFilter !in setOf("all", "school", "competitive")) Text(testFilter.replace('-', ' ').uppercase(), style = MaterialTheme.typography.labelLarge)
                                     OfficialExamPanel(studentSession,examFactory,catalog,allowOfficialStart,
-                                        filter = testFilter, onLogin = { returnToTestsAfterLogin = true; navigate(Destination.STUDENT) },
+                                        filter = testFilter, focusedTestId = focusedTestId,
+                                        clearFocusedTest = { focusedTestId = null; testFilter = "all" },
+                                        onLogin = { id -> focusedTestId = id; returnToTestsAfterLogin = true; navigate(Destination.STUDENT) },
                                         onResults = { navigate(Destination.RESULTS) })
                                 } else if (page == Destination.CURRENT) {
                                     CurrentAffairsScreen(currentAffairs)

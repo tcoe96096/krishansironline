@@ -22,7 +22,8 @@ import online.krishansir.shared.catalog.*
 @Composable
 internal fun OfficialExamPanel(students:StudentSessionController?,
     factory:((VerifiedStudentSession)->ExamDraftClient)?,catalog:PublicCatalogClient?=null,
-    allowStart:Boolean=false, filter:String="all", onLogin:()->Unit={}, onResults:()->Unit={}) {
+    allowStart:Boolean=false, filter:String="all", focusedTestId:String?=null, clearFocusedTest:()->Unit={},
+    onLogin:(String)->Unit={}, onResults:()->Unit={}) {
     val auth = students?.state?.collectAsState()?.value
     var verified by remember(students) { mutableStateOf<VerifiedStudentSession?>(null) }
     var language by remember { mutableStateOf("en") }
@@ -41,10 +42,10 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
     }
     if(factory==null || session==null || session.isExpired()) {
         val signedIn=auth==StudentSessionState.SignedIn
-        PublishedNativeTests(catalog,filter,language,
+        PublishedNativeTests(catalog,filter,language,focusedTestId,clearFocusedTest,
             enabled=!signedIn && students!=null,
-            actionLabel=if(!signedIn && students!=null) "Sign in to start" else "Start unavailable",
-            onStart={onLogin()})
+            actionLabel=if(!signedIn && students!=null) "Start test" else "Start unavailable",
+            onStart={onLogin(it.id)})
         if(factory==null) Text("Native official attempts are not enabled in this build.",style=MaterialTheme.typography.bodySmall)
         return
     }
@@ -78,13 +79,13 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
         }
         if(error) Text("Attempt unavailable or deadline passed. Check your results in the Results tab.")
         if(uncertain) Text("Start could not be confirmed. Reopen the existing attempt if available; do not start again.",color=MaterialTheme.colorScheme.error)
-        PublishedNativeTests(catalog,filter,language,
+        PublishedNativeTests(catalog,filter,language,focusedTestId,clearFocusedTest,
             enabled=allowStart&&!opening&&!uncertain&&open==null&&result is ExamRpcResult.Ok,
             actionLabel=if(allowStart) "Start test" else "Start unavailable",
             onStart={selected=it})
         selected?.let { test ->
             AlertDialog(onDismissRequest={selected=null},title={Text("Start official examination?")},
-                text={Text("The server timer starts immediately. Attempt limits apply.")},
+                text={Text((if(language=="hi") test.titleHi else test.titleEn)+"\n\nThe server timer starts immediately. Attempt limits apply.")},
                 confirmButton={TextButton(onClick={
                     selected=null;opening=true;error=false
                     scope.launch {
@@ -117,7 +118,28 @@ private fun matchesTest(test:TestItem, filter:String):Boolean {
 
 @Composable
 private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, language:String,
-    enabled:Boolean, actionLabel:String, onStart:(TestItem)->Unit) {
+    focusedTestId:String?, clearFocusedTest:()->Unit, enabled:Boolean, actionLabel:String, onStart:(TestItem)->Unit) {
+    if (focusedTestId != null) {
+        var result by remember(catalog, focusedTestId) { mutableStateOf<CatalogResult<TestItem>?>(null) }
+        var retry by remember(focusedTestId) { mutableStateOf(0) }
+        LaunchedEffect(catalog, focusedTestId, retry) {
+            result = catalog?.publishedTest(focusedTestId) ?: CatalogResult.Unavailable
+        }
+        TextButton(onClick=clearFocusedTest) { Text(if(language=="hi") "‹ सभी टेस्ट" else "‹ All tests") }
+        when(val data=result) {
+            null -> LinearProgressIndicator(Modifier.fillMaxWidth())
+            CatalogResult.Unavailable -> {
+                Text("Could not verify the selected test.")
+                TextButton(onClick={retry++}) { Text("Retry") }
+            }
+            is CatalogResult.Loaded -> {
+                val item=data.items.singleOrNull()
+                if(item==null) Text("This test is no longer published.")
+                else PublishedTestCard(item,language,enabled,actionLabel,onStart)
+            }
+        }
+        return
+    }
     var items by remember(catalog) { mutableStateOf<List<TestItem>>(emptyList()) }
     var loaded by remember(catalog) { mutableStateOf(false) }
     var failed by remember(catalog) { mutableStateOf(false) }
@@ -147,7 +169,12 @@ private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, la
         TextButton(onClick={retry++}) { Text("Retry") }
     } else if(!loaded) LinearProgressIndicator(Modifier.fillMaxWidth())
     else if(visible.isEmpty()&&!more) Text(if(language=="hi") "कोई प्रकाशित टेस्ट नहीं है।" else "No matching published tests.")
-    visible.forEach { test ->
+    visible.forEach { test -> PublishedTestCard(test,language,enabled,actionLabel,onStart) }
+    if(more && !failed) OutlinedButton(onClick={offset+=50;more=false},modifier=Modifier.fillMaxWidth()) { Text("More tests") }
+}
+
+@Composable
+private fun PublishedTestCard(test:TestItem, language:String, enabled:Boolean, actionLabel:String, onStart:(TestItem)->Unit) {
         ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(10.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
                 Text(if(language=="hi") test.titleHi else test.titleEn,style=MaterialTheme.typography.titleSmall)
@@ -159,8 +186,6 @@ private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, la
                 }
             }
         }
-    }
-    if(more && !failed) OutlinedButton(onClick={offset+=50;more=false},modifier=Modifier.fillMaxWidth()) { Text("More tests") }
 }
 
 @Composable
