@@ -54,8 +54,14 @@ private suspend fun publishedVideoLessons(): List<VideoLesson>? {
       finally { client.close() }
 }
 
+internal fun lessonCheckpoint(positionMs: Long, durationMs: Long): Int? {
+    if (durationMs !in 1L..Int.MAX_VALUE.toLong() || positionMs !in 0L..durationMs) return null
+    if (positionMs < 1000L || durationMs - positionMs <= 1500L) return 0
+    return positionMs.toInt()
+}
+
 @Composable
-internal expect fun PlatformLessonVideo(url: String, modifier: Modifier, onError: () -> Unit)
+internal expect fun PlatformLessonVideo(url: String, modifier: Modifier, resumeMs: Int, onPosition: (Int) -> Unit, onError: () -> Unit)
 
 @Composable
 internal fun NativeVideoLibrary() {
@@ -101,20 +107,30 @@ internal fun NativeVideoLibrary() {
         }
     }
     active?.let { lesson ->
+        var checkpoint by remember(lesson.id, lesson.url) { mutableStateOf(0) }
         var error by remember(lesson.id) { mutableStateOf(false) }
         var attempt by remember(lesson.id) { mutableStateOf(0) }
         Dialog(onDismissRequest={active=null},properties=DialogProperties(usePlatformDefaultWidth=false)) {
             Surface(Modifier.fillMaxSize()) {
                 Column(Modifier.fillMaxSize().safeDrawingPadding().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                     Row(Modifier.fillMaxWidth()) {
-                        Text(if(hindi) lesson.hindi else lesson.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
+                        Text(if(hindi) lesson.hindi else lesson.title,Modifier.weight(1f),maxLines=2,style=MaterialTheme.typography.titleMedium)
                         TextButton(onClick={active=null}) { Text(tr("Close","बंद करें")) }
                     }
                     if(error) {
                         Text(tr("Playback unavailable. Check connection or retry.","वीडियो नहीं चल सका। कनेक्शन जाँचें या पुनः प्रयास करें।"))
-                        Button(onClick={error=false;attempt++}) { Text(tr("Retry","पुनः प्रयास")) }
-                    } else key(attempt) {
-                        PlatformLessonVideo(lesson.url,Modifier.fillMaxWidth().weight(1f),{error=true})
+                        val seconds = checkpoint / 1000
+                        val time = (seconds / 60).toString() + ":" + (seconds % 60).toString().padStart(2,'0')
+                        Button(onClick={error=false;attempt++}) {
+                            Text(if (checkpoint > 0) tr("Retry from $time","$time से फिर चलाएँ") else tr("Retry","पुनः प्रयास"))
+                        }
+                        if (checkpoint > 0) TextButton(onClick={checkpoint=0;error=false;attempt++}) {
+                            Text(tr("Start over","शुरू से चलाएँ"))
+                        }
+                    } else key(lesson.id, lesson.url, attempt) {
+                        val startAt = remember { checkpoint }
+                        PlatformLessonVideo(lesson.url, Modifier.fillMaxWidth().weight(1f), startAt,
+                            onPosition = { checkpoint = it }, onError = { error = true })
                     }
                     Text(tr("Streaming uses internet data. Playback starts with the player controls.","वीडियो के लिए इंटरनेट डेटा आवश्यक है। प्लेयर से वीडियो चलाएँ।"),style=MaterialTheme.typography.bodySmall)
                 }
