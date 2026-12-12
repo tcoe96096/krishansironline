@@ -153,7 +153,7 @@ async function renderFixedLatestFive(snapshot,design,{PDFDocument,latinFont,hind
   // its existing footer slot, preserve a four-module white quiet zone, and
   // embed a lossless integer-module PNG to avoid PDF viewer raster seams.
   if(verificationUrl){
-   const qsize=144*Math.min(sx,sy),qx=278*sx,qy=1233*sy;
+   const qsize=126*Math.min(sx,sy),qx=287*sx,qy=1242*sy;
    const qr=await QRCode.toDataURL(verificationUrl,{errorCorrectionLevel:'M',margin:4,scale:12,color:{dark:'#000000ff',light:'#ffffffff'}});
    if(typeof qr!=='string'||!qr.startsWith('data:image/png;base64,'))throw Error('QR image unavailable');
    doc.image(qr,qx,qy,{width:qsize,height:qsize});
