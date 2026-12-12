@@ -84,7 +84,8 @@ internal class AndroidUpdates(val installedCode: Int, private val client: HttpCl
             catch (e: CancellationException) { throw e }
             catch (_: Exception) { "Could not open Android installer. Try again." }
     }
-    private var releaseVerified = false
+    var releaseVerified by mutableStateOf(false)
+        private set
     var busy by mutableStateOf(false)
         private set
     var status by mutableStateOf("Checking the official KSOL release channel…")
@@ -131,15 +132,27 @@ internal fun rememberAndroidUpdates(installedCode: Int?, transfer: AndroidApkTra
     DisposableEffect(client) { onDispose { client.close() } }
     LaunchedEffect(updates, foreground) {
         if (!foreground) return@LaunchedEffect
+        var retryDelay = 60000L
         while (true) {
             updates.check()
-            delay(30 * 60 * 1000L)
+            if (updates.releaseVerified) {
+                retryDelay = 60000L
+                delay(30 * 60 * 1000L)
+            } else {
+                delay(retryDelay)
+                retryDelay = (retryDelay * 2).coerceAtMost(15 * 60 * 1000L)
+            }
         }
     }
     LaunchedEffect(updates, updates.available?.code, foreground) {
         if (foreground && updates.available != null) while (true) {
-            updates.prepare()
-            delay(4000)
+            if (updates.releaseVerified) updates.prepare()
+            delay(when (updates.transferState) {
+                ApkTransferState.DOWNLOADING -> 4000L
+                ApkTransferState.OFFLINE, ApkTransferState.WAITING_WIFI -> 15000L
+                ApkTransferState.READY, ApkTransferState.FAILED, ApkTransferState.INCOMPATIBLE -> 60000L
+                null -> 10000L
+            })
         }
     }
     return updates
