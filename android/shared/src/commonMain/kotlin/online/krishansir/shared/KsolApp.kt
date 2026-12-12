@@ -34,6 +34,7 @@ import io.ktor.http.*
 import online.krishansir.shared.auth.LoginScreen
 import online.krishansir.shared.auth.RegistrationEntry
 import online.krishansir.shared.auth.StudentProfilePanel
+import online.krishansir.shared.auth.NativeWhatsAppSettings
 import online.krishansir.shared.auth.StudentProfileClient
 import online.krishansir.shared.auth.StudentAuthClient
 import online.krishansir.shared.auth.StudentRefreshVault
@@ -533,6 +534,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         }
                                     }
                                     OutlinedButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.fillMaxWidth()) { Text(ksolText("Notifications", "सूचनाएँ")) }
+                                    NativeWhatsAppSettings(studentSession,profileFactory) { navigate(Destination.STUDENT) }
                                 } else if (page == Destination.TEACHER && teacherSession != null) {
                                     TeacherPortal(teacherSession,teacherBrowser)
                                     RegistrationEntry(false)

@@ -11,6 +11,7 @@ import kotlinx.serialization.json.*
 
 internal data class OwnStudentProfile(val name: String,val category: String,val classLevel: String?,
     val school: String?,val board: String?,val exams: List<String>,val state: String?,val district: String?,val updatedAt: String? = null)
+internal data class WhatsAppPreference(val optedIn: Boolean, val maskedMobile: String? = null, val contactKind: String? = null)
 internal enum class ProfileEditResult { Saved, Conflict, ActiveTest, Denied, Invalid, Unavailable }
 internal sealed interface ProfileResponse {
     data class Verified(val profile: OwnStudentProfile): ProfileResponse
@@ -142,6 +143,39 @@ internal class StudentProfileClient(private val config: MobileAuthConfig,engine:
                 if(row["active"]!=JsonPrimitive(true) || key==null || !Regex("^exam:[a-z0-9][a-z0-9-]{0,62}$").matches(key)) emptyList()
                 else legacy[key.removePrefix("exam:")] ?: listOf(key)
             }.toSet()+setOf("Other")
+        } catch(e: CancellationException) { throw e } catch(_: Exception) { null }
+    }
+    suspend fun whatsappPreference(): WhatsAppPreference? {
+        val (status,body)=rpc("ksol_whatsapp_contact_status",buildJsonObject { put("p_student_id",session.userId) })
+        if(status!=ProfileEditResult.Saved || session.isExpired()) return null
+        return try {
+            val rows=body?.jsonArray ?: return null
+            if(rows.isEmpty()) return WhatsAppPreference(false)
+            val row=rows.single().jsonObject
+            val kind=row["contact_kind"]?.jsonPrimitive?.contentOrNull
+            val masked=row["masked_mobile"]?.jsonPrimitive?.contentOrNull
+            if(row["opted_in"]!=JsonPrimitive(true) || kind !in setOf("guardian","adult_self") ||
+                masked==null || !Regex("^\\+91 •{6}[0-9]{4}$").matches(masked)) null
+            else WhatsAppPreference(true,masked,kind)
+        } catch(_: Exception) { null }
+    }
+    /** The setter returns void, so confirm with the separate masked-status endpoint. */
+    suspend fun saveWhatsApp(profile: OwnStudentProfile, mobile: String?, kind: String?, consent: Boolean): WhatsAppPreference? {
+        if(consent && (mobile==null || !Regex("^[6-9][0-9]{9}$").matches(mobile) ||
+            kind !in setOf("guardian","adult_self") || (profile.category=="school" && kind!="guardian"))) return null
+        if(!consent && (mobile!=null || kind!=null)) return null
+        if(session.isExpired()) return null
+        return try {
+            val response=client.post(config.projectUrl+"/rest/v1/rpc/ksol_set_my_whatsapp_contact") {
+                header("apikey",config.publishableKey); bearerAuth(session.accessToken)
+                contentType(ContentType.Application.Json)
+                setBody(buildJsonObject {
+                    put("p_mobile",mobile?.let { "+91"+it }); put("p_kind",kind); put("p_consent",consent)
+                }.toString())
+            }
+            if(!response.status.isSuccess() || session.isExpired()) return null
+            whatsappPreference()?.takeIf { it.optedIn==consent && (!consent ||
+                (it.contactKind==kind && it.maskedMobile?.endsWith(mobile!!.takeLast(4))==true)) }
         } catch(e: CancellationException) { throw e } catch(_: Exception) { null }
     }
     fun close()=client.close()
