@@ -80,6 +80,7 @@ private enum class Destination(val label: String, val description: String) {
     CLASSES("Classes", "School learning • Classes 6–12"),
     COMPETITIVE("Competitive exams", "Exam-wise preparation"),
     BOOKS("Digital Library", "Published KSOL study materials and textbook information"),
+    VIDEOS("Video classes", "Native video lessons"),
     ABOUT("About KSOL", "Educator, mission and academic team"),
     SUPPORT("Help & contact", "Support, feedback and assistance")
 }
@@ -88,7 +89,7 @@ private val tabs = listOf(Destination.HOME, Destination.STUDY, Destination.TESTS
 private fun parentDestination(page: Destination): Destination = when (page) {
     Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS,
     Destination.SETTINGS, Destination.ABOUT, Destination.SUPPORT -> Destination.PROFILE
-    Destination.CLASSES, Destination.BOOKS -> Destination.STUDY
+    Destination.CLASSES, Destination.BOOKS, Destination.VIDEOS -> Destination.STUDY
     Destination.COMPETITIVE -> Destination.TESTS
     else -> Destination.HOME
 }
@@ -230,7 +231,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     val dark = when (theme) { "Dark" -> true; "Light" -> false; else -> isSystemInDarkTheme() }
     val activeTab = when(page) {
         Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS, Destination.SETTINGS -> Destination.PROFILE
-        Destination.CLASSES, Destination.BOOKS -> Destination.STUDY
+        Destination.CLASSES, Destination.BOOKS, Destination.VIDEOS -> Destination.STUDY
         Destination.COMPETITIVE -> Destination.TESTS
         Destination.ABOUT, Destination.SUPPORT -> Destination.PROFILE
         else -> page
@@ -512,6 +513,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     SchoolClassDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.COMPETITIVE) {
                                     CompetitiveDirectory(competitiveQuery, catalog, pdfRenderer) { examId -> focusedTestId = null; testFilter = examId; selected = Destination.TESTS.name }
+                                } else if (page == Destination.VIDEOS) {
+                                    NativeVideoLibrary()
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
@@ -520,7 +523,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.STUDY) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         OutlinedButton(onClick = { navigate(Destination.CLASSES) }) { Text("Classes 6–12") }
-                                        OutlinedButton(onClick = { navigate(Destination.BOOKS) }) { Text("NCERT Books") }
+                                        OutlinedButton(onClick = { navigate(Destination.BOOKS) }) { Text("Digital Library") }
+                                        OutlinedButton(onClick = { navigate(Destination.VIDEOS) }) { Text("Video classes") }
                                     }
                                     if (catalog != null && studyPages != null) StudyLibrary(catalog, studyPages, studyClass)
                                     else Text("Study library is not connected in this build.")
@@ -639,7 +643,8 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
             }
             section("Study Material", Destination.STUDY) {
                 item("PPT, PDF & study library") { navigate(Destination.STUDY) }
-                item("NCERT Books") { navigate(Destination.BOOKS) }
+                item("Digital Library") { navigate(Destination.BOOKS) }
+                item("Video classes") { navigate(Destination.VIDEOS) }
             }
             section("Online Tests", Destination.TESTS) {
                 item("Published tests & attempts") { navigate(Destination.TESTS) }
