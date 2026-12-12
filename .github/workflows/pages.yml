@@ -107,6 +107,9 @@ jobs:
       - name: Publish read-only native competitive study feed
         run: python3 scripts/publish_mobile_competitive_study.py --output dist/mobile-data/competitive/political-science
 
+      - name: Publish public native video catalogue
+        run: npx --no-install tsx scripts/publish_mobile_video_lessons.ts dist/mobile-data/videos
+
       - name: Install release browser checker
         run: |
           npm install --prefix "$RUNNER_TEMP/ksol-browser" --no-package-lock playwright@1.56.1
