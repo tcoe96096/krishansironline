@@ -45,7 +45,7 @@ export function AdminCurrentAffairsAutomation({demoMode=false}:{demoMode?:boolea
  const [checking,setChecking]=React.useState(false);
  type AffairsTab='overview'|'archive'|'history'|'quality'|'tools';
  const [tab,setTabState]=React.useState<AffairsTab>(()=>{const p=new URLSearchParams(window.location.search);const v=p.get('affairsTab');return v==='archive'||v==='history'||v==='quality'||v==='tools'?v:'overview';});
- const setTab=(next:AffairsTab)=>{setTabState(next);if(demoMode)return;const url=new URL(window.location.href);url.searchParams.set('module','website');url.searchParams.set('panel','affairs');url.searchParams.set('affairsTab',next);url.searchParams.delete('affairsTool');window.history.replaceState(null,'',url);};
+ const setTab=(next:AffairsTab)=>{if(next===tab)return;setTabState(next);if(demoMode)return;const url=new URL(window.location.href);url.searchParams.set('module','website');url.searchParams.set('panel','affairs');url.searchParams.set('affairsTab',next);url.searchParams.delete('affairsTool');url.searchParams.delete('affairsSub');window.history.replaceState(null,'',url);};
  const [checkError,setCheckError]=React.useState('');
  const [checkedAt,setCheckedAt]=React.useState('');
  const [refresh,setRefresh]=React.useState(0);
