@@ -61,13 +61,13 @@ const accountLabel = (value: StudentOption['account_status']) =>
 
 /** Admin-only student lifecycle workspace. All writes go through existing admin RLS;
  * an AFTER UPDATE database trigger records the immutable audit event atomically. */
-export const AdminStudentGovernance: React.FC = () => {
+export const AdminStudentGovernance: React.FC<{initialTrash?:boolean}> = ({initialTrash=false}) => {
   const [students, setStudents] = useState<StudentOption[]>([]);
   const [selectedId, setSelectedId] = useState('');
   const [checks, setChecks] = useState<CheckResult[]>([]);
   const [audit, setAudit] = useState<AuditRow[]>([]);
   const [activityRows, setActivityRows] = useState<ActivityRow[]>([]);
-  const [tab, setTab] = useState<Tab>('overview');
+  const [tab, setTab] = useState<Tab>(initialTrash?'account':'overview');
   const [loading, setLoading] = useState(true);
   const [checking, setChecking] = useState(false);
   const [savingId, setSavingId] = useState('');
@@ -76,7 +76,7 @@ export const AdminStudentGovernance: React.FC = () => {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [lastChecked, setLastChecked] = useState('');
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState(initialTrash?'deleted':'all');
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -316,58 +316,58 @@ export const AdminStudentGovernance: React.FC = () => {
   ];
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <section className="border border-blue-200 bg-white p-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2 text-sky-900"><ShieldAlert className="h-5 w-5" /><h3 className="text-sm font-extrabold">Student Governance & Diagnostics</h3></div>
           <p className="mt-1 text-xs text-slate-500">Hybrid approval, account lifecycle, diagnostics और immutable Admin audit</p>
         </div>
-        <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+        <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex items-center justify-center gap-2 rounded border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
           <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /> Refresh
         </button>
       </div>
 
-      <div className={`mt-4 rounded-xl border p-3 text-xs leading-5 ${schemaReady ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-900'}`}>
+      <div className={`mt-2 rounded-none border p-2 text-xs leading-5 ${schemaReady ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-900'}`}>
         <div className="flex items-start gap-2"><Database className="mt-0.5 h-4 w-4 shrink-0" /><div><strong>{schemaReady ? 'Governance schema ready' : 'Governance schema unavailable'}</strong><p className="mt-1">{schemaMessage || 'Database जाँच जारी है…'}</p></div></div>
       </div>
 
-      <AdminStudentPurgeSettings />
+      <details className="mt-2 border-y border-blue-200"><summary className="cursor-pointer bg-blue-50 px-2 py-2 text-xs font-bold text-blue-900">Student Auto-Purge Policy &amp; Schedule</summary><AdminStudentPurgeSettings /></details>
 
-      {error && <div role="alert" className="mt-3 flex gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4 shrink-0" />{error}</div>}
-      {notice && <div role="status" className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">{notice}</div>}
+      {error && <div role="alert" className="mt-3 flex gap-2 rounded border border-rose-200 bg-rose-50 p-2 text-xs text-rose-800"><AlertCircle className="h-4 w-4 shrink-0" />{error}</div>}
+      {notice && <div role="status" className="mt-3 rounded border border-emerald-200 bg-emerald-50 p-2 text-xs text-emerald-800">{notice}</div>}
 
-      <div className="mt-4 flex gap-1 overflow-x-auto border-b border-slate-100 pb-1">
-        {tabs.map(item => <button key={item.id} type="button" onClick={() => setTab(item.id)} className={`shrink-0 rounded-lg px-3 py-2 text-[11px] font-bold ${tab === item.id ? 'bg-[#082d65] text-white' : 'text-slate-600 hover:bg-slate-100'}`}>{item.label}</button>)}
+      <div className="mt-2 flex gap-1 overflow-x-auto border-b border-slate-100 pb-1">
+        {tabs.map(item => <button key={item.id} type="button" onClick={() => setTab(item.id)} className={`shrink-0 rounded px-3 py-2 text-[11px] font-bold ${tab === item.id ? 'bg-[#082d65] text-white' : 'text-slate-600 hover:bg-slate-100'}`}>{item.label}</button>)}
       </div>
 
-      {tab === 'overview' && <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
+      {tab === 'overview' && <div className="admin-metrics mt-2 grid grid-cols-2 divide-x divide-white/20 sm:grid-cols-5">
         {[
           { label: 'Total Students', value: counts.total, icon: Users },
           { label: 'Pending Approval', value: counts.pending, icon: ClipboardCheck },
           { label: 'Approved & Active', value: counts.active, icon: UserCheck },
           { label: 'Suspended', value: counts.suspended, icon: Ban },
           { label: 'Soft Deleted', value: counts.deleted, icon: Trash2 },
-        ].map(item => { const Icon = item.icon; return <div key={item.label} className="rounded-xl border border-slate-100 bg-slate-50 p-3"><Icon className="h-4 w-4 text-sky-800"/><p className="mt-2 text-xl font-extrabold text-slate-900">{loading ? '…' : item.value}</p><p className="mt-1 text-[10px] font-semibold text-slate-500">{item.label}</p></div>; })}
+        ].map(item => { const Icon = item.icon; return <div key={item.label} className="px-2 py-1.5"><Icon className="h-4 w-4 text-blue-100"/><p className="mt-1 text-xl font-extrabold text-white">{loading ? '…' : item.value}</p><p className="mt-1 text-[10px] font-semibold text-blue-100">{item.label}</p></div>; })}
       </div>}
 
-      {(tab === 'approval' || tab === 'account') && <div className="mt-4 space-y-3">
+      {(tab === 'approval' || tab === 'account') && <div className="mt-2 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-extrabold text-slate-800"><UserRoundSearch className="h-4 w-4"/>{tab === 'approval' ? 'Registration Review Queue' : 'Student Account Lifecycle'}</div>
-          <select value={filter} onChange={event => setFilter(event.target.value)} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] font-semibold">
+          <select value={filter} onChange={event => setFilter(event.target.value)} className="rounded border border-slate-200 bg-white px-3 py-2 text-[11px] font-semibold">
             <option value="all">All Students</option><option value="pending">Pending</option><option value="active">Approved & Active</option><option value="rejected">Rejected</option><option value="suspended">Suspended</option><option value="deleted">Soft Deleted</option>
           </select>
         </div>
-        <div className="overflow-x-auto rounded-xl border border-slate-100">
+        <div className="max-h-[60vh] overflow-auto border border-blue-200">
           <table className="w-full min-w-[760px] text-left text-xs">
-            <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr><th className="p-3">Student</th><th className="p-3">Class / Roll</th><th className="p-3">Approval</th><th className="p-3">Account</th><th className="p-3">30-Day Recovery Deadline</th><th className="p-3">Actions</th></tr></thead>
+            <thead className="sticky top-0 bg-[#173e70] text-[10px] uppercase tracking-wide text-white"><tr><th className="p-2">Student</th><th className="p-2">Class / Roll</th><th className="p-2">Approval</th><th className="p-2">Account</th><th className="p-2">30-Day Recovery Deadline</th><th className="p-2">Actions</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
               {filteredStudents.map(student => <tr key={student.user_id}>
-                <td className="p-3"><p className="font-bold text-slate-800">{student.student_name}</p><p className="text-[10px] text-slate-500">{student.school_name}</p></td>
-                <td className="p-3 text-slate-600">Class {student.class_level} · {student.roll_no}</td>
-                <td className="p-3"><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${student.approval_status === 'approved' ? 'bg-emerald-50 text-emerald-700' : student.approval_status === 'rejected' ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-800'}`}>{approvalLabel(student.approval_status)}</span></td>
-                <td className="p-3"><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${student.account_status === 'active' ? 'bg-emerald-50 text-emerald-700' : student.account_status === 'suspended' ? 'bg-amber-50 text-amber-800' : 'bg-slate-200 text-slate-700'}`}>{accountLabel(student.account_status)}</span></td>
-                <td className="p-3"><div className="min-w-[190px] text-[10px] leading-4">{student.account_status === 'deleted' ? <><p className="font-bold text-slate-800">{student.deleted_at ? `Deleted: ${new Date(student.deleted_at).toLocaleString('en-IN')}` : 'Deletion date missing'}</p><p className={student.purge_after && new Date(student.purge_after).getTime() > Date.now() ? 'text-amber-800' : 'text-rose-700'}>{recoveryText(student.purge_after)}</p></> : <span className="text-slate-400">Not applicable</span>}</div></td>
-                <td className="p-3"><div className="flex flex-wrap gap-1.5">
+                <td className="p-2"><p className="font-bold text-slate-800">{student.student_name}</p><p className="text-[10px] text-slate-500">{student.school_name}</p></td>
+                <td className="p-2 text-slate-600">Class {student.class_level} · {student.roll_no}</td>
+                <td className="p-2"><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${student.approval_status === 'approved' ? 'bg-emerald-50 text-emerald-700' : student.approval_status === 'rejected' ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-800'}`}>{approvalLabel(student.approval_status)}</span></td>
+                <td className="p-2"><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${student.account_status === 'active' ? 'bg-emerald-50 text-emerald-700' : student.account_status === 'suspended' ? 'bg-amber-50 text-amber-800' : 'bg-slate-200 text-slate-700'}`}>{accountLabel(student.account_status)}</span></td>
+                <td className="p-2"><div className="min-w-[190px] text-[10px] leading-4">{student.account_status === 'deleted' ? <><p className="font-bold text-slate-800">{student.deleted_at ? `Deleted: ${new Date(student.deleted_at).toLocaleString('en-IN')}` : 'Deletion date missing'}</p><p className={student.purge_after && new Date(student.purge_after).getTime() > Date.now() ? 'text-amber-800' : 'text-rose-700'}>{recoveryText(student.purge_after)}</p></> : <span className="text-slate-400">Not applicable</span>}</div></td>
+                <td className="p-2"><div className="flex flex-wrap gap-1.5">
                   {tab === 'approval' && student.approval_status !== 'approved' && student.account_status !== 'deleted' && <button type="button" onClick={() => void updateLifecycle(student,'approve')} disabled={Boolean(savingId)} className="rounded-md bg-emerald-700 px-2.5 py-1.5 text-[10px] font-bold text-white disabled:opacity-50">Approve</button>}
                   {tab === 'approval' && student.approval_status === 'pending' && <button type="button" onClick={() => void updateLifecycle(student,'reject')} disabled={Boolean(savingId)} className="rounded-md bg-rose-700 px-2.5 py-1.5 text-[10px] font-bold text-white disabled:opacity-50">Reject</button>}
                   {tab === 'account' && student.account_status === 'active' && <button type="button" onClick={() => void updateLifecycle(student,'suspend')} disabled={Boolean(savingId)} className="rounded-md bg-amber-600 px-2.5 py-1.5 text-[10px] font-bold text-white disabled:opacity-50">Suspend</button>}
@@ -383,24 +383,24 @@ export const AdminStudentGovernance: React.FC = () => {
         <p className="text-[10px] leading-4 text-slate-500">Permanent Delete उपलब्ध नहीं है। Soft Delete में Auth और academic records सुरक्षित रहते हैं; केवल eligibility बंद होती है। Rejected विद्यार्थी को दोबारा Approve किया जा सकता है।</p>
       </div>}
 
-      {tab === 'review' && <div className="mt-4 space-y-3">
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">
+      {tab === 'review' && <div className="mt-2 space-y-2">
+        <div className="rounded-none border border-amber-200 bg-amber-50 p-2 text-xs leading-5 text-amber-900">
           <strong>Admin Review Queue · Auto-Purge Safety Gate</strong>
           <p className="mt-1">किसी भी अस्पष्ट या अधूरे रिकॉर्ड को स्वतः ठीक या delete नहीं किया जाएगा। खाली/placeholder/numeric/email-जैसे नाम, missing academic details और सभी soft-deleted records यहाँ review के लिए दिखेंगे। Admin verification के बिना कोई permanent purge नहीं होगा। Academic results में verified student name सुरक्षित रहेगा।</p>
         </div>
-        <div className="flex items-center justify-between gap-2"><h4 className="text-xs font-extrabold text-slate-800">Records requiring Admin decision</h4><span className="rounded-lg bg-amber-100 px-3 py-2 text-[11px] font-bold text-amber-900">{students.filter(s => adminReviewReasons(s).length > 0).length} records</span></div>
-        <div className="overflow-x-auto rounded-xl border border-slate-100">
+        <div className="flex items-center justify-between gap-2"><h4 className="text-xs font-extrabold text-slate-800">Records requiring Admin decision</h4><span className="rounded bg-amber-100 px-3 py-2 text-[11px] font-bold text-amber-900">{students.filter(s => adminReviewReasons(s).length > 0).length} records</span></div>
+        <div className="max-h-[60vh] overflow-auto border border-blue-200">
           <table className="w-full min-w-[680px] text-left text-xs">
-            <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr><th className="p-3">Student record</th><th className="p-3">Class / Roll</th><th className="p-3">Account status</th><th className="p-3">Review reasons</th><th className="p-3">Action</th></tr></thead>
+            <thead className="sticky top-0 bg-[#173e70] text-[10px] uppercase tracking-wide text-white"><tr><th className="p-2">Student record</th><th className="p-2">Class / Roll</th><th className="p-2">Account status</th><th className="p-2">Review reasons</th><th className="p-2">Action</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
               {students.filter(s => adminReviewReasons(s).length > 0).map(student => <tr key={student.user_id}>
-                <td className="p-3"><p className="font-bold text-slate-800">{student.student_name || 'Name missing'}</p><p className="text-[10px] text-slate-500">{student.school_name || 'School not recorded'}</p></td>
-                <td className="p-3 text-slate-600">Class {student.class_level || 'Missing'} · {student.roll_no || 'Roll missing'}</td>
-                <td className="p-3"><span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-700">{accountLabel(student.account_status)}</span></td>
-                <td className="p-3"><ul className="list-disc space-y-1 pl-4 text-[10px] leading-4 text-amber-800">{adminReviewReasons(student).map(reason => <li key={reason}>{reason}</li>)}</ul></td>
-                <td className="p-3"><div className="flex flex-col gap-1.5">
-                  {nameNeedsReview(student.student_name) && <button type="button" onClick={() => void correctStudentName(student)} disabled={Boolean(savingId)} className="rounded-lg bg-[#082d65] px-3 py-2 text-[10px] font-bold text-white disabled:opacity-50">Verify & Correct Name</button>}
-                  <button type="button" onClick={() => { setSelectedId(student.user_id); setTab('diagnostics'); }} className="rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-bold text-slate-700">Inspect Record</button>
+                <td className="p-2"><p className="font-bold text-slate-800">{student.student_name || 'Name missing'}</p><p className="text-[10px] text-slate-500">{student.school_name || 'School not recorded'}</p></td>
+                <td className="p-2 text-slate-600">Class {student.class_level || 'Missing'} · {student.roll_no || 'Roll missing'}</td>
+                <td className="p-2"><span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-700">{accountLabel(student.account_status)}</span></td>
+                <td className="p-2"><ul className="list-disc space-y-1 pl-4 text-[10px] leading-4 text-amber-800">{adminReviewReasons(student).map(reason => <li key={reason}>{reason}</li>)}</ul></td>
+                <td className="p-2"><div className="flex flex-col gap-1.5">
+                  {nameNeedsReview(student.student_name) && <button type="button" onClick={() => void correctStudentName(student)} disabled={Boolean(savingId)} className="rounded bg-[#082d65] px-3 py-2 text-[10px] font-bold text-white disabled:opacity-50">Verify & Correct Name</button>}
+                  <button type="button" onClick={() => { setSelectedId(student.user_id); setTab('diagnostics'); }} className="rounded border border-slate-200 px-3 py-2 text-[10px] font-bold text-slate-700">Inspect Record</button>
                 </div></td>
               </tr>)}
               {!students.some(s => adminReviewReasons(s).length > 0) && <tr><td colSpan={5} className="p-8 text-center text-xs text-emerald-700">कोई Admin Review लंबित नहीं है।</td></tr>}
@@ -410,42 +410,42 @@ export const AdminStudentGovernance: React.FC = () => {
         <p className="text-[10px] leading-4 text-slate-500">Verified name correction database audit trigger में दर्ज होती है। Missing class/roll/school और lifecycle मामलों को Admin profile editor तथा diagnostics से जाँचें। यह स्क्रीन किसी भी account को permanently delete नहीं करती।</p>
       </div>}
 
-      {tab === 'diagnostics' && <div className="mt-4 space-y-3">
+      {tab === 'diagnostics' && <div className="mt-2 space-y-2">
         <label className="block"><span className="mb-1.5 block text-[11px] font-bold text-slate-600">Diagnostics के लिए विद्यार्थी चुनें</span>
-          <select value={selectedId} onChange={event => { setSelectedId(event.target.value); setChecks([]); }} disabled={loading || !students.length} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-800">
+          <select value={selectedId} onChange={event => { setSelectedId(event.target.value); setChecks([]); }} disabled={loading || !students.length} className="w-full rounded-none border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-800">
             {students.map(student => <option key={student.user_id} value={student.user_id}>{student.student_name} · Class {student.class_level} · {student.roll_no}</option>)}
           </select>
         </label>
-        <button type="button" onClick={() => void runDiagnostics()} disabled={!selectedStudent || checking} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#082d65] px-4 py-3 text-xs font-bold text-white hover:bg-sky-900 disabled:opacity-50">
+        <button type="button" onClick={() => void runDiagnostics()} disabled={!selectedStudent || checking} className="inline-flex items-center justify-center gap-2 rounded-none bg-[#082d65] px-4 py-3 text-xs font-bold text-white hover:bg-sky-900 disabled:opacity-50">
           {checking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Activity className="h-4 w-4" />} Run Diagnostics
         </button>
         {checks.length > 0 && <div className="space-y-2">
           <div className="flex items-center justify-between"><h4 className="text-xs font-extrabold text-slate-800">Diagnostic Report · {selectedStudent?.student_name}</h4><span className="text-[10px] text-slate-400">{lastChecked}</span></div>
-          {checks.map(check => <div key={check.label} className={`flex items-start gap-2 rounded-lg border p-3 ${statusStyle[check.status]}`}>
+          {checks.map(check => <div key={check.label} className={`flex items-start gap-2 rounded border p-2 ${statusStyle[check.status]}`}>
             {check.status === 'ok' ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />}
             <div><p className="text-xs font-bold">{check.label}</p><p className="mt-0.5 text-[11px] leading-5">{check.detail}</p></div>
           </div>)}
         </div>}
       </div>}
 
-      {tab === 'audit' && <div className="mt-4 space-y-2">
+      {tab === 'audit' && <div className="mt-2 space-y-2">
         <div className="flex items-center gap-2 text-xs font-extrabold text-slate-800"><History className="h-4 w-4"/>Latest Admin Actions</div>
-        <div className="overflow-x-auto rounded-xl border border-slate-100">
+        <div className="max-h-[60vh] overflow-auto border border-blue-200">
           <table className="w-full min-w-[620px] text-left text-xs">
-            <thead className="bg-slate-50 text-[10px] uppercase text-slate-500"><tr><th className="p-3">Time</th><th className="p-3">Student</th><th className="p-3">Action</th><th className="p-3">Reason</th><th className="p-3">Admin ID</th></tr></thead>
+            <thead className="sticky top-0 bg-[#173e70] text-[10px] uppercase text-white"><tr><th className="p-2">Time</th><th className="p-2">Student</th><th className="p-2">Action</th><th className="p-2">Reason</th><th className="p-2">Admin ID</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
-              {audit.map(row => <tr key={row.id}><td className="p-3 text-slate-500">{new Date(row.created_at).toLocaleString('en-IN')}</td><td className="p-3 font-semibold text-slate-800">{row.student_name || students.find(s => s.user_id === row.student_id)?.student_name || (row.student_id ? row.student_id.slice(0,8) : 'Archived student')}</td><td className="p-3"><span className="rounded-full bg-sky-50 px-2 py-1 text-[10px] font-bold text-sky-800">{row.action.replaceAll('_',' ')}</span></td><td className="p-3 text-slate-600">{row.reason || '—'}</td><td className="p-3 font-mono text-[10px] text-slate-500">{row.actor_id.slice(0,8)}…</td></tr>)}
+              {audit.map(row => <tr key={row.id}><td className="p-2 text-slate-500">{new Date(row.created_at).toLocaleString('en-IN')}</td><td className="p-2 font-semibold text-slate-800">{row.student_name || students.find(s => s.user_id === row.student_id)?.student_name || (row.student_id ? row.student_id.slice(0,8) : 'Archived student')}</td><td className="p-2"><span className="rounded-full bg-sky-50 px-2 py-1 text-[10px] font-bold text-sky-800">{row.action.replaceAll('_',' ')}</span></td><td className="p-2 text-slate-600">{row.reason || '—'}</td><td className="p-2 font-mono text-[10px] text-slate-500">{row.actor_id.slice(0,8)}…</td></tr>)}
               {!audit.length && <tr><td colSpan={5} className="p-8 text-center text-xs text-slate-500">अभी कोई Admin Action दर्ज नहीं है।</td></tr>}
             </tbody>
           </table>
         </div>
         <p className="text-[10px] text-slate-500">Audit entries database trigger द्वारा उसी transaction में बनती हैं; browser से edit/delete नहीं की जा सकतीं।</p>
         <div className="mt-5 flex items-center gap-2 text-xs font-extrabold text-slate-800"><Activity className="h-4 w-4"/>Student Learning Activity</div>
-        <div className="overflow-x-auto rounded-xl border border-slate-100">
+        <div className="max-h-[60vh] overflow-auto border border-blue-200">
           <table className="w-full min-w-[620px] text-left text-xs">
-            <thead className="bg-slate-50 text-[10px] uppercase text-slate-500"><tr><th className="p-3">Date</th><th className="p-3">Student</th><th className="p-3">Study Minutes</th><th className="p-3">Lessons</th><th className="p-3">Tests</th><th className="p-3">Reviewed</th></tr></thead>
+            <thead className="sticky top-0 bg-[#173e70] text-[10px] uppercase text-white"><tr><th className="p-2">Date</th><th className="p-2">Student</th><th className="p-2">Study Minutes</th><th className="p-2">Lessons</th><th className="p-2">Tests</th><th className="p-2">Reviewed</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
-              {activityRows.map(row => <tr key={row.id}><td className="p-3 text-slate-500">{row.activity_date}</td><td className="p-3 font-semibold text-slate-800">{students.find(s => s.user_id === row.student_id)?.student_name || row.student_id.slice(0,8)}</td><td className="p-3 tabular-nums">{row.study_minutes}</td><td className="p-3 tabular-nums">{row.lessons_completed}/{row.lessons_opened}</td><td className="p-3 tabular-nums">{row.tests_completed}</td><td className="p-3 tabular-nums">{row.questions_reviewed}</td></tr>)}
+              {activityRows.map(row => <tr key={row.id}><td className="p-2 text-slate-500">{row.activity_date}</td><td className="p-2 font-semibold text-slate-800">{students.find(s => s.user_id === row.student_id)?.student_name || row.student_id.slice(0,8)}</td><td className="p-2 tabular-nums">{row.study_minutes}</td><td className="p-2 tabular-nums">{row.lessons_completed}/{row.lessons_opened}</td><td className="p-2 tabular-nums">{row.tests_completed}</td><td className="p-2 tabular-nums">{row.questions_reviewed}</td></tr>)}
               {!activityRows.length && <tr><td colSpan={6} className="p-8 text-center text-xs text-slate-500">अभी Student Activity Records उपलब्ध नहीं हैं।</td></tr>}
             </tbody>
           </table>
