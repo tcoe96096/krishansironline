@@ -778,6 +778,19 @@ const MainApp: React.FC = () => {
   // Presentation-layer gate only; server-side authorization remains independent.
   const requiresStudentGoogleVerification=legacyGoogleVerificationRequired&&!!user&&!profileLoading&&!adminLoading&&!isAdmin&&profile?.user_id===user.id&&profile.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user);
   const [authInitialMode, setAuthInitialMode] = useState<'login' | 'register'>('login');
+  useEffect(()=>{
+    if(!user?.id||activePage!=='studentDashboard')return;
+    try{
+      const raw=sessionStorage.getItem('ksol.qr-google-return');
+      if(!raw)return;
+      sessionStorage.removeItem('ksol.qr-google-return');
+      const pending=JSON.parse(raw);
+      if(typeof pending.token!=='string'||! /^[a-f0-9]{64}$/.test(pending.token)||!Number.isFinite(pending.expires)||pending.expires<=Date.now()||pending.expires>Date.now()+15*60*1000)return;
+      // Supabase has established the session. The private report RPC independently
+      // checks exact released artifact ownership or super-admin authorization.
+      window.location.replace('/results/#report-'+pending.token);
+    }catch{/* Do not interrupt ordinary authentication. */}
+  },[user?.id,activePage]);
   const requestTestRegistration = (testId?: string) => {
     if (testId) {
       try {
