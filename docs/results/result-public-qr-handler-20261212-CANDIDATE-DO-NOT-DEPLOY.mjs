@@ -19,6 +19,7 @@ export async function verifyRequest({origin,method,body},deps){
   if(typeof tokenHash!=='string'||!h.test(tokenHash))throw Error('Invalid digest');
   const record=await deps.lookup(tokenHash,null);
   if(record===null)return reply(404,{error:'Unavailable'});
+  if(record?.status==='issued')return reply(200,{status:'issued'});
   const str=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.length<=n;
   if(record?.status!=='verified'||!str(record.studentName,300)||typeof record.reportReference!=='string'||!/^\d{20}$/.test(record.reportReference)||!Array.isArray(record.examinations)||record.examinations.length<1||record.examinations.length>5||record.pdfMatches!==null)throw Error('Invalid record');
   const examinations=record.examinations.map(row=>{
