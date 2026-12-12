@@ -1,5 +1,7 @@
 package online.krishansir.shared.results
 
+import online.krishansir.shared.ksolText
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -29,8 +31,8 @@ internal fun ResultDashboard(controller: StudentSessionController?,
     factory: ((VerifiedStudentSession) -> StudentResultClient)?,
     renderer: ResultPdfRenderer?, exporter: NativePdfExporter?, login: () -> Unit) {
     if(controller == null || factory == null) {
-        Text("Official results are not connected in this development build.")
-        OutlinedButton(onClick = login) { Text("Student portal") }
+        Text(ksolText("Official results are not connected in this development build.", "इस विकास बिल्ड में आधिकारिक परिणाम जुड़े नहीं हैं।"))
+        OutlinedButton(onClick = login) { Text(ksolText("Student portal", "विद्यार्थी पोर्टल")) }
         return
     }
     val state by controller.state.collectAsState()
@@ -45,8 +47,8 @@ internal fun ResultDashboard(controller: StudentSessionController?,
     }
     val current = session
     if(state != StudentSessionState.SignedIn || current == null || current.isExpired()) {
-        Text("Sign in with your verified student account to see your own results.")
-        OutlinedButton(onClick = login) { Text("Student login") }
+        Text(ksolText("Sign in with your verified student account to see your own results.", "अपने परिणाम देखने के लिए सत्यापित विद्यार्थी खाते से लॉगिन करें।"))
+        OutlinedButton(onClick = login) { Text(ksolText("Student login", "विद्यार्थी लॉगिन")) }
         return
     }
     key(current) {
@@ -69,13 +71,13 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
         history = null
         history = api.history(offset)
     }
-    OutlinedButton(onClick = { refresh++ }) { Text("Refresh results") }
+    OutlinedButton(onClick = { refresh++ }) { Text(ksolText("Refresh results", "परिणाम अपडेट करें")) }
     when(val result = history) {
         null -> CircularProgressIndicator()
-        ResultResponse.Unavailable -> Text("Result history could not be verified. Refresh to retry.")
+        ResultResponse.Unavailable -> Text(ksolText("Result history could not be verified. Refresh to retry.", "परिणाम इतिहास सत्यापित नहीं हुआ। पुनः प्रयास करें।"))
         is ResultResponse.Ok -> {
-            if(result.value.isEmpty()) Text("No results on this page.")
-            Text("Results by examination category", style = MaterialTheme.typography.titleMedium)
+            if(result.value.isEmpty()) Text(ksolText("No results on this page.", "इस पृष्ठ पर परिणाम नहीं हैं।"))
+            Text(ksolText("Results by examination category", "परीक्षा श्रेणीवार परिणाम"), style = MaterialTheme.typography.titleMedium)
             val groups = result.value.groupBy { it.category?.trim()?.lowercase() ?: "unknown:"+it.testId }
             if (groups.size > 1) {
                 var expanded by remember { mutableStateOf(false) }
@@ -84,7 +86,7 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
                         Text(categoryFilter?.let { groups[it]?.firstOrNull()?.category ?: "Category unavailable" } ?: "All categories on this page")
                     }
                     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                        DropdownMenuItem(text = { Text("All categories") }, onClick = { categoryFilter = null; expanded = false })
+                        DropdownMenuItem(text = { Text(ksolText("All categories", "सभी श्रेणियाँ")) }, onClick = { categoryFilter = null; expanded = false })
                         groups.forEach { (key, entries) ->
                             DropdownMenuItem(text = { Text(entries.first().category ?: "Category unavailable · "+entries.first().testId) },
                                 onClick = { categoryFilter = key; expanded = false })
@@ -100,27 +102,27 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
                         Text(attempt.title ?: attempt.testId, style = MaterialTheme.typography.titleMedium)
                         Text(attempt.startedAt, style = MaterialTheme.typography.bodySmall)
                         Text(when(attempt.status) {
-                            "submitted" -> "Submitted"
-                            "expired" -> "Expired"
-                            else -> "In progress"
+                            "submitted" -> ksolText("Submitted","जमा हुआ")
+                            "expired" -> ksolText("Expired","समय समाप्त")
+                            else -> ksolText("In progress","जारी")
                         })
                         val score = attempt.score
                         val total = attempt.total
                         if(score != null && total != null && attempt.status == "submitted") {
-                            Text("Score: "+score+" / "+total, style = MaterialTheme.typography.titleLarge)
+                            Text(ksolText("Score: ","अंक: ")+score+" / "+total, style = MaterialTheme.typography.titleLarge)
                             LinearProgressIndicator(progress = { (score / total).toFloat().coerceIn(0f,1f) }, modifier = Modifier.fillMaxWidth())
-                            Text("Percentage: "+(kotlin.math.round(score / total * 10000.0) / 100.0)+"%", style = MaterialTheme.typography.labelMedium)
-                        } else Text("Verified score not available")
+                            Text(ksolText("Percentage: ","प्रतिशत: ")+(kotlin.math.round(score / total * 10000.0) / 100.0)+"%", style = MaterialTheme.typography.labelMedium)
+                        } else Text(ksolText("Verified score not available", "सत्यापित अंक उपलब्ध नहीं हैं"))
                         if(attempt.status == "submitted") OutlinedButton(onClick = { selected = attempt }) {
-                            Text("Check official scorecard")
+                            Text(ksolText("Check official scorecard", "आधिकारिक स्कोरकार्ड देखें"))
                         }
                     }
                 }
             }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(onClick = { offset -= 50 }, enabled = offset >= 50) { Text("Previous page") }
-                TextButton(onClick = { offset += 50 }, enabled = result.value.size == 50 && offset < 100000) { Text("Next page") }
+                TextButton(onClick = { offset -= 50 }, enabled = offset >= 50) { Text(ksolText("Previous page", "पिछला पृष्ठ")) }
+                TextButton(onClick = { offset += 50 }, enabled = result.value.size == 50 && offset < 100000) { Text(ksolText("Next page", "अगला पृष्ठ")) }
             }
         }
     }
@@ -213,36 +215,36 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                 verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(attempt.category?.let { "Official scorecard · $it" } ?: "Official scorecard", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                    TextButton(onClick = close, enabled = !busy) { Text("Close") }
+                    TextButton(onClick = close, enabled = !busy) { Text(ksolText("Close", "बंद करें")) }
                 }
                 when(val status = version) {
                     null -> CircularProgressIndicator()
-                    ResultResponse.Unavailable -> Text("Publication could not be verified.")
+                    ResultResponse.Unavailable -> Text(ksolText("Publication could not be verified.", "प्रकाशन की पुष्टि नहीं हुई।"))
                     is ResultResponse.Ok -> {
                         val released = status.value
-                        if(released == null) Text("Official scorecard not released or unavailable.")
+                        if(released == null) Text(ksolText("Official scorecard not released or unavailable.", "आधिकारिक स्कोरकार्ड जारी नहीं हुआ या अनुपलब्ध है।"))
                         else {
                             Text("Released version: "+released)
-                            if(renderer == null) Text("Native PDF preview is not connected yet.")
-                            else if(page == null && !busy) Button(onClick = { preview(index) }) { Text("Preview PDF") }
+                            if(renderer == null) Text(ksolText("Native PDF preview is not connected yet.", "Native PDF पूर्वावलोकन अभी उपलब्ध नहीं है।"))
+                            else if(page == null && !busy) Button(onClick = { preview(index) }) { Text(ksolText("Preview PDF", "PDF पूर्वावलोकन")) }
                         }
                     }
                 }
-                TextButton(enabled = !busy && version != null, onClick = { refreshVersion++ }) { Text("Check current release") }
+                TextButton(enabled = !busy && version != null, onClick = { refreshVersion++ }) { Text(ksolText("Check current release", "वर्तमान जारी संस्करण देखें")) }
                 if(busy) CircularProgressIndicator()
-                if(error) Text("Preview could not be authorized or rendered.")
+                if(error) Text(ksolText("Preview could not be authorized or rendered.", "पूर्वावलोकन की अनुमति या प्रदर्शन की पुष्टि नहीं हुई।"))
                 page?.let { rendered ->
                     Image(rendered.bitmap,"Official scorecard page "+(index+1),
                         Modifier.weight(1f).fillMaxWidth(),contentScale = ContentScale.Fit)
                     Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.SpaceBetween) {
-                        TextButton(enabled = !busy && index > 0,onClick = { preview(index-1) }) { Text("Previous") }
+                        TextButton(enabled = !busy && index > 0,onClick = { preview(index-1) }) { Text(ksolText("Previous", "पिछला")) }
                         Text((index+1).toString()+" / "+rendered.pageCount)
-                        TextButton(enabled = !busy && index < rendered.pageCount-1,onClick = { preview(index+1) }) { Text("Next") }
+                        TextButton(enabled = !busy && index < rendered.pageCount-1,onClick = { preview(index+1) }) { Text(ksolText("Next", "अगला")) }
                     }
                 }
-                if(exporter == null) Text("File export is not enabled.",style = MaterialTheme.typography.labelSmall)
+                if(exporter == null) Text(ksolText("File export is not enabled.", "फाइल निर्यात सक्रिय नहीं है।"),style = MaterialTheme.typography.labelSmall)
                 else if((version as? ResultResponse.Ok)?.value != null) {
-                    OutlinedButton(onClick = { confirmExport = true }, enabled = !busy && page != null) { Text("Save official PDF") }
+                    OutlinedButton(onClick = { confirmExport = true }, enabled = !busy && page != null) { Text(ksolText("Save official PDF", "आधिकारिक PDF सुरक्षित करें")) }
                     if(page == null) Text(if(renderer == null) "Use the official website to preview and save your scorecard." else "Preview the current released PDF before saving.",style = MaterialTheme.typography.labelSmall)
                 }
                 if(exportMessage.isNotEmpty()) Text(exportMessage,style = MaterialTheme.typography.bodySmall)
@@ -250,8 +252,8 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
         }
     }
     if(confirmExport) AlertDialog(onDismissRequest = { confirmExport = false },
-        title = { Text("Save private scorecard?") },
-        text = { Text("Choose where to save the PDF. A copy outside KSOL remains accessible after signing out. Only save to a location you trust.") },
-        confirmButton = { TextButton(onClick = { confirmExport = false; savePdf() }) { Text("Choose location") } },
-        dismissButton = { TextButton(onClick = { confirmExport = false }) { Text("Cancel") } })
+        title = { Text(ksolText("Save private scorecard?", "निजी स्कोरकार्ड सुरक्षित करें?")) },
+        text = { Text(ksolText("Choose where to save the PDF. A copy outside KSOL remains accessible after signing out. Only save to a location you trust.", "PDF सुरक्षित करने का स्थान चुनें। KSOL से बाहर रखी प्रति लॉगआउट के बाद भी उपलब्ध होगी। केवल विश्वसनीय स्थान चुनें।")) },
+        confirmButton = { TextButton(onClick = { confirmExport = false; savePdf() }) { Text(ksolText("Choose location", "स्थान चुनें")) } },
+        dismissButton = { TextButton(onClick = { confirmExport = false }) { Text(ksolText("Cancel", "रद्द करें")) } })
 }

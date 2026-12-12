@@ -1,5 +1,9 @@
 package online.krishansir.shared.exam
 
+import online.krishansir.shared.LocalKsolLanguage
+
+import online.krishansir.shared.ksolText
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -26,7 +30,7 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
     onLogin:(String)->Unit={}, onResults:()->Unit={}) {
     val auth = students?.state?.collectAsState()?.value
     var verified by remember(students) { mutableStateOf<VerifiedStudentSession?>(null) }
-    var language by remember { mutableStateOf("en") }
+    var language by LocalKsolLanguage.current
     LaunchedEffect(students,auth) {
         verified=null
         if(students!=null && auth==StudentSessionState.SignedIn) {
@@ -46,7 +50,7 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
             enabled=!signedIn && students!=null,
             actionLabel=if(!signedIn && students!=null) "Start test" else "Start unavailable",
             onStart={onLogin(it.id)})
-        if(factory==null) Text("Native official attempts are not enabled in this build.",style=MaterialTheme.typography.bodySmall)
+        if(factory==null) Text(ksolText("Native official attempts are not enabled in this build.", "इस बिल्ड में आधिकारिक Native परीक्षा प्रयास सक्रिय नहीं हैं।"),style=MaterialTheme.typography.bodySmall)
         return
     }
     key(session) {
@@ -63,7 +67,7 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
         LaunchedEffect(api,refresh) { attempts=api.activeAttempts() }
         val result=attempts
         if(result is ExamRpcResult.Ok && result.value.isNotEmpty()) {
-            Text("Resume examination",style=MaterialTheme.typography.titleMedium)
+            Text(ksolText("Resume examination", "परीक्षा जारी रखें"),style=MaterialTheme.typography.titleMedium)
             result.value.forEach { attempt ->
                 OutlinedButton(enabled=!opening&&open==null,onClick={
                     opening=true;error=false
@@ -74,18 +78,18 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
                 },modifier=Modifier.fillMaxWidth()) { Text("Resume "+attempt.testId) }
             }
         } else if(result!=null && result !is ExamRpcResult.Ok) {
-            Text("Could not verify your attempts.")
-            TextButton(onClick={refresh++}) { Text("Retry") }
+            Text(ksolText("Could not verify your attempts.", "आपके परीक्षा प्रयास सत्यापित नहीं हो सके।"))
+            TextButton(onClick={refresh++}) { Text(ksolText("Retry", "पुनः प्रयास")) }
         }
-        if(error) Text("Attempt unavailable or deadline passed. Check your results in the Results tab.")
-        if(uncertain) Text("Start could not be confirmed. Reopen the existing attempt if available; do not start again.",color=MaterialTheme.colorScheme.error)
+        if(error) Text(ksolText("Attempt unavailable or deadline passed. Check your results in the Results tab.", "प्रयास अनुपलब्ध है या समय समाप्त हुआ। परिणाम टैब देखें।"))
+        if(uncertain) Text(ksolText("Start could not be confirmed. Reopen the existing attempt if available; do not start again.", "परीक्षा शुरू होने की पुष्टि नहीं हुई। मौजूदा प्रयास उपलब्ध हो तो उसे खोलें; नया प्रयास शुरू न करें।"),color=MaterialTheme.colorScheme.error)
         PublishedNativeTests(catalog,filter,language,focusedTestId,clearFocusedTest,
             enabled=allowStart&&!opening&&!uncertain&&open==null&&result is ExamRpcResult.Ok,
             actionLabel=if(allowStart) "Start test" else "Start unavailable",
             onStart={selected=it})
         selected?.let { test ->
-            AlertDialog(onDismissRequest={selected=null},title={Text("Start official examination?")},
-                text={Text((if(language=="hi") test.titleHi else test.titleEn)+"\n\nThe server timer starts immediately. Attempt limits apply.")},
+            AlertDialog(onDismissRequest={selected=null},title={Text(ksolText("Start official examination?", "आधिकारिक परीक्षा शुरू करें?"))},
+                text={Text((if(language=="hi") test.titleHi else test.titleEn)+"\n\n"+ksolText("The server timer starts immediately. Attempt limits apply.","सर्वर टाइमर तुरंत शुरू होगा। प्रयास सीमा लागू है।"))},
                 confirmButton={TextButton(onClick={
                     selected=null;opening=true;error=false
                     scope.launch {
@@ -94,7 +98,7 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
                             if(uncertain) refresh++
                         } finally { opening=false }
                     }
-                }) { Text("Start") }},dismissButton={TextButton(onClick={selected=null}) { Text("Cancel") }})
+                }) { Text(ksolText("Start", "शुरू करें")) }},dismissButton={TextButton(onClick={selected=null}) { Text(ksolText("Cancel", "रद्द करें")) }})
         }
         open?.let { exam -> OfficialExamDialog(exam, close={ open=null;refresh++ }, onResults={ open=null;onResults() }) }
     }
@@ -129,12 +133,12 @@ private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, la
         when(val data=result) {
             null -> LinearProgressIndicator(Modifier.fillMaxWidth())
             CatalogResult.Unavailable -> {
-                Text("Could not verify the selected test.")
-                TextButton(onClick={retry++}) { Text("Retry") }
+                Text(ksolText("Could not verify the selected test.", "चयनित टेस्ट सत्यापित नहीं हो सका।"))
+                TextButton(onClick={retry++}) { Text(ksolText("Retry", "पुनः प्रयास")) }
             }
             is CatalogResult.Loaded -> {
                 val item=data.items.singleOrNull()
-                if(item==null) Text("This test is no longer published.")
+                if(item==null) Text(ksolText("This test is no longer published.", "यह टेस्ट अब प्रकाशित नहीं है।"))
                 else PublishedTestCard(item,language,enabled,actionLabel,onStart)
             }
         }
@@ -165,12 +169,12 @@ private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, la
     val visible=items.filter { matchesTest(it,filter) && (it.titleEn.contains(search,true) || it.titleHi.contains(search,true) || it.subject.contains(search,true)) }
     if(loaded) TextButton(onClick={offset=0;retry++;more=false}) { Text(if(language=="hi") "सूची अपडेट करें" else "Refresh tests") }
     if(failed) {
-        Text("Test catalogue unavailable.")
-        TextButton(onClick={retry++}) { Text("Retry") }
+        Text(ksolText("Test catalogue unavailable.", "टेस्ट सूची अनुपलब्ध है।"))
+        TextButton(onClick={retry++}) { Text(ksolText("Retry", "पुनः प्रयास")) }
     } else if(!loaded) LinearProgressIndicator(Modifier.fillMaxWidth())
     else if(visible.isEmpty()&&!more) Text(if(language=="hi") "कोई प्रकाशित टेस्ट नहीं है।" else "No matching published tests.")
     visible.forEach { test -> PublishedTestCard(test,language,enabled,actionLabel,onStart) }
-    if(more && !failed) OutlinedButton(onClick={offset+=50;more=false},modifier=Modifier.fillMaxWidth()) { Text("More tests") }
+    if(more && !failed) OutlinedButton(onClick={offset+=50;more=false},modifier=Modifier.fillMaxWidth()) { Text(ksolText("More tests", "अधिक टेस्ट")) }
 }
 
 @Composable
@@ -240,7 +244,7 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().safeDrawingPadding().padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-                    Text("KSOL Examination",Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
+                    Text(ksolText("KSOL Examination", "KSOL परीक्षा"),Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
                     val left=countdown
                     Surface(color=if(left<=60L) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.primaryContainer,
                         shape=MaterialTheme.shapes.small) {
@@ -249,22 +253,22 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
                     }
                 }
                 Text(when(state.phase) {
-                    DraftSync.Ready -> if (busy) "Saving answers…" else if (state.answersAcknowledged) "Answers saved" else "Answer not yet confirmed"
-                    DraftSync.Saving -> "Saving answers…"
-                    DraftSync.Confirmed -> "Result confirmed"
-                    DraftSync.Finalizing -> "Submitting test…"
-                    else -> "Checking server status"
+                    DraftSync.Ready -> if (busy) ksolText("Saving answers…","उत्तर सुरक्षित हो रहे हैं…") else if (state.answersAcknowledged) ksolText("Answers saved","उत्तर सुरक्षित") else ksolText("Answer not yet confirmed","उत्तर की पुष्टि शेष")
+                    DraftSync.Saving -> ksolText("Saving answers…","उत्तर सुरक्षित हो रहे हैं…")
+                    DraftSync.Confirmed -> ksolText("Result confirmed","परिणाम पुष्ट")
+                    DraftSync.Finalizing -> ksolText("Submitting test…","टेस्ट जमा हो रहा है…")
+                    else -> ksolText("Checking server status","सर्वर स्थिति जाँची जा रही है")
                 }, style=MaterialTheme.typography.labelMedium, color=MaterialTheme.colorScheme.onSurfaceVariant)
                 if(countdown==0L && state.phase!=DraftSync.Confirmed)
-                    Text("Time ended. Answers are locked; awaiting the official server result.",color=MaterialTheme.colorScheme.error)
+                    Text(ksolText("Time ended. Answers are locked; awaiting the official server result.", "समय समाप्त। उत्तर लॉक हैं; सर्वर के आधिकारिक परिणाम की प्रतीक्षा है।"),color=MaterialTheme.colorScheme.error)
                 if(state.phase==DraftSync.Confirmed) {
                     val result=state.result
                     Text(if(result?.status=="submitted") "Examination completed" else "Server confirmed: "+result?.status)
                     if(result?.status=="submitted" && result.score!=null && result.total!=null)
                         Text("Score: "+result.score+" / "+result.total)
-                    else Text("No verified score is available for this terminal status. Check your Results tab.")
-                    Button(onClick=onResults, modifier=Modifier.fillMaxWidth()) { Text("My results & scorecards") }
-                    OutlinedButton(onClick=close, modifier=Modifier.fillMaxWidth()) { Text("Back to tests") }
+                    else Text(ksolText("No verified score is available for this terminal status. Check your Results tab.", "इस अंतिम स्थिति के लिए सत्यापित अंक उपलब्ध नहीं हैं। परिणाम टैब देखें।"))
+                    Button(onClick=onResults, modifier=Modifier.fillMaxWidth()) { Text(ksolText("My results & scorecards", "मेरे परिणाम एवं स्कोरकार्ड")) }
+                    OutlinedButton(onClick=close, modifier=Modifier.fillMaxWidth()) { Text(ksolText("Back to tests", "टेस्ट पर वापस")) }
                 } else {
                     val question=exam.questions[position]
                     Text("Question "+(position+1)+" / "+exam.questions.size+" · "+state.answers.size+" answered")
@@ -290,7 +294,7 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
                                     }
                                 }
                             }
-                            TextButton(enabled=editable,onClick={answer(null)}) { Text("Clear response") }
+                            TextButton(enabled=editable,onClick={answer(null)}) { Text(ksolText("Clear response", "उत्तर हटाएँ")) }
                         }
                     }
                     if(state.phase in setOf(DraftSync.Conflict,DraftSync.Unavailable,DraftSync.AwaitingServer)) {
@@ -298,27 +302,27 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
                         OutlinedButton(enabled=!busy,onClick={
                             busy=true
                             scope.launch { try { exam.reconcile() } finally { busy=false } }
-                        }) { Text("Check server status") }
+                        }) { Text(ksolText("Check server status", "सर्वर स्थिति देखें")) }
                     }
                     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(enabled=editable&&position>0,onClick={position--},modifier=Modifier.weight(1f)) { Text("Previous") }
-                        Button(enabled=editable&&position<exam.questions.lastIndex,onClick={position++},modifier=Modifier.weight(1f)) { Text("Next") }
+                        OutlinedButton(enabled=editable&&position>0,onClick={position--},modifier=Modifier.weight(1f)) { Text(ksolText("Previous", "पिछला")) }
+                        Button(enabled=editable&&position<exam.questions.lastIndex,onClick={position++},modifier=Modifier.weight(1f)) { Text(ksolText("Next", "अगला")) }
                     }
                     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
-                        TextButton(enabled=!busy&&state.phase!=DraftSync.Finalizing,onClick={exit=true}) { Text("Exit") }
-                        Button(enabled=editable,onClick={confirm=true}) { Text("Submit test") }
+                        TextButton(enabled=!busy&&state.phase!=DraftSync.Finalizing,onClick={exit=true}) { Text(ksolText("Exit", "बाहर निकलें")) }
+                        Button(enabled=editable,onClick={confirm=true}) { Text(ksolText("Submit test", "टेस्ट जमा करें")) }
                     }
                 }
             }
         }
     }
-    if(confirm && editable) AlertDialog(onDismissRequest={confirm=false},title={Text("Submit official test?")},
-        text={Text("Your attempt will be finalized by the server. You cannot change answers after submission.")},
+    if(confirm && editable) AlertDialog(onDismissRequest={confirm=false},title={Text(ksolText("Submit official test?", "आधिकारिक टेस्ट जमा करें?"))},
+        text={Text(ksolText("Your attempt will be finalized by the server. You cannot change answers after submission.", "सर्वर आपका प्रयास अंतिम करेगा। जमा करने के बाद उत्तर नहीं बदल सकेंगे।"))},
         confirmButton={TextButton(onClick={
             confirm=false;busy=true
             scope.launch { try { exam.finish() } finally { busy=false } }
-        }) { Text("Submit") }},dismissButton={TextButton(onClick={confirm=false}) { Text("Continue") }})
-    if(exit) AlertDialog(onDismissRequest={exit=false},title={Text("Leave examination?")},
-        text={Text("The server deadline continues. Only acknowledged answers are retained.")},
-        confirmButton={TextButton(enabled=!busy&&state.phase!=DraftSync.Finalizing,onClick={exit=false;close()}) { Text("Leave") }},dismissButton={TextButton(onClick={exit=false}) { Text("Stay") }})
+        }) { Text(ksolText("Submit", "जमा करें")) }},dismissButton={TextButton(onClick={confirm=false}) { Text(ksolText("Continue", "जारी रखें")) }})
+    if(exit) AlertDialog(onDismissRequest={exit=false},title={Text(ksolText("Leave examination?", "परीक्षा छोड़ें?"))},
+        text={Text(ksolText("The server deadline continues. Only acknowledged answers are retained.", "सर्वर का समय चलता रहेगा। केवल पुष्ट उत्तर सुरक्षित रहेंगे।"))},
+        confirmButton={TextButton(enabled=!busy&&state.phase!=DraftSync.Finalizing,onClick={exit=false;close()}) { Text(ksolText("Leave", "छोड़ें")) }},dismissButton={TextButton(onClick={exit=false}) { Text(ksolText("Stay", "रुकें")) }})
 }

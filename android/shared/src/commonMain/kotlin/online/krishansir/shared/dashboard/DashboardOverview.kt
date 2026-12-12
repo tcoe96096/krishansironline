@@ -1,5 +1,7 @@
 package online.krishansir.shared.dashboard
 
+import online.krishansir.shared.ksolText
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -31,12 +33,12 @@ internal fun DashboardOverview(
         Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = colors.primaryContainer),
             shape = MaterialTheme.shapes.large) {
             Column(Modifier.padding(KsolSpace.lg), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
-                Text("Learn at your own pace", style = MaterialTheme.typography.titleLarge, color = colors.onPrimaryContainer)
-                Text("Find study resources, practise questions and review your results.", color = colors.onPrimaryContainer)
-                Button(onClick = openStudy) { Text("Explore study material") }
+                Text(ksolText("Learn at your own pace", "अपनी गति से सीखें"), style = MaterialTheme.typography.titleLarge, color = colors.onPrimaryContainer)
+                Text(ksolText("Find study resources, practise questions and review your results.", "अध्ययन सामग्री पढ़ें, प्रश्नों का अभ्यास करें और परिणाम देखें।"), color = colors.onPrimaryContainer)
+                Button(onClick = openStudy) { Text(ksolText("Explore study material", "अध्ययन सामग्री देखें")) }
             }
         }
-        Text("Quick access", style = MaterialTheme.typography.titleMedium)
+        Text(ksolText("Quick access", "त्वरित पहुँच"), style = MaterialTheme.typography.titleMedium)
         DashboardGrid(listOf(
             DashboardModule("Study material", "NCERT, PPT and PDF", "01", openStudy),
             DashboardModule("Online tests", "School and competitive tests", "02", openTests),
@@ -50,8 +52,8 @@ internal fun DashboardOverview(
             Row(Modifier.padding(KsolSpace.lg), horizontalArrangement = Arrangement.spacedBy(KsolSpace.md),
                 verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("My performance", style = MaterialTheme.typography.titleMedium)
-                    Text("Open Results to check verified scorecards. No progress estimate is shown here.",
+                    Text(ksolText("My performance", "मेरा प्रदर्शन"), style = MaterialTheme.typography.titleMedium)
+                    Text(ksolText("Open Results to check verified scorecards. No progress estimate is shown here.", "सत्यापित स्कोरकार्ड के लिए परिणाम खोलें। यहाँ अनुमानित प्रगति नहीं दिखाई जाती।"),
                         style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 }
                 Text("›", style = MaterialTheme.typography.titleLarge, color = colors.primary)

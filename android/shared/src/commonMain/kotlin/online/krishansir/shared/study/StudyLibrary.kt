@@ -1,5 +1,7 @@
 package online.krishansir.shared.study
 
+import online.krishansir.shared.ksolText
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -40,11 +42,11 @@ internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient, 
             delay(120000L)
         }
     }
-    OutlinedTextField(query, { query = it }, label = { Text("Search subject or chapter") },
+    OutlinedTextField(query, { query = it }, label = { Text(ksolText("Search subject or chapter", "विषय या अध्याय खोजें")) },
         singleLine = true, modifier = Modifier.fillMaxWidth())
     var expanded by remember { mutableStateOf(false) }
     Box {
-        OutlinedButton(onClick = { expanded = true }) { Text("Class: " + selectedClass) }
+        OutlinedButton(onClick = { expanded = true }) { Text(ksolText("Class: ","कक्षा: ") + selectedClass) }
         DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
             (listOf("All") + (6..12).map { it.toString() }).forEach { level ->
                 DropdownMenuItem(text = { Text(level) }, onClick = { selectedClass = level; offset = 0; expanded = false })
@@ -54,24 +56,24 @@ internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient, 
     when(val loaded = result) {
         null -> CircularProgressIndicator()
         CatalogResult.Unavailable -> {
-            Text("Study material is unavailable.")
-            OutlinedButton(onClick = { retry++ }) { Text("Retry") }
+            Text(ksolText("Study material is unavailable.", "अध्ययन सामग्री अनुपलब्ध है।"))
+            OutlinedButton(onClick = { retry++ }) { Text(ksolText("Retry", "पुनः प्रयास")) }
         }
         is CatalogResult.Loaded -> {
             val items = loaded.items.filter { (selectedClass == "All" || it.classLevel == selectedClass) &&
                 listOf(it.title,it.subject,it.chapter).any { field -> field.contains(query,ignoreCase = true) } }
             Text("Catalogue page " + (offset/50+1) + " · " + items.size + " matching items on this page", style = MaterialTheme.typography.labelSmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(enabled = offset > 0, onClick = { offset -= 50 }) { Text("Previous") }
-                OutlinedButton(enabled = loaded.items.size == 50 && offset < 100000, onClick = { offset += 50 }) { Text("Next") }
-                TextButton(onClick = { retry++ }) { Text("Refresh") }
+                OutlinedButton(enabled = offset > 0, onClick = { offset -= 50 }) { Text(ksolText("Previous", "पिछला")) }
+                OutlinedButton(enabled = loaded.items.size == 50 && offset < 100000, onClick = { offset += 50 }) { Text(ksolText("Next", "अगला")) }
+                TextButton(onClick = { retry++ }) { Text(ksolText("Refresh", "रिफ्रेश")) }
             }
-            if (items.isEmpty()) Text("No matching published material on this page.")
+            if (items.isEmpty()) Text(ksolText("No matching published material on this page.", "इस पृष्ठ पर मेल खाती प्रकाशित सामग्री नहीं है।"))
             items.forEach { item ->
                 ElevatedCard(onClick = { active = item }, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(item.title, style = MaterialTheme.typography.titleMedium)
-                        Text("Class " + item.classLevel + " · " + item.subject + " · " + item.chapter)
+                        Text(ksolText("Class ","कक्षा ") + item.classLevel + " · " + item.subject + " · " + item.chapter)
                         Text(item.format.uppercase() + " · " + item.slideCount + " pages", style = MaterialTheme.typography.labelSmall)
                     }
                 }
@@ -120,8 +122,8 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
                         val image = bitmap
                         if (image != null) Image(image, "Page " + (page+1), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
                         else if(error) Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("Page unavailable", color = Color.Black)
-                            TextButton(onClick = { retry++; showControls() }) { Text("Retry") }
+                            Text(ksolText("Page unavailable", "पृष्ठ अनुपलब्ध"), color = Color.Black)
+                            TextButton(onClick = { retry++; showControls() }) { Text(ksolText("Retry", "पुनः प्रयास")) }
                         } else CircularProgressIndicator()
                     }
                 }
@@ -129,7 +131,7 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
                     Surface(Modifier.align(Alignment.TopCenter).fillMaxWidth(), color = Color(0xE6171B22), contentColor = Color.White) {
                         Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(item.title, Modifier.weight(1f), maxLines = 1, style = MaterialTheme.typography.titleSmall)
-                            TextButton(onClick = close, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text("Close") }
+                            TextButton(onClick = close, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(ksolText("Close", "बंद करें")) }
                         }
                     }
                     Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), color = Color(0xE6171B22), contentColor = Color.White) {
@@ -139,12 +141,12 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
                                 TextButton(enabled = pager.currentPage > 0, colors = colors, onClick = {
                                     showControls()
                                     scope.launch { pager.animateScrollToPage(pager.currentPage-1) }
-                                }) { Text("Previous") }
+                                }) { Text(ksolText("Previous", "पिछला")) }
                                 Text((pager.currentPage+1).toString() + " / " + item.slideCount)
                                 TextButton(enabled = pager.currentPage < item.slideCount-1, colors = colors, onClick = {
                                     showControls()
                                     scope.launch { pager.animateScrollToPage(pager.currentPage+1) }
-                                }) { Text("Next") }
+                                }) { Text(ksolText("Next", "अगला")) }
                             }
                             Text(if(downloadAllowed) "Original download permitted by admin · export not connected"
                                 else "Read only · original download unavailable", style = MaterialTheme.typography.labelSmall)

@@ -18,7 +18,7 @@ internal actual fun PlatformLessonVideo(url: String, modifier: Modifier, onError
             allowsPictureInPicturePlayback = false
         }
     }, modifier = modifier, onRelease = { controller ->
-        (controller.player as? AVPlayer)?.let { player -> player.rate = 0f }
+        // Detach the native AVPlayer when the viewer is disposed.
         controller.player = null
     })
 }
