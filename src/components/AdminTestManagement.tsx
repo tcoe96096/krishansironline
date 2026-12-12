@@ -337,6 +337,9 @@ export const AdminTestManagement: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [studioTab,setStudioTab]=useState<'editor'|'document'|'json'|'bank'|'teacher'|'saved'>('editor');
+  const [questionIndex,setQuestionIndex]=useState(0);
+  const [savedSearch,setSavedSearch]=useState('');
   const [title, setTitle] = useState<Bilingual>({ en: '', hi: '' });
   const [classLevel, setClassLevel] = useState('10');
   const [audience,setAudience]=useState<'school'|'competitive'>('school');
@@ -350,6 +353,8 @@ export const AdminTestManagement: React.FC = () => {
   const [attemptLimit, setAttemptLimit] = useState(1);
   const [questions, setQuestions] = useState<DraftQuestion[]>([blankQuestion()]);
   const [answers, setAnswers] = useState<number[]>([-1]);
+  const selectedQuestion=Math.max(0,Math.min(questionIndex,questions.length-1));
+  const questionComplete=(q:DraftQuestion,i:number)=>Number.isInteger(answers[i])&&answers[i]>=0&&answers[i]<q.options.en.length&&Number.isFinite(Number(q.marks))&&Number(q.marks)>0&&slots.every(l=>q.question[l].trim()&&q.options[l].every(x=>x.trim()))&&(slots.length!==2||!!q.explanation.en.trim()===!!q.explanation.hi.trim());
   const [editingTestId, setEditingTestId] = useState<string | null>(null);
   const [revisionSourceId, setRevisionSourceId] = useState<string | null>(null);
   const [bulkJson, setBulkJson] = useState('');
@@ -428,6 +433,7 @@ export const AdminTestManagement: React.FC = () => {
     // Starting from an empty form must not leave an invalid blank question at index 0.
     setQuestions(current => untouchedBlankDraft ? importedQuestions : [...current, ...importedQuestions]);
     setAnswers(current => untouchedBlankDraft ? [...set.answer_key] : [...current, ...set.answer_key]);
+    setQuestionIndex(untouchedBlankDraft?0:questions.length);setStudioTab('editor');
     setNotice(set.questions.length + ' प्रश्न वर्तमान Test Draft में जोड़ दिए गए हैं। Save Draft दबाएँ।');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -455,7 +461,7 @@ export const AdminTestManagement: React.FC = () => {
           explanation: { en: '', hi: '' }, marks: 1, category: 'factual'
         };
       });
-      setQuestions(imported);
+      setQuestions(imported);setQuestionIndex(0);
       setAnswers(parsed.questions.map(q => q.answerIndex ?? -1));
       setDocumentImportFileName(file.name);
       // Only explicit document labels are used to populate settings.
@@ -611,6 +617,7 @@ export const AdminTestManagement: React.FC = () => {
         return { question: q.question, options: q.options, explanation: q.explanation, marks, category: q.category as 'factual' | 'conceptual' };
       });
       setTitle(payload.title); setChapter(payload.chapter); setQuestions(mapped); setAnswers(payload.questions.map((q: any) => q.correct_index)); setAiAnswerSuggestions({}); setAiReviewStatus('');
+      setQuestionIndex(0);setStudioTab('editor');
       setNotice(mapped.length + ' प्रश्न लोड हो गए। अब Save Draft दबाएँ।');
     } catch (e) { setError(e instanceof Error ? e.message : 'Bulk JSON import असफल।'); }
   };
@@ -631,6 +638,7 @@ export const AdminTestManagement: React.FC = () => {
   const addQuestion = () => {
     setAiAnswerSuggestions({});
     setAiReviewStatus('');
+    setQuestionIndex(questions.length);
     setQuestions(v => [...v, blankQuestion()]);
     setAnswers(v => [...v, -1]);
   };
@@ -638,6 +646,7 @@ export const AdminTestManagement: React.FC = () => {
     // Indices shift after removal, so every prior suggestion becomes stale.
     setAiAnswerSuggestions({});
     setAiReviewStatus('');
+    setQuestionIndex(i=>Math.max(0,i>index?i-1:Math.min(i,questions.length-2)));
     setQuestions(v => v.filter((_, i) => i !== index));
     setAnswers(v => v.filter((_, i) => i !== index));
   };
@@ -669,7 +678,7 @@ export const AdminTestManagement: React.FC = () => {
         if (data?.ok !== true || data?.test_id !== id || data?.status !== 'draft_saved') throw new Error(data?.error || 'Draft save की पुष्टि नहीं हुई। सूची Refresh करके जाँचें।');
       }
       setNotice(revisionSourceId ? 'Revised Draft saved. Original published test and its attempts are unchanged. Review and publish the new draft separately.' : 'Test Draft सुरक्षित रूप से सेव हो गया। Publish करने से पहले सूची में जाँचें।');
-      setRevisionSourceId(null);
+      setRevisionSourceId(null);setQuestionIndex(0);setStudioTab('saved');
       setTitle({ en: '', hi: '' }); setChapter(''); setQuestions([blankQuestion()]); setAnswers([-1]); setEditingTestId(null); setAttemptLimit(1); setAiAnswerSuggestions({}); setAiReviewStatus('');
       await loadTests();
     } catch (e) { setError(e instanceof Error ? e.message : 'Test save नहीं हुआ।'); }
@@ -690,7 +699,7 @@ export const AdminTestManagement: React.FC = () => {
       const row = payload.test;
       if (row.is_published !== test.is_published) throw new Error('Publish status changed. Refresh the list and try again.');
       if (!Array.isArray(row.questions) || !row.questions.length || row.questions.some(q => !q.question || !q.options || !Array.isArray(q.options.en) || !Array.isArray(q.options.hi) || !q.options.en.length || q.options.en.length !== q.options.hi.length)) throw new Error('This test uses a format not supported by the bilingual MCQ editor.');
-      setRevisionSourceId(row.is_published ? row.id : null);
+      setRevisionSourceId(row.is_published ? row.id : null);setQuestionIndex(0);setStudioTab('editor');
       setEditingTestId(row.is_published ? 'test-' + crypto.randomUUID() : row.id);
       setAiAnswerSuggestions({}); setAiReviewStatus('');
       setTitle(row.title);
@@ -710,7 +719,7 @@ export const AdminTestManagement: React.FC = () => {
 
   const cancelEdit = () => {
     setRevisionSourceId(null); setEditingTestId(null); setTitle({en:'',hi:''}); setChapter(''); setAttemptLimit(1);
-    setQuestions([blankQuestion()]); setAnswers([-1]); setAiAnswerSuggestions({}); setAiReviewStatus('');
+    setQuestionIndex(0);setQuestions([blankQuestion()]); setAnswers([-1]); setAiAnswerSuggestions({}); setAiReviewStatus('');
     setNotice('Editing रद्द कर दी गई।');
   };
 
@@ -728,94 +737,97 @@ export const AdminTestManagement: React.FC = () => {
     finally { setSaving(false); }
   };
 
-  return <div className="space-y-6">
-    <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-wider text-sky-700">Assessment · Admin only</p><h2 className="mt-1 text-2xl font-extrabold text-slate-900">Online Test Builder</h2><p className="mt-1 text-sm text-slate-500">Bilingual MCQ बनाएं, Draft सेव करें और जाँच के बाद Publish करें।</p></div><button onClick={() => void loadTests()} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold"><RefreshCw className="h-4 w-4"/>Refresh</button></div>
-    {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
-    {notice && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
-    {user&&<ApprovedTeacherAssessmentImport key={user.id} userId={user.id} disabled={saving||documentImportBusy||aiAssistBusy||!!editingTestId} onImport={(row,exam)=>{setEditingTestId(null);setRevisionSourceId(null);setAudience(exam?'competitive':'school');setTargetExam(exam);setClassLevel(exam?'10':row.class_level);setSubject(row.subject);setTitle(row.payload.title);setChapter(row.payload.chapter);setDuration(row.payload.duration_minutes);setAttemptLimit(1);setQuestions(row.payload.questions);setAnswers(row.payload.answer_key);setAiAnswerSuggestions({});setAiReviewStatus('');setDocumentImportWarnings([]);setDocumentImportFileName('');setError('');setNotice('Approved teacher test loaded into new draft. Complete both languages if needed, verify and Save Draft. Nothing published.');}}/>}
-    <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
+  return <div className="ksol-exam-studio min-w-0 space-y-2">
+    <div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-lg font-extrabold text-blue-950">Online Test Builder</h2><p className="text-[10px] font-semibold uppercase tracking-wider text-sky-700">Academic Exam Studio · Admin only</p></div><button onClick={() => void loadTests()} className="inline-flex items-center gap-2 rounded border border-slate-200 bg-white px-4 py-2 text-sm font-semibold"><RefreshCw className="h-4 w-4"/>Refresh</button></div>
+    {error && <p role="alert" className="rounded border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
+    {notice && <p role="status" className="rounded border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
+    <div className="admin-metrics grid grid-cols-2 divide-x divide-white/20 sm:grid-cols-5">{[{label:"Test Library",value:tests.length},{label:"Workspace",value:editingTestId?"Editing":"New Draft"},{label:"Questions",value:questions.length},{label:"Total Marks",value:questions.reduce((n,q)=>n+Number(q.marks||0),0)},{label:"Duration",value:duration+" min"}].map(x=><div key={x.label} className="min-w-0 px-3 py-1.5"><p className="text-[10px] uppercase tracking-wide text-blue-100">{x.label}</p><p className="truncate text-lg font-bold text-white">{x.value}</p></div>)}</div>
+    <nav aria-label="Exam studio tools" className="flex flex-wrap border-b border-blue-200 bg-white">{([{id:"editor",label:"Create / Edit Test"},{id:"document",label:"PDF / Word"},{id:"json",label:"JSON Import"},{id:"bank",label:"Question Bank"},{id:"teacher",label:"Teacher Import"},{id:"saved",label:"Saved Tests"}] as const).map(t=><button key={t.id} type="button" aria-pressed={studioTab===t.id} onClick={()=>setStudioTab(t.id)} className={"border-b-2 px-3 py-2 text-xs font-bold "+(studioTab===t.id?"border-blue-600 text-blue-900":"border-transparent text-slate-600 hover:bg-blue-50")}>{t.label}</button>)}</nav>
+    <div hidden={studioTab!=="teacher"} className="border-b border-blue-200 bg-white p-2">{user&&<ApprovedTeacherAssessmentImport key={user.id} userId={user.id} disabled={saving||documentImportBusy||aiAssistBusy||!!editingTestId} onImport={(row,exam)=>{setEditingTestId(null);setRevisionSourceId(null);setAudience(exam?'competitive':'school');setTargetExam(exam);setClassLevel(exam?'10':row.class_level);setSubject(row.subject);setTitle(row.payload.title);setChapter(row.payload.chapter);setDuration(row.payload.duration_minutes);setAttemptLimit(1);setQuestions(row.payload.questions);setQuestionIndex(0);setStudioTab('editor');setAnswers(row.payload.answer_key);setAiAnswerSuggestions({});setAiReviewStatus('');setDocumentImportWarnings([]);setDocumentImportFileName('');setError('');setNotice('Approved teacher test loaded into new draft. Complete both languages if needed, verify and Save Draft. Nothing published.');}}/>}</div>
+    <section hidden={studioTab!=="document"} className="border-b border-blue-200 bg-white p-3">
       <h3 className="font-extrabold text-slate-900">PDF / Word Smart Import · Review Preview</h3>
       <p className="mt-1 text-sm text-slate-600">PDF या .docx चुनें। Text या scanned PDF (अधिकतम 12 OCR pages) से प्रश्न Draft Form में आएँगे। OCR ब्राउज़र में चलता है; पहली बार भाषा मॉडल इंटरनेट से डाउनलोड हो सकता है। PDF/Word फ़ाइल सर्वर पर नहीं भेजी जाती।</p>
       <label className="mt-3 block text-sm font-semibold text-slate-700">
         Question paper (PDF / DOCX, up to 8 MB)
         <input type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" disabled={documentImportBusy || !!editingTestId}
           onChange={e => { const selected = e.currentTarget.files?.[0]; e.currentTarget.value = ''; void importQuestionDocument(selected); }}
-          className="mt-2 block w-full rounded-xl border border-amber-300 bg-white p-2 text-sm disabled:opacity-50" />
+          className="mt-2 block w-full rounded border border-amber-300 bg-white p-2 text-sm disabled:opacity-50" />
       </label>
       {documentImportBusy && <p role="status" className="mt-2 text-xs text-slate-700">{documentImportStatus || 'फाइल से प्रश्न निकाले जा रहे हैं…'}</p>}
       <button type="button" disabled={!!subjectLanguage || aiAssistBusy || documentImportBusy || !!editingTestId || questions.length === 0}
         onClick={() => void suggestBilingualWithAi()}
-        className="mt-3 rounded-xl border border-indigo-300 bg-white px-4 py-2.5 text-sm font-bold text-indigo-800 disabled:opacity-50">
+        className="mt-3 rounded border border-indigo-300 bg-white px-3 py-1.5 text-sm font-bold text-blue-800 disabled:opacity-50">
         {aiAssistBusy ? 'AI processing…' : 'AI Assist: हिंदी + English + Answer Suggestions'}
       </button>
       <button type="button" onClick={() => void copyFreeBilingualPrompt()} disabled={documentImportBusy || aiAssistBusy || !!editingTestId}
-        className="ml-2 mt-3 rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-sm font-bold text-emerald-800 disabled:opacity-50">
+        className="ml-2 mt-3 rounded border border-emerald-300 bg-white px-3 py-1.5 text-sm font-bold text-emerald-800 disabled:opacity-50">
         ₹0 Free ChatGPT JSON Prompt कॉपी करें
       </button>
       <p className="mt-2 text-xs text-slate-700">Free तरीका: PDF/Word चुनें → यह Prompt Copy करें → ChatGPT में Paste करें → मिली JSON को नीचे Bulk Import में Paste करके Load Questions दबाएँ। कोई Paid API या वेबसाइट से AI request नहीं होगी। ChatGPT उपयोग की अपनी limits हो सकती हैं; संवेदनशील सामग्री Paste न करें। अधिकतम 30 प्रश्न प्रति Prompt।</p>
-      {aiReviewStatus && <p role="status" className="mt-2 text-xs font-semibold text-indigo-800">{aiReviewStatus}</p>}
+      {aiReviewStatus && <p role="status" className="mt-2 text-xs font-semibold text-blue-800">{aiReviewStatus}</p>}
       {Object.values(aiAnswerSuggestions).some(value => value !== null) && (
         <button type="button" onClick={acceptUnselectedAiAnswers}
-          className="ml-2 mt-3 rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-sm font-bold text-emerald-800">
+          className="ml-2 mt-3 rounded border border-emerald-300 bg-white px-3 py-1.5 text-sm font-bold text-emerald-800">
           Accept reviewed AI answers (empty slots only)
         </button>
       )}
       <p className="mt-2 text-xs text-slate-600">AI Assist में प्रश्न/विकल्प सुरक्षित Admin-only backend को भेजे जाते हैं और वहाँ से configured AI provider को। यह सुविधा Preview में activate होने पर ही चलेगी। अनुमानित उत्तर अपने आप सही उत्तर नहीं बनते।</p>
       {documentImportFileName && <p role="status" className="mt-2 text-xs text-emerald-800">Loaded for review: {documentImportFileName} · {questions.length} questions</p>}
-      {documentImportWarnings.length > 0 && <details className="mt-3 rounded-lg border border-amber-300 bg-white p-3 text-xs"><summary className="cursor-pointer font-bold">Import warnings ({documentImportWarnings.length})</summary><ul className="mt-2 list-disc pl-5">{documentImportWarnings.slice(0, 20).map((w,i)=><li key={i}>{w}</li>)}</ul></details>}
+      {documentImportWarnings.length > 0 && <details className="mt-3 rounded border border-amber-300 bg-white p-3 text-xs"><summary className="cursor-pointer font-bold">Import warnings ({documentImportWarnings.length})</summary><ul className="mt-2 list-disc pl-5">{documentImportWarnings.slice(0, 20).map((w,i)=><li key={i}>{w}</li>)}</ul></details>}
       <p className="mt-2 text-xs text-amber-900">Text-based PDF और DOCX के साथ scanned PDF के लिए सीमित Hindi/English OCR fallback जोड़ा गया है। OCR परिणाम में गलत अक्षर या विकल्प हो सकते हैं; review आवश्यक है। AI translation/answer suggestions server configuration के बाद Preview में उपलब्ध होंगे। जब तक दोनों भाषाओं में प्रश्न और सही उत्तर पूरे नहीं होंगे, Save Draft उन्हें स्वीकार नहीं करेगा।</p>
     </section>
 
-    <section className="rounded-2xl border border-sky-200 bg-sky-50 p-5 sm:p-6">
+    <section hidden={studioTab!=="json"} className="border-b border-blue-200 bg-white p-3">
       <h3 className="font-extrabold text-slate-900">Bulk Import · MCQ JSON</h3>
       <p className="mt-1 text-sm text-slate-600">किसी भी गैर-खाली सेट के bilingual प्रश्न एक साथ लोड करें। Factual और conceptual का निश्चित अनुपात आवश्यक नहीं है।</p>
-      <textarea value={bulkJson} onChange={e=>setBulkJson(e.target.value)} placeholder='{"title":{"en":"Minerals and Energy Resources","hi":"खनिज तथा ऊर्जा संसाधन"},"chapter":"खनिज तथा ऊर्जा संसाधन","questions":[...]}' className="mt-3 min-h-36 w-full rounded-xl border border-sky-200 bg-white p-3 font-mono text-xs"/>
-      <button type="button" onClick={importBulkJson} className="mt-3 rounded-xl bg-sky-900 px-4 py-2.5 text-sm font-bold text-white">Load Questions</button>
+      <textarea value={bulkJson} onChange={e=>setBulkJson(e.target.value)} placeholder='{"title":{"en":"Minerals and Energy Resources","hi":"खनिज तथा ऊर्जा संसाधन"},"chapter":"खनिज तथा ऊर्जा संसाधन","questions":[...]}' className="mt-3 min-h-36 w-full rounded border border-sky-200 bg-white p-3 font-mono text-xs"/>
+      <button type="button" onClick={importBulkJson} className="mt-3 rounded bg-sky-900 px-3 py-1.5 text-sm font-bold text-white">Load Questions</button>
     </section>
 
-    <section className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5 sm:p-6">
+    <section hidden={studioTab!=="bank"} className="border-b border-blue-200 bg-white p-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div><p className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-700">REUSABLE REPOSITORY</p><h3 className="mt-1 text-lg font-extrabold text-slate-900">Question Bank / प्रश्न बैंक</h3><p className="mt-1 text-xs text-slate-600">Class, Subject और Chapter के अनुसार प्रश्न सेट सेव करें और नए टेस्ट में दोबारा उपयोग करें।</p></div>
-        <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-indigo-800">{bankSets.length} Sets</span>
+        <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-blue-800">{bankSets.length} Sets</span>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" disabled={bankSaving} onClick={() => void saveCurrentToBank()} className="rounded-lg bg-indigo-800 px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">{bankSaving ? 'Saving…' : 'वर्तमान प्रश्नों को Bank में सेव करें'}</button>
-        <button type="button" onClick={() => void loadBankSets()} className="rounded-lg border border-indigo-200 bg-white px-4 py-2.5 text-xs font-bold text-indigo-800">Refresh Bank</button>
+        <button type="button" disabled={bankSaving} onClick={() => void saveCurrentToBank()} className="rounded bg-blue-800 px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50">{bankSaving ? 'Saving…' : 'वर्तमान प्रश्नों को Bank में सेव करें'}</button>
+        <button type="button" onClick={() => void loadBankSets()} className="rounded border border-indigo-200 bg-white px-3 py-1.5 text-xs font-bold text-blue-800">Refresh Bank</button>
       </div>
-      <label className="relative mt-4 block"><Search className="absolute left-3 top-3 h-4 w-4 text-slate-400"/><input value={bankSearch} onChange={e => setBankSearch(e.target.value)} placeholder="Search title, class, subject or chapter…" className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm"/></label>
-      <div className="mt-3 space-y-2">
-        {bankSets.filter(x => [x.title?.en, x.title?.hi, x.class_level, x.subject, x.chapter].join(' ').toLowerCase().includes(bankSearch.toLowerCase())).map(set => <div key={set.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3"><div className="min-w-0"><p className="text-sm font-bold text-slate-900">{set.title?.hi || set.title?.en}</p><p className="mt-1 text-[11px] text-slate-500">Class {set.class_level} · {set.subject} · {set.chapter} · {set.questions.length} प्रश्न</p></div><button type="button" onClick={() => importBankSet(set)} className="rounded-lg border border-indigo-200 px-3 py-2 text-xs font-bold text-indigo-800">टेस्ट में जोड़ें</button></div>)}
-        {bankSets.length === 0 && <p className="rounded-xl border border-dashed border-slate-300 bg-white p-5 text-center text-xs text-slate-500">अभी Question Bank खाली है। ऊपर वर्तमान प्रश्नों को सेव करें।</p>}
+      <label className="relative mt-4 block"><Search className="absolute left-3 top-3 h-4 w-4 text-slate-400"/><input value={bankSearch} onChange={e => setBankSearch(e.target.value)} placeholder="Search title, class, subject or chapter…" className="w-full rounded border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm"/></label>
+      <div className="mt-2 divide-y divide-blue-100 border-y border-blue-200">
+        {bankSets.filter(x => [x.title?.en, x.title?.hi, x.class_level, x.subject, x.chapter].join(' ').toLowerCase().includes(bankSearch.toLowerCase())).map(set => <div key={set.id} className="flex flex-wrap items-center justify-between gap-2 bg-white px-2 py-1.5"><div className="min-w-0"><p className="text-xs font-bold text-slate-900">{set.title?.hi || set.title?.en}</p><p className="mt-1 text-[11px] text-slate-500">Class {set.class_level} · {set.subject} · {set.chapter} · {set.questions.length} प्रश्न</p></div><button type="button" onClick={() => importBankSet(set)} className="rounded border border-indigo-200 px-3 py-2 text-xs font-bold text-blue-800">टेस्ट में जोड़ें</button></div>)}
+        {bankSets.length === 0 && <p className="rounded border border-dashed border-slate-300 bg-white p-5 text-center text-xs text-slate-500">अभी Question Bank खाली है। ऊपर वर्तमान प्रश्नों को सेव करें।</p>}
         {bankSets.length > 0 && bankSets.every(x => ![x.title?.en, x.title?.hi, x.class_level, x.subject, x.chapter].join(' ').toLowerCase().includes(bankSearch.toLowerCase())) && <p className="p-4 text-center text-xs text-slate-500">कोई matching question set नहीं मिला।</p>}
       </div>
       <p className="mt-3 text-[10px] text-slate-500">सुरक्षा: Question Bank admin-only RLS के अंतर्गत है; सही उत्तर Student catalogue में उपलब्ध नहीं होते।</p>
     </section>
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-      <h3 className="mb-4 flex items-center gap-2 font-extrabold text-slate-900"><Plus className="h-5 w-5 text-sky-700"/>{revisionSourceId ? 'Edit Published Test · New Revision' : editingTestId ? 'Edit Test Draft' : 'Create New Test'}</h3>
-      {revisionSourceId && <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">Original test remains published. Saving creates a separate draft and publishing it creates a new link and attempt history. पुराने टेस्ट और परिणाम में कोई बदलाव नहीं होगा।</p>}
-      <div className="grid gap-4 sm:grid-cols-2">
-        {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">Test Title (English)<input value={title.en} onChange={e=>setTitle(v=>({...v,en:e.target.value}))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>}
-        {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">टेस्ट शीर्षक ({subjectLanguage?.name||'Hindi'})<input value={title.hi} onChange={e=>setTitle(v=>({...v,hi:e.target.value}))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>}
-        <label className="text-xs font-semibold text-slate-600">Test audience<select value={audience} onChange={e=>setAudience(e.target.value as typeof audience)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm"><option value="school">School Student</option><option value="competitive">Competitive Exam Aspirant</option></select></label>
-        {audience==='school'?<label className="text-xs font-semibold text-slate-600">Class<select value={classLevel} onChange={e=>setClassLevel(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm">{['6','7','8','9','10','11','12'].map(x=><option key={x} value={x}>Class {x}</option>)}</select></label>:<label className="text-xs font-semibold text-slate-600">Target examination<select value={targetExam} onChange={e=>setTargetExam(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm"><option value="">Select examination</option>{targetOptions.map(x=><option key={x} value={x}>{examTargetLabel(x)}</option>)}</select><span className="mt-1 block text-[10px] text-amber-700">Choose the examination whose aspirants may attempt this test.</span></label>}
-        <label className="text-xs font-semibold text-slate-600">Subject<input value={subject} onChange={e=>setSubject(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
-        <label className="text-xs font-semibold text-slate-600">Chapter / अध्याय<input value={chapter} onChange={e=>setChapter(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
-        <label className="text-xs font-semibold text-slate-600">Duration (minutes)<input type="number" min="1" max="600" value={duration} onChange={e=>setDuration(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
-        <label className="text-xs font-semibold text-slate-600">Attempt limit (default: 1)<input type="number" min="1" max="20" value={attemptLimit} onChange={e=>setAttemptLimit(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-slate-300 p-2.5 text-sm" /></label>
-      </div>
-      <div className="mt-6 space-y-4">
-        {questions.map((q,i)=><div key={i} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><h4 className="text-sm font-extrabold text-slate-800">Question {i+1}</h4><div className="flex items-center gap-3"><label className="flex items-center gap-2 text-xs font-semibold text-slate-600">Marks / अंक<input type="number" min="0.25" max="100" step="0.25" value={q.marks} onChange={e=>updateQuestion(i,v=>({...v,marks:Number(e.target.value)}))} className="w-20 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"/></label>{questions.length>1&&<button onClick={()=>removeQuestion(i)} className="text-xs font-semibold text-rose-600"><Trash2 className="mr-1 inline h-3.5 w-3.5"/>Remove</button>}</div></div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">Question (English)<textarea value={q.question.en} onChange={e=>updateQuestion(i,v=>({...v,question:{...v.question,en:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 p-2 text-sm"/></label>}
-            {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">प्रश्न ({subjectLanguage?.name||'Hindi'})<textarea value={q.question.hi} onChange={e=>updateQuestion(i,v=>({...v,question:{...v.question,hi:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 p-2 text-sm"/></label>}
+    <section hidden={studioTab!=="editor"} className="border border-blue-200 bg-white">
+      <h3 className="flex items-center gap-2 border-b border-blue-200 bg-blue-50 px-3 py-2 font-extrabold text-slate-900"><Plus className="h-5 w-5 text-sky-700"/>{revisionSourceId ? 'Edit Published Test · New Revision' : editingTestId ? 'Edit Test Draft' : 'Create New Test'}</h3>
+      {revisionSourceId && <p className="mb-4 rounded border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">Original test remains published. Saving creates a separate draft and publishing it creates a new link and attempt history. पुराने टेस्ट और परिणाम में कोई बदलाव नहीं होगा।</p>}
+      <div className="grid min-w-0 xl:grid-cols-[200px_minmax(0,1fr)_160px]">
+      <aside className="min-w-0 border-r border-blue-200 bg-[#edf3fa] p-2"><h4 className="-mx-2 -mt-2 mb-2 bg-[#173e70] px-2 py-2 text-xs font-bold text-white">TEST CONFIGURATION</h4><div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
+        {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">Test Title (English)<input value={title.en} onChange={e=>setTitle(v=>({...v,en:e.target.value}))} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>}
+        {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">टेस्ट शीर्षक ({subjectLanguage?.name||'Hindi'})<input value={title.hi} onChange={e=>setTitle(v=>({...v,hi:e.target.value}))} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>}
+        <label className="text-xs font-semibold text-slate-600">Test audience<select value={audience} onChange={e=>setAudience(e.target.value as typeof audience)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs"><option value="school">School Student</option><option value="competitive">Competitive Exam Aspirant</option></select></label>
+        {audience==='school'?<label className="text-xs font-semibold text-slate-600">Class<select value={classLevel} onChange={e=>setClassLevel(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs">{['6','7','8','9','10','11','12'].map(x=><option key={x} value={x}>Class {x}</option>)}</select></label>:<label className="text-xs font-semibold text-slate-600">Target examination<select value={targetExam} onChange={e=>setTargetExam(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs"><option value="">Select examination</option>{targetOptions.map(x=><option key={x} value={x}>{examTargetLabel(x)}</option>)}</select><span className="mt-1 block text-[10px] text-amber-700">Choose the examination whose aspirants may attempt this test.</span></label>}
+        <label className="text-xs font-semibold text-slate-600">Subject<input value={subject} onChange={e=>setSubject(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
+        <label className="text-xs font-semibold text-slate-600">Chapter / अध्याय<input value={chapter} onChange={e=>setChapter(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
+        <label className="text-xs font-semibold text-slate-600">Duration (minutes)<input type="number" min="1" max="600" value={duration} onChange={e=>setDuration(Number(e.target.value))} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
+        <label className="text-xs font-semibold text-slate-600">Attempt limit (default: 1)<input type="number" min="1" max="20" value={attemptLimit} onChange={e=>setAttemptLimit(Number(e.target.value))} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
+      </div></aside>
+      <div className="min-w-0"><div className="flex flex-wrap items-center justify-between gap-2 bg-[#dce8f7] px-2 py-1.5 text-xs font-bold text-blue-950"><span>QUESTION EDITOR · {questions.length?selectedQuestion+1:0} / {questions.length}</span><div className="flex gap-2"><button type="button" disabled={selectedQuestion===0} onClick={()=>setQuestionIndex(selectedQuestion-1)} className="border border-blue-200 bg-white px-2 py-1 disabled:opacity-40">‹ Previous</button><button type="button" disabled={selectedQuestion>=questions.length-1} onClick={()=>setQuestionIndex(selectedQuestion+1)} className="border border-blue-200 bg-white px-2 py-1 disabled:opacity-40">Next ›</button></div></div>
+        {questions.map((q,i)=>i===selectedQuestion?<div key={i} className="min-w-0 p-2">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-blue-100 pb-1"><h4 className="text-sm font-extrabold text-blue-950">Question {i+1}</h4><div className="flex items-center gap-3"><label className="flex items-center gap-2 text-xs font-semibold text-slate-600">Marks / अंक<input type="number" min="0.25" max="100" step="0.25" value={q.marks} onChange={e=>updateQuestion(i,v=>({...v,marks:Number(e.target.value)}))} className="w-20 rounded border border-slate-300 bg-white px-2 py-1.5 text-sm"/></label>{questions.length>1&&<button onClick={()=>removeQuestion(i)} className="text-xs font-semibold text-rose-600"><Trash2 className="mr-1 inline h-3.5 w-3.5"/>Remove</button>}</div></div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">Question (English)<textarea value={q.question.en} onChange={e=>updateQuestion(i,v=>({...v,question:{...v.question,en:e.target.value}}))} className="mt-1 min-h-12 w-full rounded border border-slate-300 p-2 text-sm"/></label>}
+            {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">प्रश्न ({subjectLanguage?.name||'Hindi'})<textarea value={q.question.hi} onChange={e=>updateQuestion(i,v=>({...v,question:{...v.question,hi:e.target.value}}))} className="mt-1 min-h-12 w-full rounded border border-slate-300 p-2 text-sm"/></label>}
           </div>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">Explanation (English) · optional<textarea value={q.explanation.en} onChange={e=>updateQuestion(i,v=>({...v,explanation:{...v.explanation,en:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm"/></label>}
-            {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">व्याख्या ({subjectLanguage?.name||'Hindi'}) · वैकल्पिक<textarea value={q.explanation.hi} onChange={e=>updateQuestion(i,v=>({...v,explanation:{...v.explanation,hi:e.target.value}}))} className="mt-1 min-h-16 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm"/></label>}
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">Explanation (English) · optional<textarea value={q.explanation.en} onChange={e=>updateQuestion(i,v=>({...v,explanation:{...v.explanation,en:e.target.value}}))} className="mt-1 min-h-12 w-full rounded border border-slate-300 bg-white p-2 text-sm"/></label>}
+            {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">व्याख्या ({subjectLanguage?.name||'Hindi'}) · वैकल्पिक<textarea value={q.explanation.hi} onChange={e=>updateQuestion(i,v=>({...v,explanation:{...v.explanation,hi:e.target.value}}))} className="mt-1 min-h-12 w-full rounded border border-slate-300 bg-white p-2 text-sm"/></label>}
           </div>
           {Object.prototype.hasOwnProperty.call(aiAnswerSuggestions, i) && (
-            <div className="mb-3 rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-xs text-indigo-900">
+            <div className="mb-3 rounded border border-indigo-200 bg-indigo-50 p-3 text-xs text-indigo-900">
               {aiAnswerSuggestions[i] === null
                 ? 'AI: उत्तर स्पष्ट नहीं है; सही उत्तर स्वयं जाँचकर चुनें।'
                 : <>AI suggested answer: <strong>{String.fromCharCode(65 + aiAnswerSuggestions[i])}</strong> · जाँचकर स्वीकार करें।
@@ -827,21 +839,21 @@ export const AdminTestManagement: React.FC = () => {
                     }}>Accept answer</button></>}
             </div>
           )}
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {q.options.en.map((opt,j)=><div key={j} className="rounded-lg border border-slate-200 bg-white p-3">
+          <div className="mt-2 divide-y divide-blue-100 border-y border-blue-200"><div className="bg-blue-50 px-2 py-1 text-xs font-bold text-blue-900">ANSWER OPTIONS · Select correct answer</div>
+            {q.options.en.map((opt,j)=><div key={j} className={"grid items-end gap-2 px-1 py-1.5 "+(slots.length===2?"sm:grid-cols-[24px_minmax(0,1fr)_minmax(0,1fr)_72px]":"sm:grid-cols-[24px_minmax(0,1fr)_72px]")}><span className="self-center text-xs font-bold text-blue-900">{String.fromCharCode(65+j)}</span>
               {slots.includes('en')&&<label dir={testContentDirection(subject)} className="text-[11px] font-bold text-slate-600">Option {j+1} (English)<input value={opt} onChange={e=>updateQuestion(i,v=>({...v,options:{...v.options,en:v.options.en.map((x,k)=>k===j?e.target.value:x)}}))} className="mt-1 w-full rounded border border-slate-300 p-2 text-sm"/></label>}
-              {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="mt-2 block text-[11px] font-bold text-slate-600">विकल्प {j+1} ({subjectLanguage?.name||'Hindi'})<input value={q.options.hi[j]} onChange={e=>updateQuestion(i,v=>({...v,options:{...v.options,hi:v.options.hi.map((x,k)=>k===j?e.target.value:x)}}))} className="mt-1 w-full rounded border border-slate-300 p-2 text-sm"/></label>}
-              <label className="mt-2 flex items-center gap-2 text-xs font-semibold text-sky-900"><input type="radio" name={'answer-'+i} checked={answers[i]===j} onChange={()=>setAnswers(v=>v.map((x,k)=>k===i?j:x))}/>Correct answer / सही उत्तर</label>
+              {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="block text-[11px] font-bold text-slate-600">विकल्प {j+1} ({subjectLanguage?.name||'Hindi'})<input value={q.options.hi[j]} onChange={e=>updateQuestion(i,v=>({...v,options:{...v.options,hi:v.options.hi.map((x,k)=>k===j?e.target.value:x)}}))} className="mt-1 w-full rounded border border-slate-300 p-2 text-sm"/></label>}
+              <label className="flex items-center gap-1 pb-1 text-[10px] font-semibold text-sky-900"><input type="radio" name={'answer-'+i} checked={answers[i]===j} onChange={()=>setAnswers(v=>v.map((x,k)=>k===i?j:x))}/>Correct</label>
             </div>)}
           </div>
-        </div>)}
-        <button onClick={addQuestion} className="inline-flex items-center gap-2 rounded-lg border border-dashed border-sky-300 px-4 py-2.5 text-sm font-bold text-sky-800"><Plus className="h-4 w-4"/>Add Question</button>
+        </div>:null)}
       </div>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4"><p className="text-xs text-slate-500">{questions.length} questions · {questions.reduce((n,q)=>n+Number(q.marks||0),0)} marks · Saves are always Drafts</p><div className="flex flex-wrap gap-2">{editingTestId && <button type="button" onClick={cancelEdit} className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700">Cancel Edit</button>}<button disabled={saving} onClick={()=>void saveDraft()} className="inline-flex items-center gap-2 rounded-xl bg-sky-900 px-5 py-3 text-sm font-bold text-white disabled:opacity-50"><Save className="h-4 w-4"/>{saving?'Saving…':revisionSourceId?'Save Revised Draft':editingTestId?'Update Draft':'Save Draft'}</button></div></div>
+      <aside className="min-w-0 border-l border-blue-200 bg-[#edf3fa] p-2"><h4 className="-mx-2 -mt-2 mb-2 bg-[#173e70] px-2 py-2 text-[11px] font-bold text-white">QUESTION NAVIGATOR</h4><div className="grid max-h-[44vh] grid-cols-8 gap-1 overflow-auto sm:grid-cols-12 xl:grid-cols-5">{questions.map((q,i)=><button key={i} type="button" aria-label={"Question "+(i+1)+(questionComplete(q,i)?" complete":" incomplete")} aria-pressed={selectedQuestion===i} onClick={()=>setQuestionIndex(i)} className={"min-h-7 border text-xs font-bold "+(selectedQuestion===i?"border-blue-700 bg-blue-700 text-white":questionComplete(q,i)?"border-emerald-300 bg-emerald-100 text-emerald-900":"border-blue-200 bg-white text-blue-900")}>{i+1}</button>)}</div><p className="my-2 text-[10px] text-slate-600">Blue: selected · Green: complete · White: incomplete</p><button type="button" onClick={addQuestion} className="flex w-full items-center justify-center gap-1 border border-blue-300 bg-white px-2 py-2 text-xs font-bold text-blue-900"><Plus className="h-4 w-4"/>Add Question</button></aside></div>
+      <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-2 border-t border-blue-200 bg-[#153967] px-2 py-1.5"><p className="text-xs text-blue-100">{questions.length} questions · {questions.reduce((n,q)=>n+Number(q.marks||0),0)} marks · Saves are always Drafts</p><div className="flex flex-wrap gap-2">{editingTestId && <button type="button" onClick={cancelEdit} className="rounded border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-700">Cancel Edit</button>}<button disabled={saving} onClick={()=>void saveDraft()} className="inline-flex items-center gap-2 rounded bg-sky-900 px-3 py-1.5 text-sm font-bold text-white disabled:opacity-50"><Save className="h-4 w-4"/>{saving?'Saving…':revisionSourceId?'Save Revised Draft':editingTestId?'Update Draft':'Save Draft'}</button></div></div>
     </section>
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><div className="mb-4 flex items-center gap-2"><ClipboardList className="h-5 w-5 text-sky-800"/><h3 className="font-extrabold text-slate-900">Saved Tests</h3></div>
-      {loading?<p className="text-sm text-slate-500">Loading tests…</p>:tests.length===0?<p className="rounded-xl bg-slate-50 p-5 text-sm text-slate-500">अभी कोई Test उपलब्ध नहीं है। ऊपर से पहला Draft बनाएँ।</p>:<div className="space-y-3">{tests.map(test=><div key={test.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-4"><div className="min-w-0"><p className="font-bold text-slate-900">{test.title?.hi || test.title?.en || test.id}</p><p className="mt-1 text-xs text-slate-500">{test.audience_type==='competitive'?examTargetLabel(test.target_exam||'Competitive'):'Class '+test.class_level} · {test.subject} · {test.chapter} · {test.questions?.length||0} questions</p><span className={'mt-2 inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold '+(test.is_published?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700')}>{test.is_published?'Published':'Draft'}</span></div><button type="button" disabled={saving || documentImportBusy || aiAssistBusy} onClick={()=>void editDraft(test)} className="inline-flex items-center gap-2 rounded-lg border border-sky-300 px-3 py-2 text-xs font-bold text-sky-800 disabled:opacity-50">{test.is_published?'Edit Published Test':'Edit Draft'}</button><button disabled={saving} onClick={()=>void togglePublish(test)} className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 disabled:opacity-50">{test.is_published?<><EyeOff className="h-4 w-4"/>Unpublish</>:<><Send className="h-4 w-4"/>Publish</>}</button>{test.is_published && <PublishedTestShare test={test}/>}</div>)}</div>}
+    <section hidden={studioTab!=="saved"} className="border-b border-blue-200 bg-white p-2"><div className="mb-2 flex flex-wrap items-center gap-2"><ClipboardList className="h-5 w-5 text-sky-800"/><h3 className="font-extrabold text-slate-900">Saved Tests</h3><input aria-label="Search saved tests" value={savedSearch} onChange={e=>setSavedSearch(e.target.value)} placeholder="Search test, class, subject…" className="ml-auto min-w-0 border border-blue-200 px-2 py-1 text-xs"/></div>
+      {loading?<p className="text-sm text-slate-500">Loading tests…</p>:tests.length===0?<p className="rounded bg-slate-50 p-5 text-sm text-slate-500">अभी कोई Test उपलब्ध नहीं है। ऊपर से पहला Draft बनाएँ।</p>:<div className="divide-y divide-blue-100 border-y border-blue-200">{tests.filter(test=>[test.title?.hi,test.title?.en,test.class_level,test.subject,test.chapter,test.target_exam].join(" ").toLowerCase().includes(savedSearch.toLowerCase())).map(test=><div key={test.id} className="flex flex-wrap items-center justify-between gap-2 px-2 py-1.5"><div className="min-w-0"><p className="font-bold text-slate-900">{test.title?.hi || test.title?.en || test.id}</p><p className="mt-1 text-xs text-slate-500">{test.audience_type==='competitive'?examTargetLabel(test.target_exam||'Competitive'):'Class '+test.class_level} · {test.subject} · {test.chapter} · {test.questions?.length||0} questions</p><span className={'mt-2 inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold '+(test.is_published?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700')}>{test.is_published?'Published':'Draft'}</span></div><button type="button" disabled={saving || documentImportBusy || aiAssistBusy} onClick={()=>void editDraft(test)} className="inline-flex items-center gap-2 rounded border border-sky-300 px-3 py-2 text-xs font-bold text-sky-800 disabled:opacity-50">{test.is_published?'Edit Published Test':'Edit Draft'}</button><button disabled={saving} onClick={()=>void togglePublish(test)} className="inline-flex items-center gap-2 rounded border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 disabled:opacity-50">{test.is_published?<><EyeOff className="h-4 w-4"/>Unpublish</>:<><Send className="h-4 w-4"/>Publish</>}</button>{test.is_published && <details className="w-full border-t border-blue-100 py-1"><summary className="cursor-pointer text-xs font-bold text-blue-900">Share / QR / Poster</summary><PublishedTestShare test={test}/></details>}</div>)}</div>}
     </section>
-    <p className="text-xs leading-5 text-slate-500">सुरक्षा: सही उत्तर अलग private answer-key table में सेव होता है; Student catalogue में सही उत्तर नहीं भेजा जाता। Publish केवल Admin action है। Scan/OCR PDF import अभी उपलब्ध नहीं है।</p>
+    <p className="text-xs leading-5 text-slate-500">सुरक्षा: सही उत्तर अलग private answer-key table में सेव होता है; Student catalogue में सही उत्तर नहीं भेजा जाता। Publish केवल Admin action है। Scanned PDF import में OCR review आवश्यक है।</p>
   </div>;
 };
