@@ -10,8 +10,8 @@ type AnnouncementSourceTest = { id: string; title: Localized; class_level: strin
 type AnnouncementSourceMaterial = { id: string; title: Localized; details: Localized; category: string; class_level: string | null; subject: string | null; chapter: string | null; file_url: string | null; is_published: boolean };
 
 const emptyLocalized = (): Localized => ({ en: '', hi: '' });
-const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100';
-const labelClass = 'mb-1.5 block text-xs font-bold text-slate-600';
+const inputClass = 'w-full min-w-0 rounded-sm border border-blue-200 bg-white px-2 py-1.5 text-xs text-slate-800 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100';
+const labelClass = 'mb-1 block text-[11px] font-bold text-slate-600';
 const announcementTemplates = [
   { id: 'maintenance', label: 'Website Maintenance Notice', category: 'Notice', title: { en: 'Scheduled Website Maintenance', hi: 'वेबसाइट रखरखाव सूचना' }, details: { en: 'Scheduled maintenance may temporarily affect selected services. Please check the dates and service details provided by the administrator. This notice does not automatically stop examinations or block website access.', hi: 'निर्धारित रखरखाव के दौरान कुछ सेवाएँ अस्थायी रूप से प्रभावित हो सकती हैं। प्रशासन द्वारा दी गई तिथि और सेवा संबंधी जानकारी देखें। यह सूचना अपने आप परीक्षा या वेबसाइट की पहुँच बंद नहीं करती।' } },
   { id: 'general', label: 'General Notice', category: 'Notice', title: { en: 'Important Website Announcement', hi: 'महत्वपूर्ण वेबसाइट सूचना' }, details: { en: 'Please read this important update from the website administration.', hi: 'कृपया वेबसाइट प्रशासन द्वारा जारी इस महत्वपूर्ण सूचना को पढ़ें।' } },
@@ -44,6 +44,12 @@ const localizedText = (value: unknown): Localized => {
 export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({ demoMode = false }) => {
   const { user } = useAuth();
   const [tab, setTab] = useState<Tab>('notices');
+  const [view,setView]=useState<'editor'|'records'>('editor');
+  const [search,setSearch]=useState('');
+  const [filter,setFilter]=useState('all');
+  const [previewLang,setPreviewLang]=useState<'hi'|'en'>('hi');
+  const [sourceRefresh,setSourceRefresh]=useState(0);
+  const requestSeq=React.useRef(0);
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -157,6 +163,7 @@ export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({
 
   const loadRows = useCallback(async () => {
     if (demoMode) { setRows([]); setLoading(false); return; }
+    const seq=++requestSeq.current;
     setLoading(true);
     setError('');
     try {
@@ -166,11 +173,11 @@ export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({
         : client.from('admin_content_items').select('*').eq('section', tab).order('display_order', { ascending: true }).order('created_at', { ascending: false });
       const result = await query;
       if (result.error) throw result.error;
-      setRows((result.data ?? []) as Row[]);
+      if(seq===requestSeq.current)setRows((result.data ?? []) as Row[]);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'डेटा लोड नहीं हो सका।');
+      if(seq===requestSeq.current){setRows([]);setError(err instanceof Error ? err.message : 'डेटा लोड नहीं हो सका।');}
     } finally {
-      setLoading(false);
+      if(seq===requestSeq.current)setLoading(false);
     }
   }, [tab, demoMode]);
 
@@ -198,7 +205,7 @@ export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({
     };
     void loadAnnouncementSources();
     return () => { active = false; };
-  }, [demoMode, tab]);
+  }, [demoMode, tab,sourceRefresh]);
 
   const resetForm = () => {
     setEditingId(null);
@@ -231,6 +238,7 @@ export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({
   };
 
   const editRow = (row: Row) => {
+    setView('editor');
     setEditingId(row.id);
     setTitle(localizedText(row.title));
     setDetails(localizedText(row.details));
@@ -260,8 +268,10 @@ export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const saveRow = async (event: React.FormEvent) => {
+  const saveRow = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const submitter=(event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement|null;
+    const publishNow=submitter?.value==='publish'?true:submitter?.value==='draft'?false:published;
     setSaving(true);
     setError('');
     setMessage('');
@@ -278,8 +288,8 @@ export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({
         title: { en: title.en.trim(), hi: title.hi.trim() },
         details: { en: details.en.trim(), hi: details.hi.trim() },
         category: category.trim() || (tab === 'notices' ? 'Notice' : null),
-        is_published: published,
-        published_at: published ? now : null,
+        is_published: publishNow,
+        published_at: publishNow ? now : null,
         updated_at: now,
       };
       const client = requireSupabase();
@@ -321,7 +331,8 @@ export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({
         if (result.error) throw result.error;
       }
       resetForm();
-      setMessage(published ? 'सामग्री सफलतापूर्वक प्रकाशित हुई।' : 'Draft सफलतापूर्वक सेव हुआ।');
+      setView('records');
+      setMessage(publishNow ? 'सामग्री सफलतापूर्वक प्रकाशित हुई।' : 'Draft सफलतापूर्वक सेव हुआ।');
       await loadRows();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'सेव नहीं हो सका।');
@@ -373,78 +384,77 @@ export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({
   ];
   const isNotice = tab === 'notices';
   const isQuestion = tab === 'questions';
+  const statusOf=(row:Row)=>!row.is_published?'DRAFT':row.expires_at&&Date.parse(row.expires_at)<=Date.now()?'EXPIRED':row.starts_at&&Date.parse(row.starts_at)>Date.now()?'SCHEDULED':'PUBLISHED';
+  const filteredRows=rows.filter(row=>(filter==='all'||statusOf(row)===filter)&&[localizedText(row.title).en,localizedText(row.title).hi,localizedText(row.question).en,localizedText(row.question).hi,row.category,row.subject,row.chapter].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
 
   if (demoMode) return <section className="rounded-2xl border border-slate-200 bg-white p-6"><h2 className="text-lg font-extrabold text-slate-900">Communication · Preview</h2><p className="mt-2 text-sm leading-6 text-slate-600">यह Demo Preview है। वास्तविक Database से कोई डेटा नहीं पढ़ा या बदला जाएगा। Supabase CRUD केवल अधिकृत Admin session में उपलब्ध है।</p><span className="mt-4 inline-flex rounded-full bg-amber-50 px-3 py-1 text-[10px] font-bold text-amber-800">Read-only demo</span></section>;
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div><h2 className="text-lg font-extrabold text-slate-900">सूचनाएँ एवं सामग्री प्रबंधन</h2><p className="mt-1 text-xs text-slate-500">Supabase Database से सीधे Draft, Publish, Edit और Delete करें।</p></div>
-        <button onClick={() => void loadRows()} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700"><RefreshCw className="h-4 w-4"/>Refresh</button>
+    <div className="min-w-0 space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-200 bg-white px-2 py-1.5">
+        <div><h2 className="text-lg font-extrabold text-slate-900">सूचनाएँ एवं सामग्री प्रबंधन</h2><p className="mt-1 text-xs text-slate-500">Digital Communication Studio · Authorized admin</p></div>
+        <button onClick={() => {void loadRows();setSourceRefresh(n=>n+1);}} disabled={loading||saving} className="inline-flex items-center gap-2 rounded-sm border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-700"><RefreshCw className="h-4 w-4"/>Refresh</button>
       </div>
-      <div className="flex flex-wrap gap-2">{tabs.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => { resetForm(); setTab(id); }} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold ${tab === id ? 'bg-sky-900 text-white' : 'border border-slate-200 bg-white text-slate-600'}`}><Icon className="h-4 w-4"/>{label}</button>)}</div>
-      {(error || message) && <div role="status" className={`rounded-xl p-3 text-xs ${error ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}`}>{error || message}</div>}
+      <div className="admin-metrics grid grid-cols-2 divide-x divide-white/20 lg:grid-cols-5">{[['Total records',rows.length],['Published',rows.filter(r=>statusOf(r)==='PUBLISHED').length],['Drafts',rows.filter(r=>statusOf(r)==='DRAFT').length],['Scheduled',rows.filter(r=>statusOf(r)==='SCHEDULED').length],['Expired',rows.filter(r=>statusOf(r)==='EXPIRED').length]].map(([label,n])=><div key={label} className="px-2 py-1.5"><p className="text-[10px] uppercase text-blue-100">{label}</p><p className="text-xl font-bold text-white">{loading?'…':n}</p></div>)}</div>
+      <nav aria-label="Content types" className="flex flex-wrap border-b border-blue-200 bg-white">{tabs.map(({id,label,icon:Icon})=><button key={id} type="button" disabled={saving} aria-pressed={tab===id} onClick={()=>{if(id===tab)return;requestSeq.current++;setRows([]);setLoading(true);resetForm();setSearch('');setFilter('all');setTab(id);setView('editor');}} className={'inline-flex items-center gap-1 border-b-2 px-2 py-1.5 text-xs font-bold '+(tab===id?'border-blue-600 bg-blue-50 text-blue-900':'border-transparent text-slate-600 hover:bg-blue-50')}><Icon className="h-4 w-4"/>{label}</button>)}</nav>
+      <nav aria-label="Content workspace" className="flex flex-wrap gap-1 border-b border-blue-200 bg-[#dce8f6] px-2 py-1">{([['editor','Create / Edit'],['records','Saved Records']] as const).map(([id,label])=><button type="button" key={id} disabled={saving} aria-pressed={view===id} onClick={()=>setView(id)} className={'px-3 py-1 text-xs font-bold '+(view===id?'bg-[#195ca5] text-white':'text-blue-900 hover:bg-white')}>{label}</button>)}</nav>
+      {(error || message) && <div role="status" className={`rounded-sm p-3 text-xs ${error ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}`}>{error || message}</div>}
 
-      <form onSubmit={saveRow} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-        <div className="mb-4 flex items-center justify-between"><h3 className="font-extrabold text-slate-900">{editingId ? 'रिकॉर्ड संपादित करें' : 'नई सामग्री जोड़ें'}</h3>{editingId && <button type="button" onClick={resetForm} className="inline-flex items-center gap-1 text-xs font-bold text-slate-500"><X className="h-4 w-4"/>Cancel</button>}</div>
-        {isNotice && <section className="mb-5 space-y-3 rounded-xl border border-emerald-100 bg-emerald-50/40 p-3">
+      <form hidden={view!=="editor"} onSubmit={saveRow} className="min-w-0 border border-blue-200 bg-white">
+        <div className="flex items-center justify-between border-b border-blue-200 bg-[#dce8f6] px-2 py-1.5"><h3 className="font-extrabold text-slate-900">{editingId ? 'रिकॉर्ड संपादित करें' : 'नई सामग्री जोड़ें'}</h3>{editingId && <button type="button" onClick={resetForm} className="inline-flex items-center gap-1 text-xs font-bold text-slate-500"><X className="h-4 w-4"/>Cancel</button>}</div>
+        <div className={'grid min-w-0 '+(isNotice?'xl:grid-cols-[205px_minmax(0,1fr)_245px]':'lg:grid-cols-[minmax(0,1fr)_245px]')}>
+        {isNotice&&<aside className="min-w-0 border-r border-blue-200 bg-[#e4edf7]"><h3 className="bg-[#173e70] px-2 py-2 text-xs font-bold text-white">QUICK CREATE TOOLS</h3><section className="space-y-1 border-b border-blue-200 p-2">
           <div><p className="text-sm font-extrabold text-slate-900">Create Announcement from Existing Content</p><p className="mt-1 text-xs text-slate-500">अब Heading या Subject दोबारा टाइप न करें। पहले प्रकाशित Test या Study Material चुनें; उसका विवरण Announcement में अपने आप भर जाएगा।</p></div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => { setSourceKind('test'); setSelectedSourceId(''); }} className={`rounded-lg px-3 py-2 text-xs font-bold ${sourceKind === 'test' ? 'bg-sky-900 text-white' : 'border border-slate-200 bg-white text-slate-600'}`}>Select Published Test</button>
-            <button type="button" onClick={() => { setSourceKind('material'); setSelectedSourceId(''); }} className={`rounded-lg px-3 py-2 text-xs font-bold ${sourceKind === 'material' ? 'bg-sky-900 text-white' : 'border border-slate-200 bg-white text-slate-600'}`}>Select Study Material</button>
+            <button type="button" onClick={() => { setSourceKind('test'); setSelectedSourceId(''); }} className={`rounded-sm px-2 py-1.5 text-xs font-bold ${sourceKind === 'test' ? 'bg-sky-900 text-white' : 'border border-slate-200 bg-white text-slate-600'}`}>Select Published Test</button>
+            <button type="button" onClick={() => { setSourceKind('material'); setSelectedSourceId(''); }} className={`rounded-sm px-2 py-1.5 text-xs font-bold ${sourceKind === 'material' ? 'bg-sky-900 text-white' : 'border border-slate-200 bg-white text-slate-600'}`}>Select Study Material</button>
           </div>
           <label className="block"><span className={labelClass}>{sourceKind === 'test' ? 'Choose a published test' : 'Choose published study material'}</span><select className={inputClass} value={selectedSourceId} onChange={(e) => applySelectedAnnouncementSource(e.target.value, sourceKind)} disabled={sourceLoading}><option value="">{sourceLoading ? 'Loading available content…' : sourceKind === 'test' ? '— Select test —' : '— Select study material —'}</option>{(sourceKind === 'test' ? sourceTests : sourceMaterials).map((item) => <option key={item.id} value={item.id}>{sourceKind === 'test' ? `Class ${(item as AnnouncementSourceTest).class_level} · ${(item as AnnouncementSourceTest).subject} · ${localizedText(item.title).en || localizedText(item.title).hi} · ${(item as AnnouncementSourceTest).chapter}` : `Class ${(item as AnnouncementSourceMaterial).class_level || '—'} · ${localizedText(item.title).en || localizedText(item.title).hi}`}</option>)}</select><span className="mt-1 block text-[10px] text-slate-500">{sourceKind === 'test' ? `${sourceTests.length} published tests available` : `${sourceMaterials.length} published study materials available`} · चयन करते ही Title, Description और Category भरेंगे।</span></label>
-          {selectedSourceId && <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white px-3 py-2"><span className="text-xs font-semibold text-emerald-800">Announcement details auto-filled</span><button type="button" onClick={() => { setSelectedSourceId(''); setTitle(emptyLocalized()); setDetails(emptyLocalized()); setCategory('Notice'); setLink(''); }} className="text-xs font-bold text-slate-500 hover:text-rose-600">Clear selection</button></div>}
-        </section>}
-        {isNotice && <section className="mb-5 space-y-3 rounded-xl border border-sky-100 bg-sky-50/50 p-3">
+          {selectedSourceId && <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-white px-2 py-1.5"><span className="text-xs font-semibold text-emerald-800">Announcement details auto-filled</span><button type="button" onClick={() => { setSelectedSourceId(''); setTitle(emptyLocalized()); setDetails(emptyLocalized()); setCategory('Notice'); setLink(''); }} className="text-xs font-bold text-slate-500 hover:text-rose-600">Clear selection</button></div>}
+        </section>
+        <section className="space-y-1 p-2">
           <div><p className="text-sm font-extrabold text-slate-900">Quick Start · Click to Use a Template</p><p className="mt-1 text-xs text-slate-500">किसी विकल्प पर क्लिक करें; Title, Description और Category अपने आप भर जाएँगे। बाद में आप इन्हें बदल भी सकते हैं।</p></div>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {announcementTemplates.map((template) => <button key={template.id} type="button" onClick={() => applyAnnouncementTemplate(template.id)} className={`rounded-xl border px-3 py-3 text-left text-xs font-bold transition ${selectedTemplate === template.id ? 'border-sky-700 bg-sky-900 text-white shadow-sm' : 'border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50'}`}>{template.label}<span className={`mt-1 block text-[10px] font-medium ${selectedTemplate === template.id ? 'text-sky-100' : 'text-slate-400'}`}>Click to fill form</span></button>)}
+          <div className="divide-y divide-blue-200 border-y border-blue-200">
+            {announcementTemplates.map((template) => <button key={template.id} type="button" onClick={() => applyAnnouncementTemplate(template.id)} className={`block w-full px-2 py-1.5 text-left text-xs font-bold transition ${selectedTemplate === template.id ? 'border-sky-700 bg-sky-900 text-white shadow-sm' : 'border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50'}`}>{template.label}</button>)}
           </div>
-        </section>}
-        <div className="grid gap-3 md:grid-cols-2">
+        </section></aside>}
+        <div className="min-w-0 p-2"><h3 className="-mx-2 -mt-2 mb-2 bg-[#dce8f6] px-2 py-2 text-xs font-bold text-blue-950">BILINGUAL {isNotice?"ANNOUNCEMENT":isQuestion?"QUESTION":"MATERIAL"} EDITOR</h3><div className="grid gap-2 md:grid-cols-2">
           <label><span className={labelClass}>{isQuestion ? 'प्रश्न का शीर्षक (वैकल्पिक)' : 'शीर्षक · English'}</span><input className={inputClass} value={title.en} onChange={(e) => setTitle((v) => ({ ...v, en: e.target.value }))} placeholder="English title"/></label>
           <label><span className={labelClass}>{isQuestion ? 'प्रश्न का शीर्षक (वैकल्पिक)' : 'शीर्षक · हिन्दी'}</span><input className={inputClass} value={title.hi} onChange={(e) => setTitle((v) => ({ ...v, hi: e.target.value }))} placeholder="हिन्दी शीर्षक"/></label>
           {isQuestion ? <>
-            <label className="md:col-span-2"><span className={labelClass}>प्रश्न · English</span><textarea className={inputClass} rows={2} value={question.en} onChange={(e) => setQuestion((v) => ({ ...v, en: e.target.value }))}/></label>
-            <label className="md:col-span-2"><span className={labelClass}>प्रश्न · हिन्दी</span><textarea className={inputClass} rows={2} value={question.hi} onChange={(e) => setQuestion((v) => ({ ...v, hi: e.target.value }))}/></label>
+            <label><span className={labelClass}>प्रश्न · English</span><textarea className={inputClass} rows={2} value={question.en} onChange={(e) => setQuestion((v) => ({ ...v, en: e.target.value }))}/></label>
+            <label><span className={labelClass}>प्रश्न · हिन्दी</span><textarea className={inputClass} rows={2} value={question.hi} onChange={(e) => setQuestion((v) => ({ ...v, hi: e.target.value }))}/></label>
             <label><span className={labelClass}>विकल्प English · प्रत्येक नई लाइन में</span><textarea className={inputClass} rows={4} value={optionsEn} onChange={(e) => setOptionsEn(e.target.value)} placeholder={'Option A\nOption B\nOption C\nOption D'}/></label>
             <label><span className={labelClass}>विकल्प हिन्दी · प्रत्येक नई लाइन में</span><textarea className={inputClass} rows={4} value={optionsHi} onChange={(e) => setOptionsHi(e.target.value)} placeholder={'विकल्प A\nविकल्प B\nविकल्प C\nविकल्प D'}/></label>
             <label><span className={labelClass}>व्याख्या English</span><textarea className={inputClass} rows={2} value={explanation.en} onChange={(e) => setExplanation((v) => ({ ...v, en: e.target.value }))}/></label>
             <label><span className={labelClass}>व्याख्या हिन्दी</span><textarea className={inputClass} rows={2} value={explanation.hi} onChange={(e) => setExplanation((v) => ({ ...v, hi: e.target.value }))}/></label>
           </> : <>
-            <label className="md:col-span-2"><span className={labelClass}>विवरण · English</span><textarea className={inputClass} rows={2} value={details.en} onChange={(e) => setDetails((v) => ({ ...v, en: e.target.value }))}/></label>
-            <label className="md:col-span-2"><span className={labelClass}>विवरण · हिन्दी</span><textarea className={inputClass} rows={2} value={details.hi} onChange={(e) => setDetails((v) => ({ ...v, hi: e.target.value }))}/></label>
+            <label><span className={labelClass}>विवरण · English</span><textarea className={inputClass} rows={2} value={details.en} onChange={(e) => setDetails((v) => ({ ...v, en: e.target.value }))}/></label>
+            <label><span className={labelClass}>विवरण · हिन्दी</span><textarea className={inputClass} rows={2} value={details.hi} onChange={(e) => setDetails((v) => ({ ...v, hi: e.target.value }))}/></label>
           </>}
           <label><span className={labelClass}>Category</span><input className={inputClass} value={category} onChange={(e) => setCategory(e.target.value)} placeholder="Notice / PDF / Chapter"/></label>
           {!isNotice && <label><span className={labelClass}>कक्षा</span><select className={inputClass} value={classLevel} onChange={(e) => setClassLevel(e.target.value)}><option value="">सभी कक्षाएँ</option>{['6','7','8','9','10','11','12'].map((v) => <option key={v} value={v}>Class {v}</option>)}</select></label>}
           {!isNotice && <label><span className={labelClass}>विषय</span><input className={inputClass} value={subject} onChange={(e) => setSubject(e.target.value)}/></label>}
           {!isNotice && <label><span className={labelClass}>अध्याय</span><input className={inputClass} value={chapter} onChange={(e) => setChapter(e.target.value)}/></label>}
           {isNotice && <label className="md:col-span-2"><span className={labelClass}>Link (वैकल्पिक)</span><input className={inputClass} type="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://…"/></label>}
-          {isNotice && <>
-            <div className="md:col-span-2 rounded-xl border border-sky-100 bg-sky-50/70 p-3">
-              <p className="text-xs font-extrabold text-sky-950">Homepage Display Controls</p>
-              <p className="mt-1 text-[11px] leading-5 text-sky-800">यहाँ की सेटिंग से तय होगा कि सूचना Homepage पर कब और किस क्रम में दिखाई देगी।</p>
-            </div>
-            <div className="rounded-xl border border-slate-200 p-3"><p className={labelClass}>Homepage Visibility · Click to Select</p><div className="flex flex-wrap gap-2"><button type="button" onClick={() => setShowOnHomepage(true)} className={`rounded-lg px-3 py-2 text-xs font-bold ${showOnHomepage ? 'bg-emerald-600 text-white' : 'border border-slate-200 text-slate-600'}`}>Show on Homepage</button><button type="button" onClick={() => setShowOnHomepage(false)} className={`rounded-lg px-3 py-2 text-xs font-bold ${!showOnHomepage ? 'bg-slate-700 text-white' : 'border border-slate-200 text-slate-600'}`}>Hide from Homepage</button></div><label className="mt-3 flex items-center gap-2 text-xs text-slate-500"><input type="checkbox" checked={showOnHomepage} onChange={(e) => setShowOnHomepage(e.target.checked)} className="h-4 w-4 rounded border-slate-300" /> Keep checkbox control</label></div>
-            <div className="rounded-xl border border-slate-200 p-3"><p className={labelClass}>Homepage Position · Click to Select</p><div className="flex flex-wrap gap-2"><button type="button" onClick={() => setPinned(true)} className={`rounded-lg px-3 py-2 text-xs font-bold ${pinned ? 'bg-amber-500 text-white' : 'border border-slate-200 text-slate-600'}`}>Pin to Top</button><button type="button" onClick={() => setPinned(false)} className={`rounded-lg px-3 py-2 text-xs font-bold ${!pinned ? 'bg-sky-900 text-white' : 'border border-slate-200 text-slate-600'}`}>Normal</button></div><label className="mt-3 flex items-center gap-2 text-xs text-slate-500"><input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} className="h-4 w-4 rounded border-slate-300" /> Keep checkbox control</label></div>
-            <div className="md:col-span-2 rounded-xl border border-slate-200 p-3"><p className={labelClass}>Display Priority · Quick Select</p><div className="flex flex-wrap gap-2">{[{value:'0',label:'0 · Highest'},{value:'1',label:'1 · High'},{value:'2',label:'2 · Normal'},{value:'3',label:'3 · Low'}].map((item) => <button key={item.value} type="button" onClick={() => setDisplayOrder(item.value)} className={`rounded-lg px-3 py-2 text-xs font-bold ${displayOrder === item.value ? 'bg-sky-900 text-white' : 'border border-slate-200 bg-white text-slate-600'}`}>{item.label}</button>)}</div></div>
-            <label><span className={labelClass}>Display Priority (कम संख्या पहले)</span><input className={inputClass} type="number" min="0" step="1" value={displayOrder} onChange={(e) => setDisplayOrder(e.target.value)} /></label>
-            <div><label><span className={labelClass}>Quick Schedule · Select an Option</span><select className={inputClass} value={schedulePreset} onChange={(e) => applySchedulePreset(e.target.value)}><option value="now">Publish Immediately</option><option value="in1hour">Start in 1 Hour</option><option value="tomorrow">Tomorrow · 9:00 AM</option><option value="custom">Custom Date & Time</option></select></label><label className="mt-2 block"><span className={labelClass}>Start Date & Time</span><input className={inputClass} type="datetime-local" value={startsAt} onChange={(e) => { setStartsAt(e.target.value); setSchedulePreset(e.target.value ? 'custom' : 'now'); }} /></label></div>
-            <div><label><span className={labelClass}>Quick Expiry · Select an Option</span><select className={inputClass} value={expiryPreset} onChange={(e) => applyExpiryPreset(e.target.value)}><option value="never">No Automatic Expiry</option><option value="1day">Expire After 1 Day</option><option value="7days">Expire After 7 Days</option><option value="30days">Expire After 30 Days</option><option value="custom">Custom Date & Time</option></select></label><label className="mt-2 block"><span className={labelClass}>Expiry Date & Time</span><input className={inputClass} type="datetime-local" value={expiresAt} onChange={(e) => { setExpiresAt(e.target.value); setExpiryPreset(e.target.value ? 'custom' : 'never'); }} /></label></div>
-          </>}
           {tab === 'materials' && <label className="md:col-span-2"><span className={labelClass}>File URL (PDF/PPT/Video)</span><input className={inputClass} type="url" value={fileUrl} onChange={(e) => setFileUrl(e.target.value)} placeholder="https://…"/></label>}
           {!isNotice && <label className="md:col-span-2"><span className={labelClass}>External URL (वैकल्पिक)</span><input className={inputClass} type="url" value={externalUrl} onChange={(e) => setExternalUrl(e.target.value)} placeholder="https://…"/></label>}
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-          <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600"><input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="h-4 w-4 rounded border-slate-300"/>Save as Published</label>
-          <button disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-sky-900 px-5 py-2.5 text-xs font-extrabold text-white disabled:opacity-60">{saving ? <Loader2 className="h-4 w-4 animate-spin"/> : <Save className="h-4 w-4"/>}{saving ? 'Saving…' : editingId ? 'Update Record' : 'Save Record'}</button>
+        <div className="mt-2 border border-blue-200 bg-[#eef5fc]"><div className="flex items-center justify-between bg-[#173e70] px-2 py-1.5 text-xs font-bold text-white"><span>{isNotice?'HOMEPAGE APPEARANCE PREVIEW':'CONTENT PREVIEW'} · Draft only</span><div className="flex gap-1">{(['hi','en'] as const).map(l=><button key={l} type="button" aria-pressed={previewLang===l} onClick={()=>setPreviewLang(l)} className={'px-2 py-0.5 '+(previewLang===l?'bg-white text-blue-900':'text-blue-100')}>{l==='hi'?'हिन्दी':'English'}</button>)}</div></div><div className="p-2 text-xs">{isNotice&&!showOnHomepage?<p className="text-slate-600">Hidden from homepage</p>:<><p className="break-words font-bold text-blue-950">{isNotice&&pinned?'⌖ ':''}{(isQuestion?question[previewLang]:title[previewLang])||'Untitled'}</p><p className="mt-1 whitespace-pre-wrap break-words text-slate-600">{isQuestion?explanation[previewLang]:details[previewLang]}</p>{isQuestion&&<ol className="mt-1 list-decimal pl-4">{(previewLang==='hi'?optionsHi:optionsEn).split(String.fromCharCode(10)).filter(Boolean).map((option,i)=><li key={i}>{option}</li>)}</ol>}</>}</div></div>
+        </div><aside className="min-w-0 space-y-2 border-l border-blue-200 bg-[#edf3fa] p-2"><h3 className="-mx-2 -mt-2 bg-[#102d54] px-2 py-2 text-xs font-bold text-white">PUBLISHING INSPECTOR</h3>
+        {isNotice&&<><label className="flex items-center justify-between gap-2 border-b border-blue-200 py-1 text-xs font-semibold text-blue-950">Show on Homepage<input type="checkbox" role="switch" checked={showOnHomepage} onChange={e=>setShowOnHomepage(e.target.checked)} className="h-4 w-4 accent-blue-700"/></label><label className="flex items-center justify-between gap-2 border-b border-blue-200 py-1 text-xs font-semibold text-blue-950">Pin to Top<input type="checkbox" role="switch" checked={pinned} onChange={e=>setPinned(e.target.checked)} className="h-4 w-4 accent-blue-700"/></label><div className="flex gap-1">{['0','1','2','3'].map(v=><button key={v} type="button" onClick={()=>setDisplayOrder(v)} aria-pressed={displayOrder===v} className={'flex-1 border border-blue-200 py-1 text-xs font-bold '+(displayOrder===v?'bg-[#195ca5] text-white':'bg-white text-blue-900')}>{v}</button>)}</div>            <label><span className={labelClass}>Display Priority (कम संख्या पहले)</span><input className={inputClass} type="number" min="0" step="1" value={displayOrder} onChange={(e) => setDisplayOrder(e.target.value)} /></label>
+            <div><label><span className={labelClass}>Quick Schedule · Select an Option</span><select className={inputClass} value={schedulePreset} onChange={(e) => applySchedulePreset(e.target.value)}><option value="now">Publish Immediately</option><option value="in1hour">Start in 1 Hour</option><option value="tomorrow">Tomorrow · 9:00 AM</option><option value="custom">Custom Date & Time</option></select></label><label className="mt-1 block"><span className={labelClass}>Start Date & Time</span><input className={inputClass} type="datetime-local" value={startsAt} onChange={(e) => { setStartsAt(e.target.value); setSchedulePreset(e.target.value ? 'custom' : 'now'); }} /></label></div>
+            <div><label><span className={labelClass}>Quick Expiry · Select an Option</span><select className={inputClass} value={expiryPreset} onChange={(e) => applyExpiryPreset(e.target.value)}><option value="never">No Automatic Expiry</option><option value="1day">Expire After 1 Day</option><option value="7days">Expire After 7 Days</option><option value="30days">Expire After 30 Days</option><option value="custom">Custom Date & Time</option></select></label><label className="mt-1 block"><span className={labelClass}>Expiry Date & Time</span><input className={inputClass} type="datetime-local" value={expiresAt} onChange={(e) => { setExpiresAt(e.target.value); setExpiryPreset(e.target.value ? 'custom' : 'never'); }} /></label></div>
+</>}
+        <p className="border-y border-blue-200 py-2 text-xs font-bold text-blue-900">{editingId?'Editing saved record':'New record'} · {published?'Published selection':'Draft selection'}</p><label className="flex items-center gap-2 text-xs text-slate-700"><input type="checkbox" checked={published} onChange={e=>setPublished(e.target.checked)}/>Save as Published</label></aside></div>
+        <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-2 bg-[#102d54] px-2 py-1.5">
+          <span className="text-xs text-blue-100">{isNotice?'Homepage '+(showOnHomepage?'visible':'hidden')+' · Priority '+displayOrder:'Bilingual content'} </span><div className="flex flex-wrap gap-1"><button type="button" disabled={saving} onClick={resetForm} className="border border-blue-300 bg-white px-2 py-1.5 text-xs font-bold text-blue-900">Clear / Cancel</button><button type="submit" value="draft" disabled={saving} className="bg-blue-100 px-3 py-1.5 text-xs font-bold text-blue-900 disabled:opacity-50">Save Draft</button><button type="submit" value="publish" disabled={saving} className="inline-flex items-center gap-1 bg-[#327dcc] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50">{saving?<Loader2 className="h-4 w-4 animate-spin"/>:<Save className="h-4 w-4"/>}{editingId?'Publish / Update':'Publish'}</button></div>
         </div>
       </form>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-        <div className="mb-4 flex items-center justify-between"><h3 className="font-extrabold text-slate-900">Saved Records <span className="text-xs font-semibold text-slate-400">({rows.length})</span></h3><span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Supabase</span></div>
-        {loading ? <div className="flex items-center gap-2 py-8 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin"/>Loading…</div> : rows.length === 0 ? <p className="py-8 text-center text-sm text-slate-400">अभी कोई रिकॉर्ड नहीं है।</p> : <div className="space-y-2">{rows.map((row) => {
+      <section hidden={view!=="records"} className="min-w-0 border border-blue-200 bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#173e70] px-2 py-2 text-white"><h3 className="text-xs font-extrabold text-white">Saved Records <span className="text-xs font-semibold text-slate-400">({rows.length})</span></h3><span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Supabase</span></div><div className="flex flex-wrap gap-1 bg-blue-50 p-2"><input className={inputClass+" max-w-xs"} value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search title, category, subject…" aria-label="Search records"/><select className={inputClass+" max-w-[140px]"} value={filter} onChange={e=>setFilter(e.target.value)} aria-label="Filter status">{["all","PUBLISHED","DRAFT","SCHEDULED","EXPIRED"].map(x=><option key={x} value={x}>{x==="all"?"All statuses":x}</option>)}</select></div>
+        {loading ? <div className="flex items-center gap-2 py-8 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin"/>Loading…</div> : filteredRows.length === 0 ? <p className="py-4 text-center text-xs text-slate-500">कोई matching रिकॉर्ड नहीं है।</p> : <div className="divide-y divide-blue-100">{filteredRows.map((row) => {
           const rowTitle = localizedText(row.title);
           const rowQuestion = localizedText(row.question);
           const heading = rowTitle.en || rowTitle.hi || rowQuestion.en || rowQuestion.hi || 'Untitled';
@@ -453,9 +463,9 @@ export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({
           const isScheduled = Boolean(row.is_published && row.starts_at && new Date(row.starts_at).getTime() > now);
           const status = !row.is_published ? 'DRAFT' : isExpired ? 'EXPIRED' : isScheduled ? 'SCHEDULED' : 'PUBLISHED';
           const statusClass = status === 'PUBLISHED' ? 'bg-emerald-50 text-emerald-700' : status === 'SCHEDULED' ? 'bg-sky-50 text-sky-700' : status === 'EXPIRED' ? 'bg-slate-100 text-slate-600' : 'bg-amber-50 text-amber-700';
-          return <article key={row.id} className="flex flex-col gap-3 rounded-xl border border-slate-100 p-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="truncate text-sm font-bold text-slate-800">{heading}</p><span className={`rounded-full px-2 py-1 text-[9px] font-extrabold ${statusClass}`}>{status}</span>{row.is_pinned && <span className="rounded-full bg-amber-50 px-2 py-1 text-[9px] font-extrabold text-amber-700">PINNED</span>}</div><p className="mt-1 text-[11px] text-slate-500">{[row.class_level && 'Class '+row.class_level,row.subject,row.chapter,row.category,`Priority ${row.display_order ?? 0}`,row.show_on_homepage === false ? 'Homepage OFF' : 'Homepage ON'].filter(Boolean).join(' · ') || 'Website announcement'}</p></div>
-            <div className="flex shrink-0 flex-wrap gap-2"><button type="button" onClick={() => void togglePublish(row)} className="rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-bold text-slate-600">{row.is_published ? 'Unpublish' : 'Publish'}</button>{tab === 'notices' && <button type="button" onClick={() => void toggleNoticeFlag(row, 'show_on_homepage')} className="rounded-lg border border-sky-100 px-3 py-2 text-[10px] font-bold text-sky-800">{row.show_on_homepage === false ? 'Show on Home' : 'Hide from Home'}</button>}{tab === 'notices' && <button type="button" onClick={() => void toggleNoticeFlag(row, 'is_pinned')} className="rounded-lg border border-amber-100 px-3 py-2 text-[10px] font-bold text-amber-800">{row.is_pinned ? 'Unpin' : 'Pin to Top'}</button>}<button type="button" onClick={() => editRow(row)} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-bold text-slate-600"><Edit3 className="h-3 w-3"/>Edit</button><button type="button" onClick={() => void deleteRow(row)} className="inline-flex items-center gap-1 rounded-lg border border-rose-100 px-3 py-2 text-[10px] font-bold text-rose-600"><Trash2 className="h-3 w-3"/>Delete</button></div>
+          return <article key={row.id} className="flex flex-col gap-1 px-2 py-1.5 even:bg-blue-50/50 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="truncate text-xs font-bold text-slate-800">{heading}</p><span className={`rounded-full px-2 py-1 text-[9px] font-extrabold ${statusClass}`}>{status}</span>{row.is_pinned && <span className="rounded-full bg-amber-50 px-2 py-1 text-[9px] font-extrabold text-amber-700">PINNED</span>}</div><p className="mt-1 text-[11px] text-slate-500">{[row.class_level && 'Class '+row.class_level,row.subject,row.chapter,row.category,`Priority ${row.display_order ?? 0}`,row.show_on_homepage === false ? 'Homepage OFF' : 'Homepage ON'].filter(Boolean).join(' · ') || 'Website announcement'}</p></div>
+            <div className="flex shrink-0 flex-wrap gap-2"><button type="button" onClick={() => void togglePublish(row)} className="rounded-sm border border-slate-200 px-2 py-1.5 text-[10px] font-bold text-slate-600">{row.is_published ? 'Unpublish' : 'Publish'}</button>{tab === 'notices' && <button type="button" onClick={() => void toggleNoticeFlag(row, 'show_on_homepage')} className="rounded-sm border border-sky-100 px-2 py-1.5 text-[10px] font-bold text-sky-800">{row.show_on_homepage === false ? 'Show on Home' : 'Hide from Home'}</button>}{tab === 'notices' && <button type="button" onClick={() => void toggleNoticeFlag(row, 'is_pinned')} className="rounded-sm border border-amber-100 px-2 py-1.5 text-[10px] font-bold text-amber-800">{row.is_pinned ? 'Unpin' : 'Pin to Top'}</button>}<button type="button" onClick={() => editRow(row)} className="inline-flex items-center gap-1 rounded-sm border border-slate-200 px-2 py-1.5 text-[10px] font-bold text-slate-600"><Edit3 className="h-3 w-3"/>Edit</button><button type="button" onClick={() => void deleteRow(row)} className="inline-flex items-center gap-1 rounded-sm border border-rose-100 px-2 py-1.5 text-[10px] font-bold text-rose-600"><Trash2 className="h-3 w-3"/>Delete</button></div>
           </article>;
         })}</div>}
       </section>
