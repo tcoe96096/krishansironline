@@ -313,17 +313,18 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     var competitiveQuery by rememberSaveable { mutableStateOf("") }
     var testFilter by rememberSaveable { mutableStateOf("all") }
     var focusedTestId by rememberSaveable { mutableStateOf<String?>(null) }
-    var returnToTestsAfterLogin by rememberSaveable { mutableStateOf(false) }
+    var afterLogin by rememberSaveable { mutableStateOf<String?>(null) }
     var studentPanel by rememberSaveable { mutableStateOf("overview") }
     val examLoginState = studentSession?.state?.collectAsState()?.value
     LaunchedEffect(examLoginState) { if(examLoginState != StudentSessionState.SignedIn) studentPanel="overview" }
-    LaunchedEffect(page, examLoginState, returnToTestsAfterLogin) {
-        if (returnToTestsAfterLogin && page == Destination.STUDENT && examLoginState == StudentSessionState.SignedIn) {
-            returnToTestsAfterLogin = false
-            selected = Destination.TESTS.name
-        } else if (returnToTestsAfterLogin && page != Destination.STUDENT) {
-            returnToTestsAfterLogin = false
+    LaunchedEffect(page, examLoginState, afterLogin) {
+        val target = afterLogin ?: return@LaunchedEffect
+        if (page != Destination.STUDENT) {
+            afterLogin = null
             if (page != Destination.TESTS) focusedTestId = null
+        } else if (examLoginState == StudentSessionState.SignedIn) {
+            afterLogin = null
+            selected = target
         }
     }
     val drawer = rememberDrawerState(DrawerValue.Closed)
@@ -334,6 +335,10 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         if (it == Destination.STUDY) studyClass = "All"
         if (it == Destination.COMPETITIVE) competitiveQuery = ""
         selected = it.name
+    }
+    val requestStudentLogin: () -> Unit = {
+        afterLogin = page.name
+        navigate(Destination.STUDENT)
     }
     val openLearningLink: (String) -> Boolean = { link ->
         val target = runCatching { io.ktor.http.Url(link) }.getOrNull()
@@ -598,7 +603,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         }
                                     }
                                     OutlinedButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.fillMaxWidth()) { Text(ksolText("Notifications", "सूचनाएँ")) }
-                                    NativeWhatsAppSettings(studentSession,profileFactory) { navigate(Destination.STUDENT) }
+                                    NativeWhatsAppSettings(studentSession,profileFactory) { requestStudentLogin() }
                                     OutlinedButton(onClick={navigate(Destination.ABOUT)},modifier=Modifier.fillMaxWidth()){Text(ksolText("Privacy, terms and help","गोपनीयता, नियम एवं सहायता"))}
                                 } else if (page == Destination.TEACHER && teacherSession != null) {
                                     TeacherPortal(teacherSession,teacherBrowser)
@@ -658,7 +663,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     OfficialBookDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
                                     if (page == Destination.ABOUT) NativeInstitutionalInformation(openSupport={navigate(Destination.SUPPORT)})
-                                    else NativeSupportCenter(studentSession, supportFactory) { navigate(Destination.STUDENT) }
+                                    else NativeSupportCenter(studentSession, supportFactory) { requestStudentLogin() }
                                 } else if (page == Destination.STUDY) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         OutlinedButton(onClick = { navigate(Destination.CLASSES) }) { Text("Classes 6–12") }
@@ -691,16 +696,16 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     OfficialExamPanel(studentSession,examFactory,catalog,allowOfficialStart,
                                         filter = testFilter, focusedTestId = focusedTestId,
                                         clearFocusedTest = { focusedTestId = null; testFilter = "all" },
-                                        onLogin = { id -> focusedTestId = id; returnToTestsAfterLogin = true; navigate(Destination.STUDENT) },
+                                        onLogin = { id -> focusedTestId = id; requestStudentLogin() },
                                         onResults = { navigate(Destination.RESULTS) })
                                 } else if (page == Destination.CURRENT) {
                                     CurrentAffairsScreen(currentAffairs, newsPeriod)
                                 } else if (page == Destination.RESULTS) {
-                                    ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { navigate(Destination.STUDENT) }
+                                    ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { requestStudentLogin() }
                                 } else if (page == Destination.NOTIFICATIONS) {
                                     NotificationCenter(studentSession, notificationsFactory,
                                         openTest = { id -> focusedTestId=id;testFilter="all";navigate(Destination.TESTS) },
-                                        openStudy = { navigate(Destination.STUDY) }) { navigate(Destination.STUDENT) }
+                                        openStudy = { navigate(Destination.STUDY) }) { requestStudentLogin() }
                                     PushSettings(pushStore)
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
