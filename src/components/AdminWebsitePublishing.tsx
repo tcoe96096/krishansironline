@@ -5,16 +5,18 @@ import { getWebsiteConfigVersions, type WebsiteConfigVersion } from '../services
 type Props = {
   demoMode?: boolean;
   onOpenVisualStudio: () => void;
+  historyOnly?:boolean;
 };
 
 /**
  * Website Publishing & History is intentionally a status-only module.
  * All page editing, draft saving, and publishing actions live in Visual Studio.
  */
-export const AdminWebsitePublishing: React.FC<Props> = ({ demoMode = false, onOpenVisualStudio }) => {
+export const AdminWebsitePublishing: React.FC<Props> = ({ demoMode = false, onOpenVisualStudio, historyOnly=false }) => {
   const [versions, setVersions] = useState<WebsiteConfigVersion[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [selectedId,setSelectedId]=useState('');
 
   const refreshVersions = async () => {
     if (demoMode) return;
@@ -42,83 +44,15 @@ export const AdminWebsitePublishing: React.FC<Props> = ({ demoMode = false, onOp
     return 'bg-slate-100 text-slate-600 border-slate-200';
   };
 
-  return (
-    <section className="space-y-5" data-testid="website-publishing-history">
-      <header className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
-        <div>
-          <div className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[.16em] text-sky-700">
-            <History className="h-3.5 w-3.5" /> Website Operations
-          </div>
-          <h2 className="mt-1 text-2xl font-extrabold text-slate-900">Website Publishing &amp; History</h2>
-          <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500">
-            यहाँ केवल Draft और Published versions की स्थिति देखें। वेबसाइट की editing, Save Draft और Publish &amp; Schedule का एकमात्र स्थान Visual Website Studio है।
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {!demoMode && (
-            <button onClick={() => void refreshVersions()} disabled={loading}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
-              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /> Refresh History
-            </button>
-          )}
-          <button onClick={onOpenVisualStudio}
-            className="inline-flex items-center gap-2 rounded-xl bg-sky-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-sky-800">
-            Open Visual Studio <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-      </header>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <article className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-semibold text-slate-500">Current Published Version</p>
-          <p className="mt-2 text-2xl font-extrabold text-slate-900">{demoMode ? 'Preview only' : published ? `Version ${published.version_number}` : 'Not available'}</p>
-          <p className="mt-1 text-xs text-slate-500">{published?.published_at ? new Date(published.published_at).toLocaleString() : 'No published version found in the loaded history.'}</p>
-        </article>
-        <article className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-semibold text-slate-500">Latest Saved Draft</p>
-          <p className="mt-2 text-2xl font-extrabold text-slate-900">{demoMode ? 'Demo mode' : draft ? `Version ${draft.version_number}` : 'No saved draft'}</p>
-          <p className="mt-1 text-xs text-slate-500">{draft ? new Date(draft.created_at).toLocaleString() : 'Save a draft from Visual Studio to create a new version.'}</p>
-        </article>
-      </div>
-
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-          <div>
-            <h3 className="text-sm font-extrabold text-slate-900">Version History</h3>
-            <p className="mt-1 text-xs text-slate-500">Latest 20 website configuration versions</p>
-          </div>
-          <ShieldCheck className="h-5 w-5 text-emerald-600" />
-        </div>
-        {demoMode ? (
-          <p className="p-5 text-sm leading-6 text-slate-600">यह सुरक्षित Preview है। इसमें live database data या publishing actions उपलब्ध नहीं हैं। Visual Studio का interface देखने के लिए ऊपर का बटन चुनें।</p>
-        ) : error ? (
-          <p role="alert" className="p-5 text-sm text-rose-700">{error}</p>
-        ) : loading && versions.length === 0 ? (
-          <p className="p-5 text-sm text-slate-500">Version history लोड हो रही है…</p>
-        ) : versions.length === 0 ? (
-          <p className="p-5 text-sm text-slate-500">अभी कोई version उपलब्ध नहीं है। Visual Studio से Draft सेव करने पर history यहाँ दिखाई देगी।</p>
-        ) : (
-          <div className="divide-y divide-slate-100">
-            {versions.map((version) => (
-              <div key={version.id} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-sm font-bold text-slate-800">Version {version.version_number}</p>
-                  <p className="mt-1 text-xs text-slate-500">Created {new Date(version.created_at).toLocaleString()}</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className={`rounded-full border px-2.5 py-1 text-[10px] font-extrabold uppercase ${statusStyle(version.status)}`}>{version.status}</span>
-                  {version.published_at && <span className="text-[10px] text-slate-400">Published {new Date(version.published_at).toLocaleString()}</span>}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      <aside className="rounded-xl border border-sky-100 bg-sky-50 p-4">
-        <p className="text-xs font-bold text-sky-950">Single-editor rule</p>
-        <p className="mt-1 text-xs leading-5 text-sky-900">इस पेज पर कोई दूसरा content editor, visual controls, Save Draft या Publish button नहीं है। सभी editing और publishing कार्य Main Visual Website Editor में ही होंगे।</p>
-      </aside>
-    </section>
-  );
+  const inspected=versions.find(v=>v.id===selectedId)??published??versions[0];
+  const date=(value:string|null|undefined)=>value?new Date(value).toLocaleString('en-IN'):'—';
+  return <section className="min-w-0 space-y-2" data-testid="website-publishing-history">
+    <header className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-200 bg-white px-2 py-1.5"><div><h2 className="text-base font-extrabold text-blue-950">{historyOnly?'Version History':'Website Publishing & History'}</h2><p className="text-[10px] uppercase tracking-wide text-blue-700">Digital Release Studio · Configuration versions</p></div><div className="flex flex-wrap gap-1">{!demoMode&&<button onClick={()=>void refreshVersions()} disabled={loading} className="inline-flex items-center gap-1 border border-blue-200 px-2 py-1.5 text-xs font-bold text-blue-900 disabled:opacity-50"><RefreshCw className={'h-4 w-4 '+(loading?'animate-spin':'')}/>Refresh History</button>}<button onClick={onOpenVisualStudio} className="inline-flex items-center gap-1 bg-[#195ca5] px-2 py-1.5 text-xs font-bold text-white">Open Visual Studio <ArrowRight className="h-4 w-4"/></button></div></header>
+    {!historyOnly&&<><div className="admin-metrics grid grid-cols-2 divide-x divide-white/20 lg:grid-cols-4">{[['Environment',demoMode?'Demo':'Production'],['Source branch','main'],['Hosting','GitHub Pages'],['Current configuration',demoMode?'Not loaded':error?'Unavailable':published?'Version '+published.version_number:loading?'Checking…':'Not available']].map(([label,value])=><div key={label} className="min-w-0 px-3 py-2"><p className="text-[10px] uppercase text-blue-100">{label}</p><p className="break-words text-lg font-bold text-white">{value}</p></div>)}</div>
+    <div className="border border-blue-200 bg-[#e4edf7]"><h3 className="bg-[#173e70] px-2 py-1.5 text-xs font-bold text-white">CONTROLLED RELEASE PIPELINE · Process guide, not live deployment status</h3><ol className="grid grid-cols-2 gap-2 p-2 sm:grid-cols-5">{[['Draft','Prepare'],['Review','Inspect changes'],['Approval','Authorized admin'],['Publish','Visual Studio'],['Verify','Production check']].map(([label,detail],i)=><li key={label} className="flex flex-col items-center gap-1 text-center"><span className="grid h-7 w-7 place-items-center rounded-full bg-[#245f9f] text-xs font-bold text-white ring-2 ring-blue-200">{i+1}</span><strong className="text-xs text-blue-950">{label}</strong><span className="text-[10px] text-slate-600">{detail}</span></li>)}</ol></div></>}
+    <div className="grid min-w-0 border border-blue-200 bg-white lg:grid-cols-[minmax(0,1fr)_250px]"><div className="min-w-0"><h3 className="flex items-center justify-between bg-[#173e70] px-2 py-2 text-xs font-bold text-white">VERSION HISTORY <span className="font-normal text-blue-200">Latest 20 configurations</span></h3>
+    {demoMode?<p className="p-3 text-xs text-slate-600">Demo: live data and publishing actions unavailable.</p>:error?<p role="alert" className="p-3 text-xs text-rose-700">{error}</p>:loading&&!versions.length?<p role="status" className="p-3 text-xs">Loading version history…</p>:!versions.length?<p className="p-3 text-xs">No saved configuration versions. Save a draft in Visual Studio.</p>:<div className="max-h-[60vh] overflow-auto"><table className="w-full min-w-[480px] text-left text-xs"><thead><tr className="bg-blue-50 text-blue-950"><th className="px-2 py-1">Version</th><th className="px-2 py-1">Created</th><th className="px-2 py-1">Status</th><th className="px-2 py-1">Published</th><th className="px-2 py-1">Action</th></tr></thead><tbody className="divide-y divide-blue-100">{versions.map(v=><tr key={v.id} className={inspected?.id===v.id?'bg-blue-100':'even:bg-slate-50'}><td className="px-2 font-bold">{v.version_number}</td><td className="px-2">{date(v.created_at)}</td><td className="px-2"><span className={'border px-1 py-0.5 text-[10px] font-bold '+statusStyle(v.status)}>{v.status}</span></td><td className="px-2">{date(v.published_at)}</td><td className="px-2"><button type="button" onClick={()=>setSelectedId(v.id)} className="font-bold text-blue-800 hover:underline">Inspect ›</button></td></tr>)}</tbody></table></div>}</div>
+    <aside className="min-w-0 border-l border-blue-200 bg-[#edf3fa]"><h3 className="bg-[#102d54] px-2 py-2 text-xs font-bold text-white">RELEASE INSPECTOR</h3><dl className="divide-y divide-blue-100 text-xs">{[['Current published',demoMode?'—':error?'Unavailable':published?'Version '+published.version_number:'Not available'],['Latest saved draft',demoMode?'—':error?'Unavailable':draft?'Version '+draft.version_number:'No saved draft'],['Selected version',inspected&&!error?'Version '+inspected.version_number:'—'],['Status',inspected&&!error?inspected.status:'—'],['Created',inspected&&!error?date(inspected.created_at):'—'],['Published',inspected&&!error?date(inspected.published_at):'—']].map(([label,value])=><div key={label} className="px-2 py-1.5"><dt className="text-[10px] text-slate-600">{label}</dt><dd className="break-words font-bold text-blue-950">{value}</dd></div>)}</dl></aside></div>
+    <div className="flex items-start gap-2 bg-[#102d54] px-2 py-2 text-xs text-blue-100"><ShieldCheck className="h-4 w-4 shrink-0"/><span>Single-editor rule: all editing, Save Draft and Publish & Schedule remain in Visual Studio. Configuration history is not code deployment history.</span></div>
+  </section>;
 };
