@@ -75,6 +75,7 @@ internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient, 
                         Text(item.title, style = MaterialTheme.typography.titleMedium)
                         Text(ksolText("Class ","कक्षा ") + item.classLevel + " · " + item.subject + " · " + item.chapter)
                         Text(item.format.uppercase() + " · " + item.slideCount + " pages", style = MaterialTheme.typography.labelSmall)
+                        BookmarkAction("material","presentation:"+item.id,item.title)
                     }
                 }
             }

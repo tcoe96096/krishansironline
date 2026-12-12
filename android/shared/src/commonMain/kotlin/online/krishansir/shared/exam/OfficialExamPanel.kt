@@ -3,6 +3,7 @@ package online.krishansir.shared.exam
 import online.krishansir.shared.LocalKsolLanguage
 
 import online.krishansir.shared.ksolText
+import online.krishansir.shared.study.BookmarkAction
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -188,6 +189,7 @@ private fun PublishedTestCard(test:TestItem, language:String, enabled:Boolean, a
                     Text(test.durationMinutes.toString()+" min · "+test.totalMarks+" marks",Modifier.weight(1f),style=MaterialTheme.typography.labelSmall)
                     Button(enabled=enabled,onClick={onStart(test)}) { Text(actionLabel) }
                 }
+                BookmarkAction("test",test.id,test.titleEn)
             }
         }
 }

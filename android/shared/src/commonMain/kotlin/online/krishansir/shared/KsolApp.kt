@@ -70,6 +70,9 @@ import online.krishansir.shared.support.StudentSupportClient
 import online.krishansir.shared.support.NativeSupportCenter
 import online.krishansir.shared.study.ReadingProgressService
 import online.krishansir.shared.study.LocalReadingProgress
+import online.krishansir.shared.study.BookmarkService
+import online.krishansir.shared.study.LocalBookmarks
+import online.krishansir.shared.study.StudentBookmarks
 
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
@@ -225,6 +228,8 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
     val readingProgress = remember(pilotConfig, pilotStudent) {
         if(pilotConfig != null && pilotStudent != null) ReadingProgressService(pilotConfig, pilotStudent) else null
     }
+    val bookmarks = remember(pilotConfig,pilotStudent) { if(pilotConfig!=null && pilotStudent!=null) BookmarkService(pilotConfig,pilotStudent) else null }
+    DisposableEffect(bookmarks) { onDispose { bookmarks?.close() } }
     DisposableEffect(readingProgress) { onDispose { readingProgress?.close() } }
     DisposableEffect(pilotAuth) { onDispose { pilotAuth?.close() } }
     LaunchedEffect(pilotStudent) {
@@ -257,7 +262,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         }
     }
     Box(Modifier.fillMaxSize().onGloballyPositioned { firstLayout = true }) {
-        KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
+        KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
     }
 }
 
@@ -273,7 +278,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null,
     examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null,
     allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, androidUpdateForeground: Boolean = true,
-    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null) {
+    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val appLanguage = rememberSaveable { mutableStateOf("en") }
@@ -371,7 +376,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     }
     val displayedUnread = latestUnread.takeIf { noticeAuth == StudentSessionState.SignedIn }
     val appUpdates = rememberAndroidUpdates(androidVersionCode, androidApkTransfer, androidUpdateForeground)
-    CompositionLocalProvider(LocalKsolLanguage provides appLanguage, LocalReadingProgress provides readingProgress) {
+    CompositionLocalProvider(LocalKsolLanguage provides appLanguage, LocalReadingProgress provides readingProgress, LocalBookmarks provides bookmarks) {
     KsolTheme(darkMode = dark) {
         AndroidUpdatePrompt(appUpdates, androidUpdateForeground && !drawer.isOpen && (page == Destination.HOME || page == Destination.PROFILE || page == Destination.SETTINGS))
         ModalNavigationDrawer(
@@ -554,6 +559,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         OutlinedButton(onClick = { navigate(Destination.STUDY) }, modifier = Modifier.fillMaxWidth()) { Text("Browse public study material") }
                                     }
                                     if(verifiedStudent) StudentReadingDashboard(catalog, studyPages)
+                                    if(verifiedStudent) StudentBookmarks(catalog,studyPages) { id -> focusedTestId=id;testFilter="all";navigate(Destination.TESTS) }
                                     if(verifiedStudent) StudentPerformanceDashboard(studentSession,resultsFactory) { navigate(Destination.RESULTS) }
                                     if(verifiedStudent) DashboardOverview(
                                         student = page == Destination.STUDENT,
