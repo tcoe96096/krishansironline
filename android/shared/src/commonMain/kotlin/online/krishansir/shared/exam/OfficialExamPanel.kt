@@ -155,7 +155,7 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
                     }
                 }) { Text(ksolText("Start", "शुरू करें")) }},dismissButton={TextButton(onClick={selected=null}) { Text(ksolText("Cancel", "रद्द करें")) }})
         }
-        open?.let { exam -> OfficialExamDialog(exam, close={ open=null;refresh++ }, onResults={ open=null;onResults() }) }
+        open?.let { exam -> OfficialExamDialog(exam, restored={ if(open===exam) open=it }, close={ open=null;refresh++ }, onResults={ open=null;onResults() }) }
     }
 }
 
@@ -251,13 +251,16 @@ private fun PublishedTestCard(test:TestItem, language:String, enabled:Boolean, a
 }
 
 @Composable
-private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:()->Unit) {
+private fun OfficialExamDialog(exam:ExamSyncController,restored:(ExamSyncController)->Unit,close:()->Unit,onResults:()->Unit) {
     val state by exam.state.collectAsState()
     val scope=rememberCoroutineScope()
-    var position by remember(exam) { mutableStateOf(0) }
+    var position by remember { mutableStateOf(0) }
     var busy by remember(exam) { mutableStateOf(false) }
     var confirm by remember { mutableStateOf(false) }
     var exit by remember { mutableStateOf(false) }
+    var recoveryFailed by remember(exam) { mutableStateOf(false) }
+    var pollingEnded by remember(exam, state.phase) { mutableStateOf(false) }
+    var retryStatus by remember(exam) { mutableStateOf(0) }
     var countdown by remember(exam) { mutableStateOf(exam.countdownSeconds()) }
     val editable=state.phase==DraftSync.Ready && countdown>0 && !busy
     LaunchedEffect(exam) {
@@ -271,13 +274,15 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
     // at expiry so the minute-based server worker can return its authoritative result.
     val needsReconciliation = state.phase in setOf(DraftSync.Conflict, DraftSync.Unavailable, DraftSync.AwaitingServer)
     val deadlineReached = countdown == 0L
-    LaunchedEffect(exam, needsReconciliation, deadlineReached) {
+    LaunchedEffect(exam, needsReconciliation, deadlineReached, retryStatus) {
+        pollingEnded = false
         if (needsReconciliation) {
             val checks = if (deadlineReached) 12 else 6
             repeat(checks) {
                 if (exam.reconcile()) return@LaunchedEffect
-                delay(10000L)
+                if (it < checks - 1) delay(10000L)
             }
+            pollingEnded = true
         }
     }
     fun answer(option:Int?) {
@@ -315,7 +320,7 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
                     DraftSync.Saving -> ksolText("Saving answers…","उत्तर सुरक्षित हो रहे हैं…")
                     DraftSync.Confirmed -> ksolText("Result confirmed","परिणाम पुष्ट")
                     DraftSync.Finalizing -> ksolText("Submitting test…","टेस्ट जमा हो रहा है…")
-                    else -> ksolText("Checking server status","सर्वर स्थिति जाँची जा रही है")
+                    else -> if (pollingEnded) ksolText("Confirmation pending", "पुष्टि शेष है") else ksolText("Checking server status","सर्वर स्थिति जाँची जा रही है")
                 }, style=MaterialTheme.typography.labelMedium, color=MaterialTheme.colorScheme.onSurfaceVariant)
                 if(countdown==0L && state.phase!=DraftSync.Confirmed)
                     Text(ksolText("Time ended. Answers are locked; awaiting the official server result.", "समय समाप्त। उत्तर लॉक हैं; सर्वर के आधिकारिक परिणाम की प्रतीक्षा है।"),color=MaterialTheme.colorScheme.error)
@@ -355,14 +360,31 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
                             TextButton(enabled=editable,onClick={answer(null)}) { Text(ksolText("Clear response", "उत्तर हटाएँ")) }
                         }
                     }
-                    if(state.phase in setOf(DraftSync.Conflict,DraftSync.Unavailable,DraftSync.AwaitingServer)) {
-                        Text(if(deadlineReached) ksolText("Time ended. Checking the server for your official result.","समय समाप्त। सर्वर पर आधिकारिक परिणाम की जाँच जारी है।") else ksolText("Answers locked. Reopen the saved draft or check server status. The timer continues.","उत्तर लॉक हैं। सुरक्षित प्रयास फिर खोलें या सर्वर स्थिति देखें। टाइमर चलता रहेगा।"),color=MaterialTheme.colorScheme.error)
-                        OutlinedButton(enabled=!busy,onClick={
-                            busy=true
-                            scope.launch { try { exam.reconcile() } finally { busy=false } }
-                        }) { Text(ksolText("Check server status", "सर्वर स्थिति देखें")) }
-                        if(deadlineReached) TextButton(enabled=!busy,onClick=onResults){Text(ksolText("Open results","परिणाम खोलें"))}
-                    }
+                    if(needsReconciliation) {
+                        val canReload = !deadlineReached && state.phase in setOf(DraftSync.Conflict,DraftSync.Unavailable)
+                        Text(when {
+                            canReload && recoveryFailed -> ksolText("Could not reload. Check your connection and retry.", "उत्तर नहीं मिले। इंटरनेट जाँचकर फिर प्रयास करें।")
+                            canReload -> ksolText("Reload keeps only answers saved on the server. The timer continues.", "दोबारा खोलने पर केवल सर्वर पर सुरक्षित उत्तर रहेंगे। समय चलता रहेगा।")
+                            pollingEnded -> ksolText("No result confirmed yet. Check again or open Results.", "परिणाम की पुष्टि बाकी है। फिर जाँचें या परिणाम खोलें।")
+                            else -> ksolText("Answers locked. Waiting for server confirmation.", "उत्तर लॉक हैं। सर्वर की पुष्टि का इंतज़ार है।")
+                        },color=MaterialTheme.colorScheme.error)
+                        if(canReload) {
+                            Button(enabled=!busy,onClick={
+                                busy=true
+                                scope.launch {
+                                    try {
+                                        val fresh=exam.reloadSavedDraft()
+                                        if(fresh!=null) restored(fresh) else recoveryFailed=true
+                                    } finally { busy=false }
+                                }
+                            }) { Text(ksolText("Reload saved answers","सुरक्षित उत्तर फिर खोलें")) }
+                        }
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                            if(pollingEnded) TextButton(enabled=!busy,onClick={retryStatus++}) { Text(ksolText("Check again","फिर जाँचें")) }
+                            if(!canReload) TextButton(enabled=!busy,onClick=onResults){Text(ksolText("Open results","परिणाम खोलें"))}
+                            TextButton(enabled=!busy,onClick={exit=true}) { Text(ksolText("Exit","बाहर निकलें")) }
+                        }
+                    } else {
                     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(enabled=editable&&position>0,onClick={position--},modifier=Modifier.weight(1f)) { Text(ksolText("Previous", "पिछला")) }
                         Button(enabled=editable&&position<exam.questions.lastIndex,onClick={position++},modifier=Modifier.weight(1f)) { Text(ksolText("Next", "अगला")) }
@@ -370,6 +392,7 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
                     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
                         TextButton(enabled=!busy&&state.phase!=DraftSync.Finalizing,onClick={exit=true}) { Text(ksolText("Exit", "बाहर निकलें")) }
                         Button(enabled=editable,onClick={confirm=true}) { Text(ksolText("Submit test", "टेस्ट जमा करें")) }
+                    }
                     }
                 }
             }
