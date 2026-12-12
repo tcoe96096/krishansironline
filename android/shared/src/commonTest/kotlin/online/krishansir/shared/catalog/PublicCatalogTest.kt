@@ -34,6 +34,23 @@ class PublicCatalogTest {
         })
         try { assertIs<CatalogResult.Unavailable>(client.tests()) } finally { client.close() }
     }
+    @Test fun homepageNoticesUsePublishedVisibleScheduleAndExcludeDuplicateTests() = runTest {
+        val client = PublicCatalogClient(config, MockEngine { request ->
+            assertEquals("/rest/v1/site_notices", request.url.encodedPath)
+            assertEquals("eq.true", request.url.parameters["is_published"])
+            assertEquals("eq.true", request.url.parameters["show_on_homepage"])
+            assertEquals("(or(starts_at.is.null,starts_at.lte.now),or(expires_at.is.null,expires_at.gt.now))", request.url.parameters["and"])
+            assertEquals("not.ilike.test update", request.url.parameters["category"])
+            assertNull(request.headers[HttpHeaders.Authorization])
+            respond("""[{"id":"$id","title":{"en":"School notice","hi":"सूचना"},"details":"Details","category":"General","is_pinned":true,"is_published":true,"show_on_homepage":true,"link":"https://other.example/path"}]""")
+        })
+        try {
+            val notice = assertIs<CatalogResult.Loaded<HomeNotice>>(client.homeNotices()).items.single()
+            assertEquals("सूचना", notice.titleHi)
+            assertTrue(notice.pinned)
+            assertNull(notice.link)
+        } finally { client.close() }
+    }
     @Test fun latestTestFeedUsesPublishedMetadataAndBoundedPage() = runTest {
         val client = PublicCatalogClient(config, MockEngine { request ->
             assertEquals("eq.true", request.url.parameters["is_published"])

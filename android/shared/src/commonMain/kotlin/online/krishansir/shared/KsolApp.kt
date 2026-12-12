@@ -374,6 +374,9 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             .widthIn(max = KsolSpace.contentMax).fillMaxWidth().align(Alignment.TopCenter),
                             verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                             if (page == Destination.HOME) {
+                                HomeAnnouncements(publicHome ?: catalog,
+                                    openTests = { testFilter = "all"; navigate(Destination.TESTS) },
+                                    openExams = { navigate(Destination.COMPETITIVE) })
                                 HomeLatestTests(publicHome ?: catalog) { testFilter = "all"; navigate(Destination.TESTS) }
                                 HomeShowcase(catalog, studyPages, openStudy = { navigate(Destination.STUDY) }, openNews = { navigate(Destination.CURRENT) }, newsArchive = currentAffairs)
                                 SignatureHome(availableWidth, navigate, connected = catalog != null)

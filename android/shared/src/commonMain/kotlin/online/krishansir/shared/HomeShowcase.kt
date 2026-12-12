@@ -170,6 +170,77 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
     }
 }
 
+/** Website homepage notices; never keep an expired or unpublished cached feed after a failed refresh. */
+@Composable
+internal fun HomeAnnouncements(catalog: PublicCatalogClient?, openTests: () -> Unit, openExams: () -> Unit) {
+    if (catalog == null) return
+    var notices by remember(catalog) { mutableStateOf<List<HomeNotice>>(emptyList()) }
+    var hindi by remember { mutableStateOf(false) }
+    var selectedId by remember(catalog) { mutableStateOf<String?>(null) }
+    var showAll by remember { mutableStateOf(false) }
+    val uri = LocalUriHandler.current
+    LaunchedEffect(catalog) {
+        while (true) {
+            notices = when (val result = catalog.homeNotices()) {
+                is CatalogResult.Loaded -> result.items
+                CatalogResult.Unavailable -> emptyList()
+            }
+            delay(60000L)
+        }
+    }
+    val selected = notices.firstOrNull { it.id == selectedId }
+    if (selected != null) {
+        var linkFailed by remember(selected.id) { mutableStateOf(false) }
+        AlertDialog(onDismissRequest = { selectedId = null },
+            title = { Text(if (hindi) selected.titleHi else selected.title) },
+            text = {
+                Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
+                    Text(if (hindi) selected.detailsHi else selected.details)
+                    if (linkFailed) Text(if (hindi) "लिंक नहीं खुला।" else "Unable to open resource.", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            confirmButton = {
+                val link = selected.link
+                if (link != null) TextButton(onClick = {
+                    val path = link.removePrefix("https://krishansir.online").removePrefix(":443").substringBefore('?').substringBefore('#').trimEnd('/')
+                    when (path) {
+                        "/online-tests" -> { selectedId = null; openTests() }
+                        "/all-exams" -> { selectedId = null; openExams() }
+                        else -> { linkFailed = runCatching { uri.openUri(link) }.isFailure }
+                    }
+                }) { Text(if (hindi) "संसाधन देखें" else "Open resource") }
+            },
+            dismissButton = { TextButton(onClick = { selectedId = null }) { Text(if (hindi) "बंद करें" else "Close") } })
+    }
+    if (notices.isEmpty()) return
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(if (hindi) "सूचनाएँ एवं घोषणाएँ" else "Announcements & Notices",
+                    Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                TextButton(onClick = { hindi = !hindi }) { Text(if (hindi) "EN" else "हिंदी") }
+            }
+            val visible = if (showAll) notices else notices.take(4)
+            visible.forEachIndexed { index, item ->
+                if (index > 0) HorizontalDivider()
+                Column(Modifier.fillMaxWidth().clickable(role = Role.Button) { selectedId = item.id }.padding(vertical = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(item.category + if (item.pinned) (if (hindi) " · प्रमुख" else " · Featured") else "",
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                    Text(if (hindi) item.titleHi else item.title, style = MaterialTheme.typography.titleSmall,
+                        maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    val details = if (hindi) item.detailsHi else item.details
+                    if (details.isNotBlank()) Text(details, style = MaterialTheme.typography.bodySmall,
+                        maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            if (notices.size > 4) TextButton(onClick = { showAll = !showAll }) {
+                Text(if (showAll) (if (hindi) "कम देखें" else "Show less") else (if (hindi) "सभी देखें" else "View all"))
+            }
+        }
+    }
+}
+
 /** Four most recently updated published tests, refreshed while the home screen is visible. */
 @Composable
 internal fun HomeLatestTests(catalog: PublicCatalogClient?, openTests: () -> Unit) {

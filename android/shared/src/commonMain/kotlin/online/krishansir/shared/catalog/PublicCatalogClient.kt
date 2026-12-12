@@ -24,6 +24,9 @@ internal sealed interface CatalogResult<out T> {
     data object Unavailable : CatalogResult<Nothing>
 }
 
+internal data class HomeNotice(val id: String, val title: String, val titleHi: String, val details: String, val detailsHi: String,
+    val category: String, val pinned: Boolean, val link: String?)
+
 internal data class HomePoster(val id: String, val title: String, val image: String, val href: String?)
 internal data class HomePosterFeed(val posters: List<HomePoster>, val autoPlay: Boolean, val seconds: Int)
 internal data class HomeHeadline(val id: String, val title: String, val date: String, val source: String, val imageUrl: String? = null)
@@ -106,6 +109,39 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
         } catch (e: CancellationException) { throw e }
           catch (_: Exception) { CatalogResult.Unavailable }
     }
+    /** Public homepage notices only, using database time for the visibility window. */
+    suspend fun homeNotices(): CatalogResult<HomeNotice> = fetch("site_notices",
+        "id,title,details,category,link,is_pinned,is_published,show_on_homepage",
+        mapOf("is_published" to "eq.true", "show_on_homepage" to "eq.true",
+            "and" to "(or(starts_at.is.null,starts_at.lte.now),or(expires_at.is.null,expires_at.gt.now))",
+            "category" to "not.ilike.test update", "order" to "is_pinned.desc,display_order.asc,published_at.desc,id.asc"),
+        0, 50) { row ->
+        if (row.flag("is_published") != true || row.flag("show_on_homepage") != true) return@fetch null
+        val category = row.text("category") ?: return@fetch null
+        if (category.trim().equals("test update", ignoreCase = true)) return@fetch null
+        fun localized(key: String, lang: String): String {
+            val raw = row[key]
+            return when (raw) {
+                is JsonPrimitive -> if (raw.isString) raw.content.take(4000) else ""
+                is JsonObject -> {
+                    fun read(language: String) = (raw[language] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull.orEmpty()
+                    read(lang).ifBlank { read(if (lang == "en") "hi" else "en") }.take(4000)
+                }
+                else -> ""
+            }
+        }
+        val title = localized("title", "en").ifBlank { return@fetch null }
+        val link = row.text("link")?.let { candidate ->
+            runCatching {
+                val url = Url(if (candidate.startsWith("/") && !candidate.startsWith("//")) "https://krishansir.online" + candidate else candidate)
+                url.toString().takeIf { url.protocol == URLProtocol.HTTPS && url.port == 443 && url.host == "krishansir.online" &&
+                    url.user == null && url.password == null }
+            }.getOrNull()
+        }
+        HomeNotice(row.text("id") ?: return@fetch null, title, localized("title", "hi"),
+            localized("details", "en"), localized("details", "hi"), category, row.flag("is_pinned") == true, link)
+    }
+
     /** Same published website configuration used by Hero.tsx. No draft access. */
     suspend fun homePosters(): HomePosterFeed? = try {
         val response = client.get(config.projectUrl + "/rest/v1/site_config_versions") {
