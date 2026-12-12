@@ -51,7 +51,10 @@ export function createPreparedAdminHandler(config,fetcher=fetch){
    if(await admin()!==actor)throw Error('Authorization changed');
    const again=await manifest();if(again?.sha256!==m.sha256||again?.requestKey!==m.requestKey)throw Error('Prepared report changed');
    if(body.operation==='preview'){h.set('Content-Type','application/pdf');return new Response(pdf,{status:200,headers:h});}
-   const result=await json('/rest/v1/rpc/ksol_admin_approve_prepared_result',service,{p_actor_id:actor,p_attempt_id:attempt,p_sha256:m.sha256});
+   // The new server dispatcher handles both legacy and QR-enabled artifacts atomically.
+   // Never fall back to the old RPC if the QR-aware approval fails.
+   const approveRpc=config.qrAwareApproval===true?'ksol_admin_approve_prepared_result_dispatch':'ksol_admin_approve_prepared_result';
+   const result=await json('/rest/v1/rpc/'+approveRpc,service,{p_actor_id:actor,p_attempt_id:attempt,p_sha256:m.sha256});
    if(result!=='approved')throw Error('Approval unconfirmed');
    return reply(200,{state:'approved',version:1});
   }catch{return reply(409,{error:'Review or approval not confirmed. Refresh status.'});}
