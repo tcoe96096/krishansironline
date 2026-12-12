@@ -142,10 +142,16 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
     var exportMessage by remember { mutableStateOf("") }
     var confirmExport by remember { mutableStateOf(false) }
     DisposableEffect(exporter) { onDispose { exporter?.cancel() } }
-    fun savePdf() {
+    var format by remember { mutableStateOf("pdf") }
+    val savedText = ksolText("File saved.", "फ़ाइल सहेज दी गई।")
+    val failedText = ksolText("File not saved.", "फ़ाइल नहीं सहेजी गई।")
+    val changedText = ksolText("Check the current scorecard and try again.", "वर्तमान स्कोरकार्ड जाँचकर फिर प्रयास करें।")
+    fun saveScorecard() {
         val native = exporter ?: return
         val expected = (version as? ResultResponse.Ok)?.value ?: return
         if(busy || page == null) return
+        val requestedFormat = format
+        val requestedPage = index
         busy = true; exportMessage = ""
         scope.launch {
             try {
@@ -153,24 +159,29 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                     ResultResponse.Unavailable -> {
                         page = null
                         version = api.releasedVersion(attempt.id)
-                        exportMessage = "Download could not be authorized or the release changed. Preview the current version and retry."
+                        exportMessage = changedText
                     }
                     is ResultResponse.Ok -> {
                         val bytes = response.value
                         try {
                             val saved = suspendCancellableCoroutine<Boolean> { continuation ->
-                                native.export(pdf = bytes, completion = object : NativePdfExportCompletion {
+                                val callback = object : NativePdfExportCompletion {
                                     override fun finished(saved: Boolean) {
                                         if(continuation.isActive) continuation.resume(saved)
                                     }
-                                })
+                                }
+                                when {
+                                    requestedFormat == "pdf" -> native.export(bytes, callback)
+                                    native is NativeScorecardImageExporter -> native.exportImage(bytes, requestedPage, requestedFormat, callback)
+                                    else -> callback.finished(false)
+                                }
                             }
-                            exportMessage = if(saved) "PDF saved to your selected location." else "PDF not saved."
+                            exportMessage = if(saved) savedText else failedText
                         } finally { bytes.fill(0) }
                     }
                 }
             } catch(e: CancellationException) { throw e }
-              catch(_: Exception) { exportMessage = "PDF export unavailable." }
+              catch(_: Exception) { exportMessage = failedText }
             finally { busy = false }
         }
     }
@@ -265,7 +276,15 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                 }
                 if(exporter == null) Text(ksolText("File export is not enabled.", "फाइल निर्यात सक्रिय नहीं है।"),style = MaterialTheme.typography.labelSmall)
                 else if((version as? ResultResponse.Ok)?.value != null) {
-                    OutlinedButton(onClick = { confirmExport = true }, enabled = !busy && page != null) { Text(ksolText("Save official PDF", "आधिकारिक PDF सुरक्षित करें")) }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        val formats = if (exporter is NativeScorecardImageExporter) listOf("pdf","png","jpg") else listOf("pdf")
+                        formats.forEach { option ->
+                            OutlinedButton(modifier = Modifier.weight(1f), contentPadding = PaddingValues(4.dp),
+                                enabled = !busy && page != null, onClick = { format = option; confirmExport = true }) {
+                                Text(option.uppercase())
+                            }
+                        }
+                    }
                     if(page == null && !busy && renderer != null) Text(ksolText("Preview the current released PDF before saving.", "सहेजने से पहले जारी PDF का पूर्वावलोकन देखें।"),style = MaterialTheme.typography.labelSmall)
                 }
                 if(exportMessage.isNotEmpty()) Text(exportMessage,style = MaterialTheme.typography.bodySmall)
@@ -273,8 +292,10 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
         }
     }
     if(confirmExport) AlertDialog(onDismissRequest = { confirmExport = false },
-        title = { Text(ksolText("Save private scorecard?", "निजी स्कोरकार्ड सुरक्षित करें?")) },
-        text = { Text(ksolText("Choose where to save the PDF. A copy outside KSOL remains accessible after signing out. Only save to a location you trust.", "PDF सुरक्षित करने का स्थान चुनें। KSOL से बाहर रखी प्रति लॉगआउट के बाद भी उपलब्ध होगी। केवल विश्वसनीय स्थान चुनें।")) },
-        confirmButton = { TextButton(onClick = { confirmExport = false; savePdf() }) { Text(ksolText("Choose location", "स्थान चुनें")) } },
+        title = { Text(ksolText("Save scorecard", "स्कोरकार्ड सहेजें") + " · " + format.uppercase()) },
+        text = { Text((if (format == "pdf") ksolText("All pages.", "सभी पेज।")
+            else ksolText("Page ${index + 1} only · 3840 px long edge.", "केवल पेज ${index + 1} · लंबी साइड 3840 पिक्सेल।")) +
+            ksolText(" The file stays accessible after logout. Choose a private location.", " लॉगआउट के बाद भी फ़ाइल उपलब्ध रहेगी। निजी स्थान चुनें।")) },
+        confirmButton = { TextButton(onClick = { confirmExport = false; saveScorecard() }) { Text(ksolText("Choose location", "स्थान चुनें")) } },
         dismissButton = { TextButton(onClick = { confirmExport = false }) { Text(ksolText("Cancel", "रद्द करें")) } })
 }
