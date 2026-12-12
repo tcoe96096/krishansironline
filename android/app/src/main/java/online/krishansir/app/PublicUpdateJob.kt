@@ -1,0 +1,114 @@
+package online.krishansir.app
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.job.JobInfo
+import android.app.job.JobParameters
+import android.app.job.JobScheduler
+import android.app.job.JobService
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import kotlinx.coroutines.*
+import online.krishansir.shared.PublicUpdateFeed
+
+class PublicUpdateJob : JobService() {
+    companion object {
+        private const val ID = 4621
+        private const val CHANNEL = "ksol_public_updates"
+        private fun prefs(c: Context) = c.getSharedPreferences(CHANNEL, Context.MODE_PRIVATE)
+        private fun allowed(c: Context): Boolean {
+            if (!NotificationManagerCompat.from(c).areNotificationsEnabled()) return false
+            return Build.VERSION.SDK_INT < 26 || c.getSystemService(NotificationManager::class.java)
+                ?.getNotificationChannel(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
+        }
+        fun active(c: Context) = prefs(c).getBoolean("enabled", false) && allowed(c)
+        fun schedule(c: Context, enable: Boolean): Boolean = runCatching {
+            val scheduler = c.getSystemService(JobScheduler::class.java) ?: return false
+            if (!enable) {
+                prefs(c).edit().clear().apply()
+                scheduler.cancel(ID)
+                NotificationManagerCompat.from(c).cancel(ID)
+                return true
+            }
+            if (Build.VERSION.SDK_INT >= 26) {
+                c.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
+                    NotificationChannel(CHANNEL, "KSOL public updates", NotificationManager.IMPORTANCE_DEFAULT))
+            }
+            if (!allowed(c)) return false
+            val job = JobInfo.Builder(ID, ComponentName(c, PublicUpdateJob::class.java))
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setPersisted(true).setPeriodic(3600000L).build()
+            if (scheduler.schedule(job) != JobScheduler.RESULT_SUCCESS) return false
+            prefs(c).edit().clear().putBoolean("enabled", true).apply()
+            true
+        }.getOrDefault(false)
+    }
+
+    private var work: Job? = null
+    override fun onStartJob(params: JobParameters): Boolean {
+        if (!active(this)) return false
+        work = CoroutineScope(Dispatchers.Main).launch {
+            try {
+                val feed = withContext(Dispatchers.IO) { PublicUpdateFeed.load() }
+                ensureActive()
+                if (active(this@PublicUpdateJob)) publish(feed)
+            } catch (e: CancellationException) { throw e }
+              catch (_: Exception) { /* A periodic check will retry. */ }
+            finally { if (isActive) jobFinished(params, false) }
+        }
+        return true
+    }
+    override fun onStopJob(params: JobParameters): Boolean {
+        work?.cancel()
+        work = null
+        return false
+    }
+    override fun onDestroy() {
+        work?.cancel()
+        super.onDestroy()
+    }
+
+    private fun publish(feed: Map<String,List<String>>) {
+        val storage = prefs(this)
+        val changes = storage.edit()
+        val labels = mutableListOf<String>()
+        val hindi = java.util.Locale.getDefault().language == "hi"
+        for ((key, ids) in feed) {
+            val previous = storage.getString(key, null)
+            val seen = previous?.let { raw ->
+                val array = org.json.JSONArray(raw)
+                List(array.length()) { array.getString(it) }
+            }.orEmpty()
+            val count = ids.distinct().count { it !in seen }
+            if (previous != null && count > 0) {
+                val title = when(key) {
+                    "tests" -> if(hindi) "टेस्ट" else "Tests"
+                    "study" -> if(hindi) "अध्ययन सामग्री" else "Study materials"
+                    else -> if(hindi) "घोषणाएँ" else "Announcements"
+                }
+                labels.add("$title: $count")
+            }
+            changes.putString(key, org.json.JSONArray((ids + seen).distinct().take(200)).toString())
+        }
+        if (labels.isNotEmpty()) {
+            val open = PendingIntent.getActivity(this, ID,
+                Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            val message = labels.joinToString(" · ")
+            val notice = NotificationCompat.Builder(this, CHANNEL)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle(if(hindi) "KSOL · नए अपडेट" else "KSOL · New updates")
+                .setContentText(message).setStyle(NotificationCompat.BigTextStyle().bigText(message))
+                .setContentIntent(open).setAutoCancel(true).build()
+            if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) return
+            NotificationManagerCompat.from(this).notify(ID, notice)
+        }
+        changes.apply()
+    }
+}

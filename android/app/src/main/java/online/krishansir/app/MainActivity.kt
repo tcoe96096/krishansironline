@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val pdfRasterizer = AndroidPdfRasterizer(applicationContext)
         val pdfExporter = AndroidPdfExporter(this)
-        val pushStore = AndroidPushPreferenceStore(applicationContext)
+        val pushStore = AndroidPushPreferenceStore(this)
         @Suppress("DEPRECATION")
         val installedVersion = packageManager.getPackageInfo(packageName, 0).versionCode
         val updater = KsolApkTransfer(this, installedVersion)
