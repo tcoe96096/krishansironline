@@ -1,5 +1,6 @@
 import { downloadScoreCardImage, type ScoreCardImageFormat } from '../lib/scoreCardImage';
 import React,{useEffect,useRef,useState} from 'react';
+import {ReadOnlyScoreCardPreview} from './ReadOnlyScoreCardPreview';
 import {useAuth} from '../context/AuthContext';
 import {getMyReleasedResultCardVersion,getMyResultCardPdfDownload,isResultCardBackendEnabled} from '../services/resultCardBackend';
 
@@ -33,16 +34,15 @@ function AuthorizedDownload({attemptId,ownerId}:{attemptId:string;ownerId:string
     finally{lock.current=false;if(active.current&&current.current===ownerId)setBusy(false);}
   }
   return <div className="mt-3 space-y-2">
+    {preview&&<section aria-label="Official private Score Card preview" className="space-y-2 rounded-xl border border-sky-200 p-2">
+      <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-bold">Official Score Card · v{preview.version}</span><button type="button" onClick={()=>setPreview(null)} className="text-xs font-semibold underline">Close</button></div>
+      <ReadOnlyScoreCardPreview title="Original private Score Card PDF" src={preview.url}/>
+    </section>}
     <div className="flex flex-wrap gap-2">
       <button type="button" disabled={busy} onClick={()=>void openPdf('preview')} className="rounded-lg border border-sky-200 bg-white px-3 py-2 text-xs font-semibold text-sky-900 disabled:opacity-50">{busy?'Checking…':'Preview official Score Card'}</button>
       <button type="button" disabled={busy} onClick={()=>void openPdf('download')} className="rounded-lg border border-sky-200 bg-white px-3 py-2 text-xs font-semibold text-sky-900 disabled:opacity-50">Download official Report Card (PDF)</button>
       {(['png','jpg'] as const).map(format=><button key={format} type="button" disabled={busy} onClick={()=>void openPdf(format)} className="rounded-lg border border-sky-200 bg-white px-3 py-2 text-xs font-semibold text-sky-900 disabled:opacity-50">Download Ultra HD {format.toUpperCase()}</button>)}
     </div>
-    {preview&&<section aria-label="Official private Score Card preview" className="space-y-2 rounded-xl border border-sky-200 p-2">
-      <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-bold">Official Score Card · v{preview.version}</span><button type="button" onClick={()=>setPreview(null)} className="text-xs font-semibold underline">Close</button></div>
-      <iframe title="Original private Score Card PDF" src={preview.url} className="h-[65vh] w-full rounded border"/>
-      <a href={preview.url} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold underline">Open full PDF</a>
-    </section>}
     {message&&<p role="status" className="mt-2 text-xs text-slate-600">{message}</p>}
   </div>;
 }
