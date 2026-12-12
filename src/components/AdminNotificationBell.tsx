@@ -2,14 +2,17 @@ import React,{useEffect,useRef,useState} from 'react';
 import {Bell,Headphones,Users,Megaphone,RefreshCw,X} from 'lucide-react';
 import {requireSupabase} from '../lib/supabase';
 type Target='helpdesk'|'students'|'communication';
-type Counts={tickets:number|null;pending:number|null;recent:number|null;drafts:number|null};
-const empty:Counts={tickets:null,pending:null,recent:null,drafts:null};
+type Counts={tickets:number|null;pending:number|null;recent:number|null;drafts:number|null;newStudents:number|null;newNotices:number|null;newNotifications:number|null};
+const empty:Counts={tickets:null,pending:null,recent:null,drafts:null,newStudents:null,newNotices:null,newNotifications:null};
+const readSeen=(id?:string)=>{try{const raw=id?localStorage.getItem('ksol-admin-bell-seen:'+id):null;if(raw&&Number.isFinite(Date.parse(raw))&&Date.parse(raw)<=Date.now())return raw;}catch{}return new Date(Date.now()-86400000).toISOString();};
 export function AdminNotificationBell({demoMode,userId,onNavigate}:{demoMode:boolean;userId?:string;onNavigate:(target:Target)=>void}){
  const [open,setOpen]=useState(false);
  const [counts,setCounts]=useState<Counts>(empty);
  const [busy,setBusy]=useState(false);
  const [checked,setChecked]=useState('');
  const [refresh,setRefresh]=useState(0);
+ const [seenAt,setSeenAt]=useState(()=>readSeen(userId));
+ const [snapshotAt,setSnapshotAt]=useState('');
  const root=useRef<HTMLDivElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
  useEffect(()=>{
@@ -34,15 +37,19 @@ export function AdminNotificationBell({demoMode,userId,onNavigate}:{demoMode:boo
    try{
     const db=requireSupabase();
     const since=new Date(Date.now()-86400000).toISOString();
+    const until=new Date().toISOString();
     const queries=[
      db.from('support_tickets').select('id',{count:'exact',head:true}).in('status',['open','in_progress']).abortSignal(signal),
      db.from('student_profiles').select('user_id',{count:'exact',head:true}).eq('approval_status','pending').neq('account_status','deleted').abortSignal(signal),
      db.from('student_profiles').select('user_id',{count:'exact',head:true}).gte('created_at',since).neq('account_status','deleted').abortSignal(signal),
      db.from('site_notices').select('id',{count:'exact',head:true}).eq('is_published',false).abortSignal(signal),
+     db.from('student_profiles').select('user_id',{count:'exact',head:true}).gt('created_at',seenAt).lte('created_at',until).neq('account_status','deleted').abortSignal(signal),
+     db.from('site_notices').select('id',{count:'exact',head:true}).eq('is_published',true).gt('published_at',seenAt).lte('published_at',until).abortSignal(signal),
+     db.from('student_notifications').select('id',{count:'exact',head:true}).gt('created_at',seenAt).lte('created_at',until).abortSignal(signal),
     ];
     const results=await Promise.allSettled(queries.map(q=>Promise.resolve(q)));
     const count=(i:number)=>{const result=results[i];return result.status==='fulfilled'&&!result.value.error?result.value.count??null:null;};
-    if(active){setCounts({tickets:count(0),pending:count(1),recent:count(2),drafts:count(3)});setChecked(new Date().toLocaleTimeString());}
+    if(active){setCounts({tickets:count(0),pending:count(1),recent:count(2),drafts:count(3),newStudents:count(4),newNotices:count(5),newNotifications:count(6)});setSnapshotAt(until);setChecked(new Date().toLocaleTimeString());}
    }catch{if(active)setCounts(empty);}
    finally{window.clearTimeout(timeout);running=false;if(active)setBusy(false);}
   };
@@ -52,20 +59,25 @@ export function AdminNotificationBell({demoMode,userId,onNavigate}:{demoMode:boo
   const resume=()=>{if(document.visibilityState==='visible')void load();};
   document.addEventListener('visibilitychange',resume);
   return()=>{active=false;controller?.abort();window.clearTimeout(startup);window.clearInterval(timer);document.removeEventListener('visibilitychange',resume);};
- },[demoMode,userId,refresh]);
- const total=(counts.tickets??0)+(counts.pending??0);
- const incomplete=counts.tickets===null||counts.pending===null;
+ },[demoMode,userId,refresh,seenAt]);
+ const pendingTotal=(counts.tickets??0)+(counts.pending??0);
+ const total=(counts.newStudents??0)+(counts.newNotices??0)+(counts.newNotifications??0);
+ const incomplete=[counts.newStudents,counts.newNotices,counts.newNotifications].some(n=>n===null);
+ const markSeen=()=>{if(!userId||!snapshotAt||incomplete||busy||demoMode)return;try{localStorage.setItem('ksol-admin-bell-seen:'+userId,snapshotAt);}catch{}setSeenAt(snapshotAt);setCounts(c=>({...c,newStudents:0,newNotices:0,newNotifications:0}));};
  const rows=[
+  {title:'New student registrations',description:'Since last marked seen',count:counts.newStudents,target:'students' as const,Icon:Users},
+  {title:'New published announcements',description:'Since last marked seen',count:counts.newNotices,target:'communication' as const,Icon:Megaphone},
+  {title:'New student notification records',description:'Manual + automatic · since last marked seen',count:counts.newNotifications,target:'communication' as const,Icon:Bell},
   {title:'Unresolved support tickets',description:'Open and in-progress Help Desk requests',count:counts.tickets,target:'helpdesk' as const,Icon:Headphones},
   {title:'Pending student approvals',description:'Accounts awaiting approval',count:counts.pending,target:'students' as const,Icon:Users},
   {title:'New registrations',description:'Last 24 hours',count:counts.recent,target:'students' as const,Icon:Users},
   {title:'Unpublished notices',description:'Communication drafts',count:counts.drafts,target:'communication' as const,Icon:Megaphone},
  ];
  return <div ref={root} className="shrink-0 sm:relative">
-  <button ref={trigger} type="button" aria-label={total>0?'Notifications: '+total+' known pending items':'Notifications'} aria-expanded={open} aria-controls="admin-notification-panel" className="relative rounded-xl p-2 text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-600" onClick={()=>{setOpen(v=>!v);if(!open)setRefresh(v=>v+1);}}><Bell className="h-5 w-5"/>{!demoMode&&total>0&&<span className="absolute -right-1 -top-1 min-w-4 rounded-full bg-rose-700 px-1 text-center text-[10px] font-bold leading-4 text-white">{total>99?'99+':total}</span>}</button>
-  {open&&<section id="admin-notification-panel" aria-label="Admin notifications" className="absolute right-3 top-full z-50 mt-2 w-[min(340px,calc(100vw-24px))] sm:right-0 max-h-[75vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
+  <button ref={trigger} type="button" aria-label={total>0?'Notifications: '+total+' new updates'+(incomplete?' (partial count)':''):'Notifications'} aria-expanded={open} aria-controls="admin-notification-panel" className="relative rounded-xl p-2 text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-600" onClick={()=>{setOpen(v=>!v);if(!open)setRefresh(v=>v+1);}}><Bell className="h-5 w-5"/>{!demoMode&&total>0&&<span className="absolute -right-1 -top-1 flex h-[19px] min-w-[19px] items-center justify-center rounded-full border-2 border-white bg-red-600 px-0.5 text-[10px] font-extrabold leading-none text-white shadow-sm">{total>99?'99+':total}</span>}</button>
+  {open&&<section id="admin-notification-panel" aria-label="Admin notifications" className="absolute right-3 top-full z-50 mt-2 w-[min(340px,calc(100vw-24px))] sm:right-0 max-h-[75vh] overflow-y-auto border border-blue-200 bg-white p-2 shadow-xl">
    <div className="flex items-center justify-between gap-2"><div><h2 className="text-sm font-extrabold text-slate-900">Notifications</h2><p className="text-[11px] text-slate-500">प्रशासनिक सूचनाएँ</p></div><div className="flex gap-1"><button aria-label="Refresh notifications" type="button" disabled={busy||demoMode} onClick={()=>setRefresh(v=>v+1)} className="rounded-lg p-2 hover:bg-slate-100 disabled:opacity-50"><RefreshCw className={'h-4 w-4 '+(busy?'animate-spin':'')}/></button><button aria-label="Close notifications" type="button" onClick={()=>{setOpen(false);trigger.current?.focus();}} className="rounded-lg p-2 hover:bg-slate-100"><X className="h-4 w-4"/></button></div></div>
-   {demoMode?<p className="mt-3 text-xs text-slate-600">Design demo · no live notifications.</p>:<><p role="status" className="my-2 text-xs text-slate-600">{busy?'Checking…':incomplete?'Some counts unavailable':total===0?'No pending tickets or approvals':total+' pending items require attention'}</p>{rows.map(({title,description,count,target,Icon})=><button key={title} type="button" onClick={()=>{setOpen(false);onNavigate(target);}} className="mb-1 flex w-full items-center gap-3 rounded-xl border border-slate-100 p-3 text-left hover:bg-slate-50"><Icon className="h-4 w-4 shrink-0 text-sky-800"/><span className="min-w-0 flex-1"><strong className="block text-xs text-slate-800">{title}</strong><span className="block text-[10px] text-slate-500">{description}</span></span><span className="text-xs font-bold text-slate-800">{count===null?'—':count}</span></button>)}<p className="mt-2 text-[10px] text-slate-500">Badge counts unresolved tickets + pending approvals, not unread messages. Updates every minute while visible.{checked?' Last checked: '+checked:''}</p></>}
+   {demoMode?<p className="mt-3 text-xs text-slate-600">Design demo · no live notifications.</p>:<><p role="status" className="my-2 text-xs text-slate-600">{busy?'Checking…':incomplete?'Some update counts unavailable · '+total+' known':total===0?'No new updates':total+' new updates'}</p><div className="mb-1 flex items-center justify-between border-y border-blue-200 bg-blue-50 px-2 py-1 text-[11px]"><span>{pendingTotal} known pending tickets / approvals</span><button type="button" disabled={busy||incomplete||total===0} onClick={markSeen} className="font-bold text-blue-800 disabled:opacity-40">Mark updates seen</button></div>{rows.map(({title,description,count,target,Icon})=><button key={title} type="button" onClick={()=>{setOpen(false);onNavigate(target);}} className="flex w-full items-center gap-2 border-b border-blue-100 px-2 py-1.5 text-left hover:bg-blue-50"><Icon className="h-4 w-4 shrink-0 text-sky-800"/><span className="min-w-0 flex-1"><strong className="block text-xs text-slate-800">{title}</strong><span className="block text-[10px] text-slate-500">{description}</span></span><span className="text-xs font-bold text-slate-800">{count===null?'—':count}</span></button>)}<p className="mt-2 text-[10px] text-slate-500">Badge counts new registration, announcement and notification records since marked seen (initially 24h). Categories may refer to the same publication. Seen state is per admin in this browser, not student read status. Updates every minute while visible.{checked?' Last checked: '+checked:''}</p></>}
   </section>}
  </div>;
 }
