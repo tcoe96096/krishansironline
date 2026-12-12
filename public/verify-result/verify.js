@@ -21,8 +21,10 @@ async function lookup(){
   if(!response.ok)throw Error('Unavailable');
   const record=await response.json();
   if(record?.status==='issued'){status('Official report issued. Personal results are private. / आधिकारिक रिपोर्ट जारी है। व्यक्तिगत परिणाम गोपनीय हैं।','success');return;}
-  if(record?.status!=='verified'||!validText(record.studentName,300)||!Array.isArray(record.examinations)||record.examinations.length<1||record.examinations.length>5||!record.examinations.every(validRow))throw Error('Invalid server response');
-  $('student').textContent=record.studentName;
+  const limited=record?.status==='verified_scores';
+  if((!limited&&(record?.status!=='verified'||!validText(record.studentName,300)))||!Array.isArray(record.examinations)||record.examinations.length<1||record.examinations.length>5||!record.examinations.every(validRow))throw Error('Invalid server response');
+  $('student').parentElement.hidden=limited;
+  $('student').textContent=limited?'':record.studentName;
   for(const exam of record.examinations){
    const tr=document.createElement('tr');
    for(const value of [exam.title,String(exam.score)+' / '+String(exam.totalMarks),String(exam.percentage)+'%']){
