@@ -1,3 +1,4 @@
+import academicCatalogueOverrides from './academicCatalogueOverrides.json';
 import { StudyChapter, OnlineTest, StudentResult, Notice, CurrentAffairItem, ClassLevel } from '../types';
 
 export const TEACHER_INFO = {
@@ -124,7 +125,7 @@ export const INITIAL_NOTICES: Notice[] = [
   },
 ];
 
-export const CLASSES_METADATA: {
+const BASE_CLASSES_METADATA: {
   level: ClassLevel;
   title: { en: string; hi: string };
   badge: { en: string; hi: string };
@@ -246,6 +247,16 @@ export const CLASSES_METADATA: {
     resourceCount: { notes: 0, tests: 0, mcqs: 0 },
   },
 ];
+
+type CatalogueDisplay=Pick<(typeof BASE_CLASSES_METADATA)[number],'title'|'badge'|'description'|'subjects'>;
+const approvedCatalogue=academicCatalogueOverrides as Partial<Record<ClassLevel,CatalogueDisplay>>;
+// Only approved display fields can override the built-in catalogue. Stable IDs,
+// availability and resource counts are never derived from academic drafts.
+export const CLASSES_METADATA=BASE_CLASSES_METADATA.map(item=>{
+ const approved=approvedCatalogue[item.level];
+ if(!approved)return item;
+ return {...item,title:approved.title,badge:approved.badge,description:approved.description,subjects:approved.subjects};
+});
 
 export const STUDY_CHAPTERS: StudyChapter[] = [];
 
