@@ -92,11 +92,11 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
         NoticeResponse.Loaded(notices.map { it.copy(read = it.id in readIds) })
     } catch(e: CancellationException) { throw e }
       catch(_: Exception) { NoticeResponse.Unavailable }
-    /** Latest 50 visible notifications only. No title/body transfer for the top-bar badge. */
-    suspend fun latestUnreadCount(): Int? = try {
+    /** Latest 50 visible unread IDs and sources, without titles or bodies. */
+    suspend fun latestUnreadSources(): Map<String,String>? = try {
         val response = client.get(config.projectUrl + "/rest/v1/student_notifications") {
             auth()
-            parameter("select", "id")
+            parameter("select", "id,source_type")
             parameter("order", "published_at.desc,id.asc")
             parameter("limit", 50)
         }
@@ -127,9 +127,16 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
             }.toSet().also { check(it.size == records.size) }
         }
         check(!session.isExpired())
-        ids.size - reads.size
+        rows.associate { row ->
+            val item=row.jsonObject
+            val source=item.text("source_type",30)
+            check(source in setOf("manual","notice","test","material","question"))
+            item.text("id",36) to source
+        }.filterKeys { it !in reads }
     } catch (e: CancellationException) { throw e }
       catch (_: Exception) { null }
+
+    suspend fun latestUnreadCount(): Int? = latestUnreadSources()?.size
 
     /** Insert only after a fresh RLS-filtered visibility check; keep original receipt time. */
     suspend fun markRead(noticeId: String): Boolean {

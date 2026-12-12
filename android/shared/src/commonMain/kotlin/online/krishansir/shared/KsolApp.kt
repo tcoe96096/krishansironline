@@ -71,6 +71,8 @@ import online.krishansir.shared.notifications.NotificationCenter
 import online.krishansir.shared.notifications.StudentNotificationClient
 import online.krishansir.shared.notifications.PushPreferenceStore
 import online.krishansir.shared.notifications.PushSettings
+import online.krishansir.shared.notifications.PushPreferenceCodec
+import online.krishansir.shared.notifications.InAppNoticeTracker
 import online.krishansir.shared.support.StudentSupportClient
 import online.krishansir.shared.support.NativeSupportCenter
 import online.krishansir.shared.study.ReadingProgressService
@@ -373,23 +375,43 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         }
     }
     val noticeAuth = studentSession?.state?.collectAsState()?.value
-    var latestUnread by remember(studentSession, notificationsFactory, noticeAuth, page == Destination.NOTIFICATIONS) {
-        mutableStateOf<Int?>(null)
-    }
-    LaunchedEffect(studentSession, notificationsFactory, noticeAuth, page == Destination.NOTIFICATIONS) {
-        if (studentSession == null || notificationsFactory == null ||
-            noticeAuth != StudentSessionState.SignedIn || page == Destination.NOTIFICATIONS) return@LaunchedEffect
-        val session = studentSession.verifiedSession() ?: return@LaunchedEffect
-        val api = notificationsFactory(session)
-        try {
-            while (!session.isExpired()) {
-                latestUnread = api.latestUnreadCount()
-                kotlinx.coroutines.delay(60000L)
-            }
-        } finally {
-            latestUnread = null
-            api.close()
+    var latestUnread by remember(studentSession, notificationsFactory, noticeAuth) { mutableStateOf<Int?>(null) }
+    var alertCount by remember(studentSession,noticeAuth) { mutableStateOf(0) }
+    val noticeTracker = remember(studentSession,noticeAuth) { InAppNoticeTracker() }
+    val inboxOpen = page == Destination.NOTIFICATIONS
+    LaunchedEffect(studentSession, notificationsFactory, noticeAuth, inboxOpen) {
+        alertCount=0
+        if(studentSession==null || notificationsFactory==null || noticeAuth!=StudentSessionState.SignedIn) {
+            latestUnread=null
+            return@LaunchedEffect
         }
+        if(inboxOpen) {
+            latestUnread=null
+            noticeTracker.reset()
+            return@LaunchedEffect
+        }
+        while(true) {
+            val session=studentSession.verifiedSession()
+            if(session==null||session.isExpired()) {
+                latestUnread=null;alertCount=0;noticeTracker.reset()
+            } else {
+                val api=notificationsFactory(session)
+                val rows=try{api.latestUnreadSources()}finally{api.close()}
+                if(studentSession.verifiedSession()?.userId!=session.userId || session.isExpired() || rows==null) {
+                    latestUnread=null;alertCount=0;noticeTracker.reset()
+                } else {
+                    latestUnread=rows.size
+                    val prefs=PushPreferenceCodec.decode(runCatching{pushStore?.read()}.getOrNull())
+                    val newCount=noticeTracker.observe(session.userId,rows,prefs)
+                    if(!prefs.enabled)alertCount=0
+                    else if(newCount>0)alertCount=newCount
+                }
+            }
+            kotlinx.coroutines.delay(60000L)
+        }
+    }
+    LaunchedEffect(alertCount) {
+        if(alertCount>0){kotlinx.coroutines.delay(12000L);alertCount=0}
     }
     val displayedUnread = latestUnread.takeIf { noticeAuth == StudentSessionState.SignedIn }
     val appUpdates = rememberAndroidUpdates(androidVersionCode, androidApkTransfer, androidUpdateForeground)
@@ -487,6 +509,16 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                     Modifier.fillMaxSize().padding(insets).consumeWindowInsets(insets).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    if(alertCount>0 && noticeAuth==StudentSessionState.SignedIn && !inboxOpen) {
+                        Surface(modifier=Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=4.dp),
+                            color=MaterialTheme.colorScheme.primaryContainer,shape=MaterialTheme.shapes.medium) {
+                            Row(Modifier.padding(8.dp),verticalAlignment=Alignment.CenterVertically) {
+                                Text(ksolText("New inbox updates: ","नई सूचनाएँ: ")+alertCount,Modifier.weight(1f),style=MaterialTheme.typography.bodyMedium)
+                                TextButton(onClick={alertCount=0;navigate(Destination.NOTIFICATIONS)}){Text(ksolText("Open","खोलें"))}
+                                TextButton(onClick={alertCount=0}){Text(ksolText("Dismiss","हटाएँ"))}
+                            }
+                        }
+                    }
                     if (page == Destination.HOME) {
                         WebsiteTopPoster(publicHome ?: catalog, openLearningLink)
                     }

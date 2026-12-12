@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import online.krishansir.shared.ksolText
 
 @Composable
 internal fun PushSettings(store: PushPreferenceStore?) {
@@ -18,21 +19,19 @@ internal fun PushSettings(store: PushPreferenceStore?) {
     }
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp),verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("Notification preferences",style = MaterialTheme.typography.titleMedium)
-            Text("Save your choices for future push delivery. Device notifications are not connected yet.",
+            Text(ksolText("In-app alert preferences","ऐप अलर्ट की प्राथमिकताएँ"),style = MaterialTheme.typography.titleMedium)
+            Text(ksolText("Alerts for new unread notices while using KSOL. No device push delivery when the app is closed.","KSOL उपयोग करते समय नई अपठित सूचनाओं के अलर्ट। ऐप बंद होने पर डिवाइस पुश उपलब्ध नहीं है।"),
                 style = MaterialTheme.typography.bodySmall)
-            PreferenceSwitch("Allow future push alerts",value.enabled,store != null) { change(value.copy(enabled=it)) }
+            PreferenceSwitch(ksolText("Allow in-app alerts","ऐप में अलर्ट दिखाएँ"),value.enabled,store != null) { change(value.copy(enabled=it)) }
             HorizontalDivider()
             val enabled = store != null && value.enabled
-            PreferenceSwitch("New online tests",value.tests,enabled) { change(value.copy(tests=it)) }
-            PreferenceSwitch("Study material",value.studyMaterial,enabled) { change(value.copy(studyMaterial=it)) }
-            PreferenceSwitch("Practice questions",value.practiceQuestions,enabled) { change(value.copy(practiceQuestions=it)) }
-            PreferenceSwitch("Daily current affairs",value.currentAffairs,enabled) { change(value.copy(currentAffairs=it)) }
-            PreferenceSwitch("Result updates",value.results,enabled) { change(value.copy(results=it)) }
-            PreferenceSwitch("Admin announcements",value.announcements,enabled) { change(value.copy(announcements=it)) }
-            if(store == null) Text("Local preference storage unavailable.")
-            if(failed) Text("Preference was not saved. Please retry.",color = MaterialTheme.colorScheme.error)
-            Text("These switches do not change account settings or request OS notification permission.",
+            PreferenceSwitch(ksolText("New online tests","नए ऑनलाइन टेस्ट"),value.tests,enabled) { change(value.copy(tests=it)) }
+            PreferenceSwitch(ksolText("Study material","अध्ययन सामग्री"),value.studyMaterial,enabled) { change(value.copy(studyMaterial=it)) }
+            PreferenceSwitch(ksolText("Practice questions","अभ्यास प्रश्न"),value.practiceQuestions,enabled) { change(value.copy(practiceQuestions=it)) }
+            PreferenceSwitch(ksolText("Admin announcements","एडमिन घोषणाएँ"),value.announcements,enabled) { change(value.copy(announcements=it)) }
+            if(store == null) Text(ksolText("Local preference storage unavailable.","स्थानीय प्राथमिकता भंडारण उपलब्ध नहीं है।"))
+            if(failed) Text(ksolText("Preference was not saved. Retry.","प्राथमिकता सुरक्षित नहीं हुई। पुनः प्रयास करें।"),color = MaterialTheme.colorScheme.error)
+            Text(ksolText("These device-local choices apply only to new inbox alerts. All eligible notices remain in the inbox. Result and current affairs push alerts are not active.","ये स्थानीय विकल्प केवल नए इनबॉक्स अलर्ट के लिए हैं। सभी पात्र सूचनाएँ इनबॉक्स में रहेंगी। परिणाम और करेंट अफेयर्स पुश सक्रिय नहीं हैं।"),
                 style = MaterialTheme.typography.labelSmall)
         }
     }
