@@ -15,3 +15,8 @@ interface NativeStudyExporter {
     fun exportStudy(bytes: ByteArray, format: String, completion: NativePdfExportCompletion)
     fun cancel()
 }
+
+/** Render one page of the freshly authorized PDF, never a screen capture. */
+interface NativeScorecardImageExporter {
+    fun exportImage(pdf: ByteArray, pageIndex: Int, format: String, completion: NativePdfExportCompletion)
+}
