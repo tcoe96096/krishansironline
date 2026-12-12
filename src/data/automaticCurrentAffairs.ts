@@ -2,6 +2,1332 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2348914",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "देश की प्रतिभा केवल महानगरों तक सीमित नहीं, जोधपुर के गाँवों और ढाणियों में भी अपार हुनर मौजूद है” – श्री जयन्त चौधरी",
+      "hi": "देश की प्रतिभा केवल महानगरों तक सीमित नहीं, जोधपुर के गाँवों और ढाणियों में भी अपार हुनर मौजूद है” – श्री जयन्त चौधरी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348914",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348914"
+    }
+  },
+  {
+    "id": "pib-2348912",
+    "date": "2026-12-12",
+    "category": "Culture",
+    "title": {
+      "en": "ऊटी, नीलगिरि में राष्ट्रीय जनजातीय खाद्य महोत्सव की शुरुआत",
+      "hi": "ऊटी, नीलगिरि में राष्ट्रीय जनजातीय खाद्य महोत्सव की शुरुआत"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348912",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348912"
+    }
+  },
+  {
+    "id": "pib-2348911",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "केन्द्रीय स्वास्थ्य एवं परिवार कल्याण मंत्रालय ने लगभग 50 करोड़ लोगों को गरीबी से बाहर निकालने की भारत की एक ऐतिहासिक उपलब्धि का उत्सव मनाया और इसमें सुलभ एवं किफायती स्वास्थ्य सेवाओं की भूमिका को रेखांकित किया",
+      "hi": "केन्द्रीय स्वास्थ्य एवं परिवार कल्याण मंत्रालय ने लगभग 50 करोड़ लोगों को गरीबी से बाहर निकालने की भारत की एक ऐतिहासिक उपलब्धि का उत्सव मनाया और इसमें सुलभ एवं किफायती स्वास्थ्य सेवाओं की भूमिका को रेखांकित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348911",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348911"
+    }
+  },
+  {
+    "id": "pib-2348907",
+    "date": "2026-12-12",
+    "category": "Education & Science",
+    "title": {
+      "en": "रक्षा मंत्री ने तिरुवल्लुवर की शिक्षाओं को दैनिक जीवन में अपनाने का आह्वान किया",
+      "hi": "रक्षा मंत्री ने तिरुवल्लुवर की शिक्षाओं को दैनिक जीवन में अपनाने का आह्वान किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348907",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348907"
+    }
+  },
+  {
+    "id": "pib-2348906",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री श्री जे.पी. नड्डा ने लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की ऐतिहासिक उपलब्धि के उत्सव का नेतृत्व किया",
+      "hi": "केंद्रीय मंत्री श्री जे.पी. नड्डा ने लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की ऐतिहासिक उपलब्धि के उत्सव का नेतृत्व किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348906",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348906"
+    }
+  },
+  {
+    "id": "pib-2348903",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री डॉ. जितेंद्र सिंह ने भारत में मोटापे की समस्या से निपटने के लिए भविष्योन्मुखी आनुवांशिक, आणविक और सटीक रणनीतियों के साथ सामूहिक प्रयास का आह्वान किया",
+      "hi": "केंद्रीय मंत्री डॉ. जितेंद्र सिंह ने भारत में मोटापे की समस्या से निपटने के लिए भविष्योन्मुखी आनुवांशिक, आणविक और सटीक रणनीतियों के साथ सामूहिक प्रयास का आह्वान किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348903",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348903"
+    }
+  },
+  {
+    "id": "pib-2348897",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "संवाद: केंद्रीय वस्त्र मंत्री श्री गिरिराज सिंह और राज्य मंत्री श्री पबित्रा मार्गेरिटा ने 'द कुंज' में शिल्प दीदियों, महिला शिल्पकारों और स्टार्ट-अप्स के साथ संवाद किया",
+      "hi": "संवाद: केंद्रीय वस्त्र मंत्री श्री गिरिराज सिंह और राज्य मंत्री श्री पबित्रा मार्गेरिटा ने 'द कुंज' में शिल्प दीदियों, महिला शिल्पकारों और स्टार्ट-अप्स के साथ संवाद किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348897",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348897"
+    }
+  },
+  {
+    "id": "pib-2348885",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Railway Minister Shri Ashwini Vaishnaw Felicitates Railway Personnel for Exemplary Work at the 71st Ati Vishisht Rail Seva Puraskar 2026 Ceremony in Jaipur",
+      "hi": "Railway Minister Shri Ashwini Vaishnaw Felicitates Railway Personnel for Exemplary Work at the 71st Ati Vishisht Rail Seva Puraskar 2026 Ceremony in Jaipur"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348885",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348885"
+    }
+  },
+  {
+    "id": "pib-2348875",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "MoSJE Advances Vision of ‘Bhiksha Vritti Mukt Bharat’ with Focus on Making Delhi Begging-Free",
+      "hi": "MoSJE Advances Vision of ‘Bhiksha Vritti Mukt Bharat’ with Focus on Making Delhi Begging-Free"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348875",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348875"
+    }
+  },
+  {
+    "id": "pib-2348860",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "SAMVAAD: Union Textiles Minister Shri Giriraj Singh and Minister of State Shri Pabitra Margherita Interact with Shilp Didis, Women Artisans and Start-ups at The Kunj",
+      "hi": "SAMVAAD: Union Textiles Minister Shri Giriraj Singh and Minister of State Shri Pabitra Margherita Interact with Shilp Didis, Women Artisans and Start-ups at The Kunj"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348860",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348860"
+    }
+  },
+  {
+    "id": "pib-2348855",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "आर्थिक चुनौतियों से शैक्षणिक उत्कृष्टता और सामाजिक सशक्तिकरण तक",
+      "hi": "आर्थिक चुनौतियों से शैक्षणिक उत्कृष्टता और सामाजिक सशक्तिकरण तक"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348855",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348855"
+    }
+  },
+  {
+    "id": "pib-2348852",
+    "date": "2026-12-12",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "On ratification by State Legislatures and after assent of Hon’ble President, the Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026 becomes the Constitution(One Hundred and Seventh Amendment) Act, 2026",
+      "hi": "On ratification by State Legislatures and after assent of Hon’ble President, the Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026 becomes the Constitution(One Hundred and Seventh Amendment) Act, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348852",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348852"
+    }
+  },
+  {
+    "id": "pib-2348849",
+    "date": "2026-12-12",
+    "category": "Government Schemes",
+    "title": {
+      "en": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने बिहार के दरभंगा में रैयाम और सकरी सहकारी चीनी मिलों की स्थापना का शिलान्यास किया तथा सहकारिता क्षेत्र से जुड़ी अनेक विकास परियोजनाओं का लोकार्पण एवं शुभारंभ किया",
+      "hi": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने बिहार के दरभंगा में रैयाम और सकरी सहकारी चीनी मिलों की स्थापना का शिलान्यास किया तथा सहकारिता क्षेत्र से जुड़ी अनेक विकास परियोजनाओं का लोकार्पण एवं शुभारंभ किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348849",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348849"
+    }
+  },
+  {
+    "id": "pib-2348848",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Raksha Mantri calls for practising the teachings of Thiruvalluvar in everyday life",
+      "hi": "Raksha Mantri calls for practising the teachings of Thiruvalluvar in everyday life"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348848",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348848"
+    }
+  },
+  {
+    "id": "pib-2348842",
+    "date": "2026-12-12",
+    "category": "Culture",
+    "title": {
+      "en": "National Tribal Food Festival Begins in Ooty, Nilgiris",
+      "hi": "National Tribal Food Festival Begins in Ooty, Nilgiris"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348842",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348842"
+    }
+  },
+  {
+    "id": "pib-2348836",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Shri J.P. Nadda Leads Celebration of Historic Milestone of Uplifting Nearly 50 Crore Citizens Out of Poverty",
+      "hi": "Union Minister Shri J.P. Nadda Leads Celebration of Historic Milestone of Uplifting Nearly 50 Crore Citizens Out of Poverty"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348836",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348836"
+    }
+  },
+  {
+    "id": "pib-2348835",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "परिसीमन और महिला आरक्षण",
+      "hi": "परिसीमन और महिला आरक्षण"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348835",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348835"
+    }
+  },
+  {
+    "id": "pib-2348833",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Delimitation and Women Reservation",
+      "hi": "Delimitation and Women Reservation"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348833",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348833"
+    }
+  },
+  {
+    "id": "pib-2348832",
+    "date": "2026-12-12",
+    "category": "Culture",
+    "title": {
+      "en": "काशी तमिल संगमम भारत में एकता की भावना और साझा सभ्यतागत विरासत का जश्न मनाता है: रक्षा मंत्री",
+      "hi": "काशी तमिल संगमम भारत में एकता की भावना और साझा सभ्यतागत विरासत का जश्न मनाता है: रक्षा मंत्री"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348832",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348832"
+    }
+  },
+  {
+    "id": "pib-2348831",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री संग्रहालय और पुस्तकालय में ‘कहानी भारत की – गुजरात संस्करण’ की शुरुआत",
+      "hi": "प्रधानमंत्री संग्रहालय और पुस्तकालय में ‘कहानी भारत की – गुजरात संस्करण’ की शुरुआत"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348831",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348831"
+    }
+  },
+  {
+    "id": "pib-2348830",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "मैसेजिंग ऐप प्रदाताओं के लिए 1.1.2027 से प्रभावी सिम बाइंडिंग संबंधी निर्देश",
+      "hi": "मैसेजिंग ऐप प्रदाताओं के लिए 1.1.2027 से प्रभावी सिम बाइंडिंग संबंधी निर्देश"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348830",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348830"
+    }
+  },
+  {
+    "id": "pib-2348829",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "From Financial Challenges To Academic Excellence And Social Empowerment",
+      "hi": "From Financial Challenges To Academic Excellence And Social Empowerment"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348829",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348829"
+    }
+  },
+  {
+    "id": "pib-2348827",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Dr. Jitendra Singh Calls for Collective Effort to Combat India's Obesity Epidemic Through Futuristic Genetic, Molecular and Precision Strategies",
+      "hi": "Union Minister Dr. Jitendra Singh Calls for Collective Effort to Combat India's Obesity Epidemic Through Futuristic Genetic, Molecular and Precision Strategies"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348827",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348827"
+    }
+  },
+  {
+    "id": "pib-2348826",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "गैर-ओईसीडी देशों से बाहर पहली बार, भारत के अलंग जहाज पुनर्चक्रण यार्ड यूरोपीय संघ द्वारा अनुमोदित सूची में शामिल होने की ओर अग्रसर",
+      "hi": "गैर-ओईसीडी देशों से बाहर पहली बार, भारत के अलंग जहाज पुनर्चक्रण यार्ड यूरोपीय संघ द्वारा अनुमोदित सूची में शामिल होने की ओर अग्रसर"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348826",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348826"
+    }
+  },
+  {
+    "id": "pib-2348814",
+    "date": "2026-12-12",
+    "category": "Economy",
+    "title": {
+      "en": "केंद्रीय वित्त और कॉर्पोरेट कार्य मंत्री श्रीमती निर्मला सीतारमण ने सिक्किम के गंगटोक में सार्वजनिक क्षेत्र के बैंकों (पीएसबी) के प्रदर्शन पर समीक्षा बैठक की",
+      "hi": "केंद्रीय वित्त और कॉर्पोरेट कार्य मंत्री श्रीमती निर्मला सीतारमण ने सिक्किम के गंगटोक में सार्वजनिक क्षेत्र के बैंकों (पीएसबी) के प्रदर्शन पर समीक्षा बैठक की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348814",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348814"
+    }
+  },
+  {
+    "id": "pib-2348812",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "SIM binding directions to messaging app providers effective from 1.1.2027",
+      "hi": "SIM binding directions to messaging app providers effective from 1.1.2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348812",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348812"
+    }
+  },
+  {
+    "id": "pib-2348811",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "विधि एवं न्याय राज्य मंत्री श्री अर्जुन राम मेघवाल ने अहमदाबाद में आयकर अपीलीय न्यायाधिकरण की नई अत्याधुनिक इमारत का उद्घाटन किया",
+      "hi": "विधि एवं न्याय राज्य मंत्री श्री अर्जुन राम मेघवाल ने अहमदाबाद में आयकर अपीलीय न्यायाधिकरण की नई अत्याधुनिक इमारत का उद्घाटन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348811",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348811"
+    }
+  },
+  {
+    "id": "pib-2348810",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने आज पटना में बिहार पुलिस को राष्ट्रपति निशान (President’s Colour) प्रदान किया",
+      "hi": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने आज पटना में बिहार पुलिस को राष्ट्रपति निशान (President’s Colour) प्रदान किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348810",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348810"
+    }
+  },
+  {
+    "id": "pib-2348809",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah presents the President’s Colour to Bihar Police in Patna",
+      "hi": "Union Home Minister and Minister of Cooperation Shri Amit Shah presents the President’s Colour to Bihar Police in Patna"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348809",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348809"
+    }
+  },
+  {
+    "id": "pib-2348807",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "‘Kahani Bharat Ki – Gujarat Edition’ Opens to PMML",
+      "hi": "‘Kahani Bharat Ki – Gujarat Edition’ Opens to PMML"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348807",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348807"
+    }
+  },
+  {
+    "id": "pib-2348804",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "केन्द्रीय अल्पसंख्यक कार्य मंत्री श्री किरेन रिजिजू ने 815वें सालाना उर्स के दौरान सभी ज़ायरीनों को सुरक्षित और आरामदायक तीर्थयात्रा के लिए हार्दिक शुभकामनाएं दी हैं",
+      "hi": "केन्द्रीय अल्पसंख्यक कार्य मंत्री श्री किरेन रिजिजू ने 815वें सालाना उर्स के दौरान सभी ज़ायरीनों को सुरक्षित और आरामदायक तीर्थयात्रा के लिए हार्दिक शुभकामनाएं दी हैं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348804",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348804"
+    }
+  },
+  {
+    "id": "pib-2348803",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "मिट्टी के संरक्षण और टिकाऊ भूमि प्रबंधन को बढ़ावा देने के लिए 'सॉइलथॉन 2026' का आयोजन किया गया",
+      "hi": "मिट्टी के संरक्षण और टिकाऊ भूमि प्रबंधन को बढ़ावा देने के लिए 'सॉइलथॉन 2026' का आयोजन किया गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348803",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348803"
+    }
+  },
+  {
+    "id": "pib-2348791",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "एयर फोर्स अकादमी में संयुक्त ग्रेजुएशन परेड",
+      "hi": "एयर फोर्स अकादमी में संयुक्त ग्रेजुएशन परेड"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348791",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348791"
+    }
+  },
+  {
+    "id": "pib-2348782",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "India’s Alang Ship Recycling Yards Move Towards EU-Approved List, a First for non-OECD country",
+      "hi": "India’s Alang Ship Recycling Yards Move Towards EU-Approved List, a First for non-OECD country"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348782",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348782"
+    }
+  },
+  {
+    "id": "pib-2348781",
+    "date": "2026-12-12",
+    "category": "Culture",
+    "title": {
+      "en": "Kashi Tamil Sangamam celebrates India's spirit of unity and shared civilisational heritage: Raksha Mantri",
+      "hi": "Kashi Tamil Sangamam celebrates India's spirit of unity and shared civilisational heritage: Raksha Mantri"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348781",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348781"
+    }
+  },
+  {
+    "id": "pib-2348779",
+    "date": "2026-12-12",
+    "category": "Economy",
+    "title": {
+      "en": "Union Minister for Finance & Corporate Affairs Smt. Nirmala Sitharaman chairs meeting to review performance of Public Sector Banks (PSBs) in Gangtok, Sikkim",
+      "hi": "Union Minister for Finance & Corporate Affairs Smt. Nirmala Sitharaman chairs meeting to review performance of Public Sector Banks (PSBs) in Gangtok, Sikkim"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348779",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348779"
+    }
+  },
+  {
+    "id": "pib-2348778",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Union Minister of Minority Affairs Shri Kiren Rijiju extends warm greetings to all Zaireen for a safe, secure, and comfortable pilgrimage during the 815th Annual Urs",
+      "hi": "Union Minister of Minority Affairs Shri Kiren Rijiju extends warm greetings to all Zaireen for a safe, secure, and comfortable pilgrimage during the 815th Annual Urs"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348778",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348778"
+    }
+  },
+  {
+    "id": "pib-2348773",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Union Ministry of Health and Family Welfare celebrates India’s landmark achievement of lifting nearly 50 crore people out of poverty, highlight’s role of accessible and affordable healthcare",
+      "hi": "Union Ministry of Health and Family Welfare celebrates India’s landmark achievement of lifting nearly 50 crore people out of poverty, highlight’s role of accessible and affordable healthcare"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348773",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348773"
+    }
+  },
+  {
+    "id": "pib-2348767",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "आत्मनिर्भर भारत की दहाड़ : पूरी तरह से स्वदेशी एके-203 असॉल्ट राइफल 'शेर' रक्षा मंत्री को सौंपी गई",
+      "hi": "आत्मनिर्भर भारत की दहाड़ : पूरी तरह से स्वदेशी एके-203 असॉल्ट राइफल 'शेर' रक्षा मंत्री को सौंपी गई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348767",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348767"
+    }
+  },
+  {
+    "id": "pib-2348765",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "SOILATHON 2026 Organised to Promote Soil Conservation and Sustainable Land Management",
+      "hi": "SOILATHON 2026 Organised to Promote Soil Conservation and Sustainable Land Management"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348765",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348765"
+    }
+  },
+  {
+    "id": "pib-2348763",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Union Minister of State for Law and Justice Shri Arjun Ram Meghwal Inaugurates New State-of-the-Art Building of Income Tax Appellate Tribunal at Ahmedabad",
+      "hi": "Union Minister of State for Law and Justice Shri Arjun Ram Meghwal Inaugurates New State-of-the-Art Building of Income Tax Appellate Tribunal at Ahmedabad"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348763",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348763"
+    }
+  },
+  {
+    "id": "pib-2348762",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "भारत ने वैज्ञानिक प्रजनन और पशुपालन विकास को सुदृढ़ करने के उद्देश्य से भूटान को पांच उत्कृष्ट नस्ल के एलीट मिथुन बैल सौंपे",
+      "hi": "भारत ने वैज्ञानिक प्रजनन और पशुपालन विकास को सुदृढ़ करने के उद्देश्य से भूटान को पांच उत्कृष्ट नस्ल के एलीट मिथुन बैल सौंपे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348762",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348762"
+    }
+  },
+  {
+    "id": "pib-2348750",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Shri Shivraj Singh Chouhan Announces Major Development Initiatives for the Northeast from Shillong; ₹2,509.75 Crore to Be Spent on Housing and Road Projects",
+      "hi": "Shri Shivraj Singh Chouhan Announces Major Development Initiatives for the Northeast from Shillong; ₹2,509.75 Crore to Be Spent on Housing and Road Projects"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348750",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348750"
+    }
+  },
+  {
+    "id": "pib-2348747",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने यूएनडब्ल्यूटीओ द्वारा धोलावीरा को 'सर्वश्रेष्ठ पर्यटन गांव 2026' के रूप में मान्यता मिलने पर खुशी जताई",
+      "hi": "प्रधानमंत्री ने यूएनडब्ल्यूटीओ द्वारा धोलावीरा को 'सर्वश्रेष्ठ पर्यटन गांव 2026' के रूप में मान्यता मिलने पर खुशी जताई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348747",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348747"
+    }
+  },
+  {
+    "id": "pib-2348746",
+    "date": "2026-12-12",
+    "category": "Government Schemes",
+    "title": {
+      "en": "केंद्रीय मंत्री श्री शिवराज सिंह चौहान ने शिलांग से पूर्वोत्तर के लिए दी अनेक सौगातें; आवास और सड़क परियोजनाओं पर खर्च होंगे 2,509.75 करोड़ रुपए",
+      "hi": "केंद्रीय मंत्री श्री शिवराज सिंह चौहान ने शिलांग से पूर्वोत्तर के लिए दी अनेक सौगातें; आवास और सड़क परियोजनाओं पर खर्च होंगे 2,509.75 करोड़ रुपए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348746",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348746"
+    }
+  },
+  {
+    "id": "pib-2348742",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "COMBINED GRADUATION PARADE AT AIR FORCE ACADEMY (AFA)",
+      "hi": "COMBINED GRADUATION PARADE AT AIR FORCE ACADEMY (AFA)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348742",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348742"
+    }
+  },
+  {
+    "id": "pib-2348740",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Roar of Aatmanirbhar Bharat: ‘SHER’, first fully indigenous AK-203 assault rifle, handed over to Raksha Mantri",
+      "hi": "Roar of Aatmanirbhar Bharat: ‘SHER’, first fully indigenous AK-203 assault rifle, handed over to Raksha Mantri"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348740",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348740"
+    }
+  },
+  {
+    "id": "pib-2348737",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "एनएलएमसी द्वारा चेन्नई और प्रयागराज में अपनी 12 आवासीय संपत्तियों की ई-नीलामी सफलतापूर्वक पूरी की",
+      "hi": "एनएलएमसी द्वारा चेन्नई और प्रयागराज में अपनी 12 आवासीय संपत्तियों की ई-नीलामी सफलतापूर्वक पूरी की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348737",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348737"
+    }
+  },
+  {
+    "id": "pib-2348736",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "नई दिल्ली में बांध सुरक्षा पर राष्ट्रीय समिति (एनसीडीएस) की 13वीं बैठक संपन्न",
+      "hi": "नई दिल्ली में बांध सुरक्षा पर राष्ट्रीय समिति (एनसीडीएस) की 13वीं बैठक संपन्न"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348736",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348736"
+    }
+  },
+  {
+    "id": "pib-2348713",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister expresses happiness on Dholavira’s recognition as Best Tourism Village 2026 by UNWTO",
+      "hi": "Prime Minister expresses happiness on Dholavira’s recognition as Best Tourism Village 2026 by UNWTO"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348713",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348713"
+    }
+  },
+  {
+    "id": "pib-2348690",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "13th Meeting of the National Committee on Dam Safety (NCDS) held in New Delhi",
+      "hi": "13th Meeting of the National Committee on Dam Safety (NCDS) held in New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348690",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348690"
+    }
+  },
+  {
     "id": "pib-2348686",
     "date": "2026-12-12",
     "category": "National",
@@ -248,6 +1574,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-df344d9c335eedbeaab346b8",
+    "date": "2026-12-12",
+    "category": "Sports",
+    "title": {
+      "en": "Young athletes from J&K shine at 70th National School Games with three medals",
+      "hi": "Young athletes from J&K shine at 70th National School Games with three medals"
+    },
+    "summary": {
+      "en": "Official source excerpt: Young athletes from Jammu and Kashmir have brought laurels to the Union Territory by winning three medals at the 70th National School Games being held…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/young-athletes-from-jk-shine-at-70th-national-school-games-with-three-medals/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/young-athletes-from-jk-shine-at-70th-national-school-games-with-three-medals/"
+    }
+  },
+  {
+    "id": "air-en-ba62da60893d192317d5bd76",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "IGCC Celebrates Bharatiya Bhasha Diwas in Dhaka, Highlights India-Bangladesh Cultural Ties",
+      "hi": "IGCC Celebrates Bharatiya Bhasha Diwas in Dhaka, Highlights India-Bangladesh Cultural Ties"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Indira Gandhi Cultural Centre (IGCC), High Commission of India, Dhaka, celebrated Bharatiya Bhasha Diwas on December 11, commemorating the birth anniversary of legendary poet…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/igcc-celebrates-bharatiya-bhasha-diwas-in-dhaka-highlights-india-bangladesh-cultural-ties/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/igcc-celebrates-bharatiya-bhasha-diwas-in-dhaka-highlights-india-bangladesh-cultural-ties/"
+    }
+  },
+  {
     "id": "air-en-b5fd6462be04f3b1f91a137a",
     "date": "2026-12-12",
     "category": "National",
@@ -271,6 +1649,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/8th-khelo-india-youth-games-begin-in-hyderabad/"
+    }
+  },
+  {
+    "id": "air-en-b14671098d00478883f6520d",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "President Murmu gives assent to Delimitation Bills, linked to women’s reservation",
+      "hi": "President Murmu gives assent to Delimitation Bills, linked to women’s reservation"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu has given her assent to three acts linked to Delimitation and Women’s Reservation.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-murmu-gives-assent-to-delimitation-bills-linked-to-womens-reservation/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-murmu-gives-assent-to-delimitation-bills-linked-to-womens-reservation/"
     }
   },
   {
@@ -300,6 +1704,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-9df439a0e107907243492363",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "India lifted nearly 50 cr citizens out of poverty over last 12 years , says J P Nadda",
+      "hi": "India lifted nearly 50 cr citizens out of poverty over last 12 years , says J P Nadda"
+    },
+    "summary": {
+      "en": "Official source excerpt: Nadda said that India has lifted nearly 50 crore citizens out of poverty over the last 12 years is a historic milestone driven by cooperative…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-lifted-nearly-50-cr-citizens-out-of-poverty-over-last-12-years-says-j-p-nadda/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-lifted-nearly-50-cr-citizens-out-of-poverty-over-last-12-years-says-j-p-nadda/"
+    }
+  },
+  {
     "id": "air-en-9dbea65674e50bbcb2997a9d",
     "date": "2026-12-12",
     "category": "National",
@@ -323,6 +1753,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/russian-president-agrees-to-ceasefire-in-ukraine-during-new-year-orthodox-christmas-holidays/"
+    }
+  },
+  {
+    "id": "air-en-927be5d9b0cc30c18c57ba1f",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Powerful explosion at Serbian defence industry facility; 7 killed, over 1300 injured",
+      "hi": "Powerful explosion at Serbian defence industry facility; 7 killed, over 1300 injured"
+    },
+    "summary": {
+      "en": "Official source excerpt: A massive blast at a Serbian explosives factory has killed seven people and injured more than 1,300.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/powerful-explosion-at-serbian-defence-industry-facility-injures-atleast-300-people/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/powerful-explosion-at-serbian-defence-industry-facility-injures-atleast-300-people/"
     }
   },
   {
@@ -378,6 +1834,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-62aaa3d5ebe934547e751724",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Miami: PM Modi to participate in G20 Leaders’ Summit on invitation of President Trump",
+      "hi": "Miami: PM Modi to participate in G20 Leaders’ Summit on invitation of President Trump"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi will arrive in the beach city of Miami in the United States on the intervening night of 13th and 14th December…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/miami-pm-modi-to-participate-in-g20-leaders-summit-on-invitation-of-president-trump/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/miami-pm-modi-to-participate-in-g20-leaders-summit-on-invitation-of-president-trump/"
+    }
+  },
+  {
     "id": "air-en-4e05768c79fc6fc696b59536",
     "date": "2026-12-12",
     "category": "National",
@@ -430,6 +1912,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-2bfc1842b8ef813aa3dd3d9d",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "BWF World Tour Finals: Lakshya Sen to face Denmark’s Anders Antonsen in semifinals",
+      "hi": "BWF World Tour Finals: Lakshya Sen to face Denmark’s Anders Antonsen in semifinals"
+    },
+    "summary": {
+      "en": "Official source excerpt: India’s Lakshya Sen will be up against Denmark’s Anders Antonsen in the semifinals of the BWF World Tour Finals 2026, this afternoon.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bwf-world-tour-finals-lakshya-sen-to-face-denmarks-anders-antonsen-in-semifinals/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bwf-world-tour-finals-lakshya-sen-to-face-denmarks-anders-antonsen-in-semifinals/"
+    }
+  },
+  {
     "id": "air-en-22d65a3529b82831bfc64ea1",
     "date": "2026-12-12",
     "category": "International",
@@ -453,6 +1961,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/us-government-raises-minimum-salary-requirements-for-h1b-visa-workers/"
+    }
+  },
+  {
+    "id": "air-en-168473ee4a3101972922eb09",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "KTS 5.0 concludes with literary exchanges between Tamil and Sanskrit",
+      "hi": "KTS 5.0 concludes with literary exchanges between Tamil and Sanskrit"
+    },
+    "summary": {
+      "en": "Official source excerpt: The 15-day Kashi Tamil Sangamam 5.0 concluded at Namo Ghat in Varanasi today, with Defence Minister Rajnath Singh attending the valedictory ceremony as the Chief…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/kts-5-0-concludes-with-literary-exchanges-between-tamil-and-sanskrit/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/kts-5-0-concludes-with-literary-exchanges-between-tamil-and-sanskrit/"
     }
   },
   {
