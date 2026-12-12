@@ -83,7 +83,7 @@ export function AdminAppReleaseControl({demoMode=false}:{demoMode?:boolean}){
   }catch{setData(null);setChecked(checklist.map(()=>false));setError('The candidate changed, expired or could not be reverified. Refresh and review the current build before release.');}
   finally{window.clearTimeout(timer);setOpening(false);}
  }
- const [workspace,setWorkspace]=useState<'builds'|'readiness'|'approval'>('builds');
+ const [workspace,setWorkspace]=useState<'builds'|'readiness'|'approval'>(()=>{const v=new URLSearchParams(window.location.search).get('sub');return ["builds","readiness","approval"].includes(v||'')?v as 'builds'|'readiness'|'approval':'builds';});
  const link='inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700 hover:bg-blue-50';
  return <section className="min-w-0 space-y-2" aria-label="Mobile app release control">
   <header className="border border-blue-200 bg-white p-4 sm:p-5">
