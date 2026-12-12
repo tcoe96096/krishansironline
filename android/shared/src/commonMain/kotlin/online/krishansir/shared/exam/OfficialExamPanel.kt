@@ -161,6 +161,8 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
 
 private fun matchesTest(test:TestItem, filter:String):Boolean {
     if(filter=="all") return true
+    if(filter.startsWith("class-")) return test.audience=="school" &&
+        test.classLevel.toString()==filter.removePrefix("class-")
     if(filter=="school" || filter=="competitive") return test.audience==filter
     if(test.audience!="competitive") return false
     fun normalized(value:String)=value.lowercase().filter { it.isLetterOrDigit() }
