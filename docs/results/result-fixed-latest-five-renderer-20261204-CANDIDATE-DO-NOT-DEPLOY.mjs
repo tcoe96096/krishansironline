@@ -149,9 +149,21 @@ async function renderFixedLatestFive(snapshot,design,{PDFDocument,latinFont,hind
   // Public credential is optional and must be bound to this exact issued artifact by the trusted server.
   const matrix=QRCode?.create(verificationUrl??'https://krishansir.online/results/',{errorCorrectionLevel:'M'})?.modules;
   if(!matrix||!Number.isInteger(matrix.size)||matrix.size<21||matrix.size>177||matrix.data?.length!==matrix.size*matrix.size)throw Error('QR encoder unavailable');
-  const qsize=108*Math.min(sx,sy),cell=qsize/(matrix.size+8),qx=296*sx,qy=1252*sy;
-  doc.rect(qx,qy,qsize,qsize).fill('#ffffff');
-  for(let r=0;r<matrix.size;r++)for(let c=0;c<matrix.size;c++)if(matrix.data[r*matrix.size+c])doc.rect(qx+(c+4)*cell,qy+(r+4)*cell,cell,cell).fill('#000000');
+  // Public URLs contain a long unique token. Give the QR a larger square in
+  // its existing footer slot, preserve a four-module white quiet zone, and
+  // embed a lossless integer-module PNG to avoid PDF viewer raster seams.
+  if(verificationUrl){
+   const qsize=144*Math.min(sx,sy),qx=278*sx,qy=1233*sy;
+   const qr=await QRCode.toDataURL(verificationUrl,{errorCorrectionLevel:'M',margin:4,scale:12,color:{dark:'#000000ff',light:'#ffffffff'}});
+   if(typeof qr!=='string'||!qr.startsWith('data:image/png;base64,'))throw Error('QR image unavailable');
+   doc.image(qr,qx,qy,{width:qsize,height:qsize});
+   // Digital PDF readers can also open the same verification URL directly.
+   doc.link(qx,qy,qsize,qsize,verificationUrl);
+  }else{
+   const qsize=108*Math.min(sx,sy),cell=qsize/(matrix.size+8),qx=296*sx,qy=1252*sy;
+   doc.rect(qx,qy,qsize,qsize).fill('#ffffff');
+   for(let r=0;r<matrix.size;r++)for(let c=0;c<matrix.size;c++)if(matrix.data[r*matrix.size+c])doc.rect(qx+(c+4)*cell,qy+(r+4)*cell,cell,cell).fill('#000000');
+  }
   field(verificationUrl?'Scan to verify':'Private results',446,1309,123,17);
   field(verificationUrl?'No login needed':'Login required',446,1330,123,15);
   // Real verification requires a separate server-issued version and release check.
