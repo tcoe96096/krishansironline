@@ -56,6 +56,7 @@ import online.krishansir.shared.exam.OfficialExamPanel
 import online.krishansir.shared.auth.VerifiedStudentSession
 import online.krishansir.shared.results.StudentResultClient
 import online.krishansir.shared.results.ResultDashboard
+import online.krishansir.shared.results.StudentPerformanceDashboard
 import online.krishansir.shared.results.ResultPdfRenderer
 import online.krishansir.shared.results.NativePdfRasterizer
 import online.krishansir.shared.results.NativePdfExporter
@@ -551,6 +552,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         OutlinedButton(onClick = { navigate(Destination.STUDY) }, modifier = Modifier.fillMaxWidth()) { Text("Browse public study material") }
                                     }
                                     if(verifiedStudent) StudentReadingDashboard(catalog, studyPages)
+                                    if(verifiedStudent) StudentPerformanceDashboard(studentSession,resultsFactory) { navigate(Destination.RESULTS) }
                                     if(verifiedStudent) DashboardOverview(
                                         student = page == Destination.STUDENT,
                                         openStudy = { navigate(Destination.STUDY) },

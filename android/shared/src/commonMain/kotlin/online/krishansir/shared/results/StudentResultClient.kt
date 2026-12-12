@@ -17,7 +17,8 @@ import online.krishansir.shared.auth.TeacherAccessContract
 
 internal data class ResultAttempt(val id: String, val testId: String, val status: String,
     val startedAt: String, val score: Double?, val total: Double?,
-    val category: String? = null, val title: String? = null)
+    val category: String? = null, val title: String? = null,
+    val audience: String? = null, val subject: String? = null, val titleHi: String? = null)
 internal sealed interface ResultResponse<out T> {
     data class Ok<T>(val value: T) : ResultResponse<T>
     data object Unavailable : ResultResponse<Nothing>
@@ -52,7 +53,7 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
         check(offset in 0..100000)
         val response = client.get(config.projectUrl + "/rest/v1/test_attempts") {
             auth()
-            parameter("select","id,student_id,test_id,status,started_at,score,total_marks,tests!test_attempts_test_id_fkey(audience_type,class_level,target_exam,title)")
+            parameter("select","id,student_id,test_id,status,started_at,score,total_marks,tests!test_attempts_test_id_fkey(audience_type,class_level,target_exam,title,subject)")
             parameter("student_id","eq."+session.userId)
             parameter("order","started_at.desc,id.asc")
             parameter("limit",50)
@@ -87,7 +88,8 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
             fun name(lang: String) = (names?.get(lang) as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull?.trim()?.takeIf { it.isNotBlank() && it.length <= 1000 }
             val title = name("en") ?: name("hi")
             ResultAttempt(id,text("test_id"),status,text("started_at"),
-                if(validScore) score else null,if(validScore) total else null,category,title)
+                if(validScore) score else null,if(validScore) total else null,category,title,
+                metadata("audience_type")?.takeIf { it in setOf("school","competitive") },metadata("subject"),name("hi"))
         }
         check(list.map { it.id }.distinct().size == list.size)
         list

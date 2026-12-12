@@ -78,7 +78,8 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
         is ResultResponse.Ok -> {
             if(result.value.isEmpty()) Text(ksolText("No results on this page.", "इस पृष्ठ पर परिणाम नहीं हैं।"))
             Text(ksolText("Results by examination category", "परीक्षा श्रेणीवार परिणाम"), style = MaterialTheme.typography.titleMedium)
-            val groups = result.value.groupBy { it.category?.trim()?.lowercase() ?: "unknown:"+it.testId }
+            PerformanceSummary(result.value,latest=false)
+            val groups = result.value.groupBy { it.categoryKey() }
             if (groups.size > 1) {
                 var expanded by remember { mutableStateOf(false) }
                 Box {
@@ -99,7 +100,7 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
                 group.forEach { attempt ->
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(attempt.title ?: attempt.testId, style = MaterialTheme.typography.titleMedium)
+                        Text(ksolText(attempt.title ?: attempt.titleHi ?: attempt.testId,attempt.titleHi ?: attempt.title ?: attempt.testId), style = MaterialTheme.typography.titleMedium)
                         Text(attempt.startedAt, style = MaterialTheme.typography.bodySmall)
                         Text(when(attempt.status) {
                             "submitted" -> ksolText("Submitted","जमा हुआ")
