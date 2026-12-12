@@ -165,7 +165,7 @@ export const AdminStudentManagement: React.FC = () => {
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
-  const [workspace,setWorkspace]=useState<'directory'|'analytics'|'class'|'registration'|'whatsapp'|'governance'|'trash'>('directory');
+  const [workspace,setWorkspace]=useState<'directory'|'analytics'|'class'|'registration'|'whatsapp'|'governance'|'trash'>(()=>{const v=new URLSearchParams(window.location.search).get('sub');return ["directory","analytics","class","registration","whatsapp","governance","trash"].includes(v||'')?v as 'directory'|'analytics'|'class'|'registration'|'whatsapp'|'governance'|'trash':'directory';});
   const [classFilter, setClassFilter] = useState('all');
   const [categoryFilter,setCategoryFilter]=useState('all');
   const [examFilter,setExamFilter]=useState('all');
