@@ -2,6 +2,32 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "air-en-30572040aad7ef5a637b0456",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "PM Modi reaches Toronto on second leg of four-nation visit",
+      "hi": "PM Modi reaches Toronto on second leg of four-nation visit"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has reached Toronto in Canada on the second leg of his four-nation visit.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-reaches-toronto-on-second-leg-of-four-nation-visit/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-reaches-toronto-on-second-leg-of-four-nation-visit/"
+    }
+  },
+  {
     "id": "rbi-en-f34b083d556c533c4889204b",
     "date": "2026-12-11",
     "category": "Economy",
