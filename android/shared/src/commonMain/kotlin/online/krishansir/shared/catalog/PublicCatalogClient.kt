@@ -100,6 +100,19 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
             test(row)?.takeIf { it.id == id }
         }
     }
+    /** Public learning feed, no authorization headers or private records. */
+    suspend fun politicalScienceResource(file: String): String? {
+        if (file != "index.json" && !Regex("^unit-(10|[1-9])-[a-f0-9]{64}\\.json$").matches(file)) return null
+        val max = if (file == "index.json") 32768 else 800000
+        return try {
+            val response = client.get("https://krishansir.online/mobile-data/competitive/political-science/" + file)
+            if (!response.status.isSuccess()) return null
+            val bytes = response.bodyAsChannel().readRemaining(max.toLong() + 1L).readByteArray()
+            if (bytes.size > max) null else bytes.decodeToString()
+        } catch (e: CancellationException) { throw e }
+          catch (_: Exception) { null }
+    }
+
     suspend fun examNotices(examId: String): ExamNoticeFeed? {
         val key = if (examId.startsWith("ugc-net")) "ugc-net" else examId
         val hosts = when (key) {

@@ -1,3 +1,5 @@
 # Native UGC NET Political Science study resources
 
-The ten unit JSON files are derived without rewriting from the public website's `src/components/CompetitiveExamPage.tsx` politicalTheoryChapters array at main commit 5b39a71383c2c146a295a134329689f6c72c30da. 115 chapters; bilingual sections, questions, answers and references. The app reads one unit at a time. This is a bundled snapshot, not a live synchronization channel; refresh the files from the reviewed website source for future builds. The existing live published teacher notes API remains separate.
+The ten bundled unit JSON files are a reviewed snapshot of the public website's politicalTheoryChapters array (115 bilingual chapters, sections, practice questions, answers and references).
+
+The production website Pages workflow now exports a read-only manifest and content-versioned unit JSON files under /mobile-data/competitive/political-science/. Native readers fetch the index on entry or manual refresh and fetch one unit at a time. On unavailable or invalid data, the reader uses the bundled edition, explicitly labelled offline. The existing live teacher-published notes API remains separate. No personal data, database changes or new secrets are required. Production deployment and device validation must be checked separately.

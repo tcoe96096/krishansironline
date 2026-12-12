@@ -120,7 +120,7 @@ internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCata
         }
         key(detail.id, section) {
             if (section == "notes") {
-                if (detail.id == "ugc-net-political-science") NativePoliticalScienceNotes(hindi)
+                if (detail.id == "ugc-net-political-science") NativePoliticalScienceNotes(hindi, catalog)
                 PublishedCompetitiveNotes(catalog, detail.id, hindi)
             }
             if (section == "updates") NativeExamNotices(catalog, detail.id, hindi)
