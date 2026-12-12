@@ -3,6 +3,7 @@ const endpoint='https://vsqwlkqqsxcehvdsdbna.supabase.co/functions/v1/ksol-resul
 const token=location.hash.slice(1);
 const validToken=/^[a-f0-9]{64}$/.test(token);
 const $=id=>document.getElementById(id);
+if(validToken&&$('private-report-link'))$('private-report-link').href='https://krishansir.online/results/#report-'+token;
 const status=(message,kind='neutral')=>{$('status').textContent=message;$('status').dataset.kind=kind;};
 const setBusy=busy=>{$('retry').disabled=busy;};
 const validText=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
