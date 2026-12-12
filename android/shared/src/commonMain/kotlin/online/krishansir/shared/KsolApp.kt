@@ -68,7 +68,7 @@ private enum class Destination(val label: String, val description: String) {
     STUDY("Study", "Study material, NCERT, PPT and PDF"),
     TESTS("Tests", "School and competitive examinations"),
     CURRENT("Updates", "Current affairs and general awareness"),
-    PROFILE("Profile", "Student and teacher accounts"),
+    PROFILE("Profile", "Student account and learning progress"),
     SETTINGS("Settings", "Manage appearance, notifications and app updates"),
     STUDENT("Student portal", "Student dashboard and learning progress"),
     TEACHER("Teacher portal", "Teacher dashboard and assigned classes"),
@@ -390,7 +390,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     openTests = { focusedTestId = null; testFilter = "all"; navigate(Destination.TESTS) },
                                     openTest = { id -> focusedTestId = id; testFilter = "all"; navigate(Destination.TESTS) })
                                 HomeShowcase(catalog, studyPages, openStudy = { navigate(Destination.STUDY) }, openNews = { navigate(Destination.CURRENT) }, newsArchive = currentAffairs)
-                                SignatureHome(availableWidth, navigate, connected = catalog != null)
+                                SignatureHome(availableWidth, navigate, connected = catalog != null, catalog = catalog, studyPages = studyPages,
+                                    openTest = { id -> focusedTestId = id; testFilter = "all"; navigate(Destination.TESTS) })
                             } else {
                                 if (page !in tabs) TextButton(onClick = { navigate(parentDestination(page)) }) { Text("‹ Back") }
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -473,7 +474,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.CLASSES) {
                                     SchoolClassDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.COMPETITIVE) {
-                                    CompetitiveDirectory(competitiveQuery) { examId -> focusedTestId = null; testFilter = examId; selected = Destination.TESTS.name }
+                                    CompetitiveDirectory(competitiveQuery, catalog) { examId -> focusedTestId = null; testFilter = examId; selected = Destination.TESTS.name }
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory()
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
@@ -632,17 +633,22 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
 
 
 @Composable
-private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate: (Destination) -> Unit, connected: Boolean) {
+private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate: (Destination) -> Unit, connected: Boolean,
+    catalog: PublicCatalogClient?, studyPages: StudyPageClient?, openTest: (String) -> Unit) {
     var search by rememberSaveable { mutableStateOf("") }
     val scheme = MaterialTheme.colorScheme
     Text("Explore KSOL", style = MaterialTheme.typography.titleLarge)
     OutlinedTextField(
         value = search, onValueChange = { search = it },
         modifier = Modifier.fillMaxWidth(),
-        singleLine = true, label = { Text("Find a learning module") },
+        singleLine = true, label = { Text("Search tests, subjects and chapters") },
         shape = MaterialTheme.shapes.medium,
         trailingIcon = { if (search.isNotEmpty()) TextButton(onClick = { search = "" }) { Text("Clear") } }
     )
+    if (search.isNotBlank()) {
+        NativeLearningSearch(search, catalog, studyPages, openTest)
+        return
+    }
     Surface(color = scheme.primaryContainer, contentColor = scheme.onPrimaryContainer,
         shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(KsolSpace.md), verticalAlignment = Alignment.CenterVertically) {

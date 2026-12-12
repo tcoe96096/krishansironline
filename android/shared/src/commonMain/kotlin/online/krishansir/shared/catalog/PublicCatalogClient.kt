@@ -24,6 +24,9 @@ internal sealed interface CatalogResult<out T> {
     data object Unavailable : CatalogResult<Nothing>
 }
 
+internal data class PublishedExam(val id: String, val label: String)
+internal data class PublishedExamNote(val id: String, val subject: String, val chapter: String, val title: String, val notes: String)
+
 internal data class HomeNotice(val id: String, val title: String, val titleHi: String, val details: String, val detailsHi: String,
     val category: String, val pinned: Boolean, val link: String?)
 
@@ -95,6 +98,27 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
             test(row)?.takeIf { it.id == id }
         }
     }
+    suspend fun competitiveExams(offset: Int = 0): CatalogResult<PublishedExam> =
+        fetch("teacher_exam_master", "scope_key,label,active", mapOf("active" to "eq.true", "order" to "label.asc,scope_key.asc"),
+            offset, 50) { row ->
+            if (row.flag("active") != true) return@fetch null
+            val key = row.text("scope_key")?.takeIf { Regex("^exam:[a-z0-9][a-z0-9-]{0,62}$").matches(it) } ?: return@fetch null
+            PublishedExam(key.removePrefix("exam:"), row.text("label") ?: return@fetch null)
+        }
+
+    suspend fun competitiveNotes(examId: String, offset: Int = 0): CatalogResult<PublishedExamNote> {
+        if (!Regex("^[a-z0-9][a-z0-9-]{0,62}$").matches(examId)) return CatalogResult.Unavailable
+        return fetch("teacher_competitive_notes", "review_id,subject,chapter,title,notes,published,exam_id",
+            mapOf("exam_id" to "eq.$examId", "published" to "eq.true", "order" to "created_at.desc,review_id.desc"),
+            offset, 10) { row ->
+            if (row.flag("published") != true || row.text("exam_id") != examId) return@fetch null
+            val notes = (row["notes"] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull
+                ?.takeIf { it.isNotBlank() && it.length <= 45000 } ?: return@fetch null
+            PublishedExamNote(row.text("review_id") ?: return@fetch null, row.text("subject") ?: return@fetch null,
+                row.text("chapter") ?: return@fetch null, row.text("title") ?: return@fetch null, notes)
+        }
+    }
+
     private suspend fun <T> fetch(table: String, columns: String, filters: Map<String,String>, offset: Int, limit: Int,
         parse: (JsonObject) -> T?): CatalogResult<T> {
         require(offset in 0..100000 && limit in 1..50)

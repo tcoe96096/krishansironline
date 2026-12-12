@@ -8,6 +8,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import online.krishansir.shared.catalog.*
 
 private data class ExamDirectoryEntry(val id:String,val title:String,val hindi:String,val topics:String,val topicsHindi:String)
 private val examDirectory = listOf(
@@ -48,32 +50,66 @@ internal fun SchoolClassDirectory(openStudy:(String)->Unit) {
 }
 
 @Composable
-internal fun CompetitiveDirectory(initialQuery: String = "", openTests: (String) -> Unit = {}) {
+internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCatalogClient? = null, openTests: (String) -> Unit = {}) {
     var hindi by remember { mutableStateOf(false) }
     var query by remember(initialQuery) { mutableStateOf(initialQuery) }
     var selected by remember { mutableStateOf<ExamDirectoryEntry?>(null) }
+    var published by remember(catalog) { mutableStateOf<List<PublishedExam>?>(null) }
+    var failed by remember(catalog) { mutableStateOf(false) }
+    var retry by remember(catalog) { mutableStateOf(0) }
+    LaunchedEffect(catalog, retry) {
+        val api = catalog ?: return@LaunchedEffect
+        while (true) {
+            val rows = mutableListOf<PublishedExam>()
+            var complete = false
+            for (offset in 0..500 step 50) {
+                when (val result = api.competitiveExams(offset)) {
+                    CatalogResult.Unavailable -> break
+                    is CatalogResult.Loaded -> {
+                        rows.addAll(result.items)
+                        if (result.items.size < 50) { complete = true; break }
+                    }
+                }
+            }
+            published = if (complete) rows.distinctBy { it.id } else null
+            failed = !complete
+            delay(120000L)
+        }
+    }
+    val live = published
+    if (catalog == null || failed) {
+        Text("Published examination catalogue unavailable.", color = MaterialTheme.colorScheme.error)
+        if (catalog != null) TextButton(onClick = { retry++ }) { Text("Retry") }
+        return
+    }
+    if (live == null) { CircularProgressIndicator(); return }
+    val available = live.map { item ->
+        val known = examDirectory.firstOrNull { it.id == item.id }
+        ExamDirectoryEntry(item.id, item.label, known?.hindi ?: item.label, known?.topics.orEmpty(), known?.topicsHindi.orEmpty())
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(!hindi, { hindi = false }, label = { Text("English") })
         FilterChip(hindi, { hindi = true }, label = { Text("हिंदी") })
     }
-    val detail = selected
+    val detail = selected?.let { item -> available.firstOrNull { it.id == item.id } }
     if (detail != null) {
         TextButton(onClick = { selected = null }) { Text(if (hindi) "‹ सभी परीक्षाएँ" else "‹ All exams") }
         ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(if(hindi) detail.hindi else detail.title, style = MaterialTheme.typography.titleMedium)
-                Text(if(hindi) "पाठ्यक्रम" else "Syllabus", style = MaterialTheme.typography.labelLarge)
-                Text(if(hindi) detail.topicsHindi else detail.topics, style = MaterialTheme.typography.bodySmall)
+                Text(if(hindi) "तैयारी की रूपरेखा" else "Preparation overview", style = MaterialTheme.typography.labelLarge)
+                Text((if(hindi) detail.topicsHindi else detail.topics).ifBlank { if(hindi) "रूपरेखा अभी प्रकाशित नहीं है।" else "Overview not available." }, style = MaterialTheme.typography.bodySmall)
                 Button(onClick = { openTests(detail.id) }, modifier = Modifier.fillMaxWidth()) {
                     Text(if(hindi) "ऑनलाइन टेस्ट" else "Online tests")
                 }
             }
         }
+        key(detail.id) { PublishedCompetitiveNotes(catalog, detail.id, hindi) }
         return
     }
     OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true,
         label = { Text(if(hindi) "परीक्षा खोजें" else "Search exam") })
-    val entries = examDirectory.filter { it.title.contains(query,true) || it.hindi.contains(query,true) || it.topics.contains(query,true) || it.topicsHindi.contains(query,true) || it.id.contains(query,true) }
+    val entries = available.filter { it.title.contains(query,true) || it.hindi.contains(query,true) || it.topics.contains(query,true) || it.topicsHindi.contains(query,true) || it.id.contains(query,true) }
     if(entries.isEmpty()) Text(if(hindi) "कोई परीक्षा नहीं मिली।" else "No matching exams.")
     entries.chunked(2).forEach { pair ->
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -113,4 +149,44 @@ internal fun WebsiteInformation(about:Boolean) {
     Text(if(about) "Our educational platform" else "How can we help?", style = MaterialTheme.typography.titleLarge)
     Text(if(about) "Read the latest educator profile, vision, mission, facilities, achievements and academic team on the official website." else "Use the official support page for technical help, exam and result assistance, feedback, grievances and accessibility.")
     WebsiteResourceLink(if(about) "About KSOL · official website" else "Help centre · official website", if(about) "https://krishansir.online/about/" else "https://krishansir.online/support/")
+}
+
+@Composable
+private fun PublishedCompetitiveNotes(catalog: PublicCatalogClient?, examId: String, hindi: Boolean) {
+    if (catalog == null) return
+    var offset by remember(examId) { mutableStateOf(0) }
+    var retry by remember(examId) { mutableStateOf(0) }
+    var result by remember(examId, offset, retry) { mutableStateOf<CatalogResult<PublishedExamNote>?>(null) }
+    LaunchedEffect(catalog, examId, offset, retry) {
+        result = catalog.competitiveNotes(examId, offset)
+    }
+    Text(if (hindi) "प्रकाशित अध्यायवार नोट्स" else "Published chapter-wise notes", style = MaterialTheme.typography.titleMedium)
+    when (val loaded = result) {
+        null -> CircularProgressIndicator()
+        CatalogResult.Unavailable -> {
+            Text(if (hindi) "नोट्स अभी उपलब्ध नहीं हैं।" else "Notes could not be loaded.")
+            TextButton(onClick = { retry++ }) { Text(if (hindi) "पुनः प्रयास" else "Retry") }
+        }
+        is CatalogResult.Loaded -> {
+            if (loaded.items.isEmpty()) Text(if (hindi) "इस पृष्ठ पर प्रकाशित नोट्स नहीं हैं।" else "No published notes on this page.")
+            loaded.items.forEach { note ->
+                key(note.id) {
+                    var expanded by remember { mutableStateOf(false) }
+                    OutlinedCard(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                            Text(note.title, style = MaterialTheme.typography.titleMedium)
+                            Text(note.subject + " · " + note.chapter, style = MaterialTheme.typography.labelMedium)
+                            if (expanded) Text(note.notes, style = MaterialTheme.typography.bodyMedium)
+                            Text(if (expanded) "−" else "+", color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(enabled = offset > 0, onClick = { offset -= 10 }) { Text(if (hindi) "पिछला" else "Previous") }
+                TextButton(enabled = loaded.items.size == 10 && offset < 99990, onClick = { offset += 10 }) { Text(if (hindi) "अगला" else "Next") }
+                TextButton(onClick = { retry++ }) { Text(if (hindi) "रिफ्रेश" else "Refresh") }
+            }
+        }
+    }
 }
