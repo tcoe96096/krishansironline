@@ -24,7 +24,7 @@ export const AdminTestResults: React.FC<{ demoMode?: boolean }> = ({ demoMode = 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
-  const [workspace,setWorkspace]=useState<'results'|'design'>('results');
+  const [workspace,setWorkspace]=useState<'results'|'design'>(()=>{const v=new URLSearchParams(window.location.search).get('sub');return ["results","design"].includes(v||'')&&(v!=='design'||isResultTemplateEnabled())?v as 'results'|'design':'results';});
   const [status, setStatus] = useState('all');
   const [now,setNow] = useState(Date.now);
   useEffect(()=>{const timer=window.setInterval(()=>setNow(Date.now()),15000);return()=>window.clearInterval(timer);},[]);
