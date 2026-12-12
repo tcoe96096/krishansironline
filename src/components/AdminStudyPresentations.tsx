@@ -11,7 +11,7 @@ export function AdminStudyPresentations({demoMode=false}:{demoMode?:boolean}){
   const {isAdmin,adminLoading,user}=useAuth();
   const [items,setItems]=useState<Presentation[]>([]),[details,setDetails]=useState(blank),[file,setFile]=useState<File|null>(null),[fileKey,setFileKey]=useState(0),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[error,setError]=useState(''),[preview,setPreview]=useState<Presentation|null>(null),[editing,setEditing]=useState<string|null>(null);
   const [documentsAvailable,setDocumentsAvailable]=useState(false);
-  const [workspace,setWorkspace]=useState<'library'|'upload'|'queue'|'permissions'>('library');
+  const [workspace,setWorkspace]=useState<'library'|'upload'|'queue'|'permissions'>(()=>{const v=new URLSearchParams(window.location.search).get('sub');return ["library","upload","queue","permissions"].includes(v||'')?v as 'library'|'upload'|'queue'|'permissions':'library';});
   const [importedSource,setImportedSource]=useState(false);
   const [customSubject,setCustomSubject]=useState(false);
   const subjectOptions=[...new Set([...PPT_SUBJECTS,...items.map(p=>p.subject)])].sort((a,b)=>a.localeCompare(b));
