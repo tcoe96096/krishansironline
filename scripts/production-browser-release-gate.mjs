@@ -72,7 +72,7 @@ try{
  if(artifact){
   // Render a synthetic 90-question review without connecting to a student account.
   const {build}=await import('esbuild');
-  const bundle=await build({entryPoints:['src/lib/completeTestReviewPdf.ts'],bundle:true,write:false,format:'iife',globalName:'KSOLPdfSmoke',platform:'browser',plugins:[{
+  const bundle=await build({entryPoints:['src/lib/completeTestReviewPdf.ts'],bundle:true,write:false,format:'iife',globalName:'KSOLPdfSmoke',platform:'browser',define:{'import.meta.env.BASE_URL':JSON.stringify('/')},plugins:[{
    name:'mock-published-branding',setup(b){
     b.onResolve({filter:/siteConfigService$/},()=>({path:'branding',namespace:'pdf-smoke'}));
     b.onLoad({filter:/.*/,namespace:'pdf-smoke'},()=>({loader:'js',contents:"export async function getPublishedWebsiteConfig(){return {header:{contactAddressEn:'Fatehabad, Haryana - 125050',contactAddressHi:'फतेहाबाद, हरियाणा - 125050',contactEmail:'test@example.invalid'}};} export function resolveSiteLogo(){return 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2296%22%3E%3Ccircle cx=%2248%22 cy=%2248%22 r=%2244%22 fill=%22%234338ca%22/%3E%3C/svg%3E';}"}));
@@ -94,13 +94,13 @@ try{
     CanvasRenderingContext2D.prototype.fillText=function(value,x,y,...rest){texts.push({value:String(value),x,y});return original.call(this,value,x,y,...rest);};
     let blob;try{blob=await generateCompleteTestPdf(validateCompleteReview(fixture,fixture.attempt_id,fixture.student_id),'hi',(done,total)=>progress.push([done,total]));}finally{CanvasRenderingContext2D.prototype.fillText=original;}
     const ascii=new TextDecoder('latin1').decode(await blob.arrayBuffer()),pages=Number(ascii.match(/\/Type \/Pages \/Count (\d+)/)?.[1]),xref=Number(ascii.match(/startxref\n(\d+)\n%%EOF/)?.[1]);
-    const headings=texts.map(t=>t.value).filter(v=>/^Q\d+  ·  (सही|गलत|अनुत्तरित)$/.test(v));
+    const headings=texts.map(t=>t.value).filter(v=>/^Q\d+\s+·\s+(सही|गलत|अनुत्तरित)$/.test(v));
     const xrefLines=ascii.slice(xref).split('\n'),entries=Number(xrefLines[1]?.split(' ')[1]);let xrefValid=xrefLines[0]==='xref'&&entries===3+pages*3;
     for(let id=1;xrefValid&&id<entries;id++){const offset=Number(xrefLines[id+2]?.slice(0,10));xrefValid=ascii.slice(offset,offset+String(id).length+6)===id+' 0 obj';}
-    return {mime:blob.type,header:ascii.startsWith('%PDF-1.4'),pages,xrefValid,headings:headings.length,uniqueHeadings:new Set(headings).size,correct:headings.filter(v=>v.endsWith('सही')).length,wrong:headings.filter(v=>v.endsWith('गलत')).length,skipped:headings.filter(v=>v.endsWith('अनुत्तरित')).length,footers:texts.filter(t=>t.value==='KRISHANSIR.ONLINE  •  FREE ONLINE EDUCATION').length,continuations:texts.filter(t=>/^Q42 · जारी$/.test(t.value)).length,coordinates:texts.every(t=>Number.isFinite(t.x)&&Number.isFinite(t.y)&&t.x>=0&&t.x<=1240&&t.y>=0&&t.y<=1754),lastProgress:progress.at(-1),rejectedForeign,rejectedMalformed,cancelled};
+    return {mime:blob.type,header:ascii.startsWith('%PDF-1.4'),pages,xrefValid,headings:headings.length,uniqueHeadings:new Set(headings.map(v=>v.match(/^Q\d+/)?.[0])).size,questionTexts:texts.filter(t=>/^Synthetic question \d+$/.test(t.value)).length,correct:headings.filter(v=>v.endsWith('सही')).length,wrong:headings.filter(v=>v.endsWith('गलत')).length,skipped:headings.filter(v=>v.endsWith('अनुत्तरित')).length,footers:texts.filter(t=>t.value==='KRISHANSIR.ONLINE  •  FREE ONLINE EDUCATION').length,continuations:texts.filter(t=>/^Q42 · जारी$/.test(t.value)).length,coordinates:texts.every(t=>Number.isFinite(t.x)&&Number.isFinite(t.y)&&t.x>=0&&t.x<=1240&&t.y>=0&&t.y<=1754),lastProgress:progress.at(-1),rejectedForeign,rejectedMalformed,cancelled};
    });
    assert.equal(result.mime,'application/pdf');assert.ok(result.header&&result.xrefValid);assert.ok(result.pages>1);
-   assert.equal(result.headings,90);assert.equal(result.uniqueHeadings,90);assert.equal(result.correct,30);assert.equal(result.wrong,30);assert.equal(result.skipped,30);assert.equal(result.footers,result.pages);assert.ok(result.continuations>0&&result.coordinates);assert.deepEqual(result.lastProgress,[90,90]);assert.ok(result.rejectedForeign&&result.rejectedMalformed&&result.cancelled);
+   assert.equal(result.headings,90);assert.equal(result.uniqueHeadings,90);assert.equal(result.questionTexts,90);assert.equal(result.correct,30);assert.equal(result.wrong,30);assert.equal(result.skipped,30);assert.equal(result.footers,result.pages);assert.ok(result.continuations>0&&result.coordinates);assert.deepEqual(result.lastProgress,[90,90]);assert.ok(result.rejectedForeign&&result.rejectedMalformed&&result.cancelled);
    console.log('PASS synthetic 90-question PDF, '+result.pages+' A4 pages and repeated footer');
   }finally{await context.close();}
  }
