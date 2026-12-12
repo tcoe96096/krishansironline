@@ -82,6 +82,8 @@ export async function generateCompleteTestPdf(review:CompleteTestReview,language
  const wrap=(value:string,max:number,size:number,bold:boolean)=>{
   font(size,bold);const out:string[]=[];
   for(const paragraph of value.split(/\r?\n/)){
+   // Keep intentional spacing in short headings and summary lines; wrap only when necessary.
+   if(ctx!.measureText(paragraph).width<=max){out.push(paragraph);continue;}
    let line='';for(const word of paragraph.split(/\s+/).filter(Boolean)){
     const candidate=line?line+' '+word:word;
     if(ctx!.measureText(candidate).width<=max){line=candidate;continue;}
