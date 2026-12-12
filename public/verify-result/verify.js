@@ -20,6 +20,7 @@ async function lookup(){
   if(response.status===404){status('Result not available or sharing is disabled. / परिणाम उपलब्ध नहीं है या साझाकरण बंद है।');return;}
   if(!response.ok)throw Error('Unavailable');
   const record=await response.json();
+  if(record?.status==='issued'){status('Official report issued. Personal results are private. / आधिकारिक रिपोर्ट जारी है। व्यक्तिगत परिणाम गोपनीय हैं।','success');return;}
   if(record?.status!=='verified'||!validText(record.studentName,300)||!Array.isArray(record.examinations)||record.examinations.length<1||record.examinations.length>5||!record.examinations.every(validRow))throw Error('Invalid server response');
   $('student').textContent=record.studentName;
   for(const exam of record.examinations){
