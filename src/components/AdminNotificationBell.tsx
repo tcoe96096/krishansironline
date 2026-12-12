@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Bell,Headphones,Users,Megaphone,RefreshCw,X} from 'lucide-react';
 import {requireSupabase} from '../lib/supabase';
-type Target='helpdesk'|'students'|'communication';
+type Target='helpdesk'|'students'|'communication'|'notifications';
 type Counts={tickets:number|null;pending:number|null;recent:number|null;drafts:number|null;newStudents:number|null;newNotices:number|null;newNotifications:number|null};
 const empty:Counts={tickets:null,pending:null,recent:null,drafts:null,newStudents:null,newNotices:null,newNotifications:null};
 const readSeen=(id?:string)=>{try{const raw=id?localStorage.getItem('ksol-admin-bell-seen:'+id):null;if(raw&&Number.isFinite(Date.parse(raw))&&Date.parse(raw)<=Date.now())return raw;}catch{}return new Date(Date.now()-86400000).toISOString();};
@@ -67,7 +67,7 @@ export function AdminNotificationBell({demoMode,userId,onNavigate}:{demoMode:boo
  const rows=[
   {title:'New student registrations',description:'Since last marked seen',count:counts.newStudents,target:'students' as const,Icon:Users},
   {title:'New published announcements',description:'Since last marked seen',count:counts.newNotices,target:'communication' as const,Icon:Megaphone},
-  {title:'New student notification records',description:'Manual + automatic · since last marked seen',count:counts.newNotifications,target:'communication' as const,Icon:Bell},
+  {title:'New student notification records',description:'Manual + automatic · since last marked seen',count:counts.newNotifications,target:'notifications' as const,Icon:Bell},
   {title:'Unresolved support tickets',description:'Open and in-progress Help Desk requests',count:counts.tickets,target:'helpdesk' as const,Icon:Headphones},
   {title:'Pending student approvals',description:'Accounts awaiting approval',count:counts.pending,target:'students' as const,Icon:Users},
   {title:'New registrations',description:'Last 24 hours',count:counts.recent,target:'students' as const,Icon:Users},
