@@ -11,7 +11,7 @@ import kotlinx.serialization.json.*
 import online.krishansir.shared.auth.*
 
 internal data class StudentNotice(val id: String,val title: Map<String,String>,val body: Map<String,String>,
-    val source: String,val priority: String,val publishedAt: String,val read: Boolean)
+    val source: String,val priority: String,val publishedAt: String,val read: Boolean,val sourceId: String? = null)
 internal sealed interface NoticeResponse {
     data class Loaded(val items: List<StudentNotice>) : NoticeResponse
     data object Unavailable : NoticeResponse
@@ -42,10 +42,12 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
                 key to (entry.jsonPrimitive.takeIf { it.isString }?.contentOrNull?.takeIf { it.length <= max }
                     ?: error("Invalid localized text"))
             }
-    suspend fun load(): NoticeResponse = try {
+    suspend fun load(offset: Int = 0): NoticeResponse = try {
+        check(offset in 0..100000)
         val response = client.get(config.projectUrl+"/rest/v1/student_notifications") {
             auth()
-            parameter("select","id,title,body,source_type,published_at,priority")
+            parameter("select","id,title,body,source_type,source_id,published_at,priority")
+            parameter("offset",offset)
             parameter("order","published_at.desc,id.asc")
             parameter("limit",50)
         }
@@ -63,7 +65,8 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
             check(source in setOf("manual","notice","test","material","question"))
             check(priority in setOf("normal","important","urgent"))
             StudentNotice(id,localized(row["title"],2000),localized(row["body"],12000),source,priority,
-                row.text("published_at",80),false)
+                row.text("published_at",80),false,
+                (row["source_id"] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull?.takeIf { TeacherAccessContract.uuid.matches(it) })
         }
         check(notices.map { it.id }.distinct().size == notices.size)
         val readIds = if(notices.isEmpty()) emptySet() else {
@@ -164,6 +167,21 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
         } catch(e: CancellationException) { throw e }
           catch(_: Exception) { false }
     }
+
+    /** Recheck notification visibility and its linked test before native navigation. */
+    suspend fun visibleTest(notice: StudentNotice): String? = try {
+        val target=notice.sourceId
+        if(notice.source!="test" || target==null || !TeacherAccessContract.uuid.matches(target) || session.isExpired()) null
+        else {
+            val response=client.get(config.projectUrl+"/rest/v1/student_notifications") {
+                auth();parameter("select","id,source_type,source_id")
+                parameter("id","eq."+notice.id);parameter("limit",2)
+            }
+            val row=if(response.status.isSuccess()) Json.parseToJsonElement(response.bodyAsText()).jsonArray.singleOrNull()?.jsonObject else null
+            if(row?.get("id")==JsonPrimitive(notice.id) && row["source_type"]==JsonPrimitive("test") &&
+                row["source_id"]==JsonPrimitive(target) && !session.isExpired()) target else null
+        }
+    } catch(e:CancellationException){throw e}catch(_:Exception){null}
 
     fun close() = client.close()
 }

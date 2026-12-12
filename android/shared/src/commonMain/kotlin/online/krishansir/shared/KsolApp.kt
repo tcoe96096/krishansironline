@@ -637,7 +637,9 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.RESULTS) {
                                     ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { navigate(Destination.STUDENT) }
                                 } else if (page == Destination.NOTIFICATIONS) {
-                                    NotificationCenter(studentSession, notificationsFactory) { navigate(Destination.STUDENT) }
+                                    NotificationCenter(studentSession, notificationsFactory,
+                                        openTest = { id -> focusedTestId=id;testFilter="all";navigate(Destination.TESTS) },
+                                        openStudy = { navigate(Destination.STUDY) }) { navigate(Destination.STUDENT) }
                                     PushSettings(pushStore)
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
