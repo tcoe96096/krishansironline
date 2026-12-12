@@ -266,3 +266,15 @@ export async function withdrawMyResultPublicSharing(attemptId:string):Promise<vo
   const {data,error}=await requireSupabase().rpc('ksol_my_withdraw_result_public_sharing',{p_attempt_id:attemptId});
   if(error||data!==true)throw new Error('Withdrawal not confirmed.');
 }
+
+/** Record only separately verified adult/guardian permission for this exact issued report. */
+export type ResultSharingAuthorizationKind='verified_adult'|'verified_guardian';
+export async function recordVerifiedResultSharing(attemptId:string,version:number,kind:ResultSharingAuthorizationKind,evidence:string):Promise<void>{
+  requireResultFeature();
+  assertVersionedAttempt(attemptId,version);
+  if(!['verified_adult','verified_guardian'].includes(kind)||!/^[A-Za-z0-9._:-]{8,120}$/.test(evidence))throw new Error('Verified evidence reference required.');
+  const {data,error}=await requireSupabase().rpc('ksol_admin_record_verified_result_sharing',{
+    p_attempt_id:attemptId,p_expected_version:version,p_kind:kind,p_evidence:evidence
+  });
+  if(error||data!==true)throw new Error('Sharing authorization not recorded.');
+}
