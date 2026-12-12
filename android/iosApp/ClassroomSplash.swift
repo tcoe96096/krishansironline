@@ -1,6 +1,9 @@
 import SwiftUI
 import UIKit
 import AVFoundation
+import OSLog
+
+private let startupLog = Logger(subsystem: "online.krishansir.app", category: "KSOLStartup")
 import KSOLShared
 
 final class ClassroomReady: NSObject, StartupReadyListener {
@@ -36,8 +39,11 @@ struct ClassroomRoot: View {
         }
         .onAppear {
             // Safety ceiling for a stalled decoder, not a fixed loading delay.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 15) {
-                if visible && !videoDone { videoDone = true; dismissIfReady() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 26) {
+                if visible && !videoDone {
+                    startupLog.warning("Startup video exceeded safety ceiling; continuing with app")
+                    videoDone = true; dismissIfReady()
+                }
             }
         }
     }
@@ -116,8 +122,9 @@ private final class ClassroomPlayerView: UIView {
         layer.addSublayer(playerLayer)
         readyObserver = playerLayer.observe(\.isReadyForDisplay, options: [.initial, .new]) { [weak self] layer, _ in
             DispatchQueue.main.async {
-                guard let self = self, layer.isReadyForDisplay, self.player != nil else { return }
+                guard let self = self, layer.isReadyForDisplay, self.player != nil, !self.ended, !self.renderedFrame else { return }
                 self.renderedFrame = true
+                startupLog.notice("Startup video first frame ready")
                 self.playerLayer.opacity = 1
                 self.logo.isHidden = true
             }
@@ -126,12 +133,16 @@ private final class ClassroomPlayerView: UIView {
             if item.status == .failed { DispatchQueue.main.async { self?.endPlayback(failed: true) } }
         }
         completionObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: p.currentItem, queue: .main) { [weak self] _ in
-            self?.endPlayback(failed: false)
+            guard let self = self else { return }
+            self.endPlayback(failed: !self.renderedFrame)
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in
+        // Cold simulator decoder initialization can exceed four seconds.
+        // Keep the original logo visible until the first actual video frame.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 12) { [weak self] in
             guard let self = self, !self.renderedFrame, !self.ended else { return }
             self.endPlayback(failed: true)
         }
+        startupLog.notice("Startup video playback requested")
         p.play()
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
@@ -144,7 +155,12 @@ private final class ClassroomPlayerView: UIView {
     private func endPlayback(failed: Bool) {
         guard !ended else { return }
         ended = true
-        if failed { stop(); logo.isHidden = false }
+        if failed {
+            startupLog.warning("Startup video fallback activated")
+            stop(); logo.isHidden = false
+        } else {
+            startupLog.notice("Startup video played to end")
+        }
         onFinished()
     }
     func stop() {
