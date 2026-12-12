@@ -717,7 +717,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.RESULTS) {
                                     ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { requestStudentLogin() }
                                 } else if (page == Destination.NOTIFICATIONS) {
-                                    NotificationCenter(studentSession, notificationsFactory,
+                                    NotificationCenter(studentSession, notificationsFactory, catalog = catalog, pages = studyPages,
                                         onUnread = { latestUnread = it },
                                         openTest = { id -> focusedTestId=id;testFilter="all";navigate(Destination.TESTS) },
                                         openStudy = { navigate(Destination.STUDY) }) { requestStudentLogin() }

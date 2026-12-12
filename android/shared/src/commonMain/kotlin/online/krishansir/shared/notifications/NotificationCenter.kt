@@ -1,5 +1,8 @@
 package online.krishansir.shared.notifications
 
+import online.krishansir.shared.catalog.*
+import online.krishansir.shared.study.StudyPageClient
+import online.krishansir.shared.study.StudyReader
 import online.krishansir.shared.LocalKsolLanguage
 import online.krishansir.shared.ksolText
 import androidx.compose.foundation.layout.*
@@ -14,7 +17,8 @@ import online.krishansir.shared.auth.*
 @Composable
 internal fun NotificationCenter(controller: StudentSessionController?,
     factory: ((VerifiedStudentSession) -> StudentNotificationClient)?,
-    openTest: (String)->Unit = {}, openStudy: ()->Unit = {}, onUnread: (Int?) -> Unit = {}, login: () -> Unit) {
+    openTest: (String)->Unit = {}, openStudy: ()->Unit = {}, onUnread: (Int?) -> Unit = {},
+    catalog: PublicCatalogClient? = null, pages: StudyPageClient? = null, login: () -> Unit) {
     if(controller == null || factory == null) {
         Text(ksolText("Live notifications are unavailable in this build.","इस बिल्ड में लाइव सूचनाएँ उपलब्ध नहीं हैं।"))
         OutlinedButton(onClick = login) { Text(ksolText("Student portal","विद्यार्थी पोर्टल")) }
@@ -39,11 +43,14 @@ internal fun NotificationCenter(controller: StudentSessionController?,
     key(current.userId) {
         val api = remember(current,factory) { factory(current) }
         DisposableEffect(api) { onDispose { api.close() } }
-        Inbox(api,openTest,openStudy,onUnread) { controller.verifiedSession()?.userId==current.userId }
+        Inbox(api,openTest,openStudy,onUnread,catalog,pages) { controller.verifiedSession()?.userId==current.userId }
     }
 }
 @Composable
-private fun Inbox(api: StudentNotificationClient,openTest:(String)->Unit,openStudy:()->Unit,onUnread:(Int?)->Unit,stillOwner:suspend ()->Boolean) {
+private fun Inbox(api: StudentNotificationClient,openTest:(String)->Unit,openStudy:()->Unit,onUnread:(Int?)->Unit,
+    catalog: PublicCatalogClient?, pages: StudyPageClient?, stillOwner:suspend ()->Boolean) {
+    var material by remember(api) { mutableStateOf<StudyItem?>(null) }
+    if (pages != null) material?.let { item -> StudyReader(item, pages) { material = null } }
     var refresh by remember { mutableStateOf(0) }
     var offset by remember { mutableStateOf(0) }
     var response by remember(api,offset) { mutableStateOf<NoticeResponse?>(null) }
@@ -81,7 +88,7 @@ private fun Inbox(api: StudentNotificationClient,openTest:(String)->Unit,openStu
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         FilterChip(selected = language=="en",onClick = { language="en" },label = { Text("English") })
         FilterChip(selected = language=="hi",onClick = { language="hi" },label = { Text("हिंदी") })
-        OutlinedButton(onClick = { refresh++ }, enabled = !marking) { Text(ksolText("Refresh","रिफ्रेश")) }
+        OutlinedButton(onClick = { linkError=false; refresh++ }, enabled = !marking) { Text(ksolText("Refresh","रिफ्रेश")) }
     }
     OutlinedTextField(search,{search=it.take(120)},label={Text(ksolText("Search this page","इस पृष्ठ पर खोजें"))},singleLine=true,modifier=Modifier.fillMaxWidth())
     Box {
@@ -102,7 +109,7 @@ private fun Inbox(api: StudentNotificationClient,openTest:(String)->Unit,openStu
     fun localized(value: Map<String,String>) = value[language]?.takeIf { it.isNotBlank() }
         ?: value.values.firstOrNull { it.isNotBlank() }.orEmpty()
     if(receiptError) Text(ksolText("Read status not confirmed. Reopen to retry.","पढ़ने की स्थिति पुष्ट नहीं हुई। पुनः खोलें।"),color = MaterialTheme.colorScheme.error)
-    if(linkError) Text(ksolText("Linked test unavailable. Refresh to retry.","संबंधित टेस्ट उपलब्ध नहीं है। रिफ्रेश करें।"),color=MaterialTheme.colorScheme.error)
+    if(linkError) Text(ksolText("Linked item unavailable. Refresh to retry.","संबंधित सामग्री या टेस्ट उपलब्ध नहीं है। रिफ्रेश करें।"),color=MaterialTheme.colorScheme.error)
     when(val result = response) {
         null -> LinearProgressIndicator(Modifier.fillMaxWidth())
         NoticeResponse.Unavailable -> Text(ksolText("Notifications unavailable. Refresh to retry.","सूचनाएँ उपलब्ध नहीं हैं। पुनः प्रयास करें।"))
@@ -118,6 +125,7 @@ private fun Inbox(api: StudentNotificationClient,openTest:(String)->Unit,openStu
             if(items.isEmpty()) Text(ksolText("No matching notifications on this page.","इस पृष्ठ पर संबंधित सूचनाएँ नहीं हैं।"))
             items.forEach { item ->
                 ElevatedCard(onClick = {
+                    linkError=false
                     val opening = opened != item.id
                     opened = if(opening) item.id else null
                     if(opening && !item.read && !marking) {
@@ -160,6 +168,23 @@ private fun Inbox(api: StudentNotificationClient,openTest:(String)->Unit,openStu
                                     }finally{marking=false}
                                 }
                             }){Text(ksolText("Open test in app","ऐप में टेस्ट खोलें"))}
+                            if (item.source=="material" && item.sourceId!=null && catalog!=null && pages!=null) {
+                                OutlinedButton(enabled=!marking,onClick={
+                                    marking=true
+                                    linkError=false
+                                    scope.launch {
+                                        try {
+                                            val id = if (stillOwner()) api.visibleMaterial(item) else null
+                                            val result = id?.let { catalog.publishedStudyItems(listOf(it)) }
+                                            val selected = (result as? CatalogResult.Loaded)?.items?.singleOrNull()
+                                            if (opened == item.id && stillOwner()) {
+                                                if (selected != null && selected.id == id) material = selected
+                                                else linkError = true
+                                            }
+                                        } finally { marking=false }
+                                    }
+                                }) { Text(ksolText("Open material in app","ऐप में सामग्री खोलें")) }
+                            }
                             if(item.source=="material") TextButton(enabled=!marking,onClick=openStudy){
                                 Text(ksolText("Browse study materials","अध्ययन सामग्री देखें"))
                             }

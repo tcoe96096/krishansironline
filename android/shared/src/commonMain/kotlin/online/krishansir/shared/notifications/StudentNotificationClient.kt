@@ -175,17 +175,20 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
           catch(_: Exception) { false }
     }
 
-    /** Recheck notification visibility and its linked test before native navigation. */
-    suspend fun visibleTest(notice: StudentNotice): String? = try {
+    /** Recheck notification visibility and its linked item before native navigation. */
+    suspend fun visibleTest(notice: StudentNotice): String? = visibleTarget(notice, "test")
+    suspend fun visibleMaterial(notice: StudentNotice): String? = visibleTarget(notice, "material")
+
+    private suspend fun visibleTarget(notice: StudentNotice, source: String): String? = try {
         val target=notice.sourceId
-        if(notice.source!="test" || target==null || !TeacherAccessContract.uuid.matches(target) || session.isExpired()) null
+        if(notice.source!=source || !TeacherAccessContract.uuid.matches(notice.id) || target==null || !TeacherAccessContract.uuid.matches(target) || session.isExpired()) null
         else {
             val response=client.get(config.projectUrl+"/rest/v1/student_notifications") {
                 auth();parameter("select","id,source_type,source_id")
                 parameter("id","eq."+notice.id);parameter("limit",2)
             }
             val row=if(response.status.isSuccess()) Json.parseToJsonElement(response.bodyAsText()).jsonArray.singleOrNull()?.jsonObject else null
-            if(row?.get("id")==JsonPrimitive(notice.id) && row["source_type"]==JsonPrimitive("test") &&
+            if(row?.get("id")==JsonPrimitive(notice.id) && row["source_type"]==JsonPrimitive(source) &&
                 row["source_id"]==JsonPrimitive(target) && !session.isExpired()) target else null
         }
     } catch(e:CancellationException){throw e}catch(_:Exception){null}

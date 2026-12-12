@@ -10,6 +10,31 @@ import kotlin.test.*
 class StudentNotificationClientTest {
     private val student = "11111111-1111-4111-8111-111111111111"
     private val notice = "22222222-2222-4222-8222-222222222222"
+    @Test fun materialRequiresSameVisibleNoticeAndTarget() = runTest {
+        val target = "33333333-3333-4333-8333-333333333333"
+        val item = StudentNotice(notice, emptyMap(), emptyMap(), "material", "normal", "", true, target)
+        val row = """{"id":"$notice","source_type":"material","source_id":"$target"}"""
+        var payload = "[$row]"
+        var calls = 0
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { request ->
+                calls++
+                assertEquals("eq.$notice", request.url.parameters["id"])
+                respond(payload)
+            }, VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try {
+            assertNull(api.visibleTest(item))
+            assertNull(api.visibleMaterial(item.copy(sourceId="invalid")))
+            assertEquals(0, calls)
+            assertEquals(target, api.visibleMaterial(item))
+            for (bad in listOf("[]", "[$row,$row]", "[$row]".replace(target,student),
+                "[$row]".replace(notice,student), "[$row]".replace("material","test"))) {
+                payload = bad
+                assertNull(api.visibleMaterial(item))
+            }
+            assertEquals(6, calls)
+        } finally { api.close() }
+    }
     @Test fun ownReceiptsOnly() = runTest {
         val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
             MockEngine { request ->
