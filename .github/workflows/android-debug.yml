@@ -86,14 +86,21 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/ksol-badging.txt"
           grep -F "package: name='online.krishansir.app' versionCode='2' versionName='0.2.0-debug-${GITHUB_SHA:0:12}-$GITHUB_RUN_ATTEMPT'" "$RUNNER_TEMP/ksol-badging.txt"
           printf 'commit=%s\nrun=%s\nattempt=%s\nversion=0.2.0-debug-%s-%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${GITHUB_SHA:0:12}" "$GITHUB_RUN_ATTEMPT" > android/app/build/outputs/apk/debug/KSOL-build.txt
-          (cd android/app/build/outputs/apk/debug && sha256sum app-debug.apk > app-debug.apk.sha256)
+      - name: Package clearly identified Android download
+        id: android_package
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="KSOL-Android-$(date -u +%F)-Build-${GITHUB_SHA:0:7}-Run-${GITHUB_RUN_ID}-Attempt-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p android/build/identified-download
+          cp android/app/build/outputs/apk/debug/app-debug.apk "android/build/identified-download/$name.apk"
+          cp android/app/build/outputs/apk/debug/KSOL-build.txt android/build/identified-download/
+          (cd android/build/identified-download && sha256sum "$name.apk" > "$name.apk.sha256")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: ksol-debug-apk
-          path: |
-            android/app/build/outputs/apk/debug/app-debug.apk
-            android/app/build/outputs/apk/debug/KSOL-build.txt
-            android/app/build/outputs/apk/debug/app-debug.apk.sha256
+          name: ${{ steps.android_package.outputs.name }}
+          path: android/build/identified-download/
           if-no-files-found: error
           retention-days: 7
   ios:
@@ -176,9 +183,18 @@ jobs:
           path: android/iosApp/launch-diagnostics/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Package clearly identified iOS simulator download
+        id: ios_package
+        working-directory: android/iosApp
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="KSOL-iOS-Simulator-$(date -u +%F)-Build-${GITHUB_SHA:0:7}-Run-${GITHUB_RUN_ID}-Attempt-${GITHUB_RUN_ATTEMPT}"
+          cp KSOL-simulator.zip "$name.zip"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: ksol-ios-simulator
-          path: android/iosApp/KSOL-simulator.zip
+          name: ${{ steps.ios_package.outputs.name }}
+          path: android/iosApp/${{ steps.ios_package.outputs.name }}.zip
           if-no-files-found: error
           retention-days: 7
