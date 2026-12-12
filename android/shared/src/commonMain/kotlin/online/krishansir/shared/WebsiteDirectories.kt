@@ -121,6 +121,7 @@ internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCata
             }
         }
         key(detail.id, section) {
+            if (section == "syllabus") NativeExamSyllabus(detail.id, hindi) { openTests(detail.id) }
             if (section == "notes") {
                 if (detail.id == "ugc-net-political-science") NativePoliticalScienceNotes(hindi, catalog)
                 PublishedCompetitiveNotes(catalog, detail.id, hindi)
@@ -159,12 +160,33 @@ internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCata
 }
 
 @Composable
-internal fun OfficialBookDirectory() {
-    Text("NCERT Digital Library · Classes 1–12", style = MaterialTheme.typography.titleLarge)
-    Text("Choose class, subject and language on the official portals. Free access; no KSOL login required.")
-    WebsiteResourceLink("NCERT official textbooks", "https://www.ncert.nic.in/textbook.php")
-    WebsiteResourceLink("Official ePathshala", "https://www.epathshala.gov.in/")
-    Text("KSOL links to the official resources; textbooks are not hosted or reproduced by the app.", style = MaterialTheme.typography.bodySmall)
+internal fun OfficialBookDirectory(openStudy: (String) -> Unit) {
+    var hindi by remember { mutableStateOf(false) }
+    fun tr(en: String, hi: String) = if(hindi) hi else en
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(!hindi,{ hindi = false },label = { Text("English") })
+        FilterChip(hindi,{ hindi = true },label = { Text("हिंदी") })
+    }
+    Text(tr("KSOL Digital Library","KSOL डिजिटल पुस्तकालय"),style = MaterialTheme.typography.titleLarge)
+    Text(tr("Read published KSOL learning materials directly inside the app.","प्रकाशित KSOL अध्ययन सामग्री ऐप में सीधे पढ़ें।"))
+    (6..12).toList().chunked(2).forEach { levels ->
+        Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            levels.forEach { level ->
+                OutlinedCard(onClick = { openStudy(level.toString()) },modifier = Modifier.weight(1f)) {
+                    Column(Modifier.padding(12.dp),verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text(tr("Class $level","कक्षा $level"),style = MaterialTheme.typography.titleMedium)
+                        Text(tr("Study reader ›","अध्ययन रीडर ›"),style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+            }
+            if(levels.size == 1) Spacer(Modifier.weight(1f))
+        }
+    }
+    HorizontalDivider()
+    Text(tr("NCERT textbook access","NCERT पाठ्यपुस्तकें"),style = MaterialTheme.typography.titleMedium)
+    Text(tr("NCERT's textbook terms restrict inclusion in third-party software. Official textbooks are not bundled or mirrored by KSOL. Native textbook integration requires written permission.",
+        "NCERT की शर्तों के अनुसार अन्य सॉफ्टवेयर में पुस्तकों को शामिल करने पर रोक है। KSOL में मूल पुस्तकें संग्रहीत या पुनर्प्रकाशित नहीं हैं। Native पुस्तक सुविधा के लिए लिखित अनुमति आवश्यक है।"),style = MaterialTheme.typography.bodySmall)
+    Text("ncert.nic.in · epathshala.nic.in",style = MaterialTheme.typography.labelMedium)
 }
 
 @Composable

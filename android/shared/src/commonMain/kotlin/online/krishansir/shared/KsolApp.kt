@@ -79,7 +79,7 @@ private enum class Destination(val label: String, val description: String) {
     NOTIFICATIONS("Notifications", "Announcements and learning updates"),
     CLASSES("Classes", "School learning • Classes 6–12"),
     COMPETITIVE("Competitive exams", "Exam-wise preparation"),
-    BOOKS("NCERT Books", "Official textbooks • Classes 1–12"),
+    BOOKS("Digital Library", "Published KSOL study materials and textbook information"),
     ABOUT("About KSOL", "Educator, mission and academic team"),
     SUPPORT("Help & contact", "Support, feedback and assistance")
 }
@@ -513,7 +513,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.COMPETITIVE) {
                                     CompetitiveDirectory(competitiveQuery, catalog, pdfRenderer) { examId -> focusedTestId = null; testFilter = examId; selected = Destination.TESTS.name }
                                 } else if (page == Destination.BOOKS) {
-                                    OfficialBookDirectory()
+                                    OfficialBookDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
                                     if (page == Destination.ABOUT) WebsiteInformation(true)
                                     else NativeSupportCenter(studentSession, supportFactory) { navigate(Destination.STUDENT) }
