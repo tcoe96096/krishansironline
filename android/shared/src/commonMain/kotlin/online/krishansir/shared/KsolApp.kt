@@ -45,7 +45,8 @@ import online.krishansir.shared.auth.TeacherSessionController
 import online.krishansir.shared.auth.TeacherPortal
 import online.krishansir.shared.auth.TeacherWebsiteWorkspace
 import online.krishansir.shared.auth.GoogleBrowserHandoff
-import online.krishansir.shared.dashboard.DashboardOverview
+import online.krishansir.shared.dashboard.StudentWorkspaceNavigation
+import online.krishansir.shared.dashboard.StudentWorkspaceQuickAccess
 import online.krishansir.shared.dashboard.StudentReadingDashboard
 import online.krishansir.shared.dashboard.StudyActivityService
 import online.krishansir.shared.dashboard.DailyStudyActivity
@@ -311,7 +312,9 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     var testFilter by rememberSaveable { mutableStateOf("all") }
     var focusedTestId by rememberSaveable { mutableStateOf<String?>(null) }
     var returnToTestsAfterLogin by rememberSaveable { mutableStateOf(false) }
+    var studentPanel by rememberSaveable { mutableStateOf("overview") }
     val examLoginState = studentSession?.state?.collectAsState()?.value
+    LaunchedEffect(examLoginState) { if(examLoginState != StudentSessionState.SignedIn) studentPanel="overview" }
     LaunchedEffect(page, examLoginState, returnToTestsAfterLogin) {
         if (returnToTestsAfterLogin && page == Destination.STUDENT && examLoginState == StudentSessionState.SignedIn) {
             returnToTestsAfterLogin = false
@@ -479,7 +482,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                 }
             }
         ) { insets ->
-            key(page) {
+            key(page, if(page==Destination.STUDENT) studentPanel else "") {
                 Column(
                     Modifier.fillMaxSize().padding(insets).consumeWindowInsets(insets).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -502,7 +505,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 SignatureHome(availableWidth, navigate, connected = catalog != null, catalog = catalog, studyPages = studyPages,
                                     openTest = { id -> focusedTestId = id; testFilter = "all"; navigate(Destination.TESTS) })
                             } else {
-                                if (page !in tabs) TextButton(onClick = { navigate(parentDestination(page)) }) { Text("‹ Back") }
+                                if (page !in tabs) TextButton(onClick = { navigate(parentDestination(page)) }) { Text(ksolText("‹ Back","‹ वापस")) }
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(page.localizedLabel(), style = if (page == Destination.TESTS || page == Destination.COMPETITIVE) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium)
                                     Text(page.localizedDescription(), style = MaterialTheme.typography.bodySmall,
@@ -561,32 +564,47 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     TeacherWebsiteWorkspace()
                                     RegistrationEntry(false)
                                 } else if (page == Destination.STUDENT) {
-                                    LoginScreen(student = page == Destination.STUDENT, controller = if (page == Destination.STUDENT) studentSession else null,
-                                        browser = if(page == Destination.STUDENT) studentBrowser else null)
                                     val studentState = studentSession?.state?.collectAsState()?.value
-                                    val verifiedStudent = page == Destination.STUDENT && studentState == StudentSessionState.SignedIn
-                                    if(page == Destination.STUDENT) StudentProfilePanel(studentSession,profileFactory,
-                                        openClass = { level -> studyClass = level; selected = Destination.STUDY.name })
-                                    if(!verifiedStudent) RegistrationEntry(page == Destination.STUDENT)
-                                    if(page == Destination.STUDENT && !verifiedStudent) {
-                                        Text("Sign in to your verified account to access your personal learning dashboard.", style = MaterialTheme.typography.bodyMedium)
-                                        OutlinedButton(onClick = { navigate(Destination.STUDY) }, modifier = Modifier.fillMaxWidth()) { Text("Browse public study material") }
+                                    val verifiedStudent = studentState == StudentSessionState.SignedIn
+                                    if(!verifiedStudent) {
+                                        LoginScreen(student=true,controller=studentSession,browser=studentBrowser)
+                                        RegistrationEntry(true)
+                                        Text(ksolText("Sign in to access your personal learning dashboard.","व्यक्तिगत अध्ययन डैशबोर्ड के लिए लॉगिन करें।"),style=MaterialTheme.typography.bodyMedium)
+                                        OutlinedButton(onClick={navigate(Destination.STUDY)},modifier=Modifier.fillMaxWidth()) {
+                                            Text(ksolText("Browse public study material","सार्वजनिक अध्ययन सामग्री देखें"))
+                                        }
+                                    } else {
+                                        StudentWorkspaceNavigation(studentPanel){studentPanel=it}
+                                        when(studentPanel) {
+                                            "learning" -> StudentReadingDashboard(catalog,studyPages)
+                                            "revision" -> {
+                                                MistakeNotebook(mistakes)
+                                                NativeFlashcards(flashcards)
+                                            }
+                                            "saved" -> StudentBookmarks(catalog,studyPages) { id -> focusedTestId=id;testFilter="all";navigate(Destination.TESTS) }
+                                            "performance" -> {
+                                                StudentPerformanceDashboard(studentSession,resultsFactory) { navigate(Destination.RESULTS) }
+                                            }
+                                            "account" -> {
+                                                StudentProfilePanel(studentSession,profileFactory,openClass={level->studyClass=level;selected=Destination.STUDY.name})
+                                                OutlinedButton(onClick={navigate(Destination.SETTINGS)},modifier=Modifier.fillMaxWidth()){
+                                                    Text(ksolText("Account settings","खाता सेटिंग्स"))
+                                                }
+                                                LoginScreen(student=true,controller=studentSession,browser=studentBrowser)
+                                            }
+                                            else -> {
+                                                StudentWorkspaceQuickAccess(
+                                                    openStudy={navigate(Destination.STUDY)},
+                                                    openTests={focusedTestId=null;testFilter="all";navigate(Destination.TESTS)},
+                                                    openGk={navigate(Destination.CURRENT)},
+                                                    openResults={navigate(Destination.RESULTS)},
+                                                    openNotifications={navigate(Destination.NOTIFICATIONS)},
+                                                    openSettings={navigate(Destination.SETTINGS)}
+                                                )
+                                                DailyStudyActivity(activity,catalog,studyPages,{navigate(Destination.STUDY)},{focusedTestId=null;testFilter="all";navigate(Destination.TESTS)})
+                                            }
+                                        }
                                     }
-                                    if(verifiedStudent) DailyStudyActivity(activity,catalog,studyPages,{navigate(Destination.STUDY)},{focusedTestId=null;testFilter="all";navigate(Destination.TESTS)})
-                                    if(verifiedStudent) StudentReadingDashboard(catalog, studyPages)
-                                    if(verifiedStudent) StudentBookmarks(catalog,studyPages) { id -> focusedTestId=id;testFilter="all";navigate(Destination.TESTS) }
-                                    if(verifiedStudent) MistakeNotebook(mistakes)
-                                    if(verifiedStudent) NativeFlashcards(flashcards)
-                                    if(verifiedStudent) StudentPerformanceDashboard(studentSession,resultsFactory) { navigate(Destination.RESULTS) }
-                                    if(verifiedStudent) DashboardOverview(
-                                        student = page == Destination.STUDENT,
-                                        openStudy = { navigate(Destination.STUDY) },
-                                        openTests = { navigate(Destination.TESTS) },
-                                        openGk = { navigate(Destination.CURRENT) },
-                                        openResults = { navigate(Destination.RESULTS) },
-                                        openNotifications = { navigate(Destination.NOTIFICATIONS) },
-                                        openSettings = { navigate(Destination.SETTINGS) }
-                                    )
                                 } else if (page == Destination.CLASSES) {
                                     SchoolClassDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.COMPETITIVE) {
