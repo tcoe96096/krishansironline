@@ -15,6 +15,14 @@ import { StudentProLearningTools } from './StudentProLearningTools';
 import { StudentMockTestSeries } from './StudentMockTestSeries';
 import { getMyBookmarks, saveBookmark } from '../services/proLearningService';
 
+const studentThemes = [
+  {name:'Aurora Spectrum',nav:'#172554',end:'#3730a3',accent:'#4338ca',second:'#0e7490',hot:'#c2410c',surface:'#f3f5ff',wash:'#e0e7ff'},
+  {name:'Solar Flare',nav:'#701a35',end:'#9a3412',accent:'#be123c',second:'#b45309',hot:'#9a3412',surface:'#fff7f2',wash:'#ffe4e6'},
+  {name:'Cyber Ocean',nav:'#083344',end:'#155e75',accent:'#0369a1',second:'#0f766e',hot:'#b45309',surface:'#eef9fa',wash:'#cffafe'},
+  {name:'Cosmic Fusion',nav:'#3b0764',end:'#831843',accent:'#7e22ce',second:'#be185d',hot:'#0e7490',surface:'#faf5ff',wash:'#f3e8ff'},
+  {name:'Prism Platinum',nav:'#1e3a8a',end:'#3730a3',accent:'#1d4ed8',second:'#047857',hot:'#be123c',surface:'#f3f6fb',wash:'#dbeafe'}
+] as const;
+const readStudentTheme=()=>{try{const n=Number(localStorage.getItem('ksol-student-theme'));return Number.isInteger(n)&&n>=0&&n<studentThemes.length?n:0;}catch{return 0;}};
 export const StudentDashboard: React.FC = () => {
   const {user,profile,profileLoading}=useAuth();
   if(!user)return <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Please sign in to open your student dashboard.</p>;
@@ -69,6 +77,11 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     return()=>{window.removeEventListener('popstate',sync);window.removeEventListener('ksol:student-panel',sync);};
   },[]);
   const choosePanel=(panel:SchoolTab)=>{setSchoolTab(panel);setSettingsOpen(false);if(window.location.pathname.endsWith('/student-dashboard/')){const url=new URL(window.location.href);url.searchParams.set('panel',panel);window.history.replaceState(null,'',url.toString());}};
+  const [themeIndex,setThemeIndex]=useState(readStudentTheme);
+  const theme=studentThemes[themeIndex];
+  const [testSearch,setTestSearch]=useState('');
+  const [testAudience,setTestAudience]=useState<'all'|'school'|'competitive'>('all');
+  const selectTheme=(index:number)=>{setThemeIndex(index);try{localStorage.setItem('ksol-student-theme',String(index));}catch{/* preference is optional */}};
   const [subjectFilter,setSubjectFilter]=useState('all');
   const [browseClass,setBrowseClass]=useState('');
   const activeBrowseClass=browseClass||(['6','7','8','9','10','11','12'].includes(String(profile?.class_level))?String(profile?.class_level):'10');
@@ -219,7 +232,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const completed=submitted.filter(a=>primaryIds.has(a.test_id));
   const available=profile?[...primaryTests,...tests.filter(t=>!primaryIds.has(t.id))]:[];
   const schoolSubjects=Array.from(new Set(available.map(t=>t.subject).filter(Boolean))).sort((a,b)=>a.localeCompare(b));
-  const visibleTests=subjectFilter!=='all'?available.filter(t=>t.subject===subjectFilter):available;
+  const visibleTests=available.filter(t=>(subjectFilter==='all'||t.subject===subjectFilter)&&(testAudience==='all'||(testAudience==='competitive'?t.audience_type==='competitive':t.audience_type!=='competitive'))&&[t.title.en,t.title.hi,t.subject,t.class_level,t.target_exam].filter(Boolean).join(' ').toLowerCase().includes(testSearch.trim().toLowerCase()));
   const schoolTabs=[{id:'overview',icon:LayoutDashboard,en:'Overview',hi:'होम'},{id:'study',icon:BookOpen,en:'Study',hi:'अध्ययन'},{id:'tests',icon:ClipboardCheck,en:'Tests',hi:'टेस्ट'},{id:'results',icon:Trophy,en:'Results',hi:'परिणाम'},{id:'updates',icon:Bell,en:'Updates',hi:'सूचनाएँ'}] as const;
   const average = completed.length ? Math.round(completed.reduce((s,x) => s + Number(x.percentage || 0),0) / completed.length) : 0;
   // Attempts are fetched newest-first; retain the newest status for each test.
@@ -227,6 +240,19 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     .filter((item) => item.progress_percent < 100)
     .sort((a, b) => a.progress_percent - b.progress_percent)[0] ?? null, [learningProgress]);
   const latestCompleted = completed[0] ?? null;
+  const subjectPerformance=useMemo(()=>{
+    const byTest=new Map(tests.map(t=>[t.id,t]));
+    const buckets=new Map<string,{sum:number;count:number}>();
+    for(const a of submitted){
+      const subject=byTest.get(a.test_id)?.subject;
+      if(!subject||a.percentage==null||!Number.isFinite(Number(a.percentage)))continue;
+      const bucket=buckets.get(subject)||{sum:0,count:0};
+      bucket.sum+=Math.max(0,Math.min(100,Number(a.percentage)));bucket.count++;buckets.set(subject,bucket);
+    }
+    return Array.from(buckets,([subject,b])=>({subject,score:Math.round(b.sum/b.count),count:b.count})).sort((a,b)=>a.score-b.score||a.subject.localeCompare(b.subject));
+  },[attempts,tests]);
+  const progressAverage=learningProgress.length?Math.round(learningProgress.reduce((sum,row)=>sum+Math.max(0,Math.min(100,Number(row.progress_percent)||0)),0)/learningProgress.length):null;
+  const en=language==='en';
   const nextSmartAction = inProgress.length > 0
     ? { title: 'अपना अधूरा टेस्ट पूरा करें', detail: 'आपका एक टेस्ट अभी जारी है। उसी टेस्ट को खोलकर आगे बढ़ें।', href: `${import.meta.env.BASE_URL}online-tests/?testId=${encodeURIComponent(inProgress[0].test_id)}`, label: 'टेस्ट जारी रखें', icon: PlayCircle }
     : weakestProgress
@@ -245,17 +271,42 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     return latest;
   }, [attempts]);
 
-  return <section className={isSchool?"space-y-3":"space-y-5"} aria-label="Student dashboard">
-    {isSchool?<div data-testid="ksol-school-dashboard-header" className="flex min-w-0 items-center gap-2 rounded-xl bg-gradient-to-r from-[#082d65] to-[#087d9b] px-3 py-2 text-white shadow-sm sm:px-4 sm:py-2.5">
-      <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 ring-1 ring-white/20"><GraduationCap className="h-5 w-5" aria-hidden="true"/></div>
-      <div className="min-w-0 flex-1"><h3 className="break-words text-base font-bold leading-snug sm:text-lg">{language==='en'?'Welcome, ':'नमस्ते, '}{profile?.student_name||(language==='en'?'Student':'विद्यार्थी')}</h3><p className="text-xs font-medium text-cyan-100">{language==='en'?'Class ':'कक्षा '}{profile?.class_level||'—'}</p></div>
-      <button type="button" aria-label={language==='en'?'Account settings':'खाता सेटिंग्स'} aria-controls="ksol-account-settings" aria-expanded={settingsOpen} onClick={()=>setSettingsOpen(v=>!v)} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-lg bg-white/10 px-2.5 text-xs font-semibold text-white ring-1 ring-white/25 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><Settings className="h-4 w-4" aria-hidden="true"/><span className="hidden sm:inline">{language==='en'?'Settings':'सेटिंग्स'}</span></button>
-    </div>:<div className={"overflow-hidden rounded-2xl bg-gradient-to-r from-[#082d65] via-[#104b83] to-[#087d9b] text-white shadow-sm "+(isSchool?"p-3 sm:p-4":"p-5 sm:p-7")}>
-      <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-cyan-100">KRISHAN SIR • STUDENT SPACE</p><h3 className={isSchool?"mt-1 text-xl font-extrabold sm:text-2xl":"mt-2 text-2xl font-extrabold sm:text-3xl"}>{language==='en'?'Welcome, ':'नमस्ते, '}{profile?.student_name || (language==='en'?'Student':'विद्यार्थी')}!</h3><p className="mt-1 text-sm text-blue-100">आपकी पढ़ाई, टेस्ट और परिणाम—एक ही स्थान पर।</p></div><div className="flex items-center gap-2"><button type="button" aria-label={language==='en'?'Account settings':'खाता सेटिंग्स'} aria-controls="ksol-account-settings" aria-expanded={settingsOpen} onClick={()=>setSettingsOpen(v=>!v)} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-white/10 px-3 text-xs font-semibold text-white ring-1 ring-white/25 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><Settings className="h-5 w-5" aria-hidden="true"/>{language==='en'?'Settings':'सेटिंग्स'}</button><div className="rounded-2xl bg-white/10 p-3 ring-1 ring-white/20"><GraduationCap className="h-8 w-8"/></div></div></div>
-      {profile && <div className="mt-2 flex flex-wrap gap-1.5 text-xs">{[isSchool?`Class ${profile.class_level}`:profile.learner_type==='competitive'?'Competitive Exams':profile.learner_type==='higher'?'College / University':'General Learner',isSchool&&profile.roll_no?`Roll ${profile.roll_no}`:null,isSchool?profile.school_name:(profile.target_exam?examTargetLabel(profile.target_exam):profile.course||profile.learning_interest),...(profile.learner_type==='competitive'?(profile.additional_target_exams||[]).map(examTargetLabel):[]),profile.institution_name].filter(Boolean).map((value,index)=><span key={index} className="rounded-full bg-white/15 px-3 py-1.5">{value}</span>)}</div>}
-      {profile && <p className="mt-3 flex items-center gap-1.5 text-xs text-cyan-100"><MapPin className="h-3.5 w-3.5"/>{[profile.locality_name,profile.district,profile.state].filter(Boolean).join(', ')}</p>}
-    </div>}
-    {isSchool&&<nav aria-label={language==='en'?'Student navigation':'विद्यार्थी नेविगेशन'} className="grid grid-cols-5 gap-1 rounded-xl border border-slate-200 bg-white p-1">{schoolTabs.map(item=><button type="button" key={item.id} aria-current={schoolTab===item.id?'page':undefined} onClick={()=>choosePanel(item.id)} className={'flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-0.5 py-1.5 text-[11px] font-semibold leading-tight focus-visible:ring-2 focus-visible:ring-teal-600 '+(schoolTab===item.id?'bg-[#082d65] text-white':'text-slate-700 hover:bg-sky-50')}><item.icon className="h-5 w-5 shrink-0" aria-hidden="true"/>{language==='en'?item.en:item.hi}</button>)}</nav>}
+  return <section data-student-workspace="true" className="min-w-0 space-y-3 rounded-2xl p-2 sm:p-4" style={{'--student-nav':theme.nav,'--student-end':theme.end,'--student-accent':theme.accent,'--student-second':theme.second,'--student-hot':theme.hot,'--student-wash':theme.wash,backgroundColor:theme.surface} as React.CSSProperties} aria-label="Student dashboard">
+    <style>{`
+      [data-student-workspace] .student-hero{background:radial-gradient(ellipse at 85% 0%,#ffffff22,transparent 50%),linear-gradient(115deg,var(--student-nav),var(--student-end));}
+      [data-student-workspace] .student-nav-active{color:var(--student-accent);background:var(--student-wash);box-shadow:inset 0 -3px var(--student-accent);}
+      [data-student-workspace] .student-accent{color:var(--student-accent)}
+      [data-student-workspace] .student-action{background:linear-gradient(110deg,var(--student-nav),var(--student-accent));color:white;}
+      [data-student-workspace] .student-action:hover{filter:brightness(1.12)}
+      [data-student-workspace] .student-pane{border-top:2px solid var(--student-accent);background:#fff;padding:clamp(.65rem,2vw,1.1rem);min-width:0;}
+      [data-student-workspace] .student-meter{background:linear-gradient(90deg,var(--student-accent),var(--student-second));}
+      [data-student-workspace] :is(button,a,select,input):focus-visible{outline:2px solid var(--student-accent);outline-offset:2px;}
+      [data-student-workspace] .student-hero :is(button,select):focus-visible{outline-color:#fff;}
+    `}</style>
+    <div data-testid={isSchool?'ksol-school-dashboard-header':undefined} className="student-hero relative overflow-hidden rounded-2xl p-3 text-white sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.16em] text-white"><GraduationCap className="h-5 w-5" aria-hidden="true"/> KRISHAN SIR · LEARNING OS</p>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <label className="sr-only" htmlFor="student-theme">{en?'Dashboard theme':'डैशबोर्ड थीम'}</label>
+          <select id="student-theme" value={themeIndex} onChange={e=>selectTheme(Number(e.target.value))} className="max-w-[10rem] rounded-md border border-white/30 bg-white px-2 py-1.5 text-xs font-semibold text-slate-900">{studentThemes.map((item,index)=><option key={item.name} value={index}>{item.name}</option>)}</select>
+          <button type="button" aria-label={en?'Notifications':'सूचनाएँ'} onClick={()=>choosePanel('updates')} className="grid min-h-10 min-w-10 place-items-center rounded-lg bg-white/15"><Bell className="h-5 w-5" aria-hidden="true"/></button>
+          <button type="button" aria-label={en?'Account settings':'खाता सेटिंग्स'} aria-controls="ksol-account-settings" aria-expanded={settingsOpen} onClick={()=>setSettingsOpen(v=>!v)} className="grid min-h-10 min-w-10 place-items-center rounded-lg bg-white/15"><Settings className="h-5 w-5" aria-hidden="true"/></button>
+        </div>
+      </div>
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <h3 className="break-words text-xl font-extrabold leading-tight sm:text-3xl">{en?'Welcome, ':'नमस्ते, '}{profile?.student_name||(en?'Student':'विद्यार्थी')}</h3>
+          <p className="mt-1 text-xs text-white/90">{en?'Your personal learning workspace':'आपका व्यक्तिगत डिजिटल अध्ययन केंद्र'}</p>
+          {profile&&<p className="mt-2 break-words text-xs font-semibold text-white/90">{isSchool?(en?'Class ':'कक्षा ')+(profile.class_level||'—'):profile.target_exam?examTargetLabel(profile.target_exam):(profile.course||profile.learning_interest||profile.learner_type)}{!isSchool&&profile.additional_target_exams?.length?' · '+profile.additional_target_exams.map(examTargetLabel).join(' · '):''}</p>}
+          {profile&&!isSchool&&<p className="mt-1 break-words text-xs text-white/90">{[profile.institution_name,profile.locality_name,profile.district,profile.state].filter(Boolean).join(' · ')}</p>}
+        </div>
+        <div className="relative grid h-24 w-24 shrink-0 place-items-center sm:h-28 sm:w-28" aria-label={en?'Average recorded chapter progress':'दर्ज अध्यायों की औसत प्रगति'}>
+          <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true"><circle cx="50" cy="50" r="44" stroke="white" strokeOpacity=".18" strokeDasharray="2 4" fill="none"/><circle cx="50" cy="50" r="37" stroke="white" strokeOpacity=".2" strokeWidth="8" fill="none"/>{!loading&&!error&&progressAverage!==null&&<circle cx="50" cy="50" r="37" stroke="#ffffff" strokeWidth="8" strokeLinecap="round" strokeDasharray={String(progressAverage*2.325)+' 232.5'} transform="rotate(-90 50 50)" fill="none"/>}</svg>
+          <div className="z-10 text-center"><p className="text-xl font-extrabold">{loading||error||progressAverage===null?'—':progressAverage+'%'}</p><p className="text-[9px] font-semibold text-white/90">{en?'Study progress':'अध्ययन प्रगति'}</p></div>
+        </div>
+      </div>
+    </div>
+    <nav aria-label={en?'Student navigation':'विद्यार्थी नेविगेशन'} className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1 sm:grid-cols-6">{[...schoolTabs,{id:'profile',icon:UserRound,en:'Profile',hi:'प्रोफाइल'} as const].map(item=><button type="button" key={item.id} aria-current={schoolTab===item.id?'page':undefined} onClick={()=>choosePanel(item.id)} className={'flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-0.5 py-1.5 text-[11px] font-semibold leading-tight '+(schoolTab===item.id?'student-nav-active':'text-slate-700 hover:bg-slate-100')}><item.icon className="h-5 w-5 shrink-0" aria-hidden="true"/>{en?item.en:item.hi}</button>)}</nav>
     {schoolTab==='profile'&&profile&&profile.user_id===ownerId&&<section className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4" aria-label={language==='en'?'My profile':'मेरी प्रोफाइल'}><div className="mb-3 flex items-center gap-2"><UserRound className="h-5 w-5 text-teal-800"/><h4 className="font-bold text-slate-900">{language==='en'?'My Profile':'मेरी प्रोफाइल'}</h4></div><dl className="divide-y divide-slate-100 text-sm">{[
       [language==='en'?'Full name':'पूरा नाम',profile.student_name],
       [language==='en'?'Learning category':'अध्ययन श्रेणी',isSchool?(language==='en'?'School student':'स्कूली विद्यार्थी'):profile.learner_type],
@@ -291,16 +342,21 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     </section>}
     {profileLoading && <p role="status" className="sr-only">प्रोफाइल लोड हो रही है…</p>}
     {!profile && !profileLoading && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">विद्यार्थी प्रोफाइल उपलब्ध नहीं है। Admin से संपर्क करें।</p>}
-    <div className={isSchool&&schoolTab!=='overview'?'hidden':'space-y-3'}>
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div className={schoolTab!=='overview'?'hidden':'student-pane space-y-3'}>
+    {error&&<p role="alert" className="rounded-lg bg-rose-50 p-3 text-xs text-rose-800">{error} <button type="button" onClick={()=>void loadDashboard()} disabled={loading} className="font-bold underline">{en?'Retry':'फिर प्रयास करें'}</button></p>}
+    <div className="grid grid-cols-2 divide-x-0 gap-1 border-b border-slate-200 pb-3 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
       {[
         {label:'उपलब्ध टेस्ट',value:available.length,icon:BookOpen,tone:'text-sky-700 bg-sky-50'},
         {label:'मेरी श्रेणी के पूर्ण टेस्ट',value:completed.length,icon:ClipboardCheck,tone:'text-emerald-700 bg-emerald-50'},
         {label:'जारी टेस्ट',value:inProgress.length,icon:RefreshCw,tone:'text-amber-700 bg-amber-50'},
         {label:'मेरी श्रेणी का औसत',value:completed.length?average+'%':'—',icon:Trophy,tone:'text-violet-700 bg-violet-50'}
-      ].map(item => <div key={item.label} className="rounded-xl border border-slate-200 bg-white p-3"><div className={'mb-1.5 flex h-8 w-8 items-center justify-center rounded-xl '+item.tone}><item.icon className="h-5 w-5"/></div><p className="text-2xl font-extrabold text-slate-900">{loading?"—":item.value}</p><p className="mt-1 text-xs font-medium text-slate-500">{item.label}</p></div>)}
+      ].map(item => <div key={item.label} className="min-w-0 px-2 py-1"><div className={'mb-1.5 flex h-8 w-8 items-center justify-center rounded-lg '+item.tone}><item.icon className="h-5 w-5"/></div><p className="text-2xl font-extrabold text-slate-900">{loading||error?"—":item.value}</p><p className="mt-1 text-xs font-medium text-slate-500">{item.label}</p></div>)}
     </div>
-    <section className="overflow-hidden rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-sky-50 p-4 shadow-sm sm:p-5" aria-labelledby="smart-actions-heading">
+    <section className="border-b border-slate-200 pb-3" aria-labelledby="student-skill-heading">
+      <div className="mb-3 flex items-center justify-between gap-2"><div><p className="student-accent text-[10px] font-bold uppercase tracking-widest">PERFORMANCE INTELLIGENCE</p><h4 id="student-skill-heading" className="font-extrabold text-slate-900">{en?'Skill Galaxy':'विषयवार प्रदर्शन'}</h4><p className="text-xs text-slate-600">{en?'Average scores from your submitted tests':'आपके जमा किए गए टेस्टों का विषयवार औसत'}</p></div><button type="button" onClick={()=>choosePanel('results')} className="student-accent text-xs font-bold">{en?'Results':'परिणाम'} →</button></div>
+      {loading?<p role="status" className="sr-only">{en?'Loading performance':'प्रदर्शन लोड हो रहा है'}</p>:error?<p className="text-xs text-slate-600">{en?'Performance unavailable. Please retry.':'प्रदर्शन उपलब्ध नहीं है। पुनः प्रयास करें।'}</p>:subjectPerformance.length===0?<p className="rounded-lg border border-dashed border-slate-200 p-3 text-sm text-slate-600">{en?'Complete a test to see your subject performance.':'विषयवार प्रदर्शन देखने के लिए टेस्ट पूरा करें।'}</p>:<div className="grid gap-3 sm:grid-cols-2">{subjectPerformance.map(item=><div key={item.subject} className="min-w-0"><div className="flex items-baseline justify-between gap-2"><span className="break-words text-xs font-semibold text-slate-800">{item.subject} <span className="font-normal text-slate-500">· {item.count}</span></span><strong className="student-accent shrink-0 text-sm">{item.score}%</strong></div><div role="progressbar" aria-label={item.subject} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score} className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className="student-meter h-full rounded-full" style={{width:item.score+'%'}}/></div></div>)}</div>}
+    </section>
+    <section className="border-b border-slate-200 pb-3" aria-labelledby="smart-actions-heading">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-100 text-indigo-800"><Sparkles className="h-5 w-5"/></span>
@@ -308,11 +364,11 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
         </div>
         <span className="rounded-full border border-indigo-100 bg-white px-3 py-1 text-[10px] font-bold text-indigo-700">आपकी वास्तविक प्रगति पर आधारित</span>
       </div>
-      <div className="mt-4 rounded-xl border border-white bg-white/90 p-4 shadow-sm">
+      <div className="mt-3 border-l-4 bg-slate-50 p-3" style={{borderColor:theme.accent}}>
         <div className="flex items-start gap-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sky-50 text-sky-800"><nextSmartAction.icon className="h-5 w-5"/></span>
           <div className="min-w-0 flex-1"><h5 className="font-extrabold text-slate-900">{nextSmartAction.title}</h5><p className="mt-1 text-sm leading-6 text-slate-600">{nextSmartAction.detail}</p>
-            <a href={nextSmartAction.href} className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#0b3979] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#124887]">{nextSmartAction.label}<ArrowRight className="h-4 w-4"/></a>
+            <a href={nextSmartAction.href} className="student-action mt-3 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold">{nextSmartAction.label}<ArrowRight className="h-4 w-4"/></a>
           </div>
         </div>
       </div>
@@ -324,7 +380,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
       <p className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-500"><CalendarCheck className="h-3.5 w-3.5"/>सुझाव उपलब्ध टेस्ट, आपके टेस्ट प्रयास और सेव की गई अध्ययन प्रगति से बनता है।</p>
     </section>
 </div>
-    <div className={isSchool&&schoolTab!=='study'?'hidden':'space-y-3'}>
+    <div className={schoolTab!=='study'?'hidden':'student-pane space-y-3'}>
     {profile&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials':'अध्ययन सामग्री'}>
       <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-lg font-extrabold text-slate-900">{language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}</h4><a href={`${import.meta.env.BASE_URL}study-materials/`} className="text-xs font-bold text-sky-800 hover:underline">{language==='en'?'All study materials':'सभी अध्ययन सामग्री'} ›</a></div>
       <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Browse class':'कक्षा चुनें'}<select value={activeBrowseClass} onChange={e=>setBrowseClass(e.target.value)} className="rounded-lg border border-slate-200 bg-white p-2">{['6','7','8','9','10','11','12'].map(level=><option key={level} value={level}>{language==='en'?'Class ':'कक्षा '}{level}</option>)}</select></label>
@@ -334,30 +390,31 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
 {isSchool&&<StudentProLearningTools classLevel={profile?.class_level} />}
     {!isSchool&&profile&&<section className="rounded-2xl border bg-white p-4 space-y-3"><h4 className="font-extrabold">{language==='en'?'Your learning resources':'आपके अध्ययन संसाधन'}</h4><p className="text-sm text-slate-600">{language==='en'?'Explore available public resources. Find your published exam-specific tests below.':'उपलब्ध सार्वजनिक अध्ययन संसाधन देखें। अपनी परीक्षा के प्रकाशित ऑनलाइन टेस्ट नीचे देखें।'}</p><div className="flex flex-wrap gap-2">{[['all-exams/','Explore exams','परीक्षाएँ देखें'],['current-affairs/','Current affairs','समसामयिकी'],['constitution/','Constitution','संविधान'],['study-materials/','Study materials','अध्ययन सामग्री']].map(([href,en,hi])=><a key={href} href={import.meta.env.BASE_URL+href} className="rounded-lg bg-sky-50 px-3 py-2 text-sm font-bold text-sky-800">{language==='en'?en:hi}</a>)}</div></section>}
 </div>
-    <div className={isSchool&&schoolTab!=='tests'?'hidden':'space-y-3'}>
+    <div className={schoolTab!=='tests'?'hidden':'student-pane space-y-3'}>
     <div className="flex items-center justify-between gap-3"><div><h4 className="text-lg font-extrabold text-slate-900">सभी उपलब्ध टेस्ट</h4><p className="text-xs text-slate-500">सभी कक्षाओं और परीक्षाओं के प्रकाशित टेस्ट</p></div><button type="button" onClick={()=>void loadDashboard()} disabled={loading} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-sky-800 disabled:opacity-50">↻ रिफ्रेश</button></div>
+    <div className="flex flex-wrap items-center gap-2"><label className="min-w-[12rem] flex-1 text-xs font-semibold text-slate-700">{en?'Find a test':'टेस्ट खोजें'}<input type="search" value={testSearch} onChange={e=>setTestSearch(e.target.value)} placeholder={en?'Test, topic or subject':'टेस्ट, विषय या टॉपिक'} className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"/></label><label className="text-xs font-semibold text-slate-700">{en?'Category':'श्रेणी'}<select value={testAudience} onChange={e=>setTestAudience(e.target.value as typeof testAudience)} className="mt-1 block rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm"><option value="all">{en?'All':'सभी'}</option><option value="school">{en?'School':'स्कूल'}</option><option value="competitive">{en?'Competitive':'प्रतियोगी'}</option></select></label></div>
     {schoolSubjects.length>0&&<label className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Subject':'विषय'}<select value={subjectFilter} onChange={e=>setSubjectFilter(e.target.value)} className="min-h-10 flex-1 rounded-lg border border-slate-200 bg-white px-2 text-sm"><option value="all">{language==='en'?'All subjects':'सभी विषय'}</option>{schoolSubjects.map(x=><option key={x} value={x}>{x}</option>)}</select></label>}
     {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
-    {loading ? <p role="status" className="sr-only">टेस्ट लोड हो रहे हैं…</p> : error && tests.length === 0 ? <p role="status" className="rounded-xl border border-rose-100 bg-rose-50 p-4 text-sm text-rose-700">टेस्ट सूची अभी उपलब्ध नहीं है। ऊपर रिफ्रेश दबाकर फिर प्रयास करें। / Tests unavailable. Please retry.</p> : visibleTests.length === 0 ? <p className="rounded-xl border border-dashed border-slate-300 p-5 text-sm text-slate-500">अभी कोई प्रकाशित टेस्ट उपलब्ध नहीं है।</p> :
-      <div className="grid gap-3 md:grid-cols-2">{visibleTests.map(test => {
+    {loading ? <p role="status" className="sr-only">टेस्ट लोड हो रहे हैं…</p> : error && tests.length === 0 ? <p role="status" className="rounded-xl border border-rose-100 bg-rose-50 p-4 text-sm text-rose-700">टेस्ट सूची अभी उपलब्ध नहीं है। ऊपर रिफ्रेश दबाकर फिर प्रयास करें। / Tests unavailable. Please retry.</p> : visibleTests.length === 0 ? <p className="rounded-xl border border-dashed border-slate-300 p-5 text-sm text-slate-600">{en?'No matching published tests.':'चयन से मेल खाता कोई प्रकाशित टेस्ट नहीं है।'}</p> :
+      <div className="divide-y divide-slate-200">{visibleTests.map(test => {
         const attempt=attemptByTest.get(test.id); const title=test.title.hi || test.title.en;
-        return <article key={test.id} className="rounded-xl border border-slate-200 bg-white p-3">
+        return <article key={test.id} className="grid min-w-0 gap-x-3 py-3 sm:grid-cols-[minmax(0,1fr)_10rem]">
           <div className="flex items-start justify-between gap-2"><span className="rounded-full bg-sky-50 px-2.5 py-1 text-[10px] font-bold text-sky-800">{test.audience_type==='competitive'?examTargetLabel(test.target_exam||'Competitive'):'कक्षा '+test.class_level}</span>{attempt?.status==='submitted' && <span className="text-xs font-bold text-emerald-700">पूर्ण</span>}</div>
           <h5 className="mt-3 font-extrabold text-slate-900">{title}</h5><p className="mt-1 text-xs text-slate-500">{test.subject} · {test.questions.length} प्रश्न · {test.total_marks} अंक · {test.duration_minutes} मिनट</p>
           <button type="button" onClick={() => void bookmarkTest(test,title)} disabled={savingTest===test.id || savedTests.includes(test.id)} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50 px-4 py-2.5 text-xs font-bold text-indigo-800 disabled:opacity-60"><Bookmark className="h-4 w-4"/>{savedTests.includes(test.id) ? 'बुकमार्क सेव है' : savingTest===test.id ? 'सेव हो रहा है…' : 'टेस्ट सेव करें'}</button>
-          <a href={`${import.meta.env.BASE_URL}online-tests/?testId=${encodeURIComponent(test.id)}`} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0b3979] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#124887]"><PlayCircle className="h-4 w-4"/>{attempt&&inProgress.some(a=>a.id===attempt.id)?'टेस्ट जारी रखें':attempt?.status==='submitted'?'टेस्ट विवरण देखें':attempt?.status==='in_progress'||attempt?.status==='expired'?'टेस्ट की स्थिति देखें':'टेस्ट शुरू करें'}</a>
+          <a href={`${import.meta.env.BASE_URL}online-tests/?testId=${encodeURIComponent(test.id)}`} className="student-action mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-bold sm:col-start-2"><PlayCircle className="h-4 w-4"/>{attempt&&inProgress.some(a=>a.id===attempt.id)?'टेस्ट जारी रखें':attempt?.status==='submitted'?'टेस्ट विवरण देखें':attempt?.status==='in_progress'||attempt?.status==='expired'?'टेस्ट की स्थिति देखें':'टेस्ट शुरू करें'}</a>
         </article>;
       })}</div>}
     {profile&&<section className="space-y-2"><label className="flex items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Mock series class':'मॉक टेस्ट की कक्षा'}<select value={activeBrowseClass} onChange={e=>setBrowseClass(e.target.value)} className="rounded-lg border border-slate-200 bg-white p-2">{['6','7','8','9','10','11','12'].map(level=><option key={level} value={level}>{language==='en'?'Class ':'कक्षा '}{level}</option>)}</select></label><StudentMockTestSeries classLevel={activeBrowseClass}/></section>}
 </div>
-    <div className={isSchool&&schoolTab!=='results'?'hidden':'space-y-3'}>
+    <div className={schoolTab!=='results'?'hidden':'student-pane space-y-3'}>
       {<a href={import.meta.env.BASE_URL+'results/'} className="flex items-center justify-between gap-2 rounded-xl border border-sky-200 bg-sky-50 p-3 text-sm font-bold text-sky-900"><span className="flex items-center gap-2"><Trophy className="h-4 w-4"/>{language==='en'?'Results & Report Cards':'परिणाम एवं रिपोर्ट कार्ड'}</span><ArrowRight className="h-4 w-4"/></a>}
     <div><h4 className="mb-3 text-lg font-extrabold text-slate-900">मेरे टेस्ट परिणाम</h4>{loading?<p role="status" className="sr-only">परिणाम लोड हो रहे हैं…</p>:attempts.length===0?<p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">अभी कोई टेस्ट प्रयास उपलब्ध नहीं है।</p>:<div className="space-y-2">{[...attempts].sort((a,b)=>Number(primaryIds.has(b.test_id))-Number(primaryIds.has(a.test_id))).map(attempt=><div key={attempt.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3"><div className="min-w-0"><p className="truncate text-sm font-bold text-slate-800">{tests.find(t=>t.id===attempt.test_id)?.title.hi || attempt.test_id}</p><p className="text-xs text-slate-500">{primaryIds.has(attempt.test_id)?'मेरी श्रेणी':'अन्य श्रेणी'} · {new Date(attempt.started_at).toLocaleDateString('hi-IN')} · प्रयास {attempt.attempt_number}</p></div><div className="shrink-0 text-right"><p className="font-extrabold text-slate-900">{attempt.status==='submitted'?`${attempt.score??0}/${attempt.total_marks??0}`:attempt.status==='in_progress'?'जारी':'समाप्त'}</p><p className="text-[11px] text-slate-500">{attempt.status==='submitted'?`${attempt.percentage??0}%`:attempt.status==='in_progress'?'अधूरा':'समय समाप्त'}</p></div></div>)}</div>}</div>
-    <div><div className="mb-3"><h4 className="text-lg font-extrabold text-slate-900">मेरी पढ़ाई की प्रगति</h4><p className="text-xs text-slate-500">अध्याय पढ़ते समय आपकी स्थिति अपने आप सेव होती है।</p></div>{loading?<p role="status" className="sr-only">प्रगति लोड हो रही है…</p>:learningProgress.length===0?<p className="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">अभी पढ़ाई की प्रगति उपलब्ध नहीं है। अध्ययन सामग्री खोलने पर आपकी प्रगति यहां दिखाई देगी।</p>:<div className="grid gap-3 md:grid-cols-2">{learningProgress.slice(0,6).map(item=><article key={item.id} className="rounded-xl border border-slate-200 bg-white p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="font-bold text-slate-800">{item.chapter_title}</p><p className="mt-1 text-xs text-slate-500">कक्षा {item.class_level} · {item.subject}</p></div><span className="shrink-0 text-sm font-extrabold text-sky-800">{item.progress_percent}%</span></div><div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-sky-700" style={{width:item.progress_percent+'%'}}/></div><p className="mt-2 text-[11px] text-slate-500">अंतिम बार खोला: {new Date(item.last_opened_at).toLocaleDateString('hi-IN')}</p></article>)}</div>}</div>
+    <div><div className="mb-3"><h4 className="text-lg font-extrabold text-slate-900">मेरी पढ़ाई की प्रगति</h4><p className="text-xs text-slate-500">अध्याय पढ़ते समय आपकी स्थिति अपने आप सेव होती है।</p></div>{loading?<p role="status" className="sr-only">प्रगति लोड हो रही है…</p>:learningProgress.length===0?<p className="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">अभी पढ़ाई की प्रगति उपलब्ध नहीं है। अध्ययन सामग्री खोलने पर आपकी प्रगति यहां दिखाई देगी।</p>:<div className="grid gap-3 md:grid-cols-2">{learningProgress.slice(0,6).map(item=><article key={item.id} className="rounded-xl border border-slate-200 bg-white p-4"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="font-bold text-slate-800">{item.chapter_title}</p><p className="mt-1 text-xs text-slate-500">कक्षा {item.class_level} · {item.subject}</p></div><span className="shrink-0 text-sm font-extrabold text-sky-800">{item.progress_percent}%</span></div><div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div className="student-meter h-full rounded-full" style={{width:item.progress_percent+'%'}}/></div><p className="mt-2 text-[11px] text-slate-500">अंतिम बार खोला: {new Date(item.last_opened_at).toLocaleDateString('hi-IN')}</p></article>)}</div>}</div>
 </div>
-    <div className={isSchool&&schoolTab!=='updates'?'hidden':'space-y-3'}>
+    <div className={schoolTab!=='updates'?'hidden':'student-pane space-y-3'}>
     <StudentNotificationCenter />
 </div>
-    <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-500"><Clock3 className="mr-1 inline h-4 w-4"/>आपकी प्रगति और परिणाम आपके सुरक्षित विद्यार्थी खाते से जुड़े हैं।</div>
+    <div className="border-t border-slate-200 px-2 py-3 text-xs text-slate-600"><Clock3 className="mr-1 inline h-4 w-4"/>आपकी प्रगति और परिणाम आपके सुरक्षित विद्यार्थी खाते से जुड़े हैं।</div>
   </section>;
 };
