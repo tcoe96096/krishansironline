@@ -2,6 +2,8 @@ package online.krishansir.shared.study
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -84,15 +86,23 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
     val pager = rememberPagerState(pageCount = { item.slideCount })
     val scope = rememberCoroutineScope()
     var downloadAllowed by remember(item.id) { mutableStateOf(false) }
+    var controls by remember(item.id) { mutableStateOf(true) }
+    var interaction by remember(item.id) { mutableStateOf(0) }
+    fun showControls() { controls = true; interaction++ }
     LaunchedEffect(item.id, pager.currentPage) { downloadAllowed = false; downloadAllowed = client.downloadAllowed(item) }
+    LaunchedEffect(item.id, pager.currentPage, interaction, controls) {
+        if (controls) {
+            delay(3500L)
+            controls = false
+        }
+    }
+    LaunchedEffect(pager.isScrollInProgress) {
+        if (pager.isScrollInProgress) showControls()
+    }
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-            Column(Modifier.fillMaxSize().safeDrawingPadding().padding(8.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(item.title, Modifier.weight(1f), maxLines = 2, style = MaterialTheme.typography.titleMedium)
-                    TextButton(onClick = close) { Text("Close") }
-                }
-                HorizontalPager(state = pager, modifier = Modifier.weight(1f).fillMaxWidth().background(Color.White)) { page ->
+        Surface(Modifier.fillMaxSize(), color = Color(0xFF171B22)) {
+            Box(Modifier.fillMaxSize().safeDrawingPadding().padding(4.dp)) {
+                HorizontalPager(state = pager, modifier = Modifier.fillMaxSize().background(Color.White)) { page ->
                     var bitmap by remember(item.id,page) { mutableStateOf<ImageBitmap?>(null) }
                     var error by remember(item.id,page) { mutableStateOf(false) }
                     var retry by remember(item.id,page) { mutableStateOf(0) }
@@ -104,22 +114,43 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
                         }
                         error = bitmap == null
                     }
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxSize().clickable(role = Role.Button, onClickLabel = "Show or hide viewer controls") {
+                        if (controls) controls = false else showControls()
+                    }, contentAlignment = Alignment.Center) {
                         val image = bitmap
                         if (image != null) Image(image, "Page " + (page+1), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
                         else if(error) Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text("Page unavailable", color = Color.Black)
-                            TextButton(onClick = { retry++ }) { Text("Retry") }
+                            TextButton(onClick = { retry++; showControls() }) { Text("Retry") }
                         } else CircularProgressIndicator()
                     }
                 }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(enabled = pager.currentPage > 0, onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage-1) } }) { Text("Previous") }
-                    Text((pager.currentPage+1).toString() + " / " + item.slideCount)
-                    TextButton(enabled = pager.currentPage < item.slideCount-1, onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage+1) } }) { Text("Next") }
+                if (controls) {
+                    Surface(Modifier.align(Alignment.TopCenter).fillMaxWidth(), color = Color(0xE6171B22), contentColor = Color.White) {
+                        Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(item.title, Modifier.weight(1f), maxLines = 1, style = MaterialTheme.typography.titleSmall)
+                            TextButton(onClick = close, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text("Close") }
+                        }
+                    }
+                    Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), color = Color(0xE6171B22), contentColor = Color.White) {
+                        Column(Modifier.padding(horizontal = 8.dp, vertical = 2.dp)) {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                val colors = ButtonDefaults.textButtonColors(contentColor = Color.White, disabledContentColor = Color.Gray)
+                                TextButton(enabled = pager.currentPage > 0, colors = colors, onClick = {
+                                    showControls()
+                                    scope.launch { pager.animateScrollToPage(pager.currentPage-1) }
+                                }) { Text("Previous") }
+                                Text((pager.currentPage+1).toString() + " / " + item.slideCount)
+                                TextButton(enabled = pager.currentPage < item.slideCount-1, colors = colors, onClick = {
+                                    showControls()
+                                    scope.launch { pager.animateScrollToPage(pager.currentPage+1) }
+                                }) { Text("Next") }
+                            }
+                            Text(if(downloadAllowed) "Original download permitted by admin · export not connected"
+                                else "Read only · original download unavailable", style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
                 }
-                Text(if(downloadAllowed) "Original download permitted by admin · export not connected"
-                    else "Read only · original download unavailable", style = MaterialTheme.typography.labelSmall)
             }
         }
     }

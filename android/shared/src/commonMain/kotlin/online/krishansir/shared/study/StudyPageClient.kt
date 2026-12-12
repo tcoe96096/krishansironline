@@ -2,7 +2,9 @@ package online.krishansir.shared.study
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
-import io.ktor.client.call.body
+import io.ktor.client.statement.bodyAsChannel
+import io.ktor.utils.io.readRemaining
+import kotlinx.io.readByteArray
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.*
 import io.ktor.client.statement.bodyAsText
@@ -57,11 +59,13 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
 
     suspend fun page(item: StudyItem, index: Int): ByteArray? = try {
         if (index !in 1..item.slideCount || current(item) == null) null else {
-            val response = client.get(config.projectUrl + "/storage/v1/object/ksol-ppt-slides/" + item.id + "/slide-" + index + ".png") {
+            client.prepareGet(config.projectUrl + "/storage/v1/object/ksol-ppt-slides/" + item.id + "/slide-" + index + ".png") {
                 header("apikey", config.publishableKey)
+            }.execute { response ->
+                if (!response.status.isSuccess() ||
+                    (response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) !in 0L..8000000L) null
+                else response.bodyAsChannel().readRemaining(8000001L).readByteArray().takeIf(PageImagePolicy::accepts)
             }
-            if (!response.status.isSuccess() || (response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0) > 8000000) null
-            else response.body<ByteArray>().takeIf(PageImagePolicy::accepts)
         }
     } catch (e: CancellationException) { throw e }
       catch (_: Exception) { null }

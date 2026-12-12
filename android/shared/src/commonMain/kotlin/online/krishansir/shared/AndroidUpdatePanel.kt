@@ -27,7 +27,7 @@ internal fun parseAndroidRelease(raw: String): AndroidRelease? {
     check(raw.length <= 1000000)
     return Json.parseToJsonElement(raw).jsonArray.mapNotNull { entry ->
         val row = entry as? JsonObject ?: return@mapNotNull null
-        if (row["draft"] != JsonPrimitive(false)) return@mapNotNull null
+        if (row["draft"] != JsonPrimitive(false) || row["prerelease"] != JsonPrimitive(false)) return@mapNotNull null
         val tag = (row["tag_name"] as? JsonPrimitive)?.contentOrNull ?: return@mapNotNull null
         val code = tagPattern.matchEntire(tag)?.groupValues?.get(1)?.toIntOrNull() ?: return@mapNotNull null
         val url = "$releases/download/$tag/KSOL.apk"
@@ -68,14 +68,15 @@ internal class AndroidUpdates(val installedCode: Int, private val client: HttpCl
               catch (_: Exception) { transferState = ApkTransferState.FAILED }
         }
     }
-    suspend fun install() {
-        val code = available?.code ?: return
-        if (busy) return
+    private val installLock = Mutex()
+    suspend fun install() = installLock.withLock {
+        val code = available?.code ?: return@withLock
+        if (busy) return@withLock
         // Require an authoritative fresh release listing before launching the OS installer.
         check()
         if (available?.code != code || !releaseVerified) {
             transferMessage = "The release could not be confirmed. Check for updates again."
-            return
+            return@withLock
         }
         transferMessage = try { transfer?.install(code) ?: "Installer unavailable." }
             catch (e: CancellationException) { throw e }
