@@ -47,6 +47,17 @@ class StudentResultClientTest {
         } finally { api.close() }
     }
 
+    @Test fun nullMetadataDoesNotCreateFalseCategoryOrTitle() = runTest {
+        val api = client(MockEngine {
+            respond("""[{"id":"$attempt","student_id":"$student","test_id":"test","status":"submitted","started_at":"2026-12-07","score":0,"total_marks":4,"tests":{"audience_type":"competitive","target_exam":null,"title":{"en":null,"hi":null}}}]""")
+        })
+        try {
+            val value=assertIs<ResultResponse.Ok<List<ResultAttempt>>>(api.history()).value.single()
+            assertNull(value.category)
+            assertNull(value.title)
+            assertEquals(0.0,value.score)
+        } finally { api.close() }
+    }
     @Test fun authorizedVersionThenPdf() = runTest {
         val api = client(MockEngine { req ->
             assertEquals("Bearer fixture",req.headers[HttpHeaders.Authorization])

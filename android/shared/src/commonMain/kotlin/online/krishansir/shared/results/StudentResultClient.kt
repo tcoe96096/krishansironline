@@ -2,7 +2,9 @@ package online.krishansir.shared.results
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
-import io.ktor.client.call.body
+import io.ktor.client.statement.bodyAsChannel
+import io.ktor.utils.io.readRemaining
+import kotlinx.io.readByteArray
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.*
 import io.ktor.client.statement.bodyAsText
@@ -75,15 +77,15 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
                 score.isFinite() && total.isFinite() && total > 0 && score in 0.0..total
             // Published test metadata is optional; the owned score remains authoritative.
             val test = row["tests"] as? JsonObject
-            fun metadata(key: String) = (test?.get(key) as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() }
+            fun metadata(key: String) = (test?.get(key) as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull?.trim()?.takeIf { it.isNotBlank() && it.length <= 200 }
             val category = when(metadata("audience_type")) {
                 "school" -> metadata("class_level")?.let { "Class " + it }
                 "competitive" -> metadata("target_exam")
                 else -> null
             }
             val names = test?.get("title") as? JsonObject
-            val title = (names?.get("en") as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() }
-                ?: (names?.get("hi") as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() }
+            fun name(lang: String) = (names?.get(lang) as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull?.trim()?.takeIf { it.isNotBlank() && it.length <= 1000 }
+            val title = name("en") ?: name("hi")
             ResultAttempt(id,text("test_id"),status,text("started_at"),
                 if(validScore) score else null,if(validScore) total else null,category,title)
         }
@@ -111,15 +113,17 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
     suspend fun pdf(attemptId: String, expectedVersion: Int? = null): ResultResponse<ByteArray> = guarded {
         val current = checkNotNull(version(attemptId))
         check(expectedVersion == null || expectedVersion == current)
-        val response = client.post(config.projectUrl + "/functions/v1/ksol-result-pdf-download") {
+        val bytes = client.preparePost(config.projectUrl + "/functions/v1/ksol-result-pdf-download") {
             auth()
             contentType(ContentType.Application.Json)
             setBody(buildJsonObject { put("attemptId",attemptId); put("expectedVersion",current) }.toString())
+        }.execute { response ->
+            check(response.status.isSuccess())
+            check(response.contentType()?.withoutParameters() == ContentType.Application.Pdf)
+            check((response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) in 0L..10485760L)
+            // Stop at the actual byte limit even if the server omitted Content-Length.
+            response.bodyAsChannel().readRemaining(10485761L).readByteArray()
         }
-        check(response.status.isSuccess())
-        check(response.contentType()?.withoutParameters() == ContentType.Application.Pdf)
-        check((response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0) <= 10485760)
-        val bytes = response.body<ByteArray>()
         var accepted = false
         try {
             check(bytes.size in 8..10485760 && bytes.copyOfRange(0,5).contentEquals("%PDF-".encodeToByteArray()))

@@ -62,8 +62,10 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
     var offset by remember { mutableStateOf(0) }
     var refresh by remember { mutableStateOf(0) }
     var selected by remember { mutableStateOf<ResultAttempt?>(null) }
+    var categoryFilter by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(api,offset,refresh) {
         selected = null
+        categoryFilter = null
         history = null
         history = api.history(offset)
     }
@@ -74,7 +76,23 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
         is ResultResponse.Ok -> {
             if(result.value.isEmpty()) Text("No results on this page.")
             Text("Results by examination category", style = MaterialTheme.typography.titleMedium)
-            result.value.groupBy { it.category?.trim()?.lowercase() ?: "unknown:"+it.testId }.values.forEach { group ->
+            val groups = result.value.groupBy { it.category?.trim()?.lowercase() ?: "unknown:"+it.testId }
+            if (groups.size > 1) {
+                var expanded by remember { mutableStateOf(false) }
+                Box {
+                    OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
+                        Text(categoryFilter?.let { groups[it]?.firstOrNull()?.category ?: "Category unavailable" } ?: "All categories on this page")
+                    }
+                    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                        DropdownMenuItem(text = { Text("All categories") }, onClick = { categoryFilter = null; expanded = false })
+                        groups.forEach { (key, entries) ->
+                            DropdownMenuItem(text = { Text(entries.first().category ?: "Category unavailable · "+entries.first().testId) },
+                                onClick = { categoryFilter = key; expanded = false })
+                        }
+                    }
+                }
+            }
+            groups.filterKeys { categoryFilter == null || it == categoryFilter }.values.forEach { group ->
                 Text(group.first().category ?: "Category unavailable", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                 group.forEach { attempt ->
                 OutlinedCard(Modifier.fillMaxWidth()) {
@@ -88,9 +106,11 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
                         })
                         val score = attempt.score
                         val total = attempt.total
-                        if(score != null && total != null) Text("Score: "+score+" / "+total,
-                            style = MaterialTheme.typography.titleLarge)
-                        else Text("Verified score not available")
+                        if(score != null && total != null && attempt.status == "submitted") {
+                            Text("Score: "+score+" / "+total, style = MaterialTheme.typography.titleLarge)
+                            LinearProgressIndicator(progress = { (score / total).toFloat().coerceIn(0f,1f) }, modifier = Modifier.fillMaxWidth())
+                            Text("Percentage: "+(kotlin.math.round(score / total * 10000.0) / 100.0)+"%", style = MaterialTheme.typography.labelMedium)
+                        } else Text("Verified score not available")
                         if(attempt.status == "submitted") OutlinedButton(onClick = { selected = attempt }) {
                             Text("Check official scorecard")
                         }
