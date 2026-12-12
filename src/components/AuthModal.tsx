@@ -47,7 +47,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
   const completingRegistration=googleStudentEnabled&&!!user&&!profile&&!isAdmin&&!legacyCheck&&!legacyLinkPending();
   const compactAuth=completingRegistration||!user||(legacyGoogleVerificationEnabled&&!!user&&(legacyLinkPending()||legacyCheck||(!isAdmin&&profile?.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user))));
 
-  const googleLogin=async()=>{setBusy(true);setError('');try{await startStudentGoogle();}catch{setError(en?'Google sign-in unavailable. Try again.':'Google लॉगिन उपलब्ध नहीं है। फिर प्रयास करें।');setBusy(false);}};
+  const googleLogin=async()=>{setBusy(true);setError('');try{try{const report=/^#report-([a-f0-9]{64})$/.exec(window.location.hash);if(/^\/results\/?$/.test(window.location.pathname)&&report)sessionStorage.setItem('ksol.pending-private-report',JSON.stringify({token:report[1],expires:Date.now()+15*60*1000}));else sessionStorage.removeItem('ksol.pending-private-report');}catch{/* Sign-in remains available. */}await startStudentGoogle();}catch{setError(en?'Google sign-in unavailable. Try again.':'Google लॉगिन उपलब्ध नहीं है। फिर प्रयास करें।');setBusy(false);}};
   const switchMode = (nextMode: 'login' | 'register') => {
     setMode(nextMode);
     setRegistrationStep(1);
