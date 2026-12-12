@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {useAuth} from '../context/AuthContext';
-import {getAdminResultCardStatus,transitionResultCard,uploadAndApproveResultCardPdf,isResultCardBackendEnabled,isResultAdminPreparationEnabled,isResultAutomaticGenerationEnabled,generateAndApproveResultCard,getResultPreparationEligibility,type ResultPreparationEligibility,type AdminResultCardStatus,isAutoPreparedReviewEnabled,getAutoPreparedStatus,previewAutoPreparedPdf,approveAutoPreparedPdf,type AutoPreparedStatus,previewAdminIssuedResultPdf} from '../services/resultCardBackend';
+import {getAdminResultCardStatus,transitionResultCard,uploadAndApproveResultCardPdf,isResultCardBackendEnabled,isResultAdminPreparationEnabled,isResultAutomaticGenerationEnabled,generateAndApproveResultCard,getResultPreparationEligibility,type ResultPreparationEligibility,type AdminResultCardStatus,isAutoPreparedReviewEnabled,getAutoPreparedStatus,previewAutoPreparedPdf,approveAutoPreparedPdf,type AutoPreparedStatus,previewAdminIssuedResultPdf,recordVerifiedResultSharing,type ResultSharingAuthorizationKind} from '../services/resultCardBackend';
 
 type Target={attemptId:string;studentName:string;rollNo:string;classLevel:string;testTitle:string;submitted:boolean};
 function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:string;onClose:()=>void}){
@@ -30,6 +30,11 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
   const [file,setFile]=useState<File|null>(null);
   const [checked,setChecked]=useState(false);
   const [message,setMessage]=useState('');
+  const [sharingOpen,setSharingOpen]=useState(false);
+  const [sharingKind,setSharingKind]=useState<ResultSharingAuthorizationKind|''>('');
+  const [sharingEvidence,setSharingEvidence]=useState('');
+  const [sharingConfirmed,setSharingConfirmed]=useState(false);
+  const [sharingSaved,setSharingSaved]=useState(false);
   const uploadRetry=useRef<{version:number;file:File;key:string}|null>(null);
   const generationRetry=useRef<{version:number;key:string}|null>(null);
   const transitionRetry=useRef<{version:number;operation:'release'|'revoke';key:string}|null>(null);
@@ -37,7 +42,7 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
   async function reconcile(){
     const [next,eligible,prepared]=await Promise.all([getAdminResultCardStatus(target.attemptId),getResultPreparationEligibility(target.attemptId),autoEnabled?getAutoPreparedStatus(target.attemptId):Promise.resolve(null)]);
     if(!valid())return;
-    setIssuedUrl('');setExpanded(false);setCurrent(next);setEligibility(eligible);setAutoStatus(prepared);setReviewedDigest('');setReviewUrl('');setReviewConfirmed(false);setLoaded(true);
+    setIssuedUrl('');setExpanded(false);setSharingOpen(false);setSharingKind('');setSharingEvidence('');setSharingConfirmed(false);setSharingSaved(false);setCurrent(next);setEligibility(eligible);setAutoStatus(prepared);setReviewedDigest('');setReviewUrl('');setReviewConfirmed(false);setLoaded(true);
   }
   async function refresh(){
     if(lock.current||!valid())return;
@@ -53,6 +58,16 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
   const autoInFlight=autoEnabled&&!current&&['queued','claimed','prepared'].includes(autoStatus||'');
   const canReview=autoEnabled&&loaded&&!current&&autoStatus==='prepared'&&eligibility==='eligible';
   const canGenerate=awaitingPdf&&!autoInFlight&&eligibility==='eligible'&&isResultAutomaticGenerationEnabled();
+  async function enableMaskedSharing(){
+    if(!valid()||lock.current||!loaded||current?.state!=='released'||!sharingKind||!sharingConfirmed||!/^[A-Za-z0-9._:-]{8,120}$/.test(sharingEvidence.trim()))return;
+    const version=current.version;
+    lock.current=true;setBusy(true);setMessage('');
+    try{
+      await recordVerifiedResultSharing(target.attemptId,version,sharingKind,sharingEvidence.trim());
+      if(valid()){setSharingSaved(true);setSharingOpen(false);setSharingEvidence('');setSharingConfirmed(false);setMessage('Verified sharing permission recorded. Scan the existing QR to see the masked name and results.');}
+    }catch{if(valid())setMessage('Permission not recorded. Confirm this is a current QR-enabled released report and verify the authorization record.');}
+    finally{lock.current=false;if(valid())setBusy(false);}
+  }
   async function previewIssued(){
     if(!valid()||lock.current||!loaded||current?.state!=='released')return;
     lock.current=true;setBusy(true);setIssuedUrl('');setExpanded(false);setMessage('');
@@ -133,6 +148,16 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
     {canUpload&&<div className="space-y-3"><label className="block text-xs font-semibold">Version {nextVersion} · PDF (max 10 MB)<input type="file" accept="application/pdf" disabled={busy} className="mt-2 block max-w-full text-xs" onChange={e=>{setFile(e.target.files?.[0]??null);setChecked(false);uploadRetry.current=null;}}/></label><label className="flex items-start gap-2 text-xs"><input type="checkbox" disabled={busy||!file} checked={checked} onChange={e=>setChecked(e.target.checked)}/>I have checked the complete PDF against this student's identity, test and marks.</label><button type="button" disabled={busy||!file||!checked} onClick={()=>void approve()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Upload and Approve</button></div>}
     {isResultCardBackendEnabled()&&loaded&&current?.state==='approved'&&<button type="button" disabled={busy} onClick={()=>void transition('release')} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Release to student</button>}
     {isResultCardBackendEnabled()&&loaded&&current?.state==='released'&&<button type="button" disabled={busy||!!issuedUrl} onClick={()=>void previewIssued()} className="rounded-lg border border-sky-300 px-3 py-2 text-xs font-bold text-sky-900 disabled:opacity-40">Preview Score Card</button>}
+    {isResultCardBackendEnabled()&&loaded&&current?.state==='released'&&<div className="space-y-2 rounded-lg border border-slate-200 p-3">
+      <button type="button" disabled={busy||sharingSaved} onClick={()=>setSharingOpen(v=>!v)} className="text-xs font-bold text-purple-900 underline disabled:opacity-50">{sharingSaved?'Masked QR sharing recorded':'Enable masked QR result sharing / मास्क नाम सत्यापन'}</button>
+      {sharingOpen&&<div className="space-y-2">
+        <p className="text-xs text-slate-600">Record existing, verified permission for this exact report. Public QR viewers see a masked name, exam and marks; the original PDF stays private. Do not enter personal information in the evidence reference.</p>
+        <label className="block text-xs font-semibold">Verified permission from<select value={sharingKind} disabled={busy} onChange={e=>{setSharingKind(e.target.value as ResultSharingAuthorizationKind|'');setSharingConfirmed(false);}} className="mt-1 block w-full rounded border p-2"><option value="">Select verified permission type</option><option value="verified_adult">Adult student (18+)</option><option value="verified_guardian">Verified parent / legal guardian</option></select></label>
+        <label className="block text-xs font-semibold">Consent record reference<input value={sharingEvidence} maxLength={120} disabled={busy} onChange={e=>{setSharingEvidence(e.target.value);setSharingConfirmed(false);}} className="mt-1 block w-full rounded border p-2" placeholder="Internal authorization record ID" autoComplete="off"/></label>
+        <label className="flex items-start gap-2 text-xs"><input type="checkbox" checked={sharingConfirmed} disabled={busy} onChange={e=>setSharingConfirmed(e.target.checked)}/>I verified the actual student or guardian permission for this exact report and the referenced record exists.</label>
+        <button type="button" disabled={busy||!sharingKind||!sharingConfirmed||!/^[A-Za-z0-9._:-]{8,120}$/.test(sharingEvidence.trim())} onClick={()=>void enableMaskedSharing()} className="rounded-lg bg-purple-800 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Save verified permission</button>
+      </div>}
+    </div>}
     {issuedUrl&&loaded&&current?.state==='released'&&<section aria-label="Official Score Card preview" className={expanded?'fixed inset-0 z-[100] flex flex-col gap-2 bg-white p-3':'space-y-2 rounded-xl border border-sky-200 p-3'}>
       <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="font-bold">Official Score Card · v{current.version}</h4><div className="flex gap-3"><button type="button" onClick={()=>setExpanded(v=>!v)} className="text-xs font-semibold underline">{expanded?'Exit full screen':'Full screen'}</button><button type="button" onClick={()=>{setIssuedUrl('');setExpanded(false);}} className="text-xs font-semibold underline">Close</button></div></div>
       <iframe title="Issued private score card PDF" src={issuedUrl} className={expanded?'min-h-0 w-full flex-1 rounded border':'h-[65vh] w-full rounded border'}/>
