@@ -73,6 +73,8 @@ import online.krishansir.shared.study.LocalReadingProgress
 import online.krishansir.shared.study.BookmarkService
 import online.krishansir.shared.study.LocalBookmarks
 import online.krishansir.shared.study.StudentBookmarks
+import online.krishansir.shared.study.MistakeNotebookService
+import online.krishansir.shared.study.MistakeNotebook
 
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
@@ -229,6 +231,8 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         if(pilotConfig != null && pilotStudent != null) ReadingProgressService(pilotConfig, pilotStudent) else null
     }
     val bookmarks = remember(pilotConfig,pilotStudent) { if(pilotConfig!=null && pilotStudent!=null) BookmarkService(pilotConfig,pilotStudent) else null }
+    val mistakes = remember(pilotConfig,pilotStudent) { if(pilotConfig!=null && pilotStudent!=null) MistakeNotebookService(pilotConfig,pilotStudent) else null }
+    DisposableEffect(mistakes) { onDispose { mistakes?.close() } }
     DisposableEffect(bookmarks) { onDispose { bookmarks?.close() } }
     DisposableEffect(readingProgress) { onDispose { readingProgress?.close() } }
     DisposableEffect(pilotAuth) { onDispose { pilotAuth?.close() } }
@@ -262,7 +266,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         }
     }
     Box(Modifier.fillMaxSize().onGloballyPositioned { firstLayout = true }) {
-        KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
+        KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, mistakes = mistakes, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
     }
 }
 
@@ -278,7 +282,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null,
     examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null,
     allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, androidUpdateForeground: Boolean = true,
-    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null) {
+    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null, mistakes: MistakeNotebookService? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val appLanguage = rememberSaveable { mutableStateOf("en") }
@@ -560,6 +564,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     }
                                     if(verifiedStudent) StudentReadingDashboard(catalog, studyPages)
                                     if(verifiedStudent) StudentBookmarks(catalog,studyPages) { id -> focusedTestId=id;testFilter="all";navigate(Destination.TESTS) }
+                                    if(verifiedStudent) MistakeNotebook(mistakes)
                                     if(verifiedStudent) StudentPerformanceDashboard(studentSession,resultsFactory) { navigate(Destination.RESULTS) }
                                     if(verifiedStudent) DashboardOverview(
                                         student = page == Destination.STUDENT,
