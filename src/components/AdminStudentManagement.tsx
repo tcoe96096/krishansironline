@@ -124,6 +124,35 @@ const csvCell = (value: unknown) => {
   return '"'+safe.replace(/"/g,'""')+'"';
 };
 
+
+// Minimal standards-based XLSX: inline text cells preserve phone numbers and prevent formula execution.
+const buildContactWorkbook = (rows: unknown[][]): Blob => {
+  const enc = new TextEncoder();
+  const xml = (value: unknown) => String(value ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const col = (i: number) => { let n=i+1, result=''; while(n){n--;result=String.fromCharCode(65+n%26)+result;n=Math.floor(n/26);}return result; };
+  const sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>'+rows.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((v,j)=>'<c r="'+col(j)+(i+1)+'" t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>').join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:'+col(rows[0].length-1)+rows.length+'"/></worksheet>';
+  const entries: [string,string][] = [
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Learners" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],
+    ['xl/worksheets/sheet1.xml',sheet],
+  ];
+  const crc32 = (data: Uint8Array) => {let crc=0xffffffff;for(const b of data){crc^=b;for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}return (crc^0xffffffff)>>>0;};
+  const parts: ArrayBuffer[]=[],central: ArrayBuffer[]=[];let offset=0,centralSize=0;
+  for(const [name,value] of entries){
+    const n=enc.encode(name),d=enc.encode(value),crc=crc32(d);
+    const local=new ArrayBuffer(30+n.length),lv=new DataView(local);
+    lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x800,true);lv.setUint16(12,33,true);lv.setUint32(14,crc,true);lv.setUint32(18,d.length,true);lv.setUint32(22,d.length,true);lv.setUint16(26,n.length,true);new Uint8Array(local,30).set(n);
+    const bytes=new ArrayBuffer(d.length);new Uint8Array(bytes).set(d);parts.push(local,bytes);
+    const c=new ArrayBuffer(46+n.length),cv=new DataView(c);
+    cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x800,true);cv.setUint16(14,33,true);cv.setUint32(16,crc,true);cv.setUint32(20,d.length,true);cv.setUint32(24,d.length,true);cv.setUint16(28,n.length,true);cv.setUint32(42,offset,true);new Uint8Array(c,46).set(n);
+    central.push(c);centralSize+=c.byteLength;offset+=local.byteLength+d.length;
+  }
+  const end=new ArrayBuffer(22),ev=new DataView(end);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);
+  return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+};
+
 export const AdminStudentManagement: React.FC = () => {
   const [students, setStudents] = useState<StudentRecord[]>([]);
   const [totalStudents, setTotalStudents] = useState<number|null>(null);
@@ -217,6 +246,7 @@ export const AdminStudentManagement: React.FC = () => {
   const [deletingId,setDeletingId]=useState<string|null>(null);
   const [demoIds,setDemoIds]=useState<Set<string>>(new Set());
   const [canMarkDemo,setCanMarkDemo]=useState(false);
+  const [contactExportBusy,setContactExportBusy]=useState(false);
   const [demoBusy,setDemoBusy]=useState(false);
   const [deleteReview,setDeleteReview]=useState<{student:StudentRecord;eligible:boolean;blockers:string[];counts:Record<string,number>;auth_identity_exists:boolean}|null>(null);
   const [actionMessage,setActionMessage]=useState('');
@@ -337,6 +367,27 @@ export const AdminStudentManagement: React.FC = () => {
     ? Math.round(completedAttempts.reduce((sum, item) => sum + Number(item.percentage || 0), 0) / completedAttempts.length)
     : 0;
   const testById = useMemo(() => new Map(tests.map(test => [test.id, test])), [tests]);
+
+  const exportContactExcel = async () => {
+    if(!canMarkDemo||contactExportBusy||!filteredStudents.length)return;
+    if(!window.confirm('Export the currently loaded, filtered learner records with private contact details? Keep the workbook private.'))return;
+    const snapshot=[...filteredStudents];
+    setContactExportBusy(true);setError('');
+    try{
+      const contacts=new Map<string,{mobile:string|null;email:string|null}>();
+      const client=requireSupabase();
+      for(let i=0;i<snapshot.length;i+=100){
+        const {data,error}=await client.rpc('ksol_admin_export_learner_contacts',{p_ids:snapshot.slice(i,i+100).map(s=>s.user_id)});
+        if(error||!Array.isArray(data))throw new Error('Contact export unavailable or not authorized.');
+        for(const row of data)contacts.set(row.student_id,{mobile:row.mobile,email:row.email});
+      }
+      const header=['Student Name','Category','Class','Primary Exam','Additional Exams','Mobile Number','Verified Email','Roll Number','School / Institution','District','State','Registered At','Student ID'];
+      const rows=snapshot.map(s=>[s.student_name,learnerLabel(s),s.class_level,s.target_exam,(s.additional_target_exams||[]).join(', '),contacts.get(s.user_id)?.mobile,contacts.get(s.user_id)?.email,s.roll_no,s.school_name||s.institution_name,s.district,s.state,s.created_at,s.user_id]);
+      const url=URL.createObjectURL(buildContactWorkbook([header,...rows]));
+      const anchor=document.createElement('a');anchor.href=url;anchor.download='krishan-sir-learner-contacts.xlsx';anchor.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }catch(cause){setError(cause instanceof Error?cause.message:'Contact export failed.');}
+    finally{setContactExportBusy(false);}
+  };
 
   const exportCsv = () => {
     if(!window.confirm('Export only the currently loaded, filtered student records? Keep this file private.'))return;
@@ -502,6 +553,7 @@ export const AdminStudentManagement: React.FC = () => {
             <button type="button" onClick={exportCsv} disabled={!filteredStudents.length} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-[#082d65] transition hover:bg-cyan-50 disabled:opacity-50">
               <Download className="h-4 w-4" /> Export loaded CSV
             </button>
+            {canMarkDemo&&<button type="button" onClick={()=>void exportContactExcel()} disabled={!filteredStudents.length||contactExportBusy} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white disabled:opacity-50"><Download className="h-4 w-4" /> {contactExportBusy?'Preparing Excel…':'Export Excel + Contacts'}</button>}
           </div>
         </div>
         <div className="relative mt-7 grid grid-cols-2 gap-3 xl:grid-cols-4">
