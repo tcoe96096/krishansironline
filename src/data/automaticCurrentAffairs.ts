@@ -2,6 +2,162 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2348945",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Special Session on PLI 2.0 Highlights Opportunities to Strengthen India's Medical Devices Manufacturing Ecosystem",
+      "hi": "Special Session on PLI 2.0 Highlights Opportunities to Strengthen India's Medical Devices Manufacturing Ecosystem"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348945",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348945"
+    }
+  },
+  {
+    "id": "pib-2348943",
+    "date": "2026-12-12",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "रेल मंत्री श्री अश्विनी वैष्णव ने जयपुर में आयोजित 71वें अति विशिष्ट रेल सेवा पुरस्कार समारोह 2026 में उत्कृष्ट कार्य करने वाले रेल कर्मियों को सम्मानित किया",
+      "hi": "रेल मंत्री श्री अश्विनी वैष्णव ने जयपुर में आयोजित 71वें अति विशिष्ट रेल सेवा पुरस्कार समारोह 2026 में उत्कृष्ट कार्य करने वाले रेल कर्मियों को सम्मानित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348943",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348943"
+    }
+  },
+  {
+    "id": "pib-2348938",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Shri J.P. Nadda Commemorates Historic Achievement of Lifting Nearly 50 Crore Citizens Out of Poverty",
+      "hi": "Union Minister Shri J.P. Nadda Commemorates Historic Achievement of Lifting Nearly 50 Crore Citizens Out of Poverty"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348938",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348938"
+    }
+  },
+  {
+    "id": "pib-2348934",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Vice-President participates in concluding ceremony of 350th Shaheedi Year of Sri Guru Tegh Bahadur Sahib Ji at Red Fort, pays homage to the great Guru",
+      "hi": "Vice-President participates in concluding ceremony of 350th Shaheedi Year of Sri Guru Tegh Bahadur Sahib Ji at Red Fort, pays homage to the great Guru"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348934",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348934"
+    }
+  },
+  {
+    "id": "pib-2348933",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "DRI busts major rackets involving smuggling of prohibited Chinese agricultural produce worth Rs. 19 crore into India in two Ops",
+      "hi": "DRI busts major rackets involving smuggling of prohibited Chinese agricultural produce worth Rs. 19 crore into India in two Ops"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348933",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348933"
+    }
+  },
+  {
+    "id": "pib-2348930",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "DRI seizes over 259 kg ganja in Punjab; two persons arrested",
+      "hi": "DRI seizes over 259 kg ganja in Punjab; two persons arrested"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348930",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348930"
+    }
+  },
+  {
     "id": "pib-2348914",
     "date": "2026-12-12",
     "category": "National",
@@ -1632,6 +1788,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-c4366c3b382b46f73f9e7377",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "IMD forecasts dense fog over North India for tomorrow",
+      "hi": "IMD forecasts dense fog over North India for tomorrow"
+    },
+    "summary": {
+      "en": "Official source excerpt: The India Meteorological Department (IMD) has issued an orange alert for dense to very dense fog conditions over Haryana, Chandigarh, Delhi, Uttar Pradesh, Punjab for…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-forecasts-dense-fog-over-north-india-for-tomorrow/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-forecasts-dense-fog-over-north-india-for-tomorrow/"
+    }
+  },
+  {
     "id": "air-en-ba62da60893d192317d5bd76",
     "date": "2026-12-12",
     "category": "National",
@@ -2019,6 +2201,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/kts-5-0-concludes-with-literary-exchanges-between-tamil-and-sanskrit/"
+    }
+  },
+  {
+    "id": "air-en-16471482ef43293752937f53",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Both Indian men’s and women’s teams win Youth Hockey World Cup titles",
+      "hi": "Both Indian men’s and women’s teams win Youth Hockey World Cup titles"
+    },
+    "summary": {
+      "en": "Official source excerpt: Indian men’s and women’s teams were crowned champions of the inaugural FIH Youth Hockey5s World Cup 2026 in Cairo, Egypt, tonight.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/both-indian-mens-and-womens-teams-win-youth-hockey-world-cup-titles/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/both-indian-mens-and-womens-teams-win-youth-hockey-world-cup-titles/"
     }
   },
   {
