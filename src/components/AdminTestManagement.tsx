@@ -337,7 +337,7 @@ export const AdminTestManagement: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [studioTab,setStudioTab]=useState<'editor'|'document'|'json'|'bank'|'teacher'|'saved'|'preview'>('editor');
+  const [studioTab,setStudioTab]=useState<'editor'|'document'|'json'|'bank'|'teacher'|'saved'|'preview'>(()=>{const v=new URLSearchParams(window.location.search).get('sub');return ["editor","document","json","bank","teacher","saved","preview"].includes(v||'')?v as 'editor'|'document'|'json'|'bank'|'teacher'|'saved'|'preview':'editor';});
   const [questionIndex,setQuestionIndex]=useState(0);
   const [savedSearch,setSavedSearch]=useState('');
   const [title, setTitle] = useState<Bilingual>({ en: '', hi: '' });
