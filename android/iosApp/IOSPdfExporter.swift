@@ -3,13 +3,20 @@ import UIKit
 import KSOLShared
 
 /// Explicit Files export, with a protected temporary file removed on completion.
-final class IOSPdfExporter: NSObject, NativePdfExporter, UIDocumentPickerDelegate {
+final class IOSPdfExporter: NSObject, NativePdfExporter, NativeStudyExporter, UIDocumentPickerDelegate {
     private var pending: NativePdfExportCompletion?
     private var directory: URL?
     private weak var picker: UIDocumentPickerViewController?
 
     func export(pdf: KotlinByteArray, completion: NativePdfExportCompletion) {
-        guard Thread.isMainThread, pending == nil, pdf.size >= 8, pdf.size <= 10_485_760,
+        exportFile(pdf, format: "pdf", name: "KSOL-Official-Scorecard.pdf", maximum: 10_485_760, completion: completion)
+    }
+    func exportStudy(bytes: KotlinByteArray, format: String, completion: NativePdfExportCompletion) {
+        guard ["pdf", "pptx", "docx"].contains(format) else { completion.finished(saved: false); return }
+        exportFile(bytes, format: format, name: "KSOL-Study-Material." + format, maximum: 20_971_520, completion: completion)
+    }
+    private func exportFile(_ pdf: KotlinByteArray, format: String, name: String, maximum: Int32, completion: NativePdfExportCompletion) {
+        guard Thread.isMainThread, pending == nil, pdf.size >= 8, pdf.size <= maximum,
               let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }),
               var presenter = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
             completion.finished(saved: false)
@@ -22,12 +29,13 @@ final class IOSPdfExporter: NSObject, NativePdfExporter, UIDocumentPickerDelegat
             for i in 0..<Int(pdf.size) { target[i] = UInt8(bitPattern: pdf.get(index: Int32(i))) }
         }
         defer { bytes.resetBytes(in: 0..<bytes.count) }
-        guard bytes.prefix(5) == Data("%PDF-".utf8) else { completion.finished(saved: false); return }
+        let valid = format == "pdf" ? bytes.prefix(5) == Data("%PDF-".utf8) : bytes.prefix(4) == Data([80, 75, 3, 4])
+        guard valid else { completion.finished(saved: false); return }
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ksol-scorecard-" + UUID().uuidString, isDirectory: true)
         do {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
             directory = folder
-            let file = folder.appendingPathComponent("KSOL-Official-Scorecard.pdf")
+            let file = folder.appendingPathComponent(name)
             try bytes.write(to: file, options: [.atomic, .completeFileProtection])
             let controller = UIDocumentPickerViewController(forExporting: [file], asCopy: true)
             controller.delegate = self

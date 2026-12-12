@@ -28,7 +28,7 @@ internal object PageImagePolicy {
     }
 }
 
-/** Only reads rendered pages. Original documents are deliberately not fetched. */
+/** Reads rendered pages and explicitly enabled original documents. */
 internal class StudyPageClient(private val config: MobileAuthConfig, engine: HttpClientEngine? = null) {
     private val client = if (engine != null) HttpClient(engine) {
         expectSuccess = false
@@ -44,7 +44,7 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
         if (!uuid.matches(item.id)) return null
         val response = client.get(config.projectUrl + "/rest/v1/ksol_presentations") {
             header("apikey", config.publishableKey)
-            parameter("select","id,published,status,slide_count,allow_download,updated_at")
+            parameter("select","id,published,status,slide_count,allow_download,updated_at,source_format")
             parameter("id","eq."+item.id)
             parameter("published","eq.true")
             parameter("status","eq.ready")
@@ -77,5 +77,41 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
     } catch (e: CancellationException) { throw e }
       catch (_: Exception) { false }
 
+    suspend fun original(item: StudyItem): ByteArray? = try {
+        if(item.updatedAt==null || item.format !in setOf("pdf","pptx","docx") ||
+            !uuid.matches(item.id)) null else {
+            val before=current(item)
+            if(before?.get("allow_download")!=JsonPrimitive(true) ||
+                before["source_format"]!=JsonPrimitive(item.format)) null else {
+                val bytes=client.prepareGet(config.projectUrl+"/storage/v1/object/ksol-ppt-originals/"+item.id+"/source."+item.format) {
+                    header("apikey",config.publishableKey)
+                }.execute { response ->
+                    if(!response.status.isSuccess() ||
+                        (response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) !in 0L..20971520L) null
+                    else response.bodyAsChannel().readRemaining(20971521L).readByteArray()
+                }
+                if(bytes==null) null else {
+                    var accepted=false
+                    try {
+                        val after=current(item)
+                        accepted=StudyOriginalPolicy.accepts(bytes,item.format) && after?.get("allow_download")==JsonPrimitive(true) &&
+                            after["source_format"]==JsonPrimitive(item.format)
+                        if(accepted) bytes else null
+                    } finally { if(!accepted) bytes.fill(0) }
+                }
+            }
+        }
+    } catch(e:CancellationException){throw e} catch(_:Exception){null}
     fun close() = client.close()
+}
+
+internal object StudyOriginalPolicy {
+    fun accepts(bytes:ByteArray,format:String):Boolean {
+        if(bytes.size !in 8..20971520)return false
+        return when(format) {
+            "pdf" -> bytes.copyOfRange(0,5).contentEquals("%PDF-".encodeToByteArray())
+            "pptx","docx" -> bytes.copyOfRange(0,4).contentEquals(byteArrayOf(80,75,3,4))
+            else -> false
+        }
+    }
 }

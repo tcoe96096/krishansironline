@@ -63,6 +63,8 @@ import online.krishansir.shared.results.StudentPerformanceDashboard
 import online.krishansir.shared.results.ResultPdfRenderer
 import online.krishansir.shared.results.NativePdfRasterizer
 import online.krishansir.shared.results.NativePdfExporter
+import online.krishansir.shared.results.NativeStudyExporter
+import online.krishansir.shared.study.LocalStudyExporter
 import online.krishansir.shared.results.RasterizedPdfRenderer
 import online.krishansir.shared.notifications.NotificationCenter
 import online.krishansir.shared.notifications.StudentNotificationClient
@@ -388,7 +390,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     }
     val displayedUnread = latestUnread.takeIf { noticeAuth == StudentSessionState.SignedIn }
     val appUpdates = rememberAndroidUpdates(androidVersionCode, androidApkTransfer, androidUpdateForeground)
-    CompositionLocalProvider(LocalKsolLanguage provides appLanguage, LocalReadingProgress provides readingProgress, LocalBookmarks provides bookmarks) {
+    CompositionLocalProvider(LocalKsolLanguage provides appLanguage, LocalReadingProgress provides readingProgress, LocalBookmarks provides bookmarks, LocalStudyExporter provides (pdfExporter as? NativeStudyExporter)) {
     KsolTheme(darkMode = dark) {
         AndroidUpdatePrompt(appUpdates, androidUpdateForeground && !drawer.isOpen && (page == Destination.HOME || page == Destination.PROFILE || page == Destination.SETTINGS))
         ModalNavigationDrawer(

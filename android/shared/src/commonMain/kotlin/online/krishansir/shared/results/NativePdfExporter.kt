@@ -9,3 +9,9 @@ interface NativePdfExporter {
     fun export(pdf: ByteArray, completion: NativePdfExportCompletion)
     fun cancel()
 }
+
+/** Separate study export contract; scorecard export retains its existing filename and policy. */
+interface NativeStudyExporter {
+    fun exportStudy(bytes: ByteArray, format: String, completion: NativePdfExportCompletion)
+    fun cancel()
+}

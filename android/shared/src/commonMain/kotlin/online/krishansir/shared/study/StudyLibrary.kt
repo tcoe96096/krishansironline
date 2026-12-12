@@ -22,6 +22,9 @@ import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
+import online.krishansir.shared.results.NativePdfExportCompletion
 import kotlinx.coroutines.withContext
 import online.krishansir.shared.catalog.*
 import org.jetbrains.compose.resources.decodeToImageBitmap
@@ -89,6 +92,30 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
     val pager = rememberPagerState(pageCount = { item.slideCount })
     val scope = rememberCoroutineScope()
     val progress = LocalReadingProgress.current
+    val exporter=LocalStudyExporter.current
+    var exporting by remember(item.id){mutableStateOf(false)}
+    var confirmDownload by remember(item.id){mutableStateOf(false)}
+    var exportMessage by remember(item.id){mutableStateOf("")}
+    DisposableEffect(exporter){onDispose{exporter?.cancel()}}
+    fun exportOriginal(){
+        val target=exporter?:return
+        if(exporting)return
+        exporting=true;exportMessage=""
+        scope.launch {
+            try {
+                val bytes=client.original(item)
+                if(bytes==null)exportMessage="unavailable"
+                else try {
+                    val saved=suspendCancellableCoroutine<Boolean>{continuation->
+                        target.exportStudy(bytes,item.format,object:NativePdfExportCompletion{
+                            override fun finished(saved:Boolean){if(continuation.isActive)continuation.resume(saved)}
+                        })
+                    }
+                    exportMessage=if(saved)"saved" else "cancelled"
+                }finally{bytes.fill(0)}
+            }finally{exporting=false}
+        }
+    }
     var owner by remember(item.id) { mutableStateOf<String?>(null) }
     var resumeReady by remember(item.id) { mutableStateOf(false) }
     var saveEnabled by remember(item.id) { mutableStateOf(false) }
@@ -148,7 +175,12 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
     LaunchedEffect(pager.isScrollInProgress) {
         if (pager.isScrollInProgress) showControls()
     }
-    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    if(confirmDownload) AlertDialog(onDismissRequest={confirmDownload=false},
+        title={Text(ksolText("Save original material?","मूल अध्ययन सामग्री सुरक्षित करें?"))},
+        text={Text(ksolText("Only admin-enabled files up to 20 MiB. A saved copy remains on your device if permission changes later.","केवल एडमिन से अनुमत 20 MiB तक की फ़ाइल। बाद में अनुमति बदलने पर भी सुरक्षित प्रति फोन पर रह सकती है।"))},
+        confirmButton={TextButton(onClick={confirmDownload=false;exportOriginal()}){Text(ksolText("Choose location","स्थान चुनें"))}},
+        dismissButton={TextButton(onClick={confirmDownload=false}){Text(ksolText("Cancel","रद्द करें"))}})
+    Dialog(onDismissRequest = {if(!exporting)close()}, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = Color(0xFF171B22)) {
             Box(Modifier.fillMaxSize().safeDrawingPadding().padding(4.dp)) {
                 if(!resumeReady) CircularProgressIndicator(Modifier.align(Alignment.Center))
@@ -178,11 +210,11 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
                         } else CircularProgressIndicator()
                     }
                 }
-                if (controls) {
+                if (controls || exporting || exportMessage.isNotEmpty()) {
                     Surface(Modifier.align(Alignment.TopCenter).fillMaxWidth(), color = Color(0xE6171B22), contentColor = Color.White) {
                         Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(item.title, Modifier.weight(1f), maxLines = 1, style = MaterialTheme.typography.titleSmall)
-                            TextButton(onClick = close, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(ksolText("Close", "बंद करें")) }
+                            TextButton(onClick = close, enabled=!exporting, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(ksolText("Close", "बंद करें")) }
                         }
                     }
                     Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), color = Color(0xE6171B22), contentColor = Color.White) {
@@ -204,8 +236,15 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
                                 "saved" -> ksolText("Reading position synced","पढ़ने की स्थिति सिंक हुई")
                                 else -> ksolText("Sync unavailable. Reading remains available.","सिंक उपलब्ध नहीं है। पढ़ना जारी रख सकते हैं।")
                             },style = MaterialTheme.typography.labelSmall)
-                            Text(if(downloadAllowed) "Original download permitted by admin · export not connected"
-                                else "Read only · original download unavailable", style = MaterialTheme.typography.labelSmall)
+                            if(downloadAllowed && exporter!=null) TextButton(enabled=!exporting,onClick={confirmDownload=true;showControls()}) {
+                                Text(ksolText("Download original","मूल फ़ाइल डाउनलोड करें"),color=Color.White)
+                            } else Text(ksolText("Read only · original download unavailable","केवल पढ़ें · मूल फ़ाइल डाउनलोड उपलब्ध नहीं"),style=MaterialTheme.typography.labelSmall)
+                            if(exporting) LinearProgressIndicator(Modifier.fillMaxWidth())
+                            if(exportMessage.isNotEmpty()) Text(when(exportMessage){
+                                "saved" -> ksolText("File saved","फ़ाइल सुरक्षित हुई")
+                                "cancelled" -> ksolText("File not saved","फ़ाइल सुरक्षित नहीं हुई")
+                                else -> ksolText("Download unavailable, disabled or above 20 MiB","डाउनलोड अनुपलब्ध, बंद या 20 MiB से बड़ा है")
+                            },style=MaterialTheme.typography.labelSmall)
                         }
                     }
                 }
