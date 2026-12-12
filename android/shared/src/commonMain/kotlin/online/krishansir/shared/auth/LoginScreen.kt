@@ -17,16 +17,17 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
-internal fun LoginScreen(student: Boolean, controller: StudentSessionController? = null, browser: GoogleBrowserHandoff? = null) {
+internal fun LoginScreen(student: Boolean, controller: StudentSessionController? = null, browser: GoogleBrowserHandoff? = null, openSupport: (() -> Unit)? = null) {
     OutlinedCard(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface)) {
       Column(Modifier.padding(KsolSpace.lg), verticalArrangement = Arrangement.spacedBy(KsolSpace.md)) {
         Text(ksolText("SECURE ACCOUNT", "सुरक्षित खाता"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
         Text(if (student) ksolText("Student login","विद्यार्थी लॉगिन") else ksolText("Teacher login","शिक्षक लॉगिन"), style = MaterialTheme.typography.titleLarge)
         if (student && controller != null) {
-            BoundStudentLogin(controller,browser)
+            BoundStudentLogin(controller,browser,openSupport)
         } else {
             Text(ksolText("Sign in with your existing KSOL account on the official website. Native sign-in is not enabled for this build.", "आधिकारिक वेबसाइट पर अपने मौजूदा KSOL खाते से लॉगिन करें। इस बिल्ड में Native लॉगिन सक्रिय नहीं है।"), style = MaterialTheme.typography.bodyMedium)
         }
+        if (student && controller == null) AccountRecoveryEntry(openSupport)
         if (browser == null || controller == null || !student) {
             Text(ksolText("Native Google sign-in is not enabled yet.", "Native Google लॉगिन अभी सक्रिय नहीं है।"), style = MaterialTheme.typography.bodySmall)
             if (student) {
@@ -45,7 +46,7 @@ internal fun LoginScreen(student: Boolean, controller: StudentSessionController?
 }
 
 @Composable
-private fun BoundStudentLogin(controller: StudentSessionController, browser: GoogleBrowserHandoff?) {
+private fun BoundStudentLogin(controller: StudentSessionController, browser: GoogleBrowserHandoff?,openSupport:(()->Unit)?) {
     val state by controller.state.collectAsState()
     val scope = rememberCoroutineScope()
     var identifier by remember { mutableStateOf("") }
@@ -101,13 +102,7 @@ private fun BoundStudentLogin(controller: StudentSessionController, browser: Goo
                 }
             }
         ) { Text(if (busy) ksolText("Please wait","कृपया प्रतीक्षा करें") else ksolText("Sign in","लॉगिन करें")) }
-        val recoveryUri = LocalUriHandler.current
-        var recoveryError by remember { mutableStateOf(false) }
-        TextButton(enabled = !busy, onClick = {
-            password = ""
-            recoveryError = runCatching { recoveryUri.openUri("https://krishansir.online/student-dashboard/") }.isFailure
-        }) { Text(ksolText("Account recovery / help on website", "खाता पुनर्प्राप्ति / वेबसाइट सहायता")) }
-        if(recoveryError) Text(ksolText("Unable to open the official website.", "आधिकारिक वेबसाइट नहीं खुल सकी।"), color = MaterialTheme.colorScheme.error)
+        AccountRecoveryEntry(openSupport,enabled=!busy,onOpen={password=""})
         if(browser != null) OutlinedButton(
             enabled = !busy, modifier = Modifier.fillMaxWidth(),
             onClick = {

@@ -568,7 +568,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     val studentState = studentSession?.state?.collectAsState()?.value
                                     val verifiedStudent = studentState == StudentSessionState.SignedIn
                                     if(!verifiedStudent) {
-                                        LoginScreen(student=true,controller=studentSession,browser=studentBrowser)
+                                        LoginScreen(student=true,controller=studentSession,browser=studentBrowser,openSupport={navigate(Destination.SUPPORT)})
                                         RegistrationEntry(true)
                                         Text(ksolText("Sign in to access your personal learning dashboard.","व्यक्तिगत अध्ययन डैशबोर्ड के लिए लॉगिन करें।"),style=MaterialTheme.typography.bodyMedium)
                                         OutlinedButton(onClick={navigate(Destination.STUDY)},modifier=Modifier.fillMaxWidth()) {
@@ -587,11 +587,11 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                                 StudentPerformanceDashboard(studentSession,resultsFactory) { navigate(Destination.RESULTS) }
                                             }
                                             "account" -> {
-                                                StudentProfilePanel(studentSession,profileFactory,openClass={level->studyClass=level;selected=Destination.STUDY.name})
+                                                StudentProfilePanel(studentSession,profileFactory,openClass={level->studyClass=level;selected=Destination.STUDY.name},openSupport={navigate(Destination.SUPPORT)})
                                                 OutlinedButton(onClick={navigate(Destination.SETTINGS)},modifier=Modifier.fillMaxWidth()){
                                                     Text(ksolText("Account settings","खाता सेटिंग्स"))
                                                 }
-                                                LoginScreen(student=true,controller=studentSession,browser=studentBrowser)
+                                                LoginScreen(student=true,controller=studentSession,browser=studentBrowser,openSupport={navigate(Destination.SUPPORT)})
                                             }
                                             else -> {
                                                 StudentWorkspaceQuickAccess(

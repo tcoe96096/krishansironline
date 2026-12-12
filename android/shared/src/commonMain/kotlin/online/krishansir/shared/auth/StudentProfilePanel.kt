@@ -8,13 +8,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontWeight
 import online.krishansir.shared.KsolSpace
 import online.krishansir.shared.ksolText
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
 @Composable
 internal fun StudentProfilePanel(controller: StudentSessionController?,
-    factory: ((VerifiedStudentSession)->StudentProfileClient)?, openClass: ((String)->Unit)? = null) {
+    factory: ((VerifiedStudentSession)->StudentProfileClient)?, openClass: ((String)->Unit)? = null, openSupport:(()->Unit)? = null) {
     if(controller==null || factory==null) return
     val state by controller.state.collectAsState()
     var session by remember(controller) { mutableStateOf<VerifiedStudentSession?>(null) }
@@ -28,13 +27,11 @@ internal fun StudentProfilePanel(controller: StudentSessionController?,
     }
     val current=session
     if(state!=StudentSessionState.SignedIn || current==null || current.isExpired()) return
-    val browser=LocalUriHandler.current
     key(current) {
         val api=remember(current,factory) { factory(current) }
         DisposableEffect(api) { onDispose { api.close() } }
         var result by remember { mutableStateOf<ProfileResponse?>(null) }
         var refresh by remember { mutableStateOf(0) }
-        var openFailed by remember { mutableStateOf(false) }
         var editMode by remember { mutableStateOf<String?>(null) }
         LaunchedEffect(api,refresh,editMode) {
             if(editMode != null) return@LaunchedEffect
@@ -89,10 +86,9 @@ internal fun StudentProfilePanel(controller: StudentSessionController?,
                                 editMode=null; refresh++
                             } }
                         }
-                        TextButton(onClick={
-                            openFailed=runCatching { browser.openUri("https://krishansir.online/student-dashboard/?panel=settings") }.isFailure
-                        }, modifier = Modifier.fillMaxWidth()) { Text(ksolText("Other settings on website","अन्य सेटिंग्स वेबसाइट पर")) }
-                        if(openFailed) Text(ksolText("Could not open settings.","सेटिंग्स नहीं खुल सकीं।"))
+                        if(openSupport!=null) TextButton(onClick=openSupport,modifier=Modifier.fillMaxWidth()) {
+                            Text(ksolText("Request correction of other account details","अन्य खाता विवरण में सुधार का अनुरोध"))
+                        }
                         Text(ksolText("Existing website eligibility rules apply. This profile refreshes every minute while open.","वेबसाइट के मौजूदा पात्रता नियम लागू हैं। प्रोफ़ाइल हर मिनट अपडेट होती है।"),style=MaterialTheme.typography.labelSmall)
                     }
                 }
