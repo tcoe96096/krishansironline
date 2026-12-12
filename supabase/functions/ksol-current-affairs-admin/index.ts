@@ -67,7 +67,7 @@ Deno.serve(async req=>{
    const index=f.rows.findIndex((v:any)=>v.id===id);if(index<0)f.rows.push(row);else f.rows[index]={...f.rows[index],...row};changed.push(row);
   }
   const source=f.source.slice(0,f.start)+JSON.stringify(f.rows,null,2)+f.source.slice(f.end);
-  const result=await call("/contents/"+paths[kind],"PUT",{message:"Admin reviewed "+kind+" update ("+changed.length+" records; actor "+user.user.id+")",content:encode(source),sha:f.sha,branch:"main"});
+  const result=await call("/contents/"+paths[kind],"PUT",{message:"Admin reviewed "+kind+" update ("+changed.length+" records)",content:encode(source),sha:f.sha,branch:"main"});
   if(!result.ok)return reply(result.status===409?409:502,{error:"GitHub content update rejected (HTTP "+result.status+"). Check Contents write permission or branch protection."});
   const saved=await result.json();console.info("Current affairs reviewed content committed",user.user.id,kind,changed.length,saved.commit?.sha);
   return reply(200,{commit:saved.commit?.sha,sha:saved.content?.sha,records:changed.length});
