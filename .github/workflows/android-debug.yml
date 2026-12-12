@@ -67,6 +67,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
+          # Persist successful dependency caches on the trusted mobile development branch.
+          cache-read-only: ${{ github.ref != 'refs/heads/feature/ksol-global-mobile-design' }}
       - name: Set up Android SDK command-line tools
         uses: android-actions/setup-android@v3
         with:
@@ -77,7 +79,28 @@ jobs:
           command -v sdkmanager
           sdkmanager --version
       - name: Build identifiable Android debug package
-        run: gradle -p android :app:assembleDebug :app:lintDebug :shared:testDebugUnitTest -PksolVersionName="0.2.0-debug-${GITHUB_SHA:0:12}-$GITHUB_RUN_ATTEMPT" --no-daemon
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(-p android :app:assembleDebug :app:lintDebug :shared:testDebugUnitTest "-PksolVersionName=0.2.0-debug-${GITHUB_SHA:0:12}-$GITHUB_RUN_ATTEMPT" --no-daemon)
+          log="$RUNNER_TEMP/ksol-gradle-build.log"
+          if gradle "${args[@]}" 2>&1 | tee "$log"; then
+            exit 0
+          fi
+          # Retry only dependency-server throttling, not compilation or test errors.
+          if ! grep -Eq 'Received status code 429|HTTP[^[:digit:]]*429' "$log"; then
+            exit 1
+          fi
+          echo "::warning::Dependency server rate limited the build; trying cached dependencies without network."
+          if gradle "${args[@]}" --offline 2>&1 | tee "$log"; then
+            exit 0
+          fi
+          if ! grep -Eqi 'No cached version|not available for offline mode|offline mode|offline build' "$log"; then
+            exit 1
+          fi
+          echo "::warning::Dependency cache incomplete; one delayed online retry."
+          sleep 90
+          gradle "${args[@]}"
       - name: Verify packaged logo assets and APK identity
         run: |
           set -euo pipefail
@@ -142,6 +165,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
+          # Persist successful dependency caches on the trusted mobile development branch.
+          cache-read-only: ${{ github.ref != 'refs/heads/feature/ksol-global-mobile-design' }}
       - name: Select compatible Xcode
         run: |
           sudo xcode-select -s /Applications/Xcode_26.0.1.app/Contents/Developer
