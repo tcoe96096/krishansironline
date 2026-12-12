@@ -13,7 +13,7 @@ import { ArrowLeft, Plus, Save, Send, RefreshCw, Trash2, Eye, EyeOff, ClipboardL
 
 type Bilingual = { en: string; hi: string };
 type DraftQuestion = { question: Bilingual; options: { en: string[]; hi: string[] }; explanation: Bilingual; marks: number; category: 'factual' | 'conceptual' };
-type BankSet = { id: string; title: Bilingual; class_level: string; subject: string; chapter: string; questions: DraftQuestion[]; answer_key: number[]; updated_at: string };
+type BankSet = { id: string; title: Bilingual; class_level: string; target_exam?:string; audience_type?:'school'|'competitive'; subject: string; chapter: string; questions: DraftQuestion[]; answer_key: number[]; updated_at: string };
 type TestRow = { id: string; title: Bilingual; class_level: string | null; audience_type?: 'school'|'competitive'; target_exam?: string|null; subject: string; chapter: string; duration_minutes: number; total_marks: number; attempt_limit: number; is_published: boolean; questions: DraftQuestion[] };
 
 // Public test metadata only: never include answers or student information.
@@ -360,6 +360,8 @@ export const AdminTestManagement: React.FC = () => {
   const [bulkJson, setBulkJson] = useState('');
   const [bankSets, setBankSets] = useState<BankSet[]>([]);
   const [bankSearch, setBankSearch] = useState('');
+  const [bankScope,setBankScope]=useState<'all'|'school'|'competitive'>('all');
+  const matchesBank=(x:BankSet)=>(bankScope==='all'||(x.audience_type||'school')===bankScope)&&[x.title?.en,x.title?.hi,x.class_level,x.target_exam,x.subject,x.chapter].join(' ').toLowerCase().includes(bankSearch.toLowerCase());
   const [bankSaving, setBankSaving] = useState(false);
   const [documentImportBusy, setDocumentImportBusy] = useState(false);
   const [documentImportStatus, setDocumentImportStatus] = useState('');
@@ -390,7 +392,11 @@ export const AdminTestManagement: React.FC = () => {
         .select('id,title,class_level,subject,chapter,questions,answer_key,updated_at')
         .order('updated_at', { ascending: false }).limit(200);
       if (bankError) throw bankError;
-      setBankSets((data ?? []) as BankSet[]);
+      const school=(data??[]) as BankSet[];
+      const competitive=await requireSupabase().from('competitive_question_bank_sets').select('id,title,target_exam,subject,chapter,questions,answer_key,updated_at').order('updated_at',{ascending:false}).limit(200);
+      if(competitive.error){setBankSets(school);throw competitive.error;}
+      const merged:BankSet[]=[...school,...((competitive.data??[]) as Omit<BankSet,'class_level'|'audience_type'>[]).map(x=>({...x,class_level:'',audience_type:'competitive' as const}))];
+      setBankSets(merged.sort((a,b)=>b.updated_at.localeCompare(a.updated_at)));
     } catch (e) { setError(e instanceof Error ? e.message : 'Question Bank लोड नहीं हो सका।'); }
   }, []);
 
@@ -402,11 +408,10 @@ export const AdminTestManagement: React.FC = () => {
       if (!title.en.trim() || !title.hi.trim() || !chapter.trim() || !questions.length) throw new Error('दोनों भाषाओं में शीर्षक, अध्याय और प्रश्न आवश्यक हैं।');
       if (answers.length !== questions.length || answers.some((a, i) => !Number.isInteger(a) || a < 0 || a > 3)) throw new Error('हर प्रश्न का सही उत्तर चुनें।');
       if (questions.some(q => !q.question.en.trim() || !q.question.hi.trim() || q.options.en.length !== 4 || q.options.hi.length !== 4 || q.options.en.some(x => !x.trim()) || q.options.hi.some(x => !x.trim()))) throw new Error('हर प्रश्न और चारों विकल्प Hindi तथा English में भरें।');
-      if(audience!=='school')throw new Error('Competitive question bank is not enabled yet. Save as a test draft instead.');
-      const { error: insertError } = await requireSupabase().from('question_bank_sets').insert({
-        title, class_level: classLevel, subject: subject.trim(), chapter: chapter.trim(),
-        questions, answer_key: answers, updated_at: new Date().toISOString()
-      });
+      if(!subject.trim())throw new Error('Subject required.');
+      if(audience==='competitive'&&(!targetExam||publicExams.loading||publicExams.error||!activeExamTargets(publicExams.catalog).includes(targetExam)))throw new Error('Select a currently active competitive exam.');
+      const common={title,subject:subject.trim(),chapter:chapter.trim(),questions,answer_key:answers,updated_at:new Date().toISOString()};
+      const {error:insertError}=audience==='competitive'?await requireSupabase().from('competitive_question_bank_sets').insert({...common,target_exam:targetExam}):await requireSupabase().from('question_bank_sets').insert({...common,class_level:classLevel});
       if (insertError) throw insertError;
       setNotice('प्रश्नों का सेट Question Bank में सुरक्षित हो गया।');
       await loadBankSets();
@@ -421,7 +426,11 @@ export const AdminTestManagement: React.FC = () => {
     if (set.answer_key.some((answer, index) => !Number.isInteger(answer) || answer < 0 || answer > 3 || !Array.isArray(set.questions[index]?.options?.en) || !Array.isArray(set.questions[index]?.options?.hi) || set.questions[index].options.en.length !== 4 || set.questions[index].options.hi.length !== 4)) {
       setError('इस Question Set में किसी प्रश्न का सही उत्तर या चार विकल्प अमान्य हैं।'); return;
     }
-    setClassLevel(set.class_level); setSubject(set.subject); setChapter(set.chapter);
+    const nextAudience=set.audience_type||'school';
+    if(nextAudience==='competitive'&&(!set.target_exam||publicExams.loading||publicExams.error||!activeExamTargets(publicExams.catalog).includes(set.target_exam))){setError('The bank set exam is not active or could not be verified.');return;}
+    if(editingTestId&&(audience!==nextAudience||(nextAudience==='competitive'?targetExam!==set.target_exam:classLevel!==set.class_level))){setError('Select a question set matching the saved test audience and exam/class.');return;}
+    if((audience!==nextAudience||(nextAudience==='competitive'?targetExam!==set.target_exam:classLevel!==set.class_level))&&!window.confirm('Switch the draft to the selected question set audience and exam/class?'))return;
+    setAudience(nextAudience);setTargetExam(nextAudience==='competitive'?set.target_exam||'':'');if(nextAudience==='school')setClassLevel(set.class_level);setSubject(set.subject);setChapter(set.chapter);
     setAiAnswerSuggestions({}); setAiReviewStatus('');
     const untouchedBlankDraft = questions.length === 1 && answers.length === 1 && answers[0] === -1 &&
       !questions[0].question.en.trim() && !questions[0].question.hi.trim() &&
@@ -784,7 +793,7 @@ export const AdminTestManagement: React.FC = () => {
       <button type="button" onClick={importBulkJson} className="mt-3 rounded bg-sky-900 px-3 py-1.5 text-sm font-bold text-white">Load Questions</button>
     </section>
 
-    <section hidden={studioTab!=="bank"} className="border-b border-blue-200 bg-white p-3">
+    <section hidden={studioTab!=="bank"} className="border-b border-blue-200 bg-white p-3"><div className="mb-2 flex gap-1" aria-label="Question bank audience">{(["all","school","competitive"] as const).map(v=><button type="button" key={v} aria-pressed={bankScope===v} onClick={()=>setBankScope(v)} className={"border px-2 py-1 text-xs font-bold "+(bankScope===v?"bg-[#195ca5] text-white":"bg-white text-blue-900")}>{v==="all"?"All question sets":v==="school"?"School":"Competitive"}</button>)}</div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div><p className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-700">REUSABLE REPOSITORY</p><h3 className="mt-1 text-lg font-extrabold text-slate-900">Question Bank / प्रश्न बैंक</h3><p className="mt-1 text-xs text-slate-600">Class, Subject और Chapter के अनुसार प्रश्न सेट सेव करें और नए टेस्ट में दोबारा उपयोग करें।</p></div>
         <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-blue-800">{bankSets.length} Sets</span>
@@ -795,9 +804,9 @@ export const AdminTestManagement: React.FC = () => {
       </div>
       <label className="relative mt-4 block"><Search className="absolute left-3 top-3 h-4 w-4 text-slate-400"/><input value={bankSearch} onChange={e => setBankSearch(e.target.value)} placeholder="Search title, class, subject or chapter…" className="w-full rounded border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm"/></label>
       <div className="mt-2 divide-y divide-blue-100 border-y border-blue-200">
-        {bankSets.filter(x => [x.title?.en, x.title?.hi, x.class_level, x.subject, x.chapter].join(' ').toLowerCase().includes(bankSearch.toLowerCase())).map(set => <div key={set.id} className="flex flex-wrap items-center justify-between gap-2 bg-white px-2 py-1.5"><div className="min-w-0"><p className="text-xs font-bold text-slate-900">{set.title?.hi || set.title?.en}</p><p className="mt-1 text-[11px] text-slate-500">Class {set.class_level} · {set.subject} · {set.chapter} · {set.questions.length} प्रश्न</p></div><button type="button" onClick={() => importBankSet(set)} className="rounded border border-indigo-200 px-3 py-2 text-xs font-bold text-blue-800">टेस्ट में जोड़ें</button></div>)}
+        {bankSets.filter(matchesBank).map(set => <div key={set.id} className="flex flex-wrap items-center justify-between gap-2 bg-white px-2 py-1.5"><div className="min-w-0"><p className="text-xs font-bold text-slate-900">{set.title?.hi || set.title?.en}</p><p className="mt-1 text-[11px] text-slate-500">{set.audience_type==='competitive'?examTargetLabel(set.target_exam||'Competitive'):'Class '+set.class_level} · {set.subject} · {set.chapter} · {set.questions.length} प्रश्न</p></div><button type="button" onClick={() => importBankSet(set)} className="rounded border border-indigo-200 px-3 py-2 text-xs font-bold text-blue-800">टेस्ट में जोड़ें</button></div>)}
         {bankSets.length === 0 && <p className="rounded border border-dashed border-slate-300 bg-white p-5 text-center text-xs text-slate-500">अभी Question Bank खाली है। ऊपर वर्तमान प्रश्नों को सेव करें।</p>}
-        {bankSets.length > 0 && bankSets.every(x => ![x.title?.en, x.title?.hi, x.class_level, x.subject, x.chapter].join(' ').toLowerCase().includes(bankSearch.toLowerCase())) && <p className="p-4 text-center text-xs text-slate-500">कोई matching question set नहीं मिला।</p>}
+        {bankSets.length > 0 && bankSets.every(x => !matchesBank(x)) && <p className="p-4 text-center text-xs text-slate-500">कोई matching question set नहीं मिला।</p>}
       </div>
       <p className="mt-3 text-[10px] text-slate-500">सुरक्षा: Question Bank admin-only RLS के अंतर्गत है; सही उत्तर Student catalogue में उपलब्ध नहीं होते।</p>
     </section>
