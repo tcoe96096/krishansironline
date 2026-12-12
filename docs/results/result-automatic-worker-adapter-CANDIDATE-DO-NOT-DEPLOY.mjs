@@ -42,6 +42,11 @@ export function createAutomaticPreparationBackend({enabled,supabaseUrl,serviceKe
    return bounded(r,max);
   },
   record:(j,digest,snapshot)=>rpc('ksol_record_prepared_result',{...lease(j),p_sha256:digest,p_snapshot:snapshot}),
+  // Opt-in QR worker only; ordinary preparation continues through record().
+  recordWithQr:(j,digest,snapshot,tokenHash)=>{
+   if(!/^[a-f0-9]{64}$/.test(digest)||!/^[a-f0-9]{64}$/.test(tokenHash))throw Error('Invalid verification binding');
+   return rpc('ksol_record_prepared_result_with_qr',{...lease(j),p_sha256:digest,p_snapshot:snapshot,p_token_sha256:tokenHash});
+  },
   fail:(j,safe)=>rpc('ksol_fail_result_preparation',{...lease(j),p_safe_before_upload:safe===true}),
  };
 }
