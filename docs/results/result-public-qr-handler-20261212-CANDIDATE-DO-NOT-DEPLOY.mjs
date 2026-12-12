@@ -21,11 +21,12 @@ export async function verifyRequest({origin,method,body},deps){
   if(record===null)return reply(404,{error:'Unavailable'});
   if(record?.status==='issued')return reply(200,{status:'issued'});
   const str=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.length<=n;
-  if(record?.status!=='verified'||!str(record.studentName,300)||typeof record.reportReference!=='string'||!/^\d{20}$/.test(record.reportReference)||!Array.isArray(record.examinations)||record.examinations.length<1||record.examinations.length>5||record.pdfMatches!==null)throw Error('Invalid record');
+  const limited=record?.status==='verified_scores';
+  if((!limited&&(record?.status!=='verified'||!str(record.studentName,300)||typeof record.reportReference!=='string'||!/^\d{20}$/.test(record.reportReference)||record.pdfMatches!==null))||!Array.isArray(record?.examinations)||record.examinations.length<1||record.examinations.length>5)throw Error('Invalid record');
   const examinations=record.examinations.map(row=>{
    if(!str(row?.title,300)||!str(row.submittedAt,40)||!Number.isFinite(Date.parse(row.submittedAt))||!Number.isFinite(row.score)||!Number.isFinite(row.totalMarks)||row.totalMarks<=0||row.score<0||row.score>row.totalMarks||!Number.isFinite(row.percentage)||Math.abs(row.percentage-Number((100*row.score/row.totalMarks).toFixed(1)))>0.001)throw Error('Invalid row');
    return {title:row.title,score:row.score,totalMarks:row.totalMarks,percentage:row.percentage};
   });
-  return reply(200,{status:'verified',studentName:record.studentName,examinations});
+  return limited?reply(200,{status:'verified_scores',examinations}):reply(200,{status:'verified',studentName:record.studentName,examinations});
  }catch{return reply(503,{error:'Unavailable'});}
 }
