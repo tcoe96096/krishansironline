@@ -10,7 +10,8 @@ export function renderFixedLatestFiveDraft(snapshot,design,deps){
 export function renderFixedLatestFivePrepared(snapshot,design,deps){
  return renderFixedLatestFive(snapshot,design,deps,'prepared');
 }
-async function renderFixedLatestFive(snapshot,design,{PDFDocument,latinFont,hindiFont,artwork,artworkSha256,QRCode},purpose){
+async function renderFixedLatestFive(snapshot,design,{PDFDocument,latinFont,hindiFont,artwork,artworkSha256,QRCode,verificationUrl},purpose){
+ if(verificationUrl!==undefined&&(!/^https:\/\/krishansir\.online\/verify-result\/#([a-f0-9]{64})$/.test(verificationUrl)||purpose!=='prepared'))throw Error('Invalid public verification credential');
  const prepared=purpose==='prepared';
  const rows=snapshot.examinations;
  if(!uuid.test(snapshot.attemptId)||!uuid.test(snapshot.studentId)||!Number.isSafeInteger(design.version)||design.version<1||snapshot.templateVersion!==design.version||!Array.isArray(rows)||rows.length<1||rows.length>5||snapshot.examCount!==rows.length)throw Error('Invalid snapshot');
@@ -131,7 +132,7 @@ async function renderFixedLatestFive(snapshot,design,{PDFDocument,latinFont,hind
   field(snapshot.schoolName,112,455,890,25);
   rows.forEach((r,i)=>{const y=602+i*30;field(i+1,35,y,85,20,true);field(r.testTitle.hi||r.testTitle.en,140,y,315,20);field(r.totalMarks,466,y,160,20,true);field(r.score,635,y,190,20,true);field((100*r.score/r.totalMarks).toFixed(1)+'%',835,y,190,20,true);});
   field(rows.length,163,828,175,49);field(score+' / '+total,493,828,180,45);field((100*score/total).toFixed(1)+'%',826,828,190,45);
-  field(prepared?'Valid only when released and verified in your account.':'Draft only - not an official issued PDF',243,1215,770,23);
+  field(prepared?(verificationUrl?'Valid only when released and verified.':'Valid only when released and verified in your account.'):'Draft only - not an official issued PDF',243,1215,770,23);
   // The barcode is a reference only; authenticity requires a released version and digest.
   const hex=rows[0].attemptId.replace(/-/g,'').slice(0,16);
   const reference=parseInt(hex.slice(0,8),16).toString().padStart(10,'0')+parseInt(hex.slice(8),16).toString().padStart(10,'0');
@@ -145,14 +146,14 @@ async function renderFixedLatestFive(snapshot,design,{PDFDocument,latinFont,hind
   doc.rect(601*sx,1275*sy,168*sx,45*sy).fill('#ffffff');
   widths.forEach((w,i)=>{if(i%2===0)doc.rect(bx,1275*sy,w*unit,45*sy).fill('#000000');bx+=w*unit;});
   field(reference,604,1334,162,12,true);
-  // QR opens only the login-protected results page, never encodes student PII.
-  const matrix=QRCode?.create('https://krishansir.online/results/',{errorCorrectionLevel:'M'})?.modules;
+  // Public credential is optional and must be bound to this exact issued artifact by the trusted server.
+  const matrix=QRCode?.create(verificationUrl??'https://krishansir.online/results/',{errorCorrectionLevel:'M'})?.modules;
   if(!matrix||!Number.isInteger(matrix.size)||matrix.size<21||matrix.size>177||matrix.data?.length!==matrix.size*matrix.size)throw Error('QR encoder unavailable');
   const qsize=108*Math.min(sx,sy),cell=qsize/(matrix.size+8),qx=296*sx,qy=1252*sy;
   doc.rect(qx,qy,qsize,qsize).fill('#ffffff');
   for(let r=0;r<matrix.size;r++)for(let c=0;c<matrix.size;c++)if(matrix.data[r*matrix.size+c])doc.rect(qx+(c+4)*cell,qy+(r+4)*cell,cell,cell).fill('#000000');
-  field('Private results',446,1309,123,17);
-  field('Login required',446,1330,123,15);
+  field(verificationUrl?'Scan to verify':'Private results',446,1309,123,17);
+  field(verificationUrl?'No login needed':'Login required',446,1330,123,15);
   // Real verification requires a separate server-issued version and release check.
   if(pages!==1)throw Error('Report overflow');
   doc.end();const bytes=await output;
