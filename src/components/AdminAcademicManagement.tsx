@@ -185,7 +185,7 @@ const parseCsv = (input: string): string[][] => {
 
 export const AdminAcademicManagement: React.FC = () => {
   const [data, setData] = useState<Workspace>(loadDraft);
-  const [tab, setTab] = useState<Tab>('overview');
+  const [tab, setTab] = useState<Tab>(()=>{const sub=new URLSearchParams(window.location.search).get('sub');return sub==='classes'||sub==='subjects'||sub==='chapters'||sub==='sessions'||sub==='mapping'||sub==='import-export'||sub==='history'?sub:'overview';});
   const [query, setQuery] = useState('');
   const [filterClass, setFilterClass] = useState('all');
   const [form, setForm] = useState<FormState | null>(null);
