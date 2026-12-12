@@ -1,5 +1,6 @@
 import { downloadScoreCardImage, type ScoreCardImageFormat } from '../lib/scoreCardImage';
 import React,{useEffect,useState} from 'react';
+import {ReadOnlyScoreCardPreview} from './ReadOnlyScoreCardPreview';
 import {useAuth} from '../context/AuthContext';
 import {requireSupabase} from '../lib/supabase';
 import {getMyResultCardPdfDownload,previewAdminIssuedResultPdf} from '../services/resultCardBackend';
@@ -75,6 +76,6 @@ export function PrivateQrReport({token}:{token:string}){
    <p className="text-xs text-slate-600">No separate student profile is required for this identity check. Google sign-in creates or resumes an authentication session; access to the original PDF still requires ownership or authorized admin access.</p>
   </div>}
   {user&&!visible&&<a href={'/verify-result/#'+token} rel="noreferrer" className="mt-3 inline-block text-sm font-semibold text-purple-900 underline">Return to public verification / सार्वजनिक सत्यापन पर लौटें</a>}
-  {visible&&<><iframe title="Original authorized Score Card" src={visible.url} className="h-[70vh] w-full rounded border"/><div className="mt-3 flex flex-wrap gap-3"><a href={visible.url} download={'KSOL-Report-Card-v'+visible.version+'.pdf'} className="rounded-lg bg-purple-800 px-4 py-2 text-sm font-bold text-white">Download PDF</a>{(['png','jpg'] as const).map(format=><button key={format} type="button" disabled={imageBusy} onClick={()=>void downloadImage(format)} className="rounded-lg border border-purple-300 px-4 py-2 text-sm font-bold text-purple-900 disabled:opacity-50">Download Ultra HD {format.toUpperCase()}</button>)}<a href={visible.url} target="_blank" rel="noopener noreferrer" className="rounded-lg border px-4 py-2 text-sm font-bold">Open full PDF</a></div>{imageBusy&&<p role="status" className="text-xs">Preparing image…</p>}{imageError&&<p role="alert" className="text-xs text-rose-700">{imageError}</p>}</>}
+  {visible&&<><ReadOnlyScoreCardPreview title="Original authorized Score Card" src={visible.url}/><div className="mt-3 flex flex-wrap gap-3"><a href={visible.url} download={'KSOL-Report-Card-v'+visible.version+'.pdf'} className="rounded-lg bg-purple-800 px-4 py-2 text-sm font-bold text-white">Download PDF</a>{(['png','jpg'] as const).map(format=><button key={format} type="button" disabled={imageBusy} onClick={()=>void downloadImage(format)} className="rounded-lg border border-purple-300 px-4 py-2 text-sm font-bold text-purple-900 disabled:opacity-50">Download Ultra HD {format.toUpperCase()}</button>)}</div>{imageBusy&&<p role="status" className="text-xs">Preparing image…</p>}{imageError&&<p role="alert" className="text-xs text-rose-700">{imageError}</p>}</>}
  </section>;
 }
