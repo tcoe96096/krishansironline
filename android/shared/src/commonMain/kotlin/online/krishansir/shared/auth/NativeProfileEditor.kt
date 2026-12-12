@@ -1,0 +1,98 @@
+package online.krishansir.shared.auth
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.launch
+import online.krishansir.shared.ksolText
+
+@Composable
+internal fun NativeProfileEditor(mode: String, profile: OwnStudentProfile, api: StudentProfileClient,
+    controller: StudentSessionController, owner: String, close: ()->Unit) {
+    var state by remember { mutableStateOf(profile.state.orEmpty()) }
+    var district by remember { mutableStateOf(profile.district.orEmpty()) }
+    var choices by remember { mutableStateOf(profile.exams) }
+    var targets by remember { mutableStateOf<Set<String>?>(null) }
+    var loading by remember { mutableStateOf(mode=="exams") }
+    var busy by remember { mutableStateOf(false) }
+    var status by remember { mutableStateOf<ProfileEditResult?>(null) }
+    var menu by remember { mutableStateOf(false) }
+    val scope=rememberCoroutineScope()
+    LaunchedEffect(mode) {
+        if(mode=="exams") {
+            targets=api.activeTargets()
+            loading=false
+        }
+    }
+    Dialog(onDismissRequest={if(!busy) close()},properties=DialogProperties(usePlatformDefaultWidth=false)) {
+        Surface(Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                    Text(if(mode=="region") ksolText("Edit region","क्षेत्रीय विवरण") else ksolText("Target examinations","लक्षित परीक्षाएँ"),style=MaterialTheme.typography.titleLarge)
+                    TextButton(onClick=close,enabled=!busy) { Text(ksolText("Close","बंद करें")) }
+                }
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                    if(mode=="region") {
+                        Box {
+                            OutlinedButton(onClick={menu=true},enabled=!busy,modifier=Modifier.fillMaxWidth()) {
+                                Text(state.ifBlank { ksolText("Select State / UT","राज्य / केंद्रशासित प्रदेश चुनें") })
+                            }
+                            DropdownMenu(menu,{menu=false}) {
+                                (listOf("")+registrationStates).forEach { option ->
+                                    DropdownMenuItem(text={Text(option.ifBlank { ksolText("Not specified","निर्दिष्ट नहीं") })},onClick={
+                                        if(state!=option) district=""
+                                        state=option;menu=false
+                                    })
+                                }
+                            }
+                        }
+                        OutlinedTextField(district,{district=it.take(80)},label={Text(ksolText("District name","जिले का नाम"))},enabled=!busy&&state.isNotEmpty(),singleLine=true,modifier=Modifier.fillMaxWidth())
+                    } else {
+                        if(loading) CircularProgressIndicator()
+                        else if(targets==null) Text(ksolText("Active examination list unavailable. Reopen to retry.","सक्रिय परीक्षा सूची उपलब्ध नहीं है। फिर खोलें।"))
+                        else {
+                            Text(ksolText("Select 1–11 exams. The first selected is your primary exam.","1–11 परीक्षाएँ चुनें। पहली परीक्षा मुख्य होगी।"))
+                            (targets.orEmpty()+profile.exams).sorted().forEach { option ->
+                                Row {
+                                    Checkbox(option in choices,{ checked ->
+                                        choices=if(checked && choices.size<11) choices+option else if(!checked) choices-option else choices
+                                    },enabled=!busy)
+                                    Text(option)
+                                }
+                            }
+                            Text(ksolText("Primary: ","मुख्य परीक्षा: ")+choices.firstOrNull().orEmpty())
+                        }
+                    }
+                    Text(ksolText("Verified Google account and current profile version required. Server eligibility rules apply.","सत्यापित Google खाता और वर्तमान प्रोफ़ाइल संस्करण आवश्यक हैं। सर्वर के पात्रता नियम लागू हैं।"),style=MaterialTheme.typography.bodySmall)
+                }
+                status?.let { value ->
+                    Text(when(value) {
+                        ProfileEditResult.Saved -> ksolText("Saved. Close to refresh profile.","सुरक्षित। प्रोफ़ाइल अपडेट करने के लिए बंद करें।")
+                        ProfileEditResult.Conflict -> ksolText("Profile changed. Close and refresh before retrying.","प्रोफ़ाइल बदल गई है। बंद करके रिफ्रेश करें।")
+                        ProfileEditResult.ActiveTest -> ksolText("Finish the active test before removing its exam.","जारी टेस्ट पूरा करने के बाद परीक्षा हटाएँ।")
+                        ProfileEditResult.Denied -> ksolText("Account not eligible for this change.","खाता इस बदलाव के लिए पात्र नहीं है।")
+                        ProfileEditResult.Invalid -> ksolText("Check the entered details.","दर्ज विवरण जाँचें।")
+                        ProfileEditResult.Unavailable -> ksolText("Save not confirmed. Close and refresh before retrying.","बदलाव की पुष्टि नहीं हुई। पुनः प्रयास से पहले बंद करके रिफ्रेश करें।")
+                    })
+                }
+                if(busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                Button(enabled=!busy&&status==null&&if(mode=="region") (state.isNotEmpty()||district.isBlank()) else targets!=null&&choices.size in 1..11,
+                    modifier=Modifier.fillMaxWidth(),onClick={
+                        busy=true
+                        scope.launch {
+                            try {
+                                if(controller.verifiedSession()?.userId!=owner) status=ProfileEditResult.Denied
+                                else status=if(mode=="region") api.saveRegion(profile,state,district) else api.saveExams(profile,choices)
+                            } finally { busy=false }
+                        }
+                    }) { Text(ksolText("Save changes","बदलाव सुरक्षित करें")) }
+            }
+        }
+    }
+}

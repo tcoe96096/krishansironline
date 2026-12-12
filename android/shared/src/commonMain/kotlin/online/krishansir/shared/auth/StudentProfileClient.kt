@@ -10,7 +10,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.*
 
 internal data class OwnStudentProfile(val name: String,val category: String,val classLevel: String?,
-    val school: String?,val board: String?,val exams: List<String>,val state: String?,val district: String?)
+    val school: String?,val board: String?,val exams: List<String>,val state: String?,val district: String?,val updatedAt: String? = null)
+internal enum class ProfileEditResult { Saved, Conflict, ActiveTest, Denied, Invalid, Unavailable }
 internal sealed interface ProfileResponse {
     data class Verified(val profile: OwnStudentProfile): ProfileResponse
     data object Denied: ProfileResponse
@@ -39,7 +40,7 @@ internal object StudentProfileContract {
             else -> return null
         }
         return OwnStudentProfile(name,category,level,field("school_name"),field("education_board"),
-            (listOfNotNull(field("target_exam",120))+extras).distinct(),field("state",80),field("district",80))
+            (listOfNotNull(field("target_exam",120))+extras).distinct(),field("state",80),field("district",80),field("updated_at",80))
     }
 }
 internal class StudentProfileClient(private val config: MobileAuthConfig,engine: HttpClientEngine?,
@@ -59,7 +60,7 @@ internal class StudentProfileClient(private val config: MobileAuthConfig,engine:
             val response=client.get(config.projectUrl+"/rest/v1/student_profiles") {
                 header("apikey",config.publishableKey)
                 bearerAuth(session.accessToken)
-                parameter("select","user_id,student_name,learner_type,class_level,school_name,education_board,target_exam,additional_target_exams,state,district,approval_status,account_status,deleted_at")
+                parameter("select","user_id,student_name,learner_type,class_level,school_name,education_board,target_exam,additional_target_exams,state,district,updated_at,approval_status,account_status,deleted_at")
                 parameter("user_id","eq."+session.userId)
                 parameter("limit",2)
             }
@@ -72,6 +73,76 @@ internal class StudentProfileClient(private val config: MobileAuthConfig,engine:
             if(session.isExpired()) ProfileResponse.Denied else ProfileResponse.Verified(profile)
         } catch(e: CancellationException) { throw e }
           catch(_: Exception) { ProfileResponse.Unavailable }
+    }
+    private suspend fun rpc(name: String, body: JsonObject): Pair<ProfileEditResult,JsonElement?> {
+        if(session.isExpired()) return ProfileEditResult.Denied to null
+        return try {
+            val response=client.post(config.projectUrl+"/rest/v1/rpc/"+name) {
+                header("apikey",config.publishableKey); bearerAuth(session.accessToken)
+                contentType(ContentType.Application.Json); setBody(body.toString())
+            }
+            val raw=response.bodyAsText()
+            if(raw.length>64000 || session.isExpired()) return ProfileEditResult.Unavailable to null
+            if(!response.status.isSuccess()) {
+                val code=runCatching { Json.parseToJsonElement(raw).jsonObject["code"]?.jsonPrimitive?.contentOrNull }.getOrNull()
+                return when(code) {
+                    "40001" -> ProfileEditResult.Conflict
+                    "55000" -> ProfileEditResult.ActiveTest
+                    "42501" -> ProfileEditResult.Denied
+                    else -> ProfileEditResult.Unavailable
+                } to null
+            }
+            ProfileEditResult.Saved to Json.parseToJsonElement(raw)
+        } catch(e: CancellationException) { throw e } catch(_: Exception) { ProfileEditResult.Unavailable to null }
+    }
+    suspend fun saveRegion(profile: OwnStudentProfile, state: String, district: String): ProfileEditResult {
+        val version=profile.updatedAt ?: return ProfileEditResult.Conflict
+        val area=district.trim()
+        if(state !in registrationStates && state.isNotEmpty() || state.isEmpty() && area.isNotEmpty() ||
+            area.length>80 || area.any { it.isDigit() || it.isISOControl() || it in "@/\\" }) return ProfileEditResult.Invalid
+        val expectedState=state.ifBlank { null }
+        val expectedDistrict=area.ifBlank { null }
+        val (status,body)=rpc("ksol_update_my_region",buildJsonObject {
+            put("p_state",expectedState); put("p_district",expectedDistrict); put("p_expected_updated_at",version)
+        })
+        if(status != ProfileEditResult.Saved) return status
+        val row=body as? JsonObject ?: return ProfileEditResult.Unavailable
+        return if(row["state"]==JsonPrimitive(expectedState) && row["district"]==JsonPrimitive(expectedDistrict))
+            ProfileEditResult.Saved else ProfileEditResult.Unavailable
+    }
+    suspend fun saveExams(profile: OwnStudentProfile, choices: List<String>): ProfileEditResult {
+        val version=profile.updatedAt ?: return ProfileEditResult.Conflict
+        if(profile.category!="competitive" || choices.size !in 1..11 || choices.distinct().size!=choices.size ||
+            choices.any { it.isBlank() || it.length>120 || it.any(Char::isISOControl) }) return ProfileEditResult.Invalid
+        val (status,body)=rpc("ksol_update_my_target_exams",buildJsonObject {
+            put("p_exams",JsonArray(choices.map(::JsonPrimitive))); put("p_expected_updated_at",version)
+        })
+        if(status!=ProfileEditResult.Saved) return status
+        return if(body==JsonArray(choices.map(::JsonPrimitive))) ProfileEditResult.Saved else ProfileEditResult.Unavailable
+    }
+    /** Only active public targets; existing targets are separately retained by the editor. */
+    suspend fun activeTargets(): Set<String>? {
+        if(session.isExpired()) return null
+        return try {
+            val response=client.get(config.projectUrl+"/rest/v1/teacher_exam_master") {
+                header("apikey",config.publishableKey); bearerAuth(session.accessToken)
+                parameter("select","scope_key,active"); parameter("active","eq.true"); parameter("limit",500)
+            }
+            if(!response.status.isSuccess()) return null
+            val raw=response.bodyAsText()
+            if(raw.length>256000) return null
+            val rows=Json.parseToJsonElement(raw).jsonArray
+            if(rows.size>=500) return null
+            val legacy=mapOf("htet" to listOf("HTET"),"ctet" to listOf("CTET"),"ugc-net-political-science" to listOf("UGC NET / JRF"),
+                "ugc-net-education" to listOf("UGC NET / JRF"),"upsc-hpsc" to listOf("UPSC","HPSC"),"teacher-recruitment" to listOf("Teaching Recruitment"),
+                "railways" to listOf("Railway"),"ssc" to listOf("SSC"),"state-pcs" to listOf("HPSC"),"banking" to listOf("Banking"),"haryana-cet" to listOf("Haryana CET"))
+            rows.flatMap { item ->
+                val row=item.jsonObject
+                val key=row["scope_key"]?.jsonPrimitive?.contentOrNull
+                if(row["active"]!=JsonPrimitive(true) || key==null || !Regex("^exam:[a-z0-9][a-z0-9-]{0,62}$").matches(key)) emptyList()
+                else legacy[key.removePrefix("exam:")] ?: listOf(key)
+            }.toSet()+setOf("Other")
+        } catch(e: CancellationException) { throw e } catch(_: Exception) { null }
     }
     fun close()=client.close()
 }
