@@ -23,7 +23,10 @@ export async function prepareNextResult(backend,render){
   await backend.putImmutable(key,artifact.bytes);
   const readback=await backend.read(key,LIMIT);
   if(!pdf(readback)||readback.length!==artifact.bytes.length||await hash(readback)!==artifact.sha256)throw Error('Private PDF integrity failure');
-  const state=await backend.record(job,artifact.sha256,snapshot);
+  // A QR artifact must never fall back to the ordinary record path.
+  const binding=artifact.verificationBinding;
+  if(binding!==undefined&&(!binding||binding.attemptId!==job.attemptId||binding.artifactSha256!==artifact.sha256||!SHA.test(binding.tokenSha256)||typeof backend.recordWithQr!=='function'))throw Error('QR artifact binding unavailable');
+  const state=binding===undefined?await backend.record(job,artifact.sha256,snapshot):await backend.recordWithQr(job,artifact.sha256,snapshot,binding.tokenSha256);
   if(state!=='prepared')throw Error('Preparation unconfirmed');
   return {state:'prepared'};
  }catch{
