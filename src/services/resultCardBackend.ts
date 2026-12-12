@@ -250,3 +250,19 @@ export async function previewAdminIssuedResultPdf(attemptId:string,expectedVersi
   if(error||!(data instanceof Blob)||data.type!=='application/pdf'||data.size<8||data.size>10485760||await data.slice(0,5).text()!=='%PDF-')throw new Error('Issued PDF preview unavailable.');
   return data;
 }
+
+/** Per-report sharing controls, separate from private PDF download. */
+export type ResultPublicSharingStatus='unavailable'|'disabled'|'authorized'|'withdrawn';
+export async function getMyResultPublicSharingStatus(attemptId:string):Promise<ResultPublicSharingStatus>{
+  requireResultFeature();
+  if(!UUID_RE.test(attemptId))throw new Error('Invalid result attempt.');
+  const {data,error}=await requireSupabase().rpc('ksol_my_result_public_sharing_status',{p_attempt_id:attemptId});
+  if(error||!['unavailable','disabled','authorized','withdrawn'].includes(data))throw new Error('Sharing status unavailable.');
+  return data as ResultPublicSharingStatus;
+}
+export async function withdrawMyResultPublicSharing(attemptId:string):Promise<void>{
+  requireResultFeature();
+  if(!UUID_RE.test(attemptId))throw new Error('Invalid result attempt.');
+  const {data,error}=await requireSupabase().rpc('ksol_my_withdraw_result_public_sharing',{p_attempt_id:attemptId});
+  if(error||data!==true)throw new Error('Withdrawal not confirmed.');
+}
