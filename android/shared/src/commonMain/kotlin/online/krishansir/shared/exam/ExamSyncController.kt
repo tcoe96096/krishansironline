@@ -91,6 +91,15 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
             else -> false
         }
     }
+    /** Reload only a failed save. Never reopen a submitted or ambiguous finish. */
+    suspend fun reloadSavedDraft(): ExamSyncController? = mutex.withLock {
+        if (mutable.value.phase !in setOf(DraftSync.Unavailable, DraftSync.Conflict) ||
+            countdownSeconds() <= 0L) return@withLock null
+        val draft = (api.read(attempt, exam.questions) as? ExamRpcResult.Ok)?.value
+            ?: return@withLock null
+        if (draft.revision < exam.revision || countdownSeconds() <= 0L) return@withLock null
+        fromDraft(api, attempt, exam.questions, draft)?.takeIf { it.countdownSeconds() > 0L }
+    }
     companion object {
         suspend fun startFromServer(api:ExamDraftClient,testId:String,language:String="en"):ExamSyncController? {
             val started=(api.startWithSnapshot(testId,language) as? ExamRpcResult.Ok)?.value ?: return null
