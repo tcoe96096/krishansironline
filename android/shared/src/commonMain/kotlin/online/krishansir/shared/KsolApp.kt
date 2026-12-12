@@ -45,6 +45,7 @@ import online.krishansir.shared.auth.TeacherPortal
 import online.krishansir.shared.auth.TeacherWebsiteWorkspace
 import online.krishansir.shared.auth.GoogleBrowserHandoff
 import online.krishansir.shared.dashboard.DashboardOverview
+import online.krishansir.shared.dashboard.StudentReadingDashboard
 import online.krishansir.shared.study.StudyLibrary
 import online.krishansir.shared.study.StudyPageClient
 import online.krishansir.shared.catalog.PublicCatalogClient
@@ -549,6 +550,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         Text("Sign in to your verified account to access your personal learning dashboard.", style = MaterialTheme.typography.bodyMedium)
                                         OutlinedButton(onClick = { navigate(Destination.STUDY) }, modifier = Modifier.fillMaxWidth()) { Text("Browse public study material") }
                                     }
+                                    if(verifiedStudent) StudentReadingDashboard(catalog, studyPages)
                                     if(verifiedStudent) DashboardOverview(
                                         student = page == Destination.STUDENT,
                                         openStudy = { navigate(Destination.STUDY) },

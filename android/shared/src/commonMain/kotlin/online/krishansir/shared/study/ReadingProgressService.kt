@@ -14,6 +14,7 @@ import online.krishansir.shared.auth.*
 import online.krishansir.shared.catalog.StudyItem
 
 internal data class ReadingPosition(val page: Int, val percent: Int)
+internal data class RecentReading(val id: String, val version: String?, val page: Int?, val percent: Int)
 internal sealed interface ReadingLookup {
     data class Available(val position: ReadingPosition?) : ReadingLookup
     data object Unavailable : ReadingLookup
@@ -108,5 +109,37 @@ internal class ReadingProgressService(private val config: MobileAuthConfig, priv
             false
         } catch(e: CancellationException) { throw e } catch(_: Exception) { false }
     }
+    /** Bounded recent history; public catalogue is checked separately before opening. */
+    suspend fun recent(owner: String): List<RecentReading>? {
+        return try {
+            val session = controller.verifiedSession()?.takeIf { it.userId == owner && !it.isExpired() } ?: return null
+            val response = client.get(endpoint) {
+                auth(session); parameter("select","student_id,material_id,progress_percent,last_position")
+                parameter("student_id","eq."+owner)
+                parameter("material_id","like.presentation:*")
+                parameter("order","last_opened_at.desc,id.asc"); parameter("limit",50)
+            }
+            if(!response.status.isSuccess()) return null
+            val raw = response.bodyAsChannel().readRemaining(256001L).readByteArray()
+            if(raw.size > 256000) return null
+            val rows = Json.parseToJsonElement(raw.decodeToString()).jsonArray
+            if(rows.size > 50) return null
+            val entries = rows.map { element ->
+                val row = element.jsonObject
+                check(row["student_id"] == JsonPrimitive(owner))
+                val material = row.getValue("material_id").jsonPrimitive.content
+                check(material.startsWith("presentation:"))
+                val id = material.removePrefix("presentation:")
+                check(TeacherAccessContract.uuid.matches(id))
+                val percent = row["progress_percent"]?.jsonPrimitive?.intOrNull?.takeIf { it in 0..100 } ?: error("Invalid progress")
+                val position = row["last_position"] as? JsonObject
+                RecentReading(id,position?.get("version")?.jsonPrimitive?.contentOrNull?.take(100),
+                    position?.get("page")?.jsonPrimitive?.intOrNull?.takeIf { it in 1..10000 },percent)
+            }
+            check(entries.map { it.id }.distinct().size == entries.size)
+            if(session.isExpired() || this.owner() != owner) null else entries
+        } catch(e: CancellationException) { throw e } catch(_: Exception) { null }
+    }
+
     fun close() = client.close()
 }

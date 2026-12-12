@@ -89,6 +89,16 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
         "id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format,updated_at",
         mapOf("published" to "eq.true", "status" to "eq.ready", "order" to "created_at.desc,id.asc") +
             (classLevel?.takeIf { it in (6..12).map(Int::toString) }?.let { mapOf("class_level" to "eq.$it") } ?: emptyMap()), offset, limit, ::material)
+    suspend fun publishedStudyItems(ids: List<String>): CatalogResult<StudyItem> {
+        if(ids.isEmpty()) return CatalogResult.Loaded(emptyList())
+        if(ids.size > 50 || ids.distinct().size != ids.size || ids.any { !idPattern.matches(it) }) return CatalogResult.Unavailable
+        val result = fetch("ksol_presentations",
+            "id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format,updated_at",
+            mapOf("id" to "in.("+ids.joinToString(",")+")","published" to "eq.true","status" to "eq.ready"),
+            0,ids.size,::material)
+        return if(result is CatalogResult.Loaded && result.items.all { it.id in ids } &&
+            result.items.map { it.id }.distinct().size == result.items.size) result else CatalogResult.Unavailable
+    }
     suspend fun tests(offset: Int = 0, limit: Int = 50): CatalogResult<TestItem> = fetch("tests",
         "id,title,class_level,audience_type,target_exam,subject,duration_minutes,total_marks,is_published",
         mapOf("is_published" to "eq.true", "order" to "updated_at.desc.nullslast,id.asc"), offset, limit, ::test)
