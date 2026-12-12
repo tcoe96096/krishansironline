@@ -230,7 +230,14 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const testChapterOptions = [...new Set(subjectTests.map(test => test.chapter).filter(Boolean))].sort();
   const competitiveTests = filteredTests.filter(test=>test.audienceType==='competitive');
   const schoolTests = filteredTests.filter(test=>test.audienceType!=='competitive');
-  const visibleMobileCatalogue = competitiveTests.length===0&&schoolTests.length>0?'school':schoolTests.length===0&&competitiveTests.length>0?'competitive':mobileCatalogue;
+  // Render only the selected audience on both desktop and mobile, including empty results.
+  const catalogueKinds: ('competitive'|'school')[] = focusedTestId
+    ? (competitiveTests.length ? ['competitive'] : schoolTests.length ? ['school'] : [])
+    : effectiveClassFilter !== 'all'
+      ? [effectiveClassFilter.startsWith('Exam: ') ? 'competitive' : 'school']
+      : myClassScope ? [myExamScope ? 'competitive' : 'school'] : ['competitive','school'];
+  const singleCatalogue = catalogueKinds.length === 1;
+  const visibleMobileCatalogue = singleCatalogue ? catalogueKinds[0] : competitiveTests.length===0&&schoolTests.length>0?'school':schoolTests.length===0&&competitiveTests.length>0?'competitive':mobileCatalogue;
   const resetPages = () => { setCompetitivePage(1); setSchoolPage(1); };
   const resetGroups = () => { setCompetitiveGroup('all'); setSchoolGroup('all'); resetPages(); };
   const resetCatalogueFilters = () => {
@@ -1183,11 +1190,11 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
             </select>
           </div>
           {catalogueActionMessage && <p role="alert" className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-900">{catalogueActionMessage}</p>}
-          {!focusedTestId && <div className="mb-2 flex rounded-lg bg-violet-100 p-1 lg:hidden" role="group" aria-label={catalogueEn?'Exam category':'परीक्षा श्रेणी'}>
+          {!focusedTestId && !singleCatalogue && <div className="mb-2 flex rounded-lg bg-violet-100 p-1 lg:hidden" role="group" aria-label={catalogueEn?'Exam category':'परीक्षा श्रेणी'}>
             {(['competitive','school'] as const).map(kind=><button key={kind} type="button" aria-pressed={visibleMobileCatalogue===kind} onClick={()=>setMobileCatalogue(kind)} className={'flex-1 rounded-md px-2 py-2 text-xs font-bold '+(visibleMobileCatalogue===kind?'bg-violet-900 text-white shadow-sm':'text-violet-900')}>{kind==='competitive'?(catalogueEn?'Competitive':'प्रतियोगी परीक्षा'):(catalogueEn?'School':'स्कूल टेस्ट')}</button>)}
           </div>}
-          <div className={'grid min-w-0 items-stretch gap-3 '+(focusedTestId?'grid-cols-1':'grid-cols-1 lg:grid-cols-2')}>
-          {(['competitive','school'] as const).map(kind=>{
+          <div className={'grid min-w-0 items-stretch gap-3 '+(singleCatalogue||focusedTestId?'grid-cols-1':'grid-cols-1 lg:grid-cols-2')}>
+          {catalogueKinds.map(kind=>{
             const competitive=kind==='competitive';
             const source=competitive?competitiveTests:schoolTests;
             const group=competitive?competitiveGroup:schoolGroup;
@@ -1269,7 +1276,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               );
             };
             if(focusedTestId&&!rows.length)return null;
-            return <section key={kind} aria-label={competitive?(catalogueEn?'Competitive exams':'प्रतियोगी परीक्षाएँ'):(catalogueEn?'School tests':'स्कूल टेस्ट')} className={'min-w-0 overflow-hidden rounded-xl border bg-white flex-col '+(competitive?'border-violet-200 ':'border-orange-200 ')+(focusedTestId||visibleMobileCatalogue===kind?'flex':'hidden lg:flex')}>
+            return <section key={kind} aria-label={competitive?(catalogueEn?'Competitive exams':'प्रतियोगी परीक्षाएँ'):(catalogueEn?'School tests':'स्कूल टेस्ट')} className={'min-w-0 overflow-hidden rounded-xl border bg-white flex-col '+(competitive?'border-violet-200 ':'border-orange-200 ')+(singleCatalogue||focusedTestId||visibleMobileCatalogue===kind?'flex':'hidden lg:flex')}>
               <header className={'flex items-center gap-3 px-3 py-2.5 text-white shadow-sm '+(competitive?'bg-gradient-to-r from-violet-950 via-purple-900 to-violet-700':'bg-gradient-to-r from-orange-900 via-orange-700 to-orange-600')}>
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/15 shadow-[0_4px_0_rgba(0,0,0,.24),inset_0_1px_2px_rgba(255,255,255,.35)]">{competitive?<Trophy className="h-6 w-6 text-amber-200" aria-hidden="true"/>:<BookOpen className="h-6 w-6 text-orange-100" aria-hidden="true"/>}</div>
                 <div className="min-w-0 flex-1"><h2 className="text-sm font-extrabold sm:text-base">{competitive?(catalogueEn?'Competitive Exams':'प्रतियोगी परीक्षाएँ'):(catalogueEn?'School Tests':'स्कूल टेस्ट')}</h2><p className="text-[11px] text-white/85">{catalogueEn?'Digital exam studio':'डिजिटल परीक्षा स्टूडियो'}</p></div>
