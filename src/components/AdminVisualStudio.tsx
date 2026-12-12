@@ -42,6 +42,7 @@ export const AdminVisualStudio: React.FC = () => {
   const [creating, setCreating] = useState(false);
   const [publishPanelOpen, setPublishPanelOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [scheduleStatus,setScheduleStatus]=useState<'checking'|'ready'|'unavailable'>('checking');
   const [versions, setVersions] = useState<WebsiteConfigVersion[]>([]);
   const [historyBusy, setHistoryBusy] = useState(false);
   const [historyError, setHistoryError] = useState('');
@@ -79,9 +80,9 @@ export const AdminVisualStudio: React.FC = () => {
       setDraftId(history.find(item => item.status === 'draft')?.id || null);
       setPublishedVersion(history.find(item => item.status === 'published')?.version_number || null);
       setPagesReady(true);
-      if (user && isAdmin) void getStudioPublishSchedules()
-        .then(items => { if (active) setRecentSchedules(items); })
-        .catch(() => { if (active) setPublishMessage('Schedule API not connected yet. The Preview database migration must be applied.'); });
+      if (user && isAdmin) {setScheduleStatus('checking');void getStudioPublishSchedules()
+        .then(items => { if (active) {setRecentSchedules(items);setScheduleStatus('ready');} })
+        .catch(() => { if (active) {setScheduleStatus('unavailable');setPublishMessage('Production schedule service could not be verified. Refresh publish status before scheduling.');} });}
     }).catch(() => {
       if (!active) return;
       setCustomPages([]);
@@ -222,7 +223,7 @@ export const AdminVisualStudio: React.FC = () => {
     }
   };
   const schedulePublish = async () => {
-    if (!user || !isAdmin || !draftId || !scheduleAt || publishBusy || editorBlocked || restoreLock.current) return;
+    if (!user || !isAdmin || !draftId || !scheduleAt || publishBusy || editorBlocked || restoreLock.current || scheduleStatus!=='ready') return;
     const selected = new Date(scheduleAt);
     const diff = selected.getTime() - Date.now();
     if (!Number.isFinite(diff) || diff < 120000 || diff > 365 * 86400000) {
@@ -258,16 +259,16 @@ export const AdminVisualStudio: React.FC = () => {
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h2 className="text-base font-extrabold text-slate-900 sm:text-lg">Advanced Real Page Editor</h2>
       <div className="flex flex-wrap items-center gap-2"><span className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-bold text-sky-900">Draft-only editing</span>
-      <button type="button" aria-pressed={fullScreen} onClick={() => setFullScreen(v => !v)} className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-white">{fullScreen ? <Minimize2 className="h-4 w-4"/> : <Maximize2 className="h-4 w-4"/>}{fullScreen ? 'Exit Full Screen' : 'Launch Full Screen Editor'}</button></div>
+      <button type="button" aria-pressed={fullScreen} onClick={() => setFullScreen(v => !v)} className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-2 py-1.5 text-xs font-bold text-white">{fullScreen ? <Minimize2 className="h-4 w-4"/> : <Maximize2 className="h-4 w-4"/>}{fullScreen ? 'Exit Full Screen' : 'Launch Full Screen Editor'}</button></div>
     </div>
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
+    <div className="flex flex-wrap items-center justify-between gap-3 border border-blue-200 bg-white p-2">
       <label className="text-xs font-bold text-slate-700">
         Website page
         <select data-testid="visual-studio-page" aria-label="Website page" value={active.id}
           disabled={editorBlocked}
           title={editorBlocked ? 'Save the current workspace draft before switching pages.' : undefined}
           onChange={event => setPageId(event.target.value)}
-          className="ml-2 max-w-[250px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs">
+          className="ml-2 max-w-[250px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
           <optgroup label="Existing website pages">
             {standardPages.map(page => <option key={page.id} value={page.id}>
               {page.label}{page.editable ? '' : ' · Design only (protected)'}
@@ -278,44 +279,44 @@ export const AdminVisualStudio: React.FC = () => {
           </optgroup>}
         </select>
       </label>
-      <button type="button" disabled={editorBlocked} onClick={() => setNewPageOpen(open => !open)}
+      <button type="button" disabled={editorBlocked} onClick={() => {setNewPageOpen(open => !open);setHistoryOpen(false);setPublishPanelOpen(false);setLogoPanel(false);}}
         aria-expanded={newPageOpen}
-        className="inline-flex items-center gap-2 rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white">
+        className="inline-flex items-center gap-2 rounded-lg bg-sky-900 px-2 py-1.5 text-xs font-bold text-white">
         <FilePlus2 className="h-4 w-4"/> Add New Page
       </button>
-      <button type="button" aria-expanded={historyOpen} onClick={() => { setHistoryOpen(!historyOpen); if (!historyOpen) void refreshHistory(); }} className="rounded-lg border bg-white px-3 py-2 text-xs font-bold text-slate-700">Version History</button>
-      <button type="button" onClick={() => setPublishPanelOpen(v => !v)}
-        aria-expanded={publishPanelOpen} className="inline-flex items-center gap-2 rounded-lg border border-emerald-500 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900">
+      <button type="button" aria-expanded={historyOpen} onClick={() => { setHistoryOpen(!historyOpen); if (!historyOpen) {setPublishPanelOpen(false);setLogoPanel(false);setNewPageOpen(false);void refreshHistory();} }} className="rounded-lg border bg-white px-2 py-1.5 text-xs font-bold text-slate-700">Version History</button>
+      <button type="button" onClick={() => {setPublishPanelOpen(v => !v);setHistoryOpen(false);setLogoPanel(false);setNewPageOpen(false);}}
+        aria-expanded={publishPanelOpen} className="inline-flex items-center gap-2 rounded-lg border border-emerald-500 bg-emerald-50 px-2 py-1.5 text-xs font-bold text-emerald-900">
         <CalendarClock className="h-4 w-4"/> Publish & Schedule
       </button>
-      {user&&isAdmin&&<button type="button" aria-expanded={logoPanel} onClick={()=>setLogoPanel(v=>!v)} className="rounded-lg border border-sky-300 bg-sky-50 px-3 py-2 text-xs font-bold text-sky-900">Website Logo</button>}
-      {designOnly && <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">
+      {user&&isAdmin&&<button type="button" aria-expanded={logoPanel} onClick={()=>{setLogoPanel(v=>!v);setHistoryOpen(false);setPublishPanelOpen(false);setNewPageOpen(false);}} className="rounded-lg border border-sky-300 bg-sky-50 px-2 py-1.5 text-xs font-bold text-sky-900">Website Logo</button>}
+      {designOnly && <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-1.5 text-xs font-semibold text-amber-900">
         Design-only mode: authentication, test submissions, results and admin actions cannot be edited.
       </p>}
       <div className="flex items-center rounded-lg border border-slate-200 p-1" role="group" aria-label="Preview screen">
         <button type="button" onClick={() => setScreen('desktop')} aria-pressed={screen === 'desktop'}
-          className={'inline-flex items-center gap-1 rounded px-3 py-2 text-xs font-bold ' + (screen === 'desktop' ? 'bg-sky-900 text-white' : 'text-slate-600')}>
+          className={'inline-flex items-center gap-1 rounded px-2 py-1.5 text-xs font-bold ' + (screen === 'desktop' ? 'bg-sky-900 text-white' : 'text-slate-600')}>
           <Monitor className="h-4 w-4"/> Desktop
         </button>
         <button type="button" onClick={() => setScreen('tablet')} aria-pressed={screen === 'tablet'}
-          className={'inline-flex items-center gap-1 rounded px-3 py-2 text-xs font-bold ' + (screen === 'tablet' ? 'bg-sky-900 text-white' : 'text-slate-600')}>
+          className={'inline-flex items-center gap-1 rounded px-2 py-1.5 text-xs font-bold ' + (screen === 'tablet' ? 'bg-sky-900 text-white' : 'text-slate-600')}>
           <Tablet className="h-4 w-4"/> Tablet
         </button>
         <button type="button" onClick={() => setScreen('mobile')} aria-pressed={screen === 'mobile'}
-          className={'inline-flex items-center gap-1 rounded px-3 py-2 text-xs font-bold ' + (screen === 'mobile' ? 'bg-sky-900 text-white' : 'text-slate-600')}>
+          className={'inline-flex items-center gap-1 rounded px-2 py-1.5 text-xs font-bold ' + (screen === 'mobile' ? 'bg-sky-900 text-white' : 'text-slate-600')}>
           <Smartphone className="h-4 w-4"/> Mobile
         </button>
       </div>
     </div>
-    {logoPanel&&user&&isAdmin&&<section className="rounded-xl border border-sky-200 bg-white p-4 space-y-3">
+    {logoPanel&&user&&isAdmin&&<section className="border border-blue-200 bg-white p-2 space-y-3">
       <h3 className="text-sm font-bold text-sky-900">Permanent Website Logo</h3>
       <p className="text-xs text-slate-600">The last published logo is used on the public header, browser icon and new revision PDFs until a replacement is published. No old-logo reset button.</p>
       <div className="flex flex-wrap gap-4">{logoPreview&&<figure><img src={logoPreview} alt="Currently published logo" className="h-20 w-20 object-contain rounded-lg border"/><figcaption className="text-xs text-slate-600">Published logo</figcaption></figure>}{logoDraft&&<figure><img src={logoDraft} alt="Draft logo" className="h-20 w-20 object-contain rounded-lg border"/><figcaption className="text-xs text-slate-600">Draft logo</figcaption></figure>}</div>
       <label className="block text-xs font-semibold">Choose PNG, JPG or WebP (up to 5 MB)<input type="file" accept="image/png,image/jpeg,image/webp" disabled={logoBusy} className="block max-w-full mt-2" onChange={async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;setLogoBusy(true);try{setLogoDraft(await prepareSiteLogo(file));setLogoStatus('Preview ready. Save logo draft before publishing.');}catch(error){setLogoStatus(error instanceof Error?error.message:'Invalid logo.');}finally{setLogoBusy(false);}}}/></label>
-      <button type="button" disabled={!logoDraft||logoBusy||editorBlocked} onClick={()=>void saveLogoDraft()} className="rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">Save Logo Draft</button><p role="status" className="text-xs text-slate-600">{logoStatus}</p>
+      <button type="button" disabled={!logoDraft||logoBusy||editorBlocked} onClick={()=>void saveLogoDraft()} className="rounded-lg bg-sky-900 px-2 py-1.5 text-xs font-bold text-white disabled:opacity-50">Save Logo Draft</button><p role="status" className="text-xs text-slate-600">{logoStatus}</p>
     </section>}
     {newPageOpen && <form data-testid="new-page-form" onSubmit={event => void createDraftPage(event)}
-      className="grid gap-3 rounded-xl border border-sky-200 bg-white p-4 sm:grid-cols-2">
+      className="grid gap-3 border border-blue-200 bg-white p-2 sm:grid-cols-2">
       <label className="text-xs font-bold text-slate-700">Page Title
         <input aria-label="New page title" required maxLength={120} value={newTitle}
           onChange={event => setNewTitle(event.target.value)}
@@ -345,8 +346,8 @@ export const AdminVisualStudio: React.FC = () => {
         </button>
       </div>
     </form>}
-    {pagesStatus && <p role="status" className="rounded-lg bg-sky-50 px-3 py-2 text-xs text-sky-900">{pagesStatus}</p>}
-    {publishPanelOpen && <section data-testid="studio-publishing-panel" className="space-y-3 rounded-xl border border-emerald-200 bg-white p-4">
+    {pagesStatus && <p role="status" className="rounded-lg bg-sky-50 px-2 py-1.5 text-xs text-sky-900">{pagesStatus}</p>}
+    {publishPanelOpen && <section data-testid="studio-publishing-panel" className="space-y-3 border border-blue-200 bg-white p-2">
       <div>
         <h3 className="text-sm font-extrabold text-slate-900">Publish Manager · Scheduled Publishing</h3>
         <p className="mt-1 text-xs text-slate-600">Save your changes with <strong>Save Cloud Draft</strong> in the Inspector first.
@@ -368,12 +369,12 @@ export const AdminVisualStudio: React.FC = () => {
             className="mt-1 block rounded-lg border p-2 text-xs"/>
         </label>
         <button type="button" onClick={() => void schedulePublish()}
-          disabled={!isAdmin || !draftId || !scheduleAt || publishBusy || editorBlocked}
+          disabled={!isAdmin || !draftId || !scheduleAt || publishBusy || editorBlocked || scheduleStatus!=='ready'}
           className="rounded-lg border border-sky-800 bg-sky-50 px-4 py-2.5 text-xs font-bold text-sky-900 disabled:opacity-50">
           Schedule Publish
         </button>
       </div>
-      <p className="text-[11px] text-slate-500">Timezone: {Intl.DateTimeFormat().resolvedOptions().timeZone || 'Browser local'}.
+      <p role="status" className="text-xs font-semibold text-blue-900">Scheduler: {scheduleStatus==='ready'?'Service read verified':scheduleStatus==='checking'?'Checking availability…':'Unavailable — scheduled changes disabled'}</p><p className="text-[11px] text-slate-500">Timezone: {Intl.DateTimeFormat().resolvedOptions().timeZone || 'Browser local'}.
         Scheduler checks due plans around once a minute and publishes the saved snapshot.
         Only one pending publication is supported; scheduling another replaces it.</p>
       {recentSchedules.filter(item => item.status === 'pending').map(plan => <div key={plan.id}
@@ -382,17 +383,17 @@ export const AdminVisualStudio: React.FC = () => {
         <button type="button" disabled={publishBusy || !isAdmin} onClick={() => void cancelPublish(plan.id)}
           className="rounded-lg border border-amber-500 px-3 py-1.5 text-xs font-bold text-amber-900 disabled:opacity-50">Cancel Schedule</button>
       </div>)}
-      <button type="button" onClick={() => void refreshPublishing().catch(error => setPublishMessage(error instanceof Error ? error.message : 'Refresh failed'))}
-        disabled={!isAdmin || publishBusy} className="rounded-lg border px-3 py-2 text-xs font-bold disabled:opacity-50">Refresh Publish Status</button>
+      <button type="button" onClick={()=>{setScheduleStatus('checking');void refreshPublishing().then(async()=>{const items=await getStudioPublishSchedules();setRecentSchedules(items);setScheduleStatus('ready');}).catch(error=>{setScheduleStatus('unavailable');setPublishMessage(error instanceof Error?error.message:'Refresh failed');});}}
+        disabled={!isAdmin || publishBusy} className="rounded-lg border px-2 py-1.5 text-xs font-bold disabled:opacity-50">Refresh Publish Status</button>
       {publishMessage && <p role="status" className="rounded-lg bg-sky-50 p-3 text-xs text-sky-900">{publishMessage}</p>}
       <p className="text-xs font-medium text-amber-900">
         Preview deployments use their connected Preview database. PR merge and Production code deployment remain separate, explicit actions.
       </p>
     </section>}
-    {historyOpen && <section data-testid="studio-version-history" className="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
+    {historyOpen && <section data-testid="studio-version-history" className="border border-blue-200 bg-white p-2 space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><h3 className="text-sm font-bold text-slate-900">Cloud Version History</h3><p className="text-xs text-slate-500">Latest 20 stored versions · selected-page restore · {active.label}</p></div>
-        <button type="button" disabled={!user || !isAdmin || historyBusy} onClick={() => void refreshHistory()} className="rounded border px-3 py-2 text-xs font-bold disabled:opacity-40">{historyBusy ? 'Loading…' : 'Refresh history'}</button>
+        <button type="button" disabled={!user || !isAdmin || historyBusy} onClick={() => void refreshHistory()} className="rounded border px-2 py-1.5 text-xs font-bold disabled:opacity-40">{historyBusy ? 'Loading…' : 'Refresh history'}</button>
       </div>
       {!user || !isAdmin ? <p className="text-xs text-slate-600">Admin login is required to read Cloud history.</p> : historyError ? <p role="alert" className="text-xs text-rose-700">{historyError}</p> : versions.length === 0 ? <p className="text-xs text-slate-600">No stored versions available.</p> :
         <div className="max-h-64 overflow-auto">
