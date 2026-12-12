@@ -93,18 +93,35 @@ internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCata
     }
     val detail = selected?.let { item -> available.firstOrNull { it.id == item.id } }
     if (detail != null) {
+        var section by remember(detail.id) { mutableStateOf("syllabus") }
         TextButton(onClick = { selected = null }) { Text(if (hindi) "‹ सभी परीक्षाएँ" else "‹ All exams") }
         ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(if(hindi) detail.hindi else detail.title, style = MaterialTheme.typography.titleMedium)
-                Text(if(hindi) "तैयारी की रूपरेखा" else "Preparation overview", style = MaterialTheme.typography.labelLarge)
-                Text((if(hindi) detail.topicsHindi else detail.topics).ifBlank { if(hindi) "रूपरेखा अभी प्रकाशित नहीं है।" else "Overview not available." }, style = MaterialTheme.typography.bodySmall)
-                Button(onClick = { openTests(detail.id) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(if(hindi) "ऑनलाइन टेस्ट" else "Online tests")
+                val sections = listOf("syllabus" to if(hindi) "पाठ्यक्रम" else "Syllabus",
+                    "notes" to if(hindi) "अध्ययन नोट्स" else "Study notes",
+                    "tests" to if(hindi) "ऑनलाइन टेस्ट" else "Online tests",
+                    "updates" to if(hindi) "परीक्षा अपडेट" else "Exam updates")
+                sections.chunked(2).forEach { group ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        group.forEach { (id, label) ->
+                            FilterChip(selected = section == id, onClick = {
+                                if (id == "tests") openTests(detail.id) else section = id
+                            }, label = { Text(label) }, modifier = Modifier.weight(1f))
+                        }
+                    }
+                }
+                if (section == "syllabus") {
+                    Text(if(hindi) "तैयारी की रूपरेखा" else "Preparation overview", style = MaterialTheme.typography.labelLarge)
+                    Text((if(hindi) detail.topicsHindi else detail.topics).ifBlank { if(hindi) "रूपरेखा अभी प्रकाशित नहीं है।" else "Overview not available." }, style = MaterialTheme.typography.bodySmall)
+                    Text(if(hindi) "आधिकारिक परीक्षा पाठ्यक्रम से मिलान आवश्यक है।" else "Verify against the official exam syllabus.", style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
-        key(detail.id) { PublishedCompetitiveNotes(catalog, detail.id, hindi) }
+        key(detail.id, section) {
+            if (section == "notes") PublishedCompetitiveNotes(catalog, detail.id, hindi)
+            if (section == "updates") NativeExamNotices(catalog, detail.id, hindi)
+        }
         return
     }
     OutlinedTextField(query, { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true,
@@ -189,4 +206,43 @@ private fun PublishedCompetitiveNotes(catalog: PublicCatalogClient?, examId: Str
             }
         }
     }
+}
+
+@Composable
+private fun NativeExamNotices(catalog: PublicCatalogClient?, examId: String, hindi: Boolean) {
+    if (catalog == null) return
+    var feed by remember(examId) { mutableStateOf<ExamNoticeFeed?>(null) }
+    var busy by remember(examId) { mutableStateOf(true) }
+    var retry by remember(examId) { mutableStateOf(0) }
+    val uri = LocalUriHandler.current
+    var linkError by remember(examId) { mutableStateOf(false) }
+    LaunchedEffect(catalog, examId, retry) {
+        while (true) {
+            feed = catalog.examNotices(examId)
+            busy = false
+            delay(300000L)
+        }
+    }
+    Text(if (hindi) "परीक्षा की आधिकारिक सूचनाएँ" else "Official examination notices", style = MaterialTheme.typography.titleMedium)
+    TextButton(onClick = { retry++ }) { Text(if (hindi) "रिफ्रेश" else "Refresh") }
+    if (busy) { CircularProgressIndicator(); return }
+    val loaded = feed
+    if (loaded == null) { Text(if(hindi) "सूचनाएँ लोड नहीं हो सकीं।" else "Notices unavailable. Retry."); return }
+    if (loaded.sourceStatus == "unavailable") Text(if(hindi) "नवीनतम स्रोत जाँच असफल; उपलब्ध पुरानी सूचनाएँ नीचे हैं।" else "Latest source check failed; saved notices are shown.", color = MaterialTheme.colorScheme.error)
+    loaded.checkedAt?.let { Text((if(hindi) "अंतिम स्रोत जाँच: " else "Last source check: ") + it, style = MaterialTheme.typography.labelSmall) }
+    if (loaded.items.isEmpty()) Text(if(hindi) "कोई प्रकाशित सूचना उपलब्ध नहीं है।" else "No collected notices for this exam.")
+    loaded.items.forEach { item ->
+        OutlinedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(item.authority, style = MaterialTheme.typography.labelMedium)
+                Text(if(hindi) item.hindi ?: item.title else item.title, style = MaterialTheme.typography.titleMedium)
+                Text(item.date ?: item.discoveredAt?.let { (if(hindi) "प्राप्त: " else "Collected: ") + it } ?: if(hindi) "प्रकाशन तिथि उपलब्ध नहीं" else "Publication date unavailable", style = MaterialTheme.typography.bodySmall)
+                if(hindi && item.hindi == null) Text("हिंदी अनुवाद उपलब्ध नहीं है।", style = MaterialTheme.typography.labelSmall)
+                TextButton(onClick = { linkError = runCatching { uri.openUri(item.url) }.isFailure }) {
+                    Text(if(hindi) "मूल आधिकारिक सूचना ↗" else "Original official notice ↗")
+                }
+            }
+        }
+    }
+    if (linkError) Text(if(hindi) "मूल सूचना नहीं खुल सकी।" else "Original notice could not be opened.")
 }

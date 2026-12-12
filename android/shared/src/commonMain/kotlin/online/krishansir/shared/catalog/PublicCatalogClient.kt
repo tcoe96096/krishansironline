@@ -25,6 +25,8 @@ internal sealed interface CatalogResult<out T> {
 }
 
 internal data class PublishedExam(val id: String, val label: String)
+internal data class ExamNotice(val title: String, val hindi: String?, val authority: String, val date: String?, val discoveredAt: String?, val url: String)
+internal data class ExamNoticeFeed(val checkedAt: String?, val sourceStatus: String?, val items: List<ExamNotice>)
 internal data class PublishedExamNote(val id: String, val subject: String, val chapter: String, val title: String, val notes: String)
 
 internal data class HomeNotice(val id: String, val title: String, val titleHi: String, val details: String, val detailsHi: String,
@@ -98,6 +100,44 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
             test(row)?.takeIf { it.id == id }
         }
     }
+    suspend fun examNotices(examId: String): ExamNoticeFeed? {
+        val key = if (examId.startsWith("ugc-net")) "ugc-net" else examId
+        val hosts = when (key) {
+            "ctet" -> setOf("ctet.nic.in", "cdnbbsr.s3waas.gov.in")
+            "ugc-net" -> setOf("ugcnet.nta.nic.in", "cdnbbsr.s3waas.gov.in")
+            "htet" -> setOf("bseh.org.in", "www.bseh.org.in")
+            "ssc" -> setOf("ssc.gov.in")
+            "railways" -> setOf("rrbcdg.gov.in", "www.rrbcdg.gov.in")
+            "haryana-cet" -> setOf("hssc.gov.in", "www.hssc.gov.in")
+            "state-pcs" -> setOf("hpsc.gov.in", "www.hpsc.gov.in")
+            "teacher-recruitment" -> setOf("hpsc.gov.in", "www.hpsc.gov.in", "hssc.gov.in", "www.hssc.gov.in")
+            "upsc-hpsc" -> setOf("hpsc.gov.in", "www.hpsc.gov.in", "upsc.gov.in", "www.upsc.gov.in")
+            "banking" -> setOf("ibps.in", "www.ibps.in")
+            else -> return ExamNoticeFeed(null, null, emptyList())
+        }
+        return try {
+            // Public feed only. Do not send Supabase headers or credentials to website resources.
+            val response = client.get("https://krishansir.online/data/exam-notices.json")
+            if (!response.status.isSuccess()) return null
+            val body = response.bodyAsText()
+            if (body.length > 512000) return null
+            val root = Json.parseToJsonElement(body) as? JsonObject ?: return null
+            val rows = root["items"] as? JsonArray ?: return null
+            val items = rows.mapNotNull { element ->
+                val row = element as? JsonObject ?: return@mapNotNull null
+                if (row.text("exam") != key) return@mapNotNull null
+                val address = row.text("url") ?: return@mapNotNull null
+                val url = runCatching { Url(address) }.getOrNull() ?: return@mapNotNull null
+                if (url.protocol != URLProtocol.HTTPS || url.port != 443 || url.host !in hosts || url.user != null || url.password != null) return@mapNotNull null
+                val datePattern = Regex("^\\d{4}-\\d{2}-\\d{2}$")
+                ExamNotice(row.text("title") ?: return@mapNotNull null, row.text("hi"), row.text("authority") ?: return@mapNotNull null,
+                    row.text("date")?.takeIf { datePattern.matches(it) }, row.text("discoveredAt")?.takeIf { datePattern.matches(it) }, url.toString())
+            }.distinctBy { it.url }.sortedByDescending { it.date ?: it.discoveredAt ?: "" }.take(50)
+            ExamNoticeFeed(root.text("checkedAt"), (root["sources"] as? JsonObject)?.text(key), items)
+        } catch (e: CancellationException) { throw e }
+          catch (_: Exception) { null }
+    }
+
     suspend fun competitiveExams(offset: Int = 0): CatalogResult<PublishedExam> =
         fetch("teacher_exam_master", "scope_key,label,active", mapOf("active" to "eq.true", "order" to "label.asc,scope_key.asc"),
             offset, 50) { row ->

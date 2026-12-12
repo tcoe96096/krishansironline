@@ -156,13 +156,12 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
 
 /** Website homepage notices; never keep an expired or unpublished cached feed after a failed refresh. */
 @Composable
-internal fun HomeAnnouncements(catalog: PublicCatalogClient?, openTests: () -> Unit, openExams: () -> Unit) {
+internal fun HomeAnnouncements(catalog: PublicCatalogClient?, openLearningLink: (String) -> Boolean) {
     if (catalog == null) return
     var notices by remember(catalog) { mutableStateOf<List<HomeNotice>>(emptyList()) }
     var hindi by remember { mutableStateOf(false) }
     var selectedId by remember(catalog) { mutableStateOf<String?>(null) }
     var showAll by remember { mutableStateOf(false) }
-    val uri = LocalUriHandler.current
     LaunchedEffect(catalog) {
         while (true) {
             notices = when (val result = catalog.homeNotices()) {
@@ -180,18 +179,13 @@ internal fun HomeAnnouncements(catalog: PublicCatalogClient?, openTests: () -> U
             text = {
                 Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
                     Text(if (hindi) selected.detailsHi else selected.details)
-                    if (linkFailed) Text(if (hindi) "लिंक नहीं खुला।" else "Unable to open resource.", color = MaterialTheme.colorScheme.error)
+                    if (linkFailed) Text(if (hindi) "लिंक नहीं खुला।" else "This resource is not available inside the app yet.", color = MaterialTheme.colorScheme.error)
                 }
             },
             confirmButton = {
                 val link = selected.link
                 if (link != null) TextButton(onClick = {
-                    val path = link.removePrefix("https://krishansir.online").removePrefix(":443").substringBefore('?').substringBefore('#').trimEnd('/')
-                    when (path) {
-                        "/online-tests" -> { selectedId = null; openTests() }
-                        "/all-exams" -> { selectedId = null; openExams() }
-                        else -> { linkFailed = runCatching { uri.openUri(link) }.isFailure }
-                    }
+                    if (openLearningLink(link)) selectedId = null else linkFailed = true
                 }) { Text(if (hindi) "संसाधन देखें" else "Open resource") }
             },
             dismissButton = { TextButton(onClick = { selectedId = null }) { Text(if (hindi) "बंद करें" else "Close") } })
@@ -436,7 +430,7 @@ private fun ShowcasePager(title: String, count: Int, seconds: Int, autoPlay: Boo
 
 /** Full-width, first content block. Same published poster data, original aspect, no zoom animation. */
 @Composable
-internal fun WebsiteTopPoster(catalog: PublicCatalogClient?) {
+internal fun WebsiteTopPoster(catalog: PublicCatalogClient?, openLearningLink: (String) -> Boolean) {
     if (catalog == null) {
         Text("Website poster connection unavailable", modifier = Modifier.padding(KsolSpace.lg),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -470,7 +464,6 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?) {
         var playing by remember(published.autoPlay) { mutableStateOf(published.autoPlay) }
         var expanded by remember { mutableStateOf(false) }
         var linkFailed by remember { mutableStateOf(false) }
-        val uri = LocalUriHandler.current
         LaunchedEffect(playing, expanded, published.seconds, items.size) {
             while (playing && !expanded && items.size > 1) {
                 delay(published.seconds * 1000L)
@@ -536,8 +529,8 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?) {
                         val image = decoded
                         if (image != null) Image(image, item.title, Modifier.fillMaxWidth().weight(1f), contentScale = ContentScale.Fit)
                         else Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { Text("Poster unavailable") }
-                        item.href?.let { href -> TextButton(onClick = { linkFailed = runCatching { uri.openUri(href) }.isFailure }) { Text("Open website link") } }
-                        if (linkFailed) Text("Could not open website link.", color = MaterialTheme.colorScheme.error)
+                        item.href?.let { href -> TextButton(onClick = { if (openLearningLink(href)) expanded = false else linkFailed = true }) { Text("Open learning resource") } }
+                        if (linkFailed) Text("This resource is not available inside the app yet.", color = MaterialTheme.colorScheme.error)
                     }
                 }
             }

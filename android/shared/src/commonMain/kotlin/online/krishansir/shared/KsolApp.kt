@@ -253,6 +253,38 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         if (it == Destination.COMPETITIVE) competitiveQuery = ""
         selected = it.name
     }
+    val openLearningLink: (String) -> Boolean = { link ->
+        val target = runCatching { io.ktor.http.Url(link) }.getOrNull()
+        if (target == null || target.protocol != io.ktor.http.URLProtocol.HTTPS || target.host != "krishansir.online" || target.port != 443 || target.user != null || target.password != null) false
+        else {
+            val path = target.encodedPath.trim('/')
+            when (path) {
+                "", "home" -> { navigate(Destination.HOME); true }
+                "online-tests" -> {
+                    focusedTestId = target.parameters["test"] ?: target.parameters["id"] ?: target.parameters["testId"]
+                    testFilter = "all"; navigate(Destination.TESTS); true
+                }
+                "all-exams", "competitive-exams" -> { navigate(Destination.COMPETITIVE); true }
+                "classes" -> {
+                    val level = target.parameters["class"]
+                    if (level in (6..12).map { it.toString() }) { studyClass = level ?: "All"; selected = Destination.STUDY.name }
+                    else navigate(Destination.CLASSES)
+                    true
+                }
+                "study-materials" -> { navigate(Destination.STUDY); true }
+                "current-affairs" -> {
+                    navigate(Destination.CURRENT)
+                    newsPeriod = target.parameters["section"]?.takeIf { it in setOf("daily", "weekly", "monthly", "quarterly", "halfyearly", "yearly") } ?: "daily"
+                    true
+                }
+                "results" -> { navigate(Destination.RESULTS); true }
+                "student-dashboard" -> { navigate(Destination.STUDENT); true }
+                "about" -> { navigate(Destination.ABOUT); true }
+                "support", "contact" -> { navigate(Destination.SUPPORT); true }
+                else -> false
+            }
+        }
+    }
     LaunchedEffect(page, drawer.currentValue) { onExternalBack?.invoke(page != Destination.HOME || drawer.isOpen) }
     LaunchedEffect(backRequest) {
         if (backRequest > 0) {
@@ -374,7 +406,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     if (page == Destination.HOME) {
-                        WebsiteTopPoster(publicHome ?: catalog)
+                        WebsiteTopPoster(publicHome ?: catalog, openLearningLink)
                     }
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
                         val horizontalPadding = if (maxWidth < 360.dp) KsolSpace.sm else KsolSpace.md
@@ -383,9 +415,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             .widthIn(max = KsolSpace.contentMax).fillMaxWidth().align(Alignment.TopCenter),
                             verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                             if (page == Destination.HOME) {
-                                HomeAnnouncements(publicHome ?: catalog,
-                                    openTests = { focusedTestId = null; testFilter = "all"; navigate(Destination.TESTS) },
-                                    openExams = { navigate(Destination.COMPETITIVE) })
+                                HomeAnnouncements(publicHome ?: catalog, openLearningLink)
                                 HomeLatestTests(publicHome ?: catalog,
                                     openTests = { focusedTestId = null; testFilter = "all"; navigate(Destination.TESTS) },
                                     openTest = { id -> focusedTestId = id; testFilter = "all"; navigate(Destination.TESTS) })
