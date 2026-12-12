@@ -14,7 +14,7 @@ import online.krishansir.shared.auth.*
 @Composable
 internal fun NotificationCenter(controller: StudentSessionController?,
     factory: ((VerifiedStudentSession) -> StudentNotificationClient)?,
-    openTest: (String)->Unit = {}, openStudy: ()->Unit = {}, login: () -> Unit) {
+    openTest: (String)->Unit = {}, openStudy: ()->Unit = {}, onUnread: (Int?) -> Unit = {}, login: () -> Unit) {
     if(controller == null || factory == null) {
         Text(ksolText("Live notifications are unavailable in this build.","इस बिल्ड में लाइव सूचनाएँ उपलब्ध नहीं हैं।"))
         OutlinedButton(onClick = login) { Text(ksolText("Student portal","विद्यार्थी पोर्टल")) }
@@ -26,6 +26,7 @@ internal fun NotificationCenter(controller: StudentSessionController?,
         session = null
         while(state == StudentSessionState.SignedIn) {
             session = controller.verifiedSession()
+            if(session == null || session?.isExpired() == true) onUnread(null)
             delay(1000L)
         }
     }
@@ -38,14 +39,14 @@ internal fun NotificationCenter(controller: StudentSessionController?,
     key(current.userId) {
         val api = remember(current,factory) { factory(current) }
         DisposableEffect(api) { onDispose { api.close() } }
-        Inbox(api,openTest,openStudy) { controller.verifiedSession()?.userId==current.userId }
+        Inbox(api,openTest,openStudy,onUnread) { controller.verifiedSession()?.userId==current.userId }
     }
 }
 @Composable
-private fun Inbox(api: StudentNotificationClient,openTest:(String)->Unit,openStudy:()->Unit,stillOwner:suspend ()->Boolean) {
-    var response by remember { mutableStateOf<NoticeResponse?>(null) }
+private fun Inbox(api: StudentNotificationClient,openTest:(String)->Unit,openStudy:()->Unit,onUnread:(Int?)->Unit,stillOwner:suspend ()->Boolean) {
     var refresh by remember { mutableStateOf(0) }
     var offset by remember { mutableStateOf(0) }
+    var response by remember(api,offset) { mutableStateOf<NoticeResponse?>(null) }
     var language by LocalKsolLanguage.current
     var unreadOnly by remember { mutableStateOf(false) }
     var urgentOnly by remember { mutableStateOf(false) }
@@ -62,10 +63,17 @@ private fun Inbox(api: StudentNotificationClient,openTest:(String)->Unit,openStu
     val scope = rememberCoroutineScope()
     LaunchedEffect(api,offset,refresh,marking) {
         if (marking) return@LaunchedEffect
-        response=null
         while (true) {
             val latest = api.load(offset)
-            response = if(stillOwner()) latest else NoticeResponse.Unavailable
+            val owner = stillOwner()
+            response = if(owner) latest else NoticeResponse.Unavailable
+            if (!owner) {
+                onUnread(null)
+                return@LaunchedEffect
+            }
+            if (offset == 0) {
+                onUnread((latest as? NoticeResponse.Loaded)?.items?.count { !it.read })
+            }
             if (latest !is NoticeResponse.Loaded || latest.items.none { it.id == opened }) opened = null
             delay(60000L)
         }
@@ -118,9 +126,13 @@ private fun Inbox(api: StudentNotificationClient,openTest:(String)->Unit,openStu
                             try {
                                 if(stillOwner() && api.markRead(item.id) && stillOwner()) {
                                     val latest = response as? NoticeResponse.Loaded
-                                    if(latest != null) response = NoticeResponse.Loaded(latest.items.map { row ->
-                                        if(row.id == item.id) row.copy(read = true) else row
-                                    })
+                                    if(latest != null) {
+                                        val updated = latest.items.map { row ->
+                                            if(row.id == item.id) row.copy(read = true) else row
+                                        }
+                                        response = NoticeResponse.Loaded(updated)
+                                        if(offset == 0) onUnread(updated.count { !it.read })
+                                    }
                                 } else receiptError = true
                             } finally { marking = false }
                         }
