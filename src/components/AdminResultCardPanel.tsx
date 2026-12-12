@@ -1,3 +1,4 @@
+import { downloadScoreCardImage, type ScoreCardImageFormat } from '../lib/scoreCardImage';
 import React,{useEffect,useRef,useState} from 'react';
 import {useAuth} from '../context/AuthContext';
 import {getAdminResultCardStatus,transitionResultCard,uploadAndApproveResultCardPdf,isResultCardBackendEnabled,isResultAdminPreparationEnabled,isResultAutomaticGenerationEnabled,generateAndApproveResultCard,getResultPreparationEligibility,type ResultPreparationEligibility,type AdminResultCardStatus,isAutoPreparedReviewEnabled,getAutoPreparedStatus,previewAutoPreparedPdf,approveAutoPreparedPdf,type AutoPreparedStatus,previewAdminIssuedResultPdf,recordVerifiedResultSharing,type ResultSharingAuthorizationKind} from '../services/resultCardBackend';
@@ -66,6 +67,16 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
       await recordVerifiedResultSharing(target.attemptId,version,sharingKind,sharingEvidence.trim());
       if(valid()){setSharingSaved(true);setSharingOpen(false);setSharingEvidence('');setSharingConfirmed(false);setMessage('Verified sharing permission recorded. Scan the existing QR to see the masked name and results.');}
     }catch{if(valid())setMessage('Permission not recorded. Confirm this is a current QR-enabled released report and verify the authorization record.');}
+    finally{lock.current=false;if(valid())setBusy(false);}
+  }
+  async function downloadImage(format:ScoreCardImageFormat){
+    if(!valid()||lock.current||!loaded||current?.state!=='released')return;
+    const version=current.version;
+    lock.current=true;setBusy(true);setMessage('');
+    try{
+      const pdf=await previewAdminIssuedResultPdf(target.attemptId,version);
+      if(valid())await downloadScoreCardImage(pdf,format,'score-card-'+target.attemptId+'-v'+version,valid);
+    }catch{if(valid())setMessage('Image download unavailable. Refresh server status or use PDF.');}
     finally{lock.current=false;if(valid())setBusy(false);}
   }
   async function previewIssued(){
@@ -162,6 +173,9 @@ function ApprovalWorkspace({target,ownerId,onClose}:{target:Target;ownerId:strin
       <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="font-bold">Official Score Card · v{current.version}</h4><div className="flex gap-3"><button type="button" onClick={()=>setExpanded(v=>!v)} className="text-xs font-semibold underline">{expanded?'Exit full screen':'Full screen'}</button><button type="button" onClick={()=>{setIssuedUrl('');setExpanded(false);}} className="text-xs font-semibold underline">Close</button></div></div>
       <iframe title="Issued private score card PDF" src={issuedUrl} className={expanded?'min-h-0 w-full flex-1 rounded border':'h-[65vh] w-full rounded border'}/>
       <a href={issuedUrl} download={'score-card-'+target.attemptId+'-v'+current.version+'.pdf'} className="inline-block rounded-lg bg-sky-900 px-4 py-2 text-sm font-bold text-white">Download PDF</a>
+      {(['png','jpg'] as const).map(format=><button key={format} type="button" disabled={busy} onClick={()=>void downloadImage(format)} className="inline-block rounded-lg border border-sky-300 px-4 py-2 text-sm font-bold text-sky-900 disabled:opacity-50">Download Ultra HD {format.toUpperCase()}</button>)}
+      {busy&&<p role="status" className="text-xs">Preparing image…</p>}
+      {message&&<p role="status" className="text-xs">{message}</p>}
     </section>}
     {isResultCardBackendEnabled()&&loaded&&current?.state==='released'&&<button type="button" disabled={busy} onClick={()=>void transition('revoke')} className="rounded-lg border border-rose-300 px-3 py-2 text-xs font-bold text-rose-800 disabled:opacity-40">Revoke</button>}
     {loaded&&current?.state==='approved'&&!isResultCardBackendEnabled()&&<p className="text-sm text-slate-600">Private PDF prepared and approved. Student publication is not enabled yet.</p>}{message&&<p role="status" className="text-xs text-slate-700">{message}</p>}

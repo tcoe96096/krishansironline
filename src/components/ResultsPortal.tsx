@@ -1,3 +1,4 @@
+import { downloadScoreCardImage, type ScoreCardImageFormat } from '../lib/scoreCardImage';
 import React, { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
@@ -41,7 +42,7 @@ function SelectedResultFrame({attempt,ownerId,en,children}:{attempt:TestAttempt;
     })();
     return()=>{live=false;active.current=false;if(url)URL.revokeObjectURL(url);};
   },[attempt.id,ownerId,retry]);
-  const download=async()=>{
+  const download=async(format:'pdf'|ScoreCardImageFormat='pdf')=>{
     if(!pdf||downloading||owner.current!==ownerId)return;
     setDownloading(true);setDownloadError(false);
     try{
@@ -49,6 +50,7 @@ function SelectedResultFrame({attempt,ownerId,en,children}:{attempt:TestAttempt;
       if(version===null||version!==pdf.version)throw Error('Report changed');
       const blob=await getMyResultCardPdfDownload(attempt.id,version);
       if(!active.current||owner.current!==ownerId)return;
+      if(format!=='pdf'){await downloadScoreCardImage(blob,format,'KSOL-Report-Card-v'+version,()=>active.current&&owner.current===ownerId);return;}
       const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='KSOL-Report-Card-v'+version+'.pdf';link.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
     }catch{if(active.current&&owner.current===ownerId)setDownloadError(true);}
     finally{if(active.current&&owner.current===ownerId)setDownloading(false);}
@@ -59,7 +61,7 @@ function SelectedResultFrame({attempt,ownerId,en,children}:{attempt:TestAttempt;
       <p role="status" className="text-xs font-semibold text-slate-600">{state==='ready'?(en?'Official released Score Card':'आधिकारिक जारी स्कोर कार्ड'):state==='loading'?(en?'Checking official card…':'आधिकारिक कार्ड की जाँच…'):state==='pending'?(en?'Official PDF not issued yet · provisional preview':'आधिकारिक PDF अभी जारी नहीं · अस्थायी प्रीव्यू'):state==='error'?(en?'Official PDF unavailable · provisional preview':'आधिकारिक PDF उपलब्ध नहीं · अस्थायी प्रीव्यू'):(en?'Provisional preview':'अस्थायी प्रीव्यू')}</p>
       {state!=='disabled'&&<button type="button" disabled={state==='loading'||downloading} onClick={()=>setRetry(n=>n+1)} className="rounded-lg border px-2 py-1 text-xs font-semibold disabled:opacity-50" aria-label={en?'Refresh selected score card':'चयनित स्कोर कार्ड रिफ्रेश करें'}><RefreshCw className="h-4 w-4"/></button>}
     </div>
-    {pdf&&state==='ready'?<><iframe title={en?'Selected official Score Card':'चयनित आधिकारिक स्कोर कार्ड'} src={pdf.url} className="aspect-[3/4] min-h-[420px] w-full rounded-lg border bg-slate-50" /><div className="mt-2 flex flex-wrap gap-2"><button type="button" disabled={downloading} onClick={()=>void download()} className="inline-flex items-center gap-2 rounded-lg bg-purple-800 px-3 py-2 text-xs font-bold text-white disabled:opacity-50"><Download className="h-4 w-4"/>{en?'Download official PDF':'आधिकारिक PDF डाउनलोड'}</button><a href={pdf.url} target="_blank" rel="noopener noreferrer" className="rounded-lg border px-3 py-2 text-xs font-bold">{en?'Open full PDF':'पूरा PDF खोलें'}</a></div>{downloadError&&<p role="alert" className="mt-2 text-xs text-rose-700">{en?'Download unavailable. Refresh the card.':'डाउनलोड उपलब्ध नहीं है। कार्ड रिफ्रेश करें।'}</p>}</>:children}
+    {pdf&&state==='ready'?<><iframe title={en?'Selected official Score Card':'चयनित आधिकारिक स्कोर कार्ड'} src={pdf.url} className="aspect-[3/4] min-h-[420px] w-full rounded-lg border bg-slate-50" /><div className="mt-2 flex flex-wrap gap-2"><button type="button" disabled={downloading} onClick={()=>void download()} className="inline-flex items-center gap-2 rounded-lg bg-purple-800 px-3 py-2 text-xs font-bold text-white disabled:opacity-50"><Download className="h-4 w-4"/>{en?'Download official PDF':'आधिकारिक PDF डाउनलोड'}</button>{(['png','jpg'] as const).map(format=><button key={format} type="button" disabled={downloading} onClick={()=>void download(format)} className="rounded-lg border border-purple-300 px-3 py-2 text-xs font-bold text-purple-900 disabled:opacity-50">{en?'Download Ultra HD ':'Ultra HD डाउनलोड '}{format.toUpperCase()}</button>)}<a href={pdf.url} target="_blank" rel="noopener noreferrer" className="rounded-lg border px-3 py-2 text-xs font-bold">{en?'Open full PDF':'पूरा PDF खोलें'}</a></div>{downloadError&&<p role="alert" className="mt-2 text-xs text-rose-700">{en?'Download unavailable. Refresh the card.':'डाउनलोड उपलब्ध नहीं है। कार्ड रिफ्रेश करें।'}</p>}</>:children}
   </div>;
 }
 
