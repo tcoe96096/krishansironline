@@ -63,6 +63,8 @@ import online.krishansir.shared.notifications.NotificationCenter
 import online.krishansir.shared.notifications.StudentNotificationClient
 import online.krishansir.shared.notifications.PushPreferenceStore
 import online.krishansir.shared.notifications.PushSettings
+import online.krishansir.shared.support.StudentSupportClient
+import online.krishansir.shared.support.NativeSupportCenter
 
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
@@ -171,6 +173,9 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         if (!PublicHomeConfig.noticePilot) null
         else pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentNotificationClient(config, null, session) } }
     }
+    val supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = remember(pilotConfig) {
+        pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentSupportClient(config, session) } }
+    }
     DisposableEffect(pilotAuth) { onDispose { pilotAuth?.close() } }
     LaunchedEffect(pilotStudent) {
         if (pilotStudent != null) {
@@ -202,7 +207,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         }
     }
     Box(Modifier.fillMaxSize().onGloballyPositioned { firstLayout = true }) {
-        KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
+        KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
     }
 }
 
@@ -217,7 +222,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     teacherSession: TeacherSessionController? = null, teacherBrowser: GoogleBrowserHandoff? = null, studentBrowser: GoogleBrowserHandoff? = null,
     profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null,
     examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null,
-    allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, androidUpdateForeground: Boolean = true) {
+    allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, androidUpdateForeground: Boolean = true,
+    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
     val page = Destination.entries.firstOrNull { it.name == selected && it != Destination.TEACHER } ?: Destination.HOME
@@ -509,7 +515,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory()
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
-                                    WebsiteInformation(page == Destination.ABOUT)
+                                    if (page == Destination.ABOUT) WebsiteInformation(true)
+                                    else NativeSupportCenter(studentSession, supportFactory) { navigate(Destination.STUDENT) }
                                 } else if (page == Destination.STUDY) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         OutlinedButton(onClick = { navigate(Destination.CLASSES) }) { Text("Classes 6–12") }
