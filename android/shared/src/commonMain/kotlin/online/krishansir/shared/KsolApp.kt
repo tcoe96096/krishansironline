@@ -721,7 +721,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         onUnread = { latestUnread = it },
                                         openTest = { id -> focusedTestId=id;testFilter="all";navigate(Destination.TESTS) },
                                         openStudy = { navigate(Destination.STUDY) }) { requestStudentLogin() }
-                                    PushSettings(pushStore)
+                                    PushSettings(pushStore, androidUpdateForeground)
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                                             Text("Check latest learning updates", style = MaterialTheme.typography.titleMedium)

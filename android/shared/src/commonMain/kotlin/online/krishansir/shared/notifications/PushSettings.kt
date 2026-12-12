@@ -9,12 +9,16 @@ import androidx.compose.ui.unit.dp
 import online.krishansir.shared.ksolText
 
 interface BackgroundNoticeControl {
+    fun optedIn(): Boolean
+    fun scheduled(): Boolean
+    fun lastCheck(): String?
+    fun openSettings(): Boolean
     fun active(): Boolean
     fun enable(value: Boolean, done: (Boolean) -> Unit)
 }
 
 @Composable
-internal fun PushSettings(store: PushPreferenceStore?) {
+internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = true) {
     var value by remember(store) { mutableStateOf(PushPreferenceCodec.decode(runCatching { store?.read() }.getOrNull())) }
     var failed by remember(store) { mutableStateOf(false) }
     fun change(next: PushPreferences) {
@@ -25,7 +29,7 @@ internal fun PushSettings(store: PushPreferenceStore?) {
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp),verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(ksolText("In-app alert preferences","ऐप अलर्ट की प्राथमिकताएँ"),style = MaterialTheme.typography.titleMedium)
-            Text(ksolText("Alerts for new unread notices while using KSOL. No device push delivery when the app is closed.","KSOL उपयोग करते समय नई अपठित सूचनाओं के अलर्ट। ऐप बंद होने पर डिवाइस पुश उपलब्ध नहीं है।"),
+            Text(ksolText("Inbox alerts appear while you use KSOL.","इनबॉक्स अलर्ट ऐप का उपयोग करते समय दिखाई देते हैं।"),
                 style = MaterialTheme.typography.bodySmall)
             PreferenceSwitch(ksolText("Allow in-app alerts","ऐप में अलर्ट दिखाएँ"),value.enabled,store != null) { change(value.copy(enabled=it)) }
             HorizontalDivider()
@@ -36,21 +40,52 @@ internal fun PushSettings(store: PushPreferenceStore?) {
             PreferenceSwitch(ksolText("Admin announcements","एडमिन घोषणाएँ"),value.announcements,enabled) { change(value.copy(announcements=it)) }
             if (store is BackgroundNoticeControl) {
                 HorizontalDivider()
-                var active by remember(store) { mutableStateOf(store.active()) }
-                var waiting by remember { mutableStateOf(false) }
-                var denied by remember { mutableStateOf(false) }
-                PreferenceSwitch(ksolText("Background public updates", "ऐप बंद होने पर सार्वजनिक अपडेट"), active, !waiting) { requested ->
+                var optedIn by remember(store) { mutableStateOf(store.optedIn()) }
+                var ready by remember(store) { mutableStateOf(false) }
+                var scheduled by remember(store) { mutableStateOf(false) }
+                var lastCheck by remember(store) { mutableStateOf<String?>(null) }
+                var waiting by remember(store) { mutableStateOf(false) }
+                var failedChange by remember(store) { mutableStateOf(false) }
+                fun syncStatus() {
+                    optedIn = store.optedIn()
+                    ready = store.active()
+                    scheduled = optedIn && store.scheduled()
+                    lastCheck = store.lastCheck()
+                }
+                LaunchedEffect(store, foreground) {
+                    if (foreground) {
+                        failedChange = false
+                        syncStatus()
+                    }
+                }
+                fun changeSchedule(requested: Boolean) {
                     waiting = true
                     store.enable(requested) { ok ->
-                        active = store.active()
-                        denied = !ok
+                        syncStatus()
+                        failedChange = !ok
                         waiting = false
                     }
                 }
-                Text(ksolText("Separate hourly checks for public tests, study material and announcements. Android may delay delivery. No private results.",
-                    "सार्वजनिक टेस्ट, अध्ययन सामग्री और घोषणाओं की अलग से हर घंटे जाँच। Android में देरी हो सकती है। निजी परिणाम शामिल नहीं हैं।"),
+                PreferenceSwitch(ksolText("Background public updates", "ऐप बंद होने पर सार्वजनिक अपडेट"), optedIn, !waiting) { changeSchedule(it) }
+                Text(ksolText("Hourly checks for public tests, study materials and announcements. Android may delay checks. The first check records existing items silently.",
+                    "हर घंटे सार्वजनिक टेस्ट, अध्ययन सामग्री और घोषणाओं की जाँच। Android में देरी हो सकती है। पहली जाँच में पुरानी सामग्री का अलर्ट नहीं आएगा।"),
                     style = MaterialTheme.typography.labelSmall)
-                if (denied) Text(ksolText("Check notification permission in Android settings and retry.", "Android सेटिंग में सूचना की अनुमति जाँचकर फिर प्रयास करें।"), color = MaterialTheme.colorScheme.error)
+                if (optedIn && !ready) {
+                    Text(ksolText("Android notifications are blocked. You can still turn off checks above.", "Android में सूचनाएँ बंद हैं। ऊपर के स्विच से जाँच बंद कर सकते हैं।"))
+                } else if (optedIn && !scheduled) {
+                    OutlinedButton(enabled = !waiting, onClick = { changeSchedule(true) }) {
+                        Text(ksolText("Restart missing schedule", "जाँच फिर चालू करें"))
+                    }
+                } else if (optedIn) {
+                    Text(lastCheck?.let { ksolText("Last full check", "पिछली पूरी जाँच") + " · " + it }
+                        ?: ksolText("Waiting for the first full check", "पहली पूरी जाँच बाकी है"), style = MaterialTheme.typography.labelMedium)
+                }
+                if (failedChange) Text(ksolText("Change failed. Check permissions and retry.", "बदलाव नहीं हुआ। अनुमति जाँचकर फिर प्रयास करें।"), color = MaterialTheme.colorScheme.error)
+                if (failedChange || (optedIn && !ready)) {
+                    TextButton(onClick = { failedChange = !store.openSettings() }) {
+                        Text(ksolText("Android notification settings", "Android सूचना सेटिंग"))
+                    }
+                }
             }
             if(store == null) Text(ksolText("Local preference storage unavailable.","स्थानीय प्राथमिकता भंडारण उपलब्ध नहीं है।"))
             if(failed) Text(ksolText("Preference was not saved. Retry.","प्राथमिकता सुरक्षित नहीं हुई। पुनः प्रयास करें।"),color = MaterialTheme.colorScheme.error)

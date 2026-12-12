@@ -26,12 +26,17 @@ class PublicUpdateJob : JobService() {
             return Build.VERSION.SDK_INT < 26 || c.getSystemService(NotificationManager::class.java)
                 ?.getNotificationChannel(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
         }
-        fun active(c: Context) = prefs(c).getBoolean("enabled", false) && allowed(c)
+        fun optedIn(c: Context) = prefs(c).getBoolean("enabled", false)
+        fun active(c: Context) = optedIn(c) && allowed(c)
+        fun lastFullCheck(c: Context) = prefs(c).getLong("lastFullCheck", 0L)
+        fun scheduled(c: Context): Boolean = runCatching {
+            c.getSystemService(JobScheduler::class.java)?.allPendingJobs?.any { it.id == ID } == true
+        }.getOrDefault(false)
         fun schedule(c: Context, enable: Boolean): Boolean = runCatching {
-            val scheduler = c.getSystemService(JobScheduler::class.java) ?: return false
+            val scheduler = c.getSystemService(JobScheduler::class.java)
             if (!enable) {
                 prefs(c).edit().clear().apply()
-                scheduler.cancel(ID)
+                scheduler?.cancel(ID)
                 NotificationManagerCompat.from(c).cancel(ID)
                 return true
             }
@@ -39,12 +44,12 @@ class PublicUpdateJob : JobService() {
                 c.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
                     NotificationChannel(CHANNEL, "KSOL public updates", NotificationManager.IMPORTANCE_DEFAULT))
             }
-            if (!allowed(c)) return false
+            if (scheduler == null || !allowed(c)) return false
             val job = JobInfo.Builder(ID, ComponentName(c, PublicUpdateJob::class.java))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .setPersisted(true).setPeriodic(3600000L).build()
             if (scheduler.schedule(job) != JobScheduler.RESULT_SUCCESS) return false
-            prefs(c).edit().clear().putBoolean("enabled", true).apply()
+            prefs(c).edit().putBoolean("enabled", true).apply()
             true
         }.getOrDefault(false)
     }
@@ -108,6 +113,9 @@ class PublicUpdateJob : JobService() {
             if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
                 != android.content.pm.PackageManager.PERMISSION_GRANTED) return
             NotificationManagerCompat.from(this).notify(ID, notice)
+        }
+        if (feed.keys.containsAll(listOf("tests", "study", "notices"))) {
+            changes.putLong("lastFullCheck", System.currentTimeMillis())
         }
         changes.apply()
     }
