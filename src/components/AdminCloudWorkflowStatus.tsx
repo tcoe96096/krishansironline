@@ -35,24 +35,12 @@ export function AdminCloudWorkflowStatus({healthOnly=false}:{healthOnly?:boolean
   })).then(rows=>{if(active){setResults(rows);setChecked(new Date().toLocaleString());setBusy(false);}}).finally(()=>window.clearTimeout(timer));
   return()=>{active=false;window.clearTimeout(timer);controller.abort();};
  },[healthOnly,refresh]);
- return <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-  <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold text-slate-900">{healthOnly?'Latest scheduled availability run':'Latest cloud workflow runs'}</h3><button type="button" disabled={busy} className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-sky-900 disabled:opacity-50" onClick={()=>setRefresh(n=>n+1)}>{busy?'Checking…':'Refresh workflow status'}</button></div>
-  <p className="my-2 text-xs text-slate-600">Public GitHub metadata only, no access token, archives or credentials. Latest run on main; success alone is not proof of complete backup, restore or recovery readiness.</p>
-  <div className="grid gap-3 sm:grid-cols-2">{items.map(item=>{
-   const result=results.find(row=>row.file===item.file);
-   const run=result?.run;
-   const status=run?runStatus(run):null;
-   return <article key={item.file} className="rounded-xl border border-slate-200 p-3">
-    <h4 className="text-sm font-bold">{item.label}</h4>
-    <p className={'mt-1 text-sm font-semibold '+(status==='success'?'text-emerald-700':status==='failure'?'text-rose-700':'text-slate-600')}>{busy?'Refreshing…':status?status.replaceAll('_',' '):'Unavailable'}</p>
-    {run&&<p className="mt-1 text-xs text-slate-500">Run updated: {new Date(run.updated_at).toLocaleString()}</p>}
-    {result?.error&&<p className="mt-1 text-xs text-amber-800">{result.error}</p>}
-    <div className="mt-2 flex flex-wrap gap-3 text-xs font-semibold text-sky-900">
-     <a target="_blank" rel="noopener noreferrer" href={'https://github.com/'+repo+'/actions/workflows/'+item.file}>Workflow history ↗</a>
-     {run&&<a target="_blank" rel="noopener noreferrer" href={'https://github.com/'+repo+'/actions/runs/'+run.id}>Run details ↗</a>}
-    </div>
-   </article>;
-  })}</div>
-  {checked&&<p className="mt-3 text-xs text-slate-500">Last checked: {checked}</p>}
+ return <section className="min-w-0 border border-blue-200 bg-white">
+  <div className="flex flex-wrap items-center justify-between gap-2 bg-[#173e70] px-2 py-1.5 text-white"><h3 className="text-xs font-bold">{healthOnly?'SCHEDULED AVAILABILITY':'CLOUD WORKFLOW MONITOR'}</h3><button type="button" disabled={busy} className="border border-blue-300 bg-white px-2 py-1 text-xs font-bold text-blue-900 disabled:opacity-50" onClick={()=>setRefresh(n=>n+1)}>{busy?'Checking…':'↻ Refresh workflow status'}</button></div>
+  <div className="overflow-x-auto"><table className="w-full min-w-[510px] text-left text-xs"><thead><tr className="bg-blue-50 text-blue-950"><th className="px-2">Workflow</th><th className="px-2">Latest status</th><th className="px-2">Updated</th><th className="px-2">Actions</th></tr></thead><tbody className="divide-y divide-blue-100">{items.map(item=>{
+   const result=results.find(row=>row.file===item.file);const run=result?.run;const status=run?runStatus(run):null;
+   return <tr key={item.file} className="even:bg-slate-50"><td className="px-2 font-semibold text-blue-950">{item.label}</td><td className="px-2"><span className={'font-bold '+(busy?'text-blue-700':status==='success'?'text-emerald-700':status==='failure'?'text-rose-700':'text-slate-600')}>{busy?'Checking…':status?status.replaceAll('_',' '):'Unavailable'}</span>{result?.error&&<p className="text-[10px] text-amber-800">{result.error}</p>}</td><td className="px-2 text-slate-600">{run?new Date(run.updated_at).toLocaleString('en-IN'):'—'}</td><td className="px-2"><div className="flex flex-wrap gap-2 font-semibold text-blue-800"><a target="_blank" rel="noopener noreferrer" href={'https://github.com/'+repo+'/actions/workflows/'+item.file}>History ↗</a>{run&&<a target="_blank" rel="noopener noreferrer" href={'https://github.com/'+repo+'/actions/runs/'+run.id}>Run details ↗</a>}</div></td></tr>;
+  })}</tbody></table></div>
+  <p className="border-t border-blue-100 px-2 py-1.5 text-[10px] text-slate-600">{checked?'Last checked: '+checked+' · ':''}Public GitHub metadata, main branch. Successful runs alone do not attest full backup, restore or recovery readiness.</p>
  </section>;
 }
