@@ -557,6 +557,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     }
                                     OutlinedButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.fillMaxWidth()) { Text(ksolText("Notifications", "सूचनाएँ")) }
                                     NativeWhatsAppSettings(studentSession,profileFactory) { navigate(Destination.STUDENT) }
+                                    OutlinedButton(onClick={navigate(Destination.ABOUT)},modifier=Modifier.fillMaxWidth()){Text(ksolText("Privacy, terms and help","गोपनीयता, नियम एवं सहायता"))}
                                 } else if (page == Destination.TEACHER && teacherSession != null) {
                                     TeacherPortal(teacherSession,teacherBrowser)
                                     RegistrationEntry(false)
@@ -614,7 +615,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
-                                    if (page == Destination.ABOUT) WebsiteInformation(true)
+                                    if (page == Destination.ABOUT) NativeInstitutionalInformation(openSupport={navigate(Destination.SUPPORT)})
                                     else NativeSupportCenter(studentSession, supportFactory) { navigate(Destination.STUDENT) }
                                 } else if (page == Destination.STUDY) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
