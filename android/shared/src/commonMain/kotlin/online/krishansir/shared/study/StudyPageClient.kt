@@ -44,7 +44,7 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
         if (!uuid.matches(item.id)) return null
         val response = client.get(config.projectUrl + "/rest/v1/ksol_presentations") {
             header("apikey", config.publishableKey)
-            parameter("select","id,published,status,slide_count,allow_download")
+            parameter("select","id,published,status,slide_count,allow_download,updated_at")
             parameter("id","eq."+item.id)
             parameter("published","eq.true")
             parameter("status","eq.ready")
@@ -54,7 +54,8 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
         val row = Json.parseToJsonElement(response.bodyAsText()).jsonArray.singleOrNull()?.jsonObject ?: return null
         return row.takeIf { it["id"]?.jsonPrimitive?.contentOrNull == item.id &&
             it["published"] == JsonPrimitive(true) && it["status"] == JsonPrimitive("ready") &&
-            it["slide_count"]?.jsonPrimitive?.intOrNull == item.slideCount }
+            it["slide_count"]?.jsonPrimitive?.intOrNull == item.slideCount &&
+            (item.updatedAt == null || it["updated_at"]?.jsonPrimitive?.contentOrNull == item.updatedAt) }
     }
 
     suspend fun page(item: StudyItem, index: Int): ByteArray? = try {

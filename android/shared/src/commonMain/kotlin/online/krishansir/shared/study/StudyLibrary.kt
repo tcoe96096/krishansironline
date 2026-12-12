@@ -87,6 +87,52 @@ internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient, 
 internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> Unit) {
     val pager = rememberPagerState(pageCount = { item.slideCount })
     val scope = rememberCoroutineScope()
+    val progress = LocalReadingProgress.current
+    var owner by remember(item.id) { mutableStateOf<String?>(null) }
+    var resumeReady by remember(item.id) { mutableStateOf(false) }
+    var saveEnabled by remember(item.id) { mutableStateOf(false) }
+    var syncStatus by remember(item.id) { mutableStateOf("none") }
+    var displayedPage by remember(item.id) { mutableStateOf(-1) }
+    var lastSavedPage by remember(item.id) { mutableStateOf(-1) }
+    var saving by remember(item.id) { mutableStateOf(false) }
+    LaunchedEffect(item.id,item.updatedAt,progress) {
+        owner = progress?.owner()
+        val current = owner
+        if(current != null && progress != null && item.updatedAt != null) {
+            when(val saved = progress.load(item,current)) {
+                is ReadingLookup.Available -> {
+                    saved.position?.let { pager.scrollToPage(it.page-1) }
+                    saveEnabled = true
+                }
+                ReadingLookup.Unavailable -> syncStatus = "unavailable"
+            }
+        }
+        resumeReady = true
+    }
+    LaunchedEffect(progress,item.id,item.updatedAt) {
+        while(true) {
+            delay(1000L)
+            if(owner != null && progress?.owner() != owner) {
+                saveEnabled = false
+                syncStatus = "unavailable"
+                owner = null
+            }
+        }
+    }
+    // Only record a page that was successfully decoded and is currently settled.
+    LaunchedEffect(resumeReady,saveEnabled,displayedPage,pager.settledPage,owner) {
+        val service = progress ?: return@LaunchedEffect
+        val current = owner ?: return@LaunchedEffect
+        val page = pager.settledPage
+        if(!resumeReady || !saveEnabled || displayedPage != page || page == lastSavedPage) return@LaunchedEffect
+        delay(450L)
+        saving = true
+        syncStatus = "saving"
+        try {
+            if(service.save(item,current,page+1)) { lastSavedPage = page; syncStatus = "saved" }
+            else { syncStatus = "unavailable"; saveEnabled = false }
+        } finally { saving = false }
+    }
     var downloadAllowed by remember(item.id) { mutableStateOf(false) }
     var controls by remember(item.id) { mutableStateOf(true) }
     var interaction by remember(item.id) { mutableStateOf(0) }
@@ -104,7 +150,8 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = Color(0xFF171B22)) {
             Box(Modifier.fillMaxSize().safeDrawingPadding().padding(4.dp)) {
-                HorizontalPager(state = pager, modifier = Modifier.fillMaxSize().background(Color.White)) { page ->
+                if(!resumeReady) CircularProgressIndicator(Modifier.align(Alignment.Center))
+                else HorizontalPager(state = pager, userScrollEnabled = !saving, modifier = Modifier.fillMaxSize().background(Color.White)) { page ->
                     var bitmap by remember(item.id,page) { mutableStateOf<ImageBitmap?>(null) }
                     var error by remember(item.id,page) { mutableStateOf(false) }
                     var retry by remember(item.id,page) { mutableStateOf(0) }
@@ -115,6 +162,9 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
                             runCatching { bytes.decodeToImageBitmap() }.getOrNull()
                         }
                         error = bitmap == null
+                    }
+                    LaunchedEffect(bitmap, pager.settledPage) {
+                        if(bitmap != null && page == pager.settledPage) displayedPage = page
                     }
                     Box(Modifier.fillMaxSize().clickable(role = Role.Button, onClickLabel = "Show or hide viewer controls") {
                         if (controls) controls = false else showControls()
@@ -138,16 +188,21 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
                         Column(Modifier.padding(horizontal = 8.dp, vertical = 2.dp)) {
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                                 val colors = ButtonDefaults.textButtonColors(contentColor = Color.White, disabledContentColor = Color.Gray)
-                                TextButton(enabled = pager.currentPage > 0, colors = colors, onClick = {
+                                TextButton(enabled = resumeReady && !saving && pager.currentPage > 0, colors = colors, onClick = {
                                     showControls()
                                     scope.launch { pager.animateScrollToPage(pager.currentPage-1) }
                                 }) { Text(ksolText("Previous", "पिछला")) }
                                 Text((pager.currentPage+1).toString() + " / " + item.slideCount)
-                                TextButton(enabled = pager.currentPage < item.slideCount-1, colors = colors, onClick = {
+                                TextButton(enabled = resumeReady && !saving && pager.currentPage < item.slideCount-1, colors = colors, onClick = {
                                     showControls()
                                     scope.launch { pager.animateScrollToPage(pager.currentPage+1) }
                                 }) { Text(ksolText("Next", "अगला")) }
                             }
+                            if(syncStatus != "none") Text(when(syncStatus) {
+                                "saving" -> ksolText("Saving reading position…","पढ़ने की स्थिति सुरक्षित हो रही है…")
+                                "saved" -> ksolText("Reading position synced","पढ़ने की स्थिति सिंक हुई")
+                                else -> ksolText("Sync unavailable. Reading remains available.","सिंक उपलब्ध नहीं है। पढ़ना जारी रख सकते हैं।")
+                            },style = MaterialTheme.typography.labelSmall)
                             Text(if(downloadAllowed) "Original download permitted by admin · export not connected"
                                 else "Read only · original download unavailable", style = MaterialTheme.typography.labelSmall)
                         }

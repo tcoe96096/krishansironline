@@ -16,7 +16,7 @@ import kotlinx.serialization.json.*
 import online.krishansir.shared.auth.MobileAuthConfig
 
 internal data class StudyItem(val id: String, val classLevel: String, val subject: String, val title: String,
-    val chapter: String, val slideCount: Int, val format: String, val downloadAllowed: Boolean)
+    val chapter: String, val slideCount: Int, val format: String, val downloadAllowed: Boolean, val updatedAt: String? = null)
 internal data class TestItem(val id: String, val titleEn: String, val titleHi: String, val classLevel: String,
     val subject: String, val durationMinutes: Int, val totalMarks: Int, val audience: String, val targetExam: String?)
 internal sealed interface CatalogResult<out T> {
@@ -71,7 +71,7 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
         val count = row.num("slide_count")?.takeIf { it in 1..10000 } ?: return null
         val format = row.text("source_format")?.takeIf { it in setOf("pptx","pdf","docx") } ?: return null
         return StudyItem(id, level, row.text("subject") ?: return null, row.text("title") ?: return null,
-            row.text("chapter") ?: return null, count, format, row.flag("allow_download") == true)
+            row.text("chapter") ?: return null, count, format, row.flag("allow_download") == true, row.text("updated_at"))
     }
     private fun test(row: JsonObject): TestItem? {
         if (row.flag("is_published") != true) return null
@@ -86,7 +86,7 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
             (row["total_marks"] as? JsonPrimitive)?.doubleOrNull?.takeIf { it in 1.0..100000.0 && it == it.toInt().toDouble() }?.toInt() ?: return null, audience, target)
     }
     suspend fun study(offset: Int = 0, classLevel: String? = null, limit: Int = 50): CatalogResult<StudyItem> = fetch("ksol_presentations",
-        "id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format",
+        "id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format,updated_at",
         mapOf("published" to "eq.true", "status" to "eq.ready", "order" to "created_at.desc,id.asc") +
             (classLevel?.takeIf { it in (6..12).map(Int::toString) }?.let { mapOf("class_level" to "eq.$it") } ?: emptyMap()), offset, limit, ::material)
     suspend fun tests(offset: Int = 0, limit: Int = 50): CatalogResult<TestItem> = fetch("tests",
