@@ -341,24 +341,33 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         navigate(Destination.STUDENT)
     }
     val openLearningLink: (String) -> Boolean = { link ->
-        val target = runCatching { io.ktor.http.Url(link) }.getOrNull()
+        val address = if (link.startsWith("/") && !link.startsWith("//")) "https://krishansir.online$link" else link
+        val target = runCatching { io.ktor.http.Url(address) }.getOrNull()
         if (target == null || target.protocol != io.ktor.http.URLProtocol.HTTPS || target.host != "krishansir.online" || target.port != 443 || target.user != null || target.password != null) false
         else {
             val path = target.encodedPath.trim('/')
+            val schoolLevel = target.parameters["class"]?.removePrefix("class-")?.takeIf { it in (6..12).map { n -> n.toString() } }
+            val examSlug = target.parameters["exam"]?.trim()?.lowercase()?.replace(' ', '-')
+                ?.takeIf { it.matches(Regex("[a-z0-9][a-z0-9-]{0,62}")) }
             when (path) {
                 "", "home" -> { navigate(Destination.HOME); true }
                 "online-tests" -> {
                     focusedTestId = target.parameters["test"] ?: target.parameters["id"] ?: target.parameters["testId"]
-                    testFilter = "all"; navigate(Destination.TESTS); true
+                    testFilter = examSlug ?: schoolLevel?.let { "class-$it" } ?: "all"
+                    navigate(Destination.TESTS); true
                 }
-                "all-exams", "competitive-exams" -> { navigate(Destination.COMPETITIVE); true }
+                "all-exams", "competitive-exams" -> {
+                    navigate(Destination.COMPETITIVE)
+                    competitiveQuery = examSlug?.replace('-', ' ').orEmpty()
+                    true
+                }
                 "classes" -> {
                     val level = target.parameters["class"]
                     if (level in (6..12).map { it.toString() }) { studyClass = level ?: "All"; selected = Destination.STUDY.name }
                     else navigate(Destination.CLASSES)
                     true
                 }
-                "study-materials" -> { navigate(Destination.STUDY); true }
+                "study-materials" -> { navigate(Destination.STUDY); studyClass = schoolLevel ?: "All"; true }
                 "current-affairs" -> {
                     navigate(Destination.CURRENT)
                     newsPeriod = target.parameters["section"]?.takeIf { it in setOf("daily", "weekly", "monthly", "quarterly", "halfyearly", "yearly") } ?: "daily"
@@ -689,8 +698,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         FilterChip(testFilter == "all", { focusedTestId = null; testFilter = "all" }, label = { Text(ksolText("All", "सभी")) })
-                                        FilterChip(testFilter == "school", { focusedTestId = null; testFilter = "school" }, label = { Text(ksolText("School", "स्कूल")) })
-                                        FilterChip(testFilter != "all" && testFilter != "school", { focusedTestId = null; testFilter = "competitive" }, label = { Text(ksolText("Competitive", "प्रतियोगी")) })
+                                        FilterChip(testFilter == "school" || testFilter.startsWith("class-"), { focusedTestId = null; testFilter = "school" }, label = { Text(ksolText("School", "स्कूल")) })
+                                        FilterChip(testFilter != "all" && testFilter != "school" && !testFilter.startsWith("class-"), { focusedTestId = null; testFilter = "competitive" }, label = { Text(ksolText("Competitive", "प्रतियोगी")) })
                                     }
                                     if (testFilter !in setOf("all", "school", "competitive")) Text(testFilter.replace('-', ' ').uppercase(), style = MaterialTheme.typography.labelLarge)
                                     OfficialExamPanel(studentSession,examFactory,catalog,allowOfficialStart,
