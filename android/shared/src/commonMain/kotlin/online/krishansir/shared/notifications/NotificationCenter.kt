@@ -1,5 +1,7 @@
 package online.krishansir.shared.notifications
 
+import online.krishansir.shared.LocalKsolLanguage
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -44,7 +46,7 @@ internal fun NotificationCenter(controller: StudentSessionController?,
 private fun Inbox(api: StudentNotificationClient) {
     var response by remember { mutableStateOf<NoticeResponse?>(null) }
     var refresh by remember { mutableStateOf(0) }
-    var language by remember { mutableStateOf("en") }
+    var language by LocalKsolLanguage.current
     var unreadOnly by remember { mutableStateOf(false) }
     var sourceFilter by remember { mutableStateOf("all") }
     var sourceMenu by remember { mutableStateOf(false) }

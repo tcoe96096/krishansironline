@@ -1,5 +1,7 @@
 package online.krishansir.shared.support
 
+import online.krishansir.shared.LocalKsolLanguage
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -15,11 +17,12 @@ import online.krishansir.shared.auth.VerifiedStudentSession
 @Composable
 internal fun NativeSupportCenter(controller: StudentSessionController?,
     factory: ((VerifiedStudentSession) -> StudentSupportClient)?, login: () -> Unit) {
-    var hindi by remember { mutableStateOf(false) }
+    val languageState = LocalKsolLanguage.current
+    val hindi = languageState.value == "hi"
     fun tr(en: String, hi: String) = if(hindi) hi else en
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(!hindi, { hindi = false }, label = { Text("English") })
-        FilterChip(hindi, { hindi = true }, label = { Text("हिंदी") })
+        FilterChip(!hindi, { languageState.value = "en" }, label = { Text("English") })
+        FilterChip(hindi, { languageState.value = "hi" }, label = { Text("हिंदी") })
     }
     Text(tr("Student Help Desk","विद्यार्थी सहायता केंद्र"), style = MaterialTheme.typography.titleLarge)
     Text(tr("For learning materials, tests, accounts or technical issues.","अध्ययन सामग्री, परीक्षा, खाते या तकनीकी समस्याओं के लिए सहायता।"))

@@ -52,7 +52,8 @@ internal fun SchoolClassDirectory(openStudy:(String)->Unit) {
 
 @Composable
 internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCatalogClient? = null, renderer: ResultPdfRenderer? = null, openTests: (String) -> Unit = {}) {
-    var hindi by remember { mutableStateOf(false) }
+    val languageState = LocalKsolLanguage.current
+    val hindi = languageState.value == "hi"
     var query by remember(initialQuery) { mutableStateOf(initialQuery) }
     var selected by remember { mutableStateOf<ExamDirectoryEntry?>(null) }
     var published by remember(catalog) { mutableStateOf<List<PublishedExam>?>(null) }
@@ -89,8 +90,8 @@ internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCata
         ExamDirectoryEntry(item.id, item.label, known?.hindi ?: item.label, known?.topics.orEmpty(), known?.topicsHindi.orEmpty())
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(!hindi, { hindi = false }, label = { Text("English") })
-        FilterChip(hindi, { hindi = true }, label = { Text("हिंदी") })
+        FilterChip(!hindi, { languageState.value = "en" }, label = { Text("English") })
+        FilterChip(hindi, { languageState.value = "hi" }, label = { Text("हिंदी") })
     }
     val detail = selected?.let { item -> available.firstOrNull { it.id == item.id } }
     if (detail != null) {
@@ -161,11 +162,12 @@ internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCata
 
 @Composable
 internal fun OfficialBookDirectory(openStudy: (String) -> Unit) {
-    var hindi by remember { mutableStateOf(false) }
+    val languageState = LocalKsolLanguage.current
+    val hindi = languageState.value == "hi"
     fun tr(en: String, hi: String) = if(hindi) hi else en
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(!hindi,{ hindi = false },label = { Text("English") })
-        FilterChip(hindi,{ hindi = true },label = { Text("हिंदी") })
+        FilterChip(!hindi,{ languageState.value = "en" },label = { Text("English") })
+        FilterChip(hindi,{ languageState.value = "hi" },label = { Text("हिंदी") })
     }
     Text(tr("KSOL Digital Library","KSOL डिजिटल पुस्तकालय"),style = MaterialTheme.typography.titleLarge)
     Text(tr("Read published KSOL learning materials directly inside the app.","प्रकाशित KSOL अध्ययन सामग्री ऐप में सीधे पढ़ें।"))

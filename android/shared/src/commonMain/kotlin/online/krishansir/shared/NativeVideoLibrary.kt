@@ -59,7 +59,8 @@ internal expect fun PlatformLessonVideo(url: String, modifier: Modifier, onError
 
 @Composable
 internal fun NativeVideoLibrary() {
-    var hindi by remember { mutableStateOf(false) }
+    val languageState = LocalKsolLanguage.current
+    val hindi = languageState.value == "hi"
     fun tr(en: String, hi: String) = if(hindi) hi else en
     var items by remember { mutableStateOf<List<VideoLesson>?>(null) }
     var loading by remember { mutableStateOf(true) }
@@ -75,8 +76,8 @@ internal fun NativeVideoLibrary() {
     }
     Text(tr("Video classes","वीडियो कक्षाएँ"),style = MaterialTheme.typography.titleLarge)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(!hindi,{ hindi = false },label={Text("English")})
-        FilterChip(hindi,{ hindi = true },label={Text("हिंदी")})
+        FilterChip(!hindi,{ languageState.value = "en" },label={Text("English")})
+        FilterChip(hindi,{ languageState.value = "hi" },label={Text("हिंदी")})
         TextButton(onClick={refresh++},enabled=!loading){Text(tr("Refresh","रिफ्रेश"))}
     }
     OutlinedTextField(query,{query=it.take(150)},label={Text(tr("Search lesson","वीडियो खोजें"))},singleLine=true,modifier=Modifier.fillMaxWidth())

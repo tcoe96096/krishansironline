@@ -1,5 +1,7 @@
 package online.krishansir.shared.catalog
 
+import online.krishansir.shared.LocalKsolLanguage
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -47,7 +49,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
     var period by remember(api, initialPeriod) { mutableStateOf(initialPeriod.takeIf { key -> newsPeriods.any { it.first == key } } ?: "daily") }
     var month by remember(api, period) { mutableStateOf("") }
     var data by remember(api) { mutableStateOf<Pair<String, CatalogResult<NewsArticle>>?>(null) }
-    var language by remember { mutableStateOf("en") }
+    var language by LocalKsolLanguage.current
     var category by remember { mutableStateOf("") }
     var search by remember { mutableStateOf("") }
     var page by remember { mutableStateOf(0) }

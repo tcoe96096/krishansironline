@@ -84,6 +84,46 @@ private enum class Destination(val label: String, val description: String) {
     ABOUT("About KSOL", "Educator, mission and academic team"),
     SUPPORT("Help & contact", "Support, feedback and assistance")
 }
+@Composable
+private fun Destination.localizedLabel(): String = ksolText(label, when(this) {
+    Destination.HOME -> "होम"
+    Destination.STUDY -> "अध्ययन"
+    Destination.TESTS -> "टेस्ट"
+    Destination.CURRENT -> "समसामयिकी"
+    Destination.PROFILE -> "प्रोफ़ाइल"
+    Destination.SETTINGS -> "सेटिंग्स"
+    Destination.STUDENT -> "विद्यार्थी पोर्टल"
+    Destination.TEACHER -> "शिक्षक पोर्टल"
+    Destination.RESULTS -> "परिणाम"
+    Destination.NOTIFICATIONS -> "सूचनाएँ"
+    Destination.CLASSES -> "कक्षाएँ"
+    Destination.COMPETITIVE -> "प्रतियोगी परीक्षाएँ"
+    Destination.BOOKS -> "डिजिटल पुस्तकालय"
+    Destination.VIDEOS -> "वीडियो कक्षाएँ"
+    Destination.ABOUT -> "KSOL परिचय"
+    Destination.SUPPORT -> "सहायता एवं संपर्क"
+})
+
+@Composable
+private fun Destination.localizedDescription(): String = ksolText(description, when(this) {
+    Destination.HOME -> "KSOL की सुविधाएँ"
+    Destination.STUDY -> "अध्ययन सामग्री, PPT और PDF"
+    Destination.TESTS -> "स्कूल और प्रतियोगी परीक्षाएँ"
+    Destination.CURRENT -> "समसामयिकी एवं सामान्य ज्ञान"
+    Destination.PROFILE -> "विद्यार्थी खाता और अध्ययन प्रगति"
+    Destination.SETTINGS -> "डिजाइन, सूचनाएँ और ऐप अपडेट"
+    Destination.STUDENT -> "विद्यार्थी डैशबोर्ड"
+    Destination.TEACHER -> "शिक्षक डैशबोर्ड"
+    Destination.RESULTS -> "स्कोरकार्ड एवं परिणाम PDF"
+    Destination.NOTIFICATIONS -> "घोषणाएँ और अध्ययन अपडेट"
+    Destination.CLASSES -> "कक्षा 6 से 12"
+    Destination.COMPETITIVE -> "परीक्षावार तैयारी"
+    Destination.BOOKS -> "प्रकाशित KSOL अध्ययन सामग्री"
+    Destination.VIDEOS -> "ऐप में वीडियो पाठ"
+    Destination.ABOUT -> "शिक्षक, उद्देश्य और अकादमिक टीम"
+    Destination.SUPPORT -> "सहायता एवं प्रतिक्रिया"
+})
+
 private val tabs = listOf(Destination.HOME, Destination.STUDY, Destination.TESTS, Destination.PROFILE)
 
 private fun parentDestination(page: Destination): Destination = when (page) {
@@ -227,6 +267,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     var theme by rememberSaveable { mutableStateOf("System") }
+    val appLanguage = rememberSaveable { mutableStateOf("en") }
     val page = Destination.entries.firstOrNull { it.name == selected && it != Destination.TEACHER } ?: Destination.HOME
     val dark = when (theme) { "Dark" -> true; "Light" -> false; else -> isSystemInDarkTheme() }
     val activeTab = when(page) {
@@ -321,6 +362,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     }
     val displayedUnread = latestUnread.takeIf { noticeAuth == StudentSessionState.SignedIn }
     val appUpdates = rememberAndroidUpdates(androidVersionCode, androidApkTransfer, androidUpdateForeground)
+    CompositionLocalProvider(LocalKsolLanguage provides appLanguage) {
     KsolTheme(darkMode = dark) {
         AndroidUpdatePrompt(appUpdates, androidUpdateForeground && !drawer.isOpen && (page == Destination.HOME || page == Destination.PROFILE || page == Destination.SETTINGS))
         ModalNavigationDrawer(
@@ -367,6 +409,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                         titleContentColor = Color.White, navigationIconContentColor = Color.White,
                         actionIconContentColor = Color.White),
                     actions = {
+                        TextButton(onClick = { appLanguage.value = if(appLanguage.value == "hi") "en" else "hi" }, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(if(appLanguage.value == "hi") "EN" else "हिंदी") }
                         IconButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.semantics {
                             contentDescription = if (displayedUnread != null) "Notifications, $displayedUnread unread in latest 50" else "Notifications"
                         }) {
@@ -396,7 +439,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                     tabs.forEach { item ->
                         NavigationBarItem(selected = activeTab == item, onClick = { navigate(item) },
                             icon = { NavIcon(item) },
-                            label = { Text(item.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            label = { Text(item.localizedLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = KsolBrand.purple,
                                 selectedTextColor = Color.White,
@@ -433,8 +476,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             } else {
                                 if (page !in tabs) TextButton(onClick = { navigate(parentDestination(page)) }) { Text("‹ Back") }
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Text(page.label, style = if (page == Destination.TESTS || page == Destination.COMPETITIVE) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium)
-                                    Text(page.description, style = MaterialTheme.typography.bodySmall,
+                                    Text(page.localizedLabel(), style = if (page == Destination.TESTS || page == Destination.COMPETITIVE) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium)
+                                    Text(page.localizedDescription(), style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                                 if (page == Destination.PROFILE) {
@@ -448,8 +491,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                                     Box(Modifier.size(KsolSpace.touch), contentAlignment = Alignment.Center) { NavIcon(item) }
                                                 }
                                                 Column(Modifier.weight(1f)) {
-                                                    Text(item.label, style = MaterialTheme.typography.titleMedium)
-                                                    Text(item.description, style = MaterialTheme.typography.bodySmall,
+                                                    Text(item.localizedLabel(), style = MaterialTheme.typography.titleMedium)
+                                                    Text(item.localizedDescription(), style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                                 }
                                                 Text("›", style = MaterialTheme.typography.titleLarge)
@@ -459,7 +502,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     OutlinedCard(onClick = { navigate(Destination.SETTINGS) }, modifier = Modifier.fillMaxWidth()) {
                                         Row(Modifier.padding(KsolSpace.lg), verticalAlignment = Alignment.CenterVertically) {
                                             Column(Modifier.weight(1f)) {
-                                                Text("Settings", style = MaterialTheme.typography.titleMedium)
+                                                Text(ksolText("Settings", "सेटिंग्स"), style = MaterialTheme.typography.titleMedium)
                                                 Text("Appearance and app updates", style = MaterialTheme.typography.bodySmall)
                                             }
                                             Text("›", style = MaterialTheme.typography.titleLarge)
@@ -475,13 +518,13 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                             Text("This identifies the code installed on this device, not the website's current version.", style = MaterialTheme.typography.bodySmall)
                                         }
                                     }
-                                    Text("Appearance", style = MaterialTheme.typography.titleMedium)
+                                    Text(ksolText("Appearance", "डिजाइन"), style = MaterialTheme.typography.titleMedium)
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         listOf("System", "Light", "Dark").forEach { mode ->
                                             FilterChip(selected = theme == mode, onClick = { theme = mode }, label = { Text(mode) })
                                         }
                                     }
-                                    OutlinedButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.fillMaxWidth()) { Text("Notifications") }
+                                    OutlinedButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.fillMaxWidth()) { Text(ksolText("Notifications", "सूचनाएँ")) }
                                 } else if (page == Destination.TEACHER && teacherSession != null) {
                                     TeacherPortal(teacherSession,teacherBrowser)
                                     RegistrationEntry(false)
@@ -523,8 +566,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.STUDY) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         OutlinedButton(onClick = { navigate(Destination.CLASSES) }) { Text("Classes 6–12") }
-                                        OutlinedButton(onClick = { navigate(Destination.BOOKS) }) { Text("Digital Library") }
-                                        OutlinedButton(onClick = { navigate(Destination.VIDEOS) }) { Text("Video classes") }
+                                        OutlinedButton(onClick = { navigate(Destination.BOOKS) }) { Text(ksolText("Digital Library", "डिजिटल पुस्तकालय")) }
+                                        OutlinedButton(onClick = { navigate(Destination.VIDEOS) }) { Text(ksolText("Video classes", "वीडियो कक्षाएँ")) }
                                     }
                                     if (catalog != null && studyPages != null) StudyLibrary(catalog, studyPages, studyClass)
                                     else Text("Study library is not connected in this build.")
@@ -544,9 +587,9 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         }
                                     }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        FilterChip(testFilter == "all", { focusedTestId = null; testFilter = "all" }, label = { Text("All") })
-                                        FilterChip(testFilter == "school", { focusedTestId = null; testFilter = "school" }, label = { Text("School") })
-                                        FilterChip(testFilter != "all" && testFilter != "school", { focusedTestId = null; testFilter = "competitive" }, label = { Text("Competitive") })
+                                        FilterChip(testFilter == "all", { focusedTestId = null; testFilter = "all" }, label = { Text(ksolText("All", "सभी")) })
+                                        FilterChip(testFilter == "school", { focusedTestId = null; testFilter = "school" }, label = { Text(ksolText("School", "स्कूल")) })
+                                        FilterChip(testFilter != "all" && testFilter != "school", { focusedTestId = null; testFilter = "competitive" }, label = { Text(ksolText("Competitive", "प्रतियोगी")) })
                                     }
                                     if (testFilter !in setOf("all", "school", "competitive")) Text(testFilter.replace('-', ' ').uppercase(), style = MaterialTheme.typography.labelLarge)
                                     OfficialExamPanel(studentSession,examFactory,catalog,allowOfficialStart,
@@ -565,10 +608,10 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                                             Text("Check latest learning updates", style = MaterialTheme.typography.titleMedium)
                                             Text("Open the live content directly. These links do not represent new push notifications.", style = MaterialTheme.typography.bodySmall)
-                                            OutlinedButton(onClick = { navigate(Destination.TESTS) }, modifier = Modifier.fillMaxWidth()) { Text("Online tests") }
-                                            OutlinedButton(onClick = { navigate(Destination.STUDY) }, modifier = Modifier.fillMaxWidth()) { Text("Study material") }
+                                            OutlinedButton(onClick = { navigate(Destination.TESTS) }, modifier = Modifier.fillMaxWidth()) { Text(ksolText("Online tests", "ऑनलाइन टेस्ट")) }
+                                            OutlinedButton(onClick = { navigate(Destination.STUDY) }, modifier = Modifier.fillMaxWidth()) { Text(ksolText("Study material", "अध्ययन सामग्री")) }
                                             OutlinedButton(onClick = { navigate(Destination.CURRENT) }, modifier = Modifier.fillMaxWidth()) { Text("Daily current affairs") }
-                                            OutlinedButton(onClick = { navigate(Destination.RESULTS) }, modifier = Modifier.fillMaxWidth()) { Text("My results and scorecards") }
+                                            OutlinedButton(onClick = { navigate(Destination.RESULTS) }, modifier = Modifier.fillMaxWidth()) { Text(ksolText("My results and scorecards", "मेरे परिणाम एवं स्कोरकार्ड")) }
                                         }
                                     }
                                 } else {
@@ -587,6 +630,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         }
         }
     }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -595,6 +639,56 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
     openClass: (String) -> Unit, openExam: (String) -> Unit, openNewsPeriod: (String) -> Unit) {
     var expanded by rememberSaveable { mutableStateOf("") }
     val scheme = MaterialTheme.colorScheme
+    val hindi = LocalKsolLanguage.current.value == "hi"
+    fun localized(label: String): String = if(!hindi) label else when(label) {
+        "Home" -> "होम"
+        "School Education" -> "स्कूली शिक्षा"
+        "All class resources" -> "सभी कक्षाओं की सामग्री"
+        "Competitive Exams" -> "प्रतियोगी परीक्षाएँ"
+        "All competitive exams" -> "सभी प्रतियोगी परीक्षाएँ"
+        "Study Material" -> "अध्ययन सामग्री"
+        "PPT, PDF & study library" -> "PPT, PDF एवं अध्ययन पुस्तकालय"
+        "Digital Library" -> "डिजिटल पुस्तकालय"
+        "Video classes" -> "वीडियो कक्षाएँ"
+        "Online Tests" -> "ऑनलाइन टेस्ट"
+        "Published tests & attempts" -> "प्रकाशित टेस्ट एवं प्रयास"
+        "Competitive preparation" -> "प्रतियोगी परीक्षा तैयारी"
+        "Current Affairs" -> "समसामयिकी"
+        "In-app news archive" -> "समाचार संग्रह"
+        "Daily" -> "दैनिक"
+        "Weekly" -> "साप्ताहिक"
+        "Monthly" -> "मासिक"
+        "Quarterly" -> "त्रैमासिक"
+        "Half-yearly" -> "अर्धवार्षिक"
+        "Yearly" -> "वार्षिक"
+        "My Account" -> "मेरा खाता"
+        "Student Portal" -> "विद्यार्थी पोर्टल"
+        "My Results & Scorecards" -> "मेरे परिणाम एवं स्कोरकार्ड"
+        "Settings" -> "सेटिंग्स"
+        "Notifications" -> "सूचनाएँ"
+        "Appearance & App Updates" -> "डिजाइन एवं ऐप अपडेट"
+        "About KSOL" -> "KSOL परिचय"
+        "Help & Support" -> "सहायता"
+        "Welcome to KSOL" -> "KSOL में स्वागत है"
+        "Free online education" -> "निःशुल्क ऑनलाइन शिक्षा"
+        "Explore KSOL" -> "KSOL की सुविधाएँ"
+        "Search tests, subjects and chapters" -> "टेस्ट, विषय और अध्याय खोजें"
+        "Clear" -> "हटाएँ"
+        "Learn · Practise · Succeed" -> "सीखें · अभ्यास करें · सफल हों"
+        "Explore" -> "देखें"
+        "Quick access" -> "त्वरित पहुँच"
+        "Learning updates" -> "अध्ययन अपडेट"
+        "Daily Current Affairs" -> "दैनिक समसामयिकी"
+        "Read, revise and practise" -> "पढ़ें, दोहराएँ और अभ्यास करें"
+        "All" -> "सभी"
+        "School" -> "स्कूल"
+        "Competitive" -> "प्रतियोगी"
+        "Appearance" -> "डिजाइन"
+        "Study material" -> "अध्ययन सामग्री"
+        "Online tests" -> "ऑनलाइन टेस्ट"
+        "My results and scorecards" -> "मेरे परिणाम एवं स्कोरकार्ड"
+        else -> if(label.startsWith("Class ")) "कक्षा " + label.removePrefix("Class ") else label
+    }
     ModalDrawerSheet(modifier = Modifier.widthIn(max = 310.dp), drawerContainerColor = scheme.surface) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(KsolSpace.sm),
             verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -603,19 +697,19 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
                 Row(Modifier.padding(KsolSpace.md), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                     Column(Modifier.weight(1f)) {
-                        Text("Welcome to KSOL", style = MaterialTheme.typography.titleMedium)
-                        Text("Free online education", style = MaterialTheme.typography.bodySmall, color = Color(0xFFFFDCC8))
+                        Text(ksolText("Welcome to KSOL", "KSOL में स्वागत है"), style = MaterialTheme.typography.titleMedium)
+                        Text(ksolText("Free online education", "निःशुल्क ऑनलाइन शिक्षा"), style = MaterialTheme.typography.bodySmall, color = Color(0xFFFFDCC8))
                     }
                     IconButton(onClick = close, modifier = Modifier.semantics { contentDescription = "Close navigation menu" }) {
                         Text("×", style = MaterialTheme.typography.headlineMedium)
                     }
                 }
             }
-            NavigationDrawerItem(label = { Text("Home") }, selected = page == Destination.HOME,
+            NavigationDrawerItem(label = { Text(ksolText("Home", "होम")) }, selected = page == Destination.HOME,
                 icon = { NavIcon(Destination.HOME) }, onClick = { navigate(Destination.HOME) })
             HorizontalDivider()
             @Composable fun section(label: String, icon: Destination, content: @Composable () -> Unit) {
-                NavigationDrawerItem(label = { Text(label, style = MaterialTheme.typography.titleSmall) },
+                NavigationDrawerItem(label = { Text(localized(label), style = MaterialTheme.typography.titleSmall) },
                     selected = expanded == label, icon = { NavIcon(icon) },
                     badge = { Text(if (expanded == label) "−" else "+") },
                     onClick = { expanded = if (expanded == label) "" else label })
@@ -626,7 +720,7 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm),
                         verticalAlignment = Alignment.CenterVertically) {
                         Text("•", color = scheme.secondary)
-                        Text(label, Modifier.weight(1f), color = scheme.onSurface)
+                        Text(localized(label), Modifier.weight(1f), color = scheme.onSurface)
                         Text("›", color = scheme.onSurfaceVariant)
                     }
                 }
@@ -680,13 +774,13 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
     catalog: PublicCatalogClient?, studyPages: StudyPageClient?, openTest: (String) -> Unit) {
     var search by rememberSaveable { mutableStateOf("") }
     val scheme = MaterialTheme.colorScheme
-    Text("Explore KSOL", style = MaterialTheme.typography.titleLarge)
+    Text(ksolText("Explore KSOL", "KSOL की सुविधाएँ"), style = MaterialTheme.typography.titleLarge)
     OutlinedTextField(
         value = search, onValueChange = { search = it },
         modifier = Modifier.fillMaxWidth(),
-        singleLine = true, label = { Text("Search tests, subjects and chapters") },
+        singleLine = true, label = { Text(ksolText("Search tests, subjects and chapters", "टेस्ट, विषय और अध्याय खोजें")) },
         shape = MaterialTheme.shapes.medium,
-        trailingIcon = { if (search.isNotEmpty()) TextButton(onClick = { search = "" }) { Text("Clear") } }
+        trailingIcon = { if (search.isNotEmpty()) TextButton(onClick = { search = "" }) { Text(ksolText("Clear", "हटाएँ")) } }
     )
     if (search.isNotBlank()) {
         NativeLearningSearch(search, catalog, studyPages, openTest)
@@ -696,13 +790,13 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
         shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(KsolSpace.md), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Free online education", style = MaterialTheme.typography.titleMedium)
-                Text("Learn · Practise · Succeed", style = MaterialTheme.typography.bodySmall)
+                Text(ksolText("Free online education", "निःशुल्क ऑनलाइन शिक्षा"), style = MaterialTheme.typography.titleMedium)
+                Text(ksolText("Learn · Practise · Succeed", "सीखें · अभ्यास करें · सफल हों"), style = MaterialTheme.typography.bodySmall)
             }
-            TextButton(onClick = { navigate(Destination.STUDY) }) { Text("Explore") }
+            TextButton(onClick = { navigate(Destination.STUDY) }) { Text(ksolText("Explore", "देखें")) }
         }
     }
-    Text("Quick access", style = MaterialTheme.typography.titleLarge)
+    Text(ksolText("Quick access", "त्वरित पहुँच"), style = MaterialTheme.typography.titleLarge)
     val modules = listOf(Destination.CLASSES, Destination.TESTS, Destination.BOOKS, Destination.RESULTS)
     val matches = modules.filter { it.label.contains(search.trim(), ignoreCase = true) || it.description.contains(search.trim(), ignoreCase = true) }
     val columns = if (availableWidth >= 660.dp) 3 else if (availableWidth >= 320.dp) 2 else 1
@@ -721,15 +815,15 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
                         Surface(color = tint.first, contentColor = tint.second, shape = MaterialTheme.shapes.small) {
                             Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { NavIcon(item) }
                         }
-                        Text(item.label, style = MaterialTheme.typography.titleMedium)
-                        Text(item.description, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+                        Text(item.localizedLabel(), style = MaterialTheme.typography.titleMedium)
+                        Text(item.localizedDescription(), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                     }
                 }
             }
             repeat(columns - group.size) { Spacer(Modifier.weight(1f)) }
         }
     }
-    Text("Learning updates", style = MaterialTheme.typography.titleLarge)
+    Text(ksolText("Learning updates", "अध्ययन अपडेट"), style = MaterialTheme.typography.titleLarge)
     OutlinedCard(onClick = { navigate(Destination.CURRENT) }, modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.outlinedCardColors(containerColor = scheme.surface)) {
         Row(Modifier.padding(KsolSpace.md), horizontalArrangement = Arrangement.spacedBy(KsolSpace.md), verticalAlignment = Alignment.CenterVertically) {
@@ -737,8 +831,8 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
                 Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { NavIcon(Destination.CURRENT) }
             }
             Column(Modifier.weight(1f)) {
-                Text("Daily Current Affairs", style = MaterialTheme.typography.titleMedium)
-                Text("Read, revise and practise", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+                Text(ksolText("Daily Current Affairs", "दैनिक समसामयिकी"), style = MaterialTheme.typography.titleMedium)
+                Text(ksolText("Read, revise and practise", "पढ़ें, दोहराएँ और अभ्यास करें"), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
             }
             Text("›", style = MaterialTheme.typography.titleLarge)
         }
