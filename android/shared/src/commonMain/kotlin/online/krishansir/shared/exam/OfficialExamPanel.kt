@@ -65,28 +65,82 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
         var error by remember { mutableStateOf(false) }
         var uncertain by remember { mutableStateOf(false) }
         var selected by remember { mutableStateOf<TestItem?>(null) }
+        var checkingAttempt by remember { mutableStateOf<ExamAttemptRef?>(null) }
+        var terminalResult by remember { mutableStateOf<ServerExamResult?>(null) }
+        var checkFailed by remember { mutableStateOf(false) }
         LaunchedEffect(api,refresh) { attempts=api.activeAttempts() }
         val result=attempts
         if(result is ExamRpcResult.Ok && result.value.isNotEmpty()) {
             Text(ksolText("Resume examination", "परीक्षा जारी रखें"),style=MaterialTheme.typography.titleMedium)
             result.value.forEach { attempt ->
                 OutlinedButton(enabled=!opening&&open==null,onClick={
-                    opening=true;error=false
+                    opening=true;error=false;terminalResult=null;checkingAttempt=null;checkFailed=false
                     scope.launch {
-                        try { open=ExamSyncController.resumeFromServer(api,attempt,language);error=open==null }
-                        finally { opening=false }
+                        try {
+                            open=ExamSyncController.resumeFromServer(api,attempt,language)
+                            if(open==null) {
+                                checkingAttempt=attempt
+                                val status=api.terminalStatus(attempt)
+                                if(status is ExamRpcResult.Ok) terminalResult=status.value
+                                else checkFailed=true
+                            }
+                        } finally { opening=false }
                     }
-                },modifier=Modifier.fillMaxWidth()) { Text("Resume "+attempt.testId) }
+                },modifier=Modifier.fillMaxWidth()) { Text(ksolText("Resume examination","परीक्षा जारी रखें")+" · "+attempt.testId) }
             }
         } else if(result!=null && result !is ExamRpcResult.Ok) {
             Text(ksolText("Could not verify your attempts.", "आपके परीक्षा प्रयास सत्यापित नहीं हो सके।"))
             TextButton(onClick={refresh++}) { Text(ksolText("Retry", "पुनः प्रयास")) }
         }
+        val pendingAttempt=checkingAttempt
+        if(pendingAttempt!=null && terminalResult==null) {
+            LaunchedEffect(api,pendingAttempt) {
+                repeat(12) {
+                    delay(10000L)
+                    val status=api.terminalStatus(pendingAttempt)
+                    if(status is ExamRpcResult.Ok) {
+                        checkFailed=false
+                        if(status.value!=null){terminalResult=status.value;refresh++;return@LaunchedEffect}
+                    } else checkFailed=true
+                }
+            }
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(10.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                    Text(ksolText("Existing attempt status","मौजूदा प्रयास की स्थिति"),style=MaterialTheme.typography.titleMedium)
+                    Text(if(checkFailed)ksolText("Server status unavailable. No new attempt has been requested.","सर्वर स्थिति उपलब्ध नहीं है। नया प्रयास नहीं माँगा गया है।")
+                        else ksolText("The saved attempt could not be reopened. The server has not yet confirmed a final result.","सुरक्षित प्रयास नहीं खुल सका। सर्वर ने अभी अंतिम परिणाम की पुष्टि नहीं की है।"))
+                    TextButton(enabled=!opening,onClick={
+                        opening=true
+                        scope.launch {
+                            try {
+                                val status=api.terminalStatus(pendingAttempt)
+                                if(status is ExamRpcResult.Ok){terminalResult=status.value;checkFailed=false;if(status.value!=null)refresh++}
+                                else checkFailed=true
+                            }finally{opening=false}
+                        }
+                    }){Text(ksolText("Check server status","सर्वर स्थिति देखें"))}
+                    TextButton(onClick=onResults){Text(ksolText("Open results","परिणाम खोलें"))}
+                }
+            }
+        }
+        terminalResult?.let { confirmed ->
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                    Text(ksolText("Server-confirmed examination status","सर्वर द्वारा पुष्ट परीक्षा स्थिति"),style=MaterialTheme.typography.titleMedium)
+                    Text(if(confirmed.status=="submitted")ksolText("Submitted","जमा हो गई")else ksolText("Expired","समय समाप्त"))
+                    if(confirmed.status=="submitted"&&confirmed.score!=null&&confirmed.total!=null)
+                        Text(ksolText("Score: ","अंक: ")+confirmed.score+" / "+confirmed.total,style=MaterialTheme.typography.headlineSmall)
+                    else Text(ksolText("No verified score available.","सत्यापित अंक उपलब्ध नहीं हैं।"))
+                    Button(onClick=onResults,modifier=Modifier.fillMaxWidth()){Text(ksolText("My results & scorecards","मेरे परिणाम एवं स्कोरकार्ड"))}
+                    TextButton(onClick={terminalResult=null;checkingAttempt=null;refresh++}){Text(ksolText("Close","बंद करें"))}
+                }
+            }
+        }
         if(error) Text(ksolText("Attempt unavailable or deadline passed. Check your results in the Results tab.", "प्रयास अनुपलब्ध है या समय समाप्त हुआ। परिणाम टैब देखें।"))
         if(uncertain) Text(ksolText("Start could not be confirmed. Reopen the existing attempt if available; do not start again.", "परीक्षा शुरू होने की पुष्टि नहीं हुई। मौजूदा प्रयास उपलब्ध हो तो उसे खोलें; नया प्रयास शुरू न करें।"),color=MaterialTheme.colorScheme.error)
         PublishedNativeTests(catalog,filter,language,focusedTestId,clearFocusedTest,
-            enabled=allowStart&&!opening&&!uncertain&&open==null&&result is ExamRpcResult.Ok,
-            actionLabel=if(allowStart) "Start test" else "Start unavailable",
+            enabled=allowStart&&!opening&&!uncertain&&open==null&&checkingAttempt==null&&result is ExamRpcResult.Ok,
+            actionLabel=if(allowStart) ksolText("Start test","टेस्ट शुरू करें") else ksolText("Start unavailable","प्रारंभ अनुपलब्ध"),
             onStart={selected=it})
         selected?.let { test ->
             AlertDialog(onDismissRequest={selected=null},title={Text(ksolText("Start official examination?", "आधिकारिक परीक्षा शुरू करें?"))},
@@ -265,15 +319,15 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
                     Text(ksolText("Time ended. Answers are locked; awaiting the official server result.", "समय समाप्त। उत्तर लॉक हैं; सर्वर के आधिकारिक परिणाम की प्रतीक्षा है।"),color=MaterialTheme.colorScheme.error)
                 if(state.phase==DraftSync.Confirmed) {
                     val result=state.result
-                    Text(if(result?.status=="submitted") "Examination completed" else "Server confirmed: "+result?.status)
+                    Text(if(result?.status=="submitted") ksolText("Examination completed","परीक्षा पूर्ण") else ksolText("Server confirmed: ","सर्वर पुष्टि: ")+result?.status)
                     if(result?.status=="submitted" && result.score!=null && result.total!=null)
-                        Text("Score: "+result.score+" / "+result.total)
+                        Text(ksolText("Score: ","अंक: ")+result.score+" / "+result.total,style=MaterialTheme.typography.headlineMedium)
                     else Text(ksolText("No verified score is available for this terminal status. Check your Results tab.", "इस अंतिम स्थिति के लिए सत्यापित अंक उपलब्ध नहीं हैं। परिणाम टैब देखें।"))
                     Button(onClick=onResults, modifier=Modifier.fillMaxWidth()) { Text(ksolText("My results & scorecards", "मेरे परिणाम एवं स्कोरकार्ड")) }
                     OutlinedButton(onClick=close, modifier=Modifier.fillMaxWidth()) { Text(ksolText("Back to tests", "टेस्ट पर वापस")) }
                 } else {
                     val question=exam.questions[position]
-                    Text("Question "+(position+1)+" / "+exam.questions.size+" · "+state.answers.size+" answered")
+                    Text(ksolText("Question ","प्रश्न ")+(position+1)+" / "+exam.questions.size+" · "+state.answers.size+ksolText(" answered"," उत्तर दिए"))
                     LinearProgressIndicator(progress={state.answers.size.toFloat()/exam.questions.size},modifier=Modifier.fillMaxWidth())
                     key(position) {
                         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -300,11 +354,12 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
                         }
                     }
                     if(state.phase in setOf(DraftSync.Conflict,DraftSync.Unavailable,DraftSync.AwaitingServer)) {
-                        Text(if(deadlineReached) "Time ended. Checking the server for your official result. You can also check manually or open Results." else "Answers locked. Reopen the saved draft or check server status. The timer continues.",color=MaterialTheme.colorScheme.error)
+                        Text(if(deadlineReached) ksolText("Time ended. Checking the server for your official result.","समय समाप्त। सर्वर पर आधिकारिक परिणाम की जाँच जारी है।") else ksolText("Answers locked. Reopen the saved draft or check server status. The timer continues.","उत्तर लॉक हैं। सुरक्षित प्रयास फिर खोलें या सर्वर स्थिति देखें। टाइमर चलता रहेगा।"),color=MaterialTheme.colorScheme.error)
                         OutlinedButton(enabled=!busy,onClick={
                             busy=true
                             scope.launch { try { exam.reconcile() } finally { busy=false } }
                         }) { Text(ksolText("Check server status", "सर्वर स्थिति देखें")) }
+                        if(deadlineReached) TextButton(enabled=!busy,onClick=onResults){Text(ksolText("Open results","परिणाम खोलें"))}
                     }
                     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(enabled=editable&&position>0,onClick={position--},modifier=Modifier.weight(1f)) { Text(ksolText("Previous", "पिछला")) }
