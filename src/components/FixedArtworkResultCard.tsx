@@ -14,12 +14,28 @@ const text=(value:unknown,x:number,y:number,width:number,size=24,center=false,we
  const s=safe(String(value??''));
  return <text x={center?x+width/2:x} y={y} fill="#11134f" fontFamily="Arial, Noto Sans Devanagari, sans-serif" fontWeight={weight} fontSize={size} textAnchor={center?'middle':'start'} {...(s.length*size*.63>width?{textLength:width,lengthAdjust:'spacingAndGlyphs'}:{})}><title>{s}</title>{s}</text>;
 };
-// Legacy report reference for private account overview only; not a public verification credential.
+// Code 128 set C: decimal digit pairs, weighted modulo-103 checksum, stop and quiet zones.
+// Reference uses the first 64 bits of the newest attempt ID on the page; it is not a public verification credential.
+const code128Patterns='BaBbBb BbBaBb BbBbBa AbAbBc AbAcBb AcAbBb AbBbAc AbBcAb AcBbAb BbAbAc BbAcAb BcAbAb AaBbCb AbBaCb AbBbCa AaCbBb AbCaBb AbCbBa BbCbAa BbAaCb BbAbCa BaCbAb BbCaAb CaBaCa CaAbBb CbAaBb CbAbBa CaBbAb CbBaAb CbBbAa BaBaBc BaBcBa BcBaBa AaAcBc AcAaBc AcAcBa AaBcAc AcBaAc AcBcAa BaAcAc BcAaAc BcAcAa AaBaCc AaBcCa AcBaCa AaCaBc AaCcBa AcCaBa CaCaBa BaAcCa BcAaCa BaCaAc BaCcAa BaCaCa CaAaBc CaAcBa CcAaBa CaBaAc CaBcAa CcBaAa CaDaAa BbAdAa DcAaAa AaAbBd AaAdBb AbAaBd AbAdBa AdAaBb AdAbBa AaBbAd AaBdAb AbBaAd AbBdAa AdBaAb AdBbAa BdAbAa BbAaAd DaCaAa BdAaAb AcDaAa AaAbDb AbAaDb AbAbDa AaDbAb AbDaAb AbDbAa DaAbAb DbAaAb DbAbAa BaBaDa BaDaBa DaBaBa AaAaDc AaAcDa AcAaDa AaDaAc AaDcAa DaAaAc DaAcAa AaCaDa AaDaCa CaAaDa DaAaCa BaAdAb BaAbAd BaAbCb BcCaAaB'.split(' ');
 function reportReference(id:string):string {
  const hex=id.replace(/-/g,'').slice(0,16);
  if(!/^[0-9a-f]{16}$/i.test(hex))return '';
  return parseInt(hex.slice(0,8),16).toString().padStart(10,'0')+parseInt(hex.slice(8),16).toString().padStart(10,'0');
 }
+function Barcode({reference}:{reference:string}){
+ if(!/^\d{20}$/.test(reference))return null;
+ const pairs=reference.match(/\d{2}/g)!.map(Number);
+ const check=(105+pairs.reduce((sum,pair,i)=>sum+pair*(i+1),0))%103;
+ const symbols=[105,...pairs,check,106];
+ const widths=symbols.flatMap(symbol=>Array.from(code128Patterns[symbol],c=>c.toUpperCase().charCodeAt(0)-64));
+ const modules=widths.reduce((a,b)=>a+b,0)+20;
+ let x=10;
+ return <g><title>Code 128 report reference {reference}</title><rect x={601} y={1275} width={168} height={45} fill="white"/>
+ <svg x={601} y={1275} width={168} height={45} viewBox={'0 0 '+modules+' 45'} preserveAspectRatio="none" shapeRendering="crispEdges">
+ {widths.map((w,i)=>{const at=x;x+=w;return i%2===0?<rect key={i} x={at} y={0} width={w} height={45} fill="#000"/>:null;})}</svg>
+ {text(reference,604,1334,162,12,true,700)}</g>;
+}
+
 /** Private account overview, not an official PDF or public verification endpoint. */
 export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,testTitle,resultCategory}:Props){
  const reportRef=useRef<HTMLElement>(null);
@@ -138,7 +154,7 @@ export function FixedArtworkResultCard({studentId,profile,email,phone,attempts,t
  {text('Keep learning and practising.',243,1215,770,23)}
  {qr&&<image href={qr} x="296" y="1252" width="108" height="108"/>}
  {qr&&<g>{text('Scan to open',446,1286,123,17)}{text('private results',446,1309,123,17)}{text('Login required',446,1330,123,15)}</g>}
- <g><rect x={596} y={1263} width={185} height={80} rx={7} fill="white"/>{text('Report Reference',600,1292,177,17,true,700)}{text(reportReference(page[0].id),600,1322,177,12,true,700)}</g>
+ <Barcode reference={reportReference(page[0].id)}/>
  </svg><figcaption className="text-center text-xs text-slate-600">Page {p+1} / {pages.length} • Latest five submitted examinations • Totals cover only the examinations shown.</figcaption></figure>)}
  </section>;
 }
