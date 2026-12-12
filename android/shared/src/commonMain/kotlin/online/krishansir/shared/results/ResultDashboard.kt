@@ -115,7 +115,7 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
                             Text(ksolText("Percentage: ","प्रतिशत: ")+(kotlin.math.round(score / total * 10000.0) / 100.0)+"%", style = MaterialTheme.typography.labelMedium)
                         } else Text(ksolText("Verified score not available", "सत्यापित अंक उपलब्ध नहीं हैं"))
                         if(attempt.status == "submitted") OutlinedButton(onClick = { selected = attempt }) {
-                            Text(ksolText("Check official scorecard", "आधिकारिक स्कोरकार्ड देखें"))
+                            Text(ksolText("View scorecard", "स्कोरकार्ड देखें"))
                         }
                     }
                 }
@@ -175,15 +175,6 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
         }
     }
     var refreshVersion by remember { mutableStateOf(0) }
-    LaunchedEffect(api,attempt.id,refreshVersion) {
-        page = null
-        index = 0
-        confirmExport = false
-        error = false
-        exportMessage = ""
-        version = null
-        version = api.releasedVersion(attempt.id)
-    }
     fun preview(target: Int) {
         val native = renderer ?: return
         val expected = (version as? ResultResponse.Ok)?.value ?: return
@@ -210,12 +201,40 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
             finally { busy = false }
         }
     }
+    var checkingRelease by remember { mutableStateOf(false) }
+    LaunchedEffect(api,attempt.id,refreshVersion) {
+        page = null
+        index = 0
+        confirmExport = false
+        error = false
+        exportMessage = ""
+        version = null
+        checkingRelease = true
+        try {
+            for (check in 0..4) {
+                if (check > 0) delay(15000L)
+                val response = api.releasedVersion(attempt.id)
+                version = response
+                if (response !is ResultResponse.Ok) break
+                if (response.value != null) {
+                    preview(0)
+                    break
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            version = ResultResponse.Unavailable
+        } finally {
+            checkingRelease = false
+        }
+    }
     Dialog(onDismissRequest = { if (!busy) close() }, properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().safeDrawingPadding().padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(attempt.category?.let { "Official scorecard · $it" } ?: "Official scorecard", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    Text(ksolText("Official scorecard", "आधिकारिक स्कोरकार्ड") + attempt.category?.let { " · $it" }.orEmpty(), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                     TextButton(onClick = close, enabled = !busy) { Text(ksolText("Close", "बंद करें")) }
                 }
                 when(val status = version) {
@@ -223,15 +242,16 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                     ResultResponse.Unavailable -> Text(ksolText("Publication could not be verified.", "प्रकाशन की पुष्टि नहीं हुई।"))
                     is ResultResponse.Ok -> {
                         val released = status.value
-                        if(released == null) Text(ksolText("Official scorecard not released or unavailable.", "आधिकारिक स्कोरकार्ड जारी नहीं हुआ या अनुपलब्ध है।"))
+                        if(released == null && checkingRelease) Text(ksolText("Checking for your scorecard automatically…", "स्कोरकार्ड जारी होने की जाँच अपने आप हो रही है…"))
+                        else if(released == null) Text(ksolText("Official scorecard not released or unavailable.", "आधिकारिक स्कोरकार्ड जारी नहीं हुआ या अनुपलब्ध है।"))
                         else {
-                            Text("Released version: "+released)
+                            Text(ksolText("Released version: ", "जारी संस्करण: ")+released)
                             if(renderer == null) Text(ksolText("Native PDF preview is not connected yet.", "Native PDF पूर्वावलोकन अभी उपलब्ध नहीं है।"))
                             else if(page == null && !busy) Button(onClick = { preview(index) }) { Text(ksolText("Preview PDF", "PDF पूर्वावलोकन")) }
                         }
                     }
                 }
-                TextButton(enabled = !busy && version != null, onClick = { refreshVersion++ }) { Text(ksolText("Check current release", "वर्तमान जारी संस्करण देखें")) }
+                TextButton(enabled = !busy && !checkingRelease && version != null, onClick = { refreshVersion++ }) { Text(ksolText("Check current release", "वर्तमान जारी संस्करण देखें")) }
                 if(busy) CircularProgressIndicator()
                 if(error) Text(ksolText("Preview could not be authorized or rendered.", "पूर्वावलोकन की अनुमति या प्रदर्शन की पुष्टि नहीं हुई।"))
                 page?.let { rendered ->
@@ -246,7 +266,7 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                 if(exporter == null) Text(ksolText("File export is not enabled.", "फाइल निर्यात सक्रिय नहीं है।"),style = MaterialTheme.typography.labelSmall)
                 else if((version as? ResultResponse.Ok)?.value != null) {
                     OutlinedButton(onClick = { confirmExport = true }, enabled = !busy && page != null) { Text(ksolText("Save official PDF", "आधिकारिक PDF सुरक्षित करें")) }
-                    if(page == null) Text(if(renderer == null) "Use the official website to preview and save your scorecard." else "Preview the current released PDF before saving.",style = MaterialTheme.typography.labelSmall)
+                    if(page == null && !busy && renderer != null) Text(ksolText("Preview the current released PDF before saving.", "सहेजने से पहले जारी PDF का पूर्वावलोकन देखें।"),style = MaterialTheme.typography.labelSmall)
                 }
                 if(exportMessage.isNotEmpty()) Text(exportMessage,style = MaterialTheme.typography.bodySmall)
             }
