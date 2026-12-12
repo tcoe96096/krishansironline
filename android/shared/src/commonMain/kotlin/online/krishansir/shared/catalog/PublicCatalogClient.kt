@@ -81,9 +81,9 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
         "id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format",
         mapOf("published" to "eq.true", "status" to "eq.ready", "order" to "created_at.desc,id.asc") +
             (classLevel?.takeIf { it in (6..12).map(Int::toString) }?.let { mapOf("class_level" to "eq.$it") } ?: emptyMap()), offset, limit, ::material)
-    suspend fun tests(offset: Int = 0): CatalogResult<TestItem> = fetch("tests",
+    suspend fun tests(offset: Int = 0, limit: Int = 50): CatalogResult<TestItem> = fetch("tests",
         "id,title,class_level,audience_type,target_exam,subject,duration_minutes,total_marks,is_published",
-        mapOf("is_published" to "eq.true", "order" to "class_level.asc,id.asc"), offset, 50, ::test)
+        mapOf("is_published" to "eq.true", "order" to "updated_at.desc.nullslast,id.asc"), offset, limit, ::test)
     private suspend fun <T> fetch(table: String, columns: String, filters: Map<String,String>, offset: Int, limit: Int,
         parse: (JsonObject) -> T?): CatalogResult<T> {
         require(offset in 0..100000 && limit in 1..50)

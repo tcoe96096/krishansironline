@@ -34,6 +34,16 @@ class PublicCatalogTest {
         })
         try { assertIs<CatalogResult.Unavailable>(client.tests()) } finally { client.close() }
     }
+    @Test fun latestTestFeedUsesPublishedMetadataAndBoundedPage() = runTest {
+        val client = PublicCatalogClient(config, MockEngine { request ->
+            assertEquals("eq.true", request.url.parameters["is_published"])
+            assertEquals("updated_at.desc.nullslast,id.asc", request.url.parameters["order"])
+            assertEquals("4", request.url.parameters["limit"])
+            respond("[]")
+        })
+        try { assertTrue(assertIs<CatalogResult.Loaded<TestItem>>(client.tests(limit = 4)).items.isEmpty()) }
+        finally { client.close() }
+    }
     @Test fun competitiveTestAcceptsNullClassAndDecimalWholeMarks() = runTest {
         val client = PublicCatalogClient(config, MockEngine {
             respond("""[{"id":"htet-fixture","title":{"en":"HTET","hi":"एचटेट"},"class_level":null,"subject":"Teaching","duration_minutes":30,"total_marks":40.00,"audience_type":"competitive","target_exam":"HTET","is_published":true}]""")

@@ -170,6 +170,52 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
     }
 }
 
+/** Four most recently updated published tests, refreshed while the home screen is visible. */
+@Composable
+internal fun HomeLatestTests(catalog: PublicCatalogClient?, openTests: () -> Unit) {
+    if (catalog == null) return
+    var tests by remember(catalog) { mutableStateOf<List<TestItem>>(emptyList()) }
+    var stale by remember(catalog) { mutableStateOf(false) }
+    var lastSuccess by remember(catalog) { mutableStateOf<kotlin.time.TimeMark?>(null) }
+    LaunchedEffect(catalog) {
+        while (true) {
+            when (val result = catalog.tests(limit = 4)) {
+                is CatalogResult.Loaded -> {
+                    tests = result.items
+                    stale = false
+                    lastSuccess = TimeSource.Monotonic.markNow()
+                }
+                CatalogResult.Unavailable -> {
+                    if (lastSuccess?.elapsedNow()?.inWholeSeconds?.let { it >= 600 } != false) {
+                        tests = emptyList()
+                    }
+                    stale = true
+                }
+            }
+            delay(60000L)
+        }
+    }
+    if (tests.isEmpty()) return
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("Latest test updates", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                TextButton(onClick = openTests) { Text("View all") }
+            }
+            if (stale) Text("Last fetched tests · refresh unavailable", style = MaterialTheme.typography.labelSmall)
+            tests.forEachIndexed { index, item ->
+                if (index > 0) HorizontalDivider()
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(item.titleEn, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    val category = if (item.audience == "school") "Class " + item.classLevel else item.targetExam.orEmpty()
+                    Text("$category · ${item.durationMinutes} min · ${item.totalMarks} marks", style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
+
 /** Dedicated tall news frame; other homepage carousels retain their original layout. */
 @Composable
 private fun HomeNewsPager(news: List<HomeHeadline>, catalog: PublicCatalogClient, stale: Boolean, reading: Boolean, openNews: (HomeHeadline) -> Unit) {
