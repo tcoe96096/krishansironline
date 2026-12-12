@@ -579,6 +579,16 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                             Text(MobileBuildIdentity.label, style = MaterialTheme.typography.bodyMedium)
                                             Text("Commit: " + MobileBuildIdentity.sha, style = MaterialTheme.typography.labelSmall)
                                             Text("This identifies the code installed on this device, not the website's current version.", style = MaterialTheme.typography.bodySmall)
+                                            HorizontalDivider()
+                                            Text(ksolText("Configured native services","कॉन्फ़िगर की गई ऐप सेवाएँ"),style=MaterialTheme.typography.titleSmall)
+                                            NativeCapabilityLine(ksolText("Public learning catalogue","सार्वजनिक अध्ययन सामग्री"),catalog!=null&&studyPages!=null)
+                                            NativeCapabilityLine(ksolText("Student sign-in","विद्यार्थी लॉगिन"),studentSession!=null)
+                                            NativeCapabilityLine(ksolText("Native examination start","ऐप में परीक्षा प्रारंभ"),examFactory!=null&&allowOfficialStart)
+                                            NativeCapabilityLine(ksolText("Result and scorecard access","परिणाम एवं स्कोरकार्ड"),resultsFactory!=null)
+                                            NativeCapabilityLine(ksolText("Notification inbox","सूचना इनबॉक्स"),notificationsFactory!=null)
+                                            NativeCapabilityLine(ksolText("Native file export","फ़ाइल एक्सपोर्ट"),pdfExporter is NativeStudyExporter)
+                                            NativeCapabilityLine(ksolText("Google sign-in handoff","Google लॉगिन"),studentBrowser!=null)
+                                            Text(ksolText("Configured does not mean tested with a live account. Google registration and device push remain unavailable.","कॉन्फ़िगर होने का अर्थ वास्तविक खाते से परीक्षण नहीं है। Google पंजीकरण और डिवाइस पुश अभी उपलब्ध नहीं हैं।"),style=MaterialTheme.typography.labelSmall)
                                         }
                                     }
                                     Text(ksolText("Appearance", "डिजाइन"), style = MaterialTheme.typography.titleMedium)
@@ -942,5 +952,14 @@ private fun ApprovedHeaderLogo() {
     logo?.let {
         Image(it, contentDescription = "Krishan Sir Online Learning logo",
             modifier = Modifier.size(42.dp), contentScale = ContentScale.Fit)
+    }
+}
+
+@Composable
+private fun NativeCapabilityLine(label:String,configured:Boolean){
+    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+        Text(label,Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+        Text(if(configured)ksolText("Configured","कॉन्फ़िगर")else ksolText("Unavailable","अनुपलब्ध"),
+            style=MaterialTheme.typography.labelSmall,color=if(configured)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

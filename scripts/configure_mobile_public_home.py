@@ -6,6 +6,8 @@ from pathlib import Path
 url = os.environ.get("KSOL_PUBLIC_HOME_URL", "").strip()
 key = os.environ.get("KSOL_PUBLIC_HOME_KEY", "").strip()
 if not re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", url) or not re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]+", key):
+    if os.environ.get("KSOL_REQUIRE_PUBLIC_CONFIG") == "GO":
+        raise SystemExit("Required browser-public configuration unavailable; refusing disconnected debug build.")
     print("Public website configuration unavailable; poster access remains disconnected.")
     raise SystemExit(0)
 

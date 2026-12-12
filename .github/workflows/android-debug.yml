@@ -54,7 +54,8 @@ jobs:
           KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           KSOL_STUDENT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_STUDENT_PILOT }}
           KSOL_RESULT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_RESULT_PILOT }}
-          KSOL_NOTICE_PILOT: ${{ vars.KSOL_MOBILE_NOTICE_PILOT }}
+          KSOL_NOTICE_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_NOTICE_PILOT }}
+          KSOL_REQUIRE_PUBLIC_CONFIG: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || '' }}
           KSOL_EXAM_RESUME: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_EXAM_RESUME }}
           KSOL_EXAM_START: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_EXAM_START }}
         run: python3 scripts/configure_mobile_public_home.py
@@ -166,7 +167,8 @@ jobs:
           KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           KSOL_STUDENT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_STUDENT_PILOT }}
           KSOL_RESULT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_RESULT_PILOT }}
-          KSOL_NOTICE_PILOT: ${{ vars.KSOL_MOBILE_NOTICE_PILOT }}
+          KSOL_NOTICE_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_NOTICE_PILOT }}
+          KSOL_REQUIRE_PUBLIC_CONFIG: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || '' }}
           KSOL_EXAM_RESUME: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_EXAM_RESUME }}
           KSOL_EXAM_START: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_EXAM_START }}
         run: python3 scripts/configure_mobile_public_home.py
