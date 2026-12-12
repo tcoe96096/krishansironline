@@ -68,6 +68,26 @@ END;
 $fn$;
 REVOKE ALL ON FUNCTION public.ksol_admin_approve_prepared_result_with_qr(uuid,uuid,text) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.ksol_admin_approve_prepared_result_with_qr(uuid,uuid,text) TO service_role;
+-- Server-only dispatcher for mixed legacy and QR-enabled prepared records.
+-- A QR binding must match the exact reviewed digest; never downgrade on failure.
+CREATE FUNCTION public.ksol_admin_approve_prepared_result_dispatch(p_actor_id uuid,p_attempt_id uuid,p_sha256 text)
+RETURNS text LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $fn$
+DECLARE b private.ksol_result_public_prepared%ROWTYPE; q private.ksol_result_auto_queue%ROWTYPE;
+BEGIN
+ IF p_actor_id IS NULL OR NOT EXISTS(SELECT 1 FROM public.user_roles ur WHERE ur.user_id=p_actor_id AND lower(ur.role)='super_admin')
+ THEN RAISE EXCEPTION 'Not authorized' USING ERRCODE='42501'; END IF;
+ SELECT * INTO q FROM private.ksol_result_auto_queue WHERE attempt_id=p_attempt_id AND state='prepared' FOR UPDATE;
+ IF NOT FOUND OR q.prepared_sha256 IS DISTINCT FROM p_sha256 THEN RAISE EXCEPTION 'Prepared artifact unavailable'; END IF;
+ SELECT * INTO b FROM private.ksol_result_public_prepared WHERE attempt_id=p_attempt_id;
+ IF NOT FOUND THEN
+  RETURN public.ksol_admin_approve_prepared_result(p_actor_id,p_attempt_id,p_sha256);
+ END IF;
+ IF b.artifact_sha256 IS DISTINCT FROM p_sha256 THEN RAISE EXCEPTION 'QR binding mismatch'; END IF;
+ RETURN public.ksol_admin_approve_prepared_result_with_qr(p_actor_id,p_attempt_id,p_sha256);
+END;
+$fn$;
+REVOKE ALL ON FUNCTION public.ksol_admin_approve_prepared_result_dispatch(uuid,uuid,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.ksol_admin_approve_prepared_result_dispatch(uuid,uuid,text) TO service_role;
 COMMIT;
 -- Still requires consent, release state, verified storage/RPC permissions, transaction tests,
 -- lifecycle cleanup/purge compatibility, QR decode tests and adapter wiring. No release call.
