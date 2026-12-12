@@ -205,12 +205,17 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
             delay(250L)
         }
     }
-    // Only read the terminal record after an uncertain outcome; never replay a submit.
+    // A failed save can happen long before the deadline. Restart read-only polling
+    // at expiry so the minute-based server worker can return its authoritative result.
     val needsReconciliation = state.phase in setOf(DraftSync.Conflict, DraftSync.Unavailable, DraftSync.AwaitingServer)
-    LaunchedEffect(exam, needsReconciliation) {
-        if (needsReconciliation) repeat(6) {
-            delay(10000L)
-            if (exam.reconcile()) return@LaunchedEffect
+    val deadlineReached = countdown == 0L
+    LaunchedEffect(exam, needsReconciliation, deadlineReached) {
+        if (needsReconciliation) {
+            val checks = if (deadlineReached) 12 else 6
+            repeat(checks) {
+                if (exam.reconcile()) return@LaunchedEffect
+                delay(10000L)
+            }
         }
     }
     fun answer(option:Int?) {
@@ -244,7 +249,7 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
                     }
                 }
                 Text(when(state.phase) {
-                    DraftSync.Ready -> "Answers saved"
+                    DraftSync.Ready -> if (busy) "Saving answers…" else if (state.answersAcknowledged) "Answers saved" else "Answer not yet confirmed"
                     DraftSync.Saving -> "Saving answers…"
                     DraftSync.Confirmed -> "Result confirmed"
                     DraftSync.Finalizing -> "Submitting test…"
@@ -254,7 +259,7 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
                     Text("Time ended. Answers are locked; awaiting the official server result.",color=MaterialTheme.colorScheme.error)
                 if(state.phase==DraftSync.Confirmed) {
                     val result=state.result
-                    Text("Server confirmed: "+result?.status)
+                    Text(if(result?.status=="submitted") "Examination completed" else "Server confirmed: "+result?.status)
                     if(result?.status=="submitted" && result.score!=null && result.total!=null)
                         Text("Score: "+result.score+" / "+result.total)
                     else Text("No verified score is available for this terminal status. Check your Results tab.")
@@ -289,7 +294,7 @@ private fun OfficialExamDialog(exam:ExamSyncController,close:()->Unit,onResults:
                         }
                     }
                     if(state.phase in setOf(DraftSync.Conflict,DraftSync.Unavailable,DraftSync.AwaitingServer)) {
-                        Text("Answers locked. Checking the server result periodically for up to six checks. You can also check manually or reopen from the saved draft.",color=MaterialTheme.colorScheme.error)
+                        Text(if(deadlineReached) "Time ended. Checking the server for your official result. You can also check manually or open Results." else "Answers locked. Reopen the saved draft or check server status. The timer continues.",color=MaterialTheme.colorScheme.error)
                         OutlinedButton(enabled=!busy,onClick={
                             busy=true
                             scope.launch { try { exam.reconcile() } finally { busy=false } }

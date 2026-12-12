@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 internal enum class DraftSync { Ready, Saving, Conflict, Unavailable, Finalizing, AwaitingServer, Confirmed }
 internal data class ExamSyncState(val phase: DraftSync, val answers: Map<Int,Int>,val acknowledgedRevision: Long,
-    val remainingSeconds: Long,val result: ServerExamResult?=null)
+    val remainingSeconds: Long,val result: ServerExamResult?=null,val answersAcknowledged:Boolean=true)
 
 /** A caller must supply the exact immutable server question snapshot for this attempt.
  * No start method here: published mutable test metadata is not an attempt snapshot.
@@ -24,7 +24,8 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
     // Immutable monotonic deadline: rendering must not wait behind a network save lock.
     fun countdownSeconds(): Long = exam.remainingSeconds()
     private fun publish(phase: DraftSync,result: ServerExamResult?=null) {
-        mutable.value=ExamSyncState(phase,exam.answers(),exam.revision,exam.remainingSeconds(),result)
+        val current=exam.answers()
+        mutable.value=ExamSyncState(phase,current,exam.revision,exam.remainingSeconds(),result,current==saved)
     }
     suspend fun answer(questionIndex:Int,option:Int?): Boolean=mutex.withLock {
         if(mutable.value.phase!=DraftSync.Ready) return@withLock false

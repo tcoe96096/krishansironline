@@ -34,6 +34,20 @@ class ExamDraftClientTest {
         } finally { api.close() }
     }
 
+    @Test fun deadlineFinishNeverSavesLocalAnswersAndAcceptsVerifiedZeroScore() = runTest {
+        val calls=mutableListOf<String>()
+        val api=client(MockEngine { request ->
+            calls.add(request.url.encodedPath.substringAfterLast('/'))
+            assertEquals("Bearer fixture",request.headers[HttpHeaders.Authorization])
+            assertEquals("finish_test_attempt_draft",calls.last())
+            respond("""{"id":"${attempt.id}","student_id":"$student","test_id":"${attempt.testId}","status":"submitted","score":0,"total_marks":1}""")
+        })
+        try {
+            val value=assertIs<ExamRpcResult.Ok<ServerExamResult>>(api.finish(attempt,questions,ExamSession.Submission(emptyMap(),null,true))).value
+            assertEquals(0.0,value.score)
+            assertEquals(listOf("finish_test_attempt_draft"),calls)
+        } finally { api.close() }
+    }
     @Test fun conflictNeverFinishes() = runTest {
         val api = client(MockEngine { request ->
             assertTrue(request.url.encodedPath.endsWith("save_test_attempt_draft"))
