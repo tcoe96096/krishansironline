@@ -393,17 +393,17 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     var alertCount by remember(studentSession,noticeAuth) { mutableStateOf(0) }
     val noticeTracker = remember(studentSession,noticeAuth) { InAppNoticeTracker() }
     val inboxOpen = page == Destination.NOTIFICATIONS
-    LaunchedEffect(studentSession, notificationsFactory, noticeAuth, inboxOpen) {
+    LaunchedEffect(studentSession, notificationsFactory, noticeAuth, inboxOpen, androidUpdateForeground) {
         alertCount=0
         if(studentSession==null || notificationsFactory==null || noticeAuth!=StudentSessionState.SignedIn) {
             latestUnread=null
             return@LaunchedEffect
         }
         if(inboxOpen) {
-            latestUnread=null
             noticeTracker.reset()
             return@LaunchedEffect
         }
+        if (!androidUpdateForeground) return@LaunchedEffect
         while(true) {
             val session=studentSession.verifiedSession()
             if(session==null||session.isExpired()) {
@@ -478,7 +478,12 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                     actions = {
                         TextButton(onClick = { appLanguage.value = if(appLanguage.value == "hi") "en" else "hi" }, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(if(appLanguage.value == "hi") "EN" else "हिंदी") }
                         IconButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.semantics {
-                            contentDescription = if (displayedUnread != null) "Notifications, $displayedUnread unread in latest 50" else "Notifications"
+                            contentDescription = when {
+                                appLanguage.value == "hi" && displayedUnread != null -> "सूचनाएँ, नवीनतम 50 में $displayedUnread अपठित"
+                                appLanguage.value == "hi" -> "सूचनाएँ"
+                                displayedUnread != null -> "Notifications, $displayedUnread unread in latest 50"
+                                else -> "Notifications"
+                            }
                         }) {
                             Box(Modifier.size(KsolSpace.touch), contentAlignment = Alignment.Center) {
                                 BadgedBox(badge = {
@@ -713,6 +718,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { requestStudentLogin() }
                                 } else if (page == Destination.NOTIFICATIONS) {
                                     NotificationCenter(studentSession, notificationsFactory,
+                                        onUnread = { latestUnread = it },
                                         openTest = { id -> focusedTestId=id;testFilter="all";navigate(Destination.TESTS) },
                                         openStudy = { navigate(Destination.STUDY) }) { requestStudentLogin() }
                                     PushSettings(pushStore)
