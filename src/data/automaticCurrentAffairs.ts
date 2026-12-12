@@ -2,6 +2,396 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2348686",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "NLMC successfully concludes e-auction of its 12 residential properties in Chennai and Prayagraj",
+      "hi": "NLMC successfully concludes e-auction of its 12 residential properties in Chennai and Prayagraj"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348686",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348686"
+    }
+  },
+  {
+    "id": "pib-2348685",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "India hands over Five Elite Mithun Bulls to Bhutan to strengthen scientific breeding and livestock development",
+      "hi": "India hands over Five Elite Mithun Bulls to Bhutan to strengthen scientific breeding and livestock development"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348685",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348685"
+    }
+  },
+  {
+    "id": "pib-2348681",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने टोरंटो में भारतीय समुदाय को संबोधित किया",
+      "hi": "प्रधानमंत्री ने टोरंटो में भारतीय समुदाय को संबोधित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348681",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348681"
+    }
+  },
+  {
+    "id": "pib-2348667",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister addresses the Indian community in Toronto",
+      "hi": "Prime Minister addresses the Indian community in Toronto"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348667",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348667"
+    }
+  },
+  {
+    "id": "pib-2348666",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "कैनेडा में भारतीय समुदाय को प्रधानमंत्री का संबोधन",
+      "hi": "कैनेडा में भारतीय समुदाय को प्रधानमंत्री का संबोधन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348666",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348666"
+    }
+  },
+  {
+    "id": "pib-2348665",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Text of Prime Minister’s address to the Indian community in Canada",
+      "hi": "Text of Prime Minister’s address to the Indian community in Canada"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348665",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348665"
+    }
+  },
+  {
+    "id": "pib-2348663",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "परिवारों के लिए किफायती स्वास्थ्य देखभाल",
+      "hi": "परिवारों के लिए किफायती स्वास्थ्य देखभाल"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348663",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348663"
+    }
+  },
+  {
+    "id": "pib-2348661",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Towards Affordable Health Care for Families",
+      "hi": "Towards Affordable Health Care for Families"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348661",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348661"
+    }
+  },
+  {
+    "id": "air-en-eb0f1b49f8e062e64cc1d78d",
+    "date": "2026-12-12",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "Union Minister Ashwini Vaishnaw to present National Rail Service Awards in Jaipur",
+      "hi": "Union Minister Ashwini Vaishnaw to present National Rail Service Awards in Jaipur"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Minister for Railways, Information and Broadcasting, Ashwini Vaishnaw, will present the National Rail Service Awards at a programme to be held in Jaipur this…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-ashwini-vaishnaw-to-present-national-rail-service-awards-in-jaipur/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-ashwini-vaishnaw-to-present-national-rail-service-awards-in-jaipur/"
+    }
+  },
+  {
+    "id": "air-en-b5fd6462be04f3b1f91a137a",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "8th Khelo India Youth Games begin in Hyderabad",
+      "hi": "8th Khelo India Youth Games begin in Hyderabad"
+    },
+    "summary": {
+      "en": "Official source excerpt: The eighth Khelo India Youth Games began in grand style yesterday evening at LB Stadium in Hyderabad, Telangana.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/8th-khelo-india-youth-games-begin-in-hyderabad/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/8th-khelo-india-youth-games-begin-in-hyderabad/"
+    }
+  },
+  {
+    "id": "air-en-a1c44b6396c96bd16f22c3e7",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "India & Czech Republic unequivocally condemn terrorism in all its forms",
+      "hi": "India & Czech Republic unequivocally condemn terrorism in all its forms"
+    },
+    "summary": {
+      "en": "Official source excerpt: India and the Czech Republic have unequivocally condemned terrorism in all its forms, including cross-border terrorism.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-czech-republic-unequivocally-condemn-terrorism-in-all-its-forms/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-czech-republic-unequivocally-condemn-terrorism-in-all-its-forms/"
+    }
+  },
+  {
+    "id": "air-en-9dbea65674e50bbcb2997a9d",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Russian President agrees to ceasefire in Ukraine during New Year & Orthodox Christmas holidays",
+      "hi": "Russian President agrees to ceasefire in Ukraine during New Year & Orthodox Christmas holidays"
+    },
+    "summary": {
+      "en": "Official source excerpt: Russian President Vladimir Putin agrees to a ceasefire in Ukraine during the New Year and Orthodox Christmas holidays.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/russian-president-agrees-to-ceasefire-in-ukraine-during-new-year-orthodox-christmas-holidays/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/russian-president-agrees-to-ceasefire-in-ukraine-during-new-year-orthodox-christmas-holidays/"
+    }
+  },
+  {
+    "id": "air-en-8f5fe92834560429b23fd8db",
+    "date": "2026-12-12",
+    "category": "International",
+    "title": {
+      "en": "Israel’s Foreign Minister thanks EAM Jaishankar for congratulatory message; describes India as close friend & partner of Israel",
+      "hi": "Israel’s Foreign Minister thanks EAM Jaishankar for congratulatory message; describes India as close friend & partner of Israel"
+    },
+    "summary": {
+      "en": "Official source excerpt: Israel’s new Foreign Minister Yair Lapid has thanked External Affairs Minister S Jaishankar for his congratulatory message, describing India a close friend and partner of…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/israels-foreign-minister-thanks-eam-jaishankar-for-congratulatory-message-describes-india-as-close-friend-partner-of-israel/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/israels-foreign-minister-thanks-eam-jaishankar-for-congratulatory-message-describes-india-as-close-friend-partner-of-israel/"
+    }
+  },
+  {
+    "id": "air-en-80d25206e6e30cef77842805",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Somali military helicopter crash kills 13 people in Baidoa",
+      "hi": "Somali military helicopter crash kills 13 people in Baidoa"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Somali Defence Ministry stated that all those on board were killed yesterday.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/somali-military-helicopter-crash-kills-13-people-in-baidoa/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/somali-military-helicopter-crash-kills-13-people-in-baidoa/"
+    }
+  },
+  {
+    "id": "air-en-4e05768c79fc6fc696b59536",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "Iran rejects US offer to help ease worsening medicine shortage",
+      "hi": "Iran rejects US offer to help ease worsening medicine shortage"
+    },
+    "summary": {
+      "en": "Official source excerpt: Iran has rejected a US offer to help ease its worsening medicine shortage, even as a flu outbreak puts increasing pressure on the country’s healthcare…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/iran-rejects-us-offer-to-help-ease-worsening-medicine-shortage/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/iran-rejects-us-offer-to-help-ease-worsening-medicine-shortage/"
+    }
+  },
+  {
     "id": "air-en-30572040aad7ef5a637b0456",
     "date": "2026-12-12",
     "category": "National",
@@ -25,6 +415,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-reaches-toronto-on-second-leg-of-four-nation-visit/"
+    }
+  },
+  {
+    "id": "air-en-22d65a3529b82831bfc64ea1",
+    "date": "2026-12-12",
+    "category": "International",
+    "title": {
+      "en": "3 hours ago | International 113 US government raises minimum salary requirements for H1B visa workers",
+      "hi": "3 hours ago | International 113 US government raises minimum salary requirements for H1B visa workers"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-government-raises-minimum-salary-requirements-for-h1b-visa-workers/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-government-raises-minimum-salary-requirements-for-h1b-visa-workers/"
+    }
+  },
+  {
+    "id": "air-en-0ca0277179cfdffcd68cc7df",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "President gives assent to Madhya Pradesh Uniform Civil Code Bill, 2026",
+      "hi": "President gives assent to Madhya Pradesh Uniform Civil Code Bill, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu has given her assent to the Madhya Pradesh Uniform Civil Code (UCC) Bill, 2026.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-gives-assent-to-madhya-pradesh-uniform-civil-code-bill-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-gives-assent-to-madhya-pradesh-uniform-civil-code-bill-2026/"
     }
   },
   {
@@ -415,6 +857,370 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180"
+    }
+  },
+  {
+    "id": "pib-2348687",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "सीएसआईआर-एनआईएससीपीआर ने आईआईएसएफ-2026 का कर्टेन रेज़र और आउटरीच कार्यक्रम आयोजित किया",
+      "hi": "सीएसआईआर-एनआईएससीपीआर ने आईआईएसएफ-2026 का कर्टेन रेज़र और आउटरीच कार्यक्रम आयोजित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348687",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348687"
+    }
+  },
+  {
+    "id": "pib-2348680",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "मुंबई में डीआरआई ने आठ कैप्सूल और दो अन्य मोम की थैलियों में 4.95 किलोग्राम 24 कैरेट सोना जब्त किया",
+      "hi": "मुंबई में डीआरआई ने आठ कैप्सूल और दो अन्य मोम की थैलियों में 4.95 किलोग्राम 24 कैरेट सोना जब्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348680",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348680"
+    }
+  },
+  {
+    "id": "pib-2348679",
+    "date": "2026-12-11",
+    "category": "International",
+    "title": {
+      "en": "डीआरआई ने आईजीआई हवाई अड्डे पर कुल 5.6 किलोग्राम वजन की 48 विदेशी मूल की सोने की छड़ें जब्त कीं; दो गिरफ्तार",
+      "hi": "डीआरआई ने आईजीआई हवाई अड्डे पर कुल 5.6 किलोग्राम वजन की 48 विदेशी मूल की सोने की छड़ें जब्त कीं; दो गिरफ्तार"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348679",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348679"
+    }
+  },
+  {
+    "id": "pib-2348677",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "नई दिल्ली के राष्ट्रीय बाल भवन में भारतीय भाषा उत्सव का आयोजन",
+      "hi": "नई दिल्ली के राष्ट्रीय बाल भवन में भारतीय भाषा उत्सव का आयोजन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348677",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348677"
+    }
+  },
+  {
+    "id": "pib-2348676",
+    "date": "2026-12-11",
+    "category": "International",
+    "title": {
+      "en": "चेन्नई हवाई अड्डे पर दो अलग-अलग मामलों में डीआरआई ने कैप्सूल और सोने की छड़ों के रूप में लगभग 10 किलो विदेशी सोना जब्त किया; 13 लोग पकड़े गए",
+      "hi": "चेन्नई हवाई अड्डे पर दो अलग-अलग मामलों में डीआरआई ने कैप्सूल और सोने की छड़ों के रूप में लगभग 10 किलो विदेशी सोना जब्त किया; 13 लोग पकड़े गए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348676",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348676"
+    }
+  },
+  {
+    "id": "pib-2348675",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "डीआरआई ने मुंबई में वैक्स के रूप में 3.5 किलो सोना जब्त किया; 4 लोग गिरफ्तार",
+      "hi": "डीआरआई ने मुंबई में वैक्स के रूप में 3.5 किलो सोना जब्त किया; 4 लोग गिरफ्तार"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348675",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348675"
+    }
+  },
+  {
+    "id": "pib-2348674",
+    "date": "2026-12-11",
+    "category": "Government Schemes",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026: दिव्यांगजन सशक्तीकरण विभाग की योजनाओं एवं प्रमुख उपलब्धियों का अवलोकन",
+      "hi": "वर्षांत समीक्षा 2026: दिव्यांगजन सशक्तीकरण विभाग की योजनाओं एवं प्रमुख उपलब्धियों का अवलोकन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348674",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348674"
+    }
+  },
+  {
+    "id": "pib-2348673",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "नशा मुक्त भारत अभियान (एनएमबीए)",
+      "hi": "नशा मुक्त भारत अभियान (एनएमबीए)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348673",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348673"
+    }
+  },
+  {
+    "id": "pib-2348672",
+    "date": "2026-12-11",
+    "category": "Government Schemes",
+    "title": {
+      "en": "मशीनीकृत स्वच्छता पारिस्थितिकी तंत्र के लिए राष्ट्रीय कार्ययोजना (नमस्ते)",
+      "hi": "मशीनीकृत स्वच्छता पारिस्थितिकी तंत्र के लिए राष्ट्रीय कार्ययोजना (नमस्ते)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348672",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348672"
+    }
+  },
+  {
+    "id": "pib-2348669",
+    "date": "2026-12-11",
+    "category": "Government Schemes",
+    "title": {
+      "en": "आजीविका और उद्यम हेतु लाभवंचित व्यक्तियों को सहायता (स्माइल) योजना",
+      "hi": "आजीविका और उद्यम हेतु लाभवंचित व्यक्तियों को सहायता (स्माइल) योजना"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348669",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348669"
+    }
+  },
+  {
+    "id": "pib-2348668",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "वर्ष 2026 के दौरान प्रमुख पहल, महत्वपूर्ण घटनाएँ और संस्थागत उपलब्धियाँ",
+      "hi": "वर्ष 2026 के दौरान प्रमुख पहल, महत्वपूर्ण घटनाएँ और संस्थागत उपलब्धियाँ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348668",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348668"
+    }
+  },
+  {
+    "id": "pib-2348664",
+    "date": "2026-12-11",
+    "category": "Government Schemes",
+    "title": {
+      "en": "लक्षित क्षेत्रों में हाई स्कूलों में छात्रों के लिए आवासीय शिक्षा योजना (SHRESHTA)",
+      "hi": "लक्षित क्षेत्रों में हाई स्कूलों में छात्रों के लिए आवासीय शिक्षा योजना (SHRESHTA)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348664",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348664"
+    }
+  },
+  {
+    "id": "pib-2348660",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "विधायी विभाग ने ‘नशा मुक्त संकल्प दिवस’ मनाया",
+      "hi": "विधायी विभाग ने ‘नशा मुक्त संकल्प दिवस’ मनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348660",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348660"
+    }
+  },
+  {
+    "id": "pib-2348659",
+    "date": "2026-12-11",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय आयोग, वित्त एवं विकास",
+      "hi": "राष्ट्रीय आयोग, वित्त एवं विकास"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348659",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348659"
     }
   },
   {
