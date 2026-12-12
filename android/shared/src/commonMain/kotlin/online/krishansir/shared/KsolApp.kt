@@ -511,7 +511,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.CLASSES) {
                                     SchoolClassDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.COMPETITIVE) {
-                                    CompetitiveDirectory(competitiveQuery, catalog) { examId -> focusedTestId = null; testFilter = examId; selected = Destination.TESTS.name }
+                                    CompetitiveDirectory(competitiveQuery, catalog, pdfRenderer) { examId -> focusedTestId = null; testFilter = examId; selected = Destination.TESTS.name }
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory()
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {

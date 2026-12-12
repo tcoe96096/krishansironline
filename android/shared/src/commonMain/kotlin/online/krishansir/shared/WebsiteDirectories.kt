@@ -10,6 +10,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import online.krishansir.shared.catalog.*
+import online.krishansir.shared.results.ResultPdfRenderer
 
 private data class ExamDirectoryEntry(val id:String,val title:String,val hindi:String,val topics:String,val topicsHindi:String)
 private val examDirectory = listOf(
@@ -50,7 +51,7 @@ internal fun SchoolClassDirectory(openStudy:(String)->Unit) {
 }
 
 @Composable
-internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCatalogClient? = null, openTests: (String) -> Unit = {}) {
+internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCatalogClient? = null, renderer: ResultPdfRenderer? = null, openTests: (String) -> Unit = {}) {
     var hindi by remember { mutableStateOf(false) }
     var query by remember(initialQuery) { mutableStateOf(initialQuery) }
     var selected by remember { mutableStateOf<ExamDirectoryEntry?>(null) }
@@ -101,7 +102,8 @@ internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCata
                 val sections = listOf("syllabus" to if(hindi) "पाठ्यक्रम" else "Syllabus",
                     "notes" to if(hindi) "अध्ययन नोट्स" else "Study notes",
                     "tests" to if(hindi) "ऑनलाइन टेस्ट" else "Online tests",
-                    "updates" to if(hindi) "परीक्षा अपडेट" else "Exam updates")
+                    "updates" to if(hindi) "परीक्षा अपडेट" else "Exam updates",
+                    "papers" to if(hindi) "पिछले प्रश्नपत्र" else "Previous papers")
                 sections.chunked(2).forEach { group ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         group.forEach { (id, label) ->
@@ -123,7 +125,8 @@ internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCata
                 if (detail.id == "ugc-net-political-science") NativePoliticalScienceNotes(hindi, catalog)
                 PublishedCompetitiveNotes(catalog, detail.id, hindi)
             }
-            if (section == "updates") NativeExamNotices(catalog, detail.id, hindi)
+            if (section == "updates") NativeExamNotices(catalog, detail.id, hindi, renderer)
+            if (section == "papers") NativePreviousPapers(detail.id, hindi, renderer)
         }
         return
     }
@@ -212,13 +215,14 @@ private fun PublishedCompetitiveNotes(catalog: PublicCatalogClient?, examId: Str
 }
 
 @Composable
-private fun NativeExamNotices(catalog: PublicCatalogClient?, examId: String, hindi: Boolean) {
+private fun NativeExamNotices(catalog: PublicCatalogClient?, examId: String, hindi: Boolean, renderer: ResultPdfRenderer?) {
     if (catalog == null) return
     var feed by remember(examId) { mutableStateOf<ExamNoticeFeed?>(null) }
     var busy by remember(examId) { mutableStateOf(true) }
     var retry by remember(examId) { mutableStateOf(0) }
     val uri = LocalUriHandler.current
     var linkError by remember(examId) { mutableStateOf(false) }
+    var activePdf by remember(examId) { mutableStateOf<PublicLearningPdf?>(null) }
     LaunchedEffect(catalog, examId, retry) {
         while (true) {
             feed = catalog.examNotices(examId)
@@ -241,11 +245,19 @@ private fun NativeExamNotices(catalog: PublicCatalogClient?, examId: String, hin
                 Text(if(hindi) item.hindi ?: item.title else item.title, style = MaterialTheme.typography.titleMedium)
                 Text(item.date ?: item.discoveredAt?.let { (if(hindi) "प्राप्त: " else "Collected: ") + it } ?: if(hindi) "प्रकाशन तिथि उपलब्ध नहीं" else "Publication date unavailable", style = MaterialTheme.typography.bodySmall)
                 if(hindi && item.hindi == null) Text("हिंदी अनुवाद उपलब्ध नहीं है।", style = MaterialTheme.typography.labelSmall)
-                TextButton(onClick = { linkError = runCatching { uri.openUri(item.url) }.isFailure }) {
-                    Text(if(hindi) "मूल आधिकारिक सूचना ↗" else "Original official notice ↗")
+                if (isApprovedLearningPdf(item.url) && renderer != null) {
+                    TextButton(onClick = { activePdf = PublicLearningPdf(item.title, item.url) }) {
+                        Text(if(hindi) "ऐप में PDF पढ़ें" else "Read PDF in app")
+                    }
+                } else {
+                    TextButton(onClick = { linkError = runCatching { uri.openUri(item.url) }.isFailure }) {
+                        Text(if(hindi) "मूल आधिकारिक सूचना ↗" else "Original official notice ↗")
+                    }
                 }
             }
         }
     }
     if (linkError) Text(if(hindi) "मूल सूचना नहीं खुल सकी।" else "Original notice could not be opened.")
+    val selected = activePdf
+    if (selected != null && renderer != null) PublicLearningPdfReader(selected, renderer, hindi) { activePdf = null }
 }
