@@ -27,7 +27,9 @@ internal fun parseAndroidRelease(raw: String): AndroidRelease? {
     check(raw.length <= 1000000)
     return Json.parseToJsonElement(raw).jsonArray.mapNotNull { entry ->
         val row = entry as? JsonObject ?: return@mapNotNull null
-        if (row["draft"] != JsonPrimitive(false) || row["prerelease"] != JsonPrimitive(false)) return@mapNotNull null
+        // The owner-approved release workflow publishes verified APKs as GitHub prereleases.
+        // Drafts remain excluded; exact asset paths, checksum and device signing checks still apply.
+        if (row["draft"] != JsonPrimitive(false)) return@mapNotNull null
         val tag = (row["tag_name"] as? JsonPrimitive)?.contentOrNull ?: return@mapNotNull null
         val code = tagPattern.matchEntire(tag)?.groupValues?.get(1)?.toIntOrNull() ?: return@mapNotNull null
         val url = "$releases/download/$tag/KSOL.apk"

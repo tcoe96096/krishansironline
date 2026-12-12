@@ -16,7 +16,7 @@ class AndroidReleaseTest {
     }
 
     @Test fun selectsLatestOfficialApk() {
-        assertEquals(12, parseAndroidRelease("[${row(3)},${row(12)},${row(13,draft=true)},${row(14,prerelease=true)}]")?.code)
+        assertEquals(14, parseAndroidRelease("[${row(3)},${row(12)},${row(13,draft=true)},${row(14,prerelease=true)}]")?.code)
     }
     @Test fun rejectsWrongAssetsAndLinks() {
         assertNull(parseAndroidRelease("[${row(4,name="artifact.zip")},${row(5,state="new")},${row(6,link="https://example.com/KSOL.apk")}]"))
