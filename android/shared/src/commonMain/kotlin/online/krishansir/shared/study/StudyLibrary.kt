@@ -2,6 +2,8 @@ package online.krishansir.shared.study
 
 import online.krishansir.shared.ksolText
 
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -77,7 +79,7 @@ internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient, 
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(item.title, style = MaterialTheme.typography.titleMedium)
                         Text(ksolText("Class ","कक्षा ") + item.classLevel + " · " + item.subject + " · " + item.chapter)
-                        Text(item.format.uppercase() + " · " + item.slideCount + " pages", style = MaterialTheme.typography.labelSmall)
+                        Text(item.format.uppercase() + " · " + item.slideCount + ksolText(" pages", " पृष्ठ"), style = MaterialTheme.typography.labelSmall)
                         BookmarkAction("material","presentation:"+item.id,item.title)
                     }
                 }
@@ -89,6 +91,20 @@ internal fun StudyLibrary(catalog: PublicCatalogClient, pages: StudyPageClient, 
 
 @Composable
 internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> Unit) {
+    key(item.id, item.updatedAt, item.slideCount) {
+        StudyReaderContent(item, client, close)
+    }
+}
+
+internal fun studyPageIndex(input: String, count: Int): Int? {
+    val digits = input.trim()
+    if (digits.isEmpty() || digits.length > 10 || digits.any { !it.isDigit() }) return null
+    val number = digits.map { it.digitToInt() }.joinToString("").toIntOrNull() ?: return null
+    return if (number in 1..count) number - 1 else null
+}
+
+@Composable
+private fun StudyReaderContent(item: StudyItem, client: StudyPageClient, close: () -> Unit) {
     val pager = rememberPagerState(pageCount = { item.slideCount })
     val scope = rememberCoroutineScope()
     val progress = LocalReadingProgress.current
@@ -129,7 +145,10 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
         if(current != null && progress != null && item.updatedAt != null) {
             when(val saved = progress.load(item,current)) {
                 is ReadingLookup.Available -> {
-                    saved.position?.let { pager.scrollToPage(it.page-1) }
+                    saved.position?.takeIf { it.page in 1..item.slideCount }?.let {
+                        pager.scrollToPage(it.page-1)
+                        lastSavedPage = it.page-1
+                    }
                     saveEnabled = true
                 }
                 ReadingLookup.Unavailable -> syncStatus = "unavailable"
@@ -165,9 +184,20 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
     var controls by remember(item.id) { mutableStateOf(true) }
     var interaction by remember(item.id) { mutableStateOf(0) }
     fun showControls() { controls = true; interaction++ }
-    LaunchedEffect(item.id, pager.currentPage) { downloadAllowed = false; downloadAllowed = client.downloadAllowed(item) }
-    LaunchedEffect(item.id, pager.currentPage, interaction, controls) {
-        if (controls) {
+    var jump by remember { mutableStateOf(false) }
+    var input by remember { mutableStateOf("") }
+    LaunchedEffect(item.id, pager.settledPage, resumeReady, exporting) {
+        downloadAllowed = false
+        if (resumeReady && !exporting && exporter != null) downloadAllowed = client.downloadAllowed(item)
+    }
+    LaunchedEffect(exportMessage) {
+        if (exportMessage.isNotEmpty()) {
+            delay(4000L)
+            exportMessage = ""
+        }
+    }
+    LaunchedEffect(item.id, pager.currentPage, interaction, controls, jump, resumeReady) {
+        if (controls && !jump && resumeReady) {
             delay(3500L)
             controls = false
         }
@@ -181,6 +211,33 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
         confirmButton={TextButton(onClick={confirmDownload=false;exportOriginal()}){Text(ksolText("Choose location","स्थान चुनें"))}},
         dismissButton={TextButton(onClick={confirmDownload=false}){Text(ksolText("Cancel","रद्द करें"))}})
     Dialog(onDismissRequest = {if(!exporting)close()}, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        if (jump) {
+            val target = studyPageIndex(input, item.slideCount)
+            fun dismissJump() { jump = false; showControls() }
+            AlertDialog(
+                onDismissRequest = { dismissJump() },
+                title = { Text(ksolText("Go to page", "पृष्ठ पर जाएँ")) },
+                text = {
+                    OutlinedTextField(
+                        value = input, onValueChange = { input = it },
+                        label = { Text(ksolText("Page number", "पृष्ठ संख्या") + " (1–" + item.slideCount + ")") },
+                        singleLine = true, isError = input.isNotEmpty() && target == null,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                    )
+                },
+                confirmButton = {
+                    TextButton(enabled = target != null && !saving && !exporting, onClick = {
+                        if (target != null && !saving && !exporting) {
+                            dismissJump()
+                            scope.launch { pager.scrollToPage(target) }
+                        }
+                    }) { Text(ksolText("Go", "जाएँ")) }
+                },
+                dismissButton = {
+                    TextButton(onClick = { dismissJump() }) { Text(ksolText("Cancel", "रद्द करें")) }
+                }
+            )
+        }
         Surface(Modifier.fillMaxSize(), color = Color(0xFF171B22)) {
             Box(Modifier.fillMaxSize().safeDrawingPadding().padding(4.dp)) {
                 if(!resumeReady) CircularProgressIndicator(Modifier.align(Alignment.Center))
@@ -223,12 +280,18 @@ internal fun StudyReader(item: StudyItem, client: StudyPageClient, close: () -> 
                                 val colors = ButtonDefaults.textButtonColors(contentColor = Color.White, disabledContentColor = Color.Gray)
                                 TextButton(enabled = resumeReady && !saving && pager.currentPage > 0, colors = colors, onClick = {
                                     showControls()
-                                    scope.launch { pager.animateScrollToPage(pager.currentPage-1) }
+                                    scope.launch { pager.animateScrollToPage((pager.currentPage-1).coerceAtLeast(0)) }
                                 }) { Text(ksolText("Previous", "पिछला")) }
-                                Text((pager.currentPage+1).toString() + " / " + item.slideCount)
+                                TextButton(enabled = resumeReady && !saving && !exporting && !pager.isScrollInProgress && item.slideCount > 1,
+                                    colors = colors, contentPadding = PaddingValues(horizontal = 4.dp), onClick = {
+                                        input = ""
+                                        jump = true
+                                    }) {
+                                    Text((pager.currentPage+1).toString() + " / " + item.slideCount + if (item.slideCount > 1) " ▾" else "")
+                                }
                                 TextButton(enabled = resumeReady && !saving && pager.currentPage < item.slideCount-1, colors = colors, onClick = {
                                     showControls()
-                                    scope.launch { pager.animateScrollToPage(pager.currentPage+1) }
+                                    scope.launch { pager.animateScrollToPage((pager.currentPage+1).coerceAtMost(item.slideCount-1)) }
                                 }) { Text(ksolText("Next", "अगला")) }
                             }
                             if(syncStatus != "none") Text(when(syncStatus) {
