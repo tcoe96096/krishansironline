@@ -145,7 +145,10 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
     var format by remember { mutableStateOf("pdf") }
     val savedText = ksolText("File saved.", "फ़ाइल सहेज दी गई।")
     val failedText = ksolText("File not saved.", "फ़ाइल नहीं सहेजी गई।")
+    val replacedText = ksolText("Updated scorecard opened. Review it before saving.", "नया स्कोरकार्ड खुल गया है। सहेजने से पहले इसे जाँचें।")
     val changedText = ksolText("Check the current scorecard and try again.", "वर्तमान स्कोरकार्ड जाँचकर फिर प्रयास करें।")
+    var refreshVersion by remember { mutableStateOf(0) }
+    var replacedDuringExport by remember { mutableStateOf(false) }
     fun saveScorecard() {
         val native = exporter ?: return
         val expected = (version as? ResultResponse.Ok)?.value ?: return
@@ -158,8 +161,15 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                 when(val response = api.pdf(attempt.id, expected)) {
                     ResultResponse.Unavailable -> {
                         page = null
+                        index = 0
+                        confirmExport = false
                         version = api.releasedVersion(attempt.id)
-                        exportMessage = changedText
+                        val current = (version as? ResultResponse.Ok)?.value
+                        if (current != null && current != expected) {
+                            version = null
+                            replacedDuringExport = true
+                            refreshVersion++
+                        } else exportMessage = changedText
                     }
                     is ResultResponse.Ok -> {
                         val bytes = response.value
@@ -185,27 +195,23 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
             finally { busy = false }
         }
     }
-    var refreshVersion by remember { mutableStateOf(0) }
     fun preview(target: Int) {
         val native = renderer ?: return
         val expected = (version as? ResultResponse.Ok)?.value ?: return
         if(busy || target < 0) return
-        busy = true; error = false; page = null
+        busy = true; error = false; page = null; exportMessage = ""
         scope.launch {
             try {
-                val response = api.pdf(attempt.id, expected)
-                if(response is ResultResponse.Ok) {
-                    val bytes = response.value
-                    try {
-                        val rendered = native.render(bytes,target)
-                        if(rendered != null && target in 0 until rendered.pageCount) {
-                            index = target; page = rendered
-                        } else error = true
-                    } finally { bytes.fill(0) }
-                } else {
-                    error = true
-                    version = api.releasedVersion(attempt.id)
-                    index = 0
+                val result = api.previewPage(attempt.id, expected, target) { bytes, number ->
+                    native.render(bytes, number)?.takeIf { number in 0 until it.pageCount }
+                }
+                version = result.release
+                index = result.index
+                page = result.rendered
+                error = result.rendered == null && (result.release as? ResultResponse.Ok)?.value != null
+                if (result.rendered != null && (replacedDuringExport || (result.release as? ResultResponse.Ok)?.value != expected)) {
+                    replacedDuringExport = false
+                    exportMessage = replacedText
                 }
             } catch(e: CancellationException) { throw e }
               catch(_: Exception) { error = true }

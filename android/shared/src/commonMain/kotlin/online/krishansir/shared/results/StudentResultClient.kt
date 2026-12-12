@@ -139,3 +139,39 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
     }
     fun close() = client.close()
 }
+
+
+/** Preview can follow one replacement. Exports must always use the exact version
+ * the student reviewed and must never call this fallback. */
+internal data class ScorecardPreview<T : Any>(
+    val release: ResultResponse<Int?>, val index: Int, val rendered: T?
+)
+
+internal suspend fun <T : Any> StudentResultClient.previewPage(
+    attemptId: String, expected: Int, target: Int,
+    render: suspend (ByteArray, Int) -> T?
+): ScorecardPreview<T> {
+    var version = expected
+    var index = target
+    for (pass in 0..1) {
+        when (val response = pdf(attemptId, version)) {
+            is ResultResponse.Ok -> {
+                val bytes = response.value
+                try {
+                    val page = render(bytes, index)
+                    return ScorecardPreview(ResultResponse.Ok(version), index, page)
+                } finally { bytes.fill(0) }
+            }
+            ResultResponse.Unavailable -> {
+                val latest = releasedVersion(attemptId)
+                val next = (latest as? ResultResponse.Ok)?.value
+                if (next == null || next == version || pass == 1) {
+                    return ScorecardPreview(latest, if (next == version) index else 0, null)
+                }
+                version = next
+                index = 0
+            }
+        }
+    }
+    return ScorecardPreview(ResultResponse.Unavailable, 0, null)
+}

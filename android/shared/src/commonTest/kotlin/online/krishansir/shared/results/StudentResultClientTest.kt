@@ -70,4 +70,50 @@ class StudentResultClientTest {
         try { assertIs<ResultResponse.Ok<ByteArray>>(api.pdf(attempt)) }
         finally { api.close() }
     }
+
+    @Test fun replacementPreviewsFirstPageAndClearsTemporaryBytes() = runTest {
+        var downloads = 0
+        var captured: ByteArray? = null
+        val api = client(MockEngine { req ->
+            when(req.url.encodedPath.substringAfterLast('/')) {
+                "ksol_my_released_result_version" -> respond("2")
+                "ksol-result-pdf-download" -> {
+                    downloads++
+                    respond("%PDF-new",headers=headersOf(HttpHeaders.ContentType,"application/pdf"))
+                }
+                else -> error("Unexpected endpoint")
+            }
+        })
+        try {
+            assertIs<ResultResponse.Unavailable>(api.pdf(attempt, 1))
+            assertEquals(0, downloads)
+            val result = api.previewPage(attempt, 1, 5) { bytes, index ->
+                captured = bytes
+                assertEquals(0, index)
+                bytes.decodeToString()
+            }
+            assertEquals(ResultResponse.Ok(2), result.release)
+            assertEquals("%PDF-new", result.rendered)
+            assertEquals(0, result.index)
+            assertTrue(assertNotNull(captured).all { it == 0.toByte() })
+            assertEquals(1, downloads)
+        } finally { api.close() }
+    }
+
+    @Test fun revokedOrContinuouslyChangingResultNeverRenders() = runTest {
+        for (revoked in listOf(true, false)) {
+            var checks = 0
+            val api = client(MockEngine { req ->
+                assertTrue(req.url.encodedPath.endsWith("ksol_my_released_result_version"))
+                checks++
+                respond(if (revoked) "null" else (checks + 1).toString())
+            })
+            try {
+                val result = api.previewPage<String>(attempt, 1, 4) { _, _ -> fail("Unexpected preview") }
+                assertNull(result.rendered)
+                assertEquals(0, result.index)
+                assertEquals(if (revoked) 2 else 4, checks)
+            } finally { api.close() }
+        }
+    }
 }
