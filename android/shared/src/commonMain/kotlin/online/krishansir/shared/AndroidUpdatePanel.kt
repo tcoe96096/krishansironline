@@ -120,7 +120,7 @@ internal class AndroidUpdates(val installedCode: Int, private val client: HttpCl
 }
 
 @Composable
-internal fun rememberAndroidUpdates(installedCode: Int?, transfer: AndroidApkTransfer?): AndroidUpdates? {
+internal fun rememberAndroidUpdates(installedCode: Int?, transfer: AndroidApkTransfer?, foreground: Boolean): AndroidUpdates? {
     if (installedCode == null) return null
     val client = remember(installedCode) { HttpClient {
         expectSuccess = false
@@ -129,14 +129,15 @@ internal fun rememberAndroidUpdates(installedCode: Int?, transfer: AndroidApkTra
     } }
     val updates = remember(installedCode, client, transfer) { AndroidUpdates(installedCode, client, transfer) }
     DisposableEffect(client) { onDispose { client.close() } }
-    LaunchedEffect(updates) {
+    LaunchedEffect(updates, foreground) {
+        if (!foreground) return@LaunchedEffect
         while (true) {
             updates.check()
             delay(30 * 60 * 1000L)
         }
     }
-    LaunchedEffect(updates, updates.available?.code) {
-        if (updates.available != null) while (true) {
+    LaunchedEffect(updates, updates.available?.code, foreground) {
+        if (foreground && updates.available != null) while (true) {
             updates.prepare()
             delay(4000)
         }
@@ -178,7 +179,7 @@ internal fun AndroidUpdatePanel(updates: AndroidUpdates) {
             Text("App updates", style = MaterialTheme.typography.titleLarge)
             Text("Installed build: ${updates.installedCode}", style = MaterialTheme.typography.bodySmall)
             Text(updates.status, style = MaterialTheme.typography.bodyMedium)
-            Text("Auto-download on unmetered Wi-Fi. Mobile data requires your permission.", style = MaterialTheme.typography.bodySmall)
+            Text("Checks on app open and return. Auto-download on unmetered Wi-Fi. Mobile data and Android installation require your permission.", style = MaterialTheme.typography.bodySmall)
             Button(enabled = !updates.busy, modifier = Modifier.fillMaxWidth(), onClick = {
                 openFailed = false
                 scope.launch { updates.check(); updates.prepare() }

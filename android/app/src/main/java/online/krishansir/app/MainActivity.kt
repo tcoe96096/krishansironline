@@ -11,6 +11,17 @@ import online.krishansir.shared.KsolApp
 
 class MainActivity : ComponentActivity() {
     private var classroomSplash: ClassroomSplashView? = null
+    private var updateForeground by mutableStateOf(false)
+
+    override fun onStart() {
+        super.onStart()
+        updateForeground = true
+    }
+
+    override fun onStop() {
+        updateForeground = false
+        super.onStop()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,7 +38,7 @@ class MainActivity : ComponentActivity() {
             var canNavigateBack by remember { mutableStateOf(false) }
             var backRequest by remember { mutableIntStateOf(0) }
             BackHandler(enabled = canNavigateBack) { backRequest++ }
-            KsolApp(onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion, androidApkTransfer = updater, studentVault = studentVault, startupReady = StartupReadyListener { splash?.finish() })
+            KsolApp(onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion, androidApkTransfer = updater, androidUpdateForeground = updateForeground, studentVault = studentVault, startupReady = StartupReadyListener { splash?.finish() })
         }
         if (splash != null) addContentView(splash, ViewGroup.LayoutParams(-1, -1))
     }

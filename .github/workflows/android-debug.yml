@@ -78,11 +78,20 @@ jobs:
         run: |
           command -v sdkmanager
           sdkmanager --version
+      - name: Assign increasing Android build version
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_RUN_NUMBER" =~ ^[1-9][0-9]{0,8}$ ]]
+          code=$((GITHUB_RUN_NUMBER + 2))
+          (( code > 2 && code < 1000000000 ))
+          echo "KSOL_DEBUG_VERSION_CODE=$code" >> "$GITHUB_ENV"
+          echo "Android debug versionCode=$code (same source on retry)"
       - name: Build identifiable Android debug package
         shell: bash
         run: |
           set -euo pipefail
-          args=(-p android :app:assembleDebug :app:lintDebug :shared:testDebugUnitTest "-PksolVersionName=0.2.0-debug-${GITHUB_SHA:0:12}-$GITHUB_RUN_ATTEMPT" --no-daemon)
+          args=(-p android :app:assembleDebug :app:lintDebug :shared:testDebugUnitTest "-PksolVersionCode=$KSOL_DEBUG_VERSION_CODE" "-PksolVersionName=0.2.0-debug-${GITHUB_SHA:0:12}-$GITHUB_RUN_ATTEMPT" --no-daemon)
           log="$RUNNER_TEMP/ksol-gradle-build.log"
           if gradle "${args[@]}" 2>&1 | tee "$log"; then
             exit 0
@@ -107,14 +116,17 @@ jobs:
           apk=android/app/build/outputs/apk/debug/app-debug.apk
           python3 scripts/verify_mobile_apk_branding.py "$apk"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/ksol-badging.txt"
-          grep -F "package: name='online.krishansir.app' versionCode='2' versionName='0.2.0-debug-${GITHUB_SHA:0:12}-$GITHUB_RUN_ATTEMPT'" "$RUNNER_TEMP/ksol-badging.txt"
-          printf 'commit=%s\nrun=%s\nattempt=%s\nversion=0.2.0-debug-%s-%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${GITHUB_SHA:0:12}" "$GITHUB_RUN_ATTEMPT" > android/app/build/outputs/apk/debug/KSOL-build.txt
+          grep -F "package: name='online.krishansir.app' versionCode='$KSOL_DEBUG_VERSION_CODE' versionName='0.2.0-debug-${GITHUB_SHA:0:12}-$GITHUB_RUN_ATTEMPT'" "$RUNNER_TEMP/ksol-badging.txt"
+          cert=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$apk" | awk '/Signer #1 certificate SHA-256 digest:/ {print $NF}')
+          [[ "$cert" =~ ^[a-fA-F0-9]{64}$ ]]
+          printf 'commit=%s\nrun=%s\nattempt=%s\nversion=0.2.0-debug-%s-%s\nversion_code=%s\nsigner_sha256=%s\nchannel=debug-not-a-published-update\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${GITHUB_SHA:0:12}" "$GITHUB_RUN_ATTEMPT" "$KSOL_DEBUG_VERSION_CODE" "$cert" > android/app/build/outputs/apk/debug/KSOL-build.txt
+          echo "::notice::Debug APK is not a stable signed update; use the owner-approved signed device-test channel for upgrade testing."
       - name: Package clearly identified Android download
         id: android_package
         shell: bash
         run: |
           set -euo pipefail
-          name="KSOL-Android-$(date -u +%F)-Build-${GITHUB_SHA:0:7}-Run-${GITHUB_RUN_ID}-Attempt-${GITHUB_RUN_ATTEMPT}"
+          name="KSOL-Android-Debug-v${KSOL_DEBUG_VERSION_CODE}-$(date -u +%F)-Build-${GITHUB_SHA:0:7}-Run-${GITHUB_RUN_ID}-Attempt-${GITHUB_RUN_ATTEMPT}"
           mkdir -p android/build/identified-download
           cp android/app/build/outputs/apk/debug/app-debug.apk "android/build/identified-download/$name.apk"
           cp android/app/build/outputs/apk/debug/KSOL-build.txt android/build/identified-download/
