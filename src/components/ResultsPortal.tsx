@@ -7,6 +7,7 @@ import { GraduationCap, ShieldCheck, Clock, RefreshCw, Award } from 'lucide-reac
 import { isResumableAttempt } from '../services/testAttemptStatus';
 import { publicHref } from '../data/publicInfo';
 import { StudentResultPdfDownload } from './StudentResultPdfDownload';
+import { PrivateQrReport } from './PrivateQrReport';
 import { FixedArtworkResultCard } from './FixedArtworkResultCard';
 
 /**
@@ -97,6 +98,8 @@ export const ResultsPortal: React.FC = () => {
     ? new Date(value).toLocaleString(isEnglish ? 'en-IN' : 'hi-IN', { dateStyle: 'medium', timeStyle: 'short' })
     : (isEnglish ? 'Not submitted' : 'जमा नहीं हुआ');
 
+  const qrToken=/^#report-([a-f0-9]{64})$/.exec(window.location.hash)?.[1];
+  if(qrToken)return <PrivateQrReport token={qrToken}/>;
   return (
     <section id="results" className="py-14 bg-white border-b border-slate-200/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
