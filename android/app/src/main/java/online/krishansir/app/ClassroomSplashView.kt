@@ -27,13 +27,12 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 
-/** Local-only native video. Missing or broken media leaves the approved logo visible. */
+/** Local-only native video, without a separate static logo screen. */
 internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
     private val bg = Color.rgb(215, 201, 220)
     private val purple = Color.rgb(76, 17, 126)
     private val orange = Color.rgb(196, 71, 8)
     private val video = TextureView(context)
-    private val logo = ImageView(context)
     private val motion = ImageView(context)
     private var animatedBackup: AnimatedImageDrawable? = null
     private var backupActive = false
@@ -42,7 +41,6 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
     private val mainHandler = Handler(Looper.getMainLooper())
     private val decodeDeadline = Runnable {
         Log.w("KSOLStartup", "Animated backup decode timed out")
-        logo.visibility = View.VISIBLE
         markVideoDone()
     }
     private val progress = ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal)
@@ -70,19 +68,15 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
         }
         val artwork = FrameLayout(context)
         addView(artwork, LayoutParams(-1, 0, 1f))
-        val id = resources.getIdentifier("ksol_approved_logo", "drawable", context.packageName)
-        if (id != 0) logo.setImageResource(id)
-        logo.scaleType = ImageView.ScaleType.FIT_CENTER
-        artwork.addView(logo, FrameLayout.LayoutParams(dp(230), dp(230), Gravity.CENTER))
         // Compile-time resource reference: packaging must include the actual clip.
         val resource = R.raw.ksol_classroom_intro
         if (resource != 0) {
-            video.alpha = 1f
+            video.isOpaque = false
+            video.alpha = 0f
             artwork.addView(video, FrameLayout.LayoutParams(-1, -1))
             motion.scaleType = ImageView.ScaleType.FIT_CENTER
             motion.visibility = View.INVISIBLE
             artwork.addView(motion, FrameLayout.LayoutParams(-1, -1))
-            logo.bringToFront()
             video.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
                 override fun onSurfaceTextureAvailable(texture: SurfaceTexture, width: Int, height: Int) {
                     if (finished || finishing || videoDone || backupActive) return
@@ -180,7 +174,6 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
         renderedFrame = true
         removeCallbacks(firstFrameDeadline)
         video.alpha = 1f
-        logo.visibility = View.INVISIBLE
         Log.i("KSOLStartup", "MP4 first frame")
     }
 
@@ -202,8 +195,7 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
             startAnimatedBackup()
             return
         }
-        Log.w("KSOLStartup", "Animated backup unavailable; using launcher")
-        logo.visibility = View.VISIBLE
+        Log.w("KSOLStartup", "Animated backup unavailable; continuing without a static logo")
         markVideoDone()
     }
 
@@ -226,7 +218,6 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
                         onSuccess = { attachAnimatedBackup(it) },
                         onFailure = {
                             Log.w("KSOLStartup", "Animated backup decode failed", it)
-                            logo.visibility = View.VISIBLE
                             markVideoDone()
                         }
                     )
@@ -248,7 +239,6 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
             })
             motion.setImageDrawable(drawable)
             motion.visibility = View.VISIBLE
-            logo.visibility = View.INVISIBLE
             drawable.start()
             Log.i("KSOLStartup", "Animated backup started")
             postDelayed(backupDeadline, 12000L)
@@ -256,7 +246,6 @@ internal class ClassroomSplashView(context: Context) : LinearLayout(context) {
             Log.w("KSOLStartup", "Animated backup start failed", e)
             stopAnimatedBackup()
             motion.visibility = View.INVISIBLE
-            logo.visibility = View.VISIBLE
             markVideoDone()
         }
     }

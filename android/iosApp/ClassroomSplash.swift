@@ -91,7 +91,6 @@ private struct ClassroomVideo: UIViewRepresentable {
 
 private final class ClassroomPlayerView: UIView {
     private let playerLayer = AVPlayerLayer()
-    private let logo = UIImageView()
     private var player: AVPlayer?
     private var observer: NSKeyValueObservation?
     private var readyObserver: NSKeyValueObservation?
@@ -103,11 +102,6 @@ private final class ClassroomPlayerView: UIView {
         self.onFinished = onFinished
         super.init(frame: .zero)
         backgroundColor = UIColor(red: 215/255, green: 201/255, blue: 220/255, alpha: 1)
-        logo.contentMode = .scaleAspectFit
-        if let url = Bundle.main.url(forResource: "ksol_classroom_logo", withExtension: "png") {
-            logo.image = UIImage(contentsOfFile: url.path)
-        }
-        addSubview(logo)
         guard let url = Bundle.main.url(forResource: "ksol_classroom_intro", withExtension: "mp4") else {
             DispatchQueue.main.async { [weak self] in self?.endPlayback(failed: true) }
             return
@@ -126,7 +120,6 @@ private final class ClassroomPlayerView: UIView {
                 self.renderedFrame = true
                 startupLog.notice("Startup video first frame ready")
                 self.playerLayer.opacity = 1
-                self.logo.isHidden = true
             }
         }
         observer = p.currentItem?.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
@@ -137,7 +130,7 @@ private final class ClassroomPlayerView: UIView {
             self.endPlayback(failed: !self.renderedFrame)
         }
         // Cold simulator decoder initialization can exceed four seconds.
-        // Keep the original logo visible until the first actual video frame.
+        // Use only the matching background until the first actual video frame.
         DispatchQueue.main.asyncAfter(deadline: .now() + 12) { [weak self] in
             guard let self = self, !self.renderedFrame, !self.ended else { return }
             self.endPlayback(failed: true)
@@ -148,8 +141,6 @@ private final class ClassroomPlayerView: UIView {
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
     override func layoutSubviews() {
         super.layoutSubviews()
-        let size = min(bounds.width * 0.68, bounds.height * 0.6, 260)
-        logo.frame = CGRect(x: (bounds.width-size)/2, y: (bounds.height-size)/2, width: size, height: size)
         playerLayer.frame = bounds
     }
     private func endPlayback(failed: Bool) {
@@ -157,7 +148,7 @@ private final class ClassroomPlayerView: UIView {
         ended = true
         if failed {
             startupLog.warning("Startup video fallback activated")
-            stop(); logo.isHidden = false
+            stop()
         } else {
             startupLog.notice("Startup video played to end")
         }

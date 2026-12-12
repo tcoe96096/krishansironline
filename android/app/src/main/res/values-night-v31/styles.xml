@@ -1,7 +1,7 @@
 <resources>
     <style name="Theme.KSOL" parent="@android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">#121212</item>
-        <item name="android:windowSplashScreenBackground">#121212</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ksol_approved_logo</item>
+        <item name="android:windowBackground">#D7C9DC</item>
+        <item name="android:windowSplashScreenBackground">#D7C9DC</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ksol_empty_launch_icon</item>
     </style>
 </resources>

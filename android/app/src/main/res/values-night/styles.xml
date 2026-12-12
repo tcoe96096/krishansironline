@@ -1,5 +1,5 @@
 <resources>
     <style name="Theme.KSOL" parent="@android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">#121212</item>
+        <item name="android:windowBackground">#D7C9DC</item>
     </style>
 </resources>
