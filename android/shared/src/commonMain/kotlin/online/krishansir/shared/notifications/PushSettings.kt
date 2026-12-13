@@ -7,6 +7,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import online.krishansir.shared.ksolText
+import online.krishansir.shared.FeedCheck
+import online.krishansir.shared.PublicUpdateFeed
 
 interface BackgroundNoticeControl {
     fun topics(): Set<String>
@@ -103,6 +105,9 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
                         syncStatus()
                     }
                 }
+                key(selected, foreground) {
+                    if (foreground) PublicFeedCheck(selected, labels, !waiting)
+                }
                 if (selected.size == 1) Text(ksolText("Use the background switch above to stop all checks.",
                     "सभी जाँच रोकने के लिए ऊपर का बैकग्राउंड स्विच बंद करें।"), style = MaterialTheme.typography.labelSmall)
                 if (optedIn && !ready) {
@@ -129,6 +134,48 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
         }
     }
 }
+@Composable
+private fun PublicFeedCheck(selected: Set<String>, labels: Map<String, String>, enabled: Boolean) {
+    var request by remember { mutableStateOf(0) }
+    var checking by remember { mutableStateOf(false) }
+    var report by remember { mutableStateOf<Map<String, FeedCheck>>(emptyMap()) }
+    LaunchedEffect(request) {
+        if (request == 0) return@LaunchedEffect
+        try {
+            report = PublicUpdateFeed.checkSummary(selected, PublicUpdateFeed.refreshPublic(selected))
+        } finally {
+            checking = false
+        }
+    }
+    OutlinedButton(enabled = enabled && !checking && PublicUpdateFeed.valid(selected), onClick = {
+        if (!checking) {
+            checking = true
+            report = emptyMap()
+            request++
+        }
+    }) {
+        Text(if (checking) ksolText("Checking feeds…", "जाँच जारी है…")
+            else ksolText("Check selected feeds now", "चुनी हुई फ़ीड अभी जाँचें"))
+    }
+    if (report.isNotEmpty()) {
+        for ((topic, label) in labels) {
+            val status = report[topic] ?: continue
+            val detail = when (status) {
+                FeedCheck.Unavailable -> ksolText("Could not verify", "पुष्टि नहीं हुई")
+                FeedCheck.Connected -> ksolText("Connected", "उपलब्ध")
+                is FeedCheck.Archive -> ksolText("Latest month", "नवीनतम महीना") + " " + status.month +
+                    " · " + status.count + ksolText(" articles", " लेख")
+            }
+            Text(label + " · " + detail, style = MaterialTheme.typography.bodyMedium,
+                color = if (status == FeedCheck.Unavailable) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurface)
+        }
+        Text(ksolText("This checks public feeds only. It does not send alerts or change scheduled checks.",
+            "यह केवल सार्वजनिक फ़ीड की जाँच है। इससे अलर्ट नहीं भेजे जाते और तय जाँच नहीं बदलती।"),
+            style = MaterialTheme.typography.bodySmall)
+    }
+}
+
 @Composable
 private fun PreferenceSwitch(label: String, checked: Boolean, enabled: Boolean, change: (Boolean)->Unit) {
     Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically) {

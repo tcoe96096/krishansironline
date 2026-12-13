@@ -5,6 +5,12 @@ import kotlinx.coroutines.*
 import online.krishansir.shared.catalog.CurrentAffairsClient
 import online.krishansir.shared.catalog.NewsIndex
 
+internal sealed interface FeedCheck {
+    data object Unavailable : FeedCheck
+    data object Connected : FeedCheck
+    data class Archive(val month: String, val count: Int) : FeedCheck
+}
+
 /** Public catalogue only. No account or student token is opened by this job. */
 object PublicUpdateFeed {
     val defaultTopics: Set<String> = setOf("tests", "study", "notices")
@@ -27,6 +33,22 @@ object PublicUpdateFeed {
 
     fun complete(selection: Set<String>, received: Set<String>) =
         valid(selection) && received == selection
+
+    // Read-only diagnostics. Never consume unseen items or update scheduled job history.
+    internal fun checkSummary(selection: Set<String>, feed: Map<String, List<String>>): Map<String, FeedCheck> {
+        if (!valid(selection)) return emptyMap()
+        return selection.associateWith { topic ->
+            val items = feed[topic] ?: return@associateWith FeedCheck.Unavailable
+            if (topic != "current_affairs") return@associateWith FeedCheck.Connected
+            val marker = items.singleOrNull() ?: return@associateWith FeedCheck.Unavailable
+            if (!Regex("[0-9]{4}-(0[1-9]|1[0-2]):[0-9]{5}").matches(marker)) {
+                return@associateWith FeedCheck.Unavailable
+            }
+            val count = marker.substringAfter(':').toInt()
+            if (count in 1..20000) FeedCheck.Archive(marker.substringBefore(':'), count)
+            else FeedCheck.Unavailable
+        }
+    }
 
     // Do not let network exceptions escape the native background callback.
     suspend fun refreshPublic(selection: Set<String>): Map<String,List<String>> = try {
