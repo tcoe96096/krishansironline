@@ -12,11 +12,15 @@ export const googleStudentEnabled=import.meta.env.VITE_GOOGLE_STUDENT_REGISTRATI
 const indiaStates=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
 const callbackKey='ksol.student-google.callback';
 const passwordOwnerKey='ksol.student-google.password-owner';
+const onboardingPasswordKey='ksol.student-google.onboarding-password';
+export function studentPasswordOnboardingPending(owner?:string){
+  try{return !!owner&&sessionStorage.getItem(onboardingPasswordKey)===owner;}catch{return false;}
+}
 export function studentGoogleCallbackPending(){
   try{return googleStudentEnabled&&sessionStorage.getItem(callbackKey)==='1';}catch{return false;}
 }
 export function clearStudentGoogleCallback(){
-  try{sessionStorage.removeItem(callbackKey);sessionStorage.removeItem(passwordOwnerKey);}catch{}
+  try{sessionStorage.removeItem(callbackKey);sessionStorage.removeItem(passwordOwnerKey);sessionStorage.removeItem(onboardingPasswordKey);}catch{}
 }
 export async function startStudentGoogle(passwordOwner?:string){
   if(!googleStudentEnabled)throw new Error('Google student registration is not enabled');
@@ -168,6 +172,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
         ? await client.rpc('ksol_register_google_learner_region',{p_name:name.trim(),p_category:category,p_class:category==='school'?grade:null,p_roll:category==='school'?roll.trim():null,p_school:category==='school'?school.trim():null,p_exams:category==='competitive'?exams:[],p_board:board.trim()||null,p_course:course.trim()||null,p_institution:institution.trim()||null,p_interest:interest.trim()||null,p_consent:acceptedTerms,p_mobile:'+91'+mobile,p_contact_kind:contactKind,p_whatsapp_consent:whatsappConsent,p_adult_authorized:authorizedContact,p_state:state||null,p_district:district.trim()||null})
         : await client.rpc('ksol_register_google_student',{p_name:name.trim(),p_class:grade,p_roll:roll.trim(),p_school:school.trim(),p_consent:consent});
       if(failure)throw failure;
+      try{sessionStorage.setItem(onboardingPasswordKey,user.id);}catch{}
       setNewlyRegistered(true);await refreshProfile();
     }catch{setError(en?'Registration could not be completed. Please contact support.':'पंजीकरण पूरा नहीं हो सका। कृपया सहायता से संपर्क करें।');}
     finally{setBusy(false);}
@@ -179,11 +184,12 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const finish=()=>{clearStudentGoogleCallback();onDone();};
   if(passwordOwner&&passwordOwner!==user.id)return <div className="space-y-3"><p role="alert">{en?'You signed in to a different account. No password was changed. Sign out and use the original Google account.':'आपने अलग खाते से लॉगिन किया है। कोई पासवर्ड नहीं बदला गया। लॉगआउट करके मूल Google खाते से लॉगिन करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
   const passwordStatus=passwordCheck?.owner===user.id?passwordCheck.status:null;
+  const onboardingRequired=newlyRegistered||studentPasswordOnboardingPending(user.id);
   if(eligible&&!isAdmin&&hasGooglePasswordEmail(user)){
     if(!passwordStatus)return <p role="status">{en?'Checking website password status…':'वेबसाइट पासवर्ड की स्थिति जाँची जा रही है…'}</p>;
-    if(passwordStatus==='error'||passwordStatus==='unavailable'||passwordStatus==='legacy_login')return <div className="space-y-3"><p role="alert">{en?'Password status could not be confirmed. Retry or continue using Google.':'पासवर्ड की स्थिति की पुष्टि नहीं हुई। दोबारा प्रयास करें या Google से आगे बढ़ें।'}</p><button type="button" onClick={()=>setPasswordRetry(x=>x+1)} className="rounded-lg bg-teal-800 p-3 font-bold text-white">{en?'Retry':'दोबारा प्रयास करें'}</button><button type="button" onClick={finish} className="rounded-lg border p-3">{en?'Continue with Google':'Google से आगे बढ़ें'}</button></div>;
+    if(passwordStatus==='error'||passwordStatus==='unavailable'||passwordStatus==='legacy_login')return <div className="space-y-3"><p role="alert">{en?'Password status could not be confirmed. Retry or continue using Google.':'पासवर्ड की स्थिति की पुष्टि नहीं हुई। दोबारा प्रयास करें या Google से आगे बढ़ें।'}</p><button type="button" onClick={()=>setPasswordRetry(x=>x+1)} className="rounded-lg bg-teal-800 p-3 font-bold text-white">{en?'Retry':'दोबारा प्रयास करें'}</button><button type="button" onClick={onboardingRequired?()=>{clearStudentGoogleCallback();void signOut();}:finish} className="rounded-lg border p-3">{onboardingRequired?(en?'Sign out':'लॉगआउट'):(en?'Continue with Google':'Google से आगे बढ़ें')}</button></div>;
     if(passwordStatus==='password_ready'&&!passwordOwner)return <div className="space-y-3"><p className="rounded-lg bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{en?'Your website password is already set.':'आपका वेबसाइट पासवर्ड पहले से बना हुआ है।'}</p><button type="button" onClick={finish} className="w-full rounded-lg bg-teal-800 p-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></div>;
-    return <GooglePasswordSetup key={user.id} en={en} owner={user.id} email={user.email!} required={newlyRegistered&&passwordStatus==='password_required'} initiallyOpen={true} onDone={finish}/>;
+    return <GooglePasswordSetup key={user.id} en={en} owner={user.id} email={user.email!} required={onboardingRequired&&passwordStatus==='password_required'} initiallyOpen={true} onDone={finish}/>;
   }
   if(eligible&&!isAdmin)return <div className="space-y-3"><p className="text-sm text-slate-600">{en?'Your linked Google address differs from your account login email. Keep using your existing sign-in method; contact support if you need to change it.':'आपके Google ईमेल और खाते के लॉगिन ईमेल में अंतर है। अपना मौजूदा लॉगिन उपयोग करें; बदलाव के लिए सहायता से संपर्क करें।'}</p><button type="button" onClick={finish} className="rounded-lg bg-teal-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></div>;
   if(profile||isAdmin||!verifiedGoogle)return <div className="space-y-3"><p role="alert">{en?'This account is not eligible for new student registration. Use the appropriate portal or contact support.':'यह खाता नए विद्यार्थी पंजीकरण के लिए पात्र नहीं है। संबंधित पोर्टल या सहायता से संपर्क करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
