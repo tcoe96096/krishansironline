@@ -16,6 +16,44 @@ import {StudentCompleteTestReview} from './StudentCompleteTestReview';
 import { StudentMockTestSeries } from './StudentMockTestSeries';
 import { getMyBookmarks, saveBookmark } from '../services/proLearningService';
 
+function RegistrationContactSettings({owner,school,en}:{owner:string;school:boolean;en:boolean}){
+  const [status,setStatus]=useState<{masked_mobile:string;contact_kind:string}|null>(null);
+  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(false),[retry,setRetry]=useState(0);
+  const [mobile,setMobile]=useState(''),[kind,setKind]=useState<'guardian'|'adult_self'|''>(school?'guardian':''),[authorized,setAuthorized]=useState(false);
+  useEffect(()=>{
+    let current=true;setLoading(true);setError(false);
+    void (async()=>{try{
+      const {data,error}=await requireSupabase().rpc('ksol_registration_contact_status',{p_student_id:owner});
+      if(error||!Array.isArray(data))throw Error('Contact status unavailable');
+      if(current)setStatus(data[0]||null);
+    }catch{if(current)setError(true);}finally{if(current)setLoading(false);}})();
+    return()=>{current=false;};
+  },[owner,retry]);
+  async function save(e:React.FormEvent){
+    e.preventDefault();
+    if(busy||loading||error||status||!authorized||!kind||!/^[6-9][0-9]{9}$/.test(mobile)||(school&&kind!=='guardian'))return;
+    setBusy(true);
+    try{
+      const client=requireSupabase();
+      const {data:userData,error:userError}=await client.auth.getUser();
+      if(userError||userData.user?.id!==owner)throw Error('Account changed');
+      const {error}=await client.rpc('ksol_complete_my_registration_contact',{p_mobile:'+91'+mobile,p_kind:kind,p_authorized:true});
+      if(error)throw error;
+      setMobile('');setAuthorized(false);setRetry(x=>x+1);
+    }catch{setError(true);}finally{setBusy(false);}
+  }
+  return <section className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
+    <h5 className="font-bold text-slate-900">{en?'Educational contact':'शैक्षणिक संपर्क'}</h5>
+    {loading?<p role="status" className="text-xs">{en?'Checking contact…':'संपर्क की जाँच…'}</p>:error?<div><p role="alert" className="text-xs text-rose-700">{en?'Could not confirm contact.':'संपर्क की पुष्टि नहीं हुई।'}</p><button type="button" className="rounded-lg border px-3 py-2 text-sm" onClick={()=>setRetry(x=>x+1)}>{en?'Retry':'फिर प्रयास करें'}</button></div>:status?<p className="text-sm text-slate-600">{status.masked_mobile} · {status.contact_kind==='guardian'?(en?'Guardian':'अभिभावक'):(en?'Adult learner':'वयस्क विद्यार्थी')}</p>:<form onSubmit={save} className="space-y-2">
+      <p className="text-xs text-slate-600">{en?'An authorized adult may add their own contact number. Do not enter a child’s number. WhatsApp consent is separate.':'अधिकृत वयस्क अपना संपर्क नंबर दर्ज करें। बच्चे का नंबर न दें। WhatsApp सहमति अलग है।'}</p>
+      <label className="block text-sm">{en?'Contact owner':'संपर्क स्वामी'}<select value={kind} disabled={busy||school} onChange={e=>{setKind(e.target.value as typeof kind);setAuthorized(false);}} className="mt-1 block w-full rounded-lg border p-2"><option value="">{en?'Choose':'चुनें'}</option><option value="guardian">{en?'Parent / guardian':'अभिभावक'}</option>{!school&&<option value="adult_self">{en?'My number (18+)':'मेरा नंबर (18+)'}</option>}</select></label>
+      <label className="block text-sm">{en?'Adult mobile (+91)':'वयस्क मोबाइल (+91)'}<input required type="tel" inputMode="numeric" maxLength={10} autoComplete="off" disabled={busy} value={mobile} onChange={e=>{setMobile(e.target.value.replace(/\D/g,'').slice(0,10));setAuthorized(false);}} className="mt-1 block w-full rounded-lg border p-2"/></label>
+      <label className="flex items-start gap-2 text-sm"><input type="checkbox" disabled={busy} checked={authorized} onChange={e=>setAuthorized(e.target.checked)}/>{en?'I am the authorized adult owner and agree to provide this number for educational contact.':'मैं अधिकृत वयस्क नंबर स्वामी हूँ और शैक्षणिक संपर्क के लिए नंबर देने पर सहमत हूँ।'}</label>
+      <button type="submit" disabled={busy||!authorized||!kind||!/^[6-9][0-9]{9}$/.test(mobile)} className="rounded-lg bg-teal-800 px-3 py-2 text-sm font-bold text-white disabled:opacity-50">{busy?(en?'Saving…':'सेव हो रहा है…'):(en?'Save contact':'संपर्क सेव करें')}</button>
+    </form>}
+  </section>;
+}
+
 const studentThemes = [
   {name:'Aurora Spectrum',nav:'#172554',end:'#3730a3',accent:'#4338ca',second:'#0e7490',hot:'#c2410c',surface:'#f3f5ff',wash:'#e0e7ff'},
   {name:'Solar Flare',nav:'#701a35',end:'#9a3412',accent:'#be123c',second:'#b45309',hot:'#9a3412',surface:'#fff7f2',wash:'#ffe4e6'},
@@ -699,6 +737,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
         <button type="button" disabled={passwordSetupBusy} onClick={()=>void openPasswordSetup()} className="rounded-lg bg-teal-800 px-3 py-2 text-sm font-bold text-white disabled:opacity-50">{passwordSetupBusy?(en?'Opening Google…':'Google खुल रहा है…'):(en?'Set or change website password':'वेबसाइट पासवर्ड बनाएँ या बदलें')}</button>
         {passwordSetupError&&<p role="alert" className="text-xs text-rose-700">{passwordSetupError}</p>}
       </section>}
+      {!isAdmin&&user&&profile?.user_id===user.id&&profile.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&<RegistrationContactSettings key={user.id} owner={user.id} school={!profile.learner_type||profile.learner_type==='school'} en={en}/>}
       {!contact&&!consentPrompt&&!contactMessage&&<div className="rounded-xl border border-slate-200 bg-white p-3"><h5 className="text-sm font-semibold text-slate-900">{language==='en'?'WhatsApp update preferences':'WhatsApp अपडेट की सहमति'}</h5><p className="mt-1 text-xs text-slate-600">{language==='en'?'No active WhatsApp preference is shown. Educational contact settings are separate.':'कोई सक्रिय WhatsApp सहमति प्रदर्शित नहीं है। शैक्षणिक संपर्क अलग है।'}</p></div>}
     {consentPrompt&&!contact&&<section className="space-y-3 rounded-xl border border-emerald-200 bg-[#effcf3] p-4" aria-label={language==='en'?'Optional WhatsApp updates':'वैकल्पिक WhatsApp अपडेट'}>
       <div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#128c7e] text-white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" className="h-7 w-7"><path d="M4 20l1.1-4.1A8.8 8.8 0 1 1 8.2 19L4 20Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M8.2 7.9c.3-.3.8-.2 1 .2l1 2.1c.1.3 0 .5-.5 1 .7 1.4 1.6 2.3 3.2 2.9.4-.5.7-.9 1-.8l2.1 1c.4.2.4.6.2 1-.6 1.1-1.5 1.3-2.6 1-3.4-1-6.2-3.8-6.4-6.6 0-.8.3-1.4 1-1.8Z" fill="currentColor"/></svg></span><div><h4 className="font-bold text-[#075e36]">{language==='en'?'WhatsApp Study Group Updates':'WhatsApp अध्ययन समूह अपडेट'}</h4><p className="text-xs text-slate-700">{language==='en'?'Optional. Your Google verification and access are unchanged.':'वैकल्पिक। Google सत्यापन और डैशबोर्ड की सुविधा यथावत है।'}</p></div></div>
