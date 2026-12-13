@@ -224,6 +224,37 @@ class StudentSessionControllerTest {
         } finally { client.close() }
     }
 
+    @Test fun periodicRenewalPreservesAnOpenExamHandleAndRotatesTheVault() = runTest {
+        val store=FixtureStore()
+        var unavailable=false
+        var logouts=0
+        val client=StudentAuthClient(config,MockEngine { request ->
+            when(request.url.encodedPath){
+                "/auth/v1/token" -> if(request.url.parameters["grant_type"]=="refresh_token")
+                    respond("""{"access_token":"restored","refresh_token":"rotated","expires_in":3600,"user":{"id":"$id"}}""")
+                    else respond("""{"access_token":"fixture","refresh_token":"initial","expires_in":120,"user":{"id":"$id"}}""")
+                "/auth/v1/user" -> if(unavailable) respond("",HttpStatusCode.ServiceUnavailable) else respond("""{"id":"$id"}""")
+                "/rest/v1/student_profiles" -> respond("""[{"user_id":"$id","approval_status":"approved","account_status":"active","deleted_at":null}]""")
+                "/auth/v1/logout" -> {logouts++;respond("",HttpStatusCode.NoContent)}
+                else -> error("Unexpected request")
+            }
+        })
+        try{
+            val controller=StudentSessionController(client,refreshStore=store)
+            controller.signIn("9876543210","fixture")
+            val old=assertNotNull(controller.verifiedSession())
+            assertTrue(controller.refreshIfCurrent(old))
+            assertTrue(old === controller.verifiedSession())
+            assertEquals("restored",old.accessToken)
+            assertEquals("rotated",store.credential?.token)
+            assertFalse(old.renewalDue())
+            assertEquals(0,logouts)
+            assertTrue(controller.signOut())
+            assertTrue(old.isExpired())
+            assertFalse(controller.refreshIfCurrent(old))
+        } finally { client.close() }
+    }
+
     @Test fun temporaryRevalidationOutageBlocksAccessButAllowsExplicitSecureRestore() = runTest {
         val store=FixtureStore()
         var unavailable=false

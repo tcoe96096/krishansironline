@@ -193,7 +193,27 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
 
     private suspend fun revalidateLocked(current: VerifiedStudentSession): Boolean {
         return try {
-            when(auth.revalidateStatus(current)) {
+            val stored = current.refreshCredential
+            val vault = refreshStore
+            val status = if (vault != null && stored != null && current.renewalDue()) {
+                when (val rotated = auth.restore(stored)) {
+                    is StudentSignInResult.Verified -> {
+                        val next = rotated.session
+                        try {
+                            check(next.userId == current.userId && !next.isExpired())
+                            vault.write(requireNotNull(next.refreshCredential))
+                            current.adoptVerifiedTokens(next)
+                        } catch (failure: Exception) {
+                            withContext(NonCancellable) { auth.signOut(next) }
+                            throw failure
+                        } finally { next.invalidate() }
+                        StudentRevalidation.Verified
+                    }
+                    StudentSignInResult.Unavailable -> StudentRevalidation.Unavailable
+                    else -> StudentRevalidation.Denied
+                }
+            } else auth.revalidateStatus(current)
+            when(status) {
                 StudentRevalidation.Verified -> if(!current.isExpired()) true else { clearSession();false }
                 StudentRevalidation.Denied -> { clearSession();false }
                 StudentRevalidation.Unavailable -> {

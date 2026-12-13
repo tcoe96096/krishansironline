@@ -26,12 +26,23 @@ internal class MobileAuthConfig(val projectUrl: String, val publishableKey: Stri
 
 internal class VerifiedStudentSession(
     val userId: String,
-    internal val accessToken: String,
-    private val deadline: TimeMark,
-    internal val refreshCredential: StudentRefreshCredential? = null
+    accessToken: String,
+    deadline: TimeMark,
+    refreshCredential: StudentRefreshCredential? = null
 ) {
+    // One identity-stable handle keeps an open exam and its server deadline intact.
+    private class Tokens(val access: String, val deadline: TimeMark, val refresh: StudentRefreshCredential?)
+    private val tokens = MutableStateFlow(Tokens(accessToken, deadline, refreshCredential))
     private val invalidated = MutableStateFlow(false)
-    fun isExpired(): Boolean = invalidated.value || deadline.hasPassedNow()
+    internal val accessToken get() = tokens.value.access
+    internal val refreshCredential get() = tokens.value.refresh
+    fun isExpired(): Boolean = invalidated.value || tokens.value.deadline.hasPassedNow()
+    internal fun renewalDue() = !isExpired() && tokens.value.deadline.elapsedNow() >= (-150).seconds
+    internal fun adoptVerifiedTokens(next: VerifiedStudentSession) {
+        check(!invalidated.value && next.userId == userId && !next.isExpired())
+        check(next.refreshCredential?.userId == userId)
+        tokens.value = next.tokens.value
+    }
     internal fun invalidate() { invalidated.value = true }
     override fun toString(): String = "VerifiedStudentSession(redacted)"
 }

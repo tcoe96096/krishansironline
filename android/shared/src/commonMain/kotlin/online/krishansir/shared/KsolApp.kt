@@ -432,6 +432,19 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     LaunchedEffect(resultAlert) {
         if (resultAlert != null) { kotlinx.coroutines.delay(15000L); resultAlert = null }
     }
+    val tappedTopic by PublicUpdateFeed.pendingTopic.collectAsState()
+    val openTopic: (String) -> Unit = { topic ->
+        PublicUpdateFeed.pendingTopic.compareAndSet(topic, null)
+        when (topic) {
+            "tests" -> { focusedTestId = null; testFilter = "all"; navigate(Destination.TESTS) }
+            "study" -> navigate(Destination.STUDY)
+            "current_affairs" -> navigate(Destination.CURRENT)
+            else -> navigate(Destination.NOTIFICATIONS)
+        }
+    }
+    LaunchedEffect(tappedTopic, page) {
+        if (page == Destination.HOME) tappedTopic?.let { openTopic(it) }
+    }
     val inboxOpen = page == Destination.NOTIFICATIONS
     LaunchedEffect(studentSession, notificationsFactory, noticeAuth, inboxOpen, androidUpdateForeground) {
         alertCount=0
@@ -581,6 +594,18 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             }
                         }
                     }
+                    // Never unmount an open examination or form because an OS alert was tapped.
+                    tappedTopic?.takeIf { page != Destination.HOME }?.let { topic ->
+                        OutlinedCard(Modifier.fillMaxWidth()) {
+                            Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(ksolText("New updates", "नए अपडेट"), Modifier.weight(1f))
+                                TextButton(onClick = { openTopic(topic) }) { Text(ksolText("Open", "खोलें")) }
+                                TextButton(onClick = { PublicUpdateFeed.pendingTopic.compareAndSet(topic, null) }) {
+                                    Text(ksolText("Dismiss", "हटाएँ"))
+                                }
+                            }
+                        }
+                    }
                     if(alertCount>0 && noticeAuth==StudentSessionState.SignedIn && !inboxOpen) {
                         Surface(modifier=Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=4.dp),
                             color=MaterialTheme.colorScheme.primaryContainer,shape=MaterialTheme.shapes.medium) {
@@ -660,7 +685,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                             NativeCapabilityLine(ksolText("Notification inbox","सूचना इनबॉक्स"),notificationsFactory!=null)
                                             NativeCapabilityLine(ksolText("Native file export","फ़ाइल एक्सपोर्ट"),pdfExporter is NativeStudyExporter)
                                             NativeCapabilityLine(ksolText("Google sign-in handoff","Google लॉगिन"),studentBrowser!=null)
-                                            Text(ksolText("Configured does not mean tested with a live account. Google registration and device push remain unavailable.","कॉन्फ़िगर होने का अर्थ वास्तविक खाते से परीक्षण नहीं है। Google पंजीकरण और डिवाइस पुश अभी उपलब्ध नहीं हैं।"),style=MaterialTheme.typography.labelSmall)
+                                            Text(ksolText("Public alerts depend on device settings. Google registration still requires a verified callback.","सार्वजनिक अलर्ट डिवाइस सेटिंग पर निर्भर हैं। Google पंजीकरण के लिए सत्यापित कॉलबैक आवश्यक है।"),style=MaterialTheme.typography.labelSmall)
                                         }
                                     }
                                     Text(ksolText("Appearance", "डिजाइन"), style = MaterialTheme.typography.titleMedium)
@@ -769,6 +794,11 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     CurrentAffairsScreen(currentAffairs, newsPeriod)
                                 } else if (page == Destination.RESULTS) {
                                     ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter,
+                                        resumeTest = if (examFactory == null) null else { id ->
+                                            focusedTestId = id
+                                            testFilter = "all"
+                                            navigate(Destination.TESTS)
+                                        },
                                         focus = resultFocus, showAll = { resultFocus = null }) { requestStudentLogin() }
                                 } else if (page == Destination.NOTIFICATIONS) {
                                     NotificationCenter(studentSession, notificationsFactory, catalog = catalog, pages = studyPages,

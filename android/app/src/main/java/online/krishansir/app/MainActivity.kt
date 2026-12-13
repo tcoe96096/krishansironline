@@ -23,8 +23,20 @@ class MainActivity : ComponentActivity() {
         super.onStop()
     }
 
+    private fun handleUpdate(source: android.content.Intent) {
+        val topic = source.getStringExtra("ksol_public_topic") ?: return
+        source.removeExtra("ksol_public_topic")
+        online.krishansir.shared.PublicUpdateFeed.openTopic(topic)
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        handleUpdate(intent)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) handleUpdate(intent)
         val pdfRasterizer = AndroidPdfRasterizer(applicationContext)
         val pdfExporter = AndroidPdfExporter(this)
         val pushStore = AndroidPushPreferenceStore(this)

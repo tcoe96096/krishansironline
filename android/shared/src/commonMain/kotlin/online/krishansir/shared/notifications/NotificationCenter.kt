@@ -105,7 +105,7 @@ private fun Inbox(api: StudentNotificationClient,openTest:(String)->Unit,openStu
         FilterChip(selected = unreadOnly,onClick = { unreadOnly = !unreadOnly },label = { Text(ksolText("Unread","अपठित")) })
         FilterChip(selected = urgentOnly,onClick = { urgentOnly = !urgentOnly },label = { Text(ksolText("Important / urgent","महत्त्वपूर्ण / आवश्यक")) })
     }
-    Text(ksolText("Inbox refreshes every minute while open. Device push alerts are not active.","ऐप खुला रहने पर सूचनाएँ हर मिनट अपडेट होती हैं। डिवाइस पुश अलर्ट सक्रिय नहीं हैं।"),style = MaterialTheme.typography.labelSmall)
+    Text(ksolText("Inbox refreshes every minute while open. Manage public alerts below.","इनबॉक्स खुला रहने पर हर मिनट अपडेट होता है। सार्वजनिक अलर्ट नीचे सेट करें।"),style = MaterialTheme.typography.labelSmall)
     fun localized(value: Map<String,String>) = value[language]?.takeIf { it.isNotBlank() }
         ?: value.values.firstOrNull { it.isNotBlank() }.orEmpty()
     if(receiptError) Text(ksolText("Read status not confirmed. Reopen to retry.","पढ़ने की स्थिति पुष्ट नहीं हुई। पुनः खोलें।"),color = MaterialTheme.colorScheme.error)

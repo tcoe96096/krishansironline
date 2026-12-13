@@ -22,7 +22,7 @@ struct ComposeRoot: UIViewControllerRepresentable {
 }
 
 /// Device-local switches only. No account identifiers or push tokens are stored.
-final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNoticeControl {
+final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNoticeControl, UNUserNotificationCenterDelegate {
     static let shared = IOSPushPreferenceStore()
     private let identifier = "online.krishansir.app.publicupdates"
     private let defaults = UserDefaults.standard
@@ -33,7 +33,18 @@ final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNot
     private var pending = false
     private var generation = 0
 
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        let request = response.notification.request
+        if request.identifier == identifier && response.actionIdentifier == UNNotificationDefaultActionIdentifier {
+            let topic = request.content.userInfo["topic"] as? String ?? "updates"
+            DispatchQueue.main.async { PublicUpdateFeed.shared.openTopic(topic: topic) }
+        }
+        completionHandler()
+    }
+
     func registerRefresh() {
+        center.delegate = self
         guard !registered else { return }
         registered = BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: .main) { task in
             self.refresh(task)
@@ -151,6 +162,7 @@ final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNot
                               let feed = response, !feed.isEmpty,
                               Set(feed.keys).isSubset(of: selected) else { finish(false); return }
                         var history = [String: [String]]()
+                        var changed = Set<String>()
                         var count = 0
                         var newsChanged = false
                         for (topic, ids) in feed {
@@ -162,7 +174,11 @@ final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNot
                                 if marker > last { history[key] = [marker] }
                                 continue
                             }
-                            if let old = old { count += Set(ids).subtracting(old).count }
+                            if let old = old {
+                                let delta = Set(ids).subtracting(old).count
+                                if delta > 0 { changed.insert(topic) }
+                                count += delta
+                            }
                             var seen = Set<String>()
                             history[key] = Array((ids + (old ?? [])).filter { seen.insert($0).inserted }.prefix(200))
                         }
@@ -177,6 +193,8 @@ final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNot
                         }
                         guard count > 0 || newsChanged else { save(); return }
                         let message = UNMutableNotificationContent()
+                        if newsChanged { changed.insert("current_affairs") }
+                        message.userInfo = ["topic": changed.count == 1 ? (changed.first ?? "updates") : "updates"]
                         message.title = "KSOL"
                         let hindi = Locale.preferredLanguages.first?.hasPrefix("hi") == true
                         var parts = [String]()

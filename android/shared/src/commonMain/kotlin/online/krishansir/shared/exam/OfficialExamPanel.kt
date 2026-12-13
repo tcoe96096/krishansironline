@@ -68,25 +68,33 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
         var checkingAttempt by remember { mutableStateOf<ExamAttemptRef?>(null) }
         var terminalResult by remember { mutableStateOf<ServerExamResult?>(null) }
         var checkFailed by remember { mutableStateOf(false) }
-        LaunchedEffect(api,refresh) { attempts=api.activeAttempts() }
+        LaunchedEffect(api,refresh) {
+            attempts=null
+            attempts=api.activeAttempts()
+        }
         val result=attempts
-        if(result is ExamRpcResult.Ok && result.value.isNotEmpty()) {
-            Text(ksolText("Resume examination", "परीक्षा जारी रखें"),style=MaterialTheme.typography.titleMedium)
-            result.value.forEach { attempt ->
-                OutlinedButton(enabled=!opening&&open==null,onClick={
-                    opening=true;error=false;terminalResult=null;checkingAttempt=null;checkFailed=false
-                    scope.launch {
-                        try {
-                            open=ExamSyncController.resumeFromServer(api,attempt,language)
-                            if(open==null) {
-                                checkingAttempt=attempt
-                                val status=api.terminalStatus(attempt)
-                                if(status is ExamRpcResult.Ok) terminalResult=status.value
-                                else checkFailed=true
-                            }
-                        } finally { opening=false }
+        val active=(result as? ExamRpcResult.Ok)?.value.orEmpty()
+        fun resumeExisting(attempt: ExamAttemptRef) {
+            if(opening || open != null) return
+            uncertain=false
+            opening=true;error=false;terminalResult=null;checkingAttempt=null;checkFailed=false
+            scope.launch {
+                try {
+                    open=ExamSyncController.resumeFromServer(api,attempt,language)
+                    if(open==null) {
+                        checkingAttempt=attempt
+                        val status=api.terminalStatus(attempt)
+                        if(status is ExamRpcResult.Ok) terminalResult=status.value
+                        else checkFailed=true
                     }
-                },modifier=Modifier.fillMaxWidth()) { Text(ksolText("Resume examination","परीक्षा जारी रखें")+" · "+attempt.testId) }
+                } finally { opening=false }
+            }
+        }
+        if(active.isNotEmpty()) {
+            Text(ksolText("Resume examination", "परीक्षा जारी रखें"),style=MaterialTheme.typography.titleMedium)
+            active.sortedByDescending { it.testId == focusedTestId }.forEach { attempt ->
+                OutlinedButton(enabled=!opening&&open==null,onClick={resumeExisting(attempt)},
+                    modifier=Modifier.fillMaxWidth()) { Text(ksolText("Resume examination","परीक्षा जारी रखें")+" · "+attempt.testId) }
             }
         } else if(result!=null && result !is ExamRpcResult.Ok) {
             Text(ksolText("Could not verify your attempts.", "आपके परीक्षा प्रयास सत्यापित नहीं हो सके।"))
@@ -141,7 +149,13 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
         PublishedNativeTests(catalog,filter,language,focusedTestId,clearFocusedTest,
             enabled=allowStart&&!opening&&!uncertain&&open==null&&checkingAttempt==null&&result is ExamRpcResult.Ok,
             actionLabel=if(allowStart) ksolText("Start test","टेस्ट शुरू करें") else ksolText("Start unavailable","प्रारंभ अनुपलब्ध"),
-            onStart={selected=it})
+            activeIds=active.map { it.testId }.toSet(),
+            canResume=!opening && open==null,
+            onStart={ test ->
+                val existing=active.firstOrNull { it.testId==test.id }
+                if(existing!=null) resumeExisting(existing)
+                else if(allowStart && !opening && !uncertain && open==null && result is ExamRpcResult.Ok) selected=test
+            })
         selected?.let { test ->
             AlertDialog(onDismissRequest={selected=null},title={Text(ksolText("Start official examination?", "आधिकारिक परीक्षा शुरू करें?"))},
                 text={Text((if(language=="hi") test.titleHi else test.titleEn)+"\n\n"+ksolText("The server timer starts immediately. Attempt limits apply.","सर्वर टाइमर तुरंत शुरू होगा। प्रयास सीमा लागू है।"))},
@@ -155,7 +169,7 @@ internal fun OfficialExamPanel(students:StudentSessionController?,
                     }
                 }) { Text(ksolText("Start", "शुरू करें")) }},dismissButton={TextButton(onClick={selected=null}) { Text(ksolText("Cancel", "रद्द करें")) }})
         }
-        open?.let { exam -> OfficialExamDialog(exam, restored={ if(open===exam) open=it }, close={ open=null;refresh++ }, onResults={ open=null;onResults() }) }
+        open?.let { exam -> OfficialExamDialog(exam, restored={ if(open===exam) open=it }, close={ open=null;attempts=null;refresh++ }, onResults={ open=null;onResults() }) }
     }
 }
 
@@ -179,7 +193,12 @@ private fun matchesTest(test:TestItem, filter:String):Boolean {
 
 @Composable
 private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, language:String,
-    focusedTestId:String?, clearFocusedTest:()->Unit, enabled:Boolean, actionLabel:String, onStart:(TestItem)->Unit) {
+    focusedTestId:String?, clearFocusedTest:()->Unit, enabled:Boolean, actionLabel:String, activeIds:Set<String> = emptySet(), canResume:Boolean=false, onStart:(TestItem)->Unit) {
+    @Composable fun card(item: TestItem) {
+        val resume = item.id in activeIds
+        PublishedTestCard(item,language,if(resume) canResume else enabled,
+            if(resume) ksolText("Resume","जारी रखें") else actionLabel,onStart)
+    }
     if (focusedTestId != null) {
         var result by remember(catalog, focusedTestId) { mutableStateOf<CatalogResult<TestItem>?>(null) }
         var retry by remember(focusedTestId) { mutableStateOf(0) }
@@ -196,7 +215,7 @@ private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, la
             is CatalogResult.Loaded -> {
                 val item=data.items.singleOrNull()
                 if(item==null) Text(ksolText("This test is no longer published.", "यह टेस्ट अब प्रकाशित नहीं है।"))
-                else PublishedTestCard(item,language,enabled,actionLabel,onStart)
+                else card(item)
             }
         }
         return
@@ -230,7 +249,7 @@ private fun PublishedNativeTests(catalog:PublicCatalogClient?, filter:String, la
         TextButton(onClick={retry++}) { Text(ksolText("Retry", "पुनः प्रयास")) }
     } else if(!loaded) LinearProgressIndicator(Modifier.fillMaxWidth())
     else if(visible.isEmpty()&&!more) Text(if(language=="hi") "कोई प्रकाशित टेस्ट नहीं है।" else "No matching published tests.")
-    visible.forEach { test -> PublishedTestCard(test,language,enabled,actionLabel,onStart) }
+    visible.forEach { test -> card(test) }
     if(more && !failed) OutlinedButton(onClick={offset+=50;more=false},modifier=Modifier.fillMaxWidth()) { Text(ksolText("More tests", "अधिक टेस्ट")) }
 }
 

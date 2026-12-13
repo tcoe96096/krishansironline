@@ -13,6 +13,12 @@ internal sealed interface FeedCheck {
 
 /** Public catalogue only. No account or student token is opened by this job. */
 object PublicUpdateFeed {
+    // Keep a single tap through cold startup. Only public topic names are accepted.
+    internal val pendingTopic = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+    fun openTopic(topic: String) {
+        if (topic in topics || topic == "updates") pendingTopic.value = topic
+    }
+
     val defaultTopics: Set<String> = setOf("tests", "study", "notices")
     val topics: Set<String> = defaultTopics + "current_affairs"
 

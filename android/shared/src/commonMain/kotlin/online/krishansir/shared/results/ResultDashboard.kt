@@ -32,6 +32,7 @@ internal data class ResultPdfPage(val bitmap: ImageBitmap, val pageCount: Int)
 internal fun ResultDashboard(controller: StudentSessionController?,
     factory: ((VerifiedStudentSession) -> StudentResultClient)?,
     renderer: ResultPdfRenderer?, exporter: NativePdfExporter?,
+    resumeTest: ((String) -> Unit)? = null,
     focus: ResultFocus? = null, showAll: () -> Unit = {}, login: () -> Unit) {
     if(controller == null || factory == null) {
         Text(ksolText("Official results are not connected in this development build.", "इस विकास बिल्ड में आधिकारिक परिणाम जुड़े नहीं हैं।"))
@@ -59,7 +60,7 @@ internal fun ResultDashboard(controller: StudentSessionController?,
     key(current) {
         val api = remember(current,factory) { factory(current) }
         DisposableEffect(api) { onDispose { api.close() } }
-        ResultHistory(api,renderer,exporter,focus?.forAccount(current.userId),showAll) {
+        ResultHistory(api,renderer,exporter,focus?.forAccount(current.userId),showAll,resumeTest) {
             controller.verifiedSession() === current
         }
     }
@@ -67,7 +68,7 @@ internal fun ResultDashboard(controller: StudentSessionController?,
 
 @Composable
 private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?, exporter: NativePdfExporter?,
-    focused: Set<String>?, showAll: () -> Unit, stillCurrent: suspend () -> Boolean) {
+    focused: Set<String>?, showAll: () -> Unit, resumeTest: ((String) -> Unit)?, stillCurrent: suspend () -> Boolean) {
     var history by remember { mutableStateOf<ResultResponse<List<ResultAttempt>>?>(null) }
     var offset by remember { mutableStateOf(0) }
     var refresh by remember { mutableStateOf(0) }
@@ -139,6 +140,11 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
                             LinearProgressIndicator(progress = { (score / total).toFloat().coerceIn(0f,1f) }, modifier = Modifier.fillMaxWidth())
                             Text(ksolText("Percentage: ","प्रतिशत: ")+(kotlin.math.round(score / total * 10000.0) / 100.0)+"%", style = MaterialTheme.typography.labelMedium)
                         } else Text(ksolText("Verified score not available", "सत्यापित अंक उपलब्ध नहीं हैं"))
+                        if (attempt.status == "in_progress" && resumeTest != null) {
+                            OutlinedButton(onClick = { resumeTest(attempt.testId) }) {
+                                Text(ksolText("Check & resume test","टेस्ट जाँचें और जारी रखें"))
+                            }
+                        }
                         if (attempt.status == "submitted" && score != null) {
                             Button(onClick = { review = attempt.id }) {
                                 Text(ksolText("Review answers & save PDF", "उत्तर समीक्षा और PDF"))

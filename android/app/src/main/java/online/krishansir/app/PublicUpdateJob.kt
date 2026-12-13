@@ -102,6 +102,7 @@ class PublicUpdateJob : JobService() {
     private fun publish(feed: Map<String,List<String>>, selected: Set<String>) {
         val storage = prefs(this)
         val changes = storage.edit()
+        val changed = mutableSetOf<String>()
         val labels = mutableListOf<String>()
         val hindi = java.util.Locale.getDefault().language == "hi"
         for ((key, ids) in feed) {
@@ -115,6 +116,7 @@ class PublicUpdateJob : JobService() {
                 val marker = ids.singleOrNull() ?: continue
                 val last = seen.firstOrNull().orEmpty()
                 if (PublicUpdateFeed.newsAdvanced(marker, last)) {
+                    changed.add(key)
                     labels.add(if (hindi) "करेंट अफेयर्स" else "Current affairs")
                 }
                 if (marker > last) changes.putString(key, org.json.JSONArray(ids).toString())
@@ -127,13 +129,14 @@ class PublicUpdateJob : JobService() {
                     "study" -> if(hindi) "अध्ययन सामग्री" else "Study materials"
                     else -> if(hindi) "घोषणाएँ" else "Announcements"
                 }
+                changed.add(key)
                 labels.add("$title: $count")
             }
             changes.putString(key, org.json.JSONArray((ids + seen).distinct().take(200)).toString())
         }
         if (labels.isNotEmpty()) {
             val open = PendingIntent.getActivity(this, ID,
-                Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                Intent(this, MainActivity::class.java).putExtra("ksol_public_topic", changed.singleOrNull() ?: "updates").addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val message = labels.joinToString(" · ")
             val notice = NotificationCompat.Builder(this, CHANNEL)

@@ -28,7 +28,7 @@ internal fun LoginScreen(student: Boolean, controller: StudentSessionController?
             Text(ksolText("Sign in with your existing KSOL account on the official website. Native sign-in is not enabled for this build.", "आधिकारिक वेबसाइट पर अपने मौजूदा KSOL खाते से लॉगिन करें। इस बिल्ड में Native लॉगिन सक्रिय नहीं है।"), style = MaterialTheme.typography.bodyMedium)
         }
         if (student && controller == null) AccountRecoveryEntry(openSupport)
-        if (browser == null || controller == null || !student) {
+        if (controller == null || !student) {
             Text(ksolText("Native Google sign-in is not enabled yet.", "Native Google लॉगिन अभी सक्रिय नहीं है।"), style = MaterialTheme.typography.bodySmall)
             if (student) {
                 val website = LocalUriHandler.current
