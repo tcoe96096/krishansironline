@@ -1,6 +1,7 @@
 package online.krishansir.shared
 
 import online.krishansir.shared.catalog.CatalogResult
+import kotlinx.coroutines.*
 
 /** Public catalogue only. No account or student token is opened by this job. */
 object PublicUpdateFeed {
@@ -24,20 +25,36 @@ object PublicUpdateFeed {
         if (!valid(selection)) return emptyMap()
         val client = createPublicHomeCatalog() ?: return emptyMap()
         return try {
-            val result = mutableMapOf<String,List<String>>()
-            if ("tests" in selection) {
-                val tests = client.tests(limit = 25)
-                if (tests is CatalogResult.Loaded) result["tests"] = tests.items.map { it.id }
+            collectTopics(selection) { topic ->
+                when (topic) {
+                    "tests" -> (client.tests(limit = 25) as? CatalogResult.Loaded)?.items?.map { it.id }
+                    "study" -> (client.study(limit = 25) as? CatalogResult.Loaded)?.items?.map { it.id }
+                    "notices" -> (client.homeNotices() as? CatalogResult.Loaded)?.items?.map { it.id }
+                    else -> null
+                }
             }
-            if ("study" in selection) {
-                val study = client.study(limit = 25)
-                if (study is CatalogResult.Loaded) result["study"] = study.items.map { it.id }
-            }
-            if ("notices" in selection) {
-                val notices = client.homeNotices()
-                if (notices is CatalogResult.Loaded) result["notices"] = notices.items.map { it.id }
-            }
-            result
         } finally { client.close() }
+    }
+
+    // A missing key means a failed check. An empty list is a successful first baseline.
+    internal suspend fun collectTopics(
+        selection: Set<String>,
+        fetch: suspend (String) -> List<String>?
+    ): Map<String, List<String>> {
+        if (!valid(selection)) return emptyMap()
+        return coroutineScope {
+            selection.map { topic ->
+                async {
+                    try {
+                        withTimeoutOrNull(15000L) { fetch(topic) }?.let { topic to it }
+                    } catch (cancelled: CancellationException) {
+                        currentCoroutineContext().ensureActive()
+                        null
+                    } catch (_: Exception) {
+                        null
+                    }
+                }
+            }.awaitAll().filterNotNull().toMap()
+        }
     }
 }

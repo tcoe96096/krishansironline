@@ -148,8 +148,8 @@ final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNot
                 PublicUpdateFeed.shared.refreshPublic(selection: selected) { response, error in
                     DispatchQueue.main.async {
                         guard !finished, revision == self.generation, self.active(), error == nil,
-                              let feed = response as? [String: [String]],
-                              Set(feed.keys) == selected else { finish(false); return }
+                              let feed = response, !feed.isEmpty,
+                              Set(feed.keys).isSubset(of: selected) else { finish(false); return }
                         var history = [String: [String]]()
                         var count = 0
                         for (topic, ids) in feed {
@@ -162,7 +162,10 @@ final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNot
                         func save() {
                             guard !finished, revision == self.generation, self.optedIn() else { finish(false); return }
                             for (key, ids) in history { self.defaults.set(ids, forKey: key) }
-                            self.defaults.set(Date(), forKey: self.identifier + ".last")
+                            // Missing topics keep their previous history for the next scheduled check.
+                            if Set(feed.keys) == selected {
+                                self.defaults.set(Date(), forKey: self.identifier + ".last")
+                            }
                             finish(true)
                         }
                         guard count > 0 else { save(); return }

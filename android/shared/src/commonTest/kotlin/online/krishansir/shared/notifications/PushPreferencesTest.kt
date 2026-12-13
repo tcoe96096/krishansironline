@@ -1,6 +1,8 @@
 package online.krishansir.shared.notifications
 
 import kotlin.test.*
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.test.runTest
 import online.krishansir.shared.PublicUpdateFeed
 
 class PushPreferencesTest {
@@ -15,6 +17,22 @@ class PushPreferencesTest {
             assertFalse(feed.complete(selected, selected - selected.first()))
             assertFalse(feed.complete(selected, selected + "private"))
         }
+    }
+
+    @Test fun partialChecksKeepSuccessfulTopicsAndSkipTimeouts() = runTest {
+        val feed = PublicUpdateFeed
+        val partial = feed.collectTopics(feed.topics) { topic ->
+            when (topic) {
+                "tests" -> { delay(20000L); listOf("late") }
+                "study" -> listOf("slide")
+                else -> error("unavailable")
+            }
+        }
+        assertEquals(mapOf("study" to listOf("slide")), partial)
+        assertFalse(feed.complete(feed.topics, partial.keys))
+        assertEquals(mapOf("study" to emptyList<String>()),
+            feed.collectTopics(setOf("study", "tests")) { if (it == "study") emptyList() else null })
+        assertTrue(feed.collectTopics(setOf("private")) { fail("unexpected request") }.isEmpty())
     }
 
     @Test fun defaultsToNoDelivery() {
