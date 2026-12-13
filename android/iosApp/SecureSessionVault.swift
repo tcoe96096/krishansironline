@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 import Security
 import KSOLShared
 
@@ -10,11 +11,14 @@ final class SecureSessionVault: NSObject, StudentRefreshVault {
         case keychain(OSStatus)
     }
 
+    private let lessonKey: String?
+    override init() { lessonKey = nil; super.init() }
+    fileprivate init(lessonKey: String) { self.lessonKey = lessonKey; super.init() }
     private let lock = NSLock()
     private var query: [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "online.krishansir.app.student.session.v1",
+            kSecAttrService as String: lessonKey.map { "online.krishansir.app.video.v1." + $0 } ?? "online.krishansir.app.student.session.v1",
             kSecAttrAccount as String: "session",
             kSecAttrSynchronizable as String: false
         ]
@@ -32,7 +36,7 @@ final class SecureSessionVault: NSObject, StudentRefreshVault {
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try folder.setResourceValues(values)
-        let marker = folder.appendingPathComponent("installation-v1")
+        let marker = folder.appendingPathComponent(lessonKey.map { "video-v1-" + $0 } ?? "installation-v1")
         let expected = Data("KSOL-installation-v1".utf8)
         do {
             let attributes = try fm.attributesOfItem(atPath: marker.path)
@@ -115,5 +119,17 @@ final class SecureSessionVault: NSObject, StudentRefreshVault {
         guard status == errSecSuccess || status == errSecItemNotFound else {
             throw VaultError.keychain(status)
         }
+    }
+}
+
+final class IOSLessonStorage: NSObject, LessonStorage {
+    private func vault(_ owner: String) -> SecureSessionVault {
+        let key = SHA256.hash(data: Data(owner.utf8)).map { String(format: "%02x", $0) }.joined()
+        return SecureSessionVault(lessonKey: key)
+    }
+    func readLessons(owner: String) -> String? { vault(owner).readEncoded() }
+    func writeLessons(owner: String, value: String) -> Bool {
+        let target = vault(owner)
+        return value.isEmpty ? target.clearEncoded() : target.writeEncoded(value: value)
     }
 }

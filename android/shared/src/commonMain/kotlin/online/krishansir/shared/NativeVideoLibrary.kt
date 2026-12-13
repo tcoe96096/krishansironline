@@ -14,7 +14,9 @@ import io.ktor.client.statement.bodyAsChannel
 import io.ktor.http.*
 import io.ktor.utils.io.readRemaining
 import kotlinx.io.readByteArray
-import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.*
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.*
 
 private data class VideoLesson(val id: String, val title: String, val hindi: String, val level: String, val subject: String, val url: String)
@@ -60,19 +62,115 @@ internal fun lessonCheckpoint(positionMs: Long, durationMs: Long): Int? {
     return positionMs.toInt()
 }
 
-/** Local to the current app session. Never save viewing history to disk. */
+/** Empty means off. A null read is a storage failure, never consent. */
+interface LessonStorage {
+    fun readLessons(owner: String): String?
+    fun writeLessons(owner: String, value: String): Boolean
+}
+
+private val lessonLock = Mutex()
+
 internal class LessonPositions {
     private val entries = mutableStateMapOf<String, Pair<String, Int>>()
+    private val recent = mutableListOf<String>()
+    private var published: Map<String,String>? = null
+    private var persist: ((String, Boolean) -> Unit)? = null
+    var enabled by mutableStateOf(false)
+        private set
+    var available by mutableStateOf(false)
+        private set
+    var failed by mutableStateOf(false)
+        private set
+    var changing by mutableStateOf(false)
+        private set
+
+    suspend fun connect(storage: LessonStorage, owner: String, scope: CoroutineScope) {
+        if (available || owner.isBlank()) return
+        val raw = lessonLock.withLock {
+            withContext(Dispatchers.Default) { runCatching { storage.readLessons(owner) }.getOrNull() }
+        }
+        if (raw == null) { failed = true; return }
+        if (raw.isNotEmpty()) {
+            val restored = runCatching {
+                require(raw.length <= 32768)
+                val root = Json.parseToJsonElement(raw).jsonObject
+                require(root["version"] == JsonPrimitive(1))
+                val rows = root.getValue("items").jsonArray
+                require(rows.size <= 10)
+                rows.map { row ->
+                    val fields = row.jsonObject
+                    val id = fields.getValue("id").jsonPrimitive.content
+                    val url = fields.getValue("url").jsonPrimitive.content
+                    val ms = fields.getValue("ms").jsonPrimitive.int
+                    require(id.length in 1..120 && url.length <= 2048 && approvedVideo(url) && ms >= 1000)
+                    id to (url to ms)
+                }
+            }.getOrNull()
+            if (restored == null) { failed = true; return }
+            for ((id, entry) in restored) {
+                if (id !in recent && (published == null || published?.get(id) == entry.first)) {
+                    entries[id] = entry
+                    recent.add(id)
+                }
+            }
+            enabled = true
+        }
+        failed = false
+        persist = { data, toggle ->
+            scope.launch {
+                val ok = lessonLock.withLock {
+                    withContext(Dispatchers.Default) { runCatching { storage.writeLessons(owner, data) }.getOrDefault(false) }
+                }
+                failed = !ok
+                if (toggle) {
+                    if (ok) enabled = data.isNotEmpty()
+                    changing = false
+                }
+            }
+        }
+        available = true
+    }
+
+    private fun encoded(): String = buildJsonObject {
+        put("version", 1)
+        put("items", buildJsonArray {
+            for (id in recent.takeLast(10)) {
+                val (url, ms) = entries[id] ?: continue
+                add(buildJsonObject { put("id", id); put("url", url); put("ms", ms) })
+            }
+        })
+    }.toString()
+
+    fun setEnabled(value: Boolean) {
+        val save = persist ?: return
+        if (changing) return
+        changing = true
+        save(if (value) encoded() else "", true)
+    }
+
+    fun flush() {
+        if (enabled && !changing) persist?.invoke(encoded(), false)
+    }
 
     fun position(id: String, url: String): Int = entries[id]?.takeIf { it.first == url }?.second ?: 0
 
     fun record(id: String, url: String, ms: Int) {
         if (ms < 0) return
-        if (ms == 0) entries.remove(id) else entries[id] = url to ms
+        val old = position(id, url)
+        if (old == ms) return
+        recent.remove(id)
+        if (ms == 0) entries.remove(id) else {
+            entries[id] = url to ms
+            recent.add(id)
+        }
+        if (ms == 0 || old == 0 || old / 15000 != ms / 15000) flush()
     }
 
     fun retainPublished(sources: Map<String, String>) {
-        entries.keys.filter { sources[it] != entries[it]?.first }.forEach { entries.remove(it) }
+        published = sources
+        val removed = entries.keys.filter { sources[it] != entries[it]?.first }
+        removed.forEach { entries.remove(it); recent.remove(it) }
+        if (removed.isNotEmpty()) flush()
     }
 }
 
@@ -106,6 +204,17 @@ internal fun NativeVideoLibrary(positions: LessonPositions) {
         loading = false
     }
     Text(tr("Video classes","वीडियो कक्षाएँ"),style = MaterialTheme.typography.titleLarge)
+    if (positions.available) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Text(tr("Remember last 10 lessons on this phone", "इस फ़ोन पर पिछले 10 वीडियो की प्रगति याद रखें"), Modifier.weight(1f))
+            Switch(checked = positions.enabled, enabled = !positions.changing, onCheckedChange = { positions.setEnabled(it) })
+        }
+        Text(tr("Turn off to erase saved positions. Session progress stays until you leave the account.",
+            "बंद करने पर सहेजी गई प्रगति हटेगी। मौजूदा सत्र की प्रगति लॉगआउट तक रहेगी।"),
+            style = MaterialTheme.typography.bodySmall)
+    }
+    if (positions.failed) Text(tr("Could not access saved progress. Try again.", "प्रगति सहेजने या पढ़ने में समस्या हुई। फिर प्रयास करें।"),
+        color = MaterialTheme.colorScheme.error)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(!hindi,{ languageState.value = "en" },label={Text("English")})
         FilterChip(hindi,{ languageState.value = "hi" },label={Text("हिंदी")})
@@ -146,6 +255,7 @@ internal fun NativeVideoLibrary(positions: LessonPositions) {
         }
     }
     active?.let { lesson ->
+        DisposableEffect(lesson.id) { onDispose { positions.flush() } }
         var error by remember(lesson.id) { mutableStateOf(false) }
         var attempt by remember(lesson.id) { mutableStateOf(0) }
         Dialog(onDismissRequest={active=null},properties=DialogProperties(usePlatformDefaultWidth=false)) {

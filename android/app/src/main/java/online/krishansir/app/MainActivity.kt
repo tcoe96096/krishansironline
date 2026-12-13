@@ -64,13 +64,14 @@ class MainActivity : ComponentActivity(), online.krishansir.shared.auth.StudentB
         val installedVersion = packageManager.getPackageInfo(packageName, 0).versionCode
         val updater = KsolApkTransfer(this, installedVersion)
         val studentVault = SecureSessionVault(applicationContext)
+        val lessonStorage = AndroidLessonStorage(applicationContext)
         val splash = if (savedInstanceState == null) ClassroomSplashView(this) else null
         classroomSplash = splash
         setContent {
             var canNavigateBack by remember { mutableStateOf(false) }
             var backRequest by remember { mutableIntStateOf(0) }
             BackHandler(enabled = canNavigateBack) { backRequest++ }
-            KsolApp(browserHost = this@MainActivity, onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion, androidApkTransfer = updater, androidUpdateForeground = updateForeground, studentVault = studentVault, startupReady = StartupReadyListener { splash?.finish() })
+            KsolApp(browserHost = this@MainActivity, onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion, androidApkTransfer = updater, androidUpdateForeground = updateForeground, studentVault = studentVault, lessonStorage = lessonStorage, startupReady = StartupReadyListener { splash?.finish() })
         }
         if (splash != null) addContentView(splash, ViewGroup.LayoutParams(-1, -1))
     }

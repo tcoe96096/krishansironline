@@ -1,10 +1,45 @@
 package online.krishansir.shared
 
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
 class LessonCheckpointTest {
+    @Test fun optInRestoresOnlyThisAccountAndClearsOnDisable() = runTest {
+        val data = mutableMapOf<String,String>()
+        val store = object : LessonStorage {
+            override fun readLessons(owner: String) = data[owner].orEmpty()
+            override fun writeLessons(owner: String, value: String): Boolean {
+                if (value.isEmpty()) data.remove(owner) else data[owner] = value
+                return true
+            }
+        }
+        val url = "https://krishansir.online/lesson.mp4"
+        coroutineScope {
+            val original = LessonPositions()
+            original.connect(store, "one", this)
+            for (n in 1..11) original.record("lesson$n", url, 61000)
+            assertEquals(true, data.isEmpty())
+            original.setEnabled(true)
+        }
+        coroutineScope {
+            val other = LessonPositions()
+            other.connect(store, "two", this)
+            assertEquals(false, other.enabled)
+            assertEquals(0, other.position("lesson11", url))
+            val restored = LessonPositions()
+            restored.connect(store, "one", this)
+            assertEquals(true, restored.enabled)
+            assertEquals(0, restored.position("lesson1", url))
+            assertEquals(61000, restored.position("lesson11", url))
+            assertEquals(0, restored.position("lesson11", url + ".mp4"))
+            restored.setEnabled(false)
+        }
+        assertEquals(true, data.isEmpty())
+    }
+
     @Test fun positionsFollowOnlyTheSamePublishedLessonInThisSession() {
         val positions = LessonPositions()
         positions.record("a", "first", 61000)

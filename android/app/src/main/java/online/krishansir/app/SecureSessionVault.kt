@@ -13,12 +13,12 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-/** Review-only vault adapter. No production session controller calls this class. */
-internal class SecureSessionVault(context: Context) : StudentRefreshVault {
-    private val file = AtomicFile(File(context.applicationContext.noBackupFilesDir, "ksol-student-session-v1"))
-    private val alias = "ksol.student.session.v1"
+/** Independent lesson keys and files never share the login credential namespace. */
+internal class SecureSessionVault(context: Context, lessonKey: String? = null) : StudentRefreshVault {
+    private val file = AtomicFile(File(context.applicationContext.noBackupFilesDir, if (lessonKey == null) "ksol-student-session-v1" else "ksol-video-$lessonKey"))
+    private val alias = if (lessonKey == null) "ksol.student.session.v1" else "ksol.video.v1.$lessonKey"
     private val store get() = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-    private val aad = "ksol.student.session.v1".toByteArray(Charsets.UTF_8)
+    private val aad = alias.toByteArray(Charsets.UTF_8)
 
     private fun key(create: Boolean): SecretKey? {
         val existing = store.getKey(alias, null) as? SecretKey
@@ -48,7 +48,7 @@ internal class SecureSessionVault(context: Context) : StudentRefreshVault {
 
     override fun clearEncoded(): Boolean = try { clear(); true } catch (_: Exception) { false }
 
-    /** Opaque session bytes only, never a password. Caller must clear input buffers. */
+    /** Opaque device-local bytes only, never a password. Caller must clear input buffers. */
     @Synchronized
     fun write(value: ByteArray) {
         require(value.isNotEmpty() && value.size <= 32768)
@@ -103,5 +103,18 @@ internal class SecureSessionVault(context: Context) : StudentRefreshVault {
         file.delete()
         val base = file.baseFile
         check(!base.exists() && !File(base.path + ".bak").exists() && !File(base.path + ".new").exists())
+    }
+}
+
+internal class AndroidLessonStorage(private val context: Context) : online.krishansir.shared.LessonStorage {
+    private fun vault(owner: String): SecureSessionVault {
+        val key = java.security.MessageDigest.getInstance("SHA-256").digest(owner.encodeToByteArray())
+            .joinToString("") { "%02x".format(it.toInt() and 255) }
+        return SecureSessionVault(context, key)
+    }
+    override fun readLessons(owner: String) = vault(owner).readEncoded()
+    override fun writeLessons(owner: String, value: String): Boolean {
+        val target = vault(owner)
+        return if (value.isEmpty()) target.clearEncoded() else target.writeEncoded(value)
     }
 }

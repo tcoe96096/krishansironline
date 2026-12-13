@@ -36,7 +36,7 @@ final class IOSStudentBrowser: NSObject, StudentBrowserHost {
 struct ComposeRoot: UIViewControllerRepresentable {
     let startupReady: StartupReadyListener
     func makeUIViewController(context: Context) -> UIViewController {
-        MainViewControllerKt.MainViewController(rasterizer: IOSPdfRasterizer(), exporter: IOSPdfExporter(), pushStore: IOSPushPreferenceStore.shared, studentVault: SecureSessionVault(), startupReady: startupReady, browserHost: IOSStudentBrowser.shared)
+        MainViewControllerKt.MainViewController(rasterizer: IOSPdfRasterizer(), exporter: IOSPdfExporter(), pushStore: IOSPushPreferenceStore.shared, studentVault: SecureSessionVault(), startupReady: startupReady, browserHost: IOSStudentBrowser.shared, lessonStorage: IOSLessonStorage())
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
