@@ -258,6 +258,7 @@ private fun OfficialExamDialog(exam:ExamSyncController,restored:(ExamSyncControl
     var busy by remember(exam) { mutableStateOf(false) }
     var confirm by remember { mutableStateOf(false) }
     var exit by remember { mutableStateOf(false) }
+    var confirmReload by remember(exam, state.phase) { mutableStateOf(false) }
     var recoveryFailed by remember(exam) { mutableStateOf(false) }
     var pollingEnded by remember(exam, state.phase) { mutableStateOf(false) }
     var retryStatus by remember(exam) { mutableStateOf(0) }
@@ -365,21 +366,45 @@ private fun OfficialExamDialog(exam:ExamSyncController,restored:(ExamSyncControl
                     if(needsReconciliation) {
                         val canReload = !deadlineReached && state.phase in setOf(DraftSync.Conflict,DraftSync.Unavailable)
                         Text(when {
-                            canReload && recoveryFailed -> ksolText("Could not reload. Check your connection and retry.", "उत्तर नहीं मिले। इंटरनेट जाँचकर फिर प्रयास करें।")
+                            canReload && recoveryFailed -> ksolText("Answers not confirmed. Check your connection and retry.", "उत्तर की पुष्टि नहीं हुई। इंटरनेट जाँचकर फिर प्रयास करें।")
                             canReload -> ksolText("Reload keeps only answers saved on the server. The timer continues.", "दोबारा खोलने पर केवल सर्वर पर सुरक्षित उत्तर रहेंगे। समय चलता रहेगा।")
                             pollingEnded -> ksolText("No result confirmed yet. Check again or open Results.", "परिणाम की पुष्टि बाकी है। फिर जाँचें या परिणाम खोलें।")
                             else -> ksolText("Answers locked. Waiting for server confirmation.", "उत्तर लॉक हैं। सर्वर की पुष्टि का इंतज़ार है।")
                         },color=MaterialTheme.colorScheme.error)
                         if(canReload) {
-                            Button(enabled=!busy,onClick={
-                                busy=true
-                                scope.launch {
-                                    try {
-                                        val fresh=exam.reloadSavedDraft()
-                                        if(fresh!=null) restored(fresh) else recoveryFailed=true
-                                    } finally { busy=false }
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                                if (state.phase == DraftSync.Unavailable && !state.answersAcknowledged) {
+                                    Button(enabled=!busy, modifier=Modifier.weight(1f), onClick={
+                                        if (!busy) {
+                                            busy=true
+                                            scope.launch {
+                                                try { recoveryFailed = !exam.retryUnsavedAnswers() }
+                                                finally { busy=false }
+                                            }
+                                        }
+                                    }) { Text(ksolText("Retry save","फिर सेव करें")) }
                                 }
-                            }) { Text(ksolText("Reload saved answers","सुरक्षित उत्तर फिर खोलें")) }
+                                OutlinedButton(enabled=!busy, modifier=Modifier.weight(1f), onClick={confirmReload=true}) {
+                                    Text(ksolText("Reload saved answers","सुरक्षित उत्तर फिर खोलें"))
+                                }
+                            }
+                            if (confirmReload) AlertDialog(
+                                onDismissRequest={confirmReload=false},
+                                title={Text(ksolText("Reload server answers?", "सर्वर के उत्तर फिर खोलें?"))},
+                                text={Text(ksolText("Unsaved changes on this device will be lost. The timer continues.",
+                                    "इस डिवाइस के बिना सेव हुए बदलाव हट जाएँगे। समय चलता रहेगा।"))},
+                                confirmButton={TextButton(enabled=!busy,onClick={
+                                    confirmReload=false
+                                    busy=true
+                                    scope.launch {
+                                        try {
+                                            val fresh=exam.reloadSavedDraft()
+                                            if(fresh!=null) restored(fresh) else recoveryFailed=true
+                                        } finally { busy=false }
+                                    }
+                                }) { Text(ksolText("Reload","फिर खोलें")) }},
+                                dismissButton={TextButton(onClick={confirmReload=false}) { Text(ksolText("Cancel","रद्द करें")) }}
+                            )
                         }
                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
                             if(pollingEnded) TextButton(enabled=!busy,onClick={retryStatus++}) { Text(ksolText("Check again","फिर जाँचें")) }

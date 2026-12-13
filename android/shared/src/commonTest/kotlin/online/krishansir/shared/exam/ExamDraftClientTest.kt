@@ -103,6 +103,49 @@ class ExamDraftClientTest {
         } finally { api.close() }
     }
 
+    @Test fun retryOnlyWritesAgainstAnUnchangedActiveDraft() = runTest {
+        suspend fun exercise(revision: Long, answers: String, expectedWrites: Int, recovered: Boolean,
+                             now: String = "2026-12-07T17:28:00Z", conflict: Boolean = false) {
+            var reads = 0
+            var writes = 0
+            val api = client(MockEngine { request ->
+                when (request.url.encodedPath.substringAfterLast('/')) {
+                    "read_test_attempt_draft" -> {
+                        val first = ++reads == 1
+                        val values = if (first) "{}" else answers
+                        val rev = if (first) 1L else revision
+                        val time = if (first) "2026-12-07T17:27:00Z" else now
+                        respond("""{"answers":$values,"revision":$rev,"server_now":"$time","expires_at":"${attempt.expiresAt}"}""")
+                    }
+                    "save_test_attempt_draft" -> {
+                        writes++
+                        if (writes == 1) respond("", HttpStatusCode.ServiceUnavailable)
+                        else respond("""{"conflict":$conflict,"revision":2,"expires_at":"${attempt.expiresAt}"}""")
+                    }
+                    "test_attempts" -> respond("""[{"id":"${attempt.id}","student_id":"$student","test_id":"${attempt.testId}","status":"in_progress"}]""")
+                    else -> fail("Unexpected request")
+                }
+            })
+            try {
+                val controller = assertNotNull(ExamSyncController.resume(api, attempt, questions))
+                assertTrue(controller.answer(0, 1))
+                assertFalse(controller.autosave())
+                assertEquals(recovered, controller.retryUnsavedAnswers())
+                assertEquals(mapOf(0 to 1), controller.state.value.answers)
+                assertEquals(recovered, controller.state.value.answersAcknowledged)
+                if (conflict) assertEquals(DraftSync.Conflict, controller.state.value.phase)
+                if (recovered || conflict) assertFalse(controller.retryUnsavedAnswers())
+                assertEquals(expectedWrites, writes)
+            } finally { api.close() }
+        }
+        exercise(1, "{}", 2, true)
+        exercise(2, """{"0":1}""", 1, true)
+        exercise(1, """{"0":0}""", 1, false)
+        exercise(2, """{"0":0}""", 1, false)
+        exercise(1, "{}", 1, false, now="2026-12-07T17:30:00Z")
+        exercise(1, "{}", 2, false, conflict=true)
+    }
+
     @Test fun lostAcknowledgementCanRecoverWithoutAnotherWrite() = runTest {
         checkInterruptedSave(1, 2, true)
     }

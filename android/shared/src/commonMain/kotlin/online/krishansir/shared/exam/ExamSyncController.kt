@@ -36,13 +36,17 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
     /** Call while the examination is visible; persists complete answer map, not deltas. */
     suspend fun autosave(): Boolean=mutex.withLock {
         if(mutable.value.phase!=DraftSync.Ready) return@withLock false
+        saveLocked()
+    }
+
+    private suspend fun saveLocked(): Boolean {
         exam.tick()
-        if(exam.phase!=ExamPhase.Answering) return@withLock false
+        if(exam.phase!=ExamPhase.Answering) return false
         val snapshot=exam.answers()
-        if(snapshot==saved) { publish(DraftSync.Ready); return@withLock true }
+        if(snapshot==saved) { publish(DraftSync.Ready); return true }
         val revision=exam.revision
         publish(DraftSync.Saving)
-        try {
+        return try {
             when(val result=api.save(attempt,exam.questions,snapshot,revision)) {
                 is ExamRpcResult.Ok -> {
                     if(!exam.acknowledgeSave(revision,result.value)) { publish(DraftSync.Unavailable); false }
@@ -78,29 +82,39 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
         }
         return if(expired) finish() else false
     }
-    suspend fun reconcile(): Boolean=mutex.withLock {
-        if(mutable.value.phase==DraftSync.Confirmed) return@withLock true
-        when(val result=api.terminalStatus(attempt)) {
+    suspend fun reconcile(): Boolean = mutex.withLock { checkServer(false) }
+
+    /** Explicit student action only. Never replay an ambiguous submission or conflict. */
+    suspend fun retryUnsavedAnswers(): Boolean = mutex.withLock {
+        if (mutable.value.phase != DraftSync.Unavailable || countdownSeconds() <= 0L) return@withLock false
+        checkServer(true)
+    }
+
+    private suspend fun checkServer(allowRetry: Boolean): Boolean {
+        if(mutable.value.phase==DraftSync.Confirmed) return true
+        return when(val result=api.terminalStatus(attempt)) {
             is ExamRpcResult.Ok -> {
                 val terminal=result.value
                 if(terminal!=null) {
                     publish(DraftSync.Confirmed,terminal)
                     true
-                } else recoverAcknowledgement()
+                } else recoverAcknowledgement(allowRetry)
             }
             else -> false
         }
     }
     // Called under the controller mutex after verifying the owned attempt is still active.
     // Only the exact next revision can acknowledge a save whose response was lost.
-    private suspend fun recoverAcknowledgement(): Boolean {
+    private suspend fun recoverAcknowledgement(allowRetry: Boolean): Boolean {
         if (mutable.value.phase != DraftSync.Unavailable || countdownSeconds() <= 0L) return false
         val revision = exam.revision
         val answers = exam.answers()
         if (answers == saved || revision == Long.MAX_VALUE) return false
         val draft = (api.read(attempt, exam.questions) as? ExamRpcResult.Ok)?.value ?: return false
-        if (draft.revision != revision + 1L || draft.answers != answers ||
-            draft.remaining <= kotlin.time.Duration.ZERO || countdownSeconds() <= 0L) return false
+        if (draft.remaining <= kotlin.time.Duration.ZERO || countdownSeconds() <= 0L) return false
+        // Retry only against the exact last confirmed snapshot, with the same expected revision.
+        if (allowRetry && draft.revision == revision && draft.answers == saved) return saveLocked()
+        if (draft.revision != revision + 1L || draft.answers != answers) return false
         if (!exam.acknowledgeSave(revision, draft.revision)) return false
         saved = answers
         publish(DraftSync.Ready)
