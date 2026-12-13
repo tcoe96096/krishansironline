@@ -106,6 +106,25 @@ function DailyPlan({ownerId,day,en}:{ownerId:string;day:string;en:boolean}){
   <p className="text-[11px] text-slate-500">{tr('Saved on this browser for your account and today’s date. Not synced to other devices.','यह योजना इस ब्राउज़र में आपके खाते और आज की तारीख के अनुसार सेव होती है। दूसरे डिवाइस पर सिंक नहीं होती।')}</p>
  </section>;
 }
+function StudentAchievements({en,attempts,progress,progressAvailable}:{en:boolean;attempts:TestAttempt[];progress:StudentLearningProgress[];progressAvailable:boolean}){
+ const tr=(a:string,b:string)=>en?a:b;
+ const graded=attempts.filter(a=>a.status==='submitted'&&a.submitted_at&&a.score!=null&&Number(a.total_marks)>0&&Number.isFinite(Number(a.score)));
+ const uniqueTests=new Set(graded.map(a=>a.test_id)).size;
+ const highScores=new Set(graded.filter(a=>Number(a.score)/Number(a.total_marks)>=.9).map(a=>a.test_id)).size;
+ const completedMaterials=new Set(progress.filter(p=>Number(p.progress_percent)>=100).map(p=>p.material_id)).size;
+ const badges=[
+  {id:'first',title:tr('First milestone','पहली उपलब्धि'),detail:tr('Complete 1 distinct test','1 अलग टेस्ट पूरा करें'),value:uniqueTests,target:1,icon:ClipboardCheck,known:true},
+  {id:'five',title:tr('Practice champion','अभ्यास चैंपियन'),detail:tr('Complete 5 distinct tests','5 अलग टेस्ट पूरे करें'),value:uniqueTests,target:5,icon:Target,known:true},
+  {id:'high',title:tr('High achiever','उत्कृष्ट प्रदर्शन'),detail:tr('Score 90% or more on 1 test','1 टेस्ट में 90% या अधिक अंक'),value:highScores,target:1,icon:Trophy,known:true},
+  {id:'revision',title:tr('Dedicated learner','समर्पित विद्यार्थी'),detail:tr('Finish 5 study materials','5 अध्ययन सामग्री पूरी करें'),value:completedMaterials,target:5,icon:BookOpen,known:progressAvailable}
+ ];
+ const earned=badges.filter(b=>b.known&&b.value>=b.target).length;
+ return <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4" aria-label={tr('Learning achievements','अध्ययन उपलब्धियाँ')}>
+  <div className="flex items-center justify-between gap-2"><div><p className="text-[10px] font-extrabold uppercase tracking-widest" style={{color:'var(--student-accent)'}}>ACHIEVEMENT GALLERY</p><h4 className="text-lg font-extrabold text-slate-900">{tr('Your learning milestones','आपकी अध्ययन उपलब्धियाँ')}</h4></div><span className="text-xs font-bold text-slate-600">{earned}/{badges.length} {tr('earned','प्राप्त')}</span></div>
+  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{badges.map(b=>{const earned=b.known&&b.value>=b.target;const Icon=b.icon;return <article key={b.id} className={'min-w-0 rounded-xl border p-3 '+(earned?'border-emerald-200 bg-emerald-50':'border-slate-200 bg-slate-50')}><span className={'mb-2 grid h-9 w-9 place-items-center rounded-xl '+(earned?'bg-emerald-700 text-white':'bg-slate-200 text-slate-600')}><Icon className="h-5 w-5"/></span><p className="text-sm font-extrabold text-slate-900">{b.title}</p><p className="mt-1 text-[11px] text-slate-600">{b.detail}</p><p className="mt-2 text-xs font-bold text-slate-700">{!b.known?tr('Unavailable','डेटा उपलब्ध नहीं'):earned?tr('Earned','प्राप्त'):Math.min(b.value,b.target)+'/'+b.target}</p>{b.known&&<progress className="h-1.5 w-full accent-emerald-700" max={b.target} value={Math.min(b.value,b.target)} aria-label={b.title}/>}</article>;})}</div>
+  <p className="text-[11px] text-slate-500">{tr('Calculated from your submitted results and saved material progress. These are learning milestones, not official certificates.','आपके जमा किए गए परिणामों और सेव की गई अध्ययन प्रगति से गणना। ये अध्ययन उपलब्धियाँ हैं, आधिकारिक प्रमाणपत्र नहीं।')}</p>
+ </section>;
+}
 export const StudentDashboard: React.FC = () => {
   const {user,profile,profileLoading}=useAuth();
   if(!user)return <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Please sign in to open your student dashboard.</p>;
@@ -118,6 +137,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
   const [tests, setTests] = useState<PublishedTest[]>([]);
   const [learningProgress, setLearningProgress] = useState<StudentLearningProgress[]>([]);
+  const [progressAvailable,setProgressAvailable]=useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [savedTests, setSavedTests] = useState<string[]>([]);
@@ -287,12 +307,13 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
         }),
         getMyLearningProgress().catch((progressError) => {
           console.warn('Learning progress is temporarily unavailable:', progressError);
-          return [] as StudentLearningProgress[];
+          return null;
         })
       ]);
       if(!current())return;
       setSavedTests(saved.filter(item=>item.item_type==='test').map(item=>item.item_id));
-      setLearningProgress(progress.filter(row=>row.student_id===ownerId));
+      setProgressAvailable(progress!==null);
+      setLearningProgress((progress??[]).filter(row=>row.student_id===ownerId));
     } catch (cause) {
       if(current())setError(cause instanceof Error ? cause.message : 'डैशबोर्ड डेटा लोड नहीं हो सका।');
     } finally {
@@ -428,6 +449,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     {profileLoading && <p role="status" className="sr-only">प्रोफाइल लोड हो रही है…</p>}
     {!profile && !profileLoading && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">विद्यार्थी प्रोफाइल उपलब्ध नहीं है। Admin से संपर्क करें।</p>}
     <div className={schoolTab!=='overview'?'hidden':'student-pane space-y-3'}>
+      {schoolTab==='overview'&&!loading&&!error&&<StudentAchievements en={en} attempts={attempts} progress={learningProgress} progressAvailable={progressAvailable}/>}
     {error&&<p role="alert" className="rounded-lg bg-rose-50 p-3 text-xs text-rose-800">{error} <button type="button" onClick={()=>void loadDashboard()} disabled={loading} className="font-bold underline">{en?'Retry':'फिर प्रयास करें'}</button></p>}
     <div className="grid grid-cols-2 divide-x-0 gap-1 border-b border-slate-200 pb-3 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
       {[
