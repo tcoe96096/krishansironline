@@ -287,7 +287,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
                         <input required type="email" autoComplete="email" value={identifier} onChange={e=>{setIdentifier(e.target.value);setCode('');}} disabled={busy} className={inputClass}/></label>
                         <label className={labelClass}>{en?'Mobile number (+91) — required':'मोबाइल नंबर (+91) — अनिवार्य'}
                         <input required type="tel" inputMode="numeric" autoComplete="tel-national" maxLength={10} pattern="[6-9][0-9]{9}" value={mobile} onChange={e=>{setMobile(e.target.value.replace(/\D/g,'').slice(0,10));setGuardianAuthorized(false);}} className={inputClass}/></label>
-                        <p className="text-xs text-slate-600">{en?'Enter your parent or guardian’s mobile number with their knowledge and permission.':'माता-पिता या अभिभावक की जानकारी और अनुमति से उनका मोबाइल नंबर दर्ज करें।'}</p>
+                        <p className="text-xs text-slate-600">{en?'Enter your parent or guardian’s mobile number.':'माता-पिता या अभिभावक का मोबाइल नंबर दर्ज करें।'}</p>
                         <label className="flex items-start gap-2 text-xs text-slate-700"><input required type="checkbox" checked={guardianAuthorized} onChange={e=>setGuardianAuthorized(e.target.checked)}/>{en?'I confirm that I am the authorized adult owner of this number, permit essential account contact and accept the privacy policy and terms.':'मैं नंबर का अधिकृत वयस्क स्वामी हूँ और आवश्यक खाता संपर्क, गोपनीयता नीति एवं नियम स्वीकार करता/करती हूँ।'}</label>
                         <fieldset disabled={busy}><MailCode en={en} email={identifier} code={code} setCode={setCode} status={mail} kind="signup"/></fieldset>
                       </div>
