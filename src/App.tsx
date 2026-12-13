@@ -355,6 +355,9 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
     if(links.some(x=>seenSources.has(x))||titles.some(x=>seenTitles.has(x)))return false;
     seenIds.add(row.id);links.forEach(x=>seenSources.add(x));titles.forEach(x=>seenTitles.add(x));return true;
   });
+  if(importantPeriod===1 && !uniqueImportant.length){
+    uniqueImportant.push(...headlines.filter(row=>row.date===currentDay));
+  }
   const importantItems:HomeHubHeadline[]=[];
   // Diversify categories inside each date before proceeding to an older date.
   for(const day of [...new Set(uniqueImportant.map(row=>row.date))]){
@@ -380,7 +383,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
       </header>
       <div className="grid lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)_minmax(0,.63fr)]">
         <div aria-label={t('Day highlights slideshow','दिन की प्रमुख खबरों का स्लाइड शो')} className="min-w-0 py-1.5 lg:pr-3" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setFocused(false);}}>
-          <div className="mb-1 flex items-center justify-between gap-2"><h3 className="flex items-center gap-2 text-[15px] font-extrabold uppercase tracking-wide text-[#000000]"><span className="h-4 w-1 bg-[#c44708]"/>{t('Highlights of the Day','दिन की प्रमुख खबरें')}</h3><span className="w-14 shrink-0 text-right text-xs font-bold tabular-nums text-[#000000]">{headlines.length?String(selected+1).padStart(2,'0')+' / '+String(headlines.length).padStart(2,'0'):'—'}</span></div>
+          <div className="mb-1 flex items-center justify-between gap-2"><h3 className="flex items-center gap-2 text-[15px] font-extrabold uppercase tracking-wide text-[#000000]"><span className="h-4 w-1 bg-[#c44708]"/>{headlines.some(row=>row.date!==currentDay)?t('Latest Highlights','हाल की प्रमुख खबरें'):t('Highlights of the Day','दिन की प्रमुख खबरें')}</h3><span className="w-14 shrink-0 text-right text-xs font-bold tabular-nums text-[#000000]">{headlines.length?String(selected+1).padStart(2,'0')+' / '+String(headlines.length).padStart(2,'0'):'—'}</span></div>
           <div ref={newsSlideRef} className="relative isolate aspect-[5/4] max-h-[400px] min-h-[240px] w-full overflow-hidden bg-transparent">
             <div className={'absolute inset-0 overflow-hidden text-white '+(photoVisible?'invisible':'')} style={{background:'linear-gradient(125deg,'+art.colors[0]+','+art.colors[1]+')'}} aria-hidden="true">
               <div className="absolute -right-10 -top-24 h-80 w-80 rounded-full border-[35px] border-white/10"/>
@@ -413,7 +416,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
             {([1,7] as const).map(days=><button key={days} type="button" aria-pressed={importantPeriod===days} onClick={()=>setImportantPeriod(days)} className={'flex-1 border-b-2 px-1 py-1.5 text-center '+(importantPeriod===days?'border-[#c44708] bg-transparent text-[#000000]':'border-transparent text-[#000000] hover:text-[#000000]')+' '+focus}>{days===1?t('Today','आज'):t('Last 7 Days','पिछले 7 दिन')}</button>)}
           </div>
           <div className="min-h-0 max-h-[310px] overflow-y-auto lg:max-h-[clamp(180px,24vw,330px)]" aria-label={t('Selected exam-relevant updates','चयनित परीक्षा उपयोगी अपडेट')}>
-            {!loaded||!importantLoaded?<p role="status" className="sr-only">{t('Loading important updates…','महत्वपूर्ण अपडेट लोड हो रहे हैं…')}</p>:importantItems.length===0?<p className="py-3 text-xs text-[#000000]">{t('No additional verified updates for this period.','इस अवधि में अन्य सत्यापित अपडेट उपलब्ध नहीं हैं।')}</p>:importantItems.map(item=>{
+            {!loaded||!importantLoaded?<p role="status" className="sr-only">{t('Loading important updates…','महत्वपूर्ण अपडेट लोड हो रहे हैं…')}</p>:importantItems.length===0?<p className="py-3 text-xs text-[#000000]">{t('No verified updates for this period yet.','इस अवधि के सत्यापित समाचार अभी उपलब्ध नहीं हैं।')}</p>:importantItems.map(item=>{
               const itemLang=languageOf(item);
               const link=item.sourceLinks?.[itemLang]||item.sourceUrl;
               const brief=item.title[itemLang]||item.title.en||item.title.hi;

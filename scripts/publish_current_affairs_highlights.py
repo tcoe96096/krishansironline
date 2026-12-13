@@ -335,11 +335,34 @@ def main():
     chosen = select(reviewed, automatic, today)
     recent = compact_recent(reviewed, automatic, today)
     candidates = photo_pool(chosen, reviewed, automatic)
+    # Fill short editions with dated reports from the last week only.
+    if len(chosen) < HOME_HIGHLIGHT_LIMIT:
+        for day in sorted({r["date"] for r in recent}, reverse=True):
+            if chosen and day >= chosen[0]["date"]:
+                continue
+            older = select([r for r in recent if r["date"] == day], [], day)
+            for row in older:
+                if any(row["id"] == other["id"] or row["sourceUrl"].rstrip("/") == other["sourceUrl"].rstrip("/") or
+                       set(row["title"].values()).intersection(other["title"].values()) - {None, ""}
+                       for other in candidates):
+                    continue
+                candidates.append(row)
+                if len(candidates) >= PHOTO_CANDIDATE_LIMIT:
+                    break
+            if len(candidates) >= PHOTO_CANDIDATE_LIMIT:
+                break
     with ThreadPoolExecutor(max_workers=5) as pool:
         groups = list(pool.map(fetch_images, candidates))
     images = distinct_images(groups)
     output = []
-    for row, image in photo_selection(candidates, images, chosen):
+    picks = []
+    for day in sorted({r["date"] for r in candidates}, reverse=True):
+        group = [(r, img) for r, img in zip(candidates, images) if r["date"] == day]
+        daily = [r for r, _ in group]
+        picks.extend(photo_selection(daily, [img for _, img in group], chosen if day == chosen[0]["date"] else daily))
+        if len(picks) >= HOME_HIGHLIGHT_LIMIT:
+            break
+    for row, image in picks[:HOME_HIGHLIGHT_LIMIT]:
         item = {key:row[key] for key in ("id","date","category","title","summary","relevance","source","sourceUrl","languages","sourceLinks") if key in row}
         item["imageUrl"] = image
         item["imageCredit"] = row["source"].split(" — ")[0] if image else None
