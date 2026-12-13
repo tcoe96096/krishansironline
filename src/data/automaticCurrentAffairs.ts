@@ -2,6 +2,344 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2349013",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "NATIONAL RAMP CONCLAVE TO BE HELD IN NEW DELHI TOMORROW",
+      "hi": "NATIONAL RAMP CONCLAVE TO BE HELD IN NEW DELHI TOMORROW"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349013",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349013"
+    }
+  },
+  {
+    "id": "pib-2349005",
+    "date": "2026-12-13",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Vice-President of India, Speaker, Lok Sabha and other Dignitaries pay Tribute to the Martyrs of Parliament Attack",
+      "hi": "Vice-President of India, Speaker, Lok Sabha and other Dignitaries pay Tribute to the Martyrs of Parliament Attack"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349005",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349005"
+    }
+  },
+  {
+    "id": "pib-2348984",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "India and Canada Successfully Conclude Negotiations for Comprehensive Economic Partnership Agreement (CEPA)",
+      "hi": "India and Canada Successfully Conclude Negotiations for Comprehensive Economic Partnership Agreement (CEPA)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348984",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348984"
+    }
+  },
+  {
+    "id": "pib-2348977",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री की कनाडा यात्रा : परिणामों की सूची",
+      "hi": "प्रधानमंत्री की कनाडा यात्रा : परिणामों की सूची"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348977",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348977"
+    }
+  },
+  {
+    "id": "pib-2348976",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने कनाडा की गवर्नर जनरल से मुलाकात की",
+      "hi": "प्रधानमंत्री ने कनाडा की गवर्नर जनरल से मुलाकात की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348976",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348976"
+    }
+  },
+  {
+    "id": "pib-2348969",
+    "date": "2026-12-13",
+    "category": "Economy",
+    "title": {
+      "en": "वैश्विक देखभाल अर्थव्यवस्था",
+      "hi": "वैश्विक देखभाल अर्थव्यवस्था"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348969",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348969"
+    }
+  },
+  {
+    "id": "pib-2348968",
+    "date": "2026-12-13",
+    "category": "Economy",
+    "title": {
+      "en": "Global Care Economy",
+      "hi": "Global Care Economy"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348968",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348968"
+    }
+  },
+  {
+    "id": "pib-2348967",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री की कनाडा यात्रा",
+      "hi": "प्रधानमंत्री की कनाडा यात्रा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348967",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348967"
+    }
+  },
+  {
+    "id": "pib-2348958",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister meets with the Governor General of Canada",
+      "hi": "Prime Minister meets with the Governor General of Canada"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348958",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348958"
+    }
+  },
+  {
+    "id": "pib-2348957",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister’s Visit to Canada",
+      "hi": "Prime Minister’s Visit to Canada"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348957",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348957"
+    }
+  },
+  {
+    "id": "pib-2348956",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "List of Outcomes: Prime Minister’s visit to Canada",
+      "hi": "List of Outcomes: Prime Minister’s visit to Canada"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348956",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348956"
+    }
+  },
+  {
+    "id": "pib-2348955",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "कनाडा के प्रधानमंत्री के साथ जॉइंट प्रेस स्टेटमेंट के दौरान प्रधानमंत्री का प्रेस स्टेटमेंट",
+      "hi": "कनाडा के प्रधानमंत्री के साथ जॉइंट प्रेस स्टेटमेंट के दौरान प्रधानमंत्री का प्रेस स्टेटमेंट"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348955",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348955"
+    }
+  },
+  {
+    "id": "pib-2348954",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister’s press statement during a joint press statement with the Prime Minister of Canada",
+      "hi": "Prime Minister’s press statement during a joint press statement with the Prime Minister of Canada"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348954",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348954"
+    }
+  },
+  {
     "id": "pib-2348953",
     "date": "2026-12-13",
     "category": "National",
@@ -58,6 +396,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f598a6289e8d0378156c8bc4",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "India to take on Sri Lanka in opening ODI of three-match series in Visakhapatnam",
+      "hi": "India to take on Sri Lanka in opening ODI of three-match series in Visakhapatnam"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Men’s Cricket, India will take on Sri Lanka in the opening ODI of the three-match series at the ACA-VDCA Stadium in Visakhapatnam today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-to-take-on-sri-lanka-in-opening-odi-of-three-match-series-in-visakhapatnam/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-to-take-on-sri-lanka-in-opening-odi-of-three-match-series-in-visakhapatnam/"
+    }
+  },
+  {
+    "id": "air-en-e67433fa53dd42aefb28db8c",
+    "date": "2026-12-13",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "President Murmu, VP Radhakrishnan, PM Modi pay tribute to Parliament attack martyrs",
+      "hi": "President Murmu, VP Radhakrishnan, PM Modi pay tribute to Parliament attack martyrs"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu, Vice President C P Radhakrishnan and Prime Minister Narendra Modi have paid tribute to the brave personnel who laid down their lives…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-murmu-vp-radhakrishnan-pm-modi-pay-tribute-to-parliament-attack-martyrs/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-murmu-vp-radhakrishnan-pm-modi-pay-tribute-to-parliament-attack-martyrs/"
+    }
+  },
+  {
+    "id": "air-en-dfdb0c9766044de7b5bb1c04",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "ASSOCHAM welcomes conclusion of India-Canada CEPA negotiations",
+      "hi": "ASSOCHAM welcomes conclusion of India-Canada CEPA negotiations"
+    },
+    "summary": {
+      "en": "Official source excerpt: Vice President of the Associated Chambers of Commerce and Industry of India (ASSOCHAM), Sandeep Engineer, today welcomed the successful conclusion of negotiations on the Comprehensive…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/assocham-welcomes-conclusion-of-india-canada-cepa-negotiations/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/assocham-welcomes-conclusion-of-india-canada-cepa-negotiations/"
+    }
+  },
+  {
     "id": "air-en-c270cb35fda94447b24d9db1",
     "date": "2026-12-13",
     "category": "National",
@@ -81,6 +497,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-reaches-ottawa-accorded-grand-welcome-by-indian-diaspora/"
+    }
+  },
+  {
+    "id": "air-en-b2cff02b8ce7cc568073c648",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Blast at Serbian explosives factory kills 11, injures over 1,770",
+      "hi": "Blast at Serbian explosives factory kills 11, injures over 1,770"
+    },
+    "summary": {
+      "en": "Official source excerpt: A blast at an explosives factory in Serbia kills 11, injuring over 1,770 in a series of powerful explosions at the Prva Iskra Baric factory…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/blast-at-serbian-explosives-factory-kills-11-injures-over-1770/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/blast-at-serbian-explosives-factory-kills-11-injures-over-1770/"
+    }
+  },
+  {
+    "id": "air-en-7e3076179481b6643f0ebdff",
+    "date": "2026-12-13",
+    "category": "Economy",
+    "title": {
+      "en": "Belgium PM Bart De Wever resigns after coalition fails to agree on budget",
+      "hi": "Belgium PM Bart De Wever resigns after coalition fails to agree on budget"
+    },
+    "summary": {
+      "en": "Official source excerpt: Belgium’s political crisis has deepened after Prime Minister Bart De Wever resigned yesterday following the failure of his five-party coalition government to reach an agreement…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/belgium-pm-bart-de-wever-resigns-after-coalition-fails-to-agree-on-budget/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/belgium-pm-bart-de-wever-resigns-after-coalition-fails-to-agree-on-budget/"
     }
   },
   {
@@ -133,6 +601,214 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-canadian-pm-mark-carney-lay-foundations-for-deep-strategic-partnership/"
+    }
+  },
+  {
+    "id": "air-en-44a02328b2bcaceb70b0380b",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "MEA: India, Canada agree to expand strategic engagement",
+      "hi": "MEA: India, Canada agree to expand strategic engagement"
+    },
+    "summary": {
+      "en": "Official source excerpt: India and Canada have agreed to expand their strategic engagement, building on a series of significant outcomes during Prime Minister Narendra Modi’s official visit to…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/mea-india-canada-agree-to-expand-strategic-engagement/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/mea-india-canada-agree-to-expand-strategic-engagement/"
+    }
+  },
+  {
+    "id": "air-en-2040380f0137230b10ba4e78",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "US President Trump says he will visit Ukraine once peace is restored",
+      "hi": "US President Trump says he will visit Ukraine once peace is restored"
+    },
+    "summary": {
+      "en": "Official source excerpt: US President Donald Trump has said he would visit Ukraine once peace is restored, urging Ukrainian President Volodymyr Zelensky to conclude an agreement to end…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-president-trump-says-he-will-visit-ukraine-once-peace-is-restored/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-president-trump-says-he-will-visit-ukraine-once-peace-is-restored/"
+    }
+  },
+  {
+    "id": "pib-2348975",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "सामाजिक न्याय और अधिकारिता मंत्रालय ने दिल्ली को भिक्षावृत्ति मुक्त बनाने पर ध्यान केंद्रित करते हुए ‘भिक्षावृत्ति मुक्त भारत’ के विजन पर जोर दिया",
+      "hi": "सामाजिक न्याय और अधिकारिता मंत्रालय ने दिल्ली को भिक्षावृत्ति मुक्त बनाने पर ध्यान केंद्रित करते हुए ‘भिक्षावृत्ति मुक्त भारत’ के विजन पर जोर दिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348975",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348975"
+    }
+  },
+  {
+    "id": "pib-2348974",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "पीएलआई 2.0 पर विशेष सत्र में भारत के चिकित्सा उपकरण विनिर्माण पारिस्थितिकी तंत्र को मजबूत करने के अवसरों पर प्रकाश डाला गया",
+      "hi": "पीएलआई 2.0 पर विशेष सत्र में भारत के चिकित्सा उपकरण विनिर्माण पारिस्थितिकी तंत्र को मजबूत करने के अवसरों पर प्रकाश डाला गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348974",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348974"
+    }
+  },
+  {
+    "id": "pib-2348973",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "उपराष्ट्रपति ने लाल किले में गुरु तेग बहादुर साहिब जी के 350 वें शहीदी वर्ष के समापन समारोह में भाग लिया, महान गुरु को श्रद्धांजलि अर्पित की",
+      "hi": "उपराष्ट्रपति ने लाल किले में गुरु तेग बहादुर साहिब जी के 350 वें शहीदी वर्ष के समापन समारोह में भाग लिया, महान गुरु को श्रद्धांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348973",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348973"
+    }
+  },
+  {
+    "id": "pib-2348972",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "डीआरआई ने दो अभियानों में भारत में प्रतिबंधित चीनी कृषि उत्पादों की तस्करी करने वाले बड़े गिरोहों का भंडाफोड़ करते हुए 19 करोड़ रुपये कीमत वाले इन उत्पादों का भंडाफोड़ किया",
+      "hi": "डीआरआई ने दो अभियानों में भारत में प्रतिबंधित चीनी कृषि उत्पादों की तस्करी करने वाले बड़े गिरोहों का भंडाफोड़ करते हुए 19 करोड़ रुपये कीमत वाले इन उत्पादों का भंडाफोड़ किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348972",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348972"
+    }
+  },
+  {
+    "id": "pib-2348971",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री श्री जे.पी. नड्डा ने लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की ऐतिहासिक उपलब्धि का उत्सव मनाया",
+      "hi": "केंद्रीय मंत्री श्री जे.पी. नड्डा ने लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की ऐतिहासिक उपलब्धि का उत्सव मनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348971",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348971"
+    }
+  },
+  {
+    "id": "pib-2348970",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "पंजाब में डीआरआई ने 259 किलोग्राम से अधिक गांजा जब्त किया; दो शख्स गिरफ्तार",
+      "hi": "पंजाब में डीआरआई ने 259 किलोग्राम से अधिक गांजा जब्त किया; दो शख्स गिरफ्तार"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348970",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2348970"
     }
   },
   {
@@ -1975,6 +2651,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/igcc-celebrates-bharatiya-bhasha-diwas-in-dhaka-highlights-india-bangladesh-cultural-ties/"
+    }
+  },
+  {
+    "id": "air-en-ba20f4068b5b4d99b19ca112",
+    "date": "2026-12-12",
+    "category": "National",
+    "title": {
+      "en": "US markets showed mixed trends",
+      "hi": "US markets showed mixed trends"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Nasdaq Composite index surged 1.1 per cent, and the S&P 500 added 0.3 per cent as technology stocks recovered from a recent sell-off while…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-markets-showed-mixed-trends/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-markets-showed-mixed-trends/"
     }
   },
   {
