@@ -398,6 +398,23 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
       [data-student-workspace] .student-pane a.text-sky-800{color:var(--student-accent)}
       [data-student-workspace] :is(button,a,select,input):focus-visible{outline:2px solid var(--student-accent);outline-offset:2px;}
       [data-student-workspace] .student-hero :is(button,select):focus-visible{outline-color:#fff;}
+      [data-student-workspace] :is(h3,h4,h5,dd){overflow-wrap:anywhere}
+      [data-student-workspace] select{max-width:100%}
+      [data-student-workspace] .student-toolbar{min-width:0}
+      @media(max-width:639px){
+        [data-student-workspace] .student-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.65fr) auto auto;gap:.375rem;width:100%}
+        [data-student-workspace] .student-toolbar select{width:100%;max-width:none;min-width:0;min-height:40px;text-overflow:ellipsis}
+        [data-student-workspace] .student-nav-active{box-shadow:inset 0 -2px var(--student-accent)}
+        [data-student-workspace] .student-pane{padding:.625rem}
+        [data-student-workspace] .student-test-search{min-width:0;flex-basis:100%}
+        [data-student-workspace] .student-test-filter{min-width:0;max-width:100%;flex:1}
+        [data-student-workspace] .student-test-filter select{width:100%;min-height:40px}
+      }
+      @media(max-width:359px){
+        [data-student-workspace] .student-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+        [data-student-workspace] .student-toolbar button{width:100%}
+        [data-student-workspace] .student-progress-ring{width:4.75rem;height:4.75rem}
+      }
       [data-student-mode="night"] .student-pane{background:#111827;border-top-color:var(--student-night-accent)}
       [data-student-mode="night"] .student-pane h4,[data-student-mode="night"] .student-pane a.text-sky-800,[data-student-mode="night"] .student-accent{color:var(--student-night-accent)}
       [data-student-mode="night"] .student-nav-active{background:#263349;color:var(--student-night-accent);box-shadow:inset 0 -3px var(--student-night-accent)}
@@ -421,7 +438,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     <div data-testid={isSchool?'ksol-school-dashboard-header':undefined} className="student-hero relative overflow-hidden rounded-2xl p-3 text-white sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.16em] text-white"><GraduationCap className="h-5 w-5" aria-hidden="true"/> KRISHAN SIR · LEARNING OS</p>
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="student-toolbar flex flex-wrap items-center gap-1.5">
           <label className="sr-only" htmlFor="student-theme">{en?'Dashboard theme':'डैशबोर्ड थीम'}</label>
           <select id="student-theme" value={themeIndex} onChange={e=>selectTheme(Number(e.target.value))} className="max-w-[10rem] rounded-md border border-white/30 bg-white px-2 py-1.5 text-xs font-semibold text-slate-900">{studentThemes.map((item,index)=><option key={item.name} value={index}>{item.name}</option>)}</select>
           <label className="sr-only" htmlFor="student-display-mode">{en?'Display mode':'प्रदर्शन मोड'}</label><select id="student-display-mode" value={displayMode} onChange={e=>changeDisplayMode(e.target.value as StudentDisplayMode)} className="max-w-[7rem] rounded-md border border-white/30 bg-white px-2 py-1.5 text-xs font-semibold text-slate-900"><option value="day">{en?'Day':'दिन'}</option><option value="night">{en?'Night':'रात'}</option><option value="system">{en?'System':'सिस्टम'}</option></select>
@@ -436,7 +453,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
           {profile&&<p className="mt-2 break-words text-xs font-semibold text-white/90">{isSchool?(en?'Class ':'कक्षा ')+(profile.class_level||'—'):profile.target_exam?examTargetLabel(profile.target_exam):(profile.course||profile.learning_interest||profile.learner_type)}{!isSchool&&profile.additional_target_exams?.length?' · '+profile.additional_target_exams.map(examTargetLabel).join(' · '):''}</p>}
           {profile&&!isSchool&&<p className="mt-1 break-words text-xs text-white/90">{[profile.institution_name,profile.locality_name,profile.district,profile.state].filter(Boolean).join(' · ')}</p>}
         </div>
-        <div className="relative grid h-24 w-24 shrink-0 place-items-center sm:h-28 sm:w-28" aria-label={en?'Average recorded chapter progress':'दर्ज अध्यायों की औसत प्रगति'}>
+        <div className="student-progress-ring relative grid h-24 w-24 shrink-0 place-items-center sm:h-28 sm:w-28" aria-label={en?'Average recorded chapter progress':'दर्ज अध्यायों की औसत प्रगति'}>
           <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true"><circle cx="50" cy="50" r="44" stroke="white" strokeOpacity=".18" strokeDasharray="2 4" fill="none"/><circle cx="50" cy="50" r="37" stroke="white" strokeOpacity=".2" strokeWidth="8" fill="none"/>{!loading&&!error&&progressAverage!==null&&<circle cx="50" cy="50" r="37" stroke="#ffffff" strokeWidth="8" strokeLinecap="round" strokeDasharray={String(progressAverage*2.325)+' 232.5'} transform="rotate(-90 50 50)" fill="none"/>}</svg>
           <div className="z-10 text-center"><p className="text-xl font-extrabold">{loading||error||progressAverage===null?'—':progressAverage+'%'}</p><p className="text-[9px] font-semibold text-white/90">{en?'Study progress':'अध्ययन प्रगति'}</p></div>
         </div>
@@ -530,8 +547,8 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
 </div>
     <div className={schoolTab!=='tests'?'hidden':'student-pane space-y-3'}>
     <div className="flex items-center justify-between gap-3"><div><h4 className="text-lg font-extrabold text-slate-900">सभी उपलब्ध टेस्ट</h4><p className="text-xs text-slate-500">सभी कक्षाओं और परीक्षाओं के प्रकाशित टेस्ट</p></div><button type="button" onClick={()=>void loadDashboard()} disabled={loading} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-sky-800 disabled:opacity-50">↻ रिफ्रेश</button></div>
-    <div className="flex flex-wrap items-center gap-2"><label className="min-w-[12rem] flex-1 text-xs font-semibold text-slate-700">{en?'Find a test':'टेस्ट खोजें'}<input type="search" value={testSearch} onChange={e=>setTestSearch(e.target.value)} placeholder={en?'Test, topic or subject':'टेस्ट, विषय या टॉपिक'} className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"/></label><label className="text-xs font-semibold text-slate-700">{en?'Category':'श्रेणी'}<select value={testAudience} onChange={e=>setTestAudience(e.target.value as typeof testAudience)} className="mt-1 block rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm"><option value="all">{en?'All':'सभी'}</option><option value="school">{en?'School':'स्कूल'}</option><option value="competitive">{en?'Competitive':'प्रतियोगी'}</option></select></label></div>
-    {schoolSubjects.length>0&&<label className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Subject':'विषय'}<select value={subjectFilter} onChange={e=>setSubjectFilter(e.target.value)} className="min-h-10 flex-1 rounded-lg border border-slate-200 bg-white px-2 text-sm"><option value="all">{language==='en'?'All subjects':'सभी विषय'}</option>{schoolSubjects.map(x=><option key={x} value={x}>{x}</option>)}</select></label>}
+    <div className="flex flex-wrap items-center gap-2"><label className="student-test-search min-w-[12rem] flex-1 text-xs font-semibold text-slate-700">{en?'Find a test':'टेस्ट खोजें'}<input type="search" value={testSearch} onChange={e=>setTestSearch(e.target.value)} placeholder={en?'Test, topic or subject':'टेस्ट, विषय या टॉपिक'} className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"/></label><label className="student-test-filter text-xs font-semibold text-slate-700">{en?'Category':'श्रेणी'}<select value={testAudience} onChange={e=>setTestAudience(e.target.value as typeof testAudience)} className="mt-1 block rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm"><option value="all">{en?'All':'सभी'}</option><option value="school">{en?'School':'स्कूल'}</option><option value="competitive">{en?'Competitive':'प्रतियोगी'}</option></select></label></div>
+    {schoolSubjects.length>0&&<label className="student-test-filter flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Subject':'विषय'}<select value={subjectFilter} onChange={e=>setSubjectFilter(e.target.value)} className="min-h-10 flex-1 rounded-lg border border-slate-200 bg-white px-2 text-sm"><option value="all">{language==='en'?'All subjects':'सभी विषय'}</option>{schoolSubjects.map(x=><option key={x} value={x}>{x}</option>)}</select></label>}
     {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
     {loading ? <p role="status" className="sr-only">टेस्ट लोड हो रहे हैं…</p> : error && tests.length === 0 ? <p role="status" className="rounded-xl border border-rose-100 bg-rose-50 p-4 text-sm text-rose-700">टेस्ट सूची अभी उपलब्ध नहीं है। ऊपर रिफ्रेश दबाकर फिर प्रयास करें। / Tests unavailable. Please retry.</p> : visibleTests.length === 0 ? <p className="rounded-xl border border-dashed border-slate-300 p-5 text-sm text-slate-600">{en?'No matching published tests.':'चयन से मेल खाता कोई प्रकाशित टेस्ट नहीं है।'}</p> :
       <div className="divide-y divide-slate-200">{visibleTests.map(test => {
