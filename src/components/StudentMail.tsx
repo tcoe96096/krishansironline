@@ -66,27 +66,62 @@ export function Recovery({en,status}:any){
  </details>
 }
 export function MailAdmin(){
- const [p,set]=useState<any>(null),[msg,say]=useState(''),[busy,lock]=useState(false)
- const status=useMailStatus(true)
+ const [p,set]=useState<any>(null),[health,setHealth]=useState<any>(null),[msg,say]=useState(''),[busy,lock]=useState(false)
+ const [open,setOpen]=useState(false),[checkedAt,setCheckedAt]=useState<number|null>(null),[stale,setStale]=useState(false)
+ const [status,setStatus]=useState<any>(null)
  async function load(save=false){
   lock(true)
   try{
    const {data,error}=await requireSupabase().rpc('ksol_mail_control',{p:save?p:null})
    if(error||!data)throw Error()
-   set(data);say(save?'Saved':'')
-  }catch{say('Unable to load or save settings. Check admin access.')}
+   set(data);setHealth(data);setCheckedAt(Date.now());setStale(false);say(save?'Settings saved':'')
+  }catch{setStale(true);say('Unable to load or save settings. Check admin access.')}
   finally{lock(false)}
  }
- useEffect(()=>{void load()},[])
- return <details className="my-2 rounded-xl border border-indigo-200 bg-white p-3 text-sm text-slate-900">
+ useEffect(()=>{
+  if(!open)return
+  let active=true
+  const refresh=async()=>{
+   try{
+    const [{data,error},service]=await Promise.all([
+     requireSupabase().rpc('ksol_mail_control',{p:null}),
+     mailCall({op:'status'}).catch(()=>({ready:false}))
+    ])
+    if(error||!data)throw Error()
+    if(!active)return
+    setHealth(data);setStatus(service);set(p=>p??data);setCheckedAt(Date.now());setStale(false)
+   }catch{if(active)setStale(true)}
+  }
+  void refresh()
+  const timer=window.setInterval(()=>{if(document.visibilityState==='visible')void refresh()},60000)
+  return ()=>{active=false;window.clearInterval(timer)}
+ },[open])
+ const used=Number(health?.used??0),cap=Number(health?.cap??0),accepted=Number(health?.accepted??0),failed=Number(health?.failed??0)
+ const remaining=Math.max(0,cap-used),pct=cap>0?Math.min(100,Math.round(100*used/cap)):0
+ const pending=Math.max(0,used-accepted-failed)
+ const valid=!!p&&[['max_sends',1,5],['minutes',1,10],['cooldown',60,300],['cap',1,300]].every(([k,min,max])=>Number.isInteger(p[String(k)])&&p[String(k)]>=Number(min)&&p[String(k)]<=Number(max))
+ return <details onToggle={e=>setOpen(e.currentTarget.open)} className="my-2 rounded-xl border border-indigo-200 bg-white p-3 text-sm text-slate-900">
  <summary className="cursor-pointer font-bold text-indigo-900">Email OTP • Registration &amp; password recovery</summary>
+ <div className="mt-3 space-y-3">
+ <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold text-indigo-950">OTP Service Health</h3><span className="text-xs text-slate-600">{checkedAt?'Last checked '+new Date(checkedAt).toLocaleTimeString('en-IN'):'Checking…'} · Auto refresh: 60s while open</span></div>
+ <p role="status">{!status?'Checking sender configuration…':status.ready?'Sender configured • provider acceptance shown below':'Service unavailable or sender configuration incomplete. Check Supabase Edge Function and mail secrets.'}</p>
+ {stale&&<p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-amber-950">Could not refresh health. Displayed statistics may be out of date.</p>}
+ {health&&<>
+ <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+ {Object.entries({'Requests (24h)':used,'Provider accepted':accepted,'Failed':failed,'Remaining quota':remaining}).map(([label,value])=><div key={label} className="rounded-lg border border-indigo-100 bg-slate-50 p-3"><div className="text-xs text-slate-600">{label}</div><div className="mt-1 text-xl font-bold tabular-nums">{value}</div></div>)}
+ </div>
+ <div><div className="flex justify-between text-xs"><span>Rolling 24-hour site quota</span><span>{used} / {cap} ({pct}%)</span></div><div role="progressbar" aria-label="Daily email quota used" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} className="mt-1 h-2 overflow-hidden rounded-full bg-slate-200"><div style={{width:pct+'%'}} className="h-full rounded-full bg-indigo-600"/></div></div>
+ {failed>0&&<div role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-950"><strong>{failed} failed email request(s) in the last 24 hours.</strong><p>Review Edge Function logs for provider errors, including HTTP 401. Historical failures may remain visible after service recovery.</p></div>}
+ {pct>=80&&<p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-2">Email quota {pct>=100?'exhausted':'nearly exhausted'}. Requests are rate-limited to protect the free plan.</p>}
+ <p className="text-xs text-slate-600">Pending / other: {pending}. Provider acceptance is not proof of inbox delivery. No student email, OTP, or password is shown.</p>
+ </>}
+ <div className="flex flex-wrap gap-2"><a className="text-indigo-800 underline" href="https://supabase.com/dashboard/project/vsqwlkqqsxcehvdsdbna/functions" target="_blank" rel="noreferrer">Edge Function logs</a><a className="text-indigo-800 underline" href="https://app.brevo.com/" target="_blank" rel="noreferrer">Brevo dashboard</a></div>
  <p role="status">{msg}</p>
- <p className="my-2">{!status?'Checking…':status.ready?'Sender configured • delivery untested until first send':'Setup pending • check BREVO_API_KEY and KSOL_OTP_FROM in Supabase Secrets'}</p>
  {p&&<div className="grid gap-3 sm:grid-cols-2">
- <p className="col-span-full">Last 24h • Reserved {p.used} / {p.cap} · Provider accepted {p.accepted} · Failed {p.failed}</p>
  {['signup','recovery'].map(k=><label key={k}><input type="checkbox" checked={p[k]} onChange={e=>set({...p,[k]:e.target.checked})}/> {k==='signup'?'Email registration':'Forgot password'}</label>)}
  {Object.entries({max_sends:['Per email / 24h',1,5],minutes:['Validity (min)',1,10],cooldown:['Resend (sec)',60,300],cap:['Site limit / 24h',1,300]}).map(([k,[title,min,max]])=><label key={k}>{title} ({min}–{max})<input type="number" className={field} min={min} max={max} value={p[k]} onChange={e=>set({...p,[k]:Number(e.target.value)})}/></label>)}
- <button type="button" className={button} disabled={busy} onClick={()=>load(true)}>Save limits</button>
- <button type="button" disabled={busy} onClick={()=>load()}>Reload</button>
- </div>}</details>
+ <button type="button" className={button} disabled={busy||!valid} onClick={()=>load(true)}>Save limits</button>
+ <button type="button" disabled={busy} onClick={()=>load()}>Reload settings</button>
+ </div>}
+ </div></details>
 }
