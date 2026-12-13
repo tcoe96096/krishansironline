@@ -2,6 +2,162 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2349148",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "सीसीआरएएस ने आयुर्वेद में स्नातकोत्तर अनुसंधान को सुदृढ़ करने के लिए एनसीआईएसएम के सहयोग से पीजी-स्टार सत्र 5.0 का शुभारंभ किया",
+      "hi": "सीसीआरएएस ने आयुर्वेद में स्नातकोत्तर अनुसंधान को सुदृढ़ करने के लिए एनसीआईएसएम के सहयोग से पीजी-स्टार सत्र 5.0 का शुभारंभ किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349148",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349148"
+    }
+  },
+  {
+    "id": "pib-2349144",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "सीसीआरएएस ने 11वीं विश्व आयुर्वेद कांग्रेस में पंचकर्म, नेत्र क्रियाकल्प और अनुशस्त्र कर्म के लिए मानक संचालन प्रक्रिया जारी की",
+      "hi": "सीसीआरएएस ने 11वीं विश्व आयुर्वेद कांग्रेस में पंचकर्म, नेत्र क्रियाकल्प और अनुशस्त्र कर्म के लिए मानक संचालन प्रक्रिया जारी की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349144",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349144"
+    }
+  },
+  {
+    "id": "pib-2349142",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Union Minister of State for Textiles Sh. Pabitra Margherita inaugurates ‘Crafted for the Future’ and ‘Kashi Revisited’ during National Handicrafts Week",
+      "hi": "Union Minister of State for Textiles Sh. Pabitra Margherita inaugurates ‘Crafted for the Future’ and ‘Kashi Revisited’ during National Handicrafts Week"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349142",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349142"
+    }
+  },
+  {
+    "id": "pib-2349140",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "भारत ने फरार नशीले पदार्थों के तस्करों को वापस लाकर कानून के सामने खड़ा कर दिया",
+      "hi": "भारत ने फरार नशीले पदार्थों के तस्करों को वापस लाकर कानून के सामने खड़ा कर दिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349140",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349140"
+    }
+  },
+  {
+    "id": "pib-2349137",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "India brings fugitive narco-traffickers back to face justice",
+      "hi": "India brings fugitive narco-traffickers back to face justice"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349137",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349137"
+    }
+  },
+  {
+    "id": "pib-2349116",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "CCRAS launches SOPs for Panchakarma, Netra Kriyakalpa and Anushastra Karma at 11th World Ayurveda Congress",
+      "hi": "CCRAS launches SOPs for Panchakarma, Netra Kriyakalpa and Anushastra Karma at 11th World Ayurveda Congress"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349116",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349116"
+    }
+  },
+  {
     "id": "pib-2349112",
     "date": "2026-12-13",
     "category": "Education & Science",
