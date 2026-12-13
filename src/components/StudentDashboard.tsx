@@ -334,6 +334,20 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const [examMessage,setExamMessage]=useState('');
   const [examError,setExamError]=useState(false);
   const [settingsOpen,setSettingsOpen]=useState(false);
+  const [passwordSetupBusy,setPasswordSetupBusy]=useState(false);
+  const [passwordSetupError,setPasswordSetupError]=useState('');
+  const openPasswordSetup=async()=>{
+    setPasswordSetupBusy(true);setPasswordSetupError('');
+    try{
+      const {startStudentGoogle,hasGooglePasswordEmail}=await import('./GoogleStudentRegistration');
+      if(!hasGooglePasswordEmail(user))throw Error('Verified login email required');
+      await startStudentGoogle();
+    }catch{
+      setPasswordSetupError(language==='en'?'Could not open Google sign-in. Please try again or use Forgot password on the login page.':'Google लॉगिन नहीं खुला। दोबारा प्रयास करें या लॉगिन पेज पर पासवर्ड भूल गए विकल्प का उपयोग करें।');
+      setPasswordSetupBusy(false);
+    }
+  };
+
   type SchoolTab='overview'|'study'|'tests'|'results'|'updates'|'profile';
   const readPanel=():SchoolTab=>{const value=new URLSearchParams(window.location.search).get('panel');return value&&['overview','study','tests','results','updates','profile'].includes(value)?value as SchoolTab:'overview';};
   const [schoolTab,setSchoolTab]=useState<SchoolTab>(readPanel);
@@ -678,6 +692,13 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
       ].map(([label,value])=><div key={label} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2 py-2"><dt className="text-slate-500">{label}</dt><dd className="break-words font-semibold text-slate-900">{value||'—'}</dd></div>)}</dl>{!isSchool&&<button type="button" onClick={()=>choosePanel('overview')} className="mt-3 rounded-lg border px-3 py-2 text-sm">{language==='en'?'Back to dashboard':'डैशबोर्ड पर वापस'}</button>}</section>}
     {settingsOpen&&<section id="ksol-account-settings" aria-label={language==='en'?'Account settings':'खाता सेटिंग्स'} className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
       <div className="flex items-center justify-between gap-2"><h4 className="flex items-center gap-2 font-bold text-slate-900"><Settings className="h-4 w-4 text-teal-800" aria-hidden="true"/>{language==='en'?'Account Settings':'खाता सेटिंग्स'}</h4><button type="button" onClick={()=>setSettingsOpen(false)} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold">{language==='en'?'Close':'बंद करें'}</button></div>
+      {!isAdmin&&profile?.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&hasVerifiedGoogle(user)&&user?.email_confirmed_at&&user?.email&&!user.email.toLowerCase().endsWith('@login.krishansir.online')&&import.meta.env.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED==='true'&&<section className="space-y-2 rounded-xl border border-teal-200 bg-white p-3">
+        <h5 className="font-bold text-slate-900">{en?'Login & security':'लॉगिन और सुरक्षा'}</h5>
+        <p className="break-all text-sm text-slate-600">{user.email}</p>
+        <p className="text-xs text-slate-600">{en?'Create or change your independent KSOL password after Google sign-in. Your Google password is not affected.':'Google लॉगिन के बाद अपना अलग KSOL पासवर्ड बनाएँ या बदलें। Google पासवर्ड पर कोई प्रभाव नहीं पड़ेगा।'}</p>
+        <button type="button" disabled={passwordSetupBusy} onClick={()=>void openPasswordSetup()} className="rounded-lg bg-teal-800 px-3 py-2 text-sm font-bold text-white disabled:opacity-50">{passwordSetupBusy?(en?'Opening Google…':'Google खुल रहा है…'):(en?'Set or change website password':'वेबसाइट पासवर्ड बनाएँ या बदलें')}</button>
+        {passwordSetupError&&<p role="alert" className="text-xs text-rose-700">{passwordSetupError}</p>}
+      </section>}
       {!contact&&!consentPrompt&&!contactMessage&&<div className="rounded-xl border border-slate-200 bg-white p-3"><h5 className="text-sm font-semibold text-slate-900">{language==='en'?'WhatsApp update preferences':'WhatsApp अपडेट की सहमति'}</h5><p className="mt-1 text-xs text-slate-600">{language==='en'?'No active WhatsApp preference is shown. Educational contact settings are separate.':'कोई सक्रिय WhatsApp सहमति प्रदर्शित नहीं है। शैक्षणिक संपर्क अलग है।'}</p></div>}
     {consentPrompt&&!contact&&<section className="space-y-3 rounded-xl border border-emerald-200 bg-[#effcf3] p-4" aria-label={language==='en'?'Optional WhatsApp updates':'वैकल्पिक WhatsApp अपडेट'}>
       <div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#128c7e] text-white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" className="h-7 w-7"><path d="M4 20l1.1-4.1A8.8 8.8 0 1 1 8.2 19L4 20Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M8.2 7.9c.3-.3.8-.2 1 .2l1 2.1c.1.3 0 .5-.5 1 .7 1.4 1.6 2.3 3.2 2.9.4-.5.7-.9 1-.8l2.1 1c.4.2.4.6.2 1-.6 1.1-1.5 1.3-2.6 1-3.4-1-6.2-3.8-6.4-6.6 0-.8.3-1.4 1-1.8Z" fill="currentColor"/></svg></span><div><h4 className="font-bold text-[#075e36]">{language==='en'?'WhatsApp Study Group Updates':'WhatsApp अध्ययन समूह अपडेट'}</h4><p className="text-xs text-slate-700">{language==='en'?'Optional. Your Google verification and access are unchanged.':'वैकल्पिक। Google सत्यापन और डैशबोर्ड की सुविधा यथावत है।'}</p></div></div>
