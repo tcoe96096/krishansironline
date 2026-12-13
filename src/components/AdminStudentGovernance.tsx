@@ -1,3 +1,4 @@
+import {MailAdmin} from './StudentMail'
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Activity, AlertCircle, CheckCircle2, ClipboardCheck, Database, History, Loader2, RefreshCw, ShieldAlert, UserRoundSearch, Users, UserCheck, UserX, Ban, Trash2, RotateCcw } from 'lucide-react';
 import { requireSupabase } from '../lib/supabase';
@@ -331,6 +332,7 @@ export const AdminStudentGovernance: React.FC<{initialTrash?:boolean}> = ({initi
         <div className="flex items-start gap-2"><Database className="mt-0.5 h-4 w-4 shrink-0" /><div><strong>{schemaReady ? 'Governance schema ready' : 'Governance schema unavailable'}</strong><p className="mt-1">{schemaMessage || 'Database जाँच जारी है…'}</p></div></div>
       </div>
 
+      <MailAdmin/>
       <details className="mt-2 border-y border-blue-200"><summary className="cursor-pointer bg-blue-50 px-2 py-2 text-xs font-bold text-blue-900">Student Auto-Purge Policy &amp; Schedule</summary><AdminStudentPurgeSettings /></details>
 
       {error && <div role="alert" className="mt-3 flex gap-2 rounded border border-rose-200 bg-rose-50 p-2 text-xs text-rose-800"><AlertCircle className="h-4 w-4 shrink-0" />{error}</div>}

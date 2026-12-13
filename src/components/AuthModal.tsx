@@ -1,3 +1,5 @@
+import {MailCode,Recovery,mailCall,useMailStatus} from './StudentMail'
+import {normalizeIndianMobile} from '../lib/supabase'
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -13,7 +15,7 @@ type AuthModalProps = { isOpen: boolean; initialMode?: 'login' | 'register'; onC
 
 export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'login', onClose }) => {
   const { language } = useLanguage();
-  const { user, profile, profileLoading, configured, isAdmin, adminLoading, loading, signInWithMobile, registerStudent, signOut } = useAuth();
+  const { user, profile, profileLoading, configured, isAdmin, adminLoading, loading, signInWithMobile, signOut } = useAuth();
   const [legacyCheck,setLegacyCheck]=useState(false);
   const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [registrationStep, setRegistrationStep] = useState(1);
@@ -37,10 +39,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const mail=useMailStatus(isOpen&&configured)
+  const [code,setCode]=useState('')
+  const [mobile,setMobile]=useState('')
   const en = language === 'en';
 
   React.useEffect(() => {
-    if (isOpen) { setMode(initialMode); setRegistrationStep(1); setError(''); setMessage(''); }
+    if (isOpen) { setCode(''); setMobile(''); setMode(initialMode); setRegistrationStep(1); setError(''); setMessage(''); }
   }, [isOpen, initialMode]);
 
   if (!isOpen) return null;
@@ -86,7 +91,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
         return;
       }
       if (!identifier.trim()) {
-        setError(en ? 'Enter a mobile number or email ID.' : 'मोबाइल नंबर या Email ID दर्ज करें।');
+        setError(en ? 'Enter your email ID.' : 'Email ID दर्ज करें।');
         return;
       }
       if (password.length < 8) {
@@ -116,11 +121,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
         }
         onClose('success');
       } else {
-        await registerStudent({
-          identifier, password, studentName, studentClass, rollNo,
-          schoolName: schoolName === 'Other' ? otherSchool : schoolName,
-          country, state, district, areaType, localityName, pinCode,
-        });
+        if(mail?.ready){
+          if(!mail.signup||!/[A-Za-z]/.test(password)||!/[0-9]/.test(password)||password.length>128)throw Error(en?'Use a letter and a number in the password.':'पासवर्ड में अंग्रेजी अक्षर और अंक रखें।')
+          const result=await mailCall({op:'check',kind:'signup',email:identifier,code,password,profile:{
+            mobile_number:normalizeIndianMobile(mobile),full_name:studentName,student_class:studentClass,roll_no:rollNo,
+            school_name:schoolName==='Other'?otherSchool:schoolName,country,state,district,area_type:areaType,locality_name:localityName,pin_code:pinCode
+          }})
+          if(!result.ok)throw Error(en?'Check your OTP and details, or sign in if already registered.':'OTP और विवरण जाँचें। खाता पहले से है तो लॉगिन करें।')
+          setCode('')
+        }else throw Error(en?"Registration unavailable":"पंजीकरण उपलब्ध नहीं है")
         setMessage(en
           ? 'Registration submitted. Your account will be available after Admin approval.'
           : 'पंजीकरण जमा हो गया है। Admin Approval के बाद ही आप Login कर सकेंगे।');
@@ -199,7 +208,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
 
                 {googleStudentEnabled&&<section aria-label="Google student registration" data-testid="ksol-google-student-entry" className="mb-2 rounded-xl border border-sky-200 bg-white p-3 shadow-sm"><h3 className="text-sm font-extrabold text-slate-900">{mode==='register'?(en?'New student registration — instant access':'नया विद्यार्थी पंजीकरण — तुरंत प्रवेश'):(en?'Sign in with your Google account':'Google खाते से लॉगिन करें')}</h3><p className="mt-1 text-xs leading-relaxed text-slate-600">{mode==='register'?(en?'Verify with Google, complete your own profile and receive instant approval if eligible.':'Google से सत्यापन करें, अपनी प्रोफाइल भरें और पात्र होने पर तुरंत स्वीकृति पाएँ।'):(en?'Already linked your Google account? Sign in here. Older mobile accounts should first sign in with their existing password and link Google.':'Google खाता पहले जोड़ चुके हैं तो यहाँ लॉगिन करें। पुराने मोबाइल खाते से पहले मौजूदा पासवर्ड द्वारा लॉगिन करके Google जोड़ें।')}</p><p className="mt-2 text-xs text-slate-600"><a href={publicHref('privacy-policy')} className="underline" target="_blank" rel="noopener noreferrer">{en?'Privacy':'गोपनीयता'}</a> · <a href={publicHref('child-safety')} className="underline" target="_blank" rel="noopener noreferrer">{en?'Child safety':'बाल सुरक्षा'}</a> · {en?'Under 18? Review registration with a parent or guardian first.':'18 वर्ष से कम आयु में पहले अभिभावक के साथ पंजीकरण की समीक्षा करें।'}</p><button type="button" disabled={!configured||busy} onClick={()=>void googleLogin()} className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:opacity-50"><GoogleMark className="h-5 w-5 shrink-0"/>{mode==='register'?(en?'Register with Google':'Google से पंजीकरण करें'):(en?'Continue with Google':'Google से लॉगिन करें')}</button></section>}
                 {mode === 'login' ? (
-                  <form onSubmit={handleSubmit} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+                  <><form onSubmit={handleSubmit} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
                     <div className="mb-6 flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700"><LockKeyhole className="h-5 w-5" /></div><div><h3 className="font-extrabold text-slate-900">{en ? 'Welcome back, Student' : 'स्वागत है विद्यार्थी!'}</h3><p className="text-xs text-slate-500">{en ? 'Enter your account details below.' : 'नीचे अपने खाते का विवरण भरें।'}</p></div></div>
                     <label className={labelClass}>{en ? 'Mobile Number / Email ID' : 'मोबाइल नंबर / Email ID'}</label>
                     <input required type="text" autoComplete="username" value={identifier} onChange={e=>setIdentifier(e.target.value)} placeholder={en ? 'Enter mobile number or email' : 'मोबाइल नंबर या Email ID लिखें'} className={inputClass} />
@@ -207,8 +216,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
                     <div className="relative"><input required type={showPassword ? 'text' : 'password'} minLength={8} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder={en ? 'Enter your password' : 'अपना पासवर्ड लिखें'} className={inputClass + ' pr-12'} /><button type="button" onClick={()=>setShowPassword(value=>!value)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-3 text-slate-500">{showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}</button></div>
                     <button disabled={!configured || busy} className="mt-6 w-full rounded-xl bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Please wait…' : 'कृपया प्रतीक्षा करें…') : (en ? 'Sign in securely' : 'सुरक्षित लॉगिन करें')}</button>
                     <p className="mt-4 text-center text-xs text-slate-500">{en ? 'New to the portal?' : 'पोर्टल पर नए हैं?'} <button type="button" onClick={()=>switchMode('register')} className="font-bold text-teal-700 hover:underline">{en ? 'Create an account' : 'नया खाता बनाएँ'}</button></p>
-                  </form>
-                ) : googleStudentEnabled ? <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-900">{en?'No separate mobile registration or admin waiting is required for eligible new Google registrations.':'पात्र नए Google पंजीकरण के लिए अलग मोबाइल रजिस्ट्रेशन या एडमिन की प्रतीक्षा आवश्यक नहीं है।'}</p> : (
+                  </form><Recovery en={en} status={mail}/></>
+                ) : !mail?.signup || !mail.ready ? <p className="p-2 text-sm">{!mail?(en?'Loading…':'लोड हो रहा है…'):en?'Email registration unavailable.':'ईमेल पंजीकरण उपलब्ध नहीं है।'}</p> : (
                   <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_12px_36px_-24px_rgba(15,45,80,.35)] sm:p-6">
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <div><h3 className="font-extrabold text-slate-900">{stepTitles[registrationStep - 1]}</h3><p className="mt-1 text-xs text-slate-500">{en ? `Step ${registrationStep} of 3` : `चरण ${registrationStep} / 3`}</p></div>
@@ -251,8 +260,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
                     </div>}
 
                     {registrationStep === 3 && <div className="space-y-3">
-                      <div className="rounded-xl bg-blue-50 px-3 py-2 text-xs text-blue-800"><ShieldCheck className="mr-1 inline h-4 w-4"/> {en ? 'Use either your mobile number or email ID. Keep your password private.' : 'मोबाइल नंबर या Email ID में से कोई एक दें। अपना पासवर्ड गोपनीय रखें।'}</div>
-                      <div><label className={labelClass}>{en ? 'Mobile Number / Email ID' : 'मोबाइल नंबर / Email ID'}</label><input required type="text" autoComplete="username" value={identifier} onChange={e=>setIdentifier(e.target.value)} placeholder={en ? 'Enter mobile number or email' : 'मोबाइल नंबर या Email ID लिखें'} className={inputClass} /></div>
+                      <div className="space-y-2">
+                        <label className={labelClass}>{en?'Email for login and recovery':'लॉगिन और रिकवरी का ईमेल'}
+                        <input required type="email" autoComplete="email" value={identifier} onChange={e=>setIdentifier(e.target.value)} className={inputClass}/></label>
+                        <label className={labelClass}>{en?'Mobile number (contact only)':'मोबाइल नंबर (संपर्क के लिए)'}
+                        <input required type="tel" autoComplete="tel" value={mobile} onChange={e=>setMobile(e.target.value)} className={inputClass}/></label>
+                        <MailCode en={en} email={identifier} code={code} setCode={setCode} status={mail} kind="signup"/>
+                      </div>
                       <div><label className={labelClass}>{en ? 'Create password' : 'पासवर्ड बनाएँ'}</label><div className="relative"><input required type={showPassword ? 'text' : 'password'} minLength={8} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder={en ? 'At least 8 characters' : 'कम-से-कम 8 अक्षर'} className={inputClass + ' pr-12'} /><button type="button" onClick={()=>setShowPassword(value=>!value)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-3 text-slate-500">{showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}</button></div></div>
                       <div><label className={labelClass}>{en ? 'Confirm password' : 'पासवर्ड की पुष्टि करें'}</label><div className="relative"><input required type={showConfirmPassword ? 'text' : 'password'} minLength={8} autoComplete="new-password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} placeholder={en ? 'Re-enter password' : 'पासवर्ड दोबारा लिखें'} className={inputClass + ' pr-12'} /><button type="button" onClick={()=>setShowConfirmPassword(value=>!value)} aria-label={showConfirmPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-3 text-slate-500">{showConfirmPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}</button></div></div>
                     </div>}
