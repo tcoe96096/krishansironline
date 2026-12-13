@@ -38,30 +38,37 @@ export function MailCode({en,email,code,setCode,status,kind}:any){
  <input className={field} aria-label="Email OTP" required autoComplete="one-time-code" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" placeholder={en?'6-digit OTP':'6 अंकों का OTP'} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,''))}/>
  </div>
 }
-export function Recovery({en,status}:any){
- const [email,setEmail]=useState(''),[pw,setPw]=useState(''),[repeat,again]=useState(''),[code,setCode]=useState(''),[note,say]=useState(''),[busy,lock]=useState(false)
- return <details className="my-2 rounded-xl bg-indigo-50 p-3 text-sm text-indigo-950">
+export function Recovery({en,status,initialEmail,onRecovered}: {en:boolean;status:any;initialEmail?:string;onRecovered?:(email:string)=>void}){
+ const [email,setEmail]=useState(''),[pw,setPw]=useState(''),[repeat,again]=useState(''),[code,setCode]=useState(''),[note,say]=useState(''),[busy,lock]=useState(false),[showPassword,setShowPassword]=useState(false)
+ const [expanded,setExpanded]=useState(false)
+ function toggle(open:boolean){setExpanded(open);if(open&&!email&&/^\S+@\S+\.\S+$/.test(initialEmail?.trim()??''))setEmail(initialEmail!.trim());if(!open){setPw('');again('');setCode('');say('');setShowPassword(false)}}
+ return <details onToggle={e=>toggle(e.currentTarget.open)} className="my-2 rounded-xl bg-indigo-50 p-3 text-sm text-indigo-950">
  <summary className="cursor-pointer font-bold">{en?'Forgot password?':'पासवर्ड भूल गए?'}</summary>
- {!status?.ready||!status.recovery?<p className="pt-2">{en?'Email recovery is unavailable. Use your linked Google account or contact support.':'ईमेल रिकवरी उपलब्ध नहीं है। जुड़े हुए Google खाते से लॉगिन करें या सहायता लें।'}</p>:
+ {!status?<p role="status" className="pt-2">{en?'Checking email service…':'ईमेल सेवा की जाँच हो रही है…'}</p>:!status.ready||!status.recovery?<p className="pt-2">{en?'Email recovery is unavailable. Use your linked Google account or contact support.':'ईमेल रिकवरी उपलब्ध नहीं है। जुड़े हुए Google खाते से लॉगिन करें या सहायता लें।'}</p>:
  <form className="mt-2 space-y-2" onSubmit={async e=>{
   e.preventDefault()
+  if(busy||!expanded)return
   if(pw!==repeat)return say(en?'Passwords do not match.':'पासवर्ड मेल नहीं खाते।')
   if(pw.length<8||new TextEncoder().encode(pw).length>72||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw))return say(en?'Use at least 8 characters, a letter and a number, and no more than 72 bytes.':'कम से कम 8 अक्षर, एक अंग्रेजी अक्षर और एक अंक रखें। अधिकतम 72 बाइट।')
   lock(true);say('')
   try{
-   const result=await mailCall({kind:'recovery',op:'check',email,password:pw,code})
+   const verifiedEmail=email.trim()
+   const result=await mailCall({kind:'recovery',op:'check',email:verifiedEmail,password:pw,code})
    if(!result.ok)throw Error()
-   setEmail('');setPw('');again('');setCode('')
+   setPw('');again('');setCode('');setShowPassword(false);onRecovered?.(verifiedEmail)
    say(en?'Password updated. Sign in above.':'पासवर्ड बदल गया। ऊपर लॉगिन करें।')
   }catch{say(en?'Check your code and password. Only active students with a verified email are eligible.':'कोड और पासवर्ड जाँचें। केवल सत्यापित ईमेल वाले सक्रिय विद्यार्थी पात्र हैं।')}
   finally{lock(false)}
  }}>
+ <fieldset disabled={busy} className="space-y-2">
  <input required type="email" autoComplete="email" placeholder={en?'Verified account email':'खाते का सत्यापित ईमेल'} className={field} value={email} onChange={e=>setEmail(e.target.value)}/>
  <MailCode {...{en,email,code,setCode,status}} kind="recovery"/>
  <p className="text-xs">{en?'Use at least 8 characters, a letter and a digit (maximum 72 bytes).':'कम से कम 8 अक्षर, एक अंग्रेजी अक्षर और एक अंक रखें।'}</p>
- <input type="password" required minLength={8} maxLength={72} pattern="(?=.*[a-zA-Z])(?=.*[0-9]).{8,}" autoComplete="new-password" className={field} value={pw} onChange={e=>setPw(e.target.value)} placeholder={en?'New password':'नया पासवर्ड'}/>
- <input type="password" required minLength={8} maxLength={72} autoComplete="new-password" className={field} value={repeat} onChange={e=>again(e.target.value)} placeholder={en?'Repeat password':'पासवर्ड दोहराएँ'}/>
- <button disabled={busy} className={button}>{en?'Reset password':'पासवर्ड बदलें'}</button>
+ <input type={showPassword?"text":"password"} required minLength={8} maxLength={72} pattern="(?=.*[a-zA-Z])(?=.*[0-9]).{8,}" autoComplete="new-password" className={field} value={pw} onChange={e=>setPw(e.target.value)} placeholder={en?'New password':'नया पासवर्ड'}/>
+ <input type={showPassword?"text":"password"} required minLength={8} maxLength={72} autoComplete="new-password" className={field} value={repeat} onChange={e=>again(e.target.value)} placeholder={en?'Repeat password':'पासवर्ड दोहराएँ'}/>
+ <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={showPassword} onChange={e=>setShowPassword(e.target.checked)}/>{en?'Show passwords':'पासवर्ड दिखाएँ'}</label>
+ </fieldset>
+ <button disabled={busy||code.length!==6} className={button}>{busy?(en?'Updating…':'बदला जा रहा है…'):(en?'Reset password':'पासवर्ड बदलें')}</button>
  <p role="status">{note}</p></form>}
  </details>
 }
