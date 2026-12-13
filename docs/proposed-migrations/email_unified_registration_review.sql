@@ -1,5 +1,4 @@
--- REVIEW ONLY: do not execute or deploy this candidate.
--- Requires reviewed OTP endpoint, auto-approval decision verification, and WhatsApp opt-in/withdrawal compatibility.
+-- REVIEW ONLY: coordinated release candidate. Do not apply until the OTP server and consent withdrawal have passed review.
 CREATE OR REPLACE FUNCTION public.handle_new_student_profile()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -50,33 +49,7 @@ begin
        or v_district is null or char_length(v_district)>80 or v_district ~ '[[:cntrl:]0-9@/]'
        or v_area is null or v_area not in ('village','town','city')
        or v_locality is null or char_length(v_locality)>160 or v_locality ~ '[[:cntrl:]@/]'
-       or v_mobile is null or v_mobile !~ '^[+]91[6-9][0-9]{9}(new.raw_user_meta_data ->> 'account_type', '') <> 'student' then
-    return new;
-  end if;
-  v_class := btrim(coalesce(new.raw_user_meta_data ->> 'student_class', ''));
-  v_name := btrim(coalesce(new.raw_user_meta_data ->> 'full_name', ''));
-  v_roll := btrim(coalesce(new.raw_user_meta_data ->> 'roll_no', ''));
-  v_school := btrim(coalesce(new.raw_user_meta_data ->> 'school_name', ''));
-  if v_class not in ('6','7','8','9','10','11','12') or v_name = '' or v_roll = '' or v_school = '' then
-    raise exception 'Student registration details are incomplete or invalid';
-  end if;
-  v_country := coalesce(nullif(left(btrim(new.raw_user_meta_data->>'country'),80),''),'India');
-  v_state := nullif(left(btrim(new.raw_user_meta_data->>'state'),80),'');
-  v_district := nullif(left(btrim(new.raw_user_meta_data->>'district'),80),'');
-  v_area := nullif(btrim(new.raw_user_meta_data->>'area_type'),'');
-  v_locality := nullif(left(btrim(new.raw_user_meta_data->>'locality_name'),160),'');
-  v_pin := nullif(btrim(new.raw_user_meta_data->>'pin_code'),'');
-  if v_area not in ('village','city','town','other') then v_area := null; end if;
-  if v_pin !~ '^[0-9]{6}$' then v_pin := null; end if;
-  -- Self-declared metadata supplies profile details only, never an approval or role.
-  insert into public.student_profiles
-    (user_id,student_name,class_level,roll_no,school_name,country,state,district,area_type,locality_name,pin_code)
-  values
-    (new.id,left(v_name,200),v_class,left(v_roll,200),left(v_school,200),v_country,v_state,v_district,v_area,v_locality,v_pin);
-  return new;
-end;
-$function$
-
+       or v_mobile is null or v_mobile !~ '^[+]91[6-9][0-9]{9}$'
        or v_kind is null or v_kind not in ('adult_self','guardian') or (v_category='school' and v_kind<>'guardian')
        or v_data->'terms_accepted' is distinct from 'true'::jsonb or v_data->'guardian_authorized' is distinct from 'true'::jsonb
        or (v_category='school' and (v_class is null or v_class not in ('6','7','8','9','10','11','12')))
@@ -95,12 +68,13 @@ $function$
         raise exception 'Registration cannot be completed; contact support';
       end if;
     end if;
-    -- Pending by default in this review-only candidate; auto-approval policy requires separate verification.
-    insert into public.student_profiles(user_id,student_name,learner_type,class_level,roll_no,school_name,education_board,course,institution_name,learning_interest,target_exam,additional_target_exams,country,state,district,area_type,locality_name)
-      values(new.id,v_name,v_category,v_class,case when v_category='school' then v_roll end,case when v_category='school' then v_school end,case when v_category='school' then nullif(btrim(v_data->>'education_board'),'') end,case when v_category='higher' then nullif(btrim(v_data->>'course'),'') end,case when v_category='higher' then nullif(btrim(v_data->>'institution_name'),'') end,case when v_category='general' then nullif(btrim(v_data->>'learning_interest'),'') end,v_exams[1],coalesce(v_exams[2:cardinality(v_exams)],array[]::text[]),'India',v_state,v_district,v_area,v_locality);
+    -- Only a trusted server-side OTP signup may enter this branch. Legacy signup remains unchanged.
+    insert into public.student_profiles(user_id,student_name,learner_type,class_level,roll_no,school_name,education_board,course,institution_name,learning_interest,target_exam,additional_target_exams,country,state,district,area_type,locality_name,approval_status,account_status,approved_at,approval_note)
+      values(new.id,v_name,v_category,v_class,case when v_category='school' then v_roll end,case when v_category='school' then v_school end,case when v_category='school' then nullif(btrim(v_data->>'education_board'),'') end,case when v_category='higher' then nullif(btrim(v_data->>'course'),'') end,case when v_category='higher' then nullif(btrim(v_data->>'institution_name'),'') end,case when v_category='general' then nullif(btrim(v_data->>'learning_interest'),'') end,v_exams[1],coalesce(v_exams[2:cardinality(v_exams)],array[]::text[]),'India',v_state,v_district,v_area,v_locality,'approved','active',now(),'Email OTP verified; required contact and terms acknowledged');
     insert into private.ksol_registration_contacts(student_id,mobile,contact_kind) values(new.id,v_mobile,v_kind);
-    -- Optional consent cannot be silently ignored; release remains blocked until withdrawal works.
-    if v_data->'whatsapp_consent' = 'true'::jsonb then raise exception 'WhatsApp consent rollout not ready'; end if;
+    if v_data->'whatsapp_consent' = 'true'::jsonb then
+      insert into private.ksol_whatsapp_contacts(student_id,mobile,contact_kind) values(new.id,v_mobile,v_kind);
+    end if;
     return new;
   end if;
   if coalesce(new.raw_user_meta_data ->> 'account_type', '') <> 'student' then
@@ -128,5 +102,4 @@ $function$
     (new.id,left(v_name,200),v_class,left(v_roll,200),left(v_school,200),v_country,v_state,v_district,v_area,v_locality,v_pin);
   return new;
 end;
-$function$
-;
+$function$;
