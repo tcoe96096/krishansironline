@@ -26,6 +26,13 @@ const headers = {
 const reply = (value: unknown) =>
   Response.json(value, { headers })
 
+// Fail closed when the paired database release has not completed.
+async function unifiedSignupReady() {
+  if (Deno.env.get('KSOL_UNIFIED_EMAIL_SIGNUP') !== 'true') return false
+  const {data,error} = await db.rpc('ksol_email_signup_v2_ready')
+  return !error && data === true
+}
+
 const encode = (s: string) =>
   new TextEncoder().encode(s)
 
@@ -99,7 +106,7 @@ Deno.serve(async req => {
       return reply({
         ...data,
         ready: ready && !error,
-        unified_signup: ready && !error && data?.signup === true && Deno.env.get('KSOL_UNIFIED_EMAIL_SIGNUP') === 'true'
+        unified_signup: ready && !error && data?.signup === true && await unifiedSignupReady()
       })
     }
 
@@ -270,7 +277,7 @@ Deno.serve(async req => {
     const p = body.profile || {}
 
     // Unified signup is advertised only after coordinated database and server release.
-    const unifiedEnabled = Deno.env.get('KSOL_UNIFIED_EMAIL_SIGNUP') === 'true'
+    const unifiedEnabled = kind === 'signup' && await unifiedSignupReady()
     const unified = kind === 'signup' && p.schema_version === 2
     const short = (value: unknown, max: number, required = false) =>
       (value == null && !required) || (typeof value === 'string' &&
