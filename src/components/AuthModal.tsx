@@ -55,7 +55,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
 
   const googleLogin=async()=>{setBusy(true);setError('');try{try{const report=/^#report-([a-f0-9]{64})$/.exec(window.location.hash);if(/^\/results\/?$/.test(window.location.pathname)&&report)sessionStorage.setItem('ksol.pending-private-report',JSON.stringify({token:report[1],expires:Date.now()+15*60*1000}));else sessionStorage.removeItem('ksol.pending-private-report');}catch{/* Sign-in remains available. */}await startStudentGoogle();}catch{setError(en?'Google sign-in unavailable. Try again.':'Google लॉगिन उपलब्ध नहीं है। फिर प्रयास करें।');setBusy(false);}};
   const switchMode = (nextMode: 'login' | 'register') => {
+    if(busy)return;
     setMode(nextMode);
+    setCode('');setPassword('');setConfirmPassword('');setShowPassword(false);setShowConfirmPassword(false);
     setRegistrationStep(1);
     setError('');
     setMessage('');
@@ -84,6 +86,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if(busy)return;
     setError('');
     setMessage('');
     if (mode === 'register') {
@@ -101,6 +104,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
       if (password.length < 8) {
         setError(en ? 'Password must be at least 8 characters.' : 'पासवर्ड कम-से-कम 8 अक्षरों का होना चाहिए।');
         return;
+      }
+      if (!/^[0-9]{6}$/.test(code)) {
+        setError(en?'Enter the six-digit email OTP.':'ईमेल का छह अंकों वाला OTP दर्ज करें।');return;
       }
       if (password !== confirmPassword) {
         setError(en ? 'Passwords do not match.' : 'दोनों पासवर्ड मेल नहीं खाते।');
@@ -264,19 +270,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
                     {registrationStep === 3 && <div className="space-y-3">
                       <div className="space-y-2">
                         <label className={labelClass}>{en?'Email for login and recovery':'लॉगिन और रिकवरी का ईमेल'}
-                        <input required type="email" autoComplete="email" value={identifier} onChange={e=>setIdentifier(e.target.value)} className={inputClass}/></label>
+                        <input required type="email" autoComplete="email" value={identifier} onChange={e=>{setIdentifier(e.target.value);setCode('');}} disabled={busy} className={inputClass}/></label>
                         <label className={labelClass}>{en?'Guardian mobile number (+91) — required':'अभिभावक का मोबाइल नंबर (+91) — अनिवार्य'}
                         <input required type="tel" inputMode="numeric" autoComplete="tel-national" maxLength={10} pattern="[6-9][0-9]{9}" value={mobile} onChange={e=>{setMobile(e.target.value.replace(/\D/g,'').slice(0,10));setGuardianAuthorized(false);}} className={inputClass}/></label>
                         <label className="flex items-start gap-2 text-xs text-slate-700"><input required type="checkbox" checked={guardianAuthorized} onChange={e=>setGuardianAuthorized(e.target.checked)}/>{en?'I am the authorized adult owner and agree to educational contact. This is not WhatsApp consent.':'मैं अधिकृत वयस्क नंबर स्वामी हूँ और शैक्षणिक संपर्क की सहमति देता/देती हूँ। यह WhatsApp सहमति नहीं है।'}</label>
-                        <MailCode en={en} email={identifier} code={code} setCode={setCode} status={mail} kind="signup"/>
+                        <fieldset disabled={busy}><MailCode en={en} email={identifier} code={code} setCode={setCode} status={mail} kind="signup"/></fieldset>
                       </div>
                       <div><label className={labelClass}>{en ? 'Create password' : 'पासवर्ड बनाएँ'}</label><div className="relative"><input required type={showPassword ? 'text' : 'password'} minLength={8} maxLength={72} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder={en ? 'At least 8 characters' : 'कम-से-कम 8 अक्षर'} className={inputClass + ' pr-12'} /><button type="button" onClick={()=>setShowPassword(value=>!value)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-3 text-slate-500">{showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}</button></div></div>
                       <div><label className={labelClass}>{en ? 'Confirm password' : 'पासवर्ड की पुष्टि करें'}</label><div className="relative"><input required type={showConfirmPassword ? 'text' : 'password'} minLength={8} maxLength={72} autoComplete="new-password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} placeholder={en ? 'Re-enter password' : 'पासवर्ड दोबारा लिखें'} className={inputClass + ' pr-12'} /><button type="button" onClick={()=>setShowConfirmPassword(value=>!value)} aria-label={showConfirmPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-3 text-slate-500">{showConfirmPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}</button></div></div>
                     </div>}
 
                     <div className="mt-4 flex gap-2 sm:mt-3">
-                      {registrationStep > 1 && <button type="button" onClick={()=>{setError('');setRegistrationStep(step=>step-1);}} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"><ArrowLeft className="h-4 w-4"/>{en ? 'Back' : 'वापस'}</button>}
-                      {registrationStep < 3 ? <button type="button" onClick={nextRegistrationStep} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 hover:brightness-110">{en ? 'Continue' : 'आगे बढ़ें'}<ArrowRight className="h-4 w-4"/></button> : <button type="submit" disabled={!configured || busy} className="flex-1 rounded-xl bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Creating account…' : 'खाता बनाया जा रहा है…') : (en ? 'Create student account' : 'विद्यार्थी खाता बनाएँ')}</button>}
+                      {registrationStep > 1 && <button type="button" disabled={busy} onClick={()=>{setError('');setRegistrationStep(step=>step-1);}} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"><ArrowLeft className="h-4 w-4"/>{en ? 'Back' : 'वापस'}</button>}
+                      {registrationStep < 3 ? <button type="button" onClick={nextRegistrationStep} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 hover:brightness-110">{en ? 'Continue' : 'आगे बढ़ें'}<ArrowRight className="h-4 w-4"/></button> : <button type="submit" disabled={!configured || busy || code.length!==6} className="flex-1 rounded-xl bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Creating account…' : 'खाता बनाया जा रहा है…') : (en ? 'Create student account' : 'विद्यार्थी खाता बनाएँ')}</button>}
                     </div>
                   </form>
                 )}
