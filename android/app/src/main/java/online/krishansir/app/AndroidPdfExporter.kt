@@ -17,7 +17,7 @@ import online.krishansir.shared.results.NativeStudyExporter
 import online.krishansir.shared.results.NativePdfExportCompletion
 
 /** Explicit Android Storage Access Framework save. No broad storage permission. */
-class AndroidPdfExporter(private val activity: ComponentActivity) : NativePdfExporter, NativeStudyExporter, NativeScorecardImageExporter, DefaultLifecycleObserver {
+class AndroidPdfExporter(private val activity: ComponentActivity) : NativePdfExporter, NativeStudyExporter, NativeScorecardImageExporter, online.krishansir.shared.results.NativeReviewExporter, DefaultLifecycleObserver {
     private data class Pending(val bytes: ByteArray, val completion: NativePdfExportCompletion)
     private var pending: Pending? = null
     private var pickerOpen = false
@@ -101,6 +101,77 @@ class AndroidPdfExporter(private val activity: ComponentActivity) : NativePdfExp
             }
         }.start()
     }
+    private fun renderReview(document: String): ByteArray {
+        require(document.length in 1..1200000)
+        val paint = android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = 12f
+            color = Color.rgb(33, 28, 53)
+        }
+        val layout = android.text.StaticLayout.Builder.obtain(document, 0, document.length, paint, 523)
+            .setLineSpacing(3f, 1f).setIncludePad(true).build()
+        val logo = android.graphics.BitmapFactory.decodeResource(activity.resources, activity.applicationInfo.icon)
+        val pdf = android.graphics.pdf.PdfDocument()
+        try {
+            var line = 0
+            var number = 0
+            while (line < layout.lineCount) {
+                check(++number <= 500)
+                val top = layout.getLineTop(line)
+                var end = line + 1
+                while (end < layout.lineCount && layout.getLineBottom(end) - top <= 716) end++
+                val page = pdf.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(595,842,number).create())
+                try {
+                    val canvas = page.canvas
+                    val brand = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                        color = Color.rgb(82, 40, 146)
+                        textSize = 14f
+                        isFakeBoldText = true
+                    }
+                    if (logo != null) {
+                        canvas.drawBitmap(logo, null, android.graphics.Rect(163,286,432,555),
+                            android.graphics.Paint().apply { alpha = 18; isFilterBitmap = true })
+                    }
+                    canvas.drawText("KRISHAN SIR ONLINE LEARNING",36f,35f,brand)
+                    brand.textSize = 10f
+                    canvas.drawText("TEST REVIEW  /  $number",448f,35f,brand)
+                    brand.color = Color.rgb(237, 116, 30)
+                    canvas.drawRect(36f,46f,559f,48f,brand)
+                    canvas.drawRect(36f,790f,559f,792f,brand)
+                    brand.color = Color.rgb(82, 40, 146)
+                    canvas.drawText("krishansir.online   |   Free tests & study materials   |   Fatehabad, Haryana 125050",36f,812f,brand)
+                    canvas.save()
+                    canvas.clipRect(36,60,559,60+layout.getLineBottom(end-1)-top)
+                    canvas.translate(36f,60f-top)
+                    layout.draw(canvas)
+                    canvas.restore()
+                } finally { pdf.finishPage(page) }
+                line = end
+            }
+            return ByteArrayOutputStream().use { pdf.writeTo(it); check(it.size() <= 20971520); it.toByteArray() }
+        } finally { pdf.close(); logo?.recycle() }
+    }
+
+    override fun exportReview(document: String, completion: NativePdfExportCompletion) {
+        if (pickerOpen || writing || rendering != null || pending != null) {
+            completion.finished(false); return
+        }
+        val job = Pending(ByteArray(0), completion)
+        rendering = job
+        Thread {
+            val bytes = try { renderReview(document) }
+                catch (_: Exception) { null } catch (_: OutOfMemoryError) { null }
+            activity.runOnUiThread {
+                if (rendering !== job) { bytes?.fill(0); return@runOnUiThread }
+                rendering = null
+                if (bytes == null) { completion.finished(false); return@runOnUiThread }
+                pending = Pending(bytes, completion)
+                pickerOpen = true
+                try { launcher.launch("KSOL-Test-Review.pdf") }
+                catch (_: Exception) { pickerOpen = false; cancel() }
+            }
+        }.start()
+    }
+
     init { activity.lifecycle.addObserver(this) }
     override fun exportStudy(bytes:ByteArray,format:String,completion:NativePdfExportCompletion) {
         val target=when(format){"pdf"->launcher;"pptx"->pptx;"docx"->docx;else->null}

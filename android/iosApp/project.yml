@@ -16,6 +16,8 @@ targets:
       - GooglePkceMaterial.swift
       - IOSPdfRasterizer.swift
       - IOSPdfExporter.swift
+      - path: ../branding/launcher.png
+        buildPhase: resources
       - Assets.xcassets
     # Compose checks the actual bundled Info.plist; use an explicit Boolean.
     info:

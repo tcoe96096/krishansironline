@@ -71,9 +71,11 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
     var history by remember { mutableStateOf<ResultResponse<List<ResultAttempt>>?>(null) }
     var offset by remember { mutableStateOf(0) }
     var refresh by remember { mutableStateOf(0) }
+    var review by remember { mutableStateOf<String?>(null) }
     var selected by remember { mutableStateOf<ResultAttempt?>(null) }
     var categoryFilter by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(api,offset,refresh) {
+        review = null
         selected = null
         categoryFilter = null
         history = null
@@ -137,6 +139,11 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
                             LinearProgressIndicator(progress = { (score / total).toFloat().coerceIn(0f,1f) }, modifier = Modifier.fillMaxWidth())
                             Text(ksolText("Percentage: ","प्रतिशत: ")+(kotlin.math.round(score / total * 10000.0) / 100.0)+"%", style = MaterialTheme.typography.labelMedium)
                         } else Text(ksolText("Verified score not available", "सत्यापित अंक उपलब्ध नहीं हैं"))
+                        if (attempt.status == "submitted" && score != null) {
+                            Button(onClick = { review = attempt.id }) {
+                                Text(ksolText("Review answers & save PDF", "उत्तर समीक्षा और PDF"))
+                            }
+                        }
                         if(attempt.status == "submitted") OutlinedButton(onClick = { selected = attempt }) {
                             Text(ksolText("View scorecard", "स्कोरकार्ड देखें"))
                         }
@@ -150,6 +157,7 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
             }
         }
     }
+    review?.let { id -> key(id) { ReviewDialog(api, id, exporter, stillCurrent) { review = null } } }
     selected?.let { attempt -> key(attempt.id) { ScorecardDialog(api,attempt,renderer,exporter) { selected = null } } }
 }
 

@@ -1,9 +1,10 @@
 import Foundation
 import UIKit
+import CoreText
 import KSOLShared
 
 /// Explicit Files export, with a protected temporary file removed on completion.
-final class IOSPdfExporter: NSObject, NativePdfExporter, NativeStudyExporter, NativeScorecardImageExporter, UIDocumentPickerDelegate {
+final class IOSPdfExporter: NSObject, NativePdfExporter, NativeStudyExporter, NativeScorecardImageExporter, NativeReviewExporter, UIDocumentPickerDelegate {
     private var renderID: UUID?
     private var pending: NativePdfExportCompletion?
     private var directory: URL?
@@ -63,6 +64,72 @@ final class IOSPdfExporter: NSObject, NativePdfExporter, NativeStudyExporter, Na
             }
         }
     }
+    private static func reviewPDF(_ document: String) -> Data? {
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.lineSpacing = 3
+        let text = NSAttributedString(string: document, attributes: [
+            .font: UIFont.systemFont(ofSize: 12), .paragraphStyle: paragraph,
+            .foregroundColor: UIColor(red: 0.13, green: 0.11, blue: 0.21, alpha: 1)
+        ])
+        let setter = CTFramesetterCreateWithAttributedString(text)
+        let path = CGPath(rect: CGRect(x: 36, y: 66, width: 523, height: 716), transform: nil)
+        let logo = UIImage(named: "launcher")
+        let purple = UIColor(red: 0.32, green: 0.16, blue: 0.57, alpha: 1)
+        var offset = 0
+        var page = 0
+        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 595, height: 842))
+        let data = renderer.pdfData { context in
+            while offset < text.length && page < 500 {
+                let frame = CTFramesetterCreateFrame(setter, CFRangeMake(offset, 0), path, nil)
+                let count = CTFrameGetVisibleStringRange(frame).length
+                guard count > 0 else { break }
+                page += 1
+                context.beginPage()
+                logo?.draw(in: CGRect(x: 163, y: 286, width: 269, height: 269), blendMode: .normal, alpha: 0.07)
+                let small: [NSAttributedString.Key: Any] = [.font: UIFont.boldSystemFont(ofSize: 10), .foregroundColor: purple]
+                ("KRISHAN SIR ONLINE LEARNING" as NSString).draw(at: CGPoint(x: 36, y: 21),
+                    withAttributes: [.font: UIFont.boldSystemFont(ofSize: 14), .foregroundColor: purple])
+                ("TEST REVIEW  /  \(page)" as NSString).draw(at: CGPoint(x: 448, y: 25), withAttributes: small)
+                ("krishansir.online   |   Free tests & study materials   |   Fatehabad, Haryana 125050" as NSString)
+                    .draw(at: CGPoint(x: 36, y: 802), withAttributes: small)
+                let cg = context.cgContext
+                cg.setFillColor(UIColor.orange.cgColor)
+                cg.fill(CGRect(x: 36, y: 46, width: 523, height: 2))
+                cg.fill(CGRect(x: 36, y: 790, width: 523, height: 2))
+                cg.saveGState()
+                cg.textMatrix = .identity
+                cg.translateBy(x: 0, y: 842)
+                cg.scaleBy(x: 1, y: -1)
+                CTFrameDraw(frame, cg)
+                cg.restoreGState()
+                offset += count
+            }
+        }
+        return offset == text.length && data.count <= 20_971_520 ? data : nil
+    }
+
+    func exportReview(document: String, completion: NativePdfExportCompletion) {
+        guard Thread.isMainThread, pending == nil, !document.isEmpty, document.utf16.count <= 1_200_000
+            else { completion.finished(saved: false); return }
+        let id = UUID()
+        renderID = id
+        pending = completion
+        DispatchQueue.global(qos: .userInitiated).async {
+            let file = autoreleasepool { IOSPdfExporter.reviewPDF(document) }
+            DispatchQueue.main.async { [weak self] in
+                guard let self = self, self.renderID == id, let callback = self.pending else { return }
+                self.renderID = nil
+                guard let data = file,
+                      let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }),
+                      var presenter = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+                    self.finish(false); return
+                }
+                while let next = presenter.presentedViewController { presenter = next }
+                self.presentFile(data, name: "KSOL-Test-Review.pdf", presenter: presenter, completion: callback)
+            }
+        }
+    }
+
     func exportStudy(bytes: KotlinByteArray, format: String, completion: NativePdfExportCompletion) {
         guard ["pdf", "pptx", "docx"].contains(format) else { completion.finished(saved: false); return }
         exportFile(bytes, format: format, name: "KSOL-Study-Material." + format, maximum: 20_971_520, completion: completion)

@@ -98,6 +98,27 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
         list
     }
 
+    suspend fun review(id: String, language: String): ResultResponse<TestReview?> = guarded {
+        check(TeacherAccessContract.uuid.matches(id))
+        val bytes = client.preparePost(config.projectUrl + "/rest/v1/rpc/ksol_my_complete_test_review") {
+            auth()
+            contentType(ContentType.Application.Json)
+            setBody(buildJsonObject { put("p_attempt_id", id) }.toString())
+        }.execute { response ->
+            check(response.status.isSuccess() || response.status.value in 400..499)
+            val limit = if (response.status.isSuccess()) 8388608L else 4096L
+            val data = response.bodyAsChannel().readRemaining(limit + 1).readByteArray()
+            check(data.size <= limit)
+            if (response.status.isSuccess()) data else {
+                check(Json.parseToJsonElement(data.decodeToString()).jsonObject["code"]?.jsonPrimitive?.contentOrNull == "55000")
+                null
+            }
+        }
+        if (bytes == null) null else try {
+            parseTestReview(bytes.decodeToString(throwOnInvalidSequence = true), session.userId, id, language)
+        } finally { bytes.fill(0) }
+    }
+
     private class TemporaryReleaseFailure : Exception()
 
     private suspend fun version(attemptId: String): Int? {

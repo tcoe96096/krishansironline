@@ -14,6 +14,45 @@ class StudentResultClientTest {
     private val attempt = "22222222-2222-4222-8222-222222222222"
     private fun client(engine: MockEngine) = StudentResultClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),engine,
         VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+3600.seconds))
+    private val reviewBody = """{"student_id":"$student","attempt_id":"$attempt","title":{"en":"Quiz","hi":"परीक्षा"},
+        "score":1,"total_marks":3,"questions":[
+        {"question":{"hi":"पहला"},"options":{"hi":["एक","दो"]},"selected":0,"correct":0,"explanation":{"hi":"कारण"}},
+        {"question":"Second","options":[{"en":"A"},{"en":"B"}],"selected":1,"correct":0},
+        {"question":"Third","options":["A","B"],"selected":null,"correct":1}]}"""
+
+    @Test fun reviewUsesOwnedSnapshotAndIncludesSkippedQuestions() = runTest {
+        val api = client(MockEngine { req ->
+            assertEquals(HttpMethod.Post, req.method)
+            assertEquals("/rest/v1/rpc/ksol_my_complete_test_review", req.url.encodedPath)
+            respond(reviewBody)
+        })
+        try {
+            val review = assertNotNull((api.review(attempt,"hi") as? ResultResponse.Ok)?.value)
+            assertEquals(listOf(1,2,3), review.items.map { it.group })
+            val report = review.document()
+            listOf("परीक्षा","पहला","कारण","Second","Third","आपका उत्तर: छोड़े","सही उत्तर: 2. B").forEach {
+                assertTrue(it in report)
+            }
+        } finally { api.close() }
+    }
+
+    @Test fun reviewRejectsForeignAndMalformedQuestions() {
+        for (body in listOf(reviewBody.replace(student,attempt),reviewBody.replace(attempt,student),
+                reviewBody.replace("\"correct\":0","\"correct\":5"),reviewBody.replace("\"selected\":null","\"selected\":-1"))) {
+            assertFails { parseTestReview(body,student,attempt,"hi") }
+        }
+    }
+
+    @Test fun reviewDistinguishesRemainingAttemptsFromDenial() = runTest {
+        for (code in listOf("55000","42501")) {
+            val api = client(MockEngine { respond("""{"code":"$code"}""", HttpStatusCode.BadRequest) })
+            try {
+                if (code == "55000") assertEquals(ResultResponse.Ok(null),api.review(attempt,"en"))
+                else assertEquals(ResultResponse.Unavailable,api.review(attempt,"en"))
+            } finally { api.close() }
+        }
+    }
+
     @Test fun releaseRecoversFromTemporaryFailureWithoutRequestingPdf() = runTest {
         var calls = 0
         val waits = mutableListOf<Pair<Int, Boolean>>()
