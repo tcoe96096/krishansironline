@@ -103,3 +103,25 @@ begin
   return new;
 end;
 $function$;
+
+-- Permit only the account owner to revoke their explicitly stored consent, including verified email accounts.
+CREATE OR REPLACE FUNCTION private.ksol_set_my_whatsapp_contact(p_mobile text, p_kind text, p_consent boolean)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE u uuid:=auth.uid(); p public.student_profiles%rowtype;
+BEGIN
+ IF u IS NULL THEN RAISE EXCEPTION 'Authentication required' USING ERRCODE='42501'; END IF;
+ SELECT * INTO p FROM public.student_profiles WHERE user_id=u FOR SHARE;
+ IF NOT FOUND OR p.deleted_at IS NOT NULL OR p.account_status IS DISTINCT FROM 'active' OR p.approval_status IS DISTINCT FROM 'approved' OR NOT (private.ksol_my_google_verification() OR EXISTS(SELECT 1 FROM auth.users a WHERE a.id=u AND a.email_confirmed_at IS NOT NULL AND a.deleted_at IS NULL AND (a.banned_until IS NULL OR a.banned_until<now()) AND a.raw_app_meta_data->>'ksol_otp_signup_v2'='true')) OR EXISTS(SELECT 1 FROM public.user_roles WHERE user_id=u AND lower(role)<>'student') OR EXISTS(SELECT 1 FROM public.teacher_profiles WHERE user_id=u) THEN RAISE EXCEPTION 'Verified active student account required' USING ERRCODE='42501'; END IF;
+ IF p_consent IS DISTINCT FROM TRUE THEN
+  IF p_mobile IS NOT NULL OR p_kind IS NOT NULL THEN RAISE EXCEPTION 'Explicit opt-in required' USING ERRCODE='22023'; END IF;
+  DELETE FROM private.ksol_whatsapp_contacts WHERE student_id=u;
+  RETURN;
+ END IF;
+ IF p_mobile IS NULL OR p_mobile !~ '^\+91[6-9][0-9]{9}$' OR p_kind IS NULL OR p_kind NOT IN ('adult_self','guardian') OR (p.learner_type='school' AND p_kind<>'guardian') THEN RAISE EXCEPTION 'Adult or guardian contact required' USING ERRCODE='22023'; END IF;
+ INSERT INTO private.ksol_whatsapp_contacts(student_id,mobile,contact_kind) VALUES(u,p_mobile,p_kind)
+ ON CONFLICT(student_id) DO UPDATE SET mobile=excluded.mobile,contact_kind=excluded.contact_kind,consent_at=now();
+END; $function$;
