@@ -2,6 +2,214 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2349197",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "Update on Explosion at Chinakuri No. 3 Colliery in West Bengal",
+      "hi": "Update on Explosion at Chinakuri No. 3 Colliery in West Bengal"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349197",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349197"
+    }
+  },
+  {
+    "id": "air-en-e6fd6f9d13818e20a8023c60",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "PM Modi arrives in Miami for G20-related meetings",
+      "hi": "PM Modi arrives in Miami for G20-related meetings"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has arrived in Miami, US on the third leg of his four-nation visit.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-arrives-in-miami-for-g20-related-meetings/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-arrives-in-miami-for-g20-related-meetings/"
+    }
+  },
+  {
+    "id": "pib-2349188",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने श्री काशी विश्वनाथ धाम के लोकार्पण की पांचवीं वर्षगांठ पर देशवासियों को हार्दिक शुभकामनाएं दीं",
+      "hi": "प्रधानमंत्री ने श्री काशी विश्वनाथ धाम के लोकार्पण की पांचवीं वर्षगांठ पर देशवासियों को हार्दिक शुभकामनाएं दीं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349188",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349188"
+    }
+  },
+  {
+    "id": "pib-2349180",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय वस्त्र राज्य मंत्री श्री पबित्रा मार्गेरिटा ने राष्ट्रीय हस्तशिल्प सप्ताह के दौरान ‘क्राफ्टेड फॉर द फ्यूचर’ और ‘काशी रिविजिटेड’ का उद्घाटन किया",
+      "hi": "केंद्रीय वस्त्र राज्य मंत्री श्री पबित्रा मार्गेरिटा ने राष्ट्रीय हस्तशिल्प सप्ताह के दौरान ‘क्राफ्टेड फॉर द फ्यूचर’ और ‘काशी रिविजिटेड’ का उद्घाटन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349180",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349180"
+    }
+  },
+  {
+    "id": "pib-2349179",
+    "date": "2026-12-13",
+    "category": "Environment",
+    "title": {
+      "en": "National Zoological Park organises 25th Sunday Bird Walk and Veterinary Students’ Outreach Programme to promote Biodiversity Conservation and Environmental Awareness",
+      "hi": "National Zoological Park organises 25th Sunday Bird Walk and Veterinary Students’ Outreach Programme to promote Biodiversity Conservation and Environmental Awareness"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349179",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349179"
+    }
+  },
+  {
+    "id": "pib-2349177",
+    "date": "2026-12-13",
+    "category": "Culture",
+    "title": {
+      "en": "Tribal Food and Nutrition Security in Focus as National Tribal Food Festival Concludes in Ooty",
+      "hi": "Tribal Food and Nutrition Security in Focus as National Tribal Food Festival Concludes in Ooty"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349177",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349177"
+    }
+  },
+  {
+    "id": "pib-2349176",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "CHRYSANTHEMUM AND COLEUS SHOW-CUM-FLORITECH CONCLAVE 2026 AT CSIR-NBRI SHOWCASES SCIENTIFIC ACHIEVEMENTS IN FLORICULTURE; NITI AAYOG MEMBER DR. JORAM ANIYA RELEASES TWO NEW VARIETIES OF CHRYSANTHEMUM",
+      "hi": "CHRYSANTHEMUM AND COLEUS SHOW-CUM-FLORITECH CONCLAVE 2026 AT CSIR-NBRI SHOWCASES SCIENTIFIC ACHIEVEMENTS IN FLORICULTURE; NITI AAYOG MEMBER DR. JORAM ANIYA RELEASES TWO NEW VARIETIES OF CHRYSANTHEMUM"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349176",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349176"
+    }
+  },
+  {
+    "id": "pib-2349174",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "India-Canada CEPA: Anchoring a Stronger Economic Partnership",
+      "hi": "India-Canada CEPA: Anchoring a Stronger Economic Partnership"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349174",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349174"
+    }
+  },
+  {
     "id": "pib-2349170",
     "date": "2026-12-13",
     "category": "Constitution & Polity",
@@ -1318,6 +1526,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-9ec5f13cfa3075e6164efae5",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Maharashtra retains top spot at Khelo India Youth Games",
+      "hi": "Maharashtra retains top spot at Khelo India Youth Games"
+    },
+    "summary": {
+      "en": "Official source excerpt: Competition across fourteen sporting disciplines kept the eighth Khelo India Youth Games lively today with several states registering key victories while defending champions Maharashtra held…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/maharashtra-retains-top-spot-at-khelo-india-youth-games/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/maharashtra-retains-top-spot-at-khelo-india-youth-games/"
+    }
+  },
+  {
     "id": "air-en-9d67747c9bf7aa3f410bf8bb",
     "date": "2026-12-13",
     "category": "National",
@@ -1370,6 +1604,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-8629e085c49f5f3b7f87c2e8",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Industry leaders hail CEPA agreement as major opportunity for businesses",
+      "hi": "Industry leaders hail CEPA agreement as major opportunity for businesses"
+    },
+    "summary": {
+      "en": "Official source excerpt: Industry leaders have welcomed the successful conclusion of negotiations on the India-Canada CEPA, saying it will boost Indian exports and create new opportunities for businesses.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/industry-leaders-hail-cepa-agreement-as-major-opportunity-for-businesses/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/industry-leaders-hail-cepa-agreement-as-major-opportunity-for-businesses/"
+    }
+  },
+  {
     "id": "air-en-7e3076179481b6643f0ebdff",
     "date": "2026-12-13",
     "category": "Economy",
@@ -1393,6 +1653,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/belgium-pm-bart-de-wever-resigns-after-coalition-fails-to-agree-on-budget/"
+    }
+  },
+  {
+    "id": "air-en-709dcb38f041925d6b4291db",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "India-Canada CEPA to boost investments, generate jobs in India: Piyush Goyal",
+      "hi": "India-Canada CEPA to boost investments, generate jobs in India: Piyush Goyal"
+    },
+    "summary": {
+      "en": "Official source excerpt: Commerce and Industry Minister Piyush Goyal today said India-Canada Comprehensive Economic Partnership Agreement is a significant milestone in boosting ties and will open doors to…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-canada-cepa-to-boost-investments-generate-jobs-in-india-piyush-goyal/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-canada-cepa-to-boost-investments-generate-jobs-in-india-piyush-goyal/"
+    }
+  },
+  {
+    "id": "air-en-62b89495a9466f0da83772da",
+    "date": "2026-12-13",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "EAM Jaishankar congratulates Yair Lapid on appointment as Israel Foreign Minister",
+      "hi": "EAM Jaishankar congratulates Yair Lapid on appointment as Israel Foreign Minister"
+    },
+    "summary": {
+      "en": "Official source excerpt: External Affairs Minister Dr S Jaishankar spoke to Israel Foreign Minister Yair Lapid this evening and congratulated him on his appointment.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/eam-jaishankar-congratulates-yair-lapid-on-appointment-as-israel-foreign-minister/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/eam-jaishankar-congratulates-yair-lapid-on-appointment-as-israel-foreign-minister/"
     }
   },
   {
@@ -1497,6 +1809,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/mea-india-canada-agree-to-expand-strategic-engagement/"
+    }
+  },
+  {
+    "id": "air-en-3950df040b6308c8f730ed8d",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Overhauled AN-32 transport aircraft handed over to Indian Air Force in Kanpur",
+      "hi": "Overhauled AN-32 transport aircraft handed over to Indian Air Force in Kanpur"
+    },
+    "summary": {
+      "en": "Official source excerpt: An overhauled AN-32 transport aircraft was formally handed over to the Indian Air Force (IAF) in the presence of Defence Minister Rajnath Singh during his…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/overhauled-an-32-transport-aircraft-handed-over-to-indian-air-force-in-kanpur/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/overhauled-an-32-transport-aircraft-handed-over-to-indian-air-force-in-kanpur/"
+    }
+  },
+  {
+    "id": "air-en-2d779dc06ba3b875bb31db9f",
+    "date": "2026-12-13",
+    "category": "Economy",
+    "title": {
+      "en": "9 hours ago | National 99 21 agreements signed in trade, investment, energy, critical minerals, defence and technology",
+      "hi": "9 hours ago | National 99 21 agreements signed in trade, investment, energy, critical minerals, defence and technology"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/21-agreements-signed-in-trade-investment-energy-critical-minerals-defence-and-technology/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/21-agreements-signed-in-trade-investment-energy-critical-minerals-defence-and-technology/"
+    }
+  },
+  {
+    "id": "air-en-28d1199c62be69133f1727fd",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "BCCI issues 15-point advisory to players, support staff on media interactions",
+      "hi": "BCCI issues 15-point advisory to players, support staff on media interactions"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Board of Control for Cricket in India (BCCI) today issued a stringent 15-point advisory to Indian players and support staff, barring personal remarks against…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bcci-issues-15-point-advisory-to-players-support-staff-on-media-interactions/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bcci-issues-15-point-advisory-to-players-support-staff-on-media-interactions/"
     }
   },
   {
@@ -391805,890 +392195,6 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203663"
-    }
-  },
-  {
-    "id": "pib-2211442",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "Tamil learning session for students organised at Namo Ghat, Varanasi",
-      "hi": "Tamil learning session for students organised at Namo Ghat, Varanasi"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2211442",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2211442"
-    }
-  },
-  {
-    "id": "pib-2203667",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "आईजीएनसीए ने यूनेस्को के आईसीएच बैठक के दौरान नाट्यशास्त्र की समकालीन प्रासंगिकता को रेखांकित किया",
-      "hi": "आईजीएनसीए ने यूनेस्को के आईसीएच बैठक के दौरान नाट्यशास्त्र की समकालीन प्रासंगिकता को रेखांकित किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203667",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203667"
-    }
-  },
-  {
-    "id": "pib-2203664",
-    "date": "2025-12-13",
-    "category": "Government Schemes",
-    "title": {
-      "en": "सीएक्यूएम ने पूरे दिल्ली-एनसीआर में मौजूदा GRAP के चरण-IV के अनुसार 5-सूत्रीय कार्ययोजना तुरंत प्रभाव से लागू की",
-      "hi": "सीएक्यूएम ने पूरे दिल्ली-एनसीआर में मौजूदा GRAP के चरण-IV के अनुसार 5-सूत्रीय कार्ययोजना तुरंत प्रभाव से लागू की"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203664",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203664"
-    }
-  },
-  {
-    "id": "pib-2203652",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "केंद्रीय संचार मंत्री ज्योतिरादित्य एम. सिंधिया ने कोल्हापुर, महाराष्ट्र में ग्रामीण डाक सेवक सम्मेलन को संबोधित किया और ग्रामीण डाक सेवकों को प्रेरित किया",
-      "hi": "केंद्रीय संचार मंत्री ज्योतिरादित्य एम. सिंधिया ने कोल्हापुर, महाराष्ट्र में ग्रामीण डाक सेवक सम्मेलन को संबोधित किया और ग्रामीण डाक सेवकों को प्रेरित किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203652",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203652"
-    }
-  },
-  {
-    "id": "pib-2203650",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "सीएक्यूएम ने तत्काल प्रभाव से पूरे दिल्ली-एनसीआर में एक्सटेंट जीआरएपी का तीसरा चरण लागू कर दिया है",
-      "hi": "सीएक्यूएम ने तत्काल प्रभाव से पूरे दिल्ली-एनसीआर में एक्सटेंट जीआरएपी का तीसरा चरण लागू कर दिया है"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203650",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203650"
-    }
-  },
-  {
-    "id": "pib-2203646",
-    "date": "2025-12-13",
-    "category": "Culture",
-    "title": {
-      "en": "IGNCA Highlights Natyashastra’s Contemporary Relevance at the Sidelines of UNESCO ICH Meeting",
-      "hi": "IGNCA Highlights Natyashastra’s Contemporary Relevance at the Sidelines of UNESCO ICH Meeting"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203646",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203646"
-    }
-  },
-  {
-    "id": "pib-2203635",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "CAQM invokes 5-point action plan as per Stage-IV of Extent GRAP in Entire Delhi-NCR, with immediate effect",
-      "hi": "CAQM invokes 5-point action plan as per Stage-IV of Extent GRAP in Entire Delhi-NCR, with immediate effect"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203635",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203635"
-    }
-  },
-  {
-    "id": "pib-2203620",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "सेना प्रमुख जनरल उपेंद्र द्विवेदी ने भारतीय सैन्य अकादमी में 157वीं पासिंग आउट परेड का अवलोकन किया",
-      "hi": "सेना प्रमुख जनरल उपेंद्र द्विवेदी ने भारतीय सैन्य अकादमी में 157वीं पासिंग आउट परेड का अवलोकन किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203620",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203620"
-    }
-  },
-  {
-    "id": "pib-2203591",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "Union Minister of Communications Shri Jyotiraditya M. Scindia Addresses and Inspires Gramin Dak Sevaks at Gramin Dak Sevak Sammelan, Kolhapur, Maharashtra",
-      "hi": "Union Minister of Communications Shri Jyotiraditya M. Scindia Addresses and Inspires Gramin Dak Sevaks at Gramin Dak Sevak Sammelan, Kolhapur, Maharashtra"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203591",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203591"
-    }
-  },
-  {
-    "id": "pib-2203589",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "असम में चौथे सहकारिता मेला 2025 का उद्घाटन",
-      "hi": "असम में चौथे सहकारिता मेला 2025 का उद्घाटन"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203589",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203589"
-    }
-  },
-  {
-    "id": "pib-2203573",
-    "date": "2025-12-13",
-    "category": "Government Schemes",
-    "title": {
-      "en": "चिदंबरनार बंदरगाह पर हरित हाइड्रोजन पायलट परियोजना",
-      "hi": "चिदंबरनार बंदरगाह पर हरित हाइड्रोजन पायलट परियोजना"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203573",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203573"
-    }
-  },
-  {
-    "id": "pib-2203570",
-    "date": "2025-12-13",
-    "category": "Government Schemes",
-    "title": {
-      "en": "नई चेतना महज एक योजना नहीं, बल्कि एक जन आंदोलन है: डॉ. पेम्मासानी चंद्र शेखर",
-      "hi": "नई चेतना महज एक योजना नहीं, बल्कि एक जन आंदोलन है: डॉ. पेम्मासानी चंद्र शेखर"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203570",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203570"
-    }
-  },
-  {
-    "id": "pib-2203566",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "CAQM invokes Stage-III of Extent GRAP in Entire Delhi-NCR, with immediate effect",
-      "hi": "CAQM invokes Stage-III of Extent GRAP in Entire Delhi-NCR, with immediate effect"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203566",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203566"
-    }
-  },
-  {
-    "id": "pib-2203550",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "CHIEF OF THE ARMY STAFF, GENERAL UPENDRA DWIVEDI REVIEWS 157TH PASSING OUT PARADE AT INDIAN MILITARY ACADEMY",
-      "hi": "CHIEF OF THE ARMY STAFF, GENERAL UPENDRA DWIVEDI REVIEWS 157TH PASSING OUT PARADE AT INDIAN MILITARY ACADEMY"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203550",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203550"
-    }
-  },
-  {
-    "id": "pib-2203538",
-    "date": "2025-12-13",
-    "category": "Government Schemes",
-    "title": {
-      "en": "Nayi Chetana is Not Just a Scheme, It is a People’s Movement: Dr. Pemmasani Chandra Shekhar",
-      "hi": "Nayi Chetana is Not Just a Scheme, It is a People’s Movement: Dr. Pemmasani Chandra Shekhar"
-    },
-    "summary": {
-      "en": "Official source excerpt: The Minister of State for Rural Development and Communications, Dr.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203538",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203538"
-    }
-  },
-  {
-    "id": "pib-2203518",
-    "date": "2025-12-13",
-    "category": "Sports",
-    "title": {
-      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah addresses the closing ceremony of Bastar Olympics in Jagdalpur, Chhattisgarh",
-      "hi": "Union Home Minister and Minister of Cooperation Shri Amit Shah addresses the closing ceremony of Bastar Olympics in Jagdalpur, Chhattisgarh"
-    },
-    "summary": {
-      "en": "Official source excerpt: Union Home Minister and Minister of Cooperation Shri Amit Shah today addressed the closing ceremony of the Bastar Olympics in Jagdalpur, Chhattisgarh.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203518",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203518"
-    }
-  },
-  {
-    "id": "pib-2203509",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "वायुसेना अकादमी (एएफए) में संयुक्त दीक्षांत समारोह परेड",
-      "hi": "वायुसेना अकादमी (एएफए) में संयुक्त दीक्षांत समारोह परेड"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203509",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203509"
-    }
-  },
-  {
-    "id": "pib-2203507",
-    "date": "2025-12-13",
-    "category": "Sports",
-    "title": {
-      "en": "खेल जगत की गौरवशाली विरासत को श्रद्धांजलि देते हुए, केंद्रीय मंत्री ज्योतिरादित्य एम. सिंधिया ने बॉम्बे जिमखाना की 150वीं वर्षगांठ के अवसर पर एक स्मारक डाक टिकट का अनावरण किया।",
-      "hi": "खेल जगत की गौरवशाली विरासत को श्रद्धांजलि देते हुए, केंद्रीय मंत्री ज्योतिरादित्य एम. सिंधिया ने बॉम्बे जिमखाना की 150वीं वर्षगांठ के अवसर पर एक स्मारक डाक टिकट का अनावरण किया।"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: इस स्मारक डाक टिकट को मुंबई के बॉम्बे जिमखाना में केंद्रीय संचार एवं उत्तर पूर्वी क्षेत्र विकास मंत्री श्री ज्योतिरादित्य एम."
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203507",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203507"
-    }
-  },
-  {
-    "id": "pib-2203499",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "काशी तमिल संगमम् 4.0 के 12वें दिन हनुमान घाट पर महिलाओं के समूह ने किया गंगा स्नान, सुब्रमण्यम भारती के घर पहुंचकर जाना इतिहास",
-      "hi": "काशी तमिल संगमम् 4.0 के 12वें दिन हनुमान घाट पर महिलाओं के समूह ने किया गंगा स्नान, सुब्रमण्यम भारती के घर पहुंचकर जाना इतिहास"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203499",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203499"
-    }
-  },
-  {
-    "id": "pib-2203490",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "COMBINED GRADUATION PARADE AT AIR FORCE ACADEMY (AFA)",
-      "hi": "COMBINED GRADUATION PARADE AT AIR FORCE ACADEMY (AFA)"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203490",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203490"
-    }
-  },
-  {
-    "id": "pib-2203487",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) ने दिल्ली-एनसीआर में वायु प्रदूषण को कम करने के लिए संबंधित एनसीआर राज्य सरकारों/जीएनसीटीडी द्वारा की गई क्षेत्र-विशिष्ट कार्रवाइयों की समीक्षा की",
-      "hi": "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) ने दिल्ली-एनसीआर में वायु प्रदूषण को कम करने के लिए संबंधित एनसीआर राज्य सरकारों/जीएनसीटीडी द्वारा की गई क्षेत्र-विशिष्ट कार्रवाइयों की समीक्षा की"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203487",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203487"
-    }
-  },
-  {
-    "id": "pib-2203483",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "4th Cooperative Mela 2025 Inaugurated in Assam",
-      "hi": "4th Cooperative Mela 2025 Inaugurated in Assam"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203483",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203483"
-    }
-  },
-  {
-    "id": "pib-2203464",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "A tribute to a storied sporting legacy, Union Minister Jyotiraditya M. Scindia unveils a Commemorative Postage Stamp marking the 150th anniversary of Bombay Gymkhana",
-      "hi": "A tribute to a storied sporting legacy, Union Minister Jyotiraditya M. Scindia unveils a Commemorative Postage Stamp marking the 150th anniversary of Bombay Gymkhana"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203464",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203464"
-    }
-  },
-  {
-    "id": "pib-2203459",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "CAQM reviews Sector Specific Enforcement Actions taken by the concerned NCR State Governments/ GNCTD to abate Air Pollution in Delhi-NCR",
-      "hi": "CAQM reviews Sector Specific Enforcement Actions taken by the concerned NCR State Governments/ GNCTD to abate Air Pollution in Delhi-NCR"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203459",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203459"
-    }
-  },
-  {
-    "id": "pib-2203449",
-    "date": "2025-12-13",
-    "category": "Constitution & Polity",
-    "title": {
-      "en": "उपराष्ट्रपति, प्रधानमंत्री और अन्य गणमान्य व्यक्तियों ने संसद भवन परिसर में शहीदों को श्रद्धांजलि दी",
-      "hi": "उपराष्ट्रपति, प्रधानमंत्री और अन्य गणमान्य व्यक्तियों ने संसद भवन परिसर में शहीदों को श्रद्धांजलि दी"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203449",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203449"
-    }
-  },
-  {
-    "id": "pib-2203448",
-    "date": "2025-12-13",
-    "category": "Constitution & Polity",
-    "title": {
-      "en": "VICE PRESIDENT, PRIME MINISTER AND OTHER DIGNITARIES PAY TRIBUTES TO THE MARTYRS IN PARLIAMENT HOUSE COMPLEX",
-      "hi": "VICE PRESIDENT, PRIME MINISTER AND OTHER DIGNITARIES PAY TRIBUTES TO THE MARTYRS IN PARLIAMENT HOUSE COMPLEX"
-    },
-    "summary": {
-      "en": "Official source excerpt: India today solemnly commemorated the anniversary of the terrorist attack on Parliament in 2001, paying homage to the brave security personnel and employees who laid…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203448",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203448"
-    }
-  },
-  {
-    "id": "pib-2203422",
-    "date": "2025-12-13",
-    "category": "Constitution & Polity",
-    "title": {
-      "en": "प्रधानमंत्री ने 2001 के संसद हमले के शहीदों को श्रद्धांजलि अर्पित की",
-      "hi": "प्रधानमंत्री ने 2001 के संसद हमले के शहीदों को श्रद्धांजलि अर्पित की"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी ने आज 13 दिसंबर 2001 को हुए जघन्य आतंकवादी हमले के दौरान भारत की संसद की रक्षा करते हुए अपने प्राणों…"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203422",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203422"
-    }
-  },
-  {
-    "id": "pib-2203421",
-    "date": "2025-12-13",
-    "category": "International",
-    "title": {
-      "en": "भारतीय कंप्यूटर आपात प्रतिक्रिया दल (सीईआरटी-इन) ने भारत के साइबर सुरक्षा ढांचे पर चर्चा के लिए विदेशी पत्रकारों की मेजबानी की",
-      "hi": "भारतीय कंप्यूटर आपात प्रतिक्रिया दल (सीईआरटी-इन) ने भारत के साइबर सुरक्षा ढांचे पर चर्चा के लिए विदेशी पत्रकारों की मेजबानी की"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: भारतीय कंप्यूटर आपात प्रतिक्रिया दल (सीईआरटी-इन) , इलेक्ट्रॉनिकी और सूचना प्रौद्योगिकी मंत्रालय (एमईआईटीवाई) ने विदेश मंत्रालय (एमईए) के सहयोग से 12 दिसंबर 2025 को यूरोप…"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203421",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203421"
-    }
-  },
-  {
-    "id": "pib-2203420",
-    "date": "2025-12-13",
-    "category": "Constitution & Polity",
-    "title": {
-      "en": "Prime Minister Pays Tribute to the Martyrs of the 2001 Parliament Attack",
-      "hi": "Prime Minister Pays Tribute to the Martyrs of the 2001 Parliament Attack"
-    },
-    "summary": {
-      "en": "Official source excerpt: Prime Minister Shri Narendra Modi today paid solemn tribute to the brave security personnel who sacrificed their lives while defending the Parliament of India during…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203420",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203420"
-    }
-  },
-  {
-    "id": "pib-2203419",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "हिमाचल प्रदेश के राज्यपाल ने प्रधानमंत्री से भेंट की",
-      "hi": "हिमाचल प्रदेश के राज्यपाल ने प्रधानमंत्री से भेंट की"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203419",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203419"
-    }
-  },
-  {
-    "id": "pib-2203403",
-    "date": "2025-12-13",
-    "category": "National",
-    "title": {
-      "en": "Himachal Pradesh Governor meets Prime Minister",
-      "hi": "Himachal Pradesh Governor meets Prime Minister"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203403",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203403"
-    }
-  },
-  {
-    "id": "pib-2203400",
-    "date": "2025-12-13",
-    "category": "Constitution & Polity",
-    "title": {
-      "en": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने 2001 में संसद पर हुए हमले में आतंकियों को मुंहतोड़ जवाब देते हुए वीरगति प्राप्त करने वाले सुरक्षा बलों के जवानों को श्रद्धांजलि दी",
-      "hi": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने 2001 में संसद पर हुए हमले में आतंकियों को मुंहतोड़ जवाब देते हुए वीरगति प्राप्त करने वाले सुरक्षा बलों के जवानों को श्रद्धांजलि दी"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने 13 दिसंबर 2001 को संसद पर हुए आतंकवादी हमले में आतंकियों को मुंहतोड़ जवाब देते हुए…"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203400",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203400"
-    }
-  },
-  {
-    "id": "pib-2203399",
-    "date": "2025-12-13",
-    "category": "Constitution & Polity",
-    "title": {
-      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah pays tribute to the security personnel who attained martyrdom while giving a befitting reply to the terrorists during the 2001 Parliament attack",
-      "hi": "Union Home Minister and Minister of Cooperation Shri Amit Shah pays tribute to the security personnel who attained martyrdom while giving a befitting reply to the terrorists during the 2001 Parliament attack"
-    },
-    "summary": {
-      "en": "Official source excerpt: I pay homage to the security personnel who attained martyrdom while giving a befitting reply to the terrorists.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203399",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203399"
-    }
-  },
-  {
-    "id": "pib-2203387",
-    "date": "2025-12-13",
-    "category": "International",
-    "title": {
-      "en": "CERT-In hosts visiting foreign journalists for an interaction on India's cybersecurity framework",
-      "hi": "CERT-In hosts visiting foreign journalists for an interaction on India's cybersecurity framework"
-    },
-    "summary": {
-      "en": "Official source excerpt: The Indian Computer Emergency Response Team (CERT-In), Ministry of Electronics and Information Technology (MeitY), in collaboration with the Ministry of External Affairs (MEA), conducted a…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203387",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2203387"
     }
   }
 ];
