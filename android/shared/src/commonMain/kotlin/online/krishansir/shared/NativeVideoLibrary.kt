@@ -60,11 +60,35 @@ internal fun lessonCheckpoint(positionMs: Long, durationMs: Long): Int? {
     return positionMs.toInt()
 }
 
+/** Local to the current app session. Never save viewing history to disk. */
+internal class LessonPositions {
+    private val entries = mutableStateMapOf<String, Pair<String, Int>>()
+
+    fun position(id: String, url: String): Int = entries[id]?.takeIf { it.first == url }?.second ?: 0
+
+    fun record(id: String, url: String, ms: Int) {
+        if (ms < 0) return
+        if (ms == 0) entries.remove(id) else entries[id] = url to ms
+    }
+
+    fun retainPublished(sources: Map<String, String>) {
+        entries.keys.filter { sources[it] != entries[it]?.first }.forEach { entries.remove(it) }
+    }
+}
+
+internal fun lessonTime(ms: Int): String {
+    val seconds = ms.coerceAtLeast(0) / 1000
+    val minutes = seconds / 60
+    val prefix = if (minutes >= 60) "${minutes / 60}:" + (minutes % 60).toString().padStart(2, '0')
+        else minutes.toString()
+    return prefix + ":" + (seconds % 60).toString().padStart(2, '0')
+}
+
 @Composable
 internal expect fun PlatformLessonVideo(url: String, modifier: Modifier, resumeMs: Int, onPosition: (Int) -> Unit, onError: () -> Unit)
 
 @Composable
-internal fun NativeVideoLibrary() {
+internal fun NativeVideoLibrary(positions: LessonPositions) {
     val languageState = LocalKsolLanguage.current
     val hindi = languageState.value == "hi"
     fun tr(en: String, hi: String) = if(hindi) hi else en
@@ -78,6 +102,7 @@ internal fun NativeVideoLibrary() {
     LaunchedEffect(refresh) {
         loading = true
         items = publishedVideoLessons()
+        items?.let { published -> positions.retainPublished(published.associate { it.id to it.url }) }
         loading = false
     }
     Text(tr("Video classes","वीडियो कक्षाएँ"),style = MaterialTheme.typography.titleLarge)
@@ -101,13 +126,26 @@ internal fun NativeVideoLibrary() {
                 Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
                     Text(if(hindi) lesson.hindi else lesson.title,style=MaterialTheme.typography.titleMedium)
                     Text(tr("Class ","कक्षा ")+lesson.level+" · "+lesson.subject)
-                    Text(tr("Play inside app ›","ऐप में चलाएँ ›"),color=MaterialTheme.colorScheme.primary)
+                    val resume = if (active == null) positions.position(lesson.id, lesson.url) else 0
+                    if (resume > 0) {
+                        val time = lessonTime(resume)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Button(onClick = { active = lesson }, modifier = Modifier.weight(1f)) {
+                                Text(tr("Resume $time", "$time से चलाएँ"))
+                            }
+                            OutlinedButton(onClick = {
+                                positions.record(lesson.id, lesson.url, 0)
+                                active = lesson
+                            }, modifier = Modifier.weight(1f)) {
+                                Text(tr("Start over", "शुरू से"))
+                            }
+                        }
+                    } else Text(tr("Play inside app ›","ऐप में चलाएँ ›"),color=MaterialTheme.colorScheme.primary)
                 }
             }
         }
     }
     active?.let { lesson ->
-        var checkpoint by remember(lesson.id, lesson.url) { mutableStateOf(0) }
         var error by remember(lesson.id) { mutableStateOf(false) }
         var attempt by remember(lesson.id) { mutableStateOf(0) }
         Dialog(onDismissRequest={active=null},properties=DialogProperties(usePlatformDefaultWidth=false)) {
@@ -119,18 +157,18 @@ internal fun NativeVideoLibrary() {
                     }
                     if(error) {
                         Text(tr("Playback unavailable. Check connection or retry.","वीडियो नहीं चल सका। कनेक्शन जाँचें या पुनः प्रयास करें।"))
-                        val seconds = checkpoint / 1000
-                        val time = (seconds / 60).toString() + ":" + (seconds % 60).toString().padStart(2,'0')
+                        val checkpoint = positions.position(lesson.id, lesson.url)
+                        val time = lessonTime(checkpoint)
                         Button(onClick={error=false;attempt++}) {
                             Text(if (checkpoint > 0) tr("Retry from $time","$time से फिर चलाएँ") else tr("Retry","पुनः प्रयास"))
                         }
-                        if (checkpoint > 0) TextButton(onClick={checkpoint=0;error=false;attempt++}) {
+                        if (checkpoint > 0) TextButton(onClick={positions.record(lesson.id, lesson.url, 0);error=false;attempt++}) {
                             Text(tr("Start over","शुरू से चलाएँ"))
                         }
                     } else key(lesson.id, lesson.url, attempt) {
-                        val startAt = remember { checkpoint }
+                        val startAt = remember { positions.position(lesson.id, lesson.url) }
                         PlatformLessonVideo(lesson.url, Modifier.fillMaxWidth().weight(1f), startAt,
-                            onPosition = { checkpoint = it }, onError = { error = true })
+                            onPosition = { positions.record(lesson.id, lesson.url, it) }, onError = { error = true })
                     }
                     Text(tr("Streaming uses internet data. Playback starts with the player controls.","वीडियो के लिए इंटरनेट डेटा आवश्यक है। प्लेयर से वीडियो चलाएँ।"),style=MaterialTheme.typography.bodySmall)
                 }

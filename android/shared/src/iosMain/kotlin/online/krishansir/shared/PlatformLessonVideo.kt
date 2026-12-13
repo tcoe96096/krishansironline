@@ -24,6 +24,7 @@ internal actual fun PlatformLessonVideo(url: String, modifier: Modifier, resumeM
     val failed = rememberUpdatedState(onError)
     LaunchedEffect(native) {
         var pendingSeek = resumeMs > 0
+        var played = false
         while (true) {
             val item = native.currentItem
             if (native.error != null || item?.error != null) {
@@ -39,7 +40,8 @@ internal actual fun PlatformLessonVideo(url: String, modifier: Modifier, resumeM
                         pendingSeek = false
                         val start = lessonCheckpoint(resumeMs.toLong(), total) ?: 0
                         if (start > 0) native.seekToTime(CMTimeMake(start.toLong(), 1000))
-                    } else if (native.rate > 0f) {
+                    } else if (native.rate > 0f || played) {
+                        if (native.rate > 0f) played = true
                         val position = CMTimeGetSeconds(native.currentTime())
                         if (position.isFinite()) lessonCheckpoint((position * 1000).toLong(), total)?.let(report.value)
                     }

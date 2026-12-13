@@ -412,6 +412,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         }
     }
     val noticeAuth = studentSession?.state?.collectAsState()?.value
+    val lessonPositions = remember(studentSession, noticeAuth) { LessonPositions() }
     var latestUnread by remember(studentSession, notificationsFactory, noticeAuth) { mutableStateOf<Int?>(null) }
     var alertCount by remember(studentSession,noticeAuth) { mutableStateOf(0) }
     val noticeTracker = remember(studentSession,noticeAuth) { InAppNoticeTracker() }
@@ -784,7 +785,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.COMPETITIVE) {
                                     CompetitiveDirectory(competitiveQuery, catalog, pdfRenderer) { examId -> focusedTestId = null; testFilter = examId; selected = Destination.TESTS.name }
                                 } else if (page == Destination.VIDEOS) {
-                                    NativeVideoLibrary()
+                                    key(lessonPositions) { NativeVideoLibrary(lessonPositions) }
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
