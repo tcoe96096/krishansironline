@@ -56,6 +56,53 @@ function StudentDailyPlanner({ownerId,en,cloudEnabled}:{ownerId:string;en:boolea
  return <DailyPlan key={ownerId+':'+day} ownerId={ownerId} day={day} en={en} cloudEnabled={cloudEnabled}/>;
 }
 type CloudPlan={goal_minutes:number;completed_minutes:number;completed_tasks:string[];revision:string};
+type StudyHistoryRow=CloudPlan&{study_date:string};
+const historyDate=(date:Date)=>{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);return ['year','month','day'].map(type=>parts.find(p=>p.type===type)?.value).join('-');};
+const historyLocalKey=(ownerId:string,date:Date)=>'ksol-study-plan-v1:'+ownerId+':'+new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
+function WeeklyStudyReport({ownerId,day,en,cloudEnabled,plan,cloudToday,cloudReady}:{ownerId:string;day:string;en:boolean;cloudEnabled:boolean;plan:PlannerState;cloudToday:CloudPlan|null;cloudReady:boolean}){
+ const tr=(a:string,b:string)=>en?a:b;
+ const dates=useMemo(()=>Array.from({length:7},(_,index)=>{const date=new Date(Date.now()-(6-index)*86400000);return {iso:historyDate(date),key:historyLocalKey(ownerId,date),label:new Intl.DateTimeFormat(en?'en-IN':'hi-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short'}).format(date)};}),[ownerId,day,en]);
+ const [remote,setRemote]=useState<StudyHistoryRow[]>([]);
+ const [status,setStatus]=useState<'loading'|'ready'|'error'|'local'>('local');
+ const [refresh,setRefresh]=useState(0);
+ useEffect(()=>{
+  let active=true;setRemote([]);
+  if(!cloudEnabled){setStatus('local');return;}
+  setStatus('loading');
+  void (async()=>{try{
+   const db=requireSupabase();const identity=await db.auth.getUser();
+   if(!active||identity.error||identity.data.user?.id!==ownerId)throw Error('Session changed');
+   const result=await db.from('student_daily_study_plans').select('study_date,goal_minutes,completed_minutes,completed_tasks,revision').eq('student_id',ownerId).gte('study_date',dates[0].iso).lt('study_date',dates[6].iso).order('study_date');
+   if(result.error)throw result.error;
+   if(active){setRemote((result.data??[]) as StudyHistoryRow[]);setStatus('ready');}
+  }catch{if(active)setStatus('error');}})();
+  return()=>{active=false;};
+ },[ownerId,day,cloudEnabled,refresh,dates]);
+ const rows=dates.map((date,index)=>{
+  let local:PlannerState|null=null;
+  if(index===6)local=plan;
+  else try{if(localStorage.getItem(date.key)!==null)local=readPlanner(date.key);}catch{}
+  const cloud=index===6?(cloudReady?cloudToday:null):remote.find(r=>r.study_date===date.iso)??null;
+  const conflict=!!local&&!!cloud&&(local.goal!==cloud.goal_minutes||local.minutes!==cloud.completed_minutes||[...local.done].sort().join(',')!==[...cloud.completed_tasks].sort().join(','));
+  // Never sum two records for the same date. Today displays the active local plan;
+  // earlier days prefer the cloud snapshot and disclose differing browser records.
+  const useCloud=index!==6&&!!cloud;
+  const selected=useCloud?{goal:cloud!.goal_minutes,minutes:cloud!.completed_minutes,done:[...new Set(cloud!.completed_tasks)]}:local??(cloud?{goal:cloud.goal_minutes,minutes:cloud.completed_minutes,done:[...new Set(cloud.completed_tasks)]}:null);
+  return {...date,selected,conflict,local,cloud,source:useCloud?'cloud':local?'local':cloud?'cloud':'none'};
+ });
+ const recorded=rows.filter(r=>r.selected!==null);
+ const total=recorded.reduce((n,r)=>n+(r.selected?.minutes??0),0);
+ const reached=recorded.filter(r=>r.selected&&r.selected.minutes>=r.selected.goal).length;
+ const scale=Math.max(1,...rows.map(r=>Math.max(r.selected?.goal??0,r.selected?.minutes??0)));
+ return <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3" aria-label={tr('Weekly study report','साप्ताहिक अध्ययन रिपोर्ट')}>
+  <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-700">WEEKLY STUDY REPORT</p><h4 className="text-lg font-extrabold text-slate-900">{tr('Last 7 days','पिछले 7 दिन')}</h4></div><button type="button" disabled={status==='loading'} onClick={()=>setRefresh(n=>n+1)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold disabled:opacity-50">{tr('Refresh history','इतिहास रिफ्रेश')}</button></div>
+  <div className="grid grid-cols-3 gap-2 text-center"><div className="rounded-lg bg-slate-50 p-2"><p className="text-xl font-black text-slate-900">{total}</p><p className="text-[11px] text-slate-600">{tr('Recorded minutes','दर्ज मिनट')}</p></div><div className="rounded-lg bg-indigo-50 p-2"><p className="text-xl font-black text-indigo-800">{recorded.length}/7</p><p className="text-[11px] text-slate-600">{tr('Days with plan','योजना वाले दिन')}</p></div><div className="rounded-lg bg-emerald-50 p-2"><p className="text-xl font-black text-emerald-800">{reached}</p><p className="text-[11px] text-slate-600">{tr('Goals reached','लक्ष्य पूर्ण')}</p></div></div>
+  <div className="space-y-2" aria-label={tr('Study minutes by day','दिनवार अध्ययन मिनट')}>{rows.map(row=><div key={row.iso} className="grid grid-cols-[4.5rem_minmax(0,1fr)_3.5rem] items-center gap-2 text-xs"><span className="text-slate-600">{row.label}</span><div className="relative h-4 rounded bg-slate-100" aria-hidden="true">{row.selected&&<><div className="h-full rounded" style={{width:row.selected.minutes/scale*100+'%',backgroundColor:'var(--student-accent)'}}/><span className="absolute inset-y-0 w-0.5 bg-amber-600" style={{left:Math.min(99,row.selected.goal/scale*100)+'%'}}/></>}</div><span className="text-right font-bold text-slate-700">{row.selected?row.selected.minutes+' / '+row.selected.goal:'—'}</span></div>)}</div>
+  <p className="text-[11px] text-slate-500">{tr('Bar = recorded minutes; marker = daily goal. Dash = no available record.','बार = दर्ज मिनट; निशान = दैनिक लक्ष्य। डैश = रिकॉर्ड उपलब्ध नहीं।')}</p>
+  <details className="rounded-lg border border-slate-200 p-2"><summary className="cursor-pointer text-xs font-bold text-slate-700">{tr('Daily history and sources','दिनवार इतिहास एवं स्रोत')}</summary><div className="mt-2 divide-y divide-slate-100">{rows.map(row=><div key={row.iso} className="py-2 text-xs text-slate-700"><div className="flex flex-wrap justify-between gap-1"><span>{row.iso}</span><span>{row.selected?row.selected.done.length+'/3 · '+(row.source==='cloud'?tr('Cloud','क्लाउड'):tr('This browser','यह ब्राउज़र')):tr('No record','कोई रिकॉर्ड नहीं')}</span></div>{row.conflict&&<p className="mt-1 text-amber-700">{tr('Different snapshots — not added together.','अलग रिकॉर्ड — दोनों को जोड़ा नहीं गया।')} {tr('Browser','ब्राउज़र')}: {row.local?.minutes} · {tr('Cloud','क्लाउड')}: {row.cloud?.completed_minutes} {tr('min','मिनट')}</p>}</div>)}</div></details>
+  <p role="status" className="text-[11px] text-slate-500">{status==='loading'?tr('Loading cloud history…','क्लाउड इतिहास लोड हो रहा है…'):status==='error'?tr('Cloud history unavailable; showing available browser records.','क्लाउड इतिहास उपलब्ध नहीं; उपलब्ध ब्राउज़र रिकॉर्ड दिख रहे हैं।'):status==='local'?tr('Browser history only.','केवल ब्राउज़र इतिहास।'):tr('Cloud and browser history loaded.','क्लाउड और ब्राउज़र इतिहास उपलब्ध है।')} {tr('Self-reported plans, not verified study time.','स्वयं दर्ज योजना, सत्यापित अध्ययन समय नहीं।')}</p>
+ </section>;
+}
 function DailyPlan({ownerId,day,en,cloudEnabled}:{ownerId:string;day:string;en:boolean;cloudEnabled:boolean}){
  const storageKey='ksol-study-plan-v1:'+ownerId+':'+day;
  const [plan,setPlan]=useState(()=>readPlanner(storageKey));
@@ -207,6 +254,7 @@ function DailyPlan({ownerId,day,en,cloudEnabled}:{ownerId:string;day:string;en:b
    <div className="flex flex-wrap gap-2"><button type="button" disabled={cloudBusy} onClick={()=>void syncCloud('read')} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold disabled:opacity-50">{tr('Refresh cloud','क्लाउड रिफ्रेश')}</button><button type="button" disabled={cloudBusy||!cloudReady||cloudMatches} onClick={()=>void syncCloud('write')} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{tr('Save this device’s plan to cloud','इस डिवाइस की योजना क्लाउड में सेव करें')}</button>{cloudReady&&cloudPlan&&!cloudMatches&&<button type="button" disabled={cloudBusy} onClick={()=>save(current=>({...current,goal:cloudPlan.goal_minutes,minutes:cloudPlan.completed_minutes,done:[...new Set(cloudPlan.completed_tasks)]}))} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold">{tr('Use cloud plan on this device','इस डिवाइस पर क्लाउड योजना अपनाएँ')}</button>}</div>
    <p className="text-[11px] text-slate-500">{tr('Daily goal, self-reported minutes and checklist sync automatically after a matching cloud snapshot is confirmed. Running focus timers remain local. Conflicts require an explicit choice.','क्लाउड और स्थानीय योजना समान होने की पुष्टि के बाद दैनिक लक्ष्य, स्वयं दर्ज मिनट और चेकलिस्ट स्वतः सिंक होंगे। चल रहा टाइमर स्थानीय रहेगा। अलग योजना मिलने पर स्वयं विकल्प चुनें।')}</p>
   </div>}
+  <WeeklyStudyReport ownerId={ownerId} day={day} en={en} cloudEnabled={cloudEnabled} plan={plan} cloudToday={cloudPlan} cloudReady={cloudReady}/>
   {storageError&&<p role="alert" className="text-xs text-rose-700">{tr('Browser storage is unavailable. Changes are temporary.','ब्राउज़र स्टोरेज उपलब्ध नहीं है। बदलाव अस्थायी हैं।')}</p>}
   <p className="text-[11px] text-slate-500">{tr('Saved on this browser for your account and today’s date. Use cloud sync above to share the daily plan.','यह योजना इस ब्राउज़र में आपके खाते और आज की तारीख के अनुसार सेव होती है। दूसरे डिवाइस के लिए ऊपर क्लाउड सिंक चुनें।')}</p>
  </section>;
