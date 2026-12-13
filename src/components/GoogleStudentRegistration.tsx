@@ -42,7 +42,7 @@ function GooglePasswordSetup({en,owner,email,onDone,required}:{en:boolean;owner:
   async function submit(e:React.FormEvent){
     e.preventDefault();
     if(busy||saved)return;
-    if(pw.length<8||pw.length>72||!/^[\\s\\S]*[A-Za-z]/.test(pw)||!/[0-9]/.test(pw)||new TextEncoder().encode(pw).length>72||pw!==repeat){
+    if(pw.length<8||pw.length>72||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw)||new TextEncoder().encode(pw).length>72||pw!==repeat){
       setMessage(en?'Use 8–72 bytes with a letter and a digit; both passwords must match.':'8–72 बाइट का पासवर्ड रखें, अक्षर व अंक हों और दोनों पासवर्ड समान हों।');return;
     }
     setBusy(true);setMessage('');
