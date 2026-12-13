@@ -92,9 +92,10 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const [name,setName]=useState(''),[grade,setGrade]=useState('10'),[roll,setRoll]=useState(''),[school,setSchool]=useState('');
   const [state,setState]=useState(''),[district,setDistrict]=useState('');
   const [areaType,setAreaType]=useState('');
+  const [localityName,setLocalityName]=useState('');
   const [examsOpen,setExamsOpen]=useState(false);
   const [districtMode,setDistrictMode]=useState<'list'|'other'>('list');
-  useEffect(()=>{setState('');setDistrict('');setDistrictMode('list');setAreaType('');setExamsOpen(false);},[user?.id]);
+  useEffect(()=>{setState('');setDistrict('');setDistrictMode('list');setAreaType('');setLocalityName('');setExamsOpen(false);},[user?.id]);
   const regionValid=!!state&&!!district.trim()&&(district.trim().length<=80&&!/[0-9@/\\\u0000-\u001f\u007f]/.test(district));
   const [education,setEducation]=useState('');
   const [exams,setExams]=useState<string[]>([]),[board,setBoard]=useState(''),[course,setCourse]=useState(''),[institution,setInstitution]=useState(''),[interest,setInterest]=useState('');
@@ -102,7 +103,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const examOptions=publicExams.loading||publicExams.error?[]:activeExamTargets(publicExams.catalog);
   const universalEnabled=import.meta.env.VITE_UNIVERSAL_LEARNER_REGISTRATION_ENABLED==='true';
   const category: 'school'|'competitive'|'higher'|'general'=!universalEnabled||education==='school'?'school':education==='higher'?'higher':exams.length?'competitive':'general';
-  const areaValid=['village','town','city'].includes(areaType);
+  const areaValid=['village','town','city'].includes(areaType)&&!!localityName.trim()&&localityName.trim().length<=160&&!/[@/\u0000-\u001f\u007f]/.test(localityName);
   const [newlyRegistered,setNewlyRegistered]=useState(false);
   const [consent,setConsent]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const [whatsappConsent,setWhatsappConsent]=useState(false),[mobile,setMobile]=useState(''),[contactKind,setContactKind]=useState<'guardian'|'adult_self'|''>('');
@@ -173,7 +174,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     try{
       const client=requireSupabase();
       const {error:failure}=universalEnabled
-        ? await client.rpc('ksol_register_google_learner_unified',{p_name:name.trim(),p_category:category,p_class:category==='school'?grade:null,p_roll:category==='school'?roll.trim():null,p_school:category==='school'?school.trim():null,p_exams:exams,p_board:board.trim()||null,p_course:course.trim()||null,p_institution:institution.trim()||null,p_interest:interest.trim()||null,p_consent:acceptedTerms,p_mobile:'+91'+mobile,p_contact_kind:contactKind,p_whatsapp_consent:whatsappConsent,p_adult_authorized:authorizedContact,p_state:state||null,p_district:district.trim()||null,p_area_type:areaType})
+        ? await client.rpc('ksol_register_google_learner_locality',{p_name:name.trim(),p_category:category,p_class:category==='school'?grade:null,p_roll:category==='school'?roll.trim():null,p_school:category==='school'?school.trim():null,p_exams:exams,p_board:board.trim()||null,p_course:course.trim()||null,p_institution:institution.trim()||null,p_interest:interest.trim()||null,p_consent:acceptedTerms,p_mobile:'+91'+mobile,p_contact_kind:contactKind,p_whatsapp_consent:whatsappConsent,p_adult_authorized:authorizedContact,p_state:state||null,p_district:district.trim()||null,p_area_type:areaType,p_locality_name:localityName.trim()})
         : await client.rpc('ksol_register_google_student',{p_name:name.trim(),p_class:grade,p_roll:roll.trim(),p_school:school.trim(),p_consent:consent});
       if(failure)throw failure;
       try{sessionStorage.setItem(onboardingPasswordKey,user.id);}catch{}
@@ -232,7 +233,8 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     {universalEnabled&&<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
       <label className={field}>{en?'State / UT':'राज्य / केंद्रशासित प्रदेश'} <span className="text-rose-600">*</span><select required className={input} value={state} onChange={e=>{setState(e.target.value);setDistrict('');setDistrictMode('list');}}><option value="">{en?'Select state / UT':'राज्य चुनें'}</option>{indiaStates.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
       <label className={field}>{en?'District':'जिला'} <span className="text-rose-600">*</span><select required className={input} disabled={!state} value={district&&!(indiaDistricts[state]||[]).includes(district)?'__other':districtMode==='other'?'__other':district} onChange={e=>{setDistrictMode(e.target.value==='__other'?'other':'list');setDistrict(e.target.value==='__other'?'':e.target.value);}}><option value="">{en?'Select district':'जिला चुनें'}</option>{(indiaDistricts[state]||[]).map(x=><option key={x} value={x}>{x}</option>)}<option value="__other">{en?'Other / not listed':'अन्य / सूची में नहीं'}</option></select>{districtMode==='other'&&<input required className={input} maxLength={80} value={district} onChange={e=>setDistrict(e.target.value)} placeholder={en?'District name only':'केवल जिले का नाम'}/>}</label>
-      <label className={field}>{en?'Area type':'क्षेत्र का प्रकार'} <span className="text-rose-600">*</span><select required className={input} value={areaType} onChange={e=>setAreaType(e.target.value)}><option value="">{en?'Select village / town / city':'गाँव / कस्बा / शहर चुनें'}</option><option value="village">{en?'Village':'गाँव'}</option><option value="town">{en?'Town':'कस्बा'}</option><option value="city">{en?'City':'शहर'}</option></select></label>
+      <label className={field}>{en?'Area type':'क्षेत्र का प्रकार'} <span className="text-rose-600">*</span><select required className={input} value={areaType} onChange={e=>{setAreaType(e.target.value);setLocalityName('');}}><option value="">{en?'Select village / town / city':'गाँव / कस्बा / शहर चुनें'}</option><option value="village">{en?'Village':'गाँव'}</option><option value="town">{en?'Town':'कस्बा'}</option><option value="city">{en?'City':'शहर'}</option></select></label>
+      {areaType&&<label className={field}>{areaType==='village'?(en?'Village name':'गाँव का नाम'):areaType==='town'?(en?'Town name':'कस्बे का नाम'):(en?'City name':'शहर का नाम')} <span className="text-rose-600">*</span><input required maxLength={160} className={input} value={localityName} onChange={e=>setLocalityName(e.target.value)} placeholder={en?'Enter locality name only':'केवल स्थान का नाम लिखें'}/></label>}
       <p className="text-xs text-slate-600 sm:col-span-2">{en?'For regional study resources. No street address or GPS location is needed.':'क्षेत्रीय अध्ययन सामग्री के लिए। पूरा पता या GPS स्थान आवश्यक नहीं है।'}</p>
       {!enabledCategories.includes(category)&&<p role="status" className="text-xs text-violet-800 sm:col-span-2">{en?'Select your current class or at least one target exam to continue.':'आगे बढ़ने के लिए अपनी कक्षा या कम से कम एक परीक्षा चुनें।'}</p>}
       {district.trim()&&!regionValid&&<p role="alert" className="text-xs text-rose-700 sm:col-span-2">{en?'Enter the district name only, without numbers or address details.':'केवल जिले का नाम लिखें, नंबर या पूरा पता नहीं।'}</p>}
