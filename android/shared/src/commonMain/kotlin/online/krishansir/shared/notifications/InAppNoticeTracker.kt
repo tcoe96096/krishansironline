@@ -16,3 +16,8 @@ internal class InAppNoticeTracker {
         return unread.count{(id,category)->id !in previous&&prefs.allows(category)}
     }
 }
+
+/** Keep only attempt IDs in memory. Zero is a valid score. */
+internal fun readyResults(rows: List<online.krishansir.shared.results.ResultAttempt>): Map<String, String> =
+    rows.filter { it.status == "submitted" && it.score != null && it.total != null }
+        .associate { it.id to "result" }

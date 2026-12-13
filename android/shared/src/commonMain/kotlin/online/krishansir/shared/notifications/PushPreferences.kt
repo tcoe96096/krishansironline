@@ -6,7 +6,7 @@ internal data class PushPreferences(
     val tests: Boolean = true,
     val studyMaterial: Boolean = true,
     val currentAffairs: Boolean = true,
-    val results: Boolean = true,
+    val results: Boolean = false,
     val announcements: Boolean = true,
     val practiceQuestions: Boolean = false
 ) {

@@ -49,11 +49,14 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
     } catch(e: CancellationException) { throw e }
       catch(_: Exception) { ResultResponse.Unavailable }
 
-    suspend fun history(offset: Int = 0): ResultResponse<List<ResultAttempt>> = guarded {
+    suspend fun history(offset: Int = 0, includeTestDetails: Boolean = true): ResultResponse<List<ResultAttempt>> = guarded {
         check(offset in 0..100000)
         val response = client.get(config.projectUrl + "/rest/v1/test_attempts") {
             auth()
-            parameter("select","id,student_id,test_id,status,started_at,score,total_marks,tests!test_attempts_test_id_fkey(audience_type,class_level,target_exam,title,subject)")
+            val fields = "id,student_id,test_id,status,started_at,score,total_marks"
+            parameter("select", if (includeTestDetails)
+                fields + ",tests!test_attempts_test_id_fkey(audience_type,class_level,target_exam,title,subject)"
+            else fields)
             parameter("student_id","eq."+session.userId)
             parameter("order","started_at.desc,id.asc")
             parameter("limit",50)

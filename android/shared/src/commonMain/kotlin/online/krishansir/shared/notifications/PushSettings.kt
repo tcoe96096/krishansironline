@@ -20,13 +20,17 @@ interface BackgroundNoticeControl {
 }
 
 @Composable
-internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = true) {
+internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = true,
+    resultsAvailable: Boolean = false, onResultConsent: (Boolean) -> Unit = {}) {
     var value by remember(store) { mutableStateOf(PushPreferenceCodec.decode(runCatching { store?.read() }.getOrNull())) }
     var failed by remember(store) { mutableStateOf(false) }
     fun change(next: PushPreferences) {
         val saved = runCatching { store?.write(PushPreferenceCodec.encode(next)) == true }.getOrDefault(false)
         failed = !saved
-        if(saved) value = next
+        if(saved) {
+            value = next
+            onResultConsent(next.allows("result"))
+        }
     }
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp),verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -40,6 +44,14 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
             PreferenceSwitch(ksolText("Study material","अध्ययन सामग्री"),value.studyMaterial,enabled) { change(value.copy(studyMaterial=it)) }
             PreferenceSwitch(ksolText("Practice questions","अभ्यास प्रश्न"),value.practiceQuestions,enabled) { change(value.copy(practiceQuestions=it)) }
             PreferenceSwitch(ksolText("Admin announcements","एडमिन घोषणाएँ"),value.announcements,enabled) { change(value.copy(announcements=it)) }
+            if (resultsAvailable) {
+                PreferenceSwitch(ksolText("New results in this app","ऐप में नए रिजल्ट"), value.results, enabled) {
+                    change(value.copy(results=it))
+                }
+                Text(ksolText("While signed in, check for new scores on this device. The first check is silent. No lock-screen alerts.",
+                    "लॉगिन रहने पर यह डिवाइस नए नतीजे जाँचेगा। पहली जाँच पर और लॉक स्क्रीन पर कोई अलर्ट नहीं आएगा।"),
+                    style = MaterialTheme.typography.bodySmall)
+            }
             if (store is BackgroundNoticeControl) {
                 HorizontalDivider()
                 var selected by remember(store) { mutableStateOf(store.topics()) }
@@ -112,7 +124,7 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
             }
             if(store == null) Text(ksolText("Local preference storage unavailable.","स्थानीय प्राथमिकता भंडारण उपलब्ध नहीं है।"))
             if(failed) Text(ksolText("Preference was not saved. Retry.","प्राथमिकता सुरक्षित नहीं हुई। पुनः प्रयास करें।"),color = MaterialTheme.colorScheme.error)
-            Text(ksolText("These settings are saved on this device. All eligible notices remain in the inbox. Result alerts are not active.","ये विकल्प इसी डिवाइस पर सेव होते हैं। सभी पात्र सूचनाएँ इनबॉक्स में रहेंगी। रिजल्ट अलर्ट अभी सक्रिय नहीं हैं।"),
+            Text(ksolText("These settings are saved on this device. All eligible notices remain in the inbox.","ये विकल्प इसी डिवाइस पर सेव होते हैं। सभी पात्र सूचनाएँ इनबॉक्स में रहेंगी।"),
                 style = MaterialTheme.typography.labelSmall)
         }
     }

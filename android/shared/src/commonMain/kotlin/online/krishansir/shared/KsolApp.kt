@@ -59,6 +59,8 @@ import online.krishansir.shared.exam.ExamDraftClient
 import online.krishansir.shared.exam.OfficialExamPanel
 import online.krishansir.shared.auth.VerifiedStudentSession
 import online.krishansir.shared.results.StudentResultClient
+import online.krishansir.shared.results.ResultResponse
+import online.krishansir.shared.notifications.readyResults
 import online.krishansir.shared.results.ResultDashboard
 import online.krishansir.shared.results.StudentPerformanceDashboard
 import online.krishansir.shared.results.ResultPdfRenderer
@@ -392,6 +394,40 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     var latestUnread by remember(studentSession, notificationsFactory, noticeAuth) { mutableStateOf<Int?>(null) }
     var alertCount by remember(studentSession,noticeAuth) { mutableStateOf(0) }
     val noticeTracker = remember(studentSession,noticeAuth) { InAppNoticeTracker() }
+    var resultConsent by remember(pushStore) {
+        mutableStateOf(PushPreferenceCodec.decode(runCatching { pushStore?.read() }.getOrNull()).allows("result"))
+    }
+    val viewingResults = page == Destination.RESULTS
+    val pollResults = androidUpdateForeground && !viewingResults &&
+        page != Destination.TESTS && page != Destination.COMPETITIVE && page != Destination.TEACHER
+    val resultTracker = remember(studentSession, noticeAuth, resultConsent, viewingResults) { InAppNoticeTracker() }
+    var resultAlert by remember(resultTracker, pollResults) { mutableStateOf(false) }
+    LaunchedEffect(resultTracker, pollResults, resultsFactory) {
+        if (!pollResults || !resultConsent || studentSession == null || resultsFactory == null ||
+            noticeAuth != StudentSessionState.SignedIn) return@LaunchedEffect
+        while (true) {
+            val owner = studentSession.verifiedSession()
+            if (owner == null || owner.isExpired()) {
+                resultTracker.reset()
+                resultAlert = false
+            } else {
+                val api = resultsFactory(owner)
+                val history = try { api.history(includeTestDetails = false) } finally { api.close() }
+                val prefs = PushPreferenceCodec.decode(runCatching { pushStore?.read() }.getOrNull())
+                if (!prefs.allows("result") || owner.isExpired() ||
+                    studentSession.verifiedSession()?.userId != owner.userId) {
+                    resultTracker.reset()
+                    resultAlert = false
+                } else if (history is ResultResponse.Ok) {
+                    resultAlert = resultTracker.observe(owner.userId, readyResults(history.value), prefs) > 0
+                }
+            }
+            kotlinx.coroutines.delay(90000L)
+        }
+    }
+    LaunchedEffect(resultAlert) {
+        if (resultAlert) { kotlinx.coroutines.delay(15000L); resultAlert = false }
+    }
     val inboxOpen = page == Destination.NOTIFICATIONS
     LaunchedEffect(studentSession, notificationsFactory, noticeAuth, inboxOpen, androidUpdateForeground) {
         alertCount=0
@@ -528,6 +564,18 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                     Modifier.fillMaxSize().padding(insets).consumeWindowInsets(insets).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    if (resultAlert && resultConsent && pollResults && noticeAuth == StudentSessionState.SignedIn) {
+                        Surface(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=4.dp),
+                            color=MaterialTheme.colorScheme.primaryContainer,shape=MaterialTheme.shapes.medium) {
+                            Row(Modifier.padding(8.dp),verticalAlignment=Alignment.CenterVertically) {
+                                Text(ksolText("New result available","नया रिजल्ट उपलब्ध है"),Modifier.weight(1f))
+                                TextButton(onClick={resultAlert=false; navigate(Destination.RESULTS)}) {
+                                    Text(ksolText("View","देखें"))
+                                }
+                                TextButton(onClick={resultAlert=false}) { Text(ksolText("Dismiss","हटाएँ")) }
+                            }
+                        }
+                    }
                     if(alertCount>0 && noticeAuth==StudentSessionState.SignedIn && !inboxOpen) {
                         Surface(modifier=Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=4.dp),
                             color=MaterialTheme.colorScheme.primaryContainer,shape=MaterialTheme.shapes.medium) {
@@ -721,7 +769,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         onUnread = { latestUnread = it },
                                         openTest = { id -> focusedTestId=id;testFilter="all";navigate(Destination.TESTS) },
                                         openStudy = { navigate(Destination.STUDY) }) { requestStudentLogin() }
-                                    PushSettings(pushStore, androidUpdateForeground)
+                                    PushSettings(pushStore, androidUpdateForeground, resultsFactory != null) { resultConsent = it }
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                                             Text("Check latest learning updates", style = MaterialTheme.typography.titleMedium)

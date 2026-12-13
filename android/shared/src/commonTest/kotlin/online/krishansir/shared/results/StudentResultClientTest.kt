@@ -24,6 +24,17 @@ class StudentResultClientTest {
         try { assertIs<ResultResponse.Unavailable>(api.pdf(attempt)); assertEquals(1,calls) }
         finally { api.close() }
     }
+    @Test fun alertCheckOnlyReadsOwnAttemptsWithoutTestMetadata() = runTest {
+        val api = client(MockEngine { req ->
+            assertEquals(HttpMethod.Get, req.method)
+            assertEquals("/rest/v1/test_attempts", req.url.encodedPath)
+            assertEquals("eq.$student", req.url.parameters["student_id"])
+            assertEquals("id,student_id,test_id,status,started_at,score,total_marks", req.url.parameters["select"])
+            respond("[]")
+        })
+        try { assertIs<ResultResponse.Ok<*>>(api.history(includeTestDetails=false)) }
+        finally { api.close() }
+    }
     @Test fun rejectsForeignHistory() = runTest {
         val api = client(MockEngine { req ->
             assertEquals("eq."+student,req.url.parameters["student_id"])
