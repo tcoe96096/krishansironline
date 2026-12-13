@@ -489,14 +489,13 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
 </div>
     <div className={schoolTab!=='study'?'hidden':'student-pane space-y-3'}>
     {schoolTab==='study'&&<StudentDailyPlanner ownerId={ownerId} en={en}/>}
-    {profile&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials':'अध्ययन सामग्री'}>
+    {schoolTab==='study'&&profile&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials':'अध्ययन सामग्री'}>
       <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-lg font-extrabold text-slate-900">{language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}</h4><a href={`${import.meta.env.BASE_URL}study-materials/`} className="text-xs font-bold text-sky-800 hover:underline">{language==='en'?'All study materials':'सभी अध्ययन सामग्री'} ›</a></div>
       <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Browse class':'कक्षा चुनें'}<select value={activeBrowseClass} onChange={e=>setBrowseClass(e.target.value)} className="rounded-lg border border-slate-200 bg-white p-2">{['6','7','8','9','10','11','12'].map(level=><option key={level} value={level}>{language==='en'?'Class ':'कक्षा '}{level}</option>)}</select></label>
       <a className="inline-block text-xs font-bold text-sky-800 hover:underline" href={import.meta.env.BASE_URL+'all-exams/'}>{language==='en'?'Competitive exam resources':'प्रतियोगी परीक्षा की अध्ययन सामग्री'} ›</a>
       <PresentationLibrary key={activeBrowseClass} classLevel={activeBrowseClass} subject="all" search="" language={language} studentOwnerId={ownerId} studentProgress={progressAvailable&&!loading&&!error?learningProgress:null} onProgressSaved={()=>{void getMyLearningProgress().then(rows=>{if(dashboardActive.current){setLearningProgress(rows.filter(row=>row.student_id===ownerId));setProgressAvailable(true);}}).catch(()=>{});}}/>
     </section>}
-{isSchool&&schoolTab==='study'&&<StudentProLearningTools classLevel={profile?.class_level} />}
-    {!isSchool&&schoolTab==='study'&&<StudentCompleteTestReview/>}
+{schoolTab==='study'&&<StudentProLearningTools classLevel={isSchool?profile?.class_level:undefined}/>}
     {!isSchool&&profile&&<section className="rounded-2xl border bg-white p-4 space-y-3"><h4 className="font-extrabold">{language==='en'?'Your learning resources':'आपके अध्ययन संसाधन'}</h4><p className="text-sm text-slate-600">{language==='en'?'Explore available public resources. Find your published exam-specific tests below.':'उपलब्ध सार्वजनिक अध्ययन संसाधन देखें। अपनी परीक्षा के प्रकाशित ऑनलाइन टेस्ट नीचे देखें।'}</p><div className="flex flex-wrap gap-2">{[['all-exams/','Explore exams','परीक्षाएँ देखें'],['current-affairs/','Current affairs','समसामयिकी'],['constitution/','Constitution','संविधान'],['study-materials/','Study materials','अध्ययन सामग्री']].map(([href,en,hi])=><a key={href} href={import.meta.env.BASE_URL+href} className="rounded-lg bg-sky-50 px-3 py-2 text-sm font-bold text-sky-800">{language==='en'?en:hi}</a>)}</div></section>}
 </div>
     <div className={schoolTab!=='tests'?'hidden':'student-pane space-y-3'}>
