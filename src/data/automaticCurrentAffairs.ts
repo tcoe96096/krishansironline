@@ -2,6 +2,58 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2349170",
+    "date": "2026-12-13",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Prime Minister pays tributes to the brave personnel who sacrificed their lives defending Parliament",
+      "hi": "Prime Minister pays tributes to the brave personnel who sacrificed their lives defending Parliament"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349170",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349170"
+    }
+  },
+  {
+    "id": "pib-2349169",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister greets citizens on the fifth anniversary of inauguration of Shri Kashi Vishwanath Dham",
+      "hi": "Prime Minister greets citizens on the fifth anniversary of inauguration of Shri Kashi Vishwanath Dham"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349169",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349169"
+    }
+  },
+  {
     "id": "pib-2349148",
     "date": "2026-12-13",
     "category": "National",
