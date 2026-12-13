@@ -19,21 +19,27 @@ export function useMailStatus(open:boolean){
 const field='w-full rounded-lg border border-slate-300 bg-white p-2 text-sm text-slate-900'
 const button='rounded-lg bg-indigo-800 px-3 py-2 text-sm font-bold text-white disabled:opacity-50'
 export function MailCode({en,email,code,setCode,status,kind}:any){
- const [wait,count]=useState(0),[note,say]=useState(''),[pending,lock]=useState(false)
- useEffect(()=>{if(wait>0){const id=setTimeout(()=>count(wait-1),1000);return ()=>clearTimeout(id)}},[wait])
- useEffect(()=>{say('');setCode('')},[email,setCode])
+ const [until,setUntil]=useState(0),[now,setNow]=useState(Date.now),[note,say]=useState(''),[pending,lock]=useState(false)
+ const normalized=String(email??'').trim().toLowerCase()
+ const wait=Math.max(0,Math.ceil((until-now)/1000))
+ const available=!!status?.ready&&!!status?.[kind]
+ useEffect(()=>{if(!until)return;const update=()=>setNow(Date.now());update();const id=window.setInterval(update,1000);return()=>window.clearInterval(id)},[until])
+ useEffect(()=>{if(until&&now>=until)setUntil(0)},[until,now])
+ useEffect(()=>{say('');setCode('')},[normalized,kind,setCode])
  async function send(){
+  if(pending||wait>0||!available||!/^\S+@\S+\.\S+$/.test(normalized))return
   lock(true);say('');setCode('')
+  const cooldown=Math.max(60,Math.min(300,Number(status.cooldown)||60))
+  const start=Date.now();setNow(start);setUntil(start+cooldown*1000)
   try{
-   const data=await mailCall({op:'send',kind,email})
+   const data=await mailCall({op:'send',kind,email:normalized})
    if(!data.ok)throw Error()
-   count(status.cooldown)
-   say(en?'If eligible and within the limit, check your inbox and spam. Valid for '+status.minutes+' minutes.':'पात्रता और सीमा के अनुसार कोड मिलेगा। इनबॉक्स और स्पैम देखें। वैधता '+status.minutes+' मिनट।')
-  }catch{say(en?'Check the email or try later.':'ईमेल जाँचें या बाद में प्रयास करें।')}
+   say(en?'If eligible and within the limit, check the inbox and spam of the requested email. The code is valid for '+status.minutes+' minutes.':'पात्रता और सीमा के अनुसार भेजे गए ईमेल का इनबॉक्स व स्पैम देखें। कोड की वैधता '+status.minutes+' मिनट है।')
+  }catch{say(en?'Email request could not be confirmed. Please try again after the countdown.':'ईमेल अनुरोध की पुष्टि नहीं हो सकी। समय पूरा होने के बाद फिर प्रयास करें।')}
   finally{lock(false)}
  }
  return <div className="space-y-2">
- <button type="button" className={button} disabled={pending||wait>0||!/^\S+@\S+\.\S+$/.test(email.trim())} onClick={send}>{wait?wait+' s':en?'Send email OTP':'ईमेल OTP भेजें'}</button>
+ <button type="button" className={button} disabled={!available||pending||wait>0||!/^\S+@\S+\.\S+$/.test(normalized)} onClick={send}>{pending?(en?'Requesting OTP…':'OTP अनुरोध…'):wait?(en?'Resend in '+wait+' s':wait+' सेकंड बाद पुनः भेजें'):(en?'Send email OTP':'ईमेल OTP भेजें')}</button>
  <p role="status" className="text-xs text-indigo-900">{note}</p>
  <input className={field} aria-label="Email OTP" required autoComplete="one-time-code" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" placeholder={en?'6-digit OTP':'6 अंकों का OTP'} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,''))}/>
  </div>
