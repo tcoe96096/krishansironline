@@ -1,6 +1,7 @@
 package online.krishansir.shared.catalog
 
 import online.krishansir.shared.LocalKsolLanguage
+import online.krishansir.shared.ksolText
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -36,6 +37,20 @@ internal fun newsPeriodStart(asOf: String, retentionStart: String, period: Strin
     return maxOf(start, retentionStart)
 }
 
+internal fun availableNewsMonths(archive: NewsIndex, period: String): List<NewsMonth> {
+    if (period == "daily") return listOfNotNull(archive.months.maxByOrNull { it.month })
+    val first = newsPeriodStart(archive.asOf, archive.retentionStart, period).take(7)
+    return archive.months.filter { it.month >= first }
+}
+
+internal fun newsWindowStart(archive: NewsIndex, period: String, items: List<NewsArticle>): String {
+    if (period == "daily") {
+        return items.asSequence().map { it.date }.filter { it in archive.retentionStart..archive.asOf }
+            .maxOrNull() ?: archive.asOf
+    }
+    return newsPeriodStart(archive.asOf, archive.retentionStart, period)
+}
+
 @Composable
 internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: String = "daily") {
     if(api == null) {
@@ -61,10 +76,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
             val loaded = api.index()
             val selected = month
             val previousLatest = index?.months?.firstOrNull()?.month
-            val eligible = loaded?.let { archive ->
-                val first = newsPeriodStart(archive.asOf, archive.retentionStart, period).take(7)
-                archive.months.filter { it.month >= first }
-            }.orEmpty()
+            val eligible = loaded?.let { availableNewsMonths(it, period) }.orEmpty()
             val latest = eligible.firstOrNull()?.month.orEmpty()
             if (loaded == null) {
                 index = null
@@ -72,6 +84,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
             } else {
                 month = if (selected.isBlank() || selected == previousLatest ||
                     eligible.none { it.month == selected }) latest else selected
+                if (index != loaded) data = null
                 index = loaded
             }
             loadingIndex = false
@@ -82,13 +95,13 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
     if(archive == null) {
         if(loadingIndex) CircularProgressIndicator()
         else {
-            Text("Current affairs archive unavailable. No cached articles are displayed.")
-            OutlinedButton(onClick = { retry++ }) { Text("Retry") }
+            Text(ksolText("Could not verify the current affairs archive.", "करेंट अफेयर्स की सूची सत्यापित नहीं हो सकी।"))
+            OutlinedButton(onClick = { retry++ }) { Text(ksolText("Retry","फिर प्रयास करें")) }
         }
         return
     }
     val start = newsPeriodStart(archive.asOf, archive.retentionStart, period)
-    val eligibleMonths = archive.months.filter { it.month >= start.take(7) }
+    val eligibleMonths = availableNewsMonths(archive, period)
     LaunchedEffect(api,archive,month,retry,period) {
         val requestedMonth = month
         if (data?.first != requestedMonth) {
@@ -99,9 +112,10 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
                 val loaded = api.month(archive, requestedMonth)
                 data = requestedMonth to loaded
                 if (loaded is CatalogResult.Loaded) {
-                    if (category.isNotBlank() && loaded.items.none { it.category == category }) category = ""
+                    val from = newsWindowStart(archive, period, loaded.items)
+                    if (category.isNotBlank() && loaded.items.none { it.date in from..archive.asOf && it.category == category }) category = ""
                     val count = loaded.items.count {
-                        it.date in start..archive.asOf &&
+                        it.date in from..archive.asOf &&
                         (category.isBlank() || it.category == category) &&
                         (search.isBlank() || (it.titles[language] ?: it.titles.values.firstOrNull().orEmpty()).contains(search, true) ||
                             (it.summaries[language] ?: it.summaries.values.firstOrNull().orEmpty()).contains(search, true))
@@ -121,12 +135,12 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
             }
         }
     }
-    Text("Published archive: $start to ${archive.asOf}", style = MaterialTheme.typography.bodySmall)
+    if (period != "daily") Text("Published archive: $start to ${archive.asOf}", style = MaterialTheme.typography.bodySmall)
     if (eligibleMonths.isEmpty()) {
         Text("No published articles for this period.")
         return
     }
-    Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    if (period != "daily") Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         val position = eligibleMonths.indexOfFirst { it.month == month }
         OutlinedButton(onClick = { month = eligibleMonths[position+1].month },
             enabled = position >= 0 && position+1 < eligibleMonths.size) { Text("Older") }
@@ -136,19 +150,29 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         FilterChip(selected=language=="en",onClick={language="en";page=0},label={Text("English")})
         FilterChip(selected=language=="hi",onClick={language="hi";page=0},label={Text("हिंदी")})
-        TextButton(onClick={retry++}) { Text("Refresh") }
+        TextButton(onClick={retry++}) { Text(ksolText("Refresh","फिर जाँचें")) }
     }
-    OutlinedTextField(value=search,onValueChange={search=it.take(150);page=0},label={Text("Search this month")},
+    OutlinedTextField(value=search,onValueChange={search=it.take(150);page=0},label={Text(ksolText("Search articles", "खबरें खोजें"))},
         singleLine=true,modifier=Modifier.fillMaxWidth())
     fun localized(text: Map<String,String>): String = text[language] ?: text.values.firstOrNull().orEmpty()
     when(val result=data?.takeIf { it.first == month }?.second) {
         null -> CircularProgressIndicator()
         CatalogResult.Unavailable -> {
-            Text("This month could not be verified.")
-            OutlinedButton(onClick={retry++}) { Text("Retry") }
+            Text(ksolText("This month could not be verified.", "इस महीने की खबरें सत्यापित नहीं हो सकीं।"))
+            OutlinedButton(onClick={retry++}) { Text(ksolText("Retry","फिर प्रयास करें")) }
         }
         is CatalogResult.Loaded -> {
-            val periodItems = result.items.filter { it.date in start..archive.asOf }
+            val from = newsWindowStart(archive, period, result.items)
+            if (period == "daily") {
+                if (from < archive.asOf) {
+                    Text(ksolText("No edition for ${archive.asOf}. Showing the latest available news from $from.",
+                        "${archive.asOf} का अंक उपलब्ध नहीं है। पिछली प्रकाशित खबरें $from की हैं।"),
+                        style = MaterialTheme.typography.bodyMedium)
+                } else {
+                    Text(ksolText("Daily edition · ", "दैनिक अंक · ") + from)
+                }
+            }
+            val periodItems = result.items.filter { it.date in from..archive.asOf }
             val categories = periodItems.map { it.category }.distinct().sorted()
             var menu by remember { mutableStateOf(false) }
             Box {
@@ -188,7 +212,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
                     }
                 }
             }
-            if(items.isEmpty()) Text("No matching articles.")
+            if(items.isEmpty()) Text(ksolText("No matching articles.","खोज से मेल खाती खबर नहीं मिली।"))
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
                 TextButton(enabled=page>0,onClick={page--}) { Text("Previous page") }
                 TextButton(enabled=(page+1)*20<items.size,onClick={page++}) { Text("Next page") }

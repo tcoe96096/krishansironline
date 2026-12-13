@@ -23,6 +23,18 @@ class CurrentAffairsClientTest {
         } finally { client.close() }
     }
 
+    @Test fun dailyUsesLatestVerifiedEditionEvenAcrossYearBoundary() {
+        val month = NewsMonth("2026-12", 2)
+        val archive = NewsIndex("2027-01-01", "2026-01-01", listOf(month, NewsMonth("2026-11", 1)))
+        val story = NewsArticle("a", "2026-12-31", "News", "Fixture", emptyMap(), emptyMap(), emptyMap(), false)
+        val rows = listOf(story.copy(date="2026-12-29"), story, story.copy(date="2027-01-02"))
+        assertEquals(listOf(month), availableNewsMonths(archive, "daily"))
+        assertTrue(availableNewsMonths(archive, "monthly").isEmpty())
+        assertEquals("2026-12-31", newsWindowStart(archive, "daily", rows))
+        assertEquals("2027-01-01", newsWindowStart(archive, "daily", rows + story.copy(date=archive.asOf)))
+        assertEquals("2026-12-26", newsWindowStart(archive, "weekly", rows))
+    }
+
     @Test fun rejectsRedirectFilename() = runTest {
         val client = CurrentAffairsClient(MockEngine {
             respond("""{"schemaVersion":1,"asOf":"2026-12-07","retentionStart":"2025-12-07","months":[{"month":"2026-12","file":"https://evil.example","count":1}]}""")

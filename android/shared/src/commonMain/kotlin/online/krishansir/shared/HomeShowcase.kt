@@ -146,7 +146,7 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
     if (news.isNotEmpty()) {
         if (headlinesStale) Text("Last fetched headlines · offline or refresh unavailable", style = MaterialTheme.typography.labelSmall)
         key(news.map { it.id }) {
-            HomeNewsPager(news.take(5), catalog, headlinesStale, selectedNews != null) { selectedNews = it }
+            HomeNewsPager(news, catalog, headlinesStale, selectedNews != null) { selectedNews = it }
         }
     }
     if (materials == null || headlines == null || headlinesStale) {
@@ -323,11 +323,11 @@ private fun HomeNewsPager(news: List<HomeHeadline>, catalog: PublicCatalogClient
                     }
                 }
             }
-            if (news.size > 1) Row(Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp),
+            if (news.size > 1) Row(Modifier.align(Alignment.BottomCenter).widthIn(max = 360.dp).fillMaxWidth().padding(bottom = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
                 news.indices.forEach { index ->
                     val selected = pager.currentPage == index
-                    Box(Modifier.size(34.dp, 28.dp).clickable(role = Role.Button,
+                    Box(Modifier.weight(1f).height(28.dp).clickable(role = Role.Button,
                         onClickLabel = "News slide ${index + 1}") {
                         scope.launch { pager.animateScrollToPage(index) }
                     }, contentAlignment = Alignment.Center) {

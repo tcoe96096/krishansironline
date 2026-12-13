@@ -9,6 +9,22 @@ import kotlin.test.*
 class PublicCatalogTest {
     private val config = MobileAuthConfig("https://fixture.supabase.co", "sb_publishable_fixture")
     private val id = "11111111-1111-4111-8111-111111111111"
+    @Test fun headlineLimitAppliesAfterDroppingIncompleteAndDuplicateRows() = runTest {
+        val rows = (listOf(1) + (1..12)).joinToString(",") { n ->
+            """{"id":"$n","title":{"hi":"खबर $n"},"date":"2026-12-13"}"""
+        }
+        val client = PublicCatalogClient(config, MockEngine { request ->
+            assertNull(request.headers["Authorization"])
+            assertNull(request.headers["apikey"])
+            respond("""{"items":[{},$rows]}""")
+        })
+        try {
+            val headlines = assertNotNull(client.homeHeadlines())
+            assertEquals((1..10).map { it.toString() }, headlines.map { it.id })
+            assertEquals("खबर 10", headlines.last().title)
+        } finally { client.close() }
+    }
+
     @Test fun studyRequiresPublishedReadyAndExplicitDownloadPermission() = runTest {
         val engine = MockEngine { request ->
             assertEquals(HttpMethod.Get, request.method)

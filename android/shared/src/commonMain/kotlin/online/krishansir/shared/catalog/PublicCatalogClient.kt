@@ -283,13 +283,13 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
         val raw = response.bodyAsText()
         check(raw.length <= 2000000)
         val rows = Json.parseToJsonElement(raw).jsonObject["items"]!!.jsonArray
-        rows.take(5).mapNotNull { entry ->
+        rows.asSequence().mapNotNull { entry ->
             val row = entry as? JsonObject ?: return@mapNotNull null
             val title = row["title"] as? JsonObject ?: return@mapNotNull null
             HomeHeadline(row.text("id") ?: return@mapNotNull null, title.text("en") ?: title.text("hi") ?: return@mapNotNull null,
                 row.text("date") ?: return@mapNotNull null, row.text("source") ?: "",
                 safeHeadlinePhoto((row["imageUrl"] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull))
-        }
+        }.distinctBy { it.id }.take(10).toList()
     } catch(e: CancellationException) { throw e }
       catch(_: Exception) { null }
 
