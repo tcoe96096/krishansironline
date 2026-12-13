@@ -109,31 +109,44 @@ export async function generateCompleteTestPdf(review:CompleteTestReview,language
  y+=18;
  for(let i=0;i<review.questions.length;i++){
   ensureActive();const q=review.questions[i];currentQuestion=i+1;
+  // Mixed-language exams may store a language-only question in both slots.
+  // Keep distinct translations, but never render identical text twice.
+  const distinct=(values:string[])=>[...new Set(values.filter(Boolean))];
+  const questionLines=distinct(slots.map(slot=>text(q.question[slot])));
+  const optionLabels=(index:number)=>distinct(slots.map(slot=>text(q.options[slot]?.[index]))).join(' / ');
+  const optionText=(index:number)=>String.fromCharCode(65+index)+'. '+optionLabels(index);
+  const explanationLines:string[]=[];
+  const seenExplanations=new Set<string>();
+  for(const slot of slots){
+   const e=text(q.explanation?.[slot]);
+   if(seenExplanations.has(e))continue;
+   seenExplanations.add(e);
+   const label=e&&slots.length>1&&slots.every(other=>text(q.explanation?.[other])===e)?tr('Explanation: ','व्याख्या: '):slot==='en'?'Explanation: ':'व्याख्या: ';
+   explanationLines.push(label+(e||tr('Not provided in the original test.','मूल टेस्ट में उपलब्ध नहीं है।')));
+  }
   const estimates:[string,number,boolean,number][]=[];
   const addEstimate=(value:string,size:number,bold=false,indent=0)=>estimates.push([value,size,bold,indent]);
   addEstimate('Q'+currentQuestion+' · '+tr('INCORRECT','अनुत्तरित'),23,true);
-  for(const slot of slots)addEstimate(text(q.question[slot]),25,true);
-  for(let j=0;j<q.options[slots[0]]!.length;j++)addEstimate(String.fromCharCode(65+j)+'. '+slots.map(slot=>text(q.options[slot]?.[j])).filter(Boolean).filter((v,k,all)=>all.indexOf(v)===k).join(' / '),23,true,18);
-  const answerEstimate=(index:number|null)=>index==null?tr('Not attempted','उत्तर नहीं दिया'):slots.map(slot=>text(q.options[slot]?.[index])).filter(Boolean).join(' / ');
+  for(const line of questionLines)addEstimate(line,25,true);
+  for(let j=0;j<q.options[slots[0]]!.length;j++)addEstimate(optionText(j),23,j===q.correct||j===q.selected,18);
+  const answerEstimate=(index:number|null)=>index==null?tr('Not attempted','उत्तर नहीं दिया'):optionText(index);
   addEstimate(tr('Your answer: ','आपका उत्तर: ')+answerEstimate(q.selected),23,true);
   addEstimate(tr('Correct answer: ','सही उत्तर: ')+answerEstimate(q.correct),23,true);
-  for(const slot of slots)addEstimate((slot==='en'?'Explanation: ':'व्याख्या: ')+(text(q.explanation?.[slot])||tr('Not provided in the original test.','मूल टेस्ट में उपलब्ध नहीं है।')),23);
+  for(const line of explanationLines)addEstimate(line,23);
   const estimated=28+estimates.reduce((sum,[v,size,bold,indent])=>sum+wrap(v,RIGHT-LEFT-indent,size,bold).length*Math.ceil(size*1.45),0);
   if(y+145>BOTTOM||(estimated<=BOTTOM-TOP&&y+estimated>BOTTOM))await next();
   ctx!.strokeStyle='#cbd5e1';ctx!.lineWidth=2;ctx!.beginPath();ctx!.moveTo(LEFT,y);ctx!.lineTo(RIGHT,y);ctx!.stroke();y+=10;
   const status=q.selected==null?tr('UNANSWERED','अनुत्तरित'):q.selected===q.correct?tr('CORRECT','सही'):tr('INCORRECT','गलत');
   const tone=q.selected==null?'#475569':q.selected===q.correct?'#047857':'#b91c1c';
   await block('Q'+(i+1)+'  ·  '+status,tone,23,true);
-  for(const slot of slots)await block(text(q.question[slot]),'#172033',25,true,0,rtl?'rtl':'ltr');
+  for(const line of questionLines)await block(line,'#172033',25,true,0,rtl?'rtl':'ltr');
   const optionCount=q.options[slots[0]]!.length;
   for(let j=0;j<optionCount;j++){
-   const option=q.options[slots[0]]![j];const labels=slots.map(s=>text(q.options[s]?.[j])).filter(Boolean).filter((v,k,all)=>all.indexOf(v)===k);
-   await block(String.fromCharCode(65+j)+'. '+(labels.join(' / ')||option),j===q.correct?'#047857':j===q.selected?'#b91c1c':'#334155',23,j===q.correct||j===q.selected,18,rtl?'rtl':'ltr');
+   await block(optionText(j),j===q.correct?'#047857':j===q.selected?'#b91c1c':'#334155',23,j===q.correct||j===q.selected,18,rtl?'rtl':'ltr');
   }
-  const optionText=(index:number)=>String.fromCharCode(65+index)+'. '+slots.map(s=>text(q.options[s]?.[index])).filter(Boolean).filter((v,k,all)=>all.indexOf(v)===k).join(' / ');
   await block(tr('Your answer: ','आपका उत्तर: ')+(q.selected==null?tr('Not attempted','उत्तर नहीं दिया'):optionText(q.selected)),tone,23,true,0,rtl?'rtl':'ltr');
   await block(tr('Correct answer: ','सही उत्तर: ')+optionText(q.correct),'#047857',23,true,0,rtl?'rtl':'ltr');
-  for(const slot of slots){const e=text(q.explanation?.[slot]);await block((slot==='en'?'Explanation: ':'व्याख्या: ')+(e||tr('Not provided in the original test.','मूल टेस्ट में उपलब्ध नहीं है।')),'#334155',23,false,0,rtl?'rtl':'ltr');}
+  for(const line of explanationLines)await block(line,'#334155',23,false,0,rtl?'rtl':'ltr');
   y+=18;onProgress?.(i+1,review.questions.length);
  }
  ensureActive();pages.push(await jpeg(canvas));ensureActive();return makePdf(pages);
