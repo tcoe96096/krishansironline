@@ -394,7 +394,7 @@ Deno.serve(async req => {
         account_type: 'student', login_method: 'email', country: 'India',
         learner_type: p.learner_type, student_class: p.student_class ?? null,
         class_level: p.learner_type==='school' ? p.student_class : null,
-        audience_type: p.learner_type==='school' ? 'school' : 'competitive',
+        audience_type: ['school','competitive'].includes(p.learner_type) ? p.learner_type : null,
         target_exams: p.target_exams.map((x:string)=>x.trim()),
         mobile_number: p.mobile_number, contact_kind: p.contact_kind,
         guardian_authorized: p.contact_kind==='guardian' && p.guardian_authorized===true, terms_accepted: true, whatsapp_consent: p.whatsapp_consent===true
