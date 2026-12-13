@@ -9,7 +9,7 @@ import { publicHref } from '../data/publicInfo';
 import {requireSupabase} from '../lib/supabase';
 import {LegacyStudentGoogleVerification,legacyGoogleVerificationEnabled,legacyLinkPending,clearLegacyLink,hasVerifiedGoogle} from './LegacyStudentGoogleVerification';
 import {GoogleMark} from './GoogleMark';
-import {GoogleStudentRegistration,googleStudentEnabled,startStudentGoogle,clearStudentGoogleCallback,studentGoogleCallbackPending} from './GoogleStudentRegistration';
+import {GoogleStudentRegistration,googleStudentEnabled,startStudentGoogle,clearStudentGoogleCallback,studentGoogleCallbackPending,studentPasswordOnboardingPending} from './GoogleStudentRegistration';
 
 type AuthModalProps = { isOpen: boolean; initialMode?: 'login' | 'register'; onClose: (outcome?: 'success' | 'cancel') => void };
 
@@ -155,7 +155,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
   return (
     <div className={"fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm "+(compactAuth?"p-2 sm:p-4":"p-0 sm:p-4")} role="dialog" aria-modal="true" aria-label={en ? 'Student account' : 'विद्यार्थी खाता'}>
       <div className={"relative flex w-full flex-col overflow-hidden bg-white shadow-2xl sm:min-h-0 sm:max-h-[92dvh] sm:flex-row sm:rounded-[1.5rem] "+(compactAuth?"max-h-[calc(100dvh-1rem)] min-h-0 max-w-[520px] rounded-xl sm:max-h-[92dvh]":"min-h-[100dvh] max-h-[100dvh] sm:max-h-[92dvh] max-w-6xl")}>
-        <button onClick={() => {clearStudentGoogleCallback();onClose('cancel');}} className={"absolute right-3 top-3 z-30 rounded-full p-2.5 ring-1 transition "+(compactAuth?"bg-white/80 text-[#123f68] ring-sky-200 hover:bg-white":"bg-white/15 text-white ring-white/30 hover:bg-white/25")} aria-label="Close"><X className="h-5 w-5" /></button>
+        <button onClick={() => {if(studentPasswordOnboardingPending(user?.id)){void signOut().then(()=>{clearStudentGoogleCallback();onClose('cancel');}).catch(()=>setError(en?'Sign out failed. Please try again.':'लॉगआउट नहीं हुआ। फिर प्रयास करें।'));return;}clearStudentGoogleCallback();onClose('cancel');}} className={"absolute right-3 top-3 z-30 rounded-full p-2.5 ring-1 transition "+(compactAuth?"bg-white/80 text-[#123f68] ring-sky-200 hover:bg-white":"bg-white/15 text-white ring-white/30 hover:bg-white/25")} aria-label="Close"><X className="h-5 w-5" /></button>
 
         {!user && !compactAuth && <aside className="relative hidden w-[30%] shrink-0 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#102b50] via-[#123f68] to-[#087f89] p-6 text-white lg:flex">
           <div className="absolute -right-20 -top-16 h-64 w-64 rounded-full border-[36px] border-white/5" />
