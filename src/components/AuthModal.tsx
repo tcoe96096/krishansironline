@@ -46,7 +46,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
   const en = language === 'en';
 
   React.useEffect(() => {
-    if (isOpen) { setCode(''); setMobile(''); setGuardianAuthorized(false); setMode(initialMode); setRegistrationStep(1); setError(''); setMessage(''); }
+    if (isOpen) { setPassword(''); setConfirmPassword(''); setShowPassword(false); setShowConfirmPassword(false); setCode(''); setMobile(''); setGuardianAuthorized(false); setMode(initialMode); setRegistrationStep(1); setError(''); setMessage(''); }
   }, [isOpen, initialMode]);
 
   if (!isOpen) return null;
@@ -218,7 +218,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
                     <div className="relative"><input required type={showPassword ? 'text' : 'password'} minLength={8} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder={en ? 'Enter your password' : 'अपना पासवर्ड लिखें'} className={inputClass + ' pr-12'} /><button type="button" onClick={()=>setShowPassword(value=>!value)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-3 text-slate-500">{showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}</button></div>
                     <button disabled={!configured || busy} className="mt-6 w-full rounded-xl bg-gradient-to-r from-[#102b50] to-[#087f89] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-teal-900/10 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Please wait…' : 'कृपया प्रतीक्षा करें…') : (en ? 'Sign in securely' : 'सुरक्षित लॉगिन करें')}</button>
                     <p className="mt-4 text-center text-xs text-slate-500">{en ? 'New to the portal?' : 'पोर्टल पर नए हैं?'} <button type="button" onClick={()=>switchMode('register')} className="font-bold text-teal-700 hover:underline">{en ? 'Create an account' : 'नया खाता बनाएँ'}</button></p>
-                  </form><Recovery en={en} status={mail}/></>
+                  </form><Recovery en={en} status={mail} initialEmail={identifier} onRecovered={email=>{setIdentifier(email);setPassword('');setShowPassword(false);setError('');setMessage(en?'Password updated. Sign in with your new password.':'पासवर्ड बदल गया। नए पासवर्ड से लॉगिन करें।');}}/></>
                 ) : !mail?.signup || !mail.ready ? <p className="p-2 text-sm">{!mail?(en?'Loading…':'लोड हो रहा है…'):en?'Email registration unavailable.':'ईमेल पंजीकरण उपलब्ध नहीं है।'}</p> : (
                   <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_12px_36px_-24px_rgba(15,45,80,.35)] sm:p-6">
                     <div className="mb-3 flex items-center justify-between gap-3">
