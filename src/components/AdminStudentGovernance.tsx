@@ -333,6 +333,19 @@ export const AdminStudentGovernance: React.FC<{initialTrash?:boolean}> = ({initi
       </div>
 
       <MailAdmin/>
+      <section aria-label="Email registration approval" className="my-2 rounded-xl border border-indigo-200 bg-gradient-to-br from-indigo-50 to-white p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-indigo-950"><ClipboardCheck className="h-5 w-5 shrink-0" aria-hidden="true"/><h4 className="text-sm font-extrabold">Email Instant Auto Approval</h4></div>
+          <span className="rounded-md bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-900">Not active • Backend pending</span>
+        </div>
+        <p className="mt-2 text-xs leading-relaxed text-slate-700">Email OTP registrations currently require Admin approval. Automatic approval is not connected to the live email registration service. This section does not change the registration or security policy.</p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button type="button" disabled className="cursor-not-allowed rounded-lg border border-slate-300 bg-slate-100 px-3 py-2 text-xs font-bold text-slate-500" aria-describedby="email-auto-approval-hold">Enable Instant Auto Approval</button>
+          <button type="button" disabled={loading||schemaReady!==true} onClick={()=>{setFilter('pending');setTab('approval');}} className="inline-flex items-center gap-2 rounded-lg bg-indigo-800 px-3 py-2 text-xs font-bold text-white hover:bg-indigo-900 disabled:opacity-50"><UserRoundSearch className="h-4 w-4" aria-hidden="true"/>Review pending registrations</button>
+          {schemaReady===true&&!loading&&<span className="text-xs text-slate-600">{counts.pending} pending in loaded records (all registration methods)</span>}
+        </div>
+        <p id="email-auto-approval-hold" className="mt-2 text-xs text-slate-600">Activation requires a verified backend integration. Use the existing Approval Centre for individual review. No new API key is required.</p>
+      </section>
       <details className="mt-2 border-y border-blue-200"><summary className="cursor-pointer bg-blue-50 px-2 py-2 text-xs font-bold text-blue-900">Student Auto-Purge Policy &amp; Schedule</summary><AdminStudentPurgeSettings /></details>
 
       {error && <div role="alert" className="mt-3 flex gap-2 rounded border border-rose-200 bg-rose-50 p-2 text-xs text-rose-800"><AlertCircle className="h-4 w-4 shrink-0" />{error}</div>}
