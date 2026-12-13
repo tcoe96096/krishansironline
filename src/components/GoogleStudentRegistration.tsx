@@ -100,7 +100,7 @@ export function GoogleStudentRegistration({en,onDone,emailRegistration}:{en:bool
   const [examsOpen,setExamsOpen]=useState(false);
   const [districtMode,setDistrictMode]=useState<'list'|'other'>('list');
   useEffect(()=>{setState('');setDistrict('');setDistrictMode('list');setAreaType('');setLocalityName('');setExamsOpen(false);},[user?.id]);
-  const regionValid=!!state&&!!district.trim()&&(district.trim().length<=80&&!/[0-9@/\\\u0000-\u001f\u007f]/.test(district));
+  const regionValid=!!state&&!!district.trim()&&(district.trim().length<=80&&!(emailMode?/[@/\\\u0000-\u001f\u007f]/:/[0-9@/\\\u0000-\u001f\u007f]/).test(district));
   const [education,setEducation]=useState('');
   const [exams,setExams]=useState<string[]>([]),[board,setBoard]=useState(''),[course,setCourse]=useState(''),[institution,setInstitution]=useState(''),[interest,setInterest]=useState('');
   const publicExams=usePublicExamCatalog();
@@ -178,7 +178,7 @@ export function GoogleStudentRegistration({en,onDone,emailRegistration}:{en:bool
     try{
       if(emailRegistration){
         if(!emailRegistration.status?.unified_signup||!emailRegistration.status?.ready||!emailRegistration.status?.signup||!/^\d{6}$/.test(emailCode)||emailPassword!==emailRepeat||emailPassword.length<8||new TextEncoder().encode(emailPassword).length>72||!/[A-Za-z]/.test(emailPassword)||!/[0-9]/.test(emailPassword))throw Error('Check email OTP and password');
-        const result=await mailCall({op:'check',kind:'signup',email:emailRegistration.email,code:emailCode,password:emailPassword,profile:{schema_version:2,full_name:name.trim(),learner_type:category,student_class:category==='school'?grade:null,roll_no:category==='school'?roll.trim():null,school_name:category==='school'?school.trim():null,target_exams:exams,education_board:board.trim()||null,course:course.trim()||null,institution_name:institution.trim()||null,learning_interest:interest.trim()||null,mobile_number:'+91'+mobile,contact_kind:effectiveContactKind,guardian_authorized:authorizedContact,terms_accepted:acceptedTerms,whatsapp_consent:whatsappConsent,country:'India',state,district:district.trim(),area_type:areaType,locality_name:localityName.trim()}});
+        const result=await mailCall({op:'check',kind:'signup',email:emailRegistration.email,code:emailCode,password:emailPassword,profile:{schema_version:2,full_name:name.trim(),learner_type:category,student_class:category==='school'?grade:null,roll_no:category==='school'?roll.trim():null,school_name:category==='school'?school.trim():null,target_exams:exams,education_board:board.trim()||null,course:course.trim()||null,institution_name:institution.trim()||null,learning_interest:interest.trim()||null,mobile_number:'+91'+mobile,contact_kind:effectiveContactKind,guardian_authorized:effectiveContactKind==='guardian'&&authorizedContact,terms_accepted:acceptedTerms,whatsapp_consent:whatsappConsent,country:'India',state,district:district.trim(),area_type:areaType,locality_name:localityName.trim()}});
         if(!result.ok||result.unified_signup!==true)throw Error('Registration unavailable');
         setEmailPassword('');setEmailRepeat('');setEmailCode('');emailRegistration.onCreated(result.approved===true);return;
       }
@@ -247,7 +247,7 @@ export function GoogleStudentRegistration({en,onDone,emailRegistration}:{en:bool
       {areaType&&<label className={field}>{areaType==='village'?(en?'Village name':'गाँव का नाम'):areaType==='town'?(en?'Town name':'कस्बे का नाम'):(en?'City name':'शहर का नाम')} <span className="text-rose-600">*</span><input required maxLength={160} className={input} value={localityName} onChange={e=>setLocalityName(e.target.value)} placeholder={en?'Enter locality name only':'केवल स्थान का नाम लिखें'}/></label>}
       <p className="text-xs text-slate-600 sm:col-span-2">{en?'For regional study resources. No street address or GPS location is needed.':'क्षेत्रीय अध्ययन सामग्री के लिए। पूरा पता या GPS स्थान आवश्यक नहीं है।'}</p>
       {!enabledCategories.includes(category)&&<p role="status" className="text-xs text-violet-800 sm:col-span-2">{en?'Select your current class or at least one target exam to continue.':'आगे बढ़ने के लिए अपनी कक्षा या कम से कम एक परीक्षा चुनें।'}</p>}
-      {district.trim()&&!regionValid&&<p role="alert" className="text-xs text-rose-700 sm:col-span-2">{en?'Enter the district name only, without numbers or address details.':'केवल जिले का नाम लिखें, नंबर या पूरा पता नहीं।'}</p>}
+      {district.trim()&&!regionValid&&<p role="alert" className="text-xs text-rose-700 sm:col-span-2">{en?'Enter a valid district name only.':'केवल जिले का मान्य नाम लिखें।'}</p>}
     </div>}
 
     </>}
