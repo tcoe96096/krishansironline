@@ -24,6 +24,52 @@ const studentThemes = [
   {name:'Prism Platinum',nav:'#1e3a8a',end:'#3730a3',accent:'#1d4ed8',second:'#047857',hot:'#be123c',surface:'#f3f6fb',wash:'#dbeafe'}
 ] as const;
 const readStudentTheme=()=>{try{const n=Number(localStorage.getItem('ksol-student-theme'));return Number.isInteger(n)&&n>=0&&n<studentThemes.length?n:0;}catch{return 0;}};
+// Personal planner stores only self-reported checklist and study minutes on this browser.
+// No exam results, private profile fields or server-side activity metrics are modified.
+const plannerDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+type PlannerState={goal:number;minutes:number;done:string[]};
+const plannerTasks=[{id:'material',en:'Review study material',hi:'अध्ययन सामग्री पढ़ें'},{id:'test',en:'Practise an online test',hi:'ऑनलाइन टेस्ट का अभ्यास करें'},{id:'review',en:'Revise answers and explanations',hi:'उत्तर एवं व्याख्याएँ दोहराएँ'}] as const;
+const plannerGoals=[15,30,45,60,90,120,180];
+function readPlanner(key:string):PlannerState{
+ const fallback={goal:60,minutes:0,done:[] as string[]};
+ try{
+  const v=JSON.parse(localStorage.getItem(key)||'null');
+  if(!v||typeof v!=='object')return fallback;
+  return {goal:plannerGoals.includes(v.goal)?v.goal:60,minutes:Number.isInteger(v.minutes)&&v.minutes>=0&&v.minutes<=1440?v.minutes:0,done:Array.isArray(v.done)?[...new Set<string>(v.done.filter((id:unknown)=>plannerTasks.some(t=>t.id===id)))]:[]};
+ }catch{return fallback;}
+}
+function StudentDailyPlanner({ownerId,en}:{ownerId:string;en:boolean}){
+ const [day,setDay]=useState(plannerDay);
+ useEffect(()=>{const sync=()=>setDay(plannerDay());const timer=window.setInterval(sync,30000);window.addEventListener('focus',sync);return()=>{window.clearInterval(timer);window.removeEventListener('focus',sync);};},[]);
+ return <DailyPlan key={ownerId+':'+day} ownerId={ownerId} day={day} en={en}/>;
+}
+function DailyPlan({ownerId,day,en}:{ownerId:string;day:string;en:boolean}){
+ const storageKey='ksol-study-plan-v1:'+ownerId+':'+day;
+ const [plan,setPlan]=useState(()=>readPlanner(storageKey));
+ const [storageError,setStorageError]=useState(false);
+ const [minutesInput,setMinutesInput]=useState(String(plan.minutes));
+ const tr=(a:string,b:string)=>en?a:b;
+ function save(next:PlannerState){
+  setPlan(next);
+  try{localStorage.setItem(storageKey,JSON.stringify(next));setStorageError(false);}catch{setStorageError(true);}
+ }
+ const percent=Math.min(100,Math.round(plan.minutes/plan.goal*100));
+ const inputValid=/^\d{1,4}$/.test(minutesInput)&&Number(minutesInput)<=1440;
+ return <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4" aria-label={tr('Personal study planner','व्यक्तिगत अध्ययन योजना')}>
+  <div className="flex flex-wrap items-center justify-between gap-2">
+   <div className="flex items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white" style={{backgroundColor:'var(--student-accent)'}}><CalendarCheck className="h-5 w-5"/></span><div><p className="text-[10px] font-extrabold uppercase tracking-widest" style={{color:'var(--student-accent)'}}>DAILY STUDY PLAN</p><h3 className="text-lg font-extrabold text-slate-900">{tr('Personal study planner','व्यक्तिगत अध्ययन योजना')}</h3></div></div>
+   <span className="text-xs font-bold text-slate-500">{new Date().toLocaleDateString(en?'en-IN':'hi-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'})}</span>
+  </div>
+  <div className="grid gap-3 sm:grid-cols-2">
+   <div className="space-y-2 rounded-xl bg-slate-50 p-3"><label htmlFor="daily-study-goal" className="block text-xs font-bold text-slate-700">{tr('Daily study target','दैनिक अध्ययन लक्ष्य')}</label><select id="daily-study-goal" value={plan.goal} onChange={e=>save({...plan,goal:Number(e.target.value)})} className="w-full rounded-lg border border-slate-200 bg-white p-2 text-sm font-bold">{plannerGoals.map(n=><option key={n} value={n}>{n} {tr('minutes','मिनट')}</option>)}</select></div>
+   <form className="space-y-2 rounded-xl bg-slate-50 p-3" onSubmit={e=>{e.preventDefault();if(inputValid)save({...plan,minutes:Number(minutesInput)});}}><label htmlFor="daily-study-minutes" className="block text-xs font-bold text-slate-700">{tr('Study minutes completed (self-reported)','पढ़ाई के पूरे मिनट (स्वयं दर्ज करें)')}</label><div className="flex gap-2"><input id="daily-study-minutes" type="number" min={0} max={1440} step={1} value={minutesInput} onChange={e=>setMinutesInput(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white p-2 text-sm"/><button type="submit" disabled={!inputValid} className="rounded-lg px-3 text-xs font-bold text-white disabled:opacity-50" style={{backgroundColor:'var(--student-accent)'}}>{tr('Save','सेव')}</button></div></form>
+  </div>
+  <div className="space-y-1"><div className="flex justify-between text-xs font-bold text-slate-700"><span>{plan.minutes}/{plan.goal} {tr('minutes','मिनट')}</span><span>{percent}%</span></div><progress aria-label={tr('Study goal progress','अध्ययन लक्ष्य प्रगति')} value={percent} max={100} className="h-2 w-full" style={{accentColor:'var(--student-accent)'}}/></div>
+  <div className="space-y-1"><div className="flex items-center justify-between"><h4 className="text-sm font-extrabold text-slate-900">{tr('Today’s checklist','आज की चेकलिस्ट')}</h4><span className="text-xs font-bold text-slate-500">{plan.done.length}/{plannerTasks.length}</span></div>{plannerTasks.map(task=><label key={task.id} className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-100 p-2.5 text-sm text-slate-700"><input type="checkbox" checked={plan.done.includes(task.id)} onChange={e=>save({...plan,done:e.target.checked?[...plan.done,task.id]:plan.done.filter(id=>id!==task.id)})} style={{accentColor:'var(--student-accent)'}}/><span className={plan.done.includes(task.id)?'line-through text-slate-500':''}>{en?task.en:task.hi}</span></label>)}</div>
+  {storageError&&<p role="alert" className="text-xs text-rose-700">{tr('Browser storage is unavailable. Changes are temporary.','ब्राउज़र स्टोरेज उपलब्ध नहीं है। बदलाव अस्थायी हैं।')}</p>}
+  <p className="text-[11px] text-slate-500">{tr('Saved on this browser for your account and today’s date. Not synced to other devices.','यह योजना इस ब्राउज़र में आपके खाते और आज की तारीख के अनुसार सेव होती है। दूसरे डिवाइस पर सिंक नहीं होती।')}</p>
+ </section>;
+}
 export const StudentDashboard: React.FC = () => {
   const {user,profile,profileLoading}=useAuth();
   if(!user)return <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Please sign in to open your student dashboard.</p>;
@@ -384,6 +430,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     </section>
 </div>
     <div className={schoolTab!=='study'?'hidden':'student-pane space-y-3'}>
+    {schoolTab==='study'&&<StudentDailyPlanner ownerId={ownerId} en={en}/>}
     {profile&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials':'अध्ययन सामग्री'}>
       <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-lg font-extrabold text-slate-900">{language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}</h4><a href={`${import.meta.env.BASE_URL}study-materials/`} className="text-xs font-bold text-sky-800 hover:underline">{language==='en'?'All study materials':'सभी अध्ययन सामग्री'} ›</a></div>
       <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Browse class':'कक्षा चुनें'}<select value={activeBrowseClass} onChange={e=>setBrowseClass(e.target.value)} className="rounded-lg border border-slate-200 bg-white p-2">{['6','7','8','9','10','11','12'].map(level=><option key={level} value={level}>{language==='en'?'Class ':'कक्षा '}{level}</option>)}</select></label>
