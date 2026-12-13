@@ -52,9 +52,16 @@ function GooglePasswordSetup({en,owner,email,onDone,required,initiallyOpen}:{en:
       const client=requireSupabase();
       const {data,error}=await client.auth.getUser();
       if(error||data.user?.id!==owner||!hasGooglePasswordEmail(data.user)||data.user.email?.toLowerCase()!==email.toLowerCase())throw Error('Account mismatch');
+      const {data:before,error:beforeError}=await client.rpc('ksol_my_password_status');
+      if(beforeError||!['password_required','password_ready'].includes(String(before)))throw Error('Password setup not available');
       const {data:updated,error:failure}=await client.auth.updateUser({password:pw});
       if(failure||updated.user?.id!==owner)throw Error('Password update failed');
-      setPw('');setRepeat('');setShow(false);setSaved(true);
+      setPw('');setRepeat('');setShow(false);
+      const {data:status,error:statusError}=await client.rpc('ksol_my_password_status');
+      if(statusError||status!=='password_ready'){
+        setMessage(en?'Password update was accepted, but confirmation failed. Sign in again to verify the account.':'पासवर्ड अपडेट स्वीकार हुआ, लेकिन पुष्टि नहीं हो सकी। खाते की जाँच के लिए फिर लॉगिन करें।');return;
+      }
+      setSaved(true);
     }catch{setMessage(en?'Password could not be saved. Sign in again with Google or use email OTP recovery.':'पासवर्ड सेव नहीं हुआ। फिर Google से लॉगिन करें या ईमेल OTP रिकवरी का उपयोग करें।');}
     finally{setBusy(false);}
   }
@@ -131,6 +138,23 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     })();
     return()=>{cancelled=true;};
   },[universalEnabled,user?.id,profileLoading,profile?.user_id,categoryRefresh]);
+  const [passwordCheck,setPasswordCheck]=useState<{owner:string;status:string}|null>(null);
+  const [passwordRetry,setPasswordRetry]=useState(0);
+  const approvedOwner=profile?.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at?profile.user_id:null;
+  useEffect(()=>{
+    let active=true;
+    if(!googleStudentEnabled||!user?.id||approvedOwner!==user.id||isAdmin||adminLoading||profileLoading)return;
+    const owner=user.id;
+    setPasswordCheck(null);
+    void (async()=>{
+      try{
+        const {data,error}=await requireSupabase().rpc('ksol_my_password_status');
+        if(error||!['password_ready','password_required','legacy_login','unavailable'].includes(String(data)))throw Error('Password status unavailable');
+        if(active)setPasswordCheck({owner,status:String(data)});
+      }catch{if(active)setPasswordCheck({owner,status:'error'});}
+    })();
+    return()=>{active=false;};
+  },[user?.id,approvedOwner,isAdmin,adminLoading,profileLoading,passwordRetry]);
   if(!googleStudentEnabled||!user)return null;
   const verifiedGoogle=user.identities?.some(i=>i.provider==='google'&&(i.identity_data?.email_verified===true||i.identity_data?.email_verified==='true'))===true;
   const eligible=profile?.approval_status==='approved'&&profile?.account_status==='active'&&!profile?.deleted_at;
@@ -154,7 +178,13 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   try{passwordOwner=sessionStorage.getItem(passwordOwnerKey);}catch{}
   const finish=()=>{clearStudentGoogleCallback();onDone();};
   if(passwordOwner&&passwordOwner!==user.id)return <div className="space-y-3"><p role="alert">{en?'You signed in to a different account. No password was changed. Sign out and use the original Google account.':'आपने अलग खाते से लॉगिन किया है। कोई पासवर्ड नहीं बदला गया। लॉगआउट करके मूल Google खाते से लॉगिन करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
-  if(eligible&&!isAdmin&&hasGooglePasswordEmail(user))return <GooglePasswordSetup key={user.id} en={en} owner={user.id} email={user.email!} required={newlyRegistered} initiallyOpen={!!passwordOwner||!user.identities?.some(i=>i.provider==='email')} onDone={finish}/>;
+  const passwordStatus=passwordCheck?.owner===user.id?passwordCheck.status:null;
+  if(eligible&&!isAdmin&&hasGooglePasswordEmail(user)){
+    if(!passwordStatus)return <p role="status">{en?'Checking website password status…':'वेबसाइट पासवर्ड की स्थिति जाँची जा रही है…'}</p>;
+    if(passwordStatus==='error'||passwordStatus==='unavailable'||passwordStatus==='legacy_login')return <div className="space-y-3"><p role="alert">{en?'Password status could not be confirmed. Retry or continue using Google.':'पासवर्ड की स्थिति की पुष्टि नहीं हुई। दोबारा प्रयास करें या Google से आगे बढ़ें।'}</p><button type="button" onClick={()=>setPasswordRetry(x=>x+1)} className="rounded-lg bg-teal-800 p-3 font-bold text-white">{en?'Retry':'दोबारा प्रयास करें'}</button><button type="button" onClick={finish} className="rounded-lg border p-3">{en?'Continue with Google':'Google से आगे बढ़ें'}</button></div>;
+    if(passwordStatus==='password_ready'&&!passwordOwner)return <div className="space-y-3"><p className="rounded-lg bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{en?'Your website password is already set.':'आपका वेबसाइट पासवर्ड पहले से बना हुआ है।'}</p><button type="button" onClick={finish} className="w-full rounded-lg bg-teal-800 p-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></div>;
+    return <GooglePasswordSetup key={user.id} en={en} owner={user.id} email={user.email!} required={newlyRegistered&&passwordStatus==='password_required'} initiallyOpen={true} onDone={finish}/>;
+  }
   if(eligible&&!isAdmin)return <div className="space-y-3"><p className="text-sm text-slate-600">{en?'Your linked Google address differs from your account login email. Keep using your existing sign-in method; contact support if you need to change it.':'आपके Google ईमेल और खाते के लॉगिन ईमेल में अंतर है। अपना मौजूदा लॉगिन उपयोग करें; बदलाव के लिए सहायता से संपर्क करें।'}</p><button type="button" onClick={finish} className="rounded-lg bg-teal-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></div>;
   if(profile||isAdmin||!verifiedGoogle)return <div className="space-y-3"><p role="alert">{en?'This account is not eligible for new student registration. Use the appropriate portal or contact support.':'यह खाता नए विद्यार्थी पंजीकरण के लिए पात्र नहीं है। संबंधित पोर्टल या सहायता से संपर्क करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
   if(universalEnabled&&categoryLoading)return <p role="status" className="sr-only">{en?'Loading registration categories…':'पंजीकरण श्रेणियाँ लोड हो रही हैं…'}</p>;
