@@ -1,28 +1,22 @@
+import {TeacherReviewPager,useTeacherHistory} from './TeacherReviewHistory';
 import {teacherScopeLabel} from '../lib/teacherManagementValidation';
 import React,{useEffect,useRef,useState} from 'react';
 import {requireSupabase} from '../lib/supabase';
 import {teacherCall} from '../services/teacherManagement';
 import {type MaterialDraft,type MaterialScope} from '../lib/teacherMaterialDraftModel';
-import {isMaterialReview,isOwnMaterialReview,materialReviewNote,confirmedReviewId,reviewColumns,type MaterialReview} from '../lib/teacherMaterialReviewModel';
+import {isMaterialReview,materialReviewNote,confirmedReviewId,reviewColumns,type MaterialReview} from '../lib/teacherMaterialReviewModel';
 
 const button='rounded-lg bg-sky-900 px-3 py-2 text-sm font-bold text-white disabled:opacity-50';
 export function TeacherMaterialReviewWorkspace({userId,scopes,drafts}:{userId:string;scopes:MaterialScope[];drafts:MaterialDraft[]}){
- const [rows,setRows]=useState<MaterialReview[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[notice,setNotice]=useState(''),[reload,setReload]=useState(0),[busy,setBusy]=useState(false);
- const [selected,setSelected]=useState('');
+ const [selected,setSelected]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[reload,setReload]=useState(0);
  const lock=useRef(false);
- useEffect(()=>{let current=true;setLoading(true);setRows([]);setError('');
-  void(async()=>{try{const {data,error:failure}=await requireSupabase().from('teacher_v2_material_reviews').select(reviewColumns).eq('author_id',userId).order('submitted_at',{ascending:false}).limit(100);
-   if(failure||!Array.isArray(data)||!data.every(r=>isOwnMaterialReview(r,userId,scopes)))throw new Error('Review backend is unavailable.');
-   if(current)setRows(data);
-  }catch{if(current)setError('Material review is not available. Private drafts remain usable.');}finally{if(current)setLoading(false);}})();
-  return()=>{current=false;};
- },[userId,scopes,reload]);
- const pending=new Set(rows.filter(r=>r.status==='pending').map(r=>r.draft_id));
+ const {rows,pending,loading,error,reset,controls}=useTeacherHistory('material',userId,scopes,reviewColumns,isMaterialReview,reload);
+ useEffect(()=>setSelected(''),[controls.page,controls.status,reload]);
  const available=drafts.filter(d=>!pending.has(d.id));
  const send=async()=>{const draft=available.find(d=>d.id===selected);if(lock.current||loading||error||!draft||!window.confirm('Send an immutable copy of this saved draft to Super Admin? It will not be published.'))return;
   lock.current=true;setBusy(true);setNotice('');
   try{const id=await teacherCall<unknown>('teacher_v2_submit_material_review',{p_draft_id:draft.id,p_chapter:draft.chapter,p_title:draft.title,p_notes:draft.notes});
-   if(!confirmedReviewId(id))throw new Error('Submission was not confirmed.');setNotice('Submitted for editorial review.');setSelected('');setReload(n=>n+1);
+   if(!confirmedReviewId(id))throw new Error('Submission was not confirmed.');reset();setNotice('Submitted for editorial review.');setSelected('');setReload(n=>n+1);
   }catch(e){setNotice(e instanceof Error?e.message:'Submission failed.');}finally{lock.current=false;setBusy(false);}
  };
  return <section aria-label="My material review submissions" className="space-y-3 rounded-xl border p-3">
@@ -30,7 +24,7 @@ export function TeacherMaterialReviewWorkspace({userId,scopes,drafts}:{userId:st
  <p className="text-xs text-slate-600">Admin receives a copy. Later private edits do not change a submitted copy. Approval here does not publish to students.</p>
  {loading&&<p role="status">Checking review access…</p>}{error&&<p role="status">{error}</p>}{notice&&<p role="status">{notice}</p>}
  {!loading&&!error&&<><label className="block">Saved draft<select className="mt-1 w-full rounded-lg border p-2" value={selected} disabled={busy} onChange={e=>setSelected(e.target.value)}><option value="">Choose a draft</option>{available.map(d=><option key={d.id} value={d.id}>{d.title} · {teacherScopeLabel(d.class_level)} · {d.subject}</option>)}</select></label><button type="button" className={button} disabled={busy||!available.some(d=>d.id===selected)} onClick={()=>void send()}>Submit to Super Admin</button>
- <p className="text-xs text-slate-500">Latest 100 submissions in your active assignments.</p>{rows.map(r=><article className="rounded-lg border p-2 text-sm" key={r.id}><p className="font-semibold">{r.title}</p><p>{teacherScopeLabel(r.class_level)} · {r.subject} · {r.status==='approved'?'Editorially approved (not published)':r.status==='rejected'?'Returned for revision':'Pending review'}</p>{r.review_note&&<p className="whitespace-pre-wrap break-words">Review note: {r.review_note}</p>}</article>)}</>}
+ <TeacherReviewPager controls={controls} disabled={busy}/>{rows.map(r=><article className="rounded-lg border p-2 text-sm" key={r.id}><time className="block text-xs text-slate-500">{new Date(r.submitted_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})} IST</time><p className="font-semibold">{r.title}</p><p>{teacherScopeLabel(r.class_level)} · {r.subject} · {r.status==='approved'?'Approved · publication managed by Admin':r.status==='rejected'?'Returned for revision':'Pending review'}</p>{r.review_note&&<p className="whitespace-pre-wrap break-words">Review note: {r.review_note}</p>}</article>)}</>}
  </section>;
 }
 

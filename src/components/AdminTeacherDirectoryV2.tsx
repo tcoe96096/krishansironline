@@ -6,7 +6,7 @@ import {AdminTeacherAssessmentReviewWorkspace} from './TeacherAssessmentReviewWo
 import {AdminTeacherMaterialReviewWorkspace} from './TeacherMaterialReviewWorkspace';
 import {useAuth} from '../context/AuthContext';
 import {teacherCall,type TeacherSnapshot} from '../services/teacherManagement';
-import {TEACHER_CLASSES,teacherScopeLabel,TEACHER_SUBJECTS,normalizeTeacherAssignments,type TeacherAssignmentInput} from '../lib/teacherManagementValidation';
+import {isValidTeacherEmployeeId,TEACHER_CLASSES,teacherScopeLabel,TEACHER_SUBJECTS,normalizeTeacherAssignments,type TeacherAssignmentInput} from '../lib/teacherManagementValidation';
 import {isTeacherSnapshot} from '../lib/teacherSnapshotValidation';
 import {isTeacherQueueSummary,type TeacherQueueSummary} from '../lib/teacherQueueSummary';
 import {TeacherResumeScanSummary} from './TeacherResumeScanSummary';
@@ -158,36 +158,54 @@ export function AdminTeacherDirectoryV2({demoMode=false}:{demoMode?:boolean}){
    setVerifiedRevision(p.revision);
    stage='Approving teacher and issuing Employee ID';
    const employeeId=await teacherCall<unknown>('teacher_v2_review',{p_user_id:p.user_id,p_revision:p.revision,p_decision:'approve',p_reason:note,p_verified:false,p_assignments:scopes});
-   if(typeof employeeId!=='string'||!employeeId.trim())throw new Error('Employee ID was not confirmed. Refresh the directory before retrying.');
+   if(typeof employeeId!=='string'||!isValidTeacherEmployeeId(employeeId))throw new Error('Employee ID was not confirmed. Refresh the directory before retrying.');
    setApprovalNotice('Teacher approved. Employee ID: '+employeeId+'. Selected permissions saved.');
    setStatusFilter('approved');setPage(0);setReload(n=>n+1);
-  }catch(e){setError(stage+' failed: '+(e instanceof Error?e.message:'Server response unavailable.')+' Refresh if the outcome is uncertain. A saved verification can be reused; access is granted only after server approval.');}
+  }catch(e){
+   // A timeout can happen after commit. Read back once and never replay a decision.
+   const latest=await teacherCall<unknown>('teacher_v2_snapshot',{p_user_id:p.user_id}).catch(()=>null);
+   if(selectedRef.current!==p.user_id)return;
+   if(isTeacherSnapshot(latest)&&latest.user_id===p.user_id){
+    if(latest.status==='approved'&&latest.employee_id&&!latest.archived_at){
+     const complete=scopes.every(s=>latest.assignments.some(a=>a.status==='active'&&a.class_level===s.classLevel&&a.subject===s.subject&&a.work_type===s.workType));
+     setApprovalNotice('Server confirmed approval. Employee ID: '+latest.employee_id+(complete?'. Selected permissions active.':'. Check permissions — some selected assignments are missing.'));
+     setStatusFilter('approved');setPage(0);setReload(n=>n+1);return;
+    }
+    if(latest.status!=='pending'||latest.revision!==p.revision||!latest.submitted_at){
+     setApprovalNotice('Application changed. Review the latest record before deciding.');setReload(n=>n+1);return;
+    }
+    setError(stage+' was not confirmed. The application is pending. '+(e instanceof Error?e.message:'Check the evidence and permissions.'));
+   }else{
+    setApprovalNotice('Approval could not be confirmed. Check the refreshed directory before retrying.');
+    setReload(n=>n+1);
+   }
+  }
   finally{decisionInFlight.current=false;setBusy(false);}
  };
  const addQuickScopes=(items:TeacherAssignmentInput[])=>{try{if(items.some(s=>s.classLevel.startsWith('exam:')&&!examMaster.active.some(e=>e.id===s.classLevel)))throw Error('Exam is archived or unavailable. Refresh exam master.');setScopes(normalizeTeacherAssignments([...scopes,...items]));setError('');}catch(e){setError(e instanceof Error?e.message:'Invalid permissions');}};
  const [bulkNotice,setBulkNotice]=useState('');
  const saveBulkGrants=async(p:TeacherSnapshot)=>{
   const note=reason.trim();
-  if(decisionInFlight.current||selectedRef.current!==p.user_id||p.status!=='approved'||note.length<12||note.length>1000)return;
+  if(decisionInFlight.current||selectedRef.current!==p.user_id||p.status!=='approved'||p.archived_at||note.length<12||note.length>1000)return;
   const pending=scopes.filter(s=>!p.assignments.some(a=>a.status==='active'&&a.class_level===s.classLevel&&a.subject===s.subject&&a.work_type===s.workType));
   if(!pending.length)return;
   if(!pending.every(s=>workOptions.some(w=>w.enabled&&w.key===s.workType))){setError('One or more selected permissions are unavailable. Review the selection.');return;}
   if(!window.confirm('Grant '+pending.length+' selected permissions to this teacher? Each grant is audited separately.'))return;
   decisionInFlight.current=true;setBusy(true);setError('');setBulkNotice('');
   let completed=0;
-  try{for(const s of pending){const id=await teacherCall<unknown>('teacher_v2_set_assignment',{p_teacher_user_id:p.user_id,p_class_level:s.classLevel,p_subject:s.subject,p_work_type:s.workType,p_action:'grant',p_reason:note});if(typeof id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw Error('Grant confirmation unavailable');completed++;}}
+  try{for(const s of pending){const id=await teacherCall<unknown>('teacher_v2_set_assignment',{p_teacher_user_id:p.user_id,p_class_level:s.classLevel,p_subject:s.subject,p_work_type:s.workType,p_action:'grant',p_reason:note});if(typeof id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw Error('Grant confirmation unavailable');completed++;setBulkNotice('Confirmed '+completed+' / '+pending.length+' permission changes.');}}
   catch{setBulkNotice('Bulk save stopped after '+completed+' of '+pending.length+' confirmed grants. Remaining grants were not attempted after the failure. Refresh and review server permissions before retrying.');}
   finally{if(completed===pending.length)setBulkNotice('Saved '+completed+' permissions.');decisionInFlight.current=false;setBusy(false);setReload(n=>n+1);}
  };
  const [revokeIds,setRevokeIds]=useState<string[]>([]);
  const saveBulkRevokes=async(p:TeacherSnapshot)=>{
   const note=reason.trim();
-  if(decisionInFlight.current||selectedRef.current!==p.user_id||p.status!=='approved'||note.length<12||note.length>1000)return;
+  if(decisionInFlight.current||selectedRef.current!==p.user_id||p.status!=='approved'||p.archived_at||note.length<12||note.length>1000)return;
   const pending=p.assignments.filter(a=>a.status==='active'&&revokeIds.includes(a.id));
   if(!pending.length||!window.confirm('Revoke '+pending.length+' selected permissions? Each change is audited separately.'))return;
   decisionInFlight.current=true;setBusy(true);setError('');setBulkNotice('');
   let completed=0;
-  try{for(const a of pending){const id=await teacherCall<unknown>('teacher_v2_set_assignment',{p_teacher_user_id:p.user_id,p_class_level:a.class_level,p_subject:a.subject,p_work_type:a.work_type,p_action:'revoke',p_reason:note});if(id!==a.id)throw Error('Revocation confirmation unavailable');completed++;}}
+  try{for(const a of pending){const id=await teacherCall<unknown>('teacher_v2_set_assignment',{p_teacher_user_id:p.user_id,p_class_level:a.class_level,p_subject:a.subject,p_work_type:a.work_type,p_action:'revoke',p_reason:note});if(id!==a.id)throw Error('Revocation confirmation unavailable');completed++;setBulkNotice('Confirmed '+completed+' / '+pending.length+' permission changes.');}}
   catch{setBulkNotice('Bulk revoke stopped after '+completed+' of '+pending.length+' confirmed revocations. The failed request may have an uncertain outcome; review refreshed server permissions before retrying.');}
   finally{if(completed===pending.length)setBulkNotice('Revoked '+completed+' permissions.');setRevokeIds([]);decisionInFlight.current=false;setBusy(false);setReload(n=>n+1);}
  };
@@ -234,7 +252,7 @@ export function AdminTeacherDirectoryV2({demoMode=false}:{demoMode?:boolean}){
   </label>
   <label className="min-w-0 flex-1 basis-48 text-sm font-medium">Search name or Employee ID<input maxLength={160} value={search} onChange={e=>setSearch(e.target.value)} className="mt-1 block w-full border border-slate-300 p-3"/></label><button disabled={busy} className="rounded-xl bg-sky-900 px-4 py-3 font-semibold text-white">Search</button><button type="button" className="border px-4 py-3" disabled={busy} onClick={()=>setReload(n=>n+1)}>Refresh</button></form><p className="text-sm text-slate-600" role="status">Showing {rows.length} {statusFilter==='all'?'teacher':'filtered teacher'} records on page {page+1}. Only submitted applications are listed under Pending Review.</p>
  {rows.map(p=><article key={p.user_id} className="min-w-0 space-y-2 border border-blue-100 bg-white p-3 shadow-sm sm:p-4"><div className="border border-blue-100 bg-gradient-to-r from-blue-50 to-blue-50 p-3"><h3 className="text-xl font-bold text-blue-950">{p.display_name} <span className="ml-2 inline-block rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold uppercase text-sky-900">{p.archived_at?(p.archive_kind==='terminated'?'Terminated':p.archive_kind==='dismissed'?'Dismissed':'Deleted / Archived'):p.status}</span></h3><p className="mt-2 break-words text-sm text-slate-700">{p.employee_id||'Employee ID not issued'} · {p.contact_email} · {p.phone}</p><details className="mt-2 text-xs text-slate-500"><summary className="cursor-pointer">Account details · Revision {p.revision}</summary><p className="break-all">{p.user_id}</p></details></div><p>{p.application_reason}</p>{p.decision_reason&&<p>Last review note: {p.decision_reason}</p>}
- <div className="flex flex-wrap gap-2">{p.requested_scopes.map((scope,i)=><span className="rounded-lg bg-blue-50 px-2 py-1 text-xs font-medium text-blue-900" key={`requested-${i}`}>Requested: {teacherScopeLabel(scope.classLevel)} · {scope.subject} · {scope.workType}</span>)}</div>
+ <div className="flex flex-wrap gap-2">{p.requested_scopes.map((scope,i)=><span className="rounded-lg bg-blue-50 px-2 py-1 text-xs font-medium text-blue-900" key={`requested-${i}`}>{scope.classLevel.startsWith('exam:')?'Requested: Exam · '+teacherScopeLabel(scope.classLevel):'Requested: Class '+scope.classLevel} · {scope.subject} · {scope.workType}</span>)}</div>
  {p.qualifications.map((q,i)=><p key={i}>{q.title} · {q.institution} · {q.year}</p>)}
  <section aria-label={`Resume records for ${p.display_name}`} className="border border-slate-200 bg-white p-3">
   <h4 className="text-sm font-semibold text-slate-800">Submitted Resume Records</h4>
@@ -245,7 +263,7 @@ export function AdminTeacherDirectoryV2({demoMode=false}:{demoMode?:boolean}){
  </section>
  {!p.archived_at&&capabilities?.registration===true&&(p.status==='pending'||p.status==='rejected')&&<button type="button" disabled={busy||editing!==null} className="mr-2 border border-blue-600 bg-white px-2 py-1.5 font-semibold text-blue-900 disabled:opacity-50" onClick={()=>{setSelected(null);selectedRef.current=null;setEditing(p.user_id);setError('');setApprovalNotice('');}}>Edit / Complete Application</button>}
  {editing===p.user_id&&<AdminApplicationEdit key={p.user_id+'-'+p.revision} p={p} busy={busy} allowAdvanced={allowAdvanced} allowAnalytics={allowAnalytics} onSave={(profile,qualifications,requested,applicationReason,submit,editReason)=>saveApplicationEdit(p,profile,qualifications,requested,applicationReason,submit,editReason)} onCancel={()=>setEditing(null)}/>}
- <button disabled={busy||editing!==null} className="rounded-xl bg-sky-900 px-2 py-1.5 font-semibold text-white" onClick={()=>{if(decisionInFlight.current)return;setBulkNotice('');setApprovalNotice('');setEvidenceInspected(false);setRevokeIds([]);setSelected(p.user_id);selectedRef.current=p.user_id;setReason('');setVerificationRef('');setVerifiedRevision(null);setQuickClasses([]);setQuickWork([]);setQuickSubject('Social Science');setScopes([]); /* Never pre-authorize applicant-requested scopes; reviewer selects each grant. */
+ <button disabled={busy||editing!==null} className="rounded-xl bg-sky-900 px-2 py-1.5 font-semibold text-white" onClick={()=>{if(decisionInFlight.current)return;setSelected(p.user_id);selectedRef.current=p.user_id;setError('');setBulkNotice('');setApprovalNotice('');setEvidenceInspected(false);setRevokeIds([]);setReason('');setVerificationRef('');setVerifiedRevision(null);setQuickClasses([]);setQuickWork([]);setQuickSubject('Social Science');setScopes([]); /* Never pre-authorize applicant-requested scopes; reviewer selects each grant. */
  if(p.status==='pending'&&p.submitted_at)void teacherCall<unknown>('teacher_v2_verification_status',{
    p_teacher_user_id:p.user_id,p_profile_revision:p.revision
  }).then(recorded=>{if(selectedRef.current===p.user_id&&recorded===true)setVerifiedRevision(p.revision);})
