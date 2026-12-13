@@ -7,6 +7,7 @@ import {requireSupabase} from '../lib/supabase';
 import {publicHref} from '../data/publicInfo';
 import {indiaDistricts} from '../data/indiaDistricts';
 import {GoogleMark} from './GoogleMark';
+import {MailCode,mailCall} from './StudentMail';
 
 export const googleStudentEnabled=import.meta.env.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED==='true';
 const indiaStates=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
@@ -87,7 +88,10 @@ function GooglePasswordSetup({en,owner,email,onDone,required,initiallyOpen}:{en:
   </section>;
 }
 
-export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>void}){
+type EmailRegistration = {email:string;status:any;onBack:()=>void;onCreated:(approved:boolean)=>void};
+export function GoogleStudentRegistration({en,onDone,emailRegistration}:{en:boolean;onDone:()=>void;emailRegistration?:EmailRegistration}){
+  const emailMode=!!emailRegistration;
+  const [emailCode,setEmailCode]=useState(''),[emailPassword,setEmailPassword]=useState(''),[emailRepeat,setEmailRepeat]=useState(''),[emailShow,setEmailShow]=useState(false);
   const {user,profile,profileLoading,isAdmin,adminLoading,refreshProfile,signOut}=useAuth();
   const [name,setName]=useState(''),[grade,setGrade]=useState('10'),[roll,setRoll]=useState(''),[school,setSchool]=useState('');
   const [state,setState]=useState(''),[district,setDistrict]=useState('');
@@ -130,7 +134,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const showProfile=singlePage||step===1,showContact=singlePage||step===2;
   useEffect(()=>{setStep(1);setExams([]);},[user?.id]);
   useEffect(()=>{
-    if(!universalEnabled||!user?.id||profileLoading||profile)return;
+    if(!universalEnabled||(!emailMode&&(!user?.id||profileLoading||profile)))return;
     let cancelled=false;
     setCategoryLoading(true);setCategoryError(false);
     void (async()=>{
@@ -145,7 +149,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
       finally{if(!cancelled)setCategoryLoading(false);}
     })();
     return()=>{cancelled=true;};
-  },[universalEnabled,user?.id,profileLoading,profile?.user_id,categoryRefresh]);
+  },[universalEnabled,emailMode,user?.id,profileLoading,profile?.user_id,categoryRefresh]);
   const [passwordCheck,setPasswordCheck]=useState<{owner:string;status:string}|null>(null);
   const [passwordRetry,setPasswordRetry]=useState(0);
   const approvedOwner=profile?.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at?profile.user_id:null;
@@ -163,40 +167,47 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     })();
     return()=>{active=false;};
   },[user?.id,approvedOwner,isAdmin,adminLoading,profileLoading,passwordRetry]);
-  if(!googleStudentEnabled||!user)return null;
-  const verifiedGoogle=user.identities?.some(i=>i.provider==='google'&&(i.identity_data?.email_verified===true||i.identity_data?.email_verified==='true'))===true;
+  if(!emailMode&&(!googleStudentEnabled||!user))return null;
+  if(emailMode&&user)return <p role="alert">{en?'Sign out before creating another account.':'दूसरा खाता बनाने से पहले लॉगआउट करें।'}</p>;
+  const verifiedGoogle=user?.identities?.some(i=>i.provider==='google'&&(i.identity_data?.email_verified===true||i.identity_data?.email_verified==='true'))===true;
   const eligible=profile?.approval_status==='approved'&&profile?.account_status==='active'&&!profile?.deleted_at;
   const submit=async(e:React.FormEvent)=>{
     e.preventDefault();if(!singlePage&&step!==2)return;
-    if(busy||!valid||!acceptedTerms||!contactValid||(universalEnabled&&(!regionValid||!areaValid))||profile||isAdmin||adminLoading||profileLoading||!verifiedGoogle||(universalEnabled&&(categoryLoading||categoryError||!enabledCategories.includes(category))))return;
+    if(busy||!valid||!acceptedTerms||!contactValid||(universalEnabled&&(!regionValid||!areaValid))||(!emailMode&&(profile||isAdmin||adminLoading||profileLoading||!verifiedGoogle))||(universalEnabled&&(categoryLoading||categoryError||!enabledCategories.includes(category))))return;
     setBusy(true);setError('');
     try{
+      if(emailRegistration){
+        if(!emailRegistration.status?.unified_signup||!emailRegistration.status?.ready||!emailRegistration.status?.signup||!/^\d{6}$/.test(emailCode)||emailPassword!==emailRepeat||emailPassword.length<8||new TextEncoder().encode(emailPassword).length>72||!/[A-Za-z]/.test(emailPassword)||!/[0-9]/.test(emailPassword))throw Error('Check email OTP and password');
+        const result=await mailCall({op:'check',kind:'signup',email:emailRegistration.email,code:emailCode,password:emailPassword,profile:{schema_version:2,full_name:name.trim(),learner_type:category,student_class:category==='school'?grade:null,roll_no:category==='school'?roll.trim():null,school_name:category==='school'?school.trim():null,target_exams:exams,education_board:board.trim()||null,course:course.trim()||null,institution_name:institution.trim()||null,learning_interest:interest.trim()||null,mobile_number:'+91'+mobile,contact_kind:effectiveContactKind,guardian_authorized:authorizedContact,terms_accepted:acceptedTerms,whatsapp_consent:whatsappConsent,country:'India',state,district:district.trim(),area_type:areaType,locality_name:localityName.trim()}});
+        if(!result.ok||result.unified_signup!==true)throw Error('Registration unavailable');
+        setEmailPassword('');setEmailRepeat('');setEmailCode('');emailRegistration.onCreated(result.approved===true);return;
+      }
       const client=requireSupabase();
       const {error:failure}=universalEnabled
         ? await client.rpc('ksol_register_google_learner_locality',{p_name:name.trim(),p_category:category,p_class:category==='school'?grade:null,p_roll:category==='school'?roll.trim():null,p_school:category==='school'?school.trim():null,p_exams:exams,p_board:board.trim()||null,p_course:course.trim()||null,p_institution:institution.trim()||null,p_interest:interest.trim()||null,p_consent:acceptedTerms,p_mobile:'+91'+mobile,p_contact_kind:effectiveContactKind,p_whatsapp_consent:whatsappConsent,p_adult_authorized:authorizedContact,p_state:state||null,p_district:district.trim()||null,p_area_type:areaType,p_locality_name:localityName.trim()})
         : await client.rpc('ksol_register_google_student',{p_name:name.trim(),p_class:grade,p_roll:roll.trim(),p_school:school.trim(),p_consent:consent});
       if(failure)throw failure;
-      try{sessionStorage.setItem(onboardingPasswordKey,user.id);}catch{}
+      try{sessionStorage.setItem(onboardingPasswordKey,user!.id);}catch{}
       setNewlyRegistered(true);await refreshProfile();
     }catch{setError(en?'Registration could not be completed. Please contact support.':'पंजीकरण पूरा नहीं हो सका। कृपया सहायता से संपर्क करें।');}
     finally{setBusy(false);}
   };
   const input='mt-0.5 block min-h-11 w-full min-w-0 rounded-lg border border-violet-200 bg-white px-2.5 py-1.5 text-base font-normal text-[#4c1d95] outline-none transition placeholder:text-slate-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-600/20';
-  if(profileLoading||adminLoading)return <p role="status">{en?'Checking account…':'खाते की जाँच हो रही है…'}</p>;
+  if(!emailMode&&(profileLoading||adminLoading))return <p role="status">{en?'Checking account…':'खाते की जाँच हो रही है…'}</p>;
   let passwordOwner:string|null=null;
   try{passwordOwner=sessionStorage.getItem(passwordOwnerKey);}catch{}
   const finish=()=>{clearStudentGoogleCallback();onDone();};
-  if(passwordOwner&&passwordOwner!==user.id)return <div className="space-y-3"><p role="alert">{en?'You signed in to a different account. No password was changed. Sign out and use the original Google account.':'आपने अलग खाते से लॉगिन किया है। कोई पासवर्ड नहीं बदला गया। लॉगआउट करके मूल Google खाते से लॉगिन करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
-  const passwordStatus=passwordCheck?.owner===user.id?passwordCheck.status:null;
-  const onboardingRequired=newlyRegistered||studentPasswordOnboardingPending(user.id);
-  if(eligible&&!isAdmin&&hasGooglePasswordEmail(user)){
+  if(!emailMode&&passwordOwner&&passwordOwner!==user?.id)return <div className="space-y-3"><p role="alert">{en?'You signed in to a different account. No password was changed. Sign out and use the original Google account.':'आपने अलग खाते से लॉगिन किया है। कोई पासवर्ड नहीं बदला गया। लॉगआउट करके मूल Google खाते से लॉगिन करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
+  const passwordStatus=passwordCheck&&passwordCheck.owner===user?.id?passwordCheck.status:null;
+  const onboardingRequired=newlyRegistered||studentPasswordOnboardingPending(user?.id);
+  if(!emailMode&&user&&eligible&&!isAdmin&&hasGooglePasswordEmail(user)){
     if(!passwordStatus)return <p role="status">{en?'Checking website password status…':'वेबसाइट पासवर्ड की स्थिति जाँची जा रही है…'}</p>;
     if(passwordStatus==='error'||passwordStatus==='unavailable'||passwordStatus==='legacy_login')return <div className="space-y-3"><p role="alert">{en?'Password status could not be confirmed. Retry or continue using Google.':'पासवर्ड की स्थिति की पुष्टि नहीं हुई। दोबारा प्रयास करें या Google से आगे बढ़ें।'}</p><button type="button" onClick={()=>setPasswordRetry(x=>x+1)} className="rounded-lg bg-violet-800 p-3 font-bold text-white">{en?'Retry':'दोबारा प्रयास करें'}</button><button type="button" onClick={onboardingRequired?()=>{clearStudentGoogleCallback();void signOut();}:finish} className="rounded-lg border p-3">{onboardingRequired?(en?'Sign out':'लॉगआउट'):(en?'Continue with Google':'Google से आगे बढ़ें')}</button></div>;
     if(passwordStatus==='password_ready'&&!passwordOwner)return <div className="space-y-3"><p className="rounded-lg bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{en?'Your website password is already set.':'आपका वेबसाइट पासवर्ड पहले से बना हुआ है।'}</p><button type="button" onClick={finish} className="w-full rounded-lg bg-violet-800 p-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></div>;
     return <GooglePasswordSetup key={user.id} en={en} owner={user.id} email={user.email!} required={onboardingRequired&&passwordStatus==='password_required'} initiallyOpen={true} onDone={finish}/>;
   }
-  if(eligible&&!isAdmin)return <div className="space-y-3"><p className="text-sm text-slate-600">{en?'Your linked Google address differs from your account login email. Keep using your existing sign-in method; contact support if you need to change it.':'आपके Google ईमेल और खाते के लॉगिन ईमेल में अंतर है। अपना मौजूदा लॉगिन उपयोग करें; बदलाव के लिए सहायता से संपर्क करें।'}</p><button type="button" onClick={finish} className="rounded-lg bg-violet-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></div>;
-  if(profile||isAdmin||!verifiedGoogle)return <div className="space-y-3"><p role="alert">{en?'This account is not eligible for new student registration. Use the appropriate portal or contact support.':'यह खाता नए विद्यार्थी पंजीकरण के लिए पात्र नहीं है। संबंधित पोर्टल या सहायता से संपर्क करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
+  if(!emailMode&&eligible&&!isAdmin)return <div className="space-y-3"><p className="text-sm text-slate-600">{en?'Your linked Google address differs from your account login email. Keep using your existing sign-in method; contact support if you need to change it.':'आपके Google ईमेल और खाते के लॉगिन ईमेल में अंतर है। अपना मौजूदा लॉगिन उपयोग करें; बदलाव के लिए सहायता से संपर्क करें।'}</p><button type="button" onClick={finish} className="rounded-lg bg-violet-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></div>;
+  if(!emailMode&&(profile||isAdmin||!verifiedGoogle))return <div className="space-y-3"><p role="alert">{en?'This account is not eligible for new student registration. Use the appropriate portal or contact support.':'यह खाता नए विद्यार्थी पंजीकरण के लिए पात्र नहीं है। संबंधित पोर्टल या सहायता से संपर्क करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
   if(universalEnabled&&categoryLoading)return <p role="status" className="sr-only">{en?'Loading registration categories…':'पंजीकरण श्रेणियाँ लोड हो रही हैं…'}</p>;
   if(universalEnabled&&categoryError)return <div role="alert" className="space-y-2"><p>{en?'Registration settings could not be loaded.':'पंजीकरण सेटिंग लोड नहीं हो सकी।'}</p><button type="button" className="rounded-lg border px-4 py-2" onClick={()=>setCategoryRefresh(x=>x+1)}>{en?'Retry':'दोबारा प्रयास करें'}</button></div>;
   const categories=[
@@ -215,8 +226,8 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     <div className="space-y-2 border-b border-violet-100 pb-3"><div className="flex items-center justify-between gap-2"><h3 className="text-sm font-extrabold text-violet-950">{singlePage?(en?'Complete your profile':'अपनी प्रोफाइल पूरी करें'):step===1?(en?'Learning profile':'अध्ययन प्रोफाइल'):(en?'Contact & consent':'संपर्क और सहमति')}</h3>{!singlePage&&<span className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-800">{step}/2</span>}</div>{!singlePage&&<div className="grid grid-cols-2 gap-2" aria-hidden="true"><span className="h-1.5 rounded-full bg-violet-600"/><span className={'h-1.5 rounded-full '+(step===2?'bg-violet-600':'bg-violet-100')}/></div>}<p className="text-xs text-slate-600">{en?'Required fields are marked with *':'* चिह्नित विवरण अनिवार्य हैं।'}</p></div>
     {showProfile&&<>
     <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1.5">
-      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-white"><GoogleMark/></span>
-      <div className="min-w-0"><p className="flex items-center gap-1 text-[13px] font-bold text-emerald-900"><ShieldCheck className="h-4 w-4"/>{en?'Google account verified':'Google खाता सत्यापित'}</p><p className="text-xs text-slate-700">{en?'School identity is not verified. Enter your own details.':'विद्यालय पहचान सत्यापित नहीं है। अपना विवरण भरें।'}</p></div>
+      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-white">{emailMode?<ShieldCheck className="h-4 w-4 text-violet-700"/>:<GoogleMark/>}</span>
+      <div className="min-w-0"><p className="flex items-center gap-1 text-[13px] font-bold text-emerald-900"><ShieldCheck className="h-4 w-4"/>{emailMode?(en?'Email registration — OTP required':'ईमेल पंजीकरण — OTP आवश्यक'):(en?'Google account verified':'Google खाता सत्यापित')}</p><p className="text-xs text-slate-700">{en?'School identity is not verified. Enter your own details.':'विद्यालय पहचान सत्यापित नहीं है। अपना विवरण भरें।'}</p></div>
     </div>
     <label className={field}>{en?'Full name':'पूरा नाम'} <span aria-hidden="true" className="text-rose-600">*</span><input className={input} required maxLength={120} autoComplete="name" placeholder={en?'Enter your full name':'अपना पूरा नाम दर्ज करें'} value={name} onChange={e=>setName(e.target.value)}/></label>
     {universalEnabled&&<label className={field}>{en?'Current education / class':'वर्तमान शिक्षा / कक्षा'}<select className={input} value={education==='school'?grade:education==='higher'?course:''} onChange={e=>{const v=e.target.value;setConsent(false);setError('');if(['6','7','8','9','10','11','12'].includes(v)){setEducation('school');setGrade(v);}else if(['Graduation','Post Graduation'].includes(v)){setEducation('higher');setCourse(v);}else{setEducation('');}}}><option value="">{en?'Not applicable / select class':'लागू नहीं / कक्षा चुनें'}</option>{enabledCategories.includes('school')&&['6','7','8','9','10','11','12'].map(g=><option key={g} value={g}>{en?'Class ':'कक्षा '}{g}</option>)}{enabledCategories.includes('higher')&&<><option value="Graduation">{en?'Graduation':'स्नातक'}</option><option value="Post Graduation">{en?'Post Graduation':'स्नातकोत्तर'}</option></>}</select></label>}
@@ -245,7 +256,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     {universalEnabled&&<fieldset className="space-y-1.5 rounded-lg border border-violet-200 bg-white p-2">
       <legend className="px-1 text-sm font-bold text-[#4c1d95]">{en?'Required educational contact':'आवश्यक शैक्षणिक संपर्क'}</legend>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-      <label className={field}>{en?'Verified Google email':'सत्यापित Google ईमेल'} <input className={input+' bg-slate-50'} readOnly value={user.email||''} type="email"/></label>
+      <label className={field}>{emailMode?(en?'Registration email':'पंजीकरण ईमेल'):(en?'Verified Google email':'सत्यापित Google ईमेल')} <input className={input+' bg-slate-50'} readOnly value={emailRegistration?.email||user?.email||''} type="email"/></label>
       <label className={field}>{category==='school'?(en?'Parent / guardian mobile number':'अभिभावक का मोबाइल नंबर'):(en?'Mobile number':'मोबाइल नंबर')} <span className="text-rose-600">*</span><div className="mt-1 flex items-center gap-2"><span className="flex items-center gap-1 rounded-lg bg-violet-100 px-2 py-2.5 text-sm font-bold text-[#4c1d95]"><Phone className="h-4 w-4" aria-hidden="true"/>+91</span><input type="tel" inputMode="numeric" autoComplete="off" required pattern="[6-9][0-9]{9}" maxLength={10} className={input.replace('mt-0.5 ','')} value={mobile} onChange={e=>{setMobile(e.target.value.replace(/\D/g,'').slice(0,10));setConsent(false);setWhatsappConsent(false);}} placeholder={en?'10-digit number':'10 अंकों का नंबर'}/></div></label>
       </div>
       {category!=='school'&&<fieldset className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-800"><legend className="sr-only">{en?'Number owner':'नंबर का स्वामी'}</legend><label className="flex items-center gap-1.5"><input type="radio" name="ksol-contact-owner" required checked={contactKind==='adult_self'} onChange={()=>{setContactKind('adult_self');setConsent(false);setWhatsappConsent(false);}}/>{en?'My number (18+)':'मेरा नंबर (18+)'}</label><label className="flex items-center gap-1.5"><input type="radio" name="ksol-contact-owner" required checked={contactKind==='guardian'} onChange={()=>{setContactKind('guardian');setConsent(false);setWhatsappConsent(false);}}/>{en?'Parent / guardian':'अभिभावक'}</label></fieldset>}
@@ -255,6 +266,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
       <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-emerald-200 bg-white/90 p-1.5 text-[13px] leading-snug text-[#19452e]"><input type="checkbox" checked={whatsappConsent} disabled={!contactValid} onChange={e=>setWhatsappConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-700"/><span>{en?'Receive WhatsApp study invitations (optional). Group members may see your number; withdraw consent in settings.':'WhatsApp अध्ययन आमंत्रण प्राप्त करें (वैकल्पिक)। समूह में नंबर दिख सकता है; सेटिंग्स में सहमति वापस लें।'}</span></label>
 
     </fieldset>}
+    {emailRegistration&&<fieldset disabled={busy} className="space-y-2 rounded-lg border border-violet-200 p-2"><legend className="px-1 text-sm font-bold text-violet-950">{en?'Email OTP & KSOL password':'ईमेल OTP और KSOL पासवर्ड'}</legend><MailCode en={en} email={emailRegistration.email} code={emailCode} setCode={setEmailCode} status={emailRegistration.status} kind="signup"/><label className={field}>{en?'Create password':'पासवर्ड बनाएँ'} *<input required type={emailShow?'text':'password'} autoComplete="new-password" minLength={8} maxLength={72} className={input} value={emailPassword} onChange={e=>setEmailPassword(e.target.value)}/></label><label className={field}>{en?'Confirm password':'पासवर्ड की पुष्टि'} *<input required type={emailShow?'text':'password'} autoComplete="new-password" minLength={8} maxLength={72} className={input} value={emailRepeat} onChange={e=>setEmailRepeat(e.target.value)}/></label><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={emailShow} onChange={e=>setEmailShow(e.target.checked)}/>{en?'Show passwords':'पासवर्ड दिखाएँ'}</label><p className="text-xs text-slate-600">{en?'8 or more characters including a letter and a number.':'कम से कम 8 अक्षर, एक अंग्रेजी अक्षर और एक अंक।'}</p></fieldset>}
     <div className="space-y-1.5 border-t border-slate-200 pt-1.5">
       <p className="text-[13px] font-semibold leading-relaxed text-violet-800"><a className="underline underline-offset-2" href={publicHref('privacy-policy')} target="_blank" rel="noopener noreferrer">{en?'Privacy policy':'गोपनीयता नीति'}</a> · <a className="underline underline-offset-2" href={publicHref('terms-and-conditions')} target="_blank" rel="noopener noreferrer">{en?'Terms':'नियम'}</a> · <a className="underline underline-offset-2" href={publicHref('child-safety')} target="_blank" rel="noopener noreferrer">{en?'Child safety':'बाल सुरक्षा'}</a></p>
       <label className="flex cursor-pointer items-start gap-2 text-xs leading-snug text-slate-700"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-violet-800" required checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>{universalEnabled?(en?'I am the adult owner of this number and authorize essential account contact. I accept the privacy policy and terms, with my child where applicable.':'मैं इस नंबर का वयस्क स्वामी हूँ, आवश्यक खाता संपर्क की अनुमति देता/देती हूँ और गोपनीयता नीति व नियम स्वीकार करता/करती हूँ (जहाँ लागू हो, अपने बच्चे के साथ)।'):(en?'I accept the privacy policy and terms, with my guardian if under 18.':'मैं गोपनीयता नीति व नियम स्वीकार करता/करती हूँ; नाबालिग होने पर अभिभावक के साथ।')}</span></label>
@@ -262,8 +274,9 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
     </>}
     {error&&<p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
     <div className="flex items-center gap-2">
+    {emailRegistration&&(singlePage||step===1)&&<button type="button" disabled={busy} onClick={emailRegistration.onBack} className="min-h-11 rounded-xl border border-slate-300 px-3 text-sm font-bold">{en?'Back':'पीछे'}</button>}
     {!singlePage&&step>1&&<button type="button" disabled={busy} onClick={back} className="min-h-11 shrink-0 rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700">{en?'Back':'पीछे'}</button>}
-    {!singlePage&&step===1?<button type="button" disabled={!stepOneValid} onClick={next} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-800 to-violet-600 px-4 py-2.5 text-base font-bold text-white disabled:opacity-60">{en?'Continue':'आगे बढ़ें'}<ArrowRight className="h-5 w-5" aria-hidden="true"/></button>:<button type="submit" disabled={busy||!acceptedTerms||!valid||!contactValid||(universalEnabled&&(!regionValid||!areaValid))} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-800 to-violet-600 px-4 py-3 text-base font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">{busy?(en?'Submitting…':'जमा हो रहा है…'):(en?'Complete registration':'पंजीकरण पूरा करें')}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true"/></button>}
+    {!singlePage&&step===1?<button type="button" disabled={!stepOneValid} onClick={next} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-800 to-violet-600 px-4 py-2.5 text-base font-bold text-white disabled:opacity-60">{en?'Continue':'आगे बढ़ें'}<ArrowRight className="h-5 w-5" aria-hidden="true"/></button>:<button type="submit" disabled={busy||!acceptedTerms||!valid||!contactValid||(universalEnabled&&(!regionValid||!areaValid))||(emailMode&&(emailCode.length!==6||emailPassword.length<8||emailPassword!==emailRepeat))} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-800 to-violet-600 px-4 py-3 text-base font-bold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">{busy?(en?'Submitting…':'जमा हो रहा है…'):(en?'Complete registration':'पंजीकरण पूरा करें')}<ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true"/></button>}
     </div>
   </form>;
 }
