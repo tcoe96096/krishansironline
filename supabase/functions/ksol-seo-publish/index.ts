@@ -18,11 +18,18 @@ Deno.serve(async(req)=>{
  if(role.error||!role.data?.length)return reply(403,{error:"Super Admin required"});
  const raw=await req.text();if(raw.length>8192)return reply(413,{error:"Request too large"});
  let body;try{body=JSON.parse(raw)}catch{return reply(400,{error:"Invalid JSON"})}
- if(!["preview","publish"].includes(body?.action))return reply(400,{error:"Invalid action"});
- let proposed;try{proposed=validateMetadata(body.metadata)}catch{return reply(400,{error:"Invalid metadata"})}
+ if(!["preview","publish","history"].includes(body?.action))return reply(400,{error:"Invalid action"});
+
  const token=Deno.env.get("KSOL_SEO_PUBLISH_TOKEN");
  if(!token)return reply(503,{error:"Dedicated SEO publishing credential not configured"});
  const headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"};
+ if(body.action==="history"){
+ const history=await fetch("https://api.github.com/repos/tcoe96096/krishansironline/commits?sha=main&path=index.html&per_page=100",{headers,signal:AbortSignal.timeout(12000)});
+ if(!history.ok)return reply(502,{error:"Cannot read metadata history"});
+ const entries=await history.json();if(!Array.isArray(entries))return reply(502,{error:"Unexpected history response"});
+ return reply(200,{versions:entries.filter(x=>x.commit?.message==="Publish approved homepage SEO metadata").map(x=>({sha:x.sha,date:x.commit?.committer?.date,message:x.commit?.message}))});
+ }
+ let proposed;try{proposed=validateMetadata(body.metadata)}catch{return reply(400,{error:"Invalid metadata"})}
  const read=await fetch(endpoint+"?ref=main",{headers,signal:AbortSignal.timeout(12000)});
  if(!read.ok)return reply(502,{error:"Cannot read production metadata"});
  const file=await read.json();if(typeof file.sha!=="string"||file.encoding!=="base64"||typeof file.content!=="string")return reply(502,{error:"Unexpected source format"});
