@@ -20,6 +20,21 @@ class InAppNoticeTrackerTest {
         tracker.reset()
         assertEquals(0, checkRows("one", old, ready))
     }
+    @Test fun onlyFreshVerifiedAttemptsCanBeOpenedFromAnAlert() {
+        val tracker = InAppNoticeTracker()
+        val consent = PushPreferences(enabled=true, results=true)
+        val old = ResultAttempt("old","t","submitted","start",0.0,10.0)
+        val a = old.copy(id="a")
+        val b = old.copy(id="b")
+        assertEquals(emptySet(), tracker.newIds("owner", readyResults(listOf(old)), consent))
+        val ids = tracker.newIds("owner", readyResults(listOf(a,old,b)), consent)
+        val target = ResultFocus("owner", ids)
+        assertEquals(setOf("a","b"), target.forAccount("owner"))
+        assertEquals(emptySet(), target.forAccount("other"))
+        val latest = readyResults(listOf(old, a, b.copy(score=null)))
+        assertEquals(setOf("a"), latest.keys.intersect(target.forAccount("owner")))
+        assertEquals(emptySet(), tracker.newIds("owner", latest, consent))
+    }
     @Test fun baselineAndPreferences(){
         val tracker=InAppNoticeTracker()
         val prefs=PushPreferences(enabled=true,practiceQuestions=false)

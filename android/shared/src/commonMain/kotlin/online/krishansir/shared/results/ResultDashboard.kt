@@ -1,6 +1,8 @@
 package online.krishansir.shared.results
 
 import online.krishansir.shared.ksolText
+import online.krishansir.shared.notifications.ResultFocus
+import online.krishansir.shared.notifications.readyResults
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -29,7 +31,8 @@ internal data class ResultPdfPage(val bitmap: ImageBitmap, val pageCount: Int)
 @Composable
 internal fun ResultDashboard(controller: StudentSessionController?,
     factory: ((VerifiedStudentSession) -> StudentResultClient)?,
-    renderer: ResultPdfRenderer?, exporter: NativePdfExporter?, login: () -> Unit) {
+    renderer: ResultPdfRenderer?, exporter: NativePdfExporter?,
+    focus: ResultFocus? = null, showAll: () -> Unit = {}, login: () -> Unit) {
     if(controller == null || factory == null) {
         Text(ksolText("Official results are not connected in this development build.", "इस विकास बिल्ड में आधिकारिक परिणाम जुड़े नहीं हैं।"))
         OutlinedButton(onClick = login) { Text(ksolText("Student portal", "विद्यार्थी पोर्टल")) }
@@ -40,9 +43,11 @@ internal fun ResultDashboard(controller: StudentSessionController?,
     LaunchedEffect(controller,state) {
         session = null
         if(state == StudentSessionState.SignedIn) {
-            session = controller.verifiedSession()
-            while(controller.hasUnexpiredSession()) delay(500L)
-            session = null
+            while (true) {
+                session = controller.verifiedSession()
+                if (session == null) break
+                delay(500L)
+            }
         }
     }
     val current = session
@@ -54,12 +59,15 @@ internal fun ResultDashboard(controller: StudentSessionController?,
     key(current) {
         val api = remember(current,factory) { factory(current) }
         DisposableEffect(api) { onDispose { api.close() } }
-        ResultHistory(api,renderer,exporter)
+        ResultHistory(api,renderer,exporter,focus?.forAccount(current.userId),showAll) {
+            controller.verifiedSession() === current
+        }
     }
 }
 
 @Composable
-private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?, exporter: NativePdfExporter?) {
+private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?, exporter: NativePdfExporter?,
+    focused: Set<String>?, showAll: () -> Unit, stillCurrent: suspend () -> Boolean) {
     var history by remember { mutableStateOf<ResultResponse<List<ResultAttempt>>?>(null) }
     var offset by remember { mutableStateOf(0) }
     var refresh by remember { mutableStateOf(0) }
@@ -69,18 +77,33 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
         selected = null
         categoryFilter = null
         history = null
-        history = api.history(offset)
+        val loaded = api.history(offset)
+        history = if (stillCurrent()) loaded else ResultResponse.Unavailable
+    }
+    if (focused != null) {
+        Text(ksolText("New results", "नए परिणाम"), style = MaterialTheme.typography.titleMedium)
+        TextButton(onClick = showAll) { Text(ksolText("All results", "सभी परिणाम")) }
     }
     OutlinedButton(onClick = { refresh++ }) { Text(ksolText("Refresh results", "परिणाम अपडेट करें")) }
     when(val result = history) {
         null -> CircularProgressIndicator()
         ResultResponse.Unavailable -> Text(ksolText("Result history could not be verified. Refresh to retry.", "परिणाम इतिहास सत्यापित नहीं हुआ। पुनः प्रयास करें।"))
         is ResultResponse.Ok -> {
-            if(result.value.isEmpty()) Text(ksolText("No results on this page.", "इस पृष्ठ पर परिणाम नहीं हैं।"))
-            Text(ksolText("Results by examination category", "परीक्षा श्रेणीवार परिणाम"), style = MaterialTheme.typography.titleMedium)
-            PerformanceSummary(result.value,latest=false)
-            val groups = result.value.groupBy { it.categoryKey() }
-            if (groups.size > 1) {
+            val visible = if (focused == null) result.value else {
+                val verified = readyResults(result.value).keys.intersect(focused)
+                if (verified.size < focused.size) {
+                    Text(ksolText("Some results could not be verified on this page. Refresh or view all results.",
+                        "इस पृष्ठ पर कुछ परिणाम सत्यापित नहीं हुए। फिर जाँचें या सभी परिणाम देखें।"))
+                }
+                result.value.filter { it.id in verified }
+            }
+            if (focused == null) {
+                if (visible.isEmpty()) Text(ksolText("No results on this page.", "इस पृष्ठ पर परिणाम नहीं हैं।"))
+                Text(ksolText("Results by examination category", "परीक्षा श्रेणीवार परिणाम"), style = MaterialTheme.typography.titleMedium)
+                PerformanceSummary(visible,latest=false)
+            }
+            val groups = visible.groupBy { it.categoryKey() }
+            if (focused == null && groups.size > 1) {
                 var expanded by remember { mutableStateOf(false) }
                 Box {
                     OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
@@ -121,7 +144,7 @@ private fun ResultHistory(api: StudentResultClient, renderer: ResultPdfRenderer?
                 }
             }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            if (focused == null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 TextButton(onClick = { offset -= 50 }, enabled = offset >= 50) { Text(ksolText("Previous page", "पिछला पृष्ठ")) }
                 TextButton(onClick = { offset += 50 }, enabled = result.value.size == 50 && offset < 100000) { Text(ksolText("Next page", "अगला पृष्ठ")) }
             }

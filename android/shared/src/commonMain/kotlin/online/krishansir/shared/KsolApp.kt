@@ -61,6 +61,7 @@ import online.krishansir.shared.auth.VerifiedStudentSession
 import online.krishansir.shared.results.StudentResultClient
 import online.krishansir.shared.results.ResultResponse
 import online.krishansir.shared.notifications.readyResults
+import online.krishansir.shared.notifications.ResultFocus
 import online.krishansir.shared.results.ResultDashboard
 import online.krishansir.shared.results.StudentPerformanceDashboard
 import online.krishansir.shared.results.ResultPdfRenderer
@@ -401,7 +402,9 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     val pollResults = androidUpdateForeground && !viewingResults &&
         page != Destination.TESTS && page != Destination.COMPETITIVE && page != Destination.TEACHER
     val resultTracker = remember(studentSession, noticeAuth, resultConsent, viewingResults) { InAppNoticeTracker() }
-    var resultAlert by remember(resultTracker, pollResults) { mutableStateOf(false) }
+    var resultAlert by remember(resultTracker, pollResults) { mutableStateOf<ResultFocus?>(null) }
+    var resultFocus by remember(studentSession, noticeAuth, resultConsent) { mutableStateOf<ResultFocus?>(null) }
+    LaunchedEffect(viewingResults) { if (!viewingResults) resultFocus = null }
     LaunchedEffect(resultTracker, pollResults, resultsFactory) {
         if (!pollResults || !resultConsent || studentSession == null || resultsFactory == null ||
             noticeAuth != StudentSessionState.SignedIn) return@LaunchedEffect
@@ -409,7 +412,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
             val owner = studentSession.verifiedSession()
             if (owner == null || owner.isExpired()) {
                 resultTracker.reset()
-                resultAlert = false
+                resultAlert = null
             } else {
                 val api = resultsFactory(owner)
                 val history = try { api.history(includeTestDetails = false) } finally { api.close() }
@@ -417,16 +420,17 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                 if (!prefs.allows("result") || owner.isExpired() ||
                     studentSession.verifiedSession()?.userId != owner.userId) {
                     resultTracker.reset()
-                    resultAlert = false
+                    resultAlert = null
                 } else if (history is ResultResponse.Ok) {
-                    resultAlert = resultTracker.observe(owner.userId, readyResults(history.value), prefs) > 0
+                    val ids = resultTracker.newIds(owner.userId, readyResults(history.value), prefs)
+                    resultAlert = if (ids.isEmpty()) null else ResultFocus(owner.userId, ids)
                 }
             }
             kotlinx.coroutines.delay(90000L)
         }
     }
     LaunchedEffect(resultAlert) {
-        if (resultAlert) { kotlinx.coroutines.delay(15000L); resultAlert = false }
+        if (resultAlert != null) { kotlinx.coroutines.delay(15000L); resultAlert = null }
     }
     val inboxOpen = page == Destination.NOTIFICATIONS
     LaunchedEffect(studentSession, notificationsFactory, noticeAuth, inboxOpen, androidUpdateForeground) {
@@ -564,15 +568,16 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                     Modifier.fillMaxSize().padding(insets).consumeWindowInsets(insets).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    if (resultAlert && resultConsent && pollResults && noticeAuth == StudentSessionState.SignedIn) {
+                    val pendingResults = resultAlert
+                    if (pendingResults != null && resultConsent && pollResults && noticeAuth == StudentSessionState.SignedIn) {
                         Surface(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=4.dp),
                             color=MaterialTheme.colorScheme.primaryContainer,shape=MaterialTheme.shapes.medium) {
                             Row(Modifier.padding(8.dp),verticalAlignment=Alignment.CenterVertically) {
-                                Text(ksolText("New result available","नया रिजल्ट उपलब्ध है"),Modifier.weight(1f))
-                                TextButton(onClick={resultAlert=false; navigate(Destination.RESULTS)}) {
+                                Text(ksolText("New results: ","नए परिणाम: ") + pendingResults.ids.size,Modifier.weight(1f))
+                                TextButton(onClick={resultFocus=pendingResults; resultAlert=null; navigate(Destination.RESULTS)}) {
                                     Text(ksolText("View","देखें"))
                                 }
-                                TextButton(onClick={resultAlert=false}) { Text(ksolText("Dismiss","हटाएँ")) }
+                                TextButton(onClick={resultAlert=null}) { Text(ksolText("Dismiss","हटाएँ")) }
                             }
                         }
                     }
@@ -763,7 +768,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.CURRENT) {
                                     CurrentAffairsScreen(currentAffairs, newsPeriod)
                                 } else if (page == Destination.RESULTS) {
-                                    ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter) { requestStudentLogin() }
+                                    ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter,
+                                        focus = resultFocus, showAll = { resultFocus = null }) { requestStudentLogin() }
                                 } else if (page == Destination.NOTIFICATIONS) {
                                     NotificationCenter(studentSession, notificationsFactory, catalog = catalog, pages = studyPages,
                                         onUnread = { latestUnread = it },
