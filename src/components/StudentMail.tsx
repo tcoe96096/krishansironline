@@ -46,6 +46,7 @@ export function Recovery({en,status}:any){
  <form className="mt-2 space-y-2" onSubmit={async e=>{
   e.preventDefault()
   if(pw!==repeat)return say(en?'Passwords do not match.':'पासवर्ड मेल नहीं खाते।')
+  if(pw.length<8||new TextEncoder().encode(pw).length>72||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw))return say(en?'Use at least 8 characters, a letter and a number, and no more than 72 bytes.':'कम से कम 8 अक्षर, एक अंग्रेजी अक्षर और एक अंक रखें। अधिकतम 72 बाइट।')
   lock(true);say('')
   try{
    const result=await mailCall({kind:'recovery',op:'check',email,password:pw,code})
@@ -57,9 +58,9 @@ export function Recovery({en,status}:any){
  }}>
  <input required type="email" autoComplete="email" placeholder={en?'Verified account email':'खाते का सत्यापित ईमेल'} className={field} value={email} onChange={e=>setEmail(e.target.value)}/>
  <MailCode {...{en,email,code,setCode,status}} kind="recovery"/>
- <p className="text-xs">{en?'Use 8 or more characters with a letter and a digit.':'कम से कम 8 अक्षर, एक अंग्रेजी अक्षर और एक अंक रखें।'}</p>
- <input type="password" required minLength={8} maxLength={128} pattern="(?=.*[a-zA-Z])(?=.*[0-9]).{8,}" autoComplete="new-password" className={field} value={pw} onChange={e=>setPw(e.target.value)} placeholder={en?'New password':'नया पासवर्ड'}/>
- <input type="password" required autoComplete="new-password" className={field} value={repeat} onChange={e=>again(e.target.value)} placeholder={en?'Repeat password':'पासवर्ड दोहराएँ'}/>
+ <p className="text-xs">{en?'Use at least 8 characters, a letter and a digit (maximum 72 bytes).':'कम से कम 8 अक्षर, एक अंग्रेजी अक्षर और एक अंक रखें।'}</p>
+ <input type="password" required minLength={8} maxLength={72} pattern="(?=.*[a-zA-Z])(?=.*[0-9]).{8,}" autoComplete="new-password" className={field} value={pw} onChange={e=>setPw(e.target.value)} placeholder={en?'New password':'नया पासवर्ड'}/>
+ <input type="password" required minLength={8} maxLength={72} autoComplete="new-password" className={field} value={repeat} onChange={e=>again(e.target.value)} placeholder={en?'Repeat password':'पासवर्ड दोहराएँ'}/>
  <button disabled={busy} className={button}>{en?'Reset password':'पासवर्ड बदलें'}</button>
  <p role="status">{note}</p></form>}
  </details>
