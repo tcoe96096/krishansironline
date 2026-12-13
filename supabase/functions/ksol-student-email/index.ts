@@ -55,7 +55,7 @@ Deno.serve(async req=>{
    return reply({ok:true})
   }
   const pw=body.password
-  if(typeof pw!=='string'||pw.length<8||pw.length>128||!/[a-z]/i.test(pw)||!/[0-9]/.test(pw))return fail()
+  if(typeof pw!=='string'||pw.length<8||encode(pw).length>72||!/[a-z]/i.test(pw)||!/[0-9]/.test(pw))return fail()
   const p=body.profile||{}
   if(kind==='signup'&&(!/^\+91[6-9]\d{9}$/.test(p.mobile_number)||!['6','7','8','9','10','11','12'].includes(p.student_class)
     ||[p.full_name,p.school_name,p.roll_no].some(v=>typeof v!=='string'||!v.trim()||v.length>200)))return fail()
