@@ -68,12 +68,23 @@ function AdminContactSettings({onNavigate}:{onNavigate:Props['onNavigate']}){
 
 function SeoMetadataPreview({initialTitle,initialDescription}:{initialTitle:string;initialDescription:string}){
  const [title,setTitle]=useState(initialTitle),[description,setDescription]=useState(initialDescription);
+ const [importError,setImportError]=useState('');
+ const importDraft=async(file:File)=>{
+  setImportError('');
+  try{
+   if(file.size>16384)throw Error('Draft file exceeds 16 KB.');
+   const draft=JSON.parse(await file.text());
+   if(!draft||draft.schemaVersion!==1||draft.route!=='/'||typeof draft.title!=='string'||typeof draft.description!=='string'||!draft.title.trim()||!draft.description.trim()||draft.title.length>200||draft.description.length>500)throw Error('Invalid homepage SEO draft.');
+   setTitle(draft.title);setDescription(draft.description);
+  }catch(e){setImportError(e instanceof Error?e.message:'Unable to import draft.');}
+ };
+
  return <section className="my-3 space-y-3 rounded-xl border border-violet-200 bg-white p-3">
  <h4 className="font-bold text-violet-950">SEO Metadata Draft Preview</h4><p className="text-xs text-slate-600">Local editing only. Nothing is saved or published. Search engines may display different text.</p>
  <label className="block text-sm font-semibold">Page title<input className="mt-1 block w-full rounded border p-2" value={title} maxLength={200} onChange={e=>setTitle(e.target.value)}/><span className="text-xs font-normal">{title.length} characters · suggested 50–60</span></label>
  <label className="block text-sm font-semibold">Meta description<textarea className="mt-1 block w-full rounded border p-2" rows={3} maxLength={500} value={description} onChange={e=>setDescription(e.target.value)}/><span className="text-xs font-normal">{description.length} characters · suggested 140–160</span></label>
  <div className="rounded-lg border bg-white p-3 break-words"><p className="text-xs text-slate-600">https://krishansir.online/</p><p className="text-lg font-medium text-blue-800">{title||'Page title'}</p><p className="text-sm text-slate-700">{description||'Meta description'}</p></div>
- <div className="flex flex-wrap gap-2"><button type="button" className={action} onClick={()=>{setTitle(initialTitle);setDescription(initialDescription);}}>Reset to live metadata</button><button type="button" className={action} disabled={!title.trim()||!description.trim()} onClick={()=>{const blob=new Blob([JSON.stringify({schemaVersion:1,route:'/',title:title.trim(),description:description.trim()},null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ksol-homepage-seo-draft.json';document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);}}>Export SEO draft</button></div><p className="text-xs text-slate-600">Export is a local draft file for review; it does not change the live website.</p>
+ <div className="flex flex-wrap gap-2"><button type="button" className={action} onClick={()=>{setTitle(initialTitle);setDescription(initialDescription);}}>Reset to live metadata</button><button type="button" className={action} disabled={!title.trim()||!description.trim()} onClick={()=>{const blob=new Blob([JSON.stringify({schemaVersion:1,route:'/',title:title.trim(),description:description.trim()},null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ksol-homepage-seo-draft.json';document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);}}>Export SEO draft</button></div><label className="block text-sm font-semibold">Import SEO draft<input type="file" accept=".json,application/json" className="mt-1 block max-w-full text-xs" onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void importDraft(file);}}/></label>{importError&&<p role="alert" className="text-xs text-red-800">{importError}</p>}<p className="text-xs text-slate-600">Export is a local draft file for review; it does not change the live website.</p>
  </section>;
 }
 function AdminSeoInspection(){
