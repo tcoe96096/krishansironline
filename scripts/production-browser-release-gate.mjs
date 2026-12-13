@@ -58,6 +58,10 @@ try{
     if(artifact&&r.id==='home')await page.locator('#home-competitive-heading').waitFor({state:'visible',timeout:15000});
     // Allow asynchronous render/effects to surface errors before accepting.
     await page.waitForTimeout(1400);
+    if(r.id==='home'){
+     const logo=page.locator('header a[aria-label="Krishan Sir home"] img').first();
+     assert.equal(await logo.evaluate(async img=>{await img.decode();return new URL(img.currentSrc).pathname.endsWith('/images/ksol-round.png') && img.naturalWidth===256;}),true,'Round purple header logo missing');
+    }
     if(r.id==='home' && width>=1024){
      await page.evaluate(async()=>{
       const manifestURL=document.querySelector('link[rel="manifest"]').href;

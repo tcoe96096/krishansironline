@@ -37,6 +37,24 @@
       "sizes": "64x64",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "images/ksol-round-16.png",
+      "sizes": "16x16",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/ksol-round-24.png",
+      "sizes": "24x24",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/ksol-round-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

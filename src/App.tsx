@@ -933,7 +933,7 @@ const MainApp: React.FC = () => {
       {activePage !== 'admin' && activePage !== 'adminPreview' && <Header
         publishedHeader={publishedConfig?.header??null}
         activeSection={activePage}
-        siteLogo={siteLogo}
+        siteLogo={import.meta.env.BASE_URL+'images/ksol-round.png'}
         examCatalog={publicExams.catalog}
         onNavigate={navigateTo}
         onOpenSearch={() => setIsSearchOpen(true)}
