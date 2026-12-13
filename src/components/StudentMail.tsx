@@ -85,7 +85,7 @@ export function MailAdmin(){
  {p&&<div className="grid gap-3 sm:grid-cols-2">
  <p className="col-span-full">Last 24h • Reserved {p.used} / {p.cap} · Provider accepted {p.accepted} · Failed {p.failed}</p>
  {['signup','recovery'].map(k=><label key={k}><input type="checkbox" checked={p[k]} onChange={e=>set({...p,[k]:e.target.checked})}/> {k==='signup'?'Email registration':'Forgot password'}</label>)}
- {Object.entries({max_sends:['Per email / 24h',1,3],minutes:['Validity (min)',1,10],cooldown:['Resend (sec)',60,300],cap:['Site limit / 24h',1,300]}).map(([k,[title,min,max]])=><label key={k}>{title} ({min}–{max})<input type="number" className={field} min={min} max={max} value={p[k]} onChange={e=>set({...p,[k]:Number(e.target.value)})}/></label>)}
+ {Object.entries({max_sends:['Per email / 24h',1,5],minutes:['Validity (min)',1,10],cooldown:['Resend (sec)',60,300],cap:['Site limit / 24h',1,300]}).map(([k,[title,min,max]])=><label key={k}>{title} ({min}–{max})<input type="number" className={field} min={min} max={max} value={p[k]} onChange={e=>set({...p,[k]:Number(e.target.value)})}/></label>)}
  <button type="button" className={button} disabled={busy} onClick={()=>load(true)}>Save limits</button>
  <button type="button" disabled={busy} onClick={()=>load()}>Reload</button>
  </div>}</details>
