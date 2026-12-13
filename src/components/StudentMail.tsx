@@ -71,6 +71,53 @@ export function MailAdmin(){
  const [status,setStatus]=useState<any>(null)
  const [deviceBusy,setDeviceBusy]=useState(false),[deviceMessage,setDeviceMessage]=useState('')
  const deviceSupported=typeof window!=='undefined'&&window.isSecureContext&&'serviceWorker' in navigator&&'Notification' in window
+ const pushKey=String(import.meta.env.VITE_KSOL_ADMIN_PUSH_PUBLIC_KEY??'').trim()
+ const pushReady=deviceSupported&&'PushManager' in window&&/^[A-Za-z0-9_-]{87}$/.test(pushKey)
+ async function managePush(enable:boolean){
+  if(!deviceSupported||deviceBusy||enable&&!pushReady)return
+  setDeviceBusy(true);setDeviceMessage('')
+  try{
+   const db=requireSupabase()
+   const {data:admin,error:adminError}=await db.rpc('is_admin')
+   if(adminError||admin!==true)throw Error('Admin access required')
+   const scope='/admin/',script='/admin/ksol-otp-sw.js'
+   const existing=await navigator.serviceWorker.getRegistration(scope)
+   if(existing&&(existing.active||existing.waiting||existing.installing)&&!(existing.active||existing.waiting||existing.installing)?.scriptURL.endsWith(script))throw Error('Different admin service worker')
+   if(!enable){
+    const subscription=await existing?.pushManager.getSubscription()
+    if(subscription){
+     const {error}=await db.from('ksol_admin_push_devices').delete().eq('endpoint',subscription.endpoint)
+     if(error)throw error
+     if(!await subscription.unsubscribe())throw Error('Browser unsubscribe failed')
+    }
+    setDeviceMessage('Background alerts disabled for this browser.');return
+   }
+   if(Notification.permission!=='granted'){setDeviceMessage('Use Test device notification first to grant browser permission.');return}
+   const registration=await navigator.serviceWorker.register(script,{scope})
+   if(!registration.active){setDeviceMessage('Notification worker installing. Try again once the local notification test works.');return}
+   let subscription=await registration.pushManager.getSubscription()
+   let created=false
+   if(!subscription){
+    const key=Uint8Array.from(atob(pushKey.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))
+    if(key.length!==65||key[0]!==4)throw Error('Invalid push key')
+    subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
+    created=true
+   }
+   try{
+    const j=subscription.toJSON()
+    const p256dh=j.keys?.p256dh,authKey=j.keys?.auth
+    if(!p256dh||!authKey)throw Error('Missing subscription keys')
+    const {data:rows,error:readError}=await db.from('ksol_admin_push_devices').select('endpoint').eq('endpoint',subscription.endpoint).limit(1)
+    if(readError)throw readError
+    if(!rows?.length){
+     const {error}=await db.from('ksol_admin_push_devices').insert({endpoint:subscription.endpoint,p256dh:p256dh.replace(/=+$/,''),auth_key:authKey.replace(/=+$/,'')})
+     if(error)throw error
+    }
+   }catch(error){if(created)await subscription.unsubscribe().catch(()=>false);throw error}
+   setDeviceMessage('Device registered. Background delivery requires the server sender to be configured and verified.')
+  }catch{setDeviceMessage('Unable to change device registration. Check admin access, browser support and configuration.')}
+  finally{setDeviceBusy(false)}
+ }
  async function testDeviceNotification(){
   if(!deviceSupported||deviceBusy)return
   setDeviceBusy(true);setDeviceMessage('')
@@ -142,7 +189,7 @@ export function MailAdmin(){
  <p className="text-xs text-slate-600">Pending / other: {pending}. Provider acceptance is not proof of inbox delivery. No student email, OTP, or password is shown.</p>
  </>}
  <div className="flex flex-wrap gap-2"><a className="text-indigo-800 underline" href="https://supabase.com/dashboard/project/vsqwlkqqsxcehvdsdbna/functions" target="_blank" rel="noreferrer">Edge Function logs</a><a className="text-indigo-800 underline" href="https://app.brevo.com/" target="_blank" rel="noreferrer">Brevo dashboard</a></div>
- <section className="rounded-lg border border-indigo-100 p-3 space-y-2"><h4 className="font-semibold">Device notifications</h4><p className="text-xs text-slate-600">Browser notification test only. Background delivery is not active until the secure push sender and device subscription are connected.</p><button type="button" className={button} disabled={!deviceSupported||deviceBusy} onClick={()=>void testDeviceNotification()}>{deviceBusy?'Testing…':'Test device notification'}</button>{!deviceSupported&&<p className="text-xs text-slate-600">This browser does not support the required notification features.</p>}{deviceMessage&&<p role="status" className="text-xs">{deviceMessage}</p>}</section>
+ <section className="rounded-lg border border-indigo-100 p-3 space-y-2"><h4 className="font-semibold">Device notifications</h4><p className="text-xs text-slate-600">Local notification test and optional browser registration. Server delivery must be configured and verified separately.</p><button type="button" className={button} disabled={!deviceSupported||deviceBusy} onClick={()=>void testDeviceNotification()}>{deviceBusy?'Testing…':'Test device notification'}</button><div className="flex flex-wrap gap-2"><button type="button" className={button} disabled={!pushReady||deviceBusy} onClick={()=>void managePush(true)}>Register this device</button><button type="button" className="rounded-lg border border-slate-300 px-3 py-2 text-sm disabled:opacity-50" disabled={!deviceSupported||deviceBusy} onClick={()=>void managePush(false)}>Disable device alerts</button></div>{!pushReady&&<p className="text-xs text-slate-600">Background registration unavailable: browser support or public push configuration missing.</p>}{!deviceSupported&&<p className="text-xs text-slate-600">This browser does not support the required notification features.</p>}{deviceMessage&&<p role="status" className="text-xs">{deviceMessage}</p>}</section>
  <p role="status">{msg}</p>
  {p&&<div className="grid gap-3 sm:grid-cols-2">
  {['signup','recovery'].map(k=><label key={k}><input type="checkbox" checked={p[k]} onChange={e=>set({...p,[k]:e.target.checked})}/> {k==='signup'?'Email registration':'Forgot password'}</label>)}
