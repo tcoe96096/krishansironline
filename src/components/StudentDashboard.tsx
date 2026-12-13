@@ -93,6 +93,11 @@ function DailyPlan({ownerId,day,en,cloudEnabled}:{ownerId:string;day:string;en:b
  }
  const [cloudPlan,setCloudPlan]=useState<CloudPlan|null>(null);
  const [cloudReady,setCloudReady]=useState(false);
+ // Auto-sync only after the local plan and a confirmed cloud revision agree.
+ const [cloudBaseline,setCloudBaseline]=useState<string|null>(null);
+ const planFingerprint=(value:PlannerState)=>JSON.stringify([value.goal,value.minutes,[...value.done].sort()]);
+ const cloudFingerprint=(value:CloudPlan)=>JSON.stringify([value.goal_minutes,value.completed_minutes,[...value.completed_tasks].sort()]);
+ const localFingerprint=planFingerprint(plan);
  const [cloudBusy,setCloudBusy]=useState(false);
  const [cloudNotice,setCloudNotice]=useState<'none'|'error'|'conflict'|'saved'>('none');
  const cloudLock=useRef(false);
@@ -112,26 +117,41 @@ function DailyPlan({ownerId,day,en,cloudEnabled}:{ownerId:string;day:string;en:b
    if(action==='read'){
     const result=await db.from('student_daily_study_plans').select('goal_minutes,completed_minutes,completed_tasks,revision').eq('student_id',ownerId).eq('study_date',date).maybeSingle();
     if(result.error)throw result.error;
-    if(active()){setCloudPlan(result.data as CloudPlan|null);setCloudReady(true);}
+    if(active()){
+     const remote=result.data as CloudPlan|null;
+     setCloudPlan(remote);setCloudReady(true);
+     const fingerprint=remote?cloudFingerprint(remote):null;
+     setCloudBaseline(fingerprint===planFingerprint(planRef.current)?fingerprint:null);
+    }
    }else{
     const local=planRef.current;
     const payload={goal_minutes:local.goal,completed_minutes:local.minutes,completed_tasks:local.done,revision:crypto.randomUUID()};
     const result=cloudPlan?await db.from('student_daily_study_plans').update(payload).eq('student_id',ownerId).eq('study_date',date).eq('revision',cloudPlan.revision).select('goal_minutes,completed_minutes,completed_tasks,revision').maybeSingle():await db.from('student_daily_study_plans').insert({student_id:ownerId,study_date:date,...payload}).select('goal_minutes,completed_minutes,completed_tasks,revision').maybeSingle();
     if(!active())return;
-    if(result.error?.code==='23505'||(!result.error&&!result.data)){setCloudReady(false);setCloudNotice('conflict');return;}
+    if(result.error?.code==='23505'||(!result.error&&!result.data)){setCloudReady(false);setCloudBaseline(null);setCloudNotice('conflict');return;}
     if(result.error)throw result.error;
     if(result.data?.revision!==payload.revision)throw Error('Save unconfirmed');
-    setCloudPlan(result.data as CloudPlan);setCloudReady(true);setCloudNotice('saved');
+    setCloudPlan(result.data as CloudPlan);setCloudReady(true);setCloudBaseline(cloudFingerprint(result.data as CloudPlan));setCloudNotice('saved');
    }
-  }catch{if(active()){setCloudReady(false);setCloudNotice('error');}}
+  }catch{if(active()){setCloudReady(false);setCloudBaseline(null);setCloudNotice('error');}}
   finally{if(cloudGeneration.current===generation){cloudLock.current=false;if(active())setCloudBusy(false);}}
  }
  useEffect(()=>{
-  cloudGeneration.current++;cloudLock.current=false;cloudActive.current=cloudEnabled;setCloudReady(false);setCloudPlan(null);setCloudBusy(false);setCloudNotice('none');
+  cloudGeneration.current++;cloudLock.current=false;cloudActive.current=cloudEnabled;setCloudReady(false);setCloudBaseline(null);setCloudPlan(null);setCloudBusy(false);setCloudNotice('none');
   if(cloudEnabled)void syncCloud('read');
   return()=>{cloudActive.current=false;cloudGeneration.current++;cloudLock.current=false;};
  },[ownerId,day,cloudEnabled]);
- const cloudMatches=!!cloudPlan&&cloudPlan.goal_minutes===plan.goal&&cloudPlan.completed_minutes===plan.minutes&&[...cloudPlan.completed_tasks].sort().join(',')===[...plan.done].sort().join(',');
+ const cloudMatches=!!cloudPlan&&cloudFingerprint(cloudPlan)===localFingerprint;
+ useEffect(()=>{
+  if(cloudEnabled&&cloudReady&&!cloudBusy&&cloudMatches&&cloudPlan)setCloudBaseline(cloudFingerprint(cloudPlan));
+ },[cloudEnabled,cloudReady,cloudBusy,cloudMatches,cloudPlan]);
+ useEffect(()=>{
+  // Debounce only real changes to a previously matched snapshot. A conflict or
+  // uncertain write clears the baseline and requires explicit reconciliation.
+  if(!cloudEnabled||!cloudReady||cloudBusy||!cloudPlan||cloudBaseline===null||cloudMatches||cloudBaseline!==cloudFingerprint(cloudPlan)||cloudBaseline===localFingerprint)return;
+  const timer=window.setTimeout(()=>{if(planFingerprint(planRef.current)===localFingerprint)void syncCloud('write');},900);
+  return()=>window.clearTimeout(timer);
+ },[cloudEnabled,cloudReady,cloudBusy,cloudPlan,cloudBaseline,cloudMatches,localFingerprint]);
  const focus=plan.focus;
  const remaining=focus?focusRemaining(focus,now):focusDuration*60;
  const complete=!!focus&&remaining===0;
@@ -182,10 +202,10 @@ function DailyPlan({ownerId,day,en,cloudEnabled}:{ownerId:string;day:string;en:b
    <p className="text-[11px] text-slate-500">{tr('This timer uses elapsed wall-clock time, including while this tab is hidden. It does not verify active study. Confirm completed sessions to add minutes; only today’s sessions can be added.','यह टाइमर टैब छिपा होने पर भी बीता समय मापता है; वास्तविक पढ़ाई का सत्यापन नहीं करता। पूरे सत्र के मिनट स्वयं पुष्टि करके जोड़ें; केवल आज का सत्र जोड़ा जा सकता है।')}</p>
   </div>
   {cloudEnabled&&<div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3"><h4 className="text-sm font-extrabold text-slate-900">{tr('Daily plan cloud sync','दैनिक योजना क्लाउड सिंक')}</h4>
-   <p role="status" className="text-xs text-slate-600">{cloudBusy?tr('Connecting to cloud…','क्लाउड से जुड़ रहे हैं…'):cloudNotice==='conflict'?tr('Another device changed the cloud plan. Refresh before saving. Your local plan is unchanged.','दूसरे डिवाइस से क्लाउड योजना बदली है। सेव करने से पहले रिफ्रेश करें। स्थानीय योजना सुरक्षित है।'):cloudNotice==='error'?tr('Cloud operation unconfirmed. Refresh and retry.','क्लाउड कार्य की पुष्टि नहीं हुई। रिफ्रेश करके दोबारा प्रयास करें।'):cloudMatches?tr('Local and cloud plans match.','स्थानीय और क्लाउड योजना समान हैं।'):cloudNotice==='saved'?tr('Cloud snapshot saved; local changes may be newer.','क्लाउड में सेव हुआ; स्थानीय बदलाव नए हो सकते हैं।'):cloudReady&&!cloudPlan?tr('No cloud plan for today. Save your local plan.','आज की क्लाउड योजना नहीं है। स्थानीय योजना सेव करें।'):cloudReady?tr('Local and cloud plans differ. Choose which version to keep.','स्थानीय और क्लाउड योजना अलग हैं। चुनें किसे रखना है।'):tr('Refresh to check cloud plan.','क्लाउड योजना देखने के लिए रिफ्रेश करें।')}</p>
+   <p role="status" className="text-xs text-slate-600">{cloudBusy?tr('Connecting to cloud…','क्लाउड से जुड़ रहे हैं…'):cloudNotice==='conflict'?tr('Another device changed the cloud plan. Refresh before saving. Your local plan is unchanged.','दूसरे डिवाइस से क्लाउड योजना बदली है। सेव करने से पहले रिफ्रेश करें। स्थानीय योजना सुरक्षित है।'):cloudNotice==='error'?tr('Cloud operation unconfirmed. Refresh and retry.','क्लाउड कार्य की पुष्टि नहीं हुई। रिफ्रेश करके दोबारा प्रयास करें।'):cloudMatches?tr('Local and cloud plans match. Auto-sync is active.','स्थानीय और क्लाउड योजना समान हैं। ऑटो सिंक सक्रिय है।'):cloudNotice==='saved'?tr('Cloud snapshot saved; local changes may be newer.','क्लाउड में सेव हुआ; स्थानीय बदलाव नए हो सकते हैं।'):cloudReady&&!cloudPlan?tr('No cloud plan for today. Save your local plan.','आज की क्लाउड योजना नहीं है। स्थानीय योजना सेव करें।'):cloudReady&&cloudBaseline!==null?tr('Local changes will sync automatically.','स्थानीय बदलाव स्वतः सिंक होंगे।'):cloudReady?tr('Local and cloud plans differ. Choose which version to keep.','स्थानीय और क्लाउड योजना अलग हैं। चुनें किसे रखना है।'):tr('Refresh to check cloud plan.','क्लाउड योजना देखने के लिए रिफ्रेश करें।')}</p>
    {cloudReady&&cloudPlan&&<p className="text-xs font-semibold text-slate-700">{tr('Cloud','क्लाउड')}: {cloudPlan.completed_minutes}/{cloudPlan.goal_minutes} {tr('min','मिनट')} · {cloudPlan.completed_tasks.length}/3 {tr('tasks','कार्य')}</p>}
    <div className="flex flex-wrap gap-2"><button type="button" disabled={cloudBusy} onClick={()=>void syncCloud('read')} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold disabled:opacity-50">{tr('Refresh cloud','क्लाउड रिफ्रेश')}</button><button type="button" disabled={cloudBusy||!cloudReady||cloudMatches} onClick={()=>void syncCloud('write')} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{tr('Save this device’s plan to cloud','इस डिवाइस की योजना क्लाउड में सेव करें')}</button>{cloudReady&&cloudPlan&&!cloudMatches&&<button type="button" disabled={cloudBusy} onClick={()=>save(current=>({...current,goal:cloudPlan.goal_minutes,minutes:cloudPlan.completed_minutes,done:[...new Set(cloudPlan.completed_tasks)]}))} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold">{tr('Use cloud plan on this device','इस डिवाइस पर क्लाउड योजना अपनाएँ')}</button>}</div>
-   <p className="text-[11px] text-slate-500">{tr('Only daily goal, self-reported minutes and checklist sync. Running focus timers remain local. Save or restore explicitly to avoid overwriting a different plan.','केवल दैनिक लक्ष्य, स्वयं दर्ज मिनट और चेकलिस्ट सिंक होते हैं। चल रहा टाइमर स्थानीय रहता है। अलग योजना मिटने से बचाने के लिए स्वयं सेव या रिस्टोर चुनें।')}</p>
+   <p className="text-[11px] text-slate-500">{tr('Daily goal, self-reported minutes and checklist sync automatically after a matching cloud snapshot is confirmed. Running focus timers remain local. Conflicts require an explicit choice.','क्लाउड और स्थानीय योजना समान होने की पुष्टि के बाद दैनिक लक्ष्य, स्वयं दर्ज मिनट और चेकलिस्ट स्वतः सिंक होंगे। चल रहा टाइमर स्थानीय रहेगा। अलग योजना मिलने पर स्वयं विकल्प चुनें।')}</p>
   </div>}
   {storageError&&<p role="alert" className="text-xs text-rose-700">{tr('Browser storage is unavailable. Changes are temporary.','ब्राउज़र स्टोरेज उपलब्ध नहीं है। बदलाव अस्थायी हैं।')}</p>}
   <p className="text-[11px] text-slate-500">{tr('Saved on this browser for your account and today’s date. Use cloud sync above to share the daily plan.','यह योजना इस ब्राउज़र में आपके खाते और आज की तारीख के अनुसार सेव होती है। दूसरे डिवाइस के लिए ऊपर क्लाउड सिंक चुनें।')}</p>
