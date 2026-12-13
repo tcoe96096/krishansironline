@@ -34,7 +34,28 @@ internal data class HomeNotice(val id: String, val title: String, val titleHi: S
 
 internal data class HomePoster(val id: String, val title: String, val image: String, val href: String?)
 internal data class HomePosterFeed(val posters: List<HomePoster>, val autoPlay: Boolean, val seconds: Int)
-internal data class HomeHeadline(val id: String, val title: String, val date: String, val source: String, val imageUrl: String? = null)
+internal data class HomeHeadline(val id: String, val title: String, val date: String, val source: String, val imageUrl: String? = null, val titleHi: String? = null) {
+    fun localizedTitle(language: String) = if (language == "hi") titleHi ?: title else title
+}
+
+internal suspend fun loadPublicHeadlines(client: HttpClient): List<HomeHeadline>? = try {
+    val response = client.get("https://krishansir.online/current-affairs-highlights.json")
+    check(response.status.isSuccess())
+    val bytes = response.bodyAsChannel().readRemaining(2000001L).readByteArray()
+    check(bytes.size <= 2000000)
+    val raw = bytes.decodeToString(throwOnInvalidSequence = true)
+    fun JsonObject.text(key: String) = (this[key] as? JsonPrimitive)?.takeIf { it.isString }
+        ?.contentOrNull?.trim()?.takeIf { it.isNotBlank() && it.length <= 1000 }
+    val rows = Json.parseToJsonElement(raw).jsonObject["items"]!!.jsonArray
+    rows.asSequence().mapNotNull { entry ->
+        val row = entry as? JsonObject ?: return@mapNotNull null
+        val title = row["title"] as? JsonObject ?: return@mapNotNull null
+        HomeHeadline(row.text("id") ?: return@mapNotNull null, title.text("en") ?: title.text("hi") ?: return@mapNotNull null,
+            row.text("date")?.takeIf(::validNewsDate) ?: return@mapNotNull null, row.text("source") ?: "",
+            safeHeadlinePhoto((row["imageUrl"] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull), title.text("hi"))
+    }.distinctBy { it.id }.take(10).toList()
+} catch(e: CancellationException) { throw e }
+  catch(_: Exception) { null }
 
 private val headlinePhotoHosts = setOf("pib.gov.in", "www.pib.gov.in", "static.pib.gov.in",
     "newsonair.gov.in", "www.newsonair.gov.in", "rbi.org.in", "www.rbi.org.in",
@@ -277,21 +298,7 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
       catch(_: Exception) { null }
 
     /** Use the same public daily headlines as the website; never send project credentials here. */
-    suspend fun homeHeadlines(): List<HomeHeadline>? = try {
-        val response = client.get("https://krishansir.online/current-affairs-highlights.json")
-        check(response.status.isSuccess())
-        val raw = response.bodyAsText()
-        check(raw.length <= 2000000)
-        val rows = Json.parseToJsonElement(raw).jsonObject["items"]!!.jsonArray
-        rows.asSequence().mapNotNull { entry ->
-            val row = entry as? JsonObject ?: return@mapNotNull null
-            val title = row["title"] as? JsonObject ?: return@mapNotNull null
-            HomeHeadline(row.text("id") ?: return@mapNotNull null, title.text("en") ?: title.text("hi") ?: return@mapNotNull null,
-                row.text("date") ?: return@mapNotNull null, row.text("source") ?: "",
-                safeHeadlinePhoto((row["imageUrl"] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull))
-        }.distinctBy { it.id }.take(10).toList()
-    } catch(e: CancellationException) { throw e }
-      catch(_: Exception) { null }
+    suspend fun homeHeadlines(): List<HomeHeadline>? = loadPublicHeadlines(client)
 
     /** Public editorial images only. No redirects, credentials, disk storage or unbounded download. */
     suspend fun headlinePhoto(item: HomeHeadline): ByteArray? = try {

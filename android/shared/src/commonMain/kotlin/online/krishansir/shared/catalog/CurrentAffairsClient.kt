@@ -15,7 +15,17 @@ internal data class NewsArticle(val id: String, val date: String, val category: 
     val titles: Map<String,String>, val summaries: Map<String,String>, val sourceLinks: Map<String,String>,
     val automatic: Boolean)
 
-/** Proposed public feed is not live. No authenticated credentials or persistent cache. */
+internal fun validNewsDate(value: String): Boolean {
+    if (!Regex("^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$").matches(value)) return false
+    val y = value.substring(0,4).toInt()
+    val m = value.substring(5,7).toInt()
+    val d = value.substring(8,10).toInt()
+    val leap = y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)
+    val days = when(m) { 2 -> if(leap) 29 else 28; 4,6,9,11 -> 30; else -> 31 }
+    return y in 2000..9999 && d <= days
+}
+
+/** Public requests only, without student credentials. */
 internal class CurrentAffairsClient(engine: HttpClientEngine? = null) {
     private val root = "https://krishansir.online/mobile-data/current-affairs/"
     private val monthPattern = Regex("^\\d{4}-(0[1-9]|1[0-2])$")
@@ -32,15 +42,6 @@ internal class CurrentAffairsClient(engine: HttpClientEngine? = null) {
         (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull
             ?.takeIf { it.isNotBlank() && it.length <= max } ?: error("Invalid news field")
     private fun JsonObject.number(key: String): Int = this[key]?.jsonPrimitive?.intOrNull ?: error("Invalid number")
-    private fun validDate(value: String): Boolean {
-        if (!Regex("^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$").matches(value)) return false
-        val y = value.substring(0,4).toInt()
-        val m = value.substring(5,7).toInt()
-        val d = value.substring(8,10).toInt()
-        val leap = y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)
-        val days = when(m) { 2 -> if(leap) 29 else 28; 4,6,9,11 -> 30; else -> 31 }
-        return y in 2000..9999 && d <= days
-    }
     private fun previousYear(value: String): String {
         val year = value.substring(0,4).toInt()-1
         val suffix = value.substring(4)
@@ -55,11 +56,13 @@ internal class CurrentAffairsClient(engine: HttpClientEngine? = null) {
         check(value.number("schemaVersion") == 1)
         return value
     }
+    suspend fun headlines(): List<HomeHeadline>? = loadPublicHeadlines(client)
+
     suspend fun index(): NewsIndex? = try {
         val value = fetch("index.json", 65536)
         val asOf = value.text("asOf",10)
         val start = value.text("retentionStart",10)
-        check(validDate(asOf) && validDate(start) && start == previousYear(asOf))
+        check(validNewsDate(asOf) && validNewsDate(start) && start == previousYear(asOf))
         val entries = value["months"]!!.jsonArray
         check(entries.size in 1..13)
         val months = entries.map { element ->
@@ -85,7 +88,7 @@ internal class CurrentAffairsClient(engine: HttpClientEngine? = null) {
         val articles = rows.map { element ->
             val row = element.jsonObject
             val date = row.text("date",10)
-            check(validDate(date) && date.startsWith(month + "-") && date in index.retentionStart..index.asOf)
+            check(validNewsDate(date) && date.startsWith(month + "-") && date in index.retentionStart..index.asOf)
             val langs = row["languages"]!!.jsonArray.map { it.jsonPrimitive.content }
             check(langs.isNotEmpty() && langs.size <= 2 && langs.distinct().size == langs.size && langs.all { it in setOf("en","hi") })
             fun localized(field: String, max: Int) = langs.associateWith { row[field]!!.jsonObject.text(it,max) }

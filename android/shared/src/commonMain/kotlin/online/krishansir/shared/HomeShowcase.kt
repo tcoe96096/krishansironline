@@ -272,6 +272,7 @@ internal fun HomeLatestTests(catalog: PublicCatalogClient?, openTests: () -> Uni
 @Composable
 private fun HomeNewsPager(news: List<HomeHeadline>, catalog: PublicCatalogClient, stale: Boolean, reading: Boolean, openNews: (HomeHeadline) -> Unit) {
     if (news.isEmpty()) return
+    val newsLanguage by LocalKsolLanguage.current
     val pager = rememberPagerState(pageCount = { news.size })
     val scope = rememberCoroutineScope()
     var playing by remember { mutableStateOf(true) }
@@ -307,7 +308,7 @@ private fun HomeNewsPager(news: List<HomeHeadline>, catalog: PublicCatalogClient
                 Box(Modifier.fillMaxSize().clickable(role = Role.Button, onClickLabel = "Read this headline", onClick = { openNews(item) })) {
                     val photo = image
                     if (photo != null) {
-                        Image(photo, item.title, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                        Image(photo, item.localizedTitle(newsLanguage), Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                     }
                     val shade = if (photo != null) listOf(Color.Transparent, Color(0xC91A1227), Color(0xED1A1227))
                         else listOf(Color.Transparent, Color(0xE64C117E), Color(0xFF35104F))
@@ -317,7 +318,7 @@ private fun HomeNewsPager(news: List<HomeHeadline>, catalog: PublicCatalogClient
                         verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(item.date + " · " + item.source, color = Color(0xFFFFDCC8),
                             style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(item.title, color = Color.White, style = MaterialTheme.typography.titleMedium,
+                        Text(item.localizedTitle(newsLanguage), color = Color.White, style = MaterialTheme.typography.titleMedium,
                             maxLines = 4, overflow = TextOverflow.Ellipsis)
                         Text("Read more ›", color = Color(0xFFFFDCC8), style = MaterialTheme.typography.labelMedium)
                     }
@@ -346,7 +347,8 @@ private fun HeadlineDetail(headline: HomeHeadline, api: CurrentAffairsClient?, c
     var article by remember(headline.id, headline.date) { mutableStateOf<NewsArticle?>(null) }
     var loading by remember(headline.id, headline.date) { mutableStateOf(true) }
     var retry by remember { mutableStateOf(0) }
-    var language by remember(headline.id) { mutableStateOf("en") }
+    val preferred by LocalKsolLanguage.current
+    var language by remember(headline.id) { mutableStateOf(preferred) }
     LaunchedEffect(headline.id, headline.date, api, retry) {
         loading = true
         article = null
@@ -379,7 +381,7 @@ private fun HeadlineDetail(headline: HomeHeadline, api: CurrentAffairsClient?, c
                     verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(headline.date + " · " + headline.source, style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.secondary)
-                    Text(story?.titles?.get(language) ?: story?.titles?.values?.firstOrNull() ?: headline.title,
+                    Text(story?.titles?.get(language) ?: story?.titles?.values?.firstOrNull() ?: headline.localizedTitle(language),
                         style = MaterialTheme.typography.headlineSmall)
                     if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
                     else if (story != null) {
@@ -389,7 +391,7 @@ private fun HeadlineDetail(headline: HomeHeadline, api: CurrentAffairsClient?, c
                         Text(if (story.automatic) "Automated digest" else "Reviewed archive",
                             style = MaterialTheme.typography.labelSmall)
                     } else {
-                        Text("The matching archived summary is not available yet. The original headline is shown above.")
+                        Text(ksolText("The full summary is unavailable.", "पूरा सारांश उपलब्ध नहीं है।"))
                         TextButton(onClick = { retry++ }) { Text("Retry") }
                     }
                 }

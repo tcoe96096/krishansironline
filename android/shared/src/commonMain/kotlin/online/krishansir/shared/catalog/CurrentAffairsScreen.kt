@@ -97,6 +97,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
         else {
             Text(ksolText("Could not verify the current affairs archive.", "करेंट अफेयर्स की सूची सत्यापित नहीं हो सकी।"))
             OutlinedButton(onClick = { retry++ }) { Text(ksolText("Retry","फिर प्रयास करें")) }
+            if (period == "daily") HeadlineFallback(api, retry)
         }
         return
     }
@@ -160,6 +161,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
         CatalogResult.Unavailable -> {
             Text(ksolText("This month could not be verified.", "इस महीने की खबरें सत्यापित नहीं हो सकीं।"))
             OutlinedButton(onClick={retry++}) { Text(ksolText("Retry","फिर प्रयास करें")) }
+            if (period == "daily") HeadlineFallback(api, retry)
         }
         is CatalogResult.Loaded -> {
             val from = newsWindowStart(archive, period, result.items)
@@ -218,6 +220,43 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
                 TextButton(enabled=(page+1)*20<items.size,onClick={page++}) { Text("Next page") }
             }
             if(linkError) Text("Source link could not be opened.",color=MaterialTheme.colorScheme.error)
+        }
+    }
+}
+
+@Composable
+private fun HeadlineFallback(api: CurrentAffairsClient, retry: Int) {
+    var language by LocalKsolLanguage.current
+    var headlines by remember(api, retry) { mutableStateOf<List<HomeHeadline>?>(null) }
+    LaunchedEffect(api, retry) {
+        while (true) {
+            headlines = api.headlines().orEmpty()
+            delay(300000L)
+        }
+    }
+    val rows = headlines
+    if (rows == null) {
+        LinearProgressIndicator(Modifier.fillMaxWidth())
+        return
+    }
+    if (rows.isEmpty()) {
+        Text(ksolText("Headlines are also unavailable.", "मुख्य खबरें भी उपलब्ध नहीं हैं।"))
+        return
+    }
+    Text(ksolText("Home headlines", "होम की मुख्य खबरें"), style = MaterialTheme.typography.titleMedium)
+    Text(ksolText("Only headlines are available. Check the date on each item.",
+        "अभी केवल सुर्खियाँ उपलब्ध हैं। हर खबर की तारीख साथ दी गई है।"), style = MaterialTheme.typography.bodySmall)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FilterChip(language == "hi", { language = "hi" }, label = { Text("हिंदी") })
+        FilterChip(language == "en", { language = "en" }, label = { Text("English") })
+    }
+    rows.forEach { item ->
+        OutlinedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(listOf(item.date, item.source).filter { it.isNotBlank() }.joinToString(" · "),
+                    style = MaterialTheme.typography.labelSmall)
+                Text(item.localizedTitle(language), style = MaterialTheme.typography.titleMedium)
+            }
         }
     }
 }

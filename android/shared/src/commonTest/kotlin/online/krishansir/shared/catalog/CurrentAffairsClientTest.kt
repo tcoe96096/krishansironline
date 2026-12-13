@@ -35,6 +35,31 @@ class CurrentAffairsClientTest {
         assertEquals("2026-12-26", newsWindowStart(archive, "weekly", rows))
     }
 
+    @Test fun unavailableArchiveAllowsDatedPublicHeadlinesWithoutStudentHeaders() = runTest {
+        val api = CurrentAffairsClient(MockEngine { request ->
+            assertNull(request.headers["Authorization"])
+            assertNull(request.headers["apikey"])
+            when (request.url.encodedPath) {
+                "/mobile-data/current-affairs/index.json" -> respond("<html>offline</html>")
+                "/current-affairs-highlights.json" -> respond("""{"items":[
+                    {"id":"x","date":"2026-02-29","title":{"en":"Invalid"}},
+                    {"id":"a","date":"2026-12-12","title":{"en":"News","hi":"खबर"}},
+                    {"id":"a","date":"2026-12-12","title":{"en":"Duplicate"}},
+                    {"id":"b","date":"2026-12-11","title":{"en":"Original"}}
+                ]}""")
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            assertNull(api.index())
+            val items = assertNotNull(api.headlines())
+            assertEquals(listOf("a","b"), items.map { it.id })
+            assertEquals("खबर", items.first().localizedTitle("hi"))
+            assertEquals("News", items.first().localizedTitle("en"))
+            assertEquals("Original", items.last().localizedTitle("hi"))
+        } finally { api.close() }
+    }
+
     @Test fun rejectsRedirectFilename() = runTest {
         val client = CurrentAffairsClient(MockEngine {
             respond("""{"schemaVersion":1,"asOf":"2026-12-07","retentionStart":"2025-12-07","months":[{"month":"2026-12","file":"https://evil.example","count":1}]}""")
