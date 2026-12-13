@@ -28,6 +28,8 @@ Deno.serve(async(req)=>{
  if(!history.ok)return reply(502,{error:"Cannot read metadata history"});
  const entries=await history.json();if(!Array.isArray(entries))return reply(502,{error:"Unexpected history response"});
  const versions=entries.filter(x=>x.commit?.message==="Publish approved homepage SEO metadata").map(x=>({sha:x.sha,date:x.commit?.committer?.date,message:x.commit?.message}));
+ const baseline="f5bd4991709ef1021280da81977eb34e2d9bd15e";
+ if(!versions.some(x=>x.sha===baseline))versions.push({sha:baseline,date:"2026-12-13T05:53:00Z",message:"Initial SEO baseline"});
  if(body.action==="history")return reply(200,{versions});
  if(typeof body.sha!=="string"||!versions.some(x=>x.sha===body.sha))return reply(404,{error:"SEO version not found"});
  const historical=await fetch(endpoint+"?ref="+encodeURIComponent(body.sha),{headers,signal:AbortSignal.timeout(12000)});
