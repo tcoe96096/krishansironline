@@ -2,12 +2,23 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
-const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-
+// The HMAC secret must retain the exact old key bytes; it is NOT the new API key.
+const url = Deno.env.get('SUPABASE_URL')
+const apiKey = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}').default
+const hmacKey = Deno.env.get('KSOL_OTP_HMAC_KEY')
+if (!url || typeof apiKey !== 'string' || !apiKey.startsWith('sb_secret_') || !hmacKey) {
+  throw new Error('Email service configuration incomplete')
+}
 const db = createClient(
-  Deno.env.get('SUPABASE_URL')!,
-  key,
+  url,
+  apiKey,
   {
+    global: {fetch: (input, init) => {
+      const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined))
+      if (headers.get('Authorization') === 'Bearer ' + apiKey) headers.delete('Authorization')
+      headers.set('apikey', apiKey)
+      return fetch(input, {...init,headers})
+    }},
     auth: {
       persistSession: false,
       autoRefreshToken: false
@@ -38,7 +49,7 @@ const encode = (s: string) =>
 
 const mac = crypto.subtle.importKey(
   'raw',
-  encode(key),
+  encode(hmacKey),
   {
     name: 'HMAC',
     hash: 'SHA-256'
@@ -46,6 +57,27 @@ const mac = crypto.subtle.importKey(
   false,
   ['sign']
 )
+
+async function readBoundedJson(req: Request) {
+  const limit = 8192
+  const length = req.headers.get('content-length')
+  if (length !== null && (!/^\d+$/.test(length) || Number(length)>limit)) throw Error('Invalid request')
+  const reader = req.body?.getReader()
+  if (!reader) throw Error('Missing body')
+  const bytes = new Uint8Array(limit)
+  let total=0
+  try {
+    while (true) {
+      const {done,value}=await reader.read()
+      if(done)break
+      if(total+value.byteLength>limit){await reader.cancel();throw Error('Invalid request')}
+      bytes.set(value,total);total+=value.byteLength
+    }
+  } finally { reader.releaseLock() }
+  const value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,total)))
+  if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Invalid request')
+  return value
+}
 
 function generate() {
   let n: number
@@ -76,7 +108,7 @@ Deno.serve(async req => {
       return fail()
     }
 
-    const body = await req.json()
+    const body = await readBoundedJson(req)
 
     const from = Deno.env.get('KSOL_OTP_FROM')
     const api = Deno.env.get('BREVO_API_KEY')
@@ -290,10 +322,10 @@ Deno.serve(async req => {
         if (!unifiedEnabled ||
             !['school','competitive','higher','general'].includes(p.learner_type) ||
             !short(p.full_name,120,true) || !short(p.state,80,true) ||
-            !short(p.district,80,true) || /[0-9@/\u0000-\u001f\u007f]/.test(p.district) ||
+            !short(p.district,80,true) || /[@/\u0000-\u001f\u007f]/.test(p.district) ||
             !['guardian','adult_self'].includes(p.contact_kind) ||
-            p.guardian_authorized !== true || p.terms_accepted !== true ||
-            typeof p.whatsapp_consent !== 'boolean' ||
+            (p.contact_kind==='guardian' && p.guardian_authorized !== true) || p.terms_accepted !== true ||
+            (p.whatsapp_consent!==undefined && typeof p.whatsapp_consent !== 'boolean') ||
             (p.learner_type === 'school' && (!['6','7','8','9','10','11','12'].includes(p.student_class) || p.contact_kind !== 'guardian')) ||
             (p.learner_type !== 'school' && p.student_class != null) ||
             !short(p.school_name,160) || !short(p.roll_no,40) ||
@@ -302,10 +334,19 @@ Deno.serve(async req => {
             !Array.isArray(p.target_exams) || p.target_exams.length > 11 ||
             (p.learner_type === 'competitive' && !p.target_exams.length) ||
             p.target_exams.some((x:unknown)=>!short(x,120,true)) ||
-            new Set(p.target_exams).size !== p.target_exams.length) return fail()
+            new Set(p.target_exams.map((x:string)=>x.trim())).size !== p.target_exams.length) return fail()
       } else if (unifiedEnabled || !['6','7','8','9','10','11','12'].includes(p.student_class) ||
                  !short(p.full_name,200,true) || !short(p.school_name,200,true) ||
                  !short(p.roll_no,200,true)) return fail()
+    }
+
+    // Check category, state, exam targets and known conflicts before consuming OTP.
+    if (unified) {
+      const checkedProfile = {...p, target_exams:p.target_exams.map((x:string)=>x.trim()),
+        guardian_authorized:p.contact_kind==='guardian' ? p.guardian_authorized : false,
+        whatsapp_consent:p.whatsapp_consent===true}
+      const {data,error}=await db.rpc('ksol_validate_email_signup_v2',{v_data:checkedProfile})
+      if(error||data!==true)return fail()
     }
 
     // Verify OTP
@@ -356,7 +397,7 @@ Deno.serve(async req => {
         audience_type: p.learner_type==='school' ? 'school' : 'competitive',
         target_exams: p.target_exams.map((x:string)=>x.trim()),
         mobile_number: p.mobile_number, contact_kind: p.contact_kind,
-        guardian_authorized: true, terms_accepted: true, whatsapp_consent: p.whatsapp_consent
+        guardian_authorized: p.contact_kind==='guardian' && p.guardian_authorized===true, terms_accepted: true, whatsapp_consent: p.whatsapp_consent===true
       }
       for (const field of ['full_name','school_name','roll_no','education_board','course','institution_name','learning_interest','state','district','area_type','locality_name']) {
         metadata[field] = typeof p[field]==='string' ? p[field].trim() : null
