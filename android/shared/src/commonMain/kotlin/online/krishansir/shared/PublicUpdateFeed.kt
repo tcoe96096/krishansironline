@@ -2,10 +2,26 @@ package online.krishansir.shared
 
 import online.krishansir.shared.catalog.CatalogResult
 import kotlinx.coroutines.*
+import online.krishansir.shared.catalog.CurrentAffairsClient
+import online.krishansir.shared.catalog.NewsIndex
 
 /** Public catalogue only. No account or student token is opened by this job. */
 object PublicUpdateFeed {
-    val topics: Set<String> = setOf("tests", "study", "notices")
+    val defaultTopics: Set<String> = setOf("tests", "study", "notices")
+    val topics: Set<String> = defaultTopics + "current_affairs"
+
+    // asOf changes even on quiet days. Track the newest month's high-water count instead.
+    internal fun newsMarker(index: NewsIndex): String? =
+        index.months.maxByOrNull { it.month }?.let { it.month + ":" + it.count.toString().padStart(5, '0') }
+
+    fun newsAdvanced(marker: String, previous: String): Boolean =
+        previous.isNotEmpty() && marker > previous
+
+    private suspend fun newsSnapshot(): List<String>? {
+        val news = CurrentAffairsClient()
+        return try { news.index()?.let { newsMarker(it) }?.let { listOf(it) } }
+        finally { news.close() }
+    }
 
     fun valid(selection: Set<String>) = selection.isNotEmpty() && topics.containsAll(selection)
 
@@ -21,19 +37,20 @@ object PublicUpdateFeed {
         emptyMap()
     }
 
-    suspend fun load(selection: Set<String> = topics): Map<String,List<String>> {
+    suspend fun load(selection: Set<String> = defaultTopics): Map<String,List<String>> {
         if (!valid(selection)) return emptyMap()
-        val client = createPublicHomeCatalog() ?: return emptyMap()
+        val client = if (selection.any { it in defaultTopics }) createPublicHomeCatalog() else null
         return try {
             collectTopics(selection) { topic ->
                 when (topic) {
-                    "tests" -> (client.tests(limit = 25) as? CatalogResult.Loaded)?.items?.map { it.id }
-                    "study" -> (client.study(limit = 25) as? CatalogResult.Loaded)?.items?.map { it.id }
-                    "notices" -> (client.homeNotices() as? CatalogResult.Loaded)?.items?.map { it.id }
+                    "tests" -> (client?.tests(limit = 25) as? CatalogResult.Loaded)?.items?.map { it.id }
+                    "study" -> (client?.study(limit = 25) as? CatalogResult.Loaded)?.items?.map { it.id }
+                    "notices" -> (client?.homeNotices() as? CatalogResult.Loaded)?.items?.map { it.id }
+                    "current_affairs" -> newsSnapshot()
                     else -> null
                 }
             }
-        } finally { client.close() }
+        } finally { client?.close() }
     }
 
     // A missing key means a failed check. An empty list is a successful first baseline.

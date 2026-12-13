@@ -27,7 +27,7 @@ final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNot
     private let identifier = "online.krishansir.app.publicupdates"
     private let defaults = UserDefaults.standard
     private let center = UNUserNotificationCenter.current()
-    private let all: Set<String> = ["tests", "study", "notices"]
+    private let all: Set<String> = ["tests", "study", "notices", "current_affairs"]
     private var registered = false
     private var permitted = false
     private var pending = false
@@ -63,7 +63,7 @@ final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNot
     }
 
     func topics() -> Set<String> {
-        Set(defaults.stringArray(forKey: identifier + ".topics") ?? Array(all))
+        Set(defaults.stringArray(forKey: identifier + ".topics") ?? ["tests", "study", "notices"])
     }
     func selectTopics(next: Set<String>) -> Bool {
         guard !next.isEmpty, next.isSubset(of: all) else { return false }
@@ -152,9 +152,16 @@ final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNot
                               Set(feed.keys).isSubset(of: selected) else { finish(false); return }
                         var history = [String: [String]]()
                         var count = 0
+                        var newsChanged = false
                         for (topic, ids) in feed {
                             let key = self.identifier + "." + topic
                             let old = self.defaults.stringArray(forKey: key)
+                            if topic == "current_affairs", let marker = ids.first {
+                                let last = old?.first ?? ""
+                                newsChanged = PublicUpdateFeed.shared.newsAdvanced(marker: marker, previous: last)
+                                if marker > last { history[key] = [marker] }
+                                continue
+                            }
                             if let old = old { count += Set(ids).subtracting(old).count }
                             var seen = Set<String>()
                             history[key] = Array((ids + (old ?? [])).filter { seen.insert($0).inserted }.prefix(200))
@@ -168,11 +175,14 @@ final class IOSPushPreferenceStore: NSObject, PushPreferenceStore, BackgroundNot
                             }
                             finish(true)
                         }
-                        guard count > 0 else { save(); return }
+                        guard count > 0 || newsChanged else { save(); return }
                         let message = UNMutableNotificationContent()
                         message.title = "KSOL"
-                        message.body = Locale.preferredLanguages.first?.hasPrefix("hi") == true
-                            ? "नए सार्वजनिक अपडेट: \(count)" : "New public updates: \(count)"
+                        let hindi = Locale.preferredLanguages.first?.hasPrefix("hi") == true
+                        var parts = [String]()
+                        if count > 0 { parts.append(hindi ? "नए सार्वजनिक अपडेट: \(count)" : "New public updates: \(count)") }
+                        if newsChanged { parts.append(hindi ? "नए करेंट अफेयर्स" : "New current affairs") }
+                        message.body = parts.joined(separator: " · ")
                         message.sound = .default
                         self.center.add(UNNotificationRequest(identifier: self.identifier, content: message, trigger: nil)) { issue in
                             DispatchQueue.main.async {

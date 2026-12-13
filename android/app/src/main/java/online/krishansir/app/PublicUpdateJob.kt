@@ -28,7 +28,7 @@ class PublicUpdateJob : JobService() {
         }
         private const val TOPICS = "selectedTopics"
         fun selection(c: Context): Set<String> =
-            prefs(c).getStringSet(TOPICS, null)?.toSet() ?: PublicUpdateFeed.topics
+            prefs(c).getStringSet(TOPICS, null)?.toSet() ?: PublicUpdateFeed.defaultTopics
 
         fun select(c: Context, next: Set<String>): Boolean {
             if (!PublicUpdateFeed.valid(next)) return false
@@ -111,6 +111,15 @@ class PublicUpdateJob : JobService() {
                 val array = org.json.JSONArray(raw)
                 List(array.length()) { array.getString(it) }
             }.orEmpty()
+            if (key == "current_affairs") {
+                val marker = ids.singleOrNull() ?: continue
+                val last = seen.firstOrNull().orEmpty()
+                if (PublicUpdateFeed.newsAdvanced(marker, last)) {
+                    labels.add(if (hindi) "करेंट अफेयर्स" else "Current affairs")
+                }
+                if (marker > last) changes.putString(key, org.json.JSONArray(ids).toString())
+                continue
+            }
             val count = ids.distinct().count { it !in seen }
             if (previous != null && count > 0) {
                 val title = when(key) {

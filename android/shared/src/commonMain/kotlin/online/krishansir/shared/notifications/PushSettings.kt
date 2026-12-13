@@ -81,7 +81,8 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
                 val labels = mapOf(
                     "tests" to ksolText("Public tests", "सार्वजनिक टेस्ट"),
                     "study" to ksolText("Public study materials", "सार्वजनिक अध्ययन सामग्री"),
-                    "notices" to ksolText("Public announcements", "सार्वजनिक घोषणाएँ")
+                    "notices" to ksolText("Public announcements", "सार्वजनिक घोषणाएँ"),
+                    "current_affairs" to ksolText("Current affairs", "करेंट अफेयर्स")
                 )
                 for ((key, label) in labels) {
                     val checked = key in selected
@@ -111,7 +112,7 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
             }
             if(store == null) Text(ksolText("Local preference storage unavailable.","स्थानीय प्राथमिकता भंडारण उपलब्ध नहीं है।"))
             if(failed) Text(ksolText("Preference was not saved. Retry.","प्राथमिकता सुरक्षित नहीं हुई। पुनः प्रयास करें।"),color = MaterialTheme.colorScheme.error)
-            Text(ksolText("These settings are saved on this device. All eligible notices remain in the inbox. Result and current affairs push alerts are not active.","ये विकल्प इसी डिवाइस पर सेव होते हैं। सभी पात्र सूचनाएँ इनबॉक्स में रहेंगी। परिणाम और करेंट अफेयर्स पुश सक्रिय नहीं हैं।"),
+            Text(ksolText("These settings are saved on this device. All eligible notices remain in the inbox. Result alerts are not active.","ये विकल्प इसी डिवाइस पर सेव होते हैं। सभी पात्र सूचनाएँ इनबॉक्स में रहेंगी। रिजल्ट अलर्ट अभी सक्रिय नहीं हैं।"),
                 style = MaterialTheme.typography.labelSmall)
         }
     }
