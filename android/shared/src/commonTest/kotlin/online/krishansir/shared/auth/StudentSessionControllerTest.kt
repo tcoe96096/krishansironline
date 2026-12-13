@@ -187,6 +187,32 @@ class StudentSessionControllerTest {
         } finally { client.close() }
     }
 
+    @Test fun temporaryRestoreOutagePreservesCredentialWithoutGrantingAccess() = runTest {
+        val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+        var offline = true
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> if (offline) respond("", HttpStatusCode.ServiceUnavailable)
+                    else respond("""{"access_token":"fresh-access","refresh_token":"fresh-refresh","expires_in":3600,"user":{"id":"$id"}}""")
+                "/auth/v1/user" -> respond("""{"id":"$id"}""")
+                "/rest/v1/student_profiles" -> respond("""[{"user_id":"$id","approval_status":"approved","account_status":"active","deleted_at":null}]""")
+                "/auth/v1/logout" -> respond("", HttpStatusCode.NoContent)
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client, refreshStore = store)
+            assertFalse(controller.restoreStoredSession())
+            assertEquals(StudentSessionState.Unavailable, controller.state.value)
+            assertNull(controller.verifiedSession())
+            assertEquals("old-refresh", store.credential?.token)
+            offline = false
+            assertTrue(controller.restoreStoredSession())
+            assertEquals("fresh-refresh", store.credential?.token)
+            assertTrue(controller.hasUnexpiredSession())
+        } finally { client.close() }
+    }
+
     @Test fun failedRotationNeverPublishesRestoredSession() = runTest {
         val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
         store.failWrite = true
