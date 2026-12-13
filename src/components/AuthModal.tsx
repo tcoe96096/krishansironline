@@ -42,10 +42,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
   const mail=useMailStatus(isOpen&&configured)
   const [code,setCode]=useState('')
   const [mobile,setMobile]=useState('')
+  const [guardianAuthorized,setGuardianAuthorized]=useState(false)
   const en = language === 'en';
 
   React.useEffect(() => {
-    if (isOpen) { setCode(''); setMobile(''); setMode(initialMode); setRegistrationStep(1); setError(''); setMessage(''); }
+    if (isOpen) { setCode(''); setMobile(''); setGuardianAuthorized(false); setMode(initialMode); setRegistrationStep(1); setError(''); setMessage(''); }
   }, [isOpen, initialMode]);
 
   if (!isOpen) return null;
@@ -94,6 +95,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
         setError(en ? 'Enter your email ID.' : 'Email ID दर्ज करें।');
         return;
       }
+      if (!/^[6-9][0-9]{9}$/.test(mobile)||!guardianAuthorized) {
+        setError(en?'Enter an authorized guardian’s 10-digit Indian mobile number.':'अधिकृत अभिभावक का 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें और सहमति दें।');return;
+      }
       if (password.length < 8) {
         setError(en ? 'Password must be at least 8 characters.' : 'पासवर्ड कम-से-कम 8 अक्षरों का होना चाहिए।');
         return;
@@ -124,22 +128,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
         if(mail?.ready){
           if(!mail.signup||!/[A-Za-z]/.test(password)||!/[0-9]/.test(password)||new TextEncoder().encode(password).length>72)throw Error(en?'Use a letter and a number, with a maximum of 72 bytes.':'पासवर्ड में अंग्रेजी अक्षर और अंक रखें। अधिकतम 72 बाइट।')
           const result=await mailCall({op:'check',kind:'signup',email:identifier,code,password,profile:{
-            mobile_number:normalizeIndianMobile(mobile),full_name:studentName,student_class:studentClass,roll_no:rollNo,
+            mobile_number:normalizeIndianMobile(mobile),guardian_authorized:guardianAuthorized,full_name:studentName,student_class:studentClass,roll_no:rollNo,
             school_name:schoolName==='Other'?otherSchool:schoolName,country,state,district,area_type:areaType,locality_name:localityName,pin_code:pinCode
           }})
           if(!result.ok)throw Error(en?'Check your OTP and details, or sign in if already registered.':'OTP और विवरण जाँचें। खाता पहले से है तो लॉगिन करें।')
           setCode('')
+          setMessage(result.approved===true
+            ? (en?'Registration approved. Sign in with your email and password.':'पंजीकरण स्वीकृत। ईमेल और पासवर्ड से लॉगिन करें।')
+            : (en?'Account created. Approval is pending; sign in after approval.':'खाता बन गया है। स्वीकृति लंबित है; स्वीकृति के बाद लॉगिन करें।'));
         }else throw Error(en?"Registration unavailable":"पंजीकरण उपलब्ध नहीं है")
-        setMessage(en
-          ? 'Registration submitted. Your account will be available after Admin approval.'
-          : 'पंजीकरण जमा हो गया है। Admin Approval के बाद ही आप Login कर सकेंगे।');
         setMode('login');
         setRegistrationStep(1);
         setPassword('');
         setConfirmPassword('');
-        await new Promise(resolve => window.setTimeout(resolve, 1800));
-        setMessage('');
-        onClose('cancel');
+        setMobile('');setGuardianAuthorized(false);
       }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : (en ? 'Something went wrong.' : 'कुछ त्रुटि हुई।'));
@@ -263,8 +265,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
                       <div className="space-y-2">
                         <label className={labelClass}>{en?'Email for login and recovery':'लॉगिन और रिकवरी का ईमेल'}
                         <input required type="email" autoComplete="email" value={identifier} onChange={e=>setIdentifier(e.target.value)} className={inputClass}/></label>
-                        <label className={labelClass}>{en?'Mobile number (contact only)':'मोबाइल नंबर (संपर्क के लिए)'}
-                        <input required type="tel" autoComplete="tel" value={mobile} onChange={e=>setMobile(e.target.value)} className={inputClass}/></label>
+                        <label className={labelClass}>{en?'Guardian mobile number (+91) — required':'अभिभावक का मोबाइल नंबर (+91) — अनिवार्य'}
+                        <input required type="tel" inputMode="numeric" autoComplete="tel-national" maxLength={10} pattern="[6-9][0-9]{9}" value={mobile} onChange={e=>{setMobile(e.target.value.replace(/\D/g,'').slice(0,10));setGuardianAuthorized(false);}} className={inputClass}/></label>
+                        <label className="flex items-start gap-2 text-xs text-slate-700"><input required type="checkbox" checked={guardianAuthorized} onChange={e=>setGuardianAuthorized(e.target.checked)}/>{en?'I am the authorized adult owner and agree to educational contact. This is not WhatsApp consent.':'मैं अधिकृत वयस्क नंबर स्वामी हूँ और शैक्षणिक संपर्क की सहमति देता/देती हूँ। यह WhatsApp सहमति नहीं है।'}</label>
                         <MailCode en={en} email={identifier} code={code} setCode={setCode} status={mail} kind="signup"/>
                       </div>
                       <div><label className={labelClass}>{en ? 'Create password' : 'पासवर्ड बनाएँ'}</label><div className="relative"><input required type={showPassword ? 'text' : 'password'} minLength={8} maxLength={72} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder={en ? 'At least 8 characters' : 'कम-से-कम 8 अक्षर'} className={inputClass + ' pr-12'} /><button type="button" onClick={()=>setShowPassword(value=>!value)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-3 text-slate-500">{showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}</button></div></div>
