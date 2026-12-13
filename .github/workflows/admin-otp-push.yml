@@ -1,0 +1,33 @@
+name: Admin OTP failure push
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: ksol-admin-otp-push
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    if: vars.KSOL_ADMIN_PUSH_SCHEDULE_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      GATEWAY_JWT: ${{ secrets.KSOL_ADMIN_PUSH_GATEWAY_ANON_JWT }}
+      SCHEDULER_TOKEN: ${{ secrets.KSOL_ADMIN_PUSH_CRON_TOKEN }}
+    steps:
+      - name: Dispatch protected push sender
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$GATEWAY_JWT" || -z "$SCHEDULER_TOKEN" ]]; then
+            echo "::error::Admin push scheduler credentials are not configured"
+            exit 1
+          fi
+          curl --silent --show-error --fail-with-body --max-time 45 --proto '=https' \
+            -X POST 'https://vsqwlkqqsxcehvdsdbna.supabase.co/functions/v1/ksol-admin-otp-push' \
+            -H "Authorization: Bearer $GATEWAY_JWT" \
+            -H "apikey: $GATEWAY_JWT" \
+            -H "x-ksol-push-token: $SCHEDULER_TOKEN" \
+            -H 'Content-Type: application/json' --data '{}'
