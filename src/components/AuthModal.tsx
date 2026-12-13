@@ -18,7 +18,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
   const { user, profile, profileLoading, configured, isAdmin, adminLoading, loading, signInWithMobile, signOut } = useAuth();
   const [legacyCheck,setLegacyCheck]=useState(false);
   const [mode, setMode] = useState<'login' | 'register'>(initialMode);
-  const [registrationStep, setRegistrationStep] = useState(1);
+  const [registrationStep, setRegistrationStep] = useState(initialMode==='register'?0:1);
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -46,7 +46,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
   const en = language === 'en';
 
   React.useEffect(() => {
-    if (isOpen) { setPassword(''); setConfirmPassword(''); setShowPassword(false); setShowConfirmPassword(false); setCode(''); setMobile(''); setGuardianAuthorized(false); setMode(initialMode); setRegistrationStep(1); setError(''); setMessage(''); }
+    if (isOpen) { setPassword(''); setConfirmPassword(''); setShowPassword(false); setShowConfirmPassword(false); setCode(''); setMobile(''); setGuardianAuthorized(false); setMode(initialMode); setRegistrationStep(initialMode==='register'?0:1); setError(''); setMessage(''); }
   }, [isOpen, initialMode]);
 
   if (!isOpen) return null;
@@ -58,13 +58,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
     if(busy)return;
     setMode(nextMode);
     setCode('');setPassword('');setConfirmPassword('');setShowPassword(false);setShowConfirmPassword(false);
-    setRegistrationStep(1);
+    setRegistrationStep(nextMode==='register'?0:1);
     setError('');
     setMessage('');
   };
 
   const nextRegistrationStep = () => {
     setError('');
+    if (registrationStep === 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier.trim())) {
+      setError(en?'Enter a valid email address.':'मान्य ईमेल पता दर्ज करें।');return;
+    }
     if (registrationStep === 1) {
       if (!studentName.trim() || !rollNo.trim() || (schoolName === 'Other' && !otherSchool.trim())) {
         setError(en ? 'Please complete your name, roll number and school details.' : 'कृपया नाम, रोल नंबर और विद्यालय का विवरण भरें।');
@@ -214,17 +217,25 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
                   </div>
                 </div>
 
-                {googleStudentEnabled&&<section aria-label="Google student registration" data-testid="ksol-google-student-entry" className="mb-3 rounded-xl border border-violet-100 bg-white p-3 shadow-sm"><h3 className="text-sm font-extrabold text-slate-900">{mode==='register'?(en?'New student registration — instant access':'नया विद्यार्थी पंजीकरण — तुरंत प्रवेश'):(en?'Sign in with your Google account':'Google खाते से लॉगिन करें')}</h3><p className="mt-1 text-xs leading-relaxed text-slate-600">{mode==='register'?(en?'Verify with Google, complete your own profile and receive instant approval if eligible.':'Google से सत्यापन करें, अपनी प्रोफाइल भरें और पात्र होने पर तुरंत स्वीकृति पाएँ।'):(en?'Already linked your Google account? Sign in here. Older mobile accounts should first sign in with their existing password and link Google.':'Google खाता पहले जोड़ चुके हैं तो यहाँ लॉगिन करें। पुराने मोबाइल खाते से पहले मौजूदा पासवर्ड द्वारा लॉगिन करके Google जोड़ें।')}</p><p className="mt-2 text-xs text-slate-600"><a href={publicHref('privacy-policy')} className="underline" target="_blank" rel="noopener noreferrer">{en?'Privacy':'गोपनीयता'}</a> · <a href={publicHref('child-safety')} className="underline" target="_blank" rel="noopener noreferrer">{en?'Child safety':'बाल सुरक्षा'}</a> · {en?'Under 18? Review registration with a parent or guardian first.':'18 वर्ष से कम आयु में पहले अभिभावक के साथ पंजीकरण की समीक्षा करें।'}</p><button type="button" disabled={!configured||busy} onClick={()=>void googleLogin()} className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:opacity-50"><GoogleMark className="h-5 w-5 shrink-0"/>{mode==='register'?(en?'Register with Google':'Google से पंजीकरण करें'):(en?'Continue with Google':'Google से लॉगिन करें')}</button></section>}
                 {mode === 'login' ? (
-                  <><div className="my-2 flex items-center gap-3 text-xs font-medium text-slate-500"><span className="h-px flex-1 bg-violet-100"/>{en?'Or use your KSOL password':'या KSOL पासवर्ड से लॉगिन करें'}<span className="h-px flex-1 bg-violet-100"/></div><form aria-busy={busy} onSubmit={handleSubmit} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
-                    <div className="mb-3 flex items-center gap-2.5"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-700"><LockKeyhole className="h-5 w-5" /></div><div><h3 className="font-extrabold text-slate-900">{en ? 'Welcome back, Student' : 'स्वागत है विद्यार्थी!'}</h3><p className="text-xs text-slate-500">{en ? 'Enter your account details below.' : 'नीचे अपने खाते का विवरण भरें।'}</p></div></div>
+                  <><form aria-busy={busy} onSubmit={handleSubmit} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+                    <div className="mb-4 flex flex-col items-center gap-2 text-center"><div className="flex h-12 w-12 items-center justify-center rounded-full bg-violet-50 text-violet-700"><UserRound className="h-6 w-6" /></div><div><h3 className="text-xl font-extrabold text-slate-900">{en ? 'Welcome back!' : 'वापसी पर स्वागत है!'}</h3><p className="text-xs text-slate-500">{en ? 'Enter your account details below.' : 'नीचे अपने खाते का विवरण भरें।'}</p></div></div>
                     <label htmlFor="ksol-login-identifier" className={labelClass}>{en ? 'Mobile Number / Email ID' : 'मोबाइल नंबर / Email ID'}</label>
                     <input id="ksol-login-identifier" required type="text" autoComplete="username" value={identifier} onChange={e=>setIdentifier(e.target.value)} placeholder={en ? 'Enter mobile number or email' : 'मोबाइल नंबर या Email ID लिखें'} className={inputClass} />
                     <label htmlFor="ksol-login-password" className={`${labelClass} mt-3`}>{en ? 'Password' : 'पासवर्ड'}</label>
                     <div className="relative"><input id="ksol-login-password" required type={showPassword ? 'text' : 'password'} minLength={8} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder={en ? 'Enter your password' : 'अपना पासवर्ड लिखें'} className={inputClass + ' pr-12'} /><button type="button" onClick={()=>setShowPassword(value=>!value)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-3 text-slate-500">{showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}</button></div>
-                    <button disabled={!configured || busy} className="mt-4 min-h-11 w-full rounded-xl bg-gradient-to-r from-[#4c1d95] to-[#7c3aed] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-violet-900/10 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Please wait…' : 'कृपया प्रतीक्षा करें…') : (en ? 'Sign in securely' : 'सुरक्षित लॉगिन करें')}</button>
-                    <p className="mt-3 text-center text-xs text-slate-500">{en ? 'New to the portal?' : 'पोर्टल पर नए हैं?'} <button type="button" onClick={()=>switchMode('register')} className="font-bold text-violet-700 hover:underline">{en ? 'Create an account' : 'नया खाता बनाएँ'}</button></p>
-                  </form><Recovery en={en} status={mail} initialEmail={identifier} onRecovered={email=>{setIdentifier(email);setPassword('');setShowPassword(false);setError('');setMessage(en?'Password updated. Sign in with your new password.':'पासवर्ड बदल गया। नए पासवर्ड से लॉगिन करें।');}}/></>
+                    <div className="mt-2 text-right"><button type="button" className="text-sm font-semibold text-violet-700 hover:underline" onClick={()=>{const recovery=document.getElementById('ksol-login-recovery')?.querySelector('details');if(recovery){recovery.open=true;recovery.scrollIntoView({block:'nearest'});}}}>{en?'Forgot password?':'पासवर्ड भूल गए?'}</button></div>
+                    <button disabled={!configured || busy} className="mt-4 min-h-11 w-full rounded-xl bg-gradient-to-r from-[#4c1d95] to-[#7c3aed] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-violet-900/10 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Please wait…' : 'कृपया प्रतीक्षा करें…') : (en ? 'Sign in' : 'लॉगिन करें')}</button>
+                  </form><div id="ksol-login-recovery"><Recovery en={en} status={mail} initialEmail={identifier} onRecovered={email=>{setIdentifier(email);setPassword('');setShowPassword(false);setError('');setMessage(en?'Password updated. Sign in with your new password.':'पासवर्ड बदल गया। नए पासवर्ड से लॉगिन करें।');}}/></div></>
+                ) : registrationStep===0 ? (
+                  <form onSubmit={handleSubmit} className="space-y-3 rounded-2xl border border-violet-100 bg-white p-4 sm:p-5">
+                    <div className="text-center"><h3 className="text-xl font-extrabold text-violet-950">{en?'Create account':'अपना खाता बनाएँ'}</h3><p className="mt-1 text-sm text-slate-600">{en?'Start your free learning journey':'अपनी निःशुल्क अध्ययन यात्रा शुरू करें'}</p></div>
+                    <p className="text-xs leading-relaxed text-slate-600">{en?'If under 18, review registration with a parent or guardian before entering personal information.':'18 वर्ष से कम आयु में व्यक्तिगत जानकारी भरने से पहले अभिभावक के साथ पंजीकरण की समीक्षा करें।'}</p>
+                    <label className={labelClass} htmlFor="ksol-signup-email">{en?'Email address':'ईमेल पता'}</label>
+                    <input id="ksol-signup-email" type="email" required autoComplete="email" className={inputClass} value={identifier} onChange={e=>{setIdentifier(e.target.value);setCode('');}} placeholder={en?'Enter your email address':'अपना ईमेल दर्ज करें'}/>
+                    <button type="submit" disabled={!configured||busy||!mail?.ready||!mail?.signup} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 py-3 text-sm font-bold text-white disabled:opacity-50">{en?'Continue with email':'ईमेल से आगे बढ़ें'}<ArrowRight className="h-4 w-4"/></button>
+                    {(!mail?.ready||!mail?.signup)&&<p role="status" className="text-xs text-slate-600">{!mail?(en?'Checking email service…':'ईमेल सेवा की जाँच…'):(en?'Email registration is unavailable. Use Google if available.':'ईमेल पंजीकरण उपलब्ध नहीं है। उपलब्ध होने पर Google का उपयोग करें।')}</p>}
+                  </form>
                 ) : !mail?.signup || !mail.ready ? <p className="p-2 text-sm">{!mail?(en?'Loading…':'लोड हो रहा है…'):en?'Email registration unavailable.':'ईमेल पंजीकरण उपलब्ध नहीं है।'}</p> : (
                   <form aria-busy={busy} onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_12px_36px_-24px_rgba(15,45,80,.35)] sm:p-6">
                     <div className="mb-3 flex items-center justify-between gap-3">
@@ -281,11 +292,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
                     </div>}
 
                     <div className="mt-4 flex gap-2 sm:mt-3">
-                      {registrationStep > 1 && <button type="button" disabled={busy} onClick={()=>{setError('');setRegistrationStep(step=>step-1);}} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"><ArrowLeft className="h-4 w-4"/>{en ? 'Back' : 'वापस'}</button>}
+                      {registrationStep > 0 && <button type="button" disabled={busy} onClick={()=>{setError('');setRegistrationStep(step=>step-1);}} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"><ArrowLeft className="h-4 w-4"/>{en ? 'Back' : 'वापस'}</button>}
                       {registrationStep < 3 ? <button type="button" onClick={nextRegistrationStep} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#4c1d95] to-[#7c3aed] px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-violet-900/10 hover:brightness-110">{en ? 'Continue' : 'आगे बढ़ें'}<ArrowRight className="h-4 w-4"/></button> : <button type="submit" disabled={!configured || busy || code.length!==6} className="flex-1 rounded-xl bg-gradient-to-r from-[#4c1d95] to-[#7c3aed] px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-violet-900/10 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Creating account…' : 'खाता बनाया जा रहा है…') : (en ? 'Create student account' : 'विद्यार्थी खाता बनाएँ')}</button>}
                     </div>
                   </form>
                 )}
+                {googleStudentEnabled&&(mode==='login'||registrationStep===0)&&<section aria-label={en?'Google account':'Google खाता'} data-testid="ksol-google-student-entry" className="mt-3 space-y-2">
+                  <div className="flex items-center gap-3 text-xs font-bold text-slate-500"><span className="h-px flex-1 bg-violet-200"/>{en?'OR':'या'}<span className="h-px flex-1 bg-violet-200"/></div>
+                  <button type="button" disabled={!configured||busy} onClick={()=>void googleLogin()} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:opacity-50"><GoogleMark className="h-5 w-5 shrink-0"/>{mode==='register'?(en?'Sign up with Google':'Google से पंजीकरण करें'):(en?'Sign in with Google':'Google से लॉगिन करें')}</button>
+                  {mode==='login'&&<p className="text-center text-xs leading-relaxed text-slate-500">{en?'Existing mobile accounts: sign in with your password first to link Google.':'पुराने मोबाइल खाते: Google जोड़ने के लिए पहले पासवर्ड से लॉगिन करें।'}</p>}
+                </section>}
+                {(mode==='login'||registrationStep===0)&&<div className="mt-4 space-y-3 text-center">
+                  <p className="text-sm text-slate-600">{mode==='login'?(en?"Don't have an account?":'खाता नहीं है?'):(en?'Already registered?':'पहले से पंजीकृत हैं?')} <button type="button" disabled={busy} onClick={()=>switchMode(mode==='login'?'register':'login')} className="font-bold text-orange-700 hover:underline">{mode==='login'?(en?'Create account':'नया खाता बनाएँ'):(en?'Sign in':'लॉगिन करें')}</button></p>
+                  <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 border-t border-violet-100 pt-3 text-xs text-slate-600"><a href={publicHref('privacy-policy')} target="_blank" rel="noopener noreferrer" className="hover:underline">{en?'Privacy policy':'गोपनीयता नीति'}</a><a href={publicHref('terms-and-conditions')} target="_blank" rel="noopener noreferrer" className="hover:underline">{en?'Terms':'नियम'}</a><a href={publicHref('child-safety')} target="_blank" rel="noopener noreferrer" className="hover:underline">{en?'Child safety':'बाल सुरक्षा'}</a></div>
+                </div>}
               </div>
             )}
 
