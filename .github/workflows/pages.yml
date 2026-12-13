@@ -21,6 +21,8 @@ jobs:
     env:
       VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      # Public VAPID key only; never add the private key to the browser build.
+      VITE_KSOL_ADMIN_PUSH_PUBLIC_KEY: ${{ vars.VITE_KSOL_ADMIN_PUSH_PUBLIC_KEY }}
       # Keep both Google student features independently disabled until their backend and OAuth acceptance checks pass.
       # Production registration RPC enabled; explicit false remains the frontend rollback switch.
       VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED: ${{ vars.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED != 'false' && 'true' || 'false' }}
