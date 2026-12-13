@@ -58,15 +58,37 @@ function StudentDailyPlanner({ownerId,en}:{ownerId:string;en:boolean}){
 function DailyPlan({ownerId,day,en}:{ownerId:string;day:string;en:boolean}){
  const storageKey='ksol-study-plan-v1:'+ownerId+':'+day;
  const [plan,setPlan]=useState(()=>readPlanner(storageKey));
+ const planRef=useRef(plan);
+ const plannerMounted=useRef(false);
  const [storageError,setStorageError]=useState(false);
  const [minutesInput,setMinutesInput]=useState(String(plan.minutes));
  const [focusDuration,setFocusDuration]=useState(plan.focus?.duration??25);
  const [now,setNow]=useState(Date.now);
  useEffect(()=>{if(plan.focus?.endsAt==null)return;const tick=()=>setNow(Date.now());tick();const id=window.setInterval(tick,1000);return()=>window.clearInterval(id);},[plan.focus?.endsAt]);
  const tr=(a:string,b:string)=>en?a:b;
- function save(next:PlannerState){
-  setPlan(next);
-  try{localStorage.setItem(storageKey,JSON.stringify(next));setStorageError(false);}catch{setStorageError(true);}
+ function applyPlan(next:PlannerState){
+  const previous=planRef.current;planRef.current=next;setPlan(next);
+  if(previous.minutes!==next.minutes)setMinutesInput(String(next.minutes));
+ }
+ useEffect(()=>{
+  plannerMounted.current=true;
+  const sync=(event:StorageEvent)=>{if(event.key===storageKey||event.key===null)applyPlan(readPlanner(storageKey));};
+  window.addEventListener('storage',sync);
+  return()=>{plannerMounted.current=false;window.removeEventListener('storage',sync);};
+ },[storageKey]);
+ function save(update:(current:PlannerState)=>PlannerState){
+  const write=()=>{
+   if(!plannerMounted.current||plannerDay()!==day)return;
+   let current=planRef.current;
+   try{if(localStorage.getItem(storageKey)!==null)current=readPlanner(storageKey);}catch{/* temporary in-memory mode */}
+   const next=update(current);
+   try{localStorage.setItem(storageKey,JSON.stringify(next));setStorageError(false);}catch{setStorageError(true);}
+   applyPlan(next);
+  };
+  // Serialize same-account/day writes across browser tabs where Web Locks is supported.
+  // The storage event keeps other tabs synchronized without polling.
+  if(typeof navigator.locks?.request==='function')void navigator.locks.request(storageKey,write).catch(()=>{if(plannerMounted.current)setStorageError(true);});
+  else write();
  }
  const focus=plan.focus;
  const remaining=focus?focusRemaining(focus,now):focusDuration*60;
@@ -75,17 +97,27 @@ function DailyPlan({ownerId,day,en}:{ownerId:string;day:string;en:boolean}){
  const displayTime=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
  function startFocus(){
   const stamp=Date.now();setNow(stamp);
-  if(focus){const left=focusRemaining(focus,stamp);if(left===0||focus.endsAt!==null)return;save({...plan,focus:{...focus,remaining:left,endsAt:stamp+left*1000}});}
-  else save({...plan,focus:{duration:focusDuration,remaining:focusDuration*60,endsAt:stamp+focusDuration*60000}});
+  save(current=>{
+   const session=current.focus;
+   if(session){const left=focusRemaining(session,stamp);if(left===0||session.endsAt!==null)return current;return {...current,focus:{...session,remaining:left,endsAt:stamp+left*1000}};}
+   return {...current,focus:{duration:focusDuration,remaining:focusDuration*60,endsAt:stamp+focusDuration*60000}};
+  });
  }
  function pauseFocus(){
   if(!focus||focus.endsAt===null)return;
-  const stamp=Date.now();setNow(stamp);save({...plan,focus:{...focus,remaining:focusRemaining(focus,stamp),endsAt:null}});
+  const stamp=Date.now();setNow(stamp);save(current=>{
+   const session=current.focus;if(!session||session.endsAt!==focus.endsAt||session.duration!==focus.duration)return current;
+   return {...current,focus:{...session,remaining:focusRemaining(session,stamp),endsAt:null}};
+  });
  }
  function creditFocus(){
   if(!focus||focusRemaining(focus,Date.now())!==0||plannerDay()!==day)return;
   // Credit only on explicit confirmation; the completed session is cleared in the same saved record.
-  const minutes=Math.min(1440,plan.minutes+focus.duration);setMinutesInput(String(minutes));save({...plan,minutes,focus:null});
+  save(current=>{
+   const session=current.focus;
+   if(!session||session.endsAt!==focus.endsAt||session.duration!==focus.duration||session.remaining!==focus.remaining||focusRemaining(session,Date.now())!==0)return current;
+   return {...current,minutes:Math.min(1440,current.minutes+session.duration),focus:null};
+  });
  }
  const percent=Math.min(100,Math.round(plan.minutes/plan.goal*100));
  const inputValid=/^\d{1,4}$/.test(minutesInput)&&Number(minutesInput)<=1440;
@@ -95,16 +127,16 @@ function DailyPlan({ownerId,day,en}:{ownerId:string;day:string;en:boolean}){
    <span className="text-xs font-bold text-slate-500">{new Date().toLocaleDateString(en?'en-IN':'hi-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'})}</span>
   </div>
   <div className="grid gap-3 sm:grid-cols-2">
-   <div className="space-y-2 rounded-xl bg-slate-50 p-3"><label htmlFor="daily-study-goal" className="block text-xs font-bold text-slate-700">{tr('Daily study target','दैनिक अध्ययन लक्ष्य')}</label><select id="daily-study-goal" value={plan.goal} onChange={e=>save({...plan,goal:Number(e.target.value)})} className="w-full rounded-lg border border-slate-200 bg-white p-2 text-sm font-bold">{plannerGoals.map(n=><option key={n} value={n}>{n} {tr('minutes','मिनट')}</option>)}</select></div>
-   <form className="space-y-2 rounded-xl bg-slate-50 p-3" onSubmit={e=>{e.preventDefault();if(inputValid)save({...plan,minutes:Number(minutesInput)});}}><label htmlFor="daily-study-minutes" className="block text-xs font-bold text-slate-700">{tr('Study minutes completed (self-reported)','पढ़ाई के पूरे मिनट (स्वयं दर्ज करें)')}</label><div className="flex gap-2"><input id="daily-study-minutes" type="number" min={0} max={1440} step={1} value={minutesInput} onChange={e=>setMinutesInput(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white p-2 text-sm"/><button type="submit" disabled={!inputValid} className="rounded-lg px-3 text-xs font-bold text-white disabled:opacity-50" style={{backgroundColor:'var(--student-accent)'}}>{tr('Save','सेव')}</button></div></form>
+   <div className="space-y-2 rounded-xl bg-slate-50 p-3"><label htmlFor="daily-study-goal" className="block text-xs font-bold text-slate-700">{tr('Daily study target','दैनिक अध्ययन लक्ष्य')}</label><select id="daily-study-goal" value={plan.goal} onChange={e=>{const goal=Number(e.target.value);if(plannerGoals.includes(goal))save(current=>({...current,goal}));}} className="w-full rounded-lg border border-slate-200 bg-white p-2 text-sm font-bold">{plannerGoals.map(n=><option key={n} value={n}>{n} {tr('minutes','मिनट')}</option>)}</select></div>
+   <form className="space-y-2 rounded-xl bg-slate-50 p-3" onSubmit={e=>{e.preventDefault();if(inputValid){const minutes=Number(minutesInput);save(current=>({...current,minutes}));}}}><label htmlFor="daily-study-minutes" className="block text-xs font-bold text-slate-700">{tr('Study minutes completed (self-reported)','पढ़ाई के पूरे मिनट (स्वयं दर्ज करें)')}</label><div className="flex gap-2"><input id="daily-study-minutes" type="number" min={0} max={1440} step={1} value={minutesInput} onChange={e=>setMinutesInput(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white p-2 text-sm"/><button type="submit" disabled={!inputValid} className="rounded-lg px-3 text-xs font-bold text-white disabled:opacity-50" style={{backgroundColor:'var(--student-accent)'}}>{tr('Save','सेव')}</button></div></form>
   </div>
   <div className="space-y-1"><div className="flex justify-between text-xs font-bold text-slate-700"><span>{plan.minutes}/{plan.goal} {tr('minutes','मिनट')}</span><span>{percent}%</span></div><progress aria-label={tr('Study goal progress','अध्ययन लक्ष्य प्रगति')} value={percent} max={100} className="h-2 w-full" style={{accentColor:'var(--student-accent)'}}/></div>
-  <div className="space-y-1"><div className="flex items-center justify-between"><h4 className="text-sm font-extrabold text-slate-900">{tr('Today’s checklist','आज की चेकलिस्ट')}</h4><span className="text-xs font-bold text-slate-500">{plan.done.length}/{plannerTasks.length}</span></div>{plannerTasks.map(task=><label key={task.id} className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-100 p-2.5 text-sm text-slate-700"><input type="checkbox" checked={plan.done.includes(task.id)} onChange={e=>save({...plan,done:e.target.checked?[...plan.done,task.id]:plan.done.filter(id=>id!==task.id)})} style={{accentColor:'var(--student-accent)'}}/><span className={plan.done.includes(task.id)?'line-through text-slate-500':''}>{en?task.en:task.hi}</span></label>)}</div>
+  <div className="space-y-1"><div className="flex items-center justify-between"><h4 className="text-sm font-extrabold text-slate-900">{tr('Today’s checklist','आज की चेकलिस्ट')}</h4><span className="text-xs font-bold text-slate-500">{plan.done.length}/{plannerTasks.length}</span></div>{plannerTasks.map(task=><label key={task.id} className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-100 p-2.5 text-sm text-slate-700"><input type="checkbox" checked={plan.done.includes(task.id)} onChange={e=>{const checked=e.target.checked;save(current=>({...current,done:checked?[...new Set([...current.done,task.id])]:current.done.filter(id=>id!==task.id)}));}} style={{accentColor:'var(--student-accent)'}}/><span className={plan.done.includes(task.id)?'line-through text-slate-500':''}>{en?task.en:task.hi}</span></label>)}</div>
   <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3" aria-label={tr('Focus mode','एकाग्र अध्ययन मोड')}>
    <div className="flex flex-wrap items-center justify-between gap-2"><div className="flex items-center gap-2"><Clock3 className="h-5 w-5" style={{color:'var(--student-accent)'}}/><h4 className="text-sm font-extrabold text-slate-900">{tr('Focus timer','फोकस टाइमर')}</h4></div><label className="flex items-center gap-2 text-xs font-bold text-slate-600">{tr('Session','सत्र')}<select value={focus?.duration??focusDuration} disabled={!!focus} onChange={e=>setFocusDuration(Number(e.target.value))} className="rounded-lg border border-slate-200 bg-white p-1.5">{focusDurations.map(n=><option key={n} value={n}>{n} {tr('min','मिनट')}</option>)}</select></label></div>
    <div className="text-center"><p className="text-4xl font-black tabular-nums tracking-tight" style={{color:'var(--student-accent)'}} role="timer" aria-label={tr('Remaining time','शेष समय')}>{displayTime}</p><p role="status" className="mt-1 text-xs font-semibold text-slate-600">{complete?tr('Session complete. Add it to your daily plan.','सत्र पूरा। इसे दैनिक योजना में जोड़ें।'):running?tr('Focus session running','अध्ययन सत्र जारी है'):focus?tr('Paused','रुका हुआ'):tr('Ready to study','अध्ययन के लिए तैयार')}</p></div>
    <progress max={(focus?.duration??focusDuration)*60} value={(focus?.duration??focusDuration)*60-remaining} className="h-2 w-full" aria-label={tr('Focus session progress','अध्ययन सत्र प्रगति')} style={{accentColor:'var(--student-accent)'}}/>
-   <div className="flex flex-wrap justify-center gap-2">{complete?<button type="button" onClick={creditFocus} className="rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white">{tr('Add completed minutes','पूरे मिनट जोड़ें')}</button>:running?<button type="button" onClick={pauseFocus} className="rounded-lg px-4 py-2 text-xs font-bold text-white" style={{backgroundColor:'var(--student-accent)'}}>{tr('Pause','रोकें')}</button>:<button type="button" onClick={startFocus} className="rounded-lg px-4 py-2 text-xs font-bold text-white" style={{backgroundColor:'var(--student-accent)'}}>{focus?tr('Resume','जारी रखें'):tr('Start focus','शुरू करें')}</button>}{focus&&<button type="button" onClick={()=>save({...plan,focus:null})} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700">{tr('Discard session','सत्र रद्द करें')}</button>}</div>
+   <div className="flex flex-wrap justify-center gap-2">{complete?<button type="button" onClick={creditFocus} className="rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white">{tr('Add completed minutes','पूरे मिनट जोड़ें')}</button>:running?<button type="button" onClick={pauseFocus} className="rounded-lg px-4 py-2 text-xs font-bold text-white" style={{backgroundColor:'var(--student-accent)'}}>{tr('Pause','रोकें')}</button>:<button type="button" onClick={startFocus} className="rounded-lg px-4 py-2 text-xs font-bold text-white" style={{backgroundColor:'var(--student-accent)'}}>{focus?tr('Resume','जारी रखें'):tr('Start focus','शुरू करें')}</button>}{focus&&<button type="button" onClick={()=>save(current=>{const session=current.focus;return session&&focus&&session.endsAt===focus.endsAt&&session.duration===focus.duration&&session.remaining===focus.remaining?{...current,focus:null}:current;})} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700">{tr('Discard session','सत्र रद्द करें')}</button>}</div>
    <p className="text-[11px] text-slate-500">{tr('This timer uses elapsed wall-clock time, including while this tab is hidden. It does not verify active study. Confirm completed sessions to add minutes; only today’s sessions can be added.','यह टाइमर टैब छिपा होने पर भी बीता समय मापता है; वास्तविक पढ़ाई का सत्यापन नहीं करता। पूरे सत्र के मिनट स्वयं पुष्टि करके जोड़ें; केवल आज का सत्र जोड़ा जा सकता है।')}</p>
   </div>
   {storageError&&<p role="alert" className="text-xs text-rose-700">{tr('Browser storage is unavailable. Changes are temporary.','ब्राउज़र स्टोरेज उपलब्ध नहीं है। बदलाव अस्थायी हैं।')}</p>}
