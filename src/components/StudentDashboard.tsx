@@ -340,8 +340,8 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     setPasswordSetupBusy(true);setPasswordSetupError('');
     try{
       const {startStudentGoogle,hasGooglePasswordEmail}=await import('./GoogleStudentRegistration');
-      if(!hasGooglePasswordEmail(user))throw Error('Verified login email required');
-      await startStudentGoogle();
+      if(!user||!hasGooglePasswordEmail(user))throw Error('Verified login email required');
+      await startStudentGoogle(user.id);
     }catch{
       setPasswordSetupError(language==='en'?'Could not open Google sign-in. Please try again or use Forgot password on the login page.':'Google लॉगिन नहीं खुला। दोबारा प्रयास करें या लॉगिन पेज पर पासवर्ड भूल गए विकल्प का उपयोग करें।');
       setPasswordSetupBusy(false);
