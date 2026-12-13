@@ -219,14 +219,61 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const choosePanel=(panel:SchoolTab)=>{setSchoolTab(panel);setSettingsOpen(false);if(window.location.pathname.endsWith('/student-dashboard/')){const url=new URL(window.location.href);url.searchParams.set('panel',panel);window.history.replaceState(null,'',url.toString());}};
   const [themeIndex,setThemeIndex]=useState(()=>readStudentTheme(ownerId));
   const [displayMode,setDisplayMode]=useState<StudentDisplayMode>(()=>readStudentMode(ownerId));
+  const appearanceEligible=!!profile&&profile.user_id===ownerId&&profile.account_status==='active'&&profile.approval_status==='approved'&&!profile.deleted_at;
+  const appearanceActive=useRef(false);
+  const appearanceRevision=useRef({theme:0,mode:0});
+  const appearanceQueue=useRef<Promise<void>>(Promise.resolve());
+  const [appearanceStatus,setAppearanceStatus]=useState<'local'|'loading'|'ready'|'saving'|'saved'|'error'>('local');
+  useEffect(()=>{
+   appearanceActive.current=appearanceEligible;
+   if(!appearanceEligible){setAppearanceStatus('local');return;}
+   let current=true;
+   const revision={...appearanceRevision.current};
+   setAppearanceStatus('loading');
+   void (async()=>{
+    try{
+     const db=requireSupabase();const identity=await db.auth.getUser();
+     if(identity.error||identity.data.user?.id!==ownerId)throw Error('Session changed');
+     const result=await db.from('student_display_preferences').select('preference,value').eq('student_id',ownerId);
+     if(result.error)throw result.error;
+     if(!current)return;
+     const rows=result.data??[];
+     for(const row of rows){
+      if(row.preference==='theme'&&appearanceRevision.current.theme===revision.theme&&['0','1','2','3','4'].includes(row.value)){
+       setThemeIndex(Number(row.value));try{localStorage.setItem(studentThemeKey(ownerId),row.value);}catch{}
+      }
+      if(row.preference==='mode'&&appearanceRevision.current.mode===revision.mode&&['day','night','system'].includes(row.value)){
+       setDisplayMode(row.value as StudentDisplayMode);try{localStorage.setItem(studentThemeKey(ownerId)+':mode',row.value);}catch{}
+      }
+     }
+     if(appearanceRevision.current.theme===revision.theme&&appearanceRevision.current.mode===revision.mode)setAppearanceStatus(rows.length===2?'saved':'ready');
+    }catch{if(current&&appearanceRevision.current.theme===revision.theme&&appearanceRevision.current.mode===revision.mode)setAppearanceStatus('error');}
+   })();
+   return()=>{current=false;appearanceActive.current=false;};
+  },[ownerId,appearanceEligible]);
+  function saveAppearance(preference:'theme'|'mode',value:string){
+   if(!appearanceEligible){setAppearanceStatus('local');return;}
+   const rev=++appearanceRevision.current[preference];
+   setAppearanceStatus('saving');
+   appearanceQueue.current=appearanceQueue.current.catch(()=>{}).then(async()=>{
+    if(!appearanceActive.current||appearanceRevision.current[preference]!==rev)return;
+    try{
+     const db=requireSupabase();const identity=await db.auth.getUser();
+     if(!appearanceActive.current||identity.error||identity.data.user?.id!==ownerId)throw Error('Session changed');
+     const result=await db.from('student_display_preferences').upsert({student_id:ownerId,preference,value},{onConflict:'student_id,preference'}).select('preference,value').single();
+     if(result.error||result.data?.preference!==preference||result.data?.value!==value)throw Error('Save unconfirmed');
+     if(appearanceActive.current&&appearanceRevision.current[preference]===rev)setAppearanceStatus('saved');
+    }catch{if(appearanceActive.current&&appearanceRevision.current[preference]===rev)setAppearanceStatus('error');}
+   });
+  }
   const [systemNight,setSystemNight]=useState(()=>typeof window.matchMedia==='function'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
   useEffect(()=>{if(typeof window.matchMedia!=='function')return;const query=window.matchMedia('(prefers-color-scheme: dark)');const sync=()=>setSystemNight(query.matches);sync();query.addEventListener?.('change',sync);return()=>query.removeEventListener?.('change',sync);},[]);
   const night=displayMode==='night'||(displayMode==='system'&&systemNight);
   const theme=studentThemes[themeIndex];
-  const changeDisplayMode=(mode:StudentDisplayMode)=>{if(!['day','night','system'].includes(mode))return;setDisplayMode(mode);try{localStorage.setItem(studentThemeKey(ownerId)+':mode',mode);}catch{/* optional preference */}};
+  const changeDisplayMode=(mode:StudentDisplayMode)=>{if(!['day','night','system'].includes(mode))return;setDisplayMode(mode);try{localStorage.setItem(studentThemeKey(ownerId)+':mode',mode);}catch{/* optional preference */}saveAppearance('mode',mode);};
   const [testSearch,setTestSearch]=useState('');
   const [testAudience,setTestAudience]=useState<'all'|'school'|'competitive'>('all');
-  const selectTheme=(index:number)=>{if(!Number.isInteger(index)||index<0||index>=studentThemes.length)return;setThemeIndex(index);try{localStorage.setItem(studentThemeKey(ownerId),String(index));}catch{/* preference is optional */}};
+  const selectTheme=(index:number)=>{if(!Number.isInteger(index)||index<0||index>=studentThemes.length)return;setThemeIndex(index);try{localStorage.setItem(studentThemeKey(ownerId),String(index));}catch{/* preference is optional */}saveAppearance('theme',String(index));};
   const [subjectFilter,setSubjectFilter]=useState('all');
   const [browseClass,setBrowseClass]=useState('');
   const activeBrowseClass=browseClass||(['6','7','8','9','10','11','12'].includes(String(profile?.class_level))?String(profile?.class_level):'10');
@@ -477,6 +524,10 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
           <button type="button" aria-label={en?'Notifications':'सूचनाएँ'} onClick={()=>choosePanel('updates')} className="grid min-h-10 min-w-10 place-items-center rounded-lg bg-white/15"><Bell className="h-5 w-5" aria-hidden="true"/></button>
           <button type="button" aria-label={en?'Account settings':'खाता सेटिंग्स'} aria-controls="ksol-account-settings" aria-expanded={settingsOpen} onClick={()=>setSettingsOpen(v=>!v)} className="grid min-h-10 min-w-10 place-items-center rounded-lg bg-white/15"><Settings className="h-5 w-5" aria-hidden="true"/></button>
         </div>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] font-semibold text-white/90" role="status">
+       <span>{appearanceStatus==='loading'?(en?'Checking cloud appearance…':'क्लाउड थीम जाँच जारी…'):appearanceStatus==='saving'?(en?'Saving appearance…':'थीम सेव हो रही है…'):appearanceStatus==='saved'?(en?'Latest cloud preference confirmed':'नवीनतम क्लाउड सेटिंग सत्यापित'):appearanceStatus==='ready'?(en?'Cloud sync ready — save your choices':'क्लाउड सिंक तैयार — अपनी पसंद सेव करें'):appearanceStatus==='error'?(en?'Cloud sync unconfirmed; retry to save':'क्लाउड सिंक की पुष्टि नहीं हुई; फिर सेव करें'):(en?'Browser appearance only':'केवल ब्राउज़र की थीम')}</span>
+       {appearanceEligible&&(appearanceStatus==='ready'||appearanceStatus==='error')&&<button type="button" onClick={()=>{saveAppearance('theme',String(themeIndex));saveAppearance('mode',displayMode);}} className="rounded border border-white/40 px-2 py-1">{en?'Sync choices':'पसंद सिंक करें'}</button>}
       </div>
       <div className="mt-3 flex items-center justify-between gap-3">
         <div className="min-w-0 flex-1">
