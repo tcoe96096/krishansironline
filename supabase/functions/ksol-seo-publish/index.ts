@@ -18,16 +18,30 @@ Deno.serve(async(req)=>{
  if(role.error||!role.data?.length)return reply(403,{error:"Super Admin required"});
  const raw=await req.text();if(raw.length>8192)return reply(413,{error:"Request too large"});
  let body;try{body=JSON.parse(raw)}catch{return reply(400,{error:"Invalid JSON"})}
- if(!["preview","publish","history"].includes(body?.action))return reply(400,{error:"Invalid action"});
+ if(!["preview","publish","history","restore"].includes(body?.action))return reply(400,{error:"Invalid action"});
 
  const token=Deno.env.get("KSOL_SEO_PUBLISH_TOKEN");
  if(!token)return reply(503,{error:"Dedicated SEO publishing credential not configured"});
  const headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"};
- if(body.action==="history"){
+ if(body.action==="history"||body.action==="restore"){
  const history=await fetch("https://api.github.com/repos/tcoe96096/krishansironline/commits?sha=main&path=index.html&per_page=100",{headers,signal:AbortSignal.timeout(12000)});
  if(!history.ok)return reply(502,{error:"Cannot read metadata history"});
  const entries=await history.json();if(!Array.isArray(entries))return reply(502,{error:"Unexpected history response"});
- return reply(200,{versions:entries.filter(x=>x.commit?.message==="Publish approved homepage SEO metadata").map(x=>({sha:x.sha,date:x.commit?.committer?.date,message:x.commit?.message}))});
+ const versions=entries.filter(x=>x.commit?.message==="Publish approved homepage SEO metadata").map(x=>({sha:x.sha,date:x.commit?.committer?.date,message:x.commit?.message}));
+ if(body.action==="history")return reply(200,{versions});
+ if(typeof body.sha!=="string"||!versions.some(x=>x.sha===body.sha))return reply(404,{error:"SEO version not found"});
+ const historical=await fetch(endpoint+"?ref="+encodeURIComponent(body.sha),{headers,signal:AbortSignal.timeout(12000)});
+ if(!historical.ok)return reply(502,{error:"Cannot read historical metadata"});
+ const historicalFile=await historical.json();
+ if(historicalFile.encoding!=="base64"||typeof historicalFile.content!=="string")return reply(502,{error:"Unexpected historical source"});
+ const html=decode(historicalFile.content);
+ const head=html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0]||"";
+ const title=head.match(/<title>([^<]*)<\/title>/i)?.[1];
+ const description=head.match(/<meta name="description" content="([^"]*)"\s*\/>/i)?.[1];
+ const unescape=(s:string)=>s.replace(/&(amp|lt|gt|quot|#39);/g,(_,k)=>({"amp":"&","lt":"<","gt":">","quot":'"',"#39":"'"} as Record<string,string>)[k]);
+ if(title===undefined||description===undefined)return reply(409,{error:"Historical metadata unavailable"});
+ return reply(200,{metadata:validateMetadata({title:unescape(title),description:unescape(description)}),sha:body.sha});
+
  }
  let proposed;try{proposed=validateMetadata(body.metadata)}catch{return reply(400,{error:"Invalid metadata"})}
  const read=await fetch(endpoint+"?ref=main",{headers,signal:AbortSignal.timeout(12000)});
