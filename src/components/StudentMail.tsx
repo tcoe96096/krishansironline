@@ -191,6 +191,7 @@ export function MailAdmin(){
  <div className="mt-3 space-y-3">
  <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold text-indigo-950">OTP Service Health</h3><span className="text-xs text-slate-600">{checkedAt?'Last checked '+new Date(checkedAt).toLocaleTimeString('en-IN'):'Checking…'} · Auto refresh: 60s while open</span></div>
  <p role="status">{!status?'Checking sender configuration…':status.ready?'Sender configured • provider acceptance shown below':'Service unavailable or sender configuration incomplete. Check Supabase Edge Function and mail secrets.'}</p>
+ {status&&<div className="rounded-lg border border-slate-200 bg-white p-2 text-xs leading-relaxed text-slate-800"><strong>Unified Email Registration: </strong>{status.ready&&status.signup&&status.unified_signup===true&&import.meta.env.VITE_UNIVERSAL_LEARNER_REGISTRATION_ENABLED==='true'?'Backend reports unified signup enabled; verify a real registration before release sign-off.':'Not active — the email flow still uses its existing registration form when available.'}</div>}
  {stale&&<p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-amber-950">Could not refresh health. Displayed statistics may be out of date.</p>}
  {health&&<>
  <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
