@@ -60,6 +60,10 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
                     if (foreground) {
                         failedChange = false
                         syncStatus()
+                        while (true) {
+                            kotlinx.coroutines.delay(5000L)
+                            if (optedIn && !waiting) syncStatus()
+                        }
                     }
                 }
                 fun changeSchedule(requested: Boolean) {
@@ -71,8 +75,8 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
                     }
                 }
                 PreferenceSwitch(ksolText("Background public updates", "ऐप बंद होने पर सार्वजनिक अपडेट"), optedIn, !waiting) { changeSchedule(it) }
-                Text(ksolText("Android checks selected topics about hourly and may delay checks. The first check for each topic is silent.",
-                    "Android चुनी हुई श्रेणियों की लगभग हर घंटे जाँच करता है। देरी हो सकती है। हर श्रेणी की पहली जाँच पर अलर्ट नहीं आएगा।"),
+                Text(ksolText("Checks are requested about hourly. Your device decides when they run. The first check for each topic is silent.",
+                    "जाँच का अनुरोध लगभग हर घंटे होता है। डिवाइस इसका समय तय करता है। हर श्रेणी की पहली जाँच पर अलर्ट नहीं आएगा।"),
                     style = MaterialTheme.typography.labelSmall)
                 val labels = mapOf(
                     "tests" to ksolText("Public tests", "सार्वजनिक टेस्ट"),
@@ -89,7 +93,7 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
                 if (selected.size == 1) Text(ksolText("Use the background switch above to stop all checks.",
                     "सभी जाँच रोकने के लिए ऊपर का बैकग्राउंड स्विच बंद करें।"), style = MaterialTheme.typography.labelSmall)
                 if (optedIn && !ready) {
-                    Text(ksolText("Android notifications are blocked. You can still turn off checks above.", "Android में सूचनाएँ बंद हैं। ऊपर के स्विच से जाँच बंद कर सकते हैं।"))
+                    Text(ksolText("Check notification and background permissions. You can still turn off checks above.", "सूचना और बैकग्राउंड की अनुमति जाँचें। ऊपर के स्विच से जाँच बंद कर सकते हैं।"))
                 } else if (optedIn && !scheduled) {
                     OutlinedButton(enabled = !waiting, onClick = { changeSchedule(true) }) {
                         Text(ksolText("Restart missing schedule", "जाँच फिर चालू करें"))
@@ -101,7 +105,7 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
                 if (failedChange) Text(ksolText("Change failed. Check permissions and retry.", "बदलाव नहीं हुआ। अनुमति जाँचकर फिर प्रयास करें।"), color = MaterialTheme.colorScheme.error)
                 if (failedChange || (optedIn && !ready)) {
                     TextButton(onClick = { failedChange = !store.openSettings() }) {
-                        Text(ksolText("Android notification settings", "Android सूचना सेटिंग"))
+                        Text(ksolText("Device settings", "डिवाइस सेटिंग"))
                     }
                 }
             }

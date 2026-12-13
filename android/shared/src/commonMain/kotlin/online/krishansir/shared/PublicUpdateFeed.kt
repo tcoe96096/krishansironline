@@ -11,6 +11,15 @@ object PublicUpdateFeed {
     fun complete(selection: Set<String>, received: Set<String>) =
         valid(selection) && received == selection
 
+    // Do not let network exceptions escape the native background callback.
+    suspend fun refreshPublic(selection: Set<String>): Map<String,List<String>> = try {
+        kotlinx.coroutines.withTimeoutOrNull(18000L) { load(selection) } ?: emptyMap()
+    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        emptyMap()
+    }
+
     suspend fun load(selection: Set<String> = topics): Map<String,List<String>> {
         if (!valid(selection)) return emptyMap()
         val client = createPublicHomeCatalog() ?: return emptyMap()
