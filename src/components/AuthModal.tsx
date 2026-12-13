@@ -33,7 +33,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
   const [country, setCountry] = useState('India');
   const [state, setState] = useState('Haryana');
   const [district, setDistrict] = useState('');
-  const [areaType, setAreaType] = useState<'village' | 'city' | 'town' | 'other'>('village');
+  const [areaType, setAreaType] = useState<'' | 'village' | 'city' | 'town'>('');
   const [localityName, setLocalityName] = useState('');
   const [pinCode, setPinCode] = useState('');
   const [message, setMessage] = useState('');
@@ -75,8 +75,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
       }
     }
     if (registrationStep === 2) {
-      if (!country.trim() || !state.trim() || !district.trim() || !localityName.trim()) {
-        setError(en ? 'Please complete all required location details.' : 'कृपया स्थान विवरण के सभी आवश्यक कॉलम भरें।');
+      if (!country.trim() || !state.trim() || !district.trim() || !areaType) {
+        setError(en ? 'Select state, district and village / town / city.' : 'राज्य, जिला और गाँव / कस्बा / शहर चुनें।');
         return;
       }
       if (pinCode && !/^\d{6}$/.test(pinCode)) {
@@ -97,6 +97,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
         nextRegistrationStep();
         return;
       }
+      if (!['village','town','city'].includes(areaType)) {setError(en?'Select village, town or city.':'गाँव, कस्बा या शहर चुनें।');return;}
       if (!identifier.trim()) {
         setError(en ? 'Enter your email ID.' : 'Email ID दर्ज करें।');
         return;
@@ -272,9 +273,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
                         <div><label className={labelClass}>{en ? 'Country' : 'देश'}</label><input required value={country} onChange={e=>setCountry(e.target.value)} placeholder="India" className={inputClass} /></div>
                         <div><label className={labelClass}>{en ? 'State' : 'राज्य'}</label><input required value={state} onChange={e=>setState(e.target.value)} placeholder="Haryana" className={inputClass} /></div>
                         <div><label className={labelClass}>{en ? 'District' : 'जिला'}</label><input required value={district} onChange={e=>setDistrict(e.target.value)} placeholder={en ? 'Enter district' : 'जिला लिखें'} className={inputClass} /></div>
-                        <div><label className={labelClass}>{en ? 'Area type' : 'क्षेत्र का प्रकार'}</label><select required value={areaType} onChange={e=>setAreaType(e.target.value as typeof areaType)} className={inputClass}><option value="village">Village / गाँव</option><option value="city">City / शहर</option><option value="town">Town / कस्बा</option><option value="other">Other / अन्य</option></select></div>
+                        <div><label className={labelClass}>{en ? 'Area type' : 'क्षेत्र का प्रकार'}</label><select required value={areaType} onChange={e=>setAreaType(e.target.value as typeof areaType)} className={inputClass}><option value="">{en?'Select area type':'क्षेत्र चुनें'}</option><option value="village">{en?'Village':'गाँव'}</option><option value="town">{en?'Town':'कस्बा'}</option><option value="city">{en?'City':'शहर'}</option></select></div>
                       </div>
-                      <div className="sm:col-span-2 xl:col-span-3"><label className={labelClass}>{en ? 'Village / City / Town name' : 'गाँव / शहर / कस्बे का नाम'}</label><input required value={localityName} onChange={e=>setLocalityName(e.target.value)} placeholder={en ? 'Enter locality name' : 'अपने गाँव या शहर का नाम लिखें'} className={inputClass} /></div>
+                      <div className="sm:col-span-2 xl:col-span-3"><label className={labelClass}>{en ? 'Village / City / Town name (optional)' : 'गाँव / शहर / कस्बे का नाम (वैकल्पिक)'}</label><input value={localityName} onChange={e=>setLocalityName(e.target.value)} placeholder={en ? 'Enter locality name' : 'अपने गाँव या शहर का नाम लिखें'} className={inputClass} /></div>
                       <div className="sm:col-span-2 xl:col-span-1"><label className={labelClass}>{en ? 'PIN Code (optional)' : 'पिन कोड (वैकल्पिक)'}</label><input value={pinCode} onChange={e=>setPinCode(e.target.value.replace(/\D/g,'').slice(0,6))} inputMode="numeric" pattern="[0-9]{6}" placeholder="6-digit PIN Code" className={inputClass} /></div>
                     </div>}
 
