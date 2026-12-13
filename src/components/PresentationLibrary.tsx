@@ -3,7 +3,7 @@ import {createPortal} from 'react-dom';
 import {Presentation as PresentationIcon, Play, Download, X, ChevronLeft, ChevronRight, Maximize, Minimize} from 'lucide-react';
 import {downloadPresentation,fetchSlide,listPresentations,materialFormat,presentationError,type Presentation} from '../services/presentationService';
 
-import {getMyLearningProgressForMaterial,saveMyLearningProgress} from '../services/learningProgressService';
+import {getMyLearningProgressForMaterial,saveMyLearningProgress,type StudentLearningProgress} from '../services/learningProgressService';
 
 // Serialize writes for each student/material, including quick close and reopen.
 const readingWrites=new Map<string,Promise<void>>();
@@ -102,7 +102,7 @@ export function PresentationViewer({item,onClose,en=true,admin=false,studentOwne
   </div>,document.body);
 }
 
-export function PresentationLibrary({classLevel,subject,search,language,studentOwnerId,onProgressSaved,onSubjectsChange}:{classLevel:string;subject:string;search:string;language:string;studentOwnerId?:string;onProgressSaved?:()=>void;onSubjectsChange?:(subjects:string[])=>void}) {
+export function PresentationLibrary({classLevel,subject,search,language,studentOwnerId,onProgressSaved,onSubjectsChange,studentProgress}:{classLevel:string;subject:string;search:string;language:string;studentOwnerId?:string;onProgressSaved?:()=>void;onSubjectsChange?:(subjects:string[])=>void;studentProgress?:StudentLearningProgress[]|null}) {
   const en=language==='en';
   const [items,setItems]=useState<Presentation[]>([]),[active,setActive]=useState<Presentation|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true);
   useEffect(()=>{
@@ -129,11 +129,34 @@ export function PresentationLibrary({classLevel,subject,search,language,studentO
   },[en]);
   useEffect(()=>{onSubjectsChange?.([...new Set(items.filter(p=>p.class_level===classLevel).map(p=>p.subject))]);},[items,classLevel,onSubjectsChange]);
   const filtered=items.filter(p=>p.class_level===classLevel&&(subject==='all'||p.subject===subject)&&(!search.trim()||(p.title+' '+p.chapter).toLowerCase().includes(search.trim().toLowerCase())));
-  if(!filtered.length&&!loading&&!error)return null;
+  const [trackerSubject,setTrackerSubject]=useState('all');
+  const trackerEnabled=!!studentOwnerId&&studentProgress!==undefined;
+  const classItems=items.filter(p=>p.class_level===classLevel);
+  const trackerSubjects=[...new Set(classItems.map(p=>p.subject))].sort((a,b)=>a.localeCompare(b));
+  const tracked=classItems.filter(p=>trackerSubject==='all'||p.subject===trackerSubject);
+  const progressById=new Map((studentProgress??[]).filter(p=>p.student_id===studentOwnerId).map(p=>[p.material_id,p]));
+  const percentFor=(p:Presentation)=>{
+   const saved=progressById.get('presentation:'+p.id);
+   return saved?.last_position?.version===p.updated_at?Math.max(0,Math.min(100,Number(saved.progress_percent)||0)):0;
+  };
+  const trackerReady=trackerEnabled&&studentProgress!==null&&!loading&&!error;
+  const finished=tracked.filter(p=>percentFor(p)>=100).length,started=tracked.filter(p=>percentFor(p)>0&&percentFor(p)<100).length;
+  const chapters=new Map<string,{subject:string;chapter:string;items:Presentation[]}>();
+  for(const p of tracked){const key=JSON.stringify([p.subject,p.chapter]);const group=chapters.get(key)??{subject:p.subject,chapter:p.chapter,items:[]};group.items.push(p);chapters.set(key,group);}
+  if(!filtered.length&&!loading&&!error&&!trackerEnabled)return null;
   return <section className="rounded-2xl border border-sky-200 bg-sky-50 p-4 sm:p-6">
     <h3 className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><PresentationIcon size={22}/>{en?'Digital Study Materials':'डिजिटल अध्ययन सामग्री'}</h3>
     {loading&&<p role="status" className="sr-only">{en?'Loading presentations…':'प्रस्तुतियाँ लोड हो रही हैं…'}</p>}
     {error&&<p role="status" className="mt-2 text-sm text-slate-600">{error}</p>}
+    {trackerEnabled&&<section className="mt-3 space-y-3 rounded-xl border border-slate-200 bg-white p-3" aria-label={en?'Published chapter tracker':'प्रकाशित अध्याय ट्रैकर'}>
+      <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-[10px] font-extrabold uppercase tracking-widest text-sky-800">CHAPTER COVERAGE</p><h4 className="font-extrabold text-slate-900">{en?'Published material tracker':'प्रकाशित अध्ययन सामग्री की प्रगति'}</h4></div><label className="text-xs font-bold text-slate-700">{en?'Subject':'विषय'} <select value={trackerSubject} onChange={e=>setTrackerSubject(e.target.value)} className="rounded-md border border-slate-200 bg-white p-1.5"><option value="all">{en?'All subjects':'सभी विषय'}</option>{trackerSubjects.map(s=><option key={s} value={s}>{s}</option>)}</select></label></div>
+      {!trackerReady?<p role="status" className="text-xs text-slate-600">{loading?(en?'Loading material catalogue…':'अध्ययन सामग्री सूची लोड हो रही है…'):(en?'Progress data unavailable.':'प्रगति डेटा उपलब्ध नहीं है।')}</p>:tracked.length===0?<p className="text-xs text-slate-600">{en?'No published materials for this selection.':'इस चयन के लिए प्रकाशित सामग्री नहीं है।'}</p>:<>
+       <div className="grid grid-cols-3 gap-2 text-center"><div className="rounded-lg bg-slate-50 p-2"><p className="text-xl font-black text-slate-900">{tracked.length}</p><p className="text-[11px] text-slate-600">{en?'Available':'उपलब्ध'}</p></div><div className="rounded-lg bg-amber-50 p-2"><p className="text-xl font-black text-amber-800">{started}</p><p className="text-[11px] text-slate-600">{en?'In progress':'जारी'}</p></div><div className="rounded-lg bg-emerald-50 p-2"><p className="text-xl font-black text-emerald-800">{finished}</p><p className="text-[11px] text-slate-600">{en?'Reached end':'अंतिम पृष्ठ तक'}</p></div></div>
+       <div className="space-y-1"><p className="text-xs font-bold text-slate-700">{Math.round(finished/tracked.length*100)}% · {finished}/{tracked.length}</p><progress className="h-2 w-full accent-emerald-700" max={tracked.length} value={finished} aria-label={en?'Published materials reached end':'प्रकाशित सामग्री अंतिम पृष्ठ तक'}/></div>
+       <div className="max-h-72 space-y-2 overflow-y-auto">{[...chapters.values()].map(group=>{const reached=group.items.filter(p=>percentFor(p)>=100).length;return <details key={JSON.stringify([group.subject,group.chapter])} className="rounded-lg border border-slate-200 p-2"><summary className="cursor-pointer text-xs font-bold text-slate-800">{group.subject} · {group.chapter||'—'} · {reached}/{group.items.length}</summary><div className="mt-2 space-y-2">{group.items.map(p=><button key={p.id} type="button" onClick={()=>setActive(p)} className="flex w-full items-center justify-between gap-2 rounded-md bg-slate-50 p-2 text-left text-xs"><span className="min-w-0 break-words text-slate-700">{p.title}</span><span className="shrink-0 font-bold text-sky-800">{percentFor(p)}% · {en?'Open':'खोलें'}</span></button>)}</div></details>;})}</div>
+      </>}
+      <p className="text-[11px] text-slate-500">{en?'Based on currently published digital materials and furthest page reached in the current version. This is not the complete official syllabus or proof of mastery.':'वर्तमान प्रकाशित डिजिटल सामग्री और उसके मौजूदा संस्करण में पहुँचे अंतिम पृष्ठ पर आधारित। यह पूरे आधिकारिक पाठ्यक्रम या विषय में दक्षता का प्रमाण नहीं है।'}</p>
+    </section>}
     <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{filtered.map(p=><article key={p.id} className="rounded-xl border bg-white p-4">
       <p className="text-xs font-semibold text-sky-800">{p.subject} · {p.chapter}</p><h4 className="mt-2 font-bold text-slate-900">{p.title}</h4><p className="mt-1 text-xs text-slate-500">{materialFormat(p).toUpperCase()} · {p.slide_count} {materialFormat(p)==='pptx'?(en?'slides':'स्लाइड'):(en?'pages':'पृष्ठ')}</p>
       <button type="button" onClick={()=>setActive(p)} className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-sky-900 p-2.5 text-sm font-bold text-white"><Play size={16}/>{en?'Open material · Full view':'सामग्री खोलें · पूरा दृश्य'}</button>
