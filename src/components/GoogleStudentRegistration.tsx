@@ -11,17 +11,19 @@ import {GoogleMark} from './GoogleMark';
 export const googleStudentEnabled=import.meta.env.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED==='true';
 const indiaStates=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
 const callbackKey='ksol.student-google.callback';
+const passwordOwnerKey='ksol.student-google.password-owner';
 export function studentGoogleCallbackPending(){
   try{return googleStudentEnabled&&sessionStorage.getItem(callbackKey)==='1';}catch{return false;}
 }
 export function clearStudentGoogleCallback(){
-  try{sessionStorage.removeItem(callbackKey);}catch{}
+  try{sessionStorage.removeItem(callbackKey);sessionStorage.removeItem(passwordOwnerKey);}catch{}
 }
-export async function startStudentGoogle(){
+export async function startStudentGoogle(passwordOwner?:string){
   if(!googleStudentEnabled)throw new Error('Google student registration is not enabled');
   const base=import.meta.env.BASE_URL.replace(/\/$/,'');
   const redirectTo=new URL(base+'/student-dashboard/',window.location.origin).toString();
   sessionStorage.setItem(callbackKey,'1');
+  if(passwordOwner)sessionStorage.setItem(passwordOwnerKey,passwordOwner);else sessionStorage.removeItem(passwordOwnerKey);
   try{
     const {error}=await requireSupabase().auth.signInWithOAuth({provider:'google',options:{redirectTo}});
     if(error)throw error;
@@ -37,8 +39,8 @@ export function hasGooglePasswordEmail(user:import('@supabase/supabase-js').User
       String(i.identity_data?.email||'').trim().toLowerCase()===email)===true;
 }
 
-function GooglePasswordSetup({en,owner,email,onDone,required}:{en:boolean;owner:string;email:string;onDone:()=>void;required:boolean}){
-  const [open,setOpen]=useState(required),[pw,setPw]=useState(''),[repeat,setRepeat]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[show,setShow]=useState(false),[saved,setSaved]=useState(false);
+function GooglePasswordSetup({en,owner,email,onDone,required,initiallyOpen}:{en:boolean;owner:string;email:string;onDone:()=>void;required:boolean;initiallyOpen:boolean}){
+  const [open,setOpen]=useState(required||initiallyOpen),[pw,setPw]=useState(''),[repeat,setRepeat]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[show,setShow]=useState(false),[saved,setSaved]=useState(false);
   async function submit(e:React.FormEvent){
     e.preventDefault();
     if(busy||saved)return;
@@ -148,8 +150,12 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   };
   const input='mt-0.5 block min-h-10 w-full min-w-0 rounded-lg border border-sky-200 bg-white px-2.5 py-1.5 text-base font-normal text-[#102b50] outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20';
   if(profileLoading||adminLoading)return <p role="status">{en?'Checking account…':'खाते की जाँच हो रही है…'}</p>;
-  if(eligible&&!isAdmin&&hasGooglePasswordEmail(user))return <GooglePasswordSetup key={user.id} en={en} owner={user.id} email={user.email!} required={newlyRegistered} onDone={()=>{clearStudentGoogleCallback();onDone();}}/>;
-  if(eligible&&!isAdmin)return <button type="button" onClick={()=>{clearStudentGoogleCallback();onDone();}} className="rounded-lg bg-teal-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button>;
+  let passwordOwner:string|null=null;
+  try{passwordOwner=sessionStorage.getItem(passwordOwnerKey);}catch{}
+  const finish=()=>{clearStudentGoogleCallback();onDone();};
+  if(passwordOwner&&passwordOwner!==user.id)return <div className="space-y-3"><p role="alert">{en?'You signed in to a different account. No password was changed. Sign out and use the original Google account.':'आपने अलग खाते से लॉगिन किया है। कोई पासवर्ड नहीं बदला गया। लॉगआउट करके मूल Google खाते से लॉगिन करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
+  if(eligible&&!isAdmin&&hasGooglePasswordEmail(user))return <GooglePasswordSetup key={user.id} en={en} owner={user.id} email={user.email!} required={newlyRegistered} initiallyOpen={!!passwordOwner||!user.identities?.some(i=>i.provider==='email')} onDone={finish}/>;
+  if(eligible&&!isAdmin)return <div className="space-y-3"><p className="text-sm text-slate-600">{en?'Your linked Google address differs from your account login email. Keep using your existing sign-in method; contact support if you need to change it.':'आपके Google ईमेल और खाते के लॉगिन ईमेल में अंतर है। अपना मौजूदा लॉगिन उपयोग करें; बदलाव के लिए सहायता से संपर्क करें।'}</p><button type="button" onClick={finish} className="rounded-lg bg-teal-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></div>;
   if(profile||isAdmin||!verifiedGoogle)return <div className="space-y-3"><p role="alert">{en?'This account is not eligible for new student registration. Use the appropriate portal or contact support.':'यह खाता नए विद्यार्थी पंजीकरण के लिए पात्र नहीं है। संबंधित पोर्टल या सहायता से संपर्क करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
   if(universalEnabled&&categoryLoading)return <p role="status" className="sr-only">{en?'Loading registration categories…':'पंजीकरण श्रेणियाँ लोड हो रही हैं…'}</p>;
   if(universalEnabled&&categoryError)return <div role="alert" className="space-y-2"><p>{en?'Registration settings could not be loaded.':'पंजीकरण सेटिंग लोड नहीं हो सकी।'}</p><button type="button" className="rounded-lg border px-4 py-2" onClick={()=>setCategoryRefresh(x=>x+1)}>{en?'Retry':'दोबारा प्रयास करें'}</button></div>;
