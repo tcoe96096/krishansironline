@@ -116,7 +116,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (error) console.error('Unable to restore Supabase session:', error.message);
 
         let restoredSession = data.session;
-        const restoredStudent = restoredSession?.user.user_metadata?.account_type === 'student';
+        // Google-registered students may not have the legacy account_type metadata.
+        // An owned student profile is the authoritative lifecycle record.
+        const restoredLifecycle = restoredSession ? await client.from('student_profiles')
+          .select('approval_status,account_status,deleted_at')
+          .eq('user_id',restoredSession.user.id).maybeSingle() : null;
+        const restoredStudent = !!restoredLifecycle?.data || restoredSession?.user.user_metadata?.account_type === 'student';
         // OAuth return for an existing student may start in a fresh tab session.
         // Only an Auth-server-confirmed Google identity can initialize the tab marker.
         // This marker never grants a database role or changes lifecycle status.
@@ -145,11 +150,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // A transient network error does not sign the student out; database RLS
         // and start_test_attempt remain authoritative while connectivity returns.
         if (restoredSession && restoredStudent) {
-          const { data: lifecycle, error: lifecycleError } = await client
-            .from('student_profiles')
-            .select('approval_status,account_status,deleted_at')
-            .eq('user_id', restoredSession.user.id)
-            .maybeSingle();
+          const lifecycle=restoredLifecycle?.data;
+          const lifecycleError=restoredLifecycle?.error;
           if (!lifecycleError && (!lifecycle ||
             lifecycle.approval_status !== 'approved' ||
             lifecycle.account_status !== 'active' ||
@@ -197,6 +199,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if(error)throw error;
       setProfile(data as StudentProfile|null);
       setProfileOwner(owner);
+      // Onboarding can create a profile after the Google callback session is restored.
+      // Mark the current tab only after the server has returned an active owned profile.
+      if(data?.approval_status==='approved'&&data.account_status==='active'&&!data.deleted_at){
+        try{
+          if(window.sessionStorage.getItem('ksol.student-google.callback')==='1')setStudentTabSession(owner);
+        }catch{/* Storage unavailable */}
+      }
     }catch(error){
       if(request===profileRequest.current&&currentOwner.current===owner){
         setProfile(null);setProfileOwner(owner);
@@ -282,8 +291,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const client = requireSupabase();
     const { data, error } = await client.auth.signInWithPassword({ email, password });
     if (error) throw error;
-    if (data.session?.user.user_metadata?.account_type === 'student') {
-      setStudentTabSession(data.session.user.id);
+    if (data.session?.user) {
+      // This is the student password entry point, including Google-origin students.
+      // Require an approved profile regardless of user-editable Auth metadata.
       const { data: lifecycle, error: lifecycleError } = await client
         .from('student_profiles')
         .select('approval_status,account_status,deleted_at')
@@ -306,6 +316,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         await client.auth.signOut({ scope: 'local' });
         throw new Error('आपका Student Account अभी Active नहीं है। कृपया Admin से संपर्क करें।');
       }
+      setStudentTabSession(data.session.user.id);
+    } else {
+      throw new Error('Login session could not be established.');
     }
   }, []);
 
