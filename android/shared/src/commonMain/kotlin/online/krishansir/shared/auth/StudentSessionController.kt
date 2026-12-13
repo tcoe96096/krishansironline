@@ -124,6 +124,11 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
             val result = auth.restore(credential)
             mutableState.value = when (result) {
                 is StudentSignInResult.Verified -> publish(result.session)
+                StudentSignInResult.Unavailable -> {
+                    // A temporary outage must not erase the saved login. No protected
+                    // access is granted until a new server exchange succeeds.
+                    StudentSessionState.Unavailable
+                }
                 else -> {
                     clearSession()
                     if (result == StudentSignInResult.Rejected && storageCleared)
