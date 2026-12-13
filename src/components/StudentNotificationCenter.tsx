@@ -72,6 +72,7 @@ export const StudentNotificationCenter: React.FC = () => {
     }, { onConflict: 'notification_id,student_id' });
     if (writeError) { setError(writeError.message); return; }
     setReadIds((current) => new Set(current).add(id));
+    window.dispatchEvent(new Event('ksol-notification-read'));
   };
 
   const unread = items.filter((item) => !readIds.has(item.id)).length;
