@@ -28,6 +28,52 @@ export async function startStudentGoogle(){
   }catch(error){clearStudentGoogleCallback();throw error;}
 }
 
+// A verified Google identity must match the actual Auth login email, not a legacy alias.
+export function hasGooglePasswordEmail(user:import('@supabase/supabase-js').User|null){
+  const email=user?.email?.trim().toLowerCase();
+  return !!email&&!!user?.email_confirmed_at&&!email.endsWith('@login.krishansir.online')&&
+    user.identities?.some(i=>i.provider==='google'&&
+      (i.identity_data?.email_verified===true||i.identity_data?.email_verified==='true')&&
+      String(i.identity_data?.email||'').trim().toLowerCase()===email)===true;
+}
+
+function GooglePasswordSetup({en,owner,email,onDone,required}:{en:boolean;owner:string;email:string;onDone:()=>void;required:boolean}){
+  const [open,setOpen]=useState(required),[pw,setPw]=useState(''),[repeat,setRepeat]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[show,setShow]=useState(false),[saved,setSaved]=useState(false);
+  async function submit(e:React.FormEvent){
+    e.preventDefault();
+    if(busy||saved)return;
+    if(pw.length<8||pw.length>72||!/^[\\s\\S]*[A-Za-z]/.test(pw)||!/[0-9]/.test(pw)||new TextEncoder().encode(pw).length>72||pw!==repeat){
+      setMessage(en?'Use 8–72 bytes with a letter and a digit; both passwords must match.':'8–72 बाइट का पासवर्ड रखें, अक्षर व अंक हों और दोनों पासवर्ड समान हों।');return;
+    }
+    setBusy(true);setMessage('');
+    try{
+      const client=requireSupabase();
+      const {data,error}=await client.auth.getUser();
+      if(error||data.user?.id!==owner||!hasGooglePasswordEmail(data.user)||data.user.email?.toLowerCase()!==email.toLowerCase())throw Error('Account mismatch');
+      const {data:updated,error:failure}=await client.auth.updateUser({password:pw});
+      if(failure||updated.user?.id!==owner)throw Error('Password update failed');
+      setPw('');setRepeat('');setShow(false);setSaved(true);
+    }catch{setMessage(en?'Password could not be saved. Sign in again with Google or use email OTP recovery.':'पासवर्ड सेव नहीं हुआ। फिर Google से लॉगिन करें या ईमेल OTP रिकवरी का उपयोग करें।');}
+    finally{setBusy(false);}
+  }
+  const field='mt-1 block w-full rounded-lg border border-slate-300 bg-white p-2.5 text-base';
+  return <section className="space-y-3 rounded-xl border border-teal-200 bg-white p-4" aria-label={en?'Website password':'वेबसाइट पासवर्ड'}>
+    <h3 className="font-extrabold text-slate-900">{en?'Create your website password':'अपना वेबसाइट पासवर्ड बनाएँ'}</h3>
+    <p className="text-sm text-slate-600">{en?'Use this email and your KSOL password on any device, without signing in to Google. This does not change your Google password.':'किसी भी डिवाइस पर इसी ईमेल और KSOL पासवर्ड से लॉगिन करें। इससे आपका Google पासवर्ड नहीं बदलेगा।'}</p>
+    <p className="break-all rounded-lg bg-slate-50 p-2 text-sm font-semibold">{email}</p>
+    {saved?<><p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{en?'Website password saved. Both login methods are available.':'वेबसाइट पासवर्ड सेव हो गया। दोनों लॉगिन विकल्प उपलब्ध हैं।'}</p><button type="button" onClick={onDone} className="w-full rounded-lg bg-teal-800 p-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></>:
+    <>{open?<form onSubmit={submit} className="space-y-3">
+      <label className="block text-sm font-semibold">{en?'New KSOL password':'नया KSOL पासवर्ड'}<input required minLength={8} maxLength={72} autoComplete="new-password" type={show?'text':'password'} className={field} value={pw} disabled={busy} onChange={e=>setPw(e.target.value)}/></label>
+      <label className="block text-sm font-semibold">{en?'Confirm password':'पासवर्ड की पुष्टि'}<input required minLength={8} maxLength={72} autoComplete="new-password" type={show?'text':'password'} className={field} value={repeat} disabled={busy} onChange={e=>setRepeat(e.target.value)}/></label>
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={show} onChange={e=>setShow(e.target.checked)}/>{en?'Show password':'पासवर्ड दिखाएँ'}</label>
+      <p className="text-xs text-slate-600">{en?'At least 8 characters, including a letter and a number. If you already have a KSOL password, this replaces it.':'कम से कम 8 अक्षर, एक अंग्रेजी अक्षर और एक अंक। पहले से KSOL पासवर्ड होने पर वह बदल जाएगा।'}</p>
+      {message&&<p role="alert" className="text-sm text-rose-700">{message}</p>}
+      <button disabled={busy} className="w-full rounded-lg bg-teal-800 p-3 font-bold text-white disabled:opacity-50">{busy?(en?'Saving…':'सेव हो रहा है…'):(en?'Save website password':'वेबसाइट पासवर्ड सेव करें')}</button>
+    </form>:<button type="button" onClick={()=>setOpen(true)} className="w-full rounded-lg border border-teal-800 p-3 font-bold text-teal-800">{en?'Set or change KSOL password':'KSOL पासवर्ड बनाएँ या बदलें'}</button>}
+    {!required&&<button type="button" disabled={busy} onClick={onDone} className="w-full rounded-lg bg-slate-100 p-3 font-semibold">{en?'Continue to dashboard':'डैशबोर्ड पर जाएँ'}</button>}</>}
+  </section>;
+}
+
 export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>void}){
   const {user,profile,profileLoading,isAdmin,adminLoading,refreshProfile,signOut}=useAuth();
   const [name,setName]=useState(''),[grade,setGrade]=useState('10'),[roll,setRoll]=useState(''),[school,setSchool]=useState('');
@@ -40,6 +86,7 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
   const publicExams=usePublicExamCatalog();
   const examOptions=publicExams.loading||publicExams.error?[]:activeExamTargets(publicExams.catalog);
   const universalEnabled=import.meta.env.VITE_UNIVERSAL_LEARNER_REGISTRATION_ENABLED==='true';
+  const [newlyRegistered,setNewlyRegistered]=useState(false);
   const [consent,setConsent]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const [whatsappConsent,setWhatsappConsent]=useState(false),[mobile,setMobile]=useState(''),[contactKind,setContactKind]=useState<'guardian'|'adult_self'|''>('');
   const [adultAuthorized,setAdultAuthorized]=useState(false);
@@ -95,12 +142,13 @@ export function GoogleStudentRegistration({en,onDone}:{en:boolean;onDone:()=>voi
         ? await client.rpc('ksol_register_google_learner_region',{p_name:name.trim(),p_category:category,p_class:category==='school'?grade:null,p_roll:category==='school'?roll.trim():null,p_school:category==='school'?school.trim():null,p_exams:category==='competitive'?exams:[],p_board:board.trim()||null,p_course:course.trim()||null,p_institution:institution.trim()||null,p_interest:interest.trim()||null,p_consent:acceptedTerms,p_mobile:'+91'+mobile,p_contact_kind:contactKind,p_whatsapp_consent:whatsappConsent,p_adult_authorized:authorizedContact,p_state:state||null,p_district:district.trim()||null})
         : await client.rpc('ksol_register_google_student',{p_name:name.trim(),p_class:grade,p_roll:roll.trim(),p_school:school.trim(),p_consent:consent});
       if(failure)throw failure;
-      await refreshProfile();clearStudentGoogleCallback();onDone();
+      setNewlyRegistered(true);await refreshProfile();
     }catch{setError(en?'Registration could not be completed. Please contact support.':'पंजीकरण पूरा नहीं हो सका। कृपया सहायता से संपर्क करें।');}
     finally{setBusy(false);}
   };
   const input='mt-0.5 block min-h-10 w-full min-w-0 rounded-lg border border-sky-200 bg-white px-2.5 py-1.5 text-base font-normal text-[#102b50] outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20';
   if(profileLoading||adminLoading)return <p role="status">{en?'Checking account…':'खाते की जाँच हो रही है…'}</p>;
+  if(eligible&&!isAdmin&&hasGooglePasswordEmail(user))return <GooglePasswordSetup key={user.id} en={en} owner={user.id} email={user.email!} required={newlyRegistered} onDone={()=>{clearStudentGoogleCallback();onDone();}}/>;
   if(eligible&&!isAdmin)return <button type="button" onClick={()=>{clearStudentGoogleCallback();onDone();}} className="rounded-lg bg-teal-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button>;
   if(profile||isAdmin||!verifiedGoogle)return <div className="space-y-3"><p role="alert">{en?'This account is not eligible for new student registration. Use the appropriate portal or contact support.':'यह खाता नए विद्यार्थी पंजीकरण के लिए पात्र नहीं है। संबंधित पोर्टल या सहायता से संपर्क करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
   if(universalEnabled&&categoryLoading)return <p role="status" className="sr-only">{en?'Loading registration categories…':'पंजीकरण श्रेणियाँ लोड हो रही हैं…'}</p>;
