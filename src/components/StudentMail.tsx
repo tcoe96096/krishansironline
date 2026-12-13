@@ -69,6 +69,32 @@ export function MailAdmin(){
  const [p,set]=useState<any>(null),[health,setHealth]=useState<any>(null),[msg,say]=useState(''),[busy,lock]=useState(false)
  const [open,setOpen]=useState(false),[checkedAt,setCheckedAt]=useState<number|null>(null),[stale,setStale]=useState(false)
  const [status,setStatus]=useState<any>(null)
+ const [deviceBusy,setDeviceBusy]=useState(false),[deviceMessage,setDeviceMessage]=useState('')
+ const deviceSupported=typeof window!=='undefined'&&window.isSecureContext&&'serviceWorker' in navigator&&'Notification' in window
+ async function testDeviceNotification(){
+  if(!deviceSupported||deviceBusy)return
+  setDeviceBusy(true);setDeviceMessage('')
+  try{
+   const permission=await Notification.requestPermission()
+   if(permission!=='granted'){setDeviceMessage('Notification permission was not granted. You can change it in browser settings.');return}
+   const scope='/admin/',script='/admin/ksol-otp-sw.js'
+   const existing=await navigator.serviceWorker.getRegistration(scope)
+   if(existing&&(existing.active||existing.waiting||existing.installing)&&!(existing.active||existing.waiting||existing.installing)?.scriptURL.endsWith(script))throw Error('A different admin service worker already exists')
+   const registration=await navigator.serviceWorker.register(script,{scope})
+   if(!registration.active){
+    const worker=registration.installing||registration.waiting
+    if(!worker)throw Error('Worker unavailable')
+    await new Promise<void>((resolve,reject)=>{
+     const timeout=window.setTimeout(()=>{worker.removeEventListener('statechange',change);reject(Error('Worker activation timed out'))},10000)
+     function change(){if(worker.state==='activated'||worker.state==='redundant'){window.clearTimeout(timeout);worker.removeEventListener('statechange',change);worker.state==='activated'?resolve():reject(Error('Worker unavailable'))}}
+     worker.addEventListener('statechange',change);change()
+    })
+   }
+   await registration.showNotification('KSOL • Notification test',{body:'Your browser can display admin notifications. Background OTP alerts are not connected yet.',tag:'ksol-admin-otp-test'})
+   setDeviceMessage('Test notification requested. Background server push is not active.')
+  }catch{setDeviceMessage('Device notification test failed. Check browser support and permissions.')}
+  finally{setDeviceBusy(false)}
+ }
  async function load(save=false){
   lock(true)
   try{
@@ -116,6 +142,7 @@ export function MailAdmin(){
  <p className="text-xs text-slate-600">Pending / other: {pending}. Provider acceptance is not proof of inbox delivery. No student email, OTP, or password is shown.</p>
  </>}
  <div className="flex flex-wrap gap-2"><a className="text-indigo-800 underline" href="https://supabase.com/dashboard/project/vsqwlkqqsxcehvdsdbna/functions" target="_blank" rel="noreferrer">Edge Function logs</a><a className="text-indigo-800 underline" href="https://app.brevo.com/" target="_blank" rel="noreferrer">Brevo dashboard</a></div>
+ <section className="rounded-lg border border-indigo-100 p-3 space-y-2"><h4 className="font-semibold">Device notifications</h4><p className="text-xs text-slate-600">Browser notification test only. Background delivery is not active until the secure push sender and device subscription are connected.</p><button type="button" className={button} disabled={!deviceSupported||deviceBusy} onClick={()=>void testDeviceNotification()}>{deviceBusy?'Testing…':'Test device notification'}</button>{!deviceSupported&&<p className="text-xs text-slate-600">This browser does not support the required notification features.</p>}{deviceMessage&&<p role="status" className="text-xs">{deviceMessage}</p>}</section>
  <p role="status">{msg}</p>
  {p&&<div className="grid gap-3 sm:grid-cols-2">
  {['signup','recovery'].map(k=><label key={k}><input type="checkbox" checked={p[k]} onChange={e=>set({...p,[k]:e.target.checked})}/> {k==='signup'?'Email registration':'Forgot password'}</label>)}
