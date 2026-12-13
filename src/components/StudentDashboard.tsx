@@ -50,12 +50,13 @@ function readPlanner(key:string):PlannerState{
   return {goal:plannerGoals.includes(v.goal)?v.goal:60,minutes:Number.isInteger(v.minutes)&&v.minutes>=0&&v.minutes<=1440?v.minutes:0,done:Array.isArray(v.done)?[...new Set<string>(v.done.filter((id:unknown)=>plannerTasks.some(t=>t.id===id)))]:[],focus:readFocus(v.focus)};
  }catch{return fallback;}
 }
-function StudentDailyPlanner({ownerId,en}:{ownerId:string;en:boolean}){
+function StudentDailyPlanner({ownerId,en,cloudEnabled}:{ownerId:string;en:boolean;cloudEnabled:boolean}){
  const [day,setDay]=useState(plannerDay);
  useEffect(()=>{const sync=()=>setDay(plannerDay());const timer=window.setInterval(sync,30000);window.addEventListener('focus',sync);return()=>{window.clearInterval(timer);window.removeEventListener('focus',sync);};},[]);
- return <DailyPlan key={ownerId+':'+day} ownerId={ownerId} day={day} en={en}/>;
+ return <DailyPlan key={ownerId+':'+day} ownerId={ownerId} day={day} en={en} cloudEnabled={cloudEnabled}/>;
 }
-function DailyPlan({ownerId,day,en}:{ownerId:string;day:string;en:boolean}){
+type CloudPlan={goal_minutes:number;completed_minutes:number;completed_tasks:string[];revision:string};
+function DailyPlan({ownerId,day,en,cloudEnabled}:{ownerId:string;day:string;en:boolean;cloudEnabled:boolean}){
  const storageKey='ksol-study-plan-v1:'+ownerId+':'+day;
  const [plan,setPlan]=useState(()=>readPlanner(storageKey));
  const planRef=useRef(plan);
@@ -90,6 +91,47 @@ function DailyPlan({ownerId,day,en}:{ownerId:string;day:string;en:boolean}){
   if(typeof navigator.locks?.request==='function')void navigator.locks.request(storageKey,write).catch(()=>{if(plannerMounted.current)setStorageError(true);});
   else write();
  }
+ const [cloudPlan,setCloudPlan]=useState<CloudPlan|null>(null);
+ const [cloudReady,setCloudReady]=useState(false);
+ const [cloudBusy,setCloudBusy]=useState(false);
+ const [cloudNotice,setCloudNotice]=useState<'none'|'error'|'conflict'|'saved'>('none');
+ const cloudLock=useRef(false);
+ const cloudActive=useRef(false);
+ const cloudGeneration=useRef(0);
+ const cloudDate=()=>{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(type=>parts.find(p=>p.type===type)?.value).join('-');};
+ async function syncCloud(action:'read'|'write'){
+  if(!cloudEnabled||!cloudActive.current||cloudLock.current||plannerDay()!==day)return;
+  if(action==='write'&&!cloudReady)return;
+  const generation=cloudGeneration.current;
+  const active=()=>cloudActive.current&&cloudGeneration.current===generation&&plannerDay()===day;
+  cloudLock.current=true;setCloudBusy(true);setCloudNotice('none');
+  try{
+   const db=requireSupabase();const identity=await db.auth.getUser();
+   if(!active()||identity.error||identity.data.user?.id!==ownerId)throw Error('Session changed');
+   const date=cloudDate();
+   if(action==='read'){
+    const result=await db.from('student_daily_study_plans').select('goal_minutes,completed_minutes,completed_tasks,revision').eq('student_id',ownerId).eq('study_date',date).maybeSingle();
+    if(result.error)throw result.error;
+    if(active()){setCloudPlan(result.data as CloudPlan|null);setCloudReady(true);}
+   }else{
+    const local=planRef.current;
+    const payload={goal_minutes:local.goal,completed_minutes:local.minutes,completed_tasks:local.done,revision:crypto.randomUUID()};
+    const result=cloudPlan?await db.from('student_daily_study_plans').update(payload).eq('student_id',ownerId).eq('study_date',date).eq('revision',cloudPlan.revision).select('goal_minutes,completed_minutes,completed_tasks,revision').maybeSingle():await db.from('student_daily_study_plans').insert({student_id:ownerId,study_date:date,...payload}).select('goal_minutes,completed_minutes,completed_tasks,revision').maybeSingle();
+    if(!active())return;
+    if(result.error?.code==='23505'||(!result.error&&!result.data)){setCloudReady(false);setCloudNotice('conflict');return;}
+    if(result.error)throw result.error;
+    if(result.data?.revision!==payload.revision)throw Error('Save unconfirmed');
+    setCloudPlan(result.data as CloudPlan);setCloudReady(true);setCloudNotice('saved');
+   }
+  }catch{if(active()){setCloudReady(false);setCloudNotice('error');}}
+  finally{if(cloudGeneration.current===generation){cloudLock.current=false;if(active())setCloudBusy(false);}}
+ }
+ useEffect(()=>{
+  cloudGeneration.current++;cloudLock.current=false;cloudActive.current=cloudEnabled;setCloudReady(false);setCloudPlan(null);setCloudBusy(false);setCloudNotice('none');
+  if(cloudEnabled)void syncCloud('read');
+  return()=>{cloudActive.current=false;cloudGeneration.current++;cloudLock.current=false;};
+ },[ownerId,day,cloudEnabled]);
+ const cloudMatches=!!cloudPlan&&cloudPlan.goal_minutes===plan.goal&&cloudPlan.completed_minutes===plan.minutes&&[...cloudPlan.completed_tasks].sort().join(',')===[...plan.done].sort().join(',');
  const focus=plan.focus;
  const remaining=focus?focusRemaining(focus,now):focusDuration*60;
  const complete=!!focus&&remaining===0;
@@ -139,8 +181,14 @@ function DailyPlan({ownerId,day,en}:{ownerId:string;day:string;en:boolean}){
    <div className="flex flex-wrap justify-center gap-2">{complete?<button type="button" onClick={creditFocus} className="rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white">{tr('Add completed minutes','पूरे मिनट जोड़ें')}</button>:running?<button type="button" onClick={pauseFocus} className="rounded-lg px-4 py-2 text-xs font-bold text-white" style={{backgroundColor:'var(--student-accent)'}}>{tr('Pause','रोकें')}</button>:<button type="button" onClick={startFocus} className="rounded-lg px-4 py-2 text-xs font-bold text-white" style={{backgroundColor:'var(--student-accent)'}}>{focus?tr('Resume','जारी रखें'):tr('Start focus','शुरू करें')}</button>}{focus&&<button type="button" onClick={()=>save(current=>{const session=current.focus;return session&&focus&&session.endsAt===focus.endsAt&&session.duration===focus.duration&&session.remaining===focus.remaining?{...current,focus:null}:current;})} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700">{tr('Discard session','सत्र रद्द करें')}</button>}</div>
    <p className="text-[11px] text-slate-500">{tr('This timer uses elapsed wall-clock time, including while this tab is hidden. It does not verify active study. Confirm completed sessions to add minutes; only today’s sessions can be added.','यह टाइमर टैब छिपा होने पर भी बीता समय मापता है; वास्तविक पढ़ाई का सत्यापन नहीं करता। पूरे सत्र के मिनट स्वयं पुष्टि करके जोड़ें; केवल आज का सत्र जोड़ा जा सकता है।')}</p>
   </div>
+  {cloudEnabled&&<div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3"><h4 className="text-sm font-extrabold text-slate-900">{tr('Daily plan cloud sync','दैनिक योजना क्लाउड सिंक')}</h4>
+   <p role="status" className="text-xs text-slate-600">{cloudBusy?tr('Connecting to cloud…','क्लाउड से जुड़ रहे हैं…'):cloudNotice==='conflict'?tr('Another device changed the cloud plan. Refresh before saving. Your local plan is unchanged.','दूसरे डिवाइस से क्लाउड योजना बदली है। सेव करने से पहले रिफ्रेश करें। स्थानीय योजना सुरक्षित है।'):cloudNotice==='error'?tr('Cloud operation unconfirmed. Refresh and retry.','क्लाउड कार्य की पुष्टि नहीं हुई। रिफ्रेश करके दोबारा प्रयास करें।'):cloudMatches?tr('Local and cloud plans match.','स्थानीय और क्लाउड योजना समान हैं।'):cloudNotice==='saved'?tr('Cloud snapshot saved; local changes may be newer.','क्लाउड में सेव हुआ; स्थानीय बदलाव नए हो सकते हैं।'):cloudReady&&!cloudPlan?tr('No cloud plan for today. Save your local plan.','आज की क्लाउड योजना नहीं है। स्थानीय योजना सेव करें।'):cloudReady?tr('Local and cloud plans differ. Choose which version to keep.','स्थानीय और क्लाउड योजना अलग हैं। चुनें किसे रखना है।'):tr('Refresh to check cloud plan.','क्लाउड योजना देखने के लिए रिफ्रेश करें।')}</p>
+   {cloudReady&&cloudPlan&&<p className="text-xs font-semibold text-slate-700">{tr('Cloud','क्लाउड')}: {cloudPlan.completed_minutes}/{cloudPlan.goal_minutes} {tr('min','मिनट')} · {cloudPlan.completed_tasks.length}/3 {tr('tasks','कार्य')}</p>}
+   <div className="flex flex-wrap gap-2"><button type="button" disabled={cloudBusy} onClick={()=>void syncCloud('read')} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold disabled:opacity-50">{tr('Refresh cloud','क्लाउड रिफ्रेश')}</button><button type="button" disabled={cloudBusy||!cloudReady||cloudMatches} onClick={()=>void syncCloud('write')} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{tr('Save this device’s plan to cloud','इस डिवाइस की योजना क्लाउड में सेव करें')}</button>{cloudReady&&cloudPlan&&!cloudMatches&&<button type="button" disabled={cloudBusy} onClick={()=>save(current=>({...current,goal:cloudPlan.goal_minutes,minutes:cloudPlan.completed_minutes,done:[...new Set(cloudPlan.completed_tasks)]}))} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold">{tr('Use cloud plan on this device','इस डिवाइस पर क्लाउड योजना अपनाएँ')}</button>}</div>
+   <p className="text-[11px] text-slate-500">{tr('Only daily goal, self-reported minutes and checklist sync. Running focus timers remain local. Save or restore explicitly to avoid overwriting a different plan.','केवल दैनिक लक्ष्य, स्वयं दर्ज मिनट और चेकलिस्ट सिंक होते हैं। चल रहा टाइमर स्थानीय रहता है। अलग योजना मिटने से बचाने के लिए स्वयं सेव या रिस्टोर चुनें।')}</p>
+  </div>}
   {storageError&&<p role="alert" className="text-xs text-rose-700">{tr('Browser storage is unavailable. Changes are temporary.','ब्राउज़र स्टोरेज उपलब्ध नहीं है। बदलाव अस्थायी हैं।')}</p>}
-  <p className="text-[11px] text-slate-500">{tr('Saved on this browser for your account and today’s date. Not synced to other devices.','यह योजना इस ब्राउज़र में आपके खाते और आज की तारीख के अनुसार सेव होती है। दूसरे डिवाइस पर सिंक नहीं होती।')}</p>
+  <p className="text-[11px] text-slate-500">{tr('Saved on this browser for your account and today’s date. Use cloud sync above to share the daily plan.','यह योजना इस ब्राउज़र में आपके खाते और आज की तारीख के अनुसार सेव होती है। दूसरे डिवाइस के लिए ऊपर क्लाउड सिंक चुनें।')}</p>
  </section>;
 }
 function StudentAchievements({en,attempts,progress,progressAvailable}:{en:boolean;attempts:TestAttempt[];progress:StudentLearningProgress[];progressAvailable:boolean}){
@@ -618,7 +666,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     </section>
 </div>
     <div className={schoolTab!=='study'?'hidden':'student-pane space-y-3'}>
-    {schoolTab==='study'&&<StudentDailyPlanner ownerId={ownerId} en={en}/>}
+    {schoolTab==='study'&&<StudentDailyPlanner ownerId={ownerId} en={en} cloudEnabled={appearanceEligible}/>}
     {schoolTab==='study'&&profile&&!profileLoading&&<section className="space-y-2" aria-label={language==='en'?'Study materials':'अध्ययन सामग्री'}>
       <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-lg font-extrabold text-slate-900">{language==='en'?'Study materials for my class':'मेरी कक्षा की अध्ययन सामग्री'}</h4><a href={`${import.meta.env.BASE_URL}study-materials/`} className="text-xs font-bold text-sky-800 hover:underline">{language==='en'?'All study materials':'सभी अध्ययन सामग्री'} ›</a></div>
       <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">{language==='en'?'Browse class':'कक्षा चुनें'}<select value={activeBrowseClass} onChange={e=>setBrowseClass(e.target.value)} className="rounded-lg border border-slate-200 bg-white p-2">{['6','7','8','9','10','11','12'].map(level=><option key={level} value={level}>{language==='en'?'Class ':'कक्षा '}{level}</option>)}</select></label>
