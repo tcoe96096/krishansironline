@@ -1,4 +1,5 @@
 -- REVIEW ONLY: coordinated release candidate. Do not apply until the OTP server and consent withdrawal have passed review.
+BEGIN;
 CREATE OR REPLACE FUNCTION public.handle_new_student_profile()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -125,3 +126,11 @@ BEGIN
  INSERT INTO private.ksol_whatsapp_contacts(student_id,mobile,contact_kind) VALUES(u,p_mobile,p_kind)
  ON CONFLICT(student_id) DO UPDATE SET mobile=excluded.mobile,contact_kind=excluded.contact_kind,consent_at=now();
 END; $function$;
+
+-- Capability marker: no profile data or account changes. Publish only in the same reviewed transaction.
+CREATE FUNCTION public.ksol_email_signup_v2_ready()
+RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER SET search_path TO ''
+AS $ready$ SELECT true; $ready$;
+REVOKE ALL ON FUNCTION public.ksol_email_signup_v2_ready() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.ksol_email_signup_v2_ready() TO service_role;
+COMMIT;
