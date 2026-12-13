@@ -62,7 +62,7 @@ export const StudentNotificationCenter: React.FC = () => {
       try{const db=requireSupabase();const r=await db.from('support_ticket_messages').select('id,support_tickets!inner(requester_id),support_ticket_message_reads(message_id)',{count:'exact',head:true}).eq('support_tickets.requester_id',user.id).neq('sender_id',user.id).is('support_ticket_message_reads',null);if(active)setSupportCount(r.error?null:r.count??0);}catch{if(active)setSupportCount(null);}finally{running=false;}
     };
     void check();const timer=window.setInterval(()=>void check(),60000);
-    return()=>{active=false;window.clearInterval(timer);};
+    const resume=()=>void check();window.addEventListener('ksol-support-read',resume);document.addEventListener('visibilitychange',resume);return()=>{active=false;window.clearInterval(timer);window.removeEventListener('ksol-support-read',resume);document.removeEventListener('visibilitychange',resume);};
   },[user?.id]);
 
   const markRead = async (id: string) => {
@@ -80,7 +80,7 @@ export const StudentNotificationCenter: React.FC = () => {
     <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2"><span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-50 text-sky-800"><BellRing className="h-5 w-5"/></span><div><h3 className="font-extrabold text-slate-900">{language === 'hi' ? 'मेरी सूचनाएँ' : 'My Notifications'}</h3><p className="text-xs text-slate-500">{language === 'hi' ? 'आपकी कक्षा के लिए महत्वपूर्ण अपडेट' : 'Important updates for your class'}</p></div></div>
-        <div className="flex items-center gap-2"><span className="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-extrabold text-amber-800">{unread} {language === 'hi' ? 'नई' : 'unread'}</span><button onClick={() => void load()} disabled={loading} className="rounded-lg border border-slate-200 p-2 text-slate-500" title="Refresh"><RefreshCw className="h-4 w-4"/></button></div>
+        <div className="flex items-center gap-2"><span className="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-extrabold text-amber-800">{unread+(supportCount??0)} {language === 'hi' ? 'नई' : 'unread'}</span><button onClick={() => void load()} disabled={loading} className="rounded-lg border border-slate-200 p-2 text-slate-500" title="Refresh"><RefreshCw className="h-4 w-4"/></button></div>
       </div>
       {supportCount!==null&&supportCount>0&&<div className="mb-3 rounded-lg border border-violet-200 bg-violet-50 p-3 text-sm text-violet-900"><strong>{language==='hi'?'Helpdesk के नए संदेश':'Unread Helpdesk messages'}: {supportCount}</strong><p className="mt-1 text-xs">{language==='hi'?'अपठित संदेश। जवाब देखने के लिए My Support Tickets खोलें।':'Open My Support Tickets to read your unread replies.'}</p></div>}
       {error && <p role="alert" className="mb-3 rounded-lg bg-rose-50 p-2.5 text-xs text-rose-700">{error}</p>}
