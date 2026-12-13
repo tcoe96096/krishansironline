@@ -126,3 +126,13 @@ try{
   }finally{await context.close();}
  }
 }finally{await browser.close();}
+
+// Request a separate, disposable PWA installation only on explicit diagnostic pushes.
+if(!artifact && process.env.GITHUB_ACTIONS==='true' && process.env.GITHUB_EVENT_PATH){
+ const {readFileSync}=await import('node:fs');
+ const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH,'utf8'));
+ if(event.head_commit?.message?.includes('[check-pwa]')){
+  const {verifyFreshPwa}=await import('./verify-fresh-pwa.mjs');
+  await verifyFreshPwa(chromium).catch(error=>console.warn('PWA diagnostic:',error.message));
+ }
+}
