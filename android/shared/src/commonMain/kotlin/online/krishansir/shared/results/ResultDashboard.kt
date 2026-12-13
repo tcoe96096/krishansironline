@@ -242,6 +242,8 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
         }
     }
     var checkingRelease by remember { mutableStateOf(false) }
+    var checksCompleted by remember { mutableStateOf(0) }
+    var interrupted by remember { mutableStateOf(false) }
     LaunchedEffect(api,attempt.id,refreshVersion) {
         page = null
         index = 0
@@ -250,17 +252,15 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
         exportMessage = ""
         version = null
         checkingRelease = true
+        checksCompleted = 0
+        interrupted = false
         try {
-            for (check in 0..4) {
-                if (check > 0) delay(15000L)
-                val response = api.releasedVersion(attempt.id)
-                version = response
-                if (response !is ResultResponse.Ok) break
-                if (response.value != null) {
-                    preview(0)
-                    break
-                }
+            val response = api.awaitRelease(attempt.id) { number, temporaryFailure ->
+                checksCompleted = number
+                interrupted = temporaryFailure
             }
+            version = response
+            if (response is ResultResponse.Ok && response.value != null) preview(0)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -277,13 +277,28 @@ private fun ScorecardDialog(api: StudentResultClient, attempt: ResultAttempt,
                     Text(ksolText("Official scorecard", "आधिकारिक स्कोरकार्ड") + attempt.category?.let { " · $it" }.orEmpty(), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                     TextButton(onClick = close, enabled = !busy) { Text(ksolText("Close", "बंद करें")) }
                 }
+                if ((version as? ResultResponse.Ok)?.value == null && attempt.status == "submitted" &&
+                    attempt.score != null && attempt.total != null) {
+                    Text(ksolText("Score · ", "अंक · ") + attempt.score + " / " + attempt.total,
+                        style = MaterialTheme.typography.titleLarge)
+                }
                 when(val status = version) {
-                    null -> CircularProgressIndicator()
+                    null -> {
+                        LinearProgressIndicator(Modifier.fillMaxWidth())
+                        if (checksCompleted > 0) {
+                            Text(if (interrupted) ksolText("Connection interrupted. Retrying automatically.",
+                                "कनेक्शन में रुकावट है। ऐप फिर जाँच करेगा।")
+                            else ksolText("Scorecard not released yet. Checking automatically.",
+                                "स्कोरकार्ड अभी जारी नहीं हुआ है। ऐप फिर जाँच करेगा।"))
+                            Text(ksolText("Checks completed · ", "पूरी हुई जाँच · ") + checksCompleted + " / 5",
+                                style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
                     ResultResponse.Unavailable -> Text(ksolText("Publication could not be verified.", "प्रकाशन की पुष्टि नहीं हुई।"))
                     is ResultResponse.Ok -> {
                         val released = status.value
-                        if(released == null && checkingRelease) Text(ksolText("Checking for your scorecard automatically…", "स्कोरकार्ड जारी होने की जाँच अपने आप हो रही है…"))
-                        else if(released == null) Text(ksolText("Official scorecard not released or unavailable.", "आधिकारिक स्कोरकार्ड जारी नहीं हुआ या अनुपलब्ध है।"))
+                        if(released == null) Text(ksolText("Scorecard not released. Check again later.",
+                            "स्कोरकार्ड अभी जारी नहीं हुआ है। कुछ देर बाद फिर जाँचें।"))
                         else {
                             Text(ksolText("Released version: ", "जारी संस्करण: ")+released)
                             if(renderer == null) Text(ksolText("Native PDF preview is not connected yet.", "Native PDF पूर्वावलोकन अभी उपलब्ध नहीं है।"))

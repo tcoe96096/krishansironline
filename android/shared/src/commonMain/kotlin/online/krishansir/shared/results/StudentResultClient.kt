@@ -98,21 +98,51 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
         list
     }
 
+    private class TemporaryReleaseFailure : Exception()
+
     private suspend fun version(attemptId: String): Int? {
         check(TeacherAccessContract.uuid.matches(attemptId))
-        val response = client.post(config.projectUrl + "/rest/v1/rpc/ksol_my_released_result_version") {
-            auth()
-            contentType(ContentType.Application.Json)
-            setBody(buildJsonObject { put("p_attempt_id",attemptId) }.toString())
+        val raw = try {
+            val response = client.post(config.projectUrl + "/rest/v1/rpc/ksol_my_released_result_version") {
+                auth()
+                contentType(ContentType.Application.Json)
+                setBody(buildJsonObject { put("p_attempt_id",attemptId) }.toString())
+            }
+            if (response.status.value in setOf(408, 500, 502, 503, 504)) throw TemporaryReleaseFailure()
+            check(response.status.isSuccess())
+            response.bodyAsText()
+        } catch (e: kotlinx.io.IOException) {
+            throw TemporaryReleaseFailure()
         }
-        check(response.status.isSuccess())
-        val value = Json.parseToJsonElement(response.bodyAsText())
+        val value = Json.parseToJsonElement(raw)
         if(value == JsonNull) return null
         return value.jsonPrimitive.takeUnless { it.isString }?.intOrNull?.takeIf { it > 0 }
             ?: error("Invalid version")
     }
 
     suspend fun releasedVersion(attemptId: String): ResultResponse<Int?> = guarded { version(attemptId) }
+
+    /** Only the open scorecard may poll. Export and preview authorization remain single checks. */
+    suspend fun awaitRelease(attemptId: String, waiting: (Int, Boolean) -> Unit): ResultResponse<Int?> {
+        for (number in 1..5) {
+            if (session.isExpired()) return ResultResponse.Unavailable
+            val release = try {
+                val current = version(attemptId)
+                if (session.isExpired()) return ResultResponse.Unavailable
+                ResultResponse.Ok(current)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: TemporaryReleaseFailure) {
+                ResultResponse.Unavailable
+            } catch (_: Exception) {
+                return ResultResponse.Unavailable
+            }
+            if (number == 5 || (release is ResultResponse.Ok && release.value != null)) return release
+            waiting(number, release === ResultResponse.Unavailable)
+            kotlinx.coroutines.delay(15000L)
+        }
+        return ResultResponse.Unavailable
+    }
 
     /** Fresh release check, then authorized Edge Function. Bytes stay in memory. */
     suspend fun pdf(attemptId: String, expectedVersion: Int? = null): ResultResponse<ByteArray> = guarded {

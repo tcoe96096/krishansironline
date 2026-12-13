@@ -14,6 +14,47 @@ class StudentResultClientTest {
     private val attempt = "22222222-2222-4222-8222-222222222222"
     private fun client(engine: MockEngine) = StudentResultClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),engine,
         VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+3600.seconds))
+    @Test fun releaseRecoversFromTemporaryFailureWithoutRequestingPdf() = runTest {
+        var calls = 0
+        val waits = mutableListOf<Pair<Int, Boolean>>()
+        val api = client(MockEngine { req ->
+            assertTrue(req.url.encodedPath.endsWith("ksol_my_released_result_version"))
+            when (++calls) {
+                1 -> respond("", HttpStatusCode.ServiceUnavailable)
+                2 -> respond("null")
+                else -> respond("4")
+            }
+        })
+        try {
+            assertEquals(ResultResponse.Ok(4), api.awaitRelease(attempt) { n, failed -> waits.add(n to failed) })
+            assertEquals(listOf(1 to true, 2 to false), waits)
+            assertEquals(3, calls)
+        } finally { api.close() }
+    }
+
+    @Test fun releaseChecksAreBoundedAndStopOnDeniedOrInvalidResponse() = runTest {
+        suspend fun verify(status: HttpStatusCode, body: String, expected: Int, pending: Boolean = false) {
+            var calls = 0
+            val api = client(MockEngine { req ->
+                assertTrue(req.url.encodedPath.endsWith("ksol_my_released_result_version"))
+                calls++
+                respond(body, status)
+            })
+            try {
+                val response = api.awaitRelease(attempt) { _, _ -> }
+                if (pending) assertEquals(ResultResponse.Ok(null), response)
+                else assertIs<ResultResponse.Unavailable>(response)
+                assertEquals(expected, calls)
+            } finally { api.close() }
+        }
+        verify(HttpStatusCode.OK, "null", 5, true)
+        verify(HttpStatusCode.BadGateway, "", 5)
+        verify(HttpStatusCode.Unauthorized, "", 1)
+        verify(HttpStatusCode.Forbidden, "", 1)
+        verify(HttpStatusCode.TooManyRequests, "", 1)
+        verify(HttpStatusCode.OK, "0", 1)
+    }
+
     @Test fun unreleasedResultDoesNotRequestPdf() = runTest {
         var calls = 0
         val api = client(MockEngine { req ->
