@@ -26,6 +26,24 @@ class PublicUpdateJob : JobService() {
             return Build.VERSION.SDK_INT < 26 || c.getSystemService(NotificationManager::class.java)
                 ?.getNotificationChannel(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
         }
+        private const val TOPICS = "selectedTopics"
+        fun selection(c: Context): Set<String> =
+            prefs(c).getStringSet(TOPICS, null)?.toSet() ?: PublicUpdateFeed.topics
+
+        fun select(c: Context, next: Set<String>): Boolean {
+            if (!PublicUpdateFeed.valid(next)) return false
+            val previous = selection(c)
+            if (next == previous) return true
+            val edit = prefs(c).edit().putStringSet(TOPICS, next.toSet()).remove("lastFullCheck")
+            // Newly enabled feeds start silently. Keep history for unchanged topics.
+            for (key in PublicUpdateFeed.topics) {
+                if (key !in next || key !in previous) edit.remove(key)
+            }
+            edit.apply()
+            NotificationManagerCompat.from(c).cancel(ID)
+            return true
+        }
+
         fun optedIn(c: Context) = prefs(c).getBoolean("enabled", false)
         fun active(c: Context) = optedIn(c) && allowed(c)
         fun lastFullCheck(c: Context) = prefs(c).getLong("lastFullCheck", 0L)
@@ -35,7 +53,8 @@ class PublicUpdateJob : JobService() {
         fun schedule(c: Context, enable: Boolean): Boolean = runCatching {
             val scheduler = c.getSystemService(JobScheduler::class.java)
             if (!enable) {
-                prefs(c).edit().clear().apply()
+                val selected = selection(c)
+                prefs(c).edit().clear().putStringSet(TOPICS, selected).apply()
                 scheduler?.cancel(ID)
                 NotificationManagerCompat.from(c).cancel(ID)
                 return true
@@ -57,11 +76,13 @@ class PublicUpdateJob : JobService() {
     private var work: Job? = null
     override fun onStartJob(params: JobParameters): Boolean {
         if (!active(this)) return false
+        val selected = selection(this)
+        if (!PublicUpdateFeed.valid(selected)) return false
         work = CoroutineScope(Dispatchers.Main).launch {
             try {
-                val feed = withContext(Dispatchers.IO) { PublicUpdateFeed.load() }
+                val feed = withContext(Dispatchers.IO) { PublicUpdateFeed.load(selected) }
                 ensureActive()
-                if (active(this@PublicUpdateJob)) publish(feed)
+                if (active(this@PublicUpdateJob) && selected == selection(this@PublicUpdateJob)) publish(feed, selected)
             } catch (e: CancellationException) { throw e }
               catch (_: Exception) { /* A periodic check will retry. */ }
             finally { if (isActive) jobFinished(params, false) }
@@ -78,12 +99,13 @@ class PublicUpdateJob : JobService() {
         super.onDestroy()
     }
 
-    private fun publish(feed: Map<String,List<String>>) {
+    private fun publish(feed: Map<String,List<String>>, selected: Set<String>) {
         val storage = prefs(this)
         val changes = storage.edit()
         val labels = mutableListOf<String>()
         val hindi = java.util.Locale.getDefault().language == "hi"
         for ((key, ids) in feed) {
+            if (key !in selected) continue
             val previous = storage.getString(key, null)
             val seen = previous?.let { raw ->
                 val array = org.json.JSONArray(raw)
@@ -114,7 +136,7 @@ class PublicUpdateJob : JobService() {
                 != android.content.pm.PackageManager.PERMISSION_GRANTED) return
             NotificationManagerCompat.from(this).notify(ID, notice)
         }
-        if (feed.keys.containsAll(listOf("tests", "study", "notices"))) {
+        if (PublicUpdateFeed.complete(selected, feed.keys)) {
             changes.putLong("lastFullCheck", System.currentTimeMillis())
         }
         changes.apply()

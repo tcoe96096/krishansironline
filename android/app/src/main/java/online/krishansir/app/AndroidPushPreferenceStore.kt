@@ -15,6 +15,8 @@ class AndroidPushPreferenceStore(private val context: ComponentActivity): PushPr
         pending = null
         if (callback != null) callback(granted && PublicUpdateJob.schedule(context, true))
     }
+    override fun topics() = PublicUpdateJob.selection(context)
+    override fun selectTopics(next: Set<String>) = PublicUpdateJob.select(context, next)
     override fun optedIn() = PublicUpdateJob.optedIn(context)
     override fun scheduled() = PublicUpdateJob.scheduled(context)
     override fun lastCheck(): String? = PublicUpdateJob.lastFullCheck(context).takeIf { it > 0 }?.let {

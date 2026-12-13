@@ -9,6 +9,8 @@ import androidx.compose.ui.unit.dp
 import online.krishansir.shared.ksolText
 
 interface BackgroundNoticeControl {
+    fun topics(): Set<String>
+    fun selectTopics(next: Set<String>): Boolean
     fun optedIn(): Boolean
     fun scheduled(): Boolean
     fun lastCheck(): String?
@@ -40,6 +42,7 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
             PreferenceSwitch(ksolText("Admin announcements","एडमिन घोषणाएँ"),value.announcements,enabled) { change(value.copy(announcements=it)) }
             if (store is BackgroundNoticeControl) {
                 HorizontalDivider()
+                var selected by remember(store) { mutableStateOf(store.topics()) }
                 var optedIn by remember(store) { mutableStateOf(store.optedIn()) }
                 var ready by remember(store) { mutableStateOf(false) }
                 var scheduled by remember(store) { mutableStateOf(false) }
@@ -47,6 +50,7 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
                 var waiting by remember(store) { mutableStateOf(false) }
                 var failedChange by remember(store) { mutableStateOf(false) }
                 fun syncStatus() {
+                    selected = store.topics()
                     optedIn = store.optedIn()
                     ready = store.active()
                     scheduled = optedIn && store.scheduled()
@@ -67,9 +71,23 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
                     }
                 }
                 PreferenceSwitch(ksolText("Background public updates", "ऐप बंद होने पर सार्वजनिक अपडेट"), optedIn, !waiting) { changeSchedule(it) }
-                Text(ksolText("Hourly checks for public tests, study materials and announcements. Android may delay checks. The first check records existing items silently.",
-                    "हर घंटे सार्वजनिक टेस्ट, अध्ययन सामग्री और घोषणाओं की जाँच। Android में देरी हो सकती है। पहली जाँच में पुरानी सामग्री का अलर्ट नहीं आएगा।"),
+                Text(ksolText("Android checks selected topics about hourly and may delay checks. The first check for each topic is silent.",
+                    "Android चुनी हुई श्रेणियों की लगभग हर घंटे जाँच करता है। देरी हो सकती है। हर श्रेणी की पहली जाँच पर अलर्ट नहीं आएगा।"),
                     style = MaterialTheme.typography.labelSmall)
+                val labels = mapOf(
+                    "tests" to ksolText("Public tests", "सार्वजनिक टेस्ट"),
+                    "study" to ksolText("Public study materials", "सार्वजनिक अध्ययन सामग्री"),
+                    "notices" to ksolText("Public announcements", "सार्वजनिक घोषणाएँ")
+                )
+                for ((key, label) in labels) {
+                    val checked = key in selected
+                    PreferenceSwitch(label, checked, !waiting && (!checked || selected.size > 1)) { on ->
+                        failedChange = !store.selectTopics(if (on) selected + key else selected - key)
+                        syncStatus()
+                    }
+                }
+                if (selected.size == 1) Text(ksolText("Use the background switch above to stop all checks.",
+                    "सभी जाँच रोकने के लिए ऊपर का बैकग्राउंड स्विच बंद करें।"), style = MaterialTheme.typography.labelSmall)
                 if (optedIn && !ready) {
                     Text(ksolText("Android notifications are blocked. You can still turn off checks above.", "Android में सूचनाएँ बंद हैं। ऊपर के स्विच से जाँच बंद कर सकते हैं।"))
                 } else if (optedIn && !scheduled) {
@@ -89,7 +107,7 @@ internal fun PushSettings(store: PushPreferenceStore?, foreground: Boolean = tru
             }
             if(store == null) Text(ksolText("Local preference storage unavailable.","स्थानीय प्राथमिकता भंडारण उपलब्ध नहीं है।"))
             if(failed) Text(ksolText("Preference was not saved. Retry.","प्राथमिकता सुरक्षित नहीं हुई। पुनः प्रयास करें।"),color = MaterialTheme.colorScheme.error)
-            Text(ksolText("These device-local choices apply only to new inbox alerts. All eligible notices remain in the inbox. Result and current affairs push alerts are not active.","ये स्थानीय विकल्प केवल नए इनबॉक्स अलर्ट के लिए हैं। सभी पात्र सूचनाएँ इनबॉक्स में रहेंगी। परिणाम और करेंट अफेयर्स पुश सक्रिय नहीं हैं।"),
+            Text(ksolText("These settings are saved on this device. All eligible notices remain in the inbox. Result and current affairs push alerts are not active.","ये विकल्प इसी डिवाइस पर सेव होते हैं। सभी पात्र सूचनाएँ इनबॉक्स में रहेंगी। परिणाम और करेंट अफेयर्स पुश सक्रिय नहीं हैं।"),
                 style = MaterialTheme.typography.labelSmall)
         }
     }
