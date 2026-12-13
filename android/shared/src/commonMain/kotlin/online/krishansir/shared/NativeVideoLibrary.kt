@@ -141,7 +141,7 @@ internal class LessonPositions {
         })
     }.toString()
 
-    fun setEnabled(value: Boolean) {
+    fun changePersistence(value: Boolean) {
         val save = persist ?: return
         if (changing) return
         changing = true
@@ -207,7 +207,7 @@ internal fun NativeVideoLibrary(positions: LessonPositions) {
     if (positions.available) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Text(tr("Remember last 10 lessons on this phone", "इस फ़ोन पर पिछले 10 वीडियो की प्रगति याद रखें"), Modifier.weight(1f))
-            Switch(checked = positions.enabled, enabled = !positions.changing, onCheckedChange = { positions.setEnabled(it) })
+            Switch(checked = positions.enabled, enabled = !positions.changing, onCheckedChange = { positions.changePersistence(it) })
         }
         Text(tr("Turn off to erase saved positions. Session progress stays until you leave the account.",
             "बंद करने पर सहेजी गई प्रगति हटेगी। मौजूदा सत्र की प्रगति लॉगआउट तक रहेगी।"),

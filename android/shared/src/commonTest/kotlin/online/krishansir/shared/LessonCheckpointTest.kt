@@ -22,7 +22,7 @@ class LessonCheckpointTest {
             original.connect(store, "one", this)
             for (n in 1..11) original.record("lesson$n", url, 61000)
             assertEquals(true, data.isEmpty())
-            original.setEnabled(true)
+            original.changePersistence(true)
         }
         coroutineScope {
             val other = LessonPositions()
@@ -35,7 +35,7 @@ class LessonCheckpointTest {
             assertEquals(0, restored.position("lesson1", url))
             assertEquals(61000, restored.position("lesson11", url))
             assertEquals(0, restored.position("lesson11", url + ".mp4"))
-            restored.setEnabled(false)
+            restored.changePersistence(false)
         }
         assertEquals(true, data.isEmpty())
     }
