@@ -23,7 +23,12 @@ const studentThemes = [
   {name:'Cosmic Fusion',nav:'#3b0764',end:'#831843',accent:'#7e22ce',second:'#be185d',hot:'#0e7490',surface:'#faf5ff',wash:'#f3e8ff'},
   {name:'Prism Platinum',nav:'#1e3a8a',end:'#3730a3',accent:'#1d4ed8',second:'#047857',hot:'#be123c',surface:'#f3f6fb',wash:'#dbeafe'}
 ] as const;
-const readStudentTheme=()=>{try{const n=Number(localStorage.getItem('ksol-student-theme'));return Number.isInteger(n)&&n>=0&&n<studentThemes.length?n:0;}catch{return 0;}};
+type StudentDisplayMode='day'|'night'|'system';
+const studentThemeKey=(ownerId:string)=>'ksol-student-theme-v2:'+ownerId;
+const readStudentTheme=(ownerId:string)=>{try{const raw=localStorage.getItem(studentThemeKey(ownerId));const n=Number(raw);return raw!==null&&Number.isInteger(n)&&n>=0&&n<studentThemes.length?n:0;}catch{return 0;}};
+const readStudentMode=(ownerId:string):StudentDisplayMode=>{try{const mode=localStorage.getItem(studentThemeKey(ownerId)+':mode');return mode==='day'||mode==='night'||mode==='system'?mode:'day';}catch{return 'day';}};
+const nightAccents=['#a5b4fc','#fda4af','#7dd3fc','#d8b4fe','#93c5fd'];
+
 // Personal planner stores only self-reported checklist and study minutes on this browser.
 // No exam results, private profile fields or server-side activity metrics are modified.
 const plannerDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -180,11 +185,16 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     return()=>{window.removeEventListener('popstate',sync);window.removeEventListener('ksol:student-panel',sync);};
   },[]);
   const choosePanel=(panel:SchoolTab)=>{setSchoolTab(panel);setSettingsOpen(false);if(window.location.pathname.endsWith('/student-dashboard/')){const url=new URL(window.location.href);url.searchParams.set('panel',panel);window.history.replaceState(null,'',url.toString());}};
-  const [themeIndex,setThemeIndex]=useState(readStudentTheme);
+  const [themeIndex,setThemeIndex]=useState(()=>readStudentTheme(ownerId));
+  const [displayMode,setDisplayMode]=useState<StudentDisplayMode>(()=>readStudentMode(ownerId));
+  const [systemNight,setSystemNight]=useState(()=>typeof window.matchMedia==='function'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  useEffect(()=>{if(typeof window.matchMedia!=='function')return;const query=window.matchMedia('(prefers-color-scheme: dark)');const sync=()=>setSystemNight(query.matches);sync();query.addEventListener?.('change',sync);return()=>query.removeEventListener?.('change',sync);},[]);
+  const night=displayMode==='night'||(displayMode==='system'&&systemNight);
   const theme=studentThemes[themeIndex];
+  const changeDisplayMode=(mode:StudentDisplayMode)=>{if(!['day','night','system'].includes(mode))return;setDisplayMode(mode);try{localStorage.setItem(studentThemeKey(ownerId)+':mode',mode);}catch{/* optional preference */}};
   const [testSearch,setTestSearch]=useState('');
   const [testAudience,setTestAudience]=useState<'all'|'school'|'competitive'>('all');
-  const selectTheme=(index:number)=>{setThemeIndex(index);try{localStorage.setItem('ksol-student-theme',String(index));}catch{/* preference is optional */}};
+  const selectTheme=(index:number)=>{if(!Number.isInteger(index)||index<0||index>=studentThemes.length)return;setThemeIndex(index);try{localStorage.setItem(studentThemeKey(ownerId),String(index));}catch{/* preference is optional */}};
   const [subjectFilter,setSubjectFilter]=useState('all');
   const [browseClass,setBrowseClass]=useState('');
   const activeBrowseClass=browseClass||(['6','7','8','9','10','11','12'].includes(String(profile?.class_level))?String(profile?.class_level):'10');
@@ -375,7 +385,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     return latest;
   }, [attempts]);
 
-  return <section data-student-workspace="true" className="min-w-0 space-y-3 rounded-2xl p-2 sm:p-4" style={{'--student-nav':theme.nav,'--student-end':theme.end,'--student-accent':theme.accent,'--student-second':theme.second,'--student-hot':theme.hot,'--student-wash':theme.wash,backgroundColor:theme.surface} as React.CSSProperties} aria-label="Student dashboard">
+  return <section data-student-workspace="true" data-student-mode={night?'night':'day'} className="min-w-0 space-y-3 rounded-2xl p-2 sm:p-4" style={{'--student-nav':theme.nav,'--student-end':theme.end,'--student-accent':theme.accent,'--student-second':theme.second,'--student-hot':theme.hot,'--student-wash':theme.wash,'--student-night-accent':nightAccents[themeIndex],backgroundColor:night?'#0f172a':theme.surface,color:night?'#e2e8f0':undefined,colorScheme:night?'dark':'light'} as React.CSSProperties} aria-label="Student dashboard">
     <style>{`
       [data-student-workspace] .student-hero{background:radial-gradient(ellipse at 85% 0%,#ffffff22,transparent 50%),linear-gradient(115deg,var(--student-nav),var(--student-end));}
       [data-student-workspace] .student-nav-active{color:var(--student-accent);background:var(--student-wash);box-shadow:inset 0 -3px var(--student-accent);}
@@ -388,6 +398,25 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
       [data-student-workspace] .student-pane a.text-sky-800{color:var(--student-accent)}
       [data-student-workspace] :is(button,a,select,input):focus-visible{outline:2px solid var(--student-accent);outline-offset:2px;}
       [data-student-workspace] .student-hero :is(button,select):focus-visible{outline-color:#fff;}
+      [data-student-mode="night"] .student-pane{background:#111827;border-top-color:var(--student-night-accent)}
+      [data-student-mode="night"] .student-pane h4,[data-student-mode="night"] .student-pane a.text-sky-800,[data-student-mode="night"] .student-accent{color:var(--student-night-accent)}
+      [data-student-mode="night"] .student-nav-active{background:#263349;color:var(--student-night-accent);box-shadow:inset 0 -3px var(--student-night-accent)}
+      [data-student-mode="night"] :is(.bg-white,.bg-slate-50,.bg-slate-100,.bg-slate-200){background-color:#1e293b}
+      [data-student-mode="night"] :is(.bg-indigo-50,.bg-indigo-100,.bg-sky-50,.bg-violet-50,.bg-teal-50,.bg-emerald-50,.bg-amber-50,.bg-rose-50,[class*="bg-indigo-50/"],[class="bg-[#effcf3]"],[class~="bg-[#effcf3]"]){background-color:#233148}
+      [data-student-mode="night"] :is(.from-indigo-50,.from-sky-50,.to-sky-50,.to-indigo-50){background-image:none;background-color:#1e293b}
+      [data-student-mode="night"] :is(.text-slate-900,.text-slate-800,.text-slate-700){color:#f1f5f9}
+      [data-student-mode="night"] :is(.text-slate-600,.text-slate-500,.text-slate-400){color:#cbd5e1}
+      [data-student-mode="night"] :is(.text-indigo-700,.text-indigo-800,.text-indigo-900,.text-violet-700,.text-sky-700,.text-sky-800,.text-sky-900){color:var(--student-night-accent)}
+      [data-student-mode="night"] :is(.text-emerald-700,.text-emerald-800,.text-teal-800,.text-teal-900,[class~="text-[#075e36]"]){color:#86efac}
+      [data-student-mode="night"] :is(.text-amber-700,.text-amber-800,.text-amber-900){color:#fde68a}
+      [data-student-mode="night"] :is(.text-rose-700,.text-rose-800,.text-rose-900){color:#fda4af}
+      [data-student-mode="night"] :is(.border-slate-100,.border-slate-200,.border-slate-300,.border-indigo-100,.border-indigo-200,.border-sky-200,.border-emerald-200,.border-amber-100,.border-rose-100,.border-rose-200){border-color:#475569}
+      [data-student-mode="night"] :is(.divide-slate-100,.divide-slate-200)>:not([hidden])~:not([hidden]){border-color:#475569}
+      [data-student-mode="night"] :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]){background:#1e293b;color:#f8fafc;border-color:#64748b}
+      [data-student-mode="night"] :is(button,a):is([class*="hover:bg-slate-"],[class*="hover:bg-rose-"]):hover{background-color:#334155}
+      [data-student-mode="night"] :is(button,a,select,input):focus-visible{outline-color:var(--student-night-accent)}
+      [data-student-mode="night"] :is([style*="color: var(--student-accent)"],[style*="color: var(--student-nav)"]):not([style*="background-color: var(--student-accent)"]){color:var(--student-night-accent)!important}
+
     `}</style>
     <div data-testid={isSchool?'ksol-school-dashboard-header':undefined} className="student-hero relative overflow-hidden rounded-2xl p-3 text-white sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -395,6 +424,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
         <div className="flex flex-wrap items-center gap-1.5">
           <label className="sr-only" htmlFor="student-theme">{en?'Dashboard theme':'डैशबोर्ड थीम'}</label>
           <select id="student-theme" value={themeIndex} onChange={e=>selectTheme(Number(e.target.value))} className="max-w-[10rem] rounded-md border border-white/30 bg-white px-2 py-1.5 text-xs font-semibold text-slate-900">{studentThemes.map((item,index)=><option key={item.name} value={index}>{item.name}</option>)}</select>
+          <label className="sr-only" htmlFor="student-display-mode">{en?'Display mode':'प्रदर्शन मोड'}</label><select id="student-display-mode" value={displayMode} onChange={e=>changeDisplayMode(e.target.value as StudentDisplayMode)} className="max-w-[7rem] rounded-md border border-white/30 bg-white px-2 py-1.5 text-xs font-semibold text-slate-900"><option value="day">{en?'Day':'दिन'}</option><option value="night">{en?'Night':'रात'}</option><option value="system">{en?'System':'सिस्टम'}</option></select>
           <button type="button" aria-label={en?'Notifications':'सूचनाएँ'} onClick={()=>choosePanel('updates')} className="grid min-h-10 min-w-10 place-items-center rounded-lg bg-white/15"><Bell className="h-5 w-5" aria-hidden="true"/></button>
           <button type="button" aria-label={en?'Account settings':'खाता सेटिंग्स'} aria-controls="ksol-account-settings" aria-expanded={settingsOpen} onClick={()=>setSettingsOpen(v=>!v)} className="grid min-h-10 min-w-10 place-items-center rounded-lg bg-white/15"><Settings className="h-5 w-5" aria-hidden="true"/></button>
         </div>
