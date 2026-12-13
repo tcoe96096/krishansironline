@@ -9,31 +9,31 @@
   "theme_color": "#4c117e",
   "icons": [
     {
-      "src": "images/ksol-purple-192.png",
+      "src": "images/ksol-purple-192.png?v=purple2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "images/ksol-purple-512.png",
+      "src": "images/ksol-purple-512.png?v=purple2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "images/ksol-round-32.png",
+      "src": "images/ksol-round-32.png?v=purple2",
       "sizes": "32x32",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "images/ksol-round-48.png",
+      "src": "images/ksol-round-48.png?v=purple2",
       "sizes": "48x48",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "images/ksol-round-64.png",
+      "src": "images/ksol-round-64.png?v=purple2",
       "sizes": "64x64",
       "type": "image/png",
       "purpose": "any"

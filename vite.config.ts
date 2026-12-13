@@ -97,9 +97,6 @@ const generateSeoPages = () => ({
 const optimizePublicImages = () => ({
   name: 'ksol-optimize-public-images',
   apply: 'build' as const,
-  transformIndexHtml(html: string) {
-    return html.replace(/(<link rel="(?:icon|apple-touch-icon)"[^>]*href="[^"]*)file_0000000037ec8208af2a0ed280e2faf8\.png/g, '$1ksol-favicon-optimized.png');
-  },
   async writeBundle() {
     const {default: sharp} = await import('sharp');
     const source = path.resolve(__dirname,'public/images');
@@ -114,7 +111,7 @@ const optimizePublicImages = () => ({
       const info = await sharp(path.join(source,original)).resize({width:max,height:max,fit:'inside',withoutEnlargement:true}).webp({quality,effort:4}).toFile(path.join(target,optimized));
       console.log('[KSOL image] '+optimized+' '+Math.round(info.size/1024)+' KB');
     }
-    await sharp(path.join(source,'file_0000000037ec8208af2a0ed280e2faf8.png')).resize({width:192,height:192,fit:'inside',withoutEnlargement:true}).png({compressionLevel:9}).toFile(path.join(target,'ksol-favicon-optimized.png'));
+    await sharp(path.join(source,'ksol-round.png')).resize({width:192,height:192,fit:'inside',withoutEnlargement:true}).png({compressionLevel:9}).toFile(path.join(target,'ksol-favicon-optimized.png'));
   },
 });
 

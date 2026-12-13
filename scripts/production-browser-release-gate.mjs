@@ -58,6 +58,20 @@ try{
     if(artifact&&r.id==='home')await page.locator('#home-competitive-heading').waitFor({state:'visible',timeout:15000});
     // Allow asynchronous render/effects to surface errors before accepting.
     await page.waitForTimeout(1400);
+    if(r.id==='home' && width>=1024){
+     await page.evaluate(async()=>{
+      const manifestURL=document.querySelector('link[rel="manifest"]').href;
+      const manifest=await (await fetch(manifestURL)).json();
+      const icons=[...document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]')].map(link=>link.href);
+      const installs=manifest.icons.map(icon=>new URL(icon.src,manifestURL).href);
+      if(!icons.some(url=>url.includes('/ksol-round-32.png')) || !icons.some(url=>url.includes('/favicon.ico')) ||
+         ![192,512].every(n=>installs.some(url=>url.includes('/ksol-purple-'+n+'.png'))))throw Error('Missing purple app icons');
+      await Promise.all([...new Set([...icons,...installs])].map(async url=>{
+       const image=new Image();image.src=url;await image.decode();
+       if(!image.naturalWidth)throw Error('Invalid icon '+url);
+      }));
+     });
+    }
     assert.equal(await page.locator('#ksol-boot-fallback').count(),0,'Static boot fallback still present');
     assert.equal(await page.getByRole('heading',{name:'Website recovery',exact:true}).count(),0,'Recovery page shown');
     assert.ok((await main.innerText()).trim().length>20,'Page has no rendered content');
