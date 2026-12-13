@@ -1,0 +1,1 @@
+alter table public.admin_workspace_drafts drop constraint admin_workspace_drafts_workspace_check, add constraint admin_workspace_drafts_workspace_check check (workspace in ('academic','current_affairs_notes','current_affairs_gk','seo'));
