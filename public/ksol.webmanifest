@@ -9,8 +9,14 @@
   "theme_color": "#4c117e",
   "icons": [
     {
-      "src": "images/file_0000000037ec8208af2a0ed280e2faf8.png",
-      "sizes": "any",
+      "src": "images/ksol-purple-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/ksol-purple-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
