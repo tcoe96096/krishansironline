@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T16:04:43+00:00",
+  "checkedAt": "2026-12-13T15:00:32+00:00",
   "sources": {
     "ctet": "success",
     "ugc-net": "success",
@@ -10,7 +10,7 @@
     "state-pcs": "unavailable",
     "teacher-recruitment": "unavailable",
     "upsc-hpsc": "unavailable",
-    "banking": "success"
+    "banking": "unavailable"
   },
   "sourceDetails": {
     "ctet:CBSE": "success",
@@ -24,7 +24,7 @@
     "teacher-recruitment:HSSC": "unavailable",
     "upsc-hpsc:HPSC": "unavailable",
     "upsc-hpsc:UPSC": "unavailable",
-    "banking:IBPS": "success"
+    "banking:IBPS": "unavailable"
   },
   "items": [
     {
