@@ -670,7 +670,7 @@ const MainApp: React.FC = () => {
   const [siteLogo,setSiteLogo]=useState<string|null>(readCachedSiteLogo);
 
 
-  useEffect(()=>{if(!siteLogo)return;for(const link of document.querySelectorAll<HTMLLinkElement>('link[rel="icon"],link[rel="apple-touch-icon"]')){link.href=siteLogo;if(siteLogo.startsWith('data:image/jpeg'))link.type='image/jpeg';}},[siteLogo]);
+  useEffect(()=>{if(!siteLogo)return;for(const link of document.querySelectorAll<HTMLLinkElement>('link[rel="apple-touch-icon"]')){link.href=siteLogo;if(siteLogo.startsWith('data:image/jpeg'))link.type='image/jpeg';}},[siteLogo]);
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
   
   // Support clean SEO URLs and legacy hash links.
