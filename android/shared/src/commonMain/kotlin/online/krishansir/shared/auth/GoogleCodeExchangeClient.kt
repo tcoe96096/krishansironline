@@ -26,8 +26,12 @@ internal class VerifiedGoogleSession(val userId: String, internal val token: Str
 }
 
 /** Review-only: called only with a validated PKCE callback. No platform binding or persistence. */
-internal class GoogleCodeExchangeClient(private val config: MobileAuthConfig, engine: HttpClientEngine) {
-    private val client = HttpClient(engine) {
+internal class GoogleCodeExchangeClient(private val config: MobileAuthConfig, engine: HttpClientEngine? = null) {
+    private val client = if (engine == null) HttpClient {
+        expectSuccess = false
+        followRedirects = false
+        install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
+    } else HttpClient(engine) {
         expectSuccess = false
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }

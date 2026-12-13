@@ -7,7 +7,7 @@ internal interface GoogleBrowserHandoff {
     fun material(): BrowserPkceMaterial?
     suspend fun authorize(url: String): String?
 }
-internal class BrowserPkceMaterial(val verifier: String,val challenge: String,val nonce: String) {
+class BrowserPkceMaterial(val verifier: String,val challenge: String,val nonce: String) {
     override fun toString() = "BrowserPkceMaterial(redacted)"
 }
 

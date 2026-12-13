@@ -9,7 +9,21 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.*
 import online.krishansir.shared.KsolApp
 
-class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity(), online.krishansir.shared.auth.StudentBrowserHost {
+    override fun createMaterial() = GooglePkceMaterial.create().let {
+        online.krishansir.shared.auth.BrowserPkceMaterial(it.verifier, it.challenge, it.nonce)
+    }
+
+    override fun launchBrowser(address: String): Boolean {
+        val uri = android.net.Uri.parse(address)
+        if (uri.scheme != "https" || uri.host?.endsWith(".supabase.co") != true ||
+            uri.path != "/auth/v1/authorize") return false
+        return runCatching {
+            startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, uri)
+                .addCategory(android.content.Intent.CATEGORY_BROWSABLE))
+        }.isSuccess
+    }
+
     private var classroomSplash: ClassroomSplashView? = null
     private var updateForeground by mutableStateOf(false)
 
@@ -24,6 +38,12 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleUpdate(source: android.content.Intent) {
+        if (source.action == android.content.Intent.ACTION_VIEW) {
+            val callback = source.dataString ?: return
+            source.data = null
+            online.krishansir.shared.auth.StudentBrowserReturn.receive(callback)
+            return
+        }
         val topic = source.getStringExtra("ksol_public_topic") ?: return
         source.removeExtra("ksol_public_topic")
         online.krishansir.shared.PublicUpdateFeed.openTopic(topic)
@@ -50,7 +70,7 @@ class MainActivity : ComponentActivity() {
             var canNavigateBack by remember { mutableStateOf(false) }
             var backRequest by remember { mutableIntStateOf(0) }
             BackHandler(enabled = canNavigateBack) { backRequest++ }
-            KsolApp(onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion, androidApkTransfer = updater, androidUpdateForeground = updateForeground, studentVault = studentVault, startupReady = StartupReadyListener { splash?.finish() })
+            KsolApp(browserHost = this@MainActivity, onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion, androidApkTransfer = updater, androidUpdateForeground = updateForeground, studentVault = studentVault, startupReady = StartupReadyListener { splash?.finish() })
         }
         if (splash != null) addContentView(splash, ViewGroup.LayoutParams(-1, -1))
     }

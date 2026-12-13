@@ -37,6 +37,13 @@ import online.krishansir.shared.auth.StudentProfilePanel
 import online.krishansir.shared.auth.NativeWhatsAppSettings
 import online.krishansir.shared.auth.StudentProfileClient
 import online.krishansir.shared.auth.StudentAuthClient
+import online.krishansir.shared.auth.StudentBrowserHost
+import online.krishansir.shared.auth.StudentBrowserReturn
+import online.krishansir.shared.auth.StudentBrowser
+import online.krishansir.shared.auth.GoogleCodeExchangeClient
+import online.krishansir.shared.auth.GoogleLearnerRegistrationClient
+import online.krishansir.shared.auth.GooglePkceFlow
+import online.krishansir.shared.auth.NativeLearnerRegistration
 import online.krishansir.shared.auth.StudentRefreshVault
 import online.krishansir.shared.auth.VaultStudentRefreshStore
 import online.krishansir.shared.auth.StudentSessionController
@@ -207,7 +214,7 @@ private fun NavIcon(destination: Destination) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, studentVault: StudentRefreshVault? = null, startupReady: StartupReadyListener? = null, androidUpdateForeground: Boolean = true) {
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, studentVault: StudentRefreshVault? = null, startupReady: StartupReadyListener? = null, androidUpdateForeground: Boolean = true, browserHost: StudentBrowserHost? = null) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     val publicHome = remember { createPublicHomeCatalog() }
     val publicPages = remember { createPublicStudyPages() }
@@ -215,7 +222,20 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
     DisposableEffect(publicHome, publicPages, publicNews) { onDispose { publicHome?.close(); publicPages?.close(); publicNews.close() } }
     val pilotConfig = remember { createStudentPilotConfig() }
     val pilotAuth = remember(pilotConfig) { pilotConfig?.let { StudentAuthClient(it) } }
-    val pilotStudent = remember(pilotAuth, studentVault) { pilotAuth?.let { StudentSessionController(it, refreshStore = studentVault?.let(::VaultStudentRefreshStore)) } }
+    val browser = remember(browserHost, pilotConfig) {
+        if (StudentBrowserReturn.verifiedLinksEnabled && browserHost != null && pilotConfig != null)
+            StudentBrowser(browserHost) else null
+    }
+    val exchange = remember(browser, pilotConfig) {
+        if (browser != null && pilotConfig != null) GoogleCodeExchangeClient(pilotConfig) else null
+    }
+    DisposableEffect(exchange) { onDispose { exchange?.close() } }
+    val pilotStudent = remember(pilotAuth, studentVault, exchange) {
+        pilotAuth?.let { auth ->
+            StudentSessionController(auth, googleFlow = if (exchange == null) null else pilotConfig?.let(::GooglePkceFlow),
+                googleExchange = exchange, refreshStore = studentVault?.let(::VaultStudentRefreshStore))
+        }
+    }
     var pilotReady by remember(pilotStudent) { mutableStateOf(pilotStudent == null) }
     LaunchedEffect(pilotStudent) {
         pilotStudent?.restoreStoredSession()
@@ -282,7 +302,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         }
     }
     Box(Modifier.fillMaxSize().onGloballyPositioned { firstLayout = true }) {
-        KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, activity = activity, flashcards = flashcards, mistakes = mistakes, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
+        KsolContent(onExternalBack, backRequest, studentSession = pilotStudent, studentBrowser = browser, activity = activity, flashcards = flashcards, mistakes = mistakes, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
     }
 }
 
@@ -708,7 +728,21 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     val verifiedStudent = studentState == StudentSessionState.SignedIn
                                     if(!verifiedStudent) {
                                         LoginScreen(student=true,controller=studentSession,browser=studentBrowser,openSupport={navigate(Destination.SUPPORT)})
-                                        RegistrationEntry(true)
+                                        if (studentBrowser == null || studentSession == null) RegistrationEntry(true)
+                                        else {
+                                            var registering by remember { mutableStateOf(false) }
+                                            OutlinedButton(enabled = studentState != StudentSessionState.Busy,
+                                                onClick = { registering = true }, modifier = Modifier.fillMaxWidth()) {
+                                                Text(ksolText("Register as a student", "विद्यार्थी पंजीकरण"))
+                                            }
+                                            if (registering) {
+                                                val registration = remember { createStudentPilotConfig()?.let { GoogleLearnerRegistrationClient(it) } }
+                                                if (registration != null) {
+                                                    DisposableEffect(registration) { onDispose { registration.close() } }
+                                                    NativeLearnerRegistration(registration, studentBrowser) { registering = false }
+                                                } else Text(ksolText("Registration unavailable", "पंजीकरण उपलब्ध नहीं है"))
+                                            }
+                                        }
                                         Text(ksolText("Sign in to access your personal learning dashboard.","व्यक्तिगत अध्ययन डैशबोर्ड के लिए लॉगिन करें।"),style=MaterialTheme.typography.bodyMedium)
                                         OutlinedButton(onClick={navigate(Destination.STUDY)},modifier=Modifier.fillMaxWidth()) {
                                             Text(ksolText("Browse public study material","सार्वजनिक अध्ययन सामग्री देखें"))

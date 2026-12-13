@@ -8,14 +8,35 @@ import KSOLShared
 struct KSOLApp: App {
     init() { IOSPushPreferenceStore.shared.registerRefresh() }
     var body: some Scene {
-        WindowGroup { ClassroomRoot() }
+        WindowGroup {
+            ClassroomRoot().onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                if let address = activity.webpageURL?.absoluteString {
+                    StudentBrowserReturn.shared.receive(address: address)
+                }
+            }
+        }
+    }
+}
+
+final class IOSStudentBrowser: NSObject, StudentBrowserHost {
+    static let shared = IOSStudentBrowser()
+    func createMaterial() -> BrowserPkceMaterial? {
+        guard let value = try? GooglePkceMaterial.create() else { return nil }
+        return BrowserPkceMaterial(verifier: value.verifier, challenge: value.challenge, nonce: value.nonce)
+    }
+    func launchBrowser(address: String) -> Bool {
+        guard Thread.isMainThread, let url = URL(string: address), url.scheme == "https",
+              url.host?.hasSuffix(".supabase.co") == true, url.path == "/auth/v1/authorize",
+              UIApplication.shared.canOpenURL(url) else { return false }
+        UIApplication.shared.open(url)
+        return true
     }
 }
 
 struct ComposeRoot: UIViewControllerRepresentable {
     let startupReady: StartupReadyListener
     func makeUIViewController(context: Context) -> UIViewController {
-        MainViewControllerKt.MainViewController(rasterizer: IOSPdfRasterizer(), exporter: IOSPdfExporter(), pushStore: IOSPushPreferenceStore.shared, studentVault: SecureSessionVault(), startupReady: startupReady)
+        MainViewControllerKt.MainViewController(rasterizer: IOSPdfRasterizer(), exporter: IOSPdfExporter(), pushStore: IOSPushPreferenceStore.shared, studentVault: SecureSessionVault(), startupReady: startupReady, browserHost: IOSStudentBrowser.shared)
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
