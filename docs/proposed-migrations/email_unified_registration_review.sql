@@ -198,4 +198,46 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''
 AS $ready$ SELECT coalesce((SELECT enabled FROM private.ksol_email_signup_v2_release WHERE singleton),false); $ready$;
 REVOKE ALL ON FUNCTION public.ksol_email_signup_v2_ready() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.ksol_email_signup_v2_ready() TO service_role;
+
+-- Legacy mirror accepts NULL for higher/general; authoritative category stays in student_profiles.
+-- Preserve the existing behavior for every account without the trusted OTP marker.
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+  insert into public.profiles (
+    id,
+    full_name,
+    role,
+    mobile_number,
+    class_level,
+    school_name,
+    audience_type
+  )
+  values (
+    new.id,
+    coalesce(
+      nullif(new.raw_user_meta_data ->> 'full_name', ''),
+      'Student'
+    ),
+    'student',
+    new.raw_user_meta_data ->> 'mobile_number',
+    nullif(new.raw_user_meta_data ->> 'class_level', '')::integer,
+    new.raw_user_meta_data ->> 'school_name',
+    CASE WHEN new.raw_app_meta_data->>'ksol_otp_signup_v2'='true'
+      THEN CASE new.raw_user_meta_data->>'learner_type'
+        WHEN 'school' THEN 'school'
+        WHEN 'competitive' THEN 'competitive'
+        ELSE NULL
+      END
+      ELSE coalesce(new.raw_user_meta_data->>'audience_type','school')
+    END
+  );
+
+  return new;
+end;
+$function$;
 COMMIT;
