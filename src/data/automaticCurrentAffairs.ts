@@ -2,6 +2,422 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2349112",
+    "date": "2026-12-13",
+    "category": "Education & Science",
+    "title": {
+      "en": "CCRAS, in association with NCISM, launches PG-STAR Session 5.0 to strengthen postgraduate research in Ayurveda",
+      "hi": "CCRAS, in association with NCISM, launches PG-STAR Session 5.0 to strengthen postgraduate research in Ayurveda"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349112",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349112"
+    }
+  },
+  {
+    "id": "pib-2349110",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "भारत-कनाडा संयुक्त वक्तव्य",
+      "hi": "भारत-कनाडा संयुक्त वक्तव्य"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349110",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349110"
+    }
+  },
+  {
+    "id": "pib-2349107",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Overhauled AN-32 transport aircraft handed over to IAF in Raksha Mantri’s presence at Air Force Station, Kanpur",
+      "hi": "Overhauled AN-32 transport aircraft handed over to IAF in Raksha Mantri’s presence at Air Force Station, Kanpur"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349107",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349107"
+    }
+  },
+  {
+    "id": "pib-2349104",
+    "date": "2026-12-13",
+    "category": "Education & Science",
+    "title": {
+      "en": "सीएसआईआर- एनआईएससीपीआर, मैरी क्यूरी एलुमनी एसोसिएशन के इंडिया चैप्टर औरआइएनवाईएएस ने अनुसंधान उत्कृष्टता, वैश्विक गतिशीलता एवं उत्तरदायी विज्ञान विषय पर एक दिवसीय कार्यशाला का आयोजन किया।",
+      "hi": "सीएसआईआर- एनआईएससीपीआर, मैरी क्यूरी एलुमनी एसोसिएशन के इंडिया चैप्टर औरआइएनवाईएएस ने अनुसंधान उत्कृष्टता, वैश्विक गतिशीलता एवं उत्तरदायी विज्ञान विषय पर एक दिवसीय कार्यशाला का आयोजन किया।"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349104",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349104"
+    }
+  },
+  {
+    "id": "pib-2349082",
+    "date": "2026-12-13",
+    "category": "Education & Science",
+    "title": {
+      "en": "रक्षा मंत्री और उत्तर प्रदेश के मुख्यमंत्री ने आईआईटी कानपुर में 500 करोड़ रुपये के प्रारंभिक रक्षा निधि के साथ राष्ट्रीय सैन्य ड्रोन प्रौद्योगिकी केंद्र का शुभारंभ किया",
+      "hi": "रक्षा मंत्री और उत्तर प्रदेश के मुख्यमंत्री ने आईआईटी कानपुर में 500 करोड़ रुपये के प्रारंभिक रक्षा निधि के साथ राष्ट्रीय सैन्य ड्रोन प्रौद्योगिकी केंद्र का शुभारंभ किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349082",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349082"
+    }
+  },
+  {
+    "id": "pib-2349080",
+    "date": "2026-12-13",
+    "category": "Education & Science",
+    "title": {
+      "en": "CSIR-NIScPR, Marie Curie Alumni Association India Chapter, and INYAS Hosted One-Day Workshop on Research Excellence, Global Mobility, and Responsible Science",
+      "hi": "CSIR-NIScPR, Marie Curie Alumni Association India Chapter, and INYAS Hosted One-Day Workshop on Research Excellence, Global Mobility, and Responsible Science"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349080",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349080"
+    }
+  },
+  {
+    "id": "pib-2349067",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "सीसीआरएएस ने भुवनेश्वर में 11वें विश्व आयुर्वेद कांग्रेस में एजीएनआइ 4.0 के लिए रुचि अभिव्यक्ति शुरू की",
+      "hi": "सीसीआरएएस ने भुवनेश्वर में 11वें विश्व आयुर्वेद कांग्रेस में एजीएनआइ 4.0 के लिए रुचि अभिव्यक्ति शुरू की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349067",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349067"
+    }
+  },
+  {
+    "id": "pib-2349061",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय रैम्प सम्मेलन कल नई दिल्ली में आयोजित होगा",
+      "hi": "राष्ट्रीय रैम्प सम्मेलन कल नई दिल्ली में आयोजित होगा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349061",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349061"
+    }
+  },
+  {
+    "id": "pib-2349060",
+    "date": "2026-12-13",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "केन्द्रीय मंत्री श्री अर्जुन राम मेघवाल ने संविधान (107वां संशोधन) अधिनियम, 2026 को राष्ट्रपति की मंजूरी मिलने का स्वागत किया",
+      "hi": "केन्द्रीय मंत्री श्री अर्जुन राम मेघवाल ने संविधान (107वां संशोधन) अधिनियम, 2026 को राष्ट्रपति की मंजूरी मिलने का स्वागत किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349060",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349060"
+    }
+  },
+  {
+    "id": "pib-2349056",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय राज्य मंत्री डॉ. पेम्मासानी चंद्रशेखर ने मेघालय के ईस्ट खासी हिल्स के मावकडोक गांव में ग्रामीण विकास की पहलों की समीक्षा की",
+      "hi": "केंद्रीय राज्य मंत्री डॉ. पेम्मासानी चंद्रशेखर ने मेघालय के ईस्ट खासी हिल्स के मावकडोक गांव में ग्रामीण विकास की पहलों की समीक्षा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349056",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349056"
+    }
+  },
+  {
+    "id": "pib-2349048",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "CCRAS launches Expression of Interest for AGNI 4.0 at 11th World Ayurveda Congress in Bhubaneswar",
+      "hi": "CCRAS launches Expression of Interest for AGNI 4.0 at 11th World Ayurveda Congress in Bhubaneswar"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349048",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349048"
+    }
+  },
+  {
+    "id": "pib-2349045",
+    "date": "2026-12-13",
+    "category": "Education & Science",
+    "title": {
+      "en": "Raksha Mantri & UP Chief Minister launch National Military Drone Technology Hub at IIT Kanpur with Rs 500 crore initial MoD funding",
+      "hi": "Raksha Mantri & UP Chief Minister launch National Military Drone Technology Hub at IIT Kanpur with Rs 500 crore initial MoD funding"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349045",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349045"
+    }
+  },
+  {
+    "id": "pib-2349042",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "India-Canada Joint Statement",
+      "hi": "India-Canada Joint Statement"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349042",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349042"
+    }
+  },
+  {
+    "id": "pib-2349031",
+    "date": "2026-12-13",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "भारत के उपराष्ट्रपति, लोकसभा अध्यक्ष और अन्य गणमान्य व्यक्तियों ने संसद हमले के शहीदों को श्रद्धांजलि अर्पित की",
+      "hi": "भारत के उपराष्ट्रपति, लोकसभा अध्यक्ष और अन्य गणमान्य व्यक्तियों ने संसद हमले के शहीदों को श्रद्धांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349031",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349031"
+    }
+  },
+  {
+    "id": "pib-2349028",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "भारत और कनाडा ने व्यापक आर्थिक साझेदारी समझौते (सीईपीए) के लिए सफलतापूर्वक वार्ता संपन्न की",
+      "hi": "भारत और कनाडा ने व्यापक आर्थिक साझेदारी समझौते (सीईपीए) के लिए सफलतापूर्वक वार्ता संपन्न की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349028",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349028"
+    }
+  },
+  {
+    "id": "pib-2349024",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Union MoS Dr. Pemmasani Chandra Sekhar Reviews Rural Development Initiatives in Mawkdok Village, East Khasi Hills, Meghalaya",
+      "hi": "Union MoS Dr. Pemmasani Chandra Sekhar Reviews Rural Development Initiatives in Mawkdok Village, East Khasi Hills, Meghalaya"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349024",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349024"
+    }
+  },
+  {
     "id": "pib-2349013",
     "date": "2026-12-13",
     "category": "National",
@@ -416,6 +832,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f999a8ce58cc33ddee2ff949",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Govt permits duty-free raw sugar imports without volume cap until July 31, 2027",
+      "hi": "Govt permits duty-free raw sugar imports without volume cap until July 31, 2027"
+    },
+    "summary": {
+      "en": "Official source excerpt: The government has amended the import policy for raw sugar, permitting duty-free imports without any quantitative restrictions until 31st of July 2027.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-permits-duty-free-raw-sugar-imports-without-volume-cap-until-july-31-2027/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-permits-duty-free-raw-sugar-imports-without-volume-cap-until-july-31-2027/"
+    }
+  },
+  {
     "id": "air-en-f598a6289e8d0378156c8bc4",
     "date": "2026-12-13",
     "category": "National",
@@ -494,6 +936,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-c68cea846ec8833c75b8912a",
+    "date": "2026-12-13",
+    "category": "Haryana State",
+    "title": {
+      "en": "Delhi High Court allows Vinesh Phogat to participate in Haryana wrestling trials",
+      "hi": "Delhi High Court allows Vinesh Phogat to participate in Haryana wrestling trials"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Delhi High Court has permitted wrestler Vinesh Phogat to participate in the weigh-in for the Haryana state wrestling trials scheduled for tomorrow, despite her…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/delhi-high-court-allows-vinesh-phogat-to-participate-in-haryana-wrestling-trials/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/delhi-high-court-allows-vinesh-phogat-to-participate-in-haryana-wrestling-trials/"
+    }
+  },
+  {
     "id": "air-en-c270cb35fda94447b24d9db1",
     "date": "2026-12-13",
     "category": "National",
@@ -520,6 +988,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-bd1b9fb02b2857b8aeb5e342",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "India to face Pakistan in Under-19 Women’s T20 Asia Cup in Dubai today",
+      "hi": "India to face Pakistan in Under-19 Women’s T20 Asia Cup in Dubai today"
+    },
+    "summary": {
+      "en": "Official source excerpt: In cricket, India and Pakistan are set to face each other in the Under-19 Women’s T20 Asia Cup 2026 in Dubai this afternoon at 2:30…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-to-face-pakistan-in-under-19-womens-t20-asia-cup-in-dubai-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-to-face-pakistan-in-under-19-womens-t20-asia-cup-in-dubai-today/"
+    }
+  },
+  {
     "id": "air-en-b2cff02b8ce7cc568073c648",
     "date": "2026-12-13",
     "category": "National",
@@ -543,6 +1037,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/blast-at-serbian-explosives-factory-kills-11-injures-over-1770/"
+    }
+  },
+  {
+    "id": "air-en-a9917aaca70dbd0b4d90cc98",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Goverment says agreement safeguards India’s sensitive sectors, including dairy and agriculture",
+      "hi": "Goverment says agreement safeguards India’s sensitive sectors, including dairy and agriculture"
+    },
+    "summary": {
+      "en": "Official source excerpt: India and Canada have concluded negotiations on the Comprehensive Economic Partnership Agreement (CEPA), with the aim of taking bilateral trade to 70 billion Canadian dollars…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/goverment-says-agreement-safeguards-indias-sensitive-sectors-including-dairy-and-agriculture/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/goverment-says-agreement-safeguards-indias-sensitive-sectors-including-dairy-and-agriculture/"
+    }
+  },
+  {
+    "id": "air-en-9d67747c9bf7aa3f410bf8bb",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "PM Modi to visit Brussels on December 16-17 in final leg of four-nation tour",
+      "hi": "PM Modi to visit Brussels on December 16-17 in final leg of four-nation tour"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi will be visiting Brussels in Belgium on December 16 and 17 in the final leg of a four-nation official tour.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-visit-brussels-on-december-16-17-in-final-leg-of-four-nation-tour/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-visit-brussels-on-december-16-17-in-final-leg-of-four-nation-tour/"
+    }
+  },
+  {
+    "id": "air-en-8cdd34ef31f4c6fe74aaa6da",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Serbia: 11 dead and over 1600 people injured in series of explosions at defence facility in Baric",
+      "hi": "Serbia: 11 dead and over 1600 people injured in series of explosions at defence facility in Baric"
+    },
+    "summary": {
+      "en": "Official source excerpt: A blast at an explosives factory in Serbia kills 11, injuring over 1,770 in a series of powerful explosions at the Prva Iskra Baric factory…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/serbia-11-dead-and-over-1600-people-injured-in-series-of-explosions-at-defence-facility-in-baric/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/serbia-11-dead-and-over-1600-people-injured-in-series-of-explosions-at-defence-facility-in-baric/"
     }
   },
   {
@@ -595,6 +1167,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-canada-conclude-negotiations-on-comprehensive-economic-partnership-agreement/"
+    }
+  },
+  {
+    "id": "air-en-5ca9398633503a24bd903ca5",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "Serbia declares three days of national mourning after blast kills 11",
+      "hi": "Serbia declares three days of national mourning after blast kills 11"
+    },
+    "summary": {
+      "en": "Official source excerpt: Serbia has announced three days of national mourning following a massive blast at an explosives manufacturing facility in Baric, near Belgrade, that left at least…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/serbia-declares-three-days-of-national-mourning-after-blast-kills-11/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/serbia-declares-three-days-of-national-mourning-after-blast-kills-11/"
     }
   },
   {
@@ -673,6 +1271,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/us-president-trump-says-he-will-visit-ukraine-once-peace-is-restored/"
+    }
+  },
+  {
+    "id": "air-en-0e903a858cf95a715bf24a02",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "₹600 crore road projects planned in Tirupati district over next six months: Nitin Gadkari",
+      "hi": "₹600 crore road projects planned in Tirupati district over next six months: Nitin Gadkari"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/%e2%82%b9600-crore-road-projects-planned-in-tirupati-district-over-next-six-months-nitin-gadkari/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/%e2%82%b9600-crore-road-projects-planned-in-tirupati-district-over-next-six-months-nitin-gadkari/"
     }
   },
   {
