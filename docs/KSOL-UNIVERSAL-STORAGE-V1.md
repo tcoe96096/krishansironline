@@ -63,7 +63,7 @@ Supabase DB 400 MB; uncached/cached egress 4 GB each; R2 8 GB stored, 800,000 Cl
 - Edge Function `ksol-storage-control` is active at version 2 with JWT verification enabled. It validates a user session and the existing admin predicate, then provides server-only reservation, release and status actions. It does not issue upload URLs.
 - Production verification: `anon` and `authenticated` cannot execute the reservation RPC; `service_role` can. R2 remains disabled with unknown usage; a reservation probe was rejected with SQLSTATE `55000`. The media registry and upload-reservation tables both remain at zero rows.
 - No R2 credentials, bucket, YouTube OAuth, upload, migration or original-file deletion has been activated. No signed URL is issued. This backend is a guard, not a provider hard spending cap.
-- Next: build provider-specific connection verification and official usage ingestion. R2 remains off until the owner configures Cloudflare credentials and accepts any possible charges; YouTube requires owner OAuth authorization.
+- Next: identify and implement only provider paths with enforceable ₹0 cost. Keep R2 disabled while provider hard spend caps are unavailable; use existing services only within included free limits. Public YouTube embeds can be evaluated separately; API upload remains gated on verified zero monetary cost and owner OAuth.
 
 ## Storage Connection Manager — 2026-12-14
 - Source committed to `main` in `90acc076285db63b4acf722f21d99e58bc5e4b1c`: additive migration `ksol_storage_connection_status`, Edge Function status action, and a status panel in the existing Admin → Website Health → Resource & Usage screen.
@@ -72,5 +72,11 @@ Supabase DB 400 MB; uncached/cached egress 4 GB each; R2 8 GB stored, 800,000 Cl
 - Admin UI adds a safe status refresh and labels for connection, route state, usage source, last observation and reservations. No credentials, upload controls or automatic route switch appear in the browser.
 - Production Edge Function version 2 is active with `verify_jwt=true`; the DB migration applied successfully. GitHub Pages run `49239552837` attempt 2 for `90acc076285db63b4acf722f21d99e58bc5e4b1c` passed the Vite build, built-artifact browser gate, deployment and guest/no-write live-page verification. The Admin status UI is live; authenticated-admin rendering has not been manually exercised.
 - No Cloudflare or YouTube account has been connected, no external credential was entered, and no storage object was uploaded or removed.
+
+## Strict ₹0 cost mode — 2026-12-14
+- Owner confirmed the total cost must remain ₹0. This supersedes any option to accept R2 overage charges.
+- R2 remains disabled. Its internal 8 GB / 800,000 Class A / 8,000,000 Class B guard is not a provider-enforced billing cap, so no R2 credentials, signed URLs, object writes or migration are allowed under this mode.
+- Add an additive database constraint that rejects enabling the R2 route. Remove it only after a future explicit change to the zero-cost policy and a verified provider-level no-charge control.
+- Continue with existing services only inside included free limits and evaluate free public YouTube links/embeds separately. Do not enable paid API services or account upgrades.
 ## Resume instruction
 Continue KSOL Universal Storage & Resource Management System V1 from this file in tcoe96096/krishansironline main. Inspect current HEAD and evidence first. Work on remaining steps only; keep live safety, INR 0 priority, no paid activation or destructive SQL, and no private exposure. Update this plan with actual commit/run evidence, blockers and next action after each meaningful milestone.

@@ -92,7 +92,7 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
  })}</div>
  <section aria-labelledby="storage-connection-title" className="rounded border border-indigo-200 bg-indigo-50/60 p-3">
   <div className="flex flex-wrap items-center justify-between gap-2"><h4 id="storage-connection-title" className="font-bold text-indigo-950">Storage Connection Manager</h4><button type="button" disabled={providerLoading||demoMode} onClick={()=>setProviderRefresh(v=>v+1)} className="rounded border border-indigo-300 bg-white px-2 py-1 font-bold text-indigo-900 disabled:opacity-50">{providerLoading?'Checking…':'Refresh status'}</button></div>
-  <p className="mt-1 text-slate-700">Provider routes stay off until the connection and a current usage source are verified. Credentials are handled server-side; this panel shows status and quota data only.</p>
+  <p className="mt-1 text-slate-700">Strict ₹0 mode: R2 stays disabled because internal quotas are not a provider billing cap. External routes remain off unless zero cost can be enforced by the provider. Credentials stay server-side; this panel shows status and usage only.</p>
   {providerError&&<p role="alert" className="mt-2 rounded bg-red-50 p-2 text-red-800">{providerError}</p>}
   {demoMode?<p className="mt-2 rounded bg-white p-2 text-slate-600">Live provider status is hidden in demo mode.</p>:providerRows.length===0?<p role="status" className="mt-2 rounded bg-white p-2 text-slate-600">{providerLoading?'Loading provider status…':'No provider status returned.'}</p>:<div className="mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">{providerRows.map(row=>{
    const label=providerName[row.provider]||row.provider;
