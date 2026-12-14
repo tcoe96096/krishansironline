@@ -6,7 +6,7 @@ import { Bell, BookOpen, ClipboardList, Edit3, Loader2, RefreshCw, Save, Trash2,
 type Tab = 'notices' | 'materials' | 'questions';
 type Row = Record<string, any> & { id: string };
 type Localized = { en: string; hi: string };
-type AnnouncementSourceTest = { id: string; title: Localized; class_level: string; subject: string; chapter: string; duration_minutes: number; total_marks: number; is_published: boolean; questions?: unknown[] };
+type AnnouncementSourceTest = { id: string; title: Localized; class_level: string; subject: string; chapter: string; duration_minutes: number; total_marks: number; question_count: number };
 type AnnouncementSourceMaterial = { id: string; title: Localized; details: Localized; category: string; class_level: string | null; subject: string | null; chapter: string | null; file_url: string | null; is_published: boolean };
 
 const emptyLocalized = (): Localized => ({ en: '', hi: '' });
@@ -99,7 +99,7 @@ export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({
       const sourceTitle = localizedText(source.title);
       const classLabel = source.class_level ? `Class ${source.class_level}` : 'Online test';
       const chapterLabel = source.chapter ? ` · ${source.chapter}` : '';
-      const questionCount = Array.isArray(source.questions) ? source.questions.length : 0;
+      const questionCount = source.question_count;
       setTitle({
         en: `New Test Published: ${sourceTitle.en || sourceTitle.hi}`,
         hi: `नई टेस्ट प्रकाशित: ${sourceTitle.hi || sourceTitle.en}`,
@@ -195,7 +195,7 @@ export const AdminCommunicationManagement: React.FC<{ demoMode?: boolean }> = ({
       try {
         const client = requireSupabase();
         const [testsResult, materialsResult] = await Promise.all([
-          client.from('tests').select('id,title,class_level,subject,chapter,duration_minutes,total_marks,is_published,questions').eq('is_published', true).order('updated_at', { ascending: false }),
+          client.from('ksol_published_test_summary').select('id,title,class_level,subject,chapter,duration_minutes,total_marks,question_count').order('updated_at', { ascending: false }),
           client.from('admin_content_items').select('id,title,details,category,class_level,subject,chapter,file_url,is_published').eq('section', 'materials').eq('is_published', true).order('updated_at', { ascending: false }),
         ]);
         if (!active) return;
