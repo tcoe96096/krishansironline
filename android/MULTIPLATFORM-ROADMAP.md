@@ -24,5 +24,4 @@ must be checked. Free personal-device testing is possible with Apple restriction
 public App Store distribution normally requires paid Apple Developer membership.
 No paid service or public release is authorized by this roadmap.
 
-Status: architecture proposal recorded; actual multiplatform migration and iOS
-build remain pending. Existing Android build is not yet verified.
+Status (14 December 2026): shared Kotlin Multiplatform modules, Android host and iOS host compile in CI. Android debug assemble, lint and shared unit tests passed; iOS simulator build passed in run 49350372664 (commit 38106e8). This verifies build outputs only, not physical-device install, Apple signing, production account integration or public release. Native student integrations remain individually gated; teacher portal and permanent signing remain out of scope.

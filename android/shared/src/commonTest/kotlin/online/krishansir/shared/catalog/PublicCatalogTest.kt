@@ -3,12 +3,21 @@ package online.krishansir.shared.catalog
 import io.ktor.client.engine.mock.*
 import io.ktor.http.*
 import kotlinx.coroutines.test.runTest
+import online.krishansir.shared.matchesLearningSearch
 import online.krishansir.shared.auth.MobileAuthConfig
 import kotlin.test.*
 
 class PublicCatalogTest {
     private val config = MobileAuthConfig("https://fixture.supabase.co", "sb_publishable_fixture")
     private val id = "11111111-1111-4111-8111-111111111111"
+    @Test fun learningSearchRequiresTokensAndMatchesThemAcrossPublishedFields() {
+        assertFalse(matchesLearningSearch("   ", "English", "Class 10"))
+        assertFalse(matchesLearningSearch("", "HTET"))
+        assertTrue(matchesLearningSearch("  hTeT   2026 ", "HTET", "2026"))
+        assertTrue(matchesLearningSearch("class 10", "Class", "10", "Social Science"))
+        assertFalse(matchesLearningSearch("class 12", "Class", "10", "Social Science"))
+    }
+
     @Test fun headlineLimitAppliesAfterDroppingIncompleteAndDuplicateRows() = runTest {
         val rows = (listOf(1) + (1..12)).joinToString(",") { n ->
             """{"id":"$n","title":{"hi":"खबर $n"},"date":"2026-12-13"}"""
