@@ -36,7 +36,7 @@ jobs:
             python3 -m venv "$venv_dir"
             # pip hashes belong on a requirements line; --require-hashes is the pip install option.
             requirements="$RUNNER_TEMP/ksol-ffmpeg-requirements.txt"
-            printf '%s\\n' 'imageio-ffmpeg==0.6.0 --hash=sha256:c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282' > "$requirements"
+            echo 'imageio-ffmpeg==0.6.0 --hash=sha256:c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282' > "$requirements"
             if "$venv_dir/bin/python" -m pip install --disable-pip-version-check --no-warn-script-location --only-binary=:all: --require-hashes -r "$requirements"; then
               candidate=$("$venv_dir/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
               if [[ -n "$candidate" ]] && "$candidate" -hide_banner -filters > "$RUNNER_TEMP/ksol-wheel-filters.txt" 2>&1 && grep -q 'delogo' "$RUNNER_TEMP/ksol-wheel-filters.txt" && "$candidate" -hide_banner -encoders > "$RUNNER_TEMP/ksol-wheel-encoders.txt" 2>&1 && grep -q 'libx264' "$RUNNER_TEMP/ksol-wheel-encoders.txt" && grep -q 'libwebp_anim' "$RUNNER_TEMP/ksol-wheel-encoders.txt"; then
