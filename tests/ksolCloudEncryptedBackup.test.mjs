@@ -321,3 +321,15 @@ test('Incremental backup reuse estimates two source reads only for nonreused obj
  const source=readFileSync('scripts/recovery/backup-production-storage.mjs','utf8');
  assert.ok(source.indexOf('STORAGE_ARCHIVE_CREATED=NO')<source.indexOf('const archiveRun=new Date()'));
 });
+
+test('Preflight summary reports only bounded aggregate values and no backup or billing claim',async()=>{
+ const {preflightSummary}=await import('../scripts/recovery/backup-production-storage.mjs');
+ const summary=preflightSummary(1000000,4,{reused:2,sourceBytes:500000});
+ assert.match(summary,/1\.00 MB/);
+ assert.match(summary,/0\.50 MB/);
+ assert.match(summary,/2\.00 MB/);
+ assert.match(summary,/Archive created \| No/);
+ assert.match(summary,/Billing headroom \/ restore \| Not verified/);
+ assert.throws(()=>preflightSummary(10,2,{reused:3,sourceBytes:0}));
+ assert.throws(()=>preflightSummary(10,2,{reused:0,sourceBytes:21}));
+});
