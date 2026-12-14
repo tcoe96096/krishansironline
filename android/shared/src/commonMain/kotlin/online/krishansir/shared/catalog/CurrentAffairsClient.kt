@@ -94,6 +94,9 @@ internal class CurrentAffairsClient(engine: HttpClientEngine? = null, private va
     }
     suspend fun headlines(): List<HomeHeadline>? = loadPublicHeadlines(client)
 
+    fun savedHeadlineSnapshot(): HeadlineSnapshot = HeadlineSnapshot(
+        OfflineHeadlineCodec.decode(runCatching { offlineStore?.read() }.getOrNull()),true)
+
     suspend fun headlineSnapshot(): HeadlineSnapshot {
         val live = headlines()
         if (live != null) {
@@ -102,8 +105,7 @@ internal class CurrentAffairsClient(engine: HttpClientEngine? = null, private va
             if (encoded.length <= 65536) runCatching { offlineStore?.write(encoded) }
             return HeadlineSnapshot(live,false)
         }
-        val saved = OfflineHeadlineCodec.decode(runCatching { offlineStore?.read() }.getOrNull())
-        return HeadlineSnapshot(saved,true)
+        return savedHeadlineSnapshot()
     }
 
     suspend fun index(): NewsIndex? = try {

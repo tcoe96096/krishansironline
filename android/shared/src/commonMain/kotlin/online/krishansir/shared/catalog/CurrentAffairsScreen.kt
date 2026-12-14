@@ -227,11 +227,12 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
 @Composable
 private fun HeadlineFallback(api: CurrentAffairsClient, retry: Int) {
     var language by LocalKsolLanguage.current
-    var headlines by remember(api) { mutableStateOf<HeadlineSnapshot?>(null) }
+    var headlines by remember(api) { mutableStateOf<HeadlineSnapshot?>(api.savedHeadlineSnapshot().takeIf { it.rows.isNotEmpty() }) }
     LaunchedEffect(api, retry) {
         while (true) {
-            headlines = api.headlineSnapshot()
-            delay(300000L)
+            val snapshot = api.headlineSnapshot()
+            headlines = snapshot
+            delay(if(snapshot.saved) 30000L else 300000L)
         }
     }
     val snapshot = headlines

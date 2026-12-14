@@ -80,9 +80,10 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
         return
     }
     var materials by remember(catalog) { mutableStateOf<List<StudyItem>?>(null) }
-    var headlines by remember(catalog) { mutableStateOf<List<HomeHeadline>?>(null) }
+    val initialSaved = remember(newsArchive) { newsArchive?.savedHeadlineSnapshot()?.rows?.takeIf { it.isNotEmpty() } }
+    var headlines by remember(catalog,newsArchive) { mutableStateOf<List<HomeHeadline>?>(initialSaved) }
     var refresh by remember { mutableStateOf(0) }
-    var headlinesStale by remember(catalog) { mutableStateOf(false) }
+    var headlinesStale by remember(catalog,newsArchive) { mutableStateOf(initialSaved != null) }
     var lastHeadlineSuccess by remember(catalog) { mutableStateOf<kotlin.time.TimeMark?>(null) }
     LaunchedEffect(catalog, refresh) {
         while(true) {
@@ -93,19 +94,20 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
             delay(60000)
         }
     }
-    LaunchedEffect(catalog, refresh) {
+    LaunchedEffect(catalog, newsArchive, refresh) {
         while(true) {
-            val fresh = catalog.homeHeadlines()
+            val snapshot = newsArchive?.headlineSnapshot()
+            val fresh = if(snapshot == null) catalog.homeHeadlines() else snapshot.rows.takeUnless { snapshot.saved }
             if (fresh != null) {
                 headlines = fresh
                 headlinesStale = false
                 lastHeadlineSuccess = TimeSource.Monotonic.markNow()
             } else {
                 val recent = lastHeadlineSuccess?.elapsedNow()?.inWholeSeconds?.let { it < 600 } == true
-                if (!recent) headlines = null
-                headlinesStale = recent && headlines != null
+                if (!recent) headlines = snapshot?.rows?.takeIf { it.isNotEmpty() }
+                headlinesStale = headlines != null
             }
-            delay(60000)
+            delay(if(headlinesStale || headlines == null) 30000L else 60000L)
         }
     }
     var activeStudy by remember { mutableStateOf<StudyItem?>(null) }
@@ -144,7 +146,7 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
     }
     val news = headlines.orEmpty()
     if (news.isNotEmpty()) {
-        if (headlinesStale) Text("Last fetched headlines · offline or refresh unavailable", style = MaterialTheme.typography.labelSmall)
+        if (headlinesStale) Text(ksolText("Saved headlines · live refresh unavailable. Check each date.", "सुरक्षित सुर्खियाँ · लाइव अपडेट उपलब्ध नहीं। प्रत्येक तारीख देखें।"), style = MaterialTheme.typography.labelSmall)
         key(news.map { it.id }) {
             HomeNewsPager(news, catalog, headlinesStale, selectedNews != null) { selectedNews = it }
         }
