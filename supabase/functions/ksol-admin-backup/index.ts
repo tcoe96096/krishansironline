@@ -26,7 +26,7 @@ Deno.serve(async(req)=>{
   const allowedFields=body.action==="status"?["action","kind"]:["action","kind","acknowledgment",...(kind==="storage"?["incrementalBase"]:[])];
   if(Object.keys(body).some(key=>!allowedFields.includes(key)))return reply(400,{error:"Unexpected request fields"});
   const incrementalBase=body.incrementalBase===undefined?"":body.incrementalBase;
-  if(typeof incrementalBase!=="string"||(incrementalBase!==""&&!/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\/$/.test(incrementalBase)))return reply(400,{error:"Invalid exact prior archive run"});
+  if(typeof incrementalBase!=="string"||(incrementalBase!==""&&incrementalBase!=="VERIFIED_2026_12_05"&&!/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\/$/.test(incrementalBase)))return reply(400,{error:"Invalid prior archive selection"});
 
   const token=Deno.env.get("KSOL_ADMIN_BACKUP_TOKEN")||Deno.env.get("KSOL_CURRENT_AFFAIRS_DISPATCH_TOKEN")||Deno.env.get("STUDY_PPT_GITHUB_DISPATCH_TOKEN");
   if(!token)return reply(503,{error:"Server workflow token unavailable"});
