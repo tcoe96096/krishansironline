@@ -13,6 +13,7 @@ const crypt='ksolcrypt:';
 const scheduled=process.env.GITHUB_EVENT_NAME==='schedule';
 // Explicit manual opt-in; scheduled/full mode remains unchanged.
 const incrementalBase=process.env.KSOL_STORAGE_INCREMENTAL_BASE||'';
+const preflightOnly=process.env.KSOL_STORAGE_PREFLIGHT_ONLY==='true';
 const limit=(scheduled?128:512)*1024*1024; // scheduled runs have stricter source-byte cap
 const maxObjects=10000;
 const timeout=120000;
@@ -56,6 +57,24 @@ function scheduledQuotaPreflight(base,bytes){
     !Number.isSafeInteger(usage.bytes)||usage.bytes<0||usage.bytes+estimated>reserve)
   throw Error('Scheduled Storage quota preflight failed');
  console.log('STORAGE_SCHEDULED_QUOTA_PREFLIGHT=PASSED');
+}
+// Manual runs must also leave free destination capacity; no pruning or paid upgrade.
+function manualQuotaPreflight(base,bytes){
+ const capacity=JSON.parse(cmd(['about',base+':','--json']));
+ const reserve=1024*1024*1024;
+ const estimated=bytes+16*1024*1024;
+ if(!Number.isSafeInteger(capacity.free)||capacity.free<reserve+estimated)
+  throw Error('Manual Storage destination quota preflight failed');
+ console.log('STORAGE_MANUAL_DESTINATION_PREFLIGHT=PASSED');
+}
+export function estimateSourceTransfer(objects,priorRecords){
+ let reused=0,sourceBytes=0;
+ for(const obj of objects){
+  const id=createHash('sha256').update(JSON.stringify([obj.bucket,obj.key])).digest('hex');
+  if(reuseEligible(obj,priorRecords?.get(id)))reused++;
+  else sourceBytes+=2*obj.size;
+ }
+ return {reused,sourceBytes};
 }
 function validKey(key){
  return typeof key==='string'&&key.length>0&&key.length<=2048&&
@@ -152,6 +171,20 @@ async function main(){
  phase='INCREMENTAL_BASE_VALIDATION';
  const baseArchive=loadIncrementalBase();
  if(scheduled){phase='SCHEDULED_QUOTA_PREFLIGHT';scheduledQuotaPreflight(drive,first.bytes);}
+ else {phase='MANUAL_QUOTA_PREFLIGHT';manualQuotaPreflight(drive,first.bytes);}
+ if(preflightOnly){
+  if(scheduled||process.env.GITHUB_EVENT_NAME!=='workflow_dispatch')throw Error('Preflight-only mode is manual only');
+  const estimate=estimateSourceTransfer(first.objects,baseArchive?.records);
+  console.log('STORAGE_PREFLIGHT_ONLY=PASSED');
+  console.log('STORAGE_INVENTORY_BYTES='+first.bytes);
+  console.log('STORAGE_INVENTORY_OBJECT_COUNT='+first.objects.length);
+  console.log('STORAGE_ESTIMATED_REUSABLE_OBJECT_COUNT='+estimate.reused);
+  console.log('STORAGE_ESTIMATED_SOURCE_PAYLOAD_BYTES='+estimate.sourceBytes);
+  console.log('STORAGE_MAX_SOURCE_PAYLOAD_BYTES='+2*first.bytes);
+  console.log('STORAGE_ARCHIVE_CREATED=NO');
+  console.log('BILLING_QUOTA_VERIFIED=NO');
+  return;
+ }
  // A unique immutable run namespace; no delete/sync/overwrite of prior backups.
  const archiveRun=new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID()+'/';
  const root=crypt+'production-storage/'+archiveRun;
