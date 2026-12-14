@@ -12,6 +12,7 @@ try {
 
   // The admin demo route verifies one editing surface and a read-only publishing/history panel.
   const adminNav = page.locator('aside nav');
+  await adminNav.getByRole('button', { name: 'Main Visual Website Editor', exact: true }).waitFor({ timeout: 20000 });
   assert.equal(await adminNav.getByRole('button', { name: 'Main Visual Website Editor', exact: true }).count(), 1);
   assert.equal(await adminNav.getByRole('button', { name: 'Website Settings & Publishing', exact: true }).count(), 0);
   await adminNav.getByRole('button', { name: 'Website Publishing & History', exact: true }).click();
