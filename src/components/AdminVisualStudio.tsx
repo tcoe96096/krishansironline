@@ -3,7 +3,7 @@ import { CalendarClock, FilePlus2, Maximize2, Minimize2, Monitor, Send, Smartpho
 import { useAuth } from '../context/AuthContext';
 import { AdminSiteWideLiveEditor } from './AdminSiteWideLiveEditor';
 import { getVisualDesignPreviewPages } from '../visual-editor/registry';
-import { getWebsiteConfigVersions, saveWebsiteConfigDraft, publishWebsiteConfig, prepareSiteLogo, resolveSiteLogo,
+import { getWebsiteConfigVersions, getActiveWebsiteConfigVersions, saveWebsiteConfigDraft, publishWebsiteConfig, prepareSiteLogo, resolveSiteLogo,
   scheduleStudioPublish, cancelStudioPublish, getStudioPublishSchedules, type WebsiteConfig, type StudioPublishSchedule, type WebsiteConfigVersion
 } from '../services/siteConfigService';
 import {
@@ -69,7 +69,7 @@ export const AdminVisualStudio: React.FC = () => {
   useEffect(() => {
     let active = true;
     setPagesReady(false);
-    void getWebsiteConfigVersions().then(history => {
+    void getActiveWebsiteConfigVersions().then(history => {
       if (!active) return;
       if (user && isAdmin) setVersions(history);
       const current = history.find(item => item.status === 'draft') || history.find(item => item.status === 'published');
@@ -161,7 +161,7 @@ export const AdminVisualStudio: React.FC = () => {
       if (user && isAdmin) {
         if (!pagesReady) throw new Error('Cloud pages अभी लोड हो रहे हैं।');
         // Re-read on save to preserve other draft content and existing site config.
-        const history = await getWebsiteConfigVersions();
+        const history = await getActiveWebsiteConfigVersions();
         const latest = history.find(item => item.status === 'draft') || history.find(item => item.status === 'published');
         const currentPages = parseStudioPages((latest?.config.visualEditor as { customPages?: unknown } | undefined)?.customPages);
         if (currentPages.some(page => page.slug === slug)) throw new Error('यह URL slug अभी किसी अन्य draft में जुड़ गया है।');
@@ -190,7 +190,7 @@ export const AdminVisualStudio: React.FC = () => {
     if(!user||!isAdmin||!logoDraft||logoBusy||editorBlocked||restoreLock.current)return;
     setLogoBusy(true);setLogoStatus('');
     try{
-      const history=await getWebsiteConfigVersions();
+      const history=await getActiveWebsiteConfigVersions();
       const current=history.find(v=>v.status==='draft')||history.find(v=>v.status==='published');
       const config:WebsiteConfig=current?.config||{hero:{},header:{},sections:{},palette:'navy'};
       const id=await saveWebsiteConfigDraft({...config,header:{...config.header,logoImage:logoDraft}},true);
@@ -200,7 +200,7 @@ export const AdminVisualStudio: React.FC = () => {
   };
   const refreshPublishing = async () => {
     if (!user || !isAdmin) return;
-    const [versions, plans] = await Promise.all([getWebsiteConfigVersions(), getStudioPublishSchedules()]);
+    const [versions, plans] = await Promise.all([getActiveWebsiteConfigVersions(), getStudioPublishSchedules()]);
     setDraftId(versions.find(version => version.status === 'draft')?.id || null);
     setPublishedVersion(versions.find(version => version.status === 'published')?.version_number || null);
     setLogoPreview(resolveSiteLogo(versions.find(version=>version.status==='published')?.config||null));
