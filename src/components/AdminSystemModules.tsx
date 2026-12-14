@@ -3,7 +3,7 @@ import { AdminCloudWorkflowStatus } from './AdminCloudWorkflowStatus';
 import React, { useEffect, useState } from 'react';
 import { requireSupabase } from '../lib/supabase';
 import { SUPPORT_EMAIL } from '../data/publicInfo';
-import { getWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteConfigVersion } from '../services/siteConfigService';
+import { getActiveWebsiteConfigVersions, getWebsiteConfigVersionSummaries, saveWebsiteConfigDraft, type WebsiteConfigVersion } from '../services/siteConfigService';
 import { resolvePublicContact } from '../data/publicContact';
 
 export type SystemModuleId = 'helpdesk' | 'settings' | 'backup' | 'security' | 'health';
@@ -207,7 +207,7 @@ function AdminContactSettings({onNavigate}:{onNavigate:Props['onNavigate']}){
  const [versions,setVersions]=useState<WebsiteConfigVersion[]>([]),[contact,setContact]=useState<ContactFields|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[dirty,setDirty]=useState(false);
  const source=versions.find(v=>v.status==='draft')||versions.find(v=>v.status==='published');
  const published=versions.find(v=>v.status==='published');
- const load=async()=>{if(busy)return;if(dirty&&!window.confirm('Discard unsaved contact edits and reload the current shared draft?'))return;setBusy(true);setError('');setMessage('');try{const v=await getWebsiteConfigVersions();const base=v.find(x=>x.status==='draft')||v.find(x=>x.status==='published');if(!base)throw Error('No website configuration available. Initialize the configuration through Visual Studio first.');setVersions(v);setContact(resolvePublicContact(base.config.header));setDirty(false);}catch(e){setError(e instanceof Error?e.message:'Configuration unavailable');}finally{setBusy(false);}};
+ const load=async()=>{if(busy)return;if(dirty&&!window.confirm('Discard unsaved contact edits and reload the current shared draft?'))return;setBusy(true);setError('');setMessage('');try{const v=await getActiveWebsiteConfigVersions();const base=v.find(x=>x.status==='draft')||v.find(x=>x.status==='published');if(!base)throw Error('No website configuration available. Initialize the configuration through Visual Studio first.');setVersions(v);setContact(resolvePublicContact(base.config.header));setDirty(false);}catch(e){setError(e instanceof Error?e.message:'Configuration unavailable');}finally{setBusy(false);}};
  useEffect(()=>{void load()},[]);
  useEffect(()=>{if(!dirty)return;const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)},[dirty]);
  const save=async()=>{if(!source||!contact||!dirty||busy)return;
@@ -215,9 +215,9 @@ function AdminContactSettings({onNavigate}:{onNavigate:Props['onNavigate']}){
   if(!next.contactAddressEn||!next.contactAddressHi||next.contactAddressEn.length>220||next.contactAddressHi.length>220||!/^\+?[\d\s()-]{7,35}$/.test(next.contactPhone)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.contactEmail)||next.contactEmail.length>100){setError('Enter valid bilingual addresses, phone and email.');return;}
   if(!window.confirm('Save these contact fields into the shared Website Configuration draft? Other existing draft settings will be retained. This does not publish the website. Avoid simultaneous edits in Visual Studio.'))return;
   setBusy(true);setError('');setMessage('');
-  try{const current=await getWebsiteConfigVersions();const base=current.find(v=>v.status==='draft')||current.find(v=>v.status==='published');if(!base||base.id!==source.id||base.created_at!==source.created_at||JSON.stringify(base.config)!==JSON.stringify(source.config))throw Error('Shared configuration changed. Reload and review before saving.');
+  try{const current=await getActiveWebsiteConfigVersions();const base=current.find(v=>v.status==='draft')||current.find(v=>v.status==='published');if(!base||base.id!==source.id||base.created_at!==source.created_at||JSON.stringify(base.config)!==JSON.stringify(source.config))throw Error('Shared configuration changed. Reload and review before saving.');
    const id=await saveWebsiteConfigDraft({...base.config,header:{...base.config.header,...next}});
-   const confirmed=await getWebsiteConfigVersions();const draft=confirmed.find(v=>v.id===id&&v.status==='draft');if(!draft||Object.entries(next).some(([k,v])=>draft.config.header?.[k]!==v))throw Error('Draft read-back did not confirm the contact values. Reload before retrying.');
+   const confirmed=await getActiveWebsiteConfigVersions();const draft=confirmed.find(v=>v.id===id&&v.status==='draft');if(!draft||Object.entries(next).some(([k,v])=>draft.config.header?.[k]!==v))throw Error('Draft read-back did not confirm the contact values. Reload before retrying.');
    setVersions(confirmed);setContact(resolvePublicContact(draft.config.header));setDirty(false);setMessage('Shared configuration draft saved and read back. Live contact details remain unchanged until publication.');
   }catch(e){setError(e instanceof Error?e.message:'Draft save not confirmed');}finally{setBusy(false);}
  };
@@ -341,7 +341,7 @@ export const AdminSystemModules:React.FC<Props> = ({module,demoMode,onNavigate})
       try{
         const client=requireSupabase();
         if(module==='settings'){
-          const versions=await getWebsiteConfigVersions();
+          const versions=await getWebsiteConfigVersionSummaries();
           const published=versions.find(v=>v.status==='published');
           const draft=versions.find(v=>v.status==='draft');
           add('Published website configuration',published?'Version '+published.version_number:'No published version returned',published?.published_at?new Date(published.published_at).toLocaleString():undefined);
