@@ -10,7 +10,7 @@ on:
         type: string
         required: true
       incremental_base:
-        description: 'Optional exact prior encrypted archive run (including trailing slash); blank = full backup'
+        description: 'Optional exact prior archive run or VERIFIED_2026_12_05; blank = full backup'
         type: string
         required: false
         default: ''
