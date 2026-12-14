@@ -1,0 +1,35 @@
+name: KSOL incremental backup safety checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/recovery/backup-production-storage.mjs'
+      - 'scripts/recovery/verify-production-storage-archive.mjs'
+      - 'tests/ksolCloudEncryptedBackup.test.mjs'
+      - '.github/workflows/ksol-production-storage-backup.yml'
+      - '.github/workflows/ksol-incremental-backup-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ksol-incremental-backup-safety
+  cancel-in-progress: true
+jobs:
+  synthetic:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate backup code without provider credentials
+        run: |
+          node --check scripts/recovery/backup-production-storage.mjs
+          node --test --test-name-pattern='Production storage export|Storage manifest verification|Independent Storage verification|Incremental backup reuse' tests/ksolCloudEncryptedBackup.test.mjs
+      - name: Report scope
+        run: |
+          echo 'Synthetic safety checks only. No source or archive credentials used; no backup/restore executed.' >> "$GITHUB_STEP_SUMMARY"
