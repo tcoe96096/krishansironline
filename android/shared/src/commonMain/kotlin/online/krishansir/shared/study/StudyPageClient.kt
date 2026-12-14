@@ -10,6 +10,8 @@ import io.ktor.client.request.*
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.*
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.*
 import online.krishansir.shared.auth.MobileAuthConfig
 import online.krishansir.shared.catalog.StudyItem
@@ -28,6 +30,37 @@ internal object PageImagePolicy {
     }
 }
 
+/** Bounded in-memory LRU for rendered pages only. Never persists originals or account data.
+ * A fresh publication/version check is still required before every cache read.
+ */
+internal class StudyPageMemoryCache(private val maxBytes: Int = 16 * 1024 * 1024,
+    private val maxEntries: Int = 6) {
+    init { require(maxBytes > 0 && maxEntries > 0) }
+    private val entries = linkedMapOf<String, ByteArray>()
+    private var total = 0
+    fun get(key: String): ByteArray? {
+        val bytes = entries.remove(key) ?: return null
+        entries[key] = bytes
+        return bytes.copyOf()
+    }
+    fun put(key: String, bytes: ByteArray) {
+        if (bytes.isEmpty() || bytes.size > maxBytes) return
+        entries.remove(key)?.let { total -= it.size }
+        while (entries.isNotEmpty() && (total > maxBytes - bytes.size || entries.size >= maxEntries)) {
+            val oldest = entries.keys.first()
+            total -= entries.remove(oldest)!!.size
+        }
+        entries[key] = bytes.copyOf()
+        total += bytes.size
+    }
+    fun invalidateItem(id: String) {
+        entries.keys.filter { it.startsWith("$id|") }.forEach { key ->
+            total -= entries.remove(key)!!.size
+        }
+    }
+    fun clear() { entries.clear(); total = 0 }
+}
+
 /** Reads rendered pages and explicitly enabled original documents. */
 internal class StudyPageClient(private val config: MobileAuthConfig, engine: HttpClientEngine? = null) {
     private val client = if (engine != null) HttpClient(engine) {
@@ -39,6 +72,8 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 20000; connectTimeoutMillis = 10000 }
     }
+    private val pageCache = StudyPageMemoryCache()
+    private val cacheLock = Mutex()
     private val uuid = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
     private suspend fun current(item: StudyItem): JsonObject? {
         if (!uuid.matches(item.id)) return null
@@ -58,18 +93,31 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
             (item.updatedAt == null || it["updated_at"]?.jsonPrimitive?.contentOrNull == item.updatedAt) }
     }
 
-    suspend fun page(item: StudyItem, index: Int): ByteArray? = try {
-        if (index !in 1..item.slideCount || current(item) == null) null else {
-            client.prepareGet(config.projectUrl + "/storage/v1/object/ksol-ppt-slides/" + item.id + "/slide-" + index + ".png") {
+    suspend fun page(item: StudyItem, index: Int): ByteArray? { return try {
+        if (index !in 1..item.slideCount) null else {
+            val metadata = current(item)
+            if (metadata == null) {
+                cacheLock.withLock { pageCache.invalidateItem(item.id) }
+                return null
+            }
+            val version = item.updatedAt
+            val cacheKey = version?.let { item.id + "|" + it + "|" + index }
+            if (cacheKey != null) {
+                cacheLock.withLock { pageCache.get(cacheKey) }?.let { return it }
+            }
+            val bytes = client.prepareGet(config.projectUrl + "/storage/v1/object/ksol-ppt-slides/" + item.id + "/slide-" + index + ".png") {
                 header("apikey", config.publishableKey)
             }.execute { response ->
                 if (!response.status.isSuccess() ||
                     (response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) !in 0L..8000000L) null
                 else response.bodyAsChannel().readRemaining(8000001L).readByteArray().takeIf(PageImagePolicy::accepts)
             }
+            if (cacheKey != null && bytes != null) cacheLock.withLock { pageCache.put(cacheKey, bytes) }
+            bytes
         }
     } catch (e: CancellationException) { throw e }
       catch (_: Exception) { null }
+    }
 
     /** Metadata check only; storage RLS must independently enforce any future download. */
     suspend fun downloadAllowed(item: StudyItem): Boolean = try {
