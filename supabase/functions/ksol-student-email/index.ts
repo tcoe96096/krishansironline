@@ -173,6 +173,10 @@ Deno.serve(async req => {
 
       const issue = await gate('send')
 
+      if (kind === 'recovery' && issue.site_limit_reached === true) {
+        return reply({ ok: false, reason: 'site_limit_reached' })
+      }
+
       if (issue.ticket) {
 
         const deliver = async () => {
