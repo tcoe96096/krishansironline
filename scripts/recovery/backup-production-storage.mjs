@@ -77,6 +77,13 @@ export function estimateSourceTransfer(objects,priorRecords){
  }
  return {reused,sourceBytes};
 }
+// Owner-entered remaining headroom below the internal 4 GB target.
+// Advisory inputs are not live billing data; reserve 100 MB for other traffic.
+export function manualEgressBudgetAllows(raw,estimatedBytes){
+ if(typeof raw!=='string'||!/^\d{1,4}$/.test(raw)||!Number.isSafeInteger(estimatedBytes)||estimatedBytes<0)return false;
+ const remaining=Number(raw);
+ return remaining<=4000&&remaining>=100&&estimatedBytes+100_000_000<=remaining*1_000_000;
+}
 export function preflightSummary(bytes,count,estimate){
  if(![bytes,count,estimate.reused,estimate.sourceBytes].every(v=>Number.isSafeInteger(v)&&v>=0)||estimate.reused>count||estimate.sourceBytes>2*bytes)
   throw Error('Invalid preflight totals');
@@ -223,6 +230,13 @@ async function main(){
   console.log('BILLING_QUOTA_VERIFIED=NO');
   if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,preflightSummary(first.bytes,first.objects.length,estimate));
   return;
+ }
+ if(!scheduled){
+  phase='MANUAL_EGRESS_BUDGET';
+  const estimate=estimateSourceTransfer(first.objects,baseArchive?.records);
+  if(!manualEgressBudgetAllows(process.env.KSOL_STORAGE_EGRESS_HEADROOM_MB,estimate.sourceBytes))
+   throw Error('Manual egress headroom missing or insufficient');
+  console.log('STORAGE_MANUAL_EGRESS_ATTESTATION=PASSED');
  }
  // A unique immutable run namespace; no delete/sync/overwrite of prior backups.
  const archiveRun=new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID()+'/';
