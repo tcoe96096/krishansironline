@@ -49,8 +49,81 @@ def validate(root):
     print(f"Validated {len(ids)} explicitly approved public PDFs, {total} bytes")
     return len(ids),total
 
+def validate_brand(root):
+    """Validate only independently approved, staged public brand copies.
+    No live DB reads. An absent directory deliberately means delivery is disabled.
+    This checks packaging integrity, not privacy review or current DB status.
+    """
+    root = Path(root)
+    if root.is_symlink():
+        raise ValueError("Public brand directory must not be a symlink")
+    if not root.exists():
+        print("Public branding delivery inactive: no approved package")
+        return 0, 0
+    if not root.is_dir():
+        raise ValueError("Invalid public brand directory")
+    manifest = root / "index.json"
+    if manifest.is_symlink() or not manifest.is_file() or manifest.stat().st_size > 16_384:
+        raise ValueError("Invalid public brand manifest")
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or set(data) != {"schemaVersion","source","items","releaseApproval"} or type(data["schemaVersion"]) is not int or data["schemaVersion"] != 1:
+        raise ValueError("Invalid public brand schema")
+    if data["releaseApproval"] != "OWNER_APPROVED_PERMANENT_PUBLIC_COPY":
+        raise ValueError("Explicit permanent public brand approval required")
+    source = data["source"]
+    if not isinstance(source, dict) or set(source) != {"id","version","publishedAt"}:
+        raise ValueError("Invalid source version marker")
+    if not isinstance(source["id"], str) or not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", source["id"]):
+        raise ValueError("Invalid source version ID")
+    if type(source["version"]) is not int or not 1 <= source["version"] <= 9007199254740991:
+        raise ValueError("Invalid source version number")
+    stamp = source["publishedAt"]
+    if not isinstance(stamp, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})", stamp):
+        raise ValueError("Invalid source publication timestamp")
+    from datetime import datetime
+    datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    items = data["items"]
+    if not isinstance(items, list) or not 1 <= len(items) <= 11:
+        raise ValueError("Invalid public brand slot count")
+    slots, expected, seen = set(), {"index.json"}, {}
+    total = 0
+    for row in items:
+        if not isinstance(row, dict) or set(row) != {"slot","file","bytes","sha256"}:
+            raise ValueError("Unexpected public brand fields")
+        slot = row["slot"]
+        if not isinstance(slot, str) or not re.fullmatch(r"logo|htet-poster|home-slide-[1-9]", slot) or slot in slots:
+            raise ValueError("Invalid or duplicate public brand slot")
+        slots.add(slot)
+        digest = row["sha256"]
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest) or row["file"] != digest + ".jpg":
+            raise ValueError("Invalid content-addressed brand filename")
+        size = row["bytes"]
+        limit = 90_000 if slot == "logo" else 135_000
+        if type(size) is not int or not 4 <= size <= limit:
+            raise ValueError("Invalid public brand file size")
+        if digest in seen:
+            if seen[digest] != size:
+                raise ValueError("Inconsistent duplicate image size")
+            continue
+        p = root / row["file"]
+        if p.is_symlink() or not p.is_file() or p.stat().st_size != size:
+            raise ValueError("Missing or invalid approved brand file")
+        blob = p.read_bytes()
+        if not blob.startswith(b"\xff\xd8\xff") or not blob.endswith(b"\xff\xd9") or hashlib.sha256(blob).hexdigest() != digest:
+            raise ValueError("Public brand JPEG signature or checksum mismatch")
+        seen[digest] = size
+        expected.add(row["file"])
+        total += size
+    if total > 1_500_000 or {p.name for p in root.iterdir()} != expected:
+        raise ValueError("Unapproved brand files or package limit exceeded")
+    print(f"Validated {len(slots)} approved brand slots, {len(seen)} unique JPEGs, {total} bytes")
+    return len(slots), total
+
 if __name__=="__main__":
     import argparse
     p=argparse.ArgumentParser()
     p.add_argument("root",type=Path)
-    validate(p.parse_args().root)
+    args=p.parse_args()
+    validate(args.root)
+    # Existing Pages pre-build step also gates the optional public-brand package.
+    validate_brand(args.root.parent / "public-brand")
