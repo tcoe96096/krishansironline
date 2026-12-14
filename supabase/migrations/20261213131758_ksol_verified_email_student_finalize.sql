@@ -8,13 +8,15 @@ begin
  if not exists(select 1 from auth.users u where u.id=p_student_id
    and lower(u.email)=lower(btrim(p_email)) and u.email_confirmed_at is not null
    and u.raw_app_meta_data->>'ksol_signup_source'='email_otp_v1'
+   and u.raw_user_meta_data->>'mobile_number'=p_mobile
+   and u.raw_user_meta_data->>'guardian_authorized'='true'
    and u.deleted_at is null and (u.banned_until is null or u.banned_until<now())
    and not exists(select 1 from public.user_roles r where r.user_id=u.id and lower(r.role)<>'student')) then
    raise exception 'Verified student account required' using errcode='42501';
  end if;
  select * into v_profile from public.student_profiles s where s.user_id=p_student_id for update;
  if not found or v_profile.learner_type<>'school' or v_profile.account_status<>'active' or v_profile.deleted_at is not null
-   or v_profile.approval_status not in ('pending','approved') or v_profile.state is null or v_profile.district is null then
+   or v_profile.approval_status<> 'pending' or v_profile.state is null or v_profile.district is null then
    raise exception 'Eligible school profile required' using errcode='42501';
  end if;
  insert into private.ksol_registration_contacts(student_id,mobile,contact_kind)

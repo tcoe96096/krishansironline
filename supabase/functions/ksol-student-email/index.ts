@@ -277,6 +277,7 @@ Deno.serve(async req => {
       kind === 'signup' &&
       (
         !/^\+91[6-9]\d{9}$/.test(p.mobile_number) ||
+        p.guardian_authorized !== true ||
         !['village','town','city'].includes(p.area_type) ||
         typeof p.locality_name !== 'string' || !p.locality_name.trim() ||
         p.locality_name.trim().length > 160 || /[@/\u0000-\u001f\u007f]/.test(p.locality_name) ||
@@ -341,7 +342,8 @@ Deno.serve(async req => {
 
     const metadata: Record<string, string> = {
       account_type: 'student',
-      login_method: 'email'
+      login_method: 'email',
+      guardian_authorized: 'true'
     }
 
     for (const field of [
@@ -365,18 +367,41 @@ Deno.serve(async req => {
         .slice(0, 200)
     }
 
-    const { error } =
+    const { data: created, error } =
       await db.auth.admin.createUser({
 
         email: addr,
         password: pw,
         email_confirm: true,
+        app_metadata: {
+          ksol_signup_source: 'email_otp_v1'
+        },
         user_metadata: metadata
 
       })
 
+    if (error || !created.user?.id) {
+      return reply({ ok: false })
+    }
+
+    const finalized = await db.rpc(
+      'ksol_finalize_verified_email_student',
+      {
+        p_student_id: created.user.id,
+        p_email: addr,
+        p_mobile: p.mobile_number,
+        p_guardian_authorized: true
+      }
+    )
+
+    if (finalized.error || finalized.data !== true) {
+      await db.auth.admin.deleteUser(created.user.id)
+      return reply({ ok: false })
+    }
+
     return reply({
-      ok: !error
+      ok: true,
+      approved: true
     })
 
   } catch {
