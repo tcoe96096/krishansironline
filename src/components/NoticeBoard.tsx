@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { requireSupabase } from '../lib/supabase';
 import { Bell, BellRing, Megaphone, Pin, GraduationCap, Play, Pause, ChevronLeft, ChevronRight, Maximize, Activity, Clock, ClipboardCheck } from 'lucide-react';
-import { fetchSlide, type Presentation } from '../services/presentationService';
+import { fetchSlideCover, type Presentation } from '../services/presentationService';
 const PresentationViewer=React.lazy(()=>import('./PresentationLibrary').then(m=>({default:m.PresentationViewer})));
 
 interface NoticeBoardProps {
@@ -185,7 +185,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
           if(!alive||document.hidden)break;
           let url='';
           try{
-            const blob=await fetchSlide(p.id,1);
+            const blob=await fetchSlideCover(p.id);
             if(!alive)return;
             url=URL.createObjectURL(blob);
             const image=new Image();
