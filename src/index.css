@@ -369,3 +369,29 @@ html[data-ksol-desktop-fit] {
     min-width: 0;
   }
 }
+
+
+/* KSOL Metallic Navy 3D theme for the admin access gate only. */
+main[data-ksol-page="admin"] > div.min-h-screen.grid.place-items-center{
+  background:radial-gradient(circle at 50% 12%,rgba(112,167,218,.22),transparent 42%),linear-gradient(135deg,#edf3fa 0%,#e5eef8 58%,#f3f7fc 100%)!important;
+  color:#183553;
+}
+main[data-ksol-page="admin"] > div.min-h-screen.grid.place-items-center > div[class*="max-w-"]:not([class*="border-rose"]){
+  border-color:#b9cce2!important;
+  background:linear-gradient(180deg,#ffffff 0%,#f4f8fd 100%)!important;
+  box-shadow:0 12px 30px rgba(16,45,84,.14),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+main[data-ksol-page="admin"] > div.min-h-screen.grid.place-items-center button[class*="bg-sky-900"],
+main[data-ksol-page="admin"] > div.min-h-screen.grid.place-items-center button[class*="bg-[#174a90]"],
+main[data-ksol-page="admin"] > div.min-h-screen.grid.place-items-center button[class*="bg-slate-900"]{
+  border:1px solid #4f83b7!important;
+  border-radius:9px!important;
+  background:linear-gradient(180deg,#70a7da 0%,#3478b9 45%,#195ca5 52%,#173f70 100%)!important;
+  color:#fff!important;
+  box-shadow:0 3px 0 #103b70,0 5px 12px rgba(16,45,84,.16),inset 0 1px 1px rgba(255,255,255,.48)!important;
+}
+main[data-ksol-page="admin"] > div.min-h-screen.grid.place-items-center button[class*="bg-sky-900"]:hover,
+main[data-ksol-page="admin"] > div.min-h-screen.grid.place-items-center button[class*="bg-[#174a90]"]:hover,
+main[data-ksol-page="admin"] > div.min-h-screen.grid.place-items-center button[class*="bg-slate-900"]:hover{
+  filter:brightness(1.04);
+}
