@@ -3,7 +3,7 @@ import {Download,FileText,RefreshCw} from 'lucide-react';
 import {useAuth} from '../context/AuthContext';
 import {useLanguage} from '../context/LanguageContext';
 import {requireSupabase} from '../lib/supabase';
-import {getMyTestAttempts,getPublishedTests,type TestAttempt,type PublishedTest} from '../services/testService';
+import {getMyTestAttempts,getPublishedTestSummaries,type TestAttempt,type PublishedTestSummary} from '../services/testService';
 import {generateCompleteTestPdf,validateCompleteReview} from '../lib/completeTestReviewPdf';
 
 export const StudentCompleteTestReview:React.FC=()=>{
@@ -12,7 +12,7 @@ export const StudentCompleteTestReview:React.FC=()=>{
 function ReviewAccount({ownerId}:{ownerId:string}){
  const {language}=useLanguage();const en=language==='en';
  const [attempts,setAttempts]=useState<TestAttempt[]>([]);
- const [tests,setTests]=useState<PublishedTest[]>([]);
+ const [tests,setTests]=useState<PublishedTestSummary[]>([]);
  const [loading,setLoading]=useState(true);
  const [busy,setBusy]=useState<string|null>(null);
  const [error,setError]=useState('');
@@ -23,7 +23,7 @@ function ReviewAccount({ownerId}:{ownerId:string}){
  useEffect(()=>{active.current=true;return()=>{active.current=false;};},[]);
  useEffect(()=>{
   let current=true;setLoading(true);setError('');
-  void Promise.all([getMyTestAttempts(),getPublishedTests().catch(()=>[])]).then(([rows,catalogue])=>{
+  void Promise.all([getMyTestAttempts(),getPublishedTestSummaries().catch(()=>[])]).then(([rows,catalogue])=>{
    if(current){setAttempts(rows.filter(a=>a.student_id===ownerId&&a.status==='submitted'&&a.submitted_at&&a.score!=null));setTests(catalogue);}
   }).catch(()=>{if(current)setError(en?'Completed tests could not be loaded.':'पूर्ण टेस्ट लोड नहीं हो सके।');}).finally(()=>{if(current)setLoading(false);});
   return()=>{current=false;};
