@@ -3,6 +3,7 @@ import {useAuth} from '../context/AuthContext';
 import {PPT_CLASSES,PPT_SUBJECTS,archivePresentation,downloadPresentation,listPresentations,presentationError,requestConversion,supportsAutoPublish,supportsDocumentUpload,materialFormat,updatePresentation,uploadPresentation,type Presentation,type PresentationDetails} from '../services/presentationService';
 import {PresentationViewer} from './PresentationLibrary';
 import {AdminStudyVideoLinks} from './StudyVideoLinks';
+import {PublicStudyPdfLibrary} from './PublicStudyPdfLibrary';
 import {ApprovedTeacherMaterialImport} from './ApprovedTeacherMaterialImport';
 
 const blank:PresentationDetails={class_level:'10',subject:'History',chapter:'',title:''};
@@ -12,7 +13,8 @@ export function AdminStudyPresentations({demoMode=false}:{demoMode?:boolean}){
   const {isAdmin,adminLoading,user}=useAuth();
   const [items,setItems]=useState<Presentation[]>([]),[details,setDetails]=useState(blank),[file,setFile]=useState<File|null>(null),[fileKey,setFileKey]=useState(0),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[error,setError]=useState(''),[preview,setPreview]=useState<Presentation|null>(null),[editing,setEditing]=useState<string|null>(null);
   const [documentsAvailable,setDocumentsAvailable]=useState(false);
-  const [workspace,setWorkspace]=useState<'library'|'upload'|'queue'|'permissions'|'videos'>(()=>{const v=new URLSearchParams(window.location.search).get('sub');return ["library","upload","queue","permissions","videos"].includes(v||'')?v as 'library'|'upload'|'queue'|'permissions'|'videos':'library';});
+  const [workspace,setWorkspace]=useState<'library'|'upload'|'queue'|'permissions'|'videos'|'public-pdfs'>(()=>{const v=new URLSearchParams(window.location.search).get('sub');return ["library","upload","queue","permissions","videos","public-pdfs"].includes(v||'')?v as 'library'|'upload'|'queue'|'permissions'|'videos'|'public-pdfs':'library';});
+  const [publicClass,setPublicClass]=useState('10');
   const [importedSource,setImportedSource]=useState(false);
   const [customSubject,setCustomSubject]=useState(false);
   const subjectOptions=[...new Set([...PPT_SUBJECTS,...items.map(p=>p.subject)])].sort((a,b)=>a.localeCompare(b));
@@ -25,6 +27,7 @@ export function AdminStudyPresentations({demoMode=false}:{demoMode?:boolean}){
   const refresh=async()=>{setItems(await listPresentations(true));};
   useEffect(()=>{
     if(!enabled){setItems([]);return;}
+    if(workspace==='videos'||workspace==='public-pdfs')return;
     let cancelled=false,inFlight=false,lastStarted=0,queueActive=false;
     const load=async()=>{
       if(cancelled||inFlight)return;
@@ -53,7 +56,13 @@ export function AdminStudyPresentations({demoMode=false}:{demoMode?:boolean}){
   return <section className="min-w-0 space-y-2 border border-blue-200 bg-white p-2">
     <div><p className="text-xs font-bold text-sky-800">STUDY MATERIAL MANAGEMENT</p><h2 className="mt-1 text-2xl font-extrabold text-slate-900">Study Material Upload &amp; Publishing</h2><p className="mt-2 text-sm text-slate-600">कक्षा, विषय और अध्याय चुनें। PPT, PDF या Word सामग्री अपलोड करें। तैयार सामग्री को Preview देखकर Publish करें या Automatic Publish चुनें। मूल फ़ाइल का Download डिफॉल्ट में बंद है।</p></div>
     <div className="admin-metrics grid grid-cols-2 divide-x divide-white/20 lg:grid-cols-4">{[['Loaded materials',items.length],['Published',items.filter(p=>p.published&&p.status==='ready').length],['Conversion queue',items.filter(p=>['queued','processing'].includes(p.status)).length],['Conversion errors',items.filter(p=>p.status==='error').length]].map(([label,n])=><div key={label} className="px-2 py-1.5"><p className="text-[10px] text-blue-100">{label}</p><p className="text-xl font-bold text-white">{!enabled||error?'—':n}</p></div>)}</div>
-    <nav className="flex flex-wrap border-b border-blue-200" aria-label="Material workspaces">{([['library','Material Library'],['upload','Upload / Edit'],['queue','Conversion Monitor'],['permissions','Download Permissions'],['videos','Video Library']] as const).map(([id,label])=><button type="button" key={id} disabled={busy} aria-pressed={workspace===id} onClick={()=>{setWorkspace(id);setFilter('all')}} className={'border-b-2 px-3 py-2 text-xs font-bold '+(workspace===id?'border-blue-600 bg-blue-50 text-blue-900':'border-transparent text-slate-600')}>{label}</button>)}</nav>
+    <section className="grid gap-2 rounded border border-purple-200 bg-purple-50 p-2 sm:grid-cols-3" aria-label="Universal media routes">
+      <button type="button" disabled={busy} onClick={()=>setWorkspace('library')} className="rounded border border-purple-200 bg-white p-3 text-left"><strong className="text-sm text-purple-950">Protected PPT · PDF · Word</strong><span className="block text-xs text-slate-600">Supabase · existing access and download controls</span></button>
+      <button type="button" disabled={busy} onClick={()=>setWorkspace('videos')} className="rounded border border-purple-200 bg-white p-3 text-left"><strong className="text-sm text-purple-950">YouTube videos</strong><span className="block text-xs text-slate-600">Link-only drafts, preview and publication</span></button>
+      <button type="button" disabled={busy} onClick={()=>setWorkspace('public-pdfs')} className="rounded border border-purple-200 bg-white p-3 text-left"><strong className="text-sm text-purple-950">Public PDF copies</strong><span className="block text-xs text-slate-600">GitHub Pages · explicit permanent release only</span></button>
+      <p className="text-xs text-slate-600 sm:col-span-3">Strict ₹0 mode · R2 locked off. No automatic copying between providers.</p>
+    </section>
+    <nav className="flex flex-wrap border-b border-blue-200" aria-label="Material workspaces">{([['library','Material Library'],['upload','Upload / Edit'],['queue','Conversion Monitor'],['permissions','Download Permissions'],['videos','Video Library'],['public-pdfs','Public PDFs']] as const).map(([id,label])=><button type="button" key={id} disabled={busy} aria-pressed={workspace===id} onClick={()=>{setWorkspace(id);setFilter('all')}} className={'border-b-2 px-3 py-2 text-xs font-bold '+(workspace===id?'border-blue-600 bg-blue-50 text-blue-900':'border-transparent text-slate-600')}>{label}</button>)}</nav>
     {!enabled?<p role="status" className="rounded-lg bg-slate-100 p-3 text-sm">Authorized Admin access required. Demo mode cannot upload or publish.</p>:<>
     <div hidden={workspace!=='upload'} className="space-y-2"><h3 className="bg-[#173e70] px-2 py-2 text-xs font-bold text-white">UPLOAD &amp; EDIT MATERIAL</h3>{documentsAvailable&&user&&<ApprovedTeacherMaterialImport key={user.id} userId={user.id} disabled={busy||!!editing} onImport={(next,source)=>{setDetails(next);setCustomSubject(!subjectOptions.includes(next.subject));setFile(source);setFileKey(x=>x+1);setAutoPublish(false);setImportedSource(true);setNotice('Approved notes prepared. Check details, then upload privately.');setError('');}}/>}
     <form onSubmit={e=>{e.preventDefault();save();}} className="grid gap-2 border border-blue-200 bg-slate-50 p-2 sm:grid-cols-2">
@@ -68,7 +77,14 @@ export function AdminStudyPresentations({demoMode=false}:{demoMode?:boolean}){
     </form></div>
     {notice&&<p role="status" className="text-sm text-emerald-800">{notice}</p>}{error&&<p role="alert" className="text-sm text-red-700">{error}</p>}
     {workspace==='videos'&&<AdminStudyVideoLinks key={user?.id}/>}
-    <div hidden={workspace==='upload'||workspace==='videos'} className="space-y-2"><div className="flex items-center justify-between bg-[#173e70] px-2 py-1.5 text-white"><h3 className="text-xs font-bold">Uploaded materials ({visibleItems.length}/{items.length})</h3><button type="button" className={btn} disabled={busy} onClick={()=>void run(async()=>{},'Refreshed.')}>Refresh</button></div>
+    {workspace==='public-pdfs'&&<section className="rounded border border-purple-200 p-3">
+      <h3 className="font-bold text-purple-950">Public PDF catalogue · read-only</h3>
+      <p className="mt-1 text-xs text-slate-600">Independent public copies only. Existing private originals and Download OFF materials are not eligible. Publication requires explicit owner approval and content review before a public repository commit; no upload from this panel.</p>
+      <label className="mt-2 block text-xs font-bold">Class<select className={input} value={publicClass} onChange={e=>setPublicClass(e.target.value)}>{PPT_CLASSES.map(c=><option key={c}>{c}</option>)}</select></label>
+      <PublicStudyPdfLibrary classLevel={publicClass} subject="all" search="" language="en"/>
+      <a className="text-xs font-bold text-purple-900 underline" href="https://github.com/tcoe96096/krishansironline/blob/main/docs/KSOL-UNIVERSAL-STORAGE-V1.md" target="_blank" rel="noopener noreferrer">Public release procedure</a>
+    </section>}
+    <div hidden={workspace==='upload'||workspace==='videos'||workspace==='public-pdfs'} className="space-y-2"><div className="flex items-center justify-between bg-[#173e70] px-2 py-1.5 text-white"><h3 className="text-xs font-bold">Uploaded materials ({visibleItems.length}/{items.length})</h3><button type="button" className={btn} disabled={busy} onClick={()=>void run(async()=>{},'Refreshed.')}>Refresh</button></div>
     <div className="grid gap-2 sm:grid-cols-2"><label className="text-xs font-semibold">Search materials<input className={input} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Title, chapter, class, format…"/></label><label className="text-xs font-semibold">Publication status<select className={input} value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All</option><option value="published">Published</option><option value="draft">Ready drafts</option><option value="queued">Queued</option><option value="processing">Processing</option><option value="error">Failed</option><option value="deleting">Deletion pending</option></select></label></div>
     {!visibleItems.length&&<p className="text-sm text-slate-500">No matching study materials.</p>}
     {visibleItems.map(p=><article key={p.id} className="space-y-1 border-b border-blue-200 px-2 py-1.5 even:bg-blue-50/50"><div className="flex flex-wrap justify-between gap-2"><div><h4 className="font-bold">{p.title}</h4><p className="text-xs text-slate-600">Class {p.class_level} · {p.subject} · {p.chapter}</p></div><span className="text-xs font-bold">{materialFormat(p).toUpperCase()} · {p.status} · {p.published?'Published':'Draft'}{p.slide_count>0?' · '+p.slide_count+(materialFormat(p)==='pptx'?' slides':' pages'):''}</span></div>
