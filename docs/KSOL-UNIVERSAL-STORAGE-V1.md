@@ -52,8 +52,17 @@ Supabase DB 400 MB; uncached/cached egress 4 GB each; R2 8 GB stored, 800,000 Cl
 ## Foundation progress — 2026-12-14, follow-up
 - Production migration `ksol_universal_storage_private_foundation` applied successfully; SQL source: `docs/storage-v1/media-registry-foundation.sql` (cb88353e3407397a2c6954171972002309be297d).
 - Verified all three new tables (media_registry, provider_budget, upload_reservation) have RLS enabled. Direct schema/table access denied to anon/authenticated/service_role. No client-facing RPC or grants added. R2, YouTube and static publishing route flags default disabled; provider usage unknown.
-- Pure quota evaluator `src/lib/universalStorageBudget.ts` (4af8719f8f42c74d54e9fa862578dbdb2d0911c6) rejects stale/missing usage, disabled providers, invalid counters and projected usage beyond internal targets. This is not yet an enforced server cap; atomic reservation, reconciliation, signed URL issuance, tests and authorized connector setup remain.
-- No original file deleted or migrated; no external provider activated. Existing services unchanged. Next: atomic backend reservation + narrowly scoped server interface, then verified R2 setup and admin integration.
+- Pure quota evaluator `src/lib/universalStorageBudget.ts` rejects stale/missing usage, disabled providers, invalid counters and projected usage beyond internal targets. Production now also has a server-side atomic R2 reservation backend; external routing remains disabled until provider usage and credentials are verified.
+- No original file deleted or migrated; no external provider activated. Existing services unchanged. Next: complete the storage connection manager and reliable usage-observation path, then authorize R2 and YouTube only after owner setup.
 
+
+## Atomic reservation backend — 2026-12-14
+- Source added to `main` in commit `48e089034a2e2c7e87099263a78130b35bf102f8` (the branch has since advanced with an unrelated news-source workflow commit).
+- Production additive migration `ksol_universal_storage_atomic_r2_reservations` applied to the existing Supabase production project; it adds two private-operation RPCs and changes no existing student, exam, result or media rows.
+- `public.ksol_media_reserve_r2_upload` serializes on the R2 budget row, requires an enabled provider and a fresh (15-minute) in-window snapshot, accounts for active reservations, reserves requested bytes plus one Class A operation, enforces idempotency and expires reservations after 15 minutes. `public.ksol_media_release_upload_reservation` supports safe release.
+- Edge Function `ksol-storage-control` is active at version 1 with JWT verification enabled. Its source checks a valid user session and the existing admin predicate before calling the server-only RPCs. It does not issue upload URLs.
+- Production verification: `anon` and `authenticated` cannot execute the reservation RPC; `service_role` can. R2 remains disabled with unknown usage; a reservation probe was rejected with SQLSTATE `55000`. The media registry and upload-reservation tables both remain at zero rows.
+- No R2 credentials, bucket, YouTube OAuth, upload, migration or original-file deletion has been activated. No signed URL is issued. This backend is a guard, not a provider hard spending cap.
+- Next: implement the storage connection manager and verified usage-observation path. R2 setup still needs the owner’s Cloudflare connection and acceptance that usage beyond provider free allowances may cost money; YouTube needs owner OAuth authorization.
 ## Resume instruction
 Continue KSOL Universal Storage & Resource Management System V1 from this file in tcoe96096/krishansironline main. Inspect current HEAD and evidence first. Work on remaining steps only; keep live safety, INR 0 priority, no paid activation or destructive SQL, and no private exposure. Update this plan with actual commit/run evidence, blockers and next action after each meaningful milestone.
