@@ -19,9 +19,10 @@ export const resolveSiteLogo=(config:WebsiteConfig|null):string=>isSiteLogo(conf
 
 // Only the dedicated logo editor may replace the current logo. Normal content
 // saves carry forward the newest existing logo instead of a stale UI snapshot.
-const logoRevision=(config:WebsiteConfig|null|undefined)=>Number(config?.header?.logoRevision)||0;
-function preserveLogo(config:WebsiteConfig,published?:WebsiteConfig,draft?:WebsiteConfig):WebsiteConfig{
-  const candidates=[published,draft].filter((v):v is WebsiteConfig=>!!v&&isSiteLogo(v.header?.logoImage));
+type LogoConfig=Pick<WebsiteConfig,'header'>;
+const logoRevision=(config:LogoConfig|null|undefined)=>Number(config?.header?.logoRevision)||0;
+function preserveLogo(config:WebsiteConfig,published?:LogoConfig,draft?:LogoConfig):WebsiteConfig{
+  const candidates=[published,draft].filter((v):v is LogoConfig=>!!v&&isSiteLogo(v.header?.logoImage));
   const latest=candidates.sort((a,b)=>logoRevision(b)-logoRevision(a))[0];
   if(!latest)return config;
   return {...config,header:{...config.header,logoImage:latest.header.logoImage,logoRevision:latest.header.logoRevision||'0'}};
@@ -164,10 +165,20 @@ export function subscribeToWebsiteConfigChanges(onChange: () => void): () => voi
   };
 }
 
+// Save only needs the latest logo/header, not archived or active poster JSON.
+async function getActiveWebsiteLogoHeaders():Promise<{status:WebsiteConfigVersion['status'];header:WebsiteConfig['header']}[]> {
+  const {data,error}=await requireSupabase().from('site_config_versions')
+    .select('status,header:config->header')
+    .in('status',['draft','published'])
+    .order('version_number',{ascending:false}).limit(20);
+  if(error)throw error;
+  return (data??[]) as {status:WebsiteConfigVersion['status'];header:WebsiteConfig['header']}[];
+}
+
 export async function saveWebsiteConfigDraft(config: WebsiteConfig, replaceLogo=false): Promise<string> {
-  const versions=await getActiveWebsiteConfigVersions();
-  const published=versions.find(v=>v.status==='published')?.config;
-  const draft=versions.find(v=>v.status==='draft')?.config;
+  const versions=await getActiveWebsiteLogoHeaders();
+  const published=versions.find(v=>v.status==='published');
+  const draft=versions.find(v=>v.status==='draft');
   if(replaceLogo){
     if(!isSiteLogo(config.header?.logoImage))throw new Error('Invalid website logo.');
     config={...config,header:{...config.header,logoRevision:String(Math.max(Date.now(),logoRevision(published)+1,logoRevision(draft)+1))}};
