@@ -509,7 +509,10 @@ try {
   assert.equal(await adminMain.count(), 1, 'Admin page must remain intact after deleting its Studio-owned Frame.');
   console.log('PASS: Protected Admin page Delete removes only Studio-owned Frames/Text and preserves native controls');
 
-  // Native static Admin elements support Select -> Move & Drop and reversible Draft-only deletion.
+  // Native static Admin dashboard elements support Select -> Move & Drop and reversible Draft-only deletion.
+  await selector.selectOption('adminPreview');
+  const adminPreviewMain = frame.locator('main').first();
+  await adminPreviewMain.waitFor({ timeout: 15000 });
   await toolbar.getByRole('button', { name: 'Select', exact: true }).click();
   const dashboardHeading = frame.getByText('Dashboard Overview', { exact: true }).first();
   await dashboardHeading.waitFor({ timeout: 10000 });
@@ -546,7 +549,7 @@ try {
 
   // Rectangle area selection can move and reversibly hide multiple static elements as one group.
   await toolbar.getByTestId('studio-area-select').click();
-  await adminMain.evaluate(main => {
+  await adminPreviewMain.evaluate(main => {
     const rect = main.getBoundingClientRect(), view = main.ownerDocument.defaultView;
     const x = rect.left + 12, y = rect.top + 12;
     main.dispatchEvent(new view.PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: x, clientY: y }));
