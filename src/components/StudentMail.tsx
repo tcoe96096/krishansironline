@@ -20,7 +20,9 @@ const field='w-full rounded-lg border border-slate-300 bg-white p-2 text-sm text
 const button='rounded-lg bg-indigo-800 px-3 py-2 text-sm font-bold text-white disabled:opacity-50'
 export function MailCode({en,email,code,setCode,status,kind}:any){
  const [until,setUntil]=useState(0),[now,setNow]=useState(Date.now),[note,say]=useState(''),[pending,lock]=useState(false)
+ const [requestedEmails,setRequestedEmails]=useState<string[]>([])
  const normalized=String(email??'').trim().toLowerCase()
+ const requested=kind==='recovery'&&requestedEmails.includes(normalized)
  const wait=Math.max(0,Math.ceil((until-now)/1000))
  const available=!!status?.ready&&!!status?.[kind]
  useEffect(()=>{if(!until)return;const update=()=>setNow(Date.now());update();const id=window.setInterval(update,1000);return()=>window.clearInterval(id)},[until])
@@ -29,6 +31,7 @@ export function MailCode({en,email,code,setCode,status,kind}:any){
  async function send(){
   if(pending||wait>0||!available||!/^\S+@\S+\.\S+$/.test(normalized))return
   lock(true);say('');setCode('')
+  if(kind==='recovery')setRequestedEmails(previous=>previous.includes(normalized)?previous:[...previous,normalized])
   const cooldown=Math.max(60,Math.min(300,Number(status.cooldown)||60))
   const start=Date.now();setNow(start);setUntil(start+cooldown*1000)
   try{
@@ -39,7 +42,7 @@ export function MailCode({en,email,code,setCode,status,kind}:any){
   finally{lock(false)}
  }
  return <div className="space-y-2">
- <button type="button" className={button} disabled={!available||pending||wait>0||!/^\S+@\S+\.\S+$/.test(normalized)} onClick={send}>{pending?(en?'Requesting OTP…':'OTP अनुरोध…'):wait?(en?'Resend in '+wait+' s':wait+' सेकंड बाद पुनः भेजें'):(en?'Send email OTP':'ईमेल OTP भेजें')}</button>
+ <button type="button" className={button} disabled={!available||pending||wait>0||!/^\S+@\S+\.\S+$/.test(normalized)} onClick={send}>{pending?(en?'Requesting OTP…':'OTP अनुरोध…'):wait?(en?'Resend in '+wait+' s':wait+' सेकंड बाद पुनः भेजें'):requested?(en?'Resend email OTP':'ईमेल OTP पुनः भेजें'):(en?'Send email OTP':'ईमेल OTP भेजें')}</button>
  <p role="status" className="text-xs text-indigo-900">{note}</p>
  <input className={field} aria-label="Email OTP" required autoComplete="one-time-code" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" placeholder={en?'6-digit OTP':'6 अंकों का OTP'} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,''))}/>
  </div>
