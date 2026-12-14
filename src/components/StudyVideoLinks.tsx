@@ -2,25 +2,13 @@ import React,{useEffect,useState} from 'react';
 import {requireSupabase} from '../lib/supabase';
 import {PPT_CLASSES,PPT_SUBJECTS} from '../services/presentationService';
 import {StudyVideoPlayer} from './StudyVideoPlayer';
+import {parseStudyYouTubeId} from '../lib/studyVideoPolicy';
 
 type VideoLink={id:string;class_level:string;subject:string;chapter:string;title:string;youtube_id:string;published:boolean};
 const columns='id,class_level,subject,chapter,title,youtube_id,published';
 const pageSize=30;
 const field='w-full rounded border border-purple-200 bg-white p-2 text-sm';
 const btn='rounded border border-purple-200 bg-white px-3 py-2 text-xs font-bold disabled:opacity-50';
-export function parseStudyYouTubeId(raw:string):string|null{
- try{
-  const u=new URL(raw.trim());
-  if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
-  let id='';
-  if(u.hostname==='youtu.be'&&/^\/[\w-]{11}\/?$/.test(u.pathname))id=u.pathname.split('/')[1];
-  else if(['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(u.hostname)){
-   if(u.pathname==='/watch'&&u.hostname!=='www.youtube-nocookie.com')id=u.searchParams.get('v')||'';
-   else if(/^\/(embed|shorts|live)\/[\w-]{11}\/?$/.test(u.pathname))id=u.pathname.split('/')[2];
-  }
-  return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
- }catch{return null;}
-}
 const videoUrl=(id:string)=>'https://www.youtube.com/watch?v='+id;
 async function readLinks(level:string,page:number,admin:boolean,subject='all'){
  let query=requireSupabase().from('ksol_study_video_links').select(columns).eq('class_level',level);
@@ -50,7 +38,7 @@ export function AdminStudyVideoLinks(){
  };
  const publish=async(row:VideoLink)=>{
   if(!row.published&&!window.confirm('Publish only an educational video approved for public viewing. Unlisted links can be shared. Have you checked playback and permission?'))return;
-  setBusy(true);setMessage('');
+  setBusy(true);setMessage('');setPreview(null);
   try{const {error}=await requireSupabase().from('ksol_study_video_links').update({published:!row.published}).eq('id',row.id).select('id').single();if(error)throw error;setRev(v=>v+1);setMessage(row.published?'Unpublished from KSOL. YouTube visibility is unchanged.':'Published in KSOL.');}
   catch{setMessage('Publication not confirmed. Refresh before retrying.');setBusy(false);}
  };
@@ -74,9 +62,9 @@ export function AdminStudyVideoLinks(){
 export function PublicStudyVideoLinks({level,subject,language}:{level:string;subject:string;language:string}){
  const en=language==='en';
  const [open,setOpen]=useState(false),[rows,setRows]=useState<VideoLink[]>([]),[page,setPage]=useState(0),[more,setMore]=useState(false),[rev,setRev]=useState(0),[busy,setBusy]=useState(false),[error,setError]=useState(false),[active,setActive]=useState<VideoLink|null>(null);
- useEffect(()=>{if(!open)return;let alive=true;setBusy(true);setError(false);setRows([]);setActive(null);readLinks(level,page,false,subject).then(x=>{if(alive){setRows(x.rows);setMore(x.more);}}).catch(()=>{if(alive)setError(true);}).finally(()=>{if(alive)setBusy(false);});return()=>{alive=false;};},[open,level,subject,page,rev]);
+ useEffect(()=>{if(!open)return;let alive=true;setBusy(true);setError(false);setRows([]);setMore(false);setActive(null);readLinks(level,page,false,subject).then(x=>{if(alive){setRows(x.rows);setMore(x.more);}}).catch(()=>{if(alive)setError(true);}).finally(()=>{if(alive)setBusy(false);});return()=>{alive=false;};},[open,level,subject,page,rev]);
  return <section className="my-3 rounded-xl border border-purple-200 bg-white p-3">
-  <button type="button" className="w-full text-left font-bold text-purple-900" aria-expanded={open} onClick={()=>{setOpen(v=>!v);setActive(null);}}>{en?'Video lessons':'वीडियो कक्षाएं'} {open?'−':'+'}</button>
+  <button type="button" className="w-full text-left font-bold text-purple-900" aria-expanded={open} onClick={()=>{setOpen(v=>!v);setActive(null);setRows([]);setMore(false);setError(false);}}>{en?'Video lessons':'वीडियो कक्षाएं'} {open?'−':'+'}</button>
   {open&&<div className="mt-3 space-y-2">{busy?<p role="status">{en?'Loading…':'लोड हो रहा है…'}</p>:error?<p role="status">{en?'Video library unavailable.':'वीडियो सूची उपलब्ध नहीं है।'}</p>:rows.length===0?<p className="text-xs">{en?'No published video lessons for this selection.':'इस चयन के लिए वीडियो प्रकाशित नहीं हैं।'}</p>:rows.map(row=><button type="button" key={row.id} className="block w-full rounded bg-purple-50 p-2 text-left text-sm" onClick={()=>setActive(row)}><strong>{row.title}</strong><span className="block text-xs">{row.subject} · {row.chapter}</span></button>)}
   <div className="flex gap-2"><button className={btn} disabled={busy} onClick={()=>setRev(v=>v+1)}>{en?'Refresh':'रिफ्रेश'}</button><button className={btn} disabled={busy||page===0} onClick={()=>setPage(v=>v-1)}>{en?'Previous':'पिछला'}</button><button className={btn} disabled={busy||!more} onClick={()=>setPage(v=>v+1)}>{en?'Next':'अगला'}</button></div>
   {active&&<StudyVideoPlayer key={active.id} src={videoUrl(active.youtube_id)} title={active.title}/>}</div>}
