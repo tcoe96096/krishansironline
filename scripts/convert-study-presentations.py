@@ -157,5 +157,78 @@ def main():
     if failures:
         raise SystemExit(1)
 
+def backfill_covers():
+    """Bounded, additive cover creation; never re-convert or edit a material."""
+    if REF != "vsqwlkqqsxcehvdsdbna" or os.environ.get("STUDY_PPT_COVER_BACKFILL_ACK") != "CREATE_MISSING_PUBLIC_COVERS":
+        raise SystemExit("Production cover backfill requires explicit acknowledgment.")
+    for bucket in ("ksol-ppt-originals", "ksol-ppt-slides"):
+        if json.loads(request("/storage/v1/bucket/" + bucket)).get("public") is not False:
+            raise SystemExit("Private bucket check failed.")
+    query = urllib.parse.urlencode({"published":"eq.true","status":"eq.ready","select":"id,updated_at","order":"created_at.desc","limit":"8"})
+    rows = json.loads(request(TABLE + "?" + query))
+    created = skipped = failures = used = 0
+    for row in rows:
+        pid = row["id"]
+        if not re.fullmatch(r"[0-9a-f-]{36}", pid):
+            raise ValueError("Invalid material identity")
+        try:
+            listed = json.loads(request("/storage/v1/object/list/ksol-ppt-slides", "POST",
+                json.dumps({"prefix":pid,"search":"slide-1","limit":20}).encode(),"application/json"))
+            if not isinstance(listed,list):
+                raise ValueError("Unexpected object inventory")
+            objects = {x["name"]:x for x in listed}
+            if "slide-1-cover.png" in objects:
+                skipped += 1
+                continue
+            source_info = objects.get("slide-1.png")
+            size = int((source_info or {}).get("metadata",{}).get("size",0))
+            if not 0 < size <= 4*1024*1024 or used+size > 16*1024*1024:
+                skipped += 1
+                continue
+            used += size
+            current_query = urllib.parse.urlencode({"id":"eq."+pid,"published":"eq.true","status":"eq.ready","select":"id,updated_at"})
+            if json.loads(request(TABLE+"?"+current_query)) != [row]:
+                skipped += 1
+                continue
+            payload = request("/storage/v1/object/authenticated/ksol-ppt-slides/"+pid+"/slide-1.png",limit=size)
+            if len(payload) != size or not payload.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError("Source slide changed")
+            with tempfile.TemporaryDirectory(prefix="ksol-cover-") as tmp:
+                folder = pathlib.Path(tmp)
+                folder.chmod(0o777)
+                source = folder/"source.png"
+                source.write_bytes(payload)
+                source.chmod(0o644)
+                code = "from PIL import Image; Image.MAX_IMAGE_PIXELS=8000000; im=Image.open('source.png'); assert im.format=='PNG' and im.width*im.height<=8000000; im.thumbnail((640,640),Image.Resampling.LANCZOS); im.convert('RGB').save('cover.png',optimize=True)"
+                isolated(["/usr/bin/python3","-I","-c",code],folder,45)
+                cover = (folder/"cover.png").read_bytes()
+                if not 0 < len(cover) < min(size,512*1024):
+                    skipped += 1
+                    continue
+            if json.loads(request(TABLE+"?"+current_query)) != [row]:
+                skipped += 1
+                continue
+            latest = json.loads(request("/storage/v1/object/list/ksol-ppt-slides","POST",
+                json.dumps({"prefix":pid,"search":"slide-1","limit":20}).encode(),"application/json"))
+            current = {x["name"]:x for x in latest}
+            if current.get("slide-1.png") != source_info or "slide-1-cover.png" in current:
+                skipped += 1
+                continue
+            request("/storage/v1/object/ksol-ppt-slides/"+pid+"/slide-1-cover.png",
+                "POST",cover,"image/png",{"x-upsert":"false","cache-control":"no-cache"})
+            created += 1
+        except Exception:
+            failures += 1
+    print(f"COVER_BACKFILL_CREATED={created} SKIPPED={skipped} FAILED={failures} SOURCE_BYTES_BOUND={used}")
+    if failures:
+        raise SystemExit(1)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["--backfill-covers"]:
+        backfill_covers()
+    elif not sys.argv[1:]:
+        main()
+    else:
+        raise SystemExit("Unknown worker mode.")
