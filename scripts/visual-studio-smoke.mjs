@@ -426,7 +426,7 @@ try {
   await page.getByRole('button', { name: /Mobile/ }).click();
   assert.equal(await page.getByRole('button', { name: /Mobile/ }).getAttribute('aria-pressed'), 'true');
   await selector.selectOption('tests');
-  assert.match(await page.getByRole('status').allTextContents().then(values => values.join(' ')), /Design-only mode/);
+  assert.match(await page.getByRole('status').allTextContents().then(values => values.join(' ')), /Design-only (?:safe )?mode/);
   const testsSrc = await page.locator('iframe[title^="Interactive website editor"]').getAttribute('src');
   assert.match(testsSrc || '', /online-tests/);
   console.log('PASS: Page switching, responsive controls, and protected routes in design-only mode');
