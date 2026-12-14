@@ -102,6 +102,8 @@ internal class NativeEmailRecoveryClient(private val config: MobileAuthConfig) {
     fun close() = http.close()
 }
 
+private enum class RecoveryNotice { Sent, Unavailable, Unconfirmed }
+
 @Composable
 private fun NativeEmailRecovery(config: MobileAuthConfig, close: () -> Unit) {
     val client = remember(config) { NativeEmailRecoveryClient(config) }
@@ -114,7 +116,7 @@ private fun NativeEmailRecovery(config: MobileAuthConfig, close: () -> Unit) {
     var confirmation by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var complete by remember { mutableStateOf(false) }
-    var message by remember { mutableStateOf("") }
+    var notice by remember { mutableStateOf<RecoveryNotice?>(null) }
     val address = email.trim().lowercase()
     val emailValid = address.length <= 254 &&
         Regex("^[a-z0-9._%+-]+@[a-z0-9.-]+[.][a-z]{2,}$").matches(address) &&
@@ -131,18 +133,18 @@ private fun NativeEmailRecovery(config: MobileAuthConfig, close: () -> Unit) {
         label={Text(ksolText("Registered email","पंजीकृत ईमेल"))},
         keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Email), modifier=Modifier.fillMaxWidth())
     OutlinedButton(enabled=!busy && emailValid,onClick={
-        busy=true; message=""
+        busy=true; notice=null
         scope.launch {
             try {
                 if (client.request(address)) {
                     requested=true; code=""
-                    message=ksolText("If eligible, a code will be sent. Check your inbox and spam folder. Delivery is not guaranteed.","पात्र खाते पर कोड भेजा जाएगा। इनबॉक्स और स्पैम देखें। डिलीवरी की पुष्टि नहीं हुई है।")
-                } else message=ksolText("Request unavailable. Try again later.","अनुरोध उपलब्ध नहीं है। बाद में प्रयास करें।")
+                    notice = RecoveryNotice.Sent
+                } else notice = RecoveryNotice.Unavailable
             } finally { busy=false }
         }
     }, modifier=Modifier.fillMaxWidth()) { Text(if(requested) ksolText("Resend code","कोड दोबारा भेजें") else ksolText("Send email OTP","ईमेल OTP भेजें")) }
     if(requested) {
-        TextButton(enabled=!busy,onClick={requested=false;code="";password="";confirmation="";message=""}) { Text(ksolText("Change email","ईमेल बदलें")) }
+        TextButton(enabled=!busy,onClick={requested=false;code="";password="";confirmation="";notice=null}) { Text(ksolText("Change email","ईमेल बदलें")) }
         OutlinedTextField(code,{code=it.filter { ch -> ch in '0'..'9' }.take(6)},enabled=!busy,singleLine=true,
             label={Text(ksolText("6-digit email OTP","6 अंकों का ईमेल OTP"))},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.NumberPassword),modifier=Modifier.fillMaxWidth())
         OutlinedTextField(password,{password=it.take(72)},enabled=!busy,singleLine=true,
@@ -153,18 +155,24 @@ private fun NativeEmailRecovery(config: MobileAuthConfig, close: () -> Unit) {
             keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Password),modifier=Modifier.fillMaxWidth())
         Text(ksolText("At least 8 characters, including a letter and a digit.","कम से कम 8 अक्षर, एक अंग्रेजी अक्षर और एक अंक आवश्यक।"),style=MaterialTheme.typography.bodySmall)
         Button(enabled=!busy && code.length==6 && passwordValid,onClick={
-            busy=true;message=""
+            busy=true;notice=null
             val enteredCode=code
             val enteredPassword=password
             code="";password="";confirmation=""
             scope.launch {
                 try {
                     if(client.request(address,enteredCode,enteredPassword)) { complete=true }
-                    else message=ksolText("Reset not confirmed. Check the code or request a new one.","पासवर्ड बदलने की पुष्टि नहीं हुई। कोड जाँचें या नया कोड लें।")
+                    else notice = RecoveryNotice.Unconfirmed
                 } finally { busy=false }
             }
         },modifier=Modifier.fillMaxWidth()) { Text(ksolText("Verify and reset password","OTP सत्यापित कर पासवर्ड बदलें")) }
     }
     if(busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-    if(message.isNotEmpty()) Text(message,style=MaterialTheme.typography.bodySmall)
+    val message = when (notice) {
+        RecoveryNotice.Sent -> ksolText("If eligible, a code will be sent. Check your inbox and spam folder. Delivery is not guaranteed.","पात्र खाते पर कोड भेजा जाएगा। इनबॉक्स और स्पैम देखें। डिलीवरी की पुष्टि नहीं हुई है।")
+        RecoveryNotice.Unavailable -> ksolText("Request unavailable. Try again later.","अनुरोध उपलब्ध नहीं है। बाद में प्रयास करें।")
+        RecoveryNotice.Unconfirmed -> ksolText("Reset not confirmed. Check the code or request a new one.","पासवर्ड बदलने की पुष्टि नहीं हुई। कोड जाँचें या नया कोड लें।")
+        null -> null
+    }
+    if (message != null) Text(message, style = MaterialTheme.typography.bodySmall)
 }
