@@ -3,8 +3,8 @@ import { CalendarClock, FilePlus2, Maximize2, Minimize2, Monitor, Send, Smartpho
 import { useAuth } from '../context/AuthContext';
 import { AdminSiteWideLiveEditor } from './AdminSiteWideLiveEditor';
 import { getVisualDesignPreviewPages } from '../visual-editor/registry';
-import { getWebsiteConfigVersions, getActiveWebsiteConfigVersions, saveWebsiteConfigDraft, publishWebsiteConfig, prepareSiteLogo, resolveSiteLogo,
-  scheduleStudioPublish, cancelStudioPublish, getStudioPublishSchedules, type WebsiteConfig, type StudioPublishSchedule, type WebsiteConfigVersion
+import { getWebsiteVisualVersions, getCurrentWebsiteConfigVersion, getActiveWebsiteConfigVersions, saveWebsiteConfigDraft, publishWebsiteConfig, prepareSiteLogo, resolveSiteLogo,
+  scheduleStudioPublish, cancelStudioPublish, getStudioPublishSchedules, type WebsiteConfig, type StudioPublishSchedule, type WebsiteVisualVersion
 } from '../services/siteConfigService';
 import {
   normalizeStudioSlug, parseStudioPages, studioPagePreviewHtml, STUDIO_TEMPLATES,
@@ -43,14 +43,14 @@ export const AdminVisualStudio: React.FC = () => {
   const [publishPanelOpen, setPublishPanelOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [scheduleStatus,setScheduleStatus]=useState<'checking'|'ready'|'unavailable'>('checking');
-  const [versions, setVersions] = useState<WebsiteConfigVersion[]>([]);
+  const [versions, setVersions] = useState<WebsiteVisualVersion[]>([]);
   const [historyBusy, setHistoryBusy] = useState(false);
   const [historyError, setHistoryError] = useState('');
   const refreshHistory = async () => {
     if (!user || !isAdmin) return;
     setHistoryBusy(true);
     setHistoryError('');
-    try { setVersions(await getWebsiteConfigVersions()); }
+    try { setVersions(await getWebsiteVisualVersions()); }
     catch (error) { setHistoryError(error instanceof Error ? error.message : 'Cloud history unavailable.'); }
     finally { setHistoryBusy(false); }
   };
@@ -71,7 +71,7 @@ export const AdminVisualStudio: React.FC = () => {
     setPagesReady(false);
     void getActiveWebsiteConfigVersions().then(history => {
       if (!active) return;
-      if (user && isAdmin) setVersions(history);
+      if (user && isAdmin) setVersions(history.map(({config,...row})=>({...row,visualEditor:config.visualEditor??null})));
       const current = history.find(item => item.status === 'draft') || history.find(item => item.status === 'published');
       setLogoPreview(resolveSiteLogo(history.find(item=>item.status==='published')?.config||null));
       setLogoDraft(current?.config.header?.logoImage||null);
@@ -111,13 +111,14 @@ export const AdminVisualStudio: React.FC = () => {
     setRestoreBusy(true);
     setHistoryError('');
     try {
-      const latest = await getWebsiteConfigVersions();
+      const latest = await getWebsiteVisualVersions();
       const source = latest.find(item => item.id === versionId && item.status !== 'draft');
-      const destination = latest.find(item => item.status === 'draft') || latest.find(item => item.status === 'published');
+      const destination = await getCurrentWebsiteConfigVersion();
+      if(destination&&!latest.some(item=>item.id===destination.id&&item.status===destination.status&&item.version_number===destination.version_number)) throw new Error('Current configuration changed. Refresh history before restoring.');
       if (!source || !destination) throw new Error('The selected version or current configuration is no longer available. Refresh history.');
       const config = destination.config;
       const current = config.visualEditor || {};
-      const snapshot = source.config.visualEditor || {};
+      const snapshot = source.visualEditor || {};
       const page = active.id;
       if (page.startsWith('custom-') && !parseStudioPages(snapshot.customPages).some(item => item.id === page)) throw new Error('This custom page did not exist in the selected version. Choose a version containing this page.');
       if (current.version !== undefined && current.version !== 1) throw new Error('Unsupported visual editor configuration version. Restore was not applied.');
@@ -399,7 +400,7 @@ export const AdminVisualStudio: React.FC = () => {
         <div className="max-h-64 overflow-auto">
           <table className="w-full text-left text-xs"><thead className="sticky top-0 bg-slate-100"><tr><th className="p-2">Version</th><th className="p-2">Status</th><th className="p-2">Created</th><th className="p-2">Selected page</th><th className="p-2">Restore</th></tr></thead><tbody>
             {versions.map(version => {
-              const visual = version.config.visualEditor as { pages?: Record<string, Record<string, unknown>>; addedComponents?: Record<string, unknown[]>; themes?: Record<string, string>; customPalettes?: Record<string, unknown> } | undefined;
+              const visual = version.visualEditor as { pages?: Record<string, Record<string, unknown>>; addedComponents?: Record<string, unknown[]>; themes?: Record<string, string>; customPalettes?: Record<string, unknown> } | undefined;
               const overrides = Object.keys(visual?.pages?.[active.id] || {}).length;
               const components = visual?.addedComponents?.[active.id]?.length || 0;
               return <tr key={version.id} className="border-b border-slate-100"><td className="p-2 font-bold">v{version.version_number}</td><td className="p-2 capitalize">{version.status}</td><td className="p-2">{new Date(version.created_at).toLocaleString()}</td><td className="p-2">{overrides} edits · {components} components · {visual?.customPalettes?.[active.id] ? 'custom' : visual?.themes?.[active.id] || 'original'}</td><td className="p-2">{version.status !== 'draft' && <button type="button" disabled={editorBlocked || designOnly || creating || logoBusy || publishBusy || historyBusy} onClick={() => void restorePageVersion(version.id)} className="rounded border border-sky-200 px-2 py-1 text-[11px] font-bold text-sky-800 disabled:opacity-40">Restore page to draft</button>}</td></tr>;

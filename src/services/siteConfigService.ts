@@ -84,6 +84,22 @@ export async function getWebsiteConfigVersionSummaries(): Promise<WebsiteConfigV
   return (data??[]) as WebsiteConfigVersionSummary[];
 }
 
+// History displays visual metadata, not archived posters or brand images.
+export type WebsiteVisualVersion = WebsiteConfigVersionSummary & {visualEditor:WebsiteConfig['visualEditor']|null};
+export async function getWebsiteVisualVersions():Promise<WebsiteVisualVersion[]> {
+  const {data,error}=await requireSupabase().from('site_config_versions')
+    .select('id,version_number,status,created_at,published_at,visualEditor:config->visualEditor')
+    .order('version_number',{ascending:false}).limit(20);
+  if(error)throw error;
+  return (data??[]) as WebsiteVisualVersion[];
+}
+
+// Resolve the current editable destination from fresh active rows.
+export async function getCurrentWebsiteConfigVersion():Promise<WebsiteConfigVersion|null> {
+  const rows=await getActiveWebsiteConfigVersions();
+  return rows.find(v=>v.status==='draft')??rows.find(v=>v.status==='published')??null;
+}
+
 // Editors that only need the shared draft and live configuration must not
 // download archived versions. Preserve fresh reads and the existing RLS.
 export async function getActiveWebsiteConfigVersions(): Promise<WebsiteConfigVersion[]> {
