@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.*
 import online.krishansir.shared.KsolApp
+import online.krishansir.shared.AppAppearanceStore
 
 class MainActivity : ComponentActivity(), online.krishansir.shared.auth.StudentBrowserHost {
     override fun createMaterial() = GooglePkceMaterial.create().let {
@@ -65,13 +66,19 @@ class MainActivity : ComponentActivity(), online.krishansir.shared.auth.StudentB
         val updater = KsolApkTransfer(this, installedVersion)
         val studentVault = SecureSessionVault(applicationContext)
         val lessonStorage = AndroidLessonStorage(applicationContext)
+        val appearancePreferences = getSharedPreferences("ksol_appearance", MODE_PRIVATE)
+        val appearanceStore = object : AppAppearanceStore {
+            override fun read(): String? = appearancePreferences.getString("appearance", null)
+            override fun write(value: String): Boolean =
+                appearancePreferences.edit().putString("appearance", value).commit()
+        }
         val splash = if (savedInstanceState == null) ClassroomSplashView(this) else null
         classroomSplash = splash
         setContent {
             var canNavigateBack by remember { mutableStateOf(false) }
             var backRequest by remember { mutableIntStateOf(0) }
             BackHandler(enabled = canNavigateBack) { backRequest++ }
-            KsolApp(browserHost = this@MainActivity, onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion, androidApkTransfer = updater, androidUpdateForeground = updateForeground, studentVault = studentVault, lessonStorage = lessonStorage, startupReady = StartupReadyListener { splash?.finish() })
+            KsolApp(appearanceStore = appearanceStore, browserHost = this@MainActivity, onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion, androidApkTransfer = updater, androidUpdateForeground = updateForeground, studentVault = studentVault, lessonStorage = lessonStorage, startupReady = StartupReadyListener { splash?.finish() })
         }
         if (splash != null) addContentView(splash, ViewGroup.LayoutParams(-1, -1))
     }

@@ -95,6 +95,24 @@ import online.krishansir.shared.study.NativeFlashcards
 import online.krishansir.shared.study.MistakeNotebookService
 import online.krishansir.shared.study.MistakeNotebook
 
+/** Local non-account preferences only; no tokens or learner data. */
+interface AppAppearanceStore {
+    fun read(): String?
+    fun write(value: String): Boolean
+}
+
+internal data class AppAppearance(val theme: String = "System", val language: String = "en") {
+    fun encode(): String = "$theme:$language"
+    companion object {
+        fun decode(raw: String?): AppAppearance {
+            val parts = raw?.split(':') ?: return AppAppearance()
+            if (parts.size != 2 || parts[0] !in setOf("System", "Light", "Dark") ||
+                parts[1] !in setOf("en", "hi")) return AppAppearance()
+            return AppAppearance(parts[0], parts[1])
+        }
+    }
+}
+
 private enum class Destination(val label: String, val description: String) {
     HOME("Home", "Explore KSOL"),
     STUDY("Study", "Study material, NCERT, PPT and PDF"),
@@ -214,7 +232,7 @@ private fun NavIcon(destination: Destination) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, studentVault: StudentRefreshVault? = null, startupReady: StartupReadyListener? = null, androidUpdateForeground: Boolean = true, browserHost: StudentBrowserHost? = null, lessonStorage: LessonStorage? = null) {
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, studentVault: StudentRefreshVault? = null, startupReady: StartupReadyListener? = null, androidUpdateForeground: Boolean = true, browserHost: StudentBrowserHost? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     val publicHome = remember { createPublicHomeCatalog() }
     val publicPages = remember { createPublicStudyPages() }
@@ -302,7 +320,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         }
     }
     Box(Modifier.fillMaxSize().onGloballyPositioned { firstLayout = true }) {
-        KsolContent(onExternalBack, backRequest, lessonStorage = lessonStorage, studentSession = pilotStudent, studentBrowser = browser, activity = activity, flashcards = flashcards, mistakes = mistakes, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
+        KsolContent(onExternalBack, backRequest, appearanceStore = appearanceStore, lessonStorage = lessonStorage, studentSession = pilotStudent, studentBrowser = browser, activity = activity, flashcards = flashcards, mistakes = mistakes, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
     }
 }
 
@@ -318,10 +336,21 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null,
     examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null,
     allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, androidUpdateForeground: Boolean = true,
-    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null, mistakes: MistakeNotebookService? = null, flashcards: FlashcardService? = null, activity: StudyActivityService? = null, lessonStorage: LessonStorage? = null) {
+    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null, mistakes: MistakeNotebookService? = null, flashcards: FlashcardService? = null, activity: StudyActivityService? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
-    var theme by rememberSaveable { mutableStateOf("System") }
-    val appLanguage = rememberSaveable { mutableStateOf("en") }
+    val initialAppearance = remember(appearanceStore) {
+        AppAppearance.decode(runCatching { appearanceStore?.read() }.getOrNull())
+    }
+    var theme by rememberSaveable { mutableStateOf(initialAppearance.theme) }
+    val appLanguage = rememberSaveable { mutableStateOf(initialAppearance.language) }
+    var appearanceWarning by remember { mutableStateOf(false) }
+    fun changeAppearance(nextTheme: String, nextLanguage: String) {
+        val next = AppAppearance(nextTheme, nextLanguage)
+        theme = next.theme
+        appLanguage.value = next.language
+        appearanceWarning = appearanceStore != null &&
+            !runCatching { appearanceStore.write(next.encode()) }.getOrDefault(false)
+    }
     val page = Destination.entries.firstOrNull { it.name == selected && it != Destination.TEACHER } ?: Destination.HOME
     val dark = when (theme) { "Dark" -> true; "Light" -> false; else -> isSystemInDarkTheme() }
     val activeTab = when(page) {
@@ -559,7 +588,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                         titleContentColor = Color.White, navigationIconContentColor = Color.White,
                         actionIconContentColor = Color.White),
                     actions = {
-                        TextButton(onClick = { appLanguage.value = if(appLanguage.value == "hi") "en" else "hi" }, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(if(appLanguage.value == "hi") "EN" else "हिंदी") }
+                        TextButton(onClick = { changeAppearance(theme, if(appLanguage.value == "hi") "en" else "hi") }, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(if(appLanguage.value == "hi") "EN" else "हिंदी") }
                         IconButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.semantics {
                             contentDescription = when {
                                 appLanguage.value == "hi" && displayedUnread != null -> "सूचनाएँ, नवीनतम 50 में $displayedUnread अपठित"
@@ -721,9 +750,23 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     Text(ksolText("Appearance", "डिजाइन"), style = MaterialTheme.typography.titleMedium)
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         listOf("System", "Light", "Dark").forEach { mode ->
-                                            FilterChip(selected = theme == mode, onClick = { theme = mode }, label = { Text(mode) })
+                                            FilterChip(selected = theme == mode, onClick = { changeAppearance(mode, appLanguage.value) },
+                                                label = { Text(when (mode) {
+                                                    "Light" -> ksolText("Light", "लाइट")
+                                                    "Dark" -> ksolText("Dark", "डार्क")
+                                                    else -> ksolText("System", "सिस्टम")
+                                                }) })
                                         }
                                     }
+                                    Text(ksolText("App language", "ऐप की भाषा"), style = MaterialTheme.typography.titleMedium)
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        FilterChip(selected = appLanguage.value == "en", onClick = { changeAppearance(theme, "en") }, label = { Text("English") })
+                                        FilterChip(selected = appLanguage.value == "hi", onClick = { changeAppearance(theme, "hi") }, label = { Text("हिंदी") })
+                                    }
+                                    TextButton(onClick = { changeAppearance("System", "en") }) {
+                                        Text(ksolText("Reset appearance settings", "डिजाइन और भाषा रीसेट करें"))
+                                    }
+                                    if (appearanceWarning) Text(ksolText("Appearance changed, but could not be saved on this device.", "डिजाइन बदल गया, लेकिन डिवाइस पर सुरक्षित नहीं हो सका।"), color = MaterialTheme.colorScheme.error)
                                     OutlinedButton(onClick = { navigate(Destination.NOTIFICATIONS) }, modifier = Modifier.fillMaxWidth()) { Text(ksolText("Notifications", "सूचनाएँ")) }
                                     NativeWhatsAppSettings(studentSession,profileFactory) { requestStudentLogin() }
                                     OutlinedButton(onClick={navigate(Destination.ABOUT)},modifier=Modifier.fillMaxWidth()){Text(ksolText("Privacy, terms and help","गोपनीयता, नियम एवं सहायता"))}
