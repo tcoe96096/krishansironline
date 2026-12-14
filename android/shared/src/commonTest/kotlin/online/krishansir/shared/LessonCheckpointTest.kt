@@ -7,6 +7,38 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
 class LessonCheckpointTest {
+    @Test fun retryAfterLockedStorageKeepsNewerSessionProgress() = runTest {
+        var saved: String? = null
+        val store = object : LessonStorage {
+            override fun readLessons(owner: String): String? = saved
+            override fun writeLessons(owner: String, value: String): Boolean {
+                saved = value
+                return true
+            }
+        }
+        val url = "https://krishansir.online/lesson.mp4"
+        val positions = LessonPositions()
+        coroutineScope {
+            positions.connect(store, "one", this)
+            assertEquals(true, positions.failed)
+            assertEquals(false, positions.available)
+            positions.record("current", url, 42000)
+            assertNull(saved)
+            saved = (1..10).joinToString(",", """{"version":1,"items":[""", "]}") {
+                """{"id":"lesson$it","url":"$url","ms":12000}"""
+            }
+            positions.connect(store, "one", this)
+            assertEquals(false, positions.failed)
+            assertEquals(true, positions.enabled)
+            positions.flush()
+        }
+        val reopened = LessonPositions()
+        reopened.connect(store, "one", this)
+        assertEquals(42000, reopened.position("current", url))
+        assertEquals(12000, reopened.position("lesson10", url))
+        assertEquals(0, reopened.position("lesson1", url))
+    }
+
     @Test fun optInRestoresOnlyThisAccountAndClearsOnDisable() = runTest {
         val data = mutableMapOf<String,String>()
         val store = object : LessonStorage {

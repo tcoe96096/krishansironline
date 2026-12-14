@@ -414,7 +414,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     val noticeAuth = studentSession?.state?.collectAsState()?.value
     val lessonScope = rememberCoroutineScope()
     val lessonPositions = remember(studentSession, noticeAuth, lessonStorage) { LessonPositions() }
-    LaunchedEffect(lessonPositions, page == Destination.VIDEOS) {
+    var lessonReadAttempt by remember(lessonPositions) { mutableStateOf(0) }
+    LaunchedEffect(lessonPositions, page == Destination.VIDEOS, lessonReadAttempt) {
         if (page == Destination.VIDEOS && noticeAuth == StudentSessionState.SignedIn &&
             studentSession != null && lessonStorage != null) {
             val owner = studentSession.verifiedSession()?.userId ?: return@LaunchedEffect
@@ -793,7 +794,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.COMPETITIVE) {
                                     CompetitiveDirectory(competitiveQuery, catalog, pdfRenderer) { examId -> focusedTestId = null; testFilter = examId; selected = Destination.TESTS.name }
                                 } else if (page == Destination.VIDEOS) {
-                                    key(lessonPositions) { NativeVideoLibrary(lessonPositions) }
+                                    key(lessonPositions) { NativeVideoLibrary(lessonPositions) { lessonReadAttempt++ } }
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {

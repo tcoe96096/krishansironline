@@ -86,6 +86,7 @@ internal class LessonPositions {
 
     suspend fun connect(storage: LessonStorage, owner: String, scope: CoroutineScope) {
         if (available || owner.isBlank()) return
+        failed = false
         val raw = lessonLock.withLock {
             withContext(Dispatchers.Default) { runCatching { storage.readLessons(owner) }.getOrNull() }
         }
@@ -107,12 +108,14 @@ internal class LessonPositions {
                 }
             }.getOrNull()
             if (restored == null) { failed = true; return }
+            val older = mutableListOf<String>()
             for ((id, entry) in restored) {
                 if (id !in recent && (published == null || published?.get(id) == entry.first)) {
                     entries[id] = entry
-                    recent.add(id)
+                    older.add(id)
                 }
             }
+            recent.addAll(0, older)
             enabled = true
         }
         failed = false
@@ -186,7 +189,7 @@ internal fun lessonTime(ms: Int): String {
 internal expect fun PlatformLessonVideo(url: String, modifier: Modifier, resumeMs: Int, onPosition: (Int) -> Unit, onError: () -> Unit)
 
 @Composable
-internal fun NativeVideoLibrary(positions: LessonPositions) {
+internal fun NativeVideoLibrary(positions: LessonPositions, retryRead: () -> Unit) {
     val languageState = LocalKsolLanguage.current
     val hindi = languageState.value == "hi"
     fun tr(en: String, hi: String) = if(hindi) hi else en
@@ -213,8 +216,18 @@ internal fun NativeVideoLibrary(positions: LessonPositions) {
             "बंद करने पर सहेजी गई प्रगति हटेगी। मौजूदा सत्र की प्रगति लॉगआउट तक रहेगी।"),
             style = MaterialTheme.typography.bodySmall)
     }
-    if (positions.failed) Text(tr("Could not access saved progress. Try again.", "प्रगति सहेजने या पढ़ने में समस्या हुई। फिर प्रयास करें।"),
-        color = MaterialTheme.colorScheme.error)
+    if (positions.failed) {
+        if (!positions.available) {
+            Text(tr("Saved progress could not be read.", "सहेजी गई प्रगति पढ़ी नहीं जा सकी।"),
+                color = MaterialTheme.colorScheme.error)
+            TextButton(onClick = retryRead) {
+                Text(tr("Retry loading progress", "प्रगति फिर से लोड करें"))
+            }
+        } else {
+            Text(tr("Progress settings or changes could not be saved.", "प्रगति या उसकी सेटिंग सहेजी नहीं जा सकी।"),
+                color = MaterialTheme.colorScheme.error)
+        }
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(!hindi,{ languageState.value = "en" },label={Text("English")})
         FilterChip(hindi,{ languageState.value = "hi" },label={Text("हिंदी")})
