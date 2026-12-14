@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, History, RefreshCw, ShieldCheck } from 'lucide-react';
-import { getWebsiteConfigVersions, type WebsiteConfigVersion } from '../services/siteConfigService';
+import { getWebsiteConfigVersionSummaries, type WebsiteConfigVersionSummary } from '../services/siteConfigService';
 
 type Props = {
   demoMode?: boolean;
@@ -13,7 +13,7 @@ type Props = {
  * All page editing, draft saving, and publishing actions live in Visual Studio.
  */
 export const AdminWebsitePublishing: React.FC<Props> = ({ demoMode = false, onOpenVisualStudio, historyOnly=false }) => {
-  const [versions, setVersions] = useState<WebsiteConfigVersion[]>([]);
+  const [versions, setVersions] = useState<WebsiteConfigVersionSummary[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [selectedId,setSelectedId]=useState('');
@@ -23,7 +23,7 @@ export const AdminWebsitePublishing: React.FC<Props> = ({ demoMode = false, onOp
     setLoading(true);
     setError('');
     try {
-      setVersions(await getWebsiteConfigVersions());
+      setVersions(await getWebsiteConfigVersionSummaries());
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Website version history could not be loaded.');
     } finally {
@@ -38,7 +38,7 @@ export const AdminWebsitePublishing: React.FC<Props> = ({ demoMode = false, onOp
   const published = versions.find((version) => version.status === 'published');
   const draft = versions.find((version) => version.status === 'draft');
 
-  const statusStyle = (status: WebsiteConfigVersion['status']) => {
+  const statusStyle = (status: WebsiteConfigVersionSummary['status']) => {
     if (status === 'published') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
     if (status === 'draft') return 'bg-amber-50 text-amber-800 border-amber-200';
     return 'bg-slate-100 text-slate-600 border-slate-200';
