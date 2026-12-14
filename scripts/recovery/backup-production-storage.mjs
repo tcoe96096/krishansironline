@@ -4,6 +4,7 @@
 import {spawn,spawnSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
 import {PROJECT_REFS,isCryptRemote} from './cloud-stream-backup.mjs';
 import {validateManifest,selectArchiveRun} from './verify-production-storage-archive.mjs';
 
@@ -130,11 +131,12 @@ function loadIncrementalBase(){
  validateManifest(manifest);
  return {root,records:new Map(manifest.objects.map(o=>[o.id,o]))};
 }
-function reuseEligible(obj,prior){
- // Never infer identity from size/time alone. Missing provider checksums and
- // multipart objects without a full MD5 keep the existing full source path.
- return Boolean(prior&&obj.sourceMd5&&obj.modTime&&obj.size===prior.size&&
-   obj.modTime===prior.modTime&&obj.bucket===prior.bucket&&obj.key===prior.key);
+export function reuseEligible(obj,prior){
+ // Prior checksum, when recorded, must agree before copying any old bytes.
+ // Older archives must still pass a fresh actual SHA-256/MD5 check.
+ return Boolean(prior&&/^[a-f0-9]{32}$/.test(obj.sourceMd5||'')&&obj.modTime&&
+   obj.size===prior.size&&obj.modTime===prior.modTime&&obj.bucket===prior.bucket&&obj.key===prior.key&&
+   (!prior.sourceMd5||prior.sourceMd5===obj.sourceMd5));
 }
 async function main(){
  if(process.env.KSOL_STORAGE_BACKUP_ACK!=='BACKUP_PRODUCTION_STORAGE_READ_ONLY')
@@ -172,7 +174,9 @@ async function main(){
    reused++;
   }else{
    phase='SOURCE_EXPORT';
-   digest=await streamDigest(origin,sourceEnv,obj.size,destination);
+   const checks=obj.sourceMd5?{}:undefined;
+   digest=await streamDigest(origin,sourceEnv,obj.size,destination,checks);
+   if(checks&&checks.md5!==obj.sourceMd5)throw Error('Source inventory hash mismatch');
    sourceBytes+=obj.size;
   }
   phase='ENCRYPTED_READBACK';
@@ -209,4 +213,5 @@ async function main(){
  console.log('FULL_SUPABASE_RESTORE=NOT_VERIFIED');
  console.log('RELEASE_GATE=NO_GO');
 }
-main().catch(()=>{console.error('PRODUCTION_STORAGE_BACKUP_FAILURE_PHASE='+phase);console.error('PRODUCTION_STORAGE_BACKUP_NOT_VERIFIED');process.exitCode=2});
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))
+ main().catch(()=>{console.error('PRODUCTION_STORAGE_BACKUP_FAILURE_PHASE='+phase);console.error('PRODUCTION_STORAGE_BACKUP_NOT_VERIFIED');process.exitCode=2});
