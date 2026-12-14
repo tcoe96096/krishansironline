@@ -7,9 +7,16 @@ import {getMyLearningProgressForMaterial,saveMyLearningProgress,type StudentLear
 
 // Serialize writes for each student/material, including quick close and reopen.
 const readingWrites=new Map<string,Promise<void>>();
+const ownerCacheKey=(admin:boolean,owner?:string)=>admin?'admin':owner||'public';
+const SLIDE_CACHE_TTL_MS=15000;
+const SLIDE_CACHE_MAX_BYTES=8*1024*1024;
+const SLIDE_CACHE_MAX_ITEMS=4;
 
 export function PresentationViewer({item,onClose,en=true,admin=false,studentOwnerId,onProgressSaved}:{item:Presentation;onClose:()=>void;en?:boolean;admin?:boolean;studentOwnerId?:string;onProgressSaved?:()=>void}) {
   const [index,setIndex]=useState(1),[rendered,setRendered]=useState<{url:string;page:number;version:string}|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[fitWidth,setFitWidth]=useState(()=>materialFormat(item)!=='pptx');
+  // Short-lived, viewer-local memory only; never persist protected files or cache admin previews.
+  const slideCache=useRef(new Map<string,{blob:Blob;expiresAt:number}>());
+  useEffect(()=>()=>slideCache.current.clear(),[item.id,item.updated_at,ownerCacheKey(admin,studentOwnerId)]);
   const viewerRef=useRef<HTMLDivElement>(null);
   const touchStart=useRef<{x:number;y:number}|null>(null);
   const [controlsVisible,setControlsVisible]=useState(true);
@@ -74,9 +81,27 @@ export function PresentationViewer({item,onClose,en=true,admin=false,studentOwne
     if(!resumeReady)return;
     let cancelled=false, objectUrl='';
     setRendered(null);setError('');
-    void fetchSlide(item.id,index).then(blob=>{if(!cancelled){objectUrl=URL.createObjectURL(blob);setRendered({url:objectUrl,page:index,version:item.updated_at});}}).catch(e=>{if(!cancelled)setError(presentationError(e));});
+    const cache=slideCache.current, canCache=!admin&&item.published&&item.status==='ready';
+    const key=item.id+':'+item.updated_at+':'+index;
+    for(const [k,v] of cache)if(v.expiresAt<=Date.now())cache.delete(k);
+    if(!canCache)cache.clear();
+    const cached=canCache?cache.get(key):undefined;
+    const source=cached?Promise.resolve(cached.blob):fetchSlide(item.id,index);
+    void source.then(blob=>{
+      if(cancelled)return;
+      if(canCache&&!cached&&blob.size>0&&blob.size<=SLIDE_CACHE_MAX_BYTES){
+        cache.set(key,{blob,expiresAt:Date.now()+SLIDE_CACHE_TTL_MS});
+        let bytes=[...cache.values()].reduce((total,v)=>total+v.blob.size,0);
+        while(cache.size>SLIDE_CACHE_MAX_ITEMS||bytes>SLIDE_CACHE_MAX_BYTES){
+          const oldest=cache.keys().next().value;
+          if(oldest===undefined)break;
+          bytes-=cache.get(oldest)?.blob.size||0;cache.delete(oldest);
+        }
+      }
+      objectUrl=URL.createObjectURL(blob);setRendered({url:objectUrl,page:index,version:item.updated_at});
+    }).catch(e=>{if(!cancelled){cache.clear();setError(presentationError(e));}});
     return()=>{cancelled=true;if(objectUrl)URL.revokeObjectURL(objectUrl);};
-  },[item.id,index,item.updated_at,resumeReady]);
+  },[item.id,index,item.updated_at,resumeReady,admin,item.published,item.status,studentOwnerId]);
   useEffect(()=>{setIndex(i=>Math.min(Math.max(i,1),Math.max(1,item.slide_count)));},[item.slide_count]);
   useEffect(()=>{
     const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){if(document.fullscreenElement===viewerRef.current){void document.exitFullscreen().catch(()=>{});}else if(windowFullscreen){setWindowFullscreen(false);}else if(Date.now()-fullscreenExitAt.current>500){onClose();}return;}if(!resumeReady)return;if(e.key==='ArrowLeft'){e.preventDefault();setIndex(i=>Math.max(1,i-1));}if(e.key==='ArrowRight'){e.preventDefault();setIndex(i=>Math.min(item.slide_count,i+1));}};
@@ -119,7 +144,7 @@ export function PresentationLibrary({classLevel,subject,search,language,studentO
         // Close an open presentation if it is no longer publicly available.
         setActive(current=>current?data.find(p=>p.id===current.id)||null:null);
       }catch{
-        if(alive){setItems(rows=>rows.map(p=>({...p,allow_download:false})));setActive(p=>p?{...p,allow_download:false}:null);setError(en?'Unable to refresh study materials. Please try again shortly.':'अध्ययन सामग्री अपडेट नहीं हो सकी। थोड़ी देर में पुनः प्रयास करें।');}
+        if(alive){setItems(rows=>rows.map(p=>({...p,allow_download:false})));setActive(null);setError(en?'Unable to refresh study materials. Please try again shortly.':'अध्ययन सामग्री अपडेट नहीं हो सकी। थोड़ी देर में पुनः प्रयास करें।');}
       }finally{inFlight=false;if(alive)setLoading(false);}
     };
     // Preserve the 15s permission/publication recheck while a material is open.
