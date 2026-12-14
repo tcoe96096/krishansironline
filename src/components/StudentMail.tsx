@@ -21,29 +21,42 @@ const button='rounded-lg bg-indigo-800 px-3 py-2 text-sm font-bold text-white di
 export function MailCode({en,email,code,setCode,status,kind}:any){
  const [until,setUntil]=useState(0),[now,setNow]=useState(Date.now),[note,say]=useState(''),[pending,lock]=useState(false)
  const [requestedEmails,setRequestedEmails]=useState<string[]>([])
+ const [noticeType,setNoticeType]=useState<'success'|'warning'|'error'>('success')
+ const [requestHistory,setRequestHistory]=useState<Record<string,number[]>>({})
+ const [siteBlocked,setSiteBlocked]=useState(false)
  const normalized=String(email??'').trim().toLowerCase()
  const requested=kind==='recovery'&&requestedEmails.includes(normalized)
  const wait=Math.max(0,Math.ceil((until-now)/1000))
  const available=!!status?.ready&&!!status?.[kind]
+ const dailyLimit=Math.max(1,Math.min(5,Number(status?.max_sends)||5))
+ const siteLimit=kind==='recovery'&&(siteBlocked||status?.site_limit_reached===true)
+ const limitText=en?'The website’s 24-hour OTP quota has been reached. Try again later.':'वेबसाइट की 24 घंटे की OTP सीमा पूरी हो गई है। बाद में प्रयास करें।'
  useEffect(()=>{if(!until)return;const update=()=>setNow(Date.now());update();const id=window.setInterval(update,1000);return()=>window.clearInterval(id)},[until])
  useEffect(()=>{if(until&&now>=until)setUntil(0)},[until,now])
  useEffect(()=>{say('');setCode('')},[normalized,kind,setCode])
  async function send(){
-  if(pending||wait>0||!available||!/^\S+@\S+\.\S+$/.test(normalized))return
+  if(pending||wait>0||!available||siteLimit||!/^\S+@\S+\.\S+$/.test(normalized))return
   lock(true);say('');setCode('')
   if(kind==='recovery')setRequestedEmails(previous=>previous.includes(normalized)?previous:[...previous,normalized])
   const cooldown=Math.max(60,Math.min(300,Number(status.cooldown)||60))
   const start=Date.now();setNow(start);setUntil(start+cooldown*1000)
   try{
    const data=await mailCall({op:'send',kind,email:normalized})
+   if(kind==='recovery'&&data.reason==='site_limit_reached'){setSiteBlocked(true);setNoticeType('warning');say(limitText);return}
    if(!data.ok)throw Error()
-   say(en?'If eligible and within the limit, check the inbox and spam of the requested email. The code is valid for '+status.minutes+' minutes.':'पात्रता और सीमा के अनुसार भेजे गए ईमेल का इनबॉक्स व स्पैम देखें। कोड की वैधता '+status.minutes+' मिनट है।')
-  }catch{say(en?'Email request could not be confirmed. Please try again after the countdown.':'ईमेल अनुरोध की पुष्टि नहीं हो सकी। समय पूरा होने के बाद फिर प्रयास करें।')}
+   if(kind==='recovery'){
+    const recent=[...(requestHistory[normalized]??[]).filter(t=>t>Date.now()-86400000),Date.now()]
+    setRequestHistory(previous=>({...previous,[normalized]:recent}))
+    if(recent.length>=dailyLimit){setNoticeType('warning');say(en?'OTP request submitted. You have made '+dailyLimit+' requests in this session; the daily limit may have been reached. Check your inbox or spam.':'OTP अनुरोध दर्ज हुआ। इस सत्र में '+dailyLimit+' अनुरोध हो चुके हैं; दैनिक सीमा पूरी हो सकती है। इनबॉक्स या स्पैम देखें।')}
+    else {setNoticeType('success');say(en?'OTP request successfully submitted. If the email is eligible and within the daily limit, the code will be sent. Check inbox or spam. Valid for '+status.minutes+' minutes.':'OTP अनुरोध सफलतापूर्वक दर्ज हुआ। पात्र ईमेल और उपलब्ध दैनिक सीमा होने पर कोड भेजा जाएगा। इनबॉक्स या स्पैम देखें। वैधता '+status.minutes+' मिनट।')}
+   }else {setNoticeType('success');say(en?'If eligible and within the limit, check the inbox and spam of the requested email. The code is valid for '+status.minutes+' minutes.':'पात्रता और सीमा के अनुसार भेजे गए ईमेल का इनबॉक्स व स्पैम देखें। कोड की वैधता '+status.minutes+' मिनट है।')}
+  }catch{setNoticeType('error');say(en?'Email request could not be confirmed. Please try again after the countdown.':'ईमेल अनुरोध की पुष्टि नहीं हो सकी। समय पूरा होने के बाद फिर प्रयास करें।')}
   finally{lock(false)}
  }
  return <div className="space-y-2">
- <button type="button" className={button} disabled={!available||pending||wait>0||!/^\S+@\S+\.\S+$/.test(normalized)} onClick={send}>{pending?(en?'Requesting OTP…':'OTP अनुरोध…'):wait?(en?'Resend in '+wait+' s':wait+' सेकंड बाद पुनः भेजें'):requested?(en?'Resend email OTP':'ईमेल OTP पुनः भेजें'):(en?'Send email OTP':'ईमेल OTP भेजें')}</button>
- <p role="status" className="text-xs text-indigo-900">{note}</p>
+ <button type="button" className={button} disabled={!available||pending||wait>0||siteLimit||!/^\S+@\S+\.\S+$/.test(normalized)} onClick={send}>{pending?(en?'Requesting OTP…':'OTP अनुरोध…'):wait?(en?'Resend in '+wait+' s':wait+' सेकंड बाद पुनः भेजें'):requested?(en?'Resend email OTP':'ईमेल OTP पुनः भेजें'):(en?'Send email OTP':'ईमेल OTP भेजें')}</button>
+ {(note||siteLimit)&&<p role="status" aria-live="polite" className={'rounded-lg border p-2 text-xs font-medium '+(siteLimit||noticeType==='warning'?'border-amber-300 bg-amber-50 text-amber-950':noticeType==='error'?'border-red-200 bg-red-50 text-red-900':'border-emerald-200 bg-emerald-50 text-emerald-900')}>{siteLimit?limitText:note}</p>}
+ {kind==='recovery'&&!siteLimit&&<p className="text-xs text-slate-600">{en?'Maximum '+dailyLimit+' OTP requests per email in 24 hours. If the limit is reached, try again after the 24-hour window.':'प्रति ईमेल 24 घंटे में अधिकतम '+dailyLimit+' OTP अनुरोध। सीमा पूरी होने पर 24 घंटे की अवधि के बाद प्रयास करें।'}</p>
  <input className={field} aria-label="Email OTP" required autoComplete="one-time-code" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" placeholder={en?'6-digit OTP':'6 अंकों का OTP'} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,''))}/>
  </div>
 }
