@@ -70,8 +70,9 @@ jobs:
           KSOL_RESULT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_RESULT_PILOT }}
           KSOL_NOTICE_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_NOTICE_PILOT }}
           KSOL_REQUIRE_PUBLIC_CONFIG: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || '' }}
-          KSOL_EXAM_RESUME: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_EXAM_RESUME }}
-          KSOL_EXAM_START: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_EXAM_START }}
+          # Keep native official attempts disabled until the snapshot/start RPC and scoring gates are verified.
+          KSOL_EXAM_RESUME: ''
+          KSOL_EXAM_START: ''
         run: python3 scripts/configure_mobile_public_home.py
       - name: Validate mobile current affairs generator
         run: python3 scripts/generate_mobile_current_affairs.py --self-test
@@ -183,8 +184,9 @@ jobs:
           KSOL_RESULT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_RESULT_PILOT }}
           KSOL_NOTICE_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_NOTICE_PILOT }}
           KSOL_REQUIRE_PUBLIC_CONFIG: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || '' }}
-          KSOL_EXAM_RESUME: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_EXAM_RESUME }}
-          KSOL_EXAM_START: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_EXAM_START }}
+          # Keep native official attempts disabled until the snapshot/start RPC and scoring gates are verified.
+          KSOL_EXAM_RESUME: ''
+          KSOL_EXAM_START: ''
         run: python3 scripts/configure_mobile_public_home.py
       - uses: actions/setup-java@v4
         with:
