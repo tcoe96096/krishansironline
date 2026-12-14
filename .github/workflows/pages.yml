@@ -66,10 +66,18 @@ jobs:
         run: npm install --legacy-peer-deps
 
       - name: Validate explicitly approved public study files
-        run: python3 scripts/validate_public_study.py public/public-study
+        run: |
+          python3 scripts/test_public_brand_snapshot.py
+          python3 scripts/validate_public_study.py public/public-study
 
       - name: Build Vite website
-        run: npm run build
+        run: |
+          if [ -f public/public-brand/index.json ]; then
+            export VITE_PUBLIC_BRAND_SNAPSHOT_ENABLED=true
+          else
+            export VITE_PUBLIC_BRAND_SNAPSHOT_ENABLED=false
+          fi
+          npm run build
 
       - name: Verify Google student registration is included
         if: env.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED == 'true'

@@ -63,10 +63,10 @@ def validate_brand(root):
     if not root.is_dir():
         raise ValueError("Invalid public brand directory")
     manifest = root / "index.json"
-    if manifest.is_symlink() or not manifest.is_file() or manifest.stat().st_size > 16_384:
+    if manifest.is_symlink() or not manifest.is_file() or manifest.stat().st_size > 128_000:
         raise ValueError("Invalid public brand manifest")
     data = json.loads(manifest.read_text(encoding="utf-8"))
-    if not isinstance(data, dict) or set(data) != {"schemaVersion","source","items","releaseApproval"} or type(data["schemaVersion"]) is not int or data["schemaVersion"] != 1:
+    if not isinstance(data, dict) or set(data) != {"schemaVersion","source","items","releaseApproval","config"} or type(data["schemaVersion"]) is not int or data["schemaVersion"] != 2:
         raise ValueError("Invalid public brand schema")
     if data["releaseApproval"] != "OWNER_APPROVED_PERMANENT_PUBLIC_COPY":
         raise ValueError("Explicit permanent public brand approval required")
@@ -114,6 +114,40 @@ def validate_brand(root):
         seen[digest] = size
         expected.add(row["file"])
         total += size
+    config = data["config"]
+    if not isinstance(config, dict) or not isinstance(config.get("hero"), dict) or not isinstance(config.get("header"), dict) or not isinstance(config.get("sections"), dict) or not isinstance(config.get("palette"), str):
+        raise ValueError("Invalid public config snapshot")
+    serialized = json.dumps(config, ensure_ascii=False, separators=(",", ":"))
+    if len(serialized.encode("utf-8")) > 96_000 or re.search(r"data\s*:", serialized, re.I):
+        raise ValueError("Unexpected inline data in public snapshot")
+    required = set()
+    def check(value, slot):
+        if value not in (None, ""):
+            if value != "ksol-brand:" + slot:
+                raise ValueError("Invalid brand slot reference")
+            required.add(slot)
+    check(config["header"].get("logoImage"), "logo")
+    check(config["hero"].get("htetMissionPoster"), "htet-poster")
+    raw = config["hero"].get("sliderConfig")
+    if raw:
+        if not isinstance(raw, str):
+            raise ValueError("Invalid slider config")
+        slider = json.loads(raw)
+        if not isinstance(slider, dict) or not isinstance(slider.get("slides"), list) or len(slider["slides"]) > 9:
+            raise ValueError("Invalid slider slots")
+        for index, slide in enumerate(slider["slides"]):
+            if not isinstance(slide, dict):
+                raise ValueError("Invalid slider entry")
+            if slide.get("enabled") is False:
+                if slide.get("image") != "":
+                    raise ValueError("Disabled slide image must be omitted")
+            else:
+                slot = "home-slide-" + str(index+1)
+                check(slide.get("image"), slot)
+                if slot not in required:
+                    raise ValueError("Missing enabled image")
+    if required != slots:
+        raise ValueError("Brand slots do not match config")
     if total > 1_500_000 or {p.name for p in root.iterdir()} != expected:
         raise ValueError("Unapproved brand files or package limit exceeded")
     print(f"Validated {len(slots)} approved brand slots, {len(seen)} unique JPEGs, {total} bytes")

@@ -5,12 +5,13 @@ Input: an independently verified published site_config_versions row exported by
 the owner to a local file (id, version_number, status, published_at, config).
 This tool does NOT query Supabase, write to GitHub, alter a config, or publish.
 The supplied status is a guard, not independent proof of database status.
-Review the actual images, including embedded metadata and publicity rights,
+Review the ENTIRE public configuration snapshot and actual images, including embedded metadata and publicity rights,
 BEFORE opting into permanent public copies; Git history cannot be unpublished.
 Only enabled homepage slides, HTET poster and website logo are eligible.
 No draft, archive, private material, user record or arbitrary URL is exported.
 """
 import argparse
+import copy
 import base64
 import hashlib
 import json
@@ -51,6 +52,7 @@ def prepare(row):
     config = row.get("config")
     if not isinstance(config, dict) or not isinstance(config.get("hero"), dict) or not isinstance(config.get("header"), dict):
         raise ValueError("Invalid configuration")
+    config = copy.deepcopy(config)
     hero, header = config["hero"], config["header"]
     entries, files = [], {}
     def add(slot, value, cap):
@@ -61,8 +63,10 @@ def prepare(row):
         entries.append({"slot": slot, "file": filename, "bytes": len(blob), "sha256": digest})
     if header.get("logoImage"):
         add("logo", header["logoImage"], 120000)
+        header["logoImage"] = "ksol-brand:logo"
     if hero.get("htetMissionPoster"):
         add("htet-poster", hero["htetMissionPoster"], 180000)
+        hero["htetMissionPoster"] = "ksol-brand:htet-poster"
     raw = hero.get("sliderConfig")
     if raw:
         slider = json.loads(raw) if isinstance(raw, str) else raw
@@ -72,12 +76,22 @@ def prepare(row):
             if not isinstance(slide, dict):
                 raise ValueError("Invalid slider entry")
             if slide.get("enabled") is False:
+                slide["image"] = ""
                 continue
-            add("home-slide-" + str(index + 1), slide.get("image"), 180000)
+            slot = "home-slide-" + str(index + 1)
+            add(slot, slide.get("image"), 180000)
+            slide["image"] = "ksol-brand:" + slot
+        hero["sliderConfig"] = json.dumps(slider, ensure_ascii=False, separators=(",", ":"))
     if sum(len(blob) for blob in files.values()) > MAX_TOTAL_BYTES:
         raise ValueError("Public brand package exceeds local planning limit")
-    manifest = {"schemaVersion": 1, "source": {"id": identifier, "version": version, "publishedAt": stamp},
-                "items": entries}
+    if not entries:
+        raise ValueError("No eligible public brand images")
+    # No other inline image/data payloads are allowed in this optional snapshot.
+    serialized = json.dumps(config, ensure_ascii=False, separators=(",", ":"))
+    if len(serialized.encode("utf-8")) > 96_000 or re.search(r"data\s*:", serialized, re.I):
+        raise ValueError("Review other inline data or oversized public config; keep the live fallback")
+    manifest = {"schemaVersion": 2, "source": {"id": identifier, "version": version, "publishedAt": stamp},
+                "items": entries, "config": config}
     return manifest, files
 
 def main():

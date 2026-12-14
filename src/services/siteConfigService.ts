@@ -1,4 +1,5 @@
 import { requireSupabase } from '../lib/supabase';
+import { readPublicBrandSnapshot } from './publicBrandSnapshot';
 
 export type WebsiteConfig = {
   hero: Record<string, string>;
@@ -133,15 +134,28 @@ export function getPublishedWebsiteConfig(): Promise<WebsiteConfig | null> {
   publishedConfigRequest=(async()=>{
     const client=requireSupabase();
     publishedConfigCache=publishedConfigCache??readPublicConfigCache();
-    if(publishedConfigCache){
+    if(publishedConfigCache||import.meta.env.VITE_PUBLIC_BRAND_SNAPSHOT_ENABLED==='true'){
       const {data:marker,error:markerError}=await client.from('site_config_versions')
         .select('id,version_number,published_at').eq('status','published').maybeSingle();
       if(markerError)throw markerError;
-      if(marker&&marker.id===publishedConfigCache.id&&marker.version_number===publishedConfigCache.version_number&&marker.published_at===publishedConfigCache.published_at){
+      if(!marker){publishedConfigCache=null;publishedConfigCheckedAt=0;storePublicConfigCache(null);return null;}
+      if(publishedConfigCache&&marker.id===publishedConfigCache.id&&marker.version_number===publishedConfigCache.version_number&&marker.published_at===publishedConfigCache.published_at){
         publishedConfigCheckedAt=Date.now();
         return publishedConfigCache.config;
       }
-      if(!marker){publishedConfigCache=null;publishedConfigCheckedAt=0;storePublicConfigCache(null);return null;}
+      const snapshot=await readPublicBrandSnapshot(marker);
+      if(snapshot){
+        // Recheck the live marker after static reads, in case publishing raced this load.
+        const {data:latest,error:latestError}=await client.from('site_config_versions')
+          .select('id,version_number,published_at').eq('status','published').maybeSingle();
+        if(latestError)throw latestError;
+        if(latest&&latest.id===marker.id&&latest.version_number===marker.version_number&&latest.published_at===marker.published_at){
+          publishedConfigCache={...marker,config:snapshot};
+          publishedConfigCheckedAt=Date.now();
+          storePublicConfigCache(publishedConfigCache);
+          return snapshot;
+        }
+      }
     }
     const { data, error } = await client
       .from('site_config_versions')
