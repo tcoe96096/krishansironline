@@ -2,7 +2,7 @@
 Owner-approved consolidated plan • 2026-12-14
 
 ## Objective
-Keep krishansir.online, Android and iOS on the same existing database and admin panel, reduce Supabase uncached egress and keep incremental expenditure at INR 0 as far as provider limits permit. No unlimited-free guarantee.
+Keep krishansir.online, Android and iOS on the same existing database and admin panel, preserve existing security boundaries, and keep incremental spend at ₹0. Do not activate a provider when zero charges cannot be enforced; do not claim unlimited free service.
 
 ## Non-negotiable constraints
 - Main/live only; preserve existing deployment safeguards. No duplicate database, admin panel or preview project.
@@ -26,8 +26,8 @@ Keep krishansir.online, Android and iOS on the same existing database and admin 
 2. Build universal routing policy; require verified capabilities before external routing.
 3. Design additive media registry: provider, object ID, bytes, SHA-256, version, visibility, original-download permission and migration state.
 4. Implement server-side budget guard with atomic capacity reservation, per-operation estimates, stale/unknown usage fail-closed, and advisory alerts. Never disable critical exams/auth due to media limits.
-5. Authorize R2 separately; private bucket, narrowly scoped credentials, CORS, signed PUT/GET, server-side verification and restricted issuance.
-6. Connect YouTube channel with explicit OAuth; use public/unlisted educational videos only with owner's knowledge of link sharing, ads and API limits.
+5. Keep R2 locked off under strict ₹0 mode. Consider private-bucket credentials and signed I/O only if a provider-enforced hard no-charge ceiling is verified; no such cap is currently established.
+6. Use the existing public YouTube embed player for approved links. Keep API uploads and OAuth off until cost-free operation and owner consent are verified.
 7. Adapt existing isolated conversion worker to external storage; efficient PPT/PDF/Word rendering and covers; no loss of originals.
 8. Extend existing admin panel: upload, metadata, preview, publish, original-download controls, provider health, migration and quota monitoring.
 9. Copy legacy materials with checksum and metadata verification. Keep old objects until owner authorizes removal; no forced migration.
@@ -46,14 +46,14 @@ Supabase DB 400 MB; uncached/cached egress 4 GB each; R2 8 GB stored, 800,000 Cl
 - Evidence: deployment 49231284423 succeeded; 14/14 release public page checks passed, 11 reused config reads (49229032270). Legacy preview backfill run 49233469734 succeeded; worker reported created=5, skipped=0, failed=0.
 - Earlier inventory: 453.07 MB of Supabase storage, PPT originals 184.10 MB, rendered slides 171.03 MB. Values are historical, not current billing data.
 - Incremental source-transfer backup code + synthetic safety check 49231036986 succeeded. Real incremental archive and restore remain unverified.
-- New V1 foundation: `src/lib/universalStoragePolicy.ts` (routing policy only, commit ea074b9a5cc9b44d598e64bb897c3ec1200c2c6e); no actual external provider connected by that change.
+- New V1 foundation: `src/lib/universalStoragePolicy.ts` (routing policy only, commit ea074b9a5cc9b44d598e64bb897c3ec1200c2c6e); no actual external provider connected by that change. Next: continue provider-free work under strict ₹0; keep R2 disabled and use only existing services within included free limits. Check latest main and deployments first; do not reimplement already verified features.
 - Next: additive registry design and secure server-side budget/connection interfaces; owner R2 setup / YouTube OAuth when needed. Check latest main and deployments first; do not reimplement already verified features.
 
 ## Foundation progress — 2026-12-14, follow-up
 - Production migration `ksol_universal_storage_private_foundation` applied successfully; SQL source: `docs/storage-v1/media-registry-foundation.sql` (cb88353e3407397a2c6954171972002309be297d).
 - Verified all three new tables (media_registry, provider_budget, upload_reservation) have RLS enabled. Direct schema/table access denied to anon/authenticated/service_role. No client-facing RPC or grants added. R2, YouTube and static publishing route flags default disabled; provider usage unknown.
 - Pure quota evaluator `src/lib/universalStorageBudget.ts` rejects stale/missing usage, disabled providers, invalid counters and projected usage beyond internal targets. Production now also has a server-side atomic R2 reservation backend; external routing remains disabled until provider usage and credentials are verified.
-- No original file deleted or migrated; no external provider activated. Existing services unchanged. Next: complete the storage connection manager and reliable usage-observation path, then authorize R2 and YouTube only after owner setup.
+- No original file deleted or migrated; no external provider activated. Existing services unchanged. Next: complete zero-cost usage tracking and populate approved YouTube links through the existing embed path; external storage migration remains blocked while R2 is off.
 
 
 ## Atomic reservation backend — 2026-12-14
@@ -63,7 +63,7 @@ Supabase DB 400 MB; uncached/cached egress 4 GB each; R2 8 GB stored, 800,000 Cl
 - Edge Function `ksol-storage-control` is active at version 2 with JWT verification enabled. It validates a user session and the existing admin predicate, then provides server-only reservation, release and status actions. It does not issue upload URLs.
 - Production verification: `anon` and `authenticated` cannot execute the reservation RPC; `service_role` can. R2 remains disabled with unknown usage; a reservation probe was rejected with SQLSTATE `55000`. The media registry and upload-reservation tables both remain at zero rows.
 - No R2 credentials, bucket, YouTube OAuth, upload, migration or original-file deletion has been activated. No signed URL is issued. This backend is a guard, not a provider hard spending cap.
-- Next: identify and implement only provider paths with enforceable ₹0 cost. Keep R2 disabled while provider hard spend caps are unavailable; use existing services only within included free limits. Public YouTube embeds can be evaluated separately; API upload remains gated on verified zero monetary cost and owner OAuth.
+- Next: use only cost-free paths with verified included limits. R2 stays locked off; YouTube Data API uploads remain disabled. The existing privacy-enhanced YouTube embed player is wired into study materials, but the current catalogue has no video URLs.
 
 ## Storage Connection Manager — 2026-12-14
 - Source committed to `main` in `90acc076285db63b4acf722f21d99e58bc5e4b1c`: additive migration `ksol_storage_connection_status`, Edge Function status action, and a status panel in the existing Admin → Website Health → Resource & Usage screen.
@@ -76,7 +76,8 @@ Supabase DB 400 MB; uncached/cached egress 4 GB each; R2 8 GB stored, 800,000 Cl
 ## Strict ₹0 cost mode — 2026-12-14
 - Owner confirmed the total cost must remain ₹0. This supersedes any option to accept R2 overage charges.
 - R2 remains disabled. Its internal 8 GB / 800,000 Class A / 8,000,000 Class B guard is not a provider-enforced billing cap, so no R2 credentials, signed URLs, object writes or migration are allowed under this mode.
-- Add an additive database constraint that rejects enabling the R2 route. Remove it only after a future explicit change to the zero-cost policy and a verified provider-level no-charge control.
+- Production migration `ksol_r2_zero_cost_lock` applied to the existing project. Constraint `provider_budget_r2_zero_cost_guard` rejects enabling R2; a read-only query confirmed all provider routes remain off with unknown usage.
+- GitHub Pages run `49243477320` passed the Vite build, artifact browser gate, deployment and guest/no-write live-page verification for the strict-zero UI copy.
 - Continue with existing services only inside included free limits and evaluate free public YouTube links/embeds separately. Do not enable paid API services or account upgrades.
 ## Resume instruction
 Continue KSOL Universal Storage & Resource Management System V1 from this file in tcoe96096/krishansironline main. Inspect current HEAD and evidence first. Work on remaining steps only; keep live safety, INR 0 priority, no paid activation or destructive SQL, and no private exposure. Update this plan with actual commit/run evidence, blockers and next action after each meaningful milestone.
