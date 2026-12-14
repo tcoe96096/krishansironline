@@ -44,6 +44,14 @@ export const Footer: React.FC<FooterProps> = ({publishedHeader}) => {
     </div>
     <div className="border-t border-white/10 bg-[#210638] px-4 py-4">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 text-[11px] text-[#e5d5f3]">
+        <nav aria-label={en?'Social media':'सोशल मीडिया'} className="flex w-full flex-wrap items-center gap-2">
+          <span className="mr-1 text-sm font-semibold text-white">{en?'Follow us':'हमसे जुड़ें'}</span>
+          {[
+            ['YouTube','https://www.youtube.com/@krishansironline'],
+            ['Facebook','https://www.facebook.com/profile.php?id=61597557241356'],
+            ['Instagram','https://www.instagram.com/krishansironline/'],
+          ].map(([name,url])=><a key={name} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-white/30 px-3 text-xs font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffab55]">{name}<span aria-hidden="true" className="text-[#ffab55]">↗</span></a>)}
+        </nav>
         <p>© {new Date().getFullYear()} Krishan Sir – Online Learning. {en?'All rights reserved.':'सर्वाधिकार सुरक्षित।'}</p>
         <button type="button" onClick={()=>window.scrollTo({top:0,behavior:'smooth'})} className="flex min-h-9 items-center gap-2 rounded-lg bg-[#c44708] px-3 font-semibold text-white hover:bg-[#a93a05] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffab55]"><span>{en?'Back to top':'ऊपर जाएँ'}</span><ArrowUp className="h-3.5 w-3.5" aria-hidden="true"/></button>
       </div>
