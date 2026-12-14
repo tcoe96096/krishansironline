@@ -7,7 +7,7 @@ const source = readFileSync(new URL('../../src/components/StudentMockTestSeries.
 
 test('catalogue query requests only published series for selected class', () => {
   assert.match(source, /\.eq\('class_level',classLevel\)\.eq\('is_published',true\)/);
-  assert.match(source, /getPublishedTests\(classLevel\)/);
+  assert.match(source, /getPublishedTestSummaries\(classLevel\)/);
 });
 test('class changes invalidate stale async results and mask old class rows', () => {
   assert.match(source, /current!==requestId\.current/);
