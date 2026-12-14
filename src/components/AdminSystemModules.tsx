@@ -5,6 +5,7 @@ import { requireSupabase } from '../lib/supabase';
 import { SUPPORT_EMAIL } from '../data/publicInfo';
 import { getActiveWebsiteConfigVersions, getWebsiteConfigVersionSummaries, saveWebsiteConfigDraft, type WebsiteConfigVersion } from '../services/siteConfigService';
 import { resolvePublicContact } from '../data/publicContact';
+import { inspectPublicBrandSnapshot, publicBrandSnapshotEnabled } from '../services/publicBrandSnapshot';
 
 export type SystemModuleId = 'helpdesk' | 'settings' | 'backup' | 'security' | 'health';
 type Destination = 'website' | 'visualStudio' | 'students' | 'communication' | 'staff';
@@ -65,6 +66,26 @@ function StorageInventory({demoMode}:{demoMode:boolean}){
  </section>;
 }
 
+function PublicBrandReadiness({demoMode}:{demoMode:boolean}){
+ const [status,setStatus]=useState(''),[busy,setBusy]=useState(false);
+ const check=async()=>{
+  if(busy||demoMode||!publicBrandSnapshotEnabled)return;
+  setBusy(true);setStatus('');
+  try{
+   const {data,error}=await requireSupabase().from('site_config_versions').select('id,version_number,published_at').eq('status','published').maybeSingle();
+   if(error||!data)throw Error('Live marker unavailable');
+   const m=await inspectPublicBrandSnapshot(data);
+   setStatus(m?'Manifest matches live version '+data.version_number+' · '+m.slots+' slots · '+m.files+' unique JPEGs · '+(m.bytes/1000).toFixed(1)+' KB declared. Image bytes are not checked by this probe.':'No matching valid manifest. Website uses existing Supabase fallback.');
+  }catch{setStatus('Readiness unavailable. No transfer requested.');}finally{setBusy(false);}
+ };
+ return <section className="rounded border border-purple-200 p-3">
+  <h4 className="font-bold text-purple-950">Public image delivery · strict zero-cost</h4>
+  <p className="mt-1 text-slate-700">{publicBrandSnapshotEnabled?'Approved package included in this build; live version match and image checks are required.':'Inactive in this build — no approved package included. Existing Supabase delivery remains unchanged.'}</p>
+  <p className="mt-1 text-slate-600">Only explicitly approved permanent public copies. Never add drafts, private images or unreviewed configuration to Git history. This does not activate R2 or guarantee free bandwidth.</p>
+  {!demoMode&&<div className="mt-2 flex flex-wrap gap-2"><button type="button" className={action} disabled={busy||!publicBrandSnapshotEnabled} onClick={()=>void check()}>{busy?'Checking…':'Check manifest readiness'}</button><External href="https://github.com/tcoe96096/krishansironline/blob/main/docs/KSOL-UNIVERSAL-STORAGE-V1.md">Preparation & approval</External></div>}
+  {status&&<p role="status" className="mt-2 text-slate-700">{status}</p>}
+ </section>;
+}
 function AdminResourceUsage({demoMode}:{demoMode:boolean}){
  const [uncached,setUncached]=useState(''),[cached,setCached]=useState('');
  const [providerRows,setProviderRows]=useState<StorageProviderStatus[]>([]);
@@ -149,6 +170,7 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
   <p className="mt-2 text-slate-600">Only numerical readings and dates are stored locally after your explicit save. No credentials, billing API polling, automatic upload or service shutdown.</p>
  </section>}
  <StorageInventory demoMode={demoMode}/>
+ <PublicBrandReadiness demoMode={demoMode}/>
  <section className="rounded border border-purple-200 bg-white p-3">
   <h4 className="font-bold text-purple-950">Public PDF delivery · strict zero-cost</h4>
   <p className="mt-1 text-slate-700">Independent public PDF copies may be published to the existing GitHub Pages site only after explicit owner approval and content review, before committing to the public repository. Existing private originals and Download OFF materials are not eligible. Public copies cannot be made private by unpublishing a link.</p>

@@ -38,15 +38,11 @@ function validateConfig(config:unknown,items:Map<string,Item>):WebsiteConfig{
   if(expected.size!==items.size||[...expected].some(slot=>!items.has(slot)))throw Error('Brand slots mismatch');
   return config as WebsiteConfig;
 }
-/** Optional, independently reviewed package; never used without the exact live marker.
- * Returns legacy data URLs so existing PDF/slider/logo consumers stay unchanged.
- * No database writes; any missing, stale, malformed or corrupt package falls back.
- */
-export async function readPublicBrandSnapshot(marker:Marker):Promise<WebsiteConfig|null>{
-  if(import.meta.env.VITE_PUBLIC_BRAND_SNAPSHOT_ENABLED!=='true'||!marker.published_at||!globalThis.crypto?.subtle||typeof AbortSignal.timeout!=='function')return null;
-  try{
-    const base=import.meta.env.BASE_URL+'public-brand/';
-    const signal=AbortSignal.timeout(8000);
+export const publicBrandSnapshotEnabled=import.meta.env.VITE_PUBLIC_BRAND_SNAPSHOT_ENABLED==='true';
+function canReadBrand(marker:Marker):boolean {
+  return publicBrandSnapshotEnabled&&!!marker.published_at&&!!globalThis.crypto?.subtle&&typeof AbortSignal.timeout==='function';
+}
+async function readManifest(marker:Marker,base:string,signal:AbortSignal){
     const raw=await bounded(base+'index.json',128_000,signal);
     const m=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
     if(!object(m)||!exact(m,['schemaVersion','source','items','releaseApproval','config'])||m.schemaVersion!==2||m.releaseApproval!==APPROVAL||
@@ -65,6 +61,27 @@ export async function readPublicBrandSnapshot(marker:Marker):Promise<WebsiteConf
     }
     if(total>1_500_000)return null;
     const config=validateConfig(m.config,items);
+    return {config,items,files};
+
+}
+/** Metadata-only, manually invoked readiness; never downloads image bytes. */
+export async function inspectPublicBrandSnapshot(marker:Marker):Promise<{slots:number;files:number;bytes:number}|null>{
+  if(!canReadBrand(marker))return null;
+  try{
+    const m=await readManifest(marker,import.meta.env.BASE_URL+'public-brand/',AbortSignal.timeout(8000));
+    if(!m)return null;
+    return {slots:m.items.size,files:m.files.size,bytes:[...m.files.values()].reduce((n,f)=>n+f.bytes,0)};
+  }catch{return null;}
+}
+/** Optional reviewed package; exact live marker and verified JPEGs required. */
+export async function readPublicBrandSnapshot(marker:Marker):Promise<WebsiteConfig|null>{
+  if(!canReadBrand(marker))return null;
+  try{
+    const base=import.meta.env.BASE_URL+'public-brand/';
+    const signal=AbortSignal.timeout(8000);
+    const manifest=await readManifest(marker,base,signal);
+    if(!manifest)return null;
+    const {config,items,files}=manifest;
     const images=new Map<string,string>();
     // Sequential bounded reads; deduplicate identical file hashes.
     for(const item of files.values()){
