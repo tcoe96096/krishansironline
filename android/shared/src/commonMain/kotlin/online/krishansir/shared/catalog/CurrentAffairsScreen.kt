@@ -96,7 +96,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
         if(loadingIndex) CircularProgressIndicator()
         else {
             Text(ksolText("Could not verify the current affairs archive.", "करेंट अफेयर्स की सूची सत्यापित नहीं हो सकी।"))
-            OutlinedButton(onClick = { retry++ }) { Text(ksolText("Retry","फिर प्रयास करें")) }
+            OutlinedButton(onClick = { api.invalidateCache(); retry++ }) { Text(ksolText("Retry","फिर प्रयास करें")) }
             if (period == "daily") HeadlineFallback(api, retry)
         }
         return
@@ -151,7 +151,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         FilterChip(selected=language=="en",onClick={language="en";page=0},label={Text("English")})
         FilterChip(selected=language=="hi",onClick={language="hi";page=0},label={Text("हिंदी")})
-        TextButton(onClick={retry++}) { Text(ksolText("Refresh","फिर जाँचें")) }
+        TextButton(onClick={api.invalidateCache(); retry++}) { Text(ksolText("Refresh","फिर जाँचें")) }
     }
     OutlinedTextField(value=search,onValueChange={search=it.take(150);page=0},label={Text(ksolText("Search articles", "खबरें खोजें"))},
         singleLine=true,modifier=Modifier.fillMaxWidth())
@@ -160,7 +160,7 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
         null -> CircularProgressIndicator()
         CatalogResult.Unavailable -> {
             Text(ksolText("This month could not be verified.", "इस महीने की खबरें सत्यापित नहीं हो सकीं।"))
-            OutlinedButton(onClick={retry++}) { Text(ksolText("Retry","फिर प्रयास करें")) }
+            OutlinedButton(onClick={api.invalidateCache(); retry++}) { Text(ksolText("Retry","फिर प्रयास करें")) }
             if (period == "daily") HeadlineFallback(api, retry)
         }
         is CatalogResult.Loaded -> {

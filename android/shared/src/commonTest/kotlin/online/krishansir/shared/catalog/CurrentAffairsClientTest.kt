@@ -23,6 +23,50 @@ class CurrentAffairsClientTest {
         } finally { client.close() }
     }
 
+    @Test fun cachesPublicHeadlineIndexAndOneMonthUntilExplicitRefresh() = runTest {
+        var headlineRequests = 0
+        var indexRequests = 0
+        var monthRequests = 0
+        val client = CurrentAffairsClient(MockEngine { req ->
+            assertNull(req.headers["Authorization"])
+            assertNull(req.headers["apikey"])
+            when (req.url.encodedPath) {
+                "/current-affairs-highlights.json" -> {
+                    headlineRequests++
+                    respond("""{"items":[{"id":"h1","date":"2026-12-07","source":"Fixture","title":{"en":"Headline"}}]}""")
+                }
+                "/mobile-data/current-affairs/index.json" -> {
+                    indexRequests++
+                    respond("""{"schemaVersion":1,"asOf":"2026-12-07","retentionStart":"2025-12-07","months":[{"month":"2026-12","file":"2026-12.json","count":1}]}""")
+                }
+                "/mobile-data/current-affairs/2026-12.json" -> {
+                    monthRequests++
+                    respond("""{"schemaVersion":1,"month":"2026-12","items":[{"id":"fixture","date":"2026-12-07","category":"Economy","source":"Fixture","automatic":true,"languages":["en"],"title":{"en":"News"},"summary":{"en":"Summary"},"sourceLinks":{"en":"https://example.org/news"}}]}""")
+                }
+                else -> error("Unexpected path: ${req.url.encodedPath}")
+            }
+        })
+        try {
+            val index = assertNotNull(client.index())
+            assertNotNull(client.index())
+            assertEquals(1,indexRequests)
+            assertIs<CatalogResult.Loaded<NewsArticle>>(client.month(index,"2026-12"))
+            assertIs<CatalogResult.Loaded<NewsArticle>>(client.month(index,"2026-12"))
+            assertEquals(1,monthRequests)
+            assertEquals("h1",assertNotNull(client.headlines()).single().id)
+            assertEquals("h1",assertNotNull(client.headlines()).single().id)
+            assertEquals(1,headlineRequests)
+
+            client.invalidateCache()
+            val refreshedIndex = assertNotNull(client.index())
+            assertIs<CatalogResult.Loaded<NewsArticle>>(client.month(refreshedIndex,"2026-12"))
+            assertNotNull(client.headlines())
+            assertEquals(2,indexRequests)
+            assertEquals(2,monthRequests)
+            assertEquals(2,headlineRequests)
+        } finally { client.close() }
+    }
+
     @Test fun dailyUsesLatestVerifiedEditionEvenAcrossYearBoundary() {
         val month = NewsMonth("2026-12", 2)
         val archive = NewsIndex("2027-01-01", "2026-01-01", listOf(month, NewsMonth("2026-11", 1)))

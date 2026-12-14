@@ -152,7 +152,7 @@ internal fun HomeShowcase(catalog: PublicCatalogClient?, pages: StudyPageClient?
         }
     }
     if (materials == null || headlines == null || headlinesStale) {
-        TextButton(onClick = { refresh++ }) { Text("Refresh website highlights") }
+        TextButton(onClick = { newsArchive?.invalidateCache(); refresh++ }) { Text("Refresh website highlights") }
     }
 }
 
@@ -394,7 +394,7 @@ private fun HeadlineDetail(headline: HomeHeadline, api: CurrentAffairsClient?, c
                             style = MaterialTheme.typography.labelSmall)
                     } else {
                         Text(ksolText("The full summary is unavailable.", "पूरा सारांश उपलब्ध नहीं है।"))
-                        TextButton(onClick = { retry++ }) { Text("Retry") }
+                        TextButton(onClick = { api?.invalidateCache(); retry++ }) { Text("Retry") }
                     }
                 }
                 OutlinedButton(onClick = openArchive, modifier = Modifier.fillMaxWidth()) { Text("All current affairs") }
