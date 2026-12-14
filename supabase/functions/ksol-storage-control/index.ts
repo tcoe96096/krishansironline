@@ -75,6 +75,34 @@ Deno.serve(async (req: Request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
+  if (body.action === "status") {
+    if (Object.keys(body).some((key) => key !== "action")) {
+      return reply(400, { error: "Unexpected request fields" }, origin);
+    }
+    const { data, error } = await adminClient.rpc("ksol_media_get_connection_status");
+    if (error || !Array.isArray(data)) {
+      return reply(503, { error: "Connection status unavailable" }, origin);
+    }
+    const providers = (data as Array<Record<string, unknown>>).map((row) => ({
+      provider: row.provider,
+      connectionState: row.connection_state,
+      connectionVerifiedAt: row.connection_verified_at,
+      routeEnabled: row.route_enabled === true,
+      usageSource: row.usage_source,
+      observedAt: row.observed_at,
+      billingWindowStart: row.billing_window_start,
+      billingWindowEnd: row.billing_window_end,
+      storageBytes: row.storage_bytes,
+      classAOps: row.class_a_ops,
+      classBOps: row.class_b_ops,
+      registeredObjects: row.registered_objects,
+      registeredBytes: row.registered_bytes,
+      activeReservations: row.active_reservations,
+      reservedBytes: row.reserved_bytes,
+    }));
+    return reply(200, { ok: true, providers, uploadUrlIssuanceAvailable: false }, origin);
+  }
+
   if (body.action === "reserve-r2") {
     if (Object.keys(body).some((key) => !["action", "idempotencyKey", "byteSize"].includes(key))) {
       return reply(400, { error: "Unexpected request fields" }, origin);

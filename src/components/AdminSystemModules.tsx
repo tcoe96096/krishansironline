@@ -26,10 +26,60 @@ function Rows({rows}:{rows:Row[]}) {
 }
 // Usage is an organization-level billing metric. Never infer it from row counts,
 // storage bytes or request counts; never expose a management token to the client.
+type StorageProviderStatus = {
+ provider:string;
+ connectionState:string;
+ connectionVerifiedAt:string|null;
+ routeEnabled:boolean;
+ usageSource:string|null;
+ observedAt:string|null;
+ billingWindowStart:string|null;
+ billingWindowEnd:string|null;
+ storageBytes:number|string|null;
+ classAOps:number|string|null;
+ classBOps:number|string|null;
+ registeredObjects:number|string;
+ registeredBytes:number|string;
+ activeReservations:number|string;
+ reservedBytes:number|string;
+};
 function AdminResourceUsage({demoMode}:{demoMode:boolean}){
  const [uncached,setUncached]=useState(''),[cached,setCached]=useState('');
+ const [providerRows,setProviderRows]=useState<StorageProviderStatus[]>([]);
+ const [providerLoading,setProviderLoading]=useState(false),[providerError,setProviderError]=useState('');
+ const [providerRefresh,setProviderRefresh]=useState(0);
  const quota=5;
  const entries=[{label:'Uncached Egress',value:uncached,update:setUncached},{label:'Cached Egress',value:cached,update:setCached}];
+ useEffect(()=>{
+  if(demoMode){setProviderRows([]);setProviderLoading(false);return}
+  let active=true;
+  setProviderLoading(true);setProviderError('');
+  (async()=>{
+   try{
+    const {data,error}=await requireSupabase().functions.invoke('ksol-storage-control',{body:{action:'status'}});
+    if(error||!Array.isArray(data?.providers))throw new Error('Connection status unavailable');
+    if(active)setProviderRows(data.providers as StorageProviderStatus[]);
+   }catch{
+    if(active)setProviderError('Storage connection status could not be loaded.');
+   }finally{
+    if(active)setProviderLoading(false);
+   }
+  })();
+  return()=>{active=false};
+ },[demoMode,providerRefresh]);
+ const providerName:Record<string,string>={r2:'Cloudflare R2',youtube:'YouTube', 'github-pages':'GitHub Pages'};
+ const connectionName:Record<string,string>={not_configured:'Not configured',pending:'Setup pending',verified:'Verified',error:'Needs attention'};
+ const usageName:Record<string,string>={provider_api:'Provider API',manual:'Manual dashboard reading'};
+ const displayCount=(value:number|string|null, digits=0)=>{
+  if(value===null||value===undefined)return 'Unknown';
+  const n=Number(value);
+  return Number.isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:digits}):'Unknown';
+ };
+ const displayGB=(value:number|string|null)=>{
+  if(value===null||value===undefined)return 'Unknown';
+  const n=Number(value)/1_000_000_000;
+  return Number.isFinite(n)?n.toFixed(3)+' GB':'Unknown';
+ };
  return <section className="min-w-0 border border-purple-200 bg-white"><h3 className="bg-[#4c117e] px-3 py-2 text-xs font-bold text-white">RESOURCE &amp; USAGE CONTROL CENTRE</h3>
  <div className="space-y-3 p-3 text-xs">
  <p className="text-slate-700">Free plan reference: 5 GB uncached and 5 GB cached per organization per billing cycle. Enter the latest values from the official Usage dashboard; these are manual estimates, not live billing readings.</p>
@@ -38,8 +88,26 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
    const n=e.value.trim()===''?NaN:Number(e.value),valid=Number.isFinite(n)&&n>=0,percent=valid?n/quota*100:0;
    const status=!valid?'Not entered':percent>=100?'Quota exceeded':percent>=95?'Critical':percent>=85?'High usage':percent>=70?'Warning':'Within target range';
    const color=percent>=95?'bg-red-600':percent>=70?'bg-amber-500':'bg-emerald-600';
-   return <div key={e.label} className="rounded border border-purple-100 p-3"><label className="block font-bold text-purple-950">{e.label} (GB)<input type="number" min="0" step="0.001" inputMode="decimal" value={e.value} onChange={ev=>e.update(ev.target.value)} className="mt-1 block w-full rounded border border-purple-200 p-2 text-sm" placeholder="Enter dashboard value"/></label><div className="mt-2 flex justify-between gap-2"><strong>{valid?percent.toFixed(1)+'%':'—'}</strong><span>{status}</span></div><div className="mt-1 h-2 overflow-hidden rounded bg-purple-100"><div className={'h-full '+color} style={{width:Math.min(100,percent)+'%'}}/></div><p className="mt-1 text-slate-600">{valid?'Remaining: '+Math.max(0,quota-n).toFixed(3)+' GB':'No usage value available'}</p></div>;
+   return <div key={e.label} className="rounded border border-purple-100 p-3"><label className="block font-bold text-purple-950">{e.label} (GB)<input type="number" min="0" step="0.001" inputMode="decimal" value={e.value} onChange={ev=>e.update(ev.target.value)} className="mt-1 block w-full rounded border border-purple-200 p-2 text-sm" placeholder="Enter dashboard value"/></label><div className="mt-2 flex justify-between gap-2"><strong>{valid?percent.toFixed(1)+'%':'—'}</strong><span>{status}</span></div><div className="mt-1 h-2 overflow-hidden rounded bg-purple-100"><div className={'h-full '+color} style={{width:Math.min(100,percent)+'%'}}/></div><p className="mt-1 text-slate-600">{valid?'Remaining: '+Math.max(0,quota-n).toFixed(3)+' GB':'No usage value available'}</p></div>
  })}</div>
+ <section aria-labelledby="storage-connection-title" className="rounded border border-indigo-200 bg-indigo-50/60 p-3">
+  <div className="flex flex-wrap items-center justify-between gap-2"><h4 id="storage-connection-title" className="font-bold text-indigo-950">Storage Connection Manager</h4><button type="button" disabled={providerLoading||demoMode} onClick={()=>setProviderRefresh(v=>v+1)} className="rounded border border-indigo-300 bg-white px-2 py-1 font-bold text-indigo-900 disabled:opacity-50">{providerLoading?'Checking…':'Refresh status'}</button></div>
+  <p className="mt-1 text-slate-700">Provider routes stay off until the connection and a current usage source are verified. Credentials are handled server-side; this panel shows status and quota data only.</p>
+  {providerError&&<p role="alert" className="mt-2 rounded bg-red-50 p-2 text-red-800">{providerError}</p>}
+  {demoMode?<p className="mt-2 rounded bg-white p-2 text-slate-600">Live provider status is hidden in demo mode.</p>:providerRows.length===0?<p role="status" className="mt-2 rounded bg-white p-2 text-slate-600">{providerLoading?'Loading provider status…':'No provider status returned.'}</p>:<div className="mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">{providerRows.map(row=>{
+   const label=providerName[row.provider]||row.provider;
+   const connection=connectionName[row.connectionState]||'Unknown';
+   const usage=usageName[row.usageSource||'']||'Not recorded';
+   const observed=row.observedAt?new Date(row.observedAt).toLocaleString():'Not observed';
+   const badge=row.connectionState==='verified'?'bg-emerald-100 text-emerald-900':row.connectionState==='error'?'bg-red-100 text-red-900':'bg-slate-100 text-slate-700';
+   return <article key={row.provider} className="rounded border border-indigo-100 bg-white p-3">
+    <div className="flex items-start justify-between gap-2"><h5 className="font-bold text-slate-900">{label}</h5><span className={'rounded px-2 py-1 text-[10px] font-bold '+badge}>{connection}</span></div>
+    <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-slate-600"><dt>Routing</dt><dd className="text-right font-semibold">{row.routeEnabled?'On':'Off'}</dd><dt>Usage source</dt><dd className="text-right font-semibold">{usage}</dd><dt>Last observed</dt><dd className="text-right font-semibold">{observed}</dd><dt>Observed storage</dt><dd className="text-right font-semibold">{displayGB(row.storageBytes)}</dd><dt>Class A / B</dt><dd className="text-right font-semibold">{displayCount(row.classAOps)} / {displayCount(row.classBOps)}</dd><dt>Registry objects</dt><dd className="text-right font-semibold">{displayCount(row.registeredObjects)}</dd><dt>Active reservation</dt><dd className="text-right font-semibold">{displayCount(row.activeReservations)} · {displayGB(row.reservedBytes)}</dd>
+    </dl>
+   </article>;
+  })}</div>}
+  <p className="mt-2 text-[11px] text-slate-600">Internal reservations are not provider hard spending caps. A missing or stale snapshot blocks new uploads.</p>
+ </section>
  <div className="rounded bg-purple-50 p-2"><h4 className="font-bold text-purple-950">Data saving policy</h4><p className="mt-1">70%: inspect usage · 85%: prioritize nonessential transfer reduction · 95%: review heavy exports and public assets urgently. These thresholds are advisory only; they do not disable login, examinations, results or backups.</p></div>
  <p className="text-slate-600">No background billing requests, no added database writes and no automatic service shutdown. The billing dashboard is authoritative. Reset these entries after each billing cycle.</p>
  </div></section>;
