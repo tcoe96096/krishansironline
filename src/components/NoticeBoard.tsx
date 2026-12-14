@@ -38,7 +38,7 @@ const LatestTestLaunches: React.FC = () => {
     let active = true;
     let request = 0, inFlight = false, lastStarted = 0;
     const refresh = async () => {
-      if (!active || inFlight || Date.now()-lastStarted<60000) return;
+      if (!active || inFlight || Date.now()-lastStarted<120000) return;
       inFlight = true; lastStarted = Date.now();
       const current = ++request;
       try {
@@ -54,7 +54,7 @@ const LatestTestLaunches: React.FC = () => {
     };
     const refreshVisible = () => { if (document.visibilityState === 'visible') void refresh(); };
     void refresh();
-    const timer = window.setInterval(refreshVisible, 60000);
+    const timer = window.setInterval(refreshVisible, 120000);
     window.addEventListener('focus', refreshVisible);
     document.addEventListener('visibilitychange', refreshVisible);
     return () => { active = false; window.clearInterval(timer); window.removeEventListener('focus', refreshVisible); document.removeEventListener('visibilitychange', refreshVisible); };
@@ -148,7 +148,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
     if(!catalogueActivated)return;
     let alive=true,inFlight=false,lastStarted=0;
     const refresh=async()=>{
-      if(!alive||inFlight||!nearViewRef.current||Date.now()-lastStarted<60000)return;
+      if(!alive||inFlight||!nearViewRef.current||Date.now()-lastStarted<180000)return;
       inFlight=true;lastStarted=Date.now();
       try{
         const {data,error}=await requireSupabase().from('ksol_presentations')
@@ -161,7 +161,7 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
     };
     const visibleRefresh=()=>{if(document.visibilityState==='visible')void refresh();};
     void refresh();
-    const timer=window.setInterval(visibleRefresh,60000);
+    const timer=window.setInterval(visibleRefresh,180000);
     window.addEventListener('focus',visibleRefresh);
     document.addEventListener('visibilitychange',visibleRefresh);
     return()=>{alive=false;window.clearInterval(timer);window.removeEventListener('focus',visibleRefresh);document.removeEventListener('visibilitychange',visibleRefresh);};
@@ -341,34 +341,24 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
     return () => { active = false; };
   }, [refreshKey, language]);
 
-  // Subscribe to Admin changes so publish, unpublish, edit and delete appear automatically.
+  // Public notices revalidate only while visible, without a persistent socket.
+  // Scheduled start/expiry boundaries are still handled separately below.
   useEffect(() => {
-    try {
-      const client = requireSupabase();
-      const channel = client
-        .channel('homepage-site-notices-live')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'site_notices' }, () => {
-          setRefreshKey((key) => key + 1);
-        })
-        .subscribe();
-      let lastRefresh=Date.now();
-      const refreshWhenVisible = () => {
-        if (document.visibilityState === 'visible' && Date.now()-lastRefresh>=60000) {
-          lastRefresh=Date.now(); setRefreshKey((key) => key + 1);
-        }
-      };
-      const noticeTimer = window.setInterval(refreshWhenVisible, 60000);
-      window.addEventListener('focus', refreshWhenVisible);
-      document.addEventListener('visibilitychange', refreshWhenVisible);
-      return () => {
-        window.clearInterval(noticeTimer);
-        window.removeEventListener('focus', refreshWhenVisible);
-        document.removeEventListener('visibilitychange', refreshWhenVisible);
-        void client.removeChannel(channel);
-      };
-    } catch {
-      return;
-    }
+    const interval=120000;
+    let lastRefresh=Date.now();
+    const refreshWhenVisible=()=>{
+      if(document.visibilityState==='visible'&&Date.now()-lastRefresh>=interval){
+        lastRefresh=Date.now();setRefreshKey(key=>key+1);
+      }
+    };
+    const noticeTimer=window.setInterval(refreshWhenVisible,interval);
+    window.addEventListener('focus',refreshWhenVisible);
+    document.addEventListener('visibilitychange',refreshWhenVisible);
+    return()=>{
+      window.clearInterval(noticeTimer);
+      window.removeEventListener('focus',refreshWhenVisible);
+      document.removeEventListener('visibilitychange',refreshWhenVisible);
+    };
   }, []);
 
   // Refresh exactly when a scheduled announcement starts or expires.
