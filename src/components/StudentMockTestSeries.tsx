@@ -1,11 +1,11 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {Layers3,PlayCircle,RefreshCw,ClipboardList} from 'lucide-react';
 import {requireSupabase} from '../lib/supabase';
-import {getMyTestAttempts,getPublishedTests,type TestAttempt,type PublishedTest} from '../services/testService';
+import {getMyTestAttempts,getPublishedTestSummaries,type TestAttempt,type PublishedTestSummary} from '../services/testService';
 const safeText=(value:unknown):string=>typeof value==='string'?value:'';
 type Series={id:string;title:{hi?:string;en?:string};description:{hi?:string;en?:string};class_level:string;subject:string;test_ids:string[];updated_at:string};
 export const StudentMockTestSeries:React.FC<{classLevel?:string}> = ({classLevel})=>{
- const [rows,setRows]=useState<Series[]>([]),[attempts,setAttempts]=useState<TestAttempt[]>([]),[tests,setTests]=useState<PublishedTest[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
+ const [rows,setRows]=useState<Series[]>([]),[attempts,setAttempts]=useState<TestAttempt[]>([]),[tests,setTests]=useState<PublishedTestSummary[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
  // A class switch, refresh or unmount invalidates older asynchronous responses.
  const requestId=useRef(0);
  // Keep previous-class attempts and catalogue out of render until the new class loads.
@@ -15,7 +15,7 @@ export const StudentMockTestSeries:React.FC<{classLevel?:string}> = ({classLevel
   if(!classLevel){setRows([]);setAttempts([]);setTests([]);setError('');setLoading(false);return;}
   setLoading(true);setError('');setLoadedClass(undefined);setRows([]);setAttempts([]);setTests([]);
   try{
-   const [seriesResult,history,publishedTests]=await Promise.all([requireSupabase().from('mock_test_series').select('id,title,description,class_level,subject,test_ids,updated_at').eq('class_level',classLevel).eq('is_published',true).order('updated_at',{ascending:false}),getMyTestAttempts(),getPublishedTests(classLevel)]);
+   const [seriesResult,history,publishedTests]=await Promise.all([requireSupabase().from('mock_test_series').select('id,title,description,class_level,subject,test_ids,updated_at').eq('class_level',classLevel).eq('is_published',true).order('updated_at',{ascending:false}),getMyTestAttempts(),getPublishedTestSummaries(classLevel)]);
    if(current!==requestId.current)return;
    if(seriesResult.error)throw seriesResult.error;
    const seenSeriesIds=new Set<string>();
