@@ -471,6 +471,17 @@ try {
   await draftToolbar.getByRole('button', { name: 'Themes' }).click();
   await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Forest Green' }).click();
   await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached', timeout: 15000 });
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
+  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'KSOL Metallic Navy 3D', exact: true }).click();
+  const metallicTheme = draftFrame.locator('style[data-studio-theme="metallic"]');
+  await metallicTheme.waitFor({ state: 'attached', timeout: 15000 });
+  assert.match(await metallicTheme.textContent(), /linear-gradient/);
+  assert.match(await metallicTheme.textContent(), /#102d54/i);
+  assert.equal(await draftFrame.locator('main h1').first().textContent(), 'Class 10 Sample Lesson', 'Theme selection must not alter page content.');
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
+  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Forest Green' }).click();
+  await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached', timeout: 15000 });
+  console.log('PASS: Metallic 3D theme is a theme-only preset; page content remains unchanged');
   console.log('PASS: Theme presets apply to custom page Preview only');
   await draftToolbar.getByRole('button', { name: 'Themes' }).click();
   const customPalettePanel = page.getByTestId('studio-custom-palette');

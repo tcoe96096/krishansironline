@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlignLeft, BarChart3, BookOpen, ChevronDown, ChevronUp, Columns2, Copy, Download, HelpCircle, Image as ImageIcon, Megaphone, Minus, MousePointerClick, MoveVertical, Palette, Plus, Quote, Search, Settings2, Square, Trash2, Type, Video, Move, MoveDiagonal2, ListTree, GripVertical } from 'lucide-react';
-import { STUDIO_BULK_GROUPS, STUDIO_SHARED_GROUPS, studioBulkTargets, renderStudioBulkRules, installStudioGlobalColours, safeStudioColourReplacements, type StudioColourReplacement, renderStudioMultiRules, studioMultiEligible, type StudioMultiRules, type StudioBulkGroup, type StudioBulkStyle, type StudioBulkRules, STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
+import { STUDIO_BULK_GROUPS, STUDIO_SHARED_GROUPS, studioBulkTargets, renderStudioBulkRules, installStudioGlobalColours, safeStudioColourReplacements, type StudioColourReplacement, renderStudioMultiRules, studioMultiEligible, type StudioMultiRules, type StudioBulkGroup, type StudioBulkStyle, type StudioBulkRules, STUDIO_THEMES, STUDIO_FONT_FAMILIES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, studioPresetThemeCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioDevice, type StudioResponsiveRule, type StudioResponsiveLayout, type StudioMediaLayout, type StudioColourPalette, safeStudioMediaUrl, studioYouTubeEmbed, type StudioDraftPage, type StudioTheme, type StudioTypography } from '../visual-editor/studioBuilder';
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -621,12 +621,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const themeStyle = doc.createElement('style');
     themeStyle.setAttribute('data-studio-theme', effectivePalette ? (customPalette ? 'custom' : 'global') : themeName);
     // Predefined palettes only, and entirely inside the temporary Preview iframe.
-    themeStyle.textContent = effectivePalette ? studioCustomPaletteCss(effectivePalette) :
-      'body{--studio-primary:' + preset.primary + ';--studio-accent:' + preset.accent + ';}' +
-      'main h1,main h2,main h3,main a{color:var(--studio-primary)!important;}' +
-      'main button:not([data-visual-editor-ui]),main [data-builder-component-id="button"]{background-color:var(--studio-primary)!important;}' +
-      'main section[data-builder-component-id],main article[data-builder-component-id]{border-color:var(--studio-accent)!important;}' +
-      'main blockquote,main details{border-left-color:var(--studio-accent)!important;}';
+    themeStyle.textContent = effectivePalette ? studioCustomPaletteCss(effectivePalette) : studioPresetThemeCss(themeName);
     doc.head.appendChild(themeStyle);
     return () => { themeStyle.remove(); };
   }, [ready, themeName, pageId, srcDoc, effectivePalette?.primary, effectivePalette?.accent, effectivePalette?.surface, !!customPalette]);

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { renderStudioBulkRules, installStudioGlobalColours, renderStudioMultiRules, type StudioMultiRules, type StudioBulkRules, STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
+import { renderStudioBulkRules, installStudioGlobalColours, renderStudioMultiRules, type StudioMultiRules, type StudioBulkRules, STUDIO_THEMES, applyStudioTypography, safeStudioPalette, studioCustomPaletteCss, studioPresetThemeCss, renderStructuredStudioBlock, applyStudioMediaLayout, attachStudioResponsiveLayout, findStudioContainerSlot, applyStudioComponentDesign, type StudioComponentDesign, type StudioResponsiveLayout, type StudioMediaLayout, parseStudioPages, safeStudioMediaUrl, studioYouTubeEmbed, type StudioTheme, type StudioTypography } from './studioBuilder';
 import { getVisualEditorPage } from './registry';
 import { ensureStudioEffectsStyles, applyStudioEffects, type StudioEffect } from './effects';
 import type { WebsiteConfig } from '../services/siteConfigService';
@@ -190,9 +190,7 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
     const theme = STUDIO_THEMES[name];
     const style = doc.createElement('style');
     style.setAttribute('data-published-studio-theme', name);
-    style.textContent = 'main{--studio-primary:' + theme.primary + ';--studio-accent:' + theme.accent + ';}' +
-      'main h1,main h2,main h3{color:var(--studio-primary)!important;}' +
-      'main [data-builder-component-id]{border-color:var(--studio-accent)!important;}';
+    style.textContent = studioPresetThemeCss(name);
     doc.head.appendChild(style);
   }
   for (const item of Object.values(visual.pages?.[pageId] || {})) {

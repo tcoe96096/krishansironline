@@ -1,5 +1,5 @@
 export type StudioTemplate = 'blank' | 'landing' | 'course' | 'article' | 'resources' | 'examguide' | 'noticeboard' | 'faqpage';
-export type StudioTheme = 'original' | 'ocean' | 'forest' | 'sunset' | 'slate' | 'ruby' | 'indigo' | 'gold' | 'teal';
+export type StudioTheme = 'original' | 'ocean' | 'forest' | 'sunset' | 'slate' | 'ruby' | 'indigo' | 'gold' | 'teal' | 'metallic';
 
 export type StudioDraftPage = {
   id: string;
@@ -10,7 +10,7 @@ export type StudioDraftPage = {
   createdAt: string;
 };
 
-export const STUDIO_THEMES: Record<StudioTheme, { label: string; primary: string; accent: string; surface: string }> = {
+export const STUDIO_THEMES: Record<StudioTheme, { label: string; primary: string; accent: string; surface: string; variant?: 'metallic-3d' }> = {
   original: { label: 'Current KSOL – Purple Orange', primary: '#4c117e', accent: '#c44708', surface: '#f8f5fc' },
   ocean: { label: 'Ocean Blue', primary: '#155eaa', accent: '#0891b2', surface: '#eff8ff' },
   forest: { label: 'Forest Green', primary: '#166534', accent: '#65a30d', surface: '#f0fdf4' },
@@ -20,7 +20,33 @@ export const STUDIO_THEMES: Record<StudioTheme, { label: string; primary: string
   indigo: { label: 'Royal Indigo', primary: '#3730a3', accent: '#7c3aed', surface: '#eef2ff' },
   gold: { label: 'Academic Gold', primary: '#854d0e', accent: '#b45309', surface: '#fffbeb' },
   teal: { label: 'Emerald Teal', primary: '#115e59', accent: '#0f766e', surface: '#f0fdfa' },
+  metallic: { label: 'KSOL Metallic Navy 3D', primary: '#102d54', accent: '#195ca5', surface: '#edf3fa', variant: 'metallic-3d' },
 };
+
+/** Theme-only styling shared by the Visual Editor Preview and published pages. */
+export function studioPresetThemeCss(name: StudioTheme): string {
+  const theme = STUDIO_THEMES[name];
+  const variables = 'body{--studio-primary:' + theme.primary + ';--studio-accent:' + theme.accent + ';--studio-surface:' + theme.surface + ';}';
+  if (theme.variant === 'metallic-3d') {
+    return variables +
+      'main{background-color:var(--studio-surface)!important;color:#102d54;}' +
+      'main h1,main h2,main h3,main a{color:var(--studio-primary)!important;}' +
+      'main button:not([data-visual-editor-ui]),main [data-builder-component-id="button"]{' +
+        'background:linear-gradient(180deg,#70a7da 0%,#3478b9 45%,#195ca5 50%,#2866a6 100%)!important;' +
+        'border:1px solid #427fb6!important;border-radius:6px!important;color:#fff!important;' +
+        'box-shadow:0 3px 0 #103b70,0 4px 6px rgba(16,45,84,.22),inset 0 1px 1px rgba(255,255,255,.6)!important;}' +
+      'main section[data-builder-component-id],main article[data-builder-component-id],main blockquote,main details{' +
+        'border-color:var(--studio-accent)!important;border-radius:8px!important;' +
+        'box-shadow:0 3px 8px rgba(16,45,84,.12),inset 0 1px 1px rgba(255,255,255,.72)!important;}' +
+      'main blockquote,main details{border-left-color:var(--studio-accent)!important;}' +
+      'main table th{background:linear-gradient(180deg,#35669a,#173e70)!important;color:#fff!important;}';
+  }
+  return variables +
+    'main h1,main h2,main h3,main a{color:var(--studio-primary)!important;}' +
+    'main button:not([data-visual-editor-ui]),main [data-builder-component-id="button"]{background-color:var(--studio-primary)!important;}' +
+    'main section[data-builder-component-id],main article[data-builder-component-id]{border-color:var(--studio-accent)!important;}' +
+    'main blockquote,main details{border-left-color:var(--studio-accent)!important;}';
+}
 
 export type StudioColourPalette = { primary: string; accent: string; surface: string };
 export function safeStudioPalette(value: unknown): StudioColourPalette | null {
