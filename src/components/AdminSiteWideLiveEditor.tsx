@@ -10,13 +10,14 @@ import { getActiveWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteCon
 type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps' | 'list' | 'table' | 'progress' | 'featuregrid' | 'resource' | 'container';
 type Media = { name: string; altText?: string; path: string; type: 'image' | 'video'; url: string };
 type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; parentContainerId?: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; design?: StudioComponentDesign; effects?: StudioEffect };
-type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; marginLeft: number; padding: number; borderRadius: number; width: number; height: number; minWidth: number; maxWidth: number; minHeight: number; maxHeight: number; effects?: StudioEffect };
+type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; marginLeft: number; padding: number; borderRadius: number; width: number; height: number; minWidth: number; maxWidth: number; minHeight: number; maxHeight: number; moveX: number; moveY: number; hidden?: boolean; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
 type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[]; bulkRules?: Record<string, StudioBulkRules>; sharedBulkRules?: StudioBulkRules; multiRules?: Record<string,StudioMultiRules>; globalColourReplacements?: StudioColourReplacement[] };
 type Selected = { tag: string; text: string; selector: string; width: number; height: number; textEditable: boolean };
 type ExplorerItem = { selector: string; tag: string; label: string; readOnly: boolean; parent: string | null; depth: number; hasChildren: boolean };
+type VisualDeleteSnapshot = { selector: string; previous?: Override; display: string; displayPriority: string };
 
-const defaults: StyleDraft = { color: '#18263b', backgroundColor: 'original', fontSize: 16, fontWeight: '400', textAlign: 'left', marginTop: 0, marginBottom: 0, marginLeft: 0, padding: 0, borderRadius: 0, width: 0, height: 0, minWidth: 0, maxWidth: 0, minHeight: 0, maxHeight: 0, effects: DEFAULT_STUDIO_EFFECT };
+const defaults: StyleDraft = { color: '#18263b', backgroundColor: 'original', fontSize: 16, fontWeight: '400', textAlign: 'left', marginTop: 0, marginBottom: 0, marginLeft: 0, padding: 0, borderRadius: 0, width: 0, height: 0, minWidth: 0, maxWidth: 0, minHeight: 0, maxHeight: 0, moveX: 0, moveY: 0, hidden: false, effects: DEFAULT_STUDIO_EFFECT };
 const applyElementSizing = (element: HTMLElement, sizing: Pick<StyleDraft, 'width' | 'height' | 'minWidth' | 'maxWidth' | 'minHeight' | 'maxHeight'>) => {
   const values = { width: sizing.width, height: sizing.height, minWidth: sizing.minWidth, maxWidth: sizing.maxWidth, minHeight: sizing.minHeight, maxHeight: sizing.maxHeight };
   const hasSizing = Object.values(values).some(value => Number.isFinite(value) && value > 0);
@@ -95,6 +96,55 @@ const hex = (value: string, fallback: string) => {
   return '#' + match.slice(1, 4).map(part => Number(part).toString(16).padStart(2, '0')).join('');
 };
 
+const isVisualCanvasTarget = (node: HTMLElement) =>
+  studioMultiEligible(node) &&
+  !['BUTTON','A','LABEL','MAIN','HEADER','FOOTER','NAV'].includes(node.tagName) &&
+  !node.closest('form,input,textarea,select,[role=button],[data-visual-editor-protected],[data-visual-editor-ui]') &&
+  !node.querySelector('button,a,input,textarea,select,form,[role=button],[data-visual-editor-protected]');
+
+const studioMoveBase = new WeakMap<HTMLElement, { inline: string; x: string; y: string; z?: string }>();
+const applyStudioMove = (element: HTMLElement, moveX: number, moveY: number) => {
+  let base = studioMoveBase.get(element);
+  if (!base) {
+    const computed = element.ownerDocument.defaultView?.getComputedStyle(element).getPropertyValue('translate') || 'none';
+    const values = computed === 'none' ? [] : (computed.match(/calc\([^)]*\)|[^\s]+/g) || []);
+    base = { inline: element.style.getPropertyValue('translate'), x: values[0] || '0px', y: values[1] || '0px', z: values[2] };
+    studioMoveBase.set(element, base);
+  }
+  if (!moveX && !moveY) {
+    if (base.inline) element.style.setProperty('translate', base.inline);
+    else element.style.removeProperty('translate');
+    return;
+  }
+  element.style.setProperty('translate', `calc(${base.x} + ${moveX}px) calc(${base.y} + ${moveY}px)${base.z ? ` ${base.z}` : ''}`);
+};
+
+const studioDisplayBase = new WeakMap<HTMLElement, { value: string; priority: string }>();
+const applyStudioVisibility = (element: HTMLElement, hidden: boolean) => {
+  let base = studioDisplayBase.get(element);
+  if (!base) {
+    base = { value: element.style.getPropertyValue('display'), priority: element.style.getPropertyPriority('display') };
+    studioDisplayBase.set(element, base);
+  }
+  if (hidden) element.style.setProperty('display', 'none', 'important');
+  else if (base.value) element.style.setProperty('display', base.value, base.priority);
+  else element.style.removeProperty('display');
+};
+
+const visualStyleFromElement = (element: HTMLElement, existing?: Override): StyleDraft => {
+  if (existing?.style) return { ...defaults, ...existing.style };
+  const computed = element.ownerDocument.defaultView?.getComputedStyle(element);
+  return {
+    ...defaults,
+    color: hex(computed?.color || '', '#18263b'), backgroundColor: 'original',
+    fontSize: Number.parseFloat(computed?.fontSize || '') || 16, fontWeight: computed?.fontWeight || '400',
+    textAlign: (['left','center','right','justify'].includes(computed?.textAlign || '') ? computed?.textAlign : 'left') as StyleDraft['textAlign'],
+    marginTop: Number.parseFloat(computed?.marginTop || '') || 0, marginBottom: Number.parseFloat(computed?.marginBottom || '') || 0,
+    marginLeft: Number.parseFloat(computed?.marginLeft || '') || 0, padding: Number.parseFloat(computed?.paddingTop || '') || 0,
+    borderRadius: Number.parseFloat(computed?.borderRadius || '') || 0,
+  };
+};
+
 export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; pageId: string; pageLabel: string; mobile?: boolean; tablet?: boolean; fullScreen?: boolean; onExitFullScreen?: () => void; designOnly?: boolean; onDraftSaved?: (draftId: string) => void; onUnsavedChange?: (dirty: boolean) => void }> = ({ src, srcDoc, pageId, pageLabel, mobile = false, tablet = false, fullScreen = false, onExitFullScreen, designOnly = false, onDraftSaved, onUnsavedChange }) => {
   const { user, isAdmin } = useAuth();
   const iframe = useRef<HTMLIFrameElement>(null);
@@ -103,6 +153,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const originalOutlineRef = useRef('');
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState<Selected | null>(null);
+  const selectedRef = useRef(selected); selectedRef.current = selected;
   const [style, setStyle] = useState<StyleDraft>(defaults);
   const styleRef = useRef(style); styleRef.current = style;
   const [backgroundSwatch, setBackgroundSwatch] = useState('#ffffff');
@@ -121,6 +172,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const selectionBaseline = useRef('');
   type ElementEdit = { text: string; style: StyleDraft };
   const [elementHistory, setElementHistory] = useState<Record<string, { undo: ElementEdit[]; redo: ElementEdit[] }>>({});
+  const [visualDeleteUndo, setVisualDeleteUndo] = useState<VisualDeleteSnapshot[][]>([]);
   const initialBackground = useRef<Record<string, { value: string; priority: string }>>({});
   const originalTypography = useRef(new WeakMap<HTMLElement, Record<string, string>>());
   const renderTypography = (element: HTMLElement, typography: StudioTypography) => {
@@ -144,6 +196,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const replaceComponentsRef = useRef<(next: Added[], message: string) => void>(() => {});
   const insertComponentRef = useRef<(kind: Kind, target?: HTMLElement) => void>(() => {});
   const deleteComponentRef = useRef<(id: string) => void>(() => {});
+  const deleteVisualElementRef = useRef<(element: HTMLElement) => void>(() => {});
+  const writeVisualOverrideRef = useRef<(element: HTMLElement, patch: Partial<StyleDraft>) => void>(() => {});
   const createFrameRef = useRef<(parent: HTMLElement, width: number, height: number) => void>(() => {});
   const markDirty = () => { revisionRef.current += 1; setDirtyRevision(revisionRef.current); };
   const dirty = dirtyRevision !== savedRevision;
@@ -204,6 +258,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [bulkOpen,setBulkOpen] = useState(false);
   const [multiMode,setMultiMode]=useState(false);
   const [multiSelectors,setMultiSelectors]=useState<string[]>([]);
+  const multiSelectorsRef = useRef(multiSelectors); multiSelectorsRef.current = multiSelectors;
   const [rectangleMode,setRectangleMode]=useState(false);
   const rectangleRef=useRef(false);rectangleRef.current=rectangleMode;
   const [findColour,setFindColour]=useState('#1d4ed8');
@@ -658,6 +713,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       element.style.padding = s.padding + 'px'; element.style.borderRadius = s.borderRadius + 'px';
       element.style.marginLeft = s.marginLeft + 'px';
       applyElementSizing(element, s);
+      applyStudioMove(element, s.moveX || 0, s.moveY || 0);
+      applyStudioVisibility(element, !!s.hidden);
       applyStudioEffects(element, s.effects);
     });
     // Reconcile editor-owned nodes only, leaving original website markup intact.
@@ -689,7 +746,56 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       overlay.style.left = rect.left + 'px'; overlay.style.top = rect.top + 'px';
       overlay.style.width = Math.max(1, rect.width) + 'px'; overlay.style.height = Math.max(1, rect.height) + 'px';
     };
+    let suppressNextClick = false;
+    const moveSelectedDown = (event: PointerEvent) => {
+      if (!designOnly || canvasToolRef.current !== 'move' || event.button !== 0) return;
+      const clicked = event.target as HTMLElement | null;
+      if (!clicked || typeof clicked.closest !== 'function' || clicked.closest('[data-visual-editor-ui]')) return;
+      const selectors = multiSelectorsRef.current;
+      let nodes: HTMLElement[] = [];
+      if (selectors.length) {
+        const selectedNodes = selectors.map(selector => doc.querySelector<HTMLElement>(selector)).filter((node): node is HTMLElement => !!node && isVisualCanvasTarget(node));
+        if (!selectedNodes.some(node => node === clicked || node.contains(clicked))) return;
+        nodes = selectedNodes;
+      } else {
+        const activeTarget = targetRef.current;
+        if (!activeTarget || !(activeTarget === clicked || activeTarget.contains(clicked))) return;
+        if (!isVisualCanvasTarget(activeTarget)) { setNotice('Only static visual sections can be moved; functional controls stay fixed.'); return; }
+        nodes = [activeTarget];
+      }
+      if (!nodes.length) return;
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
+      const startX = event.clientX, startY = event.clientY;
+      const starts = nodes.map(element => {
+        const selector = selectorFor(element);
+        const existing = pendingOverrides.current[selector] || currentDraft.current.pages[pageId]?.[selector];
+        const selectedNow = selectedRef.current?.selector === selector ? styleRef.current : existing?.style;
+        return { element, selector, x: selectedNow?.moveX || 0, y: selectedNow?.moveY || 0 };
+      });
+      let dx = 0, dy = 0, didMove = false;
+      const move = (pointer: PointerEvent) => {
+        dx = pointer.clientX - startX; dy = pointer.clientY - startY;
+        if (Math.abs(dx) + Math.abs(dy) > 2) didMove = true;
+        starts.forEach(item => applyStudioMove(item.element, item.x + dx, item.y + dy));
+        draw(); pointer.preventDefault();
+      };
+      const finish = () => {
+        view.removeEventListener('pointermove', move); view.removeEventListener('pointerup', finish); view.removeEventListener('pointercancel', finish);
+        if (!didMove) return;
+        suppressNextClick = true; view.setTimeout(() => { suppressNextClick = false; }, 0);
+        if (starts.length === 1 && selectedRef.current?.selector === starts[0].selector) {
+          setStyle(current => ({ ...current, moveX: starts[0].x + dx, moveY: starts[0].y + dy }));
+        } else {
+          starts.forEach(item => writeVisualOverrideRef.current(item.element, { moveX: item.x + dx, moveY: item.y + dy }));
+          markDirty();
+        }
+        setNotice(starts.length === 1 ? 'Selected element moved and dropped in Preview. Save Cloud Draft to keep it.' : starts.length + ' selected elements moved together. Save Cloud Draft to keep the layout.');
+      };
+      view.addEventListener('pointermove', move); view.addEventListener('pointerup', finish); view.addEventListener('pointercancel', finish);
+    };
+
     const selectElement = (event: MouseEvent) => {
+      if (suppressNextClick) { suppressNextClick = false; event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); return; }
       const clicked = event.target as HTMLElement | null;
       if (!clicked || typeof clicked.closest !== 'function' || clicked.closest('[data-visual-editor-ui]')) return;
       if (canvasToolRef.current === 'frame') { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); return; }
@@ -702,12 +808,28 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       }
       if (canvasToolRef.current === 'delete') {
         event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
-        const owned = clicked.closest<HTMLElement>('[data-builder-component-id]');
-        if (owned?.dataset.builderComponentId) deleteComponentRef.current(owned.dataset.builderComponentId);
-        else setNotice('Original website elements and functional app controls are protected. Delete only Studio-owned components.');
+        if (designOnly) {
+          const candidate = clicked.closest<HTMLElement>('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,section,article,aside,figure,div');
+          if (candidate && isVisualCanvasTarget(candidate)) deleteVisualElementRef.current(candidate);
+          else setNotice('Only static visual elements can be hidden in Draft. Forms, buttons, links and functional controls are protected.');
+        } else {
+          const owned = clicked.closest<HTMLElement>('[data-builder-component-id]');
+          if (owned?.dataset.builderComponentId) deleteComponentRef.current(owned.dataset.builderComponentId);
+          else setNotice('Original website elements and functional app controls are protected. Delete only Studio-owned components.');
+        }
         return;
       }
-      if(rectangleRef.current&&!designOnly){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();return;}
+      if(rectangleRef.current){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();return;}
+      if (designOnly && multiRef.current && canvasToolRef.current !== 'move') {
+        const candidate = clicked.closest<HTMLElement>('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,section,article,aside,figure,div');
+        event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
+        if (!candidate || !isVisualCanvasTarget(candidate)) { setNotice('Area selection supports static visual elements only; functional controls are protected.'); return; }
+        const selector = selectorFor(candidate);
+        if (selector.length >= 1024 || !safeSelector(selector)) return;
+        setMultiSelectors(current => current.includes(selector) ? current.filter(value => value !== selector) : [...current, selector].slice(0,1000));
+        setNotice('Area selection: click static elements to add or remove them from the selection.');
+        return;
+      }
       if(!designOnly && (multiRef.current || event.ctrlKey || event.metaKey || event.shiftKey)){
         const candidate=clicked.closest<HTMLElement>('button,a,h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,label,section,article,header,footer,main,aside,nav,figure,div');
         event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
@@ -766,15 +888,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       const nextSelected: Selected = { tag: candidate.tagName.toLowerCase(), text: editable ? existing?.text ?? candidate.textContent ?? '' : '', selector, width: rect.width, height: rect.height, textEditable: editable };
       setSelected(nextSelected);
       setBackgroundSwatch(hex(computed.backgroundColor, '#ffffff'));
-      const nextStyle: StyleDraft = existing?.style ? { ...defaults, ...existing.style, marginLeft: existing.style.marginLeft ?? (Number.parseFloat(computed.marginLeft) || 0) } : {
-        ...defaults,
-        color: hex(computed.color, '#18263b'), backgroundColor: 'original',
-        fontSize: Number.parseFloat(computed.fontSize) || 16, fontWeight: computed.fontWeight,
-        textAlign: (['left','center','right','justify'].includes(computed.textAlign) ? computed.textAlign : 'left') as StyleDraft['textAlign'],
-        marginTop: Number.parseFloat(computed.marginTop) || 0, marginBottom: Number.parseFloat(computed.marginBottom) || 0, marginLeft: Number.parseFloat(computed.marginLeft) || 0,
-        padding: Number.parseFloat(computed.paddingTop) || 0, borderRadius: Number.parseFloat(computed.borderRadius) || 0,
-        effects: safeStudioEffect(existing?.style?.effects),
-      };
+      const nextStyle = visualStyleFromElement(candidate, existing);
       selectionBaseline.current = JSON.stringify({ text: nextSelected.text, style: nextStyle });
       setStyle(nextStyle);
       setInspectorOpen(true);
@@ -862,7 +976,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     let rectangle:HTMLDivElement|null=null, start:{x:number;y:number;append:boolean}|null=null;
     const clearRectangle=()=>{rectangle?.remove();rectangle=null;start=null;};
     const rectangleDown=(event:PointerEvent)=>{
-      if(designOnly||!rectangleRef.current||event.button!==0||!(event.target as Element|null)?.closest||(event.target as Element).closest('[data-visual-editor-ui]'))return;
+      const target = event.target as HTMLElement | null;
+      if(!rectangleRef.current||event.button!==0||!target?.closest||target.closest('[data-visual-editor-ui]'))return;
+      if(designOnly&&target.closest('button,a,input,textarea,select,[role=button],form,[data-visual-editor-protected]')){setNotice('Start Area Select on a neutral part of the page, not on a functional control.');return;}
       event.preventDefault();event.stopImmediatePropagation();
       if(targetRef.current)targetRef.current.style.outline=originalOutlineRef.current;
       targetRef.current=null;active=null;overlay?.remove();overlay=null;setSelected(null);setManagedComponentId(null);
@@ -880,20 +996,22 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       if(!start)return;const initial=start;clearRectangle();event.preventDefault();event.stopImmediatePropagation();
       const left=Math.min(initial.x,event.clientX),right=Math.max(initial.x,event.clientX),top=Math.min(initial.y,event.clientY),bottom=Math.max(initial.y,event.clientY);
       if(right-left<5||bottom-top<5)return;
-      const nodes=Array.from(doc.querySelectorAll<HTMLElement>('main *,header *,nav *,footer *')).filter(studioMultiEligible).filter(node=>{
+      const nodes=Array.from(doc.querySelectorAll<HTMLElement>('main *,header *,nav *,footer *')).filter(node=>designOnly?isVisualCanvasTarget(node):studioMultiEligible(node)).filter(node=>{
         const rect=node.getBoundingClientRect();return rect.width>0&&rect.height>0&&rect.left>=left&&rect.right<=right&&rect.top>=top&&rect.bottom<=bottom;
       });
       const set=new Set(nodes);
       const outer=nodes.filter(node=>{let parent=node.parentElement;while(parent){if(set.has(parent))return false;parent=parent.parentElement;}return true;});
       setMultiTargets(outer,initial.append);
+      if(designOnly){setMultiMode(true);setCanvasTool('select');setInspectorOpen(true);}
       setNotice('Rectangle selected '+Math.min(outer.length,1000)+' visible elements.');
     };
+    doc.addEventListener('pointerdown',moveSelectedDown,true);
     doc.addEventListener('pointerdown',frameDown,true);doc.addEventListener('pointermove',frameMove,true);doc.addEventListener('pointerup',frameUp,true);doc.addEventListener('pointercancel',clearFrame,true);
     doc.addEventListener('pointerdown',rectangleDown,true);doc.addEventListener('pointermove',rectangleMove,true);doc.addEventListener('pointerup',rectangleUp,true);doc.addEventListener('pointercancel',clearRectangle,true);
     doc.addEventListener('click', selectElement, true);
     view.addEventListener('scroll', draw, true); view.addEventListener('resize', draw);
     return () => {
-      clearFrame();doc.removeEventListener('pointerdown',frameDown,true);doc.removeEventListener('pointermove',frameMove,true);doc.removeEventListener('pointerup',frameUp,true);doc.removeEventListener('pointercancel',clearFrame,true);
+      clearFrame();doc.removeEventListener('pointerdown',moveSelectedDown,true);doc.removeEventListener('pointerdown',frameDown,true);doc.removeEventListener('pointermove',frameMove,true);doc.removeEventListener('pointerup',frameUp,true);doc.removeEventListener('pointercancel',clearFrame,true);
       clearRectangle();doc.removeEventListener('pointerdown',rectangleDown,true);doc.removeEventListener('pointermove',rectangleMove,true);doc.removeEventListener('pointerup',rectangleUp,true);doc.removeEventListener('pointercancel',clearRectangle,true);
       doc.removeEventListener('click', selectElement, true); view.removeEventListener('scroll', draw, true); view.removeEventListener('resize', draw);
       if (targetRef.current) targetRef.current.style.outline = originalOutlineRef.current;
@@ -915,6 +1033,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     element.style.marginBottom = style.marginBottom + 'px'; element.style.padding = style.padding + 'px';
     element.style.borderRadius = style.borderRadius + 'px'; element.style.marginLeft = style.marginLeft + 'px';
     applyElementSizing(element, style);
+    applyStudioMove(element, style.moveX || 0, style.moveY || 0);
+    applyStudioVisibility(element, !!style.hidden);
     ensureStudioEffectsStyles(element.ownerDocument);
     applyStudioEffects(element, style.effects);
     const rect = element.getBoundingClientRect();
@@ -1108,7 +1228,83 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setBatchIds(current => current.filter(value => value !== id)); setManagedComponentId(null);
   };
   deleteComponentRef.current = deleteComponent;
+  const writeVisualOverride = (element: HTMLElement, patch: Partial<StyleDraft>) => {
+    const selector = selectorFor(element);
+    if (!safeSelector(selector) || (designOnly && !isVisualCanvasTarget(element))) return;
+    const existing = pendingOverrides.current[selector] || currentDraft.current.pages[pageId]?.[selector];
+    const nextStyle = { ...visualStyleFromElement(element, existing), ...patch };
+    pendingOverrides.current[selector] = {
+      selector, text: existing?.text || '', textEditable: !!existing?.textEditable, style: nextStyle,
+    };
+    applyStudioMove(element, nextStyle.moveX || 0, nextStyle.moveY || 0);
+    applyStudioVisibility(element, !!nextStyle.hidden);
+  };
+  writeVisualOverrideRef.current = writeVisualOverride;
+
+  const deleteVisualTargets = (targets: HTMLElement[]) => {
+    const elements = Array.from(new Set(targets)).filter(isVisualCanvasTarget);
+    if (!elements.length) { setNotice('No safe static visual elements are selected. Functional controls cannot be deleted.'); return; }
+    const snapshots: VisualDeleteSnapshot[] = elements.map(element => {
+      const selector = selectorFor(element);
+      return {
+        selector,
+        previous: pendingOverrides.current[selector] || currentDraft.current.pages[pageId]?.[selector],
+        display: element.style.getPropertyValue('display'),
+        displayPriority: element.style.getPropertyPriority('display'),
+      };
+    });
+    setVisualDeleteUndo(current => [...current, snapshots].slice(-30));
+    elements.forEach(element => writeVisualOverride(element, { hidden: true }));
+    markDirty();
+    if (targetRef.current) targetRef.current.style.outline = originalOutlineRef.current;
+    targetRef.current = null; setSelected(null); setStyle(defaults);
+    setMultiSelectors([]); setMultiMode(false); setRectangleMode(false);
+    setManagedComponentId(null); setCanvasTool('select');
+    setNotice(elements.length === 1 ? 'Selected visual element hidden in Draft. Use Undo Delete to restore it.' : elements.length + ' visual elements hidden in Draft. Use Undo Delete to restore them.');
+  };
+
+  const deleteSelectedVisualElement = (element?: HTMLElement) => {
+    const target = element || targetRef.current;
+    if (!target || !isVisualCanvasTarget(target)) { setNotice('Select a static visual element first. Functional controls are protected.'); return; }
+    deleteVisualTargets([target]);
+  };
+  deleteVisualElementRef.current = element => deleteSelectedVisualElement(element);
+
+  const deleteSelectedVisualGroup = () => {
+    const doc = iframe.current?.contentDocument;
+    const elements = multiSelectors.map(selector => doc?.querySelector<HTMLElement>(selector)).filter((node): node is HTMLElement => !!node && isVisualCanvasTarget(node));
+    deleteVisualTargets(elements);
+  };
+
+  const undoVisualDelete = () => {
+    const snapshots = visualDeleteUndo[visualDeleteUndo.length - 1];
+    const doc = iframe.current?.contentDocument;
+    if (!snapshots || !doc) return;
+    snapshots.forEach(snapshot => {
+      const element = doc.querySelector<HTMLElement>(snapshot.selector);
+      if (!element) return;
+      if (snapshot.previous) {
+        pendingOverrides.current[snapshot.selector] = snapshot.previous;
+        applyStudioMove(element, snapshot.previous.style.moveX || 0, snapshot.previous.style.moveY || 0);
+        applyStudioVisibility(element, !!snapshot.previous.style.hidden);
+      } else {
+        delete pendingOverrides.current[snapshot.selector];
+        applyStudioMove(element, 0, 0);
+        if (snapshot.display) element.style.setProperty('display', snapshot.display, snapshot.displayPriority);
+        else element.style.removeProperty('display');
+      }
+    });
+    setVisualDeleteUndo(current => current.slice(0, -1));
+    markDirty();
+    setNotice('Last Draft deletion restored in Preview. Save Cloud Draft to keep the restored layout.');
+  };
+
   const deleteSelectedOwned = () => {
+    if (designOnly) {
+      if (multiSelectors.length) { deleteSelectedVisualGroup(); return; }
+      if (selected) { deleteSelectedVisualElement(); return; }
+      setNotice('Select a static visual element or use Area Select first.'); return;
+    }
     const ids = managedComponentId ? [managedComponentId] : batchIds;
     if (!ids.length) { setNotice(selected ? 'Original website elements are protected; only Studio-owned components can be deleted.' : 'Select a Studio component first.'); return; }
     const selectedItems = pageComponents.filter(item => ids.includes(item.id));
@@ -1513,7 +1709,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         if (key === 'f' && !designOnly) { setCanvasTool('frame'); setNotice('Frame tool active · drag on the Preview to draw a frame.'); return; }
         if (key === 't' && !designOnly) { setCanvasTool('text'); setNotice('Text tool active · click a safe section in Preview.'); return; }
         if (key === 'm' && !designOnly) { setCanvasTool('move'); setNotice('Move tool active · drag Studio-owned components within the same section.'); return; }
-        if (key === 'delete' || key === 'backspace') { if (managedComponentId || batchIds.length || selected) { event.preventDefault(); deleteSelectedOwned(); } return; }
+        if (key === 'delete' || key === 'backspace') { if (managedComponentId || batchIds.length || selected || multiSelectorsRef.current.length) { event.preventDefault(); deleteSelectedOwned(); } return; }
       }
       if (!(event.ctrlKey || event.metaKey)) return;
       if (key === 's') {
@@ -1546,8 +1742,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           <button type="button" aria-pressed={canvasTool==='select'} onClick={() => { setCanvasTool('select'); setNotice('Select tool active · click any editable element in Preview.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='select'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')}><MousePointerClick className="h-3.5 w-3.5"/>Select</button>
           <button type="button" title="Draw a static Frame in the Preview; protected pages save as draft-only design." aria-pressed={canvasTool==='frame'} onClick={() => { setCanvasTool(canvasTool==='frame'?'select':'frame'); setNotice(canvasTool==='frame'?'Select tool active.':'Frame tool active · drag on the Preview to draw a new layout frame.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='frame'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Square className="h-3.5 w-3.5"/>Frame</button>
           <button type="button" title="Insert static Text; protected pages cannot add functional controls." aria-pressed={canvasTool==='text'} onClick={() => { setCanvasTool(canvasTool==='text'?'select':'text'); setNotice(canvasTool==='text'?'Select tool active.':'Text tool active · click a safe section in Preview to insert a text block.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='text'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Type className="h-3.5 w-3.5"/>Text</button>
-          <button type="button" title="Move only Studio-owned Text and Frame components within the same section." aria-pressed={canvasTool==='move'} onClick={() => { setCanvasTool(canvasTool==='move'?'select':'move'); setNotice(canvasTool==='move'?'Select tool active.':'Move tool active · drag Studio-owned components to reorder within the same section.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='move'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Move className="h-3.5 w-3.5"/>Move</button>
-          <button type="button" title="Delete only Studio-owned Text and Frame components; original app controls stay protected." aria-pressed={canvasTool==='delete'} onClick={() => { if (managedComponentId || batchItems.length || selected) deleteSelectedOwned(); else { setCanvasTool(canvasTool==='delete'?'select':'delete'); setNotice(canvasTool==='delete'?'Select tool active.':'Delete mode active · click a Studio-owned component to remove it.'); } }} className={'inline-flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-2.5 text-xs font-bold '+(canvasTool==='delete'?'bg-rose-700 text-white':'bg-rose-50 text-rose-700')+' disabled:opacity-40'}><Trash2 className="h-3.5 w-3.5"/>Delete</button>
+          <button type="button" title={designOnly ? 'Drag the selected static element or selected area and drop it in a new position in the Draft.' : 'Move Studio-owned components within the same section.'} aria-pressed={canvasTool==='move'} onClick={() => { const next = canvasTool==='move'?'select':'move'; setCanvasTool(next); if(designOnly){setRectangleMode(false);setNotice(next==='move'?'Move tool active · drag the selected static element or selected area, then release to drop.':'Select tool active.');} else setNotice(next==='move'?'Move tool active · drag Studio-owned components to reorder within the same section.':'Select tool active.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='move'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Move className="h-3.5 w-3.5"/>Move</button>
+          {designOnly && <button type="button" data-testid="studio-area-select" aria-pressed={rectangleMode} title="Drag a rectangle over static page elements to select an area." onClick={() => { const next=!rectangleMode; setRectangleMode(next); setMultiMode(next); if(!next)setMultiSelectors([]); setCanvasTool('select'); setNotice(next?'Area Select active · drag a rectangle around the static elements you want to select.':'Area selection cleared.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(rectangleMode?'bg-teal-700 text-white':'bg-teal-50 text-teal-800')}><Square className="h-3.5 w-3.5"/>Area Select</button>}
+          <button type="button" title={designOnly ? 'Hide the selected static element or selected area in this Draft; Undo Delete restores it.' : 'Delete only Studio-owned components; original app controls stay protected.'} aria-pressed={canvasTool==='delete'} onClick={() => { if (designOnly && multiSelectors.length) deleteSelectedVisualGroup(); else if (designOnly && selected) deleteSelectedVisualElement(); else if (managedComponentId || batchItems.length) deleteSelectedOwned(); else { setCanvasTool(canvasTool==='delete'?'select':'delete'); setNotice(canvasTool==='delete'?'Select tool active.':designOnly?'Delete mode active · click a static visual element to hide it in Draft.':'Delete mode active · click a Studio-owned component to remove it.'); } }} className={'inline-flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-2.5 text-xs font-bold '+(canvasTool==='delete'?'bg-rose-700 text-white':'bg-rose-50 text-rose-700')+' disabled:opacity-40'}><Trash2 className="h-3.5 w-3.5"/>Delete</button>
           <button type="button" aria-expanded={bulkOpen} onClick={()=>{if(bulkOpen){setMultiMode(false);setMultiSelectors([]);}setBulkOpen(v=>!v);setComponentsOpen(false);setMediaOpen(false);setThemesOpen(false);setSmartToolsOpen(false);setExplorerOpen(false);}} className="rounded-lg bg-teal-700 px-3 py-2.5 text-xs font-bold text-white">Bulk Design</button>
           <button type="button" aria-expanded={componentsOpen} onClick={() => { setComponentsOpen(value => !value); setMediaOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className="inline-flex items-center gap-1 rounded-lg bg-sky-900 px-3 py-2.5 text-xs font-bold text-white"><Plus className="h-3.5 w-3.5"/>Components <span className="rounded bg-white/15 px-1">{palette.length}</span></button>
           <button type="button" onClick={() => { setMediaOpen(value => !value); setComponentsOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold ' + (mediaOpen ? 'bg-violet-100 text-violet-900' : 'bg-slate-100 text-slate-700')}><ImageIcon className="h-3.5 w-3.5"/>Media</button>
@@ -1555,9 +1752,15 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           <button type="button" aria-expanded={explorerOpen} onClick={() => { setExplorerOpen(value => !value); setComponentsOpen(false); setMediaOpen(false); setThemesOpen(false); setSmartToolsOpen(false); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold ' + (explorerOpen ? 'bg-sky-100 text-sky-900' : 'bg-slate-100 text-slate-700')}><ListTree className="h-3.5 w-3.5"/>Element Explorer</button>
           <button type="button" onClick={() => { setThemesOpen(value => !value); setComponentsOpen(false); setMediaOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} aria-expanded={themesOpen} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold ' + (themesOpen ? 'bg-orange-100 text-orange-900' : 'bg-slate-100 text-slate-700')}><Palette className="h-3.5 w-3.5"/>Themes</button>
           <button type="button" onClick={() => { setSmartToolsOpen(v => !v); setThemesOpen(false); setMediaOpen(false); setComponentsOpen(false); setExplorerOpen(false); setInspectorOpen(true); }} aria-expanded={smartToolsOpen} className={'rounded-lg px-3 py-2.5 text-xs font-bold ' + (smartToolsOpen ? 'bg-violet-100 text-violet-900' : 'bg-slate-100 text-slate-700')}>✨ Smart Tools</button>
+          {designOnly && <button type="button" data-testid="studio-undo-visual-delete" disabled={!visualDeleteUndo.length} onClick={undoVisualDelete} className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-2 text-[10px] font-bold text-amber-900 disabled:opacity-40">Undo Delete</button>}
           <button type="button" aria-label="Undo added component" title="Undo added component" disabled={!(componentUndo[pageId] || []).length} onClick={undoComponents} className="rounded-lg border px-2 py-2 text-slate-700 disabled:opacity-40">↶</button>
           <button type="button" aria-label="Redo added component" title="Redo added component" disabled={!(componentRedo[pageId] || []).length} onClick={redoComponents} className="rounded-lg border px-2 py-2 text-slate-700 disabled:opacity-40">↷</button>
         </div>
+        {designOnly && multiMode && <section data-testid="studio-safe-area-selection" className="rounded-xl border border-teal-200 bg-teal-50 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-xs font-extrabold text-teal-900">Area Selection · {multiSelectors.length} selected</strong><button type="button" onClick={() => {setMultiSelectors([]);setMultiMode(false);setRectangleMode(false);}} className="rounded border border-teal-200 bg-white px-2 py-1 text-[10px]">Clear selection</button></div>
+          <p className="mt-1 text-[10px] text-teal-900">Move selected elements together with Move & Drop. Delete hides only static visual elements in this Draft; functional controls remain protected.</p>
+          <div className="mt-2 flex gap-2"><button type="button" disabled={!multiSelectors.length} onClick={() => {setCanvasTool('move');setRectangleMode(false);setNotice('Move tool active · drag any selected item to move the selected area together.');}} className="flex-1 rounded-lg bg-gradient-to-b from-[#70a7da] to-[#195ca5] px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Move selected</button><button type="button" disabled={!multiSelectors.length} onClick={deleteSelectedVisualGroup} className="flex-1 rounded-lg bg-rose-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Delete selected</button></div>
+        </section>}
         {bulkOpen && <section data-testid="studio-bulk-design" className="min-w-0 space-y-2 rounded-xl border border-teal-200 bg-white p-2">
           <div className="flex items-center justify-between gap-2 border-b border-teal-100 pb-1"><strong className="text-xs text-teal-900">Quick Selection & Bulk Design</strong><button type="button" aria-label="Close Bulk Design" onClick={()=>{setBulkOpen(false);setMultiMode(false);setMultiSelectors([]);}}>×</button></div>
           {!designOnly&&<div className="flex gap-1"><button type="button" aria-pressed={!multiMode} onClick={()=>setMultiMode(false)} className="flex-1 rounded border p-2 text-xs">Quick groups</button><button type="button" aria-pressed={multiMode} onClick={()=>setMultiMode(true)} className="flex-1 rounded border p-2 text-xs">Multi-select</button></div>}
@@ -1893,6 +2096,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
               <code className="mt-1 block break-all text-[10px] text-slate-500">{selected.selector}</code>
               <button type="button" onClick={() => { if (navigator.clipboard) void navigator.clipboard.writeText(selected.selector).then(() => setNotice('Selector copied to clipboard.')).catch(() => setNotice('Clipboard access unavailable.')); }} className="mt-2 rounded border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-sky-800">Copy Selector</button>
             </div>
+            {designOnly && <p data-testid="protected-design-note" className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] font-semibold text-amber-900">Visual-only Draft: static elements can be moved or hidden and restored. Authentication, data, forms, buttons, links and functional actions are never deleted or changed.</p>}
             {designOnly && ['form','label','input','textarea','select'].includes(selected.tag) && <p data-testid="protected-design-note" className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] font-semibold text-amber-900">Visual-only design: form data, answers, credentials and actions cannot be edited. Changes on protected routes are not published to functional app pages.</p>}
             {selected.textEditable && !designOnly && /^(h[1-6]|p|li|span|strong|em)$/.test(selected.tag) && <button type="button" data-testid="studio-extract-static-text" onClick={extractSelectedStaticContent} className="w-full rounded-lg border border-violet-200 bg-violet-50 px-3 py-2.5 text-xs font-bold text-violet-900">Extract as Editable Component</button>}
             {selected.textEditable && <label className="block text-[10px] font-semibold text-slate-600">Text / Content<textarea rows={3} value={selected.text} onChange={event => setSelected(current => current ? { ...current, text: event.target.value } : current)} className="mt-1 w-full rounded-lg border p-2 text-xs"/></label>}
