@@ -870,7 +870,10 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                                     openGk={navigate(Destination.CURRENT)},
                                                     openResults={navigate(Destination.RESULTS)},
                                                     openNotifications={navigate(Destination.NOTIFICATIONS)},
-                                                    openSettings={navigate(Destination.SETTINGS)}
+                                                    openSettings={navigate(Destination.SETTINGS)},
+                                                    openVideos={navigate(Destination.VIDEOS)},
+                                                    openBooks={navigate(Destination.BOOKS)},
+                                                    openCompetitive={navigate(Destination.COMPETITIVE)}
                                                 )
                                                 DailyStudyActivity(activity,catalog,studyPages,{navigate(Destination.STUDY)},{focusedTestId=null;testFilter="all";navigate(Destination.TESTS)})
                                             }

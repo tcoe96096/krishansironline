@@ -42,7 +42,8 @@ internal fun StudentWorkspaceNavigation(selected:String,onSelect:(String)->Unit)
 }
 @Composable
 internal fun StudentWorkspaceQuickAccess(openStudy:()->Unit,openTests:()->Unit,openGk:()->Unit,
-    openResults:()->Unit,openNotifications:()->Unit,openSettings:()->Unit) {
+    openResults:()->Unit,openNotifications:()->Unit,openSettings:()->Unit,
+    openVideos:(()->Unit)?=null,openBooks:(()->Unit)?=null,openCompetitive:(()->Unit)?=null) {
     val items=listOf(
         ksolText("Study material","अध्ययन सामग्री") to openStudy,
         ksolText("Online tests","ऑनलाइन टेस्ट") to openTests,
@@ -50,6 +51,10 @@ internal fun StudentWorkspaceQuickAccess(openStudy:()->Unit,openTests:()->Unit,o
         ksolText("Scorecards","स्कोरकार्ड") to openResults,
         ksolText("Notifications","सूचनाएँ") to openNotifications,
         ksolText("Settings","सेटिंग्स") to openSettings
+    ) + listOfNotNull(
+        openVideos?.let { ksolText("Video classes","वीडियो कक्षाएँ") to it },
+        openBooks?.let { ksolText("Digital library","डिजिटल पुस्तकालय") to it },
+        openCompetitive?.let { ksolText("Competitive exams","प्रतियोगी परीक्षाएँ") to it }
     )
     Text(ksolText("Quick access","त्वरित पहुँच"),style=MaterialTheme.typography.titleMedium)
     BoxWithConstraints(Modifier.fillMaxWidth()){
