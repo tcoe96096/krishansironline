@@ -277,6 +277,121 @@ export const AdminDashboard: React.FC<Props> = ({ onBackToWebsite, demoMode = fa
 .ksol-admin-command .admin-metrics{background:linear-gradient(115deg,#102b51,#1d5593 58%,#153967);box-shadow:inset 0 1px 0 #6b9bd2,0 3px 8px #133c7022;color:white}
 .ksol-admin-command .admin-metrics > div{border-color:#ffffff30}
 @media(prefers-reduced-motion:reduce){.ksol-admin-command aside,.ksol-admin-command .admin-workspace{transition:none!important}}
+
+/* Global KSOL Metallic Navy 3D theme — scoped to the authenticated admin shell. */
+.ksol-admin-command{
+  --admin-navy:#102d54;
+  --admin-blue:#195ca5;
+  --admin-line:#b9cce2;
+  --admin-highlight:#70a7da;
+  --admin-surface:#edf3fa;
+  --admin-ink:#183553;
+  background:linear-gradient(135deg,#f2f6fc 0%,#e7eff8 55%,#edf3fa 100%)!important;
+  color:var(--admin-ink)!important;
+}
+.ksol-admin-command .admin-workspace{
+  background:linear-gradient(135deg,#edf3fa 0%,#e8f0f9 52%,#f4f7fc 100%)!important;
+  color:var(--admin-ink);
+}
+.ksol-admin-command > aside{
+  background:linear-gradient(155deg,#0b2342 0%,#102d54 46%,#1b548d 100%)!important;
+  border-color:#294e78!important;
+  box-shadow:4px 0 18px rgba(8,31,58,.2),inset -1px 0 0 rgba(255,255,255,.12);
+}
+.ksol-admin-command > aside > div:first-child{
+  background:linear-gradient(180deg,#173f6c,#102d54);
+  border-bottom-color:#416a96!important;
+}
+.ksol-admin-command > aside nav button[aria-current="page"]{
+  background:linear-gradient(180deg,#70a7da 0%,#3478b9 45%,#195ca5 52%,#173f70 100%)!important;
+  border:1px solid #91bce3!important;
+  box-shadow:0 2px 0 #0a2748,0 4px 9px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.45)!important;
+}
+.ksol-admin-command .admin-topbar{
+  background:linear-gradient(180deg,#ffffff 0%,#f3f7fc 58%,#e8f0f9 100%)!important;
+  border-color:#b4c9e0!important;
+  box-shadow:0 3px 14px rgba(16,45,84,.12),inset 0 1px 0 #fff;
+}
+.ksol-admin-command .admin-topbar h1{color:#102d54!important;}
+.ksol-admin-command .admin-topbar [class*="text-[#195ca5]"]{color:#195ca5!important;}
+.ksol-admin-command .admin-module{color:#183553;}
+.ksol-admin-command .admin-module :where(section,article,aside,header,fieldset,div)[class*="rounded-xl"][class*="border"]:not([class*="border-rose"]):not([class*="border-red"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="border-green"]):not([class*="border-orange"]),
+.ksol-admin-command .admin-module :where(section,article,aside,header,fieldset,div)[class*="rounded-2xl"][class*="border"]:not([class*="border-rose"]):not([class*="border-red"]):not([class*="border-amber"]):not([class*="border-emerald"]):not([class*="border-green"]):not([class*="border-orange"]){
+  border-color:#b9cce2!important;
+  border-radius:10px!important;
+  box-shadow:0 5px 14px rgba(16,45,84,.10),inset 0 1px 0 rgba(255,255,255,.92)!important;
+}
+.ksol-admin-command .admin-module :where(section,article,aside,header,div)[class*="bg-white"]{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%)!important;
+}
+.ksol-admin-command .admin-module :where(nav,header)[class*="border-b"],
+.ksol-admin-command .admin-module :where(nav,header)[class*="border-y"]{
+  border-color:#bfd0e4!important;
+}
+.ksol-admin-command .admin-module table{border-color:#c4d5e8;}
+.ksol-admin-command .admin-module table thead,
+.ksol-admin-command .admin-module table thead tr{
+  background:linear-gradient(180deg,#35699e 0%,#173f70 100%)!important;
+  color:#fff!important;
+}
+.ksol-admin-command .admin-module table thead th{
+  background:transparent!important;
+  color:#fff!important;
+  border-color:#6f94bb!important;
+}
+.ksol-admin-command .admin-module table :where(th,td){border-color:#d1deec;}
+.ksol-admin-command .admin-module table tbody tr:nth-child(even):not([class*="bg-rose"]):not([class*="bg-red"]):not([class*="bg-amber"]):not([class*="bg-emerald"]){background-color:#f1f6fc;}
+.ksol-admin-command .admin-module table tbody tr:hover:not([class*="bg-rose"]):not([class*="bg-red"]):not([class*="bg-amber"]):not([class*="bg-emerald"]){background-color:#e4effb!important;}
+.ksol-admin-command .admin-module button[class*="bg-blue-600"],
+.ksol-admin-command .admin-module button[class*="bg-blue-700"],
+.ksol-admin-command .admin-module button[class*="bg-blue-800"],
+.ksol-admin-command .admin-module button[class*="bg-blue-900"],
+.ksol-admin-command .admin-module button[class*="bg-sky-700"],
+.ksol-admin-command .admin-module button[class*="bg-sky-800"],
+.ksol-admin-command .admin-module button[class*="bg-sky-900"],
+.ksol-admin-command .admin-module button[class*="bg-[#195ca5]"],
+.ksol-admin-command .admin-module button[class*="bg-[#174a90]"],
+.ksol-admin-command .admin-module button[class*="bg-[#102d54]"],
+.ksol-admin-command .admin-module button[class*="bg-[#173e70]"],
+.ksol-admin-command .admin-module button[aria-pressed="true"]:not([class*="bg-rose-"]):not([class*="bg-red-"]):not([class*="bg-amber-"]):not([class*="bg-emerald-"]):not([class*="bg-green-"]){
+  background:linear-gradient(180deg,#70a7da 0%,#3478b9 45%,#195ca5 52%,#2866a6 100%)!important;
+  border:1px solid #4f83b7!important;
+  border-radius:8px!important;
+  color:#fff!important;
+  box-shadow:0 3px 0 #103b70,0 5px 9px rgba(16,45,84,.18),inset 0 1px 1px rgba(255,255,255,.48)!important;
+}
+.ksol-admin-command .admin-module button:not(:disabled){transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;}
+.ksol-admin-command .admin-module button[class*="bg-blue-600"]:hover,
+.ksol-admin-command .admin-module button[class*="bg-blue-700"]:hover,
+.ksol-admin-command .admin-module button[class*="bg-sky-900"]:hover,
+.ksol-admin-command .admin-module button[aria-pressed="true"]:hover{
+  filter:brightness(1.04);
+  transform:translateY(-1px);
+}
+.ksol-admin-command .admin-module :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea){
+  border-color:#b4c9e0!important;
+  border-radius:7px!important;
+  background:linear-gradient(180deg,#fff 0%,#f7faff 100%)!important;
+  color:#183553!important;
+  box-shadow:inset 0 1px 2px rgba(16,45,84,.06);
+}
+.ksol-admin-command .admin-module :where(input,select,textarea):focus-visible{
+  outline:2px solid #70a7da!important;
+  outline-offset:2px;
+  border-color:#195ca5!important;
+}
+.ksol-admin-command .admin-metrics{
+  background:linear-gradient(115deg,#102d54 0%,#195ca5 58%,#102d54 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 5px 13px rgba(16,45,84,.2)!important;
+}
+.ksol-admin-command .admin-metrics > div{border-color:rgba(255,255,255,.24)!important;}
+.ksol-admin-command .admin-module :where(h1,h2,h3,h4){text-wrap:pretty;}
+.ksol-admin-command .admin-module :where(a,button):focus-visible{outline-color:#70a7da!important;}
+.ksol-admin-command .admin-overview-list{scrollbar-color:#7fa5cc #e6eef7;}
+@media(prefers-reduced-motion:reduce){
+  .ksol-admin-command .admin-module button:not(:disabled){transition:none!important;}
+}
+
 `}</style>
       {sidebarOpen && <button aria-label="Close navigation overlay" onClick={() => setSidebarOpen(false)} className="fixed inset-0 z-30 bg-slate-950/40 lg:hidden" />}
       <aside className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-[#244c7c] bg-gradient-to-b from-[#0c2547] to-[#184d85] text-white transition-all duration-200 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'} ${collapsed ? 'w-[54px]' : 'w-[220px]'}`}>
