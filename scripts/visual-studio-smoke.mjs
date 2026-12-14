@@ -363,6 +363,8 @@ try {
   await page.getByTestId('studio-element-explorer').getByRole('button', { name: 'Close Element Explorer' }).click();
   console.log('PASS: Drag & Drop reorder of editor-owned components in the same section');
   const beforeCanvas = await frame.locator('[data-builder-component-id]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-builder-component-id')));
+  const moveToolButton = toolbar.getByRole('button', { name: 'Move', exact: true });
+  if (await moveToolButton.getAttribute('aria-pressed') !== 'true') await moveToolButton.click();
   assert.equal(await frame.locator('[data-builder-component-id]').first().getAttribute('draggable'), 'true');
   await frame.locator('[data-builder-component-id]').first().dragTo(frame.locator('[data-builder-component-id]').nth(1));
   await page.waitForFunction(expected => document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument
