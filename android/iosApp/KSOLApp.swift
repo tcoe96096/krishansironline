@@ -6,7 +6,10 @@ import KSOLShared
 
 @main
 struct KSOLApp: App {
-    init() { IOSPushPreferenceStore.shared.registerRefresh() }
+    init() {
+        IOSPushPreferenceStore.shared.registerRefresh()
+        _ = IOSMemoryObserver.shared
+    }
     var body: some Scene {
         WindowGroup {
             ClassroomRoot().onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
@@ -16,6 +19,19 @@ struct KSOLApp: App {
             }
         }
     }
+}
+
+private final class IOSMemoryObserver {
+    static let shared = IOSMemoryObserver()
+    private var observers: [NSObjectProtocol] = []
+    private init() {
+        for name in [UIApplication.didReceiveMemoryWarningNotification, UIApplication.didEnterBackgroundNotification] {
+            observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { _ in
+                AppMemoryPressure.shared.trim()
+            })
+        }
+    }
+    deinit { observers.forEach { NotificationCenter.default.removeObserver($0) } }
 }
 
 final class IOSStudentBrowser: NSObject, StudentBrowserHost {

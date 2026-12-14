@@ -9,6 +9,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.*
 import online.krishansir.shared.KsolApp
 import online.krishansir.shared.AppAppearanceStore
+import online.krishansir.shared.AppMemoryPressure
 
 class MainActivity : ComponentActivity(), online.krishansir.shared.auth.StudentBrowserHost {
     override fun createMaterial() = GooglePkceMaterial.create().let {
@@ -81,6 +82,21 @@ class MainActivity : ComponentActivity(), online.krishansir.shared.auth.StudentB
             KsolApp(appearanceStore = appearanceStore, browserHost = this@MainActivity, onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion, androidApkTransfer = updater, androidUpdateForeground = updateForeground, studentVault = studentVault, lessonStorage = lessonStorage, startupReady = StartupReadyListener { splash?.finish() })
         }
         if (splash != null) addContentView(splash, ViewGroup.LayoutParams(-1, -1))
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // Running-low, UI-hidden and stronger platform trim signals.
+        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+            AppMemoryPressure.trim()
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onLowMemory() {
+        super.onLowMemory()
+        AppMemoryPressure.trim()
     }
 
     override fun onDestroy() {

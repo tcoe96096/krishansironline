@@ -30,6 +30,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collect
 import io.ktor.http.*
 import online.krishansir.shared.auth.LoginScreen
 import online.krishansir.shared.auth.RegistrationEntry
@@ -109,6 +111,17 @@ internal data class AppAppearance(val theme: String = "System", val language: St
             if (parts.size != 2 || parts[0] !in setOf("System", "Light", "Dark") ||
                 parts[1] !in setOf("en", "hi")) return AppAppearance()
             return AppAppearance(parts[0], parts[1])
+        }
+    }
+}
+
+/** Device memory pressure signal only: no account or content data. */
+object AppMemoryPressure {
+    internal val revision = MutableStateFlow(0L)
+    fun trim() {
+        while (true) {
+            val previous = revision.value
+            if (revision.compareAndSet(previous, previous + 1L)) return
         }
     }
 }
@@ -236,6 +249,10 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     val publicHome = remember { createPublicHomeCatalog() }
     val publicPages = remember { createPublicStudyPages() }
+    LaunchedEffect(publicPages) {
+        val pages = publicPages ?: return@LaunchedEffect
+        AppMemoryPressure.revision.collect { pages.clearMemoryCache() }
+    }
     val publicNews = remember { CurrentAffairsClient() }
     DisposableEffect(publicHome, publicPages, publicNews) { onDispose { publicHome?.close(); publicPages?.close(); publicNews.close() } }
     val pilotConfig = remember { createStudentPilotConfig() }
