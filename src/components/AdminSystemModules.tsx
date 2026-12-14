@@ -43,6 +43,28 @@ type StorageProviderStatus = {
  activeReservations:number|string;
  reservedBytes:number|string;
 };
+type MediaInventory={observedAt:string;databaseBytes:number;storageBytes:number;objects:number;unknownSizes:number;buckets:{bucket:string;bytes:number;objects:number;public_access:boolean;unknown_sizes:number}[]};
+function StorageInventory({demoMode}:{demoMode:boolean}){
+ const [data,setData]=useState<MediaInventory|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const load=async()=>{
+  if(busy||demoMode)return;
+  setBusy(true);setError('');setData(null);
+  try{
+   const {data:response,error:e}=await requireSupabase().functions.invoke('ksol-storage-control',{body:{action:'inventory'}});
+   const v=response?.inventory;
+   if(e||!v||!Array.isArray(v.buckets)||![v.databaseBytes,v.storageBytes,v.objects,v.unknownSizes].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0))throw new Error('Inventory unavailable');
+   setData(v as MediaInventory);
+  }catch{setError('Inventory unavailable. Retry manually.');}finally{setBusy(false);}
+ };
+ const mb=(n:number)=>(n/1_000_000).toFixed(2)+' MB';
+ return <section className="rounded border border-purple-200 p-3">
+  <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="font-bold text-purple-950">Production storage inventory</h4><button type="button" disabled={busy||demoMode} onClick={()=>void load()} className="rounded border border-purple-300 bg-white px-2 py-1 font-bold disabled:opacity-50">{busy?'Reading…':'Read actual inventory'}</button></div>
+  <p className="mt-1 text-slate-600">Read-only project metadata; no file downloads, polling or billing API. This is stored size, not organization-wide billable usage or monthly egress.</p>
+  {error&&<p role="alert" className="mt-2 text-red-700">{error}</p>}
+  {data&&<><div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">{[['Database',mb(data.databaseBytes)],['Stored objects',mb(data.storageBytes)],['Files',String(data.objects)],['Unknown sizes',String(data.unknownSizes)]].map(([k,v])=><div key={k} className="rounded bg-purple-50 p-2"><p>{k}</p><strong className="text-sm">{v}</strong></div>)}</div><p className="mt-2 text-slate-500">Observed: {new Date(data.observedAt).toLocaleString()}</p><div className="mt-2 overflow-x-auto"><table className="w-full text-left"><thead><tr className="border-b"><th>Bucket</th><th>Files</th><th>Size</th><th>Access</th></tr></thead><tbody>{data.buckets.map(b=><tr key={b.bucket} className="border-b border-purple-100"><td className="py-1 break-all">{b.bucket}</td><td>{b.objects}</td><td>{mb(b.bytes)}{b.unknown_sizes>0?' + unknown':''}</td><td>{b.public_access?'Public':'Private'}</td></tr>)}</tbody></table></div></>}
+ </section>;
+}
+
 function AdminResourceUsage({demoMode}:{demoMode:boolean}){
  const [uncached,setUncached]=useState(''),[cached,setCached]=useState('');
  const [providerRows,setProviderRows]=useState<StorageProviderStatus[]>([]);
@@ -90,6 +112,7 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
    const color=percent>=95?'bg-red-600':percent>=70?'bg-amber-500':'bg-emerald-600';
    return <div key={e.label} className="rounded border border-purple-100 p-3"><label className="block font-bold text-purple-950">{e.label} (GB)<input type="number" min="0" step="0.001" inputMode="decimal" value={e.value} onChange={ev=>e.update(ev.target.value)} className="mt-1 block w-full rounded border border-purple-200 p-2 text-sm" placeholder="Enter dashboard value"/></label><div className="mt-2 flex justify-between gap-2"><strong>{valid?percent.toFixed(1)+'%':'—'}</strong><span>{status}</span></div><div className="mt-1 h-2 overflow-hidden rounded bg-purple-100"><div className={'h-full '+color} style={{width:Math.min(100,percent)+'%'}}/></div><p className="mt-1 text-slate-600">{valid?'Remaining: '+Math.max(0,quota-n).toFixed(3)+' GB':'No usage value available'}</p></div>
  })}</div>
+ <StorageInventory demoMode={demoMode}/>
  <section aria-labelledby="storage-connection-title" className="rounded border border-indigo-200 bg-indigo-50/60 p-3">
   <div className="flex flex-wrap items-center justify-between gap-2"><h4 id="storage-connection-title" className="font-bold text-indigo-950">Storage Connection Manager</h4><button type="button" disabled={providerLoading||demoMode} onClick={()=>setProviderRefresh(v=>v+1)} className="rounded border border-indigo-300 bg-white px-2 py-1 font-bold text-indigo-900 disabled:opacity-50">{providerLoading?'Checking…':'Refresh status'}</button></div>
   <p className="mt-1 text-slate-700">Strict ₹0 mode: R2 stays disabled because internal quotas are not a provider billing cap. External routes remain off unless zero cost can be enforced by the provider. Credentials stay server-side; this panel shows status and usage only.</p>
