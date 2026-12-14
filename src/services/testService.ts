@@ -64,6 +64,16 @@ export async function getPublishedTests(classLevel?: string): Promise<PublishedT
   })) as PublishedTest[];
 }
 
+// Read-only list payload; exam content continues using the existing test loader.
+export type PublishedTestSummary=Omit<PublishedTest,'questions'>&{question_count:number};
+export async function getPublishedTestSummaries():Promise<PublishedTestSummary[]> {
+  const {data,error}=await requireSupabase().from('ksol_published_test_summary')
+    .select('id,title,class_level,audience_type,target_exam,subject,chapter,duration_minutes,total_marks,attempt_limit,updated_at,question_count')
+    .order('class_level',{ascending:true});
+  if(error)throw error;
+  return (data??[]) as PublishedTestSummary[];
+}
+
 export interface TestAttempt {
   id: string;
   student_id: string;
