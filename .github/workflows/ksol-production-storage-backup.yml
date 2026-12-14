@@ -14,6 +14,11 @@ on:
         type: string
         required: false
         default: ''
+      preflight_only:
+        description: 'Estimate source bytes and check Drive capacity without creating an archive'
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -51,6 +56,7 @@ jobs:
           KSOL_PRODUCTION_S3_SECRET_ACCESS_KEY: ${{ secrets.KSOL_PRODUCTION_S3_SECRET_ACCESS_KEY }}
           KSOL_PRODUCTION_S3_REGION: ${{ vars.KSOL_PRODUCTION_S3_REGION }}
           KSOL_STORAGE_BACKUP_ACK: ${{ github.event_name == 'schedule' && 'BACKUP_PRODUCTION_STORAGE_READ_ONLY' || inputs.acknowledgment }}
+          KSOL_STORAGE_PREFLIGHT_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.preflight_only && 'true' || 'false' }}
           KSOL_STORAGE_INCREMENTAL_BASE: ${{ github.event_name == 'workflow_dispatch' && inputs.incremental_base || '' }}
         run: |
           set -euo pipefail
@@ -62,4 +68,8 @@ jobs:
           unset RCLONE_CONFIG_B64
           chmod 600 "$RCLONE_CONFIG"
           node scripts/recovery/backup-production-storage.mjs
-          echo 'Storage bytes, manifest and independent exact-archive readback verified. Full platform restore remains NOT VERIFIED.' >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$KSOL_STORAGE_PREFLIGHT_ONLY" == 'true' ]]; then
+            echo 'Read-only capacity and transfer estimate completed; no archive created. Billing quota and restore NOT VERIFIED.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Storage bytes, manifest and independent exact-archive readback verified. Full platform restore remains NOT VERIFIED.' >> "$GITHUB_STEP_SUMMARY"
+          fi
