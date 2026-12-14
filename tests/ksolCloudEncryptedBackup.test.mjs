@@ -333,3 +333,16 @@ test('Preflight summary reports only bounded aggregate values and no backup or b
  assert.throws(()=>preflightSummary(10,2,{reused:3,sourceBytes:0}));
  assert.throws(()=>preflightSummary(10,2,{reused:0,sourceBytes:21}));
 });
+
+test('Named December checkpoint refuses missing or ambiguous archive and never falls back to latest',async()=>{
+ const {selectIncrementalBase,VERIFIED_DEC05_CHECKPOINT,validateCheckpointManifest}=await import('../scripts/recovery/backup-production-storage.mjs');
+ const a='2026-12-05T16-20-00-000Z-12345678-1234-1234-1234-123456789abc/';
+ const b='2026-12-05T16-21-00-000Z-12345678-1234-1234-1234-123456789abc/';
+ const later='2026-12-14T16-20-00-000Z-12345678-1234-1234-1234-123456789abc/';
+ assert.equal(selectIncrementalBase([a,later],VERIFIED_DEC05_CHECKPOINT),a);
+ assert.throws(()=>selectIncrementalBase([a,b,later],VERIFIED_DEC05_CHECKPOINT));
+ assert.throws(()=>selectIncrementalBase([later],VERIFIED_DEC05_CHECKPOINT));
+ assert.equal(selectIncrementalBase([a,later],later),later);
+ assert.throws(()=>selectIncrementalBase([later],'AUTO_LATEST'));
+ assert.throws(()=>validateCheckpointManifest(VERIFIED_DEC05_CHECKPOINT,{}));
+});
