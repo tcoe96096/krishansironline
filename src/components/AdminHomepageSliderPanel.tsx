@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {Images,Save,Send,RefreshCw} from 'lucide-react';
 import {AdminHomeSlider} from './AdminHomeSlider';
 import {prepareHomeSlide,isSlideImage} from '../services/homeSlider';
-import {getWebsiteConfigVersions,saveWebsiteConfigDraft,publishWebsiteConfig,type WebsiteConfig,type WebsiteConfigVersion} from '../services/siteConfigService';
+import {getActiveWebsiteConfigVersions,saveWebsiteConfigDraft,publishWebsiteConfig,type WebsiteConfig,type WebsiteConfigVersion} from '../services/siteConfigService';
 
 const current=(history:WebsiteConfigVersion[])=>history.find(v=>v.status==='draft')||history.find(v=>v.status==='published');
 const empty:WebsiteConfig={hero:{},header:{},sections:{},palette:'navy'};
@@ -12,16 +12,16 @@ export const AdminHomepageSliderPanel:React.FC<{demoMode?:boolean;posterOnly?:bo
   const [hasDraft,setHasDraft]=useState(false);
   const [poster,setPoster]=useState(''),[posterBaseline,setPosterBaseline]=useState('');
   const dirty=value!==baseline||poster!==posterBaseline;
-  const load=async()=>{setBusy(true);setReady(false);setStatus('');try{const history=await getWebsiteConfigVersions(),draft=history.find(v=>v.status==='draft'),raw=current(history)?.config.hero?.sliderConfig||'';setValue(raw);setBaseline(raw);const card=current(history)?.config.hero?.htetMissionPoster||'';setPoster(isSlideImage(card)?card:'');setPosterBaseline(isSlideImage(card)?card:'');setSaved(draft||null);setHasDraft(!!draft);setReady(true);}catch(e){setStatus(message(e));}finally{setBusy(false);}};
+  const load=async()=>{setBusy(true);setReady(false);setStatus('');try{const history=await getActiveWebsiteConfigVersions(),draft=history.find(v=>v.status==='draft'),raw=current(history)?.config.hero?.sliderConfig||'';setValue(raw);setBaseline(raw);const card=current(history)?.config.hero?.htetMissionPoster||'';setPoster(isSlideImage(card)?card:'');setPosterBaseline(isSlideImage(card)?card:'');setSaved(draft||null);setHasDraft(!!draft);setReady(true);}catch(e){setStatus(message(e));}finally{setBusy(false);}};
   useEffect(()=>{if(!demoMode)void load();},[demoMode]);
   // Shared draft workflow: preserve the latest unrelated configuration and verify the exact saved revision.
   const saveDraft=async():Promise<WebsiteConfigVersion>=>{
-    const history=await getWebsiteConfigVersions(),latest=current(history),config=latest?.config||empty;
+    const history=await getActiveWebsiteConfigVersions(),latest=current(history),config=latest?.config||empty;
     if((config.hero?.htetMissionPoster||'')!==posterBaseline)throw Error('HTET poster changed in another editor. Reload before saving.');
     if((config.hero?.sliderConfig||'')!==baseline)throw Error('Slider was changed in another editor. Reload before saving.');
     const hero=posterOnly?{...config.hero,htetMissionPoster:poster}:{...config.hero,sliderConfig:value};
     const id=await saveWebsiteConfigDraft({...config,hero});
-    const after=await getWebsiteConfigVersions(),draft=after.find(v=>v.status==='draft'&&v.id===id);
+    const after=await getActiveWebsiteConfigVersions(),draft=after.find(v=>v.status==='draft'&&v.id===id);
     if(!draft||(draft.config.hero?.sliderConfig||'')!==value||(draft.config.hero?.htetMissionPoster||'')!==poster)throw Error('Draft could not be verified. Reload before publishing.');
     setBaseline(value);setPosterBaseline(poster);setSaved(draft);setHasDraft(true);
     return draft;
@@ -31,7 +31,7 @@ export const AdminHomepageSliderPanel:React.FC<{demoMode?:boolean;posterOnly?:bo
     if(!ready||busy||demoMode||(!posterOnly&&(!saved||dirty)))return;
     setBusy(true);setStatus('');
     try{
-      const history=await getWebsiteConfigVersions(),published=history.find(v=>v.status==='published'),existing=history.find(v=>v.status==='draft');
+      const history=await getActiveWebsiteConfigVersions(),published=history.find(v=>v.status==='published'),existing=history.find(v=>v.status==='draft');
       if(posterOnly&&!dirty&&!saved){
         if(existing||(published?.config.hero?.htetMissionPoster||'')!==poster)throw Error('Website configuration changed. Reload before publishing.');
         setStatus(poster?'HTET poster is already published live · Version '+published?.version_number:'No HTET poster is currently published. Choose a file to publish.');
@@ -46,7 +46,7 @@ export const AdminHomepageSliderPanel:React.FC<{demoMode?:boolean;posterOnly?:bo
       if(!window.confirm(posterOnly?(poster?'Publish this HTET poster live now?':'Remove the HTET poster from the live website?'):'Publish the complete current website draft, including any other saved website changes?'))return;
       const expected=posterOnly&&dirty?await saveDraft():saved;
       if(!expected)throw Error('No draft is available to publish.');
-      const latest=await getWebsiteConfigVersions(),draft=latest.find(v=>v.status==='draft');
+      const latest=await getActiveWebsiteConfigVersions(),draft=latest.find(v=>v.status==='draft');
       if(!draft||draft.id!==expected.id||draft.created_at!==expected.created_at||JSON.stringify(draft.config)!==JSON.stringify(expected.config))throw Error('The shared website draft has changed. Reload and review before publishing.');
       if(posterOnly){
         const live=latest.find(v=>v.status==='published');
