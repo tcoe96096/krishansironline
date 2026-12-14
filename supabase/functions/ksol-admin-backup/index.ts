@@ -21,6 +21,11 @@ Deno.serve(async(req)=>{
   if(body.action!=="status"&&body.action!=="dispatch")return reply(400,{error:"Unsupported action"});
   const kind=body.kind as keyof typeof config,c=config[kind];
   if(body.action==="dispatch"&&body.acknowledgment!==c.ack)return reply(400,{error:"Exact backup acknowledgment required"});
+  const allowedFields=body.action==="status"?["action","kind"]:["action","kind","acknowledgment",...(kind==="storage"?["incrementalBase"]:[])];
+  if(Object.keys(body).some(key=>!allowedFields.includes(key)))return reply(400,{error:"Unexpected request fields"});
+  const incrementalBase=body.incrementalBase===undefined?"":body.incrementalBase;
+  if(typeof incrementalBase!=="string"||(incrementalBase!==""&&!/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\/$/.test(incrementalBase)))return reply(400,{error:"Invalid exact prior archive run"});
+
   const token=Deno.env.get("KSOL_ADMIN_BACKUP_TOKEN")||Deno.env.get("KSOL_CURRENT_AFFAIRS_DISPATCH_TOKEN")||Deno.env.get("STUDY_PPT_GITHUB_DISPATCH_TOKEN");
   if(!token)return reply(503,{error:"Server workflow token unavailable"});
   const base="https://api.github.com/repos/tcoe96096/krishansironline/actions";
@@ -44,7 +49,7 @@ Deno.serve(async(req)=>{
   if(body.action==="status")return reply(200,status);
   if(!status.ready)return reply(409,{error:"Backup disabled, workflow inactive, or another backup is queued/running. No request submitted."});
   console.info("Manual encrypted backup requested",kind,data.user.id);
-  const res=await call("/workflows/"+c.file+"/dispatches","POST",{ref:"main",inputs:{acknowledgment:c.ack}});
+  const res=await call("/workflows/"+c.file+"/dispatches","POST",{ref:"main",inputs:{acknowledgment:c.ack,...(kind==="storage"&&incrementalBase?{incremental_base:incrementalBase}:{})}});
   if(!res.ok){console.warn("Manual backup dispatch rejected",kind,res.status);return reply(502,{error:"GitHub rejected dispatch (HTTP "+res.status+"). Actions write permission required."});}
   console.info("Manual backup dispatch accepted",kind,data.user.id);
   return reply(200,{accepted:true,kind,message:"Request accepted by GitHub. Inspect run history for actual backup outcome."});
