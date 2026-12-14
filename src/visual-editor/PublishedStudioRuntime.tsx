@@ -187,7 +187,6 @@ function applyPublished(doc: Document, visual: VisualPayload, pageId: string): v
     style.textContent = studioCustomPaletteCss(effectivePalette);
     doc.head.appendChild(style);
   } else if (name && name !== 'original' && Object.prototype.hasOwnProperty.call(STUDIO_THEMES, name)) {
-    const theme = STUDIO_THEMES[name];
     const style = doc.createElement('style');
     style.setAttribute('data-published-studio-theme', name);
     style.textContent = studioPresetThemeCss(name);

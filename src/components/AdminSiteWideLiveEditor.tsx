@@ -617,7 +617,6 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const previous = doc.querySelector('style[data-studio-theme]');
     previous?.remove();
     if (themeName === 'original' && !effectivePalette) return;
-    const preset = STUDIO_THEMES[themeName];
     const themeStyle = doc.createElement('style');
     themeStyle.setAttribute('data-studio-theme', effectivePalette ? (customPalette ? 'custom' : 'global') : themeName);
     // Predefined palettes only, and entirely inside the temporary Preview iframe.
