@@ -383,7 +383,8 @@ html[data-ksol-desktop-fit] {
   box-shadow:0 12px 30px rgba(16,45,84,.14),inset 0 1px 0 rgba(255,255,255,.95)!important;
 }
 .ksol-admin-access-gate :where(h1){color:#102d54!important;}
-.ksol-admin-access-gate :where(p){color:#49627e;}
+.ksol-admin-access-gate :where(p:not([role="alert"])){color:#49627e;}
+.ksol-admin-access-gate > div[class*="border-rose"]{border-color:#fecdd3!important;}
 .ksol-admin-access-gate button[class*="bg-sky-900"],
 .ksol-admin-access-gate button[class*="bg-[#174a90]"],
 .ksol-admin-access-gate button[class*="bg-slate-900"]{
