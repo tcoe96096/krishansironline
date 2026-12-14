@@ -75,7 +75,11 @@ export function TeacherFacultyERP({userId,siteLogo,onNavigate,onSignOut}:{userId
   setTask({kind,scope:JSON.stringify([level,subject])});go(kind);
  };
  const refresh=()=>{if((visited.materials||visited.tests)&&!window.confirm('Refresh access and workspace data? Unsaved editor contents may be cleared.'))return;setTask(null);setVisited({materials:false,tests:false});setReady(false);setStats(null);setPage('overview');setReload(n=>n+1);};
- useEffect(()=>{if(!ready||!approved||!review||!['overview','notifications'].includes(currentPage)){return;}let current=true;setStatsLoading(true);setStatsError(false);
+ // Overview and notifications consume the same owner-scoped work report.
+ // Do not restart its five reads per enabled workspace when switching between
+ // these two views. Leaving the report area or explicit refresh still reloads.
+ const reportVisible=currentPage==='overview'||currentPage==='notifications';
+ useEffect(()=>{if(!ready||!approved||!review||!reportVisible){return;}let current=true;setStatsLoading(true);setStatsError(false);
  void(async()=>{try{
  const client=requireSupabase();
  const collect=async(kind:'materials'|'tests')=>{
@@ -93,7 +97,7 @@ export function TeacherFacultyERP({userId,siteLogo,onNavigate,onSignOut}:{userId
  };
  const [m,t]=await Promise.all([materials?collect('materials'):Promise.resolve(null),tests?collect('tests'):Promise.resolve(null)]);
  if(current)setStats({reports:[m,t].flatMap(r=>r?[r.report]:[]),notes:m?.drafts??null,tests:t?.drafts??null,submissions:(m?.total??0)+(t?.total??0),reviewed:(m?.reviewed??0)+(t?.reviewed??0),activity:[...(m?.activity??[]),...(t?.activity??[])].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,20)});
- }catch{if(current){setStats(null);setStatsError(true);}}finally{if(current)setStatsLoading(false);}})();return()=>{current=false;};},[ready,approved,materials,tests,review,userId,currentPage,reload]);
+ }catch{if(current){setStats(null);setStatsError(true);}}finally{if(current)setStatsLoading(false);}})();return()=>{current=false;};},[ready,approved,materials,tests,review,userId,reportVisible,reload]);
  const signOut=async()=>{if(signingOut)return;if((visited.materials||visited.tests)&&!window.confirm('Sign out? Unsaved editor contents will not be saved.'))return;setSigningOut(true);try{await onSignOut();}catch{setError('Sign out failed.');}finally{setSigningOut(false);}};
  const navigationPage=currentPage;
  const selected=menu.find(n=>n.id===navigationPage)!;
