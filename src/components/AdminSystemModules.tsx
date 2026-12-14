@@ -24,6 +24,26 @@ function External({href,children}:{href:string;children:React.ReactNode}) {
 function Rows({rows}:{rows:Row[]}) {
   return <div className="overflow-auto"><table className="w-full min-w-[420px] text-left text-xs"><thead><tr className="bg-[#173e70] text-white"><th className="px-2 py-1">Service</th><th className="px-2 py-1">Current status</th><th className="px-2 py-1">Details</th></tr></thead><tbody className="divide-y divide-blue-100">{rows.map(row=><tr key={row.label} className="even:bg-blue-50/50"><td className="px-2 font-semibold text-blue-950">{row.label}</td><td className="px-2 font-bold">{row.value}</td><td className="px-2 text-slate-600">{row.detail||"—"}</td></tr>)}</tbody></table></div>;
 }
+// Usage is an organization-level billing metric. Never infer it from row counts,
+// storage bytes or request counts; never expose a management token to the client.
+function AdminResourceUsage({demoMode}:{demoMode:boolean}){
+ const [uncached,setUncached]=useState(''),[cached,setCached]=useState('');
+ const quota=5;
+ const entries=[{label:'Uncached Egress',value:uncached,update:setUncached},{label:'Cached Egress',value:cached,update:setCached}];
+ return <section className="min-w-0 border border-purple-200 bg-white"><h3 className="bg-[#4c117e] px-3 py-2 text-xs font-bold text-white">RESOURCE &amp; USAGE CONTROL CENTRE</h3>
+ <div className="space-y-3 p-3 text-xs">
+ <p className="text-slate-700">Free plan reference: 5 GB uncached and 5 GB cached per organization per billing cycle. Enter the latest values from the official Usage dashboard; these are manual estimates, not live billing readings.</p>
+ {!demoMode&&<div className="flex flex-wrap gap-2"><External href="https://supabase.com/dashboard/org/zzvopzivnbufgtdpoaqw/usage">Official Supabase Usage</External><External href="https://supabase.com/docs/guides/platform/manage-your-usage/egress">Egress guide</External></div>}
+ <div className="grid gap-3 sm:grid-cols-2">{entries.map(e=>{
+   const n=e.value.trim()===''?NaN:Number(e.value),valid=Number.isFinite(n)&&n>=0,percent=valid?n/quota*100:0;
+   const status=!valid?'Not entered':percent>=100?'Quota exceeded':percent>=95?'Critical':percent>=85?'High usage':percent>=70?'Warning':'Within target range';
+   const color=percent>=95?'bg-red-600':percent>=70?'bg-amber-500':'bg-emerald-600';
+   return <div key={e.label} className="rounded border border-purple-100 p-3"><label className="block font-bold text-purple-950">{e.label} (GB)<input type="number" min="0" step="0.001" inputMode="decimal" value={e.value} onChange={ev=>e.update(ev.target.value)} className="mt-1 block w-full rounded border border-purple-200 p-2 text-sm" placeholder="Enter dashboard value"/></label><div className="mt-2 flex justify-between gap-2"><strong>{valid?percent.toFixed(1)+'%':'—'}</strong><span>{status}</span></div><div className="mt-1 h-2 overflow-hidden rounded bg-purple-100"><div className={'h-full '+color} style={{width:Math.min(100,percent)+'%'}}/></div><p className="mt-1 text-slate-600">{valid?'Remaining: '+Math.max(0,quota-n).toFixed(3)+' GB':'No usage value available'}</p></div>;
+ })}</div>
+ <div className="rounded bg-purple-50 p-2"><h4 className="font-bold text-purple-950">Data saving policy</h4><p className="mt-1">70%: inspect usage · 85%: prioritize nonessential transfer reduction · 95%: review heavy exports and public assets urgently. These thresholds are advisory only; they do not disable login, examinations, results or backups.</p></div>
+ <p className="text-slate-600">No background billing requests, no added database writes and no automatic service shutdown. The billing dashboard is authoritative. Reset these entries after each billing cycle.</p>
+ </div></section>;
+}
 type BackupKind='database'|'storage';
 type BackupStatus={enabled:boolean;active:boolean;running:boolean;ready:boolean};
 function AdminManualBackup(){
@@ -162,15 +182,15 @@ export const AdminSystemModules:React.FC<Props> = ({module,demoMode,onNavigate})
   const [checked,setChecked]=useState('');
   const [refresh,setRefresh]=useState(0);
   const liveCheck=['settings','security','health'].includes(module);
-  const [autoRefresh,setAutoRefresh]=useState(true);
-  const [healthTab,setHealthTab]=useState<'overview'|'availability'|'workflows'|'backup'|'diagnostics'>('overview');
+  const [autoRefresh,setAutoRefresh]=useState(false);
+  const [healthTab,setHealthTab]=useState<'overview'|'availability'|'workflows'|'backup'|'diagnostics'|'resources'>('overview');
   useEffect(()=>{
-    if(demoMode||module!=='health'||!autoRefresh||loading)return;
-    const timer=window.setTimeout(()=>{if(document.visibilityState==='visible')setRefresh(x=>x+1);},60000);
+    if(demoMode||module!=='health'||healthTab!=='overview'||!autoRefresh||loading)return;
+    const timer=window.setTimeout(()=>{if(document.visibilityState==='visible')setRefresh(x=>x+1);},300000);
     const resume=()=>{if(document.visibilityState==='visible')setRefresh(x=>x+1);};
     document.addEventListener('visibilitychange',resume);
     return()=>{window.clearTimeout(timer);document.removeEventListener('visibilitychange',resume);};
-  },[demoMode,module,autoRefresh,loading,refresh]);
+  },[demoMode,module,healthTab,autoRefresh,loading,refresh]);
   useEffect(()=>{
     let cancelled=false;
     setRows([]);setAudit([]);setChecked('');setLoading(false);
@@ -254,13 +274,14 @@ export const AdminSystemModules:React.FC<Props> = ({module,demoMode,onNavigate})
       {module==='security'&&<div className={panel}><h3 className="text-xs font-bold text-blue-950">Security &amp; permissions</h3><div className="mt-3 flex flex-wrap gap-2"><button className={action} onClick={()=>onNavigate('staff')}>Staff &amp; permissions</button><button className={action} onClick={()=>onNavigate('students')}>Student governance</button><External href={repo+'/settings/security_analysis'}>Repository security</External></div><div className="mt-2 border-t border-blue-200 bg-blue-50 p-2"><h4 className="text-sm font-bold">Authentication audit &amp; security</h4><p className="my-2 text-xs text-slate-600">Open the connected Supabase project and select Authentication → Audit Logs to inspect real login, logout, signup and token events. Project access requires separate Supabase authorization. Raw authentication logs and IP addresses are not exposed by this website.</p><div className="flex flex-wrap gap-2"><External href={dashboard}>Open Supabase project</External><External href="https://supabase.com/docs/guides/auth/audit-logs">Audit log guide</External></div></div><p className="mt-3 text-xs text-slate-600">The activity console reads existing permitted student, result-template and current affairs audit events. Teacher and purge audit retain separate protected controls. Full authentication history remains in the provider dashboard.</p></div>}
       {module==='health'&&<>
         <div className="grid grid-cols-2 divide-x divide-white/15 bg-gradient-to-br from-[#0c274a] to-[#153e70] text-white lg:grid-cols-4">{gaugeItems.map((g,i)=>{const color=loading?'#79c7ff':g.ok?'#65e3b7':i===3?'#b4c5da':g.row?'#f6c477':'#9eb2ca';return <div key={g.label} className="flex min-w-0 flex-col items-center px-2 py-2"><p className="text-center text-[10px] font-bold uppercase tracking-wide text-blue-200">{g.label}</p><svg viewBox="0 0 120 120" className="h-24 w-24 sm:h-28 sm:w-28" role="img" aria-label={g.label+': '+(loading?'Checking':g.row?.value||'Unverified')}><circle cx="60" cy="60" r="44" fill="#0b2444" stroke="#315984"/>{Array.from({length:36},(_,j)=><line key={j} x1={60+48*Math.cos(j*Math.PI/18)} y1={60+48*Math.sin(j*Math.PI/18)} x2={60+53*Math.cos(j*Math.PI/18)} y2={60+53*Math.sin(j*Math.PI/18)} stroke="#6c9dc9"/>)}<circle cx="60" cy="60" r="39" fill="none" stroke={color} strokeWidth="5"/><text x="60" y="65" textAnchor="middle" fontSize="22" fontWeight="bold" fill="#fff">{loading?'…':g.n}</text></svg><p className="text-center text-xs font-bold" style={{color}}>{loading?'Checking…':i===3?'Unverified':g.row?.value||'Not checked'}</p><p className="text-center text-[10px] text-blue-200">{loading?'—':g.detail}</p></div>})}</div>
-        <nav aria-label="Health workspaces" className="flex flex-wrap border-b border-blue-200 bg-white">{([['overview','Service Overview'],['availability','Availability History'],['workflows','Workflow Monitoring'],['backup','Backup & Recovery'],['diagnostics','Diagnostics']] as const).map(([id,label])=><button type="button" key={id} aria-pressed={healthTab===id} onClick={()=>setHealthTab(id)} className={'border-b-2 px-3 py-2 text-xs font-bold '+(healthTab===id?'border-blue-600 bg-blue-50 text-blue-900':'border-transparent text-slate-600 hover:bg-blue-50')}>{label}</button>)}</nav>
+        <nav aria-label="Health workspaces" className="flex flex-wrap border-b border-blue-200 bg-white">{([['overview','Service Overview'],['availability','Availability History'],['workflows','Workflow Monitoring'],['backup','Backup & Recovery'],['diagnostics','Diagnostics'],['resources','Resource & Usage']] as const).map(([id,label])=><button type="button" key={id} aria-pressed={healthTab===id} onClick={()=>setHealthTab(id)} className={'border-b-2 px-3 py-2 text-xs font-bold '+(healthTab===id?'border-blue-600 bg-blue-50 text-blue-900':'border-transparent text-slate-600 hover:bg-blue-50')}>{label}</button>)}</nav>
         {healthTab==='overview'&&<div className="grid min-w-0 border border-blue-200 bg-white lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"><div className="min-w-0"><h3 className="bg-[#173e70] px-2 py-2 text-xs font-bold text-white">SERVICE STATUS MATRIX</h3>{loading?<p role="status" className="p-2 text-xs">Checking services…</p>:<Rows rows={rows}/>}</div><aside className="min-w-0 border-l border-blue-200 bg-[#e3edf8]"><h3 className="bg-[#102d54] px-2 py-2 text-xs font-bold text-white">LIVE RESPONSE COMPARISON</h3>{responses.map(x=><div key={x.label} className="px-2 py-2"><div className="flex justify-between text-xs"><span>{x.label}</span><strong>{loading||x.value===null?'—':x.value+' ms'}</strong></div><div className="mt-1 h-2 bg-blue-200"><div className="h-full bg-[#3279ba]" style={{width:loading||x.value===null?'0%':(x.value/maxLatency*100)+'%'}}/></div></div>)}<p className="px-2 py-1 text-[10px] text-slate-600">Relative to latest measured response; not uptime or SLA.</p></aside></div>}
+        {healthTab==='resources'&&<AdminResourceUsage demoMode={demoMode}/>}
         {healthTab==='availability'&&<AdminCloudWorkflowStatus healthOnly/>}
         {healthTab==='workflows'&&<><AdminCloudWorkflowStatus deploymentOnly/><AdminCloudWorkflowStatus/></>}
         {healthTab==='backup'&&<AdminCloudWorkflowStatus/>}
         {healthTab==='diagnostics'&&<div className={panel}><h3 className="text-xs font-bold text-blue-950">Browser service diagnostics</h3><p className="my-2 text-xs text-slate-600">Independent scheduled checks cover public HTTP availability only. Inspect actual workflow results to verify execution.</p>{loading?<p role="status" className="text-xs">Checking services…</p>:<Rows rows={rows}/>}<div className="mt-2 flex flex-wrap gap-1"><External href={repo+'/actions/workflows/ksol-public-website-health.yml'}>Hourly availability check history</External><External href={repo+'/actions'}>Deployment &amp; recovery runs</External></div></div>}
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#102d54] px-2 py-1.5 text-xs text-blue-100"><label className="flex items-center gap-1"><input type="checkbox" checked={autoRefresh} onChange={e=>setAutoRefresh(e.target.checked)}/> Auto-refresh while open · 60s</label><span>{checked?'Checked: '+checked:'Not checked'}</span><a href={repo+'/actions'} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-blue-100 underline">Workflow history / errors ↗</a></div>
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#102d54] px-2 py-1.5 text-xs text-blue-100"><label className="flex items-center gap-1"><input type="checkbox" checked={autoRefresh} onChange={e=>setAutoRefresh(e.target.checked)}/> Auto-refresh overview · 5 min</label><span>{checked?'Checked: '+checked:'Not checked'}</span><a href={repo+'/actions'} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-blue-100 underline">Workflow history / errors ↗</a></div>
       </>}
       {module==='backup'&&<><AdminManualBackup/><AdminCloudWorkflowStatus key={module}/></>}
       {liveCheck&&module!=='health'&&<div className={panel}><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="text-xs font-bold text-blue-950">Current status</h3><button className={action} disabled={loading} onClick={()=>setRefresh(x=>x+1)}>{loading?'Checking…':'Refresh'}</button></div>{loading?<p role="status" className="text-xs text-slate-600">Checking services…</p>:<Rows rows={rows}/>}{checked&&<p className="mt-1 text-[10px] text-slate-500">Checked: {checked}</p>}</div>}
