@@ -4,6 +4,7 @@ import online.krishansir.shared.ksolText
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -11,6 +12,9 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import online.krishansir.shared.KsolSpace
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -52,9 +56,28 @@ private fun BoundStudentLogin(controller: StudentSessionController, browser: Goo
     var identifier by remember { mutableStateOf("") }
     // Never use rememberSaveable or a persistent store for credentials.
     var password by remember { mutableStateOf("") }
+    var showPassword by remember { mutableStateOf(false) }
+    val focus = LocalFocusManager.current
     var submitting by remember { mutableStateOf(false) }
     var logoutWarning by remember { mutableStateOf(false) }
     val busy = submitting || state == StudentSessionState.Busy
+    val validIdentifier = identifier.isNotBlank() &&
+        runCatching { StudentLoginContract.emailFor(identifier) }.isSuccess
+    val canSubmit = !busy && validIdentifier && password.isNotEmpty()
+    fun submit() {
+        if (!canSubmit || submitting) return
+        submitting = true
+        logoutWarning = false
+        val submittedIdentifier = identifier
+        val submittedPassword = password
+        password = ""
+        showPassword = false
+        focus.clearFocus()
+        scope.launch {
+            try { controller.signIn(submittedIdentifier, submittedPassword) }
+            finally { submitting = false }
+        }
+    }
     LaunchedEffect(state, controller) {
         if (state == StudentSessionState.SignedIn) {
             identifier = ""
@@ -81,33 +104,33 @@ private fun BoundStudentLogin(controller: StudentSessionController, browser: Goo
     } else {
         OutlinedTextField(value = identifier, onValueChange = { identifier = it },
             label = { Text(ksolText("Email or mobile number", "ईमेल या मोबाइल नंबर")) }, enabled = !busy, singleLine = true,
+            isError = identifier.isNotBlank() && !validIdentifier,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
             modifier = Modifier.fillMaxWidth())
         OutlinedTextField(value = password, onValueChange = { password = it },
             label = { Text(ksolText("Password", "पासवर्ड")) }, enabled = !busy, singleLine = true,
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+            trailingIcon = {
+                TextButton(enabled = !busy, onClick = { showPassword = !showPassword }) {
+                    Text(if (showPassword) ksolText("Hide", "छिपाएँ") else ksolText("Show", "दिखाएँ"))
+                }
+            },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { submit() }),
             modifier = Modifier.fillMaxWidth())
         Button(
-            enabled = !busy && identifier.isNotBlank() && password.isNotEmpty(),
+            enabled = canSubmit,
             modifier = Modifier.fillMaxWidth(),
-            onClick = {
-                submitting = true
-                logoutWarning = false
-                val submittedIdentifier = identifier
-                val submittedPassword = password
-                password = ""
-                scope.launch {
-                    try { controller.signIn(submittedIdentifier, submittedPassword) }
-                    finally { submitting = false }
-                }
-            }
+            onClick = { submit() }
         ) { Text(if (busy) ksolText("Please wait","कृपया प्रतीक्षा करें") else ksolText("Sign in","लॉगिन करें")) }
-        AccountRecoveryEntry(openSupport,enabled=!busy,onOpen={password=""})
+        AccountRecoveryEntry(openSupport,enabled=!busy,onOpen={password="";showPassword=false;focus.clearFocus()})
         if(browser != null) OutlinedButton(
             enabled = !busy, modifier = Modifier.fillMaxWidth(),
             onClick = {
                 submitting = true
                 password = ""
+                showPassword = false
+                focus.clearFocus()
                 scope.launch {
                     try { controller.signInWithBrowser(browser) }
                     finally { submitting = false }
