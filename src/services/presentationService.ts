@@ -91,6 +91,12 @@ export async function fetchSlide(id:string, index:number) {
   if(error||!data)throw error||new Error('Slide unavailable.');
   return data;
 }
+// Both cover and legacy slide remain inside the same private, RLS-protected bucket.
+export async function fetchSlideCover(id:string):Promise<Blob>{
+  const {data,error}=await requireSupabase().storage.from(slides).download(id+'/slide-1-cover.png');
+  if(!error&&data)return data;
+  return fetchSlide(id,1);
+}
 export async function downloadPresentation(p:Presentation, admin=false) {
   const client=requireSupabase();
   if(!admin){
