@@ -295,6 +295,36 @@ const LatestPresentationCovers: React.FC<{ onNavigate: (section: string) => void
   </aside>;
 };
 
+// Homepage-only video announcement. Preserve the existing PPT viewer as a fallback
+// until the original banner is deployed; no presentation records are modified.
+const HomeVideoLectureBanner: React.FC<NoticeBoardProps> = ({onNavigate}) => {
+  const {language}=useLanguage();
+  const en=language==='en';
+  const src=import.meta.env.BASE_URL+'images/video-lectures-coming-soon.webp';
+  const [available,setAvailable]=useState(false);
+  useEffect(()=>{
+    let alive=true;
+    const image=new Image();
+    image.onload=()=>{if(alive)setAvailable(true);};
+    image.onerror=()=>{if(alive)setAvailable(false);};
+    image.src=src;
+    return()=>{alive=false;image.onload=null;image.onerror=null;};
+  },[src]);
+  if(!available)return <LatestPresentationCovers onNavigate={onNavigate}/>;
+  return <aside aria-label={en?'Video lectures coming soon':'वीडियो लेक्चर्स जल्द आ रहे हैं'} className="flex min-h-0 min-w-0 flex-col px-2 py-1 md:col-span-2 lg:col-span-1 lg:pl-3 lg:pr-1">
+    <div className="relative flex w-full min-h-0 flex-col overflow-hidden lg:flex-1" style={{background:"linear-gradient(155deg,#424852 0%,#242932 12%,#171b22 65%,#2c323b 100%)",border:"1px solid #555d68",borderRadius:12,padding:"clamp(5px,0.55vw,9px)",paddingBottom:0,boxShadow:"0 4px 9px rgba(15,23,42,.28), inset 0 1px 1px rgba(255,255,255,.24), inset 0 -1px 2px rgba(0,0,0,.7)"}}>
+      <div className="relative isolate aspect-video w-full overflow-hidden bg-[#101419] lg:min-h-0 lg:flex-1 lg:aspect-auto" style={{border:"1px solid #080a0e",borderRadius:5}}>
+        <img src={src} alt={en?'Krishan Sir Online Learning — Video Lectures Coming Soon':'कृष्ण सर ऑनलाइन लर्निंग — वीडियो लेक्चर्स जल्द आ रहे हैं'} width={1672} height={941} draggable={false} onError={()=>setAvailable(false)} className="absolute inset-0 h-full w-full object-contain"/>
+      </div>
+      <div className="grid min-h-6 shrink-0 grid-cols-[auto_minmax(0,1fr)_minmax(0,auto)] items-center gap-1 px-1 text-white sm:gap-2" style={{borderTop:"1px solid rgba(255,255,255,.06)"}}>
+        <span aria-hidden="true" className="flex items-center gap-1 text-[9px] font-semibold tracking-wider text-slate-300"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"/> KSOL</span>
+        <h2 className="min-w-0 text-center text-[10px] font-semibold leading-tight text-white sm:text-xs">{en?'Video Lectures — Coming Soon':'वीडियो लेक्चर्स — जल्द आ रहे हैं'}</h2>
+        <button type="button" onClick={()=>onNavigate('materials')} className="min-h-6 text-right text-[9px] font-medium leading-tight text-[#ffd397] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:text-[11px]">{en?'All Study Materials':'सभी अध्ययन सामग्री'} ›</button>
+      </div>
+    </div>
+  </aside>;
+};
+
 export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
   const { language } = useLanguage();
   const [notices, setNotices] = useState<PublicNotice[]>([]);
@@ -437,7 +467,7 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate }) => {
             </div>
           </section>
           <LatestTestLaunches />
-        <LatestPresentationCovers onNavigate={onNavigate} />
+        <HomeVideoLectureBanner onNavigate={onNavigate} />
       </div>
     </section>
   );
