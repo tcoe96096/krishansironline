@@ -21,9 +21,12 @@ export const resolveSiteLogo=(config:WebsiteConfig|null):string=>isSiteLogo(conf
 // saves carry forward the newest existing logo instead of a stale UI snapshot.
 type LogoConfig=Pick<WebsiteConfig,'header'>;
 const logoRevision=(config:LogoConfig|null|undefined)=>Number(config?.header?.logoRevision)||0;
-function preserveLogo(config:WebsiteConfig,published?:LogoConfig,draft?:LogoConfig):WebsiteConfig{
+function latestLogoConfig(published?:LogoConfig,draft?:LogoConfig):LogoConfig|undefined {
   const candidates=[published,draft].filter((v):v is LogoConfig=>!!v&&isSiteLogo(v.header?.logoImage));
-  const latest=candidates.sort((a,b)=>logoRevision(b)-logoRevision(a))[0];
+  return candidates.sort((a,b)=>logoRevision(b)-logoRevision(a))[0];
+}
+function preserveLogo(config:WebsiteConfig,published?:LogoConfig,draft?:LogoConfig):WebsiteConfig{
+  const latest=latestLogoConfig(published,draft);
   if(!latest)return config;
   return {...config,header:{...config.header,logoImage:latest.header.logoImage,logoRevision:latest.header.logoRevision||'0'}};
 }
@@ -166,13 +169,13 @@ export function subscribeToWebsiteConfigChanges(onChange: () => void): () => voi
 }
 
 // Save only needs the latest logo/header, not archived or active poster JSON.
-async function getActiveWebsiteLogoHeaders():Promise<{status:WebsiteConfigVersion['status'];header:WebsiteConfig['header']}[]> {
+async function getActiveWebsiteLogoHeaders():Promise<{id:string;status:WebsiteConfigVersion['status'];header:WebsiteConfig['header']}[]> {
   const {data,error}=await requireSupabase().from('site_config_versions')
-    .select('status,header:config->header')
+    .select('id,status,header:config->header')
     .in('status',['draft','published'])
     .order('version_number',{ascending:false}).limit(20);
   if(error)throw error;
-  return (data??[]) as {status:WebsiteConfigVersion['status'];header:WebsiteConfig['header']}[];
+  return (data??[]) as {id:string;status:WebsiteConfigVersion['status'];header:WebsiteConfig['header']}[];
 }
 
 export async function saveWebsiteConfigDraft(config: WebsiteConfig, replaceLogo=false): Promise<string> {
@@ -191,12 +194,22 @@ export async function saveWebsiteConfigDraft(config: WebsiteConfig, replaceLogo=
 }
 
 async function refreshDraftLogo(versionId:string):Promise<string>{
-  const versions=await getActiveWebsiteConfigVersions();
+  // The normal publish/schedule check needs no poster payload.
+  const versions=await getActiveWebsiteLogoHeaders();
   const draft=versions.find(v=>v.id===versionId&&v.status==='draft');
   if(!draft)throw new Error('Draft version not found.');
-  const published=versions.find(v=>v.status==='published')?.config;
-  const config=preserveLogo(draft.config,published,draft.config);
-  if(config.header?.logoImage===draft.config.header?.logoImage&&config.header?.logoRevision===draft.config.header?.logoRevision)return versionId;
+  const published=versions.find(v=>v.status==='published');
+  const latest=latestLogoConfig(published,draft);
+  if(!latest||(latest.header.logoImage===draft.header?.logoImage&&
+    (latest.header.logoRevision||'0')===draft.header?.logoRevision))return versionId;
+  // Only a logo reconciliation needs full content, and only for this draft.
+  const {data,error}=await requireSupabase().from('site_config_versions')
+    .select('id,config').eq('id',versionId).eq('status','draft').maybeSingle();
+  if(error)throw error;
+  if(!data||data.id!==versionId||!data.config)throw new Error('Draft version not found.');
+  const current=data.config as WebsiteConfig;
+  const config=preserveLogo(current,published,current);
+  if(config.header?.logoImage===current.header?.logoImage&&config.header?.logoRevision===current.header?.logoRevision)return versionId;
   return saveWebsiteConfigDraft(config);
 }
 
