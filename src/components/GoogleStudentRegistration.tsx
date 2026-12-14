@@ -67,6 +67,7 @@ function GooglePasswordSetup({en,owner,email,onDone,required,initiallyOpen}:{en:
         setMessage(en?'Password update was accepted, but confirmation failed. Sign in again to verify the account.':'पासवर्ड अपडेट स्वीकार हुआ, लेकिन पुष्टि नहीं हो सकी। खाते की जाँच के लिए फिर लॉगिन करें।');return;
       }
       setSaved(true);
+      onDone();
     }catch{setMessage(en?'Password could not be saved. Sign in again with Google or use email OTP recovery.':'पासवर्ड सेव नहीं हुआ। फिर Google से लॉगिन करें या ईमेल OTP रिकवरी का उपयोग करें।');}
     finally{setBusy(false);}
   }
@@ -75,7 +76,7 @@ function GooglePasswordSetup({en,owner,email,onDone,required,initiallyOpen}:{en:
     <h3 className="font-extrabold text-slate-900">{en?'Create your website password':'अपना वेबसाइट पासवर्ड बनाएँ'}</h3>
     <p className="text-sm text-slate-600">{en?'Use this email and your KSOL password on any device, without signing in to Google. This does not change your Google password.':'किसी भी डिवाइस पर इसी ईमेल और KSOL पासवर्ड से लॉगिन करें। इससे आपका Google पासवर्ड नहीं बदलेगा।'}</p>
     <p className="break-all rounded-lg bg-slate-50 p-2 text-sm font-semibold">{email}</p>
-    {saved?<><p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{en?'Website password saved. Both login methods are available.':'वेबसाइट पासवर्ड सेव हो गया। दोनों लॉगिन विकल्प उपलब्ध हैं।'}</p><button type="button" onClick={onDone} className="w-full rounded-lg bg-violet-800 p-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></>:
+    {saved?<p role="status" className="text-sm font-semibold text-emerald-800">{en?'Password saved. Opening dashboard…':'पासवर्ड सेव हुआ। डैशबोर्ड खुल रहा है…'}</p>:
     <>{open?<form onSubmit={submit} className="space-y-3">
       <label className="block text-sm font-semibold">{en?'New KSOL password':'नया KSOL पासवर्ड'}<input required minLength={8} maxLength={72} autoComplete="new-password" type={show?'text':'password'} className={field} value={pw} disabled={busy} onChange={e=>setPw(e.target.value)}/></label>
       <label className="block text-sm font-semibold">{en?'Confirm password':'पासवर्ड की पुष्टि'}<input required minLength={8} maxLength={72} autoComplete="new-password" type={show?'text':'password'} className={field} value={repeat} disabled={busy} onChange={e=>setRepeat(e.target.value)}/></label>
@@ -169,6 +170,21 @@ export function GoogleStudentRegistration({en,onDone,emailRegistration}:{en:bool
     })();
     return()=>{active=false;};
   },[user?.id,approvedOwner,isAdmin,adminLoading,profileLoading,passwordRetry]);
+  let passwordOwner:string|null=null;
+  try{passwordOwner=sessionStorage.getItem(passwordOwnerKey);}catch{}
+  const passwordStatus=passwordCheck&&passwordCheck.owner===user?.id?passwordCheck.status:null;
+  const onboardingRequired=newlyRegistered||studentPasswordOnboardingPending(user?.id);
+  const directDashboard=googleStudentEnabled&&!emailMode&&!!user?.id&&approvedOwner===user.id&&!isAdmin&&!adminLoading&&!profileLoading&&!passwordOwner&&(
+    passwordStatus==='password_ready'||(!onboardingRequired&&!hasGooglePasswordEmail(user))
+  );
+  const completedOwner=useRef<string|null>(null);
+  useEffect(()=>{
+    if(!directDashboard||!user?.id||completedOwner.current===user.id)return;
+    completedOwner.current=user.id;
+    clearStudentGoogleCallback();
+    onDone();
+  },[directDashboard,user?.id,onDone]);
+  if(directDashboard)return <p role="status" className="sr-only">{en?'Opening dashboard…':'डैशबोर्ड खुल रहा है…'}</p>;
   if(!emailMode&&(!googleStudentEnabled||!user))return null;
   if(emailMode&&user)return <p role="alert">{en?'Sign out before creating another account.':'दूसरा खाता बनाने से पहले लॉगआउट करें।'}</p>;
   const verifiedGoogle=user?.identities?.some(i=>i.provider==='google'&&(i.identity_data?.email_verified===true||i.identity_data?.email_verified==='true'))===true;
@@ -196,16 +212,12 @@ export function GoogleStudentRegistration({en,onDone,emailRegistration}:{en:bool
   };
   const input='mt-0.5 block min-h-11 w-full min-w-0 rounded-lg border border-violet-200 bg-white px-2.5 py-1.5 text-base font-normal text-[#4c1d95] outline-none transition placeholder:text-slate-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-600/20';
   if(!emailMode&&(profileLoading||adminLoading))return <p role="status">{en?'Checking account…':'खाते की जाँच हो रही है…'}</p>;
-  let passwordOwner:string|null=null;
-  try{passwordOwner=sessionStorage.getItem(passwordOwnerKey);}catch{}
   const finish=()=>{clearStudentGoogleCallback();onDone();};
   if(!emailMode&&passwordOwner&&passwordOwner!==user?.id)return <div className="space-y-3"><p role="alert">{en?'You signed in to a different account. No password was changed. Sign out and use the original Google account.':'आपने अलग खाते से लॉगिन किया है। कोई पासवर्ड नहीं बदला गया। लॉगआउट करके मूल Google खाते से लॉगिन करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
-  const passwordStatus=passwordCheck&&passwordCheck.owner===user?.id?passwordCheck.status:null;
-  const onboardingRequired=newlyRegistered||studentPasswordOnboardingPending(user?.id);
   if(!emailMode&&user&&eligible&&!isAdmin&&hasGooglePasswordEmail(user)){
     if(!passwordStatus)return <p role="status">{en?'Checking website password status…':'वेबसाइट पासवर्ड की स्थिति जाँची जा रही है…'}</p>;
     if(passwordStatus==='error'||passwordStatus==='unavailable'||passwordStatus==='legacy_login')return <div className="space-y-3"><p role="alert">{en?'Password status could not be confirmed. Retry or continue using Google.':'पासवर्ड की स्थिति की पुष्टि नहीं हुई। दोबारा प्रयास करें या Google से आगे बढ़ें।'}</p><button type="button" onClick={()=>setPasswordRetry(x=>x+1)} className="rounded-lg bg-violet-800 p-3 font-bold text-white">{en?'Retry':'दोबारा प्रयास करें'}</button><button type="button" onClick={onboardingRequired?()=>{clearStudentGoogleCallback();void signOut();}:finish} className="rounded-lg border p-3">{onboardingRequired?(en?'Sign out':'लॉगआउट'):(en?'Continue with Google':'Google से आगे बढ़ें')}</button></div>;
-    if(passwordStatus==='password_ready'&&!passwordOwner)return <div className="space-y-3"><p className="rounded-lg bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{en?'Your website password is already set.':'आपका वेबसाइट पासवर्ड पहले से बना हुआ है।'}</p><button type="button" onClick={finish} className="w-full rounded-lg bg-violet-800 p-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></div>;
+    if(passwordStatus==='password_ready'&&!passwordOwner)return <p role="status" className="sr-only">{en?'Opening dashboard…':'डैशबोर्ड खुल रहा है…'}</p>;
     return <GooglePasswordSetup key={user.id} en={en} owner={user.id} email={user.email!} required={onboardingRequired&&passwordStatus==='password_required'} initiallyOpen={true} onDone={finish}/>;
   }
   if(!emailMode&&eligible&&!isAdmin)return <div className="space-y-3"><p className="text-sm text-slate-600">{en?'Your linked Google address differs from your account login email. Keep using your existing sign-in method; contact support if you need to change it.':'आपके Google ईमेल और खाते के लॉगिन ईमेल में अंतर है। अपना मौजूदा लॉगिन उपयोग करें; बदलाव के लिए सहायता से संपर्क करें।'}</p><button type="button" onClick={finish} className="rounded-lg bg-violet-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></div>;
@@ -265,10 +277,11 @@ export function GoogleStudentRegistration({en,onDone,emailRegistration}:{en:bool
       {category!=='school'&&<fieldset className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-800"><legend className="sr-only">{en?'Number owner':'नंबर का स्वामी'}</legend><label className="flex items-center gap-1.5"><input type="radio" name="ksol-contact-owner" required checked={contactKind==='adult_self'} onChange={()=>{setContactKind('adult_self');setConsent(false);setWhatsappConsent(false);}}/>{en?'My number (18+)':'मेरा नंबर (18+)'}</label><label className="flex items-center gap-1.5"><input type="radio" name="ksol-contact-owner" required checked={contactKind==='guardian'} onChange={()=>{setContactKind('guardian');setConsent(false);setWhatsappConsent(false);}}/>{en?'Parent / guardian':'अभिभावक'}</label></fieldset>}
       <p className="text-xs text-slate-600">{en?'Students under 18 must enter their parent or guardian’s mobile number.':'18 वर्ष से कम आयु के विद्यार्थी माता-पिता या अभिभावक का मोबाइल नंबर दर्ज करें।'}</p>
     </fieldset>}
-    {universalEnabled&&!legacyEmail&&<fieldset className="min-w-0 space-y-1.5 rounded-lg border border-[#a8dfbc] bg-gradient-to-br from-[#effcf3] to-white p-2"><legend className="sr-only">{en?'WhatsApp educational updates (optional)':'WhatsApp शैक्षणिक अपडेट (वैकल्पिक)'}</legend><div className="flex items-center gap-3"><span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#25d366] to-[#128c7e] text-white shadow-sm"><svg viewBox="0 0 24 24" fill="none" className="h-6 w-6"><path d="M4 20l1.1-4.1A8.8 8.8 0 1 1 8.2 19L4 20Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M8.2 7.9c.3-.3.8-.2 1 .2l1 2.1c.1.3 0 .5-.5 1 .7 1.4 1.6 2.3 3.2 2.9.4-.5.7-.9 1-.8l2.1 1c.4.2.4.6.2 1-.6 1.1-1.5 1.3-2.6 1-3.4-1-6.2-3.8-6.4-6.6 0-.8.3-1.4 1-1.8Z" fill="currentColor"/></svg></span><div><p className="text-sm font-extrabold text-[#075e36]">{en?'WhatsApp Study Group Updates':'WhatsApp अध्ययन समूह अपडेट'}</p><p className="text-xs leading-relaxed text-[#28543a]">{en?'Study updates and exam invitations · Optional':'अध्ययन अपडेट और परीक्षा आमंत्रण · वैकल्पिक'}</p></div></div>
-      <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-emerald-200 bg-white/90 p-1.5 text-[13px] leading-snug text-[#19452e]"><input type="checkbox" checked={whatsappConsent} disabled={!contactValid} onChange={e=>setWhatsappConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-700"/><span>{en?'Receive WhatsApp study invitations (optional). Group members may see your number; withdraw consent in settings.':'WhatsApp अध्ययन आमंत्रण प्राप्त करें (वैकल्पिक)। समूह में नंबर दिख सकता है; सेटिंग्स में सहमति वापस लें।'}</span></label>
-
-    </fieldset>}
+    {universalEnabled&&!legacyEmail&&<label className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2">
+      <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#128c7e] text-white"><svg viewBox="0 0 24 24" fill="none" className="h-6 w-6"><path d="M4 20l1.1-4.1A8.8 8.8 0 1 1 8.2 19L4 20Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M8.2 7.9c.3-.3.8-.2 1 .2l1 2.1c.1.3 0 .5-.5 1 .7 1.4 1.6 2.3 3.2 2.9.4-.5.7-.9 1-.8l2.1 1c.4.2.4.6.2 1-.6 1.1-1.5 1.3-2.6 1-3.4-1-6.2-3.8-6.4-6.6 0-.8.3-1.4 1-1.8Z" fill="currentColor"/></svg></span>
+      <span className="min-w-0 flex-1 text-xs leading-snug text-emerald-950"><span className="block text-sm font-bold">{en?'WhatsApp updates (optional)':'WhatsApp अपडेट (वैकल्पिक)'}</span>{en?'I agree to study and exam invitations. Group members may see my number; opt out in settings.':'अध्ययन व परीक्षा आमंत्रण के लिए सहमत हूँ। समूह में नंबर दिख सकता है; सेटिंग्स से बंद करें।'}</span>
+      <input type="checkbox" checked={whatsappConsent} disabled={!contactValid} onChange={e=>setWhatsappConsent(e.target.checked)} className="h-5 w-5 shrink-0 accent-emerald-700"/>
+    </label>}
     {emailRegistration&&<fieldset disabled={busy} className="space-y-2 rounded-lg border border-violet-200 p-2"><legend className="px-1 text-sm font-bold text-violet-950">{en?'Email OTP & KSOL password':'ईमेल OTP और KSOL पासवर्ड'}</legend><MailCode en={en} email={emailRegistration.email} code={emailCode} setCode={setEmailCode} status={emailRegistration.status} kind="signup"/><label className={field}>{en?'Create password':'पासवर्ड बनाएँ'} *<input required type={emailShow?'text':'password'} autoComplete="new-password" minLength={8} maxLength={72} className={input} value={emailPassword} onChange={e=>setEmailPassword(e.target.value)}/></label><label className={field}>{en?'Confirm password':'पासवर्ड की पुष्टि'} *<input required type={emailShow?'text':'password'} autoComplete="new-password" minLength={8} maxLength={72} className={input} value={emailRepeat} onChange={e=>setEmailRepeat(e.target.value)}/></label><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={emailShow} onChange={e=>setEmailShow(e.target.checked)}/>{en?'Show passwords':'पासवर्ड दिखाएँ'}</label><p className="text-xs text-slate-600">{en?'8 or more characters including a letter and a number.':'कम से कम 8 अक्षर, एक अंग्रेजी अक्षर और एक अंक।'}</p></fieldset>}
     <div className="space-y-1.5 border-t border-slate-200 pt-1.5">
       <p className="text-[13px] font-semibold leading-relaxed text-violet-800"><a className="underline underline-offset-2" href={publicHref('privacy-policy')} target="_blank" rel="noopener noreferrer">{en?'Privacy policy':'गोपनीयता नीति'}</a> · <a className="underline underline-offset-2" href={publicHref('terms-and-conditions')} target="_blank" rel="noopener noreferrer">{en?'Terms':'नियम'}</a> · <a className="underline underline-offset-2" href={publicHref('child-safety')} target="_blank" rel="noopener noreferrer">{en?'Child safety':'बाल सुरक्षा'}</a></p>
