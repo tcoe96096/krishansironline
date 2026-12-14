@@ -72,15 +72,15 @@ for source in sorted(Path('.').glob('slide-*.png')):
         if source.is_symlink() or not 0 < source.stat().st_size <= 10*1024*1024:
             continue
         with Image.open(source) as im:
-            if im.format != 'PNG' or im.width*im.height > 8000000 or im.mode not in ('RGB','RGBA') or im.info:
+            if im.format != 'PNG' or im.width*im.height > 8000000 or im.mode not in ('RGB','RGBA') or set(im.info) - {'dpi'}:
                 continue
             im.load()
-            im.save(target, format='PNG', compress_level=9)
+            im.save(target, format='PNG', compress_level=9, **im.info)
             if target.stat().st_size >= source.stat().st_size:
                 target.unlink()
                 continue
             with Image.open(target) as check:
-                if check.size != im.size or check.mode != im.mode or check.tobytes() != im.tobytes():
+                if check.size != im.size or check.mode != im.mode or check.info != im.info or check.tobytes() != im.tobytes():
                     target.unlink()
     except Exception:
         if target.is_file() and not target.is_symlink():
