@@ -69,6 +69,27 @@ export async function getWebsiteConfigVersions(): Promise<WebsiteConfigVersion[]
   return (data ?? []) as WebsiteConfigVersion[];
 }
 
+// Status screens do not need the embedded images or editor JSON.
+export type WebsiteConfigVersionSummary = Omit<WebsiteConfigVersion,'config'>;
+export async function getWebsiteConfigVersionSummaries(): Promise<WebsiteConfigVersionSummary[]> {
+  const {data,error}=await requireSupabase().from('site_config_versions')
+    .select('id,version_number,status,created_at,published_at')
+    .order('version_number',{ascending:false}).limit(20);
+  if(error)throw error;
+  return (data??[]) as WebsiteConfigVersionSummary[];
+}
+
+// Editors that only need the shared draft and live configuration must not
+// download archived versions. Preserve fresh reads and the existing RLS.
+export async function getActiveWebsiteConfigVersions(): Promise<WebsiteConfigVersion[]> {
+  const {data,error}=await requireSupabase().from('site_config_versions')
+    .select('id,version_number,config,status,created_at,published_at')
+    .in('status',['draft','published'])
+    .order('version_number',{ascending:false}).limit(20);
+  if(error)throw error;
+  return (data??[]) as WebsiteConfigVersion[];
+}
+
 // Only published configuration is cached, never drafts or private records.
 // Each background refresh checks the small version marker instead of downloading
 // the entire configuration (which can contain embedded images).
@@ -144,7 +165,7 @@ export function subscribeToWebsiteConfigChanges(onChange: () => void): () => voi
 }
 
 export async function saveWebsiteConfigDraft(config: WebsiteConfig, replaceLogo=false): Promise<string> {
-  const versions=await getWebsiteConfigVersions();
+  const versions=await getActiveWebsiteConfigVersions();
   const published=versions.find(v=>v.status==='published')?.config;
   const draft=versions.find(v=>v.status==='draft')?.config;
   if(replaceLogo){
@@ -159,7 +180,7 @@ export async function saveWebsiteConfigDraft(config: WebsiteConfig, replaceLogo=
 }
 
 async function refreshDraftLogo(versionId:string):Promise<string>{
-  const versions=await getWebsiteConfigVersions();
+  const versions=await getActiveWebsiteConfigVersions();
   const draft=versions.find(v=>v.id===versionId&&v.status==='draft');
   if(!draft)throw new Error('Draft version not found.');
   const published=versions.find(v=>v.status==='published')?.config;
