@@ -296,3 +296,16 @@ test('Explicit paired AUTO_LATEST mode never accepts mixed or unverified archive
  assert.throws(()=>pairedAutoMode(older,'AUTO_LATEST',true));
  assert.throws(()=>pairedAutoMode('AUTO_LATEST','AUTO_LATEST',false));
 });
+
+test('Incremental backup reuse requires exact identity and an available full source hash',async()=>{
+ const {reuseEligible}=await import('../scripts/recovery/backup-production-storage.mjs');
+ const o={bucket:'test',key:'sample.pdf',size:42,modTime:'2026-12-14T00:00:00Z',sourceMd5:'a'.repeat(32)};
+ assert.equal(reuseEligible(o,o),true);
+ assert.equal(reuseEligible(o,{...o,sourceMd5:undefined}),true);
+ for(const p of [null,{...o,sourceMd5:'b'.repeat(32)},{...o,size:43},{...o,modTime:'different'},{...o,key:'other'},{...o,bucket:'other'}])assert.equal(reuseEligible(o,p),false);
+ for(const sourceMd5 of [null,'','invalid','a'.repeat(32)+'-2'])assert.equal(reuseEligible({...o,sourceMd5},o),false);
+ const source=readFileSync('scripts/recovery/backup-production-storage.mjs','utf8');
+ assert.match(source,/digest!==prior\.sha256\|\|checks\.md5!==obj\.sourceMd5/);
+ assert.match(source,/checks&&checks\.md5!==obj\.sourceMd5/);
+ assert.match(source,/Incremental mode is manual only/);
+});
