@@ -98,6 +98,19 @@ def convert(presentation_id, format="pptx"):
                 raise ValueError("Rendered slide exceeds size limit")
             request("/storage/v1/object/ksol-ppt-slides/" + presentation_id + f"/slide-{index}.png",
                     "POST", image.read_bytes(), "image/png", {"x-upsert": "true", "cache-control": "no-cache"})
+        # Optional small cover for the homepage; full 1600px slides and their
+        # original private paths remain unchanged for the full-screen viewer.
+        try:
+            isolated(["pdftoppm", "-f", "1", "-l", "1", "-singlefile", "-png",
+                      "-scale-to", "640", str(pdf), str(folder / "cover")], folder, 60)
+            cover = folder / "cover.png"
+            if 0 < cover.stat().st_size < min(images[0].stat().st_size, 512 * 1024):
+                request("/storage/v1/object/ksol-ppt-slides/" + presentation_id + "/slide-1-cover.png",
+                        "POST", cover.read_bytes(), "image/png",
+                        {"x-upsert": "true", "cache-control": "no-cache"})
+        except Exception:
+            # Legacy cover download remains available if optional conversion fails.
+            print("Optional homepage cover unavailable; full slide remains available.")
         return count
     finally:
         # LibreOffice runs as an unprivileged UID and creates private directories.
