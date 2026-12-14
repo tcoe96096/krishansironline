@@ -8,7 +8,7 @@ import {hasVerifiedGoogle} from './LegacyStudentGoogleVerification';
 import { requireSupabase } from '../lib/supabase';
 import { useLanguage } from '../context/LanguageContext';
 import { PresentationLibrary } from './PresentationLibrary';
-import { getMyTestAttempts, getPublishedTests, type TestAttempt, type PublishedTest } from '../services/testService';
+import { getMyTestAttempts, getPublishedTestSummaries, type TestAttempt, type PublishedTestSummary } from '../services/testService';
 import { getMyLearningProgress, type StudentLearningProgress } from '../services/learningProgressService';
 import { StudentNotificationCenter } from './StudentNotificationCenter';
 import { StudentProLearningTools } from './StudentProLearningTools';
@@ -336,7 +336,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   },[user?.id]);
   const {language}=useLanguage();
   const [attempts, setAttempts] = useState<TestAttempt[]>([]);
-  const [tests, setTests] = useState<PublishedTest[]>([]);
+  const [tests, setTests] = useState<PublishedTestSummary[]>([]);
   const [learningProgress, setLearningProgress] = useState<StudentLearningProgress[]>([]);
   const [progressAvailable,setProgressAvailable]=useState(false);
   const [loading, setLoading] = useState(true);
@@ -543,7 +543,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     }finally{setExamBusy(false);}
   };
 
-  const bookmarkTest = async (test: PublishedTest, title: string) => {
+  const bookmarkTest = async (test: PublishedTestSummary, title: string) => {
     setSavingTest(test.id);
     try {
       await saveBookmark({ itemType: 'test', itemId: test.id, title, snapshot: { subject: test.subject, class_level: test.class_level } });
@@ -563,7 +563,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
     const current=()=>dashboardActive.current&&dashboardGeneration.current===generation;
     setLoading(true); setError('');
     try {
-      const [history, catalogue] = await Promise.all([getMyTestAttempts(), getPublishedTests()]);
+      const [history, catalogue] = await Promise.all([getMyTestAttempts(), getPublishedTestSummaries()]);
       if(!current())return;
       setAttempts(history.filter(a=>a.student_id===ownerId)); setTests(catalogue);
       // Optional features load concurrently, without changing their existing authorization checks.
@@ -597,7 +597,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const inProgress = attempts.filter(x => x.status === 'in_progress' && Number.isFinite(Date.parse(x.expires_at)) && Date.parse(x.expires_at)>Date.now());
   const isSchool=!!profile&&(!profile.learner_type||profile.learner_type==='school');
   const examTargets=[profile?.target_exam,...(profile?.additional_target_exams||[])].filter(Boolean).map(x=>String(x).trim().toLowerCase());
-  const matchesCategory=(t:PublishedTest)=>t.audience_type==='competitive'?profile?.learner_type==='competitive'&&!!t.target_exam&&examTargets.includes(t.target_exam.trim().toLowerCase()):isSchool&&t.class_level===String(profile?.class_level);
+  const matchesCategory=(t:PublishedTestSummary)=>t.audience_type==='competitive'?profile?.learner_type==='competitive'&&!!t.target_exam&&examTargets.includes(t.target_exam.trim().toLowerCase()):isSchool&&t.class_level===String(profile?.class_level);
   const primaryTests=tests.filter(matchesCategory);
   const primaryIds=new Set(primaryTests.map(t=>t.id));
   const completed=submitted.filter(a=>primaryIds.has(a.test_id));
@@ -824,7 +824,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
         const attempt=attemptByTest.get(test.id); const title=test.title.hi || test.title.en;
         return <article key={test.id} className="grid min-w-0 gap-2 py-3 sm:grid-cols-[minmax(0,1fr)_10rem]">
           <div className="min-w-0"><div className="flex items-start justify-between gap-2"><span className="rounded-full bg-sky-50 px-2.5 py-1 text-[10px] font-bold text-sky-800">{test.audience_type==='competitive'?examTargetLabel(test.target_exam||'Competitive'):'कक्षा '+test.class_level}</span>{attempt?.status==='submitted' && <span className="text-xs font-bold text-emerald-700">पूर्ण</span>}</div>
-          <h5 className="mt-1.5 break-words font-extrabold text-slate-900">{title}</h5><p className="mt-1 text-xs text-slate-500">{test.subject} · {test.questions.length} प्रश्न · {test.total_marks} अंक · {test.duration_minutes} मिनट</p></div>
+          <h5 className="mt-1.5 break-words font-extrabold text-slate-900">{title}</h5><p className="mt-1 text-xs text-slate-500">{test.subject} · {test.question_count} प्रश्न · {test.total_marks} अंक · {test.duration_minutes} मिनट</p></div>
           <div className="flex flex-col justify-center gap-1.5"><button type="button" onClick={() => void bookmarkTest(test,title)} disabled={savingTest===test.id || savedTests.includes(test.id)} className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50 px-4 py-2.5 text-xs font-bold text-indigo-800 disabled:opacity-60"><Bookmark className="h-4 w-4"/>{savedTests.includes(test.id) ? 'बुकमार्क सेव है' : savingTest===test.id ? 'सेव हो रहा है…' : 'टेस्ट सेव करें'}</button>
           <a href={`${import.meta.env.BASE_URL}online-tests/?testId=${encodeURIComponent(test.id)}`} className="student-action inline-flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-bold"><PlayCircle className="h-4 w-4"/>{attempt&&inProgress.some(a=>a.id===attempt.id)?'टेस्ट जारी रखें':attempt?.status==='submitted'?'टेस्ट विवरण देखें':attempt?.status==='in_progress'||attempt?.status==='expired'?'टेस्ट की स्थिति देखें':'टेस्ट शुरू करें'}</a></div>
         </article>;
