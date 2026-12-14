@@ -69,17 +69,39 @@ export async function getWebsiteConfigVersions(): Promise<WebsiteConfigVersion[]
   return (data ?? []) as WebsiteConfigVersion[];
 }
 
+// Only published configuration is cached, never drafts or private records.
+// Each background refresh checks the small version marker instead of downloading
+// the entire configuration (which can contain embedded images).
 let publishedConfigRequest:Promise<WebsiteConfig|null>|null=null;
+type PublishedConfigCache={id:string;version_number:number;published_at:string|null;config:WebsiteConfig|null};
+let publishedConfigCache:PublishedConfigCache|null=null;
+let publishedConfigCheckedAt=0;
+const PUBLIC_CONFIG_CHECK_TTL=15000;
 export function getPublishedWebsiteConfig(): Promise<WebsiteConfig | null> {
   if(publishedConfigRequest)return publishedConfigRequest;
+  if(publishedConfigCache&&Date.now()-publishedConfigCheckedAt<PUBLIC_CONFIG_CHECK_TTL)
+    return Promise.resolve(publishedConfigCache.config);
   publishedConfigRequest=(async()=>{
-    const { data, error } = await requireSupabase()
+    const client=requireSupabase();
+    if(publishedConfigCache){
+      const {data:marker,error:markerError}=await client.from('site_config_versions')
+        .select('id,version_number,published_at').eq('status','published').maybeSingle();
+      if(markerError)throw markerError;
+      if(marker&&marker.id===publishedConfigCache.id&&marker.version_number===publishedConfigCache.version_number&&marker.published_at===publishedConfigCache.published_at){
+        publishedConfigCheckedAt=Date.now();
+        return publishedConfigCache.config;
+      }
+      if(!marker){publishedConfigCache=null;publishedConfigCheckedAt=0;return null;}
+    }
+    const { data, error } = await client
       .from('site_config_versions')
-      .select('config')
+      .select('id,version_number,published_at,config')
       .eq('status', 'published')
       .maybeSingle();
     if (error) throw error;
-    return (data?.config ?? null) as WebsiteConfig | null;
+    publishedConfigCache=data?{id:data.id,version_number:data.version_number,published_at:data.published_at,config:(data.config??null) as WebsiteConfig|null}:null;
+    publishedConfigCheckedAt=Date.now();
+    return publishedConfigCache?.config??null;
   })().finally(()=>{publishedConfigRequest=null;});
   return publishedConfigRequest;
 }
@@ -88,7 +110,7 @@ export function subscribeToWebsiteConfigChanges(onChange: () => void): () => voi
   const client = requireSupabase();
   const channel = client
     .channel('published-website-config-live')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_config_versions' }, onChange)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_config_versions' }, () => { publishedConfigCheckedAt=0; publishedConfigCache=null; onChange(); })
     .subscribe();
   return () => {
     void client.removeChannel(channel);
@@ -124,6 +146,7 @@ export async function publishWebsiteConfig(versionId: string): Promise<number> {
   versionId=await refreshDraftLogo(versionId);
   const { data, error } = await requireSupabase().rpc('admin_publish_site_config', { p_version_id: versionId });
   if (error) throw error;
+  publishedConfigCache=null;publishedConfigCheckedAt=0;
   return Number(data);
 }
 
