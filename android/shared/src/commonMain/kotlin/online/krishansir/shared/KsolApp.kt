@@ -773,6 +773,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     }
                                 } else if (page == Destination.SETTINGS) {
                                     if (appUpdates != null) AndroidUpdatePanel(appUpdates)
+                                    StudyCacheSettings(studyPages)
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                             Text("Installed app build", style = MaterialTheme.typography.titleMedium)
@@ -1199,5 +1200,35 @@ private fun NativeCapabilityLine(label:String,configured:Boolean){
         Text(label,Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
         Text(if(configured)ksolText("Configured","कॉन्फ़िगर")else ksolText("Unavailable","अनुपलब्ध"),
             style=MaterialTheme.typography.labelSmall,color=if(configured)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Local cache controls never remove downloaded files or student account information. */
+@Composable
+private fun StudyCacheSettings(client: StudyPageClient?) {
+    val scope = rememberCoroutineScope()
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(KsolSpace.md),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+            Text(ksolText("Storage & memory","स्टोरेज एवं मेमोरी"),style=MaterialTheme.typography.titleMedium)
+            if (client == null) {
+                Text(ksolText("Study cache unavailable in this build.","इस बिल्ड में अध्ययन कैश उपलब्ध नहीं है।"))
+            } else {
+                val usage by client.cacheUsage.collectAsState()
+                var clearing by remember(client) { mutableStateOf(false) }
+                val kib=(usage.bytes+1023)/1024
+                Text(ksolText("Temporary page cache: ","अस्थायी पृष्ठ कैश: ")+kib+" KiB / 16384 KiB")
+                LinearProgressIndicator(progress={usage.bytes.toFloat()/(16*1024*1024)},modifier=Modifier.fillMaxWidth())
+                Text(ksolText("Cached pages: ","कैश में पृष्ठ: ")+usage.pages+" / 6",style=MaterialTheme.typography.bodySmall)
+                OutlinedButton(enabled=!clearing && usage.pages>0,modifier=Modifier.fillMaxWidth(),onClick={
+                    if (!clearing) {
+                        clearing=true
+                        scope.launch {
+                            try { client.clearMemoryCache() } finally { clearing=false }
+                        }
+                    }
+                }) { Text(ksolText("Clear temporary cache","अस्थायी कैश साफ करें")) }
+                Text(ksolText("Cache is stored in RAM only. Clearing it does not remove saved files, login or exam records. Pages still need an internet publication check.","कैश केवल RAM में है। इसे साफ करने से डाउनलोड फ़ाइलें, लॉगिन या परीक्षा रिकॉर्ड नहीं हटते। पृष्ठ खोलने के लिए ऑनलाइन प्रकाशन जाँच आवश्यक है।"),style=MaterialTheme.typography.bodySmall)
+            }
+        }
     }
 }

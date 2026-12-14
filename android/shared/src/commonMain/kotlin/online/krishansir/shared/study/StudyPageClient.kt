@@ -10,6 +10,8 @@ import io.ktor.client.request.*
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.*
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.*
@@ -33,6 +35,8 @@ internal object PageImagePolicy {
 /** Bounded in-memory LRU for rendered pages only. Never persists originals or account data.
  * A fresh publication/version check is still required before every cache read.
  */
+internal data class StudyCacheUsage(val pages: Int = 0, val bytes: Int = 0)
+
 internal class StudyPageMemoryCache(private val maxBytes: Int = 16 * 1024 * 1024,
     private val maxEntries: Int = 6) {
     init { require(maxBytes > 0 && maxEntries > 0) }
@@ -58,6 +62,7 @@ internal class StudyPageMemoryCache(private val maxBytes: Int = 16 * 1024 * 1024
             total -= entries.remove(key)!!.size
         }
     }
+    fun usage() = StudyCacheUsage(entries.size, total)
     fun clear() { entries.clear(); total = 0 }
 }
 
@@ -74,6 +79,14 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
     }
     private val pageCache = StudyPageMemoryCache()
     private val cacheLock = Mutex()
+    private var cacheGeneration = 0L
+    private val mutableCacheUsage = MutableStateFlow(StudyCacheUsage())
+    val cacheUsage = mutableCacheUsage.asStateFlow()
+    suspend fun clearMemoryCache() = cacheLock.withLock {
+        cacheGeneration++
+        pageCache.clear()
+        mutableCacheUsage.value = pageCache.usage()
+    }
     private val uuid = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
     private suspend fun current(item: StudyItem): JsonObject? {
         if (!uuid.matches(item.id)) return null
@@ -95,9 +108,14 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
 
     suspend fun page(item: StudyItem, index: Int): ByteArray? { return try {
         if (index !in 1..item.slideCount) null else {
+            val generation = cacheLock.withLock { cacheGeneration }
             val metadata = current(item)
             if (metadata == null) {
-                cacheLock.withLock { pageCache.invalidateItem(item.id) }
+                cacheLock.withLock {
+                    cacheGeneration++
+                    pageCache.invalidateItem(item.id)
+                    mutableCacheUsage.value = pageCache.usage()
+                }
                 return null
             }
             val version = item.updatedAt
@@ -112,7 +130,12 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
                     (response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) !in 0L..8000000L) null
                 else response.bodyAsChannel().readRemaining(8000001L).readByteArray().takeIf(PageImagePolicy::accepts)
             }
-            if (cacheKey != null && bytes != null) cacheLock.withLock { pageCache.put(cacheKey, bytes) }
+            if (cacheKey != null && bytes != null) cacheLock.withLock {
+                if (generation == cacheGeneration) {
+                    pageCache.put(cacheKey, bytes)
+                    mutableCacheUsage.value = pageCache.usage()
+                }
+            }
             bytes
         }
     } catch (e: CancellationException) { throw e }
