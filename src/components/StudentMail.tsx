@@ -56,7 +56,7 @@ export function MailCode({en,email,code,setCode,status,kind}:any){
  return <div className="space-y-2">
  <button type="button" className={button} disabled={!available||pending||wait>0||siteLimit||!/^\S+@\S+\.\S+$/.test(normalized)} onClick={send}>{pending?(en?'Requesting OTP…':'OTP अनुरोध…'):wait?(en?'Resend in '+wait+' s':wait+' सेकंड बाद पुनः भेजें'):requested?(en?'Resend email OTP':'ईमेल OTP पुनः भेजें'):(en?'Send email OTP':'ईमेल OTP भेजें')}</button>
  {(note||siteLimit)&&<p role="status" aria-live="polite" className={'rounded-lg border p-2 text-xs font-medium '+(siteLimit||noticeType==='warning'?'border-amber-300 bg-amber-50 text-amber-950':noticeType==='error'?'border-red-200 bg-red-50 text-red-900':'border-emerald-200 bg-emerald-50 text-emerald-900')}>{siteLimit?limitText:note}</p>}
- {kind==='recovery'&&!siteLimit&&<p className="text-xs text-slate-600">{en?'Maximum '+dailyLimit+' OTP requests per email in 24 hours. If the limit is reached, try again after the 24-hour window.':'प्रति ईमेल 24 घंटे में अधिकतम '+dailyLimit+' OTP अनुरोध। सीमा पूरी होने पर 24 घंटे की अवधि के बाद प्रयास करें।'}</p>
+ {kind==='recovery'&&!siteLimit&&<p className="text-xs text-slate-600">{en?'Maximum '+dailyLimit+' OTP requests per email in 24 hours. If the limit is reached, try again after the 24-hour window.':'प्रति ईमेल 24 घंटे में अधिकतम '+dailyLimit+' OTP अनुरोध। सीमा पूरी होने पर 24 घंटे की अवधि के बाद प्रयास करें।'}</p>}
  <input className={field} aria-label="Email OTP" required autoComplete="one-time-code" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" placeholder={en?'6-digit OTP':'6 अंकों का OTP'} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,''))}/>
  </div>
 }
