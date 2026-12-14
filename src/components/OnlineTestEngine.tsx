@@ -745,7 +745,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
       // Give students a clear message when all configured attempts are used.
       // An in-progress attempt remains resumable.
       const previousAttempts = await getMyTestAttempts();
-      if (startAccount.current !== user.id) { setSubmissionStatus({loading:false}); return; }
+      if (!engineMounted.current || startAccount.current !== user.id || selectionRef.current !== selectedTest.id) { setSubmissionStatus({loading:false}); return; }
       const thisTestAttempts = previousAttempts.filter((item) => item.test_id === selectedTest.id && item.student_id === user.id);
       const hasInProgressAttempt = thisTestAttempts.some(item => isResumableAttempt(item));
       const summary = summarizeTestAttempts(thisTestAttempts, allowedAttempts);
@@ -762,7 +762,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
       if(!engineMounted.current||startAccount.current!==user.id||selectionRef.current!==selectedTest.id){setSubmissionStatus({loading:false});return;}
       if(test.updated_at!==summaryRow.updatedAt||test.questions.length!==summaryRow.questionCount||
          test.duration_minutes!==summaryRow.durationMinutes||Number(test.total_marks)!==summaryRow.totalMarks||
-         Number(test.attempt_limit||1)!==summaryRow.attemptLimit||(test.class_level||'competitive')!==summaryRow.classLevel)
+         Number(test.attempt_limit||1)!==summaryRow.attemptLimit||(test.class_level||'competitive')!==summaryRow.classLevel||
+         (test.audience_type||'school')!==summaryRow.audienceType||(test.target_exam??null)!==(summaryRow.targetExam??null)||test.subject!==summaryRow.subject)
         throw Error('Published test changed. Refresh before starting.');
       const loadedTest:OnlineTest={...summaryRow,questions:test.questions.map((question) => ({
             id: question.id,
@@ -811,7 +812,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
         setServerDraftRevision(undefined); setServerDraftStatus('pending');
         try {
           const remote = await readTestAttemptDraft(attempt.id);
-          if (startAccount.current !== user.id || draftSync.current !== context) return;
+          if (!engineMounted.current || startAccount.current !== user.id || selectionRef.current!==selectedTest.id || draftSync.current !== context) return;
           context.revision = remote.revision;
           setServerDraftRevision(remote.revision);
           const localMatchesRevision = canRestoreAnswers && saved && saved.ownerId === user.id && saved.attemptId === attempt.id && (saved.serverDraftRevision ?? 0) === remote.revision;
@@ -826,6 +827,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
           if (Number.isFinite(serverRemaining)) resolvedRemaining = Math.max(0, serverRemaining);
         } catch { /* Local answers remain recoverable; retry the draft read before saving. */ }
       }
+      if (!engineMounted.current || startAccount.current !== user.id || selectionRef.current!==selectedTest.id) return;
       const active = attempt.status === 'in_progress' && resolvedRemaining > 0;
       setTimeLeftSeconds(resolvedRemaining);
       setIsSubmitted(false);
@@ -834,7 +836,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
       setTimeout(() => document.getElementById('cbt-test-workspace')?.scrollIntoView({ behavior: 'smooth' }), 60);
     } catch (error) {
       setSubmissionStatus({ loading: false, success: false, message: '' });
-      if (startAccount.current !== user.id) return;
+      if (!engineMounted.current || startAccount.current !== user.id || selectionRef.current!==selectedTest.id) return;
       const kind = classifyAttemptError(error);
       setLoginError(kind === 'limit'
         ? (catalogueEn ? attemptLimitMessageEn : attemptLimitMessageHi)
