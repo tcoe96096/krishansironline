@@ -22,7 +22,26 @@ export function AdminStudyPresentations({demoMode=false}:{demoMode?:boolean}){
   const enabled=!!user&&isAdmin&&!adminLoading&&!demoMode;
   useEffect(()=>{let active=true;setAutoAvailable(false);setAutoPublish(false);if(enabled)void supportsAutoPublish().then(ok=>{if(active)setAutoAvailable(ok);}).catch(()=>{});return()=>{active=false;};},[enabled,user?.id]);
   const refresh=async()=>{setItems(await listPresentations(true));};
-  useEffect(()=>{if(!enabled){setItems([]);return;}let cancelled=false;const load=()=>void listPresentations(true).then(x=>{if(!cancelled)setItems(x);}).catch(e=>{if(!cancelled)setError(presentationError(e));});load();const timer=window.setInterval(load,15000);return()=>{cancelled=true;window.clearInterval(timer);};},[enabled,user?.id]);
+  useEffect(()=>{
+    if(!enabled){setItems([]);return;}
+    let cancelled=false,inFlight=false,lastStarted=0,queueActive=false;
+    const load=async()=>{
+      if(cancelled||inFlight)return;
+      inFlight=true;lastStarted=Date.now();
+      try{
+        const x=await listPresentations(true);
+        if(!cancelled){queueActive=x.some(p=>p.status==='queued'||p.status==='processing');setItems(x);}
+      }catch(e){if(!cancelled)setError(presentationError(e));}
+      finally{inFlight=false;}
+    };
+    const check=()=>{if(document.visibilityState==='visible'&&Date.now()-lastStarted>=(workspace==='queue'||queueActive?15000:60000))void load();};
+    const resume=()=>{if(document.visibilityState==='visible'&&Date.now()-lastStarted>=15000)void load();};
+    void load();
+    const timer=window.setInterval(check,15000);
+    window.addEventListener('focus',resume);
+    document.addEventListener('visibilitychange',resume);
+    return()=>{cancelled=true;window.clearInterval(timer);window.removeEventListener('focus',resume);document.removeEventListener('visibilitychange',resume);};
+  },[enabled,user?.id,workspace]);
   const run=async(action:()=>Promise<void>,message:string)=>{if(!enabled||busy)return;setBusy(true);setError('');setNotice('');try{await action();setNotice(message);await refresh();}catch(e){setError(presentationError(e));}finally{setBusy(false);}};
   const selectFile=(next:File|null)=>{
     setError('');setFile(next);setImportedSource(false);
