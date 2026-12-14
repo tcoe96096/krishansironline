@@ -106,6 +106,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2349270",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "IndiGo check-in systems restored after global Microsoft Azure outage",
+      "hi": "IndiGo check-in systems restored after global Microsoft Azure outage"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349270",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349270"
+    }
+  },
+  {
     "id": "pib-2349241",
     "date": "2026-12-14",
     "category": "Government Schemes",
@@ -460,6 +486,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-65dd1a43969ea8d13fa91ced",
+    "date": "2026-12-14",
+    "category": "International",
+    "title": {
+      "en": "PM holds bilateral meeting with the Prime Minister of the United Kingdom, Mr. Andy Burnham, in Miami (USA) on December 14, 2026.",
+      "hi": "PM holds bilateral meeting with the Prime Minister of the United Kingdom, Mr. Andy Burnham, in Miami (USA) on December 14, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261214223210.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261214223210.JPG"
+    }
+  },
+  {
+    "id": "gallery-3725d9dde4d4e766b36faeea",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "PM meeting with the CEO, Google and Alphabet Inc., Mr. Sundar Pichai, in Miami (USA) on December 14, 2026.",
+      "hi": "PM meeting with the CEO, Google and Alphabet Inc., Mr. Sundar Pichai, in Miami (USA) on December 14, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261214223213.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261214223213.JPG"
+    }
+  },
+  {
+    "id": "gallery-1eac85518e8347e9848e8416",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "PM meeting with the Executive Chair of Apple’s Board of Directors, Mr. Tim Cook, in Miami (USA) on December 14, 2026.",
+      "hi": "PM meeting with the Executive Chair of Apple’s Board of Directors, Mr. Tim Cook, in Miami (USA) on December 14, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261214223205.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261214223205.JPG"
+    }
+  },
+  {
     "id": "air-en-e6fd6f9d13818e20a8023c60",
     "date": "2026-12-14",
     "category": "National",
@@ -486,6 +590,110 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-e312ddeb41aa2e648fbdfaef",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "539 Eklavya Model Residential Schools functional across country, says government",
+      "hi": "539 Eklavya Model Residential Schools functional across country, says government"
+    },
+    "summary": {
+      "en": "Official source excerpt: The government has said that 728 Eklavya Model Residential Schools have been sanctioned across the country so far, of which 539 are functional.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/539-eklavya-model-residential-schools-functional-across-country-says-government/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/539-eklavya-model-residential-schools-functional-across-country-says-government/"
+    }
+  },
+  {
+    "id": "air-en-decca48c7f255eec2cada90d",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "Vice President, PM Modi pay tributes to Guru Tegh Bahadur on Shaheedi Diwas",
+      "hi": "Vice President, PM Modi pay tributes to Guru Tegh Bahadur on Shaheedi Diwas"
+    },
+    "summary": {
+      "en": "Official source excerpt: Radhakrishnan and Prime Minister Narendra Modi have paid tributes to Guru Tegh Bahadur on his Shaheedi Diwas.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/vice-president-pm-modi-pay-tributes-to-guru-tegh-bahadur-on-shaheedi-diwas/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/vice-president-pm-modi-pay-tributes-to-guru-tegh-bahadur-on-shaheedi-diwas/"
+    }
+  },
+  {
+    "id": "air-en-d1f66932a293106962c22144",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "Somali Airlines resumes operations after 35-year hiatus",
+      "hi": "Somali Airlines resumes operations after 35-year hiatus"
+    },
+    "summary": {
+      "en": "Official source excerpt: Somalia’s national carrier, Somali Airlines, has resumed operations after a gap of 35 years, with three aircraft arriving in the capital, Mogadishu.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/somali-airlines-resumes-operations-after-35-year-hiatus/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/somali-airlines-resumes-operations-after-35-year-hiatus/"
+    }
+  },
+  {
+    "id": "air-en-bebb4c40c33be213556ba435",
+    "date": "2026-12-14",
+    "category": "Education & Science",
+    "title": {
+      "en": "Apple, Google CEOs discuss India’s technology potential with PM Modi in Miami",
+      "hi": "Apple, Google CEOs discuss India’s technology potential with PM Modi in Miami"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi met Apple CEO Tim Cook on the sidelines of the G20 Summit in Miami.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/apple-google-ceos-discuss-indias-technology-potential-with-pm-modi-in-miami/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/apple-google-ceos-discuss-indias-technology-potential-with-pm-modi-in-miami/"
+    }
+  },
+  {
     "id": "air-en-8a62a46e4d6440de7a3d2e80",
     "date": "2026-12-14",
     "category": "National",
@@ -509,6 +717,136 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/g20-leaders-summit-begins-in-miami-pm-modi-to-address-all-three-plenary-sessions/"
+    }
+  },
+  {
+    "id": "air-en-8272b061c505c9d93696be0a",
+    "date": "2026-12-14",
+    "category": "International",
+    "title": {
+      "en": "PM Modi holds bilateral meetings with German Chancellor, UK PM on sidelines of G20 Summit",
+      "hi": "PM Modi holds bilateral meetings with German Chancellor, UK PM on sidelines of G20 Summit"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi met German Chancellor Friedrich Merz on the sidelines of the G20 Summit in Miami.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-holds-bilateral-meetings-with-german-chancellor-uk-pm-on-sidelines-of-g20-summit/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-holds-bilateral-meetings-with-german-chancellor-uk-pm-on-sidelines-of-g20-summit/"
+    }
+  },
+  {
+    "id": "air-en-67d01b9e6eae717b90a4b916",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "IRGC claims strike on US drone facility in Kuwait",
+      "hi": "IRGC claims strike on US drone facility in Kuwait"
+    },
+    "summary": {
+      "en": "Official source excerpt: Iran’s Islamic Revolutionary Guard Corps (IRGC) has claimed that it destroyed a US drone communications and control centre at Ali Al Salem Air Base in…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/irgc-claims-strike-on-us-drone-facility-in-kuwait/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/irgc-claims-strike-on-us-drone-facility-in-kuwait/"
+    }
+  },
+  {
+    "id": "air-en-604504ba1a26dd097120c0dc",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "5.8 magnitude earthquake hits China’s Gansu province; 61 killed",
+      "hi": "5.8 magnitude earthquake hits China’s Gansu province; 61 killed"
+    },
+    "summary": {
+      "en": "Official source excerpt: In China, 61 people have been killed and several others injured after a powerful 5.8-magnitude earthquake struck north-western China today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/5-8-magnitude-earthquake-hits-chinas-gansu-province-61-killed/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/5-8-magnitude-earthquake-hits-chinas-gansu-province-61-killed/"
+    }
+  },
+  {
+    "id": "air-en-449d247330861fbdd518c35c",
+    "date": "2026-12-14",
+    "category": "Economy",
+    "title": {
+      "en": "FM Nirmala Sitharaman chairs pre-Budget consultation with States, UTs representatives",
+      "hi": "FM Nirmala Sitharaman chairs pre-Budget consultation with States, UTs representatives"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Finance Minister Nirmala Sitharaman is chairing a pre-Budget consultation meeting with representatives of States and Union Territories in New Delhi ahead of the Union…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/fm-nirmala-sitharaman-chairs-pre-budget-consultation-with-states-uts-representatives/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/fm-nirmala-sitharaman-chairs-pre-budget-consultation-with-states-uts-representatives/"
+    }
+  },
+  {
+    "id": "air-en-1810008f1d7a1320c4a6141a",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "JD(U) elects Sanjay Kumar Jha as its National President",
+      "hi": "JD(U) elects Sanjay Kumar Jha as its National President"
+    },
+    "summary": {
+      "en": "Official source excerpt: Sanjay Kumar Jha has been elected as the new National President of the Janata Dal (United).",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/jdu-elects-sanjay-kumar-jha-as-its-national-president/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/jdu-elects-sanjay-kumar-jha-as-its-national-president/"
     }
   },
   {
