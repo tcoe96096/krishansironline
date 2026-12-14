@@ -135,7 +135,9 @@ def valid_image_bytes(data, mime):
 def fetch_images(row):
     # Prefer the original release, then its verified bilingual counterpart if needed.
     sources = list(dict.fromkeys(u for raw in [row.get("sourceUrl", ""), *list((row.get("sourceLinks") or {}).values())] if (u := safe_url(raw))))
-    for source in sources[:2]:
+    if sources and urllib.parse.urlsplit(sources[0]).hostname == "newsonair.gov.in":
+        sources.append(sources[0].replace("https://newsonair.gov.in/", "https://www.newsonair.gov.in/"))
+    for source in sources[:3]:
         images = fetch_source_images(row, source)
         if images:
             return images
@@ -336,7 +338,7 @@ def main():
     recent = compact_recent(reviewed, automatic, today)
     candidates = photo_pool(chosen, reviewed, automatic)
     # Fill short editions with dated reports from the last week only.
-    if len(candidates) < PHOTO_CANDIDATE_LIMIT:
+    if len(candidates) < HOME_HIGHLIGHT_LIMIT:
         for day in sorted({r["date"] for r in recent}, reverse=True):
             if chosen and day >= chosen[0]["date"]:
                 continue
@@ -356,15 +358,15 @@ def main():
     images = distinct_images(groups)
     output = []
     picks = []
-    without_photo = []
     for day in sorted({r["date"] for r in candidates}, reverse=True):
         group = [(r, img) for r, img in zip(candidates, images) if r["date"] == day]
         daily = [r for r, _ in group]
         for row, image in photo_selection(daily, [img for _, img in group], daily):
-            (picks if image else without_photo).append((row, image))
+            picks.append((row, image))
         if len(picks) >= HOME_HIGHLIGHT_LIMIT:
             break
-    picks = (picks + without_photo)[:HOME_HIGHLIGHT_LIMIT]
+    picks = picks[:HOME_HIGHLIGHT_LIMIT]
+    print("Homepage dates and verified photos:", [(r["date"], bool(img)) for r, img in picks])
     for row, image in picks:
         item = {key:row[key] for key in ("id","date","category","title","summary","relevance","source","sourceUrl","languages","sourceLinks") if key in row}
         item["imageUrl"] = image

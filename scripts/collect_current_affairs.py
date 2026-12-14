@@ -270,7 +270,12 @@ def air_html_fallback(lang,today,hosts,label):
         listing=read_page(root)
     except Exception as exc:
         print(f"WARNING: Akashvani {lang} HTML listing unavailable: {exc}",file=sys.stderr)
-        return {}
+        try:
+            root=root.replace("https://www.newsonair.gov.in/", "https://newsonair.gov.in/")
+            listing=read_page(root)
+        except Exception as err:
+            print(f"WARNING: Akashvani {lang} alternate listing unavailable: {err}",file=sys.stderr)
+            return {}
     candidates={}
     for raw,title in listing.links:
         title=clean_extra_title(title)
@@ -329,18 +334,24 @@ def collect_extra(today):
     rows={}
     for source,lang,url,hosts,label in EXTRA_FEEDS:
         items={}
-        try:
-            req=urllib.request.Request(url,headers={"User-Agent":"KSOL-Education-RSS/1.0","Accept":"application/rss+xml,application/xml,text/xml"})
-            with urllib.request.urlopen(req,timeout=15) as response:
-                if urllib.parse.urlsplit(response.geturl()).hostname not in hosts: raise ValueError("Unexpected source host")
-                data=response.read(3_000_001)
-            if len(data)>3_000_000 or b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper(): raise ValueError("Unsafe or oversized XML")
-            items=parse_extra(data,source,lang,hosts,label,today)
-            print(f"{label} {lang}: {len(items)} eligible releases",flush=True)
-            if not items: print(f"WARNING: {source} {lang}: no eligible dated records",file=sys.stderr)
-            rows.update(items)
-        except Exception as exc:
-            print(f"WARNING: {source} {lang} unavailable: {exc}",file=sys.stderr,flush=True)
+        urls=[url]
+        if source=="air":
+            urls.append(url.replace("https://newsonair.gov.in/", "https://www.newsonair.gov.in/"))
+        for feed_url in urls:
+            if sum(row["date"] == today.isoformat() for row in items.values()) >= 12:
+                break
+            try:
+                req=urllib.request.Request(feed_url,headers={"User-Agent":"KSOL-Education-RSS/1.0","Accept":"application/rss+xml,application/xml,text/xml"})
+                with urllib.request.urlopen(req,timeout=15) as response:
+                    if urllib.parse.urlsplit(response.geturl()).hostname not in hosts: raise ValueError("Unexpected source host")
+                    data=response.read(3_000_001)
+                if len(data)>3_000_000 or b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper(): raise ValueError("Unsafe or oversized XML")
+                items.update(parse_extra(data,source,lang,hosts,label,today))
+                print(f"{label} {lang}: {len(items)} eligible releases",flush=True)
+                if not items: print(f"WARNING: {source} {lang}: no eligible dated records",file=sys.stderr)
+                rows.update(items)
+            except Exception as exc:
+                print(f"WARNING: {source} {lang} unavailable: {exc}",file=sys.stderr,flush=True)
         if source=="air" and sum(row["date"] == today.isoformat() for row in items.values()) < 12:
             # A reachable RSS feed can still contain only yesterday's news.
             for key, row in air_html_fallback(lang,today,hosts,label).items():
