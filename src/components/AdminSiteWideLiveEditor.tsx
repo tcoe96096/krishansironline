@@ -101,10 +101,7 @@ const isVisualMoveTarget = (node: HTMLElement) =>
   !['LABEL','MAIN','HEADER','FOOTER','NAV'].includes(node.tagName) &&
   !node.closest('form,input,textarea,select,[role=button],[data-visual-editor-protected],[data-visual-editor-ui]') &&
   !node.querySelector('input,textarea,select,form,[role=button],[data-visual-editor-protected]');
-const isVisualDeleteTarget = (node: HTMLElement) =>
-  isVisualMoveTarget(node) &&
-  !['BUTTON','A'].includes(node.tagName) &&
-  !node.querySelector('button,a');
+const isVisualDeleteTarget = (node: HTMLElement) => isVisualMoveTarget(node);
 
 const studioMoveBase = new WeakMap<HTMLElement, { inline: string; x: string; y: string; z?: string }>();
 const applyStudioMove = (element: HTMLElement, moveX: number, moveY: number) => {
@@ -816,9 +813,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           const owned = clicked.closest<HTMLElement>('[data-builder-component-id]');
           if (owned?.dataset.builderComponentId) deleteComponentRef.current(owned.dataset.builderComponentId);
           else {
-            const candidate = clicked.closest<HTMLElement>('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,section,article,aside,figure,div');
+            const candidate = clicked.closest<HTMLElement>('button,a,h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,section,article,aside,figure,div');
             if (candidate && isVisualDeleteTarget(candidate)) deleteVisualElementRef.current(candidate);
-            else setNotice('Only static visual elements can be hidden in Draft. Forms, buttons, links and functional controls are protected.');
+            else setNotice('Only visual elements can be hidden in Draft. Form inputs and protected areas remain locked.');
           }
         } else {
           const owned = clicked.closest<HTMLElement>('[data-builder-component-id]');
@@ -831,7 +828,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       if (designOnly && multiRef.current && canvasToolRef.current !== 'move') {
         const candidate = clicked.closest<HTMLElement>('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,section,article,aside,figure,div');
         event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
-        if (!candidate || !isVisualMoveTarget(candidate)) { setNotice('Area selection supports static visual elements only; functional controls are protected.'); return; }
+        if (!candidate || !isVisualMoveTarget(candidate)) { setNotice('Area selection supports visual elements; form inputs and protected areas remain locked.'); return; }
         const selector = selectorFor(candidate);
         if (selector.length >= 1024 || !safeSelector(selector)) return;
         setMultiSelectors(current => current.includes(selector) ? current.filter(value => value !== selector) : [...current, selector].slice(0,1000));
@@ -1251,7 +1248,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
 
   const deleteVisualTargets = (targets: HTMLElement[]) => {
     const elements = Array.from(new Set(targets)).filter(isVisualDeleteTarget);
-    if (!elements.length) { setNotice('No safe static visual elements are selected. Functional controls cannot be deleted.'); return; }
+    if (!elements.length) { setNotice('No safe visual elements are selected. Form inputs and protected areas remain locked.'); return; }
     const snapshots: VisualDeleteSnapshot[] = elements.map(element => {
       const selector = selectorFor(element);
       return {
@@ -1273,7 +1270,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
 
   const deleteSelectedVisualElement = (element?: HTMLElement) => {
     const target = element || targetRef.current;
-    if (!target || !isVisualDeleteTarget(target)) { setNotice('Select a static visual element first. Functional controls are protected.'); return; }
+    if (!target || !isVisualDeleteTarget(target)) { setNotice('Select a visual element first. Form inputs and protected areas remain locked.'); return; }
     deleteVisualTargets([target]);
   };
   deleteVisualElementRef.current = element => deleteSelectedVisualElement(element);
@@ -1752,7 +1749,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           <button type="button" title="Insert static Text; protected pages cannot add functional controls." aria-pressed={canvasTool==='text'} onClick={() => { setCanvasTool(canvasTool==='text'?'select':'text'); setNotice(canvasTool==='text'?'Select tool active.':'Text tool active · click a safe section in Preview to insert a text block.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='text'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Type className="h-3.5 w-3.5"/>Text</button>
           <button type="button" title={designOnly ? 'Drag the selected static element or selected area and drop it in a new position in the Draft.' : 'Move Studio-owned components within the same section.'} aria-pressed={canvasTool==='move'} onClick={() => { const next = canvasTool==='move'?'select':'move'; setCanvasTool(next); if(designOnly){setRectangleMode(false);setNotice(next==='move'?'Move tool active · drag the selected static element or selected area, then release to drop.':'Select tool active.');} else setNotice(next==='move'?'Move tool active · drag Studio-owned components to reorder within the same section.':'Select tool active.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='move'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Move className="h-3.5 w-3.5"/>Move</button>
           {designOnly && <button type="button" data-testid="studio-area-select" aria-pressed={rectangleMode} title="Drag a rectangle over static page elements to select an area." onClick={() => { const next=!rectangleMode; setRectangleMode(next); setMultiMode(next); if(!next)setMultiSelectors([]); setCanvasTool('select'); setNotice(next?'Area Select active · drag a rectangle around the static elements you want to select.':'Area selection cleared.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(rectangleMode?'bg-teal-700 text-white':'bg-teal-50 text-teal-800')}><Square className="h-3.5 w-3.5"/>Area Select</button>}
-          <button type="button" title={designOnly ? 'Hide the selected static element or selected area in this Draft; Undo Delete restores it.' : 'Delete only Studio-owned components; original app controls stay protected.'} aria-pressed={canvasTool==='delete'} onClick={() => { if (designOnly && (managedComponentId || batchItems.length)) deleteSelectedOwned(); else if (designOnly && multiSelectors.length) deleteSelectedVisualGroup(); else if (designOnly && selected) deleteSelectedVisualElement(); else if (managedComponentId || batchItems.length) deleteSelectedOwned(); else { setCanvasTool(canvasTool==='delete'?'select':'delete'); setNotice(canvasTool==='delete'?'Select tool active.':designOnly?'Delete mode active · click a static visual element to hide it in Draft.':'Delete mode active · click a Studio-owned component to remove it.'); } }} className={'inline-flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-2.5 text-xs font-bold '+(canvasTool==='delete'?'bg-rose-700 text-white':'bg-rose-50 text-rose-700')+' disabled:opacity-40'}><Trash2 className="h-3.5 w-3.5"/>Delete</button>
+          <button type="button" title={designOnly ? 'Hide the selected static element or selected area in this Draft; Undo Delete restores it.' : 'Delete only Studio-owned components; original app controls stay protected.'} aria-pressed={canvasTool==='delete'} onClick={() => { if (designOnly && (managedComponentId || batchItems.length)) deleteSelectedOwned(); else if (designOnly && multiSelectors.length) deleteSelectedVisualGroup(); else if (designOnly && selected) deleteSelectedVisualElement(); else if (managedComponentId || batchItems.length) deleteSelectedOwned(); else { setCanvasTool(canvasTool==='delete'?'select':'delete'); setNotice(canvasTool==='delete'?'Select tool active.':designOnly?'Delete mode active · click a visual element to hide it in Draft.':'Delete mode active · click a Studio-owned component to remove it.'); } }} className={'inline-flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-2.5 text-xs font-bold '+(canvasTool==='delete'?'bg-rose-700 text-white':'bg-rose-50 text-rose-700')+' disabled:opacity-40'}><Trash2 className="h-3.5 w-3.5"/>Delete</button>
           <button type="button" aria-expanded={bulkOpen} onClick={()=>{if(bulkOpen){setMultiMode(false);setMultiSelectors([]);}setBulkOpen(v=>!v);setComponentsOpen(false);setMediaOpen(false);setThemesOpen(false);setSmartToolsOpen(false);setExplorerOpen(false);}} className="rounded-lg bg-teal-700 px-3 py-2.5 text-xs font-bold text-white">Bulk Design</button>
           <button type="button" aria-expanded={componentsOpen} onClick={() => { setComponentsOpen(value => !value); setMediaOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className="inline-flex items-center gap-1 rounded-lg bg-sky-900 px-3 py-2.5 text-xs font-bold text-white"><Plus className="h-3.5 w-3.5"/>Components <span className="rounded bg-white/15 px-1">{palette.length}</span></button>
           <button type="button" onClick={() => { setMediaOpen(value => !value); setComponentsOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold ' + (mediaOpen ? 'bg-violet-100 text-violet-900' : 'bg-slate-100 text-slate-700')}><ImageIcon className="h-3.5 w-3.5"/>Media</button>
@@ -1766,7 +1763,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         </div>
         {designOnly && multiMode && <section data-testid="studio-safe-area-selection" className="rounded-xl border border-teal-200 bg-teal-50 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-xs font-extrabold text-teal-900">Area Selection · {multiSelectors.length} selected</strong><button type="button" onClick={() => {setMultiSelectors([]);setMultiMode(false);setRectangleMode(false);}} className="rounded border border-teal-200 bg-white px-2 py-1 text-[10px]">Clear selection</button></div>
-          <p className="mt-1 text-[10px] text-teal-900">Move selected elements together with Move & Drop. Delete hides only static visual elements in this Draft; functional controls remain protected.</p>
+          <p className="mt-1 text-[10px] text-teal-900">Move selected elements together with Move & Drop. Delete hides selected visual elements only in this Draft; the original app code and data remain unchanged.</p>
           <div className="mt-2 flex gap-2"><button type="button" disabled={!multiSelectors.length} onClick={() => {setCanvasTool('move');setRectangleMode(false);setNotice('Move tool active · drag any selected item to move the selected area together.');}} className="flex-1 rounded-lg bg-gradient-to-b from-[#70a7da] to-[#195ca5] px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Move selected</button><button type="button" disabled={!multiSelectors.length} onClick={deleteSelectedVisualGroup} className="flex-1 rounded-lg bg-rose-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">Delete selected</button></div>
         </section>}
         {bulkOpen && <section data-testid="studio-bulk-design" className="min-w-0 space-y-2 rounded-xl border border-teal-200 bg-white p-2">
@@ -2104,7 +2101,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
               <code className="mt-1 block break-all text-[10px] text-slate-500">{selected.selector}</code>
               <button type="button" onClick={() => { if (navigator.clipboard) void navigator.clipboard.writeText(selected.selector).then(() => setNotice('Selector copied to clipboard.')).catch(() => setNotice('Clipboard access unavailable.')); }} className="mt-2 rounded border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-sky-800">Copy Selector</button>
             </div>
-            {designOnly && <p data-testid="protected-visual-edit-note" className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] font-semibold text-amber-900">Visual-only Draft: static elements can be moved or hidden and restored. Authentication, data, forms, buttons, links and functional actions are never deleted or changed.</p>}
+            {designOnly && <p data-testid="protected-visual-edit-note" className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] font-semibold text-amber-900">Visual-only Draft: page elements and action cards can be moved or hidden/restored. Authentication, form inputs and app data remain unchanged.</p>}
             {designOnly && ['form','label','input','textarea','select'].includes(selected.tag) && <p data-testid="protected-design-note" className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] font-semibold text-amber-900">Visual-only design: form data, answers, credentials and actions cannot be edited. Changes on protected routes are not published to functional app pages.</p>}
             {selected.textEditable && !designOnly && /^(h[1-6]|p|li|span|strong|em)$/.test(selected.tag) && <button type="button" data-testid="studio-extract-static-text" onClick={extractSelectedStaticContent} className="w-full rounded-lg border border-violet-200 bg-violet-50 px-3 py-2.5 text-xs font-bold text-violet-900">Extract as Editable Component</button>}
             {selected.textEditable && <label className="block text-[10px] font-semibold text-slate-600">Text / Content<textarea rows={3} value={selected.text} onChange={event => setSelected(current => current ? { ...current, text: event.target.value } : current)} className="mt-1 w-full rounded-lg border p-2 text-xs"/></label>}
