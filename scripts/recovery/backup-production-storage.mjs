@@ -160,15 +160,32 @@ async function streamDigest(remotePath,env,expectedSize,destination,checks){
   if(writer&&writer.exitCode===null)writer.kill();
  }
 }
+// Explicit named historical checkpoint, never an automatic latest selection.
+// The 5 Dec 2026 independently readback-verified run had 95 objects.
+export const VERIFIED_DEC05_CHECKPOINT='VERIFIED_2026_12_05';
+export function selectIncrementalBase(runs,requested){
+ if(requested!==VERIFIED_DEC05_CHECKPOINT)return selectArchiveRun(runs,requested);
+ const candidates=runs.filter(n=>/^2026-12-05T16-(?:19|2[0-9]|3[01])-\d{2}-\d{3}Z-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\/$/.test(n));
+ if(candidates.length!==1)throw Error('Historical checkpoint unavailable or ambiguous');
+ return selectArchiveRun(runs,candidates[0]);
+}
+export function validateCheckpointManifest(requested,manifest){
+ const ids=validateManifest(manifest);
+ if(requested===VERIFIED_DEC05_CHECKPOINT&&(manifest.buckets.length!==6||ids.size!==95||manifest.bytes!==368958372))
+  throw Error('Historical checkpoint inventory mismatch');
+ return ids;
+}
 function loadIncrementalBase(){
  if(!incrementalBase)return null;
  if(scheduled||process.env.GITHUB_EVENT_NAME!=='workflow_dispatch')throw Error('Incremental mode is manual only');
  const prefix=crypt+'production-storage/';
  const runs=cmd(['lsf',prefix,'--dirs-only']).split(/\r?\n/);
- const selected=selectArchiveRun(runs,incrementalBase);
+ const selected=selectIncrementalBase(runs,incrementalBase);
  const root=prefix+selected;
  const manifest=JSON.parse(cmd(['cat',root+'manifest.json']));
- validateManifest(manifest);
+ const ids=validateCheckpointManifest(incrementalBase,manifest);
+ const names=cmd(['lsf',root+'objects/','--files-only']).split(/\r?\n/).filter(Boolean);
+ if(names.length!==ids.size||new Set(names).size!==ids.size||names.some(n=>!ids.has(n)))throw Error('Base archive inventory mismatch');
  return {root,records:new Map(manifest.objects.map(o=>[o.id,o]))};
 }
 export function reuseEligible(obj,prior){
