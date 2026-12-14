@@ -66,12 +66,25 @@ export async function getPublishedTests(classLevel?: string): Promise<PublishedT
 
 // Read-only list payload; exam content continues using the existing test loader.
 export type PublishedTestSummary=Omit<PublishedTest,'questions'>&{question_count:number};
-export async function getPublishedTestSummaries():Promise<PublishedTestSummary[]> {
-  const {data,error}=await requireSupabase().from('ksol_published_test_summary')
+export async function getPublishedTestSummaries(classLevel?:string):Promise<PublishedTestSummary[]> {
+  let query=requireSupabase().from('ksol_published_test_summary')
     .select('id,title,class_level,audience_type,target_exam,subject,chapter,duration_minutes,total_marks,attempt_limit,updated_at,question_count')
     .order('class_level',{ascending:true});
+  if(classLevel)query=query.eq('class_level',classLevel);
+  const {data,error}=await query;
   if(error)throw error;
   return (data??[]) as PublishedTestSummary[];
+}
+
+/** Load just one published test, before requesting a timed attempt. */
+export async function getPublishedTestById(testId:string):Promise<PublishedTest> {
+  const {data,error}=await requireSupabase().from('tests')
+    .select('id,title,class_level,audience_type,target_exam,subject,chapter,duration_minutes,total_marks,attempt_limit,questions,updated_at')
+    .eq('id',testId).eq('is_published',true).single();
+  if(error)throw error;
+  if(!data||data.id!==testId||!Array.isArray(data.questions)||data.questions.length===0)
+    throw new Error('Published test content unavailable.');
+  return data as PublishedTest;
 }
 
 export interface TestAttempt {
