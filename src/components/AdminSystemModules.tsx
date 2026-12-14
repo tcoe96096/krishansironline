@@ -416,7 +416,7 @@ export const AdminSystemModules:React.FC<Props> = ({module,demoMode,onNavigate})
         {healthTab==='resources'&&<AdminResourceUsage demoMode={demoMode}/>}
         {healthTab==='availability'&&<AdminCloudWorkflowStatus healthOnly/>}
         {healthTab==='workflows'&&<><AdminCloudWorkflowStatus deploymentOnly/><AdminCloudWorkflowStatus/></>}
-        {healthTab==='backup'&&<AdminCloudWorkflowStatus/>}
+        {healthTab==='backup'&&<><AdminManualBackup/><AdminCloudWorkflowStatus/></>}
         {healthTab==='diagnostics'&&<div className={panel}><h3 className="text-xs font-bold text-blue-950">Browser service diagnostics</h3><p className="my-2 text-xs text-slate-600">Independent scheduled checks cover public HTTP availability only. Inspect actual workflow results to verify execution.</p>{loading?<p role="status" className="text-xs">Checking services…</p>:<Rows rows={rows}/>}<div className="mt-2 flex flex-wrap gap-1"><External href={repo+'/actions/workflows/ksol-public-website-health.yml'}>Hourly availability check history</External><External href={repo+'/actions'}>Deployment &amp; recovery runs</External></div></div>}
         <div className="flex flex-wrap items-center justify-between gap-2 bg-[#102d54] px-2 py-1.5 text-xs text-blue-100"><label className="flex items-center gap-1"><input type="checkbox" checked={autoRefresh} onChange={e=>setAutoRefresh(e.target.checked)}/> Auto-refresh overview · 5 min</label><span>{checked?'Checked: '+checked:'Not checked'}</span><a href={repo+'/actions'} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-blue-100 underline">Workflow history / errors ↗</a></div>
       </>}
