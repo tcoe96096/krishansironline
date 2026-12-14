@@ -115,7 +115,7 @@ jobs:
       - name: Install release browser checker
         run: |
           npm install --prefix "$RUNNER_TEMP/ksol-browser" --no-package-lock playwright@1.56.1
-          "$RUNNER_TEMP/ksol-browser/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/ksol-browser/node_modules/.bin/playwright" install chromium
 
       - name: Required browser release gate (built production artifact)
         shell: bash
@@ -165,7 +165,7 @@ jobs:
       - name: Install release browser checker
         run: |
           npm install --prefix "$RUNNER_TEMP/ksol-browser" --no-package-lock playwright@1.56.1
-          "$RUNNER_TEMP/ksol-browser/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/ksol-browser/node_modules/.bin/playwright" install chromium
 
       - name: Verify live website (guest, no data mutations)
         run: |

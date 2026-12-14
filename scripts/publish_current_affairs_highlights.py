@@ -342,6 +342,26 @@ def compact_recent(reviewed, automatic, today):
         result.append({key:row[key] for key in ("id","date","category","title","summary","relevance","source","sourceUrl","languages","sourceLinks") if key in row})
     return result
 
+def retain_published_photos(candidates, images, today):
+    # Never reuse a photo across articles or dates, even when the publisher times out.
+    try:
+        with urllib.request.urlopen("https://krishansir.online/current-affairs-highlights.json",timeout=8) as response:
+            if urllib.parse.urlsplit(response.geturl()).netloc != "krishansir.online":
+                return
+            previous = json.loads(response.read(1500000))
+        verified = {(x["id"],x["date"],x["sourceUrl"]):x.get("imageUrl") for x in previous["items"] if x["date"]==today}
+        seen = {image_key(u) for u in images if u}
+        for i,row in enumerate(candidates):
+            if images[i] or row["date"]!=today:
+                continue
+            url=safe_url(verified.get((row["id"],today,row["sourceUrl"])) or "")
+            if url and not branding(url) and image_key(url) not in seen:
+                images[i]=url
+                seen.add(image_key(url))
+                print("Retained same-day published photo", row["id"])
+    except Exception as exc:
+        print("Previous edition unavailable:",type(exc).__name__)
+
 def main():
     today = datetime.now(IST).date().isoformat()
     reviewed = rows("src/data/dailyCurrentAffairs.ts","DAILY_AFFAIRS")
@@ -373,6 +393,7 @@ def main():
     with ThreadPoolExecutor(max_workers=5) as pool:
         groups = list(pool.map(fetch_images, candidates))
     images = distinct_images(groups)
+    retain_published_photos(candidates,images,today)
     output = []
     picks = []
     for day in sorted({r["date"] for r in candidates}, reverse=True):
