@@ -238,10 +238,10 @@ internal fun NativeVideoLibrary(positions: LessonPositions, retryRead: () -> Uni
         OutlinedButton(onClick={menu=true}) { Text(tr("Class: ","कक्षा: ")+level) }
         DropdownMenu(menu,{menu=false}) { (listOf("All")+(6..12).map{it.toString()}).forEach{ item -> DropdownMenuItem(text={Text(item)},onClick={level=item;menu=false}) } }
     }
+    val found = items.orEmpty().filter { (level=="All" || it.level==level) && listOf(it.title,it.hindi,it.subject).any{ s -> s.contains(query,true) } }
     if(loading) CircularProgressIndicator()
     else if(items == null) Text(tr("Video catalogue unavailable. Refresh to retry.","वीडियो सूची उपलब्ध नहीं है। पुनः प्रयास करें।"))
     else {
-        val found = items.orEmpty().filter { (level=="All" || it.level==level) && listOf(it.title,it.hindi,it.subject).any{ s -> s.contains(query,true) } }
         if(found.isEmpty()) Text(tr("No published videos match this selection.","इस चयन में कोई प्रकाशित वीडियो नहीं है।"))
         found.forEach { lesson ->
             OutlinedCard(onClick={active=lesson},modifier=Modifier.fillMaxWidth()) {
@@ -293,6 +293,22 @@ internal fun NativeVideoLibrary(positions: LessonPositions, retryRead: () -> Uni
                         PlatformLessonVideo(lesson.url, Modifier.fillMaxWidth().weight(1f), startAt,
                             onPosition = { positions.record(lesson.id, lesson.url, it) }, onError = { error = true })
                     }
+                    val index = found.indexOfFirst { it.id == lesson.id }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                        OutlinedButton(enabled=index>0,modifier=Modifier.weight(1f),onClick={
+                            positions.flush()
+                            found.getOrNull(index-1)?.let { active=it }
+                        }) { Text(tr("Previous","पिछला")) }
+                        OutlinedButton(modifier=Modifier.weight(1f),onClick={
+                            positions.record(lesson.id,lesson.url,0)
+                            error=false;attempt++
+                        }) { Text(tr("Restart","शुरू से")) }
+                        Button(enabled=index>=0 && index<found.lastIndex,modifier=Modifier.weight(1f),onClick={
+                            positions.flush()
+                            found.getOrNull(index+1)?.let { active=it }
+                        }) { Text(tr("Next","अगला")) }
+                    }
+                    if(index>=0) Text(tr("Lesson ","पाठ ")+(index+1)+" / "+found.size,style=MaterialTheme.typography.labelSmall)
                     Text(tr("Streaming uses internet data. Playback starts with the player controls.","वीडियो के लिए इंटरनेट डेटा आवश्यक है। प्लेयर से वीडियो चलाएँ।"),style=MaterialTheme.typography.bodySmall)
                 }
             }

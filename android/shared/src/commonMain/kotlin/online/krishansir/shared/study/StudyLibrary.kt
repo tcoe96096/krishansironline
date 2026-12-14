@@ -7,6 +7,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
@@ -186,6 +193,8 @@ private fun StudyReaderContent(item: StudyItem, client: StudyPageClient, close: 
     fun showControls() { controls = true; interaction++ }
     var jump by remember { mutableStateOf(false) }
     var input by remember { mutableStateOf("") }
+    var zoom by remember(item.id) { mutableStateOf(1f) }
+    LaunchedEffect(pager.currentPage) { zoom = 1f }
     LaunchedEffect(item.id, pager.settledPage, resumeReady, exporting) {
         downloadAllowed = false
         if (resumeReady && !exporting && exporter != null) downloadAllowed = client.downloadAllowed(item)
@@ -241,7 +250,7 @@ private fun StudyReaderContent(item: StudyItem, client: StudyPageClient, close: 
         Surface(Modifier.fillMaxSize(), color = Color(0xFF171B22)) {
             Box(Modifier.fillMaxSize().safeDrawingPadding().padding(4.dp)) {
                 if(!resumeReady) CircularProgressIndicator(Modifier.align(Alignment.Center))
-                else HorizontalPager(state = pager, userScrollEnabled = !saving, modifier = Modifier.fillMaxSize().background(Color.White)) { page ->
+                else HorizontalPager(state = pager, userScrollEnabled = !saving && zoom == 1f, modifier = Modifier.fillMaxSize().background(Color.White)) { page ->
                     var bitmap by remember(item.id,page) { mutableStateOf<ImageBitmap?>(null) }
                     var error by remember(item.id,page) { mutableStateOf(false) }
                     var retry by remember(item.id,page) { mutableStateOf(0) }
@@ -260,7 +269,30 @@ private fun StudyReaderContent(item: StudyItem, client: StudyPageClient, close: 
                         if (controls) controls = false else showControls()
                     }, contentAlignment = Alignment.Center) {
                         val image = bitmap
-                        if (image != null) Image(image, "Page " + (page+1), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                        if (image != null) {
+                            val scale = if (page == pager.currentPage) zoom else 1f
+                            var viewport by remember(item.id,page) { mutableStateOf(IntSize.Zero) }
+                            var pan by remember(item.id,page,scale) { mutableStateOf(Offset.Zero) }
+                            val fittedRatio = if(viewport.width > 0 && viewport.height > 0)
+                                minOf(viewport.width.toFloat()/image.width, viewport.height.toFloat()/image.height) else 0f
+                            val maxX = ((image.width*fittedRatio*scale-viewport.width)/2f).coerceAtLeast(0f)
+                            val maxY = ((image.height*fittedRatio*scale-viewport.height)/2f).coerceAtLeast(0f)
+                            Box(Modifier.fillMaxSize().clipToBounds().onSizeChanged { viewport = it }
+                                .then(if(scale>1f) Modifier.pointerInput(scale,maxX,maxY) {
+                                    detectDragGestures { change, amount ->
+                                        change.consume()
+                                        pan = Offset((pan.x+amount.x).coerceIn(-maxX,maxX),
+                                            (pan.y+amount.y).coerceIn(-maxY,maxY))
+                                    }
+                                } else Modifier), contentAlignment=Alignment.Center) {
+                                Image(image, ksolText("Page ", "पृष्ठ ")+(page+1),
+                                    Modifier.fillMaxSize().graphicsLayer {
+                                        scaleX=scale; scaleY=scale
+                                        translationX=pan.x.coerceIn(-maxX,maxX)
+                                        translationY=pan.y.coerceIn(-maxY,maxY)
+                                    },contentScale=ContentScale.Fit)
+                            }
+                        }
                         else if(error) Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(ksolText("Page unavailable", "पृष्ठ अनुपलब्ध"), color = Color.Black)
                             TextButton(onClick = { retry++; showControls() }) { Text(ksolText("Retry", "पुनः प्रयास")) }
@@ -293,6 +325,13 @@ private fun StudyReaderContent(item: StudyItem, client: StudyPageClient, close: 
                                     showControls()
                                     scope.launch { pager.animateScrollToPage((pager.currentPage+1).coerceAtMost(item.slideCount-1)) }
                                 }) { Text(ksolText("Next", "अगला")) }
+                            }
+                            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.Center,
+                                verticalAlignment=Alignment.CenterVertically) {
+                                val colors=ButtonDefaults.textButtonColors(contentColor=Color.White,disabledContentColor=Color.Gray)
+                                TextButton(enabled=resumeReady && zoom>1f,colors=colors,onClick={zoom=(zoom-.5f).coerceAtLeast(1f);showControls()}) { Text("−") }
+                                TextButton(enabled=resumeReady,colors=colors,onClick={zoom=1f;showControls()}) { Text((zoom*100).toInt().toString()+"% · "+ksolText("Fit","फिट")) }
+                                TextButton(enabled=resumeReady && zoom<3f,colors=colors,onClick={zoom=(zoom+.5f).coerceAtMost(3f);showControls()}) { Text("+") }
                             }
                             if(syncStatus != "none") Text(when(syncStatus) {
                                 "saving" -> ksolText("Saving reading position…","पढ़ने की स्थिति सुरक्षित हो रही है…")
