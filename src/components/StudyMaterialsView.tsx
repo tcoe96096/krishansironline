@@ -4,6 +4,7 @@ import { PresentationLibrary } from './PresentationLibrary';
 import { PPT_SUBJECTS } from '../services/presentationService';
 import { StudyVideoPlayer } from './StudyVideoPlayer';
 import { PublicStudyVideoLinks } from './StudyVideoLinks';
+import { PublicStudyPdfLibrary } from './PublicStudyPdfLibrary';
 import { STUDY_CHAPTERS, CLASSES_METADATA } from '../data/portalData';
 import { ClassLevel, StudyChapter, Subject } from '../types';
 import { useAuth } from '../context/AuthContext';
@@ -202,6 +203,7 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({ initialC
           </select>
         </label>
         <PublicStudyVideoLinks key={selectedClass+':'+selectedSubject} level={selectedClass} subject={selectedSubject} language={language}/>
+        <PublicStudyPdfLibrary classLevel={selectedClass} subject={selectedSubject} search={searchQuery} language={language}/>
         {/* Coming Soon Notice if selected class is pending */}
         {isClassComingSoon ? (
           <><PresentationLibrary classLevel={selectedClass} subject={selectedSubject} search={searchQuery} language={language} onSubjectsChange={setPublishedSubjects} /><div className="bg-slate-50 border border-slate-200 rounded-2xl p-10 text-center max-w-xl mx-auto my-8">
