@@ -6,6 +6,7 @@ import { SUPPORT_EMAIL } from '../data/publicInfo';
 import { getActiveWebsiteConfigVersions, getWebsiteConfigVersionSummaries, saveWebsiteConfigDraft, type WebsiteConfigVersion } from '../services/siteConfigService';
 import { resolvePublicContact } from '../data/publicContact';
 import { inspectPublicBrandSnapshot, publicBrandSnapshotEnabled } from '../services/publicBrandSnapshot';
+import { assessManualEgress, validEgressGB, validEgressDay } from '../lib/manualEgressReading';
 
 export type SystemModuleId = 'helpdesk' | 'settings' | 'backup' | 'security' | 'health';
 type Destination = 'website' | 'visualStudio' | 'students' | 'communication' | 'staff';
@@ -93,8 +94,8 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
  const [providerRefresh,setProviderRefresh]=useState(0);
  const [cycleStart,setCycleStart]=useState(''),[cycleEnd,setCycleEnd]=useState(''),[observedAt,setObservedAt]=useState(''),[snapshotMessage,setSnapshotMessage]=useState('');
  const key='ksol-resource-manual-snapshot-v1';
- const validGB=(v:string)=>v.trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=1000000;
- const validDay=(v:string)=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+ const validGB=validEgressGB;
+ const validDay=validEgressDay;
  const validCycle=validDay(cycleStart)&&validDay(cycleEnd)&&cycleStart<cycleEnd;
  const expired=validCycle&&Date.now()>=Date.parse(cycleEnd+'T00:00:00Z');
  const stale=observedAt!==''&&(!Number.isFinite(Date.parse(observedAt))||Date.now()-Date.parse(observedAt)>86400000||Date.parse(observedAt)>Date.now());
@@ -118,6 +119,7 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
   setUncached('');setCached('');setCycleStart('');setCycleEnd('');setObservedAt('');setSnapshotMessage('Manual reading cleared.');
  };
  const quota=5;
+ const transferReadiness=assessManualEgress({uncached,cached,cycleStart,cycleEnd,observedAt});
  const entries=[{label:'Uncached Egress',value:uncached,update:(v:string)=>{setUncached(v);setObservedAt('');setSnapshotMessage('Unsaved manual reading.');}},{label:'Cached Egress',value:cached,update:(v:string)=>{setCached(v);setObservedAt('');setSnapshotMessage('Unsaved manual reading.');}}];
  useEffect(()=>{
   if(demoMode){setProviderRows([]);setProviderLoading(false);return}
@@ -166,6 +168,15 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
   {observedAt&&<p className="mt-2 text-slate-600">Saved: {new Date(observedAt).toLocaleString()} · browser-local, not verified billing data.</p>}
   {expired||stale?<p role="alert" className="mt-2 rounded bg-amber-50 p-2 text-amber-900">{expired?'Billing cycle ended. Enter the new cycle and current dashboard readings.':'Reading older than 24 hours or invalid. Check the official dashboard again.'}</p>:null}
   {validGB(uncached)&&validGB(cached)&&Math.max(Number(uncached),Number(cached))>=4&&<p role="alert" className="mt-2 rounded bg-amber-50 p-2 text-amber-900">Manual reading at or above the 4 GB internal egress target. Review current official usage before heavy transfers.</p>}
+  <div className="mt-3 rounded border border-purple-200 p-3">
+   <h5 className="font-bold text-purple-950">Nonessential transfer planning</h5>
+   <p className="mt-1 font-semibold">{transferReadiness.status==='unconfirmed'?'HOLD — current-cycle manual reading required':transferReadiness.status==='hold'?'HOLD — internal headroom insufficient':'Review official dashboard before any transfer'}</p>
+   <div className="mt-2 grid grid-cols-2 gap-2">
+    <div className="rounded bg-purple-50 p-2">Uncached internal headroom<strong className="block text-sm">{transferReadiness.uncachedHeadroomMb===null?'Unknown':transferReadiness.uncachedHeadroomMb+' MB'}</strong></div>
+    <div className="rounded bg-purple-50 p-2">Cached internal headroom<strong className="block text-sm">{transferReadiness.cachedHeadroomMb===null?'Unknown':transferReadiness.cachedHeadroomMb+' MB'}</strong></div>
+   </div>
+   <p className="mt-2 text-slate-600">Separate 4 GB planning targets; the two allowances are not interchangeable. Keep at least 100 MB reserve in each. HOLD is advisory, not an automatic block. Manual storage backup still requires its own budget gate and current official reading. No transfer or billing request starts here.</p>
+  </div>
   {snapshotMessage&&<p role="status" className="mt-2">{snapshotMessage}</p>}
   <p className="mt-2 text-slate-600">Only numerical readings and dates are stored locally after your explicit save. No credentials, billing API polling, automatic upload or service shutdown.</p>
  </section>}

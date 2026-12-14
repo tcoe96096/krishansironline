@@ -68,7 +68,7 @@ jobs:
       - name: Validate explicitly approved public study files
         run: |
           python3 scripts/test_public_brand_snapshot.py
-          node --test scripts/test_public_brand_reader.mjs
+          node --test scripts/test_public_brand_reader.mjs scripts/test_manual_egress_reading.mjs
           python3 scripts/validate_public_study.py public/public-study
 
       - name: Build Vite website
