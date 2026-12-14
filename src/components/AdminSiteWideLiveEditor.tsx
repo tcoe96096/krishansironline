@@ -817,7 +817,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           if (owned?.dataset.builderComponentId) deleteComponentRef.current(owned.dataset.builderComponentId);
           else {
             const candidate = clicked.closest<HTMLElement>('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,section,article,aside,figure,div');
-            if (candidate && isVisualCanvasTarget(candidate)) deleteVisualElementRef.current(candidate);
+            if (candidate && isVisualDeleteTarget(candidate)) deleteVisualElementRef.current(candidate);
             else setNotice('Only static visual elements can be hidden in Draft. Forms, buttons, links and functional controls are protected.');
           }
         } else {
