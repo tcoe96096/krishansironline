@@ -77,12 +77,37 @@ type PublishedConfigCache={id:string;version_number:number;published_at:string|n
 let publishedConfigCache:PublishedConfigCache|null=null;
 let publishedConfigCheckedAt=0;
 const PUBLIC_CONFIG_CHECK_TTL=15000;
+// Reuse only previously published public configuration after checking its
+// version against the live, RLS-protected database. No student/auth data here.
+const PUBLIC_CONFIG_STORAGE_KEY='ksol-public-config-v2:'+String(import.meta.env.VITE_SUPABASE_URL??'');
+const PUBLIC_CONFIG_MAX_CHARS=2_000_000;
+function readPublicConfigCache():PublishedConfigCache|null{
+  try{
+    const raw=localStorage.getItem(PUBLIC_CONFIG_STORAGE_KEY);
+    if(!raw||raw.length>PUBLIC_CONFIG_MAX_CHARS)return null;
+    const value=JSON.parse(raw) as PublishedConfigCache;
+    if(!value||typeof value.id!=='string'||!Number.isSafeInteger(value.version_number)||
+       (value.published_at!==null&&typeof value.published_at!=='string')||
+       !value.config||typeof value.config!=='object'||Array.isArray(value.config))return null;
+    return value;
+  }catch{return null;}
+}
+function storePublicConfigCache(value:PublishedConfigCache|null){
+  try{
+    if(!value){localStorage.removeItem(PUBLIC_CONFIG_STORAGE_KEY);return;}
+    const raw=JSON.stringify(value);
+    if(raw.length<=PUBLIC_CONFIG_MAX_CHARS)localStorage.setItem(PUBLIC_CONFIG_STORAGE_KEY,raw);
+    else localStorage.removeItem(PUBLIC_CONFIG_STORAGE_KEY);
+  }catch{/* optional storage; normal network flow remains available */}
+}
+
 export function getPublishedWebsiteConfig(): Promise<WebsiteConfig | null> {
   if(publishedConfigRequest)return publishedConfigRequest;
   if(publishedConfigCache&&Date.now()-publishedConfigCheckedAt<PUBLIC_CONFIG_CHECK_TTL)
     return Promise.resolve(publishedConfigCache.config);
   publishedConfigRequest=(async()=>{
     const client=requireSupabase();
+    publishedConfigCache=publishedConfigCache??readPublicConfigCache();
     if(publishedConfigCache){
       const {data:marker,error:markerError}=await client.from('site_config_versions')
         .select('id,version_number,published_at').eq('status','published').maybeSingle();
@@ -91,7 +116,7 @@ export function getPublishedWebsiteConfig(): Promise<WebsiteConfig | null> {
         publishedConfigCheckedAt=Date.now();
         return publishedConfigCache.config;
       }
-      if(!marker){publishedConfigCache=null;publishedConfigCheckedAt=0;return null;}
+      if(!marker){publishedConfigCache=null;publishedConfigCheckedAt=0;storePublicConfigCache(null);return null;}
     }
     const { data, error } = await client
       .from('site_config_versions')
@@ -101,6 +126,7 @@ export function getPublishedWebsiteConfig(): Promise<WebsiteConfig | null> {
     if (error) throw error;
     publishedConfigCache=data?{id:data.id,version_number:data.version_number,published_at:data.published_at,config:(data.config??null) as WebsiteConfig|null}:null;
     publishedConfigCheckedAt=Date.now();
+    storePublicConfigCache(publishedConfigCache);
     return publishedConfigCache?.config??null;
   })().finally(()=>{publishedConfigRequest=null;});
   return publishedConfigRequest;
@@ -110,7 +136,7 @@ export function subscribeToWebsiteConfigChanges(onChange: () => void): () => voi
   const client = requireSupabase();
   const channel = client
     .channel('published-website-config-live')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_config_versions' }, () => { publishedConfigCheckedAt=0; publishedConfigCache=null; onChange(); })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_config_versions' }, () => { publishedConfigCheckedAt=0; publishedConfigCache=null; storePublicConfigCache(null); onChange(); })
     .subscribe();
   return () => {
     void client.removeChannel(channel);
@@ -146,7 +172,7 @@ export async function publishWebsiteConfig(versionId: string): Promise<number> {
   versionId=await refreshDraftLogo(versionId);
   const { data, error } = await requireSupabase().rpc('admin_publish_site_config', { p_version_id: versionId });
   if (error) throw error;
-  publishedConfigCache=null;publishedConfigCheckedAt=0;
+  publishedConfigCache=null;publishedConfigCheckedAt=0;storePublicConfigCache(null);
   return Number(data);
 }
 
