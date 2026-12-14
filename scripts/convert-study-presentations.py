@@ -211,7 +211,9 @@ def backfill_covers():
             latest = json.loads(request("/storage/v1/object/list/ksol-ppt-slides","POST",
                 json.dumps({"prefix":pid,"search":"slide-1","limit":20}).encode(),"application/json"))
             current = {x["name"]:x for x in latest}
-            if current.get("slide-1.png") != source_info or "slide-1-cover.png" in current:
+            latest_source = current.get("slide-1.png")
+            if (not latest_source or any(latest_source.get(k) != source_info.get(k) for k in ("id","updated_at","metadata"))
+                    or "slide-1-cover.png" in current):
                 skipped += 1
                 continue
             request("/storage/v1/object/ksol-ppt-slides/"+pid+"/slide-1-cover.png",
