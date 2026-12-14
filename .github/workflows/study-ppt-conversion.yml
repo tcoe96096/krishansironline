@@ -1,6 +1,16 @@
 name: Study PPT conversion
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run normal queue or create missing published homepage covers'
+        type: choice
+        options: [queue, backfill-covers]
+        default: queue
+      cover_ack:
+        description: 'For cover backfill only: CREATE_MISSING_PUBLIC_COVERS'
+        type: string
+        required: false
   push:
     branches:
       - 'feature/study-ppt-admin-viewer-20261124'
@@ -114,8 +124,21 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libreoffice-impress libreoffice-writer poppler-utils fonts-noto-core
       - name: Convert private queued presentations
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'backfill-covers'
         env:
           STUDY_PPT_PROJECT_REF: vsqwlkqqsxcehvdsdbna
           STUDY_PPT_SUPABASE_URL: https://vsqwlkqqsxcehvdsdbna.supabase.co
           STUDY_PPT_SERVICE_ROLE_KEY: ${{ secrets.STUDY_PPT_SERVICE_ROLE_KEY }}
         run: python3 scripts/convert-study-presentations.py
+
+      - name: Install cover rendering tools
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'backfill-covers' && inputs.cover_ack == 'CREATE_MISSING_PUBLIC_COVERS'
+        run: sudo apt-get install -y --no-install-recommends python3-pil
+      - name: Create only missing published homepage covers
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'backfill-covers'
+        env:
+          STUDY_PPT_PROJECT_REF: vsqwlkqqsxcehvdsdbna
+          STUDY_PPT_SUPABASE_URL: https://vsqwlkqqsxcehvdsdbna.supabase.co
+          STUDY_PPT_SERVICE_ROLE_KEY: ${{ secrets.STUDY_PPT_SERVICE_ROLE_KEY }}
+          STUDY_PPT_COVER_BACKFILL_ACK: ${{ inputs.cover_ack }}
+        run: python3 scripts/convert-study-presentations.py --backfill-covers
