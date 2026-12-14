@@ -292,7 +292,7 @@ export const AdminVisualStudio: React.FC = () => {
       </button>
       {user&&isAdmin&&<button type="button" aria-expanded={logoPanel} onClick={()=>{setLogoPanel(v=>!v);setHistoryOpen(false);setPublishPanelOpen(false);setNewPageOpen(false);}} className="rounded-lg border border-sky-300 bg-sky-50 px-2 py-1.5 text-xs font-bold text-sky-900">Website Logo</button>}
       {designOnly && <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-1.5 text-xs font-semibold text-amber-900">
-        Design-only mode: authentication, test submissions, results and admin actions cannot be edited.
+        Design-only safe mode: authentication, test submissions, results and admin actions stay protected. You can add static Text and Frames, and move/delete only Studio-owned Text and Frames in this draft; these changes cannot be published to protected routes.
       </p>}
       <div className="flex items-center rounded-lg border border-slate-200 p-1" role="group" aria-label="Preview screen">
         <button type="button" onClick={() => setScreen('desktop')} aria-pressed={screen === 'desktop'}

@@ -1,6 +1,13 @@
 name: Visual Studio functional browser smoke
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - "src/components/AdminVisualStudio.tsx"
+      - "src/components/AdminSiteWideLiveEditor.tsx"
+      - "scripts/visual-studio-smoke.mjs"
+      - ".github/workflows/visual-studio-ui-smoke.yml"
   pull_request:
     branches: ["main"]
     paths:

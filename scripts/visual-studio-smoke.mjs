@@ -451,6 +451,62 @@ try {
   assert.equal(await protectedField.inputValue(), 'keep-original-value');
   console.log('PASS: Protected Test Page form/input design preview can be styled without editing data or functional actions');
 
+  // Protected Admin route: safe canvas tools must be usable without touching app controls.
+  await selector.selectOption('admin');
+  await frame.locator('main').first().waitFor({ timeout: 15000 });
+  for (const toolName of ['Frame','Text','Move','Delete']) {
+    assert.equal(await toolbar.getByRole('button', { name: toolName, exact: true }).isEnabled(), true, toolName + ' should be available in protected-page safe mode.');
+  }
+  const adminMain = frame.locator('main').first();
+  await toolbar.getByRole('button', { name: 'Frame', exact: true }).click();
+  await adminMain.evaluate(main => {
+    const rect = main.getBoundingClientRect(), view = main.ownerDocument.defaultView;
+    const x = rect.left + Math.min(30, Math.max(5, rect.width / 20));
+    const y = rect.top + Math.min(35, Math.max(5, rect.height / 20));
+    main.dispatchEvent(new view.PointerEvent('pointerdown', { bubbles: true, button: 0, clientX: x, clientY: y }));
+    main.dispatchEvent(new view.PointerEvent('pointermove', { bubbles: true, clientX: x + 130, clientY: y + 90 }));
+    main.dispatchEvent(new view.PointerEvent('pointerup', { bubbles: true, button: 0, clientX: x + 130, clientY: y + 90 }));
+  });
+  const protectedComponents = frame.locator('[data-builder-component-id]');
+  await protectedComponents.first().waitFor({ timeout: 10000 });
+  assert.equal(await protectedComponents.first().getAttribute('data-studio-block-kind'), 'container');
+  await toolbar.getByRole('button', { name: 'Text', exact: true }).click();
+  await adminMain.evaluate(main => main.dispatchEvent(new main.ownerDocument.defaultView.MouseEvent('click', { bubbles: true, clientX: 40, clientY: 45 })));
+  await page.waitForFunction(() => document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelectorAll('[data-builder-component-id]').length === 2);
+  assert.equal(await protectedComponents.count(), 2);
+  await toolbar.getByRole('button', { name: 'Move', exact: true }).click();
+  await page.waitForFunction(() => {
+    const nodes = Array.from(document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelectorAll('[data-builder-component-id]') || []);
+    return nodes.length === 2 && nodes.every(node => node.draggable);
+  });
+  const protectedOrder = await protectedComponents.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-builder-component-id')));
+  await protectedComponents.first().evaluate((source, targetId) => {
+    const target = source.ownerDocument.querySelector('[data-builder-component-id="' + targetId + '"]');
+    const transfer = new DataTransfer();
+    source.dispatchEvent(new DragEvent('dragstart', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    target.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    target.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    source.dispatchEvent(new DragEvent('dragend', { bubbles: true, dataTransfer: transfer }));
+  }, protectedOrder[1]);
+  await page.waitForFunction(expected => {
+    const nodes = Array.from(document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelectorAll('[data-builder-component-id]') || []);
+    return nodes.length === 2 && nodes[0].getAttribute('data-builder-component-id') === expected[1];
+  }, protectedOrder);
+  console.log('PASS: Protected Admin page Frame/Text creation and Studio-only Move reorder');
+  await toolbar.getByRole('button', { name: 'Select', exact: true }).click();
+  await toolbar.getByRole('button', { name: 'Delete', exact: true }).click();
+  await page.waitForFunction(() => document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelectorAll('[data-builder-component-id]').length === 1);
+  await toolbar.getByRole('button', { name: 'Delete', exact: true }).click();
+  await adminMain.evaluate(main => main.dispatchEvent(new main.ownerDocument.defaultView.MouseEvent('click', { bubbles: true, clientX: 60, clientY: 60 })));
+  assert.equal(await protectedComponents.count(), 1, 'Original Admin page content must not be deletable.');
+  assert.match((await page.getByRole('status').allTextContents()).join(' '), /only Studio-owned components|protected/i);
+  const remainingOwned = protectedComponents.first();
+  await remainingOwned.evaluate(node => node.dispatchEvent(new node.ownerDocument.defaultView.MouseEvent('click', { bubbles: true })));
+  await page.waitForFunction(() => document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelectorAll('[data-builder-component-id]').length === 0);
+  assert.equal(await adminMain.count(), 1, 'Admin page must remain intact after deleting its Studio-owned Frame.');
+  console.log('PASS: Protected Admin page Delete removes only Studio-owned Frames/Text and preserves native controls');
+
+
   // Draft new page: demo mode never writes to Supabase or publishes a route.
   await page.getByRole('button', { name: 'Add New Page' }).click();
   await page.getByRole('textbox', { name: 'New page title' }).fill('Class 10 Sample Lesson');

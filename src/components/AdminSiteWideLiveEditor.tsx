@@ -692,9 +692,15 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const selectElement = (event: MouseEvent) => {
       const clicked = event.target as HTMLElement | null;
       if (!clicked || typeof clicked.closest !== 'function' || clicked.closest('[data-visual-editor-ui]')) return;
-      if (!designOnly && canvasToolRef.current === 'frame') { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); return; }
-      if (!designOnly && canvasToolRef.current === 'text') { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); insertComponentRef.current('text', clicked); setCanvasTool('select'); return; }
-      if (!designOnly && canvasToolRef.current === 'delete') {
+      if (canvasToolRef.current === 'frame') { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); return; }
+      if (canvasToolRef.current === 'text') {
+        event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
+        if (designOnly && clicked.closest('form,button,a,input,textarea,select,[role=button],[data-visual-editor-protected]')) {
+          setNotice('Protected page safe mode: add Text only in a neutral section, not inside a form or functional control.'); setCanvasTool('select'); return;
+        }
+        insertComponentRef.current('text', clicked); setCanvasTool('select'); return;
+      }
+      if (canvasToolRef.current === 'delete') {
         event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
         const owned = clicked.closest<HTMLElement>('[data-builder-component-id]');
         if (owned?.dataset.builderComponentId) deleteComponentRef.current(owned.dataset.builderComponentId);
@@ -830,9 +836,10 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     let frameStart: { x: number; y: number; parent: HTMLElement } | null = null;
     const clearFrame = () => { framePreview?.remove(); framePreview = null; frameStart = null; };
     const frameDown = (event: PointerEvent) => {
-      if (designOnly || canvasToolRef.current !== 'frame' || event.button !== 0) return;
+      if (canvasToolRef.current !== 'frame' || event.button !== 0) return;
       const target = event.target as HTMLElement | null;
       if (!target || typeof target.closest !== 'function' || target.closest('[data-visual-editor-ui],form,[data-visual-editor-protected],[data-builder-component-id]')) return;
+      if (designOnly && target.closest('button,a,input,textarea,select,[role=button]')) { setNotice('Protected page safe mode: draw Frames in a neutral section, away from functional controls.'); return; }
       const parent = target.closest<HTMLElement>('main,section,article') || doc.querySelector<HTMLElement>('main');
       if (!parent || parent.closest('form,[data-visual-editor-protected],[data-visual-editor-ui],[data-builder-component-id]')) return;
       event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
@@ -985,7 +992,6 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   };
   replaceComponentsRef.current = replaceComponents;
   const createFrame = (parent: HTMLElement, width: number, height: number) => {
-    if (designOnly) return;
     const parentSelector = selectorFor(parent);
     if (!safeSelector(parentSelector) || parent.closest('form,[data-visual-editor-protected],[data-visual-editor-ui],[data-builder-component-id]')) { setNotice('इस जगह Frame नहीं बनाया जा सकता। किसी सुरक्षित page section में प्रयास करें।'); return; }
     const item: Added = { id: 'builder-' + crypto.randomUUID(), kind: 'container', text: 'New Frame', subtitle: '', parentSelector,
@@ -1035,6 +1041,9 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const sourceIndex = pageComponents.findIndex(item => item.id === sourceId);
     const targetIndex = pageComponents.findIndex(item => item.id === targetId);
     if (sourceIndex < 0 || targetIndex < 0 || isComponentLocked(pageComponents[sourceIndex]) || isComponentLocked(pageComponents[targetIndex])) return;
+    if (designOnly && [pageComponents[sourceIndex], pageComponents[targetIndex]].some(item => !['text','container'].includes(item.kind))) {
+      setNotice('Protected page safe mode: only Studio Text and Frame components can be moved.'); return;
+    }
     if ((pageComponents[sourceIndex].parentContainerId || pageComponents[sourceIndex].parentSelector) !== (pageComponents[targetIndex].parentContainerId || pageComponents[targetIndex].parentSelector)) {
       setNotice('Drag & Drop ordering works within the same website section. Use the page editor to choose another section.');
       return;
@@ -1057,7 +1066,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setNotice('Studio-owned component selected in Explorer. Drag rows to reorder within one section.');
   };
   const updateComponent = (id: string, patch: Partial<Pick<Added, 'text' | 'subtitle' | 'url' | 'effects' | 'mediaPath' | 'altText' | 'mediaLayout' | 'responsive' | 'design'>>) => {
-    if (isComponentLocked(pageComponents.find(item => item.id === id))) return;
+    const item = pageComponents.find(component => component.id === id);
+    if (!item || isComponentLocked(item) || (designOnly && !['text','container'].includes(item.kind))) return;
     replaceComponents(pageComponents.map(item => item.id === id ? { ...item, ...patch } : item), 'Component updated');
   };
   const moveToSection = (id: string, destination: string) => {
@@ -1076,31 +1086,34 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const item = pageComponents.find(component => component.id === id);
     const container = pageComponents.find(component => component.id === containerId);
     const oldContainer = pageComponents.find(component => component.id === item?.parentContainerId);
-    if (designOnly || !item || item.kind === 'container' || item.locked || item.groupId || oldContainer?.locked) return;
+    if (!item || (designOnly && item.kind !== 'text') || item.kind === 'container' || item.locked || item.groupId || oldContainer?.locked) return;
     if (containerId && (!container || container.kind !== 'container' || container.locked || container.parentContainerId)) return;
     if (item.parentContainerId === (containerId || undefined)) return;
     replaceComponents(pageComponents.map(component => component.id === id ? { ...component, parentContainerId: containerId || undefined, parentSelector: container?.parentSelector || item.parentSelector } : component), containerId ? 'Component moved inside layout container' : 'Component returned to its page section');
   };
   const duplicateComponent = (id: string) => {
     const index = pageComponents.findIndex(item => item.id === id);
-    if (index < 0 || isComponentLocked(pageComponents[index])) return;
+    if (index < 0 || isComponentLocked(pageComponents[index]) || (designOnly && !['text','container'].includes(pageComponents[index].kind))) return;
     const copy = { ...pageComponents[index], groupId: undefined, id: 'builder-' + crypto.randomUUID() };
     replaceComponents([...pageComponents.slice(0,index+1), copy, ...pageComponents.slice(index+1)], 'Component duplicated');
     setManagedComponentId(copy.id);
   };
   const deleteComponent = (id: string) => {
-    if (designOnly) { setNotice('Visual-only page: component deletion is disabled.'); return; }
-    if (isComponentLocked(pageComponents.find(item => item.id === id))) { setNotice('Unlock this component before deleting it.'); return; }
+    const item = pageComponents.find(component => component.id === id);
+    if (!item) return;
+    if (designOnly && !['text','container'].includes(item.kind)) { setNotice('Protected page safe mode: only Studio Text and Frame components can be deleted.'); return; }
+    if (isComponentLocked(item)) { setNotice('Unlock this component before deleting it.'); return; }
     if (pageComponents.some(item => item.parentContainerId === id)) { setNotice('Move all children out before deleting this container.'); return; }
     replaceComponents(pageComponents.filter(item => item.id !== id), 'Component deleted');
     setBatchIds(current => current.filter(value => value !== id)); setManagedComponentId(null);
   };
   deleteComponentRef.current = deleteComponent;
   const deleteSelectedOwned = () => {
-    if (designOnly) { setNotice('Visual-only page: component deletion is disabled.'); return; }
     const ids = managedComponentId ? [managedComponentId] : batchIds;
     if (!ids.length) { setNotice(selected ? 'Original website elements are protected; only Studio-owned components can be deleted.' : 'Select a Studio component first.'); return; }
     const selectedItems = pageComponents.filter(item => ids.includes(item.id));
+    if (selectedItems.length !== ids.length) { setNotice('Only Studio-owned components can be deleted.'); return; }
+    if (designOnly && selectedItems.some(item => !['text','container'].includes(item.kind))) { setNotice('Protected page safe mode: only Studio Text and Frame components can be deleted.'); return; }
     if (selectedItems.some(item => isComponentLocked(item))) { setNotice('Unlock selected components before deleting them.'); return; }
     const blocked = pageComponents.some(item => item.parentContainerId && ids.includes(item.parentContainerId) && !ids.includes(item.id));
     if (blocked) { setNotice('Selected Frame has child components. Move or select its children before deleting the Frame.'); return; }
@@ -1127,13 +1140,20 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const doc = iframe.current?.contentDocument;
     if (!doc) return;
     const nodes = Array.from(doc.querySelectorAll<HTMLElement>('[data-builder-component-id]'));
-    nodes.forEach(node => { const locked = pageComponents.find(item => item.id === node.dataset.builderComponentId)?.locked; node.draggable = !designOnly && canvasTool === 'move' && !locked; node.title = locked ? 'Locked Studio Component' : canvasTool === 'move' ? 'Drag to reorder within this section' : 'Select Move tool to drag this Studio Component'; });
+    nodes.forEach(node => {
+      const item = pageComponents.find(entry => entry.id === node.dataset.builderComponentId);
+      const locked = item?.locked;
+      const safeOnProtectedPage = !designOnly || (item && ['text','container'].includes(item.kind));
+      node.draggable = canvasTool === 'move' && !!safeOnProtectedPage && !locked;
+      node.title = locked ? 'Locked Studio Component' : canvasTool === 'move' && safeOnProtectedPage ? 'Drag to reorder within this section' : 'Select Move tool to drag this Studio Component';
+    });
     let movingId: string | null = null;
     const dragStart = (event: DragEvent) => {
-      if (designOnly || canvasToolRef.current !== 'move') { event.preventDefault(); return; }
+      if (canvasToolRef.current !== 'move') { event.preventDefault(); return; }
       const target = event.target;
       const owned = target && 'closest' in target ? (target as HTMLElement).closest<HTMLElement>('[data-builder-component-id]') : null;
-      if (!owned?.dataset.builderComponentId || pageComponents.find(item => item.id === owned.dataset.builderComponentId)?.locked) return;
+      const item = pageComponents.find(entry => entry.id === owned?.dataset.builderComponentId);
+      if (!owned?.dataset.builderComponentId || !item || item.locked || (designOnly && !['text','container'].includes(item.kind))) return;
       movingId = owned.dataset.builderComponentId;
       event.dataTransfer?.setData('text/plain', movingId);
       if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
@@ -1145,7 +1165,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       if (!dest || dest.dataset.builderComponentId === movingId) return;
       const from = pageComponents.find(item => item.id === movingId);
       const to = pageComponents.find(item => item.id === dest.dataset.builderComponentId);
-      if (!from || !to || from.parentSelector !== to.parentSelector) return;
+      if (!from || !to || (designOnly && (![from,to].every(item => ['text','container'].includes(item.kind)))) || (from.parentContainerId || from.parentSelector) !== (to.parentContainerId || to.parentSelector)) return;
       event.preventDefault();
       if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
     };
@@ -1158,7 +1178,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       if (!dest?.dataset.builderComponentId || source === dest.dataset.builderComponentId) return;
       const from = pageComponents.find(item => item.id === source);
       const to = pageComponents.find(item => item.id === dest.dataset.builderComponentId);
-      if (!from || !to || from.parentSelector !== to.parentSelector) return;
+      if (!from || !to || (designOnly && (![from,to].every(item => ['text','container'].includes(item.kind)))) || (from.parentContainerId || from.parentSelector) !== (to.parentContainerId || to.parentSelector)) return;
       event.preventDefault();
       event.stopPropagation();
       reorderOwnedComponents(source, dest.dataset.builderComponentId);
@@ -1178,7 +1198,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   }, [ready, pageId, pageComponents, canvasTool, designOnly]);
 
   const insertComponent = (kind: Kind, asset?: Media, insertionTarget?: HTMLElement) => {
-    if (designOnly) { setNotice('Visual-only page: adding or removing functional page components is disabled.'); return; }
+    if (designOnly && kind !== 'text') { setNotice('Protected page safe mode: only static Text can be added from Components. Use Frame to create a layout container.'); return; }
+    if (designOnly && insertionTarget?.closest('form,button,a,input,textarea,select,[role=button],[data-visual-editor-protected]')) { setNotice('Protected page safe mode: add Text only in a neutral section, not inside a form or functional control.'); return; }
     const doc = iframe.current?.contentDocument;
     if (!doc) return;
     const selectedElement = insertionTarget || targetRef.current;
@@ -1523,10 +1544,10 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           </div>
         <div data-visual-editor-ui="toolbar" className="flex min-w-0 flex-wrap items-center gap-1.5 rounded-lg bg-transparent p-1">
           <button type="button" aria-pressed={canvasTool==='select'} onClick={() => { setCanvasTool('select'); setNotice('Select tool active · click any editable element in Preview.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='select'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')}><MousePointerClick className="h-3.5 w-3.5"/>Select</button>
-          <button type="button" disabled={designOnly} aria-pressed={canvasTool==='frame'} onClick={() => { setCanvasTool(canvasTool==='frame'?'select':'frame'); setNotice(canvasTool==='frame'?'Select tool active.':'Frame tool active · drag on the Preview to draw a new layout frame.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='frame'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Square className="h-3.5 w-3.5"/>Frame</button>
-          <button type="button" disabled={designOnly} aria-pressed={canvasTool==='text'} onClick={() => { setCanvasTool(canvasTool==='text'?'select':'text'); setNotice(canvasTool==='text'?'Select tool active.':'Text tool active · click a safe section in Preview to insert a text block.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='text'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Type className="h-3.5 w-3.5"/>Text</button>
-          <button type="button" disabled={designOnly} aria-pressed={canvasTool==='move'} onClick={() => { setCanvasTool(canvasTool==='move'?'select':'move'); setNotice(canvasTool==='move'?'Select tool active.':'Move tool active · drag Studio-owned components to reorder within the same section.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='move'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Move className="h-3.5 w-3.5"/>Move</button>
-          <button type="button" disabled={designOnly} aria-pressed={canvasTool==='delete'} onClick={() => { if (managedComponentId || batchItems.length || selected) deleteSelectedOwned(); else { setCanvasTool(canvasTool==='delete'?'select':'delete'); setNotice(canvasTool==='delete'?'Select tool active.':'Delete mode active · click a Studio-owned component to remove it.'); } }} className={'inline-flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-2.5 text-xs font-bold '+(canvasTool==='delete'?'bg-rose-700 text-white':'bg-rose-50 text-rose-700')+' disabled:opacity-40'}><Trash2 className="h-3.5 w-3.5"/>Delete</button>
+          <button type="button" title="Draw a static Frame in the Preview; protected pages save as draft-only design." aria-pressed={canvasTool==='frame'} onClick={() => { setCanvasTool(canvasTool==='frame'?'select':'frame'); setNotice(canvasTool==='frame'?'Select tool active.':'Frame tool active · drag on the Preview to draw a new layout frame.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='frame'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Square className="h-3.5 w-3.5"/>Frame</button>
+          <button type="button" title="Insert static Text; protected pages cannot add functional controls." aria-pressed={canvasTool==='text'} onClick={() => { setCanvasTool(canvasTool==='text'?'select':'text'); setNotice(canvasTool==='text'?'Select tool active.':'Text tool active · click a safe section in Preview to insert a text block.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='text'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Type className="h-3.5 w-3.5"/>Text</button>
+          <button type="button" title="Move only Studio-owned Text and Frame components within the same section." aria-pressed={canvasTool==='move'} onClick={() => { setCanvasTool(canvasTool==='move'?'select':'move'); setNotice(canvasTool==='move'?'Select tool active.':'Move tool active · drag Studio-owned components to reorder within the same section.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='move'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Move className="h-3.5 w-3.5"/>Move</button>
+          <button type="button" title="Delete only Studio-owned Text and Frame components; original app controls stay protected." aria-pressed={canvasTool==='delete'} onClick={() => { if (managedComponentId || batchItems.length || selected) deleteSelectedOwned(); else { setCanvasTool(canvasTool==='delete'?'select':'delete'); setNotice(canvasTool==='delete'?'Select tool active.':'Delete mode active · click a Studio-owned component to remove it.'); } }} className={'inline-flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-2.5 text-xs font-bold '+(canvasTool==='delete'?'bg-rose-700 text-white':'bg-rose-50 text-rose-700')+' disabled:opacity-40'}><Trash2 className="h-3.5 w-3.5"/>Delete</button>
           <button type="button" aria-expanded={bulkOpen} onClick={()=>{if(bulkOpen){setMultiMode(false);setMultiSelectors([]);}setBulkOpen(v=>!v);setComponentsOpen(false);setMediaOpen(false);setThemesOpen(false);setSmartToolsOpen(false);setExplorerOpen(false);}} className="rounded-lg bg-teal-700 px-3 py-2.5 text-xs font-bold text-white">Bulk Design</button>
           <button type="button" aria-expanded={componentsOpen} onClick={() => { setComponentsOpen(value => !value); setMediaOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className="inline-flex items-center gap-1 rounded-lg bg-sky-900 px-3 py-2.5 text-xs font-bold text-white"><Plus className="h-3.5 w-3.5"/>Components <span className="rounded bg-white/15 px-1">{palette.length}</span></button>
           <button type="button" onClick={() => { setMediaOpen(value => !value); setComponentsOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold ' + (mediaOpen ? 'bg-violet-100 text-violet-900' : 'bg-slate-100 text-slate-700')}><ImageIcon className="h-3.5 w-3.5"/>Media</button>
@@ -1728,7 +1749,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
           </label>
           <p className="mb-2 text-[10px] text-slate-500">{filteredPalette.length} of {palette.length} components</p>
           {!filteredPalette.length && <p className="rounded bg-slate-50 p-3 text-xs text-slate-500">No matching components. Change the search or category.</p>}
-          {filteredPalette.map(item => { const Icon = item.icon; return <button key={item.kind} onClick={() => insertComponent(item.kind)} className="flex w-full items-center gap-2 rounded-lg p-2 text-left hover:bg-sky-50"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-50 text-sky-800"><Icon className="h-4 w-4"/></span><span className="min-w-0 flex-1"><span className="block text-xs font-bold text-slate-800">{item.label}</span><span className="block text-[10px] text-slate-500">{item.hint}</span></span><Plus className="h-3.5 w-3.5 text-slate-400"/></button>; })}
+          {designOnly && <p className="mb-2 rounded-lg border border-amber-200 bg-amber-50 p-2 text-[10px] font-semibold text-amber-900">Protected page safe mode: only static Text and Frame are available. Functional widgets and app controls remain locked.</p>}
+          {filteredPalette.map(item => { const Icon = item.icon; const allowed = !designOnly || item.kind === 'text'; return <button key={item.kind} type="button" disabled={!allowed} title={!allowed ? 'Protected page: only static Text can be inserted.' : undefined} onClick={() => insertComponent(item.kind)} className="flex w-full items-center gap-2 rounded-lg p-2 text-left hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-35"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-50 text-sky-800"><Icon className="h-4 w-4"/></span><span className="min-w-0 flex-1"><span className="block text-xs font-bold text-slate-800">{item.label}</span><span className="block text-[10px] text-slate-500">{item.hint}</span></span>{allowed ? <Plus className="h-3.5 w-3.5 text-slate-400"/> : <span className="text-[9px] font-bold text-slate-400">LOCKED</span>}</button>; })}
         </div>}
         {mediaOpen && <section data-visual-editor-ui="media-panel"  className="min-w-0 max-h-[min(55vh,500px)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <div  className="mb-3 flex items-center justify-between "><div><h3 className="text-sm font-extrabold text-slate-900">Media Library</h3><p className="text-[10px] text-slate-500">Admin-only · Supabase Storage · Max 50 MB</p></div><button onClick={() => setMediaOpen(false)} className="rounded-lg border px-2 py-1 text-xs">Close ×</button></div>
@@ -1740,7 +1762,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             <select aria-label="Media type filter" value={mediaType} onChange={event => setMediaType(event.target.value as typeof mediaType)} className="w-full rounded border p-2 text-xs"><option value="all">All media</option><option value="image">Images</option><option value="video">Videos</option></select>
             <p className="text-[10px] text-slate-500">{filteredMedia.length} of {media.length} recent assets</p>
           </div>
-          {mediaLoading ? <p className="py-4 text-center text-xs text-slate-500">Loading media…</p> : filteredMedia.length === 0 ? <p className="py-4 text-center text-xs text-slate-400">{media.length ? 'No matching media.' : 'No media uploaded yet.'}</p> : <div className="mt-3 grid grid-cols-2 gap-2">{filteredMedia.map(asset => <div key={asset.path} className="overflow-hidden rounded-lg border border-slate-200 bg-white"><div className="grid h-20 place-items-center bg-slate-100">{asset.type === 'image' ? <img src={asset.url} alt={asset.name} className="h-full w-full object-cover"/> : <Video className="h-7 w-7 text-slate-500"/>}</div><p className="truncate px-2 pt-1 text-[9px] text-slate-600">{asset.name}</p><button onClick={() => insertComponent(asset.type === 'video' ? 'video' : 'image', asset)} className="m-1 w-[calc(100%-8px)] rounded-md bg-sky-900 p-1.5 text-[10px] font-bold text-white">Insert into page</button>{managedComponent && !managedComponent.locked && managedComponent.kind === asset.type && !designOnly && <button type="button" disabled={!user || !isAdmin} onClick={() => { updateComponent(managedComponent.id, { mediaPath: asset.path, altText: mediaAlt || asset.altText || asset.name, url: undefined }); setMediaOpen(false); }} className="m-1 w-[calc(100%-8px)] rounded border border-sky-200 p-1.5 text-[10px] font-bold text-sky-900 disabled:opacity-40">Replace selected media</button>}</div>)}</div>}
+          {mediaLoading ? <p className="py-4 text-center text-xs text-slate-500">Loading media…</p> : filteredMedia.length === 0 ? <p className="py-4 text-center text-xs text-slate-400">{media.length ? 'No matching media.' : 'No media uploaded yet.'}</p> : <div className="mt-3 grid grid-cols-2 gap-2">{filteredMedia.map(asset => <div key={asset.path} className="overflow-hidden rounded-lg border border-slate-200 bg-white"><div className="grid h-20 place-items-center bg-slate-100">{asset.type === 'image' ? <img src={asset.url} alt={asset.name} className="h-full w-full object-cover"/> : <Video className="h-7 w-7 text-slate-500"/>}</div><p className="truncate px-2 pt-1 text-[9px] text-slate-600">{asset.name}</p><button type="button" disabled={designOnly} title={designOnly ? 'Media insertion is disabled on protected pages.' : undefined} onClick={() => insertComponent(asset.type === 'video' ? 'video' : 'image', asset)} className="m-1 w-[calc(100%-8px)] rounded-md bg-sky-900 p-1.5 text-[10px] font-bold text-white disabled:opacity-40">Insert into page</button>{managedComponent && !managedComponent.locked && managedComponent.kind === asset.type && !designOnly && <button type="button" disabled={!user || !isAdmin} onClick={() => { updateComponent(managedComponent.id, { mediaPath: asset.path, altText: mediaAlt || asset.altText || asset.name, url: undefined }); setMediaOpen(false); }} className="m-1 w-[calc(100%-8px)] rounded border border-sky-200 p-1.5 text-[10px] font-bold text-sky-900 disabled:opacity-40">Replace selected media</button>}</div>)}</div>}
           <button onClick={() => void loadMedia()} disabled={mediaLoading} className="mt-3 w-full rounded-lg border p-2 text-[10px] font-bold text-slate-600">Refresh Library</button>
         </section>}        </div>}
         </div>
