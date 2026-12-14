@@ -780,7 +780,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         draw(); pointer.preventDefault();
       };
       const finish = () => {
-        view.removeEventListener('pointermove', move); view.removeEventListener('pointerup', finish); view.removeEventListener('pointercancel', finish);
+        doc.removeEventListener('pointermove', move); doc.removeEventListener('pointerup', finish); doc.removeEventListener('pointercancel', finish);
         if (!didMove) return;
         suppressNextClick = true; view.setTimeout(() => { suppressNextClick = false; }, 0);
         if (starts.length === 1 && selectedRef.current?.selector === starts[0].selector) {
@@ -791,7 +791,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
         }
         setNotice(starts.length === 1 ? 'Selected element moved and dropped in Preview. Save Cloud Draft to keep it.' : starts.length + ' selected elements moved together. Save Cloud Draft to keep the layout.');
       };
-      view.addEventListener('pointermove', move); view.addEventListener('pointerup', finish); view.addEventListener('pointercancel', finish);
+      doc.addEventListener('pointermove', move); doc.addEventListener('pointerup', finish); doc.addEventListener('pointercancel', finish);
     };
 
     const selectElement = (event: MouseEvent) => {
