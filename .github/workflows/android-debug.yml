@@ -12,7 +12,7 @@ jobs:
       group: ksol-android-${{ github.ref }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python for logo conversion
@@ -27,23 +27,37 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          tools_dir="$RUNNER_TEMP/ksol-tools"
+          venv_dir="$RUNNER_TEMP/ksol-ffmpeg"
+          mkdir -p "$tools_dir"
           if ! command -v ffmpeg >/dev/null 2>&1; then
-            if ! (sudo apt-get update && sudo apt-get install -y ffmpeg); then
-              # Independent fallback when the runner's apt repository is unavailable.
-              python3 -m venv "$RUNNER_TEMP/ksol-ffmpeg"
-              "$RUNNER_TEMP/ksol-ffmpeg/bin/python" -m pip install --disable-pip-version-check imageio-ffmpeg==0.6.0
-              binary=$("$RUNNER_TEMP/ksol-ffmpeg/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
-              mkdir -p "$RUNNER_TEMP/ksol-tools"
-              ln -sf "$binary" "$RUNNER_TEMP/ksol-tools/ffmpeg"
-              export PATH="$RUNNER_TEMP/ksol-tools:$PATH"
-              echo "$RUNNER_TEMP/ksol-tools" >> "$GITHUB_PATH"
+            # Prefer the pinned self-contained Linux wheel; it avoids the slow
+            # Ubuntu dependency tree seen in the previous 25-minute cancellation.
+            python3 -m venv "$venv_dir"
+            if "$venv_dir/bin/python" -m pip install --disable-pip-version-check --no-warn-script-location --only-binary=:all: --require-hashes 'imageio-ffmpeg==0.6.0' --hash=sha256:c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282; then
+              candidate=$("$venv_dir/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+              if [[ -n "$candidate" ]] && "$candidate" -hide_banner -filters > "$RUNNER_TEMP/ksol-wheel-filters.txt" 2>&1 && grep -q 'delogo' "$RUNNER_TEMP/ksol-wheel-filters.txt" && "$candidate" -hide_banner -encoders > "$RUNNER_TEMP/ksol-wheel-encoders.txt" 2>&1 && grep -q 'libx264' "$RUNNER_TEMP/ksol-wheel-encoders.txt" && grep -q 'libwebp_anim' "$RUNNER_TEMP/ksol-wheel-encoders.txt"; then
+                ln -sf "$candidate" "$tools_dir/ffmpeg"
+                echo "FFmpeg provider: verified imageio-ffmpeg 0.6.0 wheel"
+              fi
+            fi
+            if [[ ! -x "$tools_dir/ffmpeg" ]]; then
+              echo "Pinned wheel unavailable or missing required codecs; using bounded Ubuntu fallback."
+              timeout 900s sudo apt-get update -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20
+              timeout 900s sudo apt-get install -y --no-install-recommends ffmpeg -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20
+            fi
+            if [[ -x "$tools_dir/ffmpeg" ]]; then
+              echo "$tools_dir" >> "$GITHUB_PATH"
+              export PATH="$tools_dir:$PATH"
             fi
           fi
+          command -v ffmpeg
           ffmpeg -version
           ffmpeg -hide_banner -filters > "$RUNNER_TEMP/ksol-ffmpeg-filters.txt" 2>&1
           grep -q 'delogo' "$RUNNER_TEMP/ksol-ffmpeg-filters.txt"
           ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt" 2>&1
           grep -q 'libx264' "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt"
+          grep -q 'libwebp_anim' "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt"
       - name: Prepare approved website-theme startup video
         run: python3 scripts/mobile-splash/prepare.py --android-motion
       - name: Stamp exact debug build identity
