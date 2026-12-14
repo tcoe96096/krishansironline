@@ -5,7 +5,7 @@ import { STUDIO_BULK_GROUPS, STUDIO_SHARED_GROUPS, studioBulkTargets, renderStud
 import { STUDIO_ANIMATIONS, STUDIO_FILTERS, STUDIO_HOVERS, STUDIO_DESIGN_PRESETS, DEFAULT_STUDIO_EFFECT, applyStudioEffects, ensureStudioEffectsStyles, contrastTextForHex, safeStudioEffect, type StudioEffect, type StudioDesignPreset } from '../visual-editor/effects';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
-import { getWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteConfig } from '../services/siteConfigService';
+import { getActiveWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteConfig } from '../services/siteConfigService';
 
 type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps' | 'list' | 'table' | 'progress' | 'featuregrid' | 'resource' | 'container';
 type Media = { name: string; altText?: string; path: string; type: 'image' | 'video'; url: string };
@@ -472,7 +472,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     let active = true;
     void (async () => {
       try {
-        const history = await getWebsiteConfigVersions();
+        const history = await getActiveWebsiteConfigVersions();
         if (!active) return;
         const latest = history.find(item => item.status === 'draft') || history.find(item => item.status === 'published');
         const saved = latest?.config.visualEditor as Draft | undefined;
@@ -1312,7 +1312,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     savingRef.current = true;
     setSaving(true); setStatus('Supabase Draft सेव हो रहा है…');
     try {
-      const history = await getWebsiteConfigVersions();
+      const history = await getActiveWebsiteConfigVersions();
       const latest = history.find(item => item.status === 'draft') || history.find(item => item.status === 'published');
       const base: WebsiteConfig = latest?.config || { hero: {}, header: {}, sections: {}, palette: 'navy' };
       const existingVisual = (base.visualEditor || {}) as Draft;
@@ -1341,7 +1341,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       if(globalColourRevision.current<=revision)globalColourRevision.current=0;
       setSavedRevision(revision);
       setDraft(current => ({ ...current, pages: { ...current.pages, [pageId]: { ...next.pages[pageId], ...pendingOverrides.current } } }));
-      const refreshed = await getWebsiteConfigVersions();
+      const refreshed = await getActiveWebsiteConfigVersions();
       const saved = refreshed.find(item => item.status === 'draft');
       setStatus(saved ? 'Cloud Draft saved · Version ' + saved.version_number : 'Cloud Draft saved');
       setNotice('Supabase में Draft सुरक्षित हुआ। Live website publish नहीं हुई।');
