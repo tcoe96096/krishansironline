@@ -366,6 +366,23 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     var testFilter by rememberSaveable { mutableStateOf("all") }
     var focusedTestId by rememberSaveable { mutableStateOf<String?>(null) }
     var afterLogin by rememberSaveable { mutableStateOf<String?>(null) }
+    // Bounded, device-local route history: no account information or exam answers.
+    var routeHistory by rememberSaveable { mutableStateOf("") }
+    fun history(): List<String> = routeHistory.split(',').filter { name ->
+        Destination.entries.any { it.name == name && it != Destination.TEACHER }
+    }
+    fun popHistory(): Destination? {
+        val stack = history()
+        val last = stack.lastOrNull() ?: return null
+        routeHistory = stack.dropLast(1).joinToString(",")
+        return Destination.entries.firstOrNull { it.name == last }
+    }
+    fun pushRoute(target: Destination) {
+        if (target == Destination.TEACHER || target == page) return
+        routeHistory = if (target == Destination.HOME) "" else
+            (history() + page.name).takeLast(24).joinToString(",")
+        selected = target.name
+    }
     var studentPanel by rememberSaveable { mutableStateOf("overview") }
     val examLoginState = studentSession?.state?.collectAsState()?.value
     LaunchedEffect(examLoginState) { if(examLoginState != StudentSessionState.SignedIn) studentPanel="overview" }
@@ -376,6 +393,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
             if (page != Destination.TESTS) focusedTestId = null
         } else if (examLoginState == StudentSessionState.SignedIn) {
             afterLogin = null
+            // The login interstitial is not a separate back-stack entry.
+            if (history().lastOrNull() == target) popHistory()
             selected = target
         }
     }
@@ -386,7 +405,23 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         if (it == Destination.CURRENT) newsPeriod = "daily"
         if (it == Destination.STUDY) studyClass = "All"
         if (it == Destination.COMPETITIVE) competitiveQuery = ""
-        selected = it.name
+        pushRoute(it)
+    }
+    val goBack: () -> Unit = {
+        if (page == Destination.STUDENT && afterLogin != null) {
+            val target = afterLogin
+            afterLogin = null
+            if (history().lastOrNull() == target) popHistory()
+            // Cancel the login request without losing the selected test/filter.
+            selected = target ?: Destination.PROFILE.name
+        } else if (page == Destination.STUDENT && studentPanel != "overview") {
+            studentPanel = "overview"
+        } else {
+            val target = popHistory() ?: parentDestination(page)
+            if (target != Destination.TESTS) focusedTestId = null
+            selected = target.name
+            if (target == Destination.HOME) routeHistory = ""
+        }
     }
     val requestStudentLogin: () -> Unit = {
         afterLogin = page.name
@@ -415,7 +450,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                 }
                 "classes" -> {
                     val level = target.parameters["class"]
-                    if (level in (6..12).map { it.toString() }) { studyClass = level ?: "All"; selected = Destination.STUDY.name }
+                    if (level in (6..12).map { it.toString() }) { navigate(Destination.STUDY); studyClass = level ?: "All" }
                     else navigate(Destination.CLASSES)
                     true
                 }
@@ -434,10 +469,12 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
         }
     }
     LaunchedEffect(page, drawer.currentValue) { onExternalBack?.invoke(page != Destination.HOME || drawer.isOpen) }
+    var handledBackRequest by remember { mutableStateOf(backRequest) }
     LaunchedEffect(backRequest) {
-        if (backRequest > 0) {
+        if (backRequest != handledBackRequest) {
+            handledBackRequest = backRequest
             if (drawer.isOpen) drawer.close()
-            else selected = parentDestination(page).name
+            else goBack()
         }
     }
     val noticeAuth = studentSession?.state?.collectAsState()?.value
@@ -555,18 +592,18 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                         drawerScope.launch { drawer.close() }
                     },
                     openNewsPeriod = { period ->
+                        navigate(Destination.CURRENT)
                         newsPeriod = period
-                        selected = Destination.CURRENT.name
                         drawerScope.launch { drawer.close() }
                     },
                     openClass = { level ->
+                        navigate(Destination.STUDY)
                         studyClass = level
-                        selected = Destination.STUDY.name
                         drawerScope.launch { drawer.close() }
                     },
                     openExam = { query ->
+                        navigate(Destination.COMPETITIVE)
                         competitiveQuery = query
-                        selected = Destination.COMPETITIVE.name
                         drawerScope.launch { drawer.close() }
                     })
             }
@@ -621,7 +658,14 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
             bottomBar = {
                 NavigationBar(containerColor = KsolBrand.purple) {
                     tabs.forEach { item ->
-                        NavigationBarItem(selected = activeTab == item, onClick = { navigate(item) },
+                        NavigationBarItem(selected = activeTab == item, onClick = {
+                            if (item != page) {
+                                afterLogin = null
+                                if (item == Destination.TESTS) { focusedTestId = null; testFilter = "all" }
+                                navigate(item)
+                                routeHistory = if (item == Destination.HOME) "" else Destination.HOME.name
+                            }
+                        },
                             icon = { NavIcon(item) },
                             label = { Text(item.localizedLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
@@ -693,7 +737,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 SignatureHome(availableWidth, navigate, connected = catalog != null, catalog = catalog, studyPages = studyPages,
                                     openTest = { id -> focusedTestId = id; testFilter = "all"; navigate(Destination.TESTS) })
                             } else {
-                                if (page !in tabs) TextButton(onClick = { navigate(parentDestination(page)) }) { Text(ksolText("‹ Back","‹ वापस")) }
+                                if (page !in tabs) TextButton(onClick = goBack) { Text(ksolText("‹ Back","‹ वापस")) }
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(page.localizedLabel(), style = if (page == Destination.TESTS || page == Destination.COMPETITIVE) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium)
                                     Text(page.localizedDescription(), style = MaterialTheme.typography.bodySmall,
@@ -813,7 +857,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                                 StudentPerformanceDashboard(studentSession,resultsFactory) { navigate(Destination.RESULTS) }
                                             }
                                             "account" -> {
-                                                StudentProfilePanel(studentSession,profileFactory,openClass={level->studyClass=level;selected=Destination.STUDY.name},openSupport={navigate(Destination.SUPPORT)})
+                                                StudentProfilePanel(studentSession,profileFactory,openClass={level->navigate(Destination.STUDY);studyClass=level},openSupport={navigate(Destination.SUPPORT)})
                                                 OutlinedButton(onClick={navigate(Destination.SETTINGS)},modifier=Modifier.fillMaxWidth()){
                                                     Text(ksolText("Account settings","खाता सेटिंग्स"))
                                                 }
@@ -833,13 +877,13 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         }
                                     }
                                 } else if (page == Destination.CLASSES) {
-                                    SchoolClassDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
+                                    SchoolClassDirectory { level -> navigate(Destination.STUDY); studyClass = level }
                                 } else if (page == Destination.COMPETITIVE) {
-                                    CompetitiveDirectory(competitiveQuery, catalog, pdfRenderer) { examId -> focusedTestId = null; testFilter = examId; selected = Destination.TESTS.name }
+                                    CompetitiveDirectory(competitiveQuery, catalog, pdfRenderer) { examId -> focusedTestId = null; testFilter = examId; navigate(Destination.TESTS) }
                                 } else if (page == Destination.VIDEOS) {
                                     key(lessonPositions) { NativeVideoLibrary(lessonPositions) { lessonReadAttempt++ } }
                                 } else if (page == Destination.BOOKS) {
-                                    OfficialBookDirectory { level -> studyClass = level; selected = Destination.STUDY.name }
+                                    OfficialBookDirectory { level -> navigate(Destination.STUDY); studyClass = level }
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
                                     if (page == Destination.ABOUT) NativeInstitutionalInformation(openSupport={navigate(Destination.SUPPORT)})
                                     else NativeSupportCenter(studentSession, supportFactory) { requestStudentLogin() }
