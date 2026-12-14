@@ -346,3 +346,15 @@ test('Named December checkpoint refuses missing or ambiguous archive and never f
  assert.throws(()=>selectIncrementalBase([later],'AUTO_LATEST'));
  assert.throws(()=>validateCheckpointManifest(VERIFIED_DEC05_CHECKPOINT,{}));
 });
+
+test('Manual storage backup requires conservative egress headroom before archive creation',async()=>{
+ const {manualEgressBudgetAllows}=await import('../scripts/recovery/backup-production-storage.mjs');
+ assert.equal(manualEgressBudgetAllows('280',179982742),true);
+ assert.equal(manualEgressBudgetAllows('279',179982742),false);
+ for(const x of [undefined,'','0','99','4001','-1','1e3','NaN',1000])assert.equal(manualEgressBudgetAllows(x,0),false);
+ assert.equal(manualEgressBudgetAllows('100',0),true);
+ assert.equal(manualEgressBudgetAllows('4000',Infinity),false);
+ const s=readFileSync('scripts/recovery/backup-production-storage.mjs','utf8');
+ assert.ok(s.indexOf("phase='MANUAL_EGRESS_BUDGET'")>s.indexOf('STORAGE_ARCHIVE_CREATED=NO'));
+ assert.ok(s.indexOf("phase='MANUAL_EGRESS_BUDGET'")<s.indexOf('const archiveRun=new Date()'));
+});
