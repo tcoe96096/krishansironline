@@ -809,9 +809,13 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       if (canvasToolRef.current === 'delete') {
         event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
         if (designOnly) {
-          const candidate = clicked.closest<HTMLElement>('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,section,article,aside,figure,div');
-          if (candidate && isVisualCanvasTarget(candidate)) deleteVisualElementRef.current(candidate);
-          else setNotice('Only static visual elements can be hidden in Draft. Forms, buttons, links and functional controls are protected.');
+          const owned = clicked.closest<HTMLElement>('[data-builder-component-id]');
+          if (owned?.dataset.builderComponentId) deleteComponentRef.current(owned.dataset.builderComponentId);
+          else {
+            const candidate = clicked.closest<HTMLElement>('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,section,article,aside,figure,div');
+            if (candidate && isVisualCanvasTarget(candidate)) deleteVisualElementRef.current(candidate);
+            else setNotice('Only static visual elements can be hidden in Draft. Forms, buttons, links and functional controls are protected.');
+          }
         } else {
           const owned = clicked.closest<HTMLElement>('[data-builder-component-id]');
           if (owned?.dataset.builderComponentId) deleteComponentRef.current(owned.dataset.builderComponentId);
