@@ -34,7 +34,7 @@ import { PublicInfoPage } from './components/PublicInfoPage';
 import { publicInfoPages, type InfoPageId } from './data/publicInfo';
 import { ClassLevel } from './types';
 import { TEACHER_INFO } from './data/portalData';
-import { getPublishedWebsiteConfig, subscribeToWebsiteConfigChanges, readCachedSiteLogo, rememberPublishedSiteLogo, type WebsiteConfig } from './services/siteConfigService';
+import { getPublishedWebsiteConfig, readCachedSiteLogo, rememberPublishedSiteLogo, type WebsiteConfig } from './services/siteConfigService';
 import { PublishedStudioRuntime } from './visual-editor/PublishedStudioRuntime';
 import { parseStudioPages, studioTemplateSections } from './visual-editor/studioBuilder';
 import {
@@ -735,22 +735,18 @@ const MainApp: React.FC = () => {
       });
     };
     refreshPublishedSections();
-    // Cron publishes in the database even while a browser is open; polling
-    // complements Realtime when the deployment's publication is not enabled.
-    const refreshWhenVisible=()=>{if(!document.hidden&&Date.now()-lastStarted>=60000)refreshPublishedSections();};
-    const poll = window.setInterval(refreshWhenVisible, 60000);
+    // Published configuration is non-critical public content. Revalidate its
+    // small version marker only when visible; avoid per-visitor Realtime sockets.
+    const interval=120000;
+    const refreshWhenVisible=()=>{if(!document.hidden&&Date.now()-lastStarted>=interval)refreshPublishedSections();};
+    const poll=window.setInterval(refreshWhenVisible,interval);
+    window.addEventListener('focus',refreshWhenVisible);
     document.addEventListener('visibilitychange',refreshWhenVisible);
-    let unsubscribe = () => {};
-    try {
-      unsubscribe = subscribeToWebsiteConfigChanges(refreshPublishedSections);
-    } catch (error) {
-      console.warn('Homepage configuration realtime subscription unavailable:', error);
-    }
     return () => {
-      active = false;
+      active=false;
       window.clearInterval(poll);
+      window.removeEventListener('focus',refreshWhenVisible);
       document.removeEventListener('visibilitychange',refreshWhenVisible);
-      unsubscribe();
     };
   }, [isLiveAdminPage]);
   // Shareable custom-page route that works with static GitHub Pages hosting.
