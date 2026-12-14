@@ -5,6 +5,7 @@ import {spawn,spawnSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
+import {appendFileSync} from 'node:fs';
 import {PROJECT_REFS,isCryptRemote} from './cloud-stream-backup.mjs';
 import {validateManifest,selectArchiveRun} from './verify-production-storage-archive.mjs';
 
@@ -75,6 +76,26 @@ export function estimateSourceTransfer(objects,priorRecords){
   else sourceBytes+=2*obj.size;
  }
  return {reused,sourceBytes};
+}
+export function preflightSummary(bytes,count,estimate){
+ if(![bytes,count,estimate.reused,estimate.sourceBytes].every(v=>Number.isSafeInteger(v)&&v>=0)||estimate.reused>count||estimate.sourceBytes>2*bytes)
+  throw Error('Invalid preflight totals');
+ const mb=n=>(n/1000000).toFixed(2)+' MB';
+ return [
+  '## Read-only storage backup preflight',
+  '| Check | Result |','|---|---|',
+  '| Inventory size | '+mb(bytes)+' |',
+  '| Source objects | '+count+' |',
+  '| Potentially reusable objects | '+estimate.reused+' |',
+  '| Estimated source payload | '+mb(estimate.sourceBytes)+' |',
+  '| Full export plus source recheck | '+mb(2*bytes)+' |',
+  '| Drive capacity check | Passed at time of check |',
+  '| Archive created | No |',
+  '| Billing headroom / restore | Not verified |',
+  '',
+  'Reuse is provisional until object checksums are verified. Estimates exclude listing overhead, retries and other project traffic. Review official billing usage before dispatching an actual backup.',
+  ''
+ ].join('\n');
 }
 function validKey(key){
  return typeof key==='string'&&key.length>0&&key.length<=2048&&
@@ -183,6 +204,7 @@ async function main(){
   console.log('STORAGE_MAX_SOURCE_PAYLOAD_BYTES='+2*first.bytes);
   console.log('STORAGE_ARCHIVE_CREATED=NO');
   console.log('BILLING_QUOTA_VERIFIED=NO');
+  if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,preflightSummary(first.bytes,first.objects.length,estimate));
   return;
  }
  // A unique immutable run namespace; no delete/sync/overwrite of prior backups.
