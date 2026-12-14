@@ -75,6 +75,13 @@ Deno.serve(async (req: Request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
+  if (body.action === "inventory") {
+    if (Object.keys(body).some((key) => key !== "action")) return reply(400, { error: "Unexpected request fields" }, origin);
+    const { data, error } = await adminClient.rpc("ksol_media_storage_inventory");
+    if (error || !data || !Array.isArray(data.buckets)) return reply(503, { error: "Inventory unavailable" }, origin);
+    return reply(200, { ok: true, inventory: data }, origin);
+  }
+
   if (body.action === "status") {
     if (Object.keys(body).some((key) => key !== "action")) {
       return reply(400, { error: "Unexpected request fields" }, origin);
