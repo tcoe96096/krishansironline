@@ -61,7 +61,7 @@ function StorageInventory({demoMode}:{demoMode:boolean}){
   <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="font-bold text-purple-950">Production storage inventory</h4><button type="button" disabled={busy||demoMode} onClick={()=>void load()} className="rounded border border-purple-300 bg-white px-2 py-1 font-bold disabled:opacity-50">{busy?'Reading…':'Read actual inventory'}</button></div>
   <p className="mt-1 text-slate-600">Read-only project metadata; no file downloads, polling or billing API. This is stored size, not organization-wide billable usage or monthly egress.</p>
   {error&&<p role="alert" className="mt-2 text-red-700">{error}</p>}
-  {data&&<><div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">{[['Database',mb(data.databaseBytes)],['Stored objects',mb(data.storageBytes)],['Files',String(data.objects)],['Unknown sizes',String(data.unknownSizes)]].map(([k,v])=><div key={k} className="rounded bg-purple-50 p-2"><p>{k}</p><strong className="text-sm">{v}</strong></div>)}</div><p className="mt-2 text-slate-500">Observed: {new Date(data.observedAt).toLocaleString()}</p><div className="mt-2 overflow-x-auto"><table className="w-full text-left"><thead><tr className="border-b"><th>Bucket</th><th>Files</th><th>Size</th><th>Access</th></tr></thead><tbody>{data.buckets.map(b=><tr key={b.bucket} className="border-b border-purple-100"><td className="py-1 break-all">{b.bucket}</td><td>{b.objects}</td><td>{mb(b.bytes)}{b.unknown_sizes>0?' + unknown':''}</td><td>{b.public_access?'Public':'Private'}</td></tr>)}</tbody></table></div></>}
+  {data&&<><div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">{[['Database',mb(data.databaseBytes)],['Stored objects',mb(data.storageBytes)],['Files',String(data.objects)],['Unknown sizes',String(data.unknownSizes)]].map(([k,v])=><div key={k} className="rounded bg-purple-50 p-2"><p>{k}</p><strong className="text-sm">{v}</strong></div>)}</div><p className="mt-2 text-slate-500">Observed: {new Date(data.observedAt).toLocaleString()}</p><div className="mt-2 grid gap-2 sm:grid-cols-2">{[{label:'Database planning target',value:data.databaseBytes,limit:400_000_000},{label:'Stored object planning target',value:data.storageBytes,limit:800_000_000}].map(t=><div key={t.label} className="rounded border border-purple-100 p-2"><strong>{t.label} · {(100*t.value/t.limit).toFixed(1)}%</strong><progress className="mt-1 block h-2 w-full accent-purple-700" max={t.limit} value={Math.min(t.value,t.limit)}/><p className="mt-1 text-slate-600">{mb(t.value)} / {mb(t.limit)} · {t.value>=t.limit?'Target reached':t.value>=t.limit*.85?'Review usage':'Below target'}</p></div>)}</div>{data.unknownSizes>0&&<p role="alert" className="mt-1 text-amber-800">Some object sizes are unknown; totals are incomplete.</p>}<div className="mt-2 overflow-x-auto"><table className="w-full text-left"><thead><tr className="border-b"><th>Bucket</th><th>Files</th><th>Size</th><th>Access</th></tr></thead><tbody>{data.buckets.map(b=><tr key={b.bucket} className="border-b border-purple-100"><td className="py-1 break-all">{b.bucket}</td><td>{b.objects}</td><td>{mb(b.bytes)}{b.unknown_sizes>0?' + unknown':''}</td><td>{b.public_access?'Public':'Private'}</td></tr>)}</tbody></table></div></>}
  </section>;
 }
 
@@ -70,8 +70,34 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
  const [providerRows,setProviderRows]=useState<StorageProviderStatus[]>([]);
  const [providerLoading,setProviderLoading]=useState(false),[providerError,setProviderError]=useState('');
  const [providerRefresh,setProviderRefresh]=useState(0);
+ const [cycleStart,setCycleStart]=useState(''),[cycleEnd,setCycleEnd]=useState(''),[observedAt,setObservedAt]=useState(''),[snapshotMessage,setSnapshotMessage]=useState('');
+ const key='ksol-resource-manual-snapshot-v1';
+ const validGB=(v:string)=>v.trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=1000000;
+ const validDay=(v:string)=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+ const validCycle=validDay(cycleStart)&&validDay(cycleEnd)&&cycleStart<cycleEnd;
+ const expired=validCycle&&Date.now()>=Date.parse(cycleEnd+'T00:00:00Z');
+ const stale=observedAt!==''&&(!Number.isFinite(Date.parse(observedAt))||Date.now()-Date.parse(observedAt)>86400000||Date.parse(observedAt)>Date.now());
+ useEffect(()=>{
+  if(demoMode)return;
+  try{
+   const raw=localStorage.getItem(key);if(!raw)return;
+   const x=JSON.parse(raw);
+   if(!x||![x.uncached,x.cached,x.cycleStart,x.cycleEnd,x.observedAt].every(v=>typeof v==='string'))return;
+   if(!validGB(x.uncached)||!validGB(x.cached)||!validDay(x.cycleStart)||!validDay(x.cycleEnd)||x.cycleStart>=x.cycleEnd||!Number.isFinite(Date.parse(x.observedAt)))return;
+   setUncached(x.uncached);setCached(x.cached);setCycleStart(x.cycleStart);setCycleEnd(x.cycleEnd);setObservedAt(x.observedAt);
+  }catch{setSnapshotMessage('Saved reading unavailable on this browser.');}
+ },[demoMode]);
+ const saveSnapshot=()=>{
+  if(demoMode||!validGB(uncached)||!validGB(cached)||!validCycle||expired||Date.now()<Date.parse(cycleStart+'T00:00:00Z'))return;
+  try{const now=new Date().toISOString();localStorage.setItem(key,JSON.stringify({uncached,cached,cycleStart,cycleEnd,observedAt:now}));setObservedAt(now);setSnapshotMessage('Manual reading saved on this browser only.');}catch{setSnapshotMessage('Browser storage unavailable. Reading not saved.');}
+ };
+ const clearSnapshot=()=>{
+  if(demoMode)return;
+  try{localStorage.removeItem(key);}catch{setSnapshotMessage('Could not clear browser storage.');return;}
+  setUncached('');setCached('');setCycleStart('');setCycleEnd('');setObservedAt('');setSnapshotMessage('Manual reading cleared.');
+ };
  const quota=5;
- const entries=[{label:'Uncached Egress',value:uncached,update:setUncached},{label:'Cached Egress',value:cached,update:setCached}];
+ const entries=[{label:'Uncached Egress',value:uncached,update:(v:string)=>{setUncached(v);setObservedAt('');setSnapshotMessage('Unsaved manual reading.');}},{label:'Cached Egress',value:cached,update:(v:string)=>{setCached(v);setObservedAt('');setSnapshotMessage('Unsaved manual reading.');}}];
  useEffect(()=>{
   if(demoMode){setProviderRows([]);setProviderLoading(false);return}
   let active=true;
@@ -112,6 +138,16 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
    const color=percent>=95?'bg-red-600':percent>=70?'bg-amber-500':'bg-emerald-600';
    return <div key={e.label} className="rounded border border-purple-100 p-3"><label className="block font-bold text-purple-950">{e.label} (GB)<input type="number" min="0" step="0.001" inputMode="decimal" value={e.value} onChange={ev=>e.update(ev.target.value)} className="mt-1 block w-full rounded border border-purple-200 p-2 text-sm" placeholder="Enter dashboard value"/></label><div className="mt-2 flex justify-between gap-2"><strong>{valid?percent.toFixed(1)+'%':'—'}</strong><span>{status}</span></div><div className="mt-1 h-2 overflow-hidden rounded bg-purple-100"><div className={'h-full '+color} style={{width:Math.min(100,percent)+'%'}}/></div><p className="mt-1 text-slate-600">{valid?'Remaining: '+Math.max(0,quota-n).toFixed(3)+' GB':'No usage value available'}</p></div>
  })}</div>
+ {!demoMode&&<section className="rounded border border-purple-200 p-3">
+  <h4 className="font-bold text-purple-950">Save official dashboard reading (manual)</h4>
+  <div className="mt-2 grid gap-2 sm:grid-cols-2"><label>Billing cycle start (UTC date)<input type="date" className="block w-full rounded border p-2" value={cycleStart} onChange={e=>{setCycleStart(e.target.value);setObservedAt('');}}/></label><label>Next cycle begins (UTC date)<input type="date" className="block w-full rounded border p-2" value={cycleEnd} onChange={e=>{setCycleEnd(e.target.value);setObservedAt('');}}/></label></div>
+  <div className="mt-2 flex flex-wrap gap-2"><button type="button" className={action} disabled={!validGB(uncached)||!validGB(cached)||!validCycle||expired||Date.now()<Date.parse(cycleStart+'T00:00:00Z')} onClick={saveSnapshot}>Save manual reading</button><button type="button" className={action} onClick={clearSnapshot}>Clear reading</button></div>
+  {observedAt&&<p className="mt-2 text-slate-600">Saved: {new Date(observedAt).toLocaleString()} · browser-local, not verified billing data.</p>}
+  {expired||stale?<p role="alert" className="mt-2 rounded bg-amber-50 p-2 text-amber-900">{expired?'Billing cycle ended. Enter the new cycle and current dashboard readings.':'Reading older than 24 hours or invalid. Check the official dashboard again.'}</p>:null}
+  {validGB(uncached)&&validGB(cached)&&Math.max(Number(uncached),Number(cached))>=4&&<p role="alert" className="mt-2 rounded bg-amber-50 p-2 text-amber-900">Manual reading at or above the 4 GB internal egress target. Review current official usage before heavy transfers.</p>}
+  {snapshotMessage&&<p role="status" className="mt-2">{snapshotMessage}</p>}
+  <p className="mt-2 text-slate-600">Only numerical readings and dates are stored locally after your explicit save. No credentials, billing API polling, automatic upload or service shutdown.</p>
+ </section>}
  <StorageInventory demoMode={demoMode}/>
  <section className="rounded border border-purple-200 bg-white p-3">
   <h4 className="font-bold text-purple-950">Public PDF delivery · strict zero-cost</h4>
@@ -138,7 +174,7 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
   <p className="mt-2 text-[11px] text-slate-600">Internal reservations are not provider hard spending caps. A missing or stale snapshot blocks new uploads.</p>
  </section>
  <div className="rounded bg-purple-50 p-2"><h4 className="font-bold text-purple-950">Data saving policy</h4><p className="mt-1">70%: inspect usage · 85%: prioritize nonessential transfer reduction · 95%: review heavy exports and public assets urgently. These thresholds are advisory only; they do not disable login, examinations, results or backups.</p></div>
- <p className="text-slate-600">No background billing requests, no added database writes and no automatic service shutdown. The billing dashboard is authoritative. Reset these entries after each billing cycle.</p>
+ <p className="text-slate-600">No background billing requests, no added database writes and no automatic service shutdown. The billing dashboard is authoritative. Saved manual readings are browser-local and must be refreshed after each billing cycle.</p>
  </div></section>;
 }
 type BackupKind='database'|'storage';
