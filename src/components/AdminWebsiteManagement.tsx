@@ -1,7 +1,7 @@
 import { PUBLIC_CONTACT_DEFAULTS } from '../data/publicContact';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AdminHomeSlider } from './AdminHomeSlider';
-import { getWebsiteConfigVersions, publishWebsiteConfig, saveWebsiteConfigDraft, type WebsiteConfigVersion } from '../services/siteConfigService';
+import { getActiveWebsiteConfigVersions, getWebsiteConfigVersionSummaries, publishWebsiteConfig, saveWebsiteConfigDraft, type WebsiteConfigVersionSummary } from '../services/siteConfigService';
 import {
   Eye, Monitor, Smartphone, Save, RotateCcw, Send, Globe, Image,
   LayoutTemplate, Type, Palette, History, LockKeyhole, CheckCircle2,
@@ -40,7 +40,7 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
   const [draftLabel, setDraftLabel] = useState('Unsaved UI changes');
   const [palette, setPalette] = useState<PaletteKey>('navy');
   const [draftId, setDraftId] = useState<string | null>(null);
-  const [versions, setVersions] = useState<WebsiteConfigVersion[]>([]);
+  const [versions, setVersions] = useState<WebsiteConfigVersionSummary[]>([]);
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [backendReady, setBackendReady] = useState(false);
@@ -82,9 +82,10 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
     let active = true;
     void (async () => {
       try {
-        const history = await getWebsiteConfigVersions();
+        // Only the active draft/live config needs full JSON; archived history is metadata-only.
+        const [history,summaries] = await Promise.all([getActiveWebsiteConfigVersions(),getWebsiteConfigVersionSummaries()]);
         if (!active) return;
-        setVersions(history);
+        setVersions(summaries);
         const draft = history.find((item) => item.status === 'draft');
         const published = history.find((item) => item.status === 'published');
         const latest = draft || published;
@@ -120,12 +121,12 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
     setSaving(true);
     setNotice('');
     try {
-      const existingHistory = await getWebsiteConfigVersions();
+      const existingHistory = await getActiveWebsiteConfigVersions();
       const latestConfig = existingHistory.find((item) => item.status === 'draft') || existingHistory.find((item) => item.status === 'published');
       const preservedVisualEditor = latestConfig?.config.visualEditor ?? visualEditorConfig;
       const id = await saveWebsiteConfigDraft({ hero, header, sections, palette, ...(preservedVisualEditor ? { visualEditor: preservedVisualEditor } : {}) });
       setDraftId(id);
-      const history = await getWebsiteConfigVersions();
+      const history = await getWebsiteConfigVersionSummaries();
       setVersions(history);
       const draft = history.find((item) => item.status === 'draft');
       setDraftLabel(draft ? 'Saved draft · Version ' + draft.version_number : 'Draft saved');
@@ -145,7 +146,7 @@ export const AdminWebsiteManagement: React.FC<{ demoMode?: boolean; onOpenVisual
     try {
       const version = await publishWebsiteConfig(draftId);
       setDraftId(null);
-      const history = await getWebsiteConfigVersions();
+      const history = await getWebsiteConfigVersionSummaries();
       setVersions(history);
       setDraftLabel('Published · Version ' + version);
       setNotice('Version ' + version + ' प्रकाशित हो गया। Homepage section visibility और संबंधित published settings Realtime से अपने आप अपडेट होंगे।');
