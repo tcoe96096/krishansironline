@@ -105,11 +105,13 @@ export function PresentationViewer({item,onClose,en=true,admin=false,studentOwne
 export function PresentationLibrary({classLevel,subject,search,language,studentOwnerId,onProgressSaved,onSubjectsChange,studentProgress}:{classLevel:string;subject:string;search:string;language:string;studentOwnerId?:string;onProgressSaved?:()=>void;onSubjectsChange?:(subjects:string[])=>void;studentProgress?:StudentLearningProgress[]|null}) {
   const en=language==='en';
   const [items,setItems]=useState<Presentation[]>([]),[active,setActive]=useState<Presentation|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true);
+  const activeMaterialRef=useRef(false);
+  activeMaterialRef.current=Boolean(active);
   useEffect(()=>{
-    let alive=true,inFlight=false;
+    let alive=true,inFlight=false,lastStarted=0;
     const refresh=async()=>{
       if(!alive||inFlight)return;
-      inFlight=true;
+      inFlight=true;lastStarted=Date.now();
       try{
         const data=await listPresentations();
         if(!alive)return;
@@ -120,12 +122,17 @@ export function PresentationLibrary({classLevel,subject,search,language,studentO
         if(alive){setItems(rows=>rows.map(p=>({...p,allow_download:false})));setActive(p=>p?{...p,allow_download:false}:null);setError(en?'Unable to refresh study materials. Please try again shortly.':'अध्ययन सामग्री अपडेट नहीं हो सकी। थोड़ी देर में पुनः प्रयास करें।');}
       }finally{inFlight=false;if(alive)setLoading(false);}
     };
-    const refreshVisible=()=>{if(document.visibilityState==='visible')void refresh();};
+    // Preserve the 15s permission/publication recheck while a material is open.
+    // The public catalogue alone does not need a request every 15 seconds.
+    const refreshVisible=()=>{
+      if(document.visibilityState==='visible'&&Date.now()-lastStarted>=(activeMaterialRef.current?15000:60000))void refresh();
+    };
+    const refreshOnReturn=()=>{if(document.visibilityState==='visible'&&Date.now()-lastStarted>=15000)void refresh();};
     void refresh();
     const timer=window.setInterval(refreshVisible,15000);
-    window.addEventListener('focus',refreshVisible);
-    document.addEventListener('visibilitychange',refreshVisible);
-    return()=>{alive=false;window.clearInterval(timer);window.removeEventListener('focus',refreshVisible);document.removeEventListener('visibilitychange',refreshVisible);};
+    window.addEventListener('focus',refreshOnReturn);
+    document.addEventListener('visibilitychange',refreshOnReturn);
+    return()=>{alive=false;window.clearInterval(timer);window.removeEventListener('focus',refreshOnReturn);document.removeEventListener('visibilitychange',refreshOnReturn);};
   },[en]);
   useEffect(()=>{onSubjectsChange?.([...new Set(items.filter(p=>p.class_level===classLevel).map(p=>p.subject))]);},[items,classLevel,onSubjectsChange]);
   const filtered=items.filter(p=>p.class_level===classLevel&&(subject==='all'||p.subject===subject)&&(!search.trim()||(p.title+' '+p.chapter).toLowerCase().includes(search.trim().toLowerCase())));
