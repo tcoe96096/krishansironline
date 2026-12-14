@@ -48,7 +48,7 @@ export function MailCode({en,email,code,setCode,status,kind}:any){
     const recent=[...(requestHistory[normalized]??[]).filter(t=>t>Date.now()-86400000),Date.now()]
     setRequestHistory(previous=>({...previous,[normalized]:recent}))
     if(recent.length>=dailyLimit){setNoticeType('warning');say(en?'OTP request submitted. You have made '+dailyLimit+' requests in this session; the daily limit may have been reached. Check your inbox or spam.':'OTP अनुरोध दर्ज हुआ। इस सत्र में '+dailyLimit+' अनुरोध हो चुके हैं; दैनिक सीमा पूरी हो सकती है। इनबॉक्स या स्पैम देखें।')}
-    else {setNoticeType('success');say(en?'OTP request successfully submitted. If the email is eligible and within the daily limit, the code will be sent. Check inbox or spam. Valid for '+status.minutes+' minutes.':'OTP अनुरोध सफलतापूर्वक दर्ज हुआ। पात्र ईमेल और उपलब्ध दैनिक सीमा होने पर कोड भेजा जाएगा। इनबॉक्स या स्पैम देखें। वैधता '+status.minutes+' मिनट।')}
+    else {setNoticeType('success');say(en?'OTP request successful. If eligible, check your registered email (including Spam) for the code. Valid for '+status.minutes+' minutes.':'OTP अनुरोध सफल। पात्र होने पर अपने पंजीकृत ईमेल का इनबॉक्स या स्पैम देखें। वैधता '+status.minutes+' मिनट।')}
    }else {setNoticeType('success');say(en?'If eligible and within the limit, check the inbox and spam of the requested email. The code is valid for '+status.minutes+' minutes.':'पात्रता और सीमा के अनुसार भेजे गए ईमेल का इनबॉक्स व स्पैम देखें। कोड की वैधता '+status.minutes+' मिनट है।')}
   }catch{setNoticeType('error');say(en?'Email request could not be confirmed. Please try again after the countdown.':'ईमेल अनुरोध की पुष्टि नहीं हो सकी। समय पूरा होने के बाद फिर प्रयास करें।')}
   finally{lock(false)}
@@ -63,13 +63,15 @@ export function MailCode({en,email,code,setCode,status,kind}:any){
 export function Recovery({en,status,initialEmail,onRecovered}: {en:boolean;status:any;initialEmail?:string;onRecovered?:(email:string)=>void}){
  const [email,setEmail]=useState(''),[pw,setPw]=useState(''),[repeat,again]=useState(''),[code,setCode]=useState(''),[note,say]=useState(''),[busy,lock]=useState(false),[showPassword,setShowPassword]=useState(false)
  const [expanded,setExpanded]=useState(false)
- function toggle(open:boolean){setExpanded(open);if(open&&!email&&/^\S+@\S+\.\S+$/.test(initialEmail?.trim()??''))setEmail(initialEmail!.trim());if(!open){setPw('');again('');setCode('');say('');setShowPassword(false)}}
+ const [recoverySucceeded,setRecoverySucceeded]=useState(false)
+ function toggle(open:boolean){setExpanded(open);setRecoverySucceeded(false);if(open&&!email&&/^\S+@\S+\.\S+$/.test(initialEmail?.trim()??''))setEmail(initialEmail!.trim());if(!open){setPw('');again('');setCode('');say('');setShowPassword(false)}}
  return <details onToggle={e=>toggle(e.currentTarget.open)} className="my-2 rounded-xl bg-indigo-50 p-3 text-sm text-indigo-950">
  <summary className="cursor-pointer font-bold">{en?'Forgot password?':'पासवर्ड भूल गए?'}</summary>
  {!status?<p role="status" className="pt-2">{en?'Checking email service…':'ईमेल सेवा की जाँच हो रही है…'}</p>:!status.ready||!status.recovery?<p className="pt-2">{en?'Email recovery is unavailable. Use your linked Google account or contact support.':'ईमेल रिकवरी उपलब्ध नहीं है। जुड़े हुए Google खाते से लॉगिन करें या सहायता लें।'}</p>:
  <form className="mt-2 space-y-2" onSubmit={async e=>{
   e.preventDefault()
   if(busy||!expanded)return
+  setRecoverySucceeded(false)
   if(pw!==repeat)return say(en?'Passwords do not match.':'पासवर्ड मेल नहीं खाते।')
   if(pw.length<8||new TextEncoder().encode(pw).length>72||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw))return say(en?'Use at least 8 characters, a letter and a number, and no more than 72 bytes.':'कम से कम 8 अक्षर, एक अंग्रेजी अक्षर और एक अंक रखें। अधिकतम 72 बाइट।')
   lock(true);say('')
@@ -78,7 +80,8 @@ export function Recovery({en,status,initialEmail,onRecovered}: {en:boolean;statu
    const result=await mailCall({kind:'recovery',op:'check',email:verifiedEmail,password:pw,code})
    if(!result.ok)throw Error()
    setPw('');again('');setCode('');setShowPassword(false);onRecovered?.(verifiedEmail)
-   say(en?'Password updated. Sign in above.':'पासवर्ड बदल गया। ऊपर लॉगिन करें।')
+   setRecoverySucceeded(true)
+   say(en?'OTP verified successfully. Your password has been reset. Sign in with your new password.':'OTP का सफलतापूर्वक सत्यापन हुआ। आपका पासवर्ड बदल दिया गया है। नए पासवर्ड से लॉगिन करें।')
   }catch{say(en?'Check your code and password. Only active students with a verified email are eligible.':'कोड और पासवर्ड जाँचें। केवल सत्यापित ईमेल वाले सक्रिय विद्यार्थी पात्र हैं।')}
   finally{lock(false)}
  }}>
@@ -91,7 +94,7 @@ export function Recovery({en,status,initialEmail,onRecovered}: {en:boolean;statu
  <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={showPassword} onChange={e=>setShowPassword(e.target.checked)}/>{en?'Show passwords':'पासवर्ड दिखाएँ'}</label>
  </fieldset>
  <button disabled={busy||code.length!==6} className={button}>{busy?(en?'Updating…':'बदला जा रहा है…'):(en?'Reset password':'पासवर्ड बदलें')}</button>
- <p role="status">{note}</p></form>}
+ {note&&<p role="status" aria-live="polite" className={'rounded-lg border p-3 text-sm font-medium '+(recoverySucceeded?'border-emerald-200 bg-emerald-50 text-emerald-900':'border-red-200 bg-red-50 text-red-900')}>{note}</p>}</form>}
  </details>
 }
 export function MailAdmin(){
