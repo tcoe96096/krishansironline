@@ -96,11 +96,15 @@ const hex = (value: string, fallback: string) => {
   return '#' + match.slice(1, 4).map(part => Number(part).toString(16).padStart(2, '0')).join('');
 };
 
-const isVisualCanvasTarget = (node: HTMLElement) =>
+const isVisualMoveTarget = (node: HTMLElement) =>
   studioMultiEligible(node) &&
-  !['BUTTON','A','LABEL','MAIN','HEADER','FOOTER','NAV'].includes(node.tagName) &&
+  !['LABEL','MAIN','HEADER','FOOTER','NAV'].includes(node.tagName) &&
   !node.closest('form,input,textarea,select,[role=button],[data-visual-editor-protected],[data-visual-editor-ui]') &&
-  !node.querySelector('button,a,input,textarea,select,form,[role=button],[data-visual-editor-protected]');
+  !node.querySelector('input,textarea,select,form,[role=button],[data-visual-editor-protected]');
+const isVisualDeleteTarget = (node: HTMLElement) =>
+  isVisualMoveTarget(node) &&
+  !['BUTTON','A'].includes(node.tagName) &&
+  !node.querySelector('button,a');
 
 const studioMoveBase = new WeakMap<HTMLElement, { inline: string; x: string; y: string; z?: string }>();
 const applyStudioMove = (element: HTMLElement, moveX: number, moveY: number) => {
@@ -754,13 +758,13 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       const selectors = multiSelectorsRef.current;
       let nodes: HTMLElement[] = [];
       if (selectors.length) {
-        const selectedNodes = selectors.map(selector => doc.querySelector<HTMLElement>(selector)).filter((node): node is HTMLElement => !!node && isVisualCanvasTarget(node));
+        const selectedNodes = selectors.map(selector => doc.querySelector<HTMLElement>(selector)).filter((node): node is HTMLElement => !!node && isVisualMoveTarget(node));
         if (!selectedNodes.some(node => node === clicked || node.contains(clicked))) return;
         nodes = selectedNodes;
       } else {
         const activeTarget = targetRef.current;
         if (!activeTarget || !(activeTarget === clicked || activeTarget.contains(clicked))) return;
-        if (!isVisualCanvasTarget(activeTarget)) { setNotice('Only static visual sections can be moved; functional controls stay fixed.'); return; }
+        if (!isVisualMoveTarget(activeTarget)) { setNotice('Only static visual sections can be moved; functional controls stay fixed.'); return; }
         nodes = [activeTarget];
       }
       if (!nodes.length) return;
@@ -827,7 +831,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       if (designOnly && multiRef.current && canvasToolRef.current !== 'move') {
         const candidate = clicked.closest<HTMLElement>('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,section,article,aside,figure,div');
         event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
-        if (!candidate || !isVisualCanvasTarget(candidate)) { setNotice('Area selection supports static visual elements only; functional controls are protected.'); return; }
+        if (!candidate || !isVisualMoveTarget(candidate)) { setNotice('Area selection supports static visual elements only; functional controls are protected.'); return; }
         const selector = selectorFor(candidate);
         if (selector.length >= 1024 || !safeSelector(selector)) return;
         setMultiSelectors(current => current.includes(selector) ? current.filter(value => value !== selector) : [...current, selector].slice(0,1000));
@@ -1000,7 +1004,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       if(!start)return;const initial=start;clearRectangle();event.preventDefault();event.stopImmediatePropagation();
       const left=Math.min(initial.x,event.clientX),right=Math.max(initial.x,event.clientX),top=Math.min(initial.y,event.clientY),bottom=Math.max(initial.y,event.clientY);
       if(right-left<5||bottom-top<5)return;
-      const nodes=Array.from(doc.querySelectorAll<HTMLElement>('main *,header *,nav *,footer *')).filter(node=>designOnly?isVisualCanvasTarget(node):studioMultiEligible(node)).filter(node=>{
+      const nodes=Array.from(doc.querySelectorAll<HTMLElement>('main *,header *,nav *,footer *')).filter(node=>designOnly?isVisualMoveTarget(node):studioMultiEligible(node)).filter(node=>{
         const rect=node.getBoundingClientRect();return rect.width>0&&rect.height>0&&rect.left>=left&&rect.right<=right&&rect.top>=top&&rect.bottom<=bottom;
       });
       const set=new Set(nodes);
@@ -1234,7 +1238,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   deleteComponentRef.current = deleteComponent;
   const writeVisualOverride = (element: HTMLElement, patch: Partial<StyleDraft>) => {
     const selector = selectorFor(element);
-    if (!safeSelector(selector) || (designOnly && !isVisualCanvasTarget(element))) return;
+    if (!safeSelector(selector) || (designOnly && !isVisualMoveTarget(element))) return;
     const existing = pendingOverrides.current[selector] || currentDraft.current.pages[pageId]?.[selector];
     const nextStyle = { ...visualStyleFromElement(element, existing), ...patch };
     pendingOverrides.current[selector] = {
@@ -1246,7 +1250,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   writeVisualOverrideRef.current = writeVisualOverride;
 
   const deleteVisualTargets = (targets: HTMLElement[]) => {
-    const elements = Array.from(new Set(targets)).filter(isVisualCanvasTarget);
+    const elements = Array.from(new Set(targets)).filter(isVisualDeleteTarget);
     if (!elements.length) { setNotice('No safe static visual elements are selected. Functional controls cannot be deleted.'); return; }
     const snapshots: VisualDeleteSnapshot[] = elements.map(element => {
       const selector = selectorFor(element);
@@ -1269,14 +1273,14 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
 
   const deleteSelectedVisualElement = (element?: HTMLElement) => {
     const target = element || targetRef.current;
-    if (!target || !isVisualCanvasTarget(target)) { setNotice('Select a static visual element first. Functional controls are protected.'); return; }
+    if (!target || !isVisualDeleteTarget(target)) { setNotice('Select a static visual element first. Functional controls are protected.'); return; }
     deleteVisualTargets([target]);
   };
   deleteVisualElementRef.current = element => deleteSelectedVisualElement(element);
 
   const deleteSelectedVisualGroup = () => {
     const doc = iframe.current?.contentDocument;
-    const elements = multiSelectors.map(selector => doc?.querySelector<HTMLElement>(selector)).filter((node): node is HTMLElement => !!node && isVisualCanvasTarget(node));
+    const elements = multiSelectors.map(selector => doc?.querySelector<HTMLElement>(selector)).filter((node): node is HTMLElement => !!node && isVisualDeleteTarget(node));
     deleteVisualTargets(elements);
   };
 

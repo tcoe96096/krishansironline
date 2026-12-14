@@ -514,13 +514,13 @@ try {
   const adminPreviewMain = frame.locator('main').first();
   await adminPreviewMain.waitFor({ timeout: 15000 });
   await toolbar.getByRole('button', { name: 'Select', exact: true }).click();
-  const dashboardHeading = frame.getByText('Dashboard Overview', { exact: true }).first();
-  await dashboardHeading.waitFor({ timeout: 10000 });
-  await dashboardHeading.click();
+  const dashboardCard = frame.getByRole('button', { name: /Total Students/ }).first();
+  await dashboardCard.waitFor({ timeout: 10000 });
+  await dashboardCard.click();
   await page.getByTestId('studio-source-inspector').waitFor({ timeout: 10000 });
-  const headingBoxBefore = await dashboardHeading.boundingBox();
+  const cardBoxBefore = await dashboardCard.boundingBox();
   await toolbar.getByRole('button', { name: 'Move', exact: true }).click();
-  await dashboardHeading.evaluate(node => {
+  await dashboardCard.evaluate(node => {
     const rect = node.getBoundingClientRect(), view = node.ownerDocument.defaultView;
     const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
     node.dispatchEvent(new view.PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: x, clientY: y }));
@@ -528,11 +528,15 @@ try {
     node.ownerDocument.dispatchEvent(new view.PointerEvent('pointerup', { bubbles: true, cancelable: true, button: 0, clientX: x + 38, clientY: y + 24 }));
   });
   await page.waitForFunction(() => {
-    const node = Array.from(document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelectorAll('h1,h2,h3,h4,h5,h6,p,span,strong,em,div') || []).find(item => item.textContent?.trim() === 'Dashboard Overview');
+    const node = Array.from(document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelectorAll('main button') || []).find(item => item.textContent?.includes('Total Students'));
     return !!node && Math.abs(parseFloat(getComputedStyle(node).translate.split(' ')[0]) || 0) >= 30;
   });
-  const headingBoxAfter = await dashboardHeading.boundingBox();
-  assert.ok(headingBoxBefore && headingBoxAfter && Math.abs(headingBoxAfter.x - headingBoxBefore.x) >= 30, 'Selected native Admin element should move by drag and drop.');
+  const cardBoxAfter = await dashboardCard.boundingBox();
+  assert.ok(cardBoxBefore && cardBoxAfter && Math.abs(cardBoxAfter.x - cardBoxBefore.x) >= 30, 'Selected Total Students metric button should move by drag and drop without losing its action.');
+  await toolbar.getByRole('button', { name: 'Select', exact: true }).click();
+  const dashboardHeading = frame.getByText('Dashboard Overview', { exact: true }).first();
+  await dashboardHeading.click();
+  await page.getByTestId('studio-source-inspector').waitFor({ timeout: 10000 });
   await toolbar.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.waitForFunction(() => {
     const frame = document.querySelector('iframe[title^="Interactive website editor"]');
@@ -545,7 +549,7 @@ try {
     const node = Array.from(frame?.contentDocument?.querySelectorAll('h1,h2,h3,h4,h5,h6,p,span,strong,em,div') || []).find(item => item.textContent?.trim() === 'Dashboard Overview');
     return !!node && getComputedStyle(node).display !== 'none';
   });
-  console.log('PASS: Protected Admin native element Select, Move & Drop, Delete and Undo Delete');
+  console.log('PASS: Protected Admin metric button Move & Drop and static element Delete/Undo');
 
   // Rectangle area selection can move and reversibly hide multiple static elements as one group.
   await toolbar.getByTestId('studio-area-select').click();
