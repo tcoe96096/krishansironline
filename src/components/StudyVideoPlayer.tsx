@@ -1,35 +1,15 @@
 import React from 'react';
 import { PlayCircle, Video } from 'lucide-react';
+import { studyYouTubeEmbedUrl, approvedLegacyStudyVideo } from '../lib/studyVideoPolicy';
 
 interface StudyVideoPlayerProps {
   src: string;
   title: string;
 }
 
-const isYouTubeUrl = (value: string) => {
-  try {
-    const url = new URL(value);
-    return ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtube-nocookie.com'].includes(url.hostname);
-  } catch {
-    return false;
-  }
-};
-
-const getYouTubeEmbedUrl = (value: string) => {
-  try {
-    const url = new URL(value);
-    const id = url.hostname.includes('youtu.be')
-      ? url.pathname.slice(1)
-      : url.searchParams.get('v') || url.pathname.split('/').filter(Boolean).pop() || '';
-    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : '';
-  } catch {
-    return '';
-  }
-};
-
 export const StudyVideoPlayer: React.FC<StudyVideoPlayerProps> = ({ src, title }) => {
-  const youtube = isYouTubeUrl(src);
-  const embedUrl = youtube ? getYouTubeEmbedUrl(src) : '';
+  const embedUrl = studyYouTubeEmbedUrl(src);
+  const legacyUrl = embedUrl ? null : approvedLegacyStudyVideo(src);
 
   return (
     <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -41,18 +21,19 @@ export const StudyVideoPlayer: React.FC<StudyVideoPlayerProps> = ({ src, title }
         </div>
       </div>
       <div className="aspect-video w-full bg-slate-950">
-        {youtube && embedUrl ? (
+        {embedUrl ? (
           <iframe
             src={embedUrl}
+            loading="lazy"
             title={title}
             className="h-full w-full border-0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"
           />
-        ) : !youtube && /^https?:\/\//i.test(src) ? (
-          <video className="h-full w-full" controls playsInline preload="metadata">
-            <source src={src} />
+        ) : legacyUrl ? (
+          <video className="h-full w-full" controls playsInline preload="none">
+            <source src={legacyUrl} />
             Your browser does not support HTML video.
           </video>
         ) : (
