@@ -408,7 +408,8 @@ Deno.serve(async req => {
         user_metadata: metadata
       })
       if (error || !data.user?.id) return fail()
-      return reply({ok:true,unified_signup:true,approved:true})
+      // Account creation does not independently prove stored approval. The signed-in owner reads their actual profile under RLS.
+      return reply({ok:true,unified_signup:true})
     }
 
 
