@@ -132,6 +132,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2349617",
+    "date": "2026-12-14",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "उपराष्ट्रपति ने राष्ट्रीय ऊर्जा संरक्षण पुरस्कार 2026 के विजेताओं को सम्मानित किया",
+      "hi": "उपराष्ट्रपति ने राष्ट्रीय ऊर्जा संरक्षण पुरस्कार 2026 के विजेताओं को सम्मानित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349617",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349617"
+    }
+  },
+  {
+    "id": "pib-2349616",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "सीएक्यूएम की 145वीं एनफोर्समेंट टास्क फोर्स बैठक में एनसीआर में अनुपालन की स्थिति और प्रवर्तन संबंधी कार्रवाइयों की समीक्षा",
+      "hi": "सीएक्यूएम की 145वीं एनफोर्समेंट टास्क फोर्स बैठक में एनसीआर में अनुपालन की स्थिति और प्रवर्तन संबंधी कार्रवाइयों की समीक्षा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349616",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349616"
+    }
+  },
+  {
     "id": "pib-2349614",
     "date": "2026-12-14",
     "category": "National",
@@ -3012,6 +3064,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-d8fffbac1a7675a357ec8833",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "Death toll in China earthquake rises to 62; 124 injured",
+      "hi": "Death toll in China earthquake rises to 62; 124 injured"
+    },
+    "summary": {
+      "en": "Official source excerpt: The death toll from a powerful 5.8-magnitude earthquake in north-western China has risen to 62, with 124 others injured.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/death-toll-in-china-earthquake-rises-to-62-124-injured/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/death-toll-in-china-earthquake-rises-to-62-124-injured/"
+    }
+  },
+  {
     "id": "air-en-d4cedb4405c434a5db5d80f2",
     "date": "2026-12-14",
     "category": "National",
@@ -3113,6 +3191,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/apple-google-ceos-discuss-indias-technology-potential-with-pm-modi-in-miami/"
+    }
+  },
+  {
+    "id": "air-en-b6df52c3e8d85fe0ec06dc27",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "Western Air Command launches Vayu Vidwata 2026",
+      "hi": "Western Air Command launches Vayu Vidwata 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Headquarters Western Air Command today launched Vayu Vidwata 2026 to highlight aerospace’s role in nation building.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/western-air-command-launches-vayu-vidwata-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/western-air-command-launches-vayu-vidwata-2026/"
     }
   },
   {
@@ -3347,6 +3451,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/fm-nirmala-sitharaman-chairs-pre-budget-consultation-with-states-uts-representatives/"
+    }
+  },
+  {
+    "id": "air-en-2621f13768836e480a773355",
+    "date": "2026-12-14",
+    "category": "Economy",
+    "title": {
+      "en": "Indian Ambassador Sudhakar Dalela meets Nepal Chamber of Commerce delegation to discuss bilateral trade",
+      "hi": "Indian Ambassador Sudhakar Dalela meets Nepal Chamber of Commerce delegation to discuss bilateral trade"
+    },
+    "summary": {
+      "en": "Official source excerpt: Indian Ambassador to Nepal Sudhakar Dalela met a delegation of the Nepal Chamber of Commerce in Kathmandu to discuss bilateral trade, investment and economic cooperation…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-ambassador-sudhakar-dalela-meets-nepal-chamber-of-commerce-delegation-to-discuss-bilateral-trade/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-ambassador-sudhakar-dalela-meets-nepal-chamber-of-commerce-delegation-to-discuss-bilateral-trade/"
     }
   },
   {
