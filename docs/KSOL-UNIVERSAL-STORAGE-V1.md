@@ -79,5 +79,13 @@ Supabase DB 400 MB; uncached/cached egress 4 GB each; R2 8 GB stored, 800,000 Cl
 - Production migration `ksol_r2_zero_cost_lock` applied to the existing project. Constraint `provider_budget_r2_zero_cost_guard` rejects enabling R2; a read-only query confirmed all provider routes remain off with unknown usage.
 - GitHub Pages run `49243477320` passed the Vite build, artifact browser gate, deployment and guest/no-write live-page verification for the strict-zero UI copy.
 - Continue with existing services only inside included free limits and evaluate free public YouTube links/embeds separately. Do not enable paid API services or account upgrades.
+## Free video catalogue — 2026-12-14
+- Atomic reservations and connection manager already existed on main at 58563a65; not reimplemented. Strict zero-cost R2 lock remains intact.
+- Production migration `ksol_study_video_links` applied, SQL source `docs/storage-v1/study-video-links.sql` (a118e1f3cee0b27a80c4ef9d8ec0c4a7712f8cf9). Stores only approved YouTube IDs and class/subject/chapter/title metadata. No video bytes, paid API or OAuth.
+- Verified RLS enabled; public reads limited to published rows; admin predicate required for draft inserts, edits and publication; anon has no insert/update, authenticated has no delete privilege.
+- Existing Admin Study Material workspace now includes Video Library with draft, preview, edit, explicit publish/unpublish; existing student Study Materials adds class/subject filtered on-demand catalogue and existing privacy-enhanced player. Source commits b9ffa12912cb76a6b1167f03018ed5d5a6e1d7bd, b62820cf72e767c1eb3d7805f31bc80abd515239, 11fb236d6b346f92dac84f41fa62dbd1942e9701.
+- Build/deploy run 49248209483 was pending when recorded. No real videos added; owner supplies approved links, authenticated admin acceptance and mobile native integration remain unverified. No new paid services or original-file removal.
+- Next: verify latest deployment, extend existing mobile feed/clients for approved YouTube IDs without paid API; evaluate cost-free public document path without exposing original restricted material. R2 stays off.
+
 ## Resume instruction
 Continue KSOL Universal Storage & Resource Management System V1 from this file in tcoe96096/krishansironline main. Inspect current HEAD and evidence first. Work on remaining steps only; keep live safety, INR 0 priority, no paid activation or destructive SQL, and no private exposure. Update this plan with actual commit/run evidence, blockers and next action after each meaningful milestone.
