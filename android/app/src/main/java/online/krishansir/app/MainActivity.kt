@@ -9,6 +9,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.*
 import online.krishansir.shared.KsolApp
 import online.krishansir.shared.AppAppearanceStore
+import online.krishansir.shared.catalog.PublicHeadlineStore
 import online.krishansir.shared.AppMemoryPressure
 
 class MainActivity : ComponentActivity(), online.krishansir.shared.auth.StudentBrowserHost {
@@ -67,6 +68,12 @@ class MainActivity : ComponentActivity(), online.krishansir.shared.auth.StudentB
         val updater = KsolApkTransfer(this, installedVersion)
         val studentVault = SecureSessionVault(applicationContext)
         val lessonStorage = AndroidLessonStorage(applicationContext)
+        val headlinePreferences = getSharedPreferences("ksol_public_headlines", MODE_PRIVATE)
+        val headlineStore = object : PublicHeadlineStore {
+            override fun read(): String? = headlinePreferences.getString("snapshot", null)
+            override fun write(value: String): Boolean =
+                headlinePreferences.edit().putString("snapshot", value).commit()
+        }
         val appearancePreferences = getSharedPreferences("ksol_appearance", MODE_PRIVATE)
         val appearanceStore = object : AppAppearanceStore {
             override fun read(): String? = appearancePreferences.getString("appearance", null)
@@ -79,7 +86,7 @@ class MainActivity : ComponentActivity(), online.krishansir.shared.auth.StudentB
             var canNavigateBack by remember { mutableStateOf(false) }
             var backRequest by remember { mutableIntStateOf(0) }
             BackHandler(enabled = canNavigateBack) { backRequest++ }
-            KsolApp(appearanceStore = appearanceStore, browserHost = this@MainActivity, onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion, androidApkTransfer = updater, androidUpdateForeground = updateForeground, studentVault = studentVault, lessonStorage = lessonStorage, startupReady = StartupReadyListener { splash?.finish() })
+            KsolApp(headlineStore = headlineStore, appearanceStore = appearanceStore, browserHost = this@MainActivity, onExternalBack = { canNavigateBack = it }, backRequest = backRequest, rasterizer = pdfRasterizer, exporter = pdfExporter, pushStore = pushStore, androidVersionCode = installedVersion, androidApkTransfer = updater, androidUpdateForeground = updateForeground, studentVault = studentVault, lessonStorage = lessonStorage, startupReady = StartupReadyListener { splash?.finish() })
         }
         if (splash != null) addContentView(splash, ViewGroup.LayoutParams(-1, -1))
     }

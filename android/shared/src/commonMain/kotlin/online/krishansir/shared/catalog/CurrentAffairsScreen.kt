@@ -227,23 +227,25 @@ internal fun CurrentAffairsScreen(api: CurrentAffairsClient?, initialPeriod: Str
 @Composable
 private fun HeadlineFallback(api: CurrentAffairsClient, retry: Int) {
     var language by LocalKsolLanguage.current
-    var headlines by remember(api, retry) { mutableStateOf<List<HomeHeadline>?>(null) }
+    var headlines by remember(api) { mutableStateOf<HeadlineSnapshot?>(null) }
     LaunchedEffect(api, retry) {
         while (true) {
-            headlines = api.headlines().orEmpty()
+            headlines = api.headlineSnapshot()
             delay(300000L)
         }
     }
-    val rows = headlines
-    if (rows == null) {
+    val snapshot = headlines
+    if (snapshot == null) {
         LinearProgressIndicator(Modifier.fillMaxWidth())
         return
     }
+    val rows = snapshot.rows
     if (rows.isEmpty()) {
         Text(ksolText("Headlines are also unavailable.", "मुख्य खबरें भी उपलब्ध नहीं हैं।"))
         return
     }
-    Text(ksolText("Home headlines", "होम की मुख्य खबरें"), style = MaterialTheme.typography.titleMedium)
+    Text(if(snapshot.saved) ksolText("Saved headlines • Offline", "सुरक्षित सुर्खियाँ • ऑफलाइन") else ksolText("Home headlines", "होम की मुख्य खबरें"), style = MaterialTheme.typography.titleMedium)
+    if(snapshot.saved) Text(ksolText("Live update unavailable. These are previously saved headlines, not today's verified edition.", "लाइव अपडेट उपलब्ध नहीं है। ये पहले सुरक्षित की गई सुर्खियाँ हैं, आज का सत्यापित अंक नहीं।"),color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)
     Text(ksolText("Only headlines are available. Check the date on each item.",
         "अभी केवल सुर्खियाँ उपलब्ध हैं। हर खबर की तारीख साथ दी गई है।"), style = MaterialTheme.typography.bodySmall)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

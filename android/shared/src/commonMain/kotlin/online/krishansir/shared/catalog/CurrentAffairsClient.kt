@@ -25,8 +25,44 @@ internal fun validNewsDate(value: String): Boolean {
     return y in 2000..9999 && d <= days
 }
 
+/** Only public headlines are persisted; no private records, images or download permissions. */
+interface PublicHeadlineStore {
+    fun read(): String?
+    fun write(value: String): Boolean
+}
+
+internal data class HeadlineSnapshot(val rows: List<HomeHeadline>, val saved: Boolean)
+
+internal object OfflineHeadlineCodec {
+    private const val MAX_LENGTH = 65536
+    fun encode(rows: List<HomeHeadline>): String = buildJsonArray {
+        rows.take(10).forEach { row ->
+            add(buildJsonObject {
+                put("id",row.id); put("title",row.title); put("date",row.date); put("source",row.source)
+                row.titleHi?.let { put("hi",it) }
+            })
+        }
+    }.toString()
+    fun decode(raw: String?): List<HomeHeadline> {
+        if (raw.isNullOrBlank() || raw.length > MAX_LENGTH) return emptyList()
+        return runCatching {
+            val array = Json.parseToJsonElement(raw).jsonArray
+            require(array.size <= 10)
+            array.map { element ->
+                val row = element.jsonObject
+                fun field(key: String): String = row[key]?.jsonPrimitive?.takeIf { it.isString }
+                    ?.contentOrNull?.takeIf { it.length <= 1000 } ?: error("Invalid saved headline")
+                val id=field("id"); val title=field("title"); val date=field("date")
+                require(id.isNotBlank() && title.isNotBlank() && validNewsDate(date))
+                val hi = if ("hi" in row) field("hi").takeIf { it.isNotBlank() } else null
+                HomeHeadline(id,title,date,field("source"),titleHi=hi)
+            }.distinctBy { it.id }
+        }.getOrDefault(emptyList())
+    }
+}
+
 /** Public requests only, without student credentials. */
-internal class CurrentAffairsClient(engine: HttpClientEngine? = null) {
+internal class CurrentAffairsClient(engine: HttpClientEngine? = null, private val offlineStore: PublicHeadlineStore? = null) {
     private val root = "https://krishansir.online/mobile-data/current-affairs/"
     private val monthPattern = Regex("^\\d{4}-(0[1-9]|1[0-2])$")
     private val client = if (engine != null) HttpClient(engine) {
@@ -57,6 +93,18 @@ internal class CurrentAffairsClient(engine: HttpClientEngine? = null) {
         return value
     }
     suspend fun headlines(): List<HomeHeadline>? = loadPublicHeadlines(client)
+
+    suspend fun headlineSnapshot(): HeadlineSnapshot {
+        val live = headlines()
+        if (live != null) {
+            // A successful empty feed replaces older data rather than resurrecting it.
+            val encoded = OfflineHeadlineCodec.encode(live)
+            if (encoded.length <= 65536) runCatching { offlineStore?.write(encoded) }
+            return HeadlineSnapshot(live,false)
+        }
+        val saved = OfflineHeadlineCodec.decode(runCatching { offlineStore?.read() }.getOrNull())
+        return HeadlineSnapshot(saved,true)
+    }
 
     suspend fun index(): NewsIndex? = try {
         val value = fetch("index.json", 65536)

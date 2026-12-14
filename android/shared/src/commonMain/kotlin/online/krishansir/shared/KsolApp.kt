@@ -30,6 +30,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import online.krishansir.shared.catalog.PublicHeadlineStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
 import io.ktor.http.*
@@ -245,7 +246,7 @@ private fun NavIcon(destination: Destination) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, studentVault: StudentRefreshVault? = null, startupReady: StartupReadyListener? = null, androidUpdateForeground: Boolean = true, browserHost: StudentBrowserHost? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null) {
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, studentVault: StudentRefreshVault? = null, startupReady: StartupReadyListener? = null, androidUpdateForeground: Boolean = true, browserHost: StudentBrowserHost? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null, headlineStore: PublicHeadlineStore? = null) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     val publicHome = remember { createPublicHomeCatalog() }
     val publicPages = remember { createPublicStudyPages() }
@@ -253,7 +254,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         val pages = publicPages ?: return@LaunchedEffect
         AppMemoryPressure.revision.collect { pages.clearMemoryCache() }
     }
-    val publicNews = remember { CurrentAffairsClient() }
+    val publicNews = remember(headlineStore) { CurrentAffairsClient(offlineStore = headlineStore) }
     DisposableEffect(publicHome, publicPages, publicNews) { onDispose { publicHome?.close(); publicPages?.close(); publicNews.close() } }
     val pilotConfig = remember { createStudentPilotConfig() }
     val pilotAuth = remember(pilotConfig) { pilotConfig?.let { StudentAuthClient(it) } }
