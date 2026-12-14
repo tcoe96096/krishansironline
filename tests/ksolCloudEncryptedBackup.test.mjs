@@ -309,3 +309,15 @@ test('Incremental backup reuse requires exact identity and an available full sou
  assert.match(source,/checks&&checks\.md5!==obj\.sourceMd5/);
  assert.match(source,/Incremental mode is manual only/);
 });
+
+test('Incremental backup reuse estimates two source reads only for nonreused objects',async()=>{
+ const {estimateSourceTransfer}=await import('../scripts/recovery/backup-production-storage.mjs');
+ const {createHash}=await import('node:crypto');
+ const a={bucket:'test',key:'a.pdf',size:42,modTime:'2026-12-14T00:00:00Z',sourceMd5:'a'.repeat(32)};
+ const b={...a,key:'b.pdf',size:100,sourceMd5:null};
+ const id=createHash('sha256').update(JSON.stringify([a.bucket,a.key])).digest('hex');
+ assert.deepEqual(estimateSourceTransfer([a,b],new Map([[id,a]])),{reused:1,sourceBytes:200});
+ assert.deepEqual(estimateSourceTransfer([a,b],null),{reused:0,sourceBytes:284});
+ const source=readFileSync('scripts/recovery/backup-production-storage.mjs','utf8');
+ assert.ok(source.indexOf('STORAGE_ARCHIVE_CREATED=NO')<source.indexOf('const archiveRun=new Date()'));
+});
