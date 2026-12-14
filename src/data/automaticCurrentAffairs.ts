@@ -54,6 +54,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-8a62a46e4d6440de7a3d2e80",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "G20 Leaders’ Summit begins in Miami; PM Modi to address all three plenary sessions",
+      "hi": "G20 Leaders’ Summit begins in Miami; PM Modi to address all three plenary sessions"
+    },
+    "summary": {
+      "en": "Official source excerpt: A two-day Summit of G20 Leaders will begin today in Miami, under the US presidency.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/g20-leaders-summit-begins-in-miami-pm-modi-to-address-all-three-plenary-sessions/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/g20-leaders-summit-begins-in-miami-pm-modi-to-address-all-three-plenary-sessions/"
+    }
+  },
+  {
     "id": "pib-2349188",
     "date": "2026-12-13",
     "category": "National",
@@ -1846,7 +1872,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "9 hours ago | National 99 21 agreements signed in trade, investment, energy, critical minerals, defence and technology"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Besides the successful conclusion of negotiations on CEPA, Prime Minister Narendra Modi’s official visit to Canada resulted in a substantive package of 21 agreements, arrangements…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -1939,6 +1965,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/%e2%82%b9600-crore-road-projects-planned-in-tirupati-district-over-next-six-months-nitin-gadkari/"
+    }
+  },
+  {
+    "id": "air-en-03ae3c282c6a95c91bdaa528",
+    "date": "2026-12-13",
+    "category": "National",
+    "title": {
+      "en": "India thrash Pakistan by 99 runs in Under-19 Women’s T20 Asia Cup to enter semifinals",
+      "hi": "India thrash Pakistan by 99 runs in Under-19 Women’s T20 Asia Cup to enter semifinals"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Women’s Cricket, India defeated Pakistan by 99 runs in the Under-19 T-20 Asia Cup in Dubai and qualified for the Semifinals.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-thrash-pakistan-by-99-runs-in-under-19-womens-t20-asia-cup/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-thrash-pakistan-by-99-runs-in-under-19-womens-t20-asia-cup/"
     }
   },
   {
