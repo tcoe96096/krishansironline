@@ -9,6 +9,11 @@ on:
         description: 'Type BACKUP_PRODUCTION_STORAGE_READ_ONLY'
         type: string
         required: true
+      incremental_base:
+        description: 'Optional exact prior encrypted archive run (including trailing slash); blank = full backup'
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -46,6 +51,7 @@ jobs:
           KSOL_PRODUCTION_S3_SECRET_ACCESS_KEY: ${{ secrets.KSOL_PRODUCTION_S3_SECRET_ACCESS_KEY }}
           KSOL_PRODUCTION_S3_REGION: ${{ vars.KSOL_PRODUCTION_S3_REGION }}
           KSOL_STORAGE_BACKUP_ACK: ${{ github.event_name == 'schedule' && 'BACKUP_PRODUCTION_STORAGE_READ_ONLY' || inputs.acknowledgment }}
+          KSOL_STORAGE_INCREMENTAL_BASE: ${{ github.event_name == 'workflow_dispatch' && inputs.incremental_base || '' }}
         run: |
           set -euo pipefail
           umask 077
