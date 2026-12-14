@@ -59,6 +59,52 @@ def isolated(args, folder, timeout=120):
     return subprocess.run(cmd, cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                           check=True, timeout=timeout)
 
+# Optimize rendered PNGs without changing dimensions, pixels, or existing storage paths.
+# Run as the same network-isolated, unprivileged renderer. Originals remain
+# available if the optional optimizer is missing, times out, or rejects a file.
+PNG_OPTIMIZER = r"""
+from pathlib import Path
+from PIL import Image
+Image.MAX_IMAGE_PIXELS = 8000000
+for source in sorted(Path('.').glob('slide-*.png')):
+    target = source.with_name('optimized-' + source.name)
+    try:
+        if source.is_symlink() or not 0 < source.stat().st_size <= 10*1024*1024:
+            continue
+        with Image.open(source) as im:
+            if im.format != 'PNG' or im.width*im.height > 8000000 or im.mode not in ('RGB','RGBA') or im.info:
+                continue
+            im.load()
+            im.save(target, format='PNG', compress_level=9)
+            if target.stat().st_size >= source.stat().st_size:
+                target.unlink()
+                continue
+            with Image.open(target) as check:
+                if check.size != im.size or check.mode != im.mode or check.tobytes() != im.tobytes():
+                    target.unlink()
+    except Exception:
+        if target.is_file() and not target.is_symlink():
+            target.unlink()
+"""
+
+def optimized_slides(folder, images):
+    try:
+        isolated(["python3", "-c", PNG_OPTIMIZER], folder, 90)
+    except Exception:
+        print("Optional lossless PNG optimization unavailable; keeping rendered originals.")
+        return images
+    selected = []
+    for image in images:
+        candidate = folder / ("optimized-" + image.name)
+        if candidate.is_file() and not candidate.is_symlink() and 0 < candidate.stat().st_size < image.stat().st_size:
+            selected.append(candidate)
+        else:
+            selected.append(image)
+    before = sum(x.stat().st_size for x in images)
+    after = sum(x.stat().st_size for x in selected)
+    print(f"LOSSLESS_SLIDE_BYTES_BEFORE={before} AFTER={after} SAVED={before-after}")
+    return selected
+
 def convert(presentation_id, format="pptx"):
     if format not in ("pptx", "pdf", "docx"):
         raise ValueError("Unsupported study document format")
@@ -93,6 +139,7 @@ def convert(presentation_id, format="pptx"):
         images = sorted(folder.glob("slide-*.png"), key=lambda x: int(x.stem.split("-")[-1]))
         if len(images) != count or any(int(x.stem.split("-")[-1]) != i for i,x in enumerate(images,1)):
             raise ValueError("Slide conversion incomplete")
+        images = optimized_slides(folder, images)
         for index, image in enumerate(images, 1):
             if not 0 < image.stat().st_size <= 10 * 1024 * 1024:
                 raise ValueError("Rendered slide exceeds size limit")
