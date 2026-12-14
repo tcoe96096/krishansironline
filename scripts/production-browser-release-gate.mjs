@@ -18,6 +18,30 @@ const routes=[
  {path:'/online-tests/',id:'tests',selector:'#tests'},
  {path:'/all-exams/?exam=htet',id:'exams',selector:'main[data-ksol-page="exams"] h1'}
 ];
+// Keep all desktop/mobile assertions. Only reuse identical, successful public
+// configuration reads within this disposable guest smoke run. The first read
+// still reaches Production; never cache account, exam, admin or mutation data.
+const livePublicConfigReads=new Map();
+let reusedPublicConfigReads=0;
+async function reuseLivePublicConfig(route,u,req){
+ if(u.origin!=='https://vsqwlkqqsxcehvdsdbna.supabase.co'||req.method()!=='GET'||
+    u.pathname!=='/rest/v1/site_config_versions'||u.searchParams.get('status')!=='eq.published'||
+    !['config','id,version_number,published_at','id,version_number,published_at,config'].includes(u.searchParams.get('select'))||
+    [...u.searchParams.keys()].some(k=>k!=='status'&&k!=='select'))return false;
+ const headers=req.headers(),key=headers.apikey;
+ if(!key||(headers.authorization&&headers.authorization!=='Bearer '+key))return false;
+ const cacheKey=JSON.stringify([u.href,headers.accept||'',key,headers.authorization||'']);
+ let entry=livePublicConfigReads.get(cacheKey);
+ if(entry){reusedPublicConfigReads++;await route.fulfill(entry);return true;}
+ const response=await route.fetch({maxRedirects:0});
+ if(response.status()!==200){await route.fulfill({response});return true;}
+ const body=await response.body();
+ const safeHeaders={...response.headers()};
+ delete safeHeaders['content-encoding'];delete safeHeaders['content-length'];delete safeHeaders['transfer-encoding'];
+ entry={status:200,headers:safeHeaders,body};
+ if(body.length<=2*1024*1024&&String(safeHeaders['content-type']||'').includes('json'))livePublicConfigReads.set(cacheKey,entry);
+ await route.fulfill(entry);return true;
+}
 const browser=await chromium.launch({headless:true});
 try{
  for(const width of [1366,390]){
@@ -29,6 +53,7 @@ try{
    if(!artifact){
     // Block mutations and authentication from a guest check. PostgREST public read
     // RPCs may be POST, but they are not required for the shell/render check.
+    if(await reuseLivePublicConfig(route,u,req))return;
     return ['GET','HEAD','OPTIONS'].includes(req.method())?route.continue():route.abort();
    }
    if(!u.pathname.startsWith('/rest/v1/')&&!u.pathname.startsWith('/auth/v1/'))return route.abort();
@@ -125,7 +150,7 @@ try{
    console.log('PASS synthetic 90-question PDF, '+result.pages+' A4 pages and repeated footer');
   }finally{await context.close();}
  }
-}finally{await browser.close();}
+}finally{await browser.close();if(!artifact)console.log('PUBLIC_CONFIG_SMOKE_REUSED_READS='+reusedPublicConfigReads);}
 
 // Request a separate, disposable PWA installation only on explicit diagnostic pushes.
 if(!artifact && process.env.GITHUB_ACTIONS==='true' && process.env.GITHUB_EVENT_PATH){
