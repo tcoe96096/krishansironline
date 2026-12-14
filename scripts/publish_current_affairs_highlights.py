@@ -455,6 +455,16 @@ def self_test():
     samples = [dict(row, id=str(i), title={"en":f"Distinct report {i}"}, sourceUrl=f"https://newsonair.gov.in/report-{i}/") for i in range(12)]
     assert len(select(samples, [], "2026-12-06")) == HOME_HIGHLIGHT_LIMIT
     assert len(photo_selection(samples, [f"https://newsonair.gov.in/photo-{i}.jpg" for i in range(12)], samples[:10])) == HOME_HIGHLIGHT_LIMIT
+    from unittest.mock import patch
+    import io
+    previous = dict(row,imageUrl=two)
+    for field, value, expected in [("id","1",two),("id","other",None),("date","2026-12-05",None),("sourceUrl","https://newsonair.gov.in/other/",None)]:
+        payload=io.BytesIO(json.dumps({"items":[previous]}).encode())
+        payload.geturl=lambda: "https://krishansir.online/current-affairs-highlights.json"
+        with patch("urllib.request.urlopen",return_value=payload):
+            photos=[None]
+            retain_published_photos([dict(row,**{field:value})], photos, row["date"])
+            assert photos == [expected]
     print("Highlight image and date checks passed.")
 
 if __name__ == "__main__":
