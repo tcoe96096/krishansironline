@@ -8,7 +8,7 @@ import { OnlineTest, Question, StudentLoginDetails } from '../types';
 import { summarizeTestAttempts, classifyAttemptError, isResumableAttempt } from '../services/testAttemptStatus';
 import { publicHref } from '../data/publicInfo';
 import { canRestoreExamAnswers, isSafeExamAnswerDraft } from '../utils/examSessionGuard';
-import { getPublishedTests, getMyTestAttempts, startTestAttempt, submitTestAttempt, examServerAutosaveEnabled, readTestAttemptDraft, saveTestAttemptDraft, finishTestAttemptDraft, type PublishedTest, type TestAttempt } from '../services/testService';
+import { getPublishedTestSummaries, getPublishedTestById, getMyTestAttempts, startTestAttempt, submitTestAttempt, examServerAutosaveEnabled, readTestAttemptDraft, saveTestAttemptDraft, finishTestAttemptDraft, type PublishedTestSummary, type PublishedTest, type TestAttempt } from '../services/testService';
 import {
   Award,
   Clock,
@@ -46,7 +46,7 @@ import {
 
 const ACTIVE_TEST_SESSION_KEY = 'krishan_sir_active_test_session';
 const isHtetMissionTest = (test: OnlineTest) => test.audienceType==='competitive' && String(test.targetExam||'').toUpperCase()==='HTET' && String(test.chapter||'').startsWith('HTET Mission Success 2026');
-type CatalogueTest = OnlineTest & { updatedAt?: string };
+type CatalogueTest = OnlineTest & { updatedAt?: string; questionCount:number };
 const newestTime = (test: CatalogueTest) => Date.parse(test.updatedAt || '') || 0;
 const EMPTY_TEST: OnlineTest = {
   id: '',
@@ -262,6 +262,9 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
     ? Math.max(0, Math.floor((Date.now() - restoredSession.savedAt) / 1000))
     : 0;
   const [selectedTest, setSelectedTest] = useState<OnlineTest>(restoredTest);
+  const selectionRef=useRef(selectedTest.id);selectionRef.current=selectedTest.id;
+  const engineMounted=useRef(false);
+  useEffect(()=>{engineMounted.current=true;return()=>{engineMounted.current=false;};},[]);
   const isDatabaseTest = databaseTests.some((test) => test.id === selectedTest.id);
 
   // Test duration follows the selected assessment. Time spent away is deducted on resume.
@@ -419,8 +422,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
       try {
         setCatalogueLoading(true);
         setCatalogueError('');
-        const rows = await getPublishedTests();
-        const mapped: CatalogueTest[] = rows.map((test: PublishedTest) => ({
+        const rows = await getPublishedTestSummaries();
+        const mapped: CatalogueTest[] = rows.map((test: PublishedTestSummary) => ({
           id: test.id,
           updatedAt: test.updated_at,
           title: test.title,
@@ -431,16 +434,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
           durationMinutes: test.duration_minutes,
           totalMarks: Number(test.total_marks),
           attemptLimit: Number(test.attempt_limit || 1),
-          questions: test.questions.map((question) => ({
-            id: question.id,
-            question: question.question,
-            options: question.options,
-            correctAnswer: -1,
-            explanation: question.explanation || { en: '', hi: '' },
-            chapter: question.chapter || test.chapter,
-            marks: question.marks ?? 1,
-            type: question.type ?? 'mcq',
-          })),
+          questions: [],
+          questionCount:test.question_count,
           instructions: {
             en: ['Read each question carefully.', 'Submit your answers before the timer ends.'],
             hi: ['प्रत्येक प्रश्न ध्यानपूर्वक पढ़ें।', 'समय समाप्त होने से पहले अपने उत्तर जमा करें।'],
@@ -459,7 +454,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
 
   // Keep the selected assessment inside the authenticated student's published class catalogue.
   useEffect(() => {
-    if (!catalogueLoading && user && profile && databaseTests.length > 0 &&
+    if (!isTestActive && !catalogueStartGuard.current && !catalogueLoading && user && profile && databaseTests.length > 0 &&
         !databaseTests.some((test) => test.id === selectedTest.id)) {
       setSelectedTest(databaseTests[0]);
     }
@@ -760,13 +755,34 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
         setLoginError(catalogueEn ? attemptLimitMessageEn : attemptLimitMessageHi);
         return;
       }
+      // Resolve the selected published question version before allocating a timed attempt.
+      const summaryRow=databaseTests.find(t=>t.id===selectedTest.id);
+      if(!summaryRow)throw Error('Published test unavailable.');
+      const test:PublishedTest=await getPublishedTestById(selectedTest.id);
+      if(!engineMounted.current||startAccount.current!==user.id||selectionRef.current!==selectedTest.id){setSubmissionStatus({loading:false});return;}
+      if(test.updated_at!==summaryRow.updatedAt||test.questions.length!==summaryRow.questionCount||
+         test.duration_minutes!==summaryRow.durationMinutes||Number(test.total_marks)!==summaryRow.totalMarks||
+         Number(test.attempt_limit||1)!==summaryRow.attemptLimit||(test.class_level||'competitive')!==summaryRow.classLevel)
+        throw Error('Published test changed. Refresh before starting.');
+      const loadedTest:OnlineTest={...summaryRow,questions:test.questions.map((question) => ({
+            id: question.id,
+            question: question.question,
+            options: question.options,
+            correctAnswer: -1,
+            explanation: question.explanation || { en: '', hi: '' },
+            chapter: question.chapter || test.chapter,
+            marks: question.marks ?? 1,
+            type: question.type ?? 'mcq',
+          }))};
+      if(!loadedTest.questions.length)throw Error('Published test content unavailable.');
       const attempt = await startTestAttempt(selectedTest.id);
-      if (startAccount.current !== user.id) { setSubmissionStatus({loading:false}); return; }
+      if (!engineMounted.current || startAccount.current !== user.id || selectionRef.current!==selectedTest.id) { setSubmissionStatus({loading:false}); return; }
       if (attempt.student_id !== user.id || attempt.test_id !== selectedTest.id || attempt.status !== 'in_progress' || Date.parse(attempt.expires_at) <= Date.now()) {
         setSubmissionStatus({loading:false,success:false});
         setLoginError(catalogueEn ? 'No active attempt was returned. Please try again.' : 'सक्रिय परीक्षा उपलब्ध नहीं हुई। पुनः प्रयास करें।');
         return;
       }
+      setSelectedTest(loadedTest);
       setActiveAttempt(attempt);
       setServerResult(null);
       const remaining = Math.max(0, Math.ceil((new Date(attempt.expires_at).getTime() - Date.now()) / 1000));
@@ -775,11 +791,11 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
         canRestoreExamAnswers({...saved,userId:saved.ownerId}, selectedTest.id, user.id, studentDetails, attempt, remaining) &&
         summary.active?.id === attempt.id &&
         isSafeExamAnswerDraft(saved.selectedAnswers,saved.markedForReview,saved.currentQuestionIndex,
-          selectedTest.questions.length,selectedTest.questions.map(q => Math.min(q.options.en.length,q.options.hi.length)));
+          loadedTest.questions.length,loadedTest.questions.map(q => Math.min(q.options.en.length,q.options.hi.length)));
       if (canRestoreAnswers && saved) {
         setSelectedAnswers(saved.selectedAnswers);
         setMarkedForReview(saved.markedForReview);
-        setCurrentQuestionIndex(Math.min(Math.max(0, saved.currentQuestionIndex), Math.max(0, selectedTest.questions.length - 1)));
+        setCurrentQuestionIndex(Math.min(Math.max(0, saved.currentQuestionIndex), Math.max(0, loadedTest.questions.length - 1)));
         setQuestionLang(saved.questionLang);
         setViewLayout(saved.viewLayout);
       } else {
@@ -1080,7 +1096,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
 
   // Re-attempt test
   const handleReattempt = async () => {
-    if (!matchingServerResult || !serverResult || serverResult.attempt_number >= allowedAttempts) return;
+    if (!matchingServerResult || !serverResult || serverResult.attempt_number >= allowedAttempts || !selectedTest.questions.length) return;
     try {
       const attempt = await startTestAttempt(selectedTest.id);
       if (!user || attempt.student_id !== user.id || attempt.test_id !== selectedTest.id || attempt.status !== 'in_progress') return;
@@ -1253,7 +1269,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                       {!needsRegistration && eligible && !historyReady && <p className="mt-1 text-[11px] text-slate-500">{ownCatalogueHistory?.status === 'error' ? (catalogueEn ? 'Attempt history unavailable. Use Refresh above.' : 'प्रयासों की जानकारी उपलब्ध नहीं। ऊपर रिफ्रेश करें।') : (catalogueEn ? 'Checking attempts…' : 'प्रयासों की जाँच…')}</p>}
                     </div>
                   </div>
-                  <p className="mt-1 flex flex-wrap gap-x-2 text-[11px] font-semibold text-slate-600"><span>{test.questions.length} {catalogueEn?'questions':'प्रश्न'}</span><span>· {test.totalMarks} {catalogueEn?'marks':'अंक'}</span><span>· {test.durationMinutes} {catalogueEn?'min':'मिनट'}</span></p>
+                  <p className="mt-1 flex flex-wrap gap-x-2 text-[11px] font-semibold text-slate-600"><span>{test.questionCount} {catalogueEn?'questions':'प्रश्न'}</span><span>· {test.totalMarks} {catalogueEn?'marks':'अंक'}</span><span>· {test.durationMinutes} {catalogueEn?'min':'मिनट'}</span></p>
                   </div>
                   <span className={'mt-1 flex min-h-9 shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-bold '+(competitive?'bg-violet-100 text-violet-900 group-hover:bg-violet-200':'bg-orange-100 text-orange-900 group-hover:bg-orange-200')}>
                     <span className="text-[10px]">{starting?'…':!canStart?(catalogueEn?'Locked':'बंद'):resumable?(catalogueEn?'Resume':'जारी रखें'):(catalogueEn?'Start Test':'टेस्ट शुरू करें')}</span>
