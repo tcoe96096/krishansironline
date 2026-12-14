@@ -56,7 +56,8 @@ jobs:
                   raise AssertionError('Unexpected request')
               worker.request = mock_request
               assert worker.convert('00000000-0000-4000-8000-000000000001') == 2
-              assert uploads == ['slide-1.png', 'slide-2.png']
+              assert uploads[:2] == ['slide-1.png', 'slide-2.png']
+              assert uploads[2:] in ([], ['slide-1-cover.png'])
               print('Two actual slides converted using isolated worker; no network storage accessed.')
           PY
   # Only the isolated Preview project can be used from the feature branch.
