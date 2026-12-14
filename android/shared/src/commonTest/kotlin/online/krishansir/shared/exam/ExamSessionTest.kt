@@ -27,6 +27,21 @@ class ExamSessionTest {
         assertTrue(exam.confirm("attempt","expired"))
     }
 
+    @Test fun recoveredClockOnlyShortensAndCannotReviveExpiredAnswers() {
+        val clock = TestTimeSource()
+        val exam = ExamSession("attempt", questions, 90.seconds, clock = clock)
+        clock += 20.seconds
+        exam.constrainDeadline(120.seconds)
+        assertEquals(70L, exam.remainingSeconds())
+        exam.constrainDeadline(3.seconds)
+        assertEquals(3L, exam.remainingSeconds())
+        clock += 3.seconds
+        exam.constrainDeadline(60.seconds)
+        assertEquals(0L, exam.remainingSeconds())
+        assertFalse(exam.choose(0))
+        assertTrue(assertNotNull(exam.beginSubmission()).expiryOnly)
+    }
+
     @Test fun manualSubmissionLocksAnswersUntilServerConfirmation() {
         val exam = ExamSession("attempt",questions,60.seconds)
         assertTrue(exam.choose(1))

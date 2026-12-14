@@ -18,7 +18,7 @@ internal class ExamSession(
     initialRevision: Long = 0L,
     private val clock: TimeSource = TimeSource.Monotonic
 ) {
-    private val deadline: TimeMark
+    private var deadline: TimeMark
     private val selections = initialAnswers.toMutableMap()
     var revision: Long = initialRevision
         private set
@@ -36,6 +36,18 @@ internal class ExamSession(
         deadline = clock.markNow() + remaining
         tick()
     }
+    /** A verified draft can shorten the running clock, never extend or restart it. */
+    fun constrainDeadline(serverRemaining: Duration) {
+        val now = clock.markNow()
+        if (serverRemaining < -deadline.elapsedNow()) deadline = now + serverRemaining
+        tick()
+    }
+
+    fun inheritDeadline(previous: ExamSession) {
+        if (deadline.elapsedNow() <= previous.deadline.elapsedNow()) deadline = previous.deadline
+        tick()
+    }
+
     fun remainingSeconds(): Long {
         val left = -deadline.elapsedNow()
         return if (left <= Duration.ZERO) 0 else left.inWholeMilliseconds.let { (it + 999L) / 1000L }

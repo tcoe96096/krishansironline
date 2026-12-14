@@ -21,7 +21,7 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
     private val mutable=MutableStateFlow(ExamSyncState(DraftSync.Ready,saved,exam.revision,exam.remainingSeconds()))
     val state=mutable.asStateFlow()
     val questions: List<ExamQuestion> get() = exam.questions
-    // Immutable monotonic deadline: rendering must not wait behind a network save lock.
+    // Monotonic countdown: rendering must not wait behind a network save lock.
     fun countdownSeconds(): Long = exam.remainingSeconds()
     private fun publish(phase: DraftSync,result: ServerExamResult?=null) {
         val current=exam.answers()
@@ -111,7 +111,10 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
         val answers = exam.answers()
         if (answers == saved || revision == Long.MAX_VALUE) return false
         val draft = (api.read(attempt, exam.questions) as? ExamRpcResult.Ok)?.value ?: return false
-        if (draft.remaining <= kotlin.time.Duration.ZERO || countdownSeconds() <= 0L) return false
+        if (draft.revision < revision) return false
+        exam.constrainDeadline(draft.remaining)
+        publish(DraftSync.Unavailable)
+        if (countdownSeconds() <= 0L) return false
         // Retry only against the exact last confirmed snapshot, with the same expected revision.
         if (allowRetry && draft.revision == revision && draft.answers == saved) return saveLocked()
         if (draft.revision != revision + 1L || draft.answers != answers) return false
@@ -126,8 +129,13 @@ internal class ExamSyncController private constructor(private val api: ExamDraft
             countdownSeconds() <= 0L) return@withLock null
         val draft = (api.read(attempt, exam.questions) as? ExamRpcResult.Ok)?.value
             ?: return@withLock null
-        if (draft.revision < exam.revision || countdownSeconds() <= 0L) return@withLock null
-        fromDraft(api, attempt, exam.questions, draft)?.takeIf { it.countdownSeconds() > 0L }
+        if (draft.revision < exam.revision) return@withLock null
+        exam.constrainDeadline(draft.remaining)
+        publish(mutable.value.phase)
+        if (countdownSeconds() <= 0L) return@withLock null
+        val restored = fromDraft(api, attempt, exam.questions, draft) ?: return@withLock null
+        restored.exam.inheritDeadline(exam)
+        restored.takeIf { it.countdownSeconds() > 0L }
     }
     companion object {
         suspend fun startFromServer(api:ExamDraftClient,testId:String,language:String="en"):ExamSyncController? {

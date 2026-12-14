@@ -97,6 +97,8 @@ class ExamDraftClientTest {
             assertEquals(if (shouldRecover) 2L else 1L, state.acknowledgedRevision)
             assertEquals(mapOf(0 to 1), state.answers)
             assertTrue(controller.countdownSeconds() <= before)
+            if (shouldRecover) assertTrue(state.remainingSeconds in 1L..120L)
+            if (now == attempt.expiresAt) assertEquals(0L, controller.countdownSeconds())
             assertEquals(if (manual || conflict) 1 else 2, reads)
             assertEquals(1, calls.count { it == "save_test_attempt_draft" })
             assertFalse("finish_test_attempt_draft" in calls)
@@ -144,6 +146,37 @@ class ExamDraftClientTest {
         exercise(2, """{"0":0}""", 1, false)
         exercise(1, "{}", 1, false, now="2026-12-07T17:30:00Z")
         exercise(1, "{}", 2, false, conflict=true)
+    }
+
+    @Test fun reloadCannotExtendAttemptOrReopenExpiredDraft() = runTest {
+        var reads = 0
+        val api = client(MockEngine { request ->
+            when (request.url.encodedPath.substringAfterLast('/')) {
+                "read_test_attempt_draft" -> {
+                    val now = when (++reads) {
+                        1 -> "2026-12-07T17:29:00Z"
+                        2 -> "2026-12-07T17:26:00Z"
+                        else -> attempt.expiresAt
+                    }
+                    respond("""{"answers":{},"revision":$reads,"server_now":"$now","expires_at":"${attempt.expiresAt}"}""")
+                }
+                "save_test_attempt_draft" -> respond("", HttpStatusCode.ServiceUnavailable)
+                else -> fail("Unexpected request")
+            }
+        })
+        try {
+            val original = assertNotNull(ExamSyncController.resume(api, attempt, questions))
+            assertTrue(original.answer(0, 1))
+            assertFalse(original.autosave())
+            val restored = assertNotNull(original.reloadSavedDraft())
+            assertTrue(restored.countdownSeconds() in 1L..60L)
+            assertTrue(restored.answer(0, 1))
+            assertFalse(restored.autosave())
+            assertNull(restored.reloadSavedDraft())
+            assertEquals(0L, restored.countdownSeconds())
+            assertFalse(restored.retryUnsavedAnswers())
+            assertEquals(3, reads)
+        } finally { api.close() }
     }
 
     @Test fun lostAcknowledgementCanRecoverWithoutAnotherWrite() = runTest {
