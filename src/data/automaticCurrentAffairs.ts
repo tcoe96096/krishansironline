@@ -132,6 +132,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2349646",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "MY Bharat to organise ‘Viksit Bharat Yuva Samvad – Nari Shakti Edition’ across Uttarakhand from December 15 to 30",
+      "hi": "MY Bharat to organise ‘Viksit Bharat Yuva Samvad – Nari Shakti Edition’ across Uttarakhand from December 15 to 30"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349646",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349646"
+    }
+  },
+  {
     "id": "pib-2349617",
     "date": "2026-12-14",
     "category": "Awards & Honours",
@@ -2883,6 +2909,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261214223213.JPG",
     "sourceLinks": {
       "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261214223213.JPG"
+    }
+  },
+  {
+    "id": "gallery-352552d77be9916deb7f1472",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "PM arrives in Miami, to attend the G20 Summit, in USA on December 14, 2026.",
+      "hi": "PM arrives in Miami, to attend the G20 Summit, in USA on December 14, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261214223292.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261214223292.JPG"
     }
   },
   {
