@@ -132,6 +132,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2349614",
+    "date": "2026-12-14",
+    "category": "National",
+    "title": {
+      "en": "National RAMP Conclave-cum-6th Meeting of the National MSME Council Showcases State-Led Innovations in Digitalisation, Sustainability, Entrepreneurship and MSME Development",
+      "hi": "National RAMP Conclave-cum-6th Meeting of the National MSME Council Showcases State-Led Innovations in Digitalisation, Sustainability, Entrepreneurship and MSME Development"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349614",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349614"
+    }
+  },
+  {
     "id": "pib-2349609",
     "date": "2026-12-14",
     "category": "Awards & Honours",
