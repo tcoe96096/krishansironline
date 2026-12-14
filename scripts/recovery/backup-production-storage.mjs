@@ -5,10 +5,13 @@ import {spawn,spawnSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {PROJECT_REFS,isCryptRemote} from './cloud-stream-backup.mjs';
+import {validateManifest,selectArchiveRun} from './verify-production-storage-archive.mjs';
 
 const source='ksolprodstorage:';
 const crypt='ksolcrypt:';
 const scheduled=process.env.GITHUB_EVENT_NAME==='schedule';
+// Explicit manual opt-in; scheduled/full mode remains unchanged.
+const incrementalBase=process.env.KSOL_STORAGE_INCREMENTAL_BASE||'';
 const limit=(scheduled?128:512)*1024*1024; // scheduled runs have stricter source-byte cap
 const maxObjects=10000;
 const timeout=120000;
@@ -66,13 +69,14 @@ function inventory(){
  let bytes=0;
  for(const bucket of buckets){
   if(!validKey(bucket)||bucket.includes('/'))throw Error('Bucket invalid');
-  const entries=JSON.parse(cmd(['lsjson',source+bucket,'--recursive','--files-only'],sourceEnv));
+  const entries=JSON.parse(cmd(['lsjson',source+bucket,'--recursive','--files-only',...(incrementalBase?['--hash','--hash-type','MD5']:[])],sourceEnv));
   for(const item of entries){
    if(!validKey(item.Path)||!Number.isSafeInteger(item.Size)||item.Size<0)
     throw Error('Object listing invalid');
    bytes+=item.Size;
    if(bytes>limit||objects.length>=maxObjects)throw Error('Run quota bound exceeded');
-   objects.push({bucket,key:item.Path,size:item.Size,modTime:item.ModTime||''});
+   const md5=String(item.Hashes?.MD5||'').toLowerCase();
+   objects.push({bucket,key:item.Path,size:item.Size,modTime:item.ModTime||'',...(incrementalBase?{sourceMd5:/^[a-f0-9]{32}$/.test(md5)?md5:null}:{})});
   }
  }
  objects.sort((a,b)=>JSON.stringify([a.bucket,a.key]).localeCompare(JSON.stringify([b.bucket,b.key]),'en'));
@@ -86,17 +90,18 @@ function done(child){
   child.once('close',(code,signal)=>resolve(code===0&&!signal));
  });
 }
-async function streamDigest(remotePath,env,expectedSize,destination){
+async function streamDigest(remotePath,env,expectedSize,destination,checks){
  const reader=spawn('rclone',['cat',remotePath],{env,stdio:['ignore','pipe','ignore'],timeout});
  const readerDone=done(reader);
  const writer=destination?spawn('rclone',['rcat',destination,'--size',String(expectedSize)],
   {env:cloudEnv,stdio:['pipe','ignore','ignore'],timeout}):null;
  const writerDone=writer?done(writer):Promise.resolve(true);
  let count=0,failed=false;const hash=createHash('sha256');
+ const md5=checks?createHash('md5'):null;
  reader.stdout.on('data',chunk=>{
   count+=chunk.length;
   if(count>expectedSize){failed=true;reader.kill();writer?.kill();return}
-  hash.update(chunk);
+  hash.update(chunk);md5?.update(chunk);
  });
  reader.stdout.on('error',()=>{failed=true;writer?.kill()});
  if(writer){
@@ -107,11 +112,29 @@ async function streamDigest(remotePath,env,expectedSize,destination){
  try{
   const [readOK,writeOK]=await Promise.all([readerDone,writerDone]);
   if(!readOK||!writeOK||failed||count!==expectedSize)throw Error('Storage byte stream failed');
+  if(checks)checks.md5=md5.digest('hex');
   return hash.digest('hex');
  }finally{
   if(reader.exitCode===null)reader.kill();
   if(writer&&writer.exitCode===null)writer.kill();
  }
+}
+function loadIncrementalBase(){
+ if(!incrementalBase)return null;
+ if(scheduled||process.env.GITHUB_EVENT_NAME!=='workflow_dispatch')throw Error('Incremental mode is manual only');
+ const prefix=crypt+'production-storage/';
+ const runs=cmd(['lsf',prefix,'--dirs-only']).split(/\r?\n/);
+ const selected=selectArchiveRun(runs,incrementalBase);
+ const root=prefix+selected;
+ const manifest=JSON.parse(cmd(['cat',root+'manifest.json']));
+ validateManifest(manifest);
+ return {root,records:new Map(manifest.objects.map(o=>[o.id,o]))};
+}
+function reuseEligible(obj,prior){
+ // Never infer identity from size/time alone. Missing provider checksums and
+ // multipart objects without a full MD5 keep the existing full source path.
+ return Boolean(prior&&obj.sourceMd5&&obj.modTime&&obj.size===prior.size&&
+   obj.modTime===prior.modTime&&obj.bucket===prior.bucket&&obj.key===prior.key);
 }
 async function main(){
  if(process.env.KSOL_STORAGE_BACKUP_ACK!=='BACKUP_PRODUCTION_STORAGE_READ_ONLY')
@@ -124,24 +147,43 @@ async function main(){
  const drive=validateDestination();
  phase='SOURCE_INVENTORY_AND_RUN_CAP';
  const first=inventory();
+ phase='INCREMENTAL_BASE_VALIDATION';
+ const baseArchive=loadIncrementalBase();
  if(scheduled){phase='SCHEDULED_QUOTA_PREFLIGHT';scheduledQuotaPreflight(drive,first.bytes);}
  // A unique immutable run namespace; no delete/sync/overwrite of prior backups.
  const archiveRun=new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID()+'/';
  const root=crypt+'production-storage/'+archiveRun;
  const records=[];
+ let reused=0,sourceBytes=0;
  for(const obj of first.objects){
   // Object keys only in encrypted manifest; opaque names for archived bytes.
   const id=createHash('sha256').update(JSON.stringify([obj.bucket,obj.key])).digest('hex');
   const destination=root+'objects/'+id;
   const origin=source+obj.bucket+'/'+obj.key;
-  phase='SOURCE_EXPORT';
-  const digest=await streamDigest(origin,sourceEnv,obj.size,destination);
+  const prior=baseArchive?.records.get(id);
+  let digest;
+  if(reuseEligible(obj,prior)){
+   phase='VERIFIED_BASE_COPY';
+   const checks={};
+   // Recompute SHA-256 of prior archive and compare its actual MD5 to the
+   // provider's currently listed full-object hash before accepting the copy.
+   digest=await streamDigest(baseArchive.root+'objects/'+id,cloudEnv,obj.size,destination,checks);
+   if(digest!==prior.sha256||checks.md5!==obj.sourceMd5)throw Error('Prior archive or source hash mismatch');
+   reused++;
+  }else{
+   phase='SOURCE_EXPORT';
+   digest=await streamDigest(origin,sourceEnv,obj.size,destination);
+   sourceBytes+=obj.size;
+  }
   phase='ENCRYPTED_READBACK';
   const readback=await streamDigest(destination,cloudEnv,obj.size);
   if(digest!==readback)throw Error('Encrypted object checksum mismatch');
-  phase='SOURCE_RECHECK';
-  const reread=await streamDigest(origin,sourceEnv,obj.size);
-  if(digest!==reread)throw Error('Source object changed during backup');
+  if(!reuseEligible(obj,prior)){
+   phase='SOURCE_RECHECK';
+   const reread=await streamDigest(origin,sourceEnv,obj.size);
+   sourceBytes+=obj.size;
+   if(digest!==reread)throw Error('Source object changed during backup');
+  }
   records.push({...obj,id,sha256:digest});
  }
  phase='FINAL_INVENTORY';
@@ -155,6 +197,8 @@ async function main(){
  // No full or point-in-time snapshot claim: separate DB/auth and restore checks needed.
  console.log('PRODUCTION_STORAGE_OBJECT_BYTES=READBACK_VERIFIED');
  console.log('STORAGE_OBJECT_COUNT='+records.length);
+ console.log('STORAGE_REUSED_OBJECT_COUNT='+reused);
+ console.log('STORAGE_SOURCE_PAYLOAD_BYTES='+sourceBytes);
  // Separate verifier receives only encrypted-cloud credentials and the exact
  // archive identity, not the source S3 credentials or any object names.
  phase='INDEPENDENT_ARCHIVE_VERIFICATION';
