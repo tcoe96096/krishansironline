@@ -24,6 +24,10 @@ internal sealed interface CatalogResult<out T> {
     data object Unavailable : CatalogResult<Nothing>
 }
 
+internal data class PublishedYouTubeLesson(val id: String, val level: String, val subject: String, val chapter: String, val title: String, val youtubeId: String) {
+    val watchUrl: String get() = "https://www.youtube.com/watch?v=" + youtubeId
+}
+
 internal data class PublishedExam(val id: String, val label: String)
 internal data class ExamNotice(val title: String, val hindi: String?, val authority: String, val date: String?, val discoveredAt: String?, val url: String)
 internal data class ExamNoticeFeed(val checkedAt: String?, val sourceStatus: String?, val items: List<ExamNotice>)
@@ -200,6 +204,31 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
                 ?.takeIf { it.isNotBlank() && it.length <= 45000 } ?: return@fetch null
             PublishedExamNote(row.text("review_id") ?: return@fetch null, row.text("subject") ?: return@fetch null,
                 row.text("chapter") ?: return@fetch null, row.text("title") ?: return@fetch null, notes)
+        }
+    }
+
+    // Public metadata only. No OAuth, provider API, video download or private credentials.
+    private fun youtubeLesson(row: JsonObject): PublishedYouTubeLesson? {
+        if (row.flag("published") != true) return null
+        val id = row.id() ?: return null
+        val level = row.text("class_level")?.takeIf { it in (6..12).map(Int::toString) } ?: return null
+        val video = row.text("youtube_id")?.takeIf { Regex("^[A-Za-z0-9_-]{11}$").matches(it) } ?: return null
+        return PublishedYouTubeLesson(id, level,
+            row.text("subject")?.takeIf { it.length <= 100 } ?: return null,
+            row.text("chapter")?.takeIf { it.length <= 150 } ?: return null,
+            row.text("title")?.takeIf { it.length <= 200 } ?: return null, video)
+    }
+    suspend fun youtubeLessons(level: String?, offset: Int = 0): CatalogResult<PublishedYouTubeLesson> {
+        if (level != null && level !in (6..12).map(Int::toString)) return CatalogResult.Unavailable
+        return fetch("ksol_study_video_links", "id,class_level,subject,chapter,title,youtube_id,published",
+            mapOf("published" to "eq.true", "order" to "created_at.desc,id.asc") +
+                (level?.let { mapOf("class_level" to "eq.$it") } ?: emptyMap()), offset, 30, ::youtubeLesson)
+    }
+    suspend fun publishedYouTubeLesson(id: String): CatalogResult<PublishedYouTubeLesson> {
+        if (!idPattern.matches(id)) return CatalogResult.Unavailable
+        return fetch("ksol_study_video_links", "id,class_level,subject,chapter,title,youtube_id,published",
+            mapOf("published" to "eq.true", "id" to "eq.$id"), 0, 1) { row ->
+            youtubeLesson(row)?.takeIf { it.id == id }
         }
     }
 

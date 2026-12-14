@@ -40,7 +40,8 @@ internal class StudyExportHistory(private val store: StudyExportHistoryStore?) {
                 put("title",entry.title); put("format",entry.format)
             }) }
         }.toString()
-        if(store != null && !runCatching { store.write(encoded) }.getOrDefault(false)) {
+        val target = store
+        if(target != null && !runCatching { target.write(encoded) }.getOrDefault(false)) {
             saveFailed=true
             return
         }

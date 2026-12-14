@@ -909,7 +909,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.COMPETITIVE) {
                                     CompetitiveDirectory(competitiveQuery, catalog, pdfRenderer) { examId -> focusedTestId = null; testFilter = examId; navigate(Destination.TESTS) }
                                 } else if (page == Destination.VIDEOS) {
-                                    key(lessonPositions) { NativeVideoLibrary(lessonPositions) { lessonReadAttempt++ } }
+                                    key(lessonPositions) { NativeMediaLibrary(catalog, lessonPositions) { lessonReadAttempt++ } }
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory { level -> navigate(Destination.STUDY); studyClass = level }
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
