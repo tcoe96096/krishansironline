@@ -108,7 +108,7 @@ export const Hero:React.FC<HeroProps>=({config,configReady=true})=>{
     document.addEventListener('visibilitychange',whenVisible);
     return()=>{active=false;window.clearInterval(timer);document.removeEventListener('visibilitychange',whenVisible);};
   },[settings.autoTests,settings.autoMaterials,settings.autoNotices,en]);
-  const slides:DisplaySlide[]=[...settings.slides.filter(s=>s.enabled).map(s=>({...s,kind:'photo' as const})),...autoSlides].slice(0,10);
+  const slides:DisplaySlide[]=[...settings.slides.filter(s=>s.enabled&&(!s.placement||s.placement==='poster')).map(s=>({...s,kind:'photo' as const})),...autoSlides].slice(0,10);
   const count=slides.length,index=count?current%count:0,slide=slides[index] as DisplaySlide|undefined;
   const hasPoster=Boolean(slide);
   useEffect(()=>{

@@ -10,9 +10,9 @@ import {legacyLinkPending,legacyGoogleVerificationRequired,hasVerifiedGoogle} fr
 
 import { useAuth } from './context/AuthContext';
 import { Hero } from './components/Hero';
-import { isSlideImage } from './services/homeSlider';
+import { isSlideImage,homePosterFor,type HomeSlide } from './services/homeSlider';
 import { requireSupabase } from './lib/supabase';
-import { NoticeBoard } from './components/NoticeBoard';
+import { NoticeBoard,HomeViewerPoster } from './components/NoticeBoard';
 import { OriginalWelcomeFrame } from './components/OriginalWelcomeFrame';
 import { QuickAccessCards } from './components/QuickAccessCards';
 import { ClassSelector } from './components/ClassSelector';
@@ -161,7 +161,7 @@ function rememberHomeNews(items:HomeHubHeadline[],importantItems:HomeHubHeadline
   else sessionStorage.removeItem(HOME_NEWS_CACHE);
  }catch{/* browser storage is optional */}
 }
-function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}) {
+function HomeKnowledgeHub({en,onOpen,newsPoster}:{en:boolean;onOpen:(section:string)=>void;newsPoster?:HomeSlide}) {
   const [initialNews]=useState(readHomeNewsCache);
   const [headlines,setHeadlines]=useState<HomeHubHeadline[]>(()=>initialNews?.items??[]);
   const [loaded,setLoaded]=useState(Boolean(initialNews));
@@ -383,8 +383,9 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
       </header>
       <div className="grid lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)_minmax(0,.63fr)]">
         <div aria-label={t('Day highlights slideshow','दिन की प्रमुख खबरों का स्लाइड शो')} className="min-w-0 py-1.5 lg:pr-3" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setFocused(false);}}>
-          <div className="mb-1 flex items-center justify-between gap-2"><h3 className="flex items-center gap-2 text-[15px] font-extrabold uppercase tracking-wide text-[#000000]"><span className="h-4 w-1 bg-[#c44708]"/>{headlines.some(row=>row.date!==currentDay)?t('Latest Highlights','हाल की प्रमुख खबरें'):t('Highlights of the Day','दिन की प्रमुख खबरें')}</h3><span className="w-14 shrink-0 text-right text-xs font-bold tabular-nums text-[#000000]">{headlines.length?String(selected+1).padStart(2,'0')+' / '+String(headlines.length).padStart(2,'0'):'—'}</span></div>
+          <div className="mb-1 flex items-center justify-between gap-2"><h3 className="flex items-center gap-2 text-[15px] font-extrabold uppercase tracking-wide text-[#000000]"><span className="h-4 w-1 bg-[#c44708]"/>{newsPoster?t('Featured announcement','विशेष सूचना'):headlines.some(row=>row.date!==currentDay)?t('Latest Highlights','हाल की प्रमुख खबरें'):t('Highlights of the Day','दिन की प्रमुख खबरें')}</h3><span className="w-14 shrink-0 text-right text-xs font-bold tabular-nums text-[#000000]">{newsPoster?'':headlines.length?String(selected+1).padStart(2,'0')+' / '+String(headlines.length).padStart(2,'0'):'—'}</span></div>
           <div ref={newsSlideRef} className="relative isolate aspect-[5/4] max-h-[400px] min-h-[240px] w-full overflow-hidden bg-transparent">
+            {newsPoster?<div className="absolute inset-0 bg-transparent">{newsPoster.href?<a href={newsPoster.href} className="absolute inset-0 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600"><img src={newsPoster.image} alt={newsPoster.title||t('Featured announcement','विशेष सूचना')} loading="lazy" decoding="async" className="h-full w-full object-contain"/></a>:<img src={newsPoster.image} alt={newsPoster.title||t('Featured announcement','विशेष सूचना')} loading="lazy" decoding="async" className="h-full w-full object-contain"/>}</div>:<>
             <div className={'absolute inset-0 overflow-hidden text-white '+(photoVisible?'invisible':'')} style={{background:'linear-gradient(125deg,'+art.colors[0]+','+art.colors[1]+')'}} aria-hidden="true">
               <div className="absolute -right-10 -top-24 h-80 w-80 rounded-full border-[35px] border-white/10"/>
               <div className="absolute -left-16 top-20 h-56 w-56 rounded-full border-[22px] border-white/10"/>
@@ -408,6 +409,7 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
                 <div className="flex shrink-0 items-center gap-1"><button type="button" onClick={()=>move(-1)} aria-label={t('Previous highlight','पिछली खबर')} className="flex h-7 w-7 items-center justify-center text-white hover:text-[#fed7aa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowLeft className="h-4 w-4"/></button><button type="button" onClick={()=>setPlaying(p=>!p)} aria-label={playing?t('Pause slideshow','स्लाइड शो रोकें'):t('Play slideshow','स्लाइड शो चलाएं')} className="h-7 w-7 shrink-0 text-xs font-bold text-white hover:text-[#fed7aa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">{playing?'Ⅱ':'▶'}</button><button type="button" onClick={()=>move(1)} aria-label={t('Next highlight','अगली खबर')} className="flex h-7 w-7 items-center justify-center text-white hover:text-[#fed7aa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowRight className="h-4 w-4"/></button></div>
               </div>
             </div>
+            </>}
           </div>
         </div>
         <div className="flex min-w-0 flex-col border-t border-[#dfd2ef]/55 py-1.5 lg:border-l lg:border-t-0 lg:px-3">
@@ -984,8 +986,9 @@ const MainApp: React.FC = () => {
           <div className="space-y-0">
             <h1 className="sr-only">{language==='en'?'Krishan Sir Online Learning':'कृष्ण सर ऑनलाइन लर्निंग'}</h1>
             <Hero onNavigate={navigateTo} config={publishedConfig} configReady={publishedConfigReady} />
-            {homeSections.notices !== false && <div id="notices"><NoticeBoard onNavigate={navigateTo} /></div>}
-            {homeSections.learningHubs !== false && <HomeKnowledgeHub en={language==='en'} onOpen={section=>navigateTo('affairs',section)} />}
+            {homeSections.notices !== false && <div id="notices"><NoticeBoard onNavigate={navigateTo} posterConfig={publishedConfig?.hero?.sliderConfig} /></div>}
+            {homePosterFor(publishedConfig?.hero?.sliderConfig,'video')&&<HomeViewerPoster poster={homePosterFor(publishedConfig?.hero?.sliderConfig,'video')!} kind="video" onNavigate={navigateTo}/>}
+            {homeSections.learningHubs !== false && <HomeKnowledgeHub en={language==='en'} onOpen={section=>navigateTo('affairs',section)} newsPoster={homePosterFor(publishedConfig?.hero?.sliderConfig,'news')} />}
             {homeSections.quickAccess !== false && <QuickAccessCards onNavigate={navigateTo} />}
             {/* Competitive exam directory: one UGC NET entry on the homepage. */}
             {homeSections.pathways !== false && (

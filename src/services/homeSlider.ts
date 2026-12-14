@@ -1,4 +1,10 @@
-export type HomeSlide={id:string;image:string;title:string;href:string;enabled:boolean};
+export const HOME_POSTER_PLACEMENTS=[{id:'poster',label:'Main Poster Slider / मुख्य पोस्टर'},{id:'ppt',label:'PPT Viewer / अध्ययन सामग्री'},{id:'news',label:'News Viewer / समाचार'},{id:'video',label:'Video Viewer / वीडियो'}] as const;
+export type HomePosterPlacement=typeof HOME_POSTER_PLACEMENTS[number]['id'];
+export type HomeSlide={id:string;image:string;title:string;href:string;enabled:boolean;placement?:HomePosterPlacement};
+export const normalizePosterPlacement=(value:unknown):HomePosterPlacement=>value==='ppt'||value==='news'||value==='video'?value:'poster';
+export function homePosterFor(raw:unknown,placement:HomePosterPlacement):HomeSlide|undefined{
+  return readHomeSlider(raw).slides.find(s=>s.enabled&&normalizePosterPlacement(s.placement)===placement);
+}
 export type HomeSliderSettings={slides:HomeSlide[];autoPlay:boolean;seconds:number;autoTests:boolean;autoMaterials:boolean;autoNotices:boolean};
 export const HOME_SLIDER_DEFAULT:HomeSliderSettings={slides:[],autoPlay:true,seconds:5,autoTests:false,autoMaterials:false,autoNotices:false};
 export const MAX_HOME_SLIDES=9;
@@ -11,7 +17,7 @@ export function safeSlideHref(v:unknown):string{
 }
 export function readHomeSlider(raw:unknown):HomeSliderSettings{
   try{const v=typeof raw==='string'?JSON.parse(raw):raw;if(!v||typeof v!=='object')return HOME_SLIDER_DEFAULT;
-  const slides:HomeSlide[]=Array.isArray(v.slides)?v.slides.slice(0,MAX_HOME_SLIDES).filter((s:any)=>s&&typeof s.id==='string'&&isSlideImage(s.image)).map((s:any)=>({id:s.id.slice(0,80),image:s.image,title:String(s.title||'').slice(0,150),href:safeSlideHref(s.href),enabled:s.enabled!==false})):[];
+  const slides:HomeSlide[]=Array.isArray(v.slides)?v.slides.slice(0,MAX_HOME_SLIDES).filter((s:any)=>s&&typeof s.id==='string'&&isSlideImage(s.image)).map((s:any)=>({id:s.id.slice(0,80),image:s.image,title:String(s.title||'').slice(0,150),href:safeSlideHref(s.href),enabled:s.enabled!==false,placement:normalizePosterPlacement(s.placement)})):[];
   return {slides,autoPlay:v.autoPlay!==false,seconds:Math.min(15,Math.max(3,Number(v.seconds)||5)),autoTests:v.autoTests===true,autoMaterials:v.autoMaterials===true,autoNotices:v.autoNotices===true};}catch{return HOME_SLIDER_DEFAULT;}
 }
 export async function prepareHomeSlide(file:File):Promise<string>{
