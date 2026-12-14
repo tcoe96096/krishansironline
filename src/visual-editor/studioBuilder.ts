@@ -369,6 +369,7 @@ export type StudioComponentDesign = {
   borderColor?: string; borderWidth?: number; borderStyle?: 'solid' | 'dashed' | 'dotted';
   radius?: number; shadow?: 'none' | 'soft' | 'medium' | 'strong';
   padding?: number; marginTop?: number; marginBottom?: number; opacity?: number;
+  width?: number; height?: number; minWidth?: number; maxWidth?: number; minHeight?: number; maxHeight?: number;
 };
 
 /** Allowlisted styles only; no arbitrary CSS or selectors in persisted data. */
@@ -389,6 +390,10 @@ export function applyStudioComponentDesign(node: HTMLElement, design?: StudioCom
   }
   const values = { borderRadius: bounded(design.radius,0,64), padding: bounded(design.padding,0,80), marginTop: bounded(design.marginTop,0,120), marginBottom: bounded(design.marginBottom,0,120) };
   for (const [key,value] of Object.entries(values)) if (value !== null) node.style.setProperty(key.replace(/[A-Z]/g,letter=>'-'+letter.toLowerCase()),value+'px');
+  const positive = (value: unknown, min: number, max: number) => typeof value === 'number' && Number.isFinite(value) && value > 0 ? bounded(value,min,max) : null;
+  const sizing = { width: positive(design.width,40,2400), height: positive(design.height,24,1600), minWidth: positive(design.minWidth,1,2400), maxWidth: positive(design.maxWidth,40,2400), minHeight: positive(design.minHeight,1,1600), maxHeight: positive(design.maxHeight,24,1600) };
+  if (Object.values(sizing).some(value => value !== null)) node.style.boxSizing = 'border-box';
+  for (const [key,value] of Object.entries(sizing)) if (value !== null) node.style.setProperty(key.replace(/[A-Z]/g,letter=>'-'+letter.toLowerCase()),value+'px');
   const opacity = bounded(design.opacity,20,100);
   if (opacity !== null) node.style.opacity = String(opacity/100);
   const shadows = {none:'none',soft:'0 4px 12px #0f172a18',medium:'0 8px 24px #0f172a26',strong:'0 16px 36px #0f172a40'};

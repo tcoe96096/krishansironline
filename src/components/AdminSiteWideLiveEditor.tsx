@@ -10,13 +10,19 @@ import { getActiveWebsiteConfigVersions, saveWebsiteConfigDraft, type WebsiteCon
 type Kind = 'heading' | 'text' | 'button' | 'image' | 'card' | 'columns' | 'video' | 'pdf' | 'divider' | 'spacer' | 'quote' | 'faq' | 'callout' | 'stat' | 'hero' | 'steps' | 'list' | 'table' | 'progress' | 'featuregrid' | 'resource' | 'container';
 type Media = { name: string; altText?: string; path: string; type: 'image' | 'video'; url: string };
 type Added = { id: string; locked?: boolean; groupId?: string; kind: Kind; text: string; parentSelector: string; parentContainerId?: string; subtitle?: string; mediaPath?: string; altText?: string; url?: string; mediaLayout?: StudioMediaLayout; responsive?: StudioResponsiveLayout; design?: StudioComponentDesign; effects?: StudioEffect };
-type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; padding: number; borderRadius: number; width: number; minHeight: number; effects?: StudioEffect };
+type StyleDraft = StudioTypography & { color: string; backgroundColor: string; fontSize: number; fontWeight: string; textAlign: 'left' | 'center' | 'right' | 'justify'; marginTop: number; marginBottom: number; marginLeft: number; padding: number; borderRadius: number; width: number; height: number; minWidth: number; maxWidth: number; minHeight: number; maxHeight: number; effects?: StudioEffect };
 type Override = { selector: string; text: string; textEditable: boolean; style: StyleDraft };
 type Draft = { version: 1; pages: Record<string, Record<string, Override>>; addedComponents?: Record<string, Added[]>; themes?: Record<string, StudioTheme>; customPalettes?: Record<string, StudioColourPalette | null>; globalPalette?: StudioColourPalette | null; customPages?: StudioDraftPage[]; bulkRules?: Record<string, StudioBulkRules>; sharedBulkRules?: StudioBulkRules; multiRules?: Record<string,StudioMultiRules>; globalColourReplacements?: StudioColourReplacement[] };
 type Selected = { tag: string; text: string; selector: string; width: number; height: number; textEditable: boolean };
 type ExplorerItem = { selector: string; tag: string; label: string; readOnly: boolean; parent: string | null; depth: number; hasChildren: boolean };
 
-const defaults: StyleDraft = { color: '#18263b', backgroundColor: 'original', fontSize: 16, fontWeight: '400', textAlign: 'left', marginTop: 0, marginBottom: 0, padding: 0, borderRadius: 0, width: 0, minHeight: 0, effects: DEFAULT_STUDIO_EFFECT };
+const defaults: StyleDraft = { color: '#18263b', backgroundColor: 'original', fontSize: 16, fontWeight: '400', textAlign: 'left', marginTop: 0, marginBottom: 0, marginLeft: 0, padding: 0, borderRadius: 0, width: 0, height: 0, minWidth: 0, maxWidth: 0, minHeight: 0, maxHeight: 0, effects: DEFAULT_STUDIO_EFFECT };
+const applyElementSizing = (element: HTMLElement, sizing: Pick<StyleDraft, 'width' | 'height' | 'minWidth' | 'maxWidth' | 'minHeight' | 'maxHeight'>) => {
+  const values = { width: sizing.width, height: sizing.height, minWidth: sizing.minWidth, maxWidth: sizing.maxWidth, minHeight: sizing.minHeight, maxHeight: sizing.maxHeight };
+  const hasSizing = Object.values(values).some(value => Number.isFinite(value) && value > 0);
+  element.style.boxSizing = hasSizing ? 'border-box' : '';
+  for (const [property, value] of Object.entries(values)) element.style.setProperty(property.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase()), Number.isFinite(value) && value > 0 ? value + 'px' : '');
+};
 type ComponentCategory = 'Content' | 'Layout' | 'Media' | 'Interactive';
 const componentCategories: Record<Kind, ComponentCategory> = {
   heading: 'Content', text: 'Content', quote: 'Content', callout: 'Content', stat: 'Content',
@@ -98,6 +104,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState<Selected | null>(null);
   const [style, setStyle] = useState<StyleDraft>(defaults);
+  const styleRef = useRef(style); styleRef.current = style;
   const [backgroundSwatch, setBackgroundSwatch] = useState('#ffffff');
   const [draft, setDraft] = useState<Draft>({ version: 1, pages: {}, addedComponents: {} });
   const [status, setStatus] = useState('Cloud Draft loading…');
@@ -134,6 +141,10 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   };
   const currentDraft = useRef(draft);
   currentDraft.current = draft;
+  const replaceComponentsRef = useRef<(next: Added[], message: string) => void>(() => {});
+  const insertComponentRef = useRef<(kind: Kind, target?: HTMLElement) => void>(() => {});
+  const deleteComponentRef = useRef<(id: string) => void>(() => {});
+  const createFrameRef = useRef<(parent: HTMLElement, width: number, height: number) => void>(() => {});
   const markDirty = () => { revisionRef.current += 1; setDirtyRevision(revisionRef.current); };
   const dirty = dirtyRevision !== savedRevision;
   useEffect(() => { onUnsavedChange?.(dirty || saving); }, [dirty, saving, onUnsavedChange]);
@@ -147,6 +158,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
   const [mediaOpen, setMediaOpen] = useState(false);
   const [themesOpen, setThemesOpen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(true);
+  const [canvasTool, setCanvasTool] = useState<'select' | 'frame' | 'text' | 'move' | 'delete'>('select');
+  const canvasToolRef = useRef(canvasTool); canvasToolRef.current = canvasTool;
   const [floatingTools, setFloatingTools] = useState(false);
   const [toolsHidden, setToolsHidden] = useState(false);
   const [zoom, setZoom] = useState(100);
@@ -643,8 +656,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       renderTypography(element, s);
       element.style.marginTop = s.marginTop + 'px'; element.style.marginBottom = s.marginBottom + 'px';
       element.style.padding = s.padding + 'px'; element.style.borderRadius = s.borderRadius + 'px';
-      element.style.width = s.width > 0 ? s.width + 'px' : '';
-      element.style.minHeight = s.minHeight > 0 ? s.minHeight + 'px' : '';
+      element.style.marginLeft = s.marginLeft + 'px';
+      applyElementSizing(element, s);
       applyStudioEffects(element, s.effects);
     });
     // Reconcile editor-owned nodes only, leaving original website markup intact.
@@ -679,6 +692,15 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const selectElement = (event: MouseEvent) => {
       const clicked = event.target as HTMLElement | null;
       if (!clicked || typeof clicked.closest !== 'function' || clicked.closest('[data-visual-editor-ui]')) return;
+      if (!designOnly && canvasToolRef.current === 'frame') { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); return; }
+      if (!designOnly && canvasToolRef.current === 'text') { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); insertComponentRef.current('text', clicked); setCanvasTool('select'); return; }
+      if (!designOnly && canvasToolRef.current === 'delete') {
+        event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
+        const owned = clicked.closest<HTMLElement>('[data-builder-component-id]');
+        if (owned?.dataset.builderComponentId) deleteComponentRef.current(owned.dataset.builderComponentId);
+        else setNotice('Original website elements and functional app controls are protected. Delete only Studio-owned components.');
+        return;
+      }
       if(rectangleRef.current&&!designOnly){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();return;}
       if(!designOnly && (multiRef.current || event.ctrlKey || event.metaKey || event.shiftKey)){
         const candidate=clicked.closest<HTMLElement>('button,a,h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,label,section,article,header,footer,main,aside,nav,figure,div');
@@ -738,12 +760,13 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       const nextSelected: Selected = { tag: candidate.tagName.toLowerCase(), text: editable ? existing?.text ?? candidate.textContent ?? '' : '', selector, width: rect.width, height: rect.height, textEditable: editable };
       setSelected(nextSelected);
       setBackgroundSwatch(hex(computed.backgroundColor, '#ffffff'));
-      const nextStyle: StyleDraft = existing?.style ? { ...existing.style } : {
+      const nextStyle: StyleDraft = existing?.style ? { ...defaults, ...existing.style, marginLeft: existing.style.marginLeft ?? (Number.parseFloat(computed.marginLeft) || 0) } : {
+        ...defaults,
         color: hex(computed.color, '#18263b'), backgroundColor: 'original',
         fontSize: Number.parseFloat(computed.fontSize) || 16, fontWeight: computed.fontWeight,
         textAlign: (['left','center','right','justify'].includes(computed.textAlign) ? computed.textAlign : 'left') as StyleDraft['textAlign'],
-        marginTop: Number.parseFloat(computed.marginTop) || 0, marginBottom: Number.parseFloat(computed.marginBottom) || 0,
-        padding: Number.parseFloat(computed.paddingTop) || 0, borderRadius: Number.parseFloat(computed.borderRadius) || 0, width: 0, minHeight: 0,
+        marginTop: Number.parseFloat(computed.marginTop) || 0, marginBottom: Number.parseFloat(computed.marginBottom) || 0, marginLeft: Number.parseFloat(computed.marginLeft) || 0,
+        padding: Number.parseFloat(computed.paddingTop) || 0, borderRadius: Number.parseFloat(computed.borderRadius) || 0,
         effects: safeStudioEffect(existing?.style?.effects),
       };
       selectionBaseline.current = JSON.stringify({ text: nextSelected.text, style: nextStyle });
@@ -752,30 +775,82 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       if (!overlay) {
         overlay = doc.createElement('div'); overlay.dataset.visualEditorUi = 'resize-overlay';
         overlay.style.cssText = 'position:fixed;z-index:2147483000;pointer-events:none;border:1px solid #0ea5e9;box-sizing:border-box;';
-        const handle = doc.createElement('button'); handle.type = 'button'; handle.dataset.visualEditorUi = 'resize-handle';
-        handle.setAttribute('aria-label', 'Drag to resize selected element');
-        handle.style.cssText = 'position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;border:2px solid white;border-radius:4px;background:#0284c7;box-shadow:0 1px 5px #0f172a66;cursor:nwse-resize;pointer-events:auto;touch-action:none;';
-        overlay.appendChild(handle); doc.body.appendChild(overlay);
-        handle.addEventListener('pointerdown', pointer => {
-          pointer.preventDefault(); pointer.stopPropagation();
-          if (!active) return;
-          const rectStart = active.getBoundingClientRect(); const x = pointer.clientX; const y = pointer.clientY;
-          let width = rectStart.width; let height = rectStart.height;
-          const move = (e: PointerEvent) => {
-            width = Math.max(80, Math.min(1600, rectStart.width + e.clientX - x));
-            height = Math.max(24, Math.min(900, rectStart.height + e.clientY - y));
-            active!.style.width = width + 'px'; active!.style.minHeight = height + 'px'; draw();
-          };
-          const up = () => {
-            view.removeEventListener('pointermove', move);
-            setStyle(s => ({ ...s, width: Math.round(width), minHeight: Math.round(height) }));
-            setSelected(s => s ? { ...s, width: Math.round(width), height: Math.round(height) } : s);
-            setNotice('Cursor resize applied. Save Cloud Draft to keep it.');
-          };
-          view.addEventListener('pointermove', move); view.addEventListener('pointerup', up, { once: true });
+        const handles = [
+          { direction: 'nw', position: 'left:-6px;top:-6px;', cursor: 'nwse-resize' },
+          { direction: 'n', position: 'left:50%;top:-6px;transform:translateX(-50%);', cursor: 'ns-resize' },
+          { direction: 'ne', position: 'right:-6px;top:-6px;', cursor: 'nesw-resize' },
+          { direction: 'e', position: 'right:-6px;top:50%;transform:translateY(-50%);', cursor: 'ew-resize' },
+          { direction: 'se', position: 'right:-6px;bottom:-6px;', cursor: 'nwse-resize' },
+          { direction: 's', position: 'left:50%;bottom:-6px;transform:translateX(-50%);', cursor: 'ns-resize' },
+          { direction: 'sw', position: 'left:-6px;bottom:-6px;', cursor: 'nesw-resize' },
+          { direction: 'w', position: 'left:-6px;top:50%;transform:translateY(-50%);', cursor: 'ew-resize' },
+        ] as const;
+        handles.forEach(({ direction, position, cursor }) => {
+          const handle = doc.createElement('button'); handle.type = 'button'; handle.dataset.visualEditorUi = 'resize-handle';
+          handle.dataset.resizeDirection = direction;
+          handle.setAttribute('aria-label', 'Resize selected element from ' + direction);
+          handle.style.cssText = 'position:absolute;'+position+'width:12px;height:12px;border:2px solid white;border-radius:4px;background:#0284c7;box-shadow:0 1px 5px #0f172a66;cursor:'+cursor+';pointer-events:auto;touch-action:none;padding:0;';
+          overlay!.appendChild(handle);
+          handle.addEventListener('pointerdown', pointer => {
+            pointer.preventDefault(); pointer.stopPropagation(); pointer.stopImmediatePropagation();
+            if (!active) return;
+            const direction = handle.dataset.resizeDirection || 'se';
+            const rectStart = active.getBoundingClientRect(), startX = pointer.clientX, startY = pointer.clientY;
+            const activeStyle = styleRef.current;
+            const startMarginLeft = activeStyle.marginLeft, startMarginTop = activeStyle.marginTop;
+            let width = rectStart.width, height = rectStart.height;
+            let marginLeft = startMarginLeft, marginTop = startMarginTop;
+            const move = (e: PointerEvent) => {
+              const dx = e.clientX - startX, dy = e.clientY - startY;
+              const minWidth = Math.max(40, activeStyle.minWidth || 40), maxWidth = activeStyle.maxWidth || 2400;
+              const minHeight = Math.max(24, activeStyle.minHeight || 24), maxHeight = activeStyle.maxHeight || 1600;
+              width = Math.max(minWidth, Math.min(maxWidth, rectStart.width + (direction.includes('e') ? dx : direction.includes('w') ? -dx : 0)));
+              height = Math.max(minHeight, Math.min(maxHeight, rectStart.height + (direction.includes('s') ? dy : direction.includes('n') ? -dy : 0)));
+              if (direction.includes('w')) marginLeft = startMarginLeft + (rectStart.width - width);
+              if (direction.includes('n')) marginTop = startMarginTop + (rectStart.height - height);
+              active!.style.boxSizing = 'border-box'; active!.style.width = width + 'px'; active!.style.height = height + 'px';
+              active!.style.marginLeft = marginLeft + 'px'; active!.style.marginTop = marginTop + 'px'; draw();
+            };
+            const finish = () => {
+              view.removeEventListener('pointermove', move); view.removeEventListener('pointerup', finish); view.removeEventListener('pointercancel', finish);
+              const rect = active?.getBoundingClientRect();
+              const finalWidth = Math.round(rect?.width || width), finalHeight = Math.round(rect?.height || height);
+              setStyle(s => ({ ...s, width: finalWidth, height: finalHeight, marginLeft, marginTop }));
+              setSelected(s => s ? { ...s, width: finalWidth, height: finalHeight } : s);
+              setNotice('Resize applied in Preview. Save Cloud Draft to keep it.');
+            };
+            view.addEventListener('pointermove', move); view.addEventListener('pointerup', finish); view.addEventListener('pointercancel', finish);
+          });
         });
+        doc.body.appendChild(overlay);
       }
       draw();
+    };
+    let framePreview: HTMLDivElement | null = null;
+    let frameStart: { x: number; y: number; parent: HTMLElement } | null = null;
+    const clearFrame = () => { framePreview?.remove(); framePreview = null; frameStart = null; };
+    const frameDown = (event: PointerEvent) => {
+      if (designOnly || canvasToolRef.current !== 'frame' || event.button !== 0) return;
+      const target = event.target as HTMLElement | null;
+      if (!target || typeof target.closest !== 'function' || target.closest('[data-visual-editor-ui],form,[data-visual-editor-protected],[data-builder-component-id]')) return;
+      const parent = target.closest<HTMLElement>('main,section,article') || doc.querySelector<HTMLElement>('main');
+      if (!parent || parent.closest('form,[data-visual-editor-protected],[data-visual-editor-ui],[data-builder-component-id]')) return;
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
+      clearFrame(); frameStart = { x: event.clientX, y: event.clientY, parent };
+      framePreview = doc.createElement('div'); framePreview.dataset.visualEditorUi = 'frame-draw-preview';
+      framePreview.style.cssText = 'position:fixed;z-index:2147483002;pointer-events:none;border:2px dashed #195ca5;background:rgba(112,167,218,.18);box-shadow:0 0 0 1px #fff inset;'; doc.body.appendChild(framePreview);
+    };
+    const frameMove = (event: PointerEvent) => {
+      if (!frameStart || !framePreview) return;
+      event.preventDefault();
+      Object.assign(framePreview.style, { left: Math.min(frameStart.x,event.clientX)+'px', top: Math.min(frameStart.y,event.clientY)+'px', width: Math.abs(event.clientX-frameStart.x)+'px', height: Math.abs(event.clientY-frameStart.y)+'px' });
+    };
+    const frameUp = (event: PointerEvent) => {
+      if (!frameStart) return;
+      const initial = frameStart, width = Math.abs(event.clientX-initial.x), height = Math.abs(event.clientY-initial.y);
+      clearFrame(); event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
+      if (width < 60 || height < 48) { setNotice('Frame बनाने के लिए कम-से-कम 60 × 48 px का क्षेत्र खींचें।'); return; }
+      createFrameRef.current(initial.parent, width, height);
     };
     let rectangle:HTMLDivElement|null=null, start:{x:number;y:number;append:boolean}|null=null;
     const clearRectangle=()=>{rectangle?.remove();rectangle=null;start=null;};
@@ -806,10 +881,12 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       setMultiTargets(outer,initial.append);
       setNotice('Rectangle selected '+Math.min(outer.length,1000)+' visible elements.');
     };
+    doc.addEventListener('pointerdown',frameDown,true);doc.addEventListener('pointermove',frameMove,true);doc.addEventListener('pointerup',frameUp,true);doc.addEventListener('pointercancel',clearFrame,true);
     doc.addEventListener('pointerdown',rectangleDown,true);doc.addEventListener('pointermove',rectangleMove,true);doc.addEventListener('pointerup',rectangleUp,true);doc.addEventListener('pointercancel',clearRectangle,true);
     doc.addEventListener('click', selectElement, true);
     view.addEventListener('scroll', draw, true); view.addEventListener('resize', draw);
     return () => {
+      clearFrame();doc.removeEventListener('pointerdown',frameDown,true);doc.removeEventListener('pointermove',frameMove,true);doc.removeEventListener('pointerup',frameUp,true);doc.removeEventListener('pointercancel',clearFrame,true);
       clearRectangle();doc.removeEventListener('pointerdown',rectangleDown,true);doc.removeEventListener('pointermove',rectangleMove,true);doc.removeEventListener('pointerup',rectangleUp,true);doc.removeEventListener('pointercancel',clearRectangle,true);
       doc.removeEventListener('click', selectElement, true); view.removeEventListener('scroll', draw, true); view.removeEventListener('resize', draw);
       if (targetRef.current) targetRef.current.style.outline = originalOutlineRef.current;
@@ -829,8 +906,8 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     renderTypography(element, style);
     element.style.textAlign = style.textAlign; element.style.marginTop = style.marginTop + 'px';
     element.style.marginBottom = style.marginBottom + 'px'; element.style.padding = style.padding + 'px';
-    element.style.borderRadius = style.borderRadius + 'px'; element.style.width = style.width > 0 ? style.width + 'px' : '';
-    element.style.minHeight = style.minHeight > 0 ? style.minHeight + 'px' : '';
+    element.style.borderRadius = style.borderRadius + 'px'; element.style.marginLeft = style.marginLeft + 'px';
+    applyElementSizing(element, style);
     ensureStudioEffectsStyles(element.ownerDocument);
     applyStudioEffects(element, style.effects);
     const rect = element.getBoundingClientRect();
@@ -906,6 +983,18 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     markDirty();
     setNotice(message + ' · Save Cloud Draft to keep changes.');
   };
+  replaceComponentsRef.current = replaceComponents;
+  const createFrame = (parent: HTMLElement, width: number, height: number) => {
+    if (designOnly) return;
+    const parentSelector = selectorFor(parent);
+    if (!safeSelector(parentSelector) || parent.closest('form,[data-visual-editor-protected],[data-visual-editor-ui],[data-builder-component-id]')) { setNotice('इस जगह Frame नहीं बनाया जा सकता। किसी सुरक्षित page section में प्रयास करें।'); return; }
+    const item: Added = { id: 'builder-' + crypto.randomUUID(), kind: 'container', text: 'New Frame', subtitle: '', parentSelector,
+      design: { width: Math.round(Math.max(60,Math.min(2400,width))), height: Math.round(Math.max(48,Math.min(1600,height))), minWidth: 60, minHeight: 48, background: '#edf3fa', borderColor: '#70a7da', borderWidth: 1, radius: 14, padding: 12, shadow: 'soft' } };
+    const existing = currentDraft.current.addedComponents?.[pageId] || [];
+    replaceComponentsRef.current([...existing,item], 'Frame created');
+    setManagedComponentId(item.id); setInspectorOpen(true); setCanvasTool('select');
+  };
+  createFrameRef.current = createFrame;
   const groupBatch = () => {
     if (batchItems.length < 2 || batchItems.some(item => item.locked || item.groupId)) return;
     if (new Set(batchItems.map(item => item.parentContainerId || item.parentSelector)).size !== 1) { setNotice('Group components within the same section.'); return; }
@@ -1000,11 +1089,23 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setManagedComponentId(copy.id);
   };
   const deleteComponent = (id: string) => {
-    if (isComponentLocked(pageComponents.find(item => item.id === id))) return;
+    if (designOnly) { setNotice('Visual-only page: component deletion is disabled.'); return; }
+    if (isComponentLocked(pageComponents.find(item => item.id === id))) { setNotice('Unlock this component before deleting it.'); return; }
     if (pageComponents.some(item => item.parentContainerId === id)) { setNotice('Move all children out before deleting this container.'); return; }
     replaceComponents(pageComponents.filter(item => item.id !== id), 'Component deleted');
-    setBatchIds(current => current.filter(value => value !== id));
-    setManagedComponentId(null);
+    setBatchIds(current => current.filter(value => value !== id)); setManagedComponentId(null);
+  };
+  deleteComponentRef.current = deleteComponent;
+  const deleteSelectedOwned = () => {
+    if (designOnly) { setNotice('Visual-only page: component deletion is disabled.'); return; }
+    const ids = managedComponentId ? [managedComponentId] : batchIds;
+    if (!ids.length) { setNotice(selected ? 'Original website elements are protected; only Studio-owned components can be deleted.' : 'Select a Studio component first.'); return; }
+    const selectedItems = pageComponents.filter(item => ids.includes(item.id));
+    if (selectedItems.some(item => isComponentLocked(item))) { setNotice('Unlock selected components before deleting them.'); return; }
+    const blocked = pageComponents.some(item => item.parentContainerId && ids.includes(item.parentContainerId) && !ids.includes(item.id));
+    if (blocked) { setNotice('Selected Frame has child components. Move or select its children before deleting the Frame.'); return; }
+    replaceComponents(pageComponents.filter(item => !ids.includes(item.id)), selectedItems.length === 1 ? 'Component deleted' : selectedItems.length + ' components deleted');
+    setBatchIds(current => current.filter(value => !ids.includes(value))); setManagedComponentId(null); setCanvasTool('select');
   };
   const moveComponent = (id: string, offset: -1 | 1) => {
     const index = pageComponents.findIndex(item => item.id === id);
@@ -1026,9 +1127,10 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     const doc = iframe.current?.contentDocument;
     if (!doc) return;
     const nodes = Array.from(doc.querySelectorAll<HTMLElement>('[data-builder-component-id]'));
-    nodes.forEach(node => { const locked = pageComponents.find(item => item.id === node.dataset.builderComponentId)?.locked; node.draggable = !locked; node.title = locked ? 'Locked Studio Component' : 'Drag to move this Studio Component within its section'; });
+    nodes.forEach(node => { const locked = pageComponents.find(item => item.id === node.dataset.builderComponentId)?.locked; node.draggable = !designOnly && canvasTool === 'move' && !locked; node.title = locked ? 'Locked Studio Component' : canvasTool === 'move' ? 'Drag to reorder within this section' : 'Select Move tool to drag this Studio Component'; });
     let movingId: string | null = null;
     const dragStart = (event: DragEvent) => {
+      if (designOnly || canvasToolRef.current !== 'move') { event.preventDefault(); return; }
       const target = event.target;
       const owned = target && 'closest' in target ? (target as HTMLElement).closest<HTMLElement>('[data-builder-component-id]') : null;
       if (!owned?.dataset.builderComponentId || pageComponents.find(item => item.id === owned.dataset.builderComponentId)?.locked) return;
@@ -1073,12 +1175,13 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
       doc.removeEventListener('dragend', dragEnd, true);
       nodes.forEach(node => { node.removeAttribute('draggable'); node.removeAttribute('title'); });
     };
-  }, [ready, pageId, pageComponents]);
+  }, [ready, pageId, pageComponents, canvasTool, designOnly]);
 
-  const insertComponent = (kind: Kind, asset?: Media) => {
+  const insertComponent = (kind: Kind, asset?: Media, insertionTarget?: HTMLElement) => {
+    if (designOnly) { setNotice('Visual-only page: adding or removing functional page components is disabled.'); return; }
     const doc = iframe.current?.contentDocument;
     if (!doc) return;
-    const selectedElement = targetRef.current;
+    const selectedElement = insertionTarget || targetRef.current;
     const parent = (selectedElement?.closest('main,section,article') as HTMLElement | null) || doc.querySelector('main') || (doc.body.firstElementChild as HTMLElement | null);
     if (!parent) { setNotice('इस page पर सुरक्षित insertion point नहीं मिला।'); return; }
     const parentSelector = selectorFor(parent as HTMLElement);
@@ -1122,6 +1225,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setInspectorOpen(true);
     setComponentsOpen(false); setMediaOpen(false);
   };
+  insertComponentRef.current = (kind, target) => insertComponent(kind, undefined, target);
 
   const extractSelectedStaticContent = () => {
     const element = targetRef.current;
@@ -1379,10 +1483,18 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
 
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
-      if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+      if (event.altKey) return;
       const key = event.key.toLowerCase();
       const target = event.target as HTMLElement | null;
       const typing = Boolean(target?.closest?.('input, textarea, select, [contenteditable="true"]'));
+      if (!typing && !event.ctrlKey && !event.metaKey) {
+        if (key === 'v') { setCanvasTool('select'); return; }
+        if (key === 'f' && !designOnly) { setCanvasTool('frame'); setNotice('Frame tool active · drag on the Preview to draw a frame.'); return; }
+        if (key === 't' && !designOnly) { setCanvasTool('text'); setNotice('Text tool active · click a safe section in Preview.'); return; }
+        if (key === 'm' && !designOnly) { setCanvasTool('move'); setNotice('Move tool active · drag Studio-owned components within the same section.'); return; }
+        if (key === 'delete' || key === 'backspace') { if (managedComponentId || batchIds.length || selected) { event.preventDefault(); deleteSelectedOwned(); } return; }
+      }
+      if (!(event.ctrlKey || event.metaKey)) return;
       if (key === 's') {
         event.preventDefault();
         if (!saving && cloudReady && isAdmin) void saveCloudDraft();
@@ -1410,6 +1522,11 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             <span className="max-w-[200px] truncate text-[10px] font-semibold text-sky-800" title={status}>{status}</span>
           </div>
         <div data-visual-editor-ui="toolbar" className="flex min-w-0 flex-wrap items-center gap-1.5 rounded-lg bg-transparent p-1">
+          <button type="button" aria-pressed={canvasTool==='select'} onClick={() => { setCanvasTool('select'); setNotice('Select tool active · click any editable element in Preview.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='select'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')}><MousePointerClick className="h-3.5 w-3.5"/>Select</button>
+          <button type="button" disabled={designOnly} aria-pressed={canvasTool==='frame'} onClick={() => { setCanvasTool(canvasTool==='frame'?'select':'frame'); setNotice(canvasTool==='frame'?'Select tool active.':'Frame tool active · drag on the Preview to draw a new layout frame.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='frame'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Square className="h-3.5 w-3.5"/>Frame</button>
+          <button type="button" disabled={designOnly} aria-pressed={canvasTool==='text'} onClick={() => { setCanvasTool(canvasTool==='text'?'select':'text'); setNotice(canvasTool==='text'?'Select tool active.':'Text tool active · click a safe section in Preview to insert a text block.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='text'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Type className="h-3.5 w-3.5"/>Text</button>
+          <button type="button" disabled={designOnly} aria-pressed={canvasTool==='move'} onClick={() => { setCanvasTool(canvasTool==='move'?'select':'move'); setNotice(canvasTool==='move'?'Select tool active.':'Move tool active · drag Studio-owned components to reorder within the same section.'); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold '+(canvasTool==='move'?'bg-gradient-to-b from-[#70a7da] to-[#195ca5] text-white shadow-[0_3px_0_#103b70]':'bg-slate-100 text-slate-700')+' disabled:opacity-40'}><Move className="h-3.5 w-3.5"/>Move</button>
+          <button type="button" disabled={designOnly} aria-pressed={canvasTool==='delete'} onClick={() => { if (managedComponentId || batchItems.length || selected) deleteSelectedOwned(); else { setCanvasTool(canvasTool==='delete'?'select':'delete'); setNotice(canvasTool==='delete'?'Select tool active.':'Delete mode active · click a Studio-owned component to remove it.'); } }} className={'inline-flex items-center gap-1 rounded-lg border border-rose-200 px-3 py-2.5 text-xs font-bold '+(canvasTool==='delete'?'bg-rose-700 text-white':'bg-rose-50 text-rose-700')+' disabled:opacity-40'}><Trash2 className="h-3.5 w-3.5"/>Delete</button>
           <button type="button" aria-expanded={bulkOpen} onClick={()=>{if(bulkOpen){setMultiMode(false);setMultiSelectors([]);}setBulkOpen(v=>!v);setComponentsOpen(false);setMediaOpen(false);setThemesOpen(false);setSmartToolsOpen(false);setExplorerOpen(false);}} className="rounded-lg bg-teal-700 px-3 py-2.5 text-xs font-bold text-white">Bulk Design</button>
           <button type="button" aria-expanded={componentsOpen} onClick={() => { setComponentsOpen(value => !value); setMediaOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className="inline-flex items-center gap-1 rounded-lg bg-sky-900 px-3 py-2.5 text-xs font-bold text-white"><Plus className="h-3.5 w-3.5"/>Components <span className="rounded bg-white/15 px-1">{palette.length}</span></button>
           <button type="button" onClick={() => { setMediaOpen(value => !value); setComponentsOpen(false); setThemesOpen(false); setSmartToolsOpen(false); setExplorerOpen(false); }} className={'inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-xs font-bold ' + (mediaOpen ? 'bg-violet-100 text-violet-900' : 'bg-slate-100 text-slate-700')}><ImageIcon className="h-3.5 w-3.5"/>Media</button>
@@ -1676,6 +1793,14 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
                 <span role="alert" className="mt-1 block text-[10px] text-rose-700">Only HTTPS media URLs are allowed.</span>}
               {managedComponent.kind === 'pdf' && <span className="mt-1 block text-[10px] text-slate-500">PDF via external HTTPS link. Private PDF upload is not enabled in this Preview.</span>}
             </label>}
+            <details data-testid="studio-component-sizing" open className="space-y-2 rounded-lg border border-sky-200 bg-sky-50/40 p-2">
+              <summary className="cursor-pointer text-xs font-extrabold text-sky-900">Size & Constraints · px</summary>
+              <p className="text-[10px] text-slate-500">Set fixed size or minimum / maximum bounds. Blank values keep the natural size.</p>
+              <div className="grid grid-cols-2 gap-2">
+                {([{key:'width',label:'Width',max:2400},{key:'height',label:'Height',max:1600},{key:'minWidth',label:'Min width',max:2400},{key:'maxWidth',label:'Max width',max:2400},{key:'minHeight',label:'Min height',max:1600},{key:'maxHeight',label:'Max height',max:1600}] as const).map(field => <label key={field.key} className="min-w-0 text-[10px] font-semibold text-slate-600">{field.label}<input aria-label={'Component '+field.label} type="number" min="0" max={field.max} value={componentDesign[field.key] ?? ''} placeholder="Auto" onChange={event => { const value = event.target.value === '' ? undefined : Math.max(0,Math.min(field.max,Number(event.target.value)||0)); const next: Partial<StudioComponentDesign> = { [field.key]: value }; if (field.key === 'minWidth' && value !== undefined && componentDesign.maxWidth !== undefined && value > componentDesign.maxWidth) next.maxWidth = value; if (field.key === 'maxWidth' && value !== undefined && componentDesign.minWidth !== undefined && componentDesign.minWidth > value) next.minWidth = value; if (field.key === 'minHeight' && value !== undefined && componentDesign.maxHeight !== undefined && value > componentDesign.maxHeight) next.maxHeight = value; if (field.key === 'maxHeight' && value !== undefined && componentDesign.minHeight !== undefined && componentDesign.minHeight > value) next.minHeight = value; changeComponentDesign(next); }} className="mt-1 w-full rounded border bg-white p-1.5 text-xs"/></label>)}
+              </div>
+              <button type="button" onClick={() => changeComponentDesign({width:undefined,height:undefined,minWidth:undefined,maxWidth:undefined,minHeight:undefined,maxHeight:undefined})} className="w-full rounded border bg-white p-1.5 text-[10px] font-bold">Reset size constraints</button>
+            </details>
             {!designOnly && <details data-testid="studio-component-design" className="space-y-2 rounded-lg border border-slate-200 bg-white p-2">
               <summary className="cursor-pointer text-xs font-bold text-slate-900">Appearance · Background, Border & Shadow</summary>
               <p className="text-[10px] text-slate-500">Unset values retain the original component appearance. Responsive settings take priority for padding.</p>
@@ -1763,8 +1888,14 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
             <label className="block text-[10px] font-semibold text-slate-600">Font style<select aria-label="Font style" value={style.fontStyle || ''} onChange={event => setStyle(current => ({ ...current, fontStyle: (event.target.value || undefined) as StudioTypography['fontStyle'] }))} className="mt-1 w-full rounded border p-2 text-xs"><option value="">Original</option><option value="normal">Normal</option><option value="italic">Italic</option></select></label>
             <button type="button" onClick={() => setStyle(current => ({ ...current, fontFamily: undefined, lineHeight: undefined, letterSpacing: undefined, fontStyle: undefined }))} className="w-full rounded border p-2 text-[10px] font-bold">Reset typography</button>
             <label className="block text-[10px] font-semibold text-slate-600">Font Size · {style.fontSize}px<input type="range" min="8" max="72" value={style.fontSize} onChange={event => setStyle(current => ({ ...current, fontSize: Number(event.target.value) }))} className="mt-1 w-full"/></label>
-            <label className="block text-[10px] font-semibold text-slate-600">Width · {style.width ? style.width + 'px' : 'Auto'}<input type="range" min="0" max="1400" step="10" value={style.width} onChange={event => setStyle(current => ({ ...current, width: Number(event.target.value) }))} className="mt-1 w-full"/></label>
-            <label className="block text-[10px] font-semibold text-slate-600">Min Height · {style.minHeight}px<input type="range" min="0" max="700" step="5" value={style.minHeight} onChange={event => setStyle(current => ({ ...current, minHeight: Number(event.target.value) }))} className="mt-1 w-full"/></label>
+            <details data-testid="studio-element-sizing" open className="rounded-lg border border-sky-200 bg-sky-50/40 p-2">
+              <summary className="cursor-pointer text-[11px] font-extrabold text-sky-900">Size & Constraints · px</summary>
+              <p className="mt-1 text-[9px] text-slate-500">0 / blank = Auto or unset. Resize from all eight canvas handles.</p>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {([{key:'width',label:'Width',max:2400},{key:'height',label:'Height',max:1600},{key:'minWidth',label:'Min width',max:2400},{key:'maxWidth',label:'Max width',max:2400},{key:'minHeight',label:'Min height',max:1600},{key:'maxHeight',label:'Max height',max:1600}] as const).map(field => <label key={field.key} className="min-w-0 text-[10px] font-semibold text-slate-600">{field.label}<input aria-label={'Element '+field.label} type="number" min="0" max={field.max} step="1" value={style[field.key] || ''} placeholder="Auto" onChange={event => { const value = event.target.value === '' ? 0 : Math.max(0,Math.min(field.max,Number(event.target.value)||0)); setStyle(current => { const next = { ...current, [field.key]: value }; if (field.key === 'minWidth' && next.maxWidth > 0 && value > next.maxWidth) next.maxWidth = value; if (field.key === 'maxWidth' && value > 0 && next.minWidth > value) next.minWidth = value; if (field.key === 'minHeight' && next.maxHeight > 0 && value > next.maxHeight) next.maxHeight = value; if (field.key === 'maxHeight' && value > 0 && next.minHeight > value) next.minHeight = value; return next; }); }} className="mt-1 w-full rounded border bg-white px-2 py-1.5 text-xs"/></label>)}
+              </div>
+              <button type="button" onClick={() => setStyle(current => ({ ...current, width:0,height:0,minWidth:0,maxWidth:0,minHeight:0,maxHeight:0 }))} className="mt-2 w-full rounded border border-slate-300 bg-white p-1.5 text-[10px] font-bold">Reset size constraints</button>
+            </details>
             <label className="block text-[10px] font-semibold text-slate-600">Padding · {style.padding}px<input type="range" min="0" max="80" value={style.padding} onChange={event => setStyle(current => ({ ...current, padding: Number(event.target.value) }))} className="mt-1 w-full"/></label>
             <label className="block text-[10px] font-semibold text-slate-600">Top Spacing · {style.marginTop}px<input type="range" min="0" max="120" value={style.marginTop} onChange={event => setStyle(current => ({ ...current, marginTop: Number(event.target.value) }))} className="mt-1 w-full"/></label>
             <label className="block text-[10px] font-semibold text-slate-600">Bottom Spacing · {style.marginBottom}px<input type="range" min="0" max="120" value={style.marginBottom} onChange={event => setStyle(current => ({ ...current, marginBottom: Number(event.target.value) }))} className="mt-1 w-full"/></label>
