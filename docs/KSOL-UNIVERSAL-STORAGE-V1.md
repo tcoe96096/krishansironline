@@ -49,5 +49,11 @@ Supabase DB 400 MB; uncached/cached egress 4 GB each; R2 8 GB stored, 800,000 Cl
 - New V1 foundation: `src/lib/universalStoragePolicy.ts` (routing policy only, commit ea074b9a5cc9b44d598e64bb897c3ec1200c2c6e); no actual external provider connected by that change.
 - Next: additive registry design and secure server-side budget/connection interfaces; owner R2 setup / YouTube OAuth when needed. Check latest main and deployments first; do not reimplement already verified features.
 
+## Foundation progress — 2026-12-14, follow-up
+- Production migration `ksol_universal_storage_private_foundation` applied successfully; SQL source: `docs/storage-v1/media-registry-foundation.sql` (cb88353e3407397a2c6954171972002309be297d).
+- Verified all three new tables (media_registry, provider_budget, upload_reservation) have RLS enabled. Direct schema/table access denied to anon/authenticated/service_role. No client-facing RPC or grants added. R2, YouTube and static publishing route flags default disabled; provider usage unknown.
+- Pure quota evaluator `src/lib/universalStorageBudget.ts` (4af8719f8f42c74d54e9fa862578dbdb2d0911c6) rejects stale/missing usage, disabled providers, invalid counters and projected usage beyond internal targets. This is not yet an enforced server cap; atomic reservation, reconciliation, signed URL issuance, tests and authorized connector setup remain.
+- No original file deleted or migrated; no external provider activated. Existing services unchanged. Next: atomic backend reservation + narrowly scoped server interface, then verified R2 setup and admin integration.
+
 ## Resume instruction
 Continue KSOL Universal Storage & Resource Management System V1 from this file in tcoe96096/krishansironline main. Inspect current HEAD and evidence first. Work on remaining steps only; keep live safety, INR 0 priority, no paid activation or destructive SQL, and no private exposure. Update this plan with actual commit/run evidence, blockers and next action after each meaningful milestone.
