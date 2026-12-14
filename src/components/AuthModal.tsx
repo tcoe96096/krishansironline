@@ -34,6 +34,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
   const completingRegistration=googleStudentEnabled&&!!user&&!profile&&!isAdmin&&!legacyCheck&&!legacyLinkPending();
   const compactAuth=completingRegistration||!user||(legacyGoogleVerificationEnabled&&!!user&&(legacyLinkPending()||legacyCheck||(!isAdmin&&profile?.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user))));
 
+  const compactLogin=!user&&mode==='login';
   const googleLogin=async()=>{setBusy(true);setError('');try{try{const report=/^#report-([a-f0-9]{64})$/.exec(window.location.hash);if(/^\/results\/?$/.test(window.location.pathname)&&report)sessionStorage.setItem('ksol.pending-private-report',JSON.stringify({token:report[1],expires:Date.now()+15*60*1000}));else sessionStorage.removeItem('ksol.pending-private-report');}catch{/* Sign-in remains available. */}await startStudentGoogle();}catch{setError(en?'Google sign-in unavailable. Try again.':'Google लॉगिन उपलब्ध नहीं है। फिर प्रयास करें।');setBusy(false);}};
   const switchMode = (nextMode: 'login' | 'register') => {
     if(busy)return;
@@ -74,12 +75,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
     }
   };
 
-  const inputClass = 'w-full min-w-0 min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-violet-600 focus:ring-2 focus:ring-violet-600/10 sm:rounded-xl sm:px-3.5 sm:py-2.5';
-  const labelClass = 'mb-1 block text-xs font-semibold text-slate-800';
+  const inputClass = 'w-full min-w-0 min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-base text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-violet-600 focus:ring-2 focus:ring-violet-600/10 sm:rounded-xl sm:text-sm';
+  const labelClass = 'mb-0.5 block text-xs font-semibold leading-tight text-slate-800';
 
   return (
     <div className={"fixed inset-0 z-[70] flex items-center justify-center bg-violet-950/65 backdrop-blur-md "+(compactAuth?"p-2 sm:p-4":"p-0 sm:p-4")} role="dialog" aria-modal="true" aria-label={en ? 'Student account' : 'विद्यार्थी खाता'}>
-      <div className={"relative flex w-full flex-col overflow-hidden bg-white shadow-2xl sm:min-h-0 sm:max-h-[92dvh] sm:flex-row sm:rounded-[1.5rem] "+(compactAuth?"max-h-[calc(100dvh-1rem)] min-h-0 rounded-2xl sm:max-h-[92dvh] "+(completingRegistration?"max-w-[640px]":"max-w-[440px]")+"":"min-h-[100dvh] max-h-[100dvh] sm:max-h-[92dvh] max-w-6xl")}>
+      <div className={"relative flex w-full flex-col overflow-hidden bg-white shadow-2xl sm:min-h-0 sm:max-h-[92dvh] sm:flex-row sm:rounded-[1.5rem] "+(compactAuth?"max-h-[calc(100dvh-1rem)] min-h-0 rounded-2xl sm:max-h-[calc(100dvh-1rem)] "+(completingRegistration?"max-w-[640px]":compactLogin?"max-w-[480px]":"max-w-[440px]")+"":"min-h-[100dvh] max-h-[100dvh] sm:max-h-[92dvh] max-w-6xl")}>
         <button onClick={() => {if(studentPasswordOnboardingPending(user?.id)){void signOut().then(()=>{clearStudentGoogleCallback();onClose('cancel');}).catch(()=>setError(en?'Sign out failed. Please try again.':'लॉगआउट नहीं हुआ। फिर प्रयास करें।'));return;}clearStudentGoogleCallback();onClose('cancel');}} className={"absolute right-3 top-3 z-30 rounded-full p-2.5 ring-1 transition "+(compactAuth?"bg-white/15 text-white ring-white/40 hover:bg-white/25":"bg-white/15 text-white ring-white/30 hover:bg-white/25")} aria-label="Close"><X className="h-5 w-5" /></button>
 
         {!user && !compactAuth && <aside className="relative hidden w-[30%] shrink-0 flex-col justify-between overflow-hidden bg-gradient-to-br from-[#4c1d95] via-[#5b21b6] to-[#7c3aed] p-6 text-white lg:flex">
@@ -100,7 +101,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
         </aside>}
 
         <main className="flex min-h-0 min-w-0 flex-1 flex-col bg-[#faf7ff]">
-          {compactAuth?<header data-testid="ksol-compact-registration-header" className="shrink-0 border-b-2 border-orange-400 bg-gradient-to-r from-violet-950 to-violet-800 px-3 py-2.5 pr-14 text-white sm:px-4 sm:pr-14">
+          {compactAuth?<header data-testid="ksol-compact-registration-header" className={"shrink-0 border-b-2 border-orange-400 bg-gradient-to-r from-violet-950 to-violet-800 px-3 pr-14 text-white sm:px-4 sm:pr-14 "+(compactLogin?"py-1.5":"py-2.5")}>
             <div className="flex items-center gap-3"><img src={import.meta.env.BASE_URL+'images/ksol-round.png'} alt="KSOL" className="h-10 w-10 shrink-0 rounded-full bg-white object-contain ring-2 ring-orange-400"/><div className="min-w-0"><p className="text-[10px] font-bold tracking-wide !text-orange-200">KRISHAN SIR ONLINE LEARNING</p><h2 className="mt-0.5 text-lg font-bold leading-tight !text-white">{completingRegistration?(en?'Create Your Account':'अपना खाता बनाएँ'):user?(en?'Verify Your Account':'खाता सत्यापित करें'):mode==='login'?(en?'Student Login':'विद्यार्थी लॉगिन'):(en?'Create Your Account':'अपना खाता बनाएँ')}</h2></div></div>
           </header>:<header className="shrink-0 bg-gradient-to-r from-violet-800 to-violet-600 px-4 pb-4 pt-4 pr-16 text-white sm:px-7 sm:pb-5 sm:pt-5 sm:pr-16">
             <div className={"flex items-center gap-3 "+(completingRegistration?"":"sm:hidden")}>
@@ -112,7 +113,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
             <p className="mt-1 text-sm leading-relaxed !text-blue-100">{completingRegistration ? (en ? 'Learn • Practice • Achieve' : 'सीखें • अभ्यास करें • आगे बढ़ें') : user ? (en ? 'Your learning, progress and results in one place.' : 'आपकी पढ़ाई, प्रगति और परिणाम एक ही जगह।') : mode === 'login' ? (en ? 'Access your classes, tests and learning progress.' : 'अपनी कक्षाओं, टेस्ट और अध्ययन प्रगति तक पहुँचें।') : (en ? 'A few simple steps to set up your account.' : 'अपना खाता बनाने के लिए कुछ आसान चरण।')}</p>
           </header>}
 
-          <div className={"min-h-0 overflow-y-auto overscroll-contain "+(compactAuth?"flex-auto bg-gradient-to-b from-violet-50/80 to-white p-2.5 sm:p-4":"flex-1 px-3 pb-4 pt-3 sm:px-6 sm:pb-5 sm:pt-3")}>
+          <div className={"min-h-0 overflow-y-auto overscroll-contain "+(compactAuth?"flex-auto bg-gradient-to-b from-violet-50/80 to-white "+(compactLogin?"p-2 sm:px-3 sm:py-2":"p-2.5 sm:p-4"):"flex-1 px-3 pb-4 pt-3 sm:px-6 sm:pb-5 sm:pt-3")}>
             {!configured && <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{en ? 'Supabase environment variables are not configured for this deployment yet.' : 'इस deployment में Supabase environment variables अभी configure नहीं हैं।'}</p>}
 
             {legacyGoogleVerificationEnabled&&(legacyLinkPending()||legacyCheck)&&(loading||profileLoading||adminLoading)? <p role="status">{en?'Checking student account…':'विद्यार्थी खाते की जाँच हो रही है…'}</p> : legacyGoogleVerificationEnabled&&user&&(legacyLinkPending()||legacyCheck||(!isAdmin&&profile?.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user))) ? <LegacyStudentGoogleVerification en={en} onDone={()=>{clearLegacyLink();setLegacyCheck(false);onClose('success');}}/> : googleStudentEnabled&&studentGoogleCallbackPending()&&loading ? <p role="status">{en?'Checking sign-in…':'लॉगिन की जाँच हो रही है…'}</p> : googleStudentEnabled&&user&&(!profile||studentGoogleCallbackPending()) ? <GoogleStudentRegistration en={en} onDone={()=>{clearStudentGoogleCallback();onClose('success');}}/> : user ? (
@@ -124,7 +125,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
               </div>
             ) : (
               <div className="mx-auto w-full max-w-3xl">
-                <div className="mb-3 rounded-xl border border-violet-100 bg-violet-50 p-1">
+                <div className="mb-1.5 rounded-xl border border-violet-100 bg-violet-50 p-0.5">
                   <div className="grid grid-cols-2 gap-1">
                     <button type="button" onClick={() => switchMode('login')} className={`min-h-11 rounded-lg px-3 py-2 text-sm font-bold transition ${mode === 'login' ? 'bg-[#4c1d95] text-white shadow' : 'text-slate-500 hover:bg-slate-50'}`}>{en ? 'Student Login' : 'विद्यार्थी लॉगिन'}</button>
                     <button type="button" onClick={() => switchMode('register')} className={`min-h-11 rounded-lg px-3 py-2 text-sm font-bold transition ${mode === 'register' ? 'bg-[#4c1d95] text-white shadow' : 'text-slate-500 hover:bg-slate-50'}`}>{en ? 'New Registration' : 'नया पंजीकरण'}</button>
@@ -132,14 +133,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
                 </div>
 
                 {mode === 'login' ? (
-                  <div className="rounded-xl border border-violet-100 bg-white p-3 shadow-sm sm:p-4"><form id="ksol-password-login" aria-busy={busy} onSubmit={handleSubmit}>
-                    <div className="mb-3 flex flex-col items-center gap-1.5 text-center"><div className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-50 text-violet-700"><UserRound className="h-6 w-6" /></div><div><h3 className="text-xl font-extrabold text-slate-900">{en ? 'Welcome back!' : 'वापसी पर स्वागत है!'}</h3><p className="text-xs text-slate-500">{en ? 'Enter your account details below.' : 'नीचे अपने खाते का विवरण भरें।'}</p></div></div>
+                  <div className="rounded-xl border border-violet-100 bg-white p-2 shadow-sm sm:px-3"><form id="ksol-password-login" aria-busy={busy} onSubmit={handleSubmit}>
+                    <div className="mb-1 flex items-center justify-center gap-2"><UserRound className="h-4 w-4 shrink-0 text-violet-700" aria-hidden="true"/><h3 className="text-sm font-bold leading-tight text-slate-900">{en?'Welcome back!':'वापसी पर स्वागत है!'}</h3></div>
                     <label htmlFor="ksol-login-identifier" className={labelClass}>{en ? 'Mobile Number / Email ID' : 'मोबाइल नंबर / Email ID'}</label>
                     <input id="ksol-login-identifier" required type="text" autoComplete="username" value={identifier} onChange={e=>setIdentifier(e.target.value)} placeholder={en ? 'Enter mobile number or email' : 'मोबाइल नंबर या Email ID लिखें'} className={inputClass} />
-                    <label htmlFor="ksol-login-password" className={`${labelClass} mt-3`}>{en ? 'Password' : 'पासवर्ड'}</label>
+                    <label htmlFor="ksol-login-password" className={`${labelClass} mt-1.5`}>{en ? 'Password' : 'पासवर्ड'}</label>
                     <div className="relative"><input id="ksol-login-password" required type={showPassword ? 'text' : 'password'} minLength={8} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder={en ? 'Enter your password' : 'अपना पासवर्ड लिखें'} className={inputClass + ' pr-12'} /><button type="button" onClick={()=>setShowPassword(value=>!value)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-3 text-slate-500">{showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}</button></div>
-</form><div id="ksol-login-recovery" className="[&>details]:!my-1 [&>details]:!bg-transparent [&>details]:!p-0 [&>details]:!text-violet-800 [&>details>summary]:!list-none [&>details>summary]:!text-right [&>details>summary]:!text-xs [&>details>summary]:!py-2 [&>details>summary]:!underline-offset-4 [&>details>summary]:hover:underline [&>details[open]>form]:rounded-lg [&>details[open]>form]:bg-violet-50 [&>details[open]>form]:p-3"><Recovery en={en} status={mail} initialEmail={identifier} onRecovered={email=>{setIdentifier(email);setPassword('');setShowPassword(false);setError('');setMessage(en?'Password updated. Sign in with your new password.':'पासवर्ड बदल गया। नए पासवर्ड से लॉगिन करें।');}}/></div>
-                    <button type="submit" form="ksol-password-login" disabled={!configured || busy} className="mt-1 min-h-11 w-full rounded-xl bg-gradient-to-r from-[#4c1d95] to-[#7c3aed] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-violet-900/10 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Please wait…' : 'कृपया प्रतीक्षा करें…') : (en ? 'Sign in' : 'लॉगिन करें')}</button>
+</form><div id="ksol-login-recovery" className="[&>details]:!my-0 [&>details]:!bg-transparent [&>details]:!p-0 [&>details]:!text-violet-800 [&>details>summary]:!list-none [&>details>summary]:!text-right [&>details>summary]:!text-xs [&>details>summary]:!py-1.5 [&>details>summary]:!underline-offset-4 [&>details>summary]:hover:underline [&>details[open]>form]:rounded-lg [&>details[open]>form]:bg-violet-50 [&>details[open]>form]:p-3"><Recovery en={en} status={mail} initialEmail={identifier} onRecovered={email=>{setIdentifier(email);setPassword('');setShowPassword(false);setError('');setMessage(en?'Password updated. Sign in with your new password.':'पासवर्ड बदल गया। नए पासवर्ड से लॉगिन करें।');}}/></div>
+                    <button type="submit" form="ksol-password-login" disabled={!configured || busy} className="mt-1 min-h-11 w-full rounded-xl bg-gradient-to-r from-[#4c1d95] to-[#7c3aed] px-4 py-2 text-sm font-extrabold text-white shadow-lg shadow-violet-900/10 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">{busy ? (en ? 'Please wait…' : 'कृपया प्रतीक्षा करें…') : (en ? 'Sign in' : 'लॉगिन करें')}</button>
                   </div>
                 ) : (
                   <section className="space-y-3 rounded-2xl border border-violet-100 bg-white p-4 sm:p-5">
@@ -150,21 +151,21 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
                   </section>
                 )}
 
-                {googleStudentEnabled&&<section aria-label={en?'Google account':'Google खाता'} data-testid="ksol-google-student-entry" className="mt-2 space-y-2">
+                {googleStudentEnabled&&<section aria-label={en?'Google account':'Google खाता'} data-testid="ksol-google-student-entry" className="mt-1.5 space-y-1">
                   {mode==='login'&&<div className="flex items-center gap-3 text-xs font-bold text-slate-600"><span className="h-px flex-1 bg-violet-200"/>{en?'OR':'या'}<span className="h-px flex-1 bg-violet-200"/></div>}
                   <button type="button" disabled={!configured||busy} onClick={()=>void googleLogin()} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-400 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-violet-50 disabled:opacity-50"><GoogleMark className="h-5 w-5 shrink-0"/>{mode==='register'?(en?'Register with Google':'Google से पंजीकरण करें'):(en?'Continue with Google':'Google से लॉगिन करें')}</button>
-                  {mode==='login'&&<p className="text-center text-xs leading-relaxed text-slate-600">{en?'Existing mobile accounts: sign in with your password first to link Google.':'पुराने मोबाइल खाते: Google जोड़ने के लिए पहले पासवर्ड से लॉगिन करें।'}</p>}
+                  {mode==='login'&&<p className="text-center text-xs leading-snug text-slate-600">{en?'Existing mobile accounts: sign in with your password to link Google.':'पुराने मोबाइल खाते: Google जोड़ने के लिए पासवर्ड से लॉगिन करें।'}</p>}
                 </section>}
-                {<div className="mt-3 space-y-2 text-center">
+                {<div className="mt-1.5 space-y-1 text-center">
                   <p className="text-sm text-slate-600">{mode==='login'?(en?"Don't have an account?":'खाता नहीं है?'):(en?'Already registered?':'पहले से पंजीकृत हैं?')} <button type="button" disabled={busy} onClick={()=>switchMode(mode==='login'?'register':'login')} className="font-bold text-orange-700 hover:underline">{mode==='login'?(en?'Create account':'नया खाता बनाएँ'):(en?'Sign in':'लॉगिन करें')}</button></p>
-                  <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 border-t border-violet-100 pt-3 text-xs text-slate-600"><a href={publicHref('privacy-policy')} target="_blank" rel="noopener noreferrer" className="hover:underline">{en?'Privacy policy':'गोपनीयता नीति'}</a><a href={publicHref('terms-and-conditions')} target="_blank" rel="noopener noreferrer" className="hover:underline">{en?'Terms':'नियम'}</a><a href={publicHref('child-safety')} target="_blank" rel="noopener noreferrer" className="hover:underline">{en?'Child safety':'बाल सुरक्षा'}</a></div>
+                  <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 border-t border-violet-100 pt-1.5 text-xs text-slate-600"><a href={publicHref('privacy-policy')} target="_blank" rel="noopener noreferrer" className="hover:underline">{en?'Privacy policy':'गोपनीयता नीति'}</a><a href={publicHref('terms-and-conditions')} target="_blank" rel="noopener noreferrer" className="hover:underline">{en?'Terms':'नियम'}</a><a href={publicHref('child-safety')} target="_blank" rel="noopener noreferrer" className="hover:underline">{en?'Child safety':'बाल सुरक्षा'}</a></div>
                 </div>}
               </div>
             )}
 
-            {error && <p role="alert" className="mx-auto mt-4 max-w-2xl rounded-xl border border-rose-100 bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
-            {message && <p role="status" className="mx-auto mt-4 max-w-2xl rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}
-            <p className={"mx-auto flex max-w-2xl items-start gap-2 text-xs leading-relaxed text-slate-600 "+(completingRegistration?"mt-2 px-2":"mt-2 border-t border-violet-100 pt-2")}><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-violet-700" />{completingRegistration?(en?'Session stored on this device. Data access is controlled by database security policies.':'सत्र इस डिवाइस पर सुरक्षित है। डेटा की पहुँच सुरक्षा नियमों से नियंत्रित है।'):(en ? 'Secure account • Private student data' : 'सुरक्षित खाता • विद्यार्थी डेटा की गोपनीयता')}</p>
+            {error && <p role="alert" className="mx-auto mt-1.5 max-w-2xl rounded-lg border border-rose-100 bg-rose-50 px-2 py-1.5 text-xs text-rose-700">{error}</p>}
+            {message && <p role="status" className="mx-auto mt-1.5 max-w-2xl rounded-lg border border-emerald-100 bg-emerald-50 px-2 py-1.5 text-xs text-emerald-800">{message}</p>}
+            <p className={"mx-auto flex max-w-2xl items-start gap-2 text-xs leading-relaxed text-slate-600 "+(completingRegistration?"mt-2 px-2":compactLogin?"mt-1 border-t border-violet-100 pt-1":"mt-2 border-t border-violet-100 pt-2")}><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-violet-700" />{completingRegistration?(en?'Session stored on this device. Data access is controlled by database security policies.':'सत्र इस डिवाइस पर सुरक्षित है। डेटा की पहुँच सुरक्षा नियमों से नियंत्रित है।'):(en ? 'Secure account • Private student data' : 'सुरक्षित खाता • विद्यार्थी डेटा की गोपनीयता')}</p>
           </div>
         </main>
       </div>
