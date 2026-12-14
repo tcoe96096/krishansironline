@@ -23,7 +23,9 @@ Deno.serve(async(req)=>{
   if(preflight&&body.kind!=="storage")return reply(400,{error:"Preflight is storage-only"});
   const kind=body.kind as keyof typeof config,c=config[kind];
   if(body.action!=="status"&&body.acknowledgment!==(preflight?"PREFLIGHT_PRODUCTION_STORAGE_READ_ONLY":c.ack))return reply(400,{error:"Exact acknowledgment required"});
-  const allowedFields=body.action==="status"?["action","kind"]:["action","kind","acknowledgment",...(kind==="storage"?["incrementalBase"]:[])];
+  const actualStorage=kind==="storage"&&body.action==="dispatch";
+  const allowedFields=body.action==="status"?["action","kind"]:["action","kind","acknowledgment",...(kind==="storage"?["incrementalBase"]:[]),...(actualStorage?["egressHeadroomMb"]:[])];
+  if(actualStorage&&(typeof body.egressHeadroomMb!=="string"||!/^\d{1,4}$/.test(body.egressHeadroomMb)||Number(body.egressHeadroomMb)<100||Number(body.egressHeadroomMb)>4000))return reply(400,{error:"Enter current official remaining egress headroom (100–4000 MB below internal target)."});
   if(Object.keys(body).some(key=>!allowedFields.includes(key)))return reply(400,{error:"Unexpected request fields"});
   const incrementalBase=body.incrementalBase===undefined?"":body.incrementalBase;
   if(typeof incrementalBase!=="string"||(incrementalBase!==""&&incrementalBase!=="VERIFIED_2026_12_05"&&!/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\/$/.test(incrementalBase)))return reply(400,{error:"Invalid prior archive selection"});
@@ -51,7 +53,7 @@ Deno.serve(async(req)=>{
   if(body.action==="status")return reply(200,status);
   if(!status.ready)return reply(409,{error:"Backup disabled, workflow inactive, or another backup is queued/running. No request submitted."});
   console.info(preflight?"Storage preflight requested":"Manual encrypted backup requested",kind,data.user.id);
-  const res=await call("/workflows/"+c.file+"/dispatches","POST",{ref:"main",inputs:{acknowledgment:c.ack,...(kind==="storage"&&incrementalBase?{incremental_base:incrementalBase}:{}),...(preflight?{preflight_only:"true"}:{})}});
+  const res=await call("/workflows/"+c.file+"/dispatches","POST",{ref:"main",inputs:{acknowledgment:c.ack,...(kind==="storage"&&incrementalBase?{incremental_base:incrementalBase}:{}),...(preflight?{preflight_only:"true"}:{}),...(actualStorage?{egress_headroom_mb:body.egressHeadroomMb}:{})}});
   if(!res.ok){console.warn("Manual backup dispatch rejected",kind,res.status);return reply(502,{error:"GitHub rejected dispatch (HTTP "+res.status+"). Actions write permission required."});}
   console.info(preflight?"Storage preflight accepted":"Manual backup dispatch accepted",kind,data.user.id);
   return reply(200,{accepted:true,kind,preflight,message:preflight?"Read-only preflight requested. Check run history for estimates; no backup requested.":"Request accepted by GitHub. Inspect run history for actual backup outcome."});
