@@ -1550,38 +1550,56 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
               className="rounded-lg border border-violet-200 bg-violet-50 p-2 text-[10px] font-bold disabled:opacity-50">Auto Contrast</button>
           </div>
         </section>}
-        {themesOpen && <section data-visual-editor-ui="themes-panel" 
-          className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-          <div  className="mb-3 flex  items-center justify-between border-b pb-2">
-            <strong className="text-xs text-slate-900">Theme Presets</strong>
-            <button type="button" onClick={() => setThemesOpen(false)} className="rounded border px-2 py-1 text-xs">×</button>
+        {themesOpen && <section data-visual-editor-ui="themes-panel" data-testid="studio-themes-panel"
+          className="ksol-studio-theme-panel min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_12px_28px_rgba(16,45,84,.12)]">
+          <div className="mb-3 flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
+            <div><strong className="text-xs font-extrabold text-slate-900">Visual Theme Presets</strong><p className="mt-1 text-[10px] text-slate-500">Selected page preview only · Save Cloud Draft to retain</p></div>
+            <button type="button" aria-label="Close theme presets" onClick={() => setThemesOpen(false)} className="rounded-lg border border-slate-300 bg-gradient-to-b from-white to-slate-100 px-2 py-1 text-xs font-bold text-slate-700 shadow-sm">×</button>
           </div>
-          <div className="grid gap-2">
-            {(Object.entries(STUDIO_THEMES) as [StudioTheme, typeof STUDIO_THEMES[StudioTheme]][]).map(([id, preset]) =>
-              <button type="button" key={id} aria-pressed={!customPalette && themeName === id}
-                onClick={() => chooseTheme(id)}
-                className={'flex items-center gap-3 rounded-lg border p-2 text-left text-xs ' + (!customPalette && themeName === id ? 'border-sky-500 bg-sky-50' : 'border-slate-200')}>
-                <span className="flex shrink-0 overflow-hidden rounded-md border">
-                  <i className="h-6 w-5" style={{ background: preset.primary }}/>
-                  <i className="h-6 w-5" style={{ background: preset.accent }}/>
-                  <i className="h-6 w-5" style={{ background: preset.surface }}/>
-                </span><span className="font-bold text-slate-700">{preset.label}</span>
-              </button>)}
+          <div className="grid gap-2 sm:grid-cols-2">
+            {(Object.entries(STUDIO_THEMES) as [StudioTheme, typeof STUDIO_THEMES[StudioTheme]][])
+              .sort(([left], [right]) => left === 'metallic' ? -1 : right === 'metallic' ? 1 : left === 'original' ? -1 : right === 'original' ? 1 : 0)
+              .map(([id, preset]) => {
+                const selected = !customPalette && themeName === id;
+                const metallic = preset.variant === 'metallic-3d';
+                return <button type="button" key={id} aria-label={preset.label} aria-pressed={selected} data-theme-preset={id}
+                  title={metallic ? 'KSOL Metallic Navy 3D · Bevelled blue and silver finish' : preset.label}
+                  onClick={() => chooseTheme(id)}
+                  className={'flex min-w-0 items-center gap-3 rounded-xl border p-2.5 text-left text-xs transition duration-150 hover:-translate-y-0.5 ' +
+                    (metallic ? 'ksol-studio-theme-metallic border-sky-300 ' : 'border-slate-200 bg-white hover:border-slate-400 hover:shadow-md ') +
+                    (selected ? 'ring-2 ring-sky-500 ring-offset-1 ' : '')}
+                  style={metallic ? {
+                    background: 'linear-gradient(145deg,#ffffff 0%,#edf3fa 35%,#c7dcf1 100%)',
+                    borderColor: '#70a7da',
+                    boxShadow: 'inset 0 1px 2px #fff,0 3px 0 #6b8fb4,0 7px 13px rgba(16,45,84,.18)',
+                  } : undefined}>
+                  <span className="flex shrink-0 overflow-hidden rounded-lg border border-white/80 shadow-[inset_0_1px_2px_rgba(255,255,255,.9),0_2px_5px_rgba(15,23,42,.18)]">
+                    <i className="h-8 w-5" style={{ background: preset.primary }}/>
+                    <i className="h-8 w-5" style={{ background: preset.accent }}/>
+                    <i className="h-8 w-5" style={{ background: preset.surface }}/>
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-extrabold text-slate-800">{preset.label}</span>
+                    {metallic && <span aria-hidden="true" className="mt-1 inline-flex rounded-full border border-sky-400 bg-gradient-to-r from-[#102d54] to-[#195ca5] px-2 py-0.5 text-[8px] font-black tracking-[.12em] text-white shadow-sm">METALLIC 3D</span>}
+                  </span>
+                  {selected && <span aria-hidden="true" className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-sky-300 bg-gradient-to-b from-white to-sky-100 text-sm font-black text-sky-800 shadow-sm">✓</span>}
+                </button>;
+              })}
           </div>
-          {!designOnly && <div className="mt-3 space-y-2 rounded-lg border border-sky-200 p-2" data-testid="studio-custom-palette">
-            <p className="text-xs font-bold text-slate-900">Custom page colours</p>
+          {!designOnly && <div className="mt-3 space-y-2 rounded-xl border border-sky-200 bg-gradient-to-br from-white to-[#edf3fa] p-3 shadow-inner" data-testid="studio-custom-palette">
+            <p className="text-xs font-extrabold text-slate-900">Custom page colours</p>
             <p className="text-[10px] text-slate-500">Adjust headings, accent borders and the page surface. Applies to this page only.</p>
             {(['primary','accent','surface'] as const).map(key => <label key={key} className="flex items-center justify-between gap-2 text-xs capitalize">{key}<span className="font-mono text-[10px]">{paletteInput[key]}</span><input type="color" aria-label={'Palette ' + key} value={paletteInput[key]} onChange={event => setPaletteInput(current => ({ ...current, [key]: event.target.value }))}/></label>)}
-            <div className="flex flex-wrap gap-1"><button type="button" onClick={() => applyCustomPalette(paletteInput)} className="rounded bg-sky-900 px-2 py-2 text-xs font-bold text-white">Apply custom colours</button><button type="button" disabled={!customPalette} onClick={() => applyCustomPalette(null)} className="rounded border px-2 py-2 text-xs disabled:opacity-40">Clear custom colours</button></div>
+            <div className="flex flex-wrap gap-1"><button type="button" onClick={() => applyCustomPalette(paletteInput)} className="rounded-lg border border-sky-400 bg-gradient-to-b from-[#70a7da] to-[#195ca5] px-3 py-2 text-xs font-bold text-white shadow-[0_3px_0_#103b70,0_5px_10px_rgba(16,45,84,.16)]">Apply custom colours</button><button type="button" disabled={!customPalette} onClick={() => applyCustomPalette(null)} className="rounded-lg border border-slate-300 bg-gradient-to-b from-white to-slate-100 px-3 py-2 text-xs font-bold text-slate-700 shadow-sm disabled:opacity-40">Clear custom colours</button></div>
           </div>}
-          {!designOnly && <div data-testid="studio-global-palette" className="mt-3 space-y-2 rounded-lg border border-emerald-200 bg-emerald-50/40 p-2">
-            <p className="text-xs font-bold text-slate-900">Global website colours</p>
+          {!designOnly && <div data-testid="studio-global-palette" className="mt-3 space-y-2 rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 shadow-inner">
+            <p className="text-xs font-extrabold text-slate-900">Global website colours</p>
             <p className="text-[10px] text-slate-600">Default for editable pages using Original Site with no custom page palette. Local presets and custom colours take priority. Protected pages are excluded.</p>
             {(['primary','accent','surface'] as const).map(key => <label key={key} className="flex items-center justify-between gap-2 text-xs capitalize">{key}<span className="font-mono text-[10px]">{globalInput[key]}</span><input type="color" aria-label={'Global palette ' + key} value={globalInput[key]} onChange={event => setGlobalInput(current => ({ ...current, [key]: event.target.value }))}/></label>)}
-            <div className="flex flex-wrap gap-1"><button type="button" onClick={() => applyGlobalPalette(globalInput)} className="rounded bg-emerald-800 px-2 py-2 text-xs font-bold text-white">Apply global colours</button><button type="button" disabled={!globalPalette} onClick={() => applyGlobalPalette(null)} className="rounded border px-2 py-2 text-xs disabled:opacity-40">Clear global colours</button></div>
+            <div className="flex flex-wrap gap-1"><button type="button" onClick={() => applyGlobalPalette(globalInput)} className="rounded-lg border border-emerald-700 bg-gradient-to-b from-emerald-700 to-emerald-900 px-3 py-2 text-xs font-bold text-white shadow-[0_3px_0_#064e3b,0_5px_10px_rgba(16,45,84,.14)]">Apply global colours</button><button type="button" disabled={!globalPalette} onClick={() => applyGlobalPalette(null)} className="rounded-lg border border-slate-300 bg-gradient-to-b from-white to-slate-100 px-3 py-2 text-xs font-bold text-slate-700 shadow-sm disabled:opacity-40">Clear global colours</button></div>
             <p className="text-[10px] font-semibold text-slate-600">{customPalette || themeName !== 'original' ? 'Current page overrides global colours.' : globalPalette ? 'Current page inherits global colours.' : 'No global palette set.'}</p>
           </div>}
-          <p className="mt-2 text-[10px] text-slate-500">Palette changes Preview only, until Cloud Draft is saved.</p>
+          <p className="mt-3 rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-[10px] font-semibold text-blue-900">Theme and palette changes affect the Preview only. Save Cloud Draft to keep them; Publish remains a separate confirmed action.</p>
         </section>}
         {componentsOpen && <div data-visual-editor-ui="components-menu"  className="min-w-0 max-h-[min(55vh,500px)] overflow-y-auto rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
           <div  className="mb-1 flex items-center justify-between border-b border-slate-100 px-1 pb-2 "><span className="text-[11px] font-extrabold text-slate-800">Add Component to Page</span><button onClick={() => setComponentsOpen(false)} className="rounded px-2 py-1 text-xs text-slate-500">×</button></div>
