@@ -116,6 +116,7 @@ private fun StudyReaderContent(item: StudyItem, client: StudyPageClient, close: 
     val scope = rememberCoroutineScope()
     val progress = LocalReadingProgress.current
     val exporter=LocalStudyExporter.current
+    val exportHistory=LocalStudyExportHistory.current
     var exporting by remember(item.id){mutableStateOf(false)}
     var confirmDownload by remember(item.id){mutableStateOf(false)}
     var exportMessage by remember(item.id){mutableStateOf("")}
@@ -134,6 +135,7 @@ private fun StudyReaderContent(item: StudyItem, client: StudyPageClient, close: 
                             override fun finished(saved:Boolean){if(continuation.isActive)continuation.resume(saved)}
                         })
                     }
+                    if(saved) exportHistory?.record(item.title,item.format)
                     exportMessage=if(saved)"saved" else "cancelled"
                 }finally{bytes.fill(0)}
             }finally{exporting=false}

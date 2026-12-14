@@ -79,6 +79,10 @@ import online.krishansir.shared.results.NativePdfRasterizer
 import online.krishansir.shared.results.NativePdfExporter
 import online.krishansir.shared.results.NativeStudyExporter
 import online.krishansir.shared.study.LocalStudyExporter
+import online.krishansir.shared.study.StudyExportHistoryStore
+import online.krishansir.shared.study.StudyExportHistory
+import online.krishansir.shared.study.LocalStudyExportHistory
+import online.krishansir.shared.study.StudyExportHistoryPanel
 import online.krishansir.shared.results.RasterizedPdfRenderer
 import online.krishansir.shared.notifications.NotificationCenter
 import online.krishansir.shared.notifications.StudentNotificationClient
@@ -246,7 +250,7 @@ private fun NavIcon(destination: Destination) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, studentVault: StudentRefreshVault? = null, startupReady: StartupReadyListener? = null, androidUpdateForeground: Boolean = true, browserHost: StudentBrowserHost? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null, headlineStore: PublicHeadlineStore? = null) {
+fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, rasterizer: NativePdfRasterizer? = null, exporter: NativePdfExporter? = null, pushStore: PushPreferenceStore? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, studentVault: StudentRefreshVault? = null, startupReady: StartupReadyListener? = null, androidUpdateForeground: Boolean = true, browserHost: StudentBrowserHost? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null, headlineStore: PublicHeadlineStore? = null, studyExportStore: StudyExportHistoryStore? = null) {
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     val publicHome = remember { createPublicHomeCatalog() }
     val publicPages = remember { createPublicStudyPages() }
@@ -338,7 +342,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         }
     }
     Box(Modifier.fillMaxSize().onGloballyPositioned { firstLayout = true }) {
-        KsolContent(onExternalBack, backRequest, appearanceStore = appearanceStore, lessonStorage = lessonStorage, studentSession = pilotStudent, studentBrowser = browser, activity = activity, flashcards = flashcards, mistakes = mistakes, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
+        KsolContent(onExternalBack, backRequest, studyExportStore = studyExportStore, appearanceStore = appearanceStore, lessonStorage = lessonStorage, studentSession = pilotStudent, studentBrowser = browser, activity = activity, flashcards = flashcards, mistakes = mistakes, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
     }
 }
 
@@ -354,7 +358,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null,
     examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null,
     allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, androidUpdateForeground: Boolean = true,
-    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null, mistakes: MistakeNotebookService? = null, flashcards: FlashcardService? = null, activity: StudyActivityService? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null) {
+    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null, mistakes: MistakeNotebookService? = null, flashcards: FlashcardService? = null, activity: StudyActivityService? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null, studyExportStore: StudyExportHistoryStore? = null) {
+    val exportHistory = remember(studyExportStore) { StudyExportHistory(studyExportStore) }
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     val initialAppearance = remember(appearanceStore) {
         AppAppearance.decode(runCatching { appearanceStore?.read() }.getOrNull())
@@ -596,7 +601,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     }
     val displayedUnread = latestUnread.takeIf { noticeAuth == StudentSessionState.SignedIn }
     val appUpdates = rememberAndroidUpdates(androidVersionCode, androidApkTransfer, androidUpdateForeground)
-    CompositionLocalProvider(LocalKsolLanguage provides appLanguage, LocalReadingProgress provides readingProgress, LocalBookmarks provides bookmarks, LocalStudyExporter provides (pdfExporter as? NativeStudyExporter)) {
+    CompositionLocalProvider(LocalKsolLanguage provides appLanguage, LocalReadingProgress provides readingProgress, LocalBookmarks provides bookmarks, LocalStudyExporter provides (pdfExporter as? NativeStudyExporter), LocalStudyExportHistory provides exportHistory) {
     KsolTheme(darkMode = dark) {
         AndroidUpdatePrompt(appUpdates, androidUpdateForeground && !drawer.isOpen && (page == Destination.HOME || page == Destination.PROFILE || page == Destination.SETTINGS))
         ModalNavigationDrawer(
@@ -792,6 +797,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.SETTINGS) {
                                     if (appUpdates != null) AndroidUpdatePanel(appUpdates)
                                     StudyCacheSettings(studyPages)
+                                    StudyExportHistoryPanel(exportHistory)
                                     OutlinedCard(Modifier.fillMaxWidth()) {
                                         Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                             Text("Installed app build", style = MaterialTheme.typography.titleMedium)
