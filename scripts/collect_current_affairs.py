@@ -330,6 +330,62 @@ def air_html_fallback(lang,today,hosts,label):
     print(f"Akashvani HTML {lang}: {len(rows)} eligible dated articles",flush=True)
     return rows
 
+GALLERIES = (
+    ("PIB", "https://www.pib.gov.in/PhotoCategories.aspx?MenuId=8&lang=1&reg=3",
+     r"https://static\.pib\.gov\.in/WriteReadData/Gallery/PhotoGallery/\d{4}/[a-z]+/[TH]\d+\.jpe?g"),
+    ("PM India", "https://www.pmindia.gov.in/en/image-gallery/",
+     r"https://www\.pmindia\.gov\.in/wp-content/uploads/\d{4}/\d{2}/[\w.-]+\.jpe?g"),
+)
+
+class GalleryCaptions(HTMLParser):
+    def __init__(self, pattern, today):
+        super().__init__()
+        self.pattern, self.today, self.entries = pattern, today, {}
+    def handle_starttag(self, tag, attrs):
+        if tag != "img": return
+        a=dict(attrs)
+        url=a.get("src") or ""
+        if not re.fullmatch(self.pattern,url,re.I): return
+        title=plain(a.get("alt") or a.get("title") or "").replace("\x92","’")
+        if not 25<=len(title)<=400 or re.search(r"©|copyright|courtesy|photo credit|third.party|reuters|associated press|PTI photo",title,re.I): return
+        matches=re.findall(r"\b[A-Z][a-z]+ \d{1,2}, \d{4}\b",title)
+        if len(matches)!=1: return
+        try: day=datetime.strptime(matches[0],"%B %d, %Y").date()
+        except ValueError: return
+        if day!=self.today: return
+        self.entries.setdefault(norm(title),(title,url))
+
+def gallery_reports(today):
+    import hashlib
+    from concurrent.futures import ThreadPoolExecutor
+    def read(spec):
+        name,url,pattern=spec
+        try:
+            req=urllib.request.Request(url,headers={"User-Agent":"KSOL-Education/1.0","Accept":"text/html"})
+            with urllib.request.urlopen(req,timeout=18) as response:
+                final=urllib.parse.urlsplit(response.geturl())
+                if final.scheme!="https" or final.hostname!=urllib.parse.urlsplit(url).hostname: return {}
+                body=response.read(3000001)
+                if len(body)>3000000: return {}
+            parser=GalleryCaptions(pattern,today)
+            parser.feed(body.decode("utf8","replace"))
+            print("Official gallery",name,"dated captions",len(parser.entries),flush=True)
+            return {k:(name,*v) for k,v in parser.entries.items()}
+        except Exception as exc:
+            print("Gallery unavailable",name,type(exc).__name__,flush=True)
+            return {}
+    rows={}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for entries in pool.map(read,GALLERIES):
+            for normalized,(name,title,url) in entries.items():
+                key="gallery-"+hashlib.sha256((today.isoformat()+normalized).encode()).hexdigest()[:24]
+                rows.setdefault(key,dict(id=key,date=today.isoformat(),category=category(title),
+                    title={"en":title,"hi":title},languages=["en"],automatic=True,
+                    summary={"en":"Official photograph from "+name+".","hi":name+" का आधिकारिक चित्र।"},
+                    relevance={"en":"Dated official photo report.","hi":"दिनांक सहित आधिकारिक फोटो समाचार।"},
+                    source=name+" — official photo gallery",sourceUrl=url,sourceLinks={"en":url}))
+    return rows
+
 def collect_extra(today):
     rows={}
     for source,lang,url,hosts,label in EXTRA_FEEDS:
@@ -383,6 +439,7 @@ def collect():
                     feeds[lang].setdefault(key,row)
             except Exception as exc: print(f"{lang} official listing unavailable: {exc}",file=sys.stderr)
     extra=collect_extra(today)
+    extra.update(gallery_reports(today))
     if not any(feeds.values()) and not extra: raise RuntimeError("No eligible official source releases; existing archive unchanged")
     if not any(feeds.values()): print("WARNING: PIB unavailable; using independent sources",file=sys.stderr)
     old=load(OUTPUT,r"export const AUTOMATIC_AFFAIRS: [^\n]+ =")

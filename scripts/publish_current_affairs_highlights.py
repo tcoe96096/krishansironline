@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HOSTS = {"pib.gov.in", "www.pib.gov.in", "static.pib.gov.in", "newsonair.gov.in", "www.newsonair.gov.in",
+HOSTS = {"www.pmindia.gov.in", "pib.gov.in", "www.pib.gov.in", "static.pib.gov.in", "newsonair.gov.in", "www.newsonair.gov.in",
          "rbi.org.in", "www.rbi.org.in", "website.rbi.org.in", "rbidocs.rbi.org.in"}
 IST = timezone(timedelta(hours=5, minutes=30))
 HOME_HIGHLIGHT_LIMIT = 10
@@ -170,6 +170,18 @@ def fetch_source_images(row, source):
                 return (final, hashlib.sha256(data).hexdigest())
         except Exception:
             return None
+    if row.get("id","").startswith("gallery-"):
+        from collect_current_affairs import GALLERIES
+        if not any(re.fullmatch(pattern,source,re.I) for _,_,pattern in GALLERIES):
+            return []
+        choices=[source]
+        if source.startswith("https://static.pib.gov.in/"):
+            choices.insert(0,source.replace("/T","/H"))
+        for url in dict.fromkeys(choices):
+            photo=check(url)
+            if photo:
+                return [photo]
+        return []
     candidates = []
     try:
         html, final = get(source, "text/html")
@@ -334,6 +346,11 @@ def main():
     today = datetime.now(IST).date().isoformat()
     reviewed = rows("src/data/dailyCurrentAffairs.ts","DAILY_AFFAIRS")
     automatic = rows("src/data/automaticCurrentAffairs.ts","AUTOMATIC_AFFAIRS")
+    from collect_current_affairs import gallery_reports
+    dated = [r for r in automatic if r["date"] == today and r["id"].startswith("gallery-")]
+    if not dated:
+        automatic = list(gallery_reports(datetime.fromisoformat(today).date()).values()) + automatic
+    automatic.sort(key=lambda r: not r["id"].startswith("gallery-"))
     chosen = select(reviewed, automatic, today)
     recent = compact_recent(reviewed, automatic, today)
     candidates = photo_pool(chosen, reviewed, automatic)
@@ -366,6 +383,7 @@ def main():
         if len(picks) >= HOME_HIGHLIGHT_LIMIT:
             break
     picks = picks[:HOME_HIGHLIGHT_LIMIT]
+    print("Selected photo credits:", Counter(r["source"].split(" — ")[0] for r,img in picks if img))
     print("Homepage dates and verified photos:", [(r["date"], bool(img)) for r, img in picks])
     for row, image in picks:
         item = {key:row[key] for key in ("id","date","category","title","summary","relevance","source","sourceUrl","languages","sourceLinks") if key in row}
