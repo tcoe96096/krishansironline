@@ -15,6 +15,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -274,6 +276,9 @@ private fun OfficialExamDialog(exam:ExamSyncController,restored:(ExamSyncControl
     val state by exam.state.collectAsState()
     val scope=rememberCoroutineScope()
     var position by remember { mutableStateOf(0) }
+    var paletteOpen by remember { mutableStateOf(false) }
+    // Review markers are UI-only and never submitted as answers or sent to the server.
+    var review by remember { mutableStateOf(emptySet<Int>()) }
     var busy by remember(exam) { mutableStateOf(false) }
     var confirm by remember { mutableStateOf(false) }
     var exit by remember { mutableStateOf(false) }
@@ -322,7 +327,7 @@ private fun OfficialExamDialog(exam:ExamSyncController,restored:(ExamSyncControl
         }
     }
     LaunchedEffect(editable) {
-        if (!editable) confirm = false else recoveryFailed = false
+        if (!editable) { confirm = false; paletteOpen = false } else recoveryFailed = false
     }
     Dialog(onDismissRequest={if(!busy && state.phase!=DraftSync.Finalizing) exit=true},
         properties=DialogProperties(usePlatformDefaultWidth=false, dismissOnClickOutside=false)) {
@@ -358,6 +363,17 @@ private fun OfficialExamDialog(exam:ExamSyncController,restored:(ExamSyncControl
                     val question=exam.questions[position]
                     Text(ksolText("Question ","प्रश्न ")+(position+1)+" / "+exam.questions.size+" · "+state.answers.size+ksolText(" answered"," उत्तर दिए"))
                     LinearProgressIndicator(progress={state.answers.size.toFloat()/exam.questions.size},modifier=Modifier.fillMaxWidth())
+                    Row(Modifier.fillMaxWidth(), verticalAlignment=Alignment.CenterVertically,
+                        horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+                        OutlinedButton(enabled=editable,onClick={paletteOpen=true},modifier=Modifier.weight(1f),
+                            contentPadding=PaddingValues(horizontal=6.dp,vertical=6.dp)) {
+                            Text(ksolText("Questions","प्रश्न सूची"))
+                        }
+                        FilterChip(selected=position in review,enabled=editable,
+                            onClick={review=if(position in review) review-position else review+position},
+                            label={Text(ksolText("Review","पुनः देखें")+" ("+review.size+")")},
+                            modifier=Modifier.weight(1f))
+                    }
                     key(position) {
                         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                             question.passage?.let { passage ->
@@ -444,8 +460,51 @@ private fun OfficialExamDialog(exam:ExamSyncController,restored:(ExamSyncControl
             }
         }
     }
+    if(paletteOpen && editable) AlertDialog(
+        onDismissRequest={paletteOpen=false},
+        title={Text(ksolText("Question navigator","प्रश्न नेविगेटर"))},
+        text={
+            Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                Text(ksolText("Answered: ","उत्तर दिए: ")+state.answers.size+
+                    "  ·  "+ksolText("Unanswered: ","शेष: ")+(exam.questions.size-state.answers.size)+
+                    "  ·  "+ksolText("Review: ","पुनः देखें: ")+review.size,
+                    style=MaterialTheme.typography.bodySmall)
+                Text(ksolText("✓ Answered · ★ Marked for review","✓ उत्तर दिए · ★ पुनः देखें"),
+                    style=MaterialTheme.typography.labelSmall)
+                Column(Modifier.heightIn(max=320.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                    exam.questions.indices.chunked(4).forEach { group ->
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+                            group.forEach { index ->
+                                val answered=index in state.answers
+                                val marked=index in review
+                                val description=ksolText("Question ","प्रश्न ")+(index+1)+
+                                    if(answered) ksolText(", answered",", उत्तर दिया") else ksolText(", unanswered",", उत्तर शेष")
+                                val status=description+(if(marked) ksolText(", marked for review",", पुनः देखने हेतु") else "")
+                                FilterChip(selected=index==position,
+                                    onClick={position=index;paletteOpen=false},
+                                    modifier=Modifier.weight(1f).semantics { contentDescription=status },
+                                    label={Text((index+1).toString()+(if(answered) "✓" else "")+(if(marked) "★" else ""),
+                                        style=MaterialTheme.typography.labelSmall)})
+                            }
+                            repeat(4-group.size){Spacer(Modifier.weight(1f))}
+                        }
+                    }
+                }
+                Text(ksolText("Review marks last only while this examination screen is open.",
+                    "पुनः देखने के चिह्न केवल इस परीक्षा स्क्रीन के खुले रहने तक रहते हैं।"),
+                    style=MaterialTheme.typography.labelSmall)
+            }
+        },
+        confirmButton={TextButton(onClick={paletteOpen=false}){Text(ksolText("Close","बंद करें"))}}
+    )
     if(confirm && editable) AlertDialog(onDismissRequest={confirm=false},title={Text(ksolText("Submit official test?", "आधिकारिक टेस्ट जमा करें?"))},
-        text={Text(ksolText("Your attempt will be finalized by the server. You cannot change answers after submission.", "सर्वर आपका प्रयास अंतिम करेगा। जमा करने के बाद उत्तर नहीं बदल सकेंगे।"))},
+        text={Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Text(ksolText("Answered: ","उत्तर दिए: ")+state.answers.size+" / "+exam.questions.size)
+            Text(ksolText("Unanswered: ","उत्तर शेष: ")+(exam.questions.size-state.answers.size))
+            if(review.isNotEmpty()) Text(ksolText("Marked for review: ","पुनः देखने हेतु: ")+review.size)
+            Text(ksolText("Your attempt will be finalized by the server. You cannot change answers after submission.", "सर्वर आपका प्रयास अंतिम करेगा। जमा करने के बाद उत्तर नहीं बदल सकेंगे।"))
+        }},
         confirmButton={TextButton(onClick={
             confirm=false;busy=true
             scope.launch { try { exam.finish() } finally { busy=false } }
