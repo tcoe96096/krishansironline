@@ -456,6 +456,27 @@ function HomeKnowledgeHub({en,onOpen}:{en:boolean;onOpen:(section:string)=>void}
   </section>;
 }
 
+// Homepage-only social rail. Existing footer links remain available as a fallback.
+const homeSocialLinks = [
+  { name: 'YouTube', url: 'https://www.youtube.com/@krishansironline', brand: 'youtube' },
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597557241356', brand: 'facebook' },
+  { name: 'Instagram', url: 'https://www.instagram.com/krishansironline/', brand: 'instagram' },
+] as const;
+
+function FloatingSocialRail({en}:{en:boolean}) {
+  return <nav data-testid="floating-social-rail" aria-label={en?'Connect with us on social media':'सोशल मीडिया पर हमसे जुड़ें'}
+    className="fixed left-[max(0px,env(safe-area-inset-left))] top-1/2 z-30 flex w-12 -translate-y-1/2 flex-col gap-1 rounded-r-2xl border border-l-0 border-white/20 bg-[#290b40]/95 p-0.5 shadow-[0_6px_24px_rgba(41,11,64,0.28)] print:hidden [body.exam-mode-active_&]:hidden">
+    {homeSocialLinks.map(({name,url,brand})=><a key={brand} href={url} target="_blank" rel="noopener noreferrer"
+      aria-label={en?name+' (opens in a new tab)':name+' (नए टैब में खुलेगा)'}
+      className="group flex h-11 w-11 shrink-0 items-center gap-2 overflow-hidden rounded-full border border-transparent bg-[#290b40] px-[5px] text-xs font-bold text-white transition-[width,background-color,border-color] duration-200 hover:w-36 hover:border-[#ffab55] hover:bg-[#4c117e] focus-visible:w-36 focus-visible:border-[#ffab55] focus-visible:bg-[#4c117e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#ffab55] motion-reduce:transition-none">
+      <span aria-hidden="true" className={'grid h-8 w-8 shrink-0 place-items-center rounded-full '+(brand==='youtube'?'bg-[#ff0000]':brand==='facebook'?'bg-[#1877f2]':'bg-[radial-gradient(circle_at_30%_100%,#feda75_0%,#fa7e1e_25%,#d62976_55%,#962fbf_78%,#4f5bd5_100%)]')}>
+        {brand==='youtube'?<svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="white"/><path d="m10 8 6 4-6 4Z" fill="#ff0000"/></svg>:brand==='facebook'?<svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true" fill="white"><path d="M14.2 24V13.2h3.6l.6-4.2h-4.2V6.3c0-1.2.4-2.1 2.1-2.1h2.3V.4C18.2.3 16.8 0 15.2 0c-3.4 0-5.7 2.1-5.7 5.9V9H6v4.2h3.5V24z"/></svg>:<svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="white" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg>}
+      </span>
+      <span aria-hidden="true" className="whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">{name}</span>
+    </a>)}
+  </nav>;
+}
+
 type PageId = 'home' | 'classes' | 'exams' | 'tests' | 'materials' | 'polity' | 'affairs' | 'results' | 'about' | 'contact' | 'studentDashboard' | 'teacher' | 'teacherRegistration' | 'teacherLogin' | 'teacherDashboard' | 'admin' | 'adminPreview' | InfoPageId;
 
 const VALID_PAGES: PageId[] = [
@@ -937,6 +958,8 @@ const MainApp: React.FC = () => {
       />}
 
       {activePage !== 'admin' && activePage !== 'adminPreview' && activePage !== 'tests' && !publicInfoPages.some(p=>p.id===activePage) && <FloatingStudentLogin onClick={() => setIsAuthOpen(true)} showTeacherPreview={false} />}
+
+      {activePage === 'home' && !publishedCustomPage && !isAuthOpen && !isSearchOpen && !requiresStudentGoogleVerification && <FloatingSocialRail en={language==='en'} />}
 
       {/* Main Dedicated Page Routing */}
       <main className={'flex-1 '+(activePage!=='home'&&activePage!=='admin'&&activePage!=='adminPreview'&&!publishedCustomPage?'ksol-page-theme':'')} data-ksol-page={activePage}>
