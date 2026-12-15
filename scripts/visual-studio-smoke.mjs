@@ -626,7 +626,7 @@ try {
   assert.equal(await draftFrame.locator('main').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(255, 247, 237)');
   await customPalettePanel.getByRole('button', { name: 'Clear custom colours' }).click();
   await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached' });
-  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: '×', exact: true }).click();
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
   console.log('PASS: Custom palette colour input, preview application and preset restoration');
   await draftToolbar.getByRole('button', { name: 'Themes' }).click();
   const globalPalettePanel = page.getByTestId('studio-global-palette');
