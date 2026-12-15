@@ -634,7 +634,7 @@ try {
   await globalPalettePanel.locator('input[aria-label="Global palette surface"]').fill('#f0f9ff');
   await globalPalettePanel.getByRole('button', { name: 'Apply global colours' }).click();
   await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached' });
-  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Original Site', exact: true }).click();
+  await page.locator('[data-visual-editor-ui="themes-panel"]').locator('[data-theme-preset="original"]').click();
   await draftFrame.locator('style[data-studio-theme="global"]').waitFor({ state: 'attached' });
   assert.equal(await draftFrame.locator('main').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(240, 249, 255)');
   await draftToolbar.getByRole('button', { name: 'Themes' }).click();
