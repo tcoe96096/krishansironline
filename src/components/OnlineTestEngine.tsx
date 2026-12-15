@@ -111,9 +111,8 @@ interface OnlineTestEngineProps {
   loginOutcome: { sequence: number; outcome: 'success' | 'cancel' };
 }
 
-const HTET_MISSION_TEST_ID = 'htet-2026-common-mock-test-01';
 type HtetReviewPayload = { key: number[]; explanations: { en: string; hi: string }[]; answers: Record<string, number | null> };
-function HtetMissionReview({ attemptId, studentId, questions, language }: { attemptId: string; studentId: string; questions: Question[]; language: string }) {
+function HtetMissionReview({ testId, attemptId, studentId, questions, language }: { testId: string; attemptId: string; studentId: string; questions: Question[]; language: string }) {
   const [review, setReview] = useState<{scope: string; data: HtetReviewPayload} | null>(null);
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -127,8 +126,8 @@ function HtetMissionReview({ attemptId, studentId, questions, language }: { atte
       try {
         const db = requireSupabase();
         const [content, attempt] = await Promise.all([
-          db.from('htet_mission_review_content').select('answer_key,explanations').eq('test_id', HTET_MISSION_TEST_ID).maybeSingle(),
-          db.from('test_attempts').select('answers,status,score,submitted_at').eq('id', attemptId).eq('student_id', studentId).eq('test_id', HTET_MISSION_TEST_ID).maybeSingle()
+          db.from('htet_mission_review_content').select('answer_key,explanations').eq('test_id', testId).maybeSingle(),
+          db.from('test_attempts').select('answers,status,score,submitted_at').eq('id', attemptId).eq('student_id', studentId).eq('test_id', testId).maybeSingle()
         ]);
         if (content.error || attempt.error || !content.data || !attempt.data || !['submitted','expired'].includes(attempt.data.status) || attempt.data.score === null || !attempt.data.submitted_at) throw new Error('Review unavailable');
         const key = content.data.answer_key;
@@ -140,7 +139,7 @@ function HtetMissionReview({ attemptId, studentId, questions, language }: { atte
     }
     void load();
     return () => { active = false; };
-  }, [attemptId,studentId,count,scope,retry]);
+  }, [testId,attemptId,studentId,count,scope,retry]);
   if (!review || review.scope !== scope) return <section className="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-700">{failed ? <>{hi?'उत्तर समीक्षा अभी उपलब्ध नहीं है।':'Answer review is currently unavailable.'} <button type="button" onClick={()=>setRetry(v=>v+1)} className="ml-2 font-bold text-purple-700">{hi?'पुनः प्रयास करें':'Retry'}</button></> : (hi?'उत्तर समीक्षा प्राप्त की जा रही है…':'Retrieving your answer review…')}</section>;
   return <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
     <h3 className="text-lg font-bold text-purple-950">{hi?'विस्तृत उत्तर एवं समाधान':'Detailed answers and explanations'}</h3>
@@ -2061,8 +2060,8 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
               </div>
             </div>
 
-            {isDatabaseTest && selectedTest.id === HTET_MISSION_TEST_ID && serverResult && user ? (
-              <HtetMissionReview key={user.id + ':' + serverResult.id} attemptId={serverResult.id} studentId={user.id} questions={questionsList} language={questionLang} />
+            {isDatabaseTest && isHtetMissionTest(selectedTest) && serverResult && user ? (
+              <HtetMissionReview key={selectedTest.id + ':' + user.id + ':' + serverResult.id} testId={selectedTest.id} attemptId={serverResult.id} studentId={user.id} questions={questionsList} language={questionLang} />
             ) : isDatabaseTest ? (
               <div className="bg-sky-50 rounded-3xl border border-sky-200 p-6 sm:p-8 text-center">
                 <ShieldCheck className="w-8 h-8 text-sky-700 mx-auto mb-2" />
