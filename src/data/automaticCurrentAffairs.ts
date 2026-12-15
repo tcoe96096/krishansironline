@@ -3012,7 +3012,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "5 hours ago | National 141 India-US Trade deal to open up 30-trillion-dollar US Economy for Indian Exporters: Piyush Goyal"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Commerce and Industry Minister Piyush Goyal today said that the India-US trade deal will strengthen the Indian economy and accelerate the country’s growth.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
