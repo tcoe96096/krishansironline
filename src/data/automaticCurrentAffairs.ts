@@ -4308,7 +4308,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "7 hours ago | Sports 215 Shooting, Archery, Badminton, Squash and Wrestling to return to Commonwealth Games 2030 in Ahmedabad"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: India’s traditionally strong sporting disciplines of archery, badminton, shooting, squash and wrestling will return to the Commonwealth Games roster for the 2030 centenary edition in…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
