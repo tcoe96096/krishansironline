@@ -132,6 +132,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2350518",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "2027 में होने वाले विधानसभा आम चुनाव: ईसीआई ने उत्तराखंड में होने वाले आगामी विधानसभा चुनावों की तैयारियों की समीक्षा की",
+      "hi": "2027 में होने वाले विधानसभा आम चुनाव: ईसीआई ने उत्तराखंड में होने वाले आगामी विधानसभा चुनावों की तैयारियों की समीक्षा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350518",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350518"
+    }
+  },
+  {
+    "id": "pib-2350513",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "भूमि संसाधन विभाग के सचिव श्री दिलीप कुमार ने डीआईएलआरएमपी और नक्शा (NAKSHA) के अंतर्गत डिजिटल भूमि अभिलेखों से एकीकृत ‘लैंड स्टैक’ की दिशा में बदलाव पर जोर दिया",
+      "hi": "भूमि संसाधन विभाग के सचिव श्री दिलीप कुमार ने डीआईएलआरएमपी और नक्शा (NAKSHA) के अंतर्गत डिजिटल भूमि अभिलेखों से एकीकृत ‘लैंड स्टैक’ की दिशा में बदलाव पर जोर दिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350513",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350513"
+    }
+  },
+  {
+    "id": "pib-2350511",
+    "date": "2026-12-16",
+    "category": "Education & Science",
+    "title": {
+      "en": "विज्ञान एवं प्रौद्योगिकी विभाग – वर्षांत समीक्षा 2026",
+      "hi": "विज्ञान एवं प्रौद्योगिकी विभाग – वर्षांत समीक्षा 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350511",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350511"
+    }
+  },
+  {
     "id": "pib-2350503",
     "date": "2026-12-16",
     "category": "National",
