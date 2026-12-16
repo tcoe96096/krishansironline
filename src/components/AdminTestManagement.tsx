@@ -12,7 +12,7 @@ import { createFreeBilingualJsonPrompt } from '../lib/createFreeBilingualJsonPro
 import { ArrowLeft, Plus, Save, Send, RefreshCw, Trash2, Eye, EyeOff, ClipboardList, Search } from 'lucide-react';
 
 type Bilingual = { en: string; hi: string };
-type DraftQuestion = { question: Bilingual; options: { en: string[]; hi: string[] }; explanation: Bilingual; marks: number; category: 'factual' | 'conceptual' };
+type DraftQuestion = { language_mode: 'both' | 'hi' | 'en'; question: Bilingual; options: { en: string[]; hi: string[] }; explanation: Bilingual; marks: number; category: 'factual' | 'conceptual' };
 type BankSet = { id: string; title: Bilingual; class_level: string; target_exam?:string; audience_type?:'school'|'competitive'; subject: string; chapter: string; questions: DraftQuestion[]; answer_key: number[]; updated_at: string };
 type TestRow = { id: string; title: Bilingual; class_level: string | null; audience_type?: 'school'|'competitive'; target_exam?: string|null; subject: string; chapter: string; duration_minutes: number; total_marks: number; attempt_limit: number; is_published: boolean; questions: DraftQuestion[] };
 
@@ -328,7 +328,7 @@ const PublishedTestShare: React.FC<{test: TestRow}> = ({test}) => {
   </div>;
 };
 
-const blankQuestion = (): DraftQuestion => ({ question: { en: '', hi: '' }, options: { en: ['', '', '', ''], hi: ['', '', '', ''] }, explanation: { en: '', hi: '' }, marks: 1, category: 'factual' });
+const blankQuestion = (): DraftQuestion => ({ language_mode: 'both', question: { en: '', hi: '' }, options: { en: ['', '', '', ''], hi: ['', '', '', ''] }, explanation: { en: '', hi: '' }, marks: 1, category: 'factual' });
 
 export const AdminTestManagement: React.FC = () => {
   const {user}=useAuth();
@@ -354,7 +354,8 @@ export const AdminTestManagement: React.FC = () => {
   const [questions, setQuestions] = useState<DraftQuestion[]>([blankQuestion()]);
   const [answers, setAnswers] = useState<number[]>([-1]);
   const selectedQuestion=Math.max(0,Math.min(questionIndex,questions.length-1));
-  const questionComplete=(q:DraftQuestion,i:number)=>Number.isInteger(answers[i])&&answers[i]>=0&&answers[i]<q.options.en.length&&Number.isFinite(Number(q.marks))&&Number(q.marks)>0&&slots.every(l=>q.question[l].trim()&&q.options[l].every(x=>x.trim()))&&(slots.length!==2||!!q.explanation.en.trim()===!!q.explanation.hi.trim());
+  const questionSlots=(q:DraftQuestion):('en'|'hi')[]=>subjectLanguage?[subjectLanguage.slot]:q.language_mode==='both'?['en','hi']:[q.language_mode];
+  const questionComplete=(q:DraftQuestion,i:number)=>{const required=questionSlots(q);return Number.isInteger(answers[i])&&answers[i]>=0&&answers[i]<4&&Number.isFinite(Number(q.marks))&&Number(q.marks)>0&&required.every(l=>q.question[l].trim()&&q.options[l].length===4&&q.options[l].every(x=>x.trim()))&&(required.length!==2||!!q.explanation.en.trim()===!!q.explanation.hi.trim());};
   const [editingTestId, setEditingTestId] = useState<string | null>(null);
   const [revisionSourceId, setRevisionSourceId] = useState<string | null>(null);
   const [bulkJson, setBulkJson] = useState('');
@@ -620,10 +621,10 @@ export const AdminTestManagement: React.FC = () => {
       if (!payload.title?.en?.trim() || !payload.title?.hi?.trim() || !payload.chapter?.trim() || !Array.isArray(payload.questions) || payload.questions.length === 0) throw new Error('Bilingual title, chapter और कम-से-कम एक प्रश्न आवश्यक हैं।');
       if (payload.questions.some((q: any) => !q || !['factual', 'conceptual'].includes(q.category))) throw new Error('हर प्रश्न की category factual या conceptual होनी चाहिए।');
       const mapped = payload.questions.map((q: any, i: number) => {
-        if (!q.question?.en?.trim() || !q.question?.hi?.trim() || !Array.isArray(q.options?.en) || !Array.isArray(q.options?.hi) || q.options.en.length !== 4 || q.options.hi.length !== 4 || q.options.en.some((x: string) => !x?.trim()) || q.options.hi.some((x: string) => !x?.trim()) || !q.explanation?.en?.trim() || !q.explanation?.hi?.trim() || !Number.isInteger(q.correct_index) || q.correct_index < 0 || q.correct_index > 3) throw new Error('प्रश्न ' + (i + 1) + ': bilingual प्रश्न, चार विकल्प, दोनों भाषाओं में विवरण और सही उत्तर आवश्यक हैं।');
+        const mode=q.language_mode;if(!['both','hi','en'].includes(mode))throw new Error('प्रश्न '+(i+1)+': language_mode both, hi या en होना चाहिए।');const required:('en'|'hi')[]=mode==='both'?['en','hi']:[mode];if(subjectLanguage&&mode!==subjectLanguage.slot&&mode!=='both')throw new Error('प्रश्न '+(i+1)+': चुने गए विषय की निर्धारित भाषा से language_mode मेल नहीं खाता।');if(!q.question||!q.options||!q.explanation||required.some((l)=>!q.question[l]?.trim()||!Array.isArray(q.options[l])||q.options[l].length!==4||q.options[l].some((x:string)=>!x?.trim())||!q.explanation[l]?.trim())||!Number.isInteger(q.correct_index)||q.correct_index<0||q.correct_index>3)throw new Error('प्रश्न '+(i+1)+': चुनी गई भाषा में प्रश्न, चार विकल्प, व्याख्या और सही उत्तर आवश्यक हैं।');
         const marks = Number(q.marks ?? 1);
         if (!Number.isFinite(marks) || marks <= 0) throw new Error('प्रश्न ' + (i + 1) + ': अंक शून्य से अधिक होने चाहिए।');
-        return { question: q.question, options: q.options, explanation: q.explanation, marks, category: q.category as 'factual' | 'conceptual' };
+        return { language_mode: mode as 'both'|'hi'|'en', question: {en:q.question.en||'',hi:q.question.hi||''}, options: {en:q.options.en||['','','',''],hi:q.options.hi||['','','','']}, explanation: {en:q.explanation.en||'',hi:q.explanation.hi||''}, marks, category: q.category as 'factual' | 'conceptual' };
       });
       setTitle(payload.title); setChapter(payload.chapter); setQuestions(mapped); setAnswers(payload.questions.map((q: any) => q.correct_index)); setAiAnswerSuggestions({}); setAiReviewStatus('');
       setQuestionIndex(0);setStudioTab('editor');
@@ -669,8 +670,8 @@ export const AdminTestManagement: React.FC = () => {
       if (answers.length !== questions.length || answers.some((answer, index) => !Number.isInteger(answer) || answer < 0 || answer >= questions[index].options.en.length)) throw new Error('हर प्रश्न के लिए सही उत्तर का विकल्प चुनना आवश्यक है।');
       const totalMarks = questions.reduce((sum, q) => sum + Number(q.marks || 0), 0);
       if (questions.some(q => !Number.isFinite(Number(q.marks)) || Number(q.marks) <= 0)) throw new Error('हर प्रश्न के अंक शून्य से अधिक होने चाहिए।');
-      if (questions.some(q => slots.some(l=>!q.question[l].trim()||q.options[l].some(x=>!x.trim())))) throw new Error('Complete questions and options in required subject languages.');
-      if (slots.length===2 && questions.some(q => (!!q.explanation.en.trim() !== !!q.explanation.hi.trim()))) throw new Error('व्याख्या भरने पर Hindi और English दोनों में भरें।');
+      if (questions.some(q => questionSlots(q).some(l=>!q.question[l].trim()||q.options[l].length!==4||q.options[l].some(x=>!x.trim())))) throw new Error('Complete questions and four options in each question language.');
+      if (questions.some(q=>{const required=questionSlots(q);return required.length===2&&!!q.explanation.en.trim()!==!!q.explanation.hi.trim()||required.some(l=>!q.explanation[l].trim());})) throw new Error('हर प्रश्न की निर्धारित भाषा में व्याख्या आवश्यक है; bilingual प्रश्नों में दोनों भाषाएँ भरें।');
       if(audience==='competitive'&&!targetExam.trim())throw new Error('Select the target competitive examination.');
       const id = editingTestId || ('test-' + Date.now().toString(36));
       const test = {
