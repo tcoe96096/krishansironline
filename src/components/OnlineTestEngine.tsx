@@ -1155,6 +1155,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
   const activeQuestionText = activePassage
     ? { en: currentReadingEn!.question, hi: currentReadingHi!.question }
     : currentQ?.question;
+  const effectiveQuestionLang: 'en'|'hi' = currentQ?.language_mode==='hi'?'hi':currentQ?.language_mode==='en'?'en':questionLang;
   // Comprehension exams are sequential; ordinary MCQ-only exams retain both layouts.
   const effectiveViewLayout = readingPassages.size ? 'cbt' : viewLayout;
   // Optional keyboard navigation; never capture input, radio or dialog controls.
@@ -1547,9 +1548,9 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                   {/* Question Text */}
                   <div className="mb-6">
                     <h3 className="exam-question-text break-words text-lg sm:text-xl font-bold text-slate-900 leading-relaxed tracking-normal">
-                      {currentQuestionIndex + 1}. {questionLang === 'hi' ? activeQuestionText?.hi : activeQuestionText?.en}
+                      {currentQuestionIndex + 1}. {effectiveQuestionLang === 'hi' ? activeQuestionText?.hi : activeQuestionText?.en}
                     </h3>
-                    {questionLang === 'hi' && activeQuestionText?.en && (
+                    {effectiveQuestionLang === 'hi' && currentQ?.language_mode==='both' && activeQuestionText?.en && (
                       <p className="mt-1 text-xs text-slate-500 italic">
                         {activeQuestionText?.en}
                       </p>
@@ -1558,7 +1559,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
 
                   {/* Options */}
                   <div className="space-y-3 mb-6">
-                    {(questionLang === 'hi' ? currentQ.options.hi : currentQ.options.en).map((opt, optIdx) => {
+                    {(effectiveQuestionLang === 'hi' ? currentQ.options.hi : currentQ.options.en).map((opt, optIdx) => {
                       const isOptionChosen = selectedAnswers[currentQuestionIndex] === optIdx;
 
                       return (
