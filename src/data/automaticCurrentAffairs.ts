@@ -2,6 +2,58 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-7552b8cba1dc93702b384513",
+    "date": "2026-12-16",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 15, 2026",
+      "hi": "Money Market Operations as on December 15, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64202",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64202"
+    }
+  },
+  {
+    "id": "pib-2350136",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister participates in Plenary Sessions on Day 2 of the G20 Leaders’ Summit in Miami",
+      "hi": "Prime Minister participates in Plenary Sessions on Day 2 of the G20 Leaders’ Summit in Miami"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350136",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350136"
+    }
+  },
+  {
     "id": "pib-2350135",
     "date": "2026-12-16",
     "category": "National",
@@ -58,6 +110,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-e8ce2ea7186ec1420f826a0f",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "PM departs from Miami, USA for Belgium on December 16, 2026.",
+      "hi": "PM departs from Miami, USA for Belgium on December 16, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261216223345.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261216223345.JPG"
+    }
+  },
+  {
     "id": "air-en-fdab3ba2eedc0eef985553ab",
     "date": "2026-12-16",
     "category": "National",
@@ -81,6 +159,136 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-calls-for-reliable-affordable-energy-at-g20-summit/"
+    }
+  },
+  {
+    "id": "air-en-e632936a8f8751648ff79ab3",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "Jal Shakti Minister C. R. Patil highlights role of water management and conservation in poverty reduction",
+      "hi": "Jal Shakti Minister C. R. Patil highlights role of water management and conservation in poverty reduction"
+    },
+    "summary": {
+      "en": "Official source excerpt: Patil has highlighted the contribution of water resource management, the Jal Jeevan Mission, sanitation, irrigation and water conservation initiatives in lifting nearly 50 crore people…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/jal-shakti-minister-c-r-patil-highlights-role-of-water-management-and-conservation-in-poverty-reduction/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/jal-shakti-minister-c-r-patil-highlights-role-of-water-management-and-conservation-in-poverty-reduction/"
+    }
+  },
+  {
+    "id": "air-en-aa412f4830daec478bb996df",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "G20 leaders call for affordable and reliable energy supplies and enhanced global cooperation",
+      "hi": "G20 leaders call for affordable and reliable energy supplies and enhanced global cooperation"
+    },
+    "summary": {
+      "en": "Official source excerpt: G20 leaders have called for stronger global economic growth, secure and affordable energy supplies, and greater cooperation in emerging technologies.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/g20-leaders-call-for-affordable-and-reliable-energy-supplies-and-enhanced-global-cooperation/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/g20-leaders-call-for-affordable-and-reliable-energy-supplies-and-enhanced-global-cooperation/"
+    }
+  },
+  {
+    "id": "air-en-a8cbd1992e24547f35667bba",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "Nation celebrates Vijay Diwas, pays tribute to soldiers who secured India’s victory in 1971 war",
+      "hi": "Nation celebrates Vijay Diwas, pays tribute to soldiers who secured India’s victory in 1971 war"
+    },
+    "summary": {
+      "en": "Official source excerpt: The nation is celebrating Vijay Diwas today to commemorate India’s victory over Pakistan in the 1971 war.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nation-celebrates-vijay-diwas-pays-tribute-to-soldiers-who-secured-indias-victory-in-1971-war/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nation-celebrates-vijay-diwas-pays-tribute-to-soldiers-who-secured-indias-victory-in-1971-war/"
+    }
+  },
+  {
+    "id": "air-en-a7bb954534a161be995eb2fb",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "PM Modi put forward several proposals at G20 Summit, including initiatives on clean energy and start-ups: MEA",
+      "hi": "PM Modi put forward several proposals at G20 Summit, including initiatives on clean energy and start-ups: MEA"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi put forward several concrete proposals and recommendations at the G20 Summit in Miami.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-put-forward-several-proposals-at-g20-summit-including-initiatives-on-clean-energy-and-start-ups-mea/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-put-forward-several-proposals-at-g20-summit-including-initiatives-on-clean-energy-and-start-ups-mea/"
+    }
+  },
+  {
+    "id": "air-en-0972bd63a1a9d18041ab6e08",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "PM Modi meets Italian PM and Mexican President on sidelines of G20 Summit",
+      "hi": "PM Modi meets Italian PM and Mexican President on sidelines of G20 Summit"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi met his Italian counterpart Giorgia Meloni on the sidelines of the G20 Summit in Miami.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-meets-italian-pm-giorgia-meloni-and-mexican-president-claudia-sheinbaum-on-sidelines-of-g20-summit/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-meets-italian-pm-giorgia-meloni-and-mexican-president-claudia-sheinbaum-on-sidelines-of-g20-summit/"
     }
   },
   {
@@ -263,6 +471,214 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64198"
+    }
+  },
+  {
+    "id": "pib-2350144",
+    "date": "2026-12-15",
+    "category": "Education & Science",
+    "title": {
+      "en": "भारत मौसम विज्ञान विभाग (आईएमडी) और क्लाइमेट ट्रेंड्स ने अल नीनो एवं भारत के मौसम संबंधी जोखिमों पर मीडिया कार्यशाला का आयोजन किया",
+      "hi": "भारत मौसम विज्ञान विभाग (आईएमडी) और क्लाइमेट ट्रेंड्स ने अल नीनो एवं भारत के मौसम संबंधी जोखिमों पर मीडिया कार्यशाला का आयोजन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350144",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350144"
+    }
+  },
+  {
+    "id": "pib-2350143",
+    "date": "2026-12-15",
+    "category": "National",
+    "title": {
+      "en": "गृहिणी से राष्ट्रीय प्रेरणा तक: एक महान मानवीय उद्देश्य के लिए साइकिल यात्रा",
+      "hi": "गृहिणी से राष्ट्रीय प्रेरणा तक: एक महान मानवीय उद्देश्य के लिए साइकिल यात्रा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350143",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350143"
+    }
+  },
+  {
+    "id": "pib-2350142",
+    "date": "2026-12-15",
+    "category": "National",
+    "title": {
+      "en": "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) ने वायु प्रदूषण को कम करने के लिए फरीदाबाद, पलवल और नूंह के नगर निगमों और शहरी स्थानीय निकायों (यूएलबी) को और अधिक जवाबदेही के साथ काम करने को कहा है",
+      "hi": "वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) ने वायु प्रदूषण को कम करने के लिए फरीदाबाद, पलवल और नूंह के नगर निगमों और शहरी स्थानीय निकायों (यूएलबी) को और अधिक जवाबदेही के साथ काम करने को कहा है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350142",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350142"
+    }
+  },
+  {
+    "id": "pib-2350141",
+    "date": "2026-12-15",
+    "category": "National",
+    "title": {
+      "en": "भारत ने मियामी में पहली एसीआईटीआई लीडर्स समिट की मेजबानी की",
+      "hi": "भारत ने मियामी में पहली एसीआईटीआई लीडर्स समिट की मेजबानी की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350141",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350141"
+    }
+  },
+  {
+    "id": "pib-2350140",
+    "date": "2026-12-15",
+    "category": "National",
+    "title": {
+      "en": "संयुक्त वक्तव्य : नेताओं के स्तर पर एसीआईटीआई त्रिपक्षीय बैठक",
+      "hi": "संयुक्त वक्तव्य : नेताओं के स्तर पर एसीआईटीआई त्रिपक्षीय बैठक"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350140",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350140"
+    }
+  },
+  {
+    "id": "pib-2350139",
+    "date": "2026-12-15",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय स्वास्थ्य मंत्री श्री जगत प्रकाश नड्डा ने नई दिल्ली स्थित एम्स की प्रगति की समीक्षा की; उन्नत स्वास्थ्य सुविधाओं का उद्घाटन किया और स्वदेशी एआई एप्लिकेशनों के प्रदर्शन को देखा",
+      "hi": "केंद्रीय स्वास्थ्य मंत्री श्री जगत प्रकाश नड्डा ने नई दिल्ली स्थित एम्स की प्रगति की समीक्षा की; उन्नत स्वास्थ्य सुविधाओं का उद्घाटन किया और स्वदेशी एआई एप्लिकेशनों के प्रदर्शन को देखा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350139",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350139"
+    }
+  },
+  {
+    "id": "pib-2350138",
+    "date": "2026-12-15",
+    "category": "National",
+    "title": {
+      "en": "केन्द्रीय मंत्री सर्बानंद सोनोवाल ने स्वराज द्वीप पर आधुनिक समुद्री बंदरगाह टर्मिनल का उद्घाटन किया, जिससे द्वीप की कनेक्टिविटी और पर्यटन को बढ़ावा मिलेगा",
+      "hi": "केन्द्रीय मंत्री सर्बानंद सोनोवाल ने स्वराज द्वीप पर आधुनिक समुद्री बंदरगाह टर्मिनल का उद्घाटन किया, जिससे द्वीप की कनेक्टिविटी और पर्यटन को बढ़ावा मिलेगा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350138",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350138"
+    }
+  },
+  {
+    "id": "pib-2350137",
+    "date": "2026-12-15",
+    "category": "National",
+    "title": {
+      "en": "नक्शा 2026 पर राष्ट्रीय संगोष्ठी, इसके कार्यान्वयन की प्रगति और 1,000 शहरी स्थानीय निकायों तक इसके विस्तार पर केंद्रित होगी",
+      "hi": "नक्शा 2026 पर राष्ट्रीय संगोष्ठी, इसके कार्यान्वयन की प्रगति और 1,000 शहरी स्थानीय निकायों तक इसके विस्तार पर केंद्रित होगी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350137",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350137"
     }
   },
   {
@@ -2952,6 +3368,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-bb40eed62ccb12a242d4c510",
+    "date": "2026-12-15",
+    "category": "National",
+    "title": {
+      "en": "SEBI proposes extending demat account dormancy period from 12 to 24 months",
+      "hi": "SEBI proposes extending demat account dormancy period from 12 to 24 months"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Securities and Exchange Board of India (SEBI) has proposed to extend the dormancy period of demat accounts from 12 months to 24 months.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/sebi-proposes-extending-demat-account-dormancy-period-from-12-to-24-months/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/sebi-proposes-extending-demat-account-dormancy-period-from-12-to-24-months/"
+    }
+  },
+  {
     "id": "air-en-b2a97afdf642e53d72968d1b",
     "date": "2026-12-15",
     "category": "National",
@@ -3001,6 +3443,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/president-droupadi-murmu-to-visit-tamil-nadu-puducherry-telangana-from-tomorrow/"
+    }
+  },
+  {
+    "id": "air-en-aa66a9fec62217c83b2385be",
+    "date": "2026-12-15",
+    "category": "Economy",
+    "title": {
+      "en": "FIEO welcomes India-US trade agreement, sees boost to export competitiveness",
+      "hi": "FIEO welcomes India-US trade agreement, sees boost to export competitiveness"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Federation of Indian Export Organisations (FIEO) has welcomed the conclusion of the India-US Interim Bilateral Trade Agreement.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/fieo-welcomes-india-us-trade-agreement-sees-boost-to-export-competitiveness/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/fieo-welcomes-india-us-trade-agreement-sees-boost-to-export-competitiveness/"
     }
   },
   {
@@ -3079,6 +3547,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/delhi-govt-fixes-timelines-for-99-public-services-across-11-department/"
+    }
+  },
+  {
+    "id": "air-en-9a22b570c0bc913349ca792b",
+    "date": "2026-12-15",
+    "category": "National",
+    "title": {
+      "en": "India thrash Thailand by 104 runs in Under-19 Women’s T20 Asia Cup",
+      "hi": "India thrash Thailand by 104 runs in Under-19 Women’s T20 Asia Cup"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Women’s Cricket, India registered a commanding 104-run victory over Thailand in their third and final Group A match of the Under-19 Women’s T20 Asia…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-thrash-thailand-by-104-runs-in-under-19-womens-t20-asia-cup/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-thrash-thailand-by-104-runs-in-under-19-womens-t20-asia-cup/"
     }
   },
   {
