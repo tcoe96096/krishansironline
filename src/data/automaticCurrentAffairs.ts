@@ -132,6 +132,162 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2350503",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Women and Child Development Celebrates Historic Achievement of Lifting 50 Crore Citizens Out of Poverty",
+      "hi": "Ministry of Women and Child Development Celebrates Historic Achievement of Lifting 50 Crore Citizens Out of Poverty"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350503",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350503"
+    }
+  },
+  {
+    "id": "pib-2350498",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय मानवाधिकार आयोग (एनएचआरसी) ने हिमाचल प्रदेश के कुल्लू जिले के एक सरकारी अस्पताल के आपातकालीन वार्ड में दलित महिला मरीज के साथ कथित सामूहिक दुष्कर्म की घटना का स्वतः संज्ञान लिया",
+      "hi": "राष्ट्रीय मानवाधिकार आयोग (एनएचआरसी) ने हिमाचल प्रदेश के कुल्लू जिले के एक सरकारी अस्पताल के आपातकालीन वार्ड में दलित महिला मरीज के साथ कथित सामूहिक दुष्कर्म की घटना का स्वतः संज्ञान लिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350498",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350498"
+    }
+  },
+  {
+    "id": "pib-2350495",
+    "date": "2026-12-16",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "National Commission for Scheduled Castes Organises Nationwide Constitution Quiz and Elocution Competition for the First Time",
+      "hi": "National Commission for Scheduled Castes Organises Nationwide Constitution Quiz and Elocution Competition for the First Time"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350495",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350495"
+    }
+  },
+  {
+    "id": "pib-2350494",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "अगली पीढ़ी के अपतटीय गश्ती पोत ‘यार्ड 1284’ (सर्वत्र) के निर्माण कार्यक्रम का शुभारंभ",
+      "hi": "अगली पीढ़ी के अपतटीय गश्ती पोत ‘यार्ड 1284’ (सर्वत्र) के निर्माण कार्यक्रम का शुभारंभ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350494",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350494"
+    }
+  },
+  {
+    "id": "pib-2350493",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "Vice-President graces Indian Chamber of Commerce Foundation Day celebrations; releases ICC Centenary Book",
+      "hi": "Vice-President graces Indian Chamber of Commerce Foundation Day celebrations; releases ICC Centenary Book"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350493",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350493"
+    }
+  },
+  {
+    "id": "pib-2350489",
+    "date": "2026-12-16",
+    "category": "Reports & Indices",
+    "title": {
+      "en": "Data Users’ Conference on National Household Travel Survey and Domestic Tourism Expenditure Survey",
+      "hi": "Data Users’ Conference on National Household Travel Survey and Domestic Tourism Expenditure Survey"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350489",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350489"
+    }
+  },
+  {
     "id": "pib-2350479",
     "date": "2026-12-16",
     "category": "National",
