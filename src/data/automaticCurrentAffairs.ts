@@ -2,6 +2,32 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-ec3ba88ea2f0ebe3d1428d1d",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – The Valsad Mahila Nagrik Sahakari Bank Ltd., Valsad Gujarat– Extension of period",
+      "hi": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – The Valsad Mahila Nagrik Sahakari Bank Ltd., Valsad Gujarat– Extension of period"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Reserve Bank of India issued Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 to The Valsad Mahila Nagrik…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64211",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64211"
+    }
+  },
+  {
     "id": "rbi-en-de1f10ea9c58e75953440f62",
     "date": "2026-12-17",
     "category": "Economy",
@@ -103,6 +129,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64207"
+    }
+  },
+  {
+    "id": "pib-2350872",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "Raksha Rajya Mantri to Grace the Raising Ceremony of Independent NCC Directorate in Ranchi",
+      "hi": "Raksha Rajya Mantri to Grace the Raising Ceremony of Independent NCC Directorate in Ranchi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350872",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350872"
     }
   },
   {
@@ -460,6 +512,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-d2ed15e1039f713d6d7343c6",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister for Communications and Development of North Eastern Region (DoNER), Shri Jyotiraditya M. Scindia attends the Valedictory Function of Special Foundation Course 2026, in New Delhi on December 17, 2026.",
+      "hi": "The Union Minister for Communications and Development of North Eastern Region (DoNER), Shri Jyotiraditya M. Scindia attends the Valedictory Function of Special Foundation Course 2026, in New Delhi on December 17, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223480.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223480.JPG"
+    }
+  },
+  {
+    "id": "gallery-d061bc5f6657e1f630d43a24",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister for Communications and Development of North Eastern Region (DoNER), Shri Jyotiraditya M. Scindia in a group photograph during the Valedictory Function of Special Foundation Course 2026, in New Delhi on December 17, 2026.",
+      "hi": "The Union Minister for Communications and Development of North Eastern Region (DoNER), Shri Jyotiraditya M. Scindia in a group photograph during the Valedictory Function of Special Foundation Course 2026, in New Delhi on December 17, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223482.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223482.JPG"
+    }
+  },
+  {
+    "id": "gallery-b1d8ce3040418d3b537027a0",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister for Communications and Development of North Eastern Region (DoNER), Shri Jyotiraditya M. Scindia addressing at the Valedictory Function of Special Foundation Course 2026, in New Delhi on December 17, 2026.",
+      "hi": "The Union Minister for Communications and Development of North Eastern Region (DoNER), Shri Jyotiraditya M. Scindia addressing at the Valedictory Function of Special Foundation Course 2026, in New Delhi on December 17, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223481.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223481.JPG"
+    }
+  },
+  {
     "id": "gallery-5d44f4601b7ed3e23ef5cd38",
     "date": "2026-12-17",
     "category": "National",
@@ -720,6 +850,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-ac1d1b547561bd2fdd034abb",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "President Murmu calls for preserving and nurturing India’s rich artistic traditions at Kalakshetra’s 90th anniversary",
+      "hi": "President Murmu calls for preserving and nurturing India’s rich artistic traditions at Kalakshetra’s 90th anniversary"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu has called for protecting, practising and nurturing India’s rich artistic traditions, describing culture as a living inheritance rather than something to be…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-murmu-calls-for-preserving-and-nurturing-indias-rich-artistic-traditions-at-kalakshetras-90th-anniversary/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-murmu-calls-for-preserving-and-nurturing-indias-rich-artistic-traditions-at-kalakshetras-90th-anniversary/"
+    }
+  },
+  {
     "id": "air-en-993ba55daba9ebd2536ad4a6",
     "date": "2026-12-17",
     "category": "Economy",
@@ -798,6 +954,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-8576f66a6d2cc68dfd7f6794",
+    "date": "2026-12-17",
+    "category": "Haryana State",
+    "title": {
+      "en": "Maharashtra leads Khelo India Youth Games 2026 medal tally with 43 gold, Haryana remains second",
+      "hi": "Maharashtra leads Khelo India Youth Games 2026 medal tally with 43 gold, Haryana remains second"
+    },
+    "summary": {
+      "en": "Official source excerpt: Maharashtra holds a commanding lead in the Khelo India Youth Games 2026 medal tally, while Haryana has firmly consolidated second place following a massive boxing…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/maharashtra-leads-khelo-india-youth-games-2026-medal-tally-with-43-gold-haryana-remains-second/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/maharashtra-leads-khelo-india-youth-games-2026-medal-tally-with-43-gold-haryana-remains-second/"
+    }
+  },
+  {
     "id": "air-en-7cb7c5e6592b7c6b8d32dbd2",
     "date": "2026-12-17",
     "category": "National",
@@ -821,6 +1003,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-strongly-condemns-attack-on-un-peacekeepers-in-southern-syria-calls-for-thorough-investigation/"
+    }
+  },
+  {
+    "id": "air-en-74d7517e1397b6273f40c46c",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "19 crew members rescued after Chinese-flagged vessel sinks off Djibouti in Gulf of Aden",
+      "hi": "19 crew members rescued after Chinese-flagged vessel sinks off Djibouti in Gulf of Aden"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Minister for Ports, Shipping and Waterways Sarbananda Sonowal has informed that 19 crew members of the Chinese-flagged bulk carrier MV Lilac, which sank in…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/19-crew-members-rescued-after-chinese-flagged-vessel-sinks-off-djibouti-in-gulf-of-aden/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/19-crew-members-rescued-after-chinese-flagged-vessel-sinks-off-djibouti-in-gulf-of-aden/"
     }
   },
   {
@@ -899,6 +1107,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-eu-fta-sets-roadmap-to-double-bilateral-trade-in-five-years-piyush-goyal/"
+    }
+  },
+  {
+    "id": "air-en-4596280176dff3f3b3c8a65e",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "India-EU trade pact will liberalise over 99% of Indian exports to the European Union",
+      "hi": "India-EU trade pact will liberalise over 99% of Indian exports to the European Union"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi, European Council President António Costa and European Commission President Ursula von der Leyen have welcomed the signing of the India-European Union…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-eu-trade-pact-will-liberalise-over-99-of-indian-exports-to-the-european-union/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-eu-trade-pact-will-liberalise-over-99-of-indian-exports-to-the-european-union/"
     }
   },
   {
