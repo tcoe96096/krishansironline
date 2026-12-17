@@ -2,6 +2,32 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-de1f10ea9c58e75953440f62",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 17, 2026",
+      "hi": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 17, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Tenor 14-day Notified Amount (in ₹ crore) 75,000 Total amount of bids received (in ₹ crore) 76,777 Amount allotted (in ₹ crore) 75,004 Cut off…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64209",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64209"
+    }
+  },
+  {
     "id": "rbi-en-a13c9b5fc031729ab18a9053",
     "date": "2026-12-17",
     "category": "Economy",
@@ -28,6 +54,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-46679c6ed7c5826c9357d336",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "Underwriting Auction for sale of Government Securities for ₹33,000 crore on December 18, 2026",
+      "hi": "Underwriting Auction for sale of Government Securities for ₹33,000 crore on December 18, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Government of India has announced the sale (re-issue) of Government Securities, as detailed below, through auction to be held on December 18, 2026 (Friday).",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64210",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64210"
+    }
+  },
+  {
     "id": "rbi-en-01e08761ff65a237f23d393f",
     "date": "2026-12-17",
     "category": "Economy",
@@ -51,6 +103,162 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64207"
+    }
+  },
+  {
+    "id": "pib-2350813",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "क्रांतिकारी ‘स्मार्ट ग्लास’ भवनों को ठंडा रखने के साथ ऊर्जा की बचत करता है और स्वयं की सफाई भी करता है",
+      "hi": "क्रांतिकारी ‘स्मार्ट ग्लास’ भवनों को ठंडा रखने के साथ ऊर्जा की बचत करता है और स्वयं की सफाई भी करता है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350813",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350813"
+    }
+  },
+  {
+    "id": "pib-2350793",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "Raksha Mantri releases revised Delegation of Financial Powers of CFAs within Ministry of Defence",
+      "hi": "Raksha Mantri releases revised Delegation of Financial Powers of CFAs within Ministry of Defence"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350793",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350793"
+    }
+  },
+  {
+    "id": "pib-2350785",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने उदारता, पराक्रम, करुणा और क्षमा के गुणों को दर्शाने वाला संस्कृत सुभाषितम् साझा किया",
+      "hi": "प्रधानमंत्री ने उदारता, पराक्रम, करुणा और क्षमा के गुणों को दर्शाने वाला संस्कृत सुभाषितम् साझा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350785",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350785"
+    }
+  },
+  {
+    "id": "pib-2350784",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "MY Bharat-NSS mobilises over 70,000 youth in Week 13 of ‘Nasha Mukt Yuva for Viksit Bharat’ campaign",
+      "hi": "MY Bharat-NSS mobilises over 70,000 youth in Week 13 of ‘Nasha Mukt Yuva for Viksit Bharat’ campaign"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350784",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350784"
+    }
+  },
+  {
+    "id": "pib-2350783",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "BHASHINI Showcases India’s Sovereign Language AI Stack at Korea-India AI Dialogue 2026",
+      "hi": "BHASHINI Showcases India’s Sovereign Language AI Stack at Korea-India AI Dialogue 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350783",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350783"
+    }
+  },
+  {
+    "id": "pib-2350771",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "Breakthrough “Smart Glass” Keeps Buildings Cool, Saves Energy, and Cleans Itself",
+      "hi": "Breakthrough “Smart Glass” Keeps Buildings Cool, Saves Energy, and Cleans Itself"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350771",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350771"
     }
   },
   {
@@ -192,6 +400,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-5d44f4601b7ed3e23ef5cd38",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister for Defence, Shri Rajnath Singh releases the revised Delegation of Financial Powers for the Competent Financial Authorities (CFAs) within the Ministry of Defence (DFPM-2026), in New Delhi on December 17, 2026.",
+      "hi": "The Union Minister for Defence, Shri Rajnath Singh releases the revised Delegation of Financial Powers for the Competent Financial Authorities (CFAs) within the Ministry of Defence (DFPM-2026), in New Delhi on December 17, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223475.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223475.JPG"
+    }
+  },
+  {
     "id": "air-en-ecc50d57278965949615779b",
     "date": "2026-12-17",
     "category": "National",
@@ -215,6 +449,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-belgiumindia-and-belgium-condemn-terrorism-in-all-forms-including-cross-border-terrorism/"
+    }
+  },
+  {
+    "id": "air-en-ec5808a8d7dc17ffa4a1ec1e",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "India calls for comprehensive UN Security Council reforms to ensure lasting peace and prevent conflicts",
+      "hi": "India calls for comprehensive UN Security Council reforms to ensure lasting peace and prevent conflicts"
+    },
+    "summary": {
+      "en": "Official source excerpt: India has stressed that comprehensive reforms of the United Nations Security Council are essential for ensuring lasting peace and preventing conflicts from reigniting.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-calls-for-comprehensive-un-security-council-reforms-to-ensure-lasting-peace-and-prevent-conflicts/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-calls-for-comprehensive-un-security-council-reforms-to-ensure-lasting-peace-and-prevent-conflicts/"
     }
   },
   {
@@ -322,6 +582,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-c6dad456ded94d24e7739242",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "Nepal PM Balendra Shah condemns attack on Nepali UN peacekeepers in Syria, calls for impartial probe",
+      "hi": "Nepal PM Balendra Shah condemns attack on Nepali UN peacekeepers in Syria, calls for impartial probe"
+    },
+    "summary": {
+      "en": "Official source excerpt: Nepal’s Prime Minister Balendra Shah has strongly condemned the attack on Nepali peacekeepers serving with the United Nations Disengagement Observer Force, UNDOF, in Syria, calling…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nepal-pm-balendra-shah-condemns-attack-on-nepali-un-peacekeepers-in-syria-calls-for-impartial-probe/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nepal-pm-balendra-shah-condemns-attack-on-nepali-un-peacekeepers-in-syria-calls-for-impartial-probe/"
+    }
+  },
+  {
+    "id": "air-en-b1ce619373b4b1eb345599ae",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "IMD forecasts dense to very dense fog over Bihar",
+      "hi": "IMD forecasts dense to very dense fog over Bihar"
+    },
+    "summary": {
+      "en": "Official source excerpt: India Meteorological Department (IMD) has issued orange colour warning for dense to very dense fog over Bihar today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-forecasts-dense-to-very-dense-fog-over-bihar/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-forecasts-dense-to-very-dense-fog-over-bihar/"
+    }
+  },
+  {
     "id": "air-en-993ba55daba9ebd2536ad4a6",
     "date": "2026-12-17",
     "category": "Economy",
@@ -345,6 +657,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-eu-sign-landmark-free-trade-agreement-pm-modi-says-pact-marks-beginning-of-new-golden-chapter-in-bilateral-ties/"
+    }
+  },
+  {
+    "id": "air-en-9584b3d254843ec8bc0fc67a",
+    "date": "2026-12-17",
+    "category": "International",
+    "title": {
+      "en": "India’s & Europe’s security interests are closely linked amid growing geopolitical challenges, says EU Foreign Policy Chief",
+      "hi": "India’s & Europe’s security interests are closely linked amid growing geopolitical challenges, says EU Foreign Policy Chief"
+    },
+    "summary": {
+      "en": "Official source excerpt: European Union Foreign Policy Chief Kaja Kallas has said that India’s and Europe’s security interests are closely linked amid growing geopolitical challenges.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indias-europes-security-interests-are-closely-linked-amid-growing-geopolitical-challenges-says-eu-foreign-policy-chief/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indias-europes-security-interests-are-closely-linked-amid-growing-geopolitical-challenges-says-eu-foreign-policy-chief/"
     }
   },
   {
@@ -512,7 +850,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "HM Amit Shah hails India-EU trade agreement, says it reflects global aspirations of New India"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Union Home Minister Amit Shah has hailed India-European Union Free Trade Agreement, saying that this agreement is a testament to the global aspirations of New…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -17531,6 +17869,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180"
+    }
+  },
+  {
+    "id": "pib-2350791",
+    "date": "2026-12-11",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Steel Research and Technology Mission of India, Ministry of Steel Organises R&D Connect 2026: I3 on ‘Operational Excellence in Steel Industry’ at IIT Bombay",
+      "hi": "Steel Research and Technology Mission of India, Ministry of Steel Organises R&D Connect 2026: I3 on ‘Operational Excellence in Steel Industry’ at IIT Bombay"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350791",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350791"
     }
   },
   {
