@@ -132,6 +132,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2350886",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Steel to hold Open House on Steel Import Issues on 23rd December",
+      "hi": "Ministry of Steel to hold Open House on Steel Import Issues on 23rd December"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350886",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350886"
+    }
+  },
+  {
+    "id": "pib-2350882",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "माय भारत-एनएसएस के 'विकसित भारत के लिए नशा-मुक्त युवा' अभियान के 13वें सप्ताह में 70,000 से अधिक युवाओं को जोड़ा गया",
+      "hi": "माय भारत-एनएसएस के 'विकसित भारत के लिए नशा-मुक्त युवा' अभियान के 13वें सप्ताह में 70,000 से अधिक युवाओं को जोड़ा गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350882",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350882"
+    }
+  },
+  {
     "id": "pib-2350872",
     "date": "2026-12-17",
     "category": "National",
@@ -616,6 +668,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-474d7d4f3104b4cc464fb6aa",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister of Textiles, Shri Giriraj Singh lighting the lamp at the first meeting of the Coordination Committee for Export Promotion Councils (CCEPC) at Sushma Swaraj Bhawan, in New Delhi on December 17, 2026.",
+      "hi": "The Union Minister of Textiles, Shri Giriraj Singh lighting the lamp at the first meeting of the Coordination Committee for Export Promotion Councils (CCEPC) at Sushma Swaraj Bhawan, in New Delhi on December 17, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223483.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223483.JPG"
+    }
+  },
+  {
+    "id": "gallery-232fe4b47cfedf9b88348c3e",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister of Textiles, Shri Giriraj Singh chairs the first meeting of the Coordination Committee for Export Promotion Councils (CCEPC) at Sushma Swaraj Bhawan, in New Delhi on December 17, 2026.",
+      "hi": "The Union Minister of Textiles, Shri Giriraj Singh chairs the first meeting of the Coordination Committee for Export Promotion Councils (CCEPC) at Sushma Swaraj Bhawan, in New Delhi on December 17, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223491.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261217223491.JPG"
+    }
+  },
+  {
     "id": "air-en-ecc50d57278965949615779b",
     "date": "2026-12-17",
     "category": "National",
@@ -691,6 +795,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-condemns-attack-on-un-peacekeepers-in-southern-syria-calls-for-thorough-probe/"
+    }
+  },
+  {
+    "id": "air-en-dd3477d99e269eba064beb67",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "Houthi attack hits Saudi power plant in Jazan",
+      "hi": "Houthi attack hits Saudi power plant in Jazan"
+    },
+    "summary": {
+      "en": "Official source excerpt: A power plant in Saudi Arabia’s southern Jazan region was hit by a projectile launched by Yemen’s Houthis, disrupting electricity supplies to a limited number…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/houthi-attack-hits-saudi-power-plant-in-jazan/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/houthi-attack-hits-saudi-power-plant-in-jazan/"
     }
   },
   {
@@ -980,6 +1110,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-7db53aa8463b91905885a85d",
+    "date": "2026-12-17",
+    "category": "International",
+    "title": {
+      "en": "PM Modi’s Brussels visit: India and EU agree on six major initiatives to strengthen bilateral cooperation",
+      "hi": "PM Modi’s Brussels visit: India and EU agree on six major initiatives to strengthen bilateral cooperation"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi’s visit to Brussels has resulted in six major outcomes as India and the European Union agreed to strengthen cooperation across trade…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modis-brussels-visit-india-and-eu-agree-on-six-major-initiatives-to-strengthen-bilateral-cooperation/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modis-brussels-visit-india-and-eu-agree-on-six-major-initiatives-to-strengthen-bilateral-cooperation/"
+    }
+  },
+  {
     "id": "air-en-7cb7c5e6592b7c6b8d32dbd2",
     "date": "2026-12-17",
     "category": "National",
@@ -1003,6 +1159,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-strongly-condemns-attack-on-un-peacekeepers-in-southern-syria-calls-for-thorough-investigation/"
+    }
+  },
+  {
+    "id": "air-en-7ac5b3a8dd310296265bb5f8",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "Defence Minister Rajnath Singh releases revised financial powers for Ministry of Defence officials",
+      "hi": "Defence Minister Rajnath Singh releases revised financial powers for Ministry of Defence officials"
+    },
+    "summary": {
+      "en": "Official source excerpt: Defence Minister Rajnath Singh today released the revised Delegation of Financial Powers in New Delhi for the Competent Financial Authorities within the Ministry of Defence.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/defence-minister-rajnath-singh-releases-revised-financial-powers-for-ministry-of-defence-officials/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/defence-minister-rajnath-singh-releases-revised-financial-powers-for-ministry-of-defence-officials/"
     }
   },
   {
@@ -1188,6 +1370,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-059c2794192ddcd1c32673ef",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "Sri Lanka seeks legal advice after US court rules in favour of Hamilton Reserve Bank over unpaid sovereign bonds",
+      "hi": "Sri Lanka seeks legal advice after US court rules in favour of Hamilton Reserve Bank over unpaid sovereign bonds"
+    },
+    "summary": {
+      "en": "Official source excerpt: Sri Lanka is seeking legal advice after a US court ruled in favour of Hamilton Reserve Bank in a long-running dispute over unpaid sovereign bonds.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/sri-lanka-seeks-legal-advice-after-us-court-rules-in-favour-of-hamilton-reserve-bank-over-unpaid-sovereign-bonds/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/sri-lanka-seeks-legal-advice-after-us-court-rules-in-favour-of-hamilton-reserve-bank-over-unpaid-sovereign-bonds/"
+    }
+  },
+  {
     "id": "rbi-en-7552b8cba1dc93702b384513",
     "date": "2026-12-16",
     "category": "Economy",
@@ -1315,6 +1523,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64205"
+    }
+  },
+  {
+    "id": "pib-2350883",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "तमिलनाडु में बेंगलुरु-चेन्नई एक्सप्रेसवे के अरक्कोनम से कांचीपुरम खंड के शेष कार्य के लिए एनएचएआई को बोलीदाताओं से उत्साहजनक प्रतिक्रिया प्राप्त हुई",
+      "hi": "तमिलनाडु में बेंगलुरु-चेन्नई एक्सप्रेसवे के अरक्कोनम से कांचीपुरम खंड के शेष कार्य के लिए एनएचएआई को बोलीदाताओं से उत्साहजनक प्रतिक्रिया प्राप्त हुई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350883",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350883"
     }
   },
   {
@@ -18189,6 +18423,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180"
+    }
+  },
+  {
+    "id": "pib-2350884",
+    "date": "2026-12-11",
+    "category": "Government Schemes",
+    "title": {
+      "en": "इस्पात मंत्रालय के भारतीय इस्पात अनुसंधान एवं प्रौद्योगिकी मिशन ने आईआईटी बॉम्बे में ‘इस्पात उद्योग में परिचालन उत्कृष्टता’ विषय पर आरएंडडी कनेक्ट 2026: आई3 का आयोजन किया",
+      "hi": "इस्पात मंत्रालय के भारतीय इस्पात अनुसंधान एवं प्रौद्योगिकी मिशन ने आईआईटी बॉम्बे में ‘इस्पात उद्योग में परिचालन उत्कृष्टता’ विषय पर आरएंडडी कनेक्ट 2026: आई3 का आयोजन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350884",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350884"
     }
   },
   {
