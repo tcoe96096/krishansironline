@@ -210,6 +210,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2351157",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय जल शक्ति मंत्री श्री सी. आर. पाटिल ने जल संबंधी विभागीय शिखर सम्मेलन की प्रगति की समीक्षा के लिए राज्यों और केंद्र शासित प्रदेशों के साथ आभासीय सम्मेलन की अध्यक्षता की",
+      "hi": "केंद्रीय जल शक्ति मंत्री श्री सी. आर. पाटिल ने जल संबंधी विभागीय शिखर सम्मेलन की प्रगति की समीक्षा के लिए राज्यों और केंद्र शासित प्रदेशों के साथ आभासीय सम्मेलन की अध्यक्षता की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351157",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351157"
+    }
+  },
+  {
+    "id": "pib-2351153",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय वस्त्र मंत्री श्री गिरिराज सिंह ने नई दिल्ली में निर्यात संवर्धन परिषदों की समन्वय समिति की पहली बैठक का उद्घाटन किया",
+      "hi": "केंद्रीय वस्त्र मंत्री श्री गिरिराज सिंह ने नई दिल्ली में निर्यात संवर्धन परिषदों की समन्वय समिति की पहली बैठक का उद्घाटन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351153",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351153"
+    }
+  },
+  {
     "id": "pib-2351151",
     "date": "2026-12-17",
     "category": "National",
@@ -2648,6 +2700,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f88400a8f55e580db3e4f35a",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "PM Modi leaves for New Delhi after wrapping up his successful four nation tour; European leaders welcome historic India-EU Free Trade Agreement",
+      "hi": "PM Modi leaves for New Delhi after wrapping up his successful four nation tour; European leaders welcome historic India-EU Free Trade Agreement"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has left for New Delhi after concluding his successful four-nation visit to the Czech Republic, Canada, the USA and Belgium.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-leaves-for-new-delhi-after-wrapping-up-his-successful-four-nation-tour-european-leaders-welcome-historic-india-eu-free-trade-agreement/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-leaves-for-new-delhi-after-wrapping-up-his-successful-four-nation-tour-european-leaders-welcome-historic-india-eu-free-trade-agreement/"
+    }
+  },
+  {
     "id": "air-en-f6cebac61ce87f73918a575a",
     "date": "2026-12-17",
     "category": "National",
@@ -2986,6 +3064,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-ae6b97037f6d9f0c31246eb4",
+    "date": "2026-12-17",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Supreme Court bans construction work in entire 100-year floodplain zone of river Ganga",
+      "hi": "Supreme Court bans construction work in entire 100-year floodplain zone of river Ganga"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Supreme Court has banned construction in the entire 100-year floodplain zone of the river Ganga and directed continuous real-time satellite surveillance to ensure a…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/supreme-court-bans-construction-work-in-entire-100-year-floodplain-zone-of-river-ganga/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/supreme-court-bans-construction-work-in-entire-100-year-floodplain-zone-of-river-ganga/"
+    }
+  },
+  {
     "id": "air-en-ac1d1b547561bd2fdd034abb",
     "date": "2026-12-17",
     "category": "National",
@@ -3035,6 +3139,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-eu-sign-landmark-free-trade-agreement-pm-modi-says-pact-marks-beginning-of-new-golden-chapter-in-bilateral-ties/"
+    }
+  },
+  {
+    "id": "air-en-983d7b08d536815be56317be",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister concludes four-nation tour, leaves Belgium for India",
+      "hi": "Prime Minister concludes four-nation tour, leaves Belgium for India"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has left for New Delhi after concluding his successful four-nation visit to the Czech Republic, Canada, the USA and Belgium.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/prime-minister-concludes-four-nation-tour-leaves-belgium-for-india/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/prime-minister-concludes-four-nation-tour-leaves-belgium-for-india/"
     }
   },
   {
@@ -3246,6 +3376,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-78911decc7eb2a2449eddbfe",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "PM Modi holds talks with Ukrainian President Zelenskyy in Brussels with emphasis on ending Russia-Ukraine conflict",
+      "hi": "PM Modi holds talks with Ukrainian President Zelenskyy in Brussels with emphasis on ending Russia-Ukraine conflict"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi today met Ukraine President Volodymyr Zelenskyy in Brussels today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-holds-talks-with-ukrainian-president-zelenskyy-in-brussels-with-emphasis-on-ending-russia-ukraine-conflict/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-holds-talks-with-ukrainian-president-zelenskyy-in-brussels-with-emphasis-on-ending-russia-ukraine-conflict/"
+    }
+  },
+  {
     "id": "air-en-74d7517e1397b6273f40c46c",
     "date": "2026-12-17",
     "category": "National",
@@ -3347,6 +3503,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-and-nepal-sign-landmark-agreement-for-900-mw-arun-3-hydropower-project/"
+    }
+  },
+  {
+    "id": "air-en-57d5213d5f03b13dd69980eb",
+    "date": "2026-12-17",
+    "category": "Sports",
+    "title": {
+      "en": "India’s men’s team reaches semi-finals of World Squash Team Championships in South Korea; Assured of historic medal",
+      "hi": "India’s men’s team reaches semi-finals of World Squash Team Championships in South Korea; Assured of historic medal"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Squash, India confirmed its first-ever medal at the World Team Championships after the men’s team stormed into the semifinals with a commanding 2-nil victory…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indias-mens-team-reaches-semi-finals-of-world-squash-team-championships-in-south-korea-assured-of-historic-medal/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indias-mens-team-reaches-semi-finals-of-world-squash-team-championships-in-south-korea-assured-of-historic-medal/"
     }
   },
   {
@@ -3477,6 +3659,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/hm-amit-shah-hails-india-eu-trade-agreement-says-it-reflects-global-aspirations-of-new-india/"
+    }
+  },
+  {
+    "id": "air-en-2c31d675f3c1b723dd6f96a0",
+    "date": "2026-12-17",
+    "category": "Haryana State",
+    "title": {
+      "en": "Haryana shooters Shubham Chauhan, Himanshi win gold at Khelo India Youth Games",
+      "hi": "Haryana shooters Shubham Chauhan, Himanshi win gold at Khelo India Youth Games"
+    },
+    "summary": {
+      "en": "Official source excerpt: At the eighth Khelo India Youth Games in Telangana, Haryana’s Shubham Chauhan and Himanshi clinched gold medals in the boys’ and girls’ 10-metre air pistol…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/haryana-shooters-shubham-chauhan-himanshi-win-gold-at-khelo-india-youth-games/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/haryana-shooters-shubham-chauhan-himanshi-win-gold-at-khelo-india-youth-games/"
+    }
+  },
+  {
+    "id": "air-en-1a4cfc2a5e924bea7a2a45bc",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "President Droupadi Murmu says, nation’s progress must reflect its citizens’ values and compassion",
+      "hi": "President Droupadi Murmu says, nation’s progress must reflect its citizens’ values and compassion"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu today said that the development of a nation should not be measured merely by economic growth, infrastructure and technological progress, but also…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-droupadi-murmu-says-nations-progress-must-reflect-its-citizens-values-and-compassion/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-droupadi-murmu-says-nations-progress-must-reflect-its-citizens-values-and-compassion/"
     }
   },
   {
