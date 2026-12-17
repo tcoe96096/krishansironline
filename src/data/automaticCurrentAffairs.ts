@@ -106,6 +106,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2350844",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "रक्षा मंत्री ने रक्षा मंत्रालय के अंतर्गत वित्तीय शक्तियों के प्रत्यायोजन के संशोधित प्रावधान जारी किए",
+      "hi": "रक्षा मंत्री ने रक्षा मंत्रालय के अंतर्गत वित्तीय शक्तियों के प्रत्यायोजन के संशोधित प्रावधान जारी किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350844",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350844"
+    }
+  },
+  {
+    "id": "pib-2350841",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "भारत की संप्रभु भाषा एआई प्रणाली का कोरिया-भारत एआई संवाद 2026 में प्रदर्शन किया गया",
+      "hi": "भारत की संप्रभु भाषा एआई प्रणाली का कोरिया-भारत एआई संवाद 2026 में प्रदर्शन किया गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350841",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350841"
+    }
+  },
+  {
     "id": "pib-2350813",
     "date": "2026-12-17",
     "category": "National",
@@ -587,6 +639,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/industry-bodies-welcome-landmark-india-eu-free-trade-agreement/"
+    }
+  },
+  {
+    "id": "air-en-c80cdc585a1e49f8a3e4c0ad",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "EU appreciates India’s efforts to ease tensions over Black Sea shipping routes and ensure food supplies",
+      "hi": "EU appreciates India’s efforts to ease tensions over Black Sea shipping routes and ensure food supplies"
+    },
+    "summary": {
+      "en": "Official source excerpt: The European Union has appreciated India’s efforts to ease tensions over Black Sea shipping routes and ensure the uninterrupted movement of food supplies.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/eu-appreciates-indias-efforts-to-ease-tensions-over-black-sea-shipping-routes-and-ensure-food-supplies/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/eu-appreciates-indias-efforts-to-ease-tensions-over-black-sea-shipping-routes-and-ensure-food-supplies/"
     }
   },
   {
