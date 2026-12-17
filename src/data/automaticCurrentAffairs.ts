@@ -2,6 +2,214 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-a13c9b5fc031729ab18a9053",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 17, 2026",
+      "hi": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 17, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Thursday, December 17…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64208",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64208"
+    }
+  },
+  {
+    "id": "rbi-en-01e08761ff65a237f23d393f",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 16, 2026",
+      "hi": "Money Market Operations as on December 16, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64207",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64207"
+    }
+  },
+  {
+    "id": "pib-2350767",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "भारत-यूरोपीय संघ नेताओं की बैठक के बाद संयुक्त प्रेस विज्ञप्ति",
+      "hi": "भारत-यूरोपीय संघ नेताओं की बैठक के बाद संयुक्त प्रेस विज्ञप्ति"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350767",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350767"
+    }
+  },
+  {
+    "id": "pib-2350753",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares a Sanskrit Subhashitam, highlighting the virtues of generosity, valour, compassion, and forgiveness",
+      "hi": "Prime Minister shares a Sanskrit Subhashitam, highlighting the virtues of generosity, valour, compassion, and forgiveness"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350753",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350753"
+    }
+  },
+  {
+    "id": "pib-2350750",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी की ब्रुसेल्स (यूरोपीय संघ) दौरे के परिणामों की सूची",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी की ब्रुसेल्स (यूरोपीय संघ) दौरे के परिणामों की सूची"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350750",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350750"
+    }
+  },
+  {
+    "id": "pib-2350738",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "List of outcomes: Visit of the Prime Minister to Brussels (EU)",
+      "hi": "List of outcomes: Visit of the Prime Minister to Brussels (EU)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350738",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350738"
+    }
+  },
+  {
+    "id": "pib-2350736",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "Joint Press Release following the India-EU Leaders' Meeting",
+      "hi": "Joint Press Release following the India-EU Leaders' Meeting"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350736",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350736"
+    }
+  },
+  {
+    "id": "air-en-ecc50d57278965949615779b",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "India and Belgium condemn terrorism in all forms, including cross-border terrorism",
+      "hi": "India and Belgium condemn terrorism in all forms, including cross-border terrorism"
+    },
+    "summary": {
+      "en": "Official source excerpt: India and Belgium have reaffirmed their shared determination to combat terrorism and unequivocally condemned terrorism in all its forms and manifestations, including cross-border terrorism.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-belgiumindia-and-belgium-condemn-terrorism-in-all-forms-including-cross-border-terrorism/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-belgiumindia-and-belgium-condemn-terrorism-in-all-forms-including-cross-border-terrorism/"
+    }
+  },
+  {
     "id": "air-en-e1ecfe767f596c06db84c7ca",
     "date": "2026-12-17",
     "category": "National",
@@ -54,6 +262,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-cff5abbc1aacfec770678877",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "Men’s Cricket: India beat Sri Lanka by 96 runs in second ODI in Bengaluru",
+      "hi": "Men’s Cricket: India beat Sri Lanka by 96 runs in second ODI in Bengaluru"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Men’s Cricket, India defeated Sri Lanka by 96 runs in their second One-Day International (ODI) of the three-match series at the M.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/mens-cricket-india-beat-sri-lanka-by-96-runs-in-second-odi-in-bengaluru/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/mens-cricket-india-beat-sri-lanka-by-96-runs-in-second-odi-in-bengaluru/"
+    }
+  },
+  {
     "id": "air-en-c9e49a4fd11ec6b22a81d5ce",
     "date": "2026-12-17",
     "category": "Economy",
@@ -80,6 +314,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-993ba55daba9ebd2536ad4a6",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "India-EU sign landmark free trade agreement; PM Modi says pact marks beginning of new golden chapter in bilateral ties",
+      "hi": "India-EU sign landmark free trade agreement; PM Modi says pact marks beginning of new golden chapter in bilateral ties"
+    },
+    "summary": {
+      "en": "Official source excerpt: India and the European Union have signed a landmark Free Trade Agreement.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-eu-sign-landmark-free-trade-agreement-pm-modi-says-pact-marks-beginning-of-new-golden-chapter-in-bilateral-ties/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-eu-sign-landmark-free-trade-agreement-pm-modi-says-pact-marks-beginning-of-new-golden-chapter-in-bilateral-ties/"
+    }
+  },
+  {
     "id": "air-en-8ecd6b84aa25759d35668c49",
     "date": "2026-12-17",
     "category": "Economy",
@@ -103,6 +363,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/ikea-welcomes-landmark-india-eu-free-trade-agreement/"
+    }
+  },
+  {
+    "id": "air-en-7cb7c5e6592b7c6b8d32dbd2",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "India strongly condemns attack on UN peacekeepers in southern Syria, calls for thorough investigation",
+      "hi": "India strongly condemns attack on UN peacekeepers in southern Syria, calls for thorough investigation"
+    },
+    "summary": {
+      "en": "Official source excerpt: India has strongly condemned the attack on United Nations peacekeepers deployed with the United Nations Disengagement Observer Force, or UNDOF, in southern Syria.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-strongly-condemns-attack-on-un-peacekeepers-in-southern-syria-calls-for-thorough-investigation/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-strongly-condemns-attack-on-un-peacekeepers-in-southern-syria-calls-for-thorough-investigation/"
     }
   },
   {
@@ -158,6 +444,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-4c5bc24cb8209dacfd1950bd",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "India-EU Free Trade Agreement is robust, fair equitable and balanced: Union Minister Piyush Goyal",
+      "hi": "India-EU Free Trade Agreement is robust, fair equitable and balanced: Union Minister Piyush Goyal"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Commerce and Industry Minister Piyush Goyal said that the India-EU Free Trade Agreement is robust, fair equitable and balanced.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-eu-fta-sets-roadmap-to-double-bilateral-trade-in-five-years-piyush-goyal/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-eu-fta-sets-roadmap-to-double-bilateral-trade-in-five-years-piyush-goyal/"
+    }
+  },
+  {
     "id": "air-en-38730adc20d9fdec29572eaa",
     "date": "2026-12-17",
     "category": "National",
@@ -181,6 +493,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-eu-leaders-reaffirm-commitment-to-stronger-strategic-partnership/"
+    }
+  },
+  {
+    "id": "air-en-2c4b092ccd8f031863d558dc",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "HM Amit Shah hails India-EU trade agreement, says it reflects global aspirations of New India",
+      "hi": "HM Amit Shah hails India-EU trade agreement, says it reflects global aspirations of New India"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/hm-amit-shah-hails-india-eu-trade-agreement-says-it-reflects-global-aspirations-of-new-india/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/hm-amit-shah-hails-india-eu-trade-agreement-says-it-reflects-global-aspirations-of-new-india/"
     }
   },
   {
@@ -311,6 +649,448 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64205"
+    }
+  },
+  {
+    "id": "pib-2350769",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "वर्ष 2026 के लिए औषधि विभाग की वर्षांत समीक्षा",
+      "hi": "वर्ष 2026 के लिए औषधि विभाग की वर्षांत समीक्षा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350769",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350769"
+    }
+  },
+  {
+    "id": "pib-2350768",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "खाद्य प्रसंस्करण उद्योग मंत्रालय ने 50 करोड़ लोगों को गरीबी से बाहर निकालने की भारत की ऐतिहासिक उपलब्धि का जश्न मनाया",
+      "hi": "खाद्य प्रसंस्करण उद्योग मंत्रालय ने 50 करोड़ लोगों को गरीबी से बाहर निकालने की भारत की ऐतिहासिक उपलब्धि का जश्न मनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350768",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350768"
+    }
+  },
+  {
+    "id": "pib-2350749",
+    "date": "2026-12-16",
+    "category": "Sports",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026: खेल विभाग की प्रमुख उपलब्धियां",
+      "hi": "वर्षांत समीक्षा 2026: खेल विभाग की प्रमुख उपलब्धियां"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350749",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350749"
+    }
+  },
+  {
+    "id": "pib-2350748",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "भारत के प्रधानमंत्री की बेल्जियम यात्रा पर भारत-बेल्जियम संयुक्त बयान",
+      "hi": "भारत के प्रधानमंत्री की बेल्जियम यात्रा पर भारत-बेल्जियम संयुक्त बयान"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350748",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350748"
+    }
+  },
+  {
+    "id": "pib-2350744",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "पूर्वोत्तर क्षेत्र विकास मंत्रालय ने लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की भारत की ऐतिहासिक उपलब्धि का उत्सव मनाया",
+      "hi": "पूर्वोत्तर क्षेत्र विकास मंत्रालय ने लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की भारत की ऐतिहासिक उपलब्धि का उत्सव मनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350744",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350744"
+    }
+  },
+  {
+    "id": "pib-2350743",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने पश्चिम बंगाल के आसनसोल में हुई दुर्घटना में लोगों की मृत्यु पर शोक व्यक्त किया",
+      "hi": "प्रधानमंत्री ने पश्चिम बंगाल के आसनसोल में हुई दुर्घटना में लोगों की मृत्यु पर शोक व्यक्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350743",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350743"
+    }
+  },
+  {
+    "id": "pib-2350742",
+    "date": "2026-12-16",
+    "category": "Economy",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी और यूरोपीय आयोग की अध्यक्ष महामहिम उर्सुला वॉन डेर लेयेन ब्रसेल्स में भारत-यूरोपीय संघ व्यापार गोलमेज सम्मेलन में शामिल हुए",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी और यूरोपीय आयोग की अध्यक्ष महामहिम उर्सुला वॉन डेर लेयेन ब्रसेल्स में भारत-यूरोपीय संघ व्यापार गोलमेज सम्मेलन में शामिल हुए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350742",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350742"
+    }
+  },
+  {
+    "id": "pib-2350741",
+    "date": "2026-12-16",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "सीएसआईआर-सीआरआरआई को ईकोफिक्स (ECOFIX) के लिए राष्ट्रीय परियोजना उत्कृष्टता पुरस्कार 2026 मिला: इस्पात उद्योग के कचरे को देशभर में सड़क मरम्मत के समाधान में बदलने की पहल",
+      "hi": "सीएसआईआर-सीआरआरआई को ईकोफिक्स (ECOFIX) के लिए राष्ट्रीय परियोजना उत्कृष्टता पुरस्कार 2026 मिला: इस्पात उद्योग के कचरे को देशभर में सड़क मरम्मत के समाधान में बदलने की पहल"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350741",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350741"
+    }
+  },
+  {
+    "id": "pib-2350740",
+    "date": "2026-12-16",
+    "category": "Environment",
+    "title": {
+      "en": "केंद्रीय पर्यावरण मंत्री ने भारत द्वारा 50 करोड़ लोगों को गरीबी से बाहर निकालने की उपलब्धि में अधिकारियों व हितधारकों के योगदान की सराहना की",
+      "hi": "केंद्रीय पर्यावरण मंत्री ने भारत द्वारा 50 करोड़ लोगों को गरीबी से बाहर निकालने की उपलब्धि में अधिकारियों व हितधारकों के योगदान की सराहना की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350740",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350740"
+    }
+  },
+  {
+    "id": "pib-2350739",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "वैज्ञानिक एवं औद्योगिक अनुसंधान विभाग (डीएसआईआर) वर्षांत समीक्षा-2026",
+      "hi": "वैज्ञानिक एवं औद्योगिक अनुसंधान विभाग (डीएसआईआर) वर्षांत समीक्षा-2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350739",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350739"
+    }
+  },
+  {
+    "id": "pib-2350737",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री की बेल्जियम साम्राज्य के प्रधानमंत्री के साथ बैठक",
+      "hi": "प्रधानमंत्री की बेल्जियम साम्राज्य के प्रधानमंत्री के साथ बैठक"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350737",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350737"
+    }
+  },
+  {
+    "id": "pib-2350735",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय स्वास्थ्य मंत्री श्री जगत प्रकाश नड्डा ने इंस्टीट्यूट ऑफ मेंटल हेल्थ, किलपॉक, चेन्नई के दौरे के दौरान 'नशा मुक्त भारत' के लिए सरकार की प्रतिबद्धता को दोहराया",
+      "hi": "केंद्रीय स्वास्थ्य मंत्री श्री जगत प्रकाश नड्डा ने इंस्टीट्यूट ऑफ मेंटल हेल्थ, किलपॉक, चेन्नई के दौरे के दौरान 'नशा मुक्त भारत' के लिए सरकार की प्रतिबद्धता को दोहराया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350735",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350735"
+    }
+  },
+  {
+    "id": "pib-2350734",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "लगभग 50 करोड़ नागरिकों के गरीबी से बाहर आने की ऐतिहासिक उपलब्धि का जश्न मनाने के लिए सामाजिक न्याय और अधिकारिता मंत्रालय आयोजित करेगा एक दिवसीय कार्यक्रम",
+      "hi": "लगभग 50 करोड़ नागरिकों के गरीबी से बाहर आने की ऐतिहासिक उपलब्धि का जश्न मनाने के लिए सामाजिक न्याय और अधिकारिता मंत्रालय आयोजित करेगा एक दिवसीय कार्यक्रम"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350734",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350734"
+    }
+  },
+  {
+    "id": "pib-2350733",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय जल शक्ति मंत्री श्री सी.आर. पाटिल ने नई दिल्ली में NWDA सोसाइटी की 40वीं वार्षिक आम बैठक और नदियों को आपस में जोड़ने (इंटरलिंकिंग) के लिए बनी विशेष समिति (SCILR) की 26वीं बैठक की अध्यक्षता की",
+      "hi": "केंद्रीय जल शक्ति मंत्री श्री सी.आर. पाटिल ने नई दिल्ली में NWDA सोसाइटी की 40वीं वार्षिक आम बैठक और नदियों को आपस में जोड़ने (इंटरलिंकिंग) के लिए बनी विशेष समिति (SCILR) की 26वीं बैठक की अध्यक्षता की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350733",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350733"
+    }
+  },
+  {
+    "id": "pib-2350732",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री कार्यालय (पीएमओ) में उच्चस्तरीय बैठक में ईसी की चिनाकुरी नंबर 3 खदान में बचाव एवं राहत कार्यों की समीक्षा की गई",
+      "hi": "प्रधानमंत्री कार्यालय (पीएमओ) में उच्चस्तरीय बैठक में ईसी की चिनाकुरी नंबर 3 खदान में बचाव एवं राहत कार्यों की समीक्षा की गई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350732",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350732"
+    }
+  },
+  {
+    "id": "pib-2350731",
+    "date": "2026-12-16",
+    "category": "National",
+    "title": {
+      "en": "सशक्त उद्यम, समृद्ध भारत: 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की भारत की ऐतिहासिक उपलब्धि का जश्न",
+      "hi": "सशक्त उद्यम, समृद्ध भारत: 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की भारत की ऐतिहासिक उपलब्धि का जश्न"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350731",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350731"
+    }
+  },
+  {
+    "id": "pib-2350730",
+    "date": "2026-12-16",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "प्रधानमंत्री ने यूरोपीय संसद की अध्यक्ष से मुलाकात की",
+      "hi": "प्रधानमंत्री ने यूरोपीय संसद की अध्यक्ष से मुलाकात की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350730",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2350730"
     }
   },
   {
