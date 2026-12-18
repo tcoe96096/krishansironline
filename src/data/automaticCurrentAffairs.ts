@@ -54,6 +54,188 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2351272",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares an article by Union Minister Shri Piyush Goyal highlighting how the India-EU FTA will boost exports, strengthen domestic value chains and create jobs",
+      "hi": "Prime Minister shares an article by Union Minister Shri Piyush Goyal highlighting how the India-EU FTA will boost exports, strengthen domestic value chains and create jobs"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351272",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351272"
+    }
+  },
+  {
+    "id": "pib-2351268",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने इस सप्ताह हुए तीन व्यापार समझौतों से आर्थिक विकास और युवाओं के लिए समृद्ध अवसरों को रेखांकित किया",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने इस सप्ताह हुए तीन व्यापार समझौतों से आर्थिक विकास और युवाओं के लिए समृद्ध अवसरों को रेखांकित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351268",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351268"
+    }
+  },
+  {
+    "id": "pib-2351266",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री श्री मनोहर लाल नई दिल्ली में रॉयल भूटानी दूतावास में भूटान के 119वें राष्ट्रीय दिवस समारोह में शामिल हुए",
+      "hi": "केंद्रीय मंत्री श्री मनोहर लाल नई दिल्ली में रॉयल भूटानी दूतावास में भूटान के 119वें राष्ट्रीय दिवस समारोह में शामिल हुए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351266",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351266"
+    }
+  },
+  {
+    "id": "pib-2351265",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "DRI seizes over 16 kg of amphetamine in Indore; two drug traffickers arrested",
+      "hi": "DRI seizes over 16 kg of amphetamine in Indore; two drug traffickers arrested"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351265",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351265"
+    }
+  },
+  {
+    "id": "pib-2351264",
+    "date": "2026-12-18",
+    "category": "International",
+    "title": {
+      "en": "DRI seizes over 6 kg foreign-origin gold worth Rs. 7.77 crore in Maharashtra; two gold smuggling syndicates busted and five persons arrested",
+      "hi": "DRI seizes over 6 kg foreign-origin gold worth Rs. 7.77 crore in Maharashtra; two gold smuggling syndicates busted and five persons arrested"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351264",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351264"
+    }
+  },
+  {
+    "id": "pib-2351262",
+    "date": "2026-12-18",
+    "category": "Government Schemes",
+    "title": {
+      "en": "विस्तार (VISTAR) योजना",
+      "hi": "विस्तार (VISTAR) योजना"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351262",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351262"
+    }
+  },
+  {
+    "id": "pib-2351261",
+    "date": "2026-12-18",
+    "category": "Government Schemes",
+    "title": {
+      "en": "VISTAR Scheme",
+      "hi": "VISTAR Scheme"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2351261&lang=1&reg=48",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2351261&lang=1&reg=48"
+    }
+  },
+  {
     "id": "pib-2351253",
     "date": "2026-12-18",
     "category": "National",
@@ -184,6 +366,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f0f9ccee832223f5362de5f8",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "India Trains fourth batch of Sri Lankan local govt representatives",
+      "hi": "India Trains fourth batch of Sri Lankan local govt representatives"
+    },
+    "summary": {
+      "en": "Official source excerpt: India has hosted a fourth group of 29 Sri Lankan local government representatives for a 10-day capacity-building programme, held from 1st to 10th December at…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-trains-fourth-batch-of-sri-lankan-local-govt-representatives/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-trains-fourth-batch-of-sri-lankan-local-govt-representatives/"
+    }
+  },
+  {
     "id": "air-en-d2dcd7c13c509ceb59a756d5",
     "date": "2026-12-18",
     "category": "National",
@@ -207,6 +415,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-men-storm-into-semifinals-of-world-squash-team-championships-in-cheongju-south-korea/"
+    }
+  },
+  {
+    "id": "air-en-c933f339fd42595557873078",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "NTA warns UGC-NET candidates against fraudulent offers claiming to sell English examination question paper for Rs 10,000",
+      "hi": "NTA warns UGC-NET candidates against fraudulent offers claiming to sell English examination question paper for Rs 10,000"
+    },
+    "summary": {
+      "en": "Official source excerpt: The National Testing Agency (NTA) has warned UGC-NET candidates against fraudulent offers claiming to sell the English examination question paper for ten thousand rupees.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nta-warns-ugc-net-candidates-against-fraudulent-offers-claiming-to-sell-english-examination-question-paper-for-rs-10000/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nta-warns-ugc-net-candidates-against-fraudulent-offers-claiming-to-sell-english-examination-question-paper-for-rs-10000/"
     }
   },
   {
@@ -285,6 +519,110 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-chairs-meeting-at-delhi-airport-to-review-the-rescue-operations-at-asansol-coal-mine/"
+    }
+  },
+  {
+    "id": "air-en-462187223b99c8890096473e",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "UK PM Andy Burnham announces plans to abolish House of Lords, replace it with an elected Senate of Nations and Regions",
+      "hi": "UK PM Andy Burnham announces plans to abolish House of Lords, replace it with an elected Senate of Nations and Regions"
+    },
+    "summary": {
+      "en": "Official source excerpt: UK Prime Minister Andy Burnham has announced plans to abolish the House of Lords and replace it with an elected Senate of the Nations and…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/uk-pm-andy-burnham-announces-plans-to-abolish-house-of-lords-replace-it-with-an-elected-senate-of-nations-and-regions/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/uk-pm-andy-burnham-announces-plans-to-abolish-house-of-lords-replace-it-with-an-elected-senate-of-nations-and-regions/"
+    }
+  },
+  {
+    "id": "air-en-3bfd719a7c15cf37f7d45a23",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Sri Lanka and Russia agree to deepen cooperation across key sectors",
+      "hi": "Sri Lanka and Russia agree to deepen cooperation across key sectors"
+    },
+    "summary": {
+      "en": "Official source excerpt: Sri Lanka and Russia have agreed to deepen their ties, as Sri Lanka’s Foreign Minister Vijitha Herath held talks with his Russian counterpart Sergey Lavrov…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/sri-lanka-and-russia-agree-to-deepen-cooperation-across-key-sectors/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/sri-lanka-and-russia-agree-to-deepen-cooperation-across-key-sectors/"
+    }
+  },
+  {
+    "id": "air-en-1b3ca204f5f710252a719e3d",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Vice President C P Radhakrishnan to inaugurate Rani Durgavati Mahila Sammelan in New Delhi today",
+      "hi": "Vice President C P Radhakrishnan to inaugurate Rani Durgavati Mahila Sammelan in New Delhi today"
+    },
+    "summary": {
+      "en": "Official source excerpt: Vice President C P Radhakrishnan will inaugurate the Rani Durgavati Mahila Sammelan at Bharat Mandapam in New Delhi today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/vice-president-c-p-radhakrishnan-to-inaugurate-rani-durgavati-mahila-sammelan-in-new-delhi-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/vice-president-c-p-radhakrishnan-to-inaugurate-rani-durgavati-mahila-sammelan-in-new-delhi-today/"
+    }
+  },
+  {
+    "id": "air-en-14f9413d435acf7f238a428c",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "PM Modi meets Ukrainian President Volodymyr Zelenskyy in Brussels",
+      "hi": "PM Modi meets Ukrainian President Volodymyr Zelenskyy in Brussels"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi met Ukrainian President Volodymyr Zelenskyy in Brussels yesterday.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-meets-ukrainian-president-volodymyr-zelenskyy-in-brussels/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-meets-ukrainian-president-volodymyr-zelenskyy-in-brussels/"
     }
   },
   {
@@ -519,6 +857,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64207"
+    }
+  },
+  {
+    "id": "pib-2351269",
+    "date": "2026-12-17",
+    "category": "Education & Science",
+    "title": {
+      "en": "जैव प्रौद्योगिकी विभाग (डीबीटी) – वर्षांत समीक्षा 2026",
+      "hi": "जैव प्रौद्योगिकी विभाग (डीबीटी) – वर्षांत समीक्षा 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351269",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351269"
     }
   },
   {
