@@ -262,6 +262,266 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2351694",
+    "date": "2026-12-18",
+    "category": "Government Schemes",
+    "title": {
+      "en": "IWAI तथा जम्मू और कश्मीर सरकार ने रिवर क्रूज पर्यटन तथा श्रीनगर वाटर मेट्रो परियोजना की प्रगति की समीक्षा की",
+      "hi": "IWAI तथा जम्मू और कश्मीर सरकार ने रिवर क्रूज पर्यटन तथा श्रीनगर वाटर मेट्रो परियोजना की प्रगति की समीक्षा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351694",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351694"
+    }
+  },
+  {
+    "id": "pib-2351693",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "अल्पसंख्यक कार्य मंत्रालय ने पीएमजेवीके की जमीनी निगरानी मजबूत करने के लिए केंद्रीय प्रभारी अधिकारियों के लिए उन्मुखीकरण कार्यक्रम आयोजित किया",
+      "hi": "अल्पसंख्यक कार्य मंत्रालय ने पीएमजेवीके की जमीनी निगरानी मजबूत करने के लिए केंद्रीय प्रभारी अधिकारियों के लिए उन्मुखीकरण कार्यक्रम आयोजित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351693",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351693"
+    }
+  },
+  {
+    "id": "pib-2351690",
+    "date": "2026-12-18",
+    "category": "Culture",
+    "title": {
+      "en": "त्रिपुरा कौशल महोत्सव 2026 में 20,000 से अधिक युवाओं ने पंजीकरण कराया; नियोक्ताओं ने 3,000 से अधिक उम्मीदवारों को चुना",
+      "hi": "त्रिपुरा कौशल महोत्सव 2026 में 20,000 से अधिक युवाओं ने पंजीकरण कराया; नियोक्ताओं ने 3,000 से अधिक उम्मीदवारों को चुना"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351690",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351690"
+    }
+  },
+  {
+    "id": "pib-2351689",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Japan commits Official Development Assistance (ODA) of Rs. 6,624.22 crore to India for Delhi Mass Rapid Transport System Project (Phase 5A) (I)",
+      "hi": "Japan commits Official Development Assistance (ODA) of Rs. 6,624.22 crore to India for Delhi Mass Rapid Transport System Project (Phase 5A) (I)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351689",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351689"
+    }
+  },
+  {
+    "id": "pib-2351684",
+    "date": "2026-12-18",
+    "category": "Government Schemes",
+    "title": {
+      "en": "IndiaAI Mission and IIT Delhi Host Special Address by Dr. Vishal Sikka on “Building Trusted and Purposeful AI for a Billion Entrepreneurs”",
+      "hi": "IndiaAI Mission and IIT Delhi Host Special Address by Dr. Vishal Sikka on “Building Trusted and Purposeful AI for a Billion Entrepreneurs”"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351684",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351684"
+    }
+  },
+  {
+    "id": "pib-2351683",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "DGGI Coimbatore Zonal Unit seizes 115 tons of agricultural grade urea (AGU) in a major crack down on diversion of subsidised urea to cattle feed manufacturers",
+      "hi": "DGGI Coimbatore Zonal Unit seizes 115 tons of agricultural grade urea (AGU) in a major crack down on diversion of subsidised urea to cattle feed manufacturers"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351683",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351683"
+    }
+  },
+  {
+    "id": "pib-2351682",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "DRI seizes nearly 67,000 kg subsidised urea in Mizoram suspected for diversion for unauthorised export to Myanmar",
+      "hi": "DRI seizes nearly 67,000 kg subsidised urea in Mizoram suspected for diversion for unauthorised export to Myanmar"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351682",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351682"
+    }
+  },
+  {
+    "id": "pib-2351670",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "भारत वर्ष 2047 तक गुणवत्ता से कोई समझौता किए बिना ‘विश्व की फार्मेसी’ से वैश्विक औषधि महाशक्ति बनने की दिशा में आगे बढ़े: 75वीं भारतीय फार्मास्युटिकल कांग्रेस में लोक सभा अध्यक्ष",
+      "hi": "भारत वर्ष 2047 तक गुणवत्ता से कोई समझौता किए बिना ‘विश्व की फार्मेसी’ से वैश्विक औषधि महाशक्ति बनने की दिशा में आगे बढ़े: 75वीं भारतीय फार्मास्युटिकल कांग्रेस में लोक सभा अध्यक्ष"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351670",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351670"
+    }
+  },
+  {
+    "id": "pib-2351668",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "INDIA MUST MOVE FROM 'PHARMACY OF THE WORLD' TO GLOBAL PHARMA POWERHOUSE BY 2047 WITH ZERO COMPROMISE ON QUALITY: LOK SABHA SPEAKER",
+      "hi": "INDIA MUST MOVE FROM 'PHARMACY OF THE WORLD' TO GLOBAL PHARMA POWERHOUSE BY 2047 WITH ZERO COMPROMISE ON QUALITY: LOK SABHA SPEAKER"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351668",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351668"
+    }
+  },
+  {
+    "id": "pib-2351665",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय अल्पसंख्यक आयोग ने 'अल्पसंख्यक अधिकार दिवस 2026' मनाया; 'विकसित भारत 2047' में अल्पसंख्यक समुदायों की भूमिका पर प्रकाश डाला",
+      "hi": "राष्ट्रीय अल्पसंख्यक आयोग ने 'अल्पसंख्यक अधिकार दिवस 2026' मनाया; 'विकसित भारत 2047' में अल्पसंख्यक समुदायों की भूमिका पर प्रकाश डाला"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351665",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351665"
+    }
+  },
+  {
     "id": "pib-2351660",
     "date": "2026-12-18",
     "category": "National",
@@ -3056,6 +3316,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-7fb829aa889afdc143763ddc",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "The Minister of State for Defence, Shri Sanjay Seth inaugurates the independent NCC Directorate in Jharkhand on December 18, 2026.",
+      "hi": "The Minister of State for Defence, Shri Sanjay Seth inaugurates the independent NCC Directorate in Jharkhand on December 18, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223563.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223563.JPG"
+    }
+  },
+  {
+    "id": "gallery-4ad06b2e4e0d40920d3c01dc",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Glimpses of ‘Building Trusted and Purposeful AI for a Billion Entrepreneurs’ at IIT Delhi, in Delhi on December 18, 2026.",
+      "hi": "Glimpses of ‘Building Trusted and Purposeful AI for a Billion Entrepreneurs’ at IIT Delhi, in Delhi on December 18, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223565.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223565.JPG"
+    }
+  },
+  {
     "id": "gallery-083d67d2f85490dae71b8ecb",
     "date": "2026-12-18",
     "category": "National",
@@ -3290,6 +3602,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-abb8d3606d78191fbacce1a2",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "India Men’s squash team scripts history with maiden World Championships bronze",
+      "hi": "India Men’s squash team scripts history with maiden World Championships bronze"
+    },
+    "summary": {
+      "en": "Official source excerpt: India’s men’s squash team today scripted history by securing its maiden bronze medal at the World Squash Team Championships 2026.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-mens-squash-team-scripts-history-with-maiden-world-championships-bronze/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-mens-squash-team-scripts-history-with-maiden-world-championships-bronze/"
+    }
+  },
+  {
+    "id": "air-en-a7f0c091ac3e53305c16abbd",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Indian Navy intercepts synthetic drugs worth over ₹500 crore in anti-narcotics operation",
+      "hi": "Indian Navy intercepts synthetic drugs worth over ₹500 crore in anti-narcotics operation"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-navy-intercepts-synthetic-drugs-worth-over-%e2%82%b9500-crore-in-anti-narcotics-operation/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-navy-intercepts-synthetic-drugs-worth-over-%e2%82%b9500-crore-in-anti-narcotics-operation/"
+    }
+  },
+  {
     "id": "air-en-9789a2c71d9118ef6ceb6745",
     "date": "2026-12-18",
     "category": "Appointments & Obituaries",
@@ -3342,6 +3706,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-88c0502f2e3f24190f346ed9",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "CMFRI study estimates ₹360 crore annual loss from juvenile fishing in Keralam",
+      "hi": "CMFRI study estimates ₹360 crore annual loss from juvenile fishing in Keralam"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/cmfri-study-estimates-%e2%82%b9360-crore-annual-loss-from-juvenile-fishing-in-keralam/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/cmfri-study-estimates-%e2%82%b9360-crore-annual-loss-from-juvenile-fishing-in-keralam/"
+    }
+  },
+  {
     "id": "air-en-7f0a398f9bfbe6beb3235ec2",
     "date": "2026-12-18",
     "category": "National",
@@ -3391,6 +3781,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/govt-lists-6-new-bills-including-stricter-anti-doping-law-for-winter-session-of-parliament-beginning-dec-21/"
+    }
+  },
+  {
+    "id": "air-en-5160b2623a358fd13a70bf94",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Union Minister Piyush Goyal describes three landmark FTAs with US, Canada and EU as “hat-trick”; Says deals will provide access to nearly 50% of global economy",
+      "hi": "Union Minister Piyush Goyal describes three landmark FTAs with US, Canada and EU as “hat-trick”; Says deals will provide access to nearly 50% of global economy"
+    },
+    "summary": {
+      "en": "Official source excerpt: Commerce and Industry Minister Piyush Goyal has described the finalisation of three landmark Free Trade Agreements with the United States, Canada and the European Union…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-piyush-goyal-describes-three-landmark-ftas-with-us-canada-and-eu-as-hat-trick-says-deals-will-provide-access-to-nearly-50-of-global-economy/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-piyush-goyal-describes-three-landmark-ftas-with-us-canada-and-eu-as-hat-trick-says-deals-will-provide-access-to-nearly-50-of-global-economy/"
+    }
+  },
+  {
+    "id": "air-en-4cb2d65e6b0955a812ad7efb",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "PM Modi & his Israeli counterpart Gadi Eisenkot reaffirm commitment to further strengthen India-Israel Special Strategic Partnership",
+      "hi": "PM Modi & his Israeli counterpart Gadi Eisenkot reaffirm commitment to further strengthen India-Israel Special Strategic Partnership"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-his-israeli-counterpart-gadi-eisenkot-reaffirm-commitment-to-further-strengthen-india-israel-special-strategic-partnership/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-his-israeli-counterpart-gadi-eisenkot-reaffirm-commitment-to-further-strengthen-india-israel-special-strategic-partnership/"
     }
   },
   {
