@@ -1,6 +1,9 @@
 name: HTET focused preview build (artifact only)
 
 on:
+  push:
+    branches:
+      - "fix/htet-series-auto-published-tests"
   pull_request:
     branches:
       - "main"
