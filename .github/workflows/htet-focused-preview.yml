@@ -1,0 +1,44 @@
+name: HTET focused preview build (artifact only)
+
+on:
+  pull_request:
+    branches:
+      - "main"
+    paths:
+      - "src/App.tsx"
+      - ".github/workflows/htet-focused-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: htet-focused-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build HTET preview artifact without bypassing repository lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build Vite preview
+        run: npm run build
+
+      - name: Upload static preview artifact (no publish)
+        uses: actions/upload-artifact@v4
+        with:
+          name: htet-focused-preview-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
