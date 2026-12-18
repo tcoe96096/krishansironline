@@ -45,7 +45,7 @@ import {
 
 
 const ACTIVE_TEST_SESSION_KEY = 'krishan_sir_active_test_session';
-const isHtetMissionTest = (test: OnlineTest) => test.audienceType==='competitive' && String(test.targetExam||'').toUpperCase()==='HTET' && String(test.chapter||'').startsWith('HTET Mission Success 2026');
+const isHtetMissionTest = (test: OnlineTest) => test.audienceType==='competitive' && String(test.targetExam||'').toUpperCase()==='HTET' && (/HTET Mission Success 2026/i.test(test.title?.en||'') || String(test.title?.hi||'').includes('HTET मिशन सफलता 2026'));
 type CatalogueTest = OnlineTest & { updatedAt?: string; questionCount:number };
 const newestTime = (test: CatalogueTest) => Date.parse(test.updatedAt || '') || 0;
 const EMPTY_TEST: OnlineTest = {
