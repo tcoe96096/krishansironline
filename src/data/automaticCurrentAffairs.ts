@@ -2,6 +2,318 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-acb018644aa72fb419349d97",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Result of Underwriting Auction conducted on December 18, 2026",
+      "hi": "Result of Underwriting Auction conducted on December 18, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: In the underwriting auction conducted on December 18, 2026, for Additional Competitive Underwriting (ACU) of the undernoted Government securities, the Reserve Bank of India has…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64216",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64216"
+    }
+  },
+  {
+    "id": "rbi-en-76c6ce2f685d437b1dba4395",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 17, 2026",
+      "hi": "Money Market Operations as on December 17, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64215",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64215"
+    }
+  },
+  {
+    "id": "pib-2351253",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "ICAR- achieves another Genomic Milestone",
+      "hi": "ICAR- achieves another Genomic Milestone"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351253",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351253"
+    }
+  },
+  {
+    "id": "pib-2351248",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Prime Minister highlights economic growth and vast opportunities for youth from three trade deals concluded this week",
+      "hi": "Prime Minister highlights economic growth and vast opportunities for youth from three trade deals concluded this week"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351248",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351248"
+    }
+  },
+  {
+    "id": "pib-2351247",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Immediately upon return from four nation visit, PM chairs high-level meeting at airport to review ongoing rescue and recovery operations at Chinakuri No. 3 Mine of Eastern Coalfields Limited in Asansol",
+      "hi": "Immediately upon return from four nation visit, PM chairs high-level meeting at airport to review ongoing rescue and recovery operations at Chinakuri No. 3 Mine of Eastern Coalfields Limited in Asansol"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351247",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351247"
+    }
+  },
+  {
+    "id": "pib-2351246",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Shri Manohar Lal attends Bhutan’s 119th National Day celebrations at the Royal Bhutanese Embassy in New Delhi",
+      "hi": "Union Minister Shri Manohar Lal attends Bhutan’s 119th National Day celebrations at the Royal Bhutanese Embassy in New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351246",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351246"
+    }
+  },
+  {
+    "id": "gallery-083d67d2f85490dae71b8ecb",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "PM chairs high level meeting on Asansol Mine tragedy, in New Delhi on December 18, 2026.",
+      "hi": "PM chairs high level meeting on Asansol Mine tragedy, in New Delhi on December 18, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223531.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223531.JPG"
+    }
+  },
+  {
+    "id": "air-en-d2dcd7c13c509ceb59a756d5",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "India men storm into semifinals of World Squash Team Championships in Cheongju, South Korea",
+      "hi": "India men storm into semifinals of World Squash Team Championships in Cheongju, South Korea"
+    },
+    "summary": {
+      "en": "Official source excerpt: India confirmed its first-ever medal at the World Squash Team Championships after the men’s team stormed into the semifinals with a commanding 2-nil victory over…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-men-storm-into-semifinals-of-world-squash-team-championships-in-cheongju-south-korea/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-men-storm-into-semifinals-of-world-squash-team-championships-in-cheongju-south-korea/"
+    }
+  },
+  {
+    "id": "air-en-7f0a398f9bfbe6beb3235ec2",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "MoSJE organises Special Interaction Programme to Celebrate the Historic Achievement of Nearly 50 Crore People Moving Out of Poverty",
+      "hi": "MoSJE organises Special Interaction Programme to Celebrate the Historic Achievement of Nearly 50 Crore People Moving Out of Poverty"
+    },
+    "summary": {
+      "en": "Official source excerpt: Minister of Social Justice and Empowerment Virendra Kumar stated that the achievement of lifting 50 crore people out of poverty is not merely a statistical…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/mosje-organises-special-interaction-programme-to-celebrate-the-historic-achievement-of-nearly-50-crore-people-moving-out-of-poverty/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/mosje-organises-special-interaction-programme-to-celebrate-the-historic-achievement-of-nearly-50-crore-people-moving-out-of-poverty/"
+    }
+  },
+  {
+    "id": "air-en-7053fc97854f10f4acb4add5",
+    "date": "2026-12-18",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Govt lists 6 new bills, including stricter anti-doping law, for Winter Session of Parliament beginning Dec 21",
+      "hi": "Govt lists 6 new bills, including stricter anti-doping law, for Winter Session of Parliament beginning Dec 21"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Government has listed six new bills for consideration and passage during the Winter Session of Parliament, which begins on the 21st of this month.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-lists-6-new-bills-including-stricter-anti-doping-law-for-winter-session-of-parliament-beginning-dec-21/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-lists-6-new-bills-including-stricter-anti-doping-law-for-winter-session-of-parliament-beginning-dec-21/"
+    }
+  },
+  {
+    "id": "air-en-47e9dcd87624ee493ebe9173",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "PM Modi chairs meeting at Delhi airport to review the rescue operations at Asansol coal mine",
+      "hi": "PM Modi chairs meeting at Delhi airport to review the rescue operations at Asansol coal mine"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-chairs-meeting-at-delhi-airport-to-review-the-rescue-operations-at-asansol-coal-mine/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-chairs-meeting-at-delhi-airport-to-review-the-rescue-operations-at-asansol-coal-mine/"
+    }
+  },
+  {
+    "id": "air-en-0e8a28cfb6493a07d3308283",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Indian Navy to induct 2 indigenously built vessels-INS Amini & DSC A22 in Visakhapatnam today",
+      "hi": "Indian Navy to induct 2 indigenously built vessels-INS Amini & DSC A22 in Visakhapatnam today"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Indian Navy will commission two indigenously built vessels, Amini and Diving Support Craft DSC A22, at Visakhapatnam today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-navy-to-induct-two-indigenously-built-vessels-ins-amini-and-dsc-a22-in-visakhapatnam-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-navy-to-induct-two-indigenously-built-vessels-ins-amini-and-dsc-a22-in-visakhapatnam-today/"
+    }
+  },
+  {
     "id": "rbi-en-ec3ba88ea2f0ebe3d1428d1d",
     "date": "2026-12-17",
     "category": "Economy",
@@ -207,6 +519,162 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64207"
+    }
+  },
+  {
+    "id": "pib-2351245",
+    "date": "2026-12-17",
+    "category": "Environment",
+    "title": {
+      "en": "वित्त मंत्रालय के आर्थिक कार्य विभाग ने भारत के जलवायु वित्त वर्गीकरण का फ्रेमवर्क जारी किया",
+      "hi": "वित्त मंत्रालय के आर्थिक कार्य विभाग ने भारत के जलवायु वित्त वर्गीकरण का फ्रेमवर्क जारी किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351245",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351245"
+    }
+  },
+  {
+    "id": "pib-2351244",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "सामाजिक न्याय एवं अधिकारिता मंत्रालय ने गरीबी से बाहर निकलने वाले लगभग 50 करोड़ लोगों की ऐतिहासिक उपलब्धि का प्रदर्शन के लिए विशेष चर्चा कार्यक्रम आयोजित किया",
+      "hi": "सामाजिक न्याय एवं अधिकारिता मंत्रालय ने गरीबी से बाहर निकलने वाले लगभग 50 करोड़ लोगों की ऐतिहासिक उपलब्धि का प्रदर्शन के लिए विशेष चर्चा कार्यक्रम आयोजित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351244",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351244"
+    }
+  },
+  {
+    "id": "pib-2351243",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026: भूमि संसाधन विभाग",
+      "hi": "वर्षांत समीक्षा 2026: भूमि संसाधन विभाग"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351243",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351243"
+    }
+  },
+  {
+    "id": "pib-2351242",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "भारतीय तटरक्षक बल ने दूसरे स्वदेशी प्रदूषण नियंत्रण पोत समुद्र प्रचेत को देश की सेवा में शामिल किया",
+      "hi": "भारतीय तटरक्षक बल ने दूसरे स्वदेशी प्रदूषण नियंत्रण पोत समुद्र प्रचेत को देश की सेवा में शामिल किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351242",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351242"
+    }
+  },
+  {
+    "id": "pib-2351241",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "वायु सेना प्रमुख ने दक्षिणी वायु कमान में आयोजित कमांडरों के सम्मेलन की अध्यक्षता की",
+      "hi": "वायु सेना प्रमुख ने दक्षिणी वायु कमान में आयोजित कमांडरों के सम्मेलन की अध्यक्षता की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351241",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351241"
+    }
+  },
+  {
+    "id": "pib-2351240",
+    "date": "2026-12-17",
+    "category": "National",
+    "title": {
+      "en": "जम्मू और श्रीनगर के बीच तीसरी वंदे भारत ट्रेन की शुरुआत के अवसर पर डॉ. जितेंद्र सिंह ने कहा कि ‘कश्मीर तक ट्रेन’ का प्रधानमंत्री मोदी का विजन दिलों को जोड़ने का प्रतीक है",
+      "hi": "जम्मू और श्रीनगर के बीच तीसरी वंदे भारत ट्रेन की शुरुआत के अवसर पर डॉ. जितेंद्र सिंह ने कहा कि ‘कश्मीर तक ट्रेन’ का प्रधानमंत्री मोदी का विजन दिलों को जोड़ने का प्रतीक है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351240",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351240"
     }
   },
   {
