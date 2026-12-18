@@ -2,6 +2,84 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-ff96d865c8c759b6d3acc218",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Government Stock - Auction Results: Cut-off",
+      "hi": "Government Stock - Auction Results: Cut-off"
+    },
+    "summary": {
+      "en": "Official source excerpt: Cut off Price (₹) / Implicit Yield at cut-off 97.59/7.1378% 99.38/7.7597% III.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64218",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64218"
+    }
+  },
+  {
+    "id": "rbi-en-ed09da3c4081a02c8fe9f22c",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Minutes of the Monetary Policy Committee Meeting, December 2 to 4, 2026",
+      "hi": "Minutes of the Monetary Policy Committee Meeting, December 2 to 4, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: [Under Section 45ZL of the Reserve Bank of India Act, 1934] The sixty fourth meeting of the Monetary Policy Committee (MPC), constituted under Section 45ZB…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220"
+    }
+  },
+  {
+    "id": "rbi-en-ea9750b29cb0b781a0690976",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
+      "hi": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract"
+    },
+    "summary": {
+      "en": "Official source excerpt: Reserve Bank of India - Liabilities and Assets* (₹ Crore) Item 2025 2026 Variation Dec.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64221",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64221"
+    }
+  },
+  {
     "id": "rbi-en-add5e0c7c9a0829fbc00062c",
     "date": "2026-12-18",
     "category": "Economy",
@@ -54,6 +132,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-a935031cf8c50873ad4232da",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Auction of State Government Securities",
+      "hi": "Auction of State Government Securities"
+    },
+    "summary": {
+      "en": "Official source excerpt: The following State Governments have offered to sell stock by way of auction, for an aggregate amount of ₹36,550 Crore (Face Value).",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64223",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64223"
+    }
+  },
+  {
     "id": "rbi-en-76c6ce2f685d437b1dba4395",
     "date": "2026-12-18",
     "category": "Economy",
@@ -77,6 +181,2138 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64215"
+    }
+  },
+  {
+    "id": "rbi-en-71f7c43ad4c7a3edecdb4c95",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Government Stock - Full Auction Results",
+      "hi": "Government Stock - Full Auction Results"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ Crore) Auction Results 6.53% GS 2031 7.71% GS 2066 I.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64219",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64219"
+    }
+  },
+  {
+    "id": "rbi-en-4a377c3961261a7312757613",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Auction of 91-Day, 182-Day and 364-Day Treasury Bills",
+      "hi": "Auction of 91-Day, 182-Day and 364-Day Treasury Bills"
+    },
+    "summary": {
+      "en": "Official source excerpt: Reserve Bank of India announces the auction of Government of India Treasury Bills as per the following details: Sr.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64222",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64222"
+    }
+  },
+  {
+    "id": "rbi-en-36ddd6f8783dfbb68c0b3279",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 21, 2026",
+      "hi": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 21, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Monday, December 21…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64224",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64224"
+    }
+  },
+  {
+    "id": "pib-2351655",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "उपराष्ट्रपति ने उपराष्ट्रपति भवन में आईआईटी मद्रास के छात्रों से बातचीत की",
+      "hi": "उपराष्ट्रपति ने उपराष्ट्रपति भवन में आईआईटी मद्रास के छात्रों से बातचीत की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351655",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351655"
+    }
+  },
+  {
+    "id": "pib-2351650",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Nationwide ‘Nasha Mukt Bharat Quiz’ Records Approximately 24,000 Participants; MoSJE Calls for Greater Public Participation Towards Building a Drug-Free India",
+      "hi": "Nationwide ‘Nasha Mukt Bharat Quiz’ Records Approximately 24,000 Participants; MoSJE Calls for Greater Public Participation Towards Building a Drug-Free India"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351650",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351650"
+    }
+  },
+  {
+    "id": "pib-2351648",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय मानवाधिकार आयोग ने बेंगलुरु में कर्नाटक की दो दिन की खुली सुनवाई और शिविर बैठक का समापन किया",
+      "hi": "राष्ट्रीय मानवाधिकार आयोग ने बेंगलुरु में कर्नाटक की दो दिन की खुली सुनवाई और शिविर बैठक का समापन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351648",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351648"
+    }
+  },
+  {
+    "id": "pib-2351647",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "आर्थिक कठिनाइयों से शैक्षणिक आकांक्षाओं तक",
+      "hi": "आर्थिक कठिनाइयों से शैक्षणिक आकांक्षाओं तक"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351647",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351647"
+    }
+  },
+  {
+    "id": "pib-2351645",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "'रानी दुर्गावती महिला सम्मेलन' ने नई दिल्ली के भारत मंडपम में आयोजित 'इंडिया विमेन ट्रेड फेयर (आईडब्ल्यूटीएफ) 2026' में जनजातीय महिला उद्यमिता का उत्सव मनाया",
+      "hi": "'रानी दुर्गावती महिला सम्मेलन' ने नई दिल्ली के भारत मंडपम में आयोजित 'इंडिया विमेन ट्रेड फेयर (आईडब्ल्यूटीएफ) 2026' में जनजातीय महिला उद्यमिता का उत्सव मनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351645",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351645"
+    }
+  },
+  {
+    "id": "pib-2351641",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "From Small Business to Financial Self-Reliance",
+      "hi": "From Small Business to Financial Self-Reliance"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351641",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351641"
+    }
+  },
+  {
+    "id": "pib-2351634",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "गृह मंत्रालय के राजभाषा विभाग ने आज नई दिल्ली में सभी राज्यों/संघ राज्य क्षेत्रों के साथ राजभाषा संगोष्ठी का आयोजन किया",
+      "hi": "गृह मंत्रालय के राजभाषा विभाग ने आज नई दिल्ली में सभी राज्यों/संघ राज्य क्षेत्रों के साथ राजभाषा संगोष्ठी का आयोजन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351634",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351634"
+    }
+  },
+  {
+    "id": "pib-2351632",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "नई दिल्ली के सेंट्रल कॉटेज इंडस्ट्रीज एम्पोरियम में ‘गांधी शिल्प बाजार’ का उद्घाटन किया गया",
+      "hi": "नई दिल्ली के सेंट्रल कॉटेज इंडस्ट्रीज एम्पोरियम में ‘गांधी शिल्प बाजार’ का उद्घाटन किया गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351632",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351632"
+    }
+  },
+  {
+    "id": "pib-2351631",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "एम्प्लॉयमेंट न्यूज़ ने नई वेबसाइट लॉन्च की, युवाओं को सरकारी नौकरी के अवसरों से जोड़ने के 50 वर्ष पूरे होने का उत्सव मनाया",
+      "hi": "एम्प्लॉयमेंट न्यूज़ ने नई वेबसाइट लॉन्च की, युवाओं को सरकारी नौकरी के अवसरों से जोड़ने के 50 वर्ष पूरे होने का उत्सव मनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351631",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351631"
+    }
+  },
+  {
+    "id": "pib-2351629",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "सीएसआईआर-एनआईएससीपीआर द्वारा डी-स्पेस सॉफ्टवेयर की मूलभूत जानकारी पर कौशल प्रशिक्षण कार्यक्रम का आयोजन",
+      "hi": "सीएसआईआर-एनआईएससीपीआर द्वारा डी-स्पेस सॉफ्टवेयर की मूलभूत जानकारी पर कौशल प्रशिक्षण कार्यक्रम का आयोजन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351629",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351629"
+    }
+  },
+  {
+    "id": "pib-2351628",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "अनुसंधान और साक्ष्य-आधारित चिकित्सा आयुर्वेद की वैश्विक विश्वसनीयता को मज़बूत करने की कुंजी: वैद्य राजेश कोटेचा",
+      "hi": "अनुसंधान और साक्ष्य-आधारित चिकित्सा आयुर्वेद की वैश्विक विश्वसनीयता को मज़बूत करने की कुंजी: वैद्य राजेश कोटेचा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351628",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351628"
+    }
+  },
+  {
+    "id": "pib-2351626",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Vice-President Interacts with Students of IIT Madras at Uprashtrapati Bhavan",
+      "hi": "Vice-President Interacts with Students of IIT Madras at Uprashtrapati Bhavan"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351626",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351626"
+    }
+  },
+  {
+    "id": "pib-2351624",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "IWAI and Jammu & Kashmir Government Review Progress of River Cruise Tourism and Srinagar Water Metro Project",
+      "hi": "IWAI and Jammu & Kashmir Government Review Progress of River Cruise Tourism and Srinagar Water Metro Project"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351624",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351624"
+    }
+  },
+  {
+    "id": "pib-2351622",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "NCC establishes Independent Directorate in Jharkhand",
+      "hi": "NCC establishes Independent Directorate in Jharkhand"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351622",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351622"
+    }
+  },
+  {
+    "id": "pib-2351620",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "A big gift for farmers of Uttar Pradesh and Chhattisgarh: Union Minister Shri Shivraj Singh Chouhan approves procurement of over 3 lakh metric tonnes of pulses and oilseeds at MSP",
+      "hi": "A big gift for farmers of Uttar Pradesh and Chhattisgarh: Union Minister Shri Shivraj Singh Chouhan approves procurement of over 3 lakh metric tonnes of pulses and oilseeds at MSP"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351620",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351620"
+    }
+  },
+  {
+    "id": "pib-2351619",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "आयुष मंत्रालय ने 21 दिसंबर को “सिद्ध दिवस” घोषित किया",
+      "hi": "आयुष मंत्रालय ने 21 दिसंबर को “सिद्ध दिवस” घोषित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351619",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351619"
+    }
+  },
+  {
+    "id": "pib-2351617",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "भारत को वैश्विक पर्यटन एवं सिनेमाई गंतव्य के रूप में बढ़ावा देने के लिए पर्यटन मंत्रालय ने अमेज़न के साथ समझौता ज्ञापन(ओमओयू) पर हस्ताक्षर किया",
+      "hi": "भारत को वैश्विक पर्यटन एवं सिनेमाई गंतव्य के रूप में बढ़ावा देने के लिए पर्यटन मंत्रालय ने अमेज़न के साथ समझौता ज्ञापन(ओमओयू) पर हस्ताक्षर किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351617",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351617"
+    }
+  },
+  {
+    "id": "pib-2351616",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "डीडीडब्ल्यूएस ने ‘सुजल ग्राम संवाद’ के 14वें संस्करण में सामुदायिक स्वामित्व और सतत ग्रामीण जलापूर्ति पर बल दिया",
+      "hi": "डीडीडब्ल्यूएस ने ‘सुजल ग्राम संवाद’ के 14वें संस्करण में सामुदायिक स्वामित्व और सतत ग्रामीण जलापूर्ति पर बल दिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351616",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351616"
+    }
+  },
+  {
+    "id": "pib-2351615",
+    "date": "2026-12-18",
+    "category": "Environment",
+    "title": {
+      "en": "इलेक्ट्रॉन के स्पिन को नियंत्रित करने के लिए कम लागत वाली पर्यावरण-अनुकूल सामग्री ऊर्जा-कुशल इलेक्ट्रॉनिक उपकरणों के विकास को संभव बना सकती है",
+      "hi": "इलेक्ट्रॉन के स्पिन को नियंत्रित करने के लिए कम लागत वाली पर्यावरण-अनुकूल सामग्री ऊर्जा-कुशल इलेक्ट्रॉनिक उपकरणों के विकास को संभव बना सकती है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351615",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351615"
+    }
+  },
+  {
+    "id": "pib-2351613",
+    "date": "2026-12-18",
+    "category": "Culture",
+    "title": {
+      "en": "जवाहरलाल नेहरू उन्नत वैज्ञानिक अनुसंधान केंद्र (जेएनसीएएसआर), बेंगलुरु में 12वें भारत अंतरराष्ट्रीय विज्ञान महोत्सव (आईआईएसएफ 2026) का शुभारंभ कार्यक्रम आयोजित",
+      "hi": "जवाहरलाल नेहरू उन्नत वैज्ञानिक अनुसंधान केंद्र (जेएनसीएएसआर), बेंगलुरु में 12वें भारत अंतरराष्ट्रीय विज्ञान महोत्सव (आईआईएसएफ 2026) का शुभारंभ कार्यक्रम आयोजित"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351613",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351613"
+    }
+  },
+  {
+    "id": "pib-2351610",
+    "date": "2026-12-18",
+    "category": "Government Schemes",
+    "title": {
+      "en": "औषधि विभाग ने मुंबई में चिकित्सा उपकरणों के लिए पीएलआई योजना 2.0 पर उद्योग जागरूकता मंच का आयोजन किया",
+      "hi": "औषधि विभाग ने मुंबई में चिकित्सा उपकरणों के लिए पीएलआई योजना 2.0 पर उद्योग जागरूकता मंच का आयोजन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351610",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351610"
+    }
+  },
+  {
+    "id": "pib-2351607",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने इजरायल के प्रधानमंत्री से बातचीत की",
+      "hi": "प्रधानमंत्री ने इजरायल के प्रधानमंत्री से बातचीत की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351607",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351607"
+    }
+  },
+  {
+    "id": "pib-2351606",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "यूआईडीएआई ने मृत व्यक्तियों के 3 करोड़ से अधिक आधार नंबर निष्क्रिय किए",
+      "hi": "यूआईडीएआई ने मृत व्यक्तियों के 3 करोड़ से अधिक आधार नंबर निष्क्रिय किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351606",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351606"
+    }
+  },
+  {
+    "id": "pib-2351598",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "गरिमा गृह ने 24 वर्षीय ट्रांसजेंडर को पेशेवर ब्यूटीशियन बनने और गरिमापूर्ण जीवन जीने के सपने को साकार करने के लिए सशक्त बनाया",
+      "hi": "गरिमा गृह ने 24 वर्षीय ट्रांसजेंडर को पेशेवर ब्यूटीशियन बनने और गरिमापूर्ण जीवन जीने के सपने को साकार करने के लिए सशक्त बनाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351598",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351598"
+    }
+  },
+  {
+    "id": "pib-2351595",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "NHRC, India concludes its two-day Karnataka Open Hearing and Camp Sitting in Bengaluru",
+      "hi": "NHRC, India concludes its two-day Karnataka Open Hearing and Camp Sitting in Bengaluru"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351595",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351595"
+    }
+  },
+  {
+    "id": "pib-2351593",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Employment News Launches New Website, Marks 50 Years of Connecting Youth with Government Job Opportunities",
+      "hi": "Employment News Launches New Website, Marks 50 Years of Connecting Youth with Government Job Opportunities"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351593",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351593"
+    }
+  },
+  {
+    "id": "pib-2351592",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "National Commission for Minorities Celebrates Minorities Rights Day 2026; Highlights Role of Minority Communities in Viksit Bharat 2047",
+      "hi": "National Commission for Minorities Celebrates Minorities Rights Day 2026; Highlights Role of Minority Communities in Viksit Bharat 2047"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351592",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351592"
+    }
+  },
+  {
+    "id": "pib-2351588",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Minority Affairs holds orientation for Central Prabhari Officers to strengthen ground-level monitoring of PMJVK",
+      "hi": "Ministry of Minority Affairs holds orientation for Central Prabhari Officers to strengthen ground-level monitoring of PMJVK"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351588",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351588"
+    }
+  },
+  {
+    "id": "pib-2351586",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "CSIR-NIScPR Organises Skill Training Programme on Basics of DSpace Software",
+      "hi": "CSIR-NIScPR Organises Skill Training Programme on Basics of DSpace Software"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351586",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351586"
+    }
+  },
+  {
+    "id": "pib-2351584",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Ayush Declares 21st December as Siddha Day",
+      "hi": "Ministry of Ayush Declares 21st December as Siddha Day"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351584",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351584"
+    }
+  },
+  {
+    "id": "pib-2351581",
+    "date": "2026-12-18",
+    "category": "Education & Science",
+    "title": {
+      "en": "Research and Evidence-Based Medicine Key to Strengthening Ayurveda’s Global Credibility: Vaidya Rajesh Kotecha",
+      "hi": "Research and Evidence-Based Medicine Key to Strengthening Ayurveda’s Global Credibility: Vaidya Rajesh Kotecha"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351581",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351581"
+    }
+  },
+  {
+    "id": "pib-2351579",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Tripura Kaushal Mahotsav 2026 Records Over 20,000 Youth Registrations, Employers shortlist more than 5,000 candidates",
+      "hi": "Tripura Kaushal Mahotsav 2026 Records Over 20,000 Youth Registrations, Employers shortlist more than 5,000 candidates"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351579",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351579"
+    }
+  },
+  {
+    "id": "pib-2351574",
+    "date": "2026-12-18",
+    "category": "International",
+    "title": {
+      "en": "केंद्रीय मंत्री श्री हरदीप सिंह पुरी और श्री किंजरापु राम मोहन नायडू ने स्वदेशी रूप से उत्पादित सतत विमानन ईंधन से संचालित भारत की पहली अंतरराष्ट्रीय वाणिज्यिक उड़ान का शुभारंभ किया",
+      "hi": "केंद्रीय मंत्री श्री हरदीप सिंह पुरी और श्री किंजरापु राम मोहन नायडू ने स्वदेशी रूप से उत्पादित सतत विमानन ईंधन से संचालित भारत की पहली अंतरराष्ट्रीय वाणिज्यिक उड़ान का शुभारंभ किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351574",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351574"
+    }
+  },
+  {
+    "id": "pib-2351571",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "‘Gandhi Shilp Bazar’ Inaugurated at Central Cottage Industries Emporium, New Delhi",
+      "hi": "‘Gandhi Shilp Bazar’ Inaugurated at Central Cottage Industries Emporium, New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351571",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351571"
+    }
+  },
+  {
+    "id": "pib-2351560",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Rani Durgavati Mahila Sammelan celebrates Tribal Women Entrepreneurship at India Women Trade Fair 2026, Bharat Mandapam, New Delhi",
+      "hi": "Rani Durgavati Mahila Sammelan celebrates Tribal Women Entrepreneurship at India Women Trade Fair 2026, Bharat Mandapam, New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351560",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351560"
+    }
+  },
+  {
+    "id": "pib-2351558",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "From Financial Constraints to Academic Aspirations",
+      "hi": "From Financial Constraints to Academic Aspirations"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351558",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351558"
+    }
+  },
+  {
+    "id": "pib-2351556",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "केन्‍द्रीय मंत्री डॉ. जितेंद्र सिंह ने कहा सुशासन का अर्थ केवल शिकायतों का निपटारा नहीं, बल्कि नागरिकों की वास्तविक आकांक्षाएं पूरी करना है; कहा, भारत नागरिक-केंद्रित प्रशासन की दिशा में आगे बढ़ रहा है",
+      "hi": "केन्‍द्रीय मंत्री डॉ. जितेंद्र सिंह ने कहा सुशासन का अर्थ केवल शिकायतों का निपटारा नहीं, बल्कि नागरिकों की वास्तविक आकांक्षाएं पूरी करना है; कहा, भारत नागरिक-केंद्रित प्रशासन की दिशा में आगे बढ़ रहा है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351556",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351556"
+    }
+  },
+  {
+    "id": "pib-2351552",
+    "date": "2026-12-18",
+    "category": "International",
+    "title": {
+      "en": "भारत ने स्वदेशी रूप से उत्पादित सतत विमानन ईंधन का उपयोग करके पहली अंतरराष्ट्रीय वाणिज्यिक उड़ान के साथ सतत विमानन के क्षेत्र में महत्वपूर्ण उपलब्धि अर्जित की",
+      "hi": "भारत ने स्वदेशी रूप से उत्पादित सतत विमानन ईंधन का उपयोग करके पहली अंतरराष्ट्रीय वाणिज्यिक उड़ान के साथ सतत विमानन के क्षेत्र में महत्वपूर्ण उपलब्धि अर्जित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351552",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351552"
+    }
+  },
+  {
+    "id": "pib-2351550",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "जनजातीय समुदायों की पारंपरिक उपचार पद्धतियों को सशक्त बनाने की पहल: भुवनेश्वर में जनहित के अंतर्गत जनजातीय पारंपरिक उपचारकों के लिए दूसरा क्षमता निर्माण कार्यक्रम शुरू",
+      "hi": "जनजातीय समुदायों की पारंपरिक उपचार पद्धतियों को सशक्त बनाने की पहल: भुवनेश्वर में जनहित के अंतर्गत जनजातीय पारंपरिक उपचारकों के लिए दूसरा क्षमता निर्माण कार्यक्रम शुरू"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351550",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351550"
+    }
+  },
+  {
+    "id": "pib-2351549",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "PM speaks with Prime Minister of Israel",
+      "hi": "PM speaks with Prime Minister of Israel"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351549",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351549"
+    }
+  },
+  {
+    "id": "pib-2351547",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "भारत की राष्ट्रपति पांडिचेरी विश्वविद्यालय के 31वें दीक्षांत समारोह में शामिल हुईं",
+      "hi": "भारत की राष्ट्रपति पांडिचेरी विश्वविद्यालय के 31वें दीक्षांत समारोह में शामिल हुईं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351547",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351547"
+    }
+  },
+  {
+    "id": "pib-2351546",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "PRESIDENT OF INDIA GRACES 31ST CONVOCATION CEREMONY OF PONDICHERRY UNIVERSITY",
+      "hi": "PRESIDENT OF INDIA GRACES 31ST CONVOCATION CEREMONY OF PONDICHERRY UNIVERSITY"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351546",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351546"
+    }
+  },
+  {
+    "id": "pib-2351540",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Tourism signs MoU with Amazon to promote India as a Global Tourism and Cinematic Destination",
+      "hi": "Ministry of Tourism signs MoU with Amazon to promote India as a Global Tourism and Cinematic Destination"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351540",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351540"
+    }
+  },
+  {
+    "id": "pib-2351537",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "UIDAI Deactivates Over 3 Crore Aadhaar Numbers of Deceased Individuals",
+      "hi": "UIDAI Deactivates Over 3 Crore Aadhaar Numbers of Deceased Individuals"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351537",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351537"
+    }
+  },
+  {
+    "id": "pib-2351535",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "From Social Rejection to Self-Reliance",
+      "hi": "From Social Rejection to Self-Reliance"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351535",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351535"
+    }
+  },
+  {
+    "id": "pib-2351533",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "एंटी-नारकोटिक्स एजेंसियों ने ग्रेटर नोएडा में दो गुप्त लैब का पर्दाफाश किया",
+      "hi": "एंटी-नारकोटिक्स एजेंसियों ने ग्रेटर नोएडा में दो गुप्त लैब का पर्दाफाश किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351533",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351533"
+    }
+  },
+  {
+    "id": "pib-2351532",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Anti-narcotics agencies bust two clandestine laboratories in Greater Noida",
+      "hi": "Anti-narcotics agencies bust two clandestine laboratories in Greater Noida"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351532",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351532"
+    }
+  },
+  {
+    "id": "pib-2351530",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय संचार मंत्री श्री ज्योतिरादित्य एम. सिंधिया ने भूमिपूजन समारोह से पहले ग्वालियर में दूरसंचार विनिर्माण क्षेत्र की तैयारियों की समीक्षा की",
+      "hi": "केंद्रीय संचार मंत्री श्री ज्योतिरादित्य एम. सिंधिया ने भूमिपूजन समारोह से पहले ग्वालियर में दूरसंचार विनिर्माण क्षेत्र की तैयारियों की समीक्षा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351530",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351530"
+    }
+  },
+  {
+    "id": "pib-2351526",
+    "date": "2026-12-18",
+    "category": "Culture",
+    "title": {
+      "en": "भारत की राष्ट्रपति ऑरोविल में ऑरोविल साहित्य महोत्सव के तृतीय संस्‍करण में शामिल हुईं",
+      "hi": "भारत की राष्ट्रपति ऑरोविल में ऑरोविल साहित्य महोत्सव के तृतीय संस्‍करण में शामिल हुईं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351526",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351526"
+    }
+  },
+  {
+    "id": "pib-2351522",
+    "date": "2026-12-18",
+    "category": "Culture",
+    "title": {
+      "en": "PRESIDENT OF INDIA graces the third edition of the Auroville Literature Festival at Auroville",
+      "hi": "PRESIDENT OF INDIA graces the third edition of the Auroville Literature Festival at Auroville"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351522",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351522"
+    }
+  },
+  {
+    "id": "pib-2351504",
+    "date": "2026-12-18",
+    "category": "Important Days",
+    "title": {
+      "en": "केन्द्रीय औद्योगिक सुरक्षा बल (CISF) की कल्याणकारी संस्था ‘संरक्षिका’ (CISF Wives Welfare Association) द्वारा अंतरराष्ट्रीय दिव्यांगजन दिवस के उपलक्ष्य में नई दिल्ली में ‘एक्यम’ समारोह का आयोजन",
+      "hi": "केन्द्रीय औद्योगिक सुरक्षा बल (CISF) की कल्याणकारी संस्था ‘संरक्षिका’ (CISF Wives Welfare Association) द्वारा अंतरराष्ट्रीय दिव्यांगजन दिवस के उपलक्ष्य में नई दिल्ली में ‘एक्यम’ समारोह का आयोजन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351504",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351504"
+    }
+  },
+  {
+    "id": "pib-2351503",
+    "date": "2026-12-18",
+    "category": "International",
+    "title": {
+      "en": "CISF Wives Welfare Association ‘Sanrakshika’ organizes ‘Ekyam’ event in New Delhi to mark International Day of Persons with Disabilities",
+      "hi": "CISF Wives Welfare Association ‘Sanrakshika’ organizes ‘Ekyam’ event in New Delhi to mark International Day of Persons with Disabilities"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351503",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351503"
+    }
+  },
+  {
+    "id": "pib-2351500",
+    "date": "2026-12-18",
+    "category": "International",
+    "title": {
+      "en": "Union Ministers Shri Hardeep Singh Puri and Shri Kinjarapu Ram Mohan Naidu Launch India’s First International Commercial Flight Powered by Indigenously Produced Sustainable Aviation Fuel",
+      "hi": "Union Ministers Shri Hardeep Singh Puri and Shri Kinjarapu Ram Mohan Naidu Launch India’s First International Commercial Flight Powered by Indigenously Produced Sustainable Aviation Fuel"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351500",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351500"
+    }
+  },
+  {
+    "id": "pib-2351494",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "DDWS Organises 14th Edition of Sujal Gram Samvad, Emphasises Community Ownership and Sustainable Rural Water Supply",
+      "hi": "DDWS Organises 14th Edition of Sujal Gram Samvad, Emphasises Community Ownership and Sustainable Rural Water Supply"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351494",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351494"
+    }
+  },
+  {
+    "id": "pib-2351489",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "A Hat-Trick In Economic Diplomacy",
+      "hi": "A Hat-Trick In Economic Diplomacy"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351489",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351489"
+    }
+  },
+  {
+    "id": "pib-2351485",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "उत्तर प्रदेश और छत्तीसगढ़ के किसानों को बड़ा तोहफा: केंद्रीय मंत्री श्री शिवराज सिंह चौहान ने MSP पर 3 लाख मीट्रिक टन से अधिक दाल-तिलहन खरीद को दी मंजूरी",
+      "hi": "उत्तर प्रदेश और छत्तीसगढ़ के किसानों को बड़ा तोहफा: केंद्रीय मंत्री श्री शिवराज सिंह चौहान ने MSP पर 3 लाख मीट्रिक टन से अधिक दाल-तिलहन खरीद को दी मंजूरी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351485",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351485"
+    }
+  },
+  {
+    "id": "pib-2351482",
+    "date": "2026-12-18",
+    "category": "Culture",
+    "title": {
+      "en": "Curtain Raiser for 12th India International Science Festival (IISF 2026) held at JNCASR, Bengaluru",
+      "hi": "Curtain Raiser for 12th India International Science Festival (IISF 2026) held at JNCASR, Bengaluru"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351482",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351482"
+    }
+  },
+  {
+    "id": "pib-2351478",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Low-cost, sustainable material to control the electron spin could enable energy-efficient electronic devices",
+      "hi": "Low-cost, sustainable material to control the electron spin could enable energy-efficient electronic devices"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351478",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351478"
+    }
+  },
+  {
+    "id": "pib-2351476",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Department of Pharmaceuticals Organises Industry Awareness Forum on PLI-MD 2.0 in Mumbai",
+      "hi": "Department of Pharmaceuticals Organises Industry Awareness Forum on PLI-MD 2.0 in Mumbai"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351476",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351476"
+    }
+  },
+  {
+    "id": "pib-2351472",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "सरकारी स्वामित्व वाले भारत के सबसे बड़े वाणिज्यिक डेटा सेंटर का उद्घाटन",
+      "hi": "सरकारी स्वामित्व वाले भारत के सबसे बड़े वाणिज्यिक डेटा सेंटर का उद्घाटन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351472",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351472"
+    }
+  },
+  {
+    "id": "pib-2351462",
+    "date": "2026-12-18",
+    "category": "Government Schemes",
+    "title": {
+      "en": "पीएम सूर्य घर: मुफ्त बिजली योजना: नए आवेदनों पर अभी रोक, नवीन एवं नवीकरणीय ऊर्जा मंत्रालय आवेदकों के लिए जगह बनाने हेतु लंबित आवेदनों के निस्तारण के लिए कदम उठा रहा है",
+      "hi": "पीएम सूर्य घर: मुफ्त बिजली योजना: नए आवेदनों पर अभी रोक, नवीन एवं नवीकरणीय ऊर्जा मंत्रालय आवेदकों के लिए जगह बनाने हेतु लंबित आवेदनों के निस्तारण के लिए कदम उठा रहा है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351462",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351462"
+    }
+  },
+  {
+    "id": "pib-2351442",
+    "date": "2026-12-18",
+    "category": "International",
+    "title": {
+      "en": "India Marks a Major Milestone in Sustainable Aviation with First International Commercial Flight Using Indigenously Produced Sustainable Aviation Fuel",
+      "hi": "India Marks a Major Milestone in Sustainable Aviation with First International Commercial Flight Using Indigenously Produced Sustainable Aviation Fuel"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351442",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351442"
+    }
+  },
+  {
+    "id": "pib-2351434",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "भारी उद्योग मंत्रालय के अपर सचिव ने ऑटोमेटिड इमरजेंसी ब्रेकिंग वैलिडेशन और कनेक्टेड व्हीकल टेलीमैटिक्स पर जीएआरसी संगोष्ठी का उद्घाटन किया",
+      "hi": "भारी उद्योग मंत्रालय के अपर सचिव ने ऑटोमेटिड इमरजेंसी ब्रेकिंग वैलिडेशन और कनेक्टेड व्हीकल टेलीमैटिक्स पर जीएआरसी संगोष्ठी का उद्घाटन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351434",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351434"
+    }
+  },
+  {
+    "id": "pib-2351419",
+    "date": "2026-12-18",
+    "category": "Government Schemes",
+    "title": {
+      "en": "PM Surya Ghar Muft Bijli Yojana: New applications paused, MNRE taking steps to remove stagnant applications to provide space for applicants",
+      "hi": "PM Surya Ghar Muft Bijli Yojana: New applications paused, MNRE taking steps to remove stagnant applications to provide space for applicants"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351419",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351419"
+    }
+  },
+  {
+    "id": "pib-2351418",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Union Minister of Communications Shri Jyotiraditya M. Scindia reviews preparations of Telecom Manufacturing Zone in Gwalior ahead of Bhumi Pujan ceremony",
+      "hi": "Union Minister of Communications Shri Jyotiraditya M. Scindia reviews preparations of Telecom Manufacturing Zone in Gwalior ahead of Bhumi Pujan ceremony"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351418",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351418"
+    }
+  },
+  {
+    "id": "pib-2351416",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Healing Traditions, Stronger Communities: 2nd Capacity Building Programme for Tribal Healers under JANHIT Begins in Bhubaneswar",
+      "hi": "Healing Traditions, Stronger Communities: 2nd Capacity Building Programme for Tribal Healers under JANHIT Begins in Bhubaneswar"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351416",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351416"
+    }
+  },
+  {
+    "id": "pib-2351413",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Good Governance Is Not Just Disposal of Grievances, But Addressing Citizens’ Actual Aspirations; India Moves Towards Citizen-Centric Administration: Dr. Jitendra Singh",
+      "hi": "Good Governance Is Not Just Disposal of Grievances, But Addressing Citizens’ Actual Aspirations; India Moves Towards Citizen-Centric Administration: Dr. Jitendra Singh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351413",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351413"
+    }
+  },
+  {
+    "id": "pib-2351409",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "India’s Largest Single-site, Government-owned Commercial Data Centre Inaugurated",
+      "hi": "India’s Largest Single-site, Government-owned Commercial Data Centre Inaugurated"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351409",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351409"
+    }
+  },
+  {
+    "id": "pib-2351404",
+    "date": "2026-12-18",
+    "category": "Haryana State",
+    "title": {
+      "en": "पीएम-सेतु योजना के तहत 320 करोड़ रुपये के कुरुक्षेत्र आईटीआई क्लस्टर के लिए कौशल विकास और उद्यमि‍यता मंत्रालय, हरियाणा सरकार और जिंदल नवीन अवसर लिमिटेड ने शेयरधारक समझौते पर हस्ताक्षर किए",
+      "hi": "पीएम-सेतु योजना के तहत 320 करोड़ रुपये के कुरुक्षेत्र आईटीआई क्लस्टर के लिए कौशल विकास और उद्यमि‍यता मंत्रालय, हरियाणा सरकार और जिंदल नवीन अवसर लिमिटेड ने शेयरधारक समझौते पर हस्ताक्षर किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351404",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351404"
+    }
+  },
+  {
+    "id": "pib-2351385",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "‘India First’ propels farmers onto the global stage: Union Agriculture Minister Shri Shivraj Singh Chouhan on PM Modi's historic visit",
+      "hi": "‘India First’ propels farmers onto the global stage: Union Agriculture Minister Shri Shivraj Singh Chouhan on PM Modi's historic visit"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351385",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351385"
+    }
+  },
+  {
+    "id": "pib-2351378",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "कोयला मंत्रालय ने चिनाकुरी खदान विस्फोट की जांच के लिए उच्चस्तरीय समिति गठित की",
+      "hi": "कोयला मंत्रालय ने चिनाकुरी खदान विस्फोट की जांच के लिए उच्चस्तरीय समिति गठित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351378",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351378"
+    }
+  },
+  {
+    "id": "pib-2351365",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Additional Secretary, Ministry of Heavy Industries, inaugurates GARC Seminar on Automated Emergency Braking Validation and Connected Vehicle Telematics",
+      "hi": "Additional Secretary, Ministry of Heavy Industries, inaugurates GARC Seminar on Automated Emergency Braking Validation and Connected Vehicle Telematics"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351365",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351365"
+    }
+  },
+  {
+    "id": "pib-2351363",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "उपराष्ट्रपति ने इंडिया वुमेन ट्रेड फेयर 2026 का उद्घाटन किया और रानी दुर्गावती आदिवासी महिला सम्मेलन में भाग लिया",
+      "hi": "उपराष्ट्रपति ने इंडिया वुमेन ट्रेड फेयर 2026 का उद्घाटन किया और रानी दुर्गावती आदिवासी महिला सम्मेलन में भाग लिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351363",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351363"
+    }
+  },
+  {
+    "id": "pib-2351362",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "इंडिया ऑप्टेल लिमिटेड को केंद्रीय सार्वजनिक क्षेत्र उद्यम (सीपीएसई) की अनुसूची ‘बी’ से अनुसूची ‘ए’ श्रेणी में प्रोन्नत किया गया",
+      "hi": "इंडिया ऑप्टेल लिमिटेड को केंद्रीय सार्वजनिक क्षेत्र उद्यम (सीपीएसई) की अनुसूची ‘बी’ से अनुसूची ‘ए’ श्रेणी में प्रोन्नत किया गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351362",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351362"
+    }
+  },
+  {
+    "id": "pib-2351361",
+    "date": "2026-12-18",
+    "category": "Government Schemes",
+    "title": {
+      "en": "पीएम-सेतु योजना के तहत गुजरात के भरूच-अंकलेश्वर आईटीआई समूह के लिए 200 करोड़ रुपये की निवेश योजना को मंजूरी",
+      "hi": "पीएम-सेतु योजना के तहत गुजरात के भरूच-अंकलेश्वर आईटीआई समूह के लिए 200 करोड़ रुपये की निवेश योजना को मंजूरी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351361",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351361"
+    }
+  },
+  {
+    "id": "pib-2351360",
+    "date": "2026-12-18",
+    "category": "Education & Science",
+    "title": {
+      "en": "इलेक्ट्रॉनिकी और सूचना प्रौद्योगिकी मंत्रालय द्वारा साइबर सुरक्षा नवाचार चुनौती 2.0 का शुभारंभ",
+      "hi": "इलेक्ट्रॉनिकी और सूचना प्रौद्योगिकी मंत्रालय द्वारा साइबर सुरक्षा नवाचार चुनौती 2.0 का शुभारंभ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351360",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351360"
+    }
+  },
+  {
+    "id": "pib-2351350",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "Vice-President inaugurates India Women Trade Fair 2026; graces Rani Durgavati Adivasi Mahila Sammelan",
+      "hi": "Vice-President inaugurates India Women Trade Fair 2026; graces Rani Durgavati Adivasi Mahila Sammelan"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351350",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351350"
+    }
+  },
+  {
+    "id": "pib-2351347",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "भारतीय नौसेना और अमेरिकी नौसेना ने पारस्परिक पनडुब्बी बचाव सहायता एवं सहयोग पर समझौता ज्ञापन पर हस्ताक्षर किए",
+      "hi": "भारतीय नौसेना और अमेरिकी नौसेना ने पारस्परिक पनडुब्बी बचाव सहायता एवं सहयोग पर समझौता ज्ञापन पर हस्ताक्षर किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351347",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351347"
+    }
+  },
+  {
+    "id": "pib-2351346",
+    "date": "2026-12-18",
+    "category": "Haryana State",
+    "title": {
+      "en": "MSDE, Government of Haryana and Jindal Naveen Avsar Limited Sign Shareholders’ Agreement for ₹320 Crore Kurukshetra ITI Cluster under PM-SETU",
+      "hi": "MSDE, Government of Haryana and Jindal Naveen Avsar Limited Sign Shareholders’ Agreement for ₹320 Crore Kurukshetra ITI Cluster under PM-SETU"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351346",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351346"
     }
   },
   {
@@ -872,6 +3108,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-d66a21174db699dc0c4a6130",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Pakistan’s poverty rate continued to rise despite 1.764 trillion rupees in welfare spending",
+      "hi": "Pakistan’s poverty rate continued to rise despite 1.764 trillion rupees in welfare spending"
+    },
+    "summary": {
+      "en": "Official source excerpt: Pakistan’s poverty rate has continued to rise despite more than 1.764 trillion Pakistani rupees being spent on social welfare programmes over three years, raising questions…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pakistans-poverty-rate-continued-to-rise-despite-1-764-trillion-rupees-in-welfare-spending/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pakistans-poverty-rate-continued-to-rise-despite-1-764-trillion-rupees-in-welfare-spending/"
+    }
+  },
+  {
     "id": "air-en-d4413c9bc8328f51c60f9589",
     "date": "2026-12-18",
     "category": "National",
@@ -973,6 +3235,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/nta-warns-ugc-net-candidates-against-fraudulent-offers-claiming-to-sell-english-examination-question-paper-for-rs-10000/"
+    }
+  },
+  {
+    "id": "air-en-bafc9bb13318bc4309b0efa4",
+    "date": "2026-12-18",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Supreme Court extends tenure of BCCI office-bearers until further orders",
+      "hi": "Supreme Court extends tenure of BCCI office-bearers until further orders"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Supreme Court has directed that the tenure of BCCI office-bearers, including vice-president Rajiv Shukla, will continue until further orders, even as their terms are…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/supreme-court-extends-tenure-of-bcci-office-bearers-until-further-orders/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/supreme-court-extends-tenure-of-bcci-office-bearers-until-further-orders/"
+    }
+  },
+  {
+    "id": "air-en-9789a2c71d9118ef6ceb6745",
+    "date": "2026-12-18",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "SC Collegium recommends appointment of senior advocate & serving ASG K M Nataraj as judge of apex court",
+      "hi": "SC Collegium recommends appointment of senior advocate & serving ASG K M Nataraj as judge of apex court"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Supreme Court Collegium, headed by Chief Justice Surya Kant, today recommended the appointment of senior advocate and serving Additional Solicitor General (ASG) K M…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/sc-collegium-recommends-appointment-of-senior-advocate-serving-asg-k-m-nataraj-as-judge-of-apex-court/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/sc-collegium-recommends-appointment-of-senior-advocate-serving-asg-k-m-nataraj-as-judge-of-apex-court/"
     }
   },
   {
@@ -1132,6 +3446,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-3f3204c3700ef68e114d83ff",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Indian Navy, US Navy sign MoA on Mutual Submarine Rescue Support & Cooperation",
+      "hi": "Indian Navy, US Navy sign MoA on Mutual Submarine Rescue Support & Cooperation"
+    },
+    "summary": {
+      "en": "Official source excerpt: Indian Navy and the United States Navy have signed a Memorandum of Arrangement on Mutual Submarine Rescue Support and Cooperation, establishing a framework for rescue…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-navy-us-navy-sign-moa-on-mutual-submarine-rescue-support-cooperation/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-navy-us-navy-sign-moa-on-mutual-submarine-rescue-support-cooperation/"
+    }
+  },
+  {
     "id": "air-en-3bfd719a7c15cf37f7d45a23",
     "date": "2026-12-18",
     "category": "National",
@@ -1155,6 +3495,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/sri-lanka-and-russia-agree-to-deepen-cooperation-across-key-sectors/"
+    }
+  },
+  {
+    "id": "air-en-37a50a564bc0fc67678936d2",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Nepal qualify for 2027 Cricket World Cup Qualifier, defeating Namibia in Kathmandu",
+      "hi": "Nepal qualify for 2027 Cricket World Cup Qualifier, defeating Namibia in Kathmandu"
+    },
+    "summary": {
+      "en": "Official source excerpt: Nepal have booked their place in the 2027 ICC Men’s Cricket World Cup Qualifier after winning the World Cup Qualifier Play-off on home soil, defeating…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nepal-qualify-for-2027-cricket-world-cup-qualifier-defeating-namibia-in-kathmandu/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nepal-qualify-for-2027-cricket-world-cup-qualifier-defeating-namibia-in-kathmandu/"
     }
   },
   {
@@ -1233,6 +3599,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-meets-ukrainian-president-volodymyr-zelenskyy-in-brussels/"
+    }
+  },
+  {
+    "id": "air-en-0ffa0aee29c3164dc0f4da03",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Indian Air Force, UAE discuss counter-drone technologies",
+      "hi": "Indian Air Force, UAE discuss counter-drone technologies"
+    },
+    "summary": {
+      "en": "Official source excerpt: A delegation from the Indian Air Force visited the UAE and held an exchange with their UAE counterparts as part of a Subject Matter Expert…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-air-force-uae-discuss-counter-drone-technologies/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-air-force-uae-discuss-counter-drone-technologies/"
     }
   },
   {
@@ -1467,6 +3859,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64207"
+    }
+  },
+  {
+    "id": "pib-2351387",
+    "date": "2026-12-17",
+    "category": "Government Schemes",
+    "title": {
+      "en": "वरिष्ठ नागरिकों के समग्र कल्याण के लिए सामाजिक न्याय एवं अधिकारिता विभाग ने संत निरंकारी मिशन और पतंजलि विश्वविद्यालय/पतंजलि योगपीठ के साथ समझौता ज्ञापनों पर हस्ताक्षर किए",
+      "hi": "वरिष्ठ नागरिकों के समग्र कल्याण के लिए सामाजिक न्याय एवं अधिकारिता विभाग ने संत निरंकारी मिशन और पतंजलि विश्वविद्यालय/पतंजलि योगपीठ के साथ समझौता ज्ञापनों पर हस्ताक्षर किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351387",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351387"
+    }
+  },
+  {
+    "id": "pib-2351345",
+    "date": "2026-12-17",
+    "category": "Economy",
+    "title": {
+      "en": "भारत और यूरोपीय संघ के बीच मुक्त व्यापार समझौते पर हस्ताक्षर",
+      "hi": "भारत और यूरोपीय संघ के बीच मुक्त व्यापार समझौते पर हस्ताक्षर"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351345",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351345"
     }
   },
   {
