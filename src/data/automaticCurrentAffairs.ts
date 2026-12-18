@@ -80,6 +80,240 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2351342",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "भारतीय एजेंसियों ने अज़रबैजान से फरार आरोपियों जाह्नवी मलिक और कुणाल महाजन के प्रत्यर्पण में सफलता हासिल की: गृहमंत्री कार्यालय",
+      "hi": "भारतीय एजेंसियों ने अज़रबैजान से फरार आरोपियों जाह्नवी मलिक और कुणाल महाजन के प्रत्यर्पण में सफलता हासिल की: गृहमंत्री कार्यालय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351342",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351342"
+    }
+  },
+  {
+    "id": "pib-2351340",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Coal Constitutes High-Level Committee to Inquire into Chinakuri Mine Explosion",
+      "hi": "Ministry of Coal Constitutes High-Level Committee to Inquire into Chinakuri Mine Explosion"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351340",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351340"
+    }
+  },
+  {
+    "id": "pib-2351329",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "चार देशों की यात्रा से लौटते ही प्रधानमंत्री ने हवाई अड्डे पर उच्चस्तरीय बैठक कर आसनसोल स्थित ईस्टर्न कोलफील्ड्स लिमिटेड की चिनाकुरी नंबर-3 खदान में जारी बचाव एवं राहत कार्यों की समीक्षा की",
+      "hi": "चार देशों की यात्रा से लौटते ही प्रधानमंत्री ने हवाई अड्डे पर उच्चस्तरीय बैठक कर आसनसोल स्थित ईस्टर्न कोलफील्ड्स लिमिटेड की चिनाकुरी नंबर-3 खदान में जारी बचाव एवं राहत कार्यों की समीक्षा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351329",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351329"
+    }
+  },
+  {
+    "id": "pib-2351327",
+    "date": "2026-12-18",
+    "category": "International",
+    "title": {
+      "en": "राजस्व आसूचना निदेशालय ने महाराष्ट्र में 7.77 करोड़ रुपये मूल्य का 6 कि.ग्रा. से अधिक विदेशी मूल का सोना जब्त किया; सोने की तस्करी करने वाले दो सिंडिकेट का भंडाफोड़, पांच लोग गिरफ्तार",
+      "hi": "राजस्व आसूचना निदेशालय ने महाराष्ट्र में 7.77 करोड़ रुपये मूल्य का 6 कि.ग्रा. से अधिक विदेशी मूल का सोना जब्त किया; सोने की तस्करी करने वाले दो सिंडिकेट का भंडाफोड़, पांच लोग गिरफ्तार"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351327",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351327"
+    }
+  },
+  {
+    "id": "pib-2351326",
+    "date": "2026-12-18",
+    "category": "Education & Science",
+    "title": {
+      "en": "Cyber Security Innovation Challenge (CSIC) 2.0 Launched by Ministry of Electronics and Information Technology (MeitY)",
+      "hi": "Cyber Security Innovation Challenge (CSIC) 2.0 Launched by Ministry of Electronics and Information Technology (MeitY)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351326",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351326"
+    }
+  },
+  {
+    "id": "pib-2351324",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "India Optel Limited Upgraded from Schedule ‘B’ to Schedule ‘A’ Category of CPSE",
+      "hi": "India Optel Limited Upgraded from Schedule ‘B’ to Schedule ‘A’ Category of CPSE"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351324",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351324"
+    }
+  },
+  {
+    "id": "pib-2351320",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "INDIAN NAVY AND UNITED STATES NAVY SIGN MEMORANDUM OF ARRANGEMENT ON MUTUAL SUBMARINE RESCUE SUPPORT AND COOPERATION",
+      "hi": "INDIAN NAVY AND UNITED STATES NAVY SIGN MEMORANDUM OF ARRANGEMENT ON MUTUAL SUBMARINE RESCUE SUPPORT AND COOPERATION"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351320",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351320"
+    }
+  },
+  {
+    "id": "pib-2351317",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "PM-SETU Approves ₹200 Crore Investment Plan for Bharuch–Ankleshwar ITI Cluster in Gujarat",
+      "hi": "PM-SETU Approves ₹200 Crore Investment Plan for Bharuch–Ankleshwar ITI Cluster in Gujarat"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351317",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351317"
+    }
+  },
+  {
+    "id": "pib-2351314",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Indian agencies secure deportation of two fugitives Jahnvi Malik and Kunal Mahajan from Azerbaijan: HMO",
+      "hi": "Indian agencies secure deportation of two fugitives Jahnvi Malik and Kunal Mahajan from Azerbaijan: HMO"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351314",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351314"
+    }
+  },
+  {
     "id": "pib-2351299",
     "date": "2026-12-18",
     "category": "National",
@@ -482,6 +716,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-f0c23105022091e7618d6714",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister of Tribal Affairs, Shri Jual Oram and the Minister of State for Tribal Affairs, Shri Durgadas Uikey at the Rani Durgawati Mahila Sammelan, organised by the FICCI Ladies Organisation (FLO), in New Delhi on December 18, 2026.",
+      "hi": "The Union Minister of Tribal Affairs, Shri Jual Oram and the Minister of State for Tribal Affairs, Shri Durgadas Uikey at the Rani Durgawati Mahila Sammelan, organised by the FICCI Ladies Organisation (FLO), in New Delhi on December 18, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223534.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223534.JPG"
+    }
+  },
+  {
+    "id": "gallery-e4e259a548927c7fee200fb2",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister of Tribal Affairs, Shri Jual Oram addressing the Rani Durgawati Mahila Sammelan, organised by the FICCI Ladies Organisation (FLO), in New Delhi on December 18, 2026.",
+      "hi": "The Union Minister of Tribal Affairs, Shri Jual Oram addressing the Rani Durgawati Mahila Sammelan, organised by the FICCI Ladies Organisation (FLO), in New Delhi on December 18, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223535.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223535.JPG"
+    }
+  },
+  {
+    "id": "gallery-a2235b2dbdfcd17976ebe8f7",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "The Minister of State for Tribal Affairs, Shri Durgadas Uikey addressing the Rani Durgawati Mahila Sammelan, organised by the FICCI Ladies Organisation (FLO), in New Delhi on December 18, 2026.",
+      "hi": "The Minister of State for Tribal Affairs, Shri Durgadas Uikey addressing the Rani Durgawati Mahila Sammelan, organised by the FICCI Ladies Organisation (FLO), in New Delhi on December 18, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223536.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261218223536.JPG"
+    }
+  },
+  {
     "id": "gallery-083d67d2f85490dae71b8ecb",
     "date": "2026-12-18",
     "category": "National",
@@ -531,6 +843,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-trains-fourth-batch-of-sri-lankan-local-govt-representatives/"
+    }
+  },
+  {
+    "id": "air-en-e5717c20183c904ae93873e6",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Jitendra Singh launches Prashasan Gaon Ki Ore Campaign 2026 in New Delhi",
+      "hi": "Union Minister Jitendra Singh launches Prashasan Gaon Ki Ore Campaign 2026 in New Delhi"
+    },
+    "summary": {
+      "en": "Official source excerpt: Minister of State for Personnel, Public Grievances and Pensions, Dr Jitendra Singh, today inaugurated Good Governance Week and launched the Prashasan Gaon Ki Ore Campaign…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-jitendra-singh-launches-prashasan-gaon-ki-ore-campaign-2026-in-new-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-jitendra-singh-launches-prashasan-gaon-ki-ore-campaign-2026-in-new-delhi/"
+    }
+  },
+  {
+    "id": "air-en-d4413c9bc8328f51c60f9589",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "US Congress votes overwhelmingly to override President Trump’s veto of the Epstein Files Transparency Act II",
+      "hi": "US Congress votes overwhelmingly to override President Trump’s veto of the Epstein Files Transparency Act II"
+    },
+    "summary": {
+      "en": "Official source excerpt: The US Congress has voted overwhelmingly to override President Donald Trump’s veto of the Epstein Files Transparency Act II, a bill aimed at forcing the…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-congress-votes-overwhelmingly-to-override-president-trumps-veto-of-the-epstein-files-transparency-act-ii/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-congress-votes-overwhelmingly-to-override-president-trumps-veto-of-the-epstein-files-transparency-act-ii/"
     }
   },
   {
@@ -612,6 +976,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-93b8d8cabf6dee7fcc75c981",
+    "date": "2026-12-18",
+    "category": "International",
+    "title": {
+      "en": "India launches first International Commercial flight powered with indigenous Sustainable Aviation Fuel",
+      "hi": "India launches first International Commercial flight powered with indigenous Sustainable Aviation Fuel"
+    },
+    "summary": {
+      "en": "Official source excerpt: Petroleum and Natural Gas Minister Hardeep Singh Puri and Civil Aviation Minister K Rammohan Naidu today jointly launched country’s first International Commercial flight using indigenously…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-launches-first-international-commercial-flight-powered-with-indigenous-sustainable-aviation-fuel/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-launches-first-international-commercial-flight-powered-with-indigenous-sustainable-aviation-fuel/"
+    }
+  },
+  {
     "id": "air-en-7f0a398f9bfbe6beb3235ec2",
     "date": "2026-12-18",
     "category": "National",
@@ -672,7 +1062,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "PM Modi chairs meeting at Delhi airport to review the rescue operations at Asansol coal mine"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Narendra Modi today chaired a high-level meeting on the ongoing rescue and recovery operations at the Chinakuri No.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
