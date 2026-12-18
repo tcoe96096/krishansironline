@@ -2,6 +2,32 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-add5e0c7c9a0829fbc00062c",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "626 th Meeting of Central Board of the Reserve Bank of India",
+      "hi": "626 th Meeting of Central Board of the Reserve Bank of India"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64217",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64217"
+    }
+  },
+  {
     "id": "rbi-en-acb018644aa72fb419349d97",
     "date": "2026-12-18",
     "category": "Economy",
@@ -51,6 +77,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64215"
+    }
+  },
+  {
+    "id": "pib-2351291",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "'भारत प्रथम' से अन्नदाताओं की वैश्विक उड़ान: पीएम मोदी के ऐतिहासिक दौरे पर बोले केंद्रीय कृषि मंत्री श्री शिवराज सिंह चौहान",
+      "hi": "'भारत प्रथम' से अन्नदाताओं की वैश्विक उड़ान: पीएम मोदी के ऐतिहासिक दौरे पर बोले केंद्रीय कृषि मंत्री श्री शिवराज सिंह चौहान"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351291",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351291"
+    }
+  },
+  {
+    "id": "pib-2351290",
+    "date": "2026-12-18",
+    "category": "Economy",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने केंद्रीय मंत्री श्री पीयूष गोयल के उस लेख को साझा किया जिसमें बताया गया है कि भारत-यूरोपीय संघ मुक्त व्यापार समझौते (एफटीए) से निर्यात को बढ़ावा मिलेगा, घरेलू मूल्य श्रृंखलाएं सुदृढ़ हो...",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने केंद्रीय मंत्री श्री पीयूष गोयल के उस लेख को साझा किया जिसमें बताया गया है कि भारत-यूरोपीय संघ मुक्त व्यापार समझौते (एफटीए) से निर्यात को बढ़ावा मिलेगा, घरेलू मूल्य श्रृंखलाएं सुदृढ़ हो..."
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2351290&lang=2&reg=48",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2351290&lang=2&reg=48"
+    }
+  },
+  {
+    "id": "pib-2351284",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "आईसीएआर ने जीनोमिक अनुसंधान के क्षेत्र में एक और महत्वपूर्ण उपलब्धि हासिल की",
+      "hi": "आईसीएआर ने जीनोमिक अनुसंधान के क्षेत्र में एक और महत्वपूर्ण उपलब्धि हासिल की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351284",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351284"
     }
   },
   {
@@ -869,6 +973,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64207"
+    }
+  },
+  {
+    "id": "pib-2351281",
+    "date": "2026-12-17",
+    "category": "Culture",
+    "title": {
+      "en": "संस्कृति मंत्रालय: वर्ष 2026 की प्रमुख उपलब्धियों की समीक्षा",
+      "hi": "संस्कृति मंत्रालय: वर्ष 2026 की प्रमुख उपलब्धियों की समीक्षा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351281",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351281"
     }
   },
   {
