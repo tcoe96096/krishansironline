@@ -10,7 +10,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "626 th Meeting of Central Board of the Reserve Bank of India"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The 626 th meeting of the Central Board of Directors of Reserve Bank of India was held today in Shillong under the Chairmanship of Shri…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -77,6 +77,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64215"
+    }
+  },
+  {
+    "id": "pib-2351299",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "डीआरआई ने इंदौर में 16 किलोग्राम से अधिक एम्फेटामाइन जब्त किया; मादक पदार्थों की तस्करी में शामिल दो व्यक्ति गिरफ्तार",
+      "hi": "डीआरआई ने इंदौर में 16 किलोग्राम से अधिक एम्फेटामाइन जब्त किया; मादक पदार्थों की तस्करी में शामिल दो व्यक्ति गिरफ्तार"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351299",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351299"
     }
   },
   {
@@ -534,6 +560,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-cad311e68dfc1a6be0b36a4b",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Asansol coal mine blast: Death toll rises to 42, rescue operations underway",
+      "hi": "Asansol coal mine blast: Death toll rises to 42, rescue operations underway"
+    },
+    "summary": {
+      "en": "Official source excerpt: The death toll in the Chinakuri Number Three underground coal mine disaster in West Bengal has risen to 42, with six more bodies found this…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/asansol-coal-mine-blast-death-toll-rises-to-42-rescue-operations-underway/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/asansol-coal-mine-blast-death-toll-rises-to-42-rescue-operations-underway/"
+    }
+  },
+  {
     "id": "air-en-c933f339fd42595557873078",
     "date": "2026-12-18",
     "category": "National",
@@ -664,6 +716,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-461e53fd138ae2706914dd67",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "President Droupadi Murmu calls for greater ethical responsibility in using written word in the age of AI",
+      "hi": "President Droupadi Murmu calls for greater ethical responsibility in using written word in the age of AI"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu has called for greater ethical responsibility in using written word in the age of Artificial Intelligence.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-droupadi-murmu-to-inaugurate-53rd-rashtriya-bal-vigyanik-pradarshini/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-droupadi-murmu-to-inaugurate-53rd-rashtriya-bal-vigyanik-pradarshini/"
+    }
+  },
+  {
     "id": "air-en-3bfd719a7c15cf37f7d45a23",
     "date": "2026-12-18",
     "category": "National",
@@ -687,6 +765,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/sri-lanka-and-russia-agree-to-deepen-cooperation-across-key-sectors/"
+    }
+  },
+  {
+    "id": "air-en-1d09f14e539d60f74ebd3ced",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Special court declares jeweller Mehul Choksi fugitive economic offender under Fugitive Economic Offenders Act",
+      "hi": "Special court declares jeweller Mehul Choksi fugitive economic offender under Fugitive Economic Offenders Act"
+    },
+    "summary": {
+      "en": "Official source excerpt: A special PMLA court in Mumbai today declared jeweller Mehul Choksi a fugitive economic offender under the Fugitive Economic Offenders Act.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/special-court-declares-jeweller-mehul-choksi-fugitive-economic-offender-under-fugitive-economic-offenders-act/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/special-court-declares-jeweller-mehul-choksi-fugitive-economic-offender-under-fugitive-economic-offenders-act/"
     }
   },
   {
