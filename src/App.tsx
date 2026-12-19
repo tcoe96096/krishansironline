@@ -94,7 +94,7 @@ const AffairsLoading=({en}:{en:boolean})=>{
 const HTET_MISSION_ID = 'htet-2026-common-mock-test-01';
 const HTET_MISSION_LINK = '/online-tests/?exam=HTET&testId=' + HTET_MISSION_ID;
 const HTET_SERIES_LINK = '/all-exams/?exam=htet#htet-mission-success';
-type HtetSeriesTest = { id:string; title:{en?:string;hi?:string}; total_marks:number; duration_minutes:number; chapter:string };
+type HtetSeriesTest = { id:string; title:{en?:string;hi?:string}; total_marks:number; duration_minutes:number; chapter:string; created_at?:string };
 const HTET_POSTER_CACHE = 'ksol-htet-mission-poster-v1';
 function readHtetPoster():string|undefined {
  try {const value=localStorage.getItem(HTET_POSTER_CACHE);return isSlideImage(value)?value:undefined;} catch {return undefined;}
@@ -112,7 +112,7 @@ function HtetMissionCard({ en, posterImage, configReady, showTests=false }: {en:
  },[configReady,posterImage]);
  useEffect(()=>{
    let active=true;
-   void Promise.resolve().then(()=>requireSupabase().from('tests').select('id,title,total_marks,duration_minutes,chapter').eq('audience_type','competitive').eq('target_exam','HTET').eq('is_published',true).like('chapter','HTET Mission Success 2026%').order('chapter',{ascending:true})).then(({data,error})=>{if(active){setSeriesTests(!error&&Array.isArray(data)?data as HtetSeriesTest[]:[]);setLoaded(!error);}}).catch(()=>{if(active)setLoaded(false);});
+   void Promise.resolve().then(()=>requireSupabase().from('tests').select('id,title,total_marks,duration_minutes,chapter,created_at').eq('audience_type','competitive').eq('target_exam','HTET').eq('is_published',true).order('created_at',{ascending:true})).then(({data,error})=>{if(active){const publishedRows=!error&&Array.isArray(data)?data as HtetSeriesTest[]:[];const missionRows=publishedRows.filter(test=>/HTET Mission Success 2026/i.test(test.title?.en||'')||(test.title?.hi||'').includes('HTET मिशन सफलता 2026'));setSeriesTests(missionRows);setLoaded(!error);}}).catch(()=>{if(active)setLoaded(false);});
    void import('qrcode').then(m=>m.default.toDataURL('https://krishansir.online'+HTET_SERIES_LINK,{width:180,margin:4,errorCorrectionLevel:'M'})).then(value=>{if(active)setQr(value);}).catch(()=>{});
    return()=>{active=false;};
  },[]);
