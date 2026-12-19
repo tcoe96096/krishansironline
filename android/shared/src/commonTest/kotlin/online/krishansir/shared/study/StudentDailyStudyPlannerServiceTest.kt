@@ -40,14 +40,21 @@ class StudentDailyStudyPlannerServiceTest {
     }
 
     @Test fun insertSavesValidatedOwnPlan()=runTest {
+        var observedMethod:HttpMethod?=null
+        var observedPath:String?=null
+        var observedPrefer:String?=null
         val api=StudentDailyStudyPlannerService(config,session(),MockEngine { request ->
-            assertEquals(HttpMethod.Post,request.method)
-            assertEquals("/rest/v1/student_daily_study_plans",request.url.encodedPath)
-            assertEquals("return=representation",request.headers["Prefer"])
+            observedMethod=request.method
+            observedPath=request.url.encodedPath
+            observedPrefer=request.headers[HttpHeaders.Prefer]
             respond("""[{"student_id":"$owner","study_date":"2026-12-19","goal_minutes":90,"completed_minutes":30,"completed_tasks":["material","review"],"revision":"$revision"}]""",HttpStatusCode.Created)
         },nowEpochSeconds={1797618600L})
         try {
-            val saved=assertIs<DailyStudyPlanSave.Saved>(api.save(null,90,30,setOf("material","review")))
+            val result=api.save(null,90,30,setOf("material","review"))
+            assertEquals(HttpMethod.Post,observedMethod,"Planner must insert a new row with POST")
+            assertEquals("/rest/v1/student_daily_study_plans",observedPath,"Planner endpoint")
+            assertEquals("return=representation",observedPrefer,"Save must request the returned row")
+            val saved=assertIs<DailyStudyPlanSave.Saved>(result)
             assertEquals(90,saved.plan.goalMinutes)
             assertEquals(setOf("material","review"),saved.plan.completedTasks)
         } finally { api.close() }
