@@ -49,6 +49,10 @@ private fun PlannerForOwner(
     owner:String
 ) {
     val scope=rememberCoroutineScope()
+    val plannerUnavailableMessage = ksolText("Planner unavailable. Refresh to retry.","योजना उपलब्ध नहीं है। पुनः प्रयास करें।")
+    val planSavedMessage = ksolText("Plan saved securely.","योजना सुरक्षित हो गई।")
+    val planConflictMessage = ksolText("This plan changed elsewhere. Refresh before saving again.", "यह योजना किसी अन्य जगह बदली गई है। दोबारा सेव करने से पहले रिफ्रेश करें।")
+    val planUnconfirmedMessage = ksolText("Save was not confirmed. Refresh before retrying.", "सेव की पुष्टि नहीं हुई। पुनः प्रयास करने से पहले रिफ्रेश करें।")
     var snapshot by remember(owner){mutableStateOf<DailyStudyPlanSnapshot?>(null)}
     var goal by remember(owner){mutableIntStateOf(60)}
     var completed by remember(owner){mutableIntStateOf(0)}
@@ -75,7 +79,7 @@ private fun PlannerForOwner(
             goal=today?.goalMinutes?:60
             completed=today?.completedMinutes?:0
             tasks=today?.completedTasks?:emptySet()
-            notice=if(loaded==null)ksolText("Planner unavailable. Refresh to retry.","योजना उपलब्ध नहीं है। पुनः प्रयास करें।") else ""
+            notice=if(loaded==null)plannerUnavailableMessage else ""
             isError=loaded==null
         }
         busy=false
@@ -134,17 +138,15 @@ private fun PlannerForOwner(
                                     val history=(listOf(result.plan)+old.recentDays.filter{it.studyDate!=result.plan.studyDate}).take(7)
                                     snapshot=old.copy(today=result.plan,recentDays=history)
                                 }
-                                notice=ksolText("Plan saved securely.","योजना सुरक्षित हो गई।")
+                                notice=planSavedMessage
                                 isError=false
                             }
                             DailyStudyPlanSave.Conflict -> {
-                                notice=ksolText("This plan changed elsewhere. Refresh before saving again.",
-                                    "यह योजना किसी अन्य जगह बदली गई है। दोबारा सेव करने से पहले रिफ्रेश करें।")
+                                notice=planConflictMessage
                                 isError=true
                             }
                             else -> {
-                                notice=ksolText("Save was not confirmed. Refresh before retrying.",
-                                    "सेव की पुष्टि नहीं हुई। पुनः प्रयास करने से पहले रिफ्रेश करें।")
+                                notice=planUnconfirmedMessage
                                 isError=true
                             }
                         }
