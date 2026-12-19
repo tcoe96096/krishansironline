@@ -99,7 +99,9 @@ import online.krishansir.shared.study.LocalBookmarks
 import online.krishansir.shared.study.StudentBookmarks
 import online.krishansir.shared.study.FlashcardService
 import online.krishansir.shared.study.NativeFlashcards
-import online.krishansir.shared.study.MistakeNotebookService
+import online.krishansir.shared.study.MistakeNotebook
+import online.krishansir.shared.study.StudentDailyStudyPlannerService
+import online.krishansir.shared.dashboard.StudentDailyStudyPlannerService
 import online.krishansir.shared.study.MistakeNotebook
 
 /** Local non-account preferences only; no tokens or learner data. */
@@ -299,6 +301,9 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
     val supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = remember(pilotConfig) {
         pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentSupportClient(config, session) } }
     }
+    val studyPlannerFactory: ((VerifiedStudentSession) -> StudentDailyStudyPlannerService)? = remember(pilotConfig) {
+        pilotConfig?.let { config -> { session: VerifiedStudentSession -> StudentDailyStudyPlannerService(config, session) } }
+    }
     val readingProgress = remember(pilotConfig, pilotStudent) {
         if(pilotConfig != null && pilotStudent != null) ReadingProgressService(pilotConfig, pilotStudent) else null
     }
@@ -342,7 +347,8 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         }
     }
     Box(Modifier.fillMaxSize().onGloballyPositioned { firstLayout = true }) {
-        KsolContent(onExternalBack, backRequest, studyExportStore = studyExportStore, appearanceStore = appearanceStore, lessonStorage = lessonStorage, studentSession = pilotStudent, studentBrowser = browser, activity = activity, flashcards = flashcards, mistakes = mistakes, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
+        KsolContent(onExternalBack, backRequest, studyExportStore = studyExportStore, appearanceStore = appearanceStore, lessonStorage = lessonStorage, studentSession = pilotStudent, studentBrowser = browser, activity = activity, flashcards = flashcards, mistakes = mistakes, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, studyPlannerFactory = studyPlannerFactory,
+            supportReceiptsEnabled = PublicHomeConfig.supportReceiptsEnabled, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
     }
 }
 
@@ -358,7 +364,10 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null,
     examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null,
     allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, androidUpdateForeground: Boolean = true,
-    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null, mistakes: MistakeNotebookService? = null, flashcards: FlashcardService? = null, activity: StudyActivityService? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null, studyExportStore: StudyExportHistoryStore? = null) {
+    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null,
+    studyPlannerFactory: ((VerifiedStudentSession) -> StudentDailyStudyPlannerService)? = null,
+    supportReceiptsEnabled:Boolean = false,
+    readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null, mistakes: MistakeNotebookService? = null, flashcards: FlashcardService? = null, activity: StudyActivityService? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null, studyExportStore: StudyExportHistoryStore? = null) {
     val exportHistory = remember(studyExportStore) { StudyExportHistory(studyExportStore) }
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     val initialAppearance = remember(appearanceStore) {
@@ -881,6 +890,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                             "performance" -> {
                                                 StudentPerformanceDashboard(studentSession,resultsFactory) { navigate(Destination.RESULTS) }
                                             }
+                                            "planner" -> StudentDailyStudyPlanner(studentSession,studyPlannerFactory)
                                             "account" -> {
                                                 StudentProfilePanel(studentSession,profileFactory,openClass={level->navigate(Destination.STUDY);studyClass=level},openSupport={navigate(Destination.SUPPORT)})
                                                 OutlinedButton(onClick={navigate(Destination.SETTINGS)},modifier=Modifier.fillMaxWidth()){
@@ -914,7 +924,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     OfficialBookDirectory { level -> navigate(Destination.STUDY); studyClass = level }
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
                                     if (page == Destination.ABOUT) NativeInstitutionalInformation(openSupport={navigate(Destination.SUPPORT)})
-                                    else NativeSupportCenter(studentSession, supportFactory) { requestStudentLogin() }
+                                    else NativeSupportCenter(studentSession, supportFactory, { requestStudentLogin() }, supportReceiptsEnabled)
                                 } else if (page == Destination.STUDY) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         OutlinedButton(onClick = { navigate(Destination.CLASSES) }) { Text("Classes 6–12") }

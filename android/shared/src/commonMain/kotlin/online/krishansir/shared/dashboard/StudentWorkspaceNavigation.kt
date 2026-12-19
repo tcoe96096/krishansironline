@@ -17,6 +17,7 @@ internal fun StudentWorkspaceNavigation(selected:String,onSelect:(String)->Unit)
         "revision" to ksolText("Revision","रिवीजन"),
         "saved" to ksolText("Saved","सुरक्षित"),
         "performance" to ksolText("Results","प्रदर्शन"),
+        "planner" to ksolText("Planner","योजना"),
         "account" to ksolText("Account","खाता")
     )
     Surface(modifier=Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.medium,

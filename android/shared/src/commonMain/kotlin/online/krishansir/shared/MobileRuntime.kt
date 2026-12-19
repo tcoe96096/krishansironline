@@ -15,6 +15,8 @@ import online.krishansir.shared.study.StudyPageClient
 import online.krishansir.shared.exam.ExamDraftClient
 import online.krishansir.shared.results.*
 import online.krishansir.shared.notifications.*
+import online.krishansir.shared.study.StudentDailyStudyPlannerService
+import online.krishansir.shared.support.StudentSupportClient
 
 /** Explicit integration entry for an approved isolated test environment.
  * Never call from the shipping default entry without a separate release decision.
@@ -67,6 +69,14 @@ internal class MobileRuntime(
         check(!session.isExpired())
         StudentNotificationClient(config,engine(),session)
     }
+    val studyPlanner: (VerifiedStudentSession) -> StudentDailyStudyPlannerService = { session ->
+        check(!session.isExpired())
+        StudentDailyStudyPlannerService(config,session,engine())
+    }
+    val support: (VerifiedStudentSession) -> StudentSupportClient = { session ->
+        check(!session.isExpired())
+        StudentSupportClient(config,session,engine())
+    }
     /** Protected adapters are disposed by their respective screens.
      * The owner must sign out before closing or replacing the runtime.
      */
@@ -117,6 +127,9 @@ internal fun ConfiguredKsolApp(
             pdfRenderer = renderer,
             pdfExporter = exporter,
             notificationsFactory = runtime.notifications,
+            studyPlannerFactory = runtime.studyPlanner,
+            supportFactory = runtime.support,
+            supportReceiptsEnabled = PublicHomeConfig.supportReceiptsEnabled,
             pushStore = pushStore,
             currentAffairs = runtime.news)
     }

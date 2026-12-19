@@ -16,7 +16,7 @@ import online.krishansir.shared.auth.VerifiedStudentSession
 
 @Composable
 internal fun NativeSupportCenter(controller: StudentSessionController?,
-    factory: ((VerifiedStudentSession) -> StudentSupportClient)?, login: () -> Unit) {
+    factory: ((VerifiedStudentSession) -> StudentSupportClient)?, login: () -> Unit, supportReceiptsEnabled:Boolean=false) {
     val languageState = LocalKsolLanguage.current
     val hindi = languageState.value == "hi"
     fun tr(en: String, hi: String) = if(hindi) hi else en
@@ -38,7 +38,7 @@ internal fun NativeSupportCenter(controller: StudentSessionController?,
         }
         val currentOwner = owner
         if(state == StudentSessionState.SignedIn && currentOwner != null) {
-            key(currentOwner) { TicketWorkspace(controller,factory,currentOwner,hindi) }
+            key(currentOwner) { TicketWorkspace(controller,factory,currentOwner,hindi,supportReceiptsEnabled) }
         } else {
             Text(tr("Sign in to submit and track your own requests.","अपना सहायता अनुरोध दर्ज करने और उसकी स्थिति देखने के लिए लॉगिन करें।"))
             Button(onClick = login) { Text(tr("Student login","विद्यार्थी लॉगिन")) }
@@ -57,7 +57,7 @@ internal fun NativeSupportCenter(controller: StudentSessionController?,
 
 @Composable
 private fun TicketWorkspace(controller: StudentSessionController, factory: (VerifiedStudentSession) -> StudentSupportClient,
-    owner: String, hindi: Boolean) {
+    owner: String, hindi: Boolean, supportReceiptsEnabled:Boolean) {
     fun tr(en: String, hi: String) = if(hindi) hi else en
     fun categoryLabel(value: String) = when(value) {
         "academic" -> tr("Academic","शैक्षणिक")
@@ -83,6 +83,7 @@ private fun TicketWorkspace(controller: StudentSessionController, factory: (Veri
     var submitting by remember { mutableStateOf(false) }
     var reference by remember { mutableStateOf<String?>(null) }
     var uncertain by remember { mutableStateOf(false) }
+    var openConversation by remember(owner) { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     suspend fun <T> withApi(block: suspend (StudentSupportClient)->T): T? {
         val current = controller.verifiedSession()?.takeIf { it.userId == owner && !it.isExpired() } ?: return null
@@ -156,12 +157,112 @@ private fun TicketWorkspace(controller: StudentSessionController, factory: (Veri
                         Text(item.updatedAt,style = MaterialTheme.typography.labelSmall)
                     }
                     Text(tr("Reference: ","संदर्भ: ")+item.id,style = MaterialTheme.typography.labelSmall)
+                    TextButton(onClick={openConversation=if(openConversation==item.id)null else item.id}) {
+                        Text(if(openConversation==item.id)tr("Hide conversation","बातचीत छिपाएँ")else tr("Open conversation","बातचीत खोलें"))
+                    }
+                    if(openConversation==item.id) TicketConversation(controller,factory,owner,item,hindi,supportReceiptsEnabled)
                 }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(enabled = offset > 0 && !submitting,onClick = { offset -= 20 }) { Text(tr("Previous","पिछला")) }
             TextButton(enabled = rows.size == 20 && offset < 10000 && !submitting,onClick = { offset += 20 }) { Text(tr("Next","अगला")) }
+        }
+    }
+}
+
+
+@Composable
+private fun TicketConversation(
+    controller:StudentSessionController,
+    factory:(VerifiedStudentSession)->StudentSupportClient,
+    owner:String,
+    ticket:SupportTicket,
+    hindi:Boolean,
+    supportReceiptsEnabled:Boolean
+) {
+    fun tr(en:String,hi:String)=if(hindi)hi else en
+    val scope=rememberCoroutineScope()
+    var rows by remember(ticket.id,owner){mutableStateOf<List<SupportTicketMessage>?>(null)}
+    var body by remember(ticket.id,owner){mutableStateOf("")}
+    var busy by remember(ticket.id,owner){mutableStateOf(false)}
+    var refresh by remember(ticket.id,owner){mutableIntStateOf(0)}
+    var error by remember(ticket.id,owner){mutableStateOf("")}
+    suspend fun <T> withApi(block:suspend (StudentSupportClient)->T):T? {
+        val session=controller.verifiedSession()?.takeIf{it.userId==owner&&!it.isExpired()}?:return null
+        val api=factory(session)
+        return try{block(api)}finally{api.close()}
+    }
+    LaunchedEffect(ticket.id,owner,refresh) {
+        busy=true;error=""
+        val loaded=withApi{it.messages(ticket.id)}
+        if(loaded==null) {
+            rows=null
+            error=tr("Conversation unavailable. Refresh to retry.","बातचीत उपलब्ध नहीं है। पुनः प्रयास करें।")
+        } else {
+            rows=loaded
+            if(supportReceiptsEnabled) {
+                val unread=loaded.filter{it.senderId!=owner}.map{it.id}
+                if(unread.isNotEmpty()) {
+                    val marked=withApi{it.markRead(ticket.id,unread)}==true
+                    if(!marked) error=tr("Messages loaded, but read status was not confirmed.","संदेश लोड हुए, लेकिन पढ़ने की पुष्टि नहीं हुई।")
+                }
+            }
+        }
+        busy=false
+    }
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(10.dp),verticalArrangement=Arrangement.spacedBy(7.dp)) {
+            Text(tr("Conversation","बातचीत"),style=MaterialTheme.typography.titleMedium)
+            Text(tr("Original request","मूल अनुरोध")+": "+ticket.message,style=MaterialTheme.typography.bodySmall)
+            if(busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if(error.isNotBlank()) Text(error,color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)
+            val messages=rows
+            if(!busy&&messages!=null) {
+                if(messages.isEmpty()) Text(tr("No follow-up messages yet.","अभी कोई जवाबी संदेश नहीं है।"))
+                messages.forEach { message ->
+                    Surface(
+                        shape=MaterialTheme.shapes.medium,
+                        color=if(message.senderId==owner)MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+                        modifier=Modifier.fillMaxWidth()
+                    ) {
+                        Column(Modifier.padding(9.dp),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                            Text(if(message.senderId==owner)tr("You","आप")else tr("Support team","सहायता टीम"),
+                                style=MaterialTheme.typography.labelMedium)
+                            Text(message.body,style=MaterialTheme.typography.bodyMedium)
+                            Text(message.createdAt,style=MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                }
+            }
+            TextButton(onClick={refresh++},enabled=!busy){Text(tr("Refresh conversation","बातचीत रिफ्रेश करें"))}
+            if(ticket.status!="resolved") {
+                OutlinedTextField(
+                    value=body,onValueChange={body=it.take(2000)},
+                    modifier=Modifier.fillMaxWidth(),minLines=2,maxLines=5,
+                    label={Text(tr("Write a follow-up","जवाबी संदेश लिखें"))},
+                    enabled=!busy
+                )
+                Button(onClick={
+                    val outgoing=body.trim()
+                    if(outgoing.isNotEmpty()) {
+                        busy=true;error=""
+                        scope.launch {
+                            val saved=withApi{it.sendMessage(ticket.id,outgoing)}
+                            if(saved!=null) {
+                                body=""
+                                rows=(rows.orEmpty()+saved)
+                            } else {
+                                error=tr("Message not confirmed. Refresh before retrying.","संदेश की पुष्टि नहीं हुई। दोबारा भेजने से पहले रिफ्रेश करें।")
+                            }
+                            busy=false
+                        }
+                    }
+                },enabled=!busy&&body.trim().isNotEmpty(),modifier=Modifier.fillMaxWidth()) {
+                    Text(if(busy)tr("Sending…","भेज रहे हैं…")else tr("Send message","संदेश भेजें"))
+                }
+            } else Text(tr("This ticket is resolved. Follow-up messages are closed.","यह टिकट हल हो चुका है। नए संदेश बंद हैं।"),
+                style=MaterialTheme.typography.bodySmall)
         }
     }
 }

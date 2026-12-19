@@ -11,6 +11,8 @@ internal object PublicHomeConfig {
     const val studentPilot = false
     const val resultPilot = false
     const val noticePilot = false
+    // Receipt writes remain disabled until the owner-scoped Production RLS migration is applied.
+    const val supportReceiptsEnabled = false
     // Keep off until authenticated native snapshot/start RPCs and server expiry are verified.
     const val officialExamResume = false
     const val officialExamStart = false
