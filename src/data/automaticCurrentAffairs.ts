@@ -28,6 +28,266 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2351999",
+    "date": "2026-12-19",
+    "category": "Culture",
+    "title": {
+      "en": "IHM Lucknow organises event to promote the culinary heritage of Varanasi",
+      "hi": "IHM Lucknow organises event to promote the culinary heritage of Varanasi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351999",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351999"
+    }
+  },
+  {
+    "id": "pib-2351987",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "वैज्ञानिक प्रगति और नैतिक उत्तरदायित्व को साथ-साथ आगे बढ़ना चाहिए: लोक सभा अध्यक्ष",
+      "hi": "वैज्ञानिक प्रगति और नैतिक उत्तरदायित्व को साथ-साथ आगे बढ़ना चाहिए: लोक सभा अध्यक्ष"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351987",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351987"
+    }
+  },
+  {
+    "id": "pib-2351986",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "SCIENTIFIC PROGRESS AND ETHICAL RESPONSIBILITY SHOULD ADVANCE TOGETHER: LOK SABHA SPEAKER",
+      "hi": "SCIENTIFIC PROGRESS AND ETHICAL RESPONSIBILITY SHOULD ADVANCE TOGETHER: LOK SABHA SPEAKER"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351986",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351986"
+    }
+  },
+  {
+    "id": "pib-2351982",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Progress of Financial Inclusion Saturation Campaign - 21st October 2026 to 15th January 2027",
+      "hi": "Progress of Financial Inclusion Saturation Campaign - 21st October 2026 to 15th January 2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351982",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351982"
+    }
+  },
+  {
+    "id": "pib-2351980",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "ग्रामीण विकास में एआई के उपयोग पर राष्ट्रीय कार्यशाला 2.0",
+      "hi": "ग्रामीण विकास में एआई के उपयोग पर राष्ट्रीय कार्यशाला 2.0"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351980",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351980"
+    }
+  },
+  {
+    "id": "pib-2351979",
+    "date": "2026-12-19",
+    "category": "Sports",
+    "title": {
+      "en": "राष्ट्रीय औषधीय शिक्षा एवं अनुसंधान संस्थान (नाइपर) हाजीपुर में 8वां वार्षिक दीक्षांत समारोह आयोजित किया गया 70 छात्रों को डिग्रियां प्रदान की गईं, चार को स्वर्ण पदक मिले",
+      "hi": "राष्ट्रीय औषधीय शिक्षा एवं अनुसंधान संस्थान (नाइपर) हाजीपुर में 8वां वार्षिक दीक्षांत समारोह आयोजित किया गया 70 छात्रों को डिग्रियां प्रदान की गईं, चार को स्वर्ण पदक मिले"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351979",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351979"
+    }
+  },
+  {
+    "id": "pib-2351978",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "सोशल मीडिया और गेमिंग प्लेटफॉर्म के लिए बच्चों की सुरक्षा से जुड़े दिशा-निर्देशों के मसौदे पर आम लोगों से सुझाव आमंत्रित",
+      "hi": "सोशल मीडिया और गेमिंग प्लेटफॉर्म के लिए बच्चों की सुरक्षा से जुड़े दिशा-निर्देशों के मसौदे पर आम लोगों से सुझाव आमंत्रित"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351978",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351978"
+    }
+  },
+  {
+    "id": "pib-2351976",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय समाज रक्षा संस्थान ने वरिष्ठ नागरिकों की देखभाल के लिए कुशल कार्यबल तैयार करने के उद्देश्य से ‘जेरियाट्रिक केयर प्रोवाइडर’ (बुजुर्गों की देखभाल करने वाले) पाठ्यक्रम हेतु आवेदन आमंत्रित किए",
+      "hi": "राष्ट्रीय समाज रक्षा संस्थान ने वरिष्ठ नागरिकों की देखभाल के लिए कुशल कार्यबल तैयार करने के उद्देश्य से ‘जेरियाट्रिक केयर प्रोवाइडर’ (बुजुर्गों की देखभाल करने वाले) पाठ्यक्रम हेतु आवेदन आमंत्रित किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351976",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351976"
+    }
+  },
+  {
+    "id": "pib-2351975",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "नवनियुक्त वैज्ञानिकों के लिए अभिमुखीकरण कार्यक्रम, 14-19 दिसंबर, 2026 सीएसआईआर-एचआरडीसी परिसर, गाजियाबाद",
+      "hi": "नवनियुक्त वैज्ञानिकों के लिए अभिमुखीकरण कार्यक्रम, 14-19 दिसंबर, 2026 सीएसआईआर-एचआरडीसी परिसर, गाजियाबाद"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351975",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351975"
+    }
+  },
+  {
+    "id": "pib-2351974",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Raksha Rajya Mantri Shri Sanjay Seth Inaugurates Ex-Servicemen Job Fair in Ranchi",
+      "hi": "Raksha Rajya Mantri Shri Sanjay Seth Inaugurates Ex-Servicemen Job Fair in Ranchi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351974",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351974"
+    }
+  },
+  {
     "id": "pib-2351943",
     "date": "2026-12-19",
     "category": "National",
@@ -940,6 +1200,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-e6206cdd8101ba73d3c53a91",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "The Minister of State for Defence, Shri Sanjay Seth inaugurates the Ex-Servicemen Job Fair at Dipatoli Cantonment, Ranchi, in Jharkhand on December 19, 2026.",
+      "hi": "The Minister of State for Defence, Shri Sanjay Seth inaugurates the Ex-Servicemen Job Fair at Dipatoli Cantonment, Ranchi, in Jharkhand on December 19, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261219223570.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261219223570.JPG"
+    }
+  },
+  {
+    "id": "gallery-d319f9eb78dcc02e2ef9a3ec",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Gathering at the inauguration of the Ex-Servicemen Job Fair at Dipatoli Cantonment, Ranchi, in Jharkhand on December 19, 2026. The Minister of State for Defence, Shri Sanjay Seth addressing on the occasion.",
+      "hi": "Gathering at the inauguration of the Ex-Servicemen Job Fair at Dipatoli Cantonment, Ranchi, in Jharkhand on December 19, 2026. The Minister of State for Defence, Shri Sanjay Seth addressing on the occasion."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261219223571.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261219223571.JPG"
+    }
+  },
+  {
     "id": "air-en-f40472c91d2e4a94b20d9217",
     "date": "2026-12-19",
     "category": "National",
@@ -966,6 +1278,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-dc9280ec7815d34b5da5ab01",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Two Indian Seafarers Safe After Drone Attack on Tanker in Black Sea: Sarbananda Sonowal",
+      "hi": "Two Indian Seafarers Safe After Drone Attack on Tanker in Black Sea: Sarbananda Sonowal"
+    },
+    "summary": {
+      "en": "Official source excerpt: Ports, Shipping and Waterways Minister Sarbananda Sonowal has said that a Panama-flagged chemical and oil products tanker MT ORIS SOFI, carrying two Indian seafarers, was…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/1-two-indian-seafarers-safe-after-drone-attack-on-tanker-in-black-sea-sarbananda-sonowal/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/1-two-indian-seafarers-safe-after-drone-attack-on-tanker-in-black-sea-sarbananda-sonowal/"
+    }
+  },
+  {
     "id": "air-en-c574bacd34d382a7008695fa",
     "date": "2026-12-19",
     "category": "National",
@@ -989,6 +1327,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/imd-forecasts-dense-fog-over-several-states/"
+    }
+  },
+  {
+    "id": "air-en-c2ab135449823b7547e56bc2",
+    "date": "2026-12-19",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "Lok Sabha Speaker Om Birla Receives National Eminence Award for Public Leadership",
+      "hi": "Lok Sabha Speaker Om Birla Receives National Eminence Award for Public Leadership"
+    },
+    "summary": {
+      "en": "Official source excerpt: Lok Sabha Speaker Om Birla was honoured with the prestigious National Eminence Award in the Public Leadership category at the 29th SIES Sri Chandrasekharendra Saraswathi…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/lok-sabha-speaker-om-birla-receives-national-eminence-award-for-public-leadership/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/lok-sabha-speaker-om-birla-receives-national-eminence-award-for-public-leadership/"
     }
   },
   {
@@ -1070,6 +1434,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-95ff569939d989c01b7f2bc5",
+    "date": "2026-12-19",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Government Calls All-Party Meeting Ahead of Winter Session of Parliament",
+      "hi": "Government Calls All-Party Meeting Ahead of Winter Session of Parliament"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Government has convened an All Party Meeting tomorrow ahead of the Winter session of Parliament, which will commence on Monday.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/government-calls-all-party-meeting-ahead-of-winter-session-of-parliament/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/government-calls-all-party-meeting-ahead-of-winter-session-of-parliament/"
+    }
+  },
+  {
     "id": "air-en-91e069ad4fa79eb8d8cd21fe",
     "date": "2026-12-19",
     "category": "National",
@@ -1148,6 +1538,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-8af522e9654cf81213706d1a",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "India Beat Sri Lanka by 9 Wickets to Clinch ODI Series 2-1",
+      "hi": "India Beat Sri Lanka by 9 Wickets to Clinch ODI Series 2-1"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Men’s Cricket, India defeated Sri Lanka by nine wickets in third and final ODI match in Ahmedabad to clinch the series by 2-1 margin.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-beat-sri-lanka-by-9-wickets-to-clinch-odi-series-2-1/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-beat-sri-lanka-by-9-wickets-to-clinch-odi-series-2-1/"
+    }
+  },
+  {
     "id": "air-en-8872b24a5a786b3eade2478a",
     "date": "2026-12-19",
     "category": "National",
@@ -1197,6 +1613,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-uses-avengers-reference-to-highlight-indias-progress-on-key-challenges/"
+    }
+  },
+  {
+    "id": "air-en-876e30b66d559bb7068642f1",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Bangladesh: Tensions Escalate in Gopalganj as Clashes Claim Five Lives",
+      "hi": "Bangladesh: Tensions Escalate in Gopalganj as Clashes Claim Five Lives"
+    },
+    "summary": {
+      "en": "Official source excerpt: The death toll in clashes in Muksudpur upazila of Gopalganj has risen from three to five, with over 50 injured.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bangladesh-tensions-escalate-in-gopalganj-as-clashes-claim-five-lives/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bangladesh-tensions-escalate-in-gopalganj-as-clashes-claim-five-lives/"
     }
   },
   {
@@ -1431,6 +1873,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/bjps-national-executive-meeting-begins-in-new-delhi/"
+    }
+  },
+  {
+    "id": "air-en-39e87edeac2c8f01396957e6",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "NISD Invites Applications for Free Geriatric Care Provider Course",
+      "hi": "NISD Invites Applications for Free Geriatric Care Provider Course"
+    },
+    "summary": {
+      "en": "Official source excerpt: The National Institute of Social Defence has invited applications for admission to the Geriatric Care Provider course for the Financial Year 2026-27.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nisd-invites-applications-for-free-geriatric-care-provider-course/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nisd-invites-applications-for-free-geriatric-care-provider-course/"
     }
   },
   {
