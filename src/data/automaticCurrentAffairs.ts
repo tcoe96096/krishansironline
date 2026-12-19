@@ -2,6 +2,240 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2351749",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Designed in India, Owned by India, Built for the World: Union Minister Ashwini Vaishnaw Launches Design Pillar under Semicon 2.0",
+      "hi": "Designed in India, Owned by India, Built for the World: Union Minister Ashwini Vaishnaw Launches Design Pillar under Semicon 2.0"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351749",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351749"
+    }
+  },
+  {
+    "id": "pib-2351748",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister condoles the passing of senior journalist Shri Prashant Mishra",
+      "hi": "Prime Minister condoles the passing of senior journalist Shri Prashant Mishra"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351748",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351748"
+    }
+  },
+  {
+    "id": "pib-2351747",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister extends greetings on Goa Liberation Day",
+      "hi": "Prime Minister extends greetings on Goa Liberation Day"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351747",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351747"
+    }
+  },
+  {
+    "id": "air-en-bf40aead5e67ca373ffafbef",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Ashwini Vaishnaw launches Pillar 1 (Design) under Semicon 2.0 in New Delhi",
+      "hi": "Union Minister Ashwini Vaishnaw launches Pillar 1 (Design) under Semicon 2.0 in New Delhi"
+    },
+    "summary": {
+      "en": "Official source excerpt: Minister for Electronics and IT Ashwini Vaishnaw outlined an ambitious target of having at least one Indian fabless semiconductor company among the world’s top five…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-ashwini-vaishnaw-launches-pillar-1-design-under-semicon-2-0-in-new-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-ashwini-vaishnaw-launches-pillar-1-design-under-semicon-2-0-in-new-delhi/"
+    }
+  },
+  {
+    "id": "air-en-af98cabdef644dcbdca91666",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "21st December to be observed as Siddha Day annually to promote Siddha system of medicine",
+      "hi": "21st December to be observed as Siddha Day annually to promote Siddha system of medicine"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Ministry of Ayush declared 21st December as Siddha Day, to be observed annually across the country to promote and popularise the Siddha system of…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/ministry-of-ayush-declares-december-21-as-siddha-day-to-promote-siddha-system-of-medicine/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/ministry-of-ayush-declares-december-21-as-siddha-day-to-promote-siddha-system-of-medicine/"
+    }
+  },
+  {
+    "id": "air-en-81005b38f758d6322687736b",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "PM Modi extends greetings on Goa Liberation Day",
+      "hi": "PM Modi extends greetings on Goa Liberation Day"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi today extended greetings on Goa Liberation Day.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-extends-greetings-on-goa-liberation-day/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-extends-greetings-on-goa-liberation-day/"
+    }
+  },
+  {
+    "id": "air-en-5e946e459fc1b4ab7ae74383",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Men’s Cricket: India to face Sri Lanka in decider ODI at Ahmedabad",
+      "hi": "Men’s Cricket: India to face Sri Lanka in decider ODI at Ahmedabad"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Men’s Cricket, India will face Sri Lanka in the third and series decider ODI at the Narendra Modi Stadium in Ahmedabad today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/mens-cricket-india-to-face-sri-lanka-in-decider-odi-at-ahmedabad/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/mens-cricket-india-to-face-sri-lanka-in-decider-odi-at-ahmedabad/"
+    }
+  },
+  {
+    "id": "air-en-5c766704297a620a1b8585c6",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Asansol coal mine blast: Death toll rises to 42, rescue operations underway",
+      "hi": "Asansol coal mine blast: Death toll rises to 42, rescue operations underway"
+    },
+    "summary": {
+      "en": "Official source excerpt: Rescue teams have recovered 11 bodies out of 19 today early morning, which were identified yesterday from the underground coal mine of Chinakuri No 3…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/asansol-coal-mine-blast-death-toll-rises-to-42-rescue-operations-underway-2/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/asansol-coal-mine-blast-death-toll-rises-to-42-rescue-operations-underway-2/"
+    }
+  },
+  {
+    "id": "air-en-5aab3c11208d7327b8742f16",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "India & US sign pact on submarine rescue support and cooperation",
+      "hi": "India & US sign pact on submarine rescue support and cooperation"
+    },
+    "summary": {
+      "en": "Official source excerpt: Indian Navy and the United States Navy have signed a Memorandum of Arrangement on Mutual Submarine Rescue Support and Cooperation, establishing a framework for rescue…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-us-sign-pact-on-submarine-rescue-support-and-cooperation/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-us-sign-pact-on-submarine-rescue-support-and-cooperation/"
+    }
+  },
+  {
     "id": "rbi-en-ff96d865c8c759b6d3acc218",
     "date": "2026-12-18",
     "category": "Economy",
@@ -259,6 +493,188 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64224"
+    }
+  },
+  {
+    "id": "pib-2351773",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "जापान ने दिल्ली मास रैपिड ट्रांसपोर्ट सिस्टम प्रोजेक्ट (चरण 5ए) (एक) के लिए भारत को 6,624.22 करोड़ रुपये की आधिकारिक विकास सहायता (ओडीए) देने की प्रतिबद्धता जताई",
+      "hi": "जापान ने दिल्ली मास रैपिड ट्रांसपोर्ट सिस्टम प्रोजेक्ट (चरण 5ए) (एक) के लिए भारत को 6,624.22 करोड़ रुपये की आधिकारिक विकास सहायता (ओडीए) देने की प्रतिबद्धता जताई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351773",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351773"
+    }
+  },
+  {
+    "id": "pib-2351770",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "डीजीजीआई कोयंबटूर जोनल इकाई ने सब्सिडी वाले यूरिया को पशु आहार निर्माताओं को डायवर्ट किए जाने के खिलाफ एक बड़ी कार्रवाई करते हुए 115 टन कृषि ग्रेड यूरिया (एजीयू) जब्त किया",
+      "hi": "डीजीजीआई कोयंबटूर जोनल इकाई ने सब्सिडी वाले यूरिया को पशु आहार निर्माताओं को डायवर्ट किए जाने के खिलाफ एक बड़ी कार्रवाई करते हुए 115 टन कृषि ग्रेड यूरिया (एजीयू) जब्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351770",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351770"
+    }
+  },
+  {
+    "id": "pib-2351768",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "डीआरआई ने मिजोरम में लगभग 67,000 किलोग्राम सब्सिडी वाला यूरिया जब्त किया; इसे म्यांमार में अनधिकृत रूप से निर्यात करने के लिए भेजे जाने की आशंका है",
+      "hi": "डीआरआई ने मिजोरम में लगभग 67,000 किलोग्राम सब्सिडी वाला यूरिया जब्त किया; इसे म्यांमार में अनधिकृत रूप से निर्यात करने के लिए भेजे जाने की आशंका है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351768",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351768"
+    }
+  },
+  {
+    "id": "pib-2351767",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री श्री अश्विनी वैष्णव ने सेमीकॉन इंडिया कार्यक्रम (सेमीकॉन 2.0) के दूसरे चरण के तहत स्तंभ 1 (डिजाइन) की शुरुआत की",
+      "hi": "केंद्रीय मंत्री श्री अश्विनी वैष्णव ने सेमीकॉन इंडिया कार्यक्रम (सेमीकॉन 2.0) के दूसरे चरण के तहत स्तंभ 1 (डिजाइन) की शुरुआत की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351767",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351767"
+    }
+  },
+  {
+    "id": "pib-2351766",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "छोटे व्यवसाय से वित्तीय आत्मनिर्भरता तक",
+      "hi": "छोटे व्यवसाय से वित्तीय आत्मनिर्भरता तक"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351766",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351766"
+    }
+  },
+  {
+    "id": "pib-2351765",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रव्यापी ‘नशा मुक्त भारत प्रश्नोत्तरी’ में करीब 24 हजार प्रतिभागियों ने हिस्सा लिया; सामाजिक न्‍याय और अधिकारिता मंत्रालय ने नशामुक्त भारत के निर्माण के लिए अधिक जनभागीदारी की अपील की",
+      "hi": "राष्ट्रव्यापी ‘नशा मुक्त भारत प्रश्नोत्तरी’ में करीब 24 हजार प्रतिभागियों ने हिस्सा लिया; सामाजिक न्‍याय और अधिकारिता मंत्रालय ने नशामुक्त भारत के निर्माण के लिए अधिक जनभागीदारी की अपील की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351765",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351765"
+    }
+  },
+  {
+    "id": "pib-2351762",
+    "date": "2026-12-18",
+    "category": "Government Schemes",
+    "title": {
+      "en": "इंडियाAI मिशन और आईआईटी दिल्ली ने “एक अरब उद्यमियों के लिए विश्वसनीय और उद्देश्यपूर्ण एआई का निर्माण” विषय पर डॉ. विशाल सिक्का का विशेष व्याख्यान आयोजित किया",
+      "hi": "इंडियाAI मिशन और आईआईटी दिल्ली ने “एक अरब उद्यमियों के लिए विश्वसनीय और उद्देश्यपूर्ण एआई का निर्माण” विषय पर डॉ. विशाल सिक्का का विशेष व्याख्यान आयोजित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351762",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351762"
     }
   },
   {
