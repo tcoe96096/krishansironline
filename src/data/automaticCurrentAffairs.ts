@@ -2,6 +2,110 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2351830",
+    "date": "2026-12-19",
+    "category": "Education & Science",
+    "title": {
+      "en": "AI, Deep tech and Quantum Technology to shape next Industrial Revolution: Dr Jitendra Singh",
+      "hi": "AI, Deep tech and Quantum Technology to shape next Industrial Revolution: Dr Jitendra Singh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351830",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351830"
+    }
+  },
+  {
+    "id": "pib-2351829",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "India emerging as a global destination for cost-effective healthcare, pharmaceutical innovation and preventive medicine: Dr Jitendra Singh",
+      "hi": "India emerging as a global destination for cost-effective healthcare, pharmaceutical innovation and preventive medicine: Dr Jitendra Singh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351829",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351829"
+    }
+  },
+  {
+    "id": "pib-2351828",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Government Steps Up Efforts to Strengthen Export Credit and Boost Export Growth",
+      "hi": "Government Steps Up Efforts to Strengthen Export Credit and Boost Export Growth"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351828",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351828"
+    }
+  },
+  {
+    "id": "pib-2351826",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Union Health Minister Shri J. P. Nadda addresses the 52nd Convocation of AIIMS, New Delhi",
+      "hi": "Union Health Minister Shri J. P. Nadda addresses the 52nd Convocation of AIIMS, New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351826",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351826"
+    }
+  },
+  {
     "id": "pib-2351808",
     "date": "2026-12-19",
     "category": "National",
@@ -262,6 +366,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-c574bacd34d382a7008695fa",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "IMD forecasts dense fog over several states",
+      "hi": "IMD forecasts dense fog over several states"
+    },
+    "summary": {
+      "en": "Official source excerpt: India Meteorological Department (IMD) has forecast dense fog over Delhi, Uttar Pradesh, Uttarakhand, Punjab, Haryana, Chandigarh, Bihar, Odisha, and north-eastern states for the day.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-forecasts-dense-fog-over-several-states/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-forecasts-dense-fog-over-several-states/"
+    }
+  },
+  {
     "id": "air-en-bf40aead5e67ca373ffafbef",
     "date": "2026-12-19",
     "category": "National",
@@ -418,6 +548,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-66073141a2ae38c65d75ad48",
+    "date": "2026-12-19",
+    "category": "Economy",
+    "title": {
+      "en": "Commerce Minister Piyush Goyal hails three landmark trade developments as hat-trick in trade diplomacy",
+      "hi": "Commerce Minister Piyush Goyal hails three landmark trade developments as hat-trick in trade diplomacy"
+    },
+    "summary": {
+      "en": "Official source excerpt: India has achieved a major milestone in economic diplomacy, with three landmark trade developments involving Canada, the United States and the European Union.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/commerce-minister-piyush-goyal-hails-three-landmark-trade-developments-as-hat-trick-in-trade-diplomacy/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/commerce-minister-piyush-goyal-hails-three-landmark-trade-developments-as-hat-trick-in-trade-diplomacy/"
+    }
+  },
+  {
     "id": "air-en-5e946e459fc1b4ab7ae74383",
     "date": "2026-12-19",
     "category": "National",
@@ -571,6 +727,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/nepal-pm-urges-un-chief-to-ensure-justice-for-nepali-peacekeepers-killed-in-israeli-attack-in-syria/"
+    }
+  },
+  {
+    "id": "air-en-371650e783e868bda0525776",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Health Minister J.P. Nadda addresses 52nd Convocation Ceremony of AIIMS New Delhi",
+      "hi": "Health Minister J.P. Nadda addresses 52nd Convocation Ceremony of AIIMS New Delhi"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Minister of Health and Family Welfare Jagat Prakash Nadda said that the Narendra Modi government has accorded high priority to strengthening medical institutions and…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/health-minister-j-p-nadda-addresses-52nd-convocation-ceremony-of-aiims-new-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/health-minister-j-p-nadda-addresses-52nd-convocation-ceremony-of-aiims-new-delhi/"
     }
   },
   {
