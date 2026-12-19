@@ -1,0 +1,48 @@
+name: Student security RLS regression
+
+on:
+  pull_request:
+    paths:
+      - 'supabase/migrations/20261219180000_student_rls_policy_hardening.sql'
+      - 'tests/student/rls-security-regression.sql'
+      - '.github/workflows/student-security-rls.yml'
+  push:
+    branches: ['main']
+    paths:
+      - 'supabase/migrations/20261219180000_student_rls_policy_hardening.sql'
+      - 'tests/student/rls-security-regression.sql'
+      - '.github/workflows/student-security-rls.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disposable-postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: regression-only
+          POSTGRES_DB: student_security_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apply candidate migration and run synthetic RLS checks
+        env:
+          PGPASSWORD: regression-only
+        run: >-
+          psql -h 127.0.0.1 -U postgres -d student_security_test
+          -v ON_ERROR_STOP=1
+          -f tests/student/rls-security-regression.sql
