@@ -2,6 +2,110 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2351808",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "National Workshop on Leveraging AI in Rural Development 2.0",
+      "hi": "National Workshop on Leveraging AI in Rural Development 2.0"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351808",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351808"
+    }
+  },
+  {
+    "id": "pib-2351801",
+    "date": "2026-12-19",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "प्रधानमंत्री ने वरिष्ठ पत्रकार श्री प्रशांत मिश्र के निधन पर शोक व्यक्त किया",
+      "hi": "प्रधानमंत्री ने वरिष्ठ पत्रकार श्री प्रशांत मिश्र के निधन पर शोक व्यक्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351801",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351801"
+    }
+  },
+  {
+    "id": "pib-2351799",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने गोवा मुक्ति दिवस पर शुभकामनाएं दीं",
+      "hi": "प्रधानमंत्री ने गोवा मुक्ति दिवस पर शुभकामनाएं दीं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351799",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351799"
+    }
+  },
+  {
+    "id": "pib-2351793",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "INDIAN NAVY ASSISTS MAURITIUS NATIONAL COAST GUARD IN ANTI-NARCOTICS OPERATION OFF MAURITIUS",
+      "hi": "INDIAN NAVY ASSISTS MAURITIUS NATIONAL COAST GUARD IN ANTI-NARCOTICS OPERATION OFF MAURITIUS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351793",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351793"
+    }
+  },
+  {
     "id": "pib-2351788",
     "date": "2026-12-19",
     "category": "Economy",
