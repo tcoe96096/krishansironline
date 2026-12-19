@@ -1,0 +1,5 @@
+# Native registration integration (activation held)
+
+NativeLearnerRegistration and GoogleLearnerRegistrationClient implement a separate Google-verified registration identity, dynamic enabled categories, active examination targets, region and adult contact fields, optional WhatsApp consent and the existing ksol_register_google_learner_region RPC. A newly verified Google account is not a VerifiedStudentSession. No direct writes to student_profiles, no role mutation, no service keys.
+
+The production function signature and authenticated-only execution permission were inspected using read-only metadata on 2026-12-12. No registration was submitted. The default shipping entry must NOT expose the native registration screen until the platform HTTPS callback association, production OAuth redirect allowlist, app signing and browser handoff are verified. The existing website registration stays available as an explicitly labeled fallback. The staged components require lifecycle integration (clear and close on disposal), full privacy/terms review screen and device acceptance before activation. No teacher portal changes.

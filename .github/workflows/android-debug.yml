@@ -1,0 +1,258 @@
+name: KSOL mobile debug builds
+on:
+  push:
+    branches: [main, feature/ksol-native-android, feature/ksol-mobile-ui, feature/ksol-mobile-branding, feature/ksol-mobile-auth, feature/ksol-global-mobile-design]
+    paths: ['android/**', '.github/workflows/android-debug.yml', 'scripts/generate_mobile_current_affairs.py', 'scripts/configure_mobile_public_home.py', 'scripts/prepare_mobile_branding.py', 'scripts/prepare_mobile_build_identity.py', 'scripts/verify_mobile_apk_branding.py', 'scripts/mobile-splash/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    concurrency:
+      group: ksol-android-${{ github.ref }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python for logo conversion
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare approved launcher and in-app logo
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 scripts/prepare_mobile_branding.py
+      - name: Ensure FFmpeg for approved uploaded preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools_dir="$RUNNER_TEMP/ksol-tools"
+          venv_dir="$RUNNER_TEMP/ksol-ffmpeg"
+          mkdir -p "$tools_dir"
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            # Prefer the pinned self-contained Linux wheel; it avoids the slow
+            # Ubuntu dependency tree seen in the previous 25-minute cancellation.
+            python3 -m venv "$venv_dir"
+            # pip hashes belong on a requirements line; --require-hashes is the pip install option.
+            requirements="$RUNNER_TEMP/ksol-ffmpeg-requirements.txt"
+            echo 'imageio-ffmpeg==0.6.0 --hash=sha256:c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282' > "$requirements"
+            if "$venv_dir/bin/python" -m pip install --disable-pip-version-check --no-warn-script-location --only-binary=:all: --require-hashes -r "$requirements"; then
+              candidate=$("$venv_dir/bin/python" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+              if [[ -n "$candidate" ]] && "$candidate" -hide_banner -filters > "$RUNNER_TEMP/ksol-wheel-filters.txt" 2>&1 && grep -q 'delogo' "$RUNNER_TEMP/ksol-wheel-filters.txt" && "$candidate" -hide_banner -encoders > "$RUNNER_TEMP/ksol-wheel-encoders.txt" 2>&1 && grep -q 'libx264' "$RUNNER_TEMP/ksol-wheel-encoders.txt" && grep -q 'libwebp_anim' "$RUNNER_TEMP/ksol-wheel-encoders.txt"; then
+                ln -sf "$candidate" "$tools_dir/ffmpeg"
+                echo "FFmpeg provider: verified imageio-ffmpeg 0.6.0 wheel"
+              fi
+            fi
+            if [[ ! -x "$tools_dir/ffmpeg" ]]; then
+              echo "Pinned wheel unavailable or missing required codecs; using bounded Ubuntu fallback."
+              timeout 900s sudo apt-get update -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20
+              timeout 900s sudo apt-get install -y --no-install-recommends ffmpeg -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20
+            fi
+            if [[ -x "$tools_dir/ffmpeg" ]]; then
+              echo "$tools_dir" >> "$GITHUB_PATH"
+              export PATH="$tools_dir:$PATH"
+            fi
+          fi
+          command -v ffmpeg
+          ffmpeg -version
+          ffmpeg -hide_banner -filters > "$RUNNER_TEMP/ksol-ffmpeg-filters.txt" 2>&1
+          grep -q 'delogo' "$RUNNER_TEMP/ksol-ffmpeg-filters.txt"
+          ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt" 2>&1
+          grep -q 'libx264' "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt"
+          grep -q 'libwebp_anim' "$RUNNER_TEMP/ksol-ffmpeg-encoders.txt"
+      - name: Prepare approved website-theme startup video
+        run: python3 scripts/mobile-splash/prepare.py --android-motion
+      - name: Stamp exact debug build identity
+        run: python3 scripts/prepare_mobile_build_identity.py --sha "$GITHUB_SHA" --label "debug-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Configure read-only public website poster source
+        env:
+          KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
+          KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          KSOL_STUDENT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_STUDENT_PILOT }}
+          KSOL_RESULT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_RESULT_PILOT }}
+          KSOL_NOTICE_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_NOTICE_PILOT }}
+          KSOL_REQUIRE_PUBLIC_CONFIG: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || '' }}
+          # Keep native official attempts disabled until the snapshot/start RPC and scoring gates are verified.
+          KSOL_EXAM_RESUME: ''
+          KSOL_EXAM_START: ''
+        run: python3 scripts/configure_mobile_public_home.py
+      - name: Validate mobile current affairs generator
+        run: python3 scripts/generate_mobile_current_affairs.py --self-test
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+          # Persist successful dependency caches on the trusted mobile development branch.
+          cache-read-only: ${{ github.ref != 'refs/heads/feature/ksol-global-mobile-design' }}
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platforms;android-35 build-tools;35.0.0
+          accept-android-sdk-licenses: true
+      - name: Verify Android SDK
+        run: |
+          command -v sdkmanager
+          sdkmanager --version
+      - name: Assign increasing Android build version
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_RUN_NUMBER" =~ ^[1-9][0-9]{0,8}$ ]]
+          code=$((GITHUB_RUN_NUMBER + 2))
+          (( code > 2 && code < 1000000000 ))
+          echo "KSOL_DEBUG_VERSION_CODE=$code" >> "$GITHUB_ENV"
+          echo "Android debug versionCode=$code (same source on retry)"
+      - name: Build identifiable Android debug package
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(-p android :app:assembleDebug :app:lintDebug :shared:testDebugUnitTest "-PksolVersionCode=$KSOL_DEBUG_VERSION_CODE" "-PksolVersionName=0.2.0-debug-${GITHUB_SHA:0:12}-$GITHUB_RUN_ATTEMPT" --no-daemon)
+          log="$RUNNER_TEMP/ksol-gradle-build.log"
+          if gradle "${args[@]}" 2>&1 | tee "$log"; then
+            exit 0
+          fi
+          # Retry only dependency-server throttling, not compilation or test errors.
+          if ! grep -Eq 'Received status code 429|HTTP[^[:digit:]]*429' "$log"; then
+            exit 1
+          fi
+          echo "::warning::Dependency server rate limited the build; trying cached dependencies without network."
+          if gradle "${args[@]}" --offline 2>&1 | tee "$log"; then
+            exit 0
+          fi
+          if ! grep -Eqi 'No cached version|not available for offline mode|offline mode|offline build' "$log"; then
+            exit 1
+          fi
+          echo "::warning::Dependency cache incomplete; one delayed online retry."
+          sleep 90
+          gradle "${args[@]}"
+      - name: Verify packaged logo assets and APK identity
+        run: |
+          set -euo pipefail
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          python3 scripts/verify_mobile_apk_branding.py "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/ksol-badging.txt"
+          grep -F "package: name='online.krishansir.app' versionCode='$KSOL_DEBUG_VERSION_CODE' versionName='0.2.0-debug-${GITHUB_SHA:0:12}-$GITHUB_RUN_ATTEMPT'" "$RUNNER_TEMP/ksol-badging.txt"
+          cert=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$apk" | awk '/Signer #1 certificate SHA-256 digest:/ {print $NF}')
+          [[ "$cert" =~ ^[a-fA-F0-9]{64}$ ]]
+          printf 'commit=%s\nrun=%s\nattempt=%s\nversion=0.2.0-debug-%s-%s\nversion_code=%s\nsigner_sha256=%s\nchannel=debug-not-a-published-update\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${GITHUB_SHA:0:12}" "$GITHUB_RUN_ATTEMPT" "$KSOL_DEBUG_VERSION_CODE" "$cert" > android/app/build/outputs/apk/debug/KSOL-build.txt
+          echo "::notice::Debug APK is not a stable signed update; use the owner-approved signed device-test channel for upgrade testing."
+      - name: Package clearly identified Android download
+        id: android_package
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="KSOL-Android-Debug-v${KSOL_DEBUG_VERSION_CODE}-$(date -u +%F)-Build-${GITHUB_SHA:0:7}-Run-${GITHUB_RUN_ID}-Attempt-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p android/build/identified-download
+          cp android/app/build/outputs/apk/debug/app-debug.apk "android/build/identified-download/$name.apk"
+          cp android/app/build/outputs/apk/debug/KSOL-build.txt android/build/identified-download/
+          (cd android/build/identified-download && sha256sum "$name.apk" > "$name.apk.sha256")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.android_package.outputs.name }}
+          path: android/build/identified-download/
+          if-no-files-found: error
+          retention-days: 7
+  ios:
+    concurrency:
+      group: ksol-ios-${{ github.ref }}
+      cancel-in-progress: false
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python for logo conversion
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare approved launcher and in-app logo
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 scripts/prepare_mobile_branding.py
+      - name: Ensure FFmpeg for approved uploaded preview
+        run: command -v ffmpeg >/dev/null || brew install ffmpeg
+      - name: Prepare approved website-theme startup video
+        run: python3 scripts/mobile-splash/prepare.py
+      - name: Stamp exact debug build identity
+        run: python3 scripts/prepare_mobile_build_identity.py --sha "$GITHUB_SHA" --label "debug-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Configure read-only public website poster source
+        env:
+          KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
+          KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          KSOL_STUDENT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_STUDENT_PILOT }}
+          KSOL_RESULT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_RESULT_PILOT }}
+          KSOL_NOTICE_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_NOTICE_PILOT }}
+          KSOL_REQUIRE_PUBLIC_CONFIG: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || '' }}
+          # Keep native official attempts disabled until the snapshot/start RPC and scoring gates are verified.
+          KSOL_EXAM_RESUME: ''
+          KSOL_EXAM_START: ''
+        run: python3 scripts/configure_mobile_public_home.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+          # Persist successful dependency caches on the trusted mobile development branch.
+          cache-read-only: ${{ github.ref != 'refs/heads/feature/ksol-global-mobile-design' }}
+      - name: Select compatible Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.0.1.app/Contents/Developer
+          xcodebuild -version
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platforms;android-35 build-tools;35.0.0
+          accept-android-sdk-licenses: true
+      - name: Verify Android SDK
+        run: |
+          command -v sdkmanager
+          sdkmanager --version
+      - run: brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+      - name: Build unsigned simulator app
+        working-directory: android/iosApp
+        run: |
+          swift generate-app-icon.swift
+          xcodegen generate
+          xcodebuild -project KSOL.xcodeproj -scheme KSOL -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          app=build/Build/Products/Debug-iphonesimulator/KSOL.app
+          lipo -info "$app/KSOL"
+          # Query Mach-O slices explicitly; avoid lipo -verify_arch argument-order ambiguity.
+          architectures="$(xcrun lipo -archs "$app/KSOL")"
+          printf 'Simulator executable architectures: %s\n' "$architectures"
+          printf '%s\n' "$architectures" | tr ' ' '\n' | grep -Fx arm64
+          test -s "$app/ksol_classroom_intro.mp4"
+          cmp ClassroomAssets/ksol_classroom_intro.mp4 "$app/ksol_classroom_intro.mp4"
+          if ! codesign --verify "$app"; then codesign --force --sign - "$app"; fi
+          ditto -c -k --keepParent "$app" KSOL-simulator.zip
+      - name: Install and launch iOS simulator package
+        working-directory: android/iosApp
+        run: bash smoke-launch.sh
+      - name: Upload iOS launch diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ksol-ios-launch-diagnostics
+          path: android/iosApp/launch-diagnostics/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Package clearly identified iOS simulator download
+        id: ios_package
+        working-directory: android/iosApp
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="KSOL-iOS-Simulator-$(date -u +%F)-Build-${GITHUB_SHA:0:7}-Run-${GITHUB_RUN_ID}-Attempt-${GITHUB_RUN_ATTEMPT}"
+          cp KSOL-simulator.zip "$name.zip"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.ios_package.outputs.name }}
+          path: android/iosApp/${{ steps.ios_package.outputs.name }}.zip
+          if-no-files-found: error
+          retention-days: 7

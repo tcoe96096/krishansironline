@@ -1,0 +1,54 @@
+name: KSOL
+options:
+  bundleIdPrefix: online.krishansir
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  KSOL:
+    type: application
+    platform: iOS
+    sources:
+      - KSOLApp.swift
+      - ClassroomSplash.swift
+      - path: ClassroomAssets
+        buildPhase: resources
+      - SecureSessionVault.swift
+      - GooglePkceMaterial.swift
+      - IOSPdfRasterizer.swift
+      - IOSPdfExporter.swift
+      - path: ../branding/launcher.png
+        buildPhase: resources
+      - Assets.xcassets
+    # Compose checks the actual bundled Info.plist; use an explicit Boolean.
+    info:
+      path: Info.plist
+      properties:
+        CADisableMinimumFrameDurationOnPhone: true
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [online.krishansir.app.publicupdates]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: online.krishansir.app
+        PRODUCT_NAME: KSOL
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: KSOL
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        MARKETING_VERSION: "0.2.1"
+        CURRENT_PROJECT_VERSION: 3
+        SWIFT_VERSION: "5.0"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: "$(inherited) -framework KSOLShared"
+    preBuildScripts:
+      - name: Build shared Kotlin framework
+        script: |
+          set -e
+          cd "$SRCROOT/.."
+          gradle :shared:embedAndSignAppleFrameworkForXcode
+        basedOnDependencyAnalysis: false
+schemes:
+  KSOL:
+    build:
+      targets:
+        KSOL: all
