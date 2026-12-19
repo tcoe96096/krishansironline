@@ -102,7 +102,6 @@ import online.krishansir.shared.study.NativeFlashcards
 import online.krishansir.shared.study.MistakeNotebook
 import online.krishansir.shared.study.StudentDailyStudyPlannerService
 import online.krishansir.shared.dashboard.StudentDailyStudyPlanner
-import online.krishansir.shared.study.MistakeNotebook
 
 /** Local non-account preferences only; no tokens or learner data. */
 interface AppAppearanceStore {
