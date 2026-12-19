@@ -1,4 +1,4 @@
-\\set ON_ERROR_STOP on
+\set ON_ERROR_STOP on
 -- Disposable PostgreSQL regression test for the two student authorization fixes.
 -- Synthetic identities only. Never run this file against Production.
 
@@ -193,7 +193,7 @@ VALUES
    '00000000-0000-0000-0000-000000000002');
 
 -- Apply the exact candidate migration to this disposable database.
-\\ir ../../supabase/migrations/20261219180000_student_rls_policy_hardening.sql
+\ir ../../supabase/migrations/20261219180000_student_rls_policy_hardening.sql
 
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claims', '{"is_anonymous":false}', false);
