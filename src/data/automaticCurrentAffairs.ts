@@ -2,6 +2,32 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2351788",
+    "date": "2026-12-19",
+    "category": "Economy",
+    "title": {
+      "en": "Minister of State for Commerce and Industry Shri Jitin Prasada Holds Bilateral Meeting with Morocco’s Minister Delegate for Foreign Trade",
+      "hi": "Minister of State for Commerce and Industry Shri Jitin Prasada Holds Bilateral Meeting with Morocco’s Minister Delegate for Foreign Trade"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351788",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351788"
+    }
+  },
+  {
     "id": "pib-2351787",
     "date": "2026-12-19",
     "category": "Economy",
@@ -207,6 +233,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/union-minister-g-kishan-reddy-dr-laxminarayana-chikatamarla-review-technological-interventions-to-support-ongoing-rescue-operations-at-chinakuri-mine/"
+    }
+  },
+  {
+    "id": "air-en-8beb8bc8ad6456e20d43f107",
+    "date": "2026-12-19",
+    "category": "International",
+    "title": {
+      "en": "India, Sri Lanka resume negotiations on proposed ETCA & Bilateral Investment Treaty",
+      "hi": "India, Sri Lanka resume negotiations on proposed ETCA & Bilateral Investment Treaty"
+    },
+    "summary": {
+      "en": "Official source excerpt: India and Sri Lanka have resumed negotiations on a proposed Economic and Technology Cooperation Agreement (ETCA) and Bilateral Investment Treaty (BIT), signalling fresh efforts to…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-sri-lanka-resume-negotiations-on-proposed-etca-bilateral-investment-treaty/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-sri-lanka-resume-negotiations-on-proposed-etca-bilateral-investment-treaty/"
     }
   },
   {
