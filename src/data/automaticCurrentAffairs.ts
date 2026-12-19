@@ -1096,6 +1096,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-8e54c5e96763b851256ac3ff",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Railway Minister Ashwini Vaishnaw Appreciates Gati Shakti Vishwavidyalaya’s Industry-Driven Approach",
+      "hi": "Railway Minister Ashwini Vaishnaw Appreciates Gati Shakti Vishwavidyalaya’s Industry-Driven Approach"
+    },
+    "summary": {
+      "en": "Official source excerpt: Minister of Railways Ashwini Vaishnaw today appreciated Gati Shakti Vishwavidyalaya’s strong focus on being Industry-driven university.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/railway-minister-ashwini-vaishnaw-appreciates-gati-shakti-vishwavidyalayas-industry-driven-approach/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/railway-minister-ashwini-vaishnaw-appreciates-gati-shakti-vishwavidyalayas-industry-driven-approach/"
+    }
+  },
+  {
     "id": "air-en-8beb8bc8ad6456e20d43f107",
     "date": "2026-12-19",
     "category": "International",
