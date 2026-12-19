@@ -6,7 +6,7 @@ export async function downloadScoreCardImage(pdf: Blob, format: ScoreCardImageFo
   const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
   pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
   if (!stillAuthorized()) return;
-  const task = pdfjs.getDocument({data: new Uint8Array(await pdf.arrayBuffer()), isEvalSupported: false});
+  const task = pdfjs.getDocument({data: new Uint8Array(await pdf.arrayBuffer())});
   let canvas: HTMLCanvasElement | undefined;
   try {
     const doc = await task.promise;
@@ -35,7 +35,7 @@ export async function downloadScoreCardImage(pdf: Blob, format: ScoreCardImageFo
       const viewport=page.getViewport({scale});
       const size=sizes[i-1];
       // Separate canvas per page only when necessary, to avoid painting over previous pages.
-      const target=doc.numPages===1?canvas:document.createElement('canvas');
+      const target:HTMLCanvasElement=doc.numPages===1?canvas:document.createElement('canvas');
       try {
         if(target!==canvas){target.width=size.width;target.height=size.height;}
         const ctx=target===canvas?context:target.getContext('2d',{alpha:false});
