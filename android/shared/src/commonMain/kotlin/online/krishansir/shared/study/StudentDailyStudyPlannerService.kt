@@ -99,7 +99,8 @@ internal class StudentDailyStudyPlannerService(
         return hex.substring(0,8)+"-"+hex.substring(8,12)+"-"+hex.substring(12,16)+"-"+hex.substring(16,20)+"-"+hex.substring(20,32)
     }
 
-    suspend fun load():DailyStudyPlanSnapshot?=try {
+    suspend fun load():DailyStudyPlanSnapshot? {
+        return try {
         if(session.isExpired())return null
         val today=kolkataDateFromEpochSeconds(nowEpochSeconds())
         val response=client.get(endpoint) {
@@ -122,8 +123,10 @@ internal class StudentDailyStudyPlannerService(
         if(session.isExpired())null else DailyStudyPlanSnapshot(plans.singleOrNull{it.studyDate==today},plans)
     } catch(e:CancellationException){throw e}
       catch(_:Exception){null}
+    }
 
-    suspend fun save(current:DailyStudyPlan?,goalMinutes:Int,completedMinutes:Int,completedTasks:Set<String>):DailyStudyPlanSave=try {
+    suspend fun save(current:DailyStudyPlan?,goalMinutes:Int,completedMinutes:Int,completedTasks:Set<String>):DailyStudyPlanSave {
+        return try {
         if(session.isExpired()||goalMinutes !in allowedGoals||completedMinutes !in 0..1440||
             completedTasks.size>3||completedTasks.any{it !in allowedTasks})return DailyStudyPlanSave.Unavailable
         val today=kolkataDateFromEpochSeconds(nowEpochSeconds())
@@ -173,6 +176,7 @@ internal class StudentDailyStudyPlannerService(
         DailyStudyPlanSave.Saved(saved)
     } catch(e:CancellationException){throw e}
       catch(_:Exception){DailyStudyPlanSave.Unavailable}
+    }
 
     fun close()=client.close()
 }

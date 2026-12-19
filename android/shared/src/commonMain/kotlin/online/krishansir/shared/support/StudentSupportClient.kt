@@ -100,7 +100,8 @@ internal class StudentSupportClient(private val config: MobileAuthConfig, privat
     } catch(e: CancellationException) { throw e }
       catch(_: Exception) { null }
 
-    suspend fun messages(ticketId:String,offset:Int=0):List<SupportTicketMessage>?=try {
+    suspend fun messages(ticketId:String,offset:Int=0):List<SupportTicketMessage>? {
+        return try {
         require(uuid.matches(ticketId)&&offset in 0..10000)
         val response=client.get(messageEndpoint) {
             auth()
@@ -118,9 +119,11 @@ internal class StudentSupportClient(private val config: MobileAuthConfig, privat
         rows.map{message(it.jsonObject,ticketId)}.also{check(it.map{m->m.id}.distinct().size==it.size)}
     } catch(e:CancellationException){throw e}
       catch(_:Exception){null}
+    }
 
     /** sender_id is never client supplied; the database defaults it to auth.uid(). */
-    suspend fun sendMessage(ticketId:String,body:String):SupportTicketMessage?=try {
+    suspend fun sendMessage(ticketId:String,body:String):SupportTicketMessage? {
+        return try {
         val text=body.trim()
         require(uuid.matches(ticketId)&&text.length in 1..2000)
         val response=client.post(messageEndpoint) {
@@ -137,9 +140,11 @@ internal class StudentSupportClient(private val config: MobileAuthConfig, privat
         saved.takeIf{it.senderId==session.userId&&it.body==text}
     } catch(e:CancellationException){throw e}
       catch(_:Exception){null}
+    }
 
     /** Read receipts are only called when the owner-approved Production RLS migration is enabled. */
-    suspend fun markRead(ticketId:String,messageIds:List<String>):Boolean=try {
+    suspend fun markRead(ticketId:String,messageIds:List<String>):Boolean {
+        return try {
         val ids=messageIds.distinct()
         if(!uuid.matches(ticketId)||ids.isEmpty()||ids.size>50||ids.any{!uuid.matches(it)}||session.isExpired())return false
         val payload=JsonArray(ids.map{id->buildJsonObject{put("message_id",id)}})
@@ -171,6 +176,7 @@ internal class StudentSupportClient(private val config: MobileAuthConfig, privat
         confirmed.containsAll(ids)
     } catch(e:CancellationException){throw e}
       catch(_:Exception){false}
+    }
 
     fun close() = client.close()
 }
