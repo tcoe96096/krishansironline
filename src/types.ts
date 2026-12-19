@@ -22,6 +22,7 @@ export interface Notice {
 
 export interface Question {
   id: string;
+  language_mode?: 'both' | 'hi' | 'en';
   question: {
     en: string;
     hi: string;
