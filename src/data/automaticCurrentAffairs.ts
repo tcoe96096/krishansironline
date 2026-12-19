@@ -2,6 +2,58 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2351787",
+    "date": "2026-12-19",
+    "category": "Economy",
+    "title": {
+      "en": "‘SARAS Shakti Collection’ Pavilion Inaugurated. Brings premium handloom & crafts to the India Women Trade Fair (IWTF) 2026",
+      "hi": "‘SARAS Shakti Collection’ Pavilion Inaugurated. Brings premium handloom & crafts to the India Women Trade Fair (IWTF) 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351787",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351787"
+    }
+  },
+  {
+    "id": "pib-2351786",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "The New CAFE Norms (2027–2032)",
+      "hi": "The New CAFE Norms (2027–2032)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351786",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351786"
+    }
+  },
+  {
     "id": "pib-2351749",
     "date": "2026-12-19",
     "category": "National",
@@ -132,6 +184,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-91e069ad4fa79eb8d8cd21fe",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Union Minister G Kishan Reddy & Dr. Laxminarayana Chikatamarla review technological interventions to support Chinakuri Mine rescue operations",
+      "hi": "Union Minister G Kishan Reddy & Dr. Laxminarayana Chikatamarla review technological interventions to support Chinakuri Mine rescue operations"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Minister for Coal and Mines G Kishan Reddy today met Dr.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-g-kishan-reddy-dr-laxminarayana-chikatamarla-review-technological-interventions-to-support-ongoing-rescue-operations-at-chinakuri-mine/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-g-kishan-reddy-dr-laxminarayana-chikatamarla-review-technological-interventions-to-support-ongoing-rescue-operations-at-chinakuri-mine/"
+    }
+  },
+  {
+    "id": "air-en-8872b24a5a786b3eade2478a",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "India emphasises need for UNSC reform with urgency & ambition",
+      "hi": "India emphasises need for UNSC reform with urgency & ambition"
+    },
+    "summary": {
+      "en": "Official source excerpt: India has emphasised the need for United Nations Security Council (UNSC) reform with urgency and ambition, stating that a more representative Council is essential to…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-emphasises-need-for-unsc-reform-with-urgency-ambition/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-emphasises-need-for-unsc-reform-with-urgency-ambition/"
+    }
+  },
+  {
     "id": "air-en-81005b38f758d6322687736b",
     "date": "2026-12-19",
     "category": "National",
@@ -233,6 +337,110 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-us-sign-pact-on-submarine-rescue-support-and-cooperation/"
+    }
+  },
+  {
+    "id": "air-en-4da11825dba8f74b4b08f47f",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "UNSC members fail to reach consensus on new Secretary-General, Catherine Pollard proposed for caretake role",
+      "hi": "UNSC members fail to reach consensus on new Secretary-General, Catherine Pollard proposed for caretake role"
+    },
+    "summary": {
+      "en": "Official source excerpt: Members of the United Nations Security Council failed to bring consensus over choosing a new UN Secretary-General and resolved to pick up a caretaker to…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/unsc-members-fail-to-reach-consensus-on-new-secretary-general-catherine-pollard-proposed-for-caretake-role/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/unsc-members-fail-to-reach-consensus-on-new-secretary-general-catherine-pollard-proposed-for-caretake-role/"
+    }
+  },
+  {
+    "id": "air-en-49031734c39c63f191887839",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Power station attacked in Saudi Arabia; Houthis claim wider strikes on Saudi energy infrastructure",
+      "hi": "Power station attacked in Saudi Arabia; Houthis claim wider strikes on Saudi energy infrastructure"
+    },
+    "summary": {
+      "en": "Official source excerpt: A power distribution station in Saudi Arabia’s Jazan region was hit by a hostile aerial projectile on Friday, the Saudi Press Agency reported.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/power-station-attacked-in-saudi-arabia-houthis-claim-wider-strikes-on-saudi-energy-infrastructure/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/power-station-attacked-in-saudi-arabia-houthis-claim-wider-strikes-on-saudi-energy-infrastructure/"
+    }
+  },
+  {
+    "id": "air-en-42d8c0c3fc466d95c119c090",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Nepal PM urges UN Chief to ensure justice for Nepali peacekeepers killed in Israeli attack in Syria",
+      "hi": "Nepal PM urges UN Chief to ensure justice for Nepali peacekeepers killed in Israeli attack in Syria"
+    },
+    "summary": {
+      "en": "Official source excerpt: Nepal’s Prime Minister Balendra Shah has urged United Nations Secretary-General António Guterres to ensure justice and accountability for the Nepali peacekeepers killed in an Israeli…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nepal-pm-urges-un-chief-to-ensure-justice-for-nepali-peacekeepers-killed-in-israeli-attack-in-syria/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nepal-pm-urges-un-chief-to-ensure-justice-for-nepali-peacekeepers-killed-in-israeli-attack-in-syria/"
+    }
+  },
+  {
+    "id": "air-en-2a041d7c35456921b12ed1c0",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "BJP’s National Executive meeting to begin in New Delhi",
+      "hi": "BJP’s National Executive meeting to begin in New Delhi"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Bharatiya Janata Party’s (BJP) National Executive meeting will begin at the campus of Guru Gobind Singh Indraprastha University in New Delhi today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bjps-national-executive-meeting-to-begin-in-new-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bjps-national-executive-meeting-to-begin-in-new-delhi/"
     }
   },
   {
