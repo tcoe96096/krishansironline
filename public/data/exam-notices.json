@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T07:10:59+00:00",
+  "checkedAt": "2026-12-19T06:57:25+00:00",
   "sources": {
     "ctet": "success",
     "ugc-net": "success",
@@ -10,7 +10,7 @@
     "state-pcs": "unavailable",
     "teacher-recruitment": "unavailable",
     "upsc-hpsc": "unavailable",
-    "banking": "unavailable"
+    "banking": "success"
   },
   "sourceDetails": {
     "ctet:CBSE": "success",
@@ -24,7 +24,7 @@
     "teacher-recruitment:HSSC": "unavailable",
     "upsc-hpsc:HPSC": "unavailable",
     "upsc-hpsc:UPSC": "unavailable",
-    "banking:IBPS": "unavailable"
+    "banking:IBPS": "success"
   },
   "items": [
     {
@@ -59,6 +59,15 @@
       "url": "https://ugcnet.nta.nic.in/document-category/public-notices-2026/",
       "date": null,
       "authority": "NTA"
+    },
+    {
+      "exam": "ugc-net",
+      "authority": "NTA",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/12/20261218737116778.pdf",
+      "title": "Schedule of UGC-NET December 2026 Examination to be held on 21 December 2026-reg.",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-19"
     },
     {
       "exam": "ugc-net",
