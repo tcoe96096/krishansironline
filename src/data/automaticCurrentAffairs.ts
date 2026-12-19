@@ -2,6 +2,552 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-0a0160d8b6c7f28e97c6c13c",
+    "date": "2026-12-19",
+    "category": "Economy",
+    "title": {
+      "en": "171 st Special SLBC Meeting for the State of Rajasthan",
+      "hi": "171 st Special SLBC Meeting for the State of Rajasthan"
+    },
+    "summary": {
+      "en": "Official source excerpt: Shri Sanjay Malhotra, Governor, Reserve Bank of India, presided over the 171 st Special State Level Bankers’ Committee (SLBC) meeting for Rajasthan, held at Jaipur…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64225",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64225"
+    }
+  },
+  {
+    "id": "pib-2351943",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "भारत, किफायती स्वास्थ्य सेवाओं, औषधीय नवाचार और निवारक चिकित्सा के क्षेत्र में वैश्विक गंतव्य के रूप में उभर रहा है: डॉ. जितेंद्र सिंह",
+      "hi": "भारत, किफायती स्वास्थ्य सेवाओं, औषधीय नवाचार और निवारक चिकित्सा के क्षेत्र में वैश्विक गंतव्य के रूप में उभर रहा है: डॉ. जितेंद्र सिंह"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351943",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351943"
+    }
+  },
+  {
+    "id": "pib-2351938",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "गति शक्ति विश्वविद्यालय विनिर्माण क्षेत्र, टनल इंजीनियरिंग, रक्षा लॉजिस्टिक्स और समाधान की सोच को आगे बढ़ाएगा: श्री अश्विनी वैष्णव",
+      "hi": "गति शक्ति विश्वविद्यालय विनिर्माण क्षेत्र, टनल इंजीनियरिंग, रक्षा लॉजिस्टिक्स और समाधान की सोच को आगे बढ़ाएगा: श्री अश्विनी वैष्णव"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351938",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351938"
+    }
+  },
+  {
+    "id": "pib-2351929",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Public comments invited on draft child-safety guidelines for social media and gaming platforms",
+      "hi": "Public comments invited on draft child-safety guidelines for social media and gaming platforms"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351929",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351929"
+    }
+  },
+  {
+    "id": "pib-2351926",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "भारतीय नौसेना ने एएसडब्ल्यू शैलो वॉटर क्राफ्ट आईएनएस अमिनी और डाइविंग सपोर्ट क्राफ्ट डीएससी ए22 को नौसेना में शामिल किया",
+      "hi": "भारतीय नौसेना ने एएसडब्ल्यू शैलो वॉटर क्राफ्ट आईएनएस अमिनी और डाइविंग सपोर्ट क्राफ्ट डीएससी ए22 को नौसेना में शामिल किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351926",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351926"
+    }
+  },
+  {
+    "id": "pib-2351925",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "उपराष्ट्रपति श्री सी. पी. राधाकृष्णन ने उपराष्ट्रपति भवन में क्रिसमस भोज का आयोजन किया; क्रिसमस की शुभकामनाएं दीं",
+      "hi": "उपराष्ट्रपति श्री सी. पी. राधाकृष्णन ने उपराष्ट्रपति भवन में क्रिसमस भोज का आयोजन किया; क्रिसमस की शुभकामनाएं दीं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351925",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351925"
+    }
+  },
+  {
+    "id": "pib-2351924",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Induction Programme for Newly Recruited Scientists, December 14-19, 2026 CSIR-HRDC Campus, Ghaziabad",
+      "hi": "Induction Programme for Newly Recruited Scientists, December 14-19, 2026 CSIR-HRDC Campus, Ghaziabad"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351924",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351924"
+    }
+  },
+  {
+    "id": "pib-2351921",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय स्वास्थ्य मंत्री श्री जे. पी. नड्डा ने एम्स, नई दिल्ली के 52वें दीक्षांत समारोह को संबोधित किया",
+      "hi": "केंद्रीय स्वास्थ्य मंत्री श्री जे. पी. नड्डा ने एम्स, नई दिल्ली के 52वें दीक्षांत समारोह को संबोधित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351921",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351921"
+    }
+  },
+  {
+    "id": "pib-2351920",
+    "date": "2026-12-19",
+    "category": "Sports",
+    "title": {
+      "en": "NIPER Hajipur Holds 8th Annual Convocation; 70 Students Awarded Degrees, Four Receive Gold Medals",
+      "hi": "NIPER Hajipur Holds 8th Annual Convocation; 70 Students Awarded Degrees, Four Receive Gold Medals"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351920",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351920"
+    }
+  },
+  {
+    "id": "pib-2351918",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "आर्टिफिशियल इंटैलिजेंस, डीप टेक और क्वांटम टेक्नोलॉजी अगली औद्योगिक क्रांति को आकार देंगी: केंद्रीय मंत्री डॉ. जितेंद्र सिंह",
+      "hi": "आर्टिफिशियल इंटैलिजेंस, डीप टेक और क्वांटम टेक्नोलॉजी अगली औद्योगिक क्रांति को आकार देंगी: केंद्रीय मंत्री डॉ. जितेंद्र सिंह"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351918",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351918"
+    }
+  },
+  {
+    "id": "pib-2351916",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "National Institute of Social Defence Invites Applications for ‘Geriatric Care Provider’ Course to Strengthen Skilled Workforce for Senior Citizen Care",
+      "hi": "National Institute of Social Defence Invites Applications for ‘Geriatric Care Provider’ Course to Strengthen Skilled Workforce for Senior Citizen Care"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351916",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351916"
+    }
+  },
+  {
+    "id": "pib-2351915",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने डोमिनिका के प्रधानमंत्री के रूप में पुनः निर्वाचित होने पर रूजवेल्ट स्केरिट को बधाई दी",
+      "hi": "प्रधानमंत्री ने डोमिनिका के प्रधानमंत्री के रूप में पुनः निर्वाचित होने पर रूजवेल्ट स्केरिट को बधाई दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351915",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351915"
+    }
+  },
+  {
+    "id": "pib-2351895",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Vice-President Shri C. P. Radhakrishnan Hosts Christmas Luncheon at Uprashtrapati Bhavan; Extends Christmas Greetings",
+      "hi": "Vice-President Shri C. P. Radhakrishnan Hosts Christmas Luncheon at Uprashtrapati Bhavan; Extends Christmas Greetings"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351895",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351895"
+    }
+  },
+  {
+    "id": "pib-2351893",
+    "date": "2026-12-19",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Prime Minister congratulates Roosevelt Skerrit on his re-election as Prime Minister of Dominica",
+      "hi": "Prime Minister congratulates Roosevelt Skerrit on his re-election as Prime Minister of Dominica"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351893",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351893"
+    }
+  },
+  {
+    "id": "pib-2351892",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "GSV to Advance Manufacturing Sector, Tunnel Engineering, Defence Logistics and Solution Mindset: Shri Ashwini Vaishnaw",
+      "hi": "GSV to Advance Manufacturing Sector, Tunnel Engineering, Defence Logistics and Solution Mindset: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351892",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351892"
+    }
+  },
+  {
+    "id": "pib-2351890",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "निर्यात ऋण को सुदृढ़ करने और निर्यात वृद्धि को बढ़ावा देने के लिए सरकार ने प्रयास तेज किए",
+      "hi": "निर्यात ऋण को सुदृढ़ करने और निर्यात वृद्धि को बढ़ावा देने के लिए सरकार ने प्रयास तेज किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351890",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351890"
+    }
+  },
+  {
+    "id": "pib-2351857",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "भारतीय नौसेना ने मॉरीशस के तट पर मादक पदार्थों के खिलाफ चलाए गए अभियान में मॉरीशस नेशनल कोस्ट गार्ड की मदद की",
+      "hi": "भारतीय नौसेना ने मॉरीशस के तट पर मादक पदार्थों के खिलाफ चलाए गए अभियान में मॉरीशस नेशनल कोस्ट गार्ड की मदद की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351857",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351857"
+    }
+  },
+  {
+    "id": "pib-2351847",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "भारत में डिजाइन, भारत के स्वामित्व में, विश्व के लिए निर्माण: केंद्रीय मंत्री अश्विनी वैष्णव ने सेमीकॉन 2.0 के अंर्तगत 'डिज़ाइन पिलर' का शुभारंभ किया",
+      "hi": "भारत में डिजाइन, भारत के स्वामित्व में, विश्व के लिए निर्माण: केंद्रीय मंत्री अश्विनी वैष्णव ने सेमीकॉन 2.0 के अंर्तगत 'डिज़ाइन पिलर' का शुभारंभ किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351847",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351847"
+    }
+  },
+  {
+    "id": "pib-2351843",
+    "date": "2026-12-19",
+    "category": "Economy",
+    "title": {
+      "en": "वाणिज्य और उद्योग राज्य मंत्री श्री जितिन प्रसाद ने मोरक्को के विदेश व्यापार मंत्री (प्रतिनिधि) के साथ द्विपक्षीय बैठक की",
+      "hi": "वाणिज्य और उद्योग राज्य मंत्री श्री जितिन प्रसाद ने मोरक्को के विदेश व्यापार मंत्री (प्रतिनिधि) के साथ द्विपक्षीय बैठक की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351843",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351843"
+    }
+  },
+  {
+    "id": "pib-2351841",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "INDIAN NAVY COMMISSIONS INS AMINI, ASW SHALLOW WATER CRAFT, AND DSC A22, DIVING SUPPORT CRAFT",
+      "hi": "INDIAN NAVY COMMISSIONS INS AMINI, ASW SHALLOW WATER CRAFT, AND DSC A22, DIVING SUPPORT CRAFT"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351841",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351841"
+    }
+  },
+  {
+    "id": "pib-2351833",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "‘सारस शक्ति कलेक्शन’ पैवेलियन का उद्घाटन किया गया। यह इंडिया विमेन ट्रेड फेयर 2026 में बेहतरीन हथकरघा और हस्तशिल्प उत्पाद लेकर आया है",
+      "hi": "‘सारस शक्ति कलेक्शन’ पैवेलियन का उद्घाटन किया गया। यह इंडिया विमेन ट्रेड फेयर 2026 में बेहतरीन हथकरघा और हस्तशिल्प उत्पाद लेकर आया है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351833",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2351833"
+    }
+  },
+  {
     "id": "pib-2351830",
     "date": "2026-12-19",
     "category": "Education & Science",
@@ -366,6 +912,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f40472c91d2e4a94b20d9217",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "NCPCR prepares draft Guidelines for Safe and Age-Appropriate Use of Social Media by Children",
+      "hi": "NCPCR prepares draft Guidelines for Safe and Age-Appropriate Use of Social Media by Children"
+    },
+    "summary": {
+      "en": "Official source excerpt: The government has prepared the draft guidelines on the Responsible, Safe and Age-Appropriate Use of Social Media and Gaming Platforms by Children to promote the…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/ncpcr-prepares-draft-guidelines-for-safe-and-age-appropriate-use-of-social-media-by-children/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/ncpcr-prepares-draft-guidelines-for-safe-and-age-appropriate-use-of-social-media-by-children/"
+    }
+  },
+  {
     "id": "air-en-c574bacd34d382a7008695fa",
     "date": "2026-12-19",
     "category": "National",
@@ -444,6 +1016,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-9e12036f2107cac11f6eaf46",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "US court widens refund relief on Indian goods",
+      "hi": "US court widens refund relief on Indian goods"
+    },
+    "summary": {
+      "en": "Official source excerpt: A US trade court has ordered American customs authorities to expand their refund process to cover eligible importers.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-court-widens-refund-relief-on-indian-goods/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-court-widens-refund-relief-on-indian-goods/"
+    }
+  },
+  {
     "id": "air-en-91e069ad4fa79eb8d8cd21fe",
     "date": "2026-12-19",
     "category": "National",
@@ -519,6 +1117,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-emphasises-need-for-unsc-reform-with-urgency-ambition/"
+    }
+  },
+  {
+    "id": "air-en-883df9c2d86019d5cee0d7d2",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "PM Modi Uses Avengers Reference to Highlight India’s Progress on Key Challenges",
+      "hi": "PM Modi Uses Avengers Reference to Highlight India’s Progress on Key Challenges"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi today referenced the Avengers movie to highlight that it is ‘Endgame’ for many long-standing challenges.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-uses-avengers-reference-to-highlight-indias-progress-on-key-challenges/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-uses-avengers-reference-to-highlight-indias-progress-on-key-challenges/"
     }
   },
   {
@@ -730,6 +1354,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-40357802199481181c4f0b85",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "2 hours ago | National 165 BJP’s National Executive meeting begins in New Delhi",
+      "hi": "2 hours ago | National 165 BJP’s National Executive meeting begins in New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bjps-national-executive-meeting-begins-in-new-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bjps-national-executive-meeting-begins-in-new-delhi/"
+    }
+  },
+  {
     "id": "air-en-371650e783e868bda0525776",
     "date": "2026-12-19",
     "category": "National",
@@ -756,6 +1406,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-31174bd320d2209261e113da",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "Israel Supports India’s Stand on Combating Cross-Border Terrorism: Yaniv Revach",
+      "hi": "Israel Supports India’s Stand on Combating Cross-Border Terrorism: Yaniv Revach"
+    },
+    "summary": {
+      "en": "Official source excerpt: Consul General of Israel in India Yaniv Revach has backed Union Home Minister Amit Shah’s remarks comparing India’s cross-border counter-terrorism strikes with those of Israel…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/israel-supports-indias-stand-on-combating-cross-border-terrorism-yaniv-revach/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/israel-supports-indias-stand-on-combating-cross-border-terrorism-yaniv-revach/"
+    }
+  },
+  {
     "id": "air-en-2a041d7c35456921b12ed1c0",
     "date": "2026-12-19",
     "category": "National",
@@ -779,6 +1455,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/bjps-national-executive-meeting-to-begin-in-new-delhi/"
+    }
+  },
+  {
+    "id": "air-en-1612214c5be21b76c35a2bed",
+    "date": "2026-12-19",
+    "category": "Reports & Indices",
+    "title": {
+      "en": "IRCTC Partners with QCI for Pan-India Customer Satisfaction Survey",
+      "hi": "IRCTC Partners with QCI for Pan-India Customer Satisfaction Survey"
+    },
+    "summary": {
+      "en": "Official source excerpt: Indian Railway Catering and Tourism Corporation Limited (IRCTC) has partnered with the Quality Council of India for pan-India third-party customer satisfaction survey across its catering…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/irctc-partners-with-qci-for-pan-india-customer-satisfaction-survey/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/irctc-partners-with-qci-for-pan-india-customer-satisfaction-survey/"
     }
   },
   {
