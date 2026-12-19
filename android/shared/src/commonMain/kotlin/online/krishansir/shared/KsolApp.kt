@@ -100,6 +100,7 @@ import online.krishansir.shared.study.StudentBookmarks
 import online.krishansir.shared.study.FlashcardService
 import online.krishansir.shared.study.NativeFlashcards
 import online.krishansir.shared.study.MistakeNotebook
+import online.krishansir.shared.study.MistakeNotebookService
 import online.krishansir.shared.study.StudentDailyStudyPlannerService
 import online.krishansir.shared.dashboard.StudentDailyStudyPlanner
 
