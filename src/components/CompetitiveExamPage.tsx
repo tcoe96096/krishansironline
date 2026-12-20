@@ -94,7 +94,7 @@ function loadPublicExamCatalog():Promise<PublicExamEntry[]>{
  publicExamRequest=(async()=>{
  const {data,error}=await requireSupabase().from('teacher_exam_master').select('scope_key,label,active').eq('active',true).order('label').range(0,499);
  if(error||!Array.isArray(data)||!data.every(r=>typeof r.scope_key==='string'&&/^exam:[a-z0-9][a-z0-9-]{0,62}$/.test(r.scope_key)&&typeof r.label==='string'&&r.active===true))throw Error('Exam catalog unavailable');
- const entries:PublicExamEntry[]=data.map(r=>{const id=r.scope_key.slice(5),original=EXAM_CATALOG.find(e=>e.id===id);rememberTeacherExamLabel(r.scope_key,r.label);return {id,title:r.label,hi:original?.title===r.label?original.hi:r.label,topics:original?.topics??'',topicsHi:original?.topicsHi??''};});
+ const entries:PublicExamEntry[]=data.map(r=>{const id=r.scope_key.slice(5),original=EXAM_CATALOG.find(e=>e.id===id);rememberTeacherExamLabel(r.scope_key,r.label);return {id,title:r.label,hi:original && original.title===r.label ? original.hi : r.label,topics:original?.topics??'',topicsHi:original?.topicsHi??''};});
  publicExamCache={entries,savedAt:Date.now()};
  return entries;
  })().catch(error=>{publicExamCache=null;throw error;}).finally(()=>{publicExamRequest=null;});

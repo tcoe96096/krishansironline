@@ -161,7 +161,7 @@ export function MailAdmin(){
    if(existing&&(existing.active||existing.waiting||existing.installing)&&!(existing.active||existing.waiting||existing.installing)?.scriptURL.endsWith(script))throw Error('A different admin service worker already exists')
    const registration=await navigator.serviceWorker.register(script,{scope})
    if(!registration.active){
-    const worker=registration.installing||registration.waiting
+    const worker=registration.installing ?? registration.waiting
     if(!worker)throw Error('Worker unavailable')
     await new Promise<void>((resolve,reject)=>{
      const timeout=window.setTimeout(()=>{worker.removeEventListener('statechange',change);reject(Error('Worker activation timed out'))},10000)
@@ -194,7 +194,7 @@ export function MailAdmin(){
     ])
     if(error||!data)throw Error()
     if(!active)return
-    setHealth(data);setStatus(service);set(p=>p??data);setCheckedAt(Date.now());setStale(false)
+    setHealth(data);setStatus(service);set((previous:any)=>previous??data);setCheckedAt(Date.now());setStale(false)
    }catch{if(active)setStale(true)}
   }
   void refresh()
