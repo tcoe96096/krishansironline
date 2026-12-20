@@ -4,6 +4,7 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
 import { CompetitiveExamPage, usePublicExamCatalog, DEFAULT_EXAM } from './components/CompetitiveExamPage';
 import { FloatingStudentLogin } from './components/FloatingStudentLogin';
+import { FloatingAdvertisement } from './components/AdvertisementSystem';
 import { AuthModal } from './components/AuthModal';
 import {studentGoogleCallbackPending} from './components/GoogleStudentRegistration';
 import {legacyLinkPending,legacyGoogleVerificationRequired,hasVerifiedGoogle} from './components/LegacyStudentGoogleVerification';
@@ -962,6 +963,10 @@ const MainApp: React.FC = () => {
       {activePage !== 'admin' && activePage !== 'adminPreview' && activePage !== 'tests' && !publicInfoPages.some(p=>p.id===activePage) && <FloatingStudentLogin onClick={() => setIsAuthOpen(true)} showTeacherPreview={false} />}
 
       {activePage === 'home' && !publishedCustomPage && !isAuthOpen && !isSearchOpen && !requiresStudentGoogleVerification && <FloatingSocialRail en={language==='en'} />}
+
+      {activePage === 'home' && <FloatingAdvertisement placement="home" />}
+      {activePage === 'studentDashboard' && user && profile && <FloatingAdvertisement placement="dashboard" />}
+      {activePage === 'materials' && <FloatingAdvertisement placement="materials" />}
 
       {/* Main Dedicated Page Routing */}
       <main className={'flex-1 '+(activePage!=='home'&&activePage!=='admin'&&activePage!=='adminPreview'&&!publishedCustomPage?'ksol-page-theme':'')} data-ksol-page={activePage}>
