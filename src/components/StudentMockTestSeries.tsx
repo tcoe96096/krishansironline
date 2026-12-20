@@ -9,7 +9,8 @@ export const StudentMockTestSeries:React.FC<{classLevel?:string;catalogueProgram
  // A class switch, refresh or unmount invalidates older asynchronous responses.
  const requestId=useRef(0);
  // Keep previous-class attempts and catalogue out of render until the new class loads.
- const [loadedScope,setLoadedScope]=useState<string|undefined>(undefined);\n const scopeKey= catalogueProgramId ? `programme:${catalogueProgramId}` : `class:${classLevel||''}`;
+ const [loadedScope,setLoadedScope]=useState<string|undefined>(undefined);
+ const scopeKey= catalogueProgramId ? `programme:${catalogueProgramId}` : `class:${classLevel||''}`;
  const load=useCallback(async()=>{
   const current=++requestId.current;
   if(!classLevel){setRows([]);setAttempts([]);setTests([]);setError('');setLoading(false);return;}
