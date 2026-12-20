@@ -746,6 +746,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-7ad89807e9d62134ae139c79",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "IMD forecasts dense fog over northern states including Bihar, Odisha, and north-eastern states today",
+      "hi": "IMD forecasts dense fog over northern states including Bihar, Odisha, and north-eastern states today"
+    },
+    "summary": {
+      "en": "Official source excerpt: The India Meteorological Department (IMD) has forecast dense fog over Delhi, Uttar Pradesh, Uttarakhand, Punjab, Haryana, Chandigarh, Bihar, Odisha, and north-eastern states for the day.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-forecasts-dense-fog-over-northern-states-including-bihar-odisha-and-north-eastern-states-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-forecasts-dense-fog-over-northern-states-including-bihar-odisha-and-north-eastern-states-today/"
+    }
+  },
+  {
     "id": "air-en-63daca2df3d1b0d6ba5d7f41",
     "date": "2026-12-20",
     "category": "National",
@@ -821,6 +847,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/7-people-killed-and-over-80-injured-in-clashes-between-awami-league-supporters-and-police-in-bangladesh/"
+    }
+  },
+  {
+    "id": "air-en-16f60dd54795082c956ab983",
+    "date": "2026-12-20",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "BJP National Executive members welcomed passage of Nari Shakti Adhiniyam in Parliament: Smriti Irani",
+      "hi": "BJP National Executive members welcomed passage of Nari Shakti Adhiniyam in Parliament: Smriti Irani"
+    },
+    "summary": {
+      "en": "Official source excerpt: Bharatiya Janata Party National General Secretary Smriti Irani has informed that members of the BJP National Executive welcomed the passage of the Nari Shakti Adhiniyam…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bjp-national-executive-members-welcomed-passage-of-nari-shakti-adhiniyam-in-parliament-smriti-irani/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bjp-national-executive-members-welcomed-passage-of-nari-shakti-adhiniyam-in-parliament-smriti-irani/"
     }
   },
   {
