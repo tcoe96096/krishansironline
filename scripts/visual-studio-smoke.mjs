@@ -587,7 +587,7 @@ try {
           rect.right <= view.innerWidth && rect.bottom <= view.innerHeight;
       });
     const targets = candidates.filter(node => node.children.length === 0).slice(0, 3);
-    assert.ok(targets.length > 0, 'Admin preview must expose visible static elements for rectangle selection.');
+    if (!targets.length) throw new Error('Admin preview must expose visible static elements for rectangle selection.');
     const boxes = targets.map(node => node.getBoundingClientRect());
     const left = Math.max(0, Math.min(...boxes.map(rect => rect.left)) - 4);
     const top = Math.max(0, Math.min(...boxes.map(rect => rect.top)) - 4);
