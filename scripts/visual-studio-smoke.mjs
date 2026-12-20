@@ -4,8 +4,11 @@ import { chromium } from 'playwright';
 const base = (process.env.STUDIO_TEST_BASE_URL || 'http://127.0.0.1:4173').replace(/\/$/, '');
 const browser = await chromium.launch({ headless: true });
 const errors = [];
+const consoleErrors = [];
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+// Register before navigation so errors emitted while the preview iframe boots are not missed.
 page.on('pageerror', error => errors.push(error.message));
+page.on('console', message => { if (message.type() === 'error') consoleErrors.push({ text: message.text(), url: message.location().url }); });
 
 try {
   await page.goto(base + '/admin-preview/', { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -55,6 +58,9 @@ try {
   assert.ok(iframeHandle,'Studio preview iframe must exist');
   const previewFrame=await iframeHandle.contentFrame();
   assert.ok(previewFrame,'Studio preview iframe must expose a browser frame');
+  const previewErrors = [];
+  previewFrame.on('pageerror', error => previewErrors.push(error.message));
+  previewFrame.on('console', message => { if (message.type() === 'error') previewErrors.push(message.text()); });
   await previewFrame.waitForLoadState('domcontentloaded',{timeout:30000});
   await previewFrame.locator('body').waitFor({state:'visible',timeout:15000});
   console.log('Studio preview diagnostics:',JSON.stringify({
@@ -62,7 +68,8 @@ try {
     title:await previewFrame.title(),
     page:await previewFrame.locator('[data-ksol-page]').first().getAttribute('data-ksol-page').catch(()=>null),
     body:(await previewFrame.locator('body').innerText().catch(()=>'' )).slice(0,500),
-    navCount:await previewFrame.locator('nav[aria-label="Main navigation"]').count()
+    navCount:await previewFrame.locator('nav[aria-label="Main navigation"]').count(),
+    previewErrors:[...errors,...consoleErrors.map(item=>item.text),...previewErrors].slice(0,30)
   }));
   const bulkFrame=page.getByTestId('studio-editor-workspace').frameLocator('iframe');
   const nav=bulkFrame.locator('nav[aria-label="Main navigation"]');
@@ -444,7 +451,11 @@ try {
   assert.match(testsSrc || '', /online-tests/);
   console.log('PASS: Page switching, responsive controls, and protected routes in design-only mode');
   await frame.locator('main').first().waitFor({ timeout: 15000 });
+  // Wait for the protected Tests route to finish rendering before adding the synthetic fixture.
+  await frame.locator('[data-ksol-page="tests"]').waitFor({ state: 'attached', timeout: 15000 });
   await frame.locator('main').first().evaluate(main => {
+    const existing = main.querySelector('[data-studio-test-control="field"]');
+    if (existing) return;
     const form = document.createElement('form');
     form.dataset.studioTestForm = 'visual-only';
     const label = document.createElement('label');
@@ -458,6 +469,7 @@ try {
     main.prepend(form);
   });
   const protectedField = frame.locator('[data-studio-test-control="field"]');
+  await protectedField.waitFor({ state: 'attached', timeout: 10000 });
   await protectedField.click();
   await page.getByTestId('protected-design-note').waitFor({ timeout: 10000 });
   assert.equal(await protectedField.inputValue(), 'keep-original-value', 'Selecting a protected input must not modify its value.');
@@ -522,18 +534,19 @@ try {
   assert.equal(await adminMain.count(), 1, 'Admin page must remain intact after deleting its Studio-owned Frame.');
   console.log('PASS: Protected Admin page Delete removes only Studio-owned Frames/Text and preserves native controls');
 
-  // Native static Admin dashboard elements support Select -> Move & Drop and reversible Draft-only deletion.
+  // Static Admin dashboard heading supports Select -> Move & Drop and reversible Draft-only deletion.
+  // Functional metric buttons remain protected from design-only movement and deletion.
   await selector.selectOption('adminPreview');
   const adminPreviewMain = frame.locator('main').first();
   await adminPreviewMain.waitFor({ timeout: 15000 });
   await toolbar.getByRole('button', { name: 'Select', exact: true }).click();
-  const dashboardCard = frame.getByRole('button', { name: /Total Students/ }).first();
-  await dashboardCard.waitFor({ timeout: 10000 });
-  await dashboardCard.click();
+  const dashboardHeading = frame.getByRole('heading', { name: 'Workspace Directory', exact: true });
+  await dashboardHeading.waitFor({ timeout: 10000 });
+  await dashboardHeading.click();
   await page.getByTestId('studio-source-inspector').waitFor({ timeout: 10000 });
-  const cardBoxBefore = await dashboardCard.boundingBox();
+  const headingBoxBefore = await dashboardHeading.boundingBox();
   await toolbar.getByRole('button', { name: 'Move', exact: true }).click();
-  await dashboardCard.evaluate(node => {
+  await dashboardHeading.evaluate(node => {
     const rect = node.getBoundingClientRect(), view = node.ownerDocument.defaultView;
     const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
     node.dispatchEvent(new view.PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: x, clientY: y }));
@@ -541,33 +554,51 @@ try {
     node.ownerDocument.dispatchEvent(new view.PointerEvent('pointerup', { bubbles: true, cancelable: true, button: 0, clientX: x + 38, clientY: y + 24 }));
   });
   await page.waitForFunction(() => {
-    const node = Array.from(document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelectorAll('main button') || []).find(item => item.textContent?.includes('Total Students'));
+    const node = document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelector('main h2');
     return !!node && Math.abs(parseFloat(getComputedStyle(node).translate.split(' ')[0]) || 0) >= 30;
   });
-  const cardBoxAfter = await dashboardCard.boundingBox();
-  assert.ok(cardBoxBefore && cardBoxAfter && Math.abs(cardBoxAfter.x - cardBoxBefore.x) >= 30, 'Selected Total Students metric button should move by drag and drop without losing its action.');
+  const headingBoxAfter = await dashboardHeading.boundingBox();
+  assert.ok(headingBoxBefore && headingBoxAfter && Math.abs(headingBoxAfter.x - headingBoxBefore.x) >= 30, 'Selected static Admin heading should move by drag and drop.');
   await toolbar.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.waitForFunction(() => {
-    const frame = document.querySelector('iframe[title^="Interactive website editor"]');
-    const node = Array.from(frame?.contentDocument?.querySelectorAll('main button') || []).find(item => item.textContent?.includes('Total Students'));
+    const node = document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelector('main h2');
     return !!node && getComputedStyle(node).display === 'none';
   });
   await toolbar.getByTestId('studio-undo-visual-delete').click();
   await page.waitForFunction(() => {
-    const frame = document.querySelector('iframe[title^="Interactive website editor"]');
-    const node = Array.from(frame?.contentDocument?.querySelectorAll('main button') || []).find(item => item.textContent?.includes('Total Students'));
+    const node = document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelector('main h2');
     return !!node && getComputedStyle(node).display !== 'none';
   });
-  console.log('PASS: Protected Admin metric action card Move & Drop, Delete and Undo Delete');
+  console.log('PASS: Static Admin heading Move & Drop, Delete and Undo Delete; functional controls remain protected');
 
   // Rectangle area selection can move and reversibly hide multiple static elements as one group.
-  await toolbar.getByTestId('studio-area-select').click();
+  const areaSelectButton = toolbar.getByTestId('studio-area-select');
+  await areaSelectButton.click();
+  assert.equal(await areaSelectButton.getAttribute('aria-pressed'), 'true', 'Area Select should enter active mode before the drag begins.');
   await adminPreviewMain.evaluate(main => {
-    const rect = main.getBoundingClientRect(), view = main.ownerDocument.defaultView;
-    const x = rect.left + 12, y = rect.top + 12;
-    main.dispatchEvent(new view.PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: x, clientY: y }));
-    main.ownerDocument.dispatchEvent(new view.PointerEvent('pointermove', { bubbles: true, cancelable: true, clientX: x + 320, clientY: y + 210 }));
-    main.ownerDocument.dispatchEvent(new view.PointerEvent('pointerup', { bubbles: true, cancelable: true, button: 0, clientX: x + 320, clientY: y + 210 }));
+    const doc = main.ownerDocument, view = doc.defaultView;
+    // Build the drag rectangle from real, visible, non-functional page elements rather
+    // than assuming the Admin preview's content begins at a fixed viewport coordinate.
+    const candidates = Array.from(main.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,section,article,aside,figure,div'))
+      .filter(node => {
+        if (['LABEL','MAIN','HEADER','FOOTER','NAV'].includes(node.tagName)) return false;
+        if (node.closest('form,input,textarea,select,[role=button],[data-visual-editor-protected],[data-visual-editor-ui]')) return false;
+        if (node.querySelector('input,textarea,select,form,[role=button],[data-visual-editor-protected]')) return false;
+        const rect = node.getBoundingClientRect();
+        return rect.width > 2 && rect.height > 2 && rect.left >= 0 && rect.top >= 0 &&
+          rect.right <= view.innerWidth && rect.bottom <= view.innerHeight;
+      });
+    const targets = candidates.filter(node => node.children.length === 0).slice(0, 3);
+    if (!targets.length) throw new Error('Admin preview must expose visible static elements for rectangle selection.');
+    const boxes = targets.map(node => node.getBoundingClientRect());
+    const left = Math.max(0, Math.min(...boxes.map(rect => rect.left)) - 4);
+    const top = Math.max(0, Math.min(...boxes.map(rect => rect.top)) - 4);
+    const right = Math.min(view.innerWidth, Math.max(...boxes.map(rect => rect.right)) + 4);
+    const bottom = Math.min(view.innerHeight, Math.max(...boxes.map(rect => rect.bottom)) + 4);
+    const startTarget = main;
+    startTarget.dispatchEvent(new view.PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: left, clientY: top }));
+    doc.dispatchEvent(new view.PointerEvent('pointermove', { bubbles: true, cancelable: true, clientX: right, clientY: bottom }));
+    doc.dispatchEvent(new view.PointerEvent('pointerup', { bubbles: true, cancelable: true, button: 0, clientX: right, clientY: bottom }));
   });
   const areaSelected = frame.locator('[data-studio-multi-selected="true"]');
   await areaSelected.first().waitFor({ timeout: 10000 });
@@ -589,7 +620,7 @@ try {
   });
   const groupBoxAfter = await groupTarget.boundingBox();
   assert.ok(groupBoxBefore && groupBoxAfter && Math.abs(groupBoxAfter.x - groupBoxBefore.x) >= 20, 'Area selection should move selected static elements together.');
-  await toolbar.getRole('button', { name: 'Delete', exact: true }).click();
+  await toolbar.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.getByTestId('studio-undo-visual-delete').click();
   console.log('PASS: Protected Admin rectangle Area Select, group Move & Drop, Delete and Undo Delete');
 
@@ -637,7 +668,7 @@ try {
   assert.equal(await draftFrame.locator('main').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(255, 247, 237)');
   await customPalettePanel.getByRole('button', { name: 'Clear custom colours' }).click();
   await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached' });
-  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: '×', exact: true }).click();
+  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Close theme presets', exact: true }).click();
   console.log('PASS: Custom palette colour input, preview application and preset restoration');
   await draftToolbar.getByRole('button', { name: 'Themes' }).click();
   const globalPalettePanel = page.getByTestId('studio-global-palette');

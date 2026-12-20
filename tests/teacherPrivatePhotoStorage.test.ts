@@ -63,9 +63,10 @@ test('photo UI only exists behind explicit opt-in and server registration eviden
  const form=readFileSync('src/components/TeacherManagementV2.tsx','utf8');
  const dashboard=readFileSync('teacher-beta/TeacherDashboardOverview.tsx','utf8');
  const component=readFileSync('src/components/TeacherPrivatePhotoV2.tsx','utf8');
- assert.match(form,/teacherPhotoUiEnabled&&photoServerEnabled&&snapshot/);
- assert.match(form,/snapshot\.status==='pending'&&snapshot\.submitted_at===null/);
- assert.match(dashboard,/!preview&&teacherPhotoUiEnabled/);
+ assert.match(form,/const photoAvailable=teacherPhotoUiEnabled&&photoServerEnabled/);
+ assert.match(form,/photoAvailable&&snapshot\?<TeacherPrivatePhotoV2 canUpload=\{uploadDraftReady&&!busy\}\/>/);
+ assert.match(form,/const uploadDraftReady=registrationOpen&&snapshot\?\.status==='pending'&&!snapshot\.archived_at&&snapshot\.submitted_at===null/,'Photo upload must remain limited to an unsubmitted, non-archived pending draft.');
+ assert.match(dashboard,/teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload=\{false\} compact\/>/);
  assert.match(component,/readOwnTeacherPhoto/);
  assert.match(component,/uploadOwnTeacherPhoto/);
  assert.match(component,/URL\.revokeObjectURL\(objectUrl\)/);

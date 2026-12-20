@@ -15,8 +15,9 @@ export type Presentation = {
   id: string; class_level: string; subject: string; chapter: string; title: string;
   status: 'queued'|'processing'|'ready'|'error'|'deleting'; slide_count: number; published: boolean;
   allow_download: boolean; auto_publish?: boolean; source_format?: StudyFormat; created_at: string; updated_at: string;
+  catalogue_program_id?: string | null; catalogue_subject_id?: string | null; catalogue_chapter_id?: string | null;
 };
-export type PresentationDetails = Pick<Presentation,'class_level'|'subject'|'chapter'|'title'>;
+export type PresentationDetails = Pick<Presentation,'class_level'|'subject'|'chapter'|'title'> & {catalogue_program_id?:string|null;catalogue_subject_id?:string|null;catalogue_chapter_id?:string|null};
 const originals = 'ksol-ppt-originals', slides = 'ksol-ppt-slides';
 const table = 'ksol_presentations';
 export const presentationError = (e: unknown) => e && typeof e === 'object' && 'message' in e ? String(e.message) : String(e);
@@ -68,7 +69,7 @@ export async function uploadPresentation(details: PresentationDetails, file: Fil
   if(error) throw new Error('Metadata save failed; refresh before retrying. '+error.message);
   try { await requestConversion(id); return null; } catch(e) { return presentationError(e); }
 }
-export async function updatePresentation(id: string, patch: Partial<Pick<Presentation,'title'|'chapter'|'subject'|'class_level'|'published'|'allow_download'|'status'|'auto_publish'>>) {
+export async function updatePresentation(id: string, patch: Partial<Pick<Presentation,'title'|'chapter'|'subject'|'class_level'|'published'|'allow_download'|'status'|'auto_publish'|'catalogue_program_id'|'catalogue_subject_id'|'catalogue_chapter_id'>>) {
   const {data,error} = await requireSupabase().from(table).update({...patch,...(patch.subject!==undefined?{subject:normalizeSubject(patch.subject)}:{}),updated_at:new Date().toISOString()}).eq('id',id).select('id').single();
   if(error || !data) throw error || new Error('Update not authorized.');
   if(patch.status==='queued') await requestConversion(id);

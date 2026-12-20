@@ -3,43 +3,47 @@ import {Layers3,PlayCircle,RefreshCw,ClipboardList} from 'lucide-react';
 import {requireSupabase} from '../lib/supabase';
 import {getMyTestAttempts,getPublishedTestSummaries,type TestAttempt,type PublishedTestSummary} from '../services/testService';
 const safeText=(value:unknown):string=>typeof value==='string'?value:'';
-type Series={id:string;title:{hi?:string;en?:string};description:{hi?:string;en?:string};class_level:string;subject:string;test_ids:string[];updated_at:string};
-export const StudentMockTestSeries:React.FC<{classLevel?:string}> = ({classLevel})=>{
+type Series={id:string;catalogue_program_id?:string|null;title:{hi?:string;en?:string};description:{hi?:string;en?:string};class_level:string;subject:string;test_ids:string[];updated_at:string};
+export const StudentMockTestSeries:React.FC<{classLevel?:string;catalogueProgramId?:string}> = ({classLevel,catalogueProgramId})=>{
  const [rows,setRows]=useState<Series[]>([]),[attempts,setAttempts]=useState<TestAttempt[]>([]),[tests,setTests]=useState<PublishedTestSummary[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
  // A class switch, refresh or unmount invalidates older asynchronous responses.
  const requestId=useRef(0);
  // Keep previous-class attempts and catalogue out of render until the new class loads.
- const [loadedClass,setLoadedClass]=useState<string|undefined>(undefined);
+ const [loadedScope,setLoadedScope]=useState<string|undefined>(undefined);
+ const scopeKey= catalogueProgramId ? `programme:${catalogueProgramId}` : `class:${classLevel||''}`;
  const load=useCallback(async()=>{
   const current=++requestId.current;
-  if(!classLevel){setRows([]);setAttempts([]);setTests([]);setError('');setLoading(false);return;}
-  setLoading(true);setError('');setLoadedClass(undefined);setRows([]);setAttempts([]);setTests([]);
+  if(!classLevel&&!catalogueProgramId){setRows([]);setAttempts([]);setTests([]);setError('');setLoadedScope(undefined);setLoading(false);return;}
+  setLoading(true);setError('');setLoadedScope(undefined);setRows([]);setAttempts([]);setTests([]);
   try{
-   const [seriesResult,history,publishedTests]=await Promise.all([requireSupabase().from('mock_test_series').select('id,title,description,class_level,subject,test_ids,updated_at').eq('class_level',classLevel).eq('is_published',true).order('updated_at',{ascending:false}),getMyTestAttempts(),getPublishedTestSummaries(classLevel)]);
+   let seriesQuery=requireSupabase().from('mock_test_series').select('id,catalogue_program_id,title,description,class_level,subject,test_ids,updated_at').eq('is_published',true).order('updated_at',{ascending:false});
+   if(!catalogueProgramId)seriesQuery=seriesQuery.eq('class_level',classLevel);
+   if(catalogueProgramId)seriesQuery=seriesQuery.eq('catalogue_program_id',catalogueProgramId);
+   const [seriesResult,history,publishedTests]=await Promise.all([seriesQuery,getMyTestAttempts(),getPublishedTestSummaries(catalogueProgramId?undefined:classLevel)]);
    if(current!==requestId.current)return;
    if(seriesResult.error)throw seriesResult.error;
    const seenSeriesIds=new Set<string>();
    // A malformed successful API payload must not crash the dashboard or expose stale class data.
    const safeSeries=Array.isArray(seriesResult.data)?seriesResult.data:[];
    setRows((safeSeries as Series[]).filter(series=>{
-    if(!series||series.class_level!==classLevel||typeof series.id!=='string'||!series.id.trim())return false;
+    if(!series||(!catalogueProgramId&&series.class_level!==classLevel)||(catalogueProgramId&&series.catalogue_program_id!==catalogueProgramId)||typeof series.id!=='string'||!series.id.trim())return false;
     const id=series.id.trim();
     if(seenSeriesIds.has(id))return false;
     seenSeriesIds.add(id);
     return true;
-   }));setAttempts(Array.isArray(history)?history:[]);setTests(Array.isArray(publishedTests)?publishedTests:[]);setLoadedClass(classLevel);
-  }catch(e){if(current===requestId.current){setRows([]);setAttempts([]);setTests([]);setLoadedClass(classLevel);setError('Mock Test Series अभी लोड नहीं हो सकीं। कृपया दोबारा प्रयास करें। / Could not load mock test series. Please retry.');}}
+   }));setAttempts(Array.isArray(history)?history:[]);setTests(Array.isArray(publishedTests)?publishedTests:[]);setLoadedScope(scopeKey);
+  }catch(e){if(current===requestId.current){setRows([]);setAttempts([]);setTests([]);setLoadedScope(scopeKey);setError('Mock Test Series अभी लोड नहीं हो सकीं। कृपया दोबारा प्रयास करें। / Could not load mock test series. Please retry.');}}
   finally{if(current===requestId.current)setLoading(false);}
- },[classLevel]);
+ },[classLevel,catalogueProgramId]);
  useEffect(()=>{void load();return()=>{requestId.current++;};},[load]);
  // Hide previous-class rows synchronously during render, before the class-change effect runs.
- const classPending=Boolean(classLevel)&&loadedClass!==classLevel;
- const visibleRows=!classPending?rows.filter(series=>series.class_level===classLevel):[];
- return <section aria-busy={loading||classPending} className="space-y-3 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white p-4 shadow-sm sm:p-5"><div className="flex items-center justify-between gap-2"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-100 text-indigo-800"><Layers3 className="h-5 w-5"/></span><div><p className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-700">PRACTICE PATHWAYS</p><h3 className="text-sm font-extrabold text-slate-900">Mock Test Series</h3><p className="text-[10px] text-slate-500">आपकी कक्षा के लिए चुनी गई अभ्यास श्रृंखलाएँ</p></div></div><button type="button" onClick={()=>void load()} disabled={loading} aria-label="Mock Test Series फिर लोड करें" title="Refresh Mock Test Series" className="rounded-lg border border-slate-200 bg-white p-2"><RefreshCw className="h-4 w-4"/></button></div>
+ const classPending=Boolean(classLevel||catalogueProgramId)&&loadedScope!==scopeKey;
+ const visibleRows=!classPending?rows.filter(series=>catalogueProgramId?series.catalogue_program_id===catalogueProgramId:series.class_level===classLevel):[];
+ return <section aria-busy={loading||classPending} className="space-y-3 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white p-4 shadow-sm sm:p-5"><div className="flex items-center justify-between gap-2"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-100 text-indigo-800"><Layers3 className="h-5 w-5"/></span><div><p className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-700">PRACTICE PATHWAYS</p><h3 className="text-sm font-extrabold text-slate-900">Mock Test Series</h3><p className="text-[10px] text-slate-500">आपके चुने हुए प्रोग्राम/कक्षा के लिए अभ्यास श्रृंखलाएँ</p></div></div><button type="button" onClick={()=>void load()} disabled={loading} aria-label="Mock Test Series फिर लोड करें" title="Refresh Mock Test Series" className="rounded-lg border border-slate-200 bg-white p-2"><RefreshCw className="h-4 w-4"/></button></div>
  {!classPending&&error&&<p role="alert" className="rounded-lg bg-rose-50 p-2 text-xs text-rose-700">{error}</p>}
- {loading||classPending?<p role="status" aria-live="polite" className="sr-only">Series लोड हो रही हैं… / Loading series…</p>:error?<p className="rounded-xl border border-rose-100 bg-white p-4 text-xs text-slate-600">सूची उपलब्ध नहीं है। Refresh से दोबारा प्रयास करें। / List unavailable. Use Refresh to retry.</p>:!classLevel?<p className="rounded-xl border border-dashed border-indigo-200 bg-white p-4 text-xs text-slate-500">Mock Test Series देखने के लिए पहले अपनी कक्षा चुनें। / Select your class to view series.</p>:visibleRows.length===0?<p className="rounded-xl border border-dashed border-indigo-200 bg-white p-4 text-xs text-slate-500">अभी आपकी कक्षा के लिए कोई Mock Test Series प्रकाशित नहीं हुई है। / No series published for your class yet.</p>:<div className="grid gap-3 md:grid-cols-2">{visibleRows.map(s=>{
+ {loading||classPending?<p role="status" aria-live="polite" className="sr-only">Series लोड हो रही हैं… / Loading series…</p>:error?<p className="rounded-xl border border-rose-100 bg-white p-4 text-xs text-slate-600">सूची उपलब्ध नहीं है। Refresh से दोबारा प्रयास करें। / List unavailable. Use Refresh to retry.</p>:!classLevel&&!catalogueProgramId?<p className="rounded-xl border border-dashed border-indigo-200 bg-white p-4 text-xs text-slate-500">Mock Test Series देखने के लिए पहले अपनी कक्षा चुनें। / Select your class to view series.</p>:visibleRows.length===0?<p className="rounded-xl border border-dashed border-indigo-200 bg-white p-4 text-xs text-slate-500">अभी चुने हुए प्रोग्राम/कक्षा के लिए कोई Mock Test Series प्रकाशित नहीं हुई है। / No series published for this programme or class yet.</p>:<div className="grid gap-3 md:grid-cols-2">{visibleRows.map(s=>{
  // Fail closed if a malformed catalogue response includes another class or an invalid test ID.
- const testById=new Map(tests.filter(test=>test&&test.class_level===classLevel&&typeof test.id==='string'&&test.id.trim()!=='').map(test=>[test.id,test]));
+ const testById=new Map(tests.filter(test=>test&&(catalogueProgramId?test.catalogue_program_id===catalogueProgramId:test.class_level===classLevel)&&typeof test.id==='string'&&test.id.trim()!=='').map(test=>[test.id,test]));
  // Treat malformed or legacy series payloads as empty rather than crashing the student dashboard.
  const uniqueSeriesIds=[...new Set((Array.isArray(s.test_ids)?s.test_ids:[]).filter((id):id is string=>typeof id==='string').map(id=>id.trim()).filter(Boolean))];
  const availableIds=uniqueSeriesIds.filter(id=>testById.has(id));

@@ -1,0 +1,44 @@
+name: Universal Academic Catalogue regression
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/migrations/**'
+      - 'src/components/AdminStudentEnrollments.tsx'
+      - 'src/components/StudentProgrammeSwitcher.tsx'
+      - 'src/components/StudentDashboard.tsx'
+      - 'src/components/StudentMockTestSeries.tsx'
+      - 'src/components/PresentationLibrary.tsx'
+      - 'src/services/testService.ts'
+      - 'tests/student/**'
+      - 'src/components/AdminUniversalAcademicCatalogue.tsx'
+      - 'src/components/AdminCataloguePicker.tsx'
+      - 'tests/universalAcademicCatalogue.test.ts'
+      - '.github/workflows/universal-catalogue-regression.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: universal-catalogue-regression-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalogue-regression:
+    name: Catalogue security and integration assertions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm install --legacy-peer-deps
+      - name: Run isolated catalogue regression suite
+        run: |
+          npx tsx --test tests/universalAcademicCatalogue.test.ts
+          node --test tests/student/*.test.mjs

@@ -5,6 +5,7 @@ import {testRequiredSlots,testSubjectLanguage,testContentDirection} from '../lib
 import { useAuth } from '../context/AuthContext';
 import { ApprovedTeacherAssessmentImport } from './ApprovedTeacherAssessmentImport';
 import { requireSupabase } from '../lib/supabase';
+import {AdminCataloguePicker,type CatalogueSelection} from './AdminCataloguePicker';
 import { extractTestDocumentText } from '../lib/extractTestDocumentText';
 import { parseExtractedMcqs } from '../lib/parseExtractedMcqs';
 import { parseTestDocumentMetadata } from '../lib/parseTestDocumentMetadata';
@@ -14,7 +15,7 @@ import { ArrowLeft, Plus, Save, Send, RefreshCw, Trash2, Eye, EyeOff, ClipboardL
 type Bilingual = { en: string; hi: string };
 type DraftQuestion = { question: Bilingual; options: { en: string[]; hi: string[] }; explanation: Bilingual; marks: number; category: 'factual' | 'conceptual' };
 type BankSet = { id: string; title: Bilingual; class_level: string; target_exam?:string; audience_type?:'school'|'competitive'; subject: string; chapter: string; questions: DraftQuestion[]; answer_key: number[]; updated_at: string };
-type TestRow = { id: string; title: Bilingual; class_level: string | null; audience_type?: 'school'|'competitive'; target_exam?: string|null; subject: string; chapter: string; duration_minutes: number; total_marks: number; attempt_limit: number; is_published: boolean; questions: DraftQuestion[] };
+type TestRow = { id: string; title: Bilingual; class_level: string | null; audience_type?: 'school'|'competitive'; target_exam?: string|null; subject: string; chapter: string; catalogue_program_id?:string|null; catalogue_subject_id?:string|null; catalogue_chapter_id?:string|null; duration_minutes: number; total_marks: number; attempt_limit: number; is_published: boolean; questions: DraftQuestion[] };
 
 // Public test metadata only: never include answers or student information.
 const buildTestShare = (test: TestRow) => {
@@ -342,6 +343,7 @@ export const AdminTestManagement: React.FC = () => {
   const [savedSearch,setSavedSearch]=useState('');
   const [title, setTitle] = useState<Bilingual>({ en: '', hi: '' });
   const [classLevel, setClassLevel] = useState('10');
+  const [catalogue,setCatalogue]=useState<CatalogueSelection>({catalogue_program_id:null,catalogue_subject_id:null,catalogue_chapter_id:null});
   const [audience,setAudience]=useState<'school'|'competitive'>('school');
   const [targetExam,setTargetExam]=useState('');
   const publicExams=usePublicExamCatalog();
@@ -377,7 +379,7 @@ export const AdminTestManagement: React.FC = () => {
     setLoading(true); setError('');
     try {
       const { data, error: queryError } = await requireSupabase().from('tests')
-        .select('id,title,class_level,audience_type,target_exam,subject,chapter,duration_minutes,total_marks,attempt_limit,is_published,questions')
+        .select('id,title,class_level,audience_type,target_exam,subject,chapter,catalogue_program_id,catalogue_subject_id,catalogue_chapter_id,duration_minutes,total_marks,attempt_limit,is_published,questions')
         .order('updated_at', { ascending: false });
       if (queryError) throw queryError;
       setTests((data ?? []) as TestRow[]);
@@ -389,11 +391,11 @@ export const AdminTestManagement: React.FC = () => {
   const loadBankSets = useCallback(async () => {
     try {
       const { data, error: bankError } = await requireSupabase().from('question_bank_sets')
-        .select('id,title,class_level,subject,chapter,questions,answer_key,updated_at')
+        .select('id,title,class_level,subject,chapter,questions,answer_key,updated_at,catalogue_program_id,catalogue_subject_id,catalogue_chapter_id')
         .order('updated_at', { ascending: false }).limit(200);
       if (bankError) throw bankError;
       const school=(data??[]) as BankSet[];
-      const competitive=await requireSupabase().from('competitive_question_bank_sets').select('id,title,target_exam,subject,chapter,questions,answer_key,updated_at').order('updated_at',{ascending:false}).limit(200);
+      const competitive=await requireSupabase().from('competitive_question_bank_sets').select('id,title,target_exam,subject,chapter,questions,answer_key,updated_at,catalogue_program_id,catalogue_subject_id,catalogue_chapter_id').order('updated_at',{ascending:false}).limit(200);
       if(competitive.error){setBankSets(school);throw competitive.error;}
       const merged:BankSet[]=[...school,...((competitive.data??[]) as Omit<BankSet,'class_level'|'audience_type'>[]).map(x=>({...x,class_level:'',audience_type:'competitive' as const}))];
       setBankSets(merged.sort((a,b)=>b.updated_at.localeCompare(a.updated_at)));
@@ -410,7 +412,7 @@ export const AdminTestManagement: React.FC = () => {
       if (questions.some(q => !q.question.en.trim() || !q.question.hi.trim() || q.options.en.length !== 4 || q.options.hi.length !== 4 || q.options.en.some(x => !x.trim()) || q.options.hi.some(x => !x.trim()))) throw new Error('हर प्रश्न और चारों विकल्प Hindi तथा English में भरें।');
       if(!subject.trim())throw new Error('Subject required.');
       if(audience==='competitive'&&(!targetExam||publicExams.loading||publicExams.error||!activeExamTargets(publicExams.catalog).includes(targetExam)))throw new Error('Select a currently active competitive exam.');
-      const common={title,subject:subject.trim(),chapter:chapter.trim(),questions,answer_key:answers,updated_at:new Date().toISOString()};
+      const common={title,subject:subject.trim(),chapter:chapter.trim(),questions,answer_key:answers,updated_at:new Date().toISOString(),...catalogue};
       const {error:insertError}=audience==='competitive'?await requireSupabase().from('competitive_question_bank_sets').insert({...common,target_exam:targetExam}):await requireSupabase().from('question_bank_sets').insert({...common,class_level:classLevel});
       if (insertError) throw insertError;
       setNotice('प्रश्नों का सेट Question Bank में सुरक्षित हो गया।');
@@ -674,7 +676,7 @@ export const AdminTestManagement: React.FC = () => {
       if(audience==='competitive'&&!targetExam.trim())throw new Error('Select the target competitive examination.');
       const id = editingTestId || ('test-' + Date.now().toString(36));
       const test = {
-        id, title: subjectLanguage?{en:slots.includes('en')?title.en:'',hi:slots.includes('hi')?title.hi:''}:title, class_level: audience==='school'?classLevel:null, audience_type:audience,target_exam:audience==='competitive'?targetExam.trim():null,subject: subject.trim(), chapter: chapter.trim(),
+        id, title: subjectLanguage?{en:slots.includes('en')?title.en:'',hi:slots.includes('hi')?title.hi:''}:title, class_level: audience==='school'?classLevel:null, audience_type:audience,target_exam:audience==='competitive'?targetExam.trim():null,subject: subject.trim(), chapter: chapter.trim(), ...catalogue,
         duration_minutes: duration, total_marks: totalMarks, attempt_limit: attemptLimit,
         questions: questions.map((q, i) => { const { explanation, ...rest } = q; return { ...rest, id: 'q' + (i + 1), chapter: chapter.trim(), question: subjectLanguage?{en:slots.includes('en')?q.question.en:'',hi:slots.includes('hi')?q.question.hi:''}:q.question, options: subjectLanguage?{en:slots.includes('en')?q.options.en:q.options.hi.map(()=>''),hi:slots.includes('hi')?q.options.hi:q.options.en.map(()=> '')}:q.options, ...(slots.every(l=>explanation[l].trim()) ? { explanation:subjectLanguage?{en:slots.includes('en')?explanation.en:'',hi:slots.includes('hi')?explanation.hi:''}:explanation } : {}), marks: q.marks, category: q.category, type: 'mcq' }; })
       };
@@ -688,7 +690,7 @@ export const AdminTestManagement: React.FC = () => {
       }
       setNotice(revisionSourceId ? 'Revised Draft saved. Original published test and its attempts are unchanged. Review and publish the new draft separately.' : 'Test Draft सुरक्षित रूप से सेव हो गया। Publish करने से पहले सूची में जाँचें।');
       setRevisionSourceId(null);setQuestionIndex(0);setStudioTab('saved');
-      setTitle({ en: '', hi: '' }); setChapter(''); setQuestions([blankQuestion()]); setAnswers([-1]); setEditingTestId(null); setAttemptLimit(1); setAiAnswerSuggestions({}); setAiReviewStatus('');
+      setTitle({ en: '', hi: '' }); setChapter(''); setCatalogue({catalogue_program_id:null,catalogue_subject_id:null,catalogue_chapter_id:null}); setQuestions([blankQuestion()]); setAnswers([-1]); setEditingTestId(null); setAttemptLimit(1); setAiAnswerSuggestions({}); setAiReviewStatus('');
       await loadTests();
     } catch (e) { setError(e instanceof Error ? e.message : 'Test save नहीं हुआ।'); }
     finally { setSaving(false); }
@@ -712,7 +714,7 @@ export const AdminTestManagement: React.FC = () => {
       setEditingTestId(row.is_published ? 'test-' + crypto.randomUUID() : row.id);
       setAiAnswerSuggestions({}); setAiReviewStatus('');
       setTitle(row.title);
-      setClassLevel(row.class_level||'10');setAudience(row.audience_type==='competitive'?'competitive':'school');setTargetExam(row.target_exam||'');
+      setClassLevel(row.class_level||'10');setAudience(row.audience_type==='competitive'?'competitive':'school');setTargetExam(row.target_exam||'');setCatalogue({catalogue_program_id:row.catalogue_program_id||null,catalogue_subject_id:row.catalogue_subject_id||null,catalogue_chapter_id:row.catalogue_chapter_id||null});
       setSubject(row.subject);
       setChapter(row.chapter);
       setDuration(row.duration_minutes);
@@ -727,7 +729,7 @@ export const AdminTestManagement: React.FC = () => {
   };
 
   const cancelEdit = () => {
-    setRevisionSourceId(null); setEditingTestId(null); setTitle({en:'',hi:''}); setChapter(''); setAttemptLimit(1);
+    setRevisionSourceId(null); setEditingTestId(null); setTitle({en:'',hi:''}); setChapter(''); setCatalogue({catalogue_program_id:null,catalogue_subject_id:null,catalogue_chapter_id:null}); setAttemptLimit(1);
     setQuestionIndex(0);setQuestions([blankQuestion()]); setAnswers([-1]); setAiAnswerSuggestions({}); setAiReviewStatus('');
     setNotice('Editing रद्द कर दी गई।');
   };
@@ -798,6 +800,7 @@ export const AdminTestManagement: React.FC = () => {
         <div><p className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-700">REUSABLE REPOSITORY</p><h3 className="mt-1 text-lg font-extrabold text-slate-900">Question Bank / प्रश्न बैंक</h3><p className="mt-1 text-xs text-slate-600">Class, Subject और Chapter के अनुसार प्रश्न सेट सेव करें और नए टेस्ट में दोबारा उपयोग करें।</p></div>
         <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-blue-800">{bankSets.length} Sets</span>
       </div>
+      <div className="mt-3"><AdminCataloguePicker value={catalogue} onChange={setCatalogue}/></div>
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" disabled={bankSaving} onClick={() => void saveCurrentToBank()} className="rounded bg-blue-800 px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50">{bankSaving ? 'Saving…' : 'वर्तमान प्रश्नों को Bank में सेव करें'}</button>
         <button type="button" onClick={() => void loadBankSets()} className="rounded border border-indigo-200 bg-white px-3 py-1.5 text-xs font-bold text-blue-800">Refresh Bank</button>
@@ -819,7 +822,8 @@ export const AdminTestManagement: React.FC = () => {
         {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">टेस्ट शीर्षक ({subjectLanguage?.name||'Hindi'})<input value={title.hi} onChange={e=>setTitle(v=>({...v,hi:e.target.value}))} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>}
         <label className="text-xs font-semibold text-slate-600">Test audience<select value={audience} onChange={e=>setAudience(e.target.value as typeof audience)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs"><option value="school">School Student</option><option value="competitive">Competitive Exam Aspirant</option></select></label>
         {audience==='school'?<label className="text-xs font-semibold text-slate-600">Class<select value={classLevel} onChange={e=>setClassLevel(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs">{['6','7','8','9','10','11','12'].map(x=><option key={x} value={x}>Class {x}</option>)}</select></label>:<label className="text-xs font-semibold text-slate-600">Target examination<select value={targetExam} onChange={e=>setTargetExam(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs"><option value="">Select examination</option>{targetOptions.map(x=><option key={x} value={x}>{examTargetLabel(x)}</option>)}</select><span className="mt-1 block text-[10px] text-amber-700">Choose the examination whose aspirants may attempt this test.</span></label>}
-        <label className="text-xs font-semibold text-slate-600">Subject<input value={subject} onChange={e=>setSubject(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
+        <div className="sm:col-span-2"><AdminCataloguePicker value={catalogue} onChange={setCatalogue}/></div>
+         <label className="text-xs font-semibold text-slate-600">Subject<input value={subject} onChange={e=>setSubject(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
         <label className="text-xs font-semibold text-slate-600">Chapter / अध्याय<input value={chapter} onChange={e=>setChapter(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
         <label className="text-xs font-semibold text-slate-600">Duration (minutes)<input type="number" min="1" max="600" value={duration} onChange={e=>setDuration(Number(e.target.value))} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
         <label className="text-xs font-semibold text-slate-600">Attempt limit (default: 1)<input type="number" min="1" max="20" value={attemptLimit} onChange={e=>setAttemptLimit(Number(e.target.value))} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>

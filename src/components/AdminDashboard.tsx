@@ -32,6 +32,7 @@ const AdminSystemModules=lazy(()=>import('./AdminSystemModules').then(m=>({defau
 const AdminHomepageSliderPanel=lazy(()=>import('./AdminHomepageSliderPanel').then(m=>({default:m.AdminHomepageSliderPanel})));
 const AdminVisualStudio=lazy(()=>import('./AdminVisualStudio').then(m=>({default:m.AdminVisualStudio})));
 const AdminAcademicManagement=lazy(()=>import('./AdminAcademicManagement').then(m=>({default:m.AdminAcademicManagement})));
+const AdminUniversalAcademicCatalogue=lazy(()=>import('./AdminUniversalAcademicCatalogue').then(m=>({default:m.AdminUniversalAcademicCatalogue})));
 const AdminStudyPresentations=lazy(()=>import('./AdminStudyPresentations').then(m=>({default:m.AdminStudyPresentations})));
 const AdminStudyVideoLinks=lazy(()=>import('./StudyVideoLinks').then(m=>({default:m.AdminStudyVideoLinks})));
 const AdminFlashcardManagement=lazy(()=>import('./AdminFlashcardManagement').then(m=>({default:m.AdminFlashcardManagement})));
@@ -99,8 +100,8 @@ const operationLabels: Record<Exclude<ModuleId,'overview'>,string[]> = {
  health:['Database & authentication','Website performance'],
 };
 function AdminAcademicWorkspace(){
- const [panel,setPanel]=useState<'structure'|'flashcards'>(()=>new URLSearchParams(window.location.search).get('sub')==='flashcards'?'flashcards':'structure');
- return <div className="space-y-2"><nav aria-label="Academic workspaces" className="flex border-b border-blue-200 bg-white">{([['structure','Academic Structure'],['flashcards','Flashcard Manager']] as const).map(([id,label])=><button key={id} type="button" aria-pressed={panel===id} onClick={()=>setPanel(id)} className={'border-b-2 px-3 py-2 text-xs font-bold '+(panel===id?'border-blue-600 bg-blue-50 text-blue-900':'border-transparent text-slate-600')}>{label}</button>)}</nav><div hidden={panel!=='structure'}><AdminAcademicManagement/></div><div hidden={panel!=='flashcards'}><AdminFlashcardManagement/></div></div>;
+ const [panel,setPanel]=useState<'structure'|'universal'|'flashcards'>(()=>{const sub=new URLSearchParams(window.location.search).get('sub');return sub==='flashcards'?'flashcards':sub==='universal'?'universal':'structure';});
+ return <div className="space-y-2"><nav aria-label="Academic workspaces" className="flex flex-wrap border-b border-blue-200 bg-white">{([['structure','Academic Structure'],['universal','Universal Catalogue'],['flashcards','Flashcard Manager']] as const).map(([id,label])=><button key={id} type="button" aria-pressed={panel===id} onClick={()=>setPanel(id)} className={'border-b-2 px-3 py-2 text-xs font-bold '+(panel===id?'border-blue-600 bg-blue-50 text-blue-900':'border-transparent text-slate-600')}>{label}</button>)}</nav><div hidden={panel!=='structure'}><AdminAcademicManagement/></div><div hidden={panel!=='universal'}><AdminUniversalAcademicCatalogue/></div><div hidden={panel!=='flashcards'}><AdminFlashcardManagement/></div></div>;
 }
 type Props = { onBackToWebsite: () => void; demoMode?: boolean };
 

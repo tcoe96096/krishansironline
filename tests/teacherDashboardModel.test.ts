@@ -112,8 +112,8 @@ test('dashboard projects personal details, qualifications and resume metadata on
    {qualifications:[],resumeRecords:[],contactEmail:null});
  assert.throws(()=>teacherDashboardSummary(own,'22222222-2222-4222-8222-222222222222'),/Invalid teacher profile/);
  const view=readFileSync('teacher-beta/TeacherDashboardData.tsx','utf8');
- assert.match(view,/My Registration Details/);
- assert.match(view,/Resume Records/);
+ assert.match(view,/aria-label="My resume records"/);
+ assert.match(view,/Documents &amp; Verification/);
  assert.doesNotMatch(view,/createSignedUrl|download\(|\.upload\(|localStorage/);
 });
 
@@ -224,6 +224,6 @@ test('approved teacher notes produce a valid readable DOCX with escaped bilingua
  assert.throws(()=>reviewedMaterialDocx({...row,status:'pending'}));
  assert.throws(()=>reviewedMaterialDocx({...row,notes:'  '}));
  const ui=readFileSync('src/components/AdminStudyPresentations.tsx','utf8');
- assert.ok(ui.includes('uploadPresentation(details,file,importedSource?false:autoPublish)'));
+ assert.match(ui,/uploadPresentation\(\{\.\.\.details,\.\.\.catalogue\},file,importedSource\?false:autoPublish\)/);
  assert.ok(ui.includes('autoAvailable&&!importedSource'));
 });

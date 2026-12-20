@@ -10,8 +10,9 @@ import type { DailyAffair } from '../data/dailyCurrentAffairs';
 interface SearchModalProps { isOpen: boolean; onClose: () => void; onNavigate: (section: string) => void }
 type Category = 'all'|'competitive'|'school'|'materials'|'news'|'pages';
 type Entry = { id:string; category:Exclude<Category,'all'>; en:string; hi:string; detail:string; keywords:string; href:string; date?:string };
-type TestRow = {id:string;title:{en?:string;hi?:string};class_level:string;subject:string;chapter:string;audience_type?:string;target_exam?:string;updated_at?:string};
-type MaterialRow = {id:string;title:string;class_level:string;subject:string;chapter:string;created_at?:string};
+type TestRow = {id:string;title:{en?:string;hi?:string};class_level:string;subject:string;chapter:string;audience_type?:string;target_exam?:string;catalogue_program_id?:string|null;catalogue_subject_id?:string|null;catalogue_chapter_id?:string|null;updated_at?:string};
+type MaterialRow = {id:string;title:string;class_level:string;subject:string;chapter:string;catalogue_program_id?:string|null;catalogue_subject_id?:string|null;catalogue_chapter_id?:string|null;created_at?:string};
+type CatalogueProgramRow={id:string;title_en:string;title_hi:string};
 const link=(slug:string,params:Record<string,string>={})=>publicHref(slug)+(Object.keys(params).length?'?'+new URLSearchParams(params).toString():'');
 const normalize=(value:string)=>value.normalize('NFKC').toLowerCase().replace(/[०-९]/g,c=>String(c.charCodeAt(0)-0x966)).replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
 const classKeywords=(level:string)=>'class '+level+' कक्षा '+level+' standard '+level;
@@ -29,7 +30,7 @@ const priorities:Record<Exclude<Category,'all'>,number>={competitive:0,school:1,
 async function publishedTests():Promise<TestRow[]> {
   const rows:TestRow[]=[];
   for(let offset=0;;offset+=200){
-    const {data,error}=await requireSupabase().from('tests').select('id,title,class_level,subject,chapter,audience_type,target_exam,updated_at').eq('is_published',true).order('id').range(offset,offset+199);
+    const {data,error}=await requireSupabase().from('tests').select('id,title,class_level,subject,chapter,audience_type,target_exam,catalogue_program_id,catalogue_subject_id,catalogue_chapter_id,updated_at').eq('is_published',true).order('id').range(offset,offset+199);
     if(error)throw error;
     rows.push(...(data||[]) as TestRow[]);
     if(!data||data.length<200)return rows;
@@ -38,7 +39,7 @@ async function publishedTests():Promise<TestRow[]> {
 async function publishedMaterials():Promise<MaterialRow[]> {
   const rows:MaterialRow[]=[];
   for(let offset=0;;offset+=200){
-    const {data,error}=await requireSupabase().from('ksol_presentations').select('id,title,class_level,subject,chapter,created_at').eq('published',true).eq('status','ready').order('id').range(offset,offset+199);
+    const {data,error}=await requireSupabase().from('ksol_presentations').select('id,title,class_level,subject,chapter,catalogue_program_id,catalogue_subject_id,catalogue_chapter_id,created_at').eq('published',true).eq('status','ready').order('id').range(offset,offset+199);
     if(error)throw error;
     rows.push(...(data||[]) as MaterialRow[]);
     if(!data||data.length<200)return rows;
@@ -48,7 +49,7 @@ async function publishedMaterials():Promise<MaterialRow[]> {
 export const SearchModal:React.FC<SearchModalProps>=({isOpen,onClose})=>{
   const {language}=useLanguage(),en=language==='en';
   const [query,setQuery]=useState(''),[category,setCategory]=useState<Category>('all'),[limit,setLimit]=useState(16);
-  const [tests,setTests]=useState<TestRow[]>([]),[materials,setMaterials]=useState<MaterialRow[]>([]);
+  const [tests,setTests]=useState<TestRow[]>([]),[materials,setMaterials]=useState<MaterialRow[]>([]),[programmeNames,setProgrammeNames]=useState<Record<string,string>>({});
   const [news,setNews]=useState<DailyAffair[]>([]),[archive,setArchive]=useState<DailyAffair[]>([]);
   const [pending,setPending]=useState(true),[failed,setFailed]=useState<string[]>([]),[retry,setRetry]=useState(0);
   const [newsState,setNewsState]=useState<'idle'|'loading'|'ready'|'error'>('idle');
@@ -69,12 +70,14 @@ export const SearchModal:React.FC<SearchModalProps>=({isOpen,onClose})=>{
   useEffect(()=>{
     if(!isOpen)return;
     let active=true;
-    setPending(true);setFailed([]);setTests([]);setMaterials([]);
-    void Promise.allSettled([publishedTests(),publishedMaterials()]).then(([t,m])=>{
+    setPending(true);setFailed([]);setTests([]);setMaterials([]);setProgrammeNames({});
+    const publishedProgrammes=async()=>{const {data,error}=await requireSupabase().from('academic_catalogue_programs').select('id,title_en,title_hi').eq('status','published');if(error)throw error;return (data||[]) as CatalogueProgramRow[];};
+    void Promise.allSettled([publishedTests(),publishedMaterials(),publishedProgrammes()]).then(([t,m,p])=>{
       if(!active)return;
       if(t.status==='fulfilled')setTests(t.value);
       if(m.status==='fulfilled')setMaterials(m.value);
-      setFailed([...(t.status==='rejected'?['tests']:[]),...(m.status==='rejected'?['materials']:[])]);
+      if(p.status==='fulfilled')setProgrammeNames(Object.fromEntries(p.value.map(x=>[x.id,language==='en'?(x.title_en||x.title_hi):(x.title_hi||x.title_en)])));
+      setFailed([...(t.status==='rejected'?['tests']:[]),...(m.status==='rejected'?['materials']:[]),...(p.status==='rejected'?['catalogue']:[])]);
       setPending(false);
     });
     return()=>{active=false;};
@@ -100,11 +103,13 @@ export const SearchModal:React.FC<SearchModalProps>=({isOpen,onClose})=>{
     for(const t of tests){
       const competitive=t.audience_type==='competitive';
       const titleEn=t.title?.en||t.title?.hi||t.id,titleHi=t.title?.hi||titleEn;
-      const detail=[competitive?t.target_exam:classKeywords(t.class_level),t.subject,t.chapter].filter(Boolean).join(' · ');
+      const programme=t.catalogue_program_id?programmeNames[t.catalogue_program_id]:'';
+      const detail=[programme||(competitive?t.target_exam:classKeywords(t.class_level)),t.subject,t.chapter].filter(Boolean).join(' · ');
       items.push({id:'test:'+t.id,category:competitive?'competitive':'school',en:titleEn,hi:titleHi,detail,keywords:'test mock quiz exam परीक्षा टेस्ट अभ्यास '+detail,href:link('online-tests',{testId:t.id}),date:t.updated_at});
     }
     for(const m of materials){
-      const detail=classKeywords(m.class_level)+' · '+m.subject+' · '+m.chapter;
+      const programme=m.catalogue_program_id?programmeNames[m.catalogue_program_id]:'';
+      const detail=[programme||classKeywords(m.class_level),m.subject,m.chapter].filter(Boolean).join(' · ');
       items.push({id:'material:'+m.id,category:'materials',en:m.title,hi:m.title,detail,keywords:'ppt pdf docx notes material अध्ययन सामग्री नोट्स '+detail,href:link('study-materials',{class:m.class_level,q:m.title}),date:m.created_at});
     }
     for(const c of STUDY_CHAPTERS){
@@ -127,7 +132,7 @@ export const SearchModal:React.FC<SearchModalProps>=({isOpen,onClose})=>{
       items.push({id:'news:'+n.id,category:'news',en:n.title.en||n.title.hi,hi:n.title.hi||n.title.en,detail:n.date+' · '+n.category,keywords:n.category+' '+(n.summary?.en||'')+' '+(n.summary?.hi||''),href:link('current-affairs',{section:'daily',date:n.date,news:n.id}),date:n.date});
     }
     return items;
-  },[tests,materials,news,archive,isNews,examCatalog.catalog,en]);
+  },[tests,materials,programmeNames,news,archive,isNews,examCatalog.catalog,en]);
 
   const matches=useMemo(()=>entries.filter(e=>category==='all'||e.category===category).map(e=>({e,score:q?matchScore(e,q):0})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||priorities[a.e.category]-priorities[b.e.category]||(b.e.date||'').localeCompare(a.e.date||'')||a.e.id.localeCompare(b.e.id)).map(x=>x.e),[entries,q,category]);
   const visible=matches.slice(0,limit);

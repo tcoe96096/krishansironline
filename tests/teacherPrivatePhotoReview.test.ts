@@ -6,8 +6,9 @@ const read=(p:string)=>readFileSync(p,'utf8');
 test('Teacher Dashboard shows photo only when server-gated UI feature is enabled',()=>{
  const dashboard=read('src/components/TeacherSiteWorkspace.tsx');
  const dedicatedDashboard=read('teacher-beta/TeacherDashboardData.tsx');
- assert.match(dashboard,/teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload=\{false\}\/>/);
- assert.match(dedicatedDashboard,/summary\.employeeId&&summary\.status==='approved'&&<section id="ksol-teacher-employee-card"/);
+ assert.match(dashboard,/teacherPhotoUiEnabled\?<TeacherPrivatePhotoV2 key=\{user\.id\} canUpload=\{false\} compact\/>/);
+ assert.match(dedicatedDashboard,/view!=='profile'&&summary\.employeeId&&summary\.status==='approved'&&<div/,'Employee ID remains restricted to an approved teacher profile.');
+ assert.match(dedicatedDashboard,/<section id="ksol-teacher-employee-card"/);
  assert.match(dedicatedDashboard,/teacherPhotoUiEnabled&&<TeacherPrivatePhotoV2 canUpload=\{false\} compact\/>/);
  const photoComponent=read('src/components/TeacherPrivatePhotoV2.tsx');
  assert.match(photoComponent,/readOwnTeacherPhoto\(\)/);
