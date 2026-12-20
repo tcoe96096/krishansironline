@@ -206,14 +206,32 @@ jobs:
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do
-            if curl --noproxy '*' --silent --fail http://127.0.0.1:4181/teacher-login/ > /dev/null; then
+            if curl --noproxy '*' --silent --fail http://127.0.0.1:4181/teacher/ > /dev/null; then
               node scripts/teacher-integrated-website-smoke.mjs
-              node scripts/teacher-active-integrated-site-smoke.mjs
               exit 0
             fi
             sleep 1
           done
           cat /tmp/teacher-integrated.log
+          exit 1
+      - name: Integrated active Teacher guest browser contract
+        env:
+          KSOL_ACTIVE_TEACHER_TEST_BASE_URL: http://127.0.0.1:4185
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/teacher-login/index.html
+          python -m http.server 4185 --bind 127.0.0.1 --directory dist > /tmp/teacher-active-site.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --noproxy '*' --silent --fail http://127.0.0.1:4185/teacher-login/ > /dev/null; then
+              node scripts/teacher-active-integrated-site-smoke.mjs
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/teacher-active-site.log
           exit 1
       - name: Build active core Teacher site for guest access checks
         env:
