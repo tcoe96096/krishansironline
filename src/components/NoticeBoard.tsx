@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { requireSupabase } from '../lib/supabase';
+import { requireSupabase, supabase } from '../lib/supabase';
 import { Bell, BellRing, Megaphone, Pin, GraduationCap, Play, Pause, ChevronLeft, ChevronRight, Maximize, Activity, Clock, ClipboardCheck } from 'lucide-react';
 import { fetchSlideCover, type Presentation } from '../services/presentationService';
 import {homePosterFor,type HomeSlide} from '../services/homeSlider';
@@ -326,10 +326,13 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ onNavigate,posterConfi
 
   useEffect(() => {
     let active = true;
+    // Local preview builds may intentionally run without deployment secrets.
+    // Leave the notice panel empty rather than throwing through the app boundary.
+    if (!supabase) { setLoading(false); return () => { active = false; }; }
     // Keep the published content visible during background revalidation.
     void (async () => {
       try {
-        const { data, error: queryError } = await requireSupabase()
+        const { data, error: queryError } = await supabase
           .from('site_notices')
           .select('id,title,details,category,link,published_at,display_order,is_pinned,starts_at,expires_at,show_on_homepage')
           .eq('is_published', true)
