@@ -21,7 +21,7 @@ export function ReadOnlyScoreCardPreview({src,title}:{src:string;title:string}){
         pdfjs.GlobalWorkerOptions.workerSrc=worker.default;
         const bytes=new Uint8Array(await response.arrayBuffer());
         if(!live)return;
-        const task=pdfjs.getDocument({data:bytes,isEvalSupported:false});
+        const task=pdfjs.getDocument({data:bytes});
         dispose=()=>task.destroy();
         const doc=await task.promise;
         let pixels=0;
