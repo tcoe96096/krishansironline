@@ -5,6 +5,7 @@ import {testRequiredSlots,testSubjectLanguage,testContentDirection} from '../lib
 import { useAuth } from '../context/AuthContext';
 import { ApprovedTeacherAssessmentImport } from './ApprovedTeacherAssessmentImport';
 import { requireSupabase } from '../lib/supabase';
+import {AdminCataloguePicker,type CatalogueSelection} from './AdminCataloguePicker';
 import { extractTestDocumentText } from '../lib/extractTestDocumentText';
 import { parseExtractedMcqs } from '../lib/parseExtractedMcqs';
 import { parseTestDocumentMetadata } from '../lib/parseTestDocumentMetadata';
@@ -342,6 +343,7 @@ export const AdminTestManagement: React.FC = () => {
   const [savedSearch,setSavedSearch]=useState('');
   const [title, setTitle] = useState<Bilingual>({ en: '', hi: '' });
   const [classLevel, setClassLevel] = useState('10');
+  const [catalogue,setCatalogue]=useState<CatalogueSelection>({catalogue_program_id:null,catalogue_subject_id:null,catalogue_chapter_id:null});
   const [audience,setAudience]=useState<'school'|'competitive'>('school');
   const [targetExam,setTargetExam]=useState('');
   const publicExams=usePublicExamCatalog();
@@ -389,11 +391,11 @@ export const AdminTestManagement: React.FC = () => {
   const loadBankSets = useCallback(async () => {
     try {
       const { data, error: bankError } = await requireSupabase().from('question_bank_sets')
-        .select('id,title,class_level,subject,chapter,questions,answer_key,updated_at')
+        .select('id,title,class_level,subject,chapter,questions,answer_key,updated_at,catalogue_program_id,catalogue_subject_id,catalogue_chapter_id')
         .order('updated_at', { ascending: false }).limit(200);
       if (bankError) throw bankError;
       const school=(data??[]) as BankSet[];
-      const competitive=await requireSupabase().from('competitive_question_bank_sets').select('id,title,target_exam,subject,chapter,questions,answer_key,updated_at').order('updated_at',{ascending:false}).limit(200);
+      const competitive=await requireSupabase().from('competitive_question_bank_sets').select('id,title,target_exam,subject,chapter,questions,answer_key,updated_at,catalogue_program_id,catalogue_subject_id,catalogue_chapter_id').order('updated_at',{ascending:false}).limit(200);
       if(competitive.error){setBankSets(school);throw competitive.error;}
       const merged:BankSet[]=[...school,...((competitive.data??[]) as Omit<BankSet,'class_level'|'audience_type'>[]).map(x=>({...x,class_level:'',audience_type:'competitive' as const}))];
       setBankSets(merged.sort((a,b)=>b.updated_at.localeCompare(a.updated_at)));
@@ -410,7 +412,7 @@ export const AdminTestManagement: React.FC = () => {
       if (questions.some(q => !q.question.en.trim() || !q.question.hi.trim() || q.options.en.length !== 4 || q.options.hi.length !== 4 || q.options.en.some(x => !x.trim()) || q.options.hi.some(x => !x.trim()))) throw new Error('हर प्रश्न और चारों विकल्प Hindi तथा English में भरें।');
       if(!subject.trim())throw new Error('Subject required.');
       if(audience==='competitive'&&(!targetExam||publicExams.loading||publicExams.error||!activeExamTargets(publicExams.catalog).includes(targetExam)))throw new Error('Select a currently active competitive exam.');
-      const common={title,subject:subject.trim(),chapter:chapter.trim(),questions,answer_key:answers,updated_at:new Date().toISOString()};
+      const common={title,subject:subject.trim(),chapter:chapter.trim(),questions,answer_key:answers,updated_at:new Date().toISOString(),...catalogue};
       const {error:insertError}=audience==='competitive'?await requireSupabase().from('competitive_question_bank_sets').insert({...common,target_exam:targetExam}):await requireSupabase().from('question_bank_sets').insert({...common,class_level:classLevel});
       if (insertError) throw insertError;
       setNotice('प्रश्नों का सेट Question Bank में सुरक्षित हो गया।');
@@ -798,6 +800,7 @@ export const AdminTestManagement: React.FC = () => {
         <div><p className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-700">REUSABLE REPOSITORY</p><h3 className="mt-1 text-lg font-extrabold text-slate-900">Question Bank / प्रश्न बैंक</h3><p className="mt-1 text-xs text-slate-600">Class, Subject और Chapter के अनुसार प्रश्न सेट सेव करें और नए टेस्ट में दोबारा उपयोग करें।</p></div>
         <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-blue-800">{bankSets.length} Sets</span>
       </div>
+      <div className="mt-3"><AdminCataloguePicker value={catalogue} onChange={setCatalogue}/></div>
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" disabled={bankSaving} onClick={() => void saveCurrentToBank()} className="rounded bg-blue-800 px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50">{bankSaving ? 'Saving…' : 'वर्तमान प्रश्नों को Bank में सेव करें'}</button>
         <button type="button" onClick={() => void loadBankSets()} className="rounded border border-indigo-200 bg-white px-3 py-1.5 text-xs font-bold text-blue-800">Refresh Bank</button>
