@@ -45,5 +45,5 @@ test('direct GitHub Pages website URLs are generated for all integrated Teacher 
  for(const slug of ['teacher','teacher-registration','teacher-login','teacher-dashboard']){
   assert.ok(vite.includes("slug: '"+slug+"'"),"Missing direct-load page "+slug);
  }
- assert.match(vite,/\['admin', 'teacher-login', 'teacher-dashboard', 'teacher-registration'\]\.includes\(page.slug\)/);
+ assert.match(vite,/const privateSeoSlugs = new Set\(\['admin', 'teacher', 'teacher-login', 'teacher-dashboard', 'teacher-registration', 'student-dashboard'\]\)/);\n assert.match(vite,/const publicSeoPages = seoPages\.filter\(page => !privateSeoSlugs\.has\(page\.slug\)\)/);\n assert.match(vite,/for \(const page of seoPages\)/);
 });
