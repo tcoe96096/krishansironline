@@ -78,3 +78,12 @@ Use a separate `student_programme_enrollments` relation rather than putting a si
 5. Only then add dashboard programme switcher and universal material browsing.
 
 No live database changes, profile rewrites, registration-flow changes, merges or deployments were made during this audit.
+
+## Enrollment schema draft added
+
+- Added `supabase/migrations/20261220170000_student_programme_enrollments.sql` on this feature branch.
+- It creates a separate multi-programme enrollment table, a partial unique index preventing duplicate non-archived student/programme pairs, and indexes for learner/programme status lookups.
+- RLS permits learners to read their own enrollments and submit only `pending` requests for published programmes when their profile is approved, active and not deleted.
+- Only authorized admins can review and change enrollment status. Learners cannot activate or edit their own requests through the table policies.
+- The migration is a draft in GitHub only. It has NOT been applied to Supabase.
+- Content access must still re-check the learner lifecycle and active enrollment server-side at read/start time; enrollment status alone is never an access token.
