@@ -16,7 +16,7 @@ test('only selected programme or legacy class tests contribute to progress and l
  assert.ok(source.includes('const launchId=activeId||nextId'));
 });
 test('series view does not expose answers, identity details or privileged writes',()=>{
- assert.doesNotMatch(source,/correct_answer|answer_key|service_role|SUPABASE_SERVICE_ROLE/i);
- assert.doesNotMatch(source,/\\.insert\\(|\\.update\\(|\\.delete\\(|\\.upsert\\(|auth\\.admin/);
- assert.doesNotMatch(source,/localStorage|sessionStorage|document\\.cookie/);
+ for(const forbidden of ['correct_answer','answer_key','service_role','SUPABASE_SERVICE_ROLE','.insert(','.update(','.delete(','.upsert(','auth.admin','localStorage','sessionStorage','document.cookie']){
+  assert.equal(source.includes(forbidden),false,'unexpected source token: '+forbidden);
+ }
 });
