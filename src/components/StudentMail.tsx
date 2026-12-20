@@ -163,10 +163,11 @@ export function MailAdmin(){
    if(!registration.active){
     const worker=registration.installing||registration.waiting
     if(!worker)throw Error('Worker unavailable')
+    const activeWorker=worker
     await new Promise<void>((resolve,reject)=>{
-     const timeout=window.setTimeout(()=>{worker.removeEventListener('statechange',change);reject(Error('Worker activation timed out'))},10000)
-     function change(){if(worker.state==='activated'||worker.state==='redundant'){window.clearTimeout(timeout);worker.removeEventListener('statechange',change);worker.state==='activated'?resolve():reject(Error('Worker unavailable'))}}
-     worker.addEventListener('statechange',change);change()
+     const timeout=window.setTimeout(()=>{activeWorker.removeEventListener('statechange',change);reject(Error('Worker activation timed out'))},10000)
+     function change(){if(activeWorker.state==='activated'||activeWorker.state==='redundant'){window.clearTimeout(timeout);worker.removeEventListener('statechange',change);worker.state==='activated'?resolve():reject(Error('Worker unavailable'))}}
+     activeWorker.addEventListener('statechange',change);change()
     })
    }
    await registration.showNotification('KSOL • Notification test',{body:'Your browser can display admin notifications. Background OTP alerts are not connected yet.',tag:'ksol-admin-otp-test'})
@@ -194,7 +195,7 @@ export function MailAdmin(){
     ])
     if(error||!data)throw Error()
     if(!active)return
-    setHealth(data);setStatus(service);set(p=>p??data);setCheckedAt(Date.now());setStale(false)
+    setHealth(data);setStatus(service);set((p:any)=>p??data);setCheckedAt(Date.now());setStale(false)
    }catch{if(active)setStale(true)}
   }
   void refresh()
