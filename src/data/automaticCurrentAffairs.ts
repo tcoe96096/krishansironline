@@ -928,6 +928,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-b3873e18a7d2dcce41248542",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "5 hours ago | National 103 PM Modi says Nari Shakti Vandan Adhiniyam reflects commitment to women’s empowerment",
+      "hi": "5 hours ago | National 103 PM Modi says Nari Shakti Vandan Adhiniyam reflects commitment to women’s empowerment"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-says-womens-empowerment-remains-a-priority-in-every-major-decision-of-govt-over-past-12-years/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-says-womens-empowerment-remains-a-priority-in-every-major-decision-of-govt-over-past-12-years/"
+    }
+  },
+  {
     "id": "air-en-af6ccc61d6384f71ce613b18",
     "date": "2026-12-20",
     "category": "International",
