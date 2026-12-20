@@ -12,7 +12,7 @@ test('catalogue query requests only published series for selected class', () => 
 test('class changes invalidate stale async results and mask old class rows', () => {
   assert.match(source, /current!==requestId\.current/);
   assert.match(source, /requestId\.current\+\+/);
-  assert.match(source, /loadedClass!==classLevel/);
+  assert.match(source, /loadedScope!==scopeKey/);
   assert.match(source, /series\.class_level===classLevel/);
 });
 test('API failures expose retry rather than an indefinite loading state', () => {
