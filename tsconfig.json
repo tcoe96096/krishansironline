@@ -28,6 +28,7 @@
   },
   "exclude": [
     "dist",
+    "docs/**",
     "supabase/functions/**",
     "docs/results/result-automatic-github-oidc-CANDIDATE-DO-NOT-DEPLOY.ts",
     "docs/results/result-automatic-worker-live-entrypoint-CANDIDATE.ts",
