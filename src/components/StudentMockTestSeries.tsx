@@ -15,16 +15,17 @@ export const StudentMockTestSeries:React.FC<{classLevel?:string;catalogueProgram
   if(!classLevel){setRows([]);setAttempts([]);setTests([]);setError('');setLoading(false);return;}
   setLoading(true);setError('');setLoadedClass(undefined);setRows([]);setAttempts([]);setTests([]);
   try{
-   let seriesQuery=requireSupabase().from('mock_test_series').select('id,catalogue_program_id,title,description,class_level,subject,test_ids,updated_at').eq('class_level',classLevel).eq('is_published',true).order('updated_at',{ascending:false});
+   let seriesQuery=requireSupabase().from('mock_test_series').select('id,catalogue_program_id,title,description,class_level,subject,test_ids,updated_at').eq('is_published',true).order('updated_at',{ascending:false});
+   if(!catalogueProgramId)seriesQuery=seriesQuery.eq('class_level',classLevel);
    if(catalogueProgramId)seriesQuery=seriesQuery.eq('catalogue_program_id',catalogueProgramId);
-   const [seriesResult,history,publishedTests]=await Promise.all([seriesQuery,getMyTestAttempts(),getPublishedTestSummaries(classLevel)]);
+   const [seriesResult,history,publishedTests]=await Promise.all([seriesQuery,getMyTestAttempts(),getPublishedTestSummaries(catalogueProgramId?undefined:classLevel)]);
    if(current!==requestId.current)return;
    if(seriesResult.error)throw seriesResult.error;
    const seenSeriesIds=new Set<string>();
    // A malformed successful API payload must not crash the dashboard or expose stale class data.
    const safeSeries=Array.isArray(seriesResult.data)?seriesResult.data:[];
    setRows((safeSeries as Series[]).filter(series=>{
-    if(!series||series.class_level!==classLevel||(catalogueProgramId&&series.catalogue_program_id!==catalogueProgramId)||typeof series.id!=='string'||!series.id.trim())return false;
+    if(!series||(!catalogueProgramId&&series.class_level!==classLevel)||(catalogueProgramId&&series.catalogue_program_id!==catalogueProgramId)||typeof series.id!=='string'||!series.id.trim())return false;
     const id=series.id.trim();
     if(seenSeriesIds.has(id))return false;
     seenSeriesIds.add(id);
@@ -41,7 +42,7 @@ export const StudentMockTestSeries:React.FC<{classLevel?:string;catalogueProgram
  {!classPending&&error&&<p role="alert" className="rounded-lg bg-rose-50 p-2 text-xs text-rose-700">{error}</p>}
  {loading||classPending?<p role="status" aria-live="polite" className="sr-only">Series लोड हो रही हैं… / Loading series…</p>:error?<p className="rounded-xl border border-rose-100 bg-white p-4 text-xs text-slate-600">सूची उपलब्ध नहीं है। Refresh से दोबारा प्रयास करें। / List unavailable. Use Refresh to retry.</p>:!classLevel?<p className="rounded-xl border border-dashed border-indigo-200 bg-white p-4 text-xs text-slate-500">Mock Test Series देखने के लिए पहले अपनी कक्षा चुनें। / Select your class to view series.</p>:visibleRows.length===0?<p className="rounded-xl border border-dashed border-indigo-200 bg-white p-4 text-xs text-slate-500">अभी आपकी कक्षा के लिए कोई Mock Test Series प्रकाशित नहीं हुई है। / No series published for your class yet.</p>:<div className="grid gap-3 md:grid-cols-2">{visibleRows.map(s=>{
  // Fail closed if a malformed catalogue response includes another class or an invalid test ID.
- const testById=new Map(tests.filter(test=>test&&test.class_level===classLevel&&typeof test.id==='string'&&test.id.trim()!=='').map(test=>[test.id,test]));
+ const testById=new Map(tests.filter(test=>test&&(catalogueProgramId||test.class_level===classLevel)&&typeof test.id==='string'&&test.id.trim()!=='').map(test=>[test.id,test]));
  // Treat malformed or legacy series payloads as empty rather than crashing the student dashboard.
  const uniqueSeriesIds=[...new Set((Array.isArray(s.test_ids)?s.test_ids:[]).filter((id):id is string=>typeof id==='string').map(id=>id.trim()).filter(Boolean))];
  const availableIds=uniqueSeriesIds.filter(id=>testById.has(id));
