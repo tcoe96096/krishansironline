@@ -2,6 +2,32 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2352047",
+    "date": "2026-12-20",
+    "category": "Environment",
+    "title": {
+      "en": "NBA disburses Rs. 13.97 Crore under Access and Benefit-Sharing Mechanism for Biodiversity Conservation and Community Welfare",
+      "hi": "NBA disburses Rs. 13.97 Crore under Access and Benefit-Sharing Mechanism for Biodiversity Conservation and Community Welfare"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352047",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352047"
+    }
+  },
+  {
     "id": "pib-2352043",
     "date": "2026-12-20",
     "category": "National",
@@ -252,6 +278,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-38bcdeb48337f46777934d05",
+    "date": "2026-12-20",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "The Union Minister of Minority Affairs and Parliamentary Affairs, Shri Kiren Rijiju and the Minister of State (Independent Charge) for Law & Justice and Parliamentary Affairs, Shri Arjun Ram Meghwal graced the meeting of the Minister of Parliamentary Affairs with leaders of various political parties in Parliament at Main Committee Room, Parliament House Annexe, in New Delhi on December 20, 2026.",
+      "hi": "The Union Minister of Minority Affairs and Parliamentary Affairs, Shri Kiren Rijiju and the Minister of State (Independent Charge) for Law & Justice and Parliamentary Affairs, Shri Arjun Ram Meghwal graced the meeting of the Minister of Parliamentary Affairs with leaders of various political parties in Parliament at Main Committee Room, Parliament House Annexe, in New Delhi on December 20, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261220223575.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261220223575.JPG"
+    }
+  },
+  {
+    "id": "gallery-11e5a87f8b8c5b78b9f651e6",
+    "date": "2026-12-20",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "The Union Minister of Minority Affairs and Parliamentary Affairs, Shri Kiren Rijiju interacting with media during the meeting of the Minister of Parliamentary Affairs with leaders of various political parties in Parliament at Main Committee Room, Parliament House Annexe, in New Delhi on December 20, 2026.",
+      "hi": "The Union Minister of Minority Affairs and Parliamentary Affairs, Shri Kiren Rijiju interacting with media during the meeting of the Minister of Parliamentary Affairs with leaders of various political parties in Parliament at Main Committee Room, Parliament House Annexe, in New Delhi on December 20, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261220223576.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261220223576.JPG"
+    }
+  },
+  {
     "id": "air-en-ffa1d61622fe882c88f7e978",
     "date": "2026-12-20",
     "category": "National",
@@ -382,6 +460,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-e56e9752d86baffc39b4d280",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister expresses grief over loss of lives due to mishap in Nagaur, Rajasthan",
+      "hi": "Prime Minister expresses grief over loss of lives due to mishap in Nagaur, Rajasthan"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has expressed grief over the loss of lives due to a mishap in Nagaur, Rajasthan.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/prime-minister-expresses-grief-over-loss-of-lives-due-to-mishap-in-nagaur-rajasthan/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/prime-minister-expresses-grief-over-loss-of-lives-due-to-mishap-in-nagaur-rajasthan/"
+    }
+  },
+  {
     "id": "air-en-e2cbdeacf4600c064b11c513",
     "date": "2026-12-20",
     "category": "National",
@@ -405,6 +509,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/israel-over-20-people-arrested-and-29-police-officers-injured-in-violent-protests-in-tel-aviv/"
+    }
+  },
+  {
+    "id": "air-en-d340f6d23884119dbc6f1fb8",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Houthis threaten to target Saudi Ports, after Coalition strikes on Yemen’s Ras Isa Port",
+      "hi": "Houthis threaten to target Saudi Ports, after Coalition strikes on Yemen’s Ras Isa Port"
+    },
+    "summary": {
+      "en": "Official source excerpt: Yemen’s Houthi rebels have threatened to target Jeddah and other Saudi ports along the Red Sea coast in retaliation for Saudi-led coalition air strikes on…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/houthis-threaten-to-target-saudi-ports-after-coalition-strikes-on-yemens-ras-isa-port/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/houthis-threaten-to-target-saudi-ports-after-coalition-strikes-on-yemens-ras-isa-port/"
     }
   },
   {
@@ -434,6 +564,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-af6ccc61d6384f71ce613b18",
+    "date": "2026-12-20",
+    "category": "International",
+    "title": {
+      "en": "Defence Minister Rajnath Singh to hold bilateral meeting with Egyptian counterpart in New Delhi tomorrow",
+      "hi": "Defence Minister Rajnath Singh to hold bilateral meeting with Egyptian counterpart in New Delhi tomorrow"
+    },
+    "summary": {
+      "en": "Official source excerpt: Defence Minister Rajnath Singh will hold a bilateral meeting with Egypt’s Minister of Defence and Military Production and Commander-in-Chief of the Armed Forces, Lieutenant General…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/defence-minister-rajnath-singh-to-hold-bilateral-meeting-with-egyptian-counterpart-in-new-delhi-tomorrow/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/defence-minister-rajnath-singh-to-hold-bilateral-meeting-with-egyptian-counterpart-in-new-delhi-tomorrow/"
+    }
+  },
+  {
     "id": "air-en-ab183e10492f89e9967e8817",
     "date": "2026-12-20",
     "category": "National",
@@ -457,6 +613,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/resolution-on-social-and-economic-reforms-was-adopted-at-bjps-national-executive-meeting-ashwini-vaishnaw/"
+    }
+  },
+  {
+    "id": "air-en-a241b5e769f9bc22a255bbb1",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Indian Ambassador to Nepal, Sudhakar Dalela visits ICPs to review progress of ongoing infrastructure works",
+      "hi": "Indian Ambassador to Nepal, Sudhakar Dalela visits ICPs to review progress of ongoing infrastructure works"
+    },
+    "summary": {
+      "en": "Official source excerpt: Indian Ambassador to Nepal, Sudhakar Dalela, yesterday visited the Integrated Check Posts, or ICPs, at Bhairahawa in Nepal and Sunauli in India to review the…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-ambassador-to-nepal-sudhakar-dalela-visits-icps-to-review-progress-of-ongoing-infrastructure-works/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-ambassador-to-nepal-sudhakar-dalela-visits-icps-to-review-progress-of-ongoing-infrastructure-works/"
     }
   },
   {
@@ -535,6 +717,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-to-face-sri-lanka-in-final-of-u-19-asia-cup-2026-in-dubai-today/"
+    }
+  },
+  {
+    "id": "air-en-85f8709b5803757fc9df5302",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Nepal, Syria Call for UN Probe into Attack on Nepali Peacekeepers",
+      "hi": "Nepal, Syria Call for UN Probe into Attack on Nepali Peacekeepers"
+    },
+    "summary": {
+      "en": "Official source excerpt: Nepal and Syria have called for an independent United Nations-led investigation into the attack on a UN peacekeeping position in southern Syria that killed four…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nepal-syria-call-for-un-probe-into-attack-on-nepali-peacekeepers/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nepal-syria-call-for-un-probe-into-attack-on-nepali-peacekeepers/"
     }
   },
   {
