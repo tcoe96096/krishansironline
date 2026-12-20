@@ -107,7 +107,7 @@ jobs:
                 }
                 await page.getByRole('button',{name:'Navigation menu',exact:true}).click();
                 const nav = page.getByRole('navigation',{name:'Main navigation'});
-                const teacher = nav.getByRole('button',{name:'Teacher Portal',exact:true});
+                const teacher = nav.getByRole('link',{name:'Teacher Portal',exact:true});
                 await teacher.waitFor();
                 const teacherBounds = await teacher.boundingBox();
                 assert.ok(teacherBounds && teacherBounds.x >= -1 && teacherBounds.x+teacherBounds.width <= width+1, 'Teacher Portal must fit within the mobile viewport');
