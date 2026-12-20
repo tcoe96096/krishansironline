@@ -147,7 +147,7 @@ try{
  page.on('dialog',dialog=>dialog.accept());
  denyVerification=true;
  await directory.getByTestId('teacher-verify-identity').click();
- await directory.getByRole('alert').waitFor();
+ await directory.locator('p[role="alert"]').filter({hasText:/verification|permission|denied|not confirmed|unavailable/i}).last().waitFor();
  assert.equal(await directory.getByTestId('teacher-verify-and-approve').isDisabled(),true,'A failed server record cannot enable approval');
  denyVerification=false;
  await directory.getByTestId('teacher-verify-identity').click();
