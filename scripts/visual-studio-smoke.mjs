@@ -451,7 +451,11 @@ try {
   assert.match(testsSrc || '', /online-tests/);
   console.log('PASS: Page switching, responsive controls, and protected routes in design-only mode');
   await frame.locator('main').first().waitFor({ timeout: 15000 });
+  // Wait for the protected Tests route to finish rendering before adding the synthetic fixture.
+  await frame.locator('[data-ksol-page="tests"]').waitFor({ state: 'attached', timeout: 15000 });
   await frame.locator('main').first().evaluate(main => {
+    const existing = main.querySelector('[data-studio-test-control="field"]');
+    if (existing) return;
     const form = document.createElement('form');
     form.dataset.studioTestForm = 'visual-only';
     const label = document.createElement('label');
@@ -465,6 +469,7 @@ try {
     main.prepend(form);
   });
   const protectedField = frame.locator('[data-studio-test-control="field"]');
+  await protectedField.waitFor({ state: 'attached', timeout: 10000 });
   await protectedField.click();
   await page.getByTestId('protected-design-note').waitFor({ timeout: 10000 });
   assert.equal(await protectedField.inputValue(), 'keep-original-value', 'Selecting a protected input must not modify its value.');
