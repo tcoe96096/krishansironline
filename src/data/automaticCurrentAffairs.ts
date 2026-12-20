@@ -2,6 +2,136 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2352043",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "National Symposium on NAKSHA Concludes with Focus on Expanding Coverage to 1,000 ULBs and Strengthening Urban Land Governance based on the learnings gained during the symposium",
+      "hi": "National Symposium on NAKSHA Concludes with Focus on Expanding Coverage to 1,000 ULBs and Strengthening Urban Land Governance based on the learnings gained during the symposium"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352043",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352043"
+    }
+  },
+  {
+    "id": "pib-2352038",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "भारतीय वायु सेना तांबरम एयर फोर्स स्टेशन में स्वदेशी एचटीटी-40 (अंकुर) बुनियादी प्रशिक्षक विमान को अपने बेड़े में शामिल करेगी",
+      "hi": "भारतीय वायु सेना तांबरम एयर फोर्स स्टेशन में स्वदेशी एचटीटी-40 (अंकुर) बुनियादी प्रशिक्षक विमान को अपने बेड़े में शामिल करेगी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352038",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352038"
+    }
+  },
+  {
+    "id": "pib-2352036",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने राजस्थान के नागौर में घटी दुर्घटना में लोगों की मृत्यु पर शोक व्यक्त किया",
+      "hi": "प्रधानमंत्री ने राजस्थान के नागौर में घटी दुर्घटना में लोगों की मृत्यु पर शोक व्यक्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352036",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352036"
+    }
+  },
+  {
+    "id": "pib-2352035",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने गीता जयंती पर नागरिकों को शुभकामनाएँ दीं",
+      "hi": "प्रधानमंत्री ने गीता जयंती पर नागरिकों को शुभकामनाएँ दीं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352035",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352035"
+    }
+  },
+  {
+    "id": "pib-2352024",
+    "date": "2026-12-20",
+    "category": "International",
+    "title": {
+      "en": "रक्षा मंत्री नई दिल्ली में मिस्र के रक्षा मंत्री के साथ द्विपक्षीय वार्ता करेंगे",
+      "hi": "रक्षा मंत्री नई दिल्ली में मिस्र के रक्षा मंत्री के साथ द्विपक्षीय वार्ता करेंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352024",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352024"
+    }
+  },
+  {
     "id": "pib-2352021",
     "date": "2026-12-20",
     "category": "National",
@@ -184,6 +314,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f8923b08b7066fe3e064a82b",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "HM Amit Shah extends greetings to SSB personnel and their families on occasion of Raising Day",
+      "hi": "HM Amit Shah extends greetings to SSB personnel and their families on occasion of Raising Day"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Home Minister Amit Shah has extended greetings to all the personnel of the Sashastra Seema Bal (SSB) and their families on the occasion of…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/home-minister-amit-shah-extends-greetings-to-ssb-personnel-and-their-families-on-occasion-of-raising-day/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/home-minister-amit-shah-extends-greetings-to-ssb-personnel-and-their-families-on-occasion-of-raising-day/"
+    }
+  },
+  {
     "id": "air-en-eaebe69ece266dc48b056e8f",
     "date": "2026-12-20",
     "category": "Constitution & Polity",
@@ -233,6 +389,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/israel-over-20-people-arrested-and-29-police-officers-injured-in-violent-protests-in-tel-aviv/"
+    }
+  },
+  {
+    "id": "air-en-b95a063ef8639fa33f57554e",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister Narendra Modi extends greetings to people across country on Gita Jayanti",
+      "hi": "Prime Minister Narendra Modi extends greetings to people across country on Gita Jayanti"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has extended his greetings to people across the country on Gita Jayanti.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/prime-minister-narendra-modi-extends-greetings-to-people-across-country-on-gita-jayanti/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/prime-minister-narendra-modi-extends-greetings-to-people-across-country-on-gita-jayanti/"
     }
   },
   {
@@ -314,6 +496,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-8b130e8043fb4eeb995b0dc2",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "India to face Sri Lanka in final of U-19 Asia Cup 2026 in Dubai today",
+      "hi": "India to face Sri Lanka in final of U-19 Asia Cup 2026 in Dubai today"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Women’s Cricket, defending champions India will face Sri Lanka in the final of the Under-19 Asia Cup 2026 in Dubai today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-to-face-sri-lanka-in-final-of-u-19-asia-cup-2026-in-dubai-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-to-face-sri-lanka-in-final-of-u-19-asia-cup-2026-in-dubai-today/"
+    }
+  },
+  {
     "id": "air-en-63daca2df3d1b0d6ba5d7f41",
     "date": "2026-12-20",
     "category": "National",
@@ -366,6 +574,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-604cd708944ddf7bf9abb765",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "7 people killed and over 80 injured in clashes between Awami League supporters and police in Bangladesh",
+      "hi": "7 people killed and over 80 injured in clashes between Awami League supporters and police in Bangladesh"
+    },
+    "summary": {
+      "en": "Official source excerpt: The death toll from clashes between law enforcement personnel and activists of the activities-banned Awami League in Bangladesh has risen to 7, with around 50…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/7-people-killed-and-over-80-injured-in-clashes-between-awami-league-supporters-and-police-in-bangladesh/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/7-people-killed-and-over-80-injured-in-clashes-between-awami-league-supporters-and-police-in-bangladesh/"
+    }
+  },
+  {
     "id": "rbi-en-0a0160d8b6c7f28e97c6c13c",
     "date": "2026-12-19",
     "category": "Economy",
@@ -389,6 +623,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64225"
+    }
+  },
+  {
+    "id": "pib-2352040",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "वित्तीय समावेशन परिपूर्णता अभियान की प्रगति - 21 अक्टूबर 2026 से 15 जनवरी 2027 तक",
+      "hi": "वित्तीय समावेशन परिपूर्णता अभियान की प्रगति - 21 अक्टूबर 2026 से 15 जनवरी 2027 तक"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352040",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352040"
+    }
+  },
+  {
+    "id": "pib-2352023",
+    "date": "2026-12-19",
+    "category": "National",
+    "title": {
+      "en": "रक्षा राज्य मंत्री श्री संजय सेठ ने रांची में पूर्व सैनिकों के लिए रोजगार मेले का शुभारंभ किया",
+      "hi": "रक्षा राज्य मंत्री श्री संजय सेठ ने रांची में पूर्व सैनिकों के लिए रोजगार मेले का शुभारंभ किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352023",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352023"
+    }
+  },
+  {
+    "id": "pib-2352022",
+    "date": "2026-12-19",
+    "category": "Culture",
+    "title": {
+      "en": "आईएचएम लखनऊ ने वाराणसी की पाक कला विरासत को बढ़ावा देने के लिए कार्यक्रम का आयोजन किया",
+      "hi": "आईएचएम लखनऊ ने वाराणसी की पाक कला विरासत को बढ़ावा देने के लिए कार्यक्रम का आयोजन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352022",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352022"
     }
   },
   {
