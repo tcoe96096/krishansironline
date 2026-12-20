@@ -1,7 +1,7 @@
 import React,{useCallback,useEffect,useMemo,useState} from 'react';
 import {requireSupabase} from '../lib/supabase';
 import {useLanguage} from '../context/LanguageContext';
-import {Megaphone,Plus,RefreshCw,Trash2,ExternalLink,PlayCircle,Image as ImageIcon,CalendarDays,Eye,EyeOff} from 'lucide-react';
+import {Megaphone,Plus,RefreshCw,Trash2,ExternalLink,PlayCircle,Image as ImageIcon,Eye,EyeOff} from 'lucide-react';
 
 type AdPlacement='home'|'dashboard'|'materials';
 type AdType='reel'|'youtube'|'image'|'banner';
@@ -11,11 +11,12 @@ const emptyForm={title:'',description:'',ad_type:'reel' as AdType,media_url:'',i
 const safeHttps=(value:string)=>{try{const url=new URL(value);return url.protocol==='https:'&&url.hostname.length>0;}catch{return false;}};
 function AdMedia({type,mediaUrl,imageUrl,title}:{type:AdType;mediaUrl:string|null;imageUrl:string|null;title:string}){
  if(imageUrl&&safeHttps(imageUrl))return <img src={imageUrl} alt={title} loading="lazy" className="h-36 w-full rounded-xl bg-slate-100 object-cover"/>;
+ if(type==='reel'&&mediaUrl&&/^https:\/\/(www\.|m\.)?facebook\.com\//i.test(mediaUrl))return <iframe title={title} src={'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(mediaUrl)+'&show_text=false&width=320'} loading="lazy" className="aspect-video w-full rounded-xl border-0" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>;
  if(type==='youtube'&&mediaUrl){const id=(()=>{try{const u=new URL(mediaUrl);return u.hostname.includes('youtu.be')?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop()||'';}catch{return '';}})();if(/^[\w-]{11}$/.test(id))return <iframe title={title} src={'https://www.youtube-nocookie.com/embed/'+id} loading="lazy" className="aspect-video w-full rounded-xl border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen/>;}
  return <a href={mediaUrl||'#'} target="_blank" rel="noopener noreferrer" className="flex h-36 w-full flex-col items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-violet-950 via-indigo-800 to-fuchsia-700 text-white"><PlayCircle className="h-10 w-10"/><span className="text-sm font-bold">{type==='reel'?'Open Reel / Short':'Promotion'}</span></a>;
 }
 
-export function FloatingAdvertisement({placement}:{placement:AdPlacement}){
+export function FloatingAdvertisement({placement,classLevel}:{placement:AdPlacement;classLevel?:string}){
  const {language}=useLanguage();
  const en=language==='en';
  const [ad,setAd]=useState<AdRow|null>(null);
@@ -28,7 +29,7 @@ export function FloatingAdvertisement({placement}:{placement:AdPlacement}){
   void requireSupabase().from('ksol_advertisements').select('id,title,description,ad_type,media_url,image_url,cta_label,target_url,placement,target_class,starts_at,ends_at,priority,is_active,created_at').eq('placement',placement).eq('is_active',true).order('priority',{ascending:false}).limit(20).then(({data,error})=>{
    if(!active||error||!Array.isArray(data))return;
    const now=Date.now();
-   const rows=(data as AdRow[]).filter(row=>Date.parse(row.starts_at)<=now&&(!row.ends_at||Date.parse(row.ends_at)>now));
+   const rows=(data as AdRow[]).filter(row=>Date.parse(row.starts_at)<=now&&(!row.ends_at||Date.parse(row.ends_at)>now)&&(!row.target_class||row.target_class===classLevel));
    if(rows.length)setAd(rows[0]);
   }).catch(()=>{});
   return()=>{active=false;};
