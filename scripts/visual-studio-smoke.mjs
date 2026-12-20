@@ -572,10 +572,9 @@ try {
   console.log('PASS: Static Admin heading Move & Drop, Delete and Undo Delete; functional controls remain protected');
 
   // Rectangle area selection can move and reversibly hide multiple static elements as one group.
-  await toolbar.getByTestId('studio-area-select').click();
-  await toolbar.getByTestId('studio-area-select').waitFor({ state: 'visible' });
-  await page.getByTestId('studio-area-select').waitFor({ state: 'visible' });
-  await page.waitForFunction(() => document.querySelector('[data-testid="studio-area-select"]')?.getAttribute('aria-pressed') === 'true');
+  const areaSelectButton = toolbar.getByTestId('studio-area-select');
+  await areaSelectButton.click();
+  assert.equal(await areaSelectButton.getAttribute('aria-pressed'), 'true', 'Area Select should enter active mode before the drag begins.');
   await adminPreviewMain.evaluate(main => {
     const doc = main.ownerDocument, view = doc.defaultView;
     // Build the drag rectangle from real, visible, non-functional page elements rather
