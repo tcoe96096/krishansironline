@@ -313,7 +313,7 @@ export const AdminSiteWideLiveEditor: React.FC<{ src: string; srcDoc?: string; p
     setMultiSelectors(matches);setReplaceScanned(false);setReplaceMatches([]);
     setNotice('Replaced '+matches.length+' matching colours in the current page draft.');
   };
-  useEffect(()=>{if(!multiMode||!bulkOpen||designOnly)setRectangleMode(false);},[multiMode,bulkOpen,designOnly]);
+  useEffect(()=>{if(!multiMode||!bulkOpen)setRectangleMode(false);},[multiMode,bulkOpen]);
   const [multiUndo,setMultiUndo]=useState<StudioMultiRules[]>([]);
   const [painterStyle,setPainterStyle]=useState<StudioBulkStyle|null>(null);
   const [presetName,setPresetName]=useState('');
