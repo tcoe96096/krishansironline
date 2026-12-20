@@ -13,7 +13,7 @@ test('malformed API collections fail closed without crashing the dashboard',()=>
 });
 test('class switches suppress old catalogue and attempts before new response',()=>{
  assert.match(source,/setLoadedClass\(undefined\);setRows\(\[\]\);setAttempts\(\[\]\);setTests\(\[\]\)/);
- assert.match(source,/const classPending=Boolean\(classLevel\)&&loadedClass!==classLevel/);
+ assert.match(source,/const classPending=Boolean\(classLevel\)&&loadedScope!==scopeKey/);
  assert.match(source,/const visibleRows=!classPending\?rows\.filter\(series=>series\.class_level===classLevel\):\[\]/);
  assert.match(source,/if\(current!==requestId\.current\)return/);
 });
