@@ -595,7 +595,7 @@ try {
   });
   const groupBoxAfter = await groupTarget.boundingBox();
   assert.ok(groupBoxBefore && groupBoxAfter && Math.abs(groupBoxAfter.x - groupBoxBefore.x) >= 20, 'Area selection should move selected static elements together.');
-  await toolbar.getRole('button', { name: 'Delete', exact: true }).click();
+  await toolbar.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.getByTestId('studio-undo-visual-delete').click();
   console.log('PASS: Protected Admin rectangle Area Select, group Move & Drop, Delete and Undo Delete');
 
