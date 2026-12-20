@@ -47,5 +47,5 @@ test('direct GitHub Pages website URLs are generated for all integrated Teacher 
  }
  assert.match(vite,/const privateSeoSlugs = new Set\(\['admin', 'teacher', 'teacher-login', 'teacher-dashboard', 'teacher-registration', 'student-dashboard'\]\)/);
  assert.match(vite,/const publicSeoPages = seoPages\.filter\(page => !privateSeoSlugs\.has\(page\.slug\)\)/);
- assert.match(vite,/for \(const page of seoPages\)//);
+ assert.ok(vite.includes('for (const page of seoPages)'));
 });
