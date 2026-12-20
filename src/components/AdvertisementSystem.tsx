@@ -7,7 +7,8 @@ type AdPlacement='home'|'dashboard'|'materials';
 type AdType='reel'|'youtube'|'image'|'banner';
 type AdRow={id:string;title:string;description:string|null;ad_type:AdType;media_url:string|null;image_url:string|null;cta_label:string;target_url:string;placement:AdPlacement;target_class:string|null;starts_at:string;ends_at:string|null;priority:number;is_active:boolean;created_at:string};
 const placements:AdPlacement[]=['home','dashboard','materials'];
-const localDateTime=(date=new Date())=>new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);\nconst emptyForm={title:'',description:'',ad_type:'reel' as AdType,media_url:'',image_url:'',cta_label:'अभी देखें',target_url:'',placement:'dashboard' as AdPlacement,target_class:'all',starts_at:localDateTime(),ends_at:'',priority:2,is_active:true};
+const localDateTime=(date=new Date())=>new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
+const emptyForm={title:'',description:'',ad_type:'reel' as AdType,media_url:'',image_url:'',cta_label:'अभी देखें',target_url:'',placement:'dashboard' as AdPlacement,target_class:'all',starts_at:localDateTime(),ends_at:'',priority:2,is_active:true};
 const safeHttps=(value:string)=>{try{const url=new URL(value);return url.protocol==='https:'&&url.hostname.length>0;}catch{return false;}};
 function AdMedia({type,mediaUrl,imageUrl,title}:{type:AdType;mediaUrl:string|null;imageUrl:string|null;title:string}){
  if(imageUrl&&safeHttps(imageUrl))return <img src={imageUrl} alt={title} loading="lazy" className="h-36 w-full rounded-xl bg-slate-100 object-cover"/>;
