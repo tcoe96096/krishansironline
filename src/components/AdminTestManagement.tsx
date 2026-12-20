@@ -15,7 +15,7 @@ import { ArrowLeft, Plus, Save, Send, RefreshCw, Trash2, Eye, EyeOff, ClipboardL
 type Bilingual = { en: string; hi: string };
 type DraftQuestion = { question: Bilingual; options: { en: string[]; hi: string[] }; explanation: Bilingual; marks: number; category: 'factual' | 'conceptual' };
 type BankSet = { id: string; title: Bilingual; class_level: string; target_exam?:string; audience_type?:'school'|'competitive'; subject: string; chapter: string; questions: DraftQuestion[]; answer_key: number[]; updated_at: string };
-type TestRow = { id: string; title: Bilingual; class_level: string | null; audience_type?: 'school'|'competitive'; target_exam?: string|null; subject: string; chapter: string; duration_minutes: number; total_marks: number; attempt_limit: number; is_published: boolean; questions: DraftQuestion[] };
+type TestRow = { id: string; title: Bilingual; class_level: string | null; audience_type?: 'school'|'competitive'; target_exam?: string|null; subject: string; chapter: string; catalogue_program_id?:string|null; catalogue_subject_id?:string|null; catalogue_chapter_id?:string|null; duration_minutes: number; total_marks: number; attempt_limit: number; is_published: boolean; questions: DraftQuestion[] };
 
 // Public test metadata only: never include answers or student information.
 const buildTestShare = (test: TestRow) => {
@@ -379,7 +379,7 @@ export const AdminTestManagement: React.FC = () => {
     setLoading(true); setError('');
     try {
       const { data, error: queryError } = await requireSupabase().from('tests')
-        .select('id,title,class_level,audience_type,target_exam,subject,chapter,duration_minutes,total_marks,attempt_limit,is_published,questions')
+        .select('id,title,class_level,audience_type,target_exam,subject,chapter,catalogue_program_id,catalogue_subject_id,catalogue_chapter_id,duration_minutes,total_marks,attempt_limit,is_published,questions')
         .order('updated_at', { ascending: false });
       if (queryError) throw queryError;
       setTests((data ?? []) as TestRow[]);
@@ -676,7 +676,7 @@ export const AdminTestManagement: React.FC = () => {
       if(audience==='competitive'&&!targetExam.trim())throw new Error('Select the target competitive examination.');
       const id = editingTestId || ('test-' + Date.now().toString(36));
       const test = {
-        id, title: subjectLanguage?{en:slots.includes('en')?title.en:'',hi:slots.includes('hi')?title.hi:''}:title, class_level: audience==='school'?classLevel:null, audience_type:audience,target_exam:audience==='competitive'?targetExam.trim():null,subject: subject.trim(), chapter: chapter.trim(),
+        id, title: subjectLanguage?{en:slots.includes('en')?title.en:'',hi:slots.includes('hi')?title.hi:''}:title, class_level: audience==='school'?classLevel:null, audience_type:audience,target_exam:audience==='competitive'?targetExam.trim():null,subject: subject.trim(), chapter: chapter.trim(), ...catalogue,
         duration_minutes: duration, total_marks: totalMarks, attempt_limit: attemptLimit,
         questions: questions.map((q, i) => { const { explanation, ...rest } = q; return { ...rest, id: 'q' + (i + 1), chapter: chapter.trim(), question: subjectLanguage?{en:slots.includes('en')?q.question.en:'',hi:slots.includes('hi')?q.question.hi:''}:q.question, options: subjectLanguage?{en:slots.includes('en')?q.options.en:q.options.hi.map(()=>''),hi:slots.includes('hi')?q.options.hi:q.options.en.map(()=> '')}:q.options, ...(slots.every(l=>explanation[l].trim()) ? { explanation:subjectLanguage?{en:slots.includes('en')?explanation.en:'',hi:slots.includes('hi')?explanation.hi:''}:explanation } : {}), marks: q.marks, category: q.category, type: 'mcq' }; })
       };
@@ -690,7 +690,7 @@ export const AdminTestManagement: React.FC = () => {
       }
       setNotice(revisionSourceId ? 'Revised Draft saved. Original published test and its attempts are unchanged. Review and publish the new draft separately.' : 'Test Draft सुरक्षित रूप से सेव हो गया। Publish करने से पहले सूची में जाँचें।');
       setRevisionSourceId(null);setQuestionIndex(0);setStudioTab('saved');
-      setTitle({ en: '', hi: '' }); setChapter(''); setQuestions([blankQuestion()]); setAnswers([-1]); setEditingTestId(null); setAttemptLimit(1); setAiAnswerSuggestions({}); setAiReviewStatus('');
+      setTitle({ en: '', hi: '' }); setChapter(''); setCatalogue({catalogue_program_id:null,catalogue_subject_id:null,catalogue_chapter_id:null}); setQuestions([blankQuestion()]); setAnswers([-1]); setEditingTestId(null); setAttemptLimit(1); setAiAnswerSuggestions({}); setAiReviewStatus('');
       await loadTests();
     } catch (e) { setError(e instanceof Error ? e.message : 'Test save नहीं हुआ।'); }
     finally { setSaving(false); }
@@ -714,7 +714,7 @@ export const AdminTestManagement: React.FC = () => {
       setEditingTestId(row.is_published ? 'test-' + crypto.randomUUID() : row.id);
       setAiAnswerSuggestions({}); setAiReviewStatus('');
       setTitle(row.title);
-      setClassLevel(row.class_level||'10');setAudience(row.audience_type==='competitive'?'competitive':'school');setTargetExam(row.target_exam||'');
+      setClassLevel(row.class_level||'10');setAudience(row.audience_type==='competitive'?'competitive':'school');setTargetExam(row.target_exam||'');setCatalogue({catalogue_program_id:row.catalogue_program_id||null,catalogue_subject_id:row.catalogue_subject_id||null,catalogue_chapter_id:row.catalogue_chapter_id||null});
       setSubject(row.subject);
       setChapter(row.chapter);
       setDuration(row.duration_minutes);
@@ -729,7 +729,7 @@ export const AdminTestManagement: React.FC = () => {
   };
 
   const cancelEdit = () => {
-    setRevisionSourceId(null); setEditingTestId(null); setTitle({en:'',hi:''}); setChapter(''); setAttemptLimit(1);
+    setRevisionSourceId(null); setEditingTestId(null); setTitle({en:'',hi:''}); setChapter(''); setCatalogue({catalogue_program_id:null,catalogue_subject_id:null,catalogue_chapter_id:null}); setAttemptLimit(1);
     setQuestionIndex(0);setQuestions([blankQuestion()]); setAnswers([-1]); setAiAnswerSuggestions({}); setAiReviewStatus('');
     setNotice('Editing रद्द कर दी गई।');
   };
@@ -822,7 +822,8 @@ export const AdminTestManagement: React.FC = () => {
         {slots.includes('hi')&&<label dir={testContentDirection(subject)} className="text-xs font-semibold text-slate-600">टेस्ट शीर्षक ({subjectLanguage?.name||'Hindi'})<input value={title.hi} onChange={e=>setTitle(v=>({...v,hi:e.target.value}))} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>}
         <label className="text-xs font-semibold text-slate-600">Test audience<select value={audience} onChange={e=>setAudience(e.target.value as typeof audience)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs"><option value="school">School Student</option><option value="competitive">Competitive Exam Aspirant</option></select></label>
         {audience==='school'?<label className="text-xs font-semibold text-slate-600">Class<select value={classLevel} onChange={e=>setClassLevel(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs">{['6','7','8','9','10','11','12'].map(x=><option key={x} value={x}>Class {x}</option>)}</select></label>:<label className="text-xs font-semibold text-slate-600">Target examination<select value={targetExam} onChange={e=>setTargetExam(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs"><option value="">Select examination</option>{targetOptions.map(x=><option key={x} value={x}>{examTargetLabel(x)}</option>)}</select><span className="mt-1 block text-[10px] text-amber-700">Choose the examination whose aspirants may attempt this test.</span></label>}
-        <label className="text-xs font-semibold text-slate-600">Subject<input value={subject} onChange={e=>setSubject(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
+        <div className="sm:col-span-2"><AdminCataloguePicker value={catalogue} onChange={setCatalogue}/></div>
+         <label className="text-xs font-semibold text-slate-600">Subject<input value={subject} onChange={e=>setSubject(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
         <label className="text-xs font-semibold text-slate-600">Chapter / अध्याय<input value={chapter} onChange={e=>setChapter(e.target.value)} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
         <label className="text-xs font-semibold text-slate-600">Duration (minutes)<input type="number" min="1" max="600" value={duration} onChange={e=>setDuration(Number(e.target.value))} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
         <label className="text-xs font-semibold text-slate-600">Attempt limit (default: 1)<input type="number" min="1" max="20" value={attemptLimit} onChange={e=>setAttemptLimit(Number(e.target.value))} className="mt-1 w-full rounded border border-slate-300 p-1.5 text-xs" /></label>
