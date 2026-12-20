@@ -88,7 +88,7 @@ test('Student programme selection scopes study materials, mock series and publis
   assert.match(dashboard,/catalogue_program_id===selectedProgrammeId/);
   assert.match(dashboard,/catalogueProgramId=\{selectedProgrammeId/);
   assert.match(library,/items\.filter\(p=>p\.catalogue_program_id===catalogueProgramId\)/);
-  assert.match(mock,/eq\('catalogue_program_id',catalogueProgramId\)/);
+  assert.match(mock,/eq\('catalogue_program_id',catalogueProgramId\)/);\n  assert.match(mock,/rows\.filter\(series=>catalogueProgramId\?series\.catalogue_program_id===catalogueProgramId:series\.class_level===classLevel\)/);
   assert.match(service,/catalogue_program_id,catalogue_subject_id,catalogue_chapter_id/);
   assert.match(access,/catalogue_program_id,\s*catalogue_subject_id,\s*catalogue_chapter_id/);
 });
