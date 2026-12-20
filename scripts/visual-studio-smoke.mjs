@@ -55,6 +55,9 @@ try {
   assert.ok(iframeHandle,'Studio preview iframe must exist');
   const previewFrame=await iframeHandle.contentFrame();
   assert.ok(previewFrame,'Studio preview iframe must expose a browser frame');
+  const previewErrors = [];
+  previewFrame.on('pageerror', error => previewErrors.push(error.message));
+  previewFrame.on('console', message => { if (message.type() === 'error') previewErrors.push(message.text()); });
   await previewFrame.waitForLoadState('domcontentloaded',{timeout:30000});
   await previewFrame.locator('body').waitFor({state:'visible',timeout:15000});
   console.log('Studio preview diagnostics:',JSON.stringify({
@@ -62,7 +65,8 @@ try {
     title:await previewFrame.title(),
     page:await previewFrame.locator('[data-ksol-page]').first().getAttribute('data-ksol-page').catch(()=>null),
     body:(await previewFrame.locator('body').innerText().catch(()=>'' )).slice(0,500),
-    navCount:await previewFrame.locator('nav[aria-label="Main navigation"]').count()
+    navCount:await previewFrame.locator('nav[aria-label="Main navigation"]').count(),
+    previewErrors:previewErrors.slice(0,30)
   }));
   const bulkFrame=page.getByTestId('studio-editor-workspace').frameLocator('iframe');
   const nav=bulkFrame.locator('nav[aria-label="Main navigation"]');
