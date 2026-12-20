@@ -127,7 +127,7 @@ export function PresentationViewer({item,onClose,en=true,admin=false,studentOwne
   </div>,document.body);
 }
 
-export function PresentationLibrary({classLevel,subject,search,language,studentOwnerId,onProgressSaved,onSubjectsChange,studentProgress}:{classLevel:string;subject:string;search:string;language:string;studentOwnerId?:string;onProgressSaved?:()=>void;onSubjectsChange?:(subjects:string[])=>void;studentProgress?:StudentLearningProgress[]|null}) {
+export function PresentationLibrary({classLevel,subject,search,language,studentOwnerId,onProgressSaved,onSubjectsChange,studentProgress,catalogueProgramId}:{classLevel:string;subject:string;search:string;language:string;studentOwnerId?:string;onProgressSaved?:()=>void;onSubjectsChange?:(subjects:string[])=>void;studentProgress?:StudentLearningProgress[]|null;catalogueProgramId?:string}) {
   const en=language==='en';
   const [items,setItems]=useState<Presentation[]>([]),[active,setActive]=useState<Presentation|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true);
   const activeMaterialRef=useRef(false);
@@ -159,11 +159,12 @@ export function PresentationLibrary({classLevel,subject,search,language,studentO
     document.addEventListener('visibilitychange',refreshOnReturn);
     return()=>{alive=false;window.clearInterval(timer);window.removeEventListener('focus',refreshOnReturn);document.removeEventListener('visibilitychange',refreshOnReturn);};
   },[en]);
-  useEffect(()=>{onSubjectsChange?.([...new Set(items.filter(p=>p.class_level===classLevel).map(p=>p.subject))]);},[items,classLevel,onSubjectsChange]);
-  const filtered=items.filter(p=>p.class_level===classLevel&&(subject==='all'||p.subject===subject)&&(!search.trim()||(p.title+' '+p.chapter).toLowerCase().includes(search.trim().toLowerCase())));
+  const scopedItems=catalogueProgramId?items.filter(p=>p.catalogue_program_id===catalogueProgramId):items;
+  useEffect(()=>{onSubjectsChange?.([...new Set(scopedItems.filter(p=>p.class_level===classLevel).map(p=>p.subject))]);},[scopedItems,classLevel,onSubjectsChange]);
+  const filtered=scopedItems.filter(p=>p.class_level===classLevel&&(subject==='all'||p.subject===subject)&&(!search.trim()||(p.title+' '+p.chapter).toLowerCase().includes(search.trim().toLowerCase())));
   const [trackerSubject,setTrackerSubject]=useState('all');
   const trackerEnabled=!!studentOwnerId&&studentProgress!==undefined;
-  const classItems=items.filter(p=>p.class_level===classLevel);
+  const classItems=scopedItems.filter(p=>p.class_level===classLevel);
   const trackerSubjects=[...new Set(classItems.map(p=>p.subject))].sort((a,b)=>a.localeCompare(b));
   const tracked=classItems.filter(p=>trackerSubject==='all'||p.subject===trackerSubject);
   const progressById=new Map((studentProgress??[]).filter(p=>p.student_id===studentOwnerId).map(p=>[p.material_id,p]));
