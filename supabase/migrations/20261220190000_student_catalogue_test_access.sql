@@ -41,13 +41,13 @@ select
   total_marks,
   attempt_limit,
   updated_at,
-  catalogue_program_id,
-  catalogue_subject_id,
-  catalogue_chapter_id,
   case
     when jsonb_typeof(questions) = 'array' then jsonb_array_length(questions)
     else 0
-  end as question_count
+  end as question_count,
+  catalogue_program_id,
+  catalogue_subject_id,
+  catalogue_chapter_id
 from public.tests
 where is_published = true;
 
