@@ -201,12 +201,12 @@ try{
  assert.equal(writes.at(-1).args.p_work_type,'materials.draft');
  await directory.getByTestId('teacher-review').click();
  await directory.getByLabel('Decision reason').fill('Access suspended for role review');
- await directory.getByRole('button',{name:'Suspend teacher and revoke access'}).click();
+ await directory.getByRole('button',{name:'Suspend Teacher (Withdraw Approval)',exact:true}).click();
  await directory.getByLabel('Filter teacher application status').selectOption('suspended');
  await directory.getByRole('heading',{name:/Test Teacher.*suspended/}).waitFor();
  await directory.getByTestId('teacher-review').click();
  await directory.getByLabel('Decision reason').fill('Teacher identity reverified after suspension');
- await directory.getByRole('button',{name:'Restore teacher status without assignments',exact:true}).click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
+ await directory.getByRole('button',{name:'Restore Approval Status (no permissions)',exact:true}).click();await directory.getByLabel('Decision reason').waitFor({state:'hidden'});
  await directory.getByLabel('Filter teacher application status').selectOption('approved');
  await directory.getByRole('heading',{name:/Test Teacher.*approved/}).waitFor();
  assert.equal(profile.employee_id,'KSOL-T-123456ABCDEF');
