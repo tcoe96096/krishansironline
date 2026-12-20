@@ -4,8 +4,11 @@ import { chromium } from 'playwright';
 const base = (process.env.STUDIO_TEST_BASE_URL || 'http://127.0.0.1:4173').replace(/\/$/, '');
 const browser = await chromium.launch({ headless: true });
 const errors = [];
+const consoleErrors = [];
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+// Register before navigation so errors emitted while the preview iframe boots are not missed.
 page.on('pageerror', error => errors.push(error.message));
+page.on('console', message => { if (message.type() === 'error') consoleErrors.push({ text: message.text(), url: message.location().url }); });
 
 try {
   await page.goto(base + '/admin-preview/', { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -66,7 +69,7 @@ try {
     page:await previewFrame.locator('[data-ksol-page]').first().getAttribute('data-ksol-page').catch(()=>null),
     body:(await previewFrame.locator('body').innerText().catch(()=>'' )).slice(0,500),
     navCount:await previewFrame.locator('nav[aria-label="Main navigation"]').count(),
-    previewErrors:previewErrors.slice(0,30)
+    previewErrors:[...errors,...consoleErrors.map(item=>item.text),...previewErrors].slice(0,30)
   }));
   const bulkFrame=page.getByTestId('studio-editor-workspace').frameLocator('iframe');
   const nav=bulkFrame.locator('nav[aria-label="Main navigation"]');
