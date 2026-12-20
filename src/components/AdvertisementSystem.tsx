@@ -33,7 +33,7 @@ export function FloatingAdvertisement({placement,classLevel}:{placement:AdPlacem
    if(rows.length)setAd(rows[0]);
   }).catch(()=>{});
   return()=>{active=false;};
- },[placement]);
+ },[placement,classLevel]);
  useEffect(()=>{if(!ad||closed)return;const timer=window.setTimeout(()=>setVisible(true),4500);return()=>window.clearTimeout(timer);},[ad,closed]);
  const dismiss=()=>{setVisible(false);setClosed(true);try{sessionStorage.setItem('ksol-ad-dismissed:'+placement,'1');}catch{}};
  if(!ad||!visible||closed)return null;
