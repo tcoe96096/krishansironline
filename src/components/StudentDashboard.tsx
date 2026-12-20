@@ -599,7 +599,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const inProgress = attempts.filter(x => x.status === 'in_progress' && Number.isFinite(Date.parse(x.expires_at)) && Date.parse(x.expires_at)>Date.now());
   const isSchool=!!profile&&(!profile.learner_type||profile.learner_type==='school');
   const examTargets=[profile?.target_exam,...(profile?.additional_target_exams||[])].filter(Boolean).map(x=>String(x).trim().toLowerCase());
-  const matchesCategory=(t:PublishedTestSummary)=>t.audience_type==='competitive'?profile?.learner_type==='competitive'&&!!t.target_exam&&examTargets.includes(t.target_exam.trim().toLowerCase()):isSchool&&t.class_level===String(profile?.class_level);
+  const matchesCategory=(t:PublishedTestSummary)=>selectedProgrammeId?t.catalogue_program_id===selectedProgrammeId:t.audience_type==='competitive'?profile?.learner_type==='competitive'&&!!t.target_exam&&examTargets.includes(t.target_exam.trim().toLowerCase()):isSchool&&t.class_level===String(profile?.class_level);
   const primaryTests=tests.filter(matchesCategory);
   const primaryIds=new Set(primaryTests.map(t=>t.id));
   const completed=submitted.filter(a=>primaryIds.has(a.test_id));
