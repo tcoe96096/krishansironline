@@ -10,7 +10,7 @@ test('loading and failures announce state without exposing old-class series', ()
   assert.match(source, /aria-busy=\{loading\|\|classPending\}/);
   assert.match(source, /role="status" aria-live="polite"/);
   assert.match(source, /role="alert"/);
-  assert.match(source, /visibleRows=!classPending\\?rows\\.filter\\(series=>catalogueProgramId\\?series\\.catalogue_program_id===catalogueProgramId:series\\.class_level===classLevel\\):\\[\\]/);
+  assert.match(source, /visibleRows=!classPending\?rows\.filter\(series=>catalogueProgramId\?series\.catalogue_program_id===catalogueProgramId:series\.class_level===classLevel\):\[\]/);
 });
 
 test('progress exposes accessible numeric range and bilingual completion text', () => {
