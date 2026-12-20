@@ -24,7 +24,8 @@ try{
  assert.equal(new URL(page.url()).pathname,'/teacher-login/','Direct login route is retained');
  await page.getByRole('button',{name:'Continue with Google'}).waitFor();
  await page.goto(base+'/teacher-dashboard/',{waitUntil:'domcontentloaded'});
- await page.waitForURL(url=>url.pathname.endsWith('/teacher-login/'),{timeout:15000});
+ assert.equal(new URL(page.url()).pathname,'/teacher-dashboard/','Unauthenticated dashboard route remains available without granting dashboard access');
+ await page.getByRole('region',{name:'Teacher authentication'}).waitFor();
  await page.getByRole('button',{name:'Continue with Google'}).waitFor();
  await page.goto(base+'/student-dashboard/',{waitUntil:'domcontentloaded'});
  await page.getByText('विद्यार्थी लॉगिन आवश्यक है').waitFor();
