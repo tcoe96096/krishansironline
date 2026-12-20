@@ -78,13 +78,22 @@ drop policy if exists academic_catalogue_categories_public_read on public.academ
 create policy academic_catalogue_categories_public_read on public.academic_catalogue_categories
  for select to anon, authenticated using (status = 'published' or (select public.is_admin()));
 drop policy if exists academic_catalogue_categories_admin_write on public.academic_catalogue_categories;
-create policy academic_catalogue_categories_admin_write on public.academic_catalogue_categories
- for all to authenticated
+drop policy if exists academic_catalogue_categories_admin_insert_draft on public.academic_catalogue_categories;
+create policy academic_catalogue_categories_admin_insert_draft on public.academic_catalogue_categories
+ for insert to authenticated
+ with check ((select public.is_admin()) and status <> 'published');
+drop policy if exists academic_catalogue_categories_admin_update_draft on public.academic_catalogue_categories;
+create policy academic_catalogue_categories_admin_update_draft on public.academic_catalogue_categories
+ for update to authenticated
  using ((select public.is_admin()) and status <> 'published')
  with check ((select public.is_admin()) and status <> 'published');
 drop policy if exists academic_catalogue_categories_super_admin_publish on public.academic_catalogue_categories;
 create policy academic_catalogue_categories_super_admin_publish on public.academic_catalogue_categories
- for all to authenticated
+ for insert to authenticated
+ with check ((select public.is_super_admin()));
+drop policy if exists academic_catalogue_categories_super_admin_update on public.academic_catalogue_categories;
+create policy academic_catalogue_categories_super_admin_update on public.academic_catalogue_categories
+ for update to authenticated
  using ((select public.is_super_admin()))
  with check ((select public.is_super_admin()));
 
@@ -94,13 +103,22 @@ create policy academic_catalogue_programs_public_read on public.academic_catalog
    status = 'published' or (select public.is_admin())
  );
 drop policy if exists academic_catalogue_programs_admin_write on public.academic_catalogue_programs;
-create policy academic_catalogue_programs_admin_write on public.academic_catalogue_programs
- for all to authenticated
+drop policy if exists academic_catalogue_programs_admin_insert_draft on public.academic_catalogue_programs;
+create policy academic_catalogue_programs_admin_insert_draft on public.academic_catalogue_programs
+ for insert to authenticated
+ with check ((select public.is_admin()) and status <> 'published');
+drop policy if exists academic_catalogue_programs_admin_update_draft on public.academic_catalogue_programs;
+create policy academic_catalogue_programs_admin_update_draft on public.academic_catalogue_programs
+ for update to authenticated
  using ((select public.is_admin()) and status <> 'published')
  with check ((select public.is_admin()) and status <> 'published');
 drop policy if exists academic_catalogue_programs_super_admin_publish on public.academic_catalogue_programs;
 create policy academic_catalogue_programs_super_admin_publish on public.academic_catalogue_programs
- for all to authenticated
+ for insert to authenticated
+ with check ((select public.is_super_admin()));
+drop policy if exists academic_catalogue_programs_super_admin_update on public.academic_catalogue_programs;
+create policy academic_catalogue_programs_super_admin_update on public.academic_catalogue_programs
+ for update to authenticated
  using ((select public.is_super_admin()))
  with check ((select public.is_super_admin()));
 
@@ -110,13 +128,22 @@ create policy academic_catalogue_subjects_public_read on public.academic_catalog
    status = 'published' or (select public.is_admin())
  );
 drop policy if exists academic_catalogue_subjects_admin_write on public.academic_catalogue_subjects;
-create policy academic_catalogue_subjects_admin_write on public.academic_catalogue_subjects
- for all to authenticated
+drop policy if exists academic_catalogue_subjects_admin_insert_draft on public.academic_catalogue_subjects;
+create policy academic_catalogue_subjects_admin_insert_draft on public.academic_catalogue_subjects
+ for insert to authenticated
+ with check ((select public.is_admin()) and status <> 'published');
+drop policy if exists academic_catalogue_subjects_admin_update_draft on public.academic_catalogue_subjects;
+create policy academic_catalogue_subjects_admin_update_draft on public.academic_catalogue_subjects
+ for update to authenticated
  using ((select public.is_admin()) and status <> 'published')
  with check ((select public.is_admin()) and status <> 'published');
 drop policy if exists academic_catalogue_subjects_super_admin_publish on public.academic_catalogue_subjects;
 create policy academic_catalogue_subjects_super_admin_publish on public.academic_catalogue_subjects
- for all to authenticated
+ for insert to authenticated
+ with check ((select public.is_super_admin()));
+drop policy if exists academic_catalogue_subjects_super_admin_update on public.academic_catalogue_subjects;
+create policy academic_catalogue_subjects_super_admin_update on public.academic_catalogue_subjects
+ for update to authenticated
  using ((select public.is_super_admin()))
  with check ((select public.is_super_admin()));
 
@@ -126,13 +153,22 @@ create policy academic_catalogue_chapters_public_read on public.academic_catalog
    status = 'published' or (select public.is_admin())
  );
 drop policy if exists academic_catalogue_chapters_admin_write on public.academic_catalogue_chapters;
-create policy academic_catalogue_chapters_admin_write on public.academic_catalogue_chapters
- for all to authenticated
+drop policy if exists academic_catalogue_chapters_admin_insert_draft on public.academic_catalogue_chapters;
+create policy academic_catalogue_chapters_admin_insert_draft on public.academic_catalogue_chapters
+ for insert to authenticated
+ with check ((select public.is_admin()) and status <> 'published');
+drop policy if exists academic_catalogue_chapters_admin_update_draft on public.academic_catalogue_chapters;
+create policy academic_catalogue_chapters_admin_update_draft on public.academic_catalogue_chapters
+ for update to authenticated
  using ((select public.is_admin()) and status <> 'published')
  with check ((select public.is_admin()) and status <> 'published');
 drop policy if exists academic_catalogue_chapters_super_admin_publish on public.academic_catalogue_chapters;
 create policy academic_catalogue_chapters_super_admin_publish on public.academic_catalogue_chapters
- for all to authenticated
+ for insert to authenticated
+ with check ((select public.is_super_admin()));
+drop policy if exists academic_catalogue_chapters_super_admin_update on public.academic_catalogue_chapters;
+create policy academic_catalogue_chapters_super_admin_update on public.academic_catalogue_chapters
+ for update to authenticated
  using ((select public.is_super_admin()))
  with check ((select public.is_super_admin()));
 
@@ -142,5 +178,5 @@ comment on table public.academic_catalogue_subjects is 'Subjects belonging to an
 comment on table public.academic_catalogue_chapters is 'Chapters, units or topics belonging to any catalogue subject.';
 
 -- Publication is reserved for Super Admin. Other admins may maintain only
--- non-public drafts and archives. Records are archived, not deleted, to
--- preserve stable references from learning content and historical attempts.
+-- non-public drafts and archives. No DELETE policy is granted: records are
+-- archived, not deleted, to preserve stable content and historical references.
