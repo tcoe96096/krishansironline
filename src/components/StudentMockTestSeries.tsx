@@ -9,11 +9,11 @@ export const StudentMockTestSeries:React.FC<{classLevel?:string;catalogueProgram
  // A class switch, refresh or unmount invalidates older asynchronous responses.
  const requestId=useRef(0);
  // Keep previous-class attempts and catalogue out of render until the new class loads.
- const [loadedClass,setLoadedClass]=useState<string|undefined>(undefined);
+ const [loadedScope,setLoadedScope]=useState<string|undefined>(undefined);\n const scopeKey= catalogueProgramId ? `programme:${catalogueProgramId}` : `class:${classLevel||''}`;
  const load=useCallback(async()=>{
   const current=++requestId.current;
   if(!classLevel){setRows([]);setAttempts([]);setTests([]);setError('');setLoading(false);return;}
-  setLoading(true);setError('');setLoadedClass(undefined);setRows([]);setAttempts([]);setTests([]);
+  setLoading(true);setError('');setLoadedScope(undefined);setRows([]);setAttempts([]);setTests([]);
   try{
    let seriesQuery=requireSupabase().from('mock_test_series').select('id,catalogue_program_id,title,description,class_level,subject,test_ids,updated_at').eq('is_published',true).order('updated_at',{ascending:false});
    if(!catalogueProgramId)seriesQuery=seriesQuery.eq('class_level',classLevel);
@@ -30,13 +30,13 @@ export const StudentMockTestSeries:React.FC<{classLevel?:string;catalogueProgram
     if(seenSeriesIds.has(id))return false;
     seenSeriesIds.add(id);
     return true;
-   }));setAttempts(Array.isArray(history)?history:[]);setTests(Array.isArray(publishedTests)?publishedTests:[]);setLoadedClass(classLevel);
+   }));setAttempts(Array.isArray(history)?history:[]);setTests(Array.isArray(publishedTests)?publishedTests:[]);setLoadedScope(scopeKey);
   }catch(e){if(current===requestId.current){setRows([]);setAttempts([]);setTests([]);setLoadedClass(classLevel);setError('Mock Test Series अभी लोड नहीं हो सकीं। कृपया दोबारा प्रयास करें। / Could not load mock test series. Please retry.');}}
   finally{if(current===requestId.current)setLoading(false);}
  },[classLevel,catalogueProgramId]);
  useEffect(()=>{void load();return()=>{requestId.current++;};},[load]);
  // Hide previous-class rows synchronously during render, before the class-change effect runs.
- const classPending=Boolean(classLevel)&&loadedClass!==classLevel;
+ const classPending=Boolean(classLevel)&&loadedScope!==scopeKey;
  const visibleRows=!classPending?rows.filter(series=>catalogueProgramId?series.catalogue_program_id===catalogueProgramId:series.class_level===classLevel):[];
  return <section aria-busy={loading||classPending} className="space-y-3 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white p-4 shadow-sm sm:p-5"><div className="flex items-center justify-between gap-2"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-100 text-indigo-800"><Layers3 className="h-5 w-5"/></span><div><p className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-700">PRACTICE PATHWAYS</p><h3 className="text-sm font-extrabold text-slate-900">Mock Test Series</h3><p className="text-[10px] text-slate-500">आपके चुने हुए प्रोग्राम/कक्षा के लिए अभ्यास श्रृंखलाएँ</p></div></div><button type="button" onClick={()=>void load()} disabled={loading} aria-label="Mock Test Series फिर लोड करें" title="Refresh Mock Test Series" className="rounded-lg border border-slate-200 bg-white p-2"><RefreshCw className="h-4 w-4"/></button></div>
  {!classPending&&error&&<p role="alert" className="rounded-lg bg-rose-50 p-2 text-xs text-rose-700">{error}</p>}
