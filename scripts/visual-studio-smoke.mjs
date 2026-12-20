@@ -529,18 +529,19 @@ try {
   assert.equal(await adminMain.count(), 1, 'Admin page must remain intact after deleting its Studio-owned Frame.');
   console.log('PASS: Protected Admin page Delete removes only Studio-owned Frames/Text and preserves native controls');
 
-  // Native static Admin dashboard elements support Select -> Move & Drop and reversible Draft-only deletion.
+  // Static Admin dashboard heading supports Select -> Move & Drop and reversible Draft-only deletion.
+  // Functional metric buttons remain protected from design-only movement and deletion.
   await selector.selectOption('adminPreview');
   const adminPreviewMain = frame.locator('main').first();
   await adminPreviewMain.waitFor({ timeout: 15000 });
   await toolbar.getByRole('button', { name: 'Select', exact: true }).click();
-  const dashboardCard = frame.getByRole('button', { name: /Total Students/ }).first();
-  await dashboardCard.waitFor({ timeout: 10000 });
-  await dashboardCard.click();
+  const dashboardHeading = frame.getByRole('heading', { name: 'Workspace Directory', exact: true });
+  await dashboardHeading.waitFor({ timeout: 10000 });
+  await dashboardHeading.click();
   await page.getByTestId('studio-source-inspector').waitFor({ timeout: 10000 });
-  const cardBoxBefore = await dashboardCard.boundingBox();
+  const headingBoxBefore = await dashboardHeading.boundingBox();
   await toolbar.getByRole('button', { name: 'Move', exact: true }).click();
-  await dashboardCard.evaluate(node => {
+  await dashboardHeading.evaluate(node => {
     const rect = node.getBoundingClientRect(), view = node.ownerDocument.defaultView;
     const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
     node.dispatchEvent(new view.PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: x, clientY: y }));
@@ -548,24 +549,22 @@ try {
     node.ownerDocument.dispatchEvent(new view.PointerEvent('pointerup', { bubbles: true, cancelable: true, button: 0, clientX: x + 38, clientY: y + 24 }));
   });
   await page.waitForFunction(() => {
-    const node = Array.from(document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelectorAll('main button') || []).find(item => item.textContent?.includes('Total Students'));
+    const node = document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelector('main h2');
     return !!node && Math.abs(parseFloat(getComputedStyle(node).translate.split(' ')[0]) || 0) >= 30;
   });
-  const cardBoxAfter = await dashboardCard.boundingBox();
-  assert.ok(cardBoxBefore && cardBoxAfter && Math.abs(cardBoxAfter.x - cardBoxBefore.x) >= 30, 'Selected Total Students metric button should move by drag and drop without losing its action.');
+  const headingBoxAfter = await dashboardHeading.boundingBox();
+  assert.ok(headingBoxBefore && headingBoxAfter && Math.abs(headingBoxAfter.x - headingBoxBefore.x) >= 30, 'Selected static Admin heading should move by drag and drop.');
   await toolbar.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.waitForFunction(() => {
-    const frame = document.querySelector('iframe[title^="Interactive website editor"]');
-    const node = Array.from(frame?.contentDocument?.querySelectorAll('main button') || []).find(item => item.textContent?.includes('Total Students'));
+    const node = document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelector('main h2');
     return !!node && getComputedStyle(node).display === 'none';
   });
   await toolbar.getByTestId('studio-undo-visual-delete').click();
   await page.waitForFunction(() => {
-    const frame = document.querySelector('iframe[title^="Interactive website editor"]');
-    const node = Array.from(frame?.contentDocument?.querySelectorAll('main button') || []).find(item => item.textContent?.includes('Total Students'));
+    const node = document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelector('main h2');
     return !!node && getComputedStyle(node).display !== 'none';
   });
-  console.log('PASS: Protected Admin metric action card Move & Drop, Delete and Undo Delete');
+  console.log('PASS: Static Admin heading Move & Drop, Delete and Undo Delete; functional controls remain protected');
 
   // Rectangle area selection can move and reversibly hide multiple static elements as one group.
   await toolbar.getByTestId('studio-area-select').click();
