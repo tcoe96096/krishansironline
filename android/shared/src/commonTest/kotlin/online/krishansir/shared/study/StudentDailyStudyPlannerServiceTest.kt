@@ -48,7 +48,7 @@ class StudentDailyStudyPlannerServiceTest {
             observedPath=request.url.encodedPath
             observedPrefer=request.headers[HttpHeaders.Prefer]
             respond("""[{"student_id":"$owner","study_date":"2026-12-19","goal_minutes":90,"completed_minutes":30,"completed_tasks":["material","review"],"revision":"$revision"}]""",HttpStatusCode.Created)
-        },nowEpochSeconds={1797618600L})
+        },nowEpochSeconds={1797618600L},revisionFactory={revision})
         try {
             val result=api.save(null,90,30,setOf("material","review"))
             assertEquals(HttpMethod.Post,observedMethod,"Planner must insert a new row with POST")
