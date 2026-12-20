@@ -172,7 +172,7 @@ try{
  assert.equal(await directory.getByTestId('teacher-approve').isDisabled(),false);
  assert.ok(requestPaths.some(path=>path.includes('teacher_v2_verification_status')),'Status must be read from a server RPC');
  const reviewedRevision=profile.revision;await directory.getByTestId('teacher-approve').click();
- await directory.getByText(/KSOL-T-123456ABCDEF/).waitFor();
+ await directory.getByRole('status').filter({hasText:/Teacher approved\. Employee ID: KSOL-T-123456ABCDEF/}).waitFor();
  assert.equal(writes.at(-1).args.p_revision,reviewedRevision);assert.equal(writes.at(-1).args.p_verified,false,'Legacy UI boolean is never identity verification authority');
  assert.deepEqual(writes.at(-1).args.p_assignments,[{classLevel:'10',subject:'History',workType:'materials.draft'}]);
  // Core Beta deliberately excludes the optional material editor.
