@@ -35,8 +35,10 @@ try{
  await page.setViewportSize({width:390,height:844});
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
  await page.getByRole('button',{name:'Navigation menu',exact:true}).click();
- await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Teacher Portal'}).click();
- await page.waitForURL(url=>url.pathname.endsWith('/teacher-login/'),{timeout:15000});
- assert.equal(new URL(page.url()).pathname,'/teacher-login/','Mobile Teacher portal entry stays in main website');
+ const teacherPortalLink=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Teacher Portal'});
+ const [teacherPortalTab]=await Promise.all([page.context().waitForEvent('page'),teacherPortalLink.click()]);
+ await teacherPortalTab.waitForLoadState('domcontentloaded');
+ assert.equal(new URL(teacherPortalTab.url()).pathname,'/teacher-login/','Mobile Teacher portal entry opens the intended main-site login route');
+ await teacherPortalTab.close();
  console.log('PASS: active Teacher gateway, registration/login/dashboard routes, unauthenticated backend isolation, student/admin routes and mobile Teacher entry (synthetic/no real backend).');
 }finally{await browser.close();}
