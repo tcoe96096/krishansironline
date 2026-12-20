@@ -160,11 +160,11 @@ export function PresentationLibrary({classLevel,subject,search,language,studentO
     return()=>{alive=false;window.clearInterval(timer);window.removeEventListener('focus',refreshOnReturn);document.removeEventListener('visibilitychange',refreshOnReturn);};
   },[en]);
   const scopedItems=catalogueProgramId?items.filter(p=>p.catalogue_program_id===catalogueProgramId):items;
-  useEffect(()=>{onSubjectsChange?.([...new Set(scopedItems.filter(p=>p.class_level===classLevel).map(p=>p.subject))]);},[scopedItems,classLevel,onSubjectsChange]);
-  const filtered=scopedItems.filter(p=>p.class_level===classLevel&&(subject==='all'||p.subject===subject)&&(!search.trim()||(p.title+' '+p.chapter).toLowerCase().includes(search.trim().toLowerCase())));
+  useEffect(()=>{onSubjectsChange?.([...new Set(scopedItems.filter(p=>catalogueProgramId||p.class_level===classLevel).map(p=>p.subject))]);},[scopedItems,classLevel,onSubjectsChange]);
+  const filtered=scopedItems.filter(p=>(catalogueProgramId||p.class_level===classLevel)&&(subject==='all'||p.subject===subject)&&(!search.trim()||(p.title+' '+p.chapter).toLowerCase().includes(search.trim().toLowerCase())));
   const [trackerSubject,setTrackerSubject]=useState('all');
   const trackerEnabled=!!studentOwnerId&&studentProgress!==undefined;
-  const classItems=scopedItems.filter(p=>p.class_level===classLevel);
+  const classItems=scopedItems.filter(p=>catalogueProgramId||p.class_level===classLevel);
   const trackerSubjects=[...new Set(classItems.map(p=>p.subject))].sort((a,b)=>a.localeCompare(b));
   const tracked=classItems.filter(p=>trackerSubject==='all'||p.subject===trackerSubject);
   const progressById=new Map((studentProgress??[]).filter(p=>p.student_id===studentOwnerId).map(p=>[p.material_id,p]));
