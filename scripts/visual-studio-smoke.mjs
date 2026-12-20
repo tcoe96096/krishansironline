@@ -573,6 +573,9 @@ try {
 
   // Rectangle area selection can move and reversibly hide multiple static elements as one group.
   await toolbar.getByTestId('studio-area-select').click();
+  await toolbar.getByTestId('studio-area-select').waitFor({ state: 'visible' });
+  await page.getByTestId('studio-area-select').waitFor({ state: 'visible' });
+  await page.waitForFunction(() => document.querySelector('[data-testid="studio-area-select"]')?.getAttribute('aria-pressed') === 'true');
   await adminPreviewMain.evaluate(main => {
     const doc = main.ownerDocument, view = doc.defaultView;
     // Build the drag rectangle from real, visible, non-functional page elements rather
