@@ -2,6 +2,188 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2352188",
+    "date": "2026-12-20",
+    "category": "Economy",
+    "title": {
+      "en": "Prime Minister highlights global opportunities opened up by three recent trade agreements",
+      "hi": "Prime Minister highlights global opportunities opened up by three recent trade agreements"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352188",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352188"
+    }
+  },
+  {
+    "id": "pib-2352187",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister condoles the passing of senior journalist and author Shri Achyutanand Mishra Ji",
+      "hi": "Prime Minister condoles the passing of senior journalist and author Shri Achyutanand Mishra Ji"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352187",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352187"
+    }
+  },
+  {
+    "id": "pib-2352179",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने गुजरात के सूरत में हुई एक दुर्घटना में लोगों की जान जाने पर शोक व्यक्त किया",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने गुजरात के सूरत में हुई एक दुर्घटना में लोगों की जान जाने पर शोक व्यक्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352179",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352179"
+    }
+  },
+  {
+    "id": "pib-2352160",
+    "date": "2026-12-20",
+    "category": "Education & Science",
+    "title": {
+      "en": "शिक्षा प्रत्येक बच्चे तक पहुंचनी चाहिए; भौगोलिक परिस्थितियां अथवा आर्थिक सीमाएं शिक्षा प्राप्ति में बाधक नहीं बननी चाहिए: लोक सभा अध्यक्ष",
+      "hi": "शिक्षा प्रत्येक बच्चे तक पहुंचनी चाहिए; भौगोलिक परिस्थितियां अथवा आर्थिक सीमाएं शिक्षा प्राप्ति में बाधक नहीं बननी चाहिए: लोक सभा अध्यक्ष"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352160",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352160"
+    }
+  },
+  {
+    "id": "pib-2352159",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय स्वास्थ्य सचिव पुण्य सलिला श्रीवास्तव ने एनडीडीटीसी, एम्स नई दिल्ली का दौरा किया, देशभर में नशा मुक्ति उपचार सेवाओं को मजबूत करने की पहलों की समीक्षा की",
+      "hi": "केंद्रीय स्वास्थ्य सचिव पुण्य सलिला श्रीवास्तव ने एनडीडीटीसी, एम्स नई दिल्ली का दौरा किया, देशभर में नशा मुक्ति उपचार सेवाओं को मजबूत करने की पहलों की समीक्षा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352159",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352159"
+    }
+  },
+  {
+    "id": "pib-2352158",
+    "date": "2026-12-20",
+    "category": "Education & Science",
+    "title": {
+      "en": "EDUCATION MUST REACH EVERY CHILD, NOT REMAIN LIMITED BY GEOGRAPHY OR ECONOMIC CIRCUMSTANCES: LOK SABHA SPEAKER",
+      "hi": "EDUCATION MUST REACH EVERY CHILD, NOT REMAIN LIMITED BY GEOGRAPHY OR ECONOMIC CIRCUMSTANCES: LOK SABHA SPEAKER"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352158",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352158"
+    }
+  },
+  {
+    "id": "pib-2352157",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Chirag Paswan inaugurates FICCI FLO job fair Inspires Youth to Overcome Challenges with Determination",
+      "hi": "Chirag Paswan inaugurates FICCI FLO job fair Inspires Youth to Overcome Challenges with Determination"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352157",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352157"
+    }
+  },
+  {
     "id": "pib-2352153",
     "date": "2026-12-20",
     "category": "National",
@@ -878,6 +1060,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f4621ed2f6c9ab37f7886c13",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "India summons Pakistan diplomat over cross-border infiltration attempts",
+      "hi": "India summons Pakistan diplomat over cross-border infiltration attempts"
+    },
+    "summary": {
+      "en": "Official source excerpt: External Affairs Ministry today summoned a senior diplomat of the Pakistan High Commission in New Delhi regarding recent incident of cross-border infiltration along the India-Pakistan…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/mea-summons-senior-pakistani-diplomat-over-repeated-cross-border-infiltration-attempts-along-international-border/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/mea-summons-senior-pakistani-diplomat-over-repeated-cross-border-infiltration-attempts-along-international-border/"
+    }
+  },
+  {
+    "id": "air-en-ecfa92402071e8d9f94d9651",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "India formally hands over BRICS chairship to China after concluding 2026 tenure",
+      "hi": "India formally hands over BRICS chairship to China after concluding 2026 tenure"
+    },
+    "summary": {
+      "en": "Official source excerpt: India today formally handed over the chairship of the BRICS grouping to China.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-formally-hands-over-brics-chairship-to-china-after-concluding-2026-tenure/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-formally-hands-over-brics-chairship-to-china-after-concluding-2026-tenure/"
+    }
+  },
+  {
     "id": "air-en-eaebe69ece266dc48b056e8f",
     "date": "2026-12-20",
     "category": "Constitution & Polity",
@@ -1016,7 +1250,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "5 hours ago | National 103 PM Modi says Nari Shakti Vandan Adhiniyam reflects commitment to women’s empowerment"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Narendra Modi today said that women-led development is central to India’s progress.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -1060,6 +1294,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-aefa9050adf6ac9bc1d95184",
+    "date": "2026-12-20",
+    "category": "Culture",
+    "title": {
+      "en": "India-Nepal Cultural Festival celebrates shared heritage in Lumbini",
+      "hi": "India-Nepal Cultural Festival celebrates shared heritage in Lumbini"
+    },
+    "summary": {
+      "en": "Official source excerpt: The centuries-old cultural and spiritual bonds between India and Nepal came alive through music, dance and artistic performances at the 4th India-Nepal Cultural Festival in…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-nepal-cultural-festival-celebrates-shared-heritage-in-lumbini/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-nepal-cultural-festival-celebrates-shared-heritage-in-lumbini/"
+    }
+  },
+  {
     "id": "air-en-ab183e10492f89e9967e8817",
     "date": "2026-12-20",
     "category": "National",
@@ -1083,6 +1343,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/resolution-on-social-and-economic-reforms-was-adopted-at-bjps-national-executive-meeting-ashwini-vaishnaw/"
+    }
+  },
+  {
+    "id": "air-en-a25ca1e8c5a9b331896def44",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Women’s Cricket: India lift U-19 T20 Asia Cup, defeating Sri Lanka by 65 runs in final",
+      "hi": "Women’s Cricket: India lift U-19 T20 Asia Cup, defeating Sri Lanka by 65 runs in final"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Women’s Cricket, India lifts ACC Under-19 T20 Asia Cup 2026 in Dubai this evening.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-clinch-maiden-acc-under-19-womens-t20-asia-cup-title-defeat-sri-lanka-by-65-runs-in-final/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-clinch-maiden-acc-under-19-womens-t20-asia-cup-title-defeat-sri-lanka-by-65-runs-in-final/"
     }
   },
   {
@@ -1320,6 +1606,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-59c0c933d46af43e790bc7e9",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "PM Modi says political stability and policy predictability strengthened global confidence in India",
+      "hi": "PM Modi says political stability and policy predictability strengthened global confidence in India"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has said that political stability and predictability in government policies have strengthened global confidence in India.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-says-political-stability-and-policy-predictability-boost-global-confidence-in-india/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-says-political-stability-and-policy-predictability-boost-global-confidence-in-india/"
+    }
+  },
+  {
+    "id": "air-en-587bb4207c3559556f277ec5",
+    "date": "2026-12-20",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Winter Session of Parliament begins tomorrow; Government assures discussion on all issues",
+      "hi": "Winter Session of Parliament begins tomorrow; Government assures discussion on all issues"
+    },
+    "summary": {
+      "en": "Official source excerpt: Ahead of the session, the government today convened an All-Party meeting in New Delhi and sought the cooperation of opposition parties for the smooth functioning…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/winter-session-of-parliament-begins-tomorrow-government-assures-discussion-on-all-issues/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/winter-session-of-parliament-begins-tomorrow-government-assures-discussion-on-all-issues/"
+    }
+  },
+  {
+    "id": "air-en-51f0639e8ca772f22a65c314",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Chirag Paswan inaugurates FICCI FLO job fair in Delhi",
+      "hi": "Union Minister Chirag Paswan inaugurates FICCI FLO job fair in Delhi"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Minister for Food Processing Industries Chirag Paswan today inaugurated the FICCI Ladies Organisation (FLO) Job Fair in New Delhi.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-chirag-paswan-inaugurates-ficci-flo-job-fair-in-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-chirag-paswan-inaugurates-ficci-flo-job-fair-in-delhi/"
+    }
+  },
+  {
     "id": "air-en-16f60dd54795082c956ab983",
     "date": "2026-12-20",
     "category": "Constitution & Polity",
@@ -1343,6 +1707,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/bjp-national-executive-members-welcomed-passage-of-nari-shakti-adhiniyam-in-parliament-smriti-irani/"
+    }
+  },
+  {
+    "id": "air-en-03cea4d4aa139a03908b68a7",
+    "date": "2026-12-20",
+    "category": "Sports",
+    "title": {
+      "en": "India clinch five more gold medals at Asian Youth Archery Championships, strengthen lead with 14 medals",
+      "hi": "India clinch five more gold medals at Asian Youth Archery Championships, strengthen lead with 14 medals"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Archery, Nishtha Gupta and Devansh Singh led the country’s impressive showing with three gold medals each as India added five titles today, the penultimate…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-clinch-five-more-gold-medals-at-asian-youth-archery-championships-strengthen-lead-with-14-medals/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-clinch-five-more-gold-medals-at-asian-youth-archery-championships-strengthen-lead-with-14-medals/"
     }
   },
   {
@@ -420883,1366 +421273,6 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207151",
       "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207166"
-    }
-  },
-  {
-    "id": "pib-2207920",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "KTS 4.0 के द्वितीय चरण के तहत चेन्नई पहुंचे काशी के 300 छात्र ; चेन्नई रेलवे स्टेशन पर हुआ भव्य स्वागत",
-      "hi": "KTS 4.0 के द्वितीय चरण के तहत चेन्नई पहुंचे काशी के 300 छात्र ; चेन्नई रेलवे स्टेशन पर हुआ भव्य स्वागत"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207920",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207920"
-    }
-  },
-  {
-    "id": "pib-2207155",
-    "date": "2025-12-20",
-    "category": "Culture",
-    "title": {
-      "en": "India, Netherlands sign MoU to collaborate on National Maritime Heritage Complex (NMHC) at Lothal in Gujarat",
-      "hi": "भारत और नीदरलैंड ने गुजरात के लोथल में राष्ट्रीय समुद्री विरासत परिसर (एनएमएचसी) पर सहयोग करने के लिए समझौता ज्ञापन पर हस्ताक्षर किए"
-    },
-    "summary": {
-      "en": "Official source excerpt: India and the Netherlands have signed a Memorandum of Understanding (MoU) to strengthen cooperation in maritime heritage, marking a significant step toward the development of…",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत और नीदरलैंड ने समुद्री विरासत के क्षेत्र में सहयोग को मजबूत करने के लिए एक समझौता ज्ञापन (एमओयू) पर हस्ताक्षर किए हैं।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207155",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207155",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207128"
-    }
-  },
-  {
-    "id": "pib-2207141",
-    "date": "2025-12-20",
-    "category": "International",
-    "title": {
-      "en": "Prime Minister shares glimpses of inauguration of New Terminal Building of Lokapriya Gopinath Bardoloi International Airport in Guwahati, Assam",
-      "hi": "प्रधानमंत्री ने असम के गुवाहाटी में लोकप्रिय गोपीनाथ बोरदोलोई अंतरराष्ट्रीय हवाई अड्डे के नए टर्मिनल भवन के उद्घाटन की झलकियाँ साझा कीं"
-    },
-    "summary": {
-      "en": "Official source excerpt: Prime Minister Shri Narendra Modi shared the glimpses of New Terminal Building of Lokapriya Gopinath Bardoloi International Airport in Guwahati, Assam today.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज असम के गुवाहाटी में लोकप्रिय गोपीनाथ बोरदोलोई अंतरराष्ट्रीय हवाई अड्डे के नए टर्मिनल भवन की भव्य झलकियाँ साझा कीं।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207141",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207141",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207125"
-    }
-  },
-  {
-    "id": "pib-2207137",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "“प्रधानमंत्री नरेन्द्र मोदी असम और पूर्वोत्तर के विकास के पथ-प्रदर्शक और वास्तुकार हैं:” सर्बानंद सोनोवाल",
-      "hi": "“प्रधानमंत्री नरेन्द्र मोदी असम और पूर्वोत्तर के विकास के पथ-प्रदर्शक और वास्तुकार हैं:” सर्बानंद सोनोवाल"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207137",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207137"
-    }
-  },
-  {
-    "id": "pib-2207134",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "वस्त्र मंत्रालय ने वस्त्र अनुसंधान संघों (टीआरए) की समन्वय समिति की पहली बैठक बुलाई",
-      "hi": "वस्त्र मंत्रालय ने वस्त्र अनुसंधान संघों (टीआरए) की समन्वय समिति की पहली बैठक बुलाई"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207134",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207134"
-    }
-  },
-  {
-    "id": "pib-2207128",
-    "date": "2025-12-20",
-    "category": "Culture",
-    "title": {
-      "en": "India, Netherlands sign MoU to collaborate on National Maritime Heritage Complex (NMHC) at Lothal in Gujarat",
-      "hi": "भारत और नीदरलैंड ने गुजरात के लोथल में राष्ट्रीय समुद्री विरासत परिसर (एनएमएचसी) पर सहयोग करने के लिए समझौता ज्ञापन पर हस्ताक्षर किए"
-    },
-    "summary": {
-      "en": "Official source excerpt: India and the Netherlands have signed a Memorandum of Understanding (MoU) to strengthen cooperation in maritime heritage, marking a significant step toward the development of…",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत और नीदरलैंड ने समुद्री विरासत के क्षेत्र में सहयोग को मजबूत करने के लिए एक समझौता ज्ञापन (एमओयू) पर हस्ताक्षर किए हैं।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207128",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207128",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207155"
-    }
-  },
-  {
-    "id": "pib-2207125",
-    "date": "2025-12-20",
-    "category": "International",
-    "title": {
-      "en": "Prime Minister shares glimpses of inauguration of New Terminal Building of Lokapriya Gopinath Bardoloi International Airport in Guwahati, Assam",
-      "hi": "प्रधानमंत्री ने असम के गुवाहाटी में लोकप्रिय गोपीनाथ बोरदोलोई अंतरराष्ट्रीय हवाई अड्डे के नए टर्मिनल भवन के उद्घाटन की झलकियाँ साझा कीं"
-    },
-    "summary": {
-      "en": "Official source excerpt: Prime Minister Shri Narendra Modi shared the glimpses of New Terminal Building of Lokapriya Gopinath Bardoloi International Airport in Guwahati, Assam today.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज असम के गुवाहाटी में लोकप्रिय गोपीनाथ बोरदोलोई अंतरराष्ट्रीय हवाई अड्डे के नए टर्मिनल भवन की भव्य झलकियाँ साझा कीं।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207125",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207125",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207141"
-    }
-  },
-  {
-    "id": "pib-2207097",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "“PM Narendra Modi is the torchbearer and architect of Assam and Northeast’s development:” Sarbananda Sonowal",
-      "hi": "“PM Narendra Modi is the torchbearer and architect of Assam and Northeast’s development:” Sarbananda Sonowal"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207097",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207097"
-    }
-  },
-  {
-    "id": "pib-2207092",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "केंद्रीय वित्त और कॉर्पोरेट कार्य मंत्री श्रीमती निर्मला सीतारमण ने कॉर्पोरेट कार्य राज्य मंत्री श्री हर्ष मल्होत्रा के साथ वित्त मंत्रालय और कॉर्पोरेट कार्य मंत्रालय के चिंतन शिविर की अध्यक्षता की",
-      "hi": "केंद्रीय वित्त और कॉर्पोरेट कार्य मंत्री श्रीमती निर्मला सीतारमण ने कॉर्पोरेट कार्य राज्य मंत्री श्री हर्ष मल्होत्रा के साथ वित्त मंत्रालय और कॉर्पोरेट कार्य मंत्रालय के चिंतन शिविर की अध्यक्षता की"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय वित्त और कॉर्पोरेट कार्य मंत्री श्रीमती निर्मला सीतारमण ने, केंद्रीय कॉर्पोरेट मामलों के राज्य मंत्री श्री हर्ष मल्होत्रा के साथ, आज कर्नाटक के विजयनगर…"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207092",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207092"
-    }
-  },
-  {
-    "id": "pib-2207088",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Vice-President Shri C. P. Radhakrishnan addresses Valedictory Session of National Conference of Chairpersons of State Public Service Commissions in Hyderabad",
-      "hi": "उपराष्ट्रपति श्री सी. पी. राधाकृष्णन ने हैदराबाद में राज्य लोक सेवा आयोगों के अध्यक्षों के राष्ट्रीय सम्मेलन के समापन सत्र को संबोधित किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: राधाकृष्णन ने कहा कि निष्पक्षता सरकारी भर्ती का नैतिक आधार है और भेदभाव खत्म करने के लिए पारदर्शिता ज़रूरी है।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207088",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207088",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207027"
-    }
-  },
-  {
-    "id": "pib-2207086",
-    "date": "2025-12-20",
-    "category": "International",
-    "title": {
-      "en": "Prime Minister Shri Narendra Modi inaugurates New Terminal Building of Lokapriya Gopinath Bardoloi International Airport in Guwahati, Assam",
-      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने असम के गुवाहाटी में लोकप्रिय गोपीनाथ बोरदोलोई अंतरराष्ट्रीय हवाई अड्डे के नए टर्मिनल भवन का उद्घाटन किया"
-    },
-    "summary": {
-      "en": "Official source excerpt: Addressing the gathering on the occasion, Shri Modi said that today marks the festival of development and progress of Assam and the North East.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज गुवाहाटी में लोकप्रिय गोपीनाथ बोरदोलोई अंतरराष्ट्रीय हवाई अड्डे के नए टर्मिनल भवन का उद्घाटन किया।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207086",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207086",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207003"
-    }
-  },
-  {
-    "id": "pib-2207084",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Union Agriculture Minister Shri Shivraj Singh Chouhan participates in Chaudhary Charan Singh Kisan Samman Ceremony",
-      "hi": "केंद्रीय कृषि मंत्री श्री शिवराज सिंह चौहान ने चौधरी चरण सिंह किसान सम्मान समारोह में भागीदारी की"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: समारोह में शिक्षा और कौशल विकास एवं उद्यमिता राज्य मंत्री (स्वतंत्र प्रभार) श्री जयंत चौधरी विशिष्ट अतिथि के रूप में शामिल हुए।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207084",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207084",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207038"
-    }
-  },
-  {
-    "id": "pib-2207081",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "भोपाल में आज उत्तर-मध्य राज्यों के शहरी विकास मंत्रियों की तीसरी क्षेत्रीय बैठक आयोजित हुई",
-      "hi": "भोपाल में आज उत्तर-मध्य राज्यों के शहरी विकास मंत्रियों की तीसरी क्षेत्रीय बैठक आयोजित हुई"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207081",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207081"
-    }
-  },
-  {
-    "id": "pib-2207078",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Union Minister Shri Manohar Lal and CM Madhya Pradesh Dr Mohan Yadav inaugurates Bhopal Metro today.",
-      "hi": "केंद्रीय मंत्री श्री मनोहर लाल और मध्य प्रदेश के मुख्यमंत्री डॉ. मोहन यादव ने आज भोपाल मेट्रो का उद्घाटन किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207078",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207078",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207030"
-    }
-  },
-  {
-    "id": "pib-2207077",
-    "date": "2025-12-20",
-    "category": "International",
-    "title": {
-      "en": "English rendering of PM’s address during inauguration of Lokapriya Gopinath Bardoloi International Airport in Guwahati, Assam",
-      "hi": "असम के गुवाहाटी में लोकप्रिय गोपीनाथ बारदोलोई अंतरराष्ट्रीय हवाई अड्डे के उद्घाटन के दौरान प्रधानमंत्री के भाषण का पाठ"
-    },
-    "summary": {
-      "en": "Official source excerpt: Governor of Assam, Shri Lakshman Prasad Acharya ji, Chief Minister Himanta Biswa Sarma ji, my colleagues in the central government, our former Chief Minister Sarbananda…",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: हर एक के मोबाईल फोन का लाईट जलना चाहिए, देखिए तालियों के गूंज से पूरा देश देखेगा, कि असम विकास का उत्सव मना रहा है।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207077",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207077",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207075"
-    }
-  },
-  {
-    "id": "pib-2207076",
-    "date": "2025-12-20",
-    "category": "Reports & Indices",
-    "title": {
-      "en": "MoHUA launches 10th Swachh Survekshan",
-      "hi": "आवासन और शहरी कार्य मंत्रालय ने 10वां स्वच्छ सर्वेक्षण लॉन्च किया"
-    },
-    "summary": {
-      "en": "Official source excerpt: Union Minister Shri Manohar Lal, Minister for Housing and Urban Affairs, released the toolkit for the 10th edition of Swachh Survekshan in Bhopal, Madhya Pradesh…",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय आवास एवं शहरी मामलों के मंत्री श्री मनोहर लाल ने आज मध्य प्रदेश के भोपाल में स्वच्छ सर्वेक्षण के 10वें संस्करण के लिए टूलकिट…"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207076",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207076",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207000"
-    }
-  },
-  {
-    "id": "pib-2207075",
-    "date": "2025-12-20",
-    "category": "International",
-    "title": {
-      "en": "English rendering of PM’s address during inauguration of Lokapriya Gopinath Bardoloi International Airport in Guwahati, Assam",
-      "hi": "असम के गुवाहाटी में लोकप्रिय गोपीनाथ बारदोलोई अंतरराष्ट्रीय हवाई अड्डे के उद्घाटन के दौरान प्रधानमंत्री के भाषण का पाठ"
-    },
-    "summary": {
-      "en": "Official source excerpt: Governor of Assam, Shri Lakshman Prasad Acharya ji, Chief Minister Himanta Biswa Sarma ji, my colleagues in the central government, our former Chief Minister Sarbananda…",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: हर एक के मोबाईल फोन का लाईट जलना चाहिए, देखिए तालियों के गूंज से पूरा देश देखेगा, कि असम विकास का उत्सव मना रहा है।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207075",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207075",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207077"
-    }
-  },
-  {
-    "id": "pib-2207073",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "PRESIDENT OF INDIA ADDRESSES CONFERENCE ON ‘TIMELESS WISDOM OF BHARAT: PATHWAYS OF PEACE AND PROGRESS’ AT HYDERABAD",
-      "hi": "राष्ट्रपति द्रौपदी मुर्मु ने हैदराबाद में 'भारत का शाश्वत ज्ञान: शांति और प्रगति के मार्ग' विषय पर आयोजित सम्मेलन को संबोधित किया।"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207073",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207073",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207008"
-    }
-  },
-  {
-    "id": "pib-2207072",
-    "date": "2025-12-20",
-    "category": "Education & Science",
-    "title": {
-      "en": "Ministry of Textiles convenes the first Coordination Committee Meeting of Textile Research Associations (TRAs).",
-      "hi": "Ministry of Textiles convenes the first Coordination Committee Meeting of Textile Research Associations (TRAs)."
-    },
-    "summary": {
-      "en": "Official source excerpt: Giriraj Singh and under the chairpersonship of Secretary (Textiles) Smt.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207072",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207072"
-    }
-  },
-  {
-    "id": "pib-2207067",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Minister of State for Communications and Rural Development Dr. Pemmasani Chandra Sekhar inaugurates Andhra Pradesh’s first Gen-Z transformed campus Post Office at VIT- AP University, Amravati",
-      "hi": "संचार एवं ग्रामीण विकास राज्य मंत्री डॉ. पेम्मासानी चंद्र शेखर ने अमरावती में वीआईटी-एपी विश्वविद्यालय में आंध्र प्रदेश के पहले जेनरेशन-जेड परिवर्तित परिसर डाकघर का उद्घाटन किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207067",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207067",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207019"
-    }
-  },
-  {
-    "id": "pib-2207064",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "स्वनिधि: रेहड़ी–पटरी विक्रेताओं का सशक्तिकरण",
-      "hi": "स्वनिधि: रेहड़ी–पटरी विक्रेताओं का सशक्तिकरण"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207064",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207064"
-    }
-  },
-  {
-    "id": "pib-2207052",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Union Health Minister Shri J P Nadda Addresses 21st Convocation of King George’s Medical University, Uttar Pradesh",
-      "hi": "केंद्रीय स्वास्थ्य मंत्री श्री जेपी नड्डा ने उत्तर प्रदेश में किंग जॉर्ज मेडिकल यूनिवर्सिटी के 21वें दीक्षांत समारोह को संबोधित किया"
-    },
-    "summary": {
-      "en": "Official source excerpt: Union Health Minister, Shri Jagat Prakash Nadda addressed the 21 st annual convocation ceremony of King George’s Medical University (KGMU), in Lucknow today.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207052",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207052",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206975"
-    }
-  },
-  {
-    "id": "pib-2207038",
-    "date": "2025-12-20",
-    "category": "Awards & Honours",
-    "title": {
-      "en": "Union Agriculture Minister Shri Shivraj Singh Chouhan participates in Chaudhary Charan Singh Kisan Samman Ceremony",
-      "hi": "केंद्रीय कृषि मंत्री श्री शिवराज सिंह चौहान ने चौधरी चरण सिंह किसान सम्मान समारोह में भागीदारी की"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: समारोह में शिक्षा और कौशल विकास एवं उद्यमिता राज्य मंत्री (स्वतंत्र प्रभार) श्री जयंत चौधरी विशिष्ट अतिथि के रूप में शामिल हुए।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207038",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207038",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207084"
-    }
-  },
-  {
-    "id": "pib-2207030",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Union Minister Shri Manohar Lal and CM Madhya Pradesh Dr Mohan Yadav inaugurates Bhopal Metro today.",
-      "hi": "केंद्रीय मंत्री श्री मनोहर लाल और मध्य प्रदेश के मुख्यमंत्री डॉ. मोहन यादव ने आज भोपाल मेट्रो का उद्घाटन किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207030",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207030",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207078"
-    }
-  },
-  {
-    "id": "pib-2207029",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Third Regional Meeting of Urban Development Ministers of North-Central States held in Bhopal today",
-      "hi": "Third Regional Meeting of Urban Development Ministers of North-Central States held in Bhopal today"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207029",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207029"
-    }
-  },
-  {
-    "id": "pib-2207027",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Vice-President Shri C. P. Radhakrishnan addresses Valedictory Session of National Conference of Chairpersons of State Public Service Commissions in Hyderabad",
-      "hi": "उपराष्ट्रपति श्री सी. पी. राधाकृष्णन ने हैदराबाद में राज्य लोक सेवा आयोगों के अध्यक्षों के राष्ट्रीय सम्मेलन के समापन सत्र को संबोधित किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: राधाकृष्णन ने कहा कि निष्पक्षता सरकारी भर्ती का नैतिक आधार है और भेदभाव खत्म करने के लिए पारदर्शिता ज़रूरी है।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207027",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207027",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207088"
-    }
-  },
-  {
-    "id": "pib-2207019",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Minister of State for Communications and Rural Development Dr. Pemmasani Chandra Sekhar inaugurates Andhra Pradesh’s first Gen-Z transformed campus Post Office at VIT- AP University, Amravati",
-      "hi": "संचार एवं ग्रामीण विकास राज्य मंत्री डॉ. पेम्मासानी चंद्र शेखर ने अमरावती में वीआईटी-एपी विश्वविद्यालय में आंध्र प्रदेश के पहले जेनरेशन-जेड परिवर्तित परिसर डाकघर का उद्घाटन किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207019",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207019",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207067"
-    }
-  },
-  {
-    "id": "pib-2207017",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "केंद्रीय मंत्री श्री मनोहर लाल ने विद्युत मंत्रालय की परामर्शदात्री समिति की बैठक की अध्यक्षता की",
-      "hi": "केंद्रीय मंत्री श्री मनोहर लाल ने विद्युत मंत्रालय की परामर्शदात्री समिति की बैठक की अध्यक्षता की"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207017",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207017"
-    }
-  },
-  {
-    "id": "pib-2207009",
-    "date": "2025-12-20",
-    "category": "Awards & Honours",
-    "title": {
-      "en": "Vice-President Shri C. P. Radhakrishnan addresses AEPC Annual Awards Function",
-      "hi": "उपराष्ट्रपति श्री सीपी राधाकृष्णन ने एईपीसी के वार्षिक पुरस्कार समारोह को संबोधित किया"
-    },
-    "summary": {
-      "en": "Official source excerpt: Radhakrishnan, participated as the Chief Guest at the Apparel Export Promotion Council (AEPC) Awards Function in New Delhi.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: उपराष्ट्रपति ने परिधान उद्योग से एशिया, अफ्रीका और लैटिन अमेरिका जैसे नए बाजारों का सक्रिय रूप से पता लगाने का आग्रह किया।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207009",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207009",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206976"
-    }
-  },
-  {
-    "id": "pib-2207008",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "PRESIDENT OF INDIA ADDRESSES CONFERENCE ON ‘TIMELESS WISDOM OF BHARAT: PATHWAYS OF PEACE AND PROGRESS’ AT HYDERABAD",
-      "hi": "राष्ट्रपति द्रौपदी मुर्मु ने हैदराबाद में 'भारत का शाश्वत ज्ञान: शांति और प्रगति के मार्ग' विषय पर आयोजित सम्मेलन को संबोधित किया।"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207008",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207008",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207073"
-    }
-  },
-  {
-    "id": "pib-2207006",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "मोटापे का इलाज शॉर्टकट से नहीं किया जा सकता; भ्रामक सूचनाओं पर अंकुश लगाएं, वजन घटाने वाली दवाओं का विवेकपूर्ण उपयोग करें: डॉ. जितेंद्र सिंह",
-      "hi": "मोटापे का इलाज शॉर्टकट से नहीं किया जा सकता; भ्रामक सूचनाओं पर अंकुश लगाएं, वजन घटाने वाली दवाओं का विवेकपूर्ण उपयोग करें: डॉ. जितेंद्र सिंह"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207006",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207006"
-    }
-  },
-  {
-    "id": "pib-2207003",
-    "date": "2025-12-20",
-    "category": "International",
-    "title": {
-      "en": "Prime Minister Shri Narendra Modi inaugurates New Terminal Building of Lokapriya Gopinath Bardoloi International Airport in Guwahati, Assam",
-      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने असम के गुवाहाटी में लोकप्रिय गोपीनाथ बोरदोलोई अंतरराष्ट्रीय हवाई अड्डे के नए टर्मिनल भवन का उद्घाटन किया"
-    },
-    "summary": {
-      "en": "Official source excerpt: Addressing the gathering on the occasion, Shri Modi said that today marks the festival of development and progress of Assam and the North East.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज गुवाहाटी में लोकप्रिय गोपीनाथ बोरदोलोई अंतरराष्ट्रीय हवाई अड्डे के नए टर्मिनल भवन का उद्घाटन किया।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207003",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207003",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207086"
-    }
-  },
-  {
-    "id": "pib-2207000",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "MoHUA launches 10th Swachh Survekshan",
-      "hi": "आवासन और शहरी कार्य मंत्रालय ने 10वां स्वच्छ सर्वेक्षण लॉन्च किया"
-    },
-    "summary": {
-      "en": "Official source excerpt: Union Minister Shri Manohar Lal, Minister for Housing and Urban Affairs, released the toolkit for the 10th edition of Swachh Survekshan in Bhopal, Madhya Pradesh…",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय आवास एवं शहरी मामलों के मंत्री श्री मनोहर लाल ने आज मध्य प्रदेश के भोपाल में स्वच्छ सर्वेक्षण के 10वें संस्करण के लिए टूलकिट…"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207000",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207000",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207076"
-    }
-  },
-  {
-    "id": "pib-2206998",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Union Minister Shri Manohar Lal chairs meeting of the Consultative Committee for Ministry of Power",
-      "hi": "Union Minister Shri Manohar Lal chairs meeting of the Consultative Committee for Ministry of Power"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206998",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206998"
-    }
-  },
-  {
-    "id": "pib-2206995",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "SVANidhi: Empowering Street Vendors",
-      "hi": "SVANidhi: Empowering Street Vendors"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206995",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206995"
-    }
-  },
-  {
-    "id": "pib-2206979",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Prime Minister shares an article highlighting the Viksit Bharat G RAM G Bill",
-      "hi": "प्रधानमंत्री ने विकसित भारत-जी राम जी विधेयक को रेखांकित करने वाला एक लेख साझा किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206979",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206979",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206959"
-    }
-  },
-  {
-    "id": "pib-2206978",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "राष्ट्रीय अल्पसंख्यक आयोग ने धार्मिक अल्पसंख्यकों की सुरक्षा, कल्याण और सशक्तिकरण सुनिश्चित करने में महत्वपूर्ण भूमिका निभाई",
-      "hi": "राष्ट्रीय अल्पसंख्यक आयोग ने धार्मिक अल्पसंख्यकों की सुरक्षा, कल्याण और सशक्तिकरण सुनिश्चित करने में महत्वपूर्ण भूमिका निभाई"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: राष्ट्रीय अल्पसंख्यक आयोग ने 18 दिसंबर 2025 को अल्पसंख्यक दिवस मनाया।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206978",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206978"
-    }
-  },
-  {
-    "id": "pib-2206976",
-    "date": "2025-12-20",
-    "category": "Awards & Honours",
-    "title": {
-      "en": "Vice-President Shri C. P. Radhakrishnan addresses AEPC Annual Awards Function",
-      "hi": "उपराष्ट्रपति श्री सीपी राधाकृष्णन ने एईपीसी के वार्षिक पुरस्कार समारोह को संबोधित किया"
-    },
-    "summary": {
-      "en": "Official source excerpt: Radhakrishnan, participated as the Chief Guest at the Apparel Export Promotion Council (AEPC) Awards Function in New Delhi.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: उपराष्ट्रपति ने परिधान उद्योग से एशिया, अफ्रीका और लैटिन अमेरिका जैसे नए बाजारों का सक्रिय रूप से पता लगाने का आग्रह किया।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206976",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206976",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207009"
-    }
-  },
-  {
-    "id": "pib-2206975",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Union Health Minister Shri J P Nadda Addresses 21st Convocation of King George’s Medical University, Uttar Pradesh",
-      "hi": "केंद्रीय स्वास्थ्य मंत्री श्री जेपी नड्डा ने उत्तर प्रदेश में किंग जॉर्ज मेडिकल यूनिवर्सिटी के 21वें दीक्षांत समारोह को संबोधित किया"
-    },
-    "summary": {
-      "en": "Official source excerpt: Union Health Minister, Shri Jagat Prakash Nadda addressed the 21 st annual convocation ceremony of King George’s Medical University (KGMU), in Lucknow today.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206975",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206975",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2207052"
-    }
-  },
-  {
-    "id": "pib-2206974",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Obesity Cannot Be Treated with Shortcuts; Curb Misinformation, Use Weight-Reducing Drugs Judiciously: Dr Jitendra Singh",
-      "hi": "Obesity Cannot Be Treated with Shortcuts; Curb Misinformation, Use Weight-Reducing Drugs Judiciously: Dr Jitendra Singh"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206974",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206974"
-    }
-  },
-  {
-    "id": "pib-2206967",
-    "date": "2025-12-20",
-    "category": "Government Schemes",
-    "title": {
-      "en": "महाराष्ट्र में 89,780 करोड़ रुपये की लागत की 5,098 किलोमीटर लंबी नई लाइनों, गेज परिवर्तन और दोहरीकरण की 38 परियोजनाएं संस्‍वीकृत की गई।",
-      "hi": "महाराष्ट्र में 89,780 करोड़ रुपये की लागत की 5,098 किलोमीटर लंबी नई लाइनों, गेज परिवर्तन और दोहरीकरण की 38 परियोजनाएं संस्‍वीकृत की गई।"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206967",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206967"
-    }
-  },
-  {
-    "id": "pib-2206959",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Prime Minister shares an article highlighting the Viksit Bharat G RAM G Bill",
-      "hi": "प्रधानमंत्री ने विकसित भारत-जी राम जी विधेयक को रेखांकित करने वाला एक लेख साझा किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206959",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206959",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206979"
-    }
-  },
-  {
-    "id": "pib-2206938",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "National Commission for Minorities has played a pivotal role in ensuring the protection, welfare, and empowerment of religious minorities.",
-      "hi": "National Commission for Minorities has played a pivotal role in ensuring the protection, welfare, and empowerment of religious minorities."
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206938",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206938"
-    }
-  },
-  {
-    "id": "pib-2206929",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "38 Projects of New Lines, Gauge Conversion and Doubling of 5,098 Km Costing ₹89,780 Crore Sanctioned in Maharashtra",
-      "hi": "38 Projects of New Lines, Gauge Conversion and Doubling of 5,098 Km Costing ₹89,780 Crore Sanctioned in Maharashtra"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206929",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206929"
-    }
-  },
-  {
-    "id": "pib-2206923",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "भारत के पुल : कठिनाइयों पर स्थापत्य की विजय",
-      "hi": "भारत के पुल : कठिनाइयों पर स्थापत्य की विजय"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206923",
-    "automatic": true,
-    "languages": [
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206923"
-    }
-  },
-  {
-    "id": "pib-2206921",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Bridges of India: Architecture Against the Odds",
-      "hi": "Bridges of India: Architecture Against the Odds"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206921",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206921"
-    }
-  },
-  {
-    "id": "pib-2206910",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Prime Minister extends greetings to Sashastra Seema Bal personnel on Raising Day",
-      "hi": "प्रधानमंत्री ने सशस्त्र सीमा बल के कर्मियों को स्थापना दिवस की शुभकामनाएं दी"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206910",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206910",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206902"
-    }
-  },
-  {
-    "id": "pib-2206902",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Prime Minister extends greetings to Sashastra Seema Bal personnel on Raising Day",
-      "hi": "प्रधानमंत्री ने सशस्त्र सीमा बल के कर्मियों को स्थापना दिवस की शुभकामनाएं दी"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206902",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206902",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206910"
-    }
-  },
-  {
-    "id": "pib-2206864",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah extends greetings to Sashastra Seema Bal (SSB) personnel and their families on Raising Day",
-      "hi": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने सशस्त्र सीमा बल (SSB) के सभी जवानों और उनके परिवारों को स्थापना दिवस की बधाई दी"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206864",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206864",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206863"
-    }
-  },
-  {
-    "id": "pib-2206863",
-    "date": "2025-12-20",
-    "category": "National",
-    "title": {
-      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah extends greetings to Sashastra Seema Bal (SSB) personnel and their families on Raising Day",
-      "hi": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने सशस्त्र सीमा बल (SSB) के सभी जवानों और उनके परिवारों को स्थापना दिवस की बधाई दी"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206863",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206863",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2206864"
     }
   }
 ];
