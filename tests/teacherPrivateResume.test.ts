@@ -85,7 +85,9 @@ test('resume database proposal is default-deny, two-phase, server-owned, no clie
 test('registration upload requires both client and server flags plus editable draft',()=>{
  const editor=readFileSync('src/components/TeacherManagementV2.tsx','utf8');
  const input=readFileSync('src/components/TeacherPrivateResumeV2.tsx','utf8');
- assert.match(editor,/const resumeAvailable=teacherResumeUiEnabled&&resumeServerEnabled/);\n assert.match(editor,/resumeAvailable&&uploadDraftReady\?<TeacherPrivateResumeV2/);\n assert.match(editor,/const uploadDraftReady=registrationOpen&&snapshot\?\.status==='pending'[^;]*snapshot\.submitted_at===null/);
+ assert.match(editor,/const resumeAvailable=teacherResumeUiEnabled&&resumeServerEnabled/);
+ assert.match(editor,/resumeAvailable&&uploadDraftReady\?<TeacherPrivateResumeV2/);
+ assert.match(editor,/const uploadDraftReady=registrationOpen&&snapshot\?\.status==='pending'[^;]*snapshot\.submitted_at===null/);
  assert.match(input,/validateTeacherResume/);
  assert.match(input,/uploadOwnTeacherResume/);
  assert.doesNotMatch(input,/localStorage|sessionStorage|createSignedUrl|getPublicUrl/);
