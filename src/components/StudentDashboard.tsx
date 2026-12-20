@@ -14,6 +14,7 @@ import { StudentNotificationCenter } from './StudentNotificationCenter';
 import { StudentProLearningTools } from './StudentProLearningTools';
 import {StudentCompleteTestReview} from './StudentCompleteTestReview';
 import { StudentMockTestSeries } from './StudentMockTestSeries';
+import { StudentProgrammeSwitcher } from './StudentProgrammeSwitcher';
 import { getMyBookmarks, saveBookmark } from '../services/proLearningService';
 
 function RegistrationContactSettings({owner,school,en}:{owner:string;school:boolean;en:boolean}){
@@ -643,6 +644,8 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   }, [attempts]);
 
   return <section data-student-workspace="true" data-student-mode={night?'night':'day'} className="min-w-0 space-y-3 rounded-2xl p-2 sm:p-4" style={{'--student-nav':theme.nav,'--student-end':theme.end,'--student-accent':theme.accent,'--student-second':theme.second,'--student-hot':theme.hot,'--student-wash':theme.wash,'--student-night-accent':nightAccents[themeIndex],backgroundColor:night?'#0f172a':theme.surface,color:night?'#e2e8f0':undefined,colorScheme:night?'dark':'light'} as React.CSSProperties} aria-label="Student dashboard">
+    {profile?.user_id===ownerId&&profile.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&<StudentProgrammeSwitcher studentId={ownerId} en={language==='en'}/>}
+
     <style>{`
       [data-student-workspace] .student-hero{background:radial-gradient(ellipse at 85% 0%,#ffffff22,transparent 50%),linear-gradient(115deg,var(--student-nav),var(--student-end));}
       [data-student-workspace] .student-nav-active{color:var(--student-accent);background:var(--student-wash);box-shadow:inset 0 -3px var(--student-accent);}
