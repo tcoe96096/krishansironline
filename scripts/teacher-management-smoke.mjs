@@ -20,9 +20,9 @@ await context.route('https://teacher-test.supabase.test/**',async route=>{
  const op=url.pathname.split('/').at(-1),args=req.postDataJSON()||{};
  if(op==='teacher_v2_beta_capabilities')data={registration:true,materials:false,analytics:false,resumes:false,advanced:false};
  else if(op==='teacher_v2_snapshot'){if(denySnapshot){status=403;data={code:'42501'};}else if(active)data=profile;else{status=404;data={code:'PGRST202'};}}
- else if(op==='teacher_v2_save_application'){
+ else if(op==='teacher_v2_save_application'||op==='teacher_v2_submit_with_declaration'){
   writes.push({op,args});if(denySave){status=403;data={code:'42501'};}else{
-   recordedVerification=null;profile={user_id:id,employee_id:null,...{display_name:args.p_profile.displayName,contact_email:args.p_profile.contactEmail,phone:args.p_profile.phone,experience_years:args.p_profile.experienceYears},status:'pending',revision:profile?profile.revision+1:2,submitted_at:args.p_submit?'2026-11-16T10:00:00Z':null,application_reason:args.p_reason||null,decision_reason:null,reviewed_at:null,requested_scopes:args.p_scopes,qualifications:args.p_qualifications,assignments:[],resumes:[]};data=profile.revision;
+   recordedVerification=null;profile={user_id:id,employee_id:null,...{display_name:args.p_profile.displayName,contact_email:args.p_profile.contactEmail,phone:args.p_profile.phone,experience_years:args.p_profile.experienceYears},status:'pending',revision:profile?profile.revision+1:2,submitted_at:(op==='teacher_v2_submit_with_declaration'||args.p_submit)?'2026-11-16T10:00:00Z':null,application_reason:args.p_reason||null,decision_reason:null,reviewed_at:null,requested_scopes:args.p_scopes,qualifications:args.p_qualifications,assignments:[],resumes:[]};data=profile.revision;
   }
  }else if(op==='teacher_v2_withdraw'){profile.submitted_at=null;profile.revision++;recordedVerification=null;data=true;writes.push({op,args});}
  else if(op==='is_super_admin')data=superAdmin;
@@ -116,7 +116,7 @@ try{
  await panel.getByLabel(/I agree to the Terms/).check();
  await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).click();await panel.getByText('Edit Application',{exact:true}).waitFor();
  assert.equal(await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).count(),0);
- assert.equal(writes.at(-1).args.p_expected_revision,2);assert.equal(writes.at(-1).args.p_submit,true);assert.equal(writes.at(-1).args.p_qualifications[0].title,'MA History');
+ assert.equal(writes.at(-1).op,'teacher_v2_submit_with_declaration');assert.equal(writes.at(-1).args.p_expected_revision,2);assert.equal(writes.at(-1).args.p_declaration_version,'teacher-registration-v1');assert.equal(writes.at(-1).args.p_truthful,true);assert.equal(writes.at(-1).args.p_privacy,true);assert.equal(writes.at(-1).args.p_conduct,true);assert.equal(writes.at(-1).args.p_qualifications[0].title,'MA History');
  assert.equal(writes.at(-1).args.p_scopes[0].workType,'materials.draft');
  page.once('dialog',dialog=>dialog.accept());await panel.getByText('Edit Application',{exact:true}).click();await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).waitFor();
  active=false;await page.reload();await panel.getByText(/awaiting owner-approved backend activation|Unable to load teacher profile or registration permissions/).waitFor();
