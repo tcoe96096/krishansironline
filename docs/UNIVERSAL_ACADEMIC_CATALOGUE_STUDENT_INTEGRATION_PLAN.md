@@ -52,3 +52,29 @@
 - No production merge or deployment has been performed.
 - No existing student profiles, test rows, answer keys, attempts, results or legacy class records have been rewritten.
 - Do not treat the current admin picker as proof that student-side universal access is complete.
+
+## Registration, profile lifecycle and RLS audit (20 Dec 2026)
+
+Read-only checks of the live Supabase project and the feature branch found:
+
+- `student_profiles` is the single learner identity row keyed by `user_id`. It contains legacy fields plus `learner_type`, `target_exam`, `course`, `learning_interest`, and lifecycle fields.
+- The table currently has only two profile policies: admins manage profiles; a student can read their own profile. No student self-update policy is present. Profile edits therefore must continue through controlled server-side/admin paths rather than direct client updates.
+- The auth trigger `handle_new_student_profile` is school-only and requires class 6–12, name, roll number and school. It must not be repurposed as the universal registration path.
+- The existing Google learner registration function supports four legacy learner categories (school, competitive, higher, general). It stores free-text course/exam fields and currently does not create stable catalogue enrolments.
+- The email OTP finalization path is school-specific and validates verified email, guardian contact and profile lifecycle before approval. Keep this path unchanged until a separate universal onboarding flow is designed.
+- `student_account_is_eligible` requires approved + active + not deleted. This lifecycle gate must remain mandatory for every catalogue enrollment and content access check.
+- Admin student management already edits legacy profile fields and controls approval/account lifecycle. Catalogue enrollment editing should be a separate, permission-checked panel; do not overload or silently change the legacy profile form.
+
+### Required implementation decision
+
+Use a separate `student_programme_enrollments` relation rather than putting a single programme ID on `student_profiles`. This supports multiple courses/exams per learner and preserves the current profile identity and lifecycle row. Proposed fields: stable UUID, student user_id, programme_id, enrollment_status (pending/active/paused/archived), created/updated timestamps, and approval metadata. Enforce one non-archived enrollment per student/programme with a unique partial index. Student self-service may request an enrollment but cannot activate it; activation must follow the existing approval governance. RLS must allow a learner to read their own enrollments and request only pending enrollment rows; admins can review/activate within their authorized scope. A trigger/RPC must reject activation for unapproved, suspended or deleted profiles and archived programmes.
+
+### Next safe implementation order
+
+1. Add the enrollment schema and RLS in a new additive migration (not applied yet).
+2. Add an Admin Student Management enrollment review/editor with audit trail.
+3. Add a student programme request flow that never changes approval_status/account_status.
+4. Add shared server-side eligibility checks to test list and test-start RPCs before exposing catalogue programmes to students.
+5. Only then add dashboard programme switcher and universal material browsing.
+
+No live database changes, profile rewrites, registration-flow changes, merges or deployments were made during this audit.
