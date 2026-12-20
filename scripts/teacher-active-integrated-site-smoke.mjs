@@ -34,8 +34,10 @@ try{
  await page.getByRole('heading',{name:'Join Our Faculty',exact:true}).waitFor();
  await page.getByRole('button',{name:'Continue with Google',exact:true}).waitFor();
  await page.goto(base+'/teacher-dashboard/');
- await page.getByRole('region',{name:'Teacher dashboard page'}).getByRole('button',{name:'Teacher Login',exact:true}).waitFor();
- assert.equal(calls.filter(x=>x==='teacher_v2_snapshot').length,0);
+ const guestDashboard=page.getByRole('region',{name:'Teacher authentication',exact:true});
+ await guestDashboard.getByRole('button',{name:'Continue with Google',exact:true}).waitFor();
+ await guestDashboard.getByRole('button',{name:'Apply for Faculty Registration',exact:true}).waitFor();
+ assert.equal(calls.filter(x=>x==='teacher_v2_snapshot').length,0,'Guest dashboard must not read a private Teacher snapshot before authentication');
  await context.addInitScript(({id})=>{
   const user={id,email:'teacher@example.test',aud:'authenticated',role:'authenticated',user_metadata:{name:'Synthetic Teacher'},app_metadata:{provider:'google'}};
   const token=btoa(JSON.stringify({alg:'HS256',typ:'JWT'}))+'.'+btoa(JSON.stringify({sub:id,exp:Math.floor(Date.now()/1000)+3600}))+'.test';
