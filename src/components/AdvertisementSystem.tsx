@@ -32,7 +32,7 @@ export function FloatingAdvertisement({placement,classLevel}:{placement:AdPlacem
    const now=Date.now();
    const rows=(data as AdRow[]).filter(row=>Date.parse(row.starts_at)<=now&&(!row.ends_at||Date.parse(row.ends_at)>now)&&(!row.target_class||row.target_class===classLevel));
    if(rows.length)setAd(rows[0]);
-  }).catch(()=>{});
+  },()=>{});
   return()=>{active=false;};
  },[placement,classLevel]);
  useEffect(()=>{if(!ad||closed)return;const timer=window.setTimeout(()=>setVisible(true),4500);return()=>window.clearTimeout(timer);},[ad,closed]);
