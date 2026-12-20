@@ -1,0 +1,253 @@
+name: Unified Teacher System validation - no deployment
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/lib/teacher*.ts'
+      - 'src/services/teacher*.ts'
+      - 'src/components/Teacher*.tsx'
+      - 'src/components/AdminTeacherDirectoryV2.tsx'
+      - 'tests/teacher*.test.ts'
+      - 'tests/teacher*.test.mjs'
+      - 'scripts/teacher*'
+      - 'scripts/parse-teacher-core-sql.py'
+      - 'scripts/assemble-teacher-unified-preview.mjs'
+      - 'teacher-beta/**'
+      - 'src/App.tsx'
+      - 'src/components/Header.tsx'
+      - 'src/components/AdminDashboard.tsx'
+      - 'vite.config.ts'
+      - 'vite.teacher-beta.config.ts'
+      - 'docs/proposed-migrations/teacher*.sql'
+      - '.github/workflows/teacher-unified-system.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unified-teacher-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies without creating a lockfile
+        run: npm install --no-package-lock --ignore-scripts
+      - name: TypeScript validation
+        run: npm run lint
+      - name: Build main website
+        run: npm run build
+      - name: Run complete Teacher unit, security and lifecycle test suite once
+        run: npx tsx --test tests/teacher*.test.ts tests/teacher*.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Parse proposed Teacher SQL without database execution
+        run: |
+          python -m pip install pglast==8.8
+          python scripts/parse-teacher-core-sql.py
+      - name: Build isolated inactive Teacher portal
+        env:
+          VITE_SUPABASE_URL: https://teacher-test.supabase.test
+          VITE_SUPABASE_PUBLISHABLE_KEY: synthetic-test-key
+          VITE_TEACHER_BETA_ENABLED: 'false'
+          VITE_TEACHER_ADVANCED_ENABLED: 'false'
+          VITE_TEACHER_RESULT_ANALYTICS_ENABLED: 'false'
+          VITE_TEACHER_RESUME_ENABLED: 'false'
+          VITE_TEACHER_PHOTO_ENABLED: 'false'
+        run: npx vite build --config vite.teacher-beta.config.ts --base=/krishansironline-preview-unified/teacher-beta/
+      - name: Assemble and verify review-only unified preview
+        run: |
+          node scripts/assemble-teacher-unified-preview.mjs dist teacher-beta-dist
+          test -s dist/index.html
+          test -s dist/admin/index.html
+          for route in index.html staff-workspace/index.html registration/index.html login/index.html dashboard/index.html admin/index.html; do
+            test -s "dist/teacher-beta/$route"
+          done
+      - name: Install synthetic browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock --legacy-peer-deps playwright
+          npx playwright install --with-deps chromium
+      - name: Build active isolated Teacher portal for mock browser tests
+        env:
+          VITE_SUPABASE_URL: https://teacher-test.supabase.test
+          VITE_SUPABASE_PUBLISHABLE_KEY: synthetic-test-key
+          VITE_TEACHER_BETA_ENABLED: 'true'
+          VITE_TEACHER_ADVANCED_ENABLED: 'false'
+          VITE_TEACHER_RESULT_ANALYTICS_ENABLED: 'false'
+          VITE_TEACHER_RESUME_ENABLED: 'false'
+          VITE_TEACHER_PHOTO_ENABLED: 'false'
+        run: npx vite build --config vite.teacher-beta.config.ts
+      - name: Start isolated synthetic Teacher portal
+        run: |
+          npx vite preview --config vite.teacher-beta.config.ts --port 4177 --host 127.0.0.1 > /tmp/teacher-unified.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4177/teacher-beta/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/teacher-unified.log
+          exit 1
+      - name: Registration, approval, login and access browser contract
+        env:
+          TEACHER_TEST_BASE_URL: http://127.0.0.1:4177/teacher-beta
+          TEACHER_TEST_PORTAL: 'true'
+        run: node scripts/teacher-management-smoke.mjs
+      - name: Build visual registration and dashboard photo preview
+        env:
+          VITE_SUPABASE_URL: https://teacher-test.supabase.test
+          VITE_SUPABASE_PUBLISHABLE_KEY: test-key
+          VITE_TEACHER_BETA_ENABLED: 'false'
+          VITE_TEACHER_ADVANCED_ENABLED: 'false'
+          VITE_TEACHER_RESULT_ANALYTICS_ENABLED: 'false'
+          VITE_TEACHER_RESUME_ENABLED: 'false'
+        run: npx vite build --config vite.teacher-beta.config.ts
+      - name: Registration photo preview browser check
+        env:
+          TEACHER_VISUAL_TEST_BASE_URL: http://127.0.0.1:4178/teacher-beta
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s teacher-beta-dist/index.html
+          root="$(mktemp -d)"
+          ln -s "$GITHUB_WORKSPACE/teacher-beta-dist" "$root/teacher-beta"
+          python -m http.server 4178 --bind 127.0.0.1 --directory "$root" > /tmp/teacher-photo.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -f "$root/teacher-beta"; rmdir "$root"' EXIT
+          for i in $(seq 1 30); do
+            if curl --noproxy '*' --silent --fail http://127.0.0.1:4178/teacher-beta/ > /dev/null; then
+              node scripts/teacher-registration-photo-preview-smoke.mjs
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/teacher-photo.log
+          exit 1
+      - name: Build gated private photo portal for synthetic tests
+        env:
+          VITE_SUPABASE_URL: https://teacher-test.supabase.test
+          VITE_SUPABASE_PUBLISHABLE_KEY: test-key
+          VITE_TEACHER_BETA_ENABLED: 'true'
+          VITE_TEACHER_ADVANCED_ENABLED: 'false'
+          VITE_TEACHER_RESULT_ANALYTICS_ENABLED: 'false'
+          VITE_TEACHER_RESUME_ENABLED: 'false'
+          VITE_TEACHER_PHOTO_ENABLED: 'true'
+        run: npx vite build --config vite.teacher-beta.config.ts
+      - name: Private photo access, upload and reload browser check
+        env:
+          TEACHER_PHOTO_MOCK_BASE_URL: http://127.0.0.1:4179/teacher-beta
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(mktemp -d)"
+          ln -s "$GITHUB_WORKSPACE/teacher-beta-dist" "$root/teacher-beta"
+          python -m http.server 4179 --bind 127.0.0.1 --directory "$root" > /tmp/teacher-photo-private.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -f "$root/teacher-beta"; rmdir "$root"' EXIT
+          for i in $(seq 1 30); do
+            if curl --noproxy '*' --silent --fail http://127.0.0.1:4179/teacher-beta/ > /dev/null; then
+              node scripts/teacher-private-photo-mock-smoke.mjs
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/teacher-photo-private.log
+          exit 1
+      - name: Build gated private resume portal for synthetic tests
+        env:
+          VITE_SUPABASE_URL: https://teacher-test.supabase.test
+          VITE_SUPABASE_PUBLISHABLE_KEY: test-key
+          VITE_TEACHER_BETA_ENABLED: 'true'
+          VITE_TEACHER_ADVANCED_ENABLED: 'false'
+          VITE_TEACHER_RESULT_ANALYTICS_ENABLED: 'false'
+          VITE_TEACHER_RESUME_ENABLED: 'true'
+          VITE_TEACHER_PHOTO_ENABLED: 'false'
+        run: npx vite build --config vite.teacher-beta.config.ts
+      - name: Private resume validation, upload and finalize browser check
+        env:
+          TEACHER_RESUME_MOCK_BASE_URL: http://127.0.0.1:4180/teacher-beta
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(mktemp -d)"
+          ln -s "$GITHUB_WORKSPACE/teacher-beta-dist" "$root/teacher-beta"
+          python -m http.server 4180 --bind 127.0.0.1 --directory "$root" > /tmp/teacher-resume-private.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -f "$root/teacher-beta"; rmdir "$root"' EXIT
+          for i in $(seq 1 30); do
+            if curl --noproxy '*' --silent --fail http://127.0.0.1:4180/teacher-beta/ > /dev/null; then
+              node scripts/teacher-private-resume-mock-smoke.mjs
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/teacher-resume-private.log
+          exit 1
+      - name: Build integrated website with synthetic Teacher activation
+        env:
+          VITE_SUPABASE_URL: https://teacher-test.supabase.test
+          VITE_SUPABASE_PUBLISHABLE_KEY: synthetic-test-key
+          VITE_TEACHER_BETA_ENABLED: 'true'
+          VITE_TEACHER_ADVANCED_ENABLED: 'false'
+          VITE_TEACHER_RESULT_ANALYTICS_ENABLED: 'false'
+          VITE_TEACHER_RESUME_ENABLED: 'false'
+          VITE_TEACHER_PHOTO_ENABLED: 'false'
+        run: npm run build
+      - name: Integrated Teacher mobile and website browser contract
+        env:
+          INTEGRATED_SITE_TEST_BASE_URL: http://127.0.0.1:4181
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m http.server 4181 --bind 127.0.0.1 --directory dist > /tmp/teacher-integrated.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --noproxy '*' --silent --fail http://127.0.0.1:4181/teacher-login/ > /dev/null; then
+              node scripts/teacher-integrated-website-smoke.mjs
+              node scripts/teacher-active-integrated-site-smoke.mjs
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/teacher-integrated.log
+          exit 1
+      - name: Build active core Teacher site for guest access checks
+        env:
+          VITE_SUPABASE_URL: https://teacher-test.supabase.test
+          VITE_SUPABASE_PUBLISHABLE_KEY: synthetic-test-key
+          VITE_TEACHER_BETA_ENABLED: 'true'
+          VITE_TEACHER_ADVANCED_ENABLED: 'false'
+          VITE_TEACHER_RESULT_ANALYTICS_ENABLED: 'false'
+          VITE_TEACHER_RESUME_ENABLED: 'false'
+          VITE_TEACHER_PHOTO_ENABLED: 'false'
+        run: npm run build
+      - name: Active Teacher guest browser contract
+        env:
+          KSOL_ACTIVE_TEACHER_TEST_BASE_URL: http://127.0.0.1:4185
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/teacher-login/index.html
+          python -m http.server 4185 --bind 127.0.0.1 --directory dist > /tmp/teacher-active-site.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --noproxy '*' --silent --fail http://127.0.0.1:4185/teacher-login/ > /dev/null; then
+              node scripts/teacher-active-site-smoke.mjs
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/teacher-active-site.log
+          exit 1
+      - name: Upload review-only unified Teacher preview artifact (never publish)
+        uses: actions/upload-artifact@v4
+        with:
+          name: teacher-unified-review-${{ github.event.pull_request.number || github.run_id }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
