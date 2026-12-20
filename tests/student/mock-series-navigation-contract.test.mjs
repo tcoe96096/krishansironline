@@ -8,8 +8,8 @@ const source = readFileSync(new URL('../../src/components/StudentMockTestSeries.
 
 test('missing class fails closed and clears all prior student-derived data', () => {
   assert.match(source, /if\(!classLevel\)\{setRows\(\[\]\);setAttempts\(\[\]\);setTests\(\[\]\)/);
-  assert.match(source, /classPending=Boolean\(classLevel\)&&loadedClass!==classLevel/);
-  assert.match(source, /visibleRows=!classPending\?rows\.filter\(series=>series\.class_level===classLevel\):\[\]/);
+  assert.match(source, /classPending=Boolean\\(classLevel\\|\\|catalogueProgramId\\)&&loadedScope!==scopeKey/);
+  assert.match(source, /visibleRows=!classPending\\?rows\\.filter\\(series=>catalogueProgramId\\?series\\.catalogue_program_id===catalogueProgramId:series\\.class_level===classLevel\\):\\[\\]/);
 });
 
 test('only validated available published IDs enter the launch URL', () => {
