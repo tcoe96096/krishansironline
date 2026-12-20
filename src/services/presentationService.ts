@@ -15,6 +15,7 @@ export type Presentation = {
   id: string; class_level: string; subject: string; chapter: string; title: string;
   status: 'queued'|'processing'|'ready'|'error'|'deleting'; slide_count: number; published: boolean;
   allow_download: boolean; auto_publish?: boolean; source_format?: StudyFormat; created_at: string; updated_at: string;
+  catalogue_program_id?: string | null; catalogue_subject_id?: string | null; catalogue_chapter_id?: string | null;
 };
 export type PresentationDetails = Pick<Presentation,'class_level'|'subject'|'chapter'|'title'> & {catalogue_program_id?:string|null;catalogue_subject_id?:string|null;catalogue_chapter_id?:string|null};
 const originals = 'ksol-ppt-originals', slides = 'ksol-ppt-slides';
