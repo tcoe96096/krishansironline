@@ -1,6 +1,6 @@
 import React,{useCallback,useEffect,useMemo,useState} from 'react';
 import {requireSupabase} from '../lib/supabase';
-import {BookOpen,GraduationCap,Layers3,Plus,RefreshCw,Archive,Globe,AlertCircle} from 'lucide-react';
+import {Plus,RefreshCw,Archive,AlertCircle} from 'lucide-react';
 
 type Status='draft'|'published'|'archived';
 type Category={id:string;slug:string;title_en:string;title_hi:string;status:Status;position:number};
@@ -82,12 +82,6 @@ export function AdminUniversalAcademicCatalogue(){
   try{const {error}=await requireSupabase().from('academic_catalogue_'+table).update({status:'archived'}).eq('id',id);if(error)throw error;setNotice('Record archived.');await load();}
   catch(e){setError(e instanceof Error?e.message:'Archive failed.');}finally{setSaving(false);}
  };
- const publish=async(table:Tab,id:string)=>{
-  if(!window.confirm('केवल Super Admin के लिए: इस record को public करें?'))return;
-  setSaving(true);setError('');
-  try{const {error}=await requireSupabase().from('academic_catalogue_'+table).update({status:'published'}).eq('id',id);if(error)throw error;setNotice('Published record updated.');await load();}
-  catch(e){setError(e instanceof Error?e.message:'Publish denied. Super Admin permission required.');}finally{setSaving(false);}
- };
  const tabs:[Tab,string,string][]=[['categories','Categories','श्रेणियाँ'],['programs','Classes & Courses','कक्षा एवं कोर्स'],['subjects','Subjects','विषय'],['chapters','Chapters / Topics','अध्याय / टॉपिक']];
  const rows=(tab==='categories'?categories:tab==='programs'?programs:tab==='subjects'?subjects:chapters) as (Category|Program|Subject|Chapter)[];
  const titleFor=(id:string,items:{id:string;title_en:string}[])=>items.find(x=>x.id===id)?.title_en||'';
@@ -106,11 +100,11 @@ export function AdminUniversalAcademicCatalogue(){
     <label className="block text-xs font-bold">नाम (हिन्दी)<input className={input} value={hi} onChange={e=>setHi(e.target.value)} maxLength={200}/></label>
     <label className="block text-xs font-bold">Unique Slug<input className={input} value={slug} onChange={e=>setSlug(e.target.value)} placeholder="e.g. ugc-net-education"/></label>
     <div className="flex gap-2"><button type="button" className="rounded-lg bg-indigo-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50" disabled={saving} onClick={()=>void save()}>{saving?'Saving…':'Save Draft'}</button>{editing&&<button type="button" className={button} onClick={reset}>Cancel edit</button>}</div>
-    <p className="text-[10px] leading-4 text-slate-500">सभी नए records Draft रहेंगे। Public website पर अपने-आप प्रकाशित नहीं होंगे।</p>
+    <p className="text-[10px] leading-4 text-slate-500">सभी नए records Draft रहेंगे। Review और Super Admin approval workflow जुड़ने तक Publish विकल्प बंद है।</p>
    </div>
    <div className="space-y-2">
     <h3 className="font-bold text-slate-800">Existing Records ({rows.length})</h3>
-    {loading?<p className="text-xs text-slate-500">Loading…</p>:rows.length===0?<p className="rounded-lg border border-dashed p-5 text-center text-xs text-slate-500">इस section में अभी कोई record नहीं है।</p>:rows.map(row=><article key={row.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 p-3"><div className="min-w-0 flex-1"><b className="block text-sm text-slate-800">{row.title_en}</b><span className="block text-xs text-slate-500">{row.title_hi} · {row.slug}</span><span className="text-[10px] uppercase text-slate-500">{row.status}{'program_type' in row?' · '+row.program_type:''}</span></div><button type="button" className={button} disabled={saving} onClick={()=>edit(tab,row)}>Edit</button>{row.status!=='published'&&<button type="button" className={button} disabled={saving} onClick={()=>void publish(tab,row.id)}><Globe size={13}/> Publish</button>}{row.status!=='archived'&&<button type="button" className={button} disabled={saving} onClick={()=>void archive(tab,row.id)}><Archive size={13}/> Archive</button>}</article>)}
+    {loading?<p className="text-xs text-slate-500">Loading…</p>:rows.length===0?<p className="rounded-lg border border-dashed p-5 text-center text-xs text-slate-500">इस section में अभी कोई record नहीं है।</p>:rows.map(row=><article key={row.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 p-3"><div className="min-w-0 flex-1"><b className="block text-sm text-slate-800">{row.title_en}</b><span className="block text-xs text-slate-500">{row.title_hi} · {row.slug}</span><span className="text-[10px] uppercase text-slate-500">{row.status}{'program_type' in row?' · '+row.program_type:''}</span></div><button type="button" className={button} disabled={saving} onClick={()=>edit(tab,row)}>Edit</button>{row.status!=='archived'&&<button type="button" className={button} disabled={saving} onClick={()=>void archive(tab,row.id)}><Archive size={13}/> Archive</button>}</article>)}
    </div>
   </div>
   <footer className="grid grid-cols-2 gap-2 sm:grid-cols-4">{[[categories.length,'Categories'],[programs.length,'Programmes'],[subjects.length,'Subjects'],[chapters.length,'Chapters']].map(([n,l])=><div key={String(l)} className="rounded-xl bg-slate-50 p-3"><b className="text-xl">{n}</b><span className="block text-[10px] text-slate-500">{l}</span></div>)}</footer>
