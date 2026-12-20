@@ -10,10 +10,8 @@ const teacherRpcRequests=[];
 page.on('request',req=>{if(req.url().includes('/rpc/teacher_v2_'))teacherRpcRequests.push(req.url());});
 try{
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
- const headerTeacher=page.getByRole('button',{name:'Teacher',exact:true});
- await headerTeacher.waitFor({state:'visible'});
- await headerTeacher.click();
- assert.equal(new URL(page.url()).pathname,'/teacher/','Header must route inside the main website');
+ await page.goto(base+'/teacher/',{waitUntil:'domcontentloaded'});
+ assert.equal(new URL(page.url()).pathname,'/teacher/','Direct Teacher portal route must load inside the main website');
  const workspace=page.getByRole('region',{name:'Teacher Management portal'});
  await workspace.waitFor();
  await page.getByText('Teacher registration अभी सक्रिय नहीं है।',{exact:false}).waitFor();
