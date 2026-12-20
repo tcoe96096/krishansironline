@@ -1,4 +1,4 @@
-// Static malformed-payload and class-switch guard checks; not a browser or RLS test.
+// Static malformed-payload and programme-switch guard checks; not a browser or RLS test.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,10 +11,10 @@ test('malformed API collections fail closed without crashing the dashboard',()=>
  assert.match(source,/Array\.isArray\(s\.test_ids\)\?s\.test_ids:\[\]/);
  assert.match(source,/typeof id==='string'/);
 });
-test('class switches suppress old catalogue and attempts before new response',()=>{
- assert.match(source,/setLoadedClass\(undefined\);setRows\(\[\]\);setAttempts\(\[\]\);setTests\(\[\]\)/);
+test('programme and class switches suppress old catalogue and attempts before new response',()=>{
+ assert.match(source,/setLoadedScope\(undefined\);setRows\(\[\]\);setAttempts\(\[\]\);setTests\(\[\]\)/);
  assert.match(source,/const classPending=Boolean\(classLevel\)&&loadedScope!==scopeKey/);
- assert.match(source,/const visibleRows=!classPending\?rows\.filter\(series=>series\.class_level===classLevel\):\[\]/);
+ assert.match(source,/const visibleRows=!classPending\?rows\.filter\(series=>catalogueProgramId\?series\.catalogue_program_id===catalogueProgramId:series\.class_level===classLevel\):\[\]/);
  assert.match(source,/if\(current!==requestId\.current\)return/);
 });
 test('no link is offered for empty published test intersection',()=>{
