@@ -145,7 +145,7 @@ jobs:
               assert.equal(await classFilter.inputValue(),'10');
               await scope.getByText('Test instructions',{exact:true}).click();
               await scope.getByText('Read each question carefully.',{exact:true}).waitFor();
-              const card = scope.getByRole('button',{name:'Fixture test 13 — Start test',exact:true});
+              const card = scope.getByRole('button',{name:'Fixture test 13 — Start Test',exact:true});
               assert.equal(await card.count(),1,'Exactly one start action per card');
               assert.equal(await scope.getByRole('button',{name:'Login to start',exact:true}).count(),0);
               await card.getByRole('heading',{name:'Fixture test 13',exact:true}).click();
@@ -235,7 +235,7 @@ jobs:
                 await context.close();
                 continue;
               }
-              const card = page.getByRole('button',{name:flow==='retry-available'?'Fixture test 13 — Retry test':'Fixture test 13 — Start test',exact:true});
+              const card = page.getByRole('button',{name:flow==='retry-available'?'Fixture test 13 — Retry test':'Fixture test 13 — Start Test',exact:true});
               await card.waitFor();
               if (flow !== 'guest-login') {
                 await page.getByRole('button',{name:/My Class/}).waitFor();
