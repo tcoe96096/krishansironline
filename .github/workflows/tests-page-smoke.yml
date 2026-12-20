@@ -46,9 +46,12 @@ jobs:
             id: 'fixture-' + i,
             title: {en: 'Fixture test ' + i, hi: 'परीक्षण ' + i},
             class_level: i === 13 ? '10' : '9',
+            audience_type: 'school', target_exam: null,
             subject: i === 13 ? 'Geography' : 'History',
             chapter: i === 13 ? 'Resources' : 'Chapter ' + i,
             duration_minutes: 30, total_marks: 1, attempt_limit: 2,
+            question_count: 1, updated_at: '2026-12-20T00:00:00.000Z',
+            is_published: true,
             questions: [{id:'q1', question:{en:'Fixture question',hi:'प्रश्न'}, options:{en:['A','B','C','D'],hi:['क','ख','ग','घ']}, chapter:'Fixture',marks:1,type:'mcq'}]
           }));
           try {
@@ -80,8 +83,11 @@ jobs:
                 const headers = {'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS','content-type':'application/json'};
                 if (route.request().method() === 'OPTIONS') return route.fulfill({status:204,headers});
                 if ((url.pathname.endsWith('/rpc/start_test_attempt') || url.pathname.endsWith('/rpc/start_test_attempt_with_draft'))) { starts++; return route.fulfill({status:403,headers,body:'{}'}); }
-                const catalogue = url.pathname === '/rest/v1/tests';
-                return route.fulfill({status:catalogue && failCatalogue ? 503 : 200,headers,body:JSON.stringify(catalogue ? (failCatalogue ? {message:'Fixture unavailable'} : fixtures) : [])});
+                const catalogue = url.pathname === '/rest/v1/ksol_published_test_summary';
+                const details = url.pathname === '/rest/v1/tests';
+                const unavailable = catalogue && failCatalogue;
+                const payload = unavailable ? {message:'Fixture unavailable'} : catalogue ? fixtures.map(({questions,is_published,...summary})=>summary) : details ? fixtures : [];
+                return route.fulfill({status:unavailable ? 503 : 200,headers,body:JSON.stringify(payload)});
               });
               const page = await context.newPage();
               await page.goto(base + '/online-tests/');
