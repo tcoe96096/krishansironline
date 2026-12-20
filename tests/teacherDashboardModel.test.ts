@@ -112,7 +112,7 @@ test('dashboard projects personal details, qualifications and resume metadata on
    {qualifications:[],resumeRecords:[],contactEmail:null});
  assert.throws(()=>teacherDashboardSummary(own,'22222222-2222-4222-8222-222222222222'),/Invalid teacher profile/);
  const view=readFileSync('teacher-beta/TeacherDashboardData.tsx','utf8');
- assert.match(view,/My Registration Details/);
+ assert.match(view,/My Verified Profile/);
  assert.match(view,/Resume Records/);
  assert.doesNotMatch(view,/createSignedUrl|download\(|\.upload\(|localStorage/);
 });
