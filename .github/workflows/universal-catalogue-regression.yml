@@ -39,4 +39,6 @@ jobs:
       - name: Install locked dependencies
         run: npm install --legacy-peer-deps
       - name: Run isolated catalogue regression suite
-        run: npx tsx --test tests/universalAcademicCatalogue.test.ts
+        run: |
+          npx tsx --test tests/universalAcademicCatalogue.test.ts
+          node --test tests/student/*.test.mjs
