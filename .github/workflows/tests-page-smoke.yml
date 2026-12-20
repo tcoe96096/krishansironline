@@ -118,7 +118,7 @@ jobs:
               assert.equal(await scope.getByText('ONLINE CBT EXAMINATION',{exact:true}).count(),0,'Redundant overview must be absent');
               assert.equal(await scope.getByRole('group',{name:'Select test language'}).count(),0,'Language control is exam-only');
               assert.equal(await scope.getByRole('button',{name:'CBT Mode',exact:true}).count(),0,'CBT controls are exam-only');
-              await scope.getByText('14 tests',{exact:true}).waitFor();
+              await scope.getByRole('region',{name:'School tests'}).getByText('14 tests',{exact:true}).waitFor();
               const search = scope.getByRole('textbox',{name:'Search tests',exact:true});
               const classFilter = scope.getByRole('combobox',{name:'Filter by class or exam',exact:true});
               assert.equal(await classFilter.inputValue(),'all');
@@ -133,13 +133,13 @@ jobs:
               await search.fill('NO_MATCH_FIXTURE');
               await scope.getByRole('heading',{name:'No matching tests'}).waitFor();
               await scope.getByRole('button',{name:'Clear filters',exact:true}).first().click();
-              await scope.getByText('14 tests',{exact:true}).waitFor();
+              await scope.getByRole('region',{name:'School tests'}).getByText('14 tests',{exact:true}).waitFor();
               failCatalogue = true;
               await scope.getByRole('button',{name:'Refresh',exact:true}).click();
               await scope.getByRole('button',{name:'Retry',exact:true}).waitFor();
               failCatalogue = false;
               await scope.getByRole('button',{name:'Retry',exact:true}).click();
-              await scope.getByText('14 tests',{exact:true}).waitFor();
+              await scope.getByRole('region',{name:'School tests'}).getByText('14 tests',{exact:true}).waitFor();
               await page.goto(base + '/online-tests/?class=10');
               await scope.getByText('1 tests',{exact:true}).waitFor();
               assert.equal(await classFilter.inputValue(),'10');
