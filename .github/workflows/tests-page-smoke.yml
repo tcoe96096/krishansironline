@@ -217,6 +217,10 @@ jobs:
                 return send([]);
               });
               const page = await context.newPage();
+              page.on('pageerror',error=>console.log('AUTH FLOW PAGE ERROR '+flow+': '+error.message));
+              page.on('console',message=>{if(message.type()==='error')console.log('AUTH FLOW CONSOLE '+flow+': '+message.text());});
+              page.on('response',response=>{if(/catalogue-fixture\.invalid\/(auth\/v1\/user|rest\/v1\/student_profiles|rest\/v1\/test_attempts)/.test(response.url()))console.log('AUTH FLOW API '+flow+': '+response.status()+' '+response.url());});
+              page.on('requestfailed',request=>{if(request.url().includes('catalogue-fixture.invalid'))console.log('AUTH FLOW REQUEST FAILED '+flow+': '+request.url()+' '+request.failure()?.errorText);});
               await page.goto(base+'/online-tests/?class=10');
               if (flow==='completed-limit' || flow==='expired-limit') {
                 const card = page.getByRole('button',{name:flow==='completed-limit'?'Fixture test 13 — Completed':'Fixture test 13 — Time expired / No attempts left',exact:true});
