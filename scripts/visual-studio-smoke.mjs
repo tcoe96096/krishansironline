@@ -574,11 +574,29 @@ try {
   // Rectangle area selection can move and reversibly hide multiple static elements as one group.
   await toolbar.getByTestId('studio-area-select').click();
   await adminPreviewMain.evaluate(main => {
-    const rect = main.getBoundingClientRect(), view = main.ownerDocument.defaultView;
-    const x = rect.left + 12, y = rect.top + 12;
-    main.dispatchEvent(new view.PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: x, clientY: y }));
-    main.ownerDocument.dispatchEvent(new view.PointerEvent('pointermove', { bubbles: true, cancelable: true, clientX: x + 320, clientY: y + 210 }));
-    main.ownerDocument.dispatchEvent(new view.PointerEvent('pointerup', { bubbles: true, cancelable: true, button: 0, clientX: x + 320, clientY: y + 210 }));
+    const doc = main.ownerDocument, view = doc.defaultView;
+    // Build the drag rectangle from real, visible, non-functional page elements rather
+    // than assuming the Admin preview's content begins at a fixed viewport coordinate.
+    const candidates = Array.from(main.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,span,strong,em,img,section,article,aside,figure,div'))
+      .filter(node => {
+        if (['LABEL','MAIN','HEADER','FOOTER','NAV'].includes(node.tagName)) return false;
+        if (node.closest('form,input,textarea,select,[role=button],[data-visual-editor-protected],[data-visual-editor-ui]')) return false;
+        if (node.querySelector('input,textarea,select,form,[role=button],[data-visual-editor-protected]')) return false;
+        const rect = node.getBoundingClientRect();
+        return rect.width > 2 && rect.height > 2 && rect.left >= 0 && rect.top >= 0 &&
+          rect.right <= view.innerWidth && rect.bottom <= view.innerHeight;
+      });
+    const targets = candidates.filter(node => node.children.length === 0).slice(0, 3);
+    assert.ok(targets.length > 0, 'Admin preview must expose visible static elements for rectangle selection.');
+    const boxes = targets.map(node => node.getBoundingClientRect());
+    const left = Math.max(0, Math.min(...boxes.map(rect => rect.left)) - 4);
+    const top = Math.max(0, Math.min(...boxes.map(rect => rect.top)) - 4);
+    const right = Math.min(view.innerWidth, Math.max(...boxes.map(rect => rect.right)) + 4);
+    const bottom = Math.min(view.innerHeight, Math.max(...boxes.map(rect => rect.bottom)) + 4);
+    const startTarget = main;
+    startTarget.dispatchEvent(new view.PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: left, clientY: top }));
+    doc.dispatchEvent(new view.PointerEvent('pointermove', { bubbles: true, cancelable: true, clientX: right, clientY: bottom }));
+    doc.dispatchEvent(new view.PointerEvent('pointerup', { bubbles: true, cancelable: true, button: 0, clientX: right, clientY: bottom }));
   });
   const areaSelected = frame.locator('[data-studio-multi-selected="true"]');
   await areaSelected.first().waitFor({ timeout: 10000 });
