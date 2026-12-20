@@ -22,7 +22,7 @@ async function readLinks(level:string,page:number,admin:boolean,subject='all'){
 export function AdminStudyVideoLinks(){
  const [level,setLevel]=useState('10'),[subject,setSubject]=useState('History'),[chapter,setChapter]=useState(''),[title,setTitle]=useState(''),[url,setUrl]=useState('');
  const [rows,setRows]=useState<VideoLink[]>([]),[page,setPage]=useState(0),[more,setMore]=useState(false),[rev,setRev]=useState(0),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[preview,setPreview]=useState<VideoLink|null>(null),[editing,setEditing]=useState<string|null>(null);
- useEffect(()=>{let alive=true;setRows([]);setMore(false);setBusy(true);readLinks(level,page,true).then(x=>{if(alive){setRows(x.rows);setMore(x.more);}}).catch(()=>{if(alive)setMessage('Video catalogue unavailable. Apply the video-link schema update, then refresh.');}).finally(()=>{if(alive)setBusy(false);});return()=>{alive=false;};},[level,page,rev]);
+ useEffect(()=>{let alive=true;setRows([]);setMore(false);setBusy(true);readLinks(level,page,true).then(x=>{if(alive){setRows(x.rows);setMore(x.more);}}).catch(()=>{if(alive)setMessage('वीडियो सूची लोड नहीं हुई। Refresh करें; समस्या बनी रहे तो Admin access और database permissions जाँचें।');}).finally(()=>{if(alive)setBusy(false);});return()=>{alive=false;};},[level,page,rev]);
  const clear=()=>{setEditing(null);setChapter('');setTitle('');setUrl('');};
  const save=async()=>{
   const parsed=parseStudyVideoLink(url);
@@ -34,7 +34,7 @@ export function AdminStudyVideoLinks(){
    const {error}=editing?await client.update({...fields,published:false}).eq('id',editing).select('id').single():await client.insert(fields).select('id').single();
    if(error)throw error;
    clear();setPage(0);setRev(v=>v+1);setMessage('Draft saved. Preview playback, then publish when ready.');
-  }catch{setMessage('Save not confirmed. Check that the Facebook/YouTube link migration is applied, then refresh before retrying.');}
+  }catch{setMessage('वीडियो सेव नहीं हुआ। लिंक और Admin access जाँचकर Refresh करें, फिर दोबारा प्रयास करें।');}
   finally{setBusy(false);}
  };
  const publish=async(row:VideoLink)=>{
@@ -46,7 +46,7 @@ export function AdminStudyVideoLinks(){
  };
  return <section className="space-y-3 rounded border border-purple-200 p-3">
   <h3 className="font-bold text-purple-950">Video Link Library / वीडियो लिंक लाइब्रेरी</h3>
-  <p className="text-xs text-slate-600">Paste a public Facebook Reel or YouTube link. KSOL stores only the URL and lesson details; playback is embedded from the original platform. No video upload, paid API or video hosting.</p>
+  <p className="text-xs text-slate-600">यह केवल पढ़ाई के वीडियो के लिए है। Class, Subject और Chapter से विद्यार्थी पाठ्यक्रम के अनुसार वीडियो खोजेंगे; Title वीडियो का नाम होगा। यह विज्ञापन नहीं है।</p>\n  <p className="text-xs text-slate-600">Paste a public Facebook Reel or YouTube link. KSOL stores only the URL and lesson details; playback is embedded from the original platform. No video upload, paid API or video hosting.</p>
   <form className="grid gap-2 sm:grid-cols-2" onSubmit={e=>{e.preventDefault();if(!busy)void save();}}>
    <label className="text-xs font-bold">Class<select className={field} value={level} disabled={busy} onChange={e=>{setLevel(e.target.value);setPage(0);setPreview(null);clear();}}>{PPT_CLASSES.map(x=><option key={x}>{x}</option>)}</select></label>
    <label className="text-xs font-bold">Subject<select className={field} value={subject} onChange={e=>setSubject(e.target.value)}>{PPT_SUBJECTS.map(x=><option key={x}>{x}</option>)}</select></label>
