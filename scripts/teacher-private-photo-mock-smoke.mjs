@@ -114,11 +114,11 @@ try{
  await page.getByRole('heading',{name:'Teacher Google Login'}).waitFor();
  await page.getByRole('button',{name:'Go to My Dashboard'}).click();
  await page.getByRole('heading',{name:'My Teacher Dashboard'}).waitFor();
- await page.getByRole('img',{name:'My registered teacher photo'}).waitFor();
+ await page.getByRole('region',{name:'Teacher verified profile'}).getByRole('img',{name:'My registered teacher photo',exact:true}).waitFor();
  assert.equal(await page.getByRole('button',{name:'Upload private photo'}).count(),0,
   'Approved/dashboards only display, never overwrite');
  await page.reload();
- await page.getByRole('img',{name:'My registered teacher photo'}).waitFor();
+ await page.getByRole('region',{name:'Teacher verified profile'}).getByRole('img',{name:'My registered teacher photo',exact:true}).waitFor();
  assert.equal(await page.evaluate(()=>Object.keys(localStorage).filter(k=>/photo|resume/i.test(k)).length),0,
   'No private media is persisted in localStorage');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
