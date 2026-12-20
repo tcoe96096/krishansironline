@@ -89,7 +89,10 @@ try{
  await panel.getByLabel('Contact email',{exact:true}).fill('teacher@example.test');
  await panel.getByRole('button',{name:'Add qualification',exact:true}).click();
  await panel.getByLabel('title 1',{exact:true}).fill('MA History');await panel.getByLabel('institution 1',{exact:true}).fill('Test University');
- await panel.getByRole('button',{name:'Add scope',exact:true}).click();
+ await panel.getByRole('region',{name:'Class selection'}).getByRole('switch',{name:'Class 10',exact:true}).click();
+ await panel.getByRole('region',{name:'Subject selection'}).getByRole('switch',{name:'History',exact:true}).click();
+ await panel.getByRole('region',{name:'Work selection'}).getByRole('switch',{name:'Create study material',exact:true}).click();
+ await panel.getByRole('button',{name:'Add selected scopes',exact:true}).click();
  assert.equal(await panel.getByLabel('Application reason',{exact:true}).count(),0,'Applicants should not be asked for a reason');
  denySave=true;await panel.getByRole('button',{name:'Save profile draft',exact:true}).click();await panel.getByRole('alert').waitFor();
  assert.equal(await panel.getByText('Profile draft saved.',{exact:true}).count(),0);
