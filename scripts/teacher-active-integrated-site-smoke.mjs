@@ -1,7 +1,7 @@
 // Active Teacher integration in the main website, synthetic credentials and RPCs only.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-const base='http://127.0.0.1:4181';
+const base=process.env.KSOL_ACTIVE_TEACHER_TEST_BASE_URL||'http://127.0.0.1:4185';
 const id='11111111-1111-4111-8111-111111111111';
 const browser=await chromium.launch({headless:true});
 const context=await browser.newContext({viewport:{width:390,height:844}});
