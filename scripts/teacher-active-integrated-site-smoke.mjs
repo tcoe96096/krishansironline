@@ -1,7 +1,7 @@
 // Active Teacher integration in the main website, synthetic credentials and RPCs only.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-const base='http://127.0.0.1:4181';
+const base=process.env.KSOL_ACTIVE_TEACHER_TEST_BASE_URL||'http://127.0.0.1:4185';
 const id='11111111-1111-4111-8111-111111111111';
 const browser=await chromium.launch({headless:true});
 const context=await browser.newContext({viewport:{width:390,height:844}});
@@ -31,10 +31,13 @@ try{
  await page.goto(base+'/teacher-login/');
  await page.getByRole('button',{name:'Continue with Google',exact:true}).waitFor();
  await page.goto(base+'/teacher-registration/');
- await page.getByRole('button',{name:'Login to register',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'Join Our Faculty',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Continue with Google',exact:true}).waitFor();
  await page.goto(base+'/teacher-dashboard/');
- await page.getByRole('region',{name:'Teacher dashboard page'}).getByRole('button',{name:'Teacher Login',exact:true}).waitFor();
- assert.equal(calls.filter(x=>x==='teacher_v2_snapshot').length,0);
+ const guestDashboard=page.getByRole('region',{name:'Teacher authentication',exact:true});
+ await guestDashboard.getByRole('button',{name:'Continue with Google',exact:true}).waitFor();
+ await guestDashboard.getByRole('button',{name:'Apply for Faculty Registration',exact:true}).waitFor();
+ assert.equal(calls.filter(x=>x==='teacher_v2_snapshot').length,0,'Guest dashboard must not read a private Teacher snapshot before authentication');
  await context.addInitScript(({id})=>{
   const user={id,email:'teacher@example.test',aud:'authenticated',role:'authenticated',user_metadata:{name:'Synthetic Teacher'},app_metadata:{provider:'google'}};
   const token=btoa(JSON.stringify({alg:'HS256',typ:'JWT'}))+'.'+btoa(JSON.stringify({sub:id,exp:Math.floor(Date.now()/1000)+3600}))+'.test';
@@ -45,14 +48,15 @@ try{
  await registration.getByLabel('Full name',{exact:true}).waitFor();
  await registration.getByLabel('Full name',{exact:true}).evaluate(el=>{if(el.value!=='Synthetic Teacher')throw Error('Own profile not populated');});
  await page.goto(base+'/teacher-dashboard/');
- const panel=page.getByRole('region',{name:'Teacher verified profile details',exact:true});
- await panel.getByText('Registration draft · Not submitted',{exact:true}).waitFor();
- await panel.getByText('Synthetic Teacher',{exact:true}).waitFor();
- await panel.getByText('Not issued',{exact:true}).waitFor();
+ const dashboard=page.getByRole('main');
+ await dashboard.getByRole('heading',{name:/Overview/}).waitFor();
+ await dashboard.getByRole('status').filter({hasText:'Registration draft · Not submitted'}).waitFor();
+ await dashboard.getByRole('heading',{name:/Synthetic Teacher/}).waitFor();
+ assert.equal(await dashboard.getByText('Not issued',{exact:true}).count(),0,'Unapproved teacher must not receive a digital employee ID');
  foreign=true;
- await panel.getByRole('button',{name:'Refresh Profile',exact:true}).click();
- await panel.getByRole('alert').waitFor();
- assert.equal(await panel.getByText('Foreign synthetic profile',{exact:true}).count(),0);
+ await dashboard.getByRole('button',{name:'Refresh',exact:true}).click();
+ await dashboard.getByRole('alert').waitFor();
+ assert.equal(await dashboard.getByText('Foreign synthetic profile',{exact:true}).count(),0);
  assert.equal(calls.some(op=>op==='teacher_v2_save_application'||op==='teacher_v2_review'),false);
  console.log('PASS: integrated active teacher login gates, own registration/dashboard and foreign snapshot denial (synthetic only).');
 }finally{await browser.close();}

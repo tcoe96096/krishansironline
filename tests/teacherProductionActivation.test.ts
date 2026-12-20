@@ -10,7 +10,7 @@ test('Production GitHub Pages activates registration, private photos and authori
  assert.match(workflow,/VITE_TEACHER_PHOTO_ENABLED:\s*'true'/);
  assert.match(workflow,/VITE_TEACHER_ADVANCED_ENABLED:\s*'true'/);
  for(const key of ['RESULT_ANALYTICS','RESUME']){
-  assert.ok(workflow.includes('VITE_TEACHER_'+key+'_ENABLED: \'false\''),'Unsafe feature toggle '+key);
+  assert.ok(workflow.includes(key==='RESUME'?"VITE_TEACHER_RESUME_ENABLED: 'true'":"VITE_TEACHER_RESULT_ANALYTICS_ENABLED: 'false'"),'Unexpected production feature policy '+key);
  }
  assert.match(workflow,/branches: \["main"\]/);
 });

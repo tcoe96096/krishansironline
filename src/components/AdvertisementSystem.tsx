@@ -27,7 +27,7 @@ export function FloatingAdvertisement({placement,classLevel}:{placement:AdPlacem
   let active=true;
   const dismissedKey='ksol-ad-dismissed:'+placement;
   try{if(sessionStorage.getItem(dismissedKey)==='1'){setClosed(true);return;}}catch{}
-  void requireSupabase().from('ksol_advertisements').select('id,title,description,ad_type,media_url,image_url,cta_label,target_url,placement,target_class,starts_at,ends_at,priority,is_active,created_at').eq('placement',placement).eq('is_active',true).order('priority',{ascending:false}).limit(20).then(({data,error})=>{
+  void Promise.resolve(requireSupabase().from('ksol_advertisements').select('id,title,description,ad_type,media_url,image_url,cta_label,target_url,placement,target_class,starts_at,ends_at,priority,is_active,created_at').eq('placement',placement).eq('is_active',true).order('priority',{ascending:false}).limit(20)).then(({data,error})=>{
    if(!active||error||!Array.isArray(data))return;
    const now=Date.now();
    const rows=(data as AdRow[]).filter(row=>Date.parse(row.starts_at)<=now&&(!row.ends_at||Date.parse(row.ends_at)>now)&&(!row.target_class||row.target_class===classLevel));

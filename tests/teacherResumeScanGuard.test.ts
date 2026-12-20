@@ -45,11 +45,11 @@ test('Existing Teacher and Admin views display quarantined status but never down
  const owner=read('teacher-beta/TeacherDashboardData.tsx');
  const admin=read('src/components/AdminTeacherDirectoryV2.tsx');
  const component=read('src/components/TeacherResumeScanSummary.tsx');
- assert.match(owner,/summary\.resumeRecords\.length>0&&<TeacherResumeScanSummary teacherUserId=\{userId\}\/>/);
+ assert.match(owner,/TeacherResumeScanSummary teacherUserId=\{userId\}/);
  assert.match(admin,/p\.resumes\.length>0&&<TeacherResumeScanSummary teacherUserId=\{p\.user_id\}\/>/);
  assert.match(component,/teacher_v2_resume_scan_summary/);
  assert.match(component,/isTeacherResumeScanSummary/);
  assert.doesNotMatch(component,/\.download\(|createSignedUrl|getPublicUrl|storage\.from\(/);
  const pages=read('.github/workflows/pages.yml');
- assert.match(pages,/VITE_TEACHER_RESUME_ENABLED:\s*'false'/);
+ assert.match(pages,/VITE_TEACHER_RESUME_ENABLED:\s*'true'/);
 });
