@@ -31,7 +31,7 @@ export const StudentMockTestSeries:React.FC<{classLevel?:string;catalogueProgram
     seenSeriesIds.add(id);
     return true;
    }));setAttempts(Array.isArray(history)?history:[]);setTests(Array.isArray(publishedTests)?publishedTests:[]);setLoadedScope(scopeKey);
-  }catch(e){if(current===requestId.current){setRows([]);setAttempts([]);setTests([]);setLoadedClass(classLevel);setError('Mock Test Series अभी लोड नहीं हो सकीं। कृपया दोबारा प्रयास करें। / Could not load mock test series. Please retry.');}}
+  }catch(e){if(current===requestId.current){setRows([]);setAttempts([]);setTests([]);setLoadedScope(scopeKey);setError('Mock Test Series अभी लोड नहीं हो सकीं। कृपया दोबारा प्रयास करें। / Could not load mock test series. Please retry.');}}
   finally{if(current===requestId.current)setLoading(false);}
  },[classLevel,catalogueProgramId]);
  useEffect(()=>{void load();return()=>{requestId.current++;};},[load]);
