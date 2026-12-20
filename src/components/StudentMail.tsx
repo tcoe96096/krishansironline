@@ -166,7 +166,7 @@ export function MailAdmin(){
     const activeWorker=worker
     await new Promise<void>((resolve,reject)=>{
      const timeout=window.setTimeout(()=>{activeWorker.removeEventListener('statechange',change);reject(Error('Worker activation timed out'))},10000)
-     function change(){if(activeWorker.state==='activated'||activeWorker.state==='redundant'){window.clearTimeout(timeout);worker.removeEventListener('statechange',change);worker.state==='activated'?resolve():reject(Error('Worker unavailable'))}}
+     function change(){const state=activeWorker.state;if(state==='activated'||state==='redundant'){window.clearTimeout(timeout);activeWorker.removeEventListener('statechange',change);state==='activated'?resolve():reject(Error('Worker unavailable'))}}
      activeWorker.addEventListener('statechange',change);change()
     })
    }
