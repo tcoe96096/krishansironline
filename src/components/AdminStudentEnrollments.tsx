@@ -40,7 +40,9 @@ export const AdminStudentEnrollments:React.FC<{studentId:string;language?:'hi'|'
  const add=async()=>{
   if(!selected||busy)return;setBusy(true);setError('');setMessage('');
   try{
-   const {error}=await requireSupabase().from('student_programme_enrollments').insert({student_id:studentId,programme_id:selected,enrollment_status:'active',reviewed_at:new Date().toISOString(),reviewed_by:(await requireSupabase().auth.getUser()).data.user?.id,review_note:note.trim()||'Admin assigned'});
+   const {data:identity,error:identityError}=await requireSupabase().auth.getUser();
+   if(identityError||!identity.user)throw new Error('Admin session required');
+   const {error}=await requireSupabase().from('student_programme_enrollments').insert({student_id:studentId,programme_id:selected,enrollment_status:'active',reviewed_at:new Date().toISOString(),reviewed_by:identity.user.id,review_note:note.trim()||'Admin assigned'});
    if(error)throw error;setSelected('');setNote('');setMessage(en?'Programme assigned.':'प्रोग्राम असाइन हुआ।');await load();
   }catch(e){setError(e instanceof Error?e.message:'Assignment failed');}finally{setBusy(false);}
  };
