@@ -35,7 +35,7 @@ try{
  await page.setViewportSize({width:390,height:844});
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
  await page.getByRole('button',{name:'Navigation menu',exact:true}).click();
- await page.getByRole('link',{name:/शिक्षक पोर्टल|Teacher Portal/}).click();
+ await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Teacher Portal'}).click();
  await page.waitForURL(url=>url.pathname.endsWith('/teacher-login/'),{timeout:15000});
  assert.equal(new URL(page.url()).pathname,'/teacher-login/','Mobile Teacher portal entry stays in main website');
  console.log('PASS: active Teacher gateway, registration/login/dashboard routes, unauthenticated backend isolation, student/admin routes and mobile Teacher entry (synthetic/no real backend).');
