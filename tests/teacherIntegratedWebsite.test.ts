@@ -37,7 +37,7 @@ test('Teacher Site auth and registration remain fail-closed until beta activatio
  assert.match(portal,/:!active\?<p role="status"/);
  assert.match(portal,/active&&!loading&&user&&!registering&&!verifyRoute\)return <TeacherFacultyERP/);
  assert.match(portal,/registrationForm&&user\)return[\s\S]*<TeacherManagementV2/);
- assert.match(portal,/active&&!loading&&user\?<div className="space-y-[45]"><TeacherDashboardData/);
+ assert.match(portal,/active&&!loading&&user&&!registering&&!verifyRoute\)return <TeacherFacultyERP key=\{user\.id\}/,'Authenticated teacher dashboard must use the current server-gated ERP workspace.');
  assert.match(portal,/signInWithOAuth/);
  assert.match(portal,/teacherCallback\(target\)/);
  assert.doesNotMatch(portal,/service_role|teacher_v2_review\(|localStorage/);
