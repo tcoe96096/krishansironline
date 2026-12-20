@@ -33,6 +33,6 @@ jobs:
         with:
           node-version: 22
       - name: Install locked dependencies
-        run: npm ci
+        run: npm install --legacy-peer-deps
       - name: Run isolated catalogue regression suite
         run: npx tsx --test tests/universalAcademicCatalogue.test.ts
