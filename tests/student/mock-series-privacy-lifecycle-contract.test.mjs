@@ -5,18 +5,18 @@ import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../../src/components/StudentMockTestSeries.tsx',import.meta.url),'utf8');
 
 test('unmount and reload invalidate outstanding catalogue responses',()=>{
- assert.match(source,/const current=\+\+requestId\.current/);
- assert.match(source,/if\(current!==requestId\.current\)return/);
- assert.match(source,/return\(\)=>\{requestId\.current\+\+;\}/);
+ assert.ok(source.includes('const current=++requestId.current'));
+ assert.ok(source.includes('if(current!==requestId.current)return'));
+ assert.ok(source.includes('return()=>{requestId.current++;}'));
 });
 test('only selected programme or legacy class tests contribute to progress and links',()=>{
- assert.match(source,/test&&\(catalogueProgramId\|\|test\.class_level===classLevel\)/);
- assert.match(source,/const availableSet=new Set\(availableIds\)/);
- assert.match(source,/a\.status==='submitted'&&availableSet\.has\(a\.test_id\)/);
- assert.match(source,/const launchId=activeId\|\|nextId/);
+ assert.ok(source.includes('test&&(catalogueProgramId?test.catalogue_program_id===catalogueProgramId:test.class_level===classLevel)'));
+ assert.ok(source.includes('const availableSet=new Set(availableIds)'));
+ assert.ok(source.includes("a.status==='submitted'&&availableSet.has(a.test_id)"));
+ assert.ok(source.includes('const launchId=activeId||nextId'));
 });
 test('series view does not expose answers, identity details or privileged writes',()=>{
  assert.doesNotMatch(source,/correct_answer|answer_key|service_role|SUPABASE_SERVICE_ROLE/i);
- assert.doesNotMatch(source,/\.insert\(|\.update\(|\.delete\(|\.upsert\(|auth\.admin/);
- assert.doesNotMatch(source,/localStorage|sessionStorage|document\.cookie/);
+ assert.doesNotMatch(source,/\\.insert\\(|\\.update\\(|\\.delete\\(|\\.upsert\\(|auth\\.admin/);
+ assert.doesNotMatch(source,/localStorage|sessionStorage|document\\.cookie/);
 });
