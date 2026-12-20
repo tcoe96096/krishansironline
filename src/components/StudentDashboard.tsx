@@ -603,7 +603,7 @@ const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
   const primaryTests=tests.filter(matchesCategory);
   const primaryIds=new Set(primaryTests.map(t=>t.id));
   const completed=submitted.filter(a=>primaryIds.has(a.test_id));
-  const available=profile?[...primaryTests,...tests.filter(t=>!primaryIds.has(t.id))]:[];
+  const available=profile?(selectedProgrammeId?primaryTests:[...primaryTests,...tests.filter(t=>!primaryIds.has(t.id))]):[];
   const schoolSubjects=Array.from(new Set(available.map(t=>t.subject).filter(Boolean))).sort((a,b)=>a.localeCompare(b));
   const visibleTests=available.filter(t=>(subjectFilter==='all'||t.subject===subjectFilter)&&(testAudience==='all'||(testAudience==='competitive'?t.audience_type==='competitive':t.audience_type!=='competitive'))&&[t.title.en,t.title.hi,t.subject,t.class_level,t.target_exam].filter(Boolean).join(' ').toLowerCase().includes(testSearch.trim().toLowerCase()));
   const schoolTabs=[{id:'overview',icon:LayoutDashboard,en:'Overview',hi:'होम'},{id:'study',icon:BookOpen,en:'Study',hi:'अध्ययन'},{id:'tests',icon:ClipboardCheck,en:'Tests',hi:'टेस्ट'},{id:'results',icon:Trophy,en:'Results',hi:'परिणाम'},{id:'updates',icon:Bell,en:'Updates',hi:'सूचनाएँ'}] as const;
