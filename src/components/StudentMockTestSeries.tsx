@@ -3,8 +3,8 @@ import {Layers3,PlayCircle,RefreshCw,ClipboardList} from 'lucide-react';
 import {requireSupabase} from '../lib/supabase';
 import {getMyTestAttempts,getPublishedTestSummaries,type TestAttempt,type PublishedTestSummary} from '../services/testService';
 const safeText=(value:unknown):string=>typeof value==='string'?value:'';
-type Series={id:string;title:{hi?:string;en?:string};description:{hi?:string;en?:string};class_level:string;subject:string;test_ids:string[];updated_at:string};
-export const StudentMockTestSeries:React.FC<{classLevel?:string}> = ({classLevel})=>{
+type Series={id:string;catalogue_program_id?:string|null;title:{hi?:string;en?:string};description:{hi?:string;en?:string};class_level:string;subject:string;test_ids:string[];updated_at:string};
+export const StudentMockTestSeries:React.FC<{classLevel?:string;catalogueProgramId?:string}> = ({classLevel,catalogueProgramId})=>{
  const [rows,setRows]=useState<Series[]>([]),[attempts,setAttempts]=useState<TestAttempt[]>([]),[tests,setTests]=useState<PublishedTestSummary[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
  // A class switch, refresh or unmount invalidates older asynchronous responses.
  const requestId=useRef(0);
@@ -15,14 +15,16 @@ export const StudentMockTestSeries:React.FC<{classLevel?:string}> = ({classLevel
   if(!classLevel){setRows([]);setAttempts([]);setTests([]);setError('');setLoading(false);return;}
   setLoading(true);setError('');setLoadedClass(undefined);setRows([]);setAttempts([]);setTests([]);
   try{
-   const [seriesResult,history,publishedTests]=await Promise.all([requireSupabase().from('mock_test_series').select('id,title,description,class_level,subject,test_ids,updated_at').eq('class_level',classLevel).eq('is_published',true).order('updated_at',{ascending:false}),getMyTestAttempts(),getPublishedTestSummaries(classLevel)]);
+   let seriesQuery=requireSupabase().from('mock_test_series').select('id,catalogue_program_id,title,description,class_level,subject,test_ids,updated_at').eq('class_level',classLevel).eq('is_published',true).order('updated_at',{ascending:false});
+   if(catalogueProgramId)seriesQuery=seriesQuery.eq('catalogue_program_id',catalogueProgramId);
+   const [seriesResult,history,publishedTests]=await Promise.all([seriesQuery,getMyTestAttempts(),getPublishedTestSummaries(classLevel)]);
    if(current!==requestId.current)return;
    if(seriesResult.error)throw seriesResult.error;
    const seenSeriesIds=new Set<string>();
    // A malformed successful API payload must not crash the dashboard or expose stale class data.
    const safeSeries=Array.isArray(seriesResult.data)?seriesResult.data:[];
    setRows((safeSeries as Series[]).filter(series=>{
-    if(!series||series.class_level!==classLevel||typeof series.id!=='string'||!series.id.trim())return false;
+    if(!series||series.class_level!==classLevel||(catalogueProgramId&&series.catalogue_program_id!==catalogueProgramId)||typeof series.id!=='string'||!series.id.trim())return false;
     const id=series.id.trim();
     if(seenSeriesIds.has(id))return false;
     seenSeriesIds.add(id);
@@ -30,7 +32,7 @@ export const StudentMockTestSeries:React.FC<{classLevel?:string}> = ({classLevel
    }));setAttempts(Array.isArray(history)?history:[]);setTests(Array.isArray(publishedTests)?publishedTests:[]);setLoadedClass(classLevel);
   }catch(e){if(current===requestId.current){setRows([]);setAttempts([]);setTests([]);setLoadedClass(classLevel);setError('Mock Test Series अभी लोड नहीं हो सकीं। कृपया दोबारा प्रयास करें। / Could not load mock test series. Please retry.');}}
   finally{if(current===requestId.current)setLoading(false);}
- },[classLevel]);
+ },[classLevel,catalogueProgramId]);
  useEffect(()=>{void load();return()=>{requestId.current++;};},[load]);
  // Hide previous-class rows synchronously during render, before the class-change effect runs.
  const classPending=Boolean(classLevel)&&loadedClass!==classLevel;
