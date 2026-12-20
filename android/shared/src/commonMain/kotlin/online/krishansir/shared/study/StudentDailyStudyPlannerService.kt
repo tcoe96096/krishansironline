@@ -54,7 +54,8 @@ internal class StudentDailyStudyPlannerService(
     private val config:MobileAuthConfig,
     private val session:VerifiedStudentSession,
     engine:HttpClientEngine?=null,
-    private val nowEpochSeconds:()->Long={Clock.System.now().epochSeconds}
+    private val nowEpochSeconds:()->Long={Clock.System.now().epochSeconds},
+    private val revisionFactory:(()->String)?=null
 ) {
     private val client=if(engine!=null) HttpClient(engine) {
         expectSuccess=false
@@ -132,7 +133,7 @@ internal class StudentDailyStudyPlannerService(
         val today=kolkataDateFromEpochSeconds(nowEpochSeconds())
         if(current!=null&&current.studyDate!=today)return DailyStudyPlanSave.Conflict
         if(current!=null&&!uuid.matches(current.revision))return DailyStudyPlanSave.Unavailable
-        val revision=newRevision()
+        val revision=revisionFactory?.invoke()?:newRevision()
         val payload=buildJsonObject {
             put("student_id",session.userId)
             put("study_date",today)
