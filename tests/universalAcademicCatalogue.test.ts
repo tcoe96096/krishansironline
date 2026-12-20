@@ -93,3 +93,21 @@ test('Student programme selection scopes study materials, mock series and publis
   assert.match(service,/catalogue_program_id,catalogue_subject_id,catalogue_chapter_id/);
   assert.match(access,/catalogue_program_id,\s*catalogue_subject_id,\s*catalogue_chapter_id/);
 });
+
+test('Catalogue access uses one server-side predicate and rejects stale programme or learner activations',()=>{
+  const sql=migration('20261220210000_student_catalogue_access_lifecycle_guard.sql');
+  assert.match(sql,/student_has_active_programme_access/);
+  assert.match(sql,/p\.status = 'published'/);
+  assert.match(sql,/e\.enrollment_status = 'active'/);
+  assert.match(sql,/public\.student_account_is_eligible/);
+  assert.match(sql,/student_programme_enrollment_activation_guard/);
+  assert.match(sql,/new\.reviewed_by is distinct from/);
+  assert.match(sql,/Only an approved, active, non-deleted student can be activated/);
+  assert.match(sql,/Only a published programme can be activated/);
+  assert.match(sql,/public\.student_has_active_programme_access\(v_test\.catalogue_program_id\)/);
+  for(const policy of ['Published ready presentations','Published educational videos','Students read published mock series','Published rendered slide access','Explicitly enabled original download','Explicitly enabled PDF or Word original download']){
+    assert.ok(sql.includes(policy), 'Missing guarded policy: '+policy);
+  }
+  assert.match(sql,/catalogue_program_id is null/);
+  assert.doesNotMatch(sql,/DROP TABLE|TRUNCATE|DELETE FROM/i);
+});
