@@ -9,6 +9,7 @@ import {
 import { requireSupabase } from '../lib/supabase';
 import { AdminProAnalytics } from './AdminProAnalytics';
 import { AdminStudentGovernance } from './AdminStudentGovernance';
+import { AdminStudentEnrollments } from './AdminStudentEnrollments';
 
 type StudentRecord = {
   learner_type?: string;
@@ -90,7 +91,7 @@ type ProfileForm = {
   pin_code: string;
 };
 
-type DetailTab = 'overview' | 'tests' | 'learning';
+type DetailTab = 'overview' | 'enrollments' | 'tests' | 'learning';
 
 const PAGE_SIZE = 50;
 const learnerLabel=(s:StudentRecord)=>({school:'School Student',competitive:'Competitive Aspirant',higher:'College / University',general:'General Learner'}[s.learner_type||'school']||'Learner');
@@ -646,12 +647,12 @@ export const AdminStudentManagement: React.FC = () => {
             <div className="mt-1 flex flex-wrap gap-1"><span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold">{selectedStudent.school_name}</span><span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold">Registered {dateLabel(selectedStudent.created_at)}</span></div>
           </div>
           <div className="flex shrink-0 gap-1 overflow-x-auto border-b border-blue-200 bg-white px-1">
-            {([{id:'overview',label:'Profile',icon:Users},{id:'tests',label:'Test History',icon:ClipboardList},{id:'learning',label:'Learning Progress',icon:BookOpen}] as const).map(tab => { const Icon = tab.icon; return <button key={tab.id} type="button" onClick={() => { setDetailTab(tab.id); setEditing(false); }} className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-2 py-1.5 text-xs font-bold transition ${detailTab === tab.id ? 'border-sky-800 text-sky-900' : 'border-transparent text-slate-500 hover:text-slate-800'}`}><Icon className="h-4 w-4" />{tab.label}</button>; })}
+            {([{id:'overview',label:'Profile',icon:Users},{id:'enrollments',label:'Enrollments',icon:GraduationCap},{id:'tests',label:'Test History',icon:ClipboardList},{id:'learning',label:'Learning Progress',icon:BookOpen}] as const).map(tab => { const Icon = tab.icon; return <button key={tab.id} type="button" onClick={() => { setDetailTab(tab.id); setEditing(false); }} className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-2 py-1.5 text-xs font-bold transition ${detailTab === tab.id ? 'border-sky-800 text-sky-900' : 'border-transparent text-slate-500 hover:text-slate-800'}`}><Icon className="h-4 w-4" />{tab.label}</button>; })}
           </div>
           <div className="max-h-[62vh] overflow-y-auto p-2">
             {detailError && <div role="alert" className="mb-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4 shrink-0" />{detailError}</div>}
             {detailLoading ? <div className="grid min-h-[220px] place-items-center text-sm text-slate-500"><span><Loader2 className="mx-auto mb-3 h-7 w-7 animate-spin text-sky-700" />विद्यार्थी गतिविधि लोड हो रही है…</span></div>
-              : detailTab === 'overview' ? <div className="space-y-4">
+              : detailTab === 'enrollments' ? <AdminStudentEnrollments studentId={selectedStudent.user_id}/> : detailTab === 'overview' ? <div className="space-y-4">
                 <div className="flex items-center justify-between"><div><h4 className="text-sm font-extrabold text-slate-900">Personal & Academic Details</h4><p className="mt-1 text-xs text-slate-500">मौजूदा Student Profile रिकॉर्ड</p></div><button type="button" onClick={() => { setEditing(value => !value); setDetailError(''); setForm(profileToForm(selectedStudent)); }} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><Pencil className="h-3.5 w-3.5" />{editing ? 'Cancel Edit' : 'Edit Profile'}</button></div>
                 {editing && form ? <div className="grid gap-3 border border-blue-100 bg-white p-2 sm:grid-cols-2">
                   {([{key:'student_name',label:'Student Name'},{key:'roll_no',label:'Roll Number'},{key:'school_name',label:'School Name'},{key:'target_exam',label:'Target Exam'},{key:'course',label:'Course'},{key:'education_board',label:'Board'},{key:'institution_name',label:'Institution'},{key:'learning_interest',label:'Learning Interest'},{key:'country',label:'Country'},{key:'state',label:'State'},{key:'district',label:'District'},{key:'locality_name',label:'Village / City / Locality'},{key:'pin_code',label:'PIN Code'}] as const).map(field => <label key={field.key} className="block"><span className="mb-1.5 block text-[10px] font-bold text-slate-600">{field.label}</span><input value={form[field.key]} onChange={event => updateForm(field.key, event.target.value)} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs outline-none focus:border-sky-500" /></label>)}
