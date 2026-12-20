@@ -116,7 +116,7 @@ try{
  await panel.getByLabel(/I agree to the Terms/).check();
  await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).click();await panel.getByText('Edit Application',{exact:true}).waitFor();
  assert.equal(await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).count(),0);
- assert.equal(writes.at(-1).op,'teacher_v2_submit_with_declaration');assert.equal(writes.at(-1).args.p_expected_revision,2);assert.equal(writes.at(-1).args.p_declaration_version,'teacher-registration-v1');assert.equal(writes.at(-1).args.p_truthful,true);assert.equal(writes.at(-1).args.p_privacy,true);assert.equal(writes.at(-1).args.p_conduct,true);assert.equal(writes.at(-1).args.p_qualifications[0].title,'MA History');
+ assert.equal(writes.at(-1).op,'teacher_v2_submit_with_declaration');assert.equal(writes.at(-1).args.p_expected_revision,2);assert.equal(writes.at(-1).args.p_declaration_version,'KSOL-TEACHER-2026-12-08-v1');assert.equal(writes.at(-1).args.p_truthful,true);assert.equal(writes.at(-1).args.p_privacy,true);assert.equal(writes.at(-1).args.p_conduct,true);assert.equal(writes.at(-1).args.p_qualifications[0].title,'MA History');
  assert.equal(writes.at(-1).args.p_scopes[0].workType,'materials.draft');
  page.once('dialog',dialog=>dialog.accept());await panel.getByText('Edit Application',{exact:true}).click();await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).waitFor();
  active=false;await page.reload();await panel.getByText(/awaiting owner-approved backend activation|Unable to load teacher profile or registration permissions/).waitFor();
