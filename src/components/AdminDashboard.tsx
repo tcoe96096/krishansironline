@@ -42,7 +42,8 @@ const AdminNotificationManagement=lazy(()=>import('./AdminNotificationManagement
 const AdminStudentManagement=lazy(()=>import('./AdminStudentManagement').then(m=>({default:m.AdminStudentManagement})));
 const AdminTeacherDirectoryV2=lazy(()=>import('./AdminTeacherDirectoryV2').then(m=>({default:m.AdminTeacherDirectoryV2})));
 const AdminCloudWorkflowStatus=lazy(()=>import('./AdminCloudWorkflowStatus').then(m=>({default:m.AdminCloudWorkflowStatus})));
-const AdminCurrentAffairsAutomation=lazy(()=>import('./AdminCurrentAffairsAutomation').then(m=>({default:m.AdminCurrentAffairsAutomation})));\nconst AdminAdvertisementManager=lazy(()=>import('./AdvertisementSystem').then(m=>({default:m.AdminAdvertisementManager})));
+const AdminCurrentAffairsAutomation=lazy(()=>import('./AdminCurrentAffairsAutomation').then(m=>({default:m.AdminCurrentAffairsAutomation})));
+const AdminAdvertisementManager=lazy(()=>import('./AdvertisementSystem').then(m=>({default:m.AdminAdvertisementManager})));
 
 type ModuleId =
   | 'overview' | 'website' | 'homepageSlider' | 'visualStudio' | 'academic' | 'materials' | 'tests' | 'students'
@@ -60,7 +61,8 @@ const modules: { id: ModuleId; label: string; labelHi: string; group: string; ic
   { id: 'students', label: 'Pro Student Management', labelHi: 'प्रो विद्यार्थी प्रबंधन', group: 'PEOPLE & REPORTS', icon: Users, description: 'Unified student intelligence: profiles, class insights, test performance, learning progress and admin actions.' },
   { id: 'reports', label: 'Results & Reports', labelHi: 'परिणाम एवं रिपोर्ट', group: 'PEOPLE & REPORTS', icon: BarChart3, description: 'Student, test, result, material, progress and activity reports with export options.' },
   { id: 'staff', label: 'Staff & Permissions', labelHi: 'स्टाफ एवं अनुमतियाँ', group: 'PEOPLE & REPORTS', icon: ShieldCheck, description: 'Super Admin, Academic Admin, Content Manager, Teacher and Viewer roles.' },
-  { id: 'communication', label: 'Communication', labelHi: 'सूचनाएँ एवं संवाद', group: 'OPERATIONS', icon: Megaphone, description: 'Announcements, class-targeted notices and in-site notifications.' },\n  { id: 'advertisements', label: 'Advertisement Manager', labelHi: 'विज्ञापन प्रबंधन', group: 'OPERATIONS', icon: Megaphone, description: 'Manage floating promotions, Reels, posters, schedules and audience targeting.' },
+  { id: 'communication', label: 'Communication', labelHi: 'सूचनाएँ एवं संवाद', group: 'OPERATIONS', icon: Megaphone, description: 'Announcements, class-targeted notices and in-site notifications.' },
+  { id: 'advertisements', label: 'Advertisement Manager', labelHi: 'विज्ञापन प्रबंधन', group: 'OPERATIONS', icon: Megaphone, description: 'Manage floating promotions, Reels, posters, schedules and audience targeting.' },
   { id: 'helpdesk', label: 'Help Desk', labelHi: 'सहायता केंद्र', group: 'OPERATIONS', icon: Headphones, description: 'Student support tickets, replies, priority and resolution status.' },
   { id: 'appRelease', label: 'App Release Control', labelHi: 'ऐप रिलीज नियंत्रण', group: 'SYSTEM & SECURITY', icon: Monitor, description: 'Android and iOS build status, release hold, readiness checklist and owner-authorized publication.' },
   { id: 'settings', label: 'System Settings', labelHi: 'सिस्टम सेटिंग्स', group: 'SYSTEM & SECURITY', icon: Settings, description: 'Website status, maintenance mode, contact and SEO settings.' },
@@ -72,7 +74,8 @@ const modules: { id: ModuleId; label: string; labelHi: string; group: string; ic
 const departments = [
   { id:'academic',label:'Academic Operations',icon:GraduationCap,ids:['academic','materials','tests','reports'] },
   { id:'website',label:'Website & Content',icon:Monitor,ids:['website','homepageSlider','visualStudio'] },
-  { id:'people',label:'People & Support',icon:Users,ids:['students','staff','communication','helpdesk'] },\n  { id:'promotions',label:'Promotions',icon:Megaphone,ids:['advertisements'] },
+  { id:'people',label:'People & Support',icon:Users,ids:['students','staff','communication','helpdesk'] },
+  { id:'promotions',label:'Promotions',icon:Megaphone,ids:['advertisements'] },
   { id:'system',label:'System Operations',icon:Settings,ids:['appRelease','settings','backup','security','health'] },
 ] as const;
 const operationLabels: Record<Exclude<ModuleId,'overview'>,string[]> = {
@@ -82,7 +85,8 @@ const operationLabels: Record<Exclude<ModuleId,'overview'>,string[]> = {
  reports:['Results management','Card Design Studio'],
  students:['Student Directory','Analytics & ranking','Registration controls','Governance & recovery'],
  staff:['Teacher Management','Roles & permissions'],
- communication:['Announcements','In-site notifications'],\n advertisements:['Floating Ads & Promotions','Schedule and audience controls'],
+ communication:['Announcements','In-site notifications'],
+ advertisements:['Floating Ads & Promotions','Schedule and audience controls'],
  helpdesk:['Support requests','Resolution status'],
  website:['Publishing & version history','Current affairs automation'],
  homepageSlider:['Photo & poster upload','Slide management'],
