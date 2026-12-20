@@ -87,3 +87,11 @@ No live database changes, profile rewrites, registration-flow changes, merges or
 - Only authorized admins can review and change enrollment status. Learners cannot activate or edit their own requests through the table policies.
 - The migration is a draft in GitHub only. It has NOT been applied to Supabase.
 - Content access must still re-check the learner lifecycle and active enrollment server-side at read/start time; enrollment status alone is never an access token.
+
+## Student and admin enrollment UI draft (20 Dec 2026)
+
+- Added `src/components/AdminStudentEnrollments.tsx` and integrated an **Enrollments** tab into the Admin Student inspector. Admins can assign a programme and move existing requests among pending, active, paused and archived states. Admin assignment requires a verified signed-in admin identity.
+- Added `src/components/StudentProgrammeSwitcher.tsx` and placed it in the Student Dashboard for approved, active learners. It lists active enrollments and lets the learner request another published programme; learner requests are pending only.
+- These UI components depend on the new enrollment/catalogue migrations being applied in a non-production test environment before runtime validation. No migration has been applied.
+- **Important unfinished security dependency:** test-list filtering and `start_test_attempt` / draft RPC server-side authorization have not yet been extended to catalogue enrollment IDs. Therefore the new UI is only an enrollment request/management surface; it does not yet grant access to course-specific tests or study materials. Do not publish the new catalogue programme content to students until those server-side checks are completed.
+- Pull request #309 remains open and draft. Current GitHub snapshot reports mergeable=false; investigate the branch/base conflict before requesting review. No workflow run result was returned for the latest head commit.
