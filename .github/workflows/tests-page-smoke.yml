@@ -192,6 +192,7 @@ jobs:
                 if (url.pathname === '/auth/v1/user') return send(session.user);
                 if (url.pathname === '/rest/v1/student_profiles') return send(profile);
                 if (url.pathname === '/rest/v1/user_roles') return send(null);
+                if (url.pathname === '/rest/v1/ksol_published_test_summary') return send(fixtures.map(({questions,is_published,...summary})=>summary));
                 if (url.pathname === '/rest/v1/tests') return send(fixtures);
                 if (url.pathname === '/rest/v1/test_attempts') return send(history);
                 if (url.pathname.endsWith('/rpc/read_test_attempt_draft')) return send({answers:draftAnswers,revision:draftRevision,saved_at:null,expires_at:expiry,server_now:new Date().toISOString()});
