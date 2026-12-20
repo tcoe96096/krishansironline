@@ -2,6 +2,370 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2352021",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister condoles the loss of lives due to a mishap in Nagaur, Rajasthan",
+      "hi": "Prime Minister condoles the loss of lives due to a mishap in Nagaur, Rajasthan"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352021",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352021"
+    }
+  },
+  {
+    "id": "pib-2352020",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister extends greetings to citizens on Gita Jayanti",
+      "hi": "Prime Minister extends greetings to citizens on Gita Jayanti"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352020",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352020"
+    }
+  },
+  {
+    "id": "pib-2352019",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "INDIAN AIR FORCE TO INDUCT INDIGENOUS HTT-40 (ANKUR) BASIC TRAINER AT AIR FORCE STATION TAMBARAM",
+      "hi": "INDIAN AIR FORCE TO INDUCT INDIGENOUS HTT-40 (ANKUR) BASIC TRAINER AT AIR FORCE STATION TAMBARAM"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352019",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352019"
+    }
+  },
+  {
+    "id": "pib-2352018",
+    "date": "2026-12-20",
+    "category": "International",
+    "title": {
+      "en": "Raksha Mantri to hold bilateral talks with his Egyptian counterpart in New Delhi",
+      "hi": "Raksha Mantri to hold bilateral talks with his Egyptian counterpart in New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352018",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352018"
+    }
+  },
+  {
+    "id": "air-en-ffa1d61622fe882c88f7e978",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Union Coal and Mines Minister G Kishan Reddy chairs review meeting on rescue operations in Chinakuri Mine",
+      "hi": "Union Coal and Mines Minister G Kishan Reddy chairs review meeting on rescue operations in Chinakuri Mine"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Coal and Mines Minister G Kishan Reddy chaired a review meeting in Asansol yesterday to take stock of the ongoing rescue and recovery operations…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-coal-and-mines-minister-g-kishan-reddy-chairs-review-meeting-on-rescue-operations-in-chinakuri-mine/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-coal-and-mines-minister-g-kishan-reddy-chairs-review-meeting-on-rescue-operations-in-chinakuri-mine/"
+    }
+  },
+  {
+    "id": "air-en-f9a50815b26a25ad33819897",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "BSF rejects Pakistan’s claims over border firing in Punjab",
+      "hi": "BSF rejects Pakistan’s claims over border firing in Punjab"
+    },
+    "summary": {
+      "en": "Official source excerpt: Border Security Force (BSF) has rejected Pakistan’s claims over border firing in Punjab, saying that these are factually incorrect and devoid of truth.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bsf-rejects-pakistans-claims-over-border-firing-in-punjab/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bsf-rejects-pakistans-claims-over-border-firing-in-punjab/"
+    }
+  },
+  {
+    "id": "air-en-f937fb92a8a2a3daf67a8d49",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "IMD issues red alert for severe cold wave conditions in UP and Himachal Pradesh today",
+      "hi": "IMD issues red alert for severe cold wave conditions in UP and Himachal Pradesh today"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Uttar Pradesh, the India Meteorological Department has issued red and orange alerts for several districts with a warning of very dense fog and severe…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-issues-red-alert-for-severe-cold-wave-conditions-in-up-and-himachal-pradesh-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-issues-red-alert-for-severe-cold-wave-conditions-in-up-and-himachal-pradesh-today/"
+    }
+  },
+  {
+    "id": "air-en-eaebe69ece266dc48b056e8f",
+    "date": "2026-12-20",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Govt convenes All Party Meeting today ahead of Winter Session of Parliament",
+      "hi": "Govt convenes All Party Meeting today ahead of Winter Session of Parliament"
+    },
+    "summary": {
+      "en": "Official source excerpt: The government has convened an All Party Meeting today ahead of the Winter session of Parliament, which will commence tomorrow.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-convenes-all-party-meeting-today-ahead-of-winter-session-of-parliament-beginning-tomorrow/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-convenes-all-party-meeting-today-ahead-of-winter-session-of-parliament-beginning-tomorrow/"
+    }
+  },
+  {
+    "id": "air-en-e2cbdeacf4600c064b11c513",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Israel: Over 20 people arrested and 29 police officers injured in violent protests in Tel Aviv",
+      "hi": "Israel: Over 20 people arrested and 29 police officers injured in violent protests in Tel Aviv"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Israel, more than 20 people have been arrested and 29 police officers injured in violent protests in Tel Aviv.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/israel-over-20-people-arrested-and-29-police-officers-injured-in-violent-protests-in-tel-aviv/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/israel-over-20-people-arrested-and-29-police-officers-injured-in-violent-protests-in-tel-aviv/"
+    }
+  },
+  {
+    "id": "air-en-ab183e10492f89e9967e8817",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Resolution on social and economic reforms was adopted at BJP’s National Executive meeting: Ashwini Vaishnaw",
+      "hi": "Resolution on social and economic reforms was adopted at BJP’s National Executive meeting: Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Official source excerpt: BJP leader and Information and Broadcasting Minister Ashwini Vaishnaw said a resolution on social and economic reforms was adopted at the BJP’s National Executive meeting…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/resolution-on-social-and-economic-reforms-was-adopted-at-bjps-national-executive-meeting-ashwini-vaishnaw/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/resolution-on-social-and-economic-reforms-was-adopted-at-bjps-national-executive-meeting-ashwini-vaishnaw/"
+    }
+  },
+  {
+    "id": "air-en-a177706413183e9a27db94e8",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "PM Modi to address concluding session of BJP’s National Executive meeting in New Delhi today",
+      "hi": "PM Modi to address concluding session of BJP’s National Executive meeting in New Delhi today"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi will today address the concluding session of BJP’s National Executive meeting at the campus of Guru Gobind Singh Indraprastha University in…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-narendra-modi-to-address-concluding-session-of-bjps-national-executive-meeting-in-new-delhi-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-narendra-modi-to-address-concluding-session-of-bjps-national-executive-meeting-in-new-delhi-today/"
+    }
+  },
+  {
+    "id": "air-en-997b943e6bee52154dadac64",
+    "date": "2026-12-20",
+    "category": "International",
+    "title": {
+      "en": "US blacklists 51 companies and individuals over national security and foreign policy interests",
+      "hi": "US blacklists 51 companies and individuals over national security and foreign policy interests"
+    },
+    "summary": {
+      "en": "Official source excerpt: The United States has blacklisted 51 companies and individuals, most of them linked to the AI chips, semiconductor and cloud computing industries, citing concerns over…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-blacklists-51-companies-and-individuals-over-national-security-and-foreign-policy-interests/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-blacklists-51-companies-and-individuals-over-national-security-and-foreign-policy-interests/"
+    }
+  },
+  {
+    "id": "air-en-63daca2df3d1b0d6ba5d7f41",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "France: Police arrests 662 people over anti-government protests",
+      "hi": "France: Police arrests 662 people over anti-government protests"
+    },
+    "summary": {
+      "en": "Official source excerpt: In France, police have arrested 662 people as anti-government protests over the rising cost of living swept across several cities, ahead of Christmas.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/france-police-arrest-662-people-over-anti-government-protests/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/france-police-arrest-662-people-over-anti-government-protests/"
+    }
+  },
+  {
+    "id": "air-en-63183cf1aeddd053bce896ba",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "India defeat South Africa in 2nd ODI to take unassailable 2-0 lead in 3-match series",
+      "hi": "India defeat South Africa in 2nd ODI to take unassailable 2-0 lead in 3-match series"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Women’s Cricket, India defeated South Africa by 130 runs in the second ODI to take an unassailable 2-0 lead in the three-match series at…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-defeat-south-africa-in-2nd-odi-to-take-unassailable-2-0-lead-in-3-match-series/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-defeat-south-africa-in-2nd-odi-to-take-unassailable-2-0-lead-in-3-match-series/"
+    }
+  },
+  {
     "id": "rbi-en-0a0160d8b6c7f28e97c6c13c",
     "date": "2026-12-19",
     "category": "Economy",
