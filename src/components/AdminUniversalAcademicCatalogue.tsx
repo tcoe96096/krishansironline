@@ -30,9 +30,9 @@ export function AdminUniversalAcademicCatalogue(){
    ]);
    const failure=[a,b,c,d].find(x=>x.error);if(failure?.error)throw failure.error;
    setCategories((a.data||[]) as Category[]);setPrograms((b.data||[]) as Program[]);setSubjects((c.data||[]) as Subject[]);setChapters((d.data||[]) as Chapter[]);
-   if(!categoryId&&a.data?.[0])setCategoryId(a.data[0].id);
-   if(!programId&&b.data?.[0])setProgramId(b.data[0].id);
-   if(!subjectId&&c.data?.[0])setSubjectId(c.data[0].id);
+   if(a.data?.[0])setCategoryId(v=>v||a.data![0].id);
+   if(b.data?.[0])setProgramId(v=>v||b.data![0].id);
+   if(c.data?.[0])setSubjectId(v=>v||c.data![0].id);
   }catch(e){setError(e instanceof Error?e.message:'Catalogue unavailable. Check whether the approved database migration has been applied.');}
   finally{setLoading(false);}
  },[]);
