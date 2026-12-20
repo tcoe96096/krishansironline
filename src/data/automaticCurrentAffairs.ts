@@ -2,6 +2,370 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2352141",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने सशस्त्र सीमा बल के स्थापना दिवस पर जवानों को शुभकामनाएँ दीं",
+      "hi": "प्रधानमंत्री ने सशस्त्र सीमा बल के स्थापना दिवस पर जवानों को शुभकामनाएँ दीं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352141",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352141"
+    }
+  },
+  {
+    "id": "pib-2352139",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "भारतीय वन सेवा संघ की केंद्रीय इकाई की वार्षिक आम सभा की बैठक नई दिल्ली में आयोजित",
+      "hi": "भारतीय वन सेवा संघ की केंद्रीय इकाई की वार्षिक आम सभा की बैठक नई दिल्ली में आयोजित"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352139",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352139"
+    }
+  },
+  {
+    "id": "pib-2352138",
+    "date": "2026-12-20",
+    "category": "Environment",
+    "title": {
+      "en": "NZP Organises 26th Sunday Bird Walk to Promote Wildlife Conservation Awareness and Nature Education;",
+      "hi": "NZP Organises 26th Sunday Bird Walk to Promote Wildlife Conservation Awareness and Nature Education;"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352138",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352138"
+    }
+  },
+  {
+    "id": "pib-2352122",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "10वां ‘सिद्ध दिवस’ कल चेन्नई में ‘सिद्ध फॉर वन हेल्थ’ थीम के साथ मनाया जाएगा",
+      "hi": "10वां ‘सिद्ध दिवस’ कल चेन्नई में ‘सिद्ध फॉर वन हेल्थ’ थीम के साथ मनाया जाएगा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352122",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352122"
+    }
+  },
+  {
+    "id": "pib-2352120",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister extends greetings to Sashastra Seema Bal personnel on their Raising Day",
+      "hi": "Prime Minister extends greetings to Sashastra Seema Bal personnel on their Raising Day"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352120",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352120"
+    }
+  },
+  {
+    "id": "pib-2352119",
+    "date": "2026-12-20",
+    "category": "Environment",
+    "title": {
+      "en": "Annual General Body Meeting of Indian Forest Service Association – Central Unit Held in New Delhi",
+      "hi": "Annual General Body Meeting of Indian Forest Service Association – Central Unit Held in New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352119",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352119"
+    }
+  },
+  {
+    "id": "pib-2352116",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "Union Health Secretary Smt. Punya Salila Srivastava visits NDDTC, AIIMS New Delhi, reviews initiatives to strengthen addiction treatment services across the country",
+      "hi": "Union Health Secretary Smt. Punya Salila Srivastava visits NDDTC, AIIMS New Delhi, reviews initiatives to strengthen addiction treatment services across the country"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352116",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352116"
+    }
+  },
+  {
+    "id": "pib-2352110",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "10th Siddha Day to Be Celebrated in Chennai Tomorrow with ‘Siddha for One Health’ Theme",
+      "hi": "10th Siddha Day to Be Celebrated in Chennai Tomorrow with ‘Siddha for One Health’ Theme"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352110",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352110"
+    }
+  },
+  {
+    "id": "pib-2352109",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "भारत 'विश्व की फार्मेसी' से 'ग्लोबल फार्मा पावरहाउस' बनने की ओर अग्रसर; फार्मास्युटिकल उद्योग को अगली पीढ़ी के स्वास्थ्य नवाचारों में भागीदार बनना होगा: डॉ. जितेंद्र सिंह",
+      "hi": "भारत 'विश्व की फार्मेसी' से 'ग्लोबल फार्मा पावरहाउस' बनने की ओर अग्रसर; फार्मास्युटिकल उद्योग को अगली पीढ़ी के स्वास्थ्य नवाचारों में भागीदार बनना होगा: डॉ. जितेंद्र सिंह"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352109",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352109"
+    }
+  },
+  {
+    "id": "pib-2352108",
+    "date": "2026-12-20",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "आज, 20 दिसंबर 2026 को संसद में सभी राजनीतिक दलों के नेताओं के साथ बैठक हुई",
+      "hi": "आज, 20 दिसंबर 2026 को संसद में सभी राजनीतिक दलों के नेताओं के साथ बैठक हुई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352108",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352108"
+    }
+  },
+  {
+    "id": "pib-2352096",
+    "date": "2026-12-20",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Meeting with Leaders of All Political Parties in Parliament held today, the 20th December 2026",
+      "hi": "Meeting with Leaders of All Political Parties in Parliament held today, the 20th December 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352096",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352096"
+    }
+  },
+  {
+    "id": "pib-2352088",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "India Moving from ‘Pharmacy of World’ to ‘Global Pharma Powerhouse’ ; Pharmaceutical Industry Must Partner in Next-Generation Healthcare Innovations: Dr. Jitendra Singh",
+      "hi": "India Moving from ‘Pharmacy of World’ to ‘Global Pharma Powerhouse’ ; Pharmaceutical Industry Must Partner in Next-Generation Healthcare Innovations: Dr. Jitendra Singh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352088",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352088"
+    }
+  },
+  {
+    "id": "pib-2352085",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय जैव विविधता प्राधिकरण ने जैव विविधता संरक्षण और सामुदायिक कल्याण के लिए पहुँच और लाभ साझाकरण व्यवस्था के तहत 13.97 करोड़ रुपये वितरित किए",
+      "hi": "राष्ट्रीय जैव विविधता प्राधिकरण ने जैव विविधता संरक्षण और सामुदायिक कल्याण के लिए पहुँच और लाभ साझाकरण व्यवस्था के तहत 13.97 करोड़ रुपये वितरित किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352085",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352085"
+    }
+  },
+  {
+    "id": "pib-2352083",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "एक हज़ार यूएलबी तक कवरेज का विस्तार करने और संगोष्ठी से प्राप्त सीख के आधार पर शहरी भूमि प्रशासन को मजबूत बनाने पर ध्यान केंद्रित करते हुए नक्शा पर राष्ट्रीय संगोष्ठी संपन्न",
+      "hi": "एक हज़ार यूएलबी तक कवरेज का विस्तार करने और संगोष्ठी से प्राप्त सीख के आधार पर शहरी भूमि प्रशासन को मजबूत बनाने पर ध्यान केंद्रित करते हुए नक्शा पर राष्ट्रीय संगोष्ठी संपन्न"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352083",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352083"
+    }
+  },
+  {
     "id": "pib-2352047",
     "date": "2026-12-20",
     "category": "Environment",
