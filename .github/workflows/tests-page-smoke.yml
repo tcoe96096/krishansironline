@@ -124,7 +124,7 @@ jobs:
               assert.equal(await classFilter.inputValue(),'all');
               assert.equal(await scope.getByRole('heading',{name:/^Fixture test /}).count(),12);
               await scope.getByRole('button',{name:'Next',exact:true}).click();
-              await scope.getByRole('heading',{name:'Fixture test 13',exact:true}).waitFor();
+              await scope.getByRole('heading',{name:'Fixture test 8',exact:true}).waitFor();
               await classFilter.selectOption('10');
               await scope.getByText('1 tests',{exact:true}).waitFor();
               await scope.getByRole('combobox',{name:'Filter by subject'}).selectOption('Geography');
