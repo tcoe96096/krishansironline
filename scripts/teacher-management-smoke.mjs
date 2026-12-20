@@ -111,6 +111,9 @@ try{
   assert.equal(await upload.isDisabled(),false);
  }
 
+ await panel.getByLabel(/I confirm my information and documents are accurate/).check();
+ await panel.getByLabel(/I consent to processing my application/).check();
+ await panel.getByLabel(/I agree to the Terms/).check();
  await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).click();await panel.getByRole('button',{name:'Withdraw to edit'}).waitFor();
  assert.equal(await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).count(),0);
  assert.equal(writes.at(-1).args.p_expected_revision,2);assert.equal(writes.at(-1).args.p_submit,true);assert.equal(writes.at(-1).args.p_qualifications[0].title,'MA History');
