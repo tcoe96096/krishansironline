@@ -13,7 +13,8 @@ test('existing KSOL website owns Teacher Registration, Login and Dashboard route
 
 test('header navigates within the same site without old broken Teacher Demo links',()=>{
  const header=read('src/components/Header.tsx');
- assert.match(header,/const facultyEntry=import\.meta\.env\.BASE_URL\+\(user\?'teacher-dashboard\/':'teacher-login\/'\)/);\n assert.match(header,/href=\{facultyEntry\}/);
+ assert.match(header,/const facultyEntry=import\.meta\.env\.BASE_URL\+\(user\?'teacher-dashboard\/':'teacher-login\/'\)/);
+ assert.match(header,/href=\{facultyEntry\}/);
  assert.match(header,/en\?'Teacher':'शिक्षक'/,'Desktop Teacher navigation must remain available');
  assert.match(header,/en\?'Teacher Portal':'शिक्षक पोर्टल'/,'Mobile Teacher navigation must remain available');
  assert.doesNotMatch(header,/teacher-v2-preview\/|Teacher Demo/);
@@ -32,8 +33,10 @@ test('Admin Staff and Permissions mounts server-verified Teacher directory',()=>
 test('Teacher Site auth and registration remain fail-closed until beta activation',()=>{
  const portal=read('src/components/TeacherSiteWorkspace.tsx');
  assert.match(portal,/teacherBetaEnabled/);
- assert.match(portal,/const active=teacherBetaEnabled/);\n assert.match(portal,/:!active\?<p role="status"/);
- assert.match(portal,/active&&!loading&&user&&!registering&&!verifyRoute\)return <TeacherFacultyERP/);\n assert.match(portal,/registrationForm&&user\)return[\s\S]*<TeacherManagementV2/);
+ assert.match(portal,/const active=teacherBetaEnabled/);
+ assert.match(portal,/:!active\?<p role="status"/);
+ assert.match(portal,/active&&!loading&&user&&!registering&&!verifyRoute\)return <TeacherFacultyERP/);
+ assert.match(portal,/registrationForm&&user\)return[\s\S]*<TeacherManagementV2/);
  assert.match(portal,/active&&!loading&&user\?<div className="space-y-[45]"><TeacherDashboardData/);
  assert.match(portal,/signInWithOAuth/);
  assert.match(portal,/teacherCallback\(target\)/);
