@@ -75,3 +75,20 @@ test('Catalogue IDs are connected to tests, question banks, presentations, video
   assert.match(video,/AdminCataloguePicker/);
   assert.match(series,/AdminCataloguePicker/);
 });
+
+test('Student programme selection scopes study materials, mock series and published test summaries',()=>{
+  const learner=read('src/components/StudentProgrammeSwitcher.tsx');
+  const dashboard=read('src/components/StudentDashboard.tsx');
+  const library=read('src/components/PresentationLibrary.tsx');
+  const mock=read('src/components/StudentMockTestSeries.tsx');
+  const service=read('src/services/testService.ts');
+  const access=migration('20261220190000_student_catalogue_test_access.sql');
+  assert.match(learner,/selectedProgrammeId/);
+  assert.match(learner,/onSelectProgramme/);
+  assert.match(dashboard,/catalogue_program_id===selectedProgrammeId/);
+  assert.match(dashboard,/catalogueProgramId=\{selectedProgrammeId/);
+  assert.match(library,/items\.filter\(p=>p\.catalogue_program_id===catalogueProgramId\)/);
+  assert.match(mock,/eq\('catalogue_program_id',catalogueProgramId\)/);
+  assert.match(service,/catalogue_program_id,catalogue_subject_id,catalogue_chapter_id/);
+  assert.match(access,/catalogue_program_id,\s*catalogue_subject_id,\s*catalogue_chapter_id/);
+});
