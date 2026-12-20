@@ -13,7 +13,7 @@ export const StudentMockTestSeries:React.FC<{classLevel?:string;catalogueProgram
  const scopeKey= catalogueProgramId ? `programme:${catalogueProgramId}` : `class:${classLevel||''}`;
  const load=useCallback(async()=>{
   const current=++requestId.current;
-  if(!classLevel){setRows([]);setAttempts([]);setTests([]);setError('');setLoading(false);return;}
+  if(!classLevel&&!catalogueProgramId){setRows([]);setAttempts([]);setTests([]);setError('');setLoadedScope(undefined);setLoading(false);return;}
   setLoading(true);setError('');setLoadedScope(undefined);setRows([]);setAttempts([]);setTests([]);
   try{
    let seriesQuery=requireSupabase().from('mock_test_series').select('id,catalogue_program_id,title,description,class_level,subject,test_ids,updated_at').eq('is_published',true).order('updated_at',{ascending:false});
@@ -37,13 +37,13 @@ export const StudentMockTestSeries:React.FC<{classLevel?:string;catalogueProgram
  },[classLevel,catalogueProgramId]);
  useEffect(()=>{void load();return()=>{requestId.current++;};},[load]);
  // Hide previous-class rows synchronously during render, before the class-change effect runs.
- const classPending=Boolean(classLevel)&&loadedScope!==scopeKey;
+ const classPending=Boolean(classLevel||catalogueProgramId)&&loadedScope!==scopeKey;
  const visibleRows=!classPending?rows.filter(series=>catalogueProgramId?series.catalogue_program_id===catalogueProgramId:series.class_level===classLevel):[];
  return <section aria-busy={loading||classPending} className="space-y-3 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white p-4 shadow-sm sm:p-5"><div className="flex items-center justify-between gap-2"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-100 text-indigo-800"><Layers3 className="h-5 w-5"/></span><div><p className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-700">PRACTICE PATHWAYS</p><h3 className="text-sm font-extrabold text-slate-900">Mock Test Series</h3><p className="text-[10px] text-slate-500">आपके चुने हुए प्रोग्राम/कक्षा के लिए अभ्यास श्रृंखलाएँ</p></div></div><button type="button" onClick={()=>void load()} disabled={loading} aria-label="Mock Test Series फिर लोड करें" title="Refresh Mock Test Series" className="rounded-lg border border-slate-200 bg-white p-2"><RefreshCw className="h-4 w-4"/></button></div>
  {!classPending&&error&&<p role="alert" className="rounded-lg bg-rose-50 p-2 text-xs text-rose-700">{error}</p>}
- {loading||classPending?<p role="status" aria-live="polite" className="sr-only">Series लोड हो रही हैं… / Loading series…</p>:error?<p className="rounded-xl border border-rose-100 bg-white p-4 text-xs text-slate-600">सूची उपलब्ध नहीं है। Refresh से दोबारा प्रयास करें। / List unavailable. Use Refresh to retry.</p>:!classLevel?<p className="rounded-xl border border-dashed border-indigo-200 bg-white p-4 text-xs text-slate-500">Mock Test Series देखने के लिए पहले अपनी कक्षा चुनें। / Select your class to view series.</p>:visibleRows.length===0?<p className="rounded-xl border border-dashed border-indigo-200 bg-white p-4 text-xs text-slate-500">अभी चुने हुए प्रोग्राम/कक्षा के लिए कोई Mock Test Series प्रकाशित नहीं हुई है। / No series published for this programme or class yet.</p>:<div className="grid gap-3 md:grid-cols-2">{visibleRows.map(s=>{
+ {loading||classPending?<p role="status" aria-live="polite" className="sr-only">Series लोड हो रही हैं… / Loading series…</p>:error?<p className="rounded-xl border border-rose-100 bg-white p-4 text-xs text-slate-600">सूची उपलब्ध नहीं है। Refresh से दोबारा प्रयास करें। / List unavailable. Use Refresh to retry.</p>:!classLevel&&!catalogueProgramId?<p className="rounded-xl border border-dashed border-indigo-200 bg-white p-4 text-xs text-slate-500">Mock Test Series देखने के लिए पहले अपनी कक्षा चुनें। / Select your class to view series.</p>:visibleRows.length===0?<p className="rounded-xl border border-dashed border-indigo-200 bg-white p-4 text-xs text-slate-500">अभी चुने हुए प्रोग्राम/कक्षा के लिए कोई Mock Test Series प्रकाशित नहीं हुई है। / No series published for this programme or class yet.</p>:<div className="grid gap-3 md:grid-cols-2">{visibleRows.map(s=>{
  // Fail closed if a malformed catalogue response includes another class or an invalid test ID.
- const testById=new Map(tests.filter(test=>test&&(catalogueProgramId||test.class_level===classLevel)&&typeof test.id==='string'&&test.id.trim()!=='').map(test=>[test.id,test]));
+ const testById=new Map(tests.filter(test=>test&&(catalogueProgramId?test.catalogue_program_id===catalogueProgramId:test.class_level===classLevel)&&typeof test.id==='string'&&test.id.trim()!=='').map(test=>[test.id,test]));
  // Treat malformed or legacy series payloads as empty rather than crashing the student dashboard.
  const uniqueSeriesIds=[...new Set((Array.isArray(s.test_ids)?s.test_ids:[]).filter((id):id is string=>typeof id==='string').map(id=>id.trim()).filter(Boolean))];
  const availableIds=uniqueSeriesIds.filter(id=>testById.has(id));
