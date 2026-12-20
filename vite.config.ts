@@ -50,7 +50,7 @@ const generateSeoPages = () => ({
     }
     // Build the sitemap from the same registry used to generate canonical pages.
     // Include only indexable, real public routes, not redirects or account pages.
-    const urls = ['https://krishansir.online/', ...publicSeoPages.map(page => `https://krishansir.online/${page.slug}/`), 'https://krishansir.online/competitive-exams/htet/', 'https://krishansir.online/competitive-exams/ctet/'];
+    const urls = ['https://krishansir.online/', ...publicSeoPages.map(page => `https://krishansir.online/${page.slug}/`), 'https://krishansir.online/competitive-exams/htet/', 'https://krishansir.online/competitive-exams/ctet/', 'https://krishansir.online/competitive-exams/haryana-gk/'];
     const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...new Set(urls)].map(url => '  <url><loc>'+escapeHtml(url)+'</loc></url>').join('\n') + '\n</urlset>\n';
     writeFileSync(path.resolve(__dirname, 'dist/sitemap.xml'), sitemap);
     // Preserve shared legacy URLs without publishing standalone duplicate pages.
