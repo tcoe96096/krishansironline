@@ -31,7 +31,8 @@ try{
  await page.goto(base+'/teacher-login/');
  await page.getByRole('button',{name:'Continue with Google',exact:true}).waitFor();
  await page.goto(base+'/teacher-registration/');
- await page.getByRole('button',{name:'Login to register',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'Join Our Faculty',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Continue with Google',exact:true}).waitFor();
  await page.goto(base+'/teacher-dashboard/');
  await page.getByRole('region',{name:'Teacher dashboard page'}).getByRole('button',{name:'Teacher Login',exact:true}).waitFor();
  assert.equal(calls.filter(x=>x==='teacher_v2_snapshot').length,0);
