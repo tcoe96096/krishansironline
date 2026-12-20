@@ -114,11 +114,11 @@ try{
  await panel.getByLabel(/I confirm my information and documents are accurate/).check();
  await panel.getByLabel(/I consent to processing my application/).check();
  await panel.getByLabel(/I agree to the Terms/).check();
- await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).click();await panel.getByRole('button',{name:'Edit Application'}).waitFor();
+ await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).click();await panel.getByText('Edit Application',{exact:true}).waitFor();
  assert.equal(await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).count(),0);
  assert.equal(writes.at(-1).args.p_expected_revision,2);assert.equal(writes.at(-1).args.p_submit,true);assert.equal(writes.at(-1).args.p_qualifications[0].title,'MA History');
  assert.equal(writes.at(-1).args.p_scopes[0].workType,'materials.draft');
- await panel.getByRole('button',{name:'Edit Application'}).click();await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).waitFor();
+ page.once('dialog',dialog=>dialog.accept());await panel.getByText('Edit Application',{exact:true}).click();await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).waitFor();
  active=false;await page.reload();await panel.getByText(/awaiting owner-approved backend activation|Unable to load teacher profile or registration permissions/).waitFor();
  assert.equal(await panel.getByRole('button',{name:'Submit for Admin Review',exact:true}).count(),0);
  assert.equal(await panel.locator('input[type=file]').count(),0);
