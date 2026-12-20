@@ -79,7 +79,14 @@ create policy academic_catalogue_categories_public_read on public.academic_catal
  for select to anon, authenticated using (status = 'published' or (select public.is_admin()));
 drop policy if exists academic_catalogue_categories_admin_write on public.academic_catalogue_categories;
 create policy academic_catalogue_categories_admin_write on public.academic_catalogue_categories
- for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+ for all to authenticated
+ using ((select public.is_admin()) and status <> 'published')
+ with check ((select public.is_admin()) and status <> 'published');
+drop policy if exists academic_catalogue_categories_super_admin_publish on public.academic_catalogue_categories;
+create policy academic_catalogue_categories_super_admin_publish on public.academic_catalogue_categories
+ for all to authenticated
+ using ((select public.is_super_admin()))
+ with check ((select public.is_super_admin()));
 
 drop policy if exists academic_catalogue_programs_public_read on public.academic_catalogue_programs;
 create policy academic_catalogue_programs_public_read on public.academic_catalogue_programs
@@ -88,7 +95,14 @@ create policy academic_catalogue_programs_public_read on public.academic_catalog
  );
 drop policy if exists academic_catalogue_programs_admin_write on public.academic_catalogue_programs;
 create policy academic_catalogue_programs_admin_write on public.academic_catalogue_programs
- for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+ for all to authenticated
+ using ((select public.is_admin()) and status <> 'published')
+ with check ((select public.is_admin()) and status <> 'published');
+drop policy if exists academic_catalogue_programs_super_admin_publish on public.academic_catalogue_programs;
+create policy academic_catalogue_programs_super_admin_publish on public.academic_catalogue_programs
+ for all to authenticated
+ using ((select public.is_super_admin()))
+ with check ((select public.is_super_admin()));
 
 drop policy if exists academic_catalogue_subjects_public_read on public.academic_catalogue_subjects;
 create policy academic_catalogue_subjects_public_read on public.academic_catalogue_subjects
@@ -97,7 +111,14 @@ create policy academic_catalogue_subjects_public_read on public.academic_catalog
  );
 drop policy if exists academic_catalogue_subjects_admin_write on public.academic_catalogue_subjects;
 create policy academic_catalogue_subjects_admin_write on public.academic_catalogue_subjects
- for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+ for all to authenticated
+ using ((select public.is_admin()) and status <> 'published')
+ with check ((select public.is_admin()) and status <> 'published');
+drop policy if exists academic_catalogue_subjects_super_admin_publish on public.academic_catalogue_subjects;
+create policy academic_catalogue_subjects_super_admin_publish on public.academic_catalogue_subjects
+ for all to authenticated
+ using ((select public.is_super_admin()))
+ with check ((select public.is_super_admin()));
 
 drop policy if exists academic_catalogue_chapters_public_read on public.academic_catalogue_chapters;
 create policy academic_catalogue_chapters_public_read on public.academic_catalogue_chapters
@@ -106,9 +127,20 @@ create policy academic_catalogue_chapters_public_read on public.academic_catalog
  );
 drop policy if exists academic_catalogue_chapters_admin_write on public.academic_catalogue_chapters;
 create policy academic_catalogue_chapters_admin_write on public.academic_catalogue_chapters
- for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+ for all to authenticated
+ using ((select public.is_admin()) and status <> 'published')
+ with check ((select public.is_admin()) and status <> 'published');
+drop policy if exists academic_catalogue_chapters_super_admin_publish on public.academic_catalogue_chapters;
+create policy academic_catalogue_chapters_super_admin_publish on public.academic_catalogue_chapters
+ for all to authenticated
+ using ((select public.is_super_admin()))
+ with check ((select public.is_super_admin()));
 
 comment on table public.academic_catalogue_categories is 'Universal bilingual catalogue categories: school, competitive exams, higher education, professional and custom learning.';
 comment on table public.academic_catalogue_programs is 'Classes, courses, degrees, exams and training programmes; independent of legacy class_level.';
 comment on table public.academic_catalogue_subjects is 'Subjects belonging to any catalogue programme.';
 comment on table public.academic_catalogue_chapters is 'Chapters, units or topics belonging to any catalogue subject.';
+
+-- Publication is reserved for Super Admin. Other admins may maintain only
+-- non-public drafts and archives. Records are archived, not deleted, to
+-- preserve stable references from learning content and historical attempts.
