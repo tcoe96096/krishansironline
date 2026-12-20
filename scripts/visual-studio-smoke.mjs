@@ -51,9 +51,22 @@ try {
   await studio.getByRole('button', { name: 'Launch Full Screen Editor' }).click();
   await toolbar.getByRole('button',{name:'Bulk Design',exact:true}).click();
   const bulk=page.getByTestId('studio-bulk-design');
-  const bulkFrame=workspace.frameLocator('iframe');
+  const iframeHandle=await workspace.locator('iframe').elementHandle();
+  assert.ok(iframeHandle,'Studio preview iframe must exist');
+  const previewFrame=await iframeHandle.contentFrame();
+  assert.ok(previewFrame,'Studio preview iframe must expose a browser frame');
+  await previewFrame.waitForLoadState('domcontentloaded',{timeout:30000});
+  await previewFrame.locator('body').waitFor({state:'visible',timeout:15000});
+  console.log('Studio preview diagnostics:',JSON.stringify({
+    url:previewFrame.url(),
+    title:await previewFrame.title(),
+    page:await previewFrame.locator('[data-ksol-page]').first().getAttribute('data-ksol-page').catch(()=>null),
+    body:(await previewFrame.locator('body').innerText().catch(()=>'' )).slice(0,500),
+    navCount:await previewFrame.locator('nav[aria-label="Main navigation"]').count()
+  }));
+  const bulkFrame=page.getByTestId('studio-editor-workspace').frameLocator('iframe');
   const nav=bulkFrame.locator('nav[aria-label="Main navigation"]');
-  await nav.waitFor({state:'visible'});
+  await nav.waitFor({state:'visible',timeout:30000});
   const originalNav=await nav.evaluate(node=>getComputedStyle(node).backgroundColor);
   await bulk.locator('input[aria-label="Bulk backgroundColor"]').fill('#14532d');
   assert.equal(await nav.evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(20, 83, 45)');
