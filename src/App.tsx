@@ -965,8 +965,8 @@ const MainApp: React.FC = () => {
       {activePage === 'home' && !publishedCustomPage && !isAuthOpen && !isSearchOpen && !requiresStudentGoogleVerification && <FloatingSocialRail en={language==='en'} />}
 
       {activePage === 'home' && <FloatingAdvertisement placement="home" />}
-      {activePage === 'studentDashboard' && user && profile && <FloatingAdvertisement placement="dashboard" />}
-      {activePage === 'materials' && <FloatingAdvertisement placement="materials" />}
+      {activePage === 'studentDashboard' && user && profile && <FloatingAdvertisement placement="dashboard" classLevel={profile?.class_level ? String(profile.class_level) : undefined} />}
+      {activePage === 'materials' && <FloatingAdvertisement placement="materials" classLevel={String(selectedClassForMaterials)} />}
 
       {/* Main Dedicated Page Routing */}
       <main className={'flex-1 '+(activePage!=='home'&&activePage!=='admin'&&activePage!=='adminPreview'&&!publishedCustomPage?'ksol-page-theme':'')} data-ksol-page={activePage}>
