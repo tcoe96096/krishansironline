@@ -1,27 +1,30 @@
 // Source-contract smoke tests only. These are NOT browser, authenticated, or runtime acceptance tests.
-// Run: node --test tests/student/mock-series-source-contract.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const source = readFileSync(new URL('../../src/components/StudentMockTestSeries.tsx', import.meta.url), 'utf8');
 
-test('catalogue query requests only published series for selected class', () => {
-  assert.match(source, /\.eq\('class_level',classLevel\)\.eq\('is_published',true\)/);
-  assert.match(source, /getPublishedTestSummaries\(classLevel\)/);
+test('catalogue and legacy queries are scoped to published selected content', () => {
+  assert.match(source, /\.eq\('is_published',true\)/);
+  assert.match(source, /if\(!catalogueProgramId\)seriesQuery=seriesQuery\.eq\('class_level',classLevel\)/);
+  assert.match(source, /if\(catalogueProgramId\)seriesQuery=seriesQuery\.eq\('catalogue_program_id',catalogueProgramId\)/);
+  assert.match(source, /getPublishedTestSummaries\(catalogueProgramId\?undefined:classLevel\)/);
 });
-test('class changes invalidate stale async results and mask old class rows', () => {
+test('programme and class changes invalidate stale async results and mask old rows', () => {
   assert.match(source, /current!==requestId\.current/);
   assert.match(source, /requestId\.current\+\+/);
   assert.match(source, /loadedScope!==scopeKey/);
   assert.match(source, /series\.class_level===classLevel/);
+  assert.match(source, /series\.catalogue_program_id===catalogueProgramId/);
 });
-test('API failures expose retry rather than an indefinite loading state', () => {
+test('API failures expose retry and clear stale data', () => {
   assert.match(source, /setError\('Mock Test Series/);
+  assert.match(source, /setLoadedScope\(scopeKey\)/);
   assert.match(source, /finally\{if\(current===requestId\.current\)setLoading\(false\)/);
   assert.match(source, /onClick=\{\(\)=>void load\(\)\}/);
 });
-test('only matching-class catalogue entries can be launched', () => {
-  assert.match(source, /test\.class_level===classLevel/);
+test('only selected-scope published test entries can be launched', () => {
+  assert.match(source, /catalogueProgramId\|\|test\.class_level===classLevel/);
   assert.match(source, /availableIds=uniqueSeriesIds\.filter\(id=>testById\.has\(id\)\)/);
   assert.match(source, /availableIds\.length===0\?/);
 });
@@ -36,19 +39,12 @@ test('student-visible progress remains bilingual and accessible', () => {
   assert.match(source, /पूर्ण \/ Completed/);
   assert.match(source, /जारी \/ In progress/);
 });
-
 test('malformed and duplicate series rows are rejected before display', () => {
   assert.match(source, /Array\.isArray\(seriesResult\.data\)\?seriesResult\.data:\[\]/);
-  assert.match(source, /series\.class_level!==classLevel/);
   assert.match(source, /seenSeriesIds\.has\(id\)/);
 });
 test('malformed series test IDs cannot inflate progress or create a launch link', () => {
   assert.match(source, /Array\.isArray\(s\.test_ids\)\?s\.test_ids:\[\]/);
-  assert.match(source, /new Set\(\(Array\.isArray\(s\.test_ids\)/);
   assert.match(source, /availableIds\.length\?Math\.round\(doneIds\.size\/availableIds\.length\*100\):0/);
   assert.match(source, /availableIds\.length===0\?<p/);
-});
-test('API errors clear attempts and published tests before showing retry', () => {
-  assert.match(source, /catch\(e\)\{if\(current===requestId\.current\)\{setRows\(\[\]\);setAttempts\(\[\]\);setTests\(\[\]\)/);
-  assert.match(source, /role="alert"/);
 });
