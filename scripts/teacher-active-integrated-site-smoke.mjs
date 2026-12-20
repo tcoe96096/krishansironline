@@ -48,14 +48,15 @@ try{
  await registration.getByLabel('Full name',{exact:true}).waitFor();
  await registration.getByLabel('Full name',{exact:true}).evaluate(el=>{if(el.value!=='Synthetic Teacher')throw Error('Own profile not populated');});
  await page.goto(base+'/teacher-dashboard/');
- const panel=page.getByRole('region',{name:'Teacher verified profile details',exact:true});
- await panel.getByText('Registration draft · Not submitted',{exact:true}).waitFor();
- await panel.getByText('Synthetic Teacher',{exact:true}).waitFor();
- await panel.getByText('Not issued',{exact:true}).waitFor();
+ const dashboard=page.getByRole('main');
+ await dashboard.getByRole('heading',{name:/Overview/}).waitFor();
+ await dashboard.getByRole('status').filter({hasText:'Registration draft · Not submitted'}).waitFor();
+ await dashboard.getByRole('heading',{name:/Synthetic Teacher/}).waitFor();
+ assert.equal(await dashboard.getByText('Not issued',{exact:true}).count(),0,'Unapproved teacher must not receive a digital employee ID');
  foreign=true;
- await panel.getByRole('button',{name:'Refresh Profile',exact:true}).click();
- await panel.getByRole('alert').waitFor();
- assert.equal(await panel.getByText('Foreign synthetic profile',{exact:true}).count(),0);
+ await dashboard.getByRole('button',{name:'Refresh',exact:true}).click();
+ await dashboard.getByRole('alert').waitFor();
+ assert.equal(await dashboard.getByText('Foreign synthetic profile',{exact:true}).count(),0);
  assert.equal(calls.some(op=>op==='teacher_v2_save_application'||op==='teacher_v2_review'),false);
  console.log('PASS: integrated active teacher login gates, own registration/dashboard and foreign snapshot denial (synthetic only).');
 }finally{await browser.close();}
