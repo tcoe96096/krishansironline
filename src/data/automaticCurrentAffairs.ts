@@ -106,6 +106,214 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2352279",
+    "date": "2026-12-21",
+    "category": "Education & Science",
+    "title": {
+      "en": "VIKSIT BHARAT INITIATIVE FOR STATISTICAL TRANSFORMATION, ANALYTICS AND RESEARCH",
+      "hi": "VIKSIT BHARAT INITIATIVE FOR STATISTICAL TRANSFORMATION, ANALYTICS AND RESEARCH"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352279",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352279"
+    }
+  },
+  {
+    "id": "pib-2352277",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Government is implementing a range of initiatives to improve the productivity, competitiveness and employment potential of the informal sector, particularly micro and small enterprises in rural and less-developed areas",
+      "hi": "Government is implementing a range of initiatives to improve the productivity, competitiveness and employment potential of the informal sector, particularly micro and small enterprises in rural and less-developed areas"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352277",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352277"
+    }
+  },
+  {
+    "id": "pib-2352276",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Latest 2022-23 base year series incorporates methodological improvements and new datasets which resulted in revised Gross Value Added estimates across key sectors including manufacturing",
+      "hi": "Latest 2022-23 base year series incorporates methodological improvements and new datasets which resulted in revised Gross Value Added estimates across key sectors including manufacturing"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352276",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352276"
+    }
+  },
+  {
+    "id": "pib-2352274",
+    "date": "2026-12-21",
+    "category": "International",
+    "title": {
+      "en": "PROMOTION OF FOREIGN TOURISM IN HIMALAYAN STATES",
+      "hi": "PROMOTION OF FOREIGN TOURISM IN HIMALAYAN STATES"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352274",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352274"
+    }
+  },
+  {
+    "id": "pib-2352272",
+    "date": "2026-12-21",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने संसद के शीतकालीन सत्र की शुरुआत से पहले मीडिया को संबोधित किया",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने संसद के शीतकालीन सत्र की शुरुआत से पहले मीडिया को संबोधित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352272",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352272"
+    }
+  },
+  {
+    "id": "pib-2352271",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "PROMOTION OF NATIONAL INTEGRATED DATABASE OF HOSPITALITY INDUSTRY (NIDHI+)",
+      "hi": "PROMOTION OF NATIONAL INTEGRATED DATABASE OF HOSPITALITY INDUSTRY (NIDHI+)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352271",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352271"
+    }
+  },
+  {
+    "id": "pib-2352270",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "DEMAND FOR TOURISM DEVELOPMENT IN KERALAM",
+      "hi": "DEMAND FOR TOURISM DEVELOPMENT IN KERALAM"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352270",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352270"
+    }
+  },
+  {
+    "id": "pib-2352269",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "PROMOTION OF MEDICAL VALUE TRAVEL",
+      "hi": "PROMOTION OF MEDICAL VALUE TRAVEL"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352269",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352269"
+    }
+  },
+  {
     "id": "pib-2352267",
     "date": "2026-12-21",
     "category": "National",
@@ -553,6 +761,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/veteran-american-singer-frankie-valli-dies-at-age-of-92/"
+    }
+  },
+  {
+    "id": "air-en-9d81c1e59d992261cb994a74",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Lok Sabha Speaker Om Birla urges Opposition Parties to maintain decorum in House",
+      "hi": "Lok Sabha Speaker Om Birla urges Opposition Parties to maintain decorum in House"
+    },
+    "summary": {
+      "en": "Official source excerpt: Lok Sabha Speaker Om Birla today urged the Opposition Parties to maintain decorum in the House and allow the Question Hour to proceed without any…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/lok-sabha-speaker-om-birla-urges-opposition-parties-to-maintain-decorum-in-house/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/lok-sabha-speaker-om-birla-urges-opposition-parties-to-maintain-decorum-in-house/"
     }
   },
   {
@@ -4961,6 +5195,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64224"
+    }
+  },
+  {
+    "id": "pib-2352275",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "श्रम संवाद – उत्तर प्रदेश के बरेली में श्रम संहिताओं पर जिला स्तरीय क्षमता विकास एवं जागरूकता कार्यक्रम",
+      "hi": "श्रम संवाद – उत्तर प्रदेश के बरेली में श्रम संहिताओं पर जिला स्तरीय क्षमता विकास एवं जागरूकता कार्यक्रम"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352275",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352275"
     }
   },
   {
