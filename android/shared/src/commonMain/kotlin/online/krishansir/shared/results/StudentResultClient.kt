@@ -3,11 +3,11 @@ package online.krishansir.shared.results
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.statement.bodyAsChannel
+import io.ktor.client.statement.HttpResponse
 import io.ktor.utils.io.readRemaining
 import kotlinx.io.readByteArray
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.*
-import io.ktor.client.statement.bodyAsText
 import io.ktor.http.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.*
@@ -36,6 +36,11 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 20000; connectTimeoutMillis = 10000 }
     }
+    private suspend fun boundedText(response: HttpResponse, limit: Long): String {
+        val bytes = response.bodyAsChannel().readRemaining(limit + 1L).readByteArray()
+        check(bytes.size <= limit)
+        return bytes.decodeToString(throwOnInvalidSequence = true)
+    }
     private fun HttpRequestBuilder.auth() {
         check(!session.isExpired())
         header("apikey",config.publishableKey)
@@ -63,8 +68,7 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
             parameter("offset",offset)
         }
         check(response.status.isSuccess())
-        val raw = response.bodyAsText()
-        check(raw.length <= 512000)
+        val raw = boundedText(response, 512000L)
         val rows = Json.parseToJsonElement(raw).jsonArray
         check(rows.size <= 50)
         val list = rows.map { element ->
@@ -131,7 +135,7 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
             }
             if (response.status.value in setOf(408, 500, 502, 503, 504)) throw TemporaryReleaseFailure()
             check(response.status.isSuccess())
-            response.bodyAsText()
+            boundedText(response, 4096L)
         } catch (e: kotlinx.io.IOException) {
             throw TemporaryReleaseFailure()
         }
