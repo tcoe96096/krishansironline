@@ -28,6 +28,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-7a026415cff9b5645076a17e",
+    "date": "2026-12-21",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 19, 2026",
+      "hi": "Money Market Operations as on December 19, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64228",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64228"
+    }
+  },
+  {
     "id": "rbi-en-33c87492f60811a5199e8387",
     "date": "2026-12-21",
     "category": "Economy",
@@ -54,6 +80,318 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-198dd77251a16b83221ea132",
+    "date": "2026-12-21",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 20, 2026",
+      "hi": "Money Market Operations as on December 20, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64229",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64229"
+    }
+  },
+  {
+    "id": "pib-2352267",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "REVIEW OF IMPLEMENTATION OF TOURISM PROJECTS UNDER SWADESH DARSHAN 2.0",
+      "hi": "REVIEW OF IMPLEMENTATION OF TOURISM PROJECTS UNDER SWADESH DARSHAN 2.0"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352267",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352267"
+    }
+  },
+  {
+    "id": "pib-2352266",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "‘Samriddh Gaon – Viksit Bharat’ A National Dialogue presents Vision 2047 for prosperous, self-reliant and resilient villages",
+      "hi": "‘Samriddh Gaon – Viksit Bharat’ A National Dialogue presents Vision 2047 for prosperous, self-reliant and resilient villages"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352266",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352266"
+    }
+  },
+  {
+    "id": "pib-2352258",
+    "date": "2026-12-21",
+    "category": "International",
+    "title": {
+      "en": "राजस्व आसूचना निदेशालय ने पश्चिम बंगाल में लगभग 4.6 कि.ग्रा. विदेशी मूल का सोना जब्त किया; 3 गिरफ्तार",
+      "hi": "राजस्व आसूचना निदेशालय ने पश्चिम बंगाल में लगभग 4.6 कि.ग्रा. विदेशी मूल का सोना जब्त किया; 3 गिरफ्तार"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352258",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352258"
+    }
+  },
+  {
+    "id": "pib-2352245",
+    "date": "2026-12-21",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Prime Minister Shri Narendra Modi addresses media ahead of the start of the Winter Session of Parliament",
+      "hi": "Prime Minister Shri Narendra Modi addresses media ahead of the start of the Winter Session of Parliament"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352245",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352245"
+    }
+  },
+  {
+    "id": "pib-2352237",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Empowering Tribal India",
+      "hi": "Empowering Tribal India"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352237",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352237"
+    }
+  },
+  {
+    "id": "pib-2352234",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "YEAR END REVIEW, 2026- Ministry of Power",
+      "hi": "YEAR END REVIEW, 2026- Ministry of Power"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352234",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352234"
+    }
+  },
+  {
+    "id": "pib-2352230",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने संस्कृत सुभाषितम् के माध्यम से संसाधनों के विवेकपूर्ण उपयोग के महत्व को दर्शाया",
+      "hi": "प्रधानमंत्री ने संस्कृत सुभाषितम् के माध्यम से संसाधनों के विवेकपूर्ण उपयोग के महत्व को दर्शाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352230",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352230"
+    }
+  },
+  {
+    "id": "pib-2352226",
+    "date": "2026-12-21",
+    "category": "International",
+    "title": {
+      "en": "DRI seizes around 4.6 kg foreign-origin gold in West Bengal; three persons arrested",
+      "hi": "DRI seizes around 4.6 kg foreign-origin gold in West Bengal; three persons arrested"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352226",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352226"
+    }
+  },
+  {
+    "id": "pib-2352224",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "DRI seizes 4.5 kg cocaine at Mumbai airport; two foreigners arrested",
+      "hi": "DRI seizes 4.5 kg cocaine at Mumbai airport; two foreigners arrested"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352224",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352224"
+    }
+  },
+  {
+    "id": "pib-2352217",
+    "date": "2026-12-21",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "संसद के शीतकालीन सत्र से पहले मीडिया को दिए गए प्रधानमंत्री के वक्तव्य का मूल पाठ",
+      "hi": "संसद के शीतकालीन सत्र से पहले मीडिया को दिए गए प्रधानमंत्री के वक्तव्य का मूल पाठ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352217",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352217"
+    }
+  },
+  {
+    "id": "pib-2352216",
+    "date": "2026-12-21",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "English rendering of PM’s statement to the media ahead of Winter Session of Parliament",
+      "hi": "English rendering of PM’s statement to the media ahead of Winter Session of Parliament"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352216",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352216"
+    }
+  },
+  {
     "id": "pib-2352189",
     "date": "2026-12-21",
     "category": "National",
@@ -77,6 +415,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352189"
+    }
+  },
+  {
+    "id": "gallery-ed9c13fb0e83521e526d1f7b",
+    "date": "2026-12-21",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PM addressing the media ahead of Parliament’s Winter Session at Parliament House, in New Delhi on December 21, 2026.",
+      "hi": "PM addressing the media ahead of Parliament’s Winter Session at Parliament House, in New Delhi on December 21, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261221223614.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261221223614.JPG"
     }
   },
   {
@@ -158,6 +522,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-b281fc3c7297ff0833672aaa",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Veteran American singer Frankie Valli dies at age of 92",
+      "hi": "Veteran American singer Frankie Valli dies at age of 92"
+    },
+    "summary": {
+      "en": "Official source excerpt: Veteran American singer Frankie Valli, best known as the lead singer of The Four Seasons, has died at the age of 92.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/veteran-american-singer-frankie-valli-dies-at-age-of-92/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/veteran-american-singer-frankie-valli-dies-at-age-of-92/"
+    }
+  },
+  {
     "id": "air-en-87d08be08d6928b314b85c6f",
     "date": "2026-12-21",
     "category": "National",
@@ -181,6 +571,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/france-police-arrests-over-660-people-and-fires-tear-gas-to-control-protests/"
+    }
+  },
+  {
+    "id": "air-en-851d329aa391203d63590ba3",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Govt encouraging use of crop residue as fuel source in thermal power plants: Bhupender Yadav",
+      "hi": "Govt encouraging use of crop residue as fuel source in thermal power plants: Bhupender Yadav"
+    },
+    "summary": {
+      "en": "Official source excerpt: Environment, Forest and Climate Change Minister Bhupender Yadav has said that around 40 per cent of the crop residue generated in Punjab, Haryana and Himachal…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-encouraging-use-of-crop-residue-as-fuel-source-in-thermal-power-plants-bhupender-yadav/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-encouraging-use-of-crop-residue-as-fuel-source-in-thermal-power-plants-bhupender-yadav/"
+    }
+  },
+  {
+    "id": "air-en-6f567d148cfdc152fdac216b",
+    "date": "2026-12-21",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "2 hours ago | National 31 PM calls upon all MPs to conduct meaningful discussions during Winter Session of Parliament",
+      "hi": "2 hours ago | National 31 PM calls upon all MPs to conduct meaningful discussions during Winter Session of Parliament"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-calls-upon-all-mps-to-conduct-meaningful-discussions-during-winter-session-of-parliament/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-calls-upon-all-mps-to-conduct-meaningful-discussions-during-winter-session-of-parliament/"
     }
   },
   {
@@ -2117,6 +2559,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64225"
+    }
+  },
+  {
+    "id": "pib-2352252",
+    "date": "2026-12-19",
+    "category": "Economy",
+    "title": {
+      "en": "नई कॉर्पोरेट औसत ईंधन अर्थव्यवस्था के मानदंड (2027–2032)",
+      "hi": "नई कॉर्पोरेट औसत ईंधन अर्थव्यवस्था के मानदंड (2027–2032)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352252",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352252"
     }
   },
   {
@@ -4485,6 +4953,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64224"
+    }
+  },
+  {
+    "id": "pib-2352246",
+    "date": "2026-12-18",
+    "category": "National",
+    "title": {
+      "en": "Shram Samvad – District level Capacity-Building and Awareness Programme on Labour Codes at Bareilly, Uttar Pradesh",
+      "hi": "Shram Samvad – District level Capacity-Building and Awareness Programme on Labour Codes at Bareilly, Uttar Pradesh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352246",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352246"
     }
   },
   {
