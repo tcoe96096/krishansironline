@@ -91,7 +91,7 @@ jobs:
           for flag in ("officialExamResume", "officialExamStart", "supportReceiptsEnabled"):
               if f"const val {flag} = false" not in source:
                   sys.exit(f"::error::Restricted feature unexpectedly enabled: {flag}")
-          if not re.search(r'const val url = "https://[a-z0-9]+\\.supabase\\.co"', source):
+          if not re.search(r'const val url = "https://[a-z0-9]+[.]supabase[.]co"', source):
               sys.exit("::error::Public Supabase URL was not configured.")
           if not re.search(r'const val key = "sb_publishable_[A-Za-z0-9_-]+"', source):
               sys.exit("::error::Supabase publishable key was not configured.")
@@ -236,7 +236,7 @@ jobs:
           for flag in ("officialExamResume", "officialExamStart", "supportReceiptsEnabled"):
               if f"const val {flag} = false" not in source:
                   sys.exit(f"::error::Restricted feature unexpectedly enabled: {flag}")
-          if not re.search(r'const val url = "https://[a-z0-9]+\\.supabase\\.co"', source):
+          if not re.search(r'const val url = "https://[a-z0-9]+[.]supabase[.]co"', source):
               sys.exit("::error::Public Supabase URL was not configured.")
           if not re.search(r'const val key = "sb_publishable_[A-Za-z0-9_-]+"', source):
               sys.exit("::error::Supabase publishable key was not configured.")
