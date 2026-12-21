@@ -27,3 +27,12 @@ jobs:
           test -f dist/current-affairs/index.html
           test -f dist/about/index.html
           test -f dist/contact/index.html
+          test -s dist/competitive-exams/htet/index.html
+          test -s dist/competitive-exams/ctet/index.html
+          test -s dist/competitive-exams/haryana-gk/index.html
+          grep -q 'https://krishansir.online/competitive-exams/htet/' dist/competitive-exams/htet/index.html
+          grep -q 'https://krishansir.online/competitive-exams/ctet/' dist/competitive-exams/ctet/index.html
+          grep -q 'https://krishansir.online/competitive-exams/haryana-gk/' dist/competitive-exams/haryana-gk/index.html
+          grep -q 'competitive-exams/htet/' dist/sitemap.xml
+          grep -q 'competitive-exams/ctet/' dist/sitemap.xml
+          grep -q 'competitive-exams/haryana-gk/' dist/sitemap.xml
