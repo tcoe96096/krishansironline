@@ -219,7 +219,8 @@ jobs:
               const page = await context.newPage();
               page.on('pageerror',error=>console.log('AUTH FLOW PAGE ERROR '+flow+': '+error.message));
               page.on('console',message=>{if(message.type()==='error')console.log('AUTH FLOW CONSOLE '+flow+': '+message.text());});
-              page.on('response',response=>{if(/catalogue-fixture\.invalid\/(auth\/v1\/user|rest\/v1\/student_profiles|rest\/v1\/test_attempts)/.test(response.url()))console.log('AUTH FLOW API '+flow+': '+response.status()+' '+response.url());});
+              page.on('request',request=>{if(request.url().includes('catalogue-fixture.invalid'))console.log('AUTH FLOW REQUEST '+flow+': '+request.method()+' '+request.url());});
+              page.on('response',response=>{if(response.url().includes('catalogue-fixture.invalid'))console.log('AUTH FLOW API '+flow+': '+response.status()+' '+response.url());});
               page.on('requestfailed',request=>{if(request.url().includes('catalogue-fixture.invalid'))console.log('AUTH FLOW REQUEST FAILED '+flow+': '+request.url()+' '+request.failure()?.errorText);});
               await page.goto(base+'/online-tests/?class=10');
               if (flow==='completed-limit' || flow==='expired-limit') {
@@ -241,7 +242,11 @@ jobs:
                 continue;
               }
               const card = page.getByRole('button',{name:flow==='retry-available'?'Fixture test 13 — Retry test':'Fixture test 13 — Start Test',exact:true});
-              await card.waitFor();
+              try { await card.waitFor({timeout:10000}); }
+              catch (error) {
+                console.log('AUTH FLOW CATALOGUE DIAGNOSTIC '+flow+': '+JSON.stringify({headings:await page.locator('#tests h1,#tests h2,#tests h3').allTextContents(),visibleText:(await page.locator('#tests').innerText().catch(()=>'' )).slice(0,12000),cardCount:await page.locator('#tests button').count()}));
+                throw error;
+              }
               if (flow !== 'guest-login') {
                 await page.getByRole('button',{name:/My Class/}).waitFor();
               }
