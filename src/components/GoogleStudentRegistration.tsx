@@ -6,7 +6,6 @@ import {useAuth} from '../context/AuthContext';
 import {requireSupabase} from '../lib/supabase';
 import {publicHref} from '../data/publicInfo';
 import {indiaDistricts} from '../data/indiaDistricts';
-import {GoogleMark} from './GoogleMark';
 import {MailCode,mailCall} from './StudentMail';
 
 export const googleStudentEnabled=import.meta.env.VITE_GOOGLE_STUDENT_REGISTRATION_ENABLED==='true';
@@ -241,7 +240,7 @@ export function GoogleStudentRegistration({en,onDone,emailRegistration}:{en:bool
     {legacyEmail&&<p role="status" className="rounded-lg bg-violet-50 p-2 text-xs text-violet-900">{en?'Email registration currently supports school classes 6–12 and requires approval. For competitive registration, go back and choose Google if available.':'ईमेल पंजीकरण अभी कक्षा 6–12 के लिए है और स्वीकृति आवश्यक है। प्रतियोगी पंजीकरण के लिए वापस जाकर उपलब्ध होने पर Google चुनें।'}</p>}
     {showProfile&&<>
     <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1.5">
-      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-white">{emailMode?<ShieldCheck className="h-4 w-4 text-violet-700"/>:<GoogleMark/>}</span>
+      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-white">{emailMode?<ShieldCheck className="h-4 w-4 text-violet-700"/>:<ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true"/>}</span>
       <div className="min-w-0"><p className="flex items-center gap-1 text-[13px] font-bold text-emerald-900"><ShieldCheck className="h-4 w-4"/>{emailMode?(en?'Email registration — OTP required':'ईमेल पंजीकरण — OTP आवश्यक'):(en?'Google account verified':'Google खाता सत्यापित')}</p><p className="text-xs text-slate-700">{en?'School identity is not verified. Enter your own details.':'विद्यालय पहचान सत्यापित नहीं है। अपना विवरण भरें।'}</p></div>
     </div>
     <label className={field}>{en?'Full name':'पूरा नाम'} <span aria-hidden="true" className="text-rose-600">*</span><input className={input} required maxLength={120} autoComplete="name" placeholder={en?'Enter your full name':'अपना पूरा नाम दर्ज करें'} value={name} onChange={e=>setName(e.target.value)}/></label>
