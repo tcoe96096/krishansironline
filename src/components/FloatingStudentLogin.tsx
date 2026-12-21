@@ -3,18 +3,15 @@ import { GraduationCap, LogIn, UserRound } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 
-type FloatingStudentLoginProps = { onClick: () => void; showTeacherPreview?: boolean };
+type FloatingStudentLoginProps = { onClick: () => void };
 
-export const FloatingStudentLogin: React.FC<FloatingStudentLoginProps> = ({ onClick, showTeacherPreview = false }) => {
+export const FloatingStudentLogin: React.FC<FloatingStudentLoginProps> = ({ onClick }) => {
   const { language } = useLanguage();
   const { user } = useAuth();
   const en = language === 'en';
-  const teacherPreviewUrl = import.meta.env.BASE_URL.includes('krishansironline-preview-unified')
-    ? `${import.meta.env.BASE_URL}teacher-beta/` : `${import.meta.env.BASE_URL}teacher-v2-preview/`;
   if (user) return null;
   return (
     <div className="fixed bottom-3 right-3 z-50 flex max-w-[calc(100vw-1.5rem)] flex-wrap items-center justify-end gap-2 sm:bottom-7 sm:right-7" role="group" aria-label={en ? 'Student and Teacher access' : 'विद्यार्थी और शिक्षक प्रवेश'}>
-      {showTeacherPreview && <a href={teacherPreviewUrl} aria-label={en ? 'Teacher design preview' : 'शिक्षक डिज़ाइन पूर्वावलोकन'} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 bg-sky-900 px-3 py-2 text-xs font-bold text-white shadow-lg transition hover:bg-sky-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 sm:min-h-14 sm:px-4 sm:text-sm"><GraduationCap className="h-5 w-5 shrink-0" aria-hidden="true"/><span>{en ? 'Teacher Demo' : 'शिक्षक डेमो'}</span></a>}
       <button
       type="button"
       onClick={onClick}
