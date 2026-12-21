@@ -2,6 +2,344 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-993609c496d889e4b00e8aae",
+    "date": "2026-12-21",
+    "category": "Economy",
+    "title": {
+      "en": "Result of the 28-day Variable Rate Repo (VRR) auction held on December 21, 2026",
+      "hi": "Result of the 28-day Variable Rate Repo (VRR) auction held on December 21, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Tenor 28-day Notified Amount (in ₹ crore) 1,00,000 Total amount of bids received (in ₹ crore) 81,949 Amount allotted (in ₹ crore) 81,949 Cut off…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64227",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64227"
+    }
+  },
+  {
+    "id": "rbi-en-33c87492f60811a5199e8387",
+    "date": "2026-12-21",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 18, 2026",
+      "hi": "Money Market Operations as on December 18, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64226",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64226"
+    }
+  },
+  {
+    "id": "pib-2352189",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares a Sanskrit Subhashitam, highlighting that true victory comes from using resources wisely and responsibly",
+      "hi": "Prime Minister shares a Sanskrit Subhashitam, highlighting that true victory comes from using resources wisely and responsibly"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352189",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352189"
+    }
+  },
+  {
+    "id": "air-en-bba10f5a986701d22d179956",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Prez, Vice-Prez and PM express grief at loss of lives in fire incident in Surat, Gujarat",
+      "hi": "Prez, Vice-Prez and PM express grief at loss of lives in fire incident in Surat, Gujarat"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu, Vice-President CP Radhakrishnan and Prime Minister Narendra Modi have expressed grief at the tragic loss of lives in a fire incident in…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-vice-president-and-prime-minister-express-grief-at-loss-of-lives-in-fire-incident-in-surat-gujarat/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-vice-president-and-prime-minister-express-grief-at-loss-of-lives-in-fire-incident-in-surat-gujarat/"
+    }
+  },
+  {
+    "id": "air-en-bb3345f55d279426fdf2329f",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "8 people killed, 7 others injured in shooting incident in Colombia",
+      "hi": "8 people killed, 7 others injured in shooting incident in Colombia"
+    },
+    "summary": {
+      "en": "Official source excerpt: 8 people, including two minors, were killed and seven others injured in a shooting incident in western Colombia yesterday.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/8-people-killed-7-others-injured-in-shooting-incident-in-colombia/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/8-people-killed-7-others-injured-in-shooting-incident-in-colombia/"
+    }
+  },
+  {
+    "id": "air-en-b8bd2554a3cdf66bffdcb153",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Bangladesh: BNP MP’s Residence, Natore DC’s Official Residence attacked",
+      "hi": "Bangladesh: BNP MP’s Residence, Natore DC’s Official Residence attacked"
+    },
+    "summary": {
+      "en": "Official source excerpt: In two separate incidents in Dhaka, petrol bombs were hurled targeting the residence of BNP lawmaker Gayeshwar Chandra Roy and the official residence of Natore…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bangladesh-bnp-mps-residence-natore-dcs-official-residence-attacked/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bangladesh-bnp-mps-residence-natore-dcs-official-residence-attacked/"
+    }
+  },
+  {
+    "id": "air-en-87d08be08d6928b314b85c6f",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "France police arrests over 660 people and fires tear gas to control protests",
+      "hi": "France police arrests over 660 people and fires tear gas to control protests"
+    },
+    "summary": {
+      "en": "Official source excerpt: In France, police arrested more than 660 people and fired tear gas to control protests over the rising cost of living across several cities on…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/france-police-arrests-over-660-people-and-fires-tear-gas-to-control-protests/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/france-police-arrests-over-660-people-and-fires-tear-gas-to-control-protests/"
+    }
+  },
+  {
+    "id": "air-en-5c7d14d2a3100ca61b555eee",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Success is not achieved merely by gathering resources: PM Narendra Modi",
+      "hi": "Success is not achieved merely by gathering resources: PM Narendra Modi"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi today highlighted that success is not achieved merely by gathering resources.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/success-is-not-achieved-merely-by-gathering-resources-pm-narendra-modi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/success-is-not-achieved-merely-by-gathering-resources-pm-narendra-modi/"
+    }
+  },
+  {
+    "id": "air-en-5138dccfad727ac206afece1",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Lok Sabha Speaker Om Birla urges members to make Winter Session meaningful, productive",
+      "hi": "Lok Sabha Speaker Om Birla urges members to make Winter Session meaningful, productive"
+    },
+    "summary": {
+      "en": "Official source excerpt: Lok Sabha Speaker Om Birla, for the Winter Session of the 18th Lok Sabha, has requested the members to make the most of the time…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/lok-sabha-speaker-om-birla-urges-members-to-make-winter-session-meaningful-productive/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/lok-sabha-speaker-om-birla-urges-members-to-make-winter-session-meaningful-productive/"
+    }
+  },
+  {
+    "id": "air-en-45cd967f29b0fb70b116a958",
+    "date": "2026-12-21",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Winter Session of Parliament to begin today",
+      "hi": "Winter Session of Parliament to begin today"
+    },
+    "summary": {
+      "en": "Official source excerpt: Six new bills have been listed for consideration and passage during the Winter Session of Parliament.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/winter-session-of-parliament-to-begin-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/winter-session-of-parliament-to-begin-today/"
+    }
+  },
+  {
+    "id": "pib-2352211",
+    "date": "2026-12-20",
+    "category": "National",
+    "title": {
+      "en": "चिराग पासवान ने फिक्की फ्लो रोजगार मेले का उद्घाटन किया; युवाओं को दृढ़ संकल्प के साथ चुनौतियों का सामना करने के लिए प्रेरित किया",
+      "hi": "चिराग पासवान ने फिक्की फ्लो रोजगार मेले का उद्घाटन किया; युवाओं को दृढ़ संकल्प के साथ चुनौतियों का सामना करने के लिए प्रेरित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352211",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352211"
+    }
+  },
+  {
+    "id": "pib-2352210",
+    "date": "2026-12-20",
+    "category": "Economy",
+    "title": {
+      "en": "प्रधानमंत्री ने हाल ही में हुए तीन व्यापार समझौतों से खुले वैश्विक अवसरों पर प्रकाश डाला",
+      "hi": "प्रधानमंत्री ने हाल ही में हुए तीन व्यापार समझौतों से खुले वैश्विक अवसरों पर प्रकाश डाला"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352210",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352210"
+    }
+  },
+  {
+    "id": "pib-2352209",
+    "date": "2026-12-20",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "प्रधानमंत्री ने वरिष्ठ पत्रकार और लेखक श्री अच्युतानंद मिश्र जी के निधन पर शोक व्यक्त किया",
+      "hi": "प्रधानमंत्री ने वरिष्ठ पत्रकार और लेखक श्री अच्युतानंद मिश्र जी के निधन पर शोक व्यक्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352209",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352209"
+    }
+  },
+  {
     "id": "pib-2352188",
     "date": "2026-12-20",
     "category": "Economy",
