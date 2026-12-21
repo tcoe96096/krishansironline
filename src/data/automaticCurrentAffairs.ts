@@ -106,6 +106,110 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2352295",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "सांख्यिकीय रूपांतरण, विश्लेषण और अनुसंधान हेतु विकसित भारत पहल",
+      "hi": "सांख्यिकीय रूपांतरण, विश्लेषण और अनुसंधान हेतु विकसित भारत पहल"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352295",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352295"
+    }
+  },
+  {
+    "id": "pib-2352291",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "ACCESS TO INSTITUTIONAL CREDIT FOR MINORITY WOMEN ENTREPRENEURS",
+      "hi": "ACCESS TO INSTITUTIONAL CREDIT FOR MINORITY WOMEN ENTREPRENEURS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352291",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352291"
+    }
+  },
+  {
+    "id": "pib-2352290",
+    "date": "2026-12-21",
+    "category": "Economy",
+    "title": {
+      "en": "IMPLEMENTATION OF MSME BUDGET ANNOUNCEMENTS",
+      "hi": "IMPLEMENTATION OF MSME BUDGET ANNOUNCEMENTS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352290",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352290"
+    }
+  },
+  {
+    "id": "pib-2352288",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "COMPLIANCE WITH PUBLIC PROCUREMENT TARGETS FOR MSMEs",
+      "hi": "COMPLIANCE WITH PUBLIC PROCUREMENT TARGETS FOR MSMEs"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352288",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352288"
+    }
+  },
+  {
     "id": "pib-2352279",
     "date": "2026-12-21",
     "category": "Education & Science",
@@ -790,6 +894,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-9c0a45a9e1aa92a427f38eec",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Cold day conditions predicted over J&K, Ladakh, Himachal Pradesh, UP and Bihar",
+      "hi": "Cold day conditions predicted over J&K, Ladakh, Himachal Pradesh, UP and Bihar"
+    },
+    "summary": {
+      "en": "Official source excerpt: The India Meteorological Department (IMD) has forecast cold day conditions over Jammu-Kashmir, Ladakh, Himachal Pradesh, Uttar Pradesh and Bihar today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-forecasts-cold-day-conditions-over-jk-ladakh-himachal-pradesh-up-and-bihar/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-forecasts-cold-day-conditions-over-jk-ladakh-himachal-pradesh-up-and-bihar/"
+    }
+  },
+  {
     "id": "air-en-87d08be08d6928b314b85c6f",
     "date": "2026-12-21",
     "category": "National",
@@ -813,6 +943,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/france-police-arrests-over-660-people-and-fires-tear-gas-to-control-protests/"
+    }
+  },
+  {
+    "id": "air-en-86b64375fff462fbca91cd01",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Parliamentary Affairs Minister Kiren Rijiju says parliamentary disruptions will deny opposition MPs an opportunity to raise key national issues and debate important bills",
+      "hi": "Parliamentary Affairs Minister Kiren Rijiju says parliamentary disruptions will deny opposition MPs an opportunity to raise key national issues and debate important bills"
+    },
+    "summary": {
+      "en": "Official source excerpt: Parliamentary Affairs Minister Kiren Rijiju today said that the disruptions and sloganeering in Parliament would harm the Opposition, as its MPs would lose the opportunity…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/parliamentary-affairs-minister-kiren-rijiju-says-parliamentary-disruptions-will-deny-opposition-mps-an-opportunity-to-raise-key-national-issues-and-debate-important-bills/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/parliamentary-affairs-minister-kiren-rijiju-says-parliamentary-disruptions-will-deny-opposition-mps-an-opportunity-to-raise-key-national-issues-and-debate-important-bills/"
     }
   },
   {
@@ -850,7 +1006,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "2 hours ago | National 31 PM calls upon all MPs to conduct meaningful discussions during Winter Session of Parliament"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Narendra Modi has called upon all Members of Parliament to conduct meaningful discussions and work with renewed hope, enthusiasm and confidence to take…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -943,6 +1099,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/winter-session-of-parliament-to-begin-today/"
+    }
+  },
+  {
+    "id": "air-en-338f9d7f5f064729d7b9457f",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "Indian Coast Guard commissions its latest Fast Patrol Vessel, ICGS Aparajit",
+      "hi": "Indian Coast Guard commissions its latest Fast Patrol Vessel, ICGS Aparajit"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Indian Coast Guard(ICG) has commissioned its latest Fast Patrol Vessel, ICGS Aparajit, at Goa Shipyard Limited today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-coast-guard-commissions-latest-fast-patrol-vessel-icgs-aparajit-at-goa-shipyard-limited/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-coast-guard-commissions-latest-fast-patrol-vessel-icgs-aparajit-at-goa-shipyard-limited/"
     }
   },
   {
