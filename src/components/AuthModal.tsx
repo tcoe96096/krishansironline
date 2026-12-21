@@ -7,7 +7,6 @@ const StudentDashboard=React.lazy(()=>import('./StudentDashboard').then(m=>({def
 import { publicHref } from '../data/publicInfo';
 import {requireSupabase} from '../lib/supabase';
 import {LegacyStudentGoogleVerification,legacyGoogleVerificationEnabled,legacyLinkPending,clearLegacyLink,hasVerifiedGoogle} from './LegacyStudentGoogleVerification';
-import {GoogleMark} from './GoogleMark';
 import {GoogleStudentRegistration,googleStudentEnabled,startStudentGoogle,clearStudentGoogleCallback,studentGoogleCallbackPending,studentPasswordOnboardingPending} from './GoogleStudentRegistration';
 
 type AuthModalProps = { isOpen: boolean; initialMode?: 'login' | 'register'; onClose: (outcome?: 'success' | 'cancel') => void };
@@ -153,7 +152,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, initialMode = 'log
 
                 {googleStudentEnabled&&<section aria-label={en?'Google account':'Google खाता'} data-testid="ksol-google-student-entry" className="mt-1.5 space-y-1">
                   {mode==='login'&&<div className="flex items-center gap-3 text-xs font-bold text-slate-600"><span className="h-px flex-1 bg-violet-200"/>{en?'OR':'या'}<span className="h-px flex-1 bg-violet-200"/></div>}
-                  <button type="button" disabled={!configured||busy} onClick={()=>void googleLogin()} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-400 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-violet-50 disabled:opacity-50"><GoogleMark className="h-5 w-5 shrink-0"/>{mode==='register'?(en?'Register with Google':'Google से पंजीकरण करें'):(en?'Continue with Google':'Google से लॉगिन करें')}</button>
+                  <button type="button" disabled={!configured||busy} onClick={()=>void googleLogin()} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-400 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-violet-50 disabled:opacity-50"><ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true"/>{mode==='register'?(en?'Register with Google':'Google से पंजीकरण करें'):(en?'Continue with Google':'Google से लॉगिन करें')}</button>
                   {mode==='login'&&<p className="text-center text-xs leading-snug text-slate-600">{en?'Existing mobile accounts: sign in with your password to link Google.':'पुराने मोबाइल खाते: Google जोड़ने के लिए पासवर्ड से लॉगिन करें।'}</p>}
                 </section>}
                 {<div className="mt-1.5 space-y-1 text-center">

@@ -119,8 +119,8 @@ export default defineConfig(() => ({
   plugins: [react(), tailwindcss(), optimizePublicImages(), generateSeoPages()],
   resolve: { alias: { '@': path.resolve(__dirname, '.') } },
   server: {
-    // HMR is disabled in AI Studio via DISABLE_HMR env VAR.
-    // Do not modify—file watching is disabled to prevent flickering during agent edits.
+    // Optional HMR control for automated preview environments.
+    // Keep normal local development file watching enabled by default.
     hmr: process.env.DISABLE_HMR !== 'true',
     watch: process.env.DISABLE_HMR === 'true' ? null : {},
   },

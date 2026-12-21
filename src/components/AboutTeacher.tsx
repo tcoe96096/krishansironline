@@ -24,9 +24,6 @@ export const AboutTeacher: React.FC = () => {
                   decoding="async"
                   className="w-full h-full object-cover object-[24%_28%] group-hover:scale-105 transition-transform duration-300"
                   referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    e.currentTarget.src = `${import.meta.env.BASE_URL}assets/aistudio/Smiling_Educator_with_Study_Essentials_be80b46f.png`;
-                  }}
                 />
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/85 via-slate-900/50 to-transparent p-4 text-white">
                   <div className="text-base font-bold">Krishan Kumar</div>
@@ -138,9 +135,6 @@ export const AboutTeacher: React.FC = () => {
                 loading="lazy" decoding="async"
                 className="w-full h-full object-cover object-center"
                 referrerPolicy="no-referrer"
-                onError={(e) => {
-                  e.currentTarget.src = `${import.meta.env.BASE_URL}assets/aistudio/Smiling_Educator_with_Study_Essentials_be80b46f.png`;
-                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex items-end p-6 sm:p-8">
                 <div className="text-white max-w-2xl">
