@@ -523,17 +523,18 @@ try {
   console.log('PASS: Protected Admin page Delete removes only Studio-owned Frames/Text and preserves native controls');
 
   // Native static Admin dashboard elements support Select -> Move & Drop and reversible Draft-only deletion.
+  // Functional metric cards are intentionally protected; exercise a non-interactive heading instead.
   await selector.selectOption('adminPreview');
   const adminPreviewMain = frame.locator('main').first();
   await adminPreviewMain.waitFor({ timeout: 15000 });
   await toolbar.getByRole('button', { name: 'Select', exact: true }).click();
-  const dashboardCard = frame.getByRole('button', { name: /Total Students/ }).first();
-  await dashboardCard.waitFor({ timeout: 10000 });
-  await dashboardCard.click();
+  const dashboardHeading = frame.getByText('Dashboard Overview', { exact: true }).first();
+  await dashboardHeading.waitFor({ timeout: 10000 });
+  await dashboardHeading.click();
   await page.getByTestId('studio-source-inspector').waitFor({ timeout: 10000 });
-  const cardBoxBefore = await dashboardCard.boundingBox();
+  const headingBoxBefore = await dashboardHeading.boundingBox();
   await toolbar.getByRole('button', { name: 'Move', exact: true }).click();
-  await dashboardCard.evaluate(node => {
+  await dashboardHeading.evaluate(node => {
     const rect = node.getBoundingClientRect(), view = node.ownerDocument.defaultView;
     const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
     node.dispatchEvent(new view.PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: x, clientY: y }));
@@ -541,27 +542,28 @@ try {
     node.ownerDocument.dispatchEvent(new view.PointerEvent('pointerup', { bubbles: true, cancelable: true, button: 0, clientX: x + 38, clientY: y + 24 }));
   });
   await page.waitForFunction(() => {
-    const node = Array.from(document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelectorAll('main button') || []).find(item => item.textContent?.includes('Total Students'));
+    const node = Array.from(document.querySelector('iframe[title^="Interactive website editor"]')?.contentDocument?.querySelectorAll('h1,h2,h3,h4,h5,h6') || []).find(item => item.textContent?.trim() === 'Dashboard Overview');
     return !!node && Math.abs(parseFloat(getComputedStyle(node).translate.split(' ')[0]) || 0) >= 30;
   });
-  const cardBoxAfter = await dashboardCard.boundingBox();
-  assert.ok(cardBoxBefore && cardBoxAfter && Math.abs(cardBoxAfter.x - cardBoxBefore.x) >= 30, 'Selected Total Students metric button should move by drag and drop without losing its action.');
+  const headingBoxAfter = await dashboardHeading.boundingBox();
+  assert.ok(headingBoxBefore && headingBoxAfter && Math.abs(headingBoxAfter.x - headingBoxBefore.x) >= 30, 'Selected static Dashboard Overview heading should move by drag and drop.');
   await toolbar.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.waitForFunction(() => {
     const frame = document.querySelector('iframe[title^="Interactive website editor"]');
-    const node = Array.from(frame?.contentDocument?.querySelectorAll('main button') || []).find(item => item.textContent?.includes('Total Students'));
+    const node = Array.from(frame?.contentDocument?.querySelectorAll('h1,h2,h3,h4,h5,h6') || []).find(item => item.textContent?.trim() === 'Dashboard Overview');
     return !!node && getComputedStyle(node).display === 'none';
   });
   await toolbar.getByTestId('studio-undo-visual-delete').click();
   await page.waitForFunction(() => {
     const frame = document.querySelector('iframe[title^="Interactive website editor"]');
-    const node = Array.from(frame?.contentDocument?.querySelectorAll('main button') || []).find(item => item.textContent?.includes('Total Students'));
+    const node = Array.from(frame?.contentDocument?.querySelectorAll('h1,h2,h3,h4,h5,h6') || []).find(item => item.textContent?.trim() === 'Dashboard Overview');
     return !!node && getComputedStyle(node).display !== 'none';
   });
-  console.log('PASS: Protected Admin metric action card Move & Drop, Delete and Undo Delete');
+  console.log('PASS: Protected Admin static heading Move & Drop, Delete and Undo Delete');
 
   // Rectangle area selection can move and reversibly hide multiple static elements as one group.
   await toolbar.getByTestId('studio-area-select').click();
+  assert.equal(await toolbar.getByTestId('studio-area-select').getAttribute('aria-pressed'), 'true', 'Area Select must remain active in protected Admin preview.');
   await adminPreviewMain.evaluate(main => {
     const rect = main.getBoundingClientRect(), view = main.ownerDocument.defaultView;
     const x = rect.left + 12, y = rect.top + 12;
@@ -589,7 +591,7 @@ try {
   });
   const groupBoxAfter = await groupTarget.boundingBox();
   assert.ok(groupBoxBefore && groupBoxAfter && Math.abs(groupBoxAfter.x - groupBoxBefore.x) >= 20, 'Area selection should move selected static elements together.');
-  await toolbar.getRole('button', { name: 'Delete', exact: true }).click();
+  await toolbar.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.getByTestId('studio-undo-visual-delete').click();
   console.log('PASS: Protected Admin rectangle Area Select, group Move & Drop, Delete and Undo Delete');
 
@@ -637,7 +639,7 @@ try {
   assert.equal(await draftFrame.locator('main').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(255, 247, 237)');
   await customPalettePanel.getByRole('button', { name: 'Clear custom colours' }).click();
   await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached' });
-  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: '×', exact: true }).click();
+  await draftToolbar.getByRole('button', { name: 'Themes' }).click();
   console.log('PASS: Custom palette colour input, preview application and preset restoration');
   await draftToolbar.getByRole('button', { name: 'Themes' }).click();
   const globalPalettePanel = page.getByTestId('studio-global-palette');
@@ -645,7 +647,7 @@ try {
   await globalPalettePanel.locator('input[aria-label="Global palette surface"]').fill('#f0f9ff');
   await globalPalettePanel.getByRole('button', { name: 'Apply global colours' }).click();
   await draftFrame.locator('style[data-studio-theme="forest"]').waitFor({ state: 'attached' });
-  await page.locator('[data-visual-editor-ui="themes-panel"]').getByRole('button', { name: 'Original Site', exact: true }).click();
+  await page.locator('[data-visual-editor-ui="themes-panel"]').locator('[data-theme-preset="original"]').click();
   await draftFrame.locator('style[data-studio-theme="global"]').waitFor({ state: 'attached' });
   assert.equal(await draftFrame.locator('main').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(240, 249, 255)');
   await draftToolbar.getByRole('button', { name: 'Themes' }).click();
