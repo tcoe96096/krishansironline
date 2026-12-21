@@ -106,6 +106,240 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2352326",
+    "date": "2026-12-21",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Government Approves Financial Assistance for 35 Families of Deceased Journalists, Two Journalists Suffering from Major Ailments under Journalist Welfare Scheme (JWS)",
+      "hi": "Government Approves Financial Assistance for 35 Families of Deceased Journalists, Two Journalists Suffering from Major Ailments under Journalist Welfare Scheme (JWS)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352326",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352326"
+    }
+  },
+  {
+    "id": "pib-2352324",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "एमएसएमई के लिए सार्वजनिक खरीद लक्ष्यों का अनुपालन",
+      "hi": "एमएसएमई के लिए सार्वजनिक खरीद लक्ष्यों का अनुपालन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352324",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352324"
+    }
+  },
+  {
+    "id": "pib-2352322",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "नवीनतम 2022-23 आधार वर्ष श्रृंखला में कार्यप्रणाली संबंधी सुधार और नए डेटासेट शामिल किए जाने के परिणामस्वरूप विनिर्माण सहित प्रमुख क्षेत्रों के लिए सकल मूल्य वर्धन अनुमान में संशोधन",
+      "hi": "नवीनतम 2022-23 आधार वर्ष श्रृंखला में कार्यप्रणाली संबंधी सुधार और नए डेटासेट शामिल किए जाने के परिणामस्वरूप विनिर्माण सहित प्रमुख क्षेत्रों के लिए सकल मूल्य वर्धन अनुमान में संशोधन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352322",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352322"
+    }
+  },
+  {
+    "id": "pib-2352321",
+    "date": "2026-12-21",
+    "category": "Government Schemes",
+    "title": {
+      "en": "MSDE Seeks Greater Industry Participation in ₹60,000 Crore PM-SETU Scheme to Build Job-Ready Workforce",
+      "hi": "MSDE Seeks Greater Industry Participation in ₹60,000 Crore PM-SETU Scheme to Build Job-Ready Workforce"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352321",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352321"
+    }
+  },
+  {
+    "id": "pib-2352319",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "PM to visit Varanasi on 22 December",
+      "hi": "PM to visit Varanasi on 22 December"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352319",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352319"
+    }
+  },
+  {
+    "id": "pib-2352317",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "MeitY Startup Hub’s GENESIS Investor Connect Series Debuts in Lucknow, Bringing 50+ Startups and 20+ Investors Together",
+      "hi": "MeitY Startup Hub’s GENESIS Investor Connect Series Debuts in Lucknow, Bringing 50+ Startups and 20+ Investors Together"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352317",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352317"
+    }
+  },
+  {
+    "id": "pib-2352310",
+    "date": "2026-12-21",
+    "category": "Economy",
+    "title": {
+      "en": "एमएसएमई बजट घोषणाओं का कार्यान्वयन",
+      "hi": "एमएसएमई बजट घोषणाओं का कार्यान्वयन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352310",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352310"
+    }
+  },
+  {
+    "id": "pib-2352305",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "चिकित्सा मूल्य यात्रा को बढ़ावा",
+      "hi": "चिकित्सा मूल्य यात्रा को बढ़ावा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352305",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352305"
+    }
+  },
+  {
+    "id": "pib-2352299",
+    "date": "2026-12-21",
+    "category": "International",
+    "title": {
+      "en": "CTIL Organises Conference on Domestic Implementation of India’s International Economic Treaties",
+      "hi": "CTIL Organises Conference on Domestic Implementation of India’s International Economic Treaties"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352299",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352299"
+    }
+  },
+  {
     "id": "pib-2352295",
     "date": "2026-12-21",
     "category": "National",
@@ -868,6 +1102,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-ac4f71ee22497ed4a524a6ec",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "India’s 1st Telecom Manufacturing Zone will be established in Gwalior, Madhya Pradesh: Jyotiraditya Scindia",
+      "hi": "India’s 1st Telecom Manufacturing Zone will be established in Gwalior, Madhya Pradesh: Jyotiraditya Scindia"
+    },
+    "summary": {
+      "en": "Official source excerpt: India’s first Telecom Manufacturing Zone will be established in Gwalior, Madhya Pradesh, with the aim of attracting major investments and generating employment in the telecom…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indias-1st-telecom-manufacturing-zone-will-be-established-in-gwalior-madhya-pradesh-jyotiraditya-scindia/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indias-1st-telecom-manufacturing-zone-will-be-established-in-gwalior-madhya-pradesh-jyotiraditya-scindia/"
+    }
+  },
+  {
     "id": "air-en-9d81c1e59d992261cb994a74",
     "date": "2026-12-21",
     "category": "National",
@@ -1099,6 +1359,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/winter-session-of-parliament-to-begin-today/"
+    }
+  },
+  {
+    "id": "air-en-3abf63a97918ef9fabf78674",
+    "date": "2026-12-21",
+    "category": "Education & Science",
+    "title": {
+      "en": "Enrolment of Muslim students in higher education increased by approximately 7.23%: Sukanta Majumdar",
+      "hi": "Enrolment of Muslim students in higher education increased by approximately 7.23%: Sukanta Majumdar"
+    },
+    "summary": {
+      "en": "Official source excerpt: Minister of State for Education Sukanta Majumdar has said that the enrolment of Muslim students in higher education has increased by approximately 7.23 per cent…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/enrolment-of-muslim-students-in-higher-education-increased-by-approximately-7-23-sukanta-majumdar/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/enrolment-of-muslim-students-in-higher-education-increased-by-approximately-7-23-sukanta-majumdar/"
     }
   },
   {
