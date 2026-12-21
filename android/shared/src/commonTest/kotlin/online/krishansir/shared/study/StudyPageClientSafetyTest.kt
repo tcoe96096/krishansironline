@@ -8,6 +8,7 @@ import online.krishansir.shared.auth.MobileAuthConfig
 import online.krishansir.shared.catalog.StudyItem
 import kotlin.test.Test
 import kotlin.test.assertNull
+import kotlin.test.assertEquals
 
 class StudyPageClientSafetyTest {
     @Test fun oversizedPublicationMetadataIsRejectedBeforeParsingOrStorageRead() = runTest {
