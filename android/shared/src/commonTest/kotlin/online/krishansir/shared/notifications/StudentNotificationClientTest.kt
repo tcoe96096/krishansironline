@@ -82,4 +82,13 @@ class StudentNotificationClientTest {
         try { assertTrue(api.markRead(notice)); assertEquals(3,calls) }
         finally { api.close() }
     }
+
+    @Test fun oversizedInboxIsRejectedAtTheResponseByteLimit() = runTest {
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { respond(" ".repeat(1500001)) },
+            VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try { assertIs<NoticeResponse.Unavailable>(api.load()) }
+        finally { api.close() }
+    }
+
 }
