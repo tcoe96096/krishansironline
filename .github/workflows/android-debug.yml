@@ -1,7 +1,7 @@
 name: KSOL mobile debug builds
 on:
   push:
-    branches: [main, feature/ksol-native-android, feature/ksol-mobile-ui, feature/ksol-mobile-branding, feature/ksol-mobile-auth, feature/ksol-global-mobile-design]
+    branches: [main, feature/ksol-native-android, feature/ksol-mobile-ui, feature/ksol-mobile-branding, feature/ksol-mobile-auth, feature/ksol-global-mobile-design, feature/ksol-app-integration-current-main]
     paths: ['android/**', '.github/workflows/android-debug.yml', 'scripts/generate_mobile_current_affairs.py', 'scripts/configure_mobile_public_home.py', 'scripts/prepare_mobile_branding.py', 'scripts/prepare_mobile_build_identity.py', 'scripts/verify_mobile_apk_branding.py', 'scripts/mobile-splash/**']
   workflow_dispatch:
 permissions:
@@ -69,7 +69,7 @@ jobs:
         env:
           KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
           KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
-          KSOL_STUDENT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_STUDENT_PILOT }}
+          KSOL_STUDENT_PILOT: ${{ (github.ref == 'refs/heads/feature/ksol-global-mobile-design' || github.ref == 'refs/heads/feature/ksol-app-integration-current-main') && 'GO' || vars.KSOL_MOBILE_STUDENT_PILOT }}
           KSOL_RESULT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_RESULT_PILOT }}
           KSOL_NOTICE_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_NOTICE_PILOT }}
           KSOL_REQUIRE_PUBLIC_CONFIG: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || '' }}
@@ -77,6 +77,25 @@ jobs:
           KSOL_EXAM_RESUME: ''
           KSOL_EXAM_START: ''
         run: python3 scripts/configure_mobile_public_home.py
+      - name: Verify development-only student integration gates
+        if: github.ref == 'refs/heads/feature/ksol-app-integration-current-main'
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          source = pathlib.Path("android/shared/src/commonMain/kotlin/online/krishansir/shared/PublicHomeConfig.kt").read_text(encoding="utf-8")
+          for flag in ("studentPilot", "resultPilot", "noticePilot"):
+              if f"const val {flag} = true" not in source:
+                  sys.exit(f"::error::Development integration gate is not enabled: {flag}")
+          for flag in ("officialExamResume", "officialExamStart", "supportReceiptsEnabled"):
+              if f"const val {flag} = false" not in source:
+                  sys.exit(f"::error::Restricted feature unexpectedly enabled: {flag}")
+          if not re.search(r'const val url = "https://[a-z0-9]+[.]supabase[.]co"', source):
+              sys.exit("::error::Public Supabase URL was not configured.")
+          if not re.search(r'const val key = "sb_publishable_[A-Za-z0-9_-]+"', source):
+              sys.exit("::error::Supabase publishable key was not configured.")
+          print("Verified: development student integration enabled; official exams and support writes disabled.")
+          PY
       - name: Validate mobile current affairs generator
         run: python3 scripts/generate_mobile_current_affairs.py --self-test
       - uses: actions/setup-java@v4
