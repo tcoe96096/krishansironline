@@ -54,6 +54,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2352920",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "COAS GENERAL DHIRAJ SETH PROCEEDS ON AN OFFICIAL VISIT TO MOROCCO",
+      "hi": "COAS GENERAL DHIRAJ SETH PROCEEDS ON AN OFFICIAL VISIT TO MOROCCO"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352920",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352920"
+    }
+  },
+  {
     "id": "pib-2352905",
     "date": "2026-12-22",
     "category": "National",
@@ -431,6 +457,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352823",
       "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352848"
+    }
+  },
+  {
+    "id": "gallery-db0fbe7e6f89e3b6ef038eb5",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "PM in a group photograph during the inauguration of Sadguru Netra Chikitsalaya, at Varanasi, in Uttar Pradesh on December 22, 2026.",
+      "hi": "PM in a group photograph during the inauguration of Sadguru Netra Chikitsalaya, at Varanasi, in Uttar Pradesh on December 22, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223752.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223752.JPG"
+    }
+  },
+  {
+    "id": "gallery-7bfd3ada10e716b9c4ad923f",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "PM inaugurates and takes a walkthrough of Sadguru Netra Chikitsalaya, at Varanasi, in Uttar Pradesh on December 22, 2026.",
+      "hi": "PM inaugurates and takes a walkthrough of Sadguru Netra Chikitsalaya, at Varanasi, in Uttar Pradesh on December 22, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223750.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223750.JPG"
     }
   },
   {
@@ -925,6 +1003,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64229"
+    }
+  },
+  {
+    "id": "pib-2352923",
+    "date": "2026-12-21",
+    "category": "National",
+    "title": {
+      "en": "नए एनएसटीआई की स्थापना",
+      "hi": "नए एनएसटीआई की स्थापना"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352923",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352923"
     }
   },
   {
