@@ -106,4 +106,25 @@ class PublicCatalogTest {
             assertEquals(40, item.totalMarks)
         } finally { client.close() }
     }
+
+    @Test fun catalogRejectsOversizedResponseBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine {
+            respond(" ".repeat(512001), HttpStatusCode.OK)
+        })
+        try { assertIs<CatalogResult.Unavailable>(client.tests()) } finally { client.close() }
+    }
+
+    @Test fun examNoticesRejectsOversizedResponseBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine {
+            respond(" ".repeat(512001), HttpStatusCode.OK)
+        })
+        try { assertNull(client.examNotices("ctet")) } finally { client.close() }
+    }
+
+    @Test fun homepagePostersRejectsOversizedResponseBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine {
+            respond(" ".repeat(2200001), HttpStatusCode.OK)
+        })
+        try { assertNull(client.homePosters()) } finally { client.close() }
+    }
 }
