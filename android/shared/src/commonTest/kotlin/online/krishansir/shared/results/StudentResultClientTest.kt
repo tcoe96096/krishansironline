@@ -207,4 +207,11 @@ class StudentResultClientTest {
             } finally { api.close() }
         }
     }
+
+    @Test fun oversizedHistoryIsRejectedBeforeUnboundedTextAllocation() = runTest {
+        val api = client(MockEngine { respond(" ".repeat(512001)) })
+        try { assertIs<ResultResponse.Unavailable>(api.history()) }
+        finally { api.close() }
+    }
+
 }
