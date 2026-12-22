@@ -54,6 +54,188 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2352973",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "GeM Organises Buyer Samvad with 27 Central Public Sector Enterprises to Strengthen Enterprise Resource Planning Integration and Streamline Payment Systems",
+      "hi": "GeM Organises Buyer Samvad with 27 Central Public Sector Enterprises to Strengthen Enterprise Resource Planning Integration and Streamline Payment Systems"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352973",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352973"
+    }
+  },
+  {
+    "id": "pib-2352971",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "TRAI releases Telecommunication Tariff (73d Amendment) Order, 2026 regarding \"Tariffs for Domestic Leased Circuits (DLCs)”",
+      "hi": "TRAI releases Telecommunication Tariff (73d Amendment) Order, 2026 regarding \"Tariffs for Domestic Leased Circuits (DLCs)”"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352971",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352971"
+    }
+  },
+  {
+    "id": "pib-2352968",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेंद्र मोदी के नेतृत्व में खेती-किसानी ने रचा इतिहास, खाद्यान्न व बागवानी में टूटे सारे रिकॉर्ड- श्री शिवराज सिंह चौहान",
+      "hi": "प्रधानमंत्री श्री नरेंद्र मोदी के नेतृत्व में खेती-किसानी ने रचा इतिहास, खाद्यान्न व बागवानी में टूटे सारे रिकॉर्ड- श्री शिवराज सिंह चौहान"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352968",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352968"
+    }
+  },
+  {
+    "id": "pib-2352965",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "National Policy for Rare Diseases Expanded to Cover 68 Diseases; Five More Conditions Brought Under Government Support",
+      "hi": "National Policy for Rare Diseases Expanded to Cover 68 Diseases; Five More Conditions Brought Under Government Support"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352965",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352965"
+    }
+  },
+  {
+    "id": "pib-2352960",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Investments in PM Mitra Parks",
+      "hi": "Investments in PM Mitra Parks"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352960",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352960"
+    }
+  },
+  {
+    "id": "pib-2352957",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Revival of Tussar Silk Industry",
+      "hi": "Revival of Tussar Silk Industry"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352957",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352957"
+    }
+  },
+  {
+    "id": "pib-2352954",
+    "date": "2026-12-22",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Persons Trained under Samarth Scheme",
+      "hi": "Persons Trained under Samarth Scheme"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352954",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352954"
+    }
+  },
+  {
     "id": "pib-2352953",
     "date": "2026-12-22",
     "category": "National",
@@ -746,6 +928,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-de17c0a8ae1c2f514e7790a2",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister for Communications and Development of North Eastern Region (DoNER), Shri Jyotiraditya M. Scindia attends the Yuva Bharat Postal Quiz 2026 programme, in New Delhi on December 22, 2026.",
+      "hi": "The Union Minister for Communications and Development of North Eastern Region (DoNER), Shri Jyotiraditya M. Scindia attends the Yuva Bharat Postal Quiz 2026 programme, in New Delhi on December 22, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223774.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223774.JPG"
+    }
+  },
+  {
     "id": "gallery-db0fbe7e6f89e3b6ef038eb5",
     "date": "2026-12-22",
     "category": "National",
@@ -795,6 +1003,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223750.JPG",
     "sourceLinks": {
       "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223750.JPG"
+    }
+  },
+  {
+    "id": "gallery-5393808e03a8212be7d2e12f",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "PM addressing at the inauguration of Sadguru Netra Chikitsalaya at Kashi, in Uttar Pradesh on December 22, 2026.",
+      "hi": "PM addressing at the inauguration of Sadguru Netra Chikitsalaya at Kashi, in Uttar Pradesh on December 22, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223767.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223767.JPG"
+    }
+  },
+  {
+    "id": "gallery-13f63aa3c68218630e00bbec",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Gathering at the inauguration of Sadguru Netra Chikitsalaya at Kashi, in Uttar Pradesh on December 22, 2026. PM addressing on the occasion.",
+      "hi": "Gathering at the inauguration of Sadguru Netra Chikitsalaya at Kashi, in Uttar Pradesh on December 22, 2026. PM addressing on the occasion."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223770.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223770.JPG"
     }
   },
   {
@@ -902,6 +1162,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-d6e9dd175c38c13c975a9b73",
+    "date": "2026-12-22",
+    "category": "Economy",
+    "title": {
+      "en": "41 crore customers registered with Post Office Saving Bank Accounts in country: Jyotiraditya Scindia",
+      "hi": "41 crore customers registered with Post Office Saving Bank Accounts in country: Jyotiraditya Scindia"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/41-crore-customers-registered-with-post-office-saving-bank-accounts-in-country-jyotiraditya-scindia/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/41-crore-customers-registered-with-post-office-saving-bank-accounts-in-country-jyotiraditya-scindia/"
+    }
+  },
+  {
     "id": "air-en-d05ea811dc3e09bbd1972484",
     "date": "2026-12-22",
     "category": "National",
@@ -925,6 +1211,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/recently-concluded-ftas-opened-new-opportunities-for-farmers-shivraj-singh-chouhan/"
+    }
+  },
+  {
+    "id": "air-en-adc322b1f1048297bd35e098",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Govt maintained adequate fertiliser stocks in country despite global supply chain disruptions: JP Nadda",
+      "hi": "Govt maintained adequate fertiliser stocks in country despite global supply chain disruptions: JP Nadda"
+    },
+    "summary": {
+      "en": "Official source excerpt: Minister of Chemicals and Fertilisers Jagat Prakash Nadda today highlighted that the Narendra Modi Government is ensuring the availability of fertilisers and other essential facilities…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-maintained-adequate-fertiliser-stocks-in-country-despite-global-supply-chain-disruptions-jp-nadda/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-maintained-adequate-fertiliser-stocks-in-country-despite-global-supply-chain-disruptions-jp-nadda/"
     }
   },
   {
@@ -1029,6 +1341,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/iran-orders-nationwide-closure-of-government-offices-amid-worsening-natural-gas-shortages/"
+    }
+  },
+  {
+    "id": "air-en-789aacd5219224f01410f20b",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Govt undertakes several projects to enhance capacity of cargo handling: Sarbananda Sonowal",
+      "hi": "Govt undertakes several projects to enhance capacity of cargo handling: Sarbananda Sonowal"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Minister of Ports, Shipping and Waterways Sarbananda Sonowal today said that the government has undertaken several projects to enhance the capacity of cargo handling…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-undertakes-several-projects-to-enhance-capacity-of-cargo-handling-sarbananda-sonowal/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-undertakes-several-projects-to-enhance-capacity-of-cargo-handling-sarbananda-sonowal/"
+    }
+  },
+  {
+    "id": "air-en-6a56bed57f6d14e2e98b97ec",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Sri Lanka’s Inflation Climbs to 9.8%, Highest Since June 2023",
+      "hi": "Sri Lanka’s Inflation Climbs to 9.8%, Highest Since June 2023"
+    },
+    "summary": {
+      "en": "Official source excerpt: Sri Lanka’s inflation has climbed to 9.8% in November, its highest level since June 2023, signalling renewed pressure on household budgets as the cost of…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/sri-lankas-inflation-climbs-to-9-8-per-cent-highest-since-june-2023/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/sri-lankas-inflation-climbs-to-9-8-per-cent-highest-since-june-2023/"
     }
   },
   {
