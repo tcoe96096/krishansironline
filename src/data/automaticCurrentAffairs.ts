@@ -54,6 +54,240 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2352953",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "नए एम्स में प्रतिवर्ष 3 करोड़ से अधिक डायग्नोस्टिक जांच, हर मिनट करीब 100 जांच की जाती हैं",
+      "hi": "नए एम्स में प्रतिवर्ष 3 करोड़ से अधिक डायग्नोस्टिक जांच, हर मिनट करीब 100 जांच की जाती हैं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352953",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352953"
+    }
+  },
+  {
+    "id": "pib-2352952",
+    "date": "2026-12-22",
+    "category": "Economy",
+    "title": {
+      "en": "2026 Year End Review for Department for Promotion of Industry and Internal Trade",
+      "hi": "2026 Year End Review for Department for Promotion of Industry and Internal Trade"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352952",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352952"
+    }
+  },
+  {
+    "id": "pib-2352951",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "ग्रामीण विकास विभाग ने ग्रामीण विकास 2.0 में एआई के उपयोग पर राष्ट्रीय कार्यशाला का आयोजन किया",
+      "hi": "ग्रामीण विकास विभाग ने ग्रामीण विकास 2.0 में एआई के उपयोग पर राष्ट्रीय कार्यशाला का आयोजन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352951",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352951"
+    }
+  },
+  {
+    "id": "pib-2352950",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "श्री शिवराज सिंह चौहान 24 दिसंबर को श्री अन्न और तिलहन के क्षेत्र में वैज्ञानिकों, किसानों और उद्यमियों से हैदराबाद में करेंगे संवाद",
+      "hi": "श्री शिवराज सिंह चौहान 24 दिसंबर को श्री अन्न और तिलहन के क्षेत्र में वैज्ञानिकों, किसानों और उद्यमियों से हैदराबाद में करेंगे संवाद"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352950",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352950"
+    }
+  },
+  {
+    "id": "pib-2352949",
+    "date": "2026-12-22",
+    "category": "Economy",
+    "title": {
+      "en": "FIFTEENTH FINANCE COMMISSION GRANTS",
+      "hi": "FIFTEENTH FINANCE COMMISSION GRANTS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352949",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352949"
+    }
+  },
+  {
+    "id": "pib-2352947",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "DIGITAL PANCHAYAT INITIATIVE",
+      "hi": "DIGITAL PANCHAYAT INITIATIVE"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352947",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352947"
+    }
+  },
+  {
+    "id": "pib-2352945",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "STRENGTHENING OF GRAM PANCHAYATS",
+      "hi": "STRENGTHENING OF GRAM PANCHAYATS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352945",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352945"
+    }
+  },
+  {
+    "id": "pib-2352936",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "वाराणसी में सद्गुरु नेत्र चिकित्सालय के उद्घाटन के दौरान प्रधानमंत्री के भाषण का मूल पाठ",
+      "hi": "वाराणसी में सद्गुरु नेत्र चिकित्सालय के उद्घाटन के दौरान प्रधानमंत्री के भाषण का मूल पाठ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352936",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352936"
+    }
+  },
+  {
+    "id": "pib-2352931",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Text of PM's speech during inauguration of Sadguru Netra Chikitsalaya in Varanasi",
+      "hi": "Text of PM's speech during inauguration of Sadguru Netra Chikitsalaya in Varanasi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352931",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352931"
+    }
+  },
+  {
     "id": "pib-2352920",
     "date": "2026-12-22",
     "category": "National",
@@ -159,6 +393,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceLinks": {
       "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352896",
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352869"
+    }
+  },
+  {
+    "id": "pib-2352891",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Year End Review 2026: Ministry of Tourism",
+      "hi": "Year End Review 2026: Ministry of Tourism"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352891",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2352891"
     }
   },
   {
@@ -460,6 +720,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-de26d168a0cb5b6e671593d8",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "PM inaugurates Sadguru Netra Chikitsalaya at Kashi, in Uttar Pradesh on December 22, 2026.",
+      "hi": "PM inaugurates Sadguru Netra Chikitsalaya at Kashi, in Uttar Pradesh on December 22, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223753.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223753.JPG"
+    }
+  },
+  {
     "id": "gallery-db0fbe7e6f89e3b6ef038eb5",
     "date": "2026-12-22",
     "category": "National",
@@ -509,6 +795,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223750.JPG",
     "sourceLinks": {
       "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223750.JPG"
+    }
+  },
+  {
+    "id": "gallery-1105294091e7fb940013c4cb",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "PM at the inauguration of Sadguru Netra Chikitsalaya at Kashi, in Uttar Pradesh on December 22, 2026.",
+      "hi": "PM at the inauguration of Sadguru Netra Chikitsalaya at Kashi, in Uttar Pradesh on December 22, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223760.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261222223760.JPG"
     }
   },
   {
@@ -668,6 +980,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-8dcc8e5b1268f3bbb926ef58",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Closing ceremony of 8th Edition of Khelo India Youth Games 2026 to be held in Hyderabad",
+      "hi": "Closing ceremony of 8th Edition of Khelo India Youth Games 2026 to be held in Hyderabad"
+    },
+    "summary": {
+      "en": "Official source excerpt: The closing ceremony of the 8th Edition of the Khelo India Youth Games 2026 will be held in Hyderabad today, with President Droupadi Murmu attending…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/closing-ceremony-of-8th-edition-of-khelo-india-youth-games-2026-to-be-held-in-hyderabad/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/closing-ceremony-of-8th-edition-of-khelo-india-youth-games-2026-to-be-held-in-hyderabad/"
+    }
+  },
+  {
+    "id": "air-en-84e45303ba508e989d90af13",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Iran orders nationwide closure of government offices amid worsening natural gas shortages",
+      "hi": "Iran orders nationwide closure of government offices amid worsening natural gas shortages"
+    },
+    "summary": {
+      "en": "Official source excerpt: Iran has ordered a nationwide shutdown of government offices and state-run institutions for today as the country struggles with worsening natural gas shortages, mounting economic…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/iran-orders-nationwide-closure-of-government-offices-amid-worsening-natural-gas-shortages/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/iran-orders-nationwide-closure-of-government-offices-amid-worsening-natural-gas-shortages/"
+    }
+  },
+  {
     "id": "air-en-69f334101efac12d0bebf03e",
     "date": "2026-12-22",
     "category": "National",
@@ -720,6 +1084,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-4940238f62ca3a8ce8eece09",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Indian women’s cricket team to take on South Africa in 3rd and final ODI in Bloemfontein today",
+      "hi": "Indian women’s cricket team to take on South Africa in 3rd and final ODI in Bloemfontein today"
+    },
+    "summary": {
+      "en": "Official source excerpt: Indian women’s cricket team will look to complete a clean sweep against hosts South Africa in the third and final ODI in Bloemfontein today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-womens-cricket-team-to-take-on-south-africa-in-3rd-and-final-odi-in-bloemfontein-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-womens-cricket-team-to-take-on-south-africa-in-3rd-and-final-odi-in-bloemfontein-today/"
+    }
+  },
+  {
     "id": "air-en-3cfcc4a6d83d7a73738a258d",
     "date": "2026-12-22",
     "category": "Sports",
@@ -769,6 +1159,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/catherine-pollard-to-assume-charge-as-caretaker-head-of-united-nations/"
+    }
+  },
+  {
+    "id": "air-en-21d59dd406c83aa074e4e15e",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister Narendra Modi inaugurates ‘Sadguru Netra Chikitsalaya’ in Varanasi, UP",
+      "hi": "Prime Minister Narendra Modi inaugurates ‘Sadguru Netra Chikitsalaya’ in Varanasi, UP"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi today inaugurated the Sadguru Netra Chikitsalaya in Varanasi, Uttar Pradesh.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/prime-minister-narendra-modi-to-visit-varanasi-today-to-attend-nari-samman-karyakram/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/prime-minister-narendra-modi-to-visit-varanasi-today-to-attend-nari-samman-karyakram/"
     }
   },
   {
