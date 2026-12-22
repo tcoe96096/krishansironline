@@ -99,7 +99,11 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
             parameter("limit",2)
         }
         if (!response.status.isSuccess()) return null
-        val row = Json.parseToJsonElement(response.bodyAsText()).jsonArray.singleOrNull()?.jsonObject ?: return null
+        // Publication metadata is expected to be a compact single row. Bound bytes before
+        // decoding/parsing so an untrusted response cannot allocate an unbounded String.
+        val body = response.bodyAsChannel().readRemaining(65537L).readByteArray()
+        if (body.size > 65536) return null
+        val row = Json.parseToJsonElement(body.decodeToString(throwOnInvalidSequence = true)).jsonArray.singleOrNull()?.jsonObject ?: return null
         return row.takeIf { it["id"]?.jsonPrimitive?.contentOrNull == item.id &&
             it["published"] == JsonPrimitive(true) && it["status"] == JsonPrimitive("ready") &&
             it["slide_count"]?.jsonPrimitive?.intOrNull == item.slideCount &&
