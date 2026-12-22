@@ -70,13 +70,15 @@ jobs:
           KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
           KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           KSOL_STUDENT_PILOT: ${{ (github.ref == 'refs/heads/feature/ksol-global-mobile-design' || github.ref == 'refs/heads/feature/ksol-app-integration-current-main') && 'GO' || vars.KSOL_MOBILE_STUDENT_PILOT }}
-          KSOL_RESULT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_RESULT_PILOT }}
-          KSOL_NOTICE_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_NOTICE_PILOT }}
-          KSOL_REQUIRE_PUBLIC_CONFIG: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || '' }}
+          KSOL_RESULT_PILOT: ${{ (github.ref == 'refs/heads/feature/ksol-global-mobile-design' || github.ref == 'refs/heads/feature/ksol-app-integration-current-main') && 'GO' || vars.KSOL_MOBILE_RESULT_PILOT }}
+          KSOL_NOTICE_PILOT: ${{ (github.ref == 'refs/heads/feature/ksol-global-mobile-design' || github.ref == 'refs/heads/feature/ksol-app-integration-current-main') && 'GO' || vars.KSOL_MOBILE_NOTICE_PILOT }}
+          KSOL_REQUIRE_PUBLIC_CONFIG: ${{ (github.ref == 'refs/heads/feature/ksol-global-mobile-design' || github.ref == 'refs/heads/feature/ksol-app-integration-current-main') && 'GO' || '' }}
           # Keep native official attempts disabled until the snapshot/start RPC and scoring gates are verified.
           KSOL_EXAM_RESUME: ''
           KSOL_EXAM_START: ''
-        run: python3 scripts/configure_mobile_public_home.py
+        run: |
+          echo "::add-mask::$KSOL_PUBLIC_HOME_KEY"
+          python3 scripts/configure_mobile_public_home.py
       - name: Verify development-only student integration gates
         if: github.ref == 'refs/heads/feature/ksol-app-integration-current-main'
         shell: bash
@@ -214,13 +216,15 @@ jobs:
           KSOL_PUBLIC_HOME_URL: ${{ vars.VITE_SUPABASE_URL }}
           KSOL_PUBLIC_HOME_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           KSOL_STUDENT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_STUDENT_PILOT }}
-          KSOL_RESULT_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_RESULT_PILOT }}
-          KSOL_NOTICE_PILOT: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || vars.KSOL_MOBILE_NOTICE_PILOT }}
-          KSOL_REQUIRE_PUBLIC_CONFIG: ${{ github.ref == 'refs/heads/feature/ksol-global-mobile-design' && 'GO' || '' }}
+          KSOL_RESULT_PILOT: ${{ (github.ref == 'refs/heads/feature/ksol-global-mobile-design' || github.ref == 'refs/heads/feature/ksol-app-integration-current-main') && 'GO' || vars.KSOL_MOBILE_RESULT_PILOT }}
+          KSOL_NOTICE_PILOT: ${{ (github.ref == 'refs/heads/feature/ksol-global-mobile-design' || github.ref == 'refs/heads/feature/ksol-app-integration-current-main') && 'GO' || vars.KSOL_MOBILE_NOTICE_PILOT }}
+          KSOL_REQUIRE_PUBLIC_CONFIG: ${{ (github.ref == 'refs/heads/feature/ksol-global-mobile-design' || github.ref == 'refs/heads/feature/ksol-app-integration-current-main') && 'GO' || '' }}
           # Keep native official attempts disabled until the snapshot/start RPC and scoring gates are verified.
           KSOL_EXAM_RESUME: ''
           KSOL_EXAM_START: ''
-        run: python3 scripts/configure_mobile_public_home.py
+        run: |
+          echo "::add-mask::$KSOL_PUBLIC_HOME_KEY"
+          python3 scripts/configure_mobile_public_home.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
