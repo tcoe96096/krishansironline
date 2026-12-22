@@ -127,4 +127,19 @@ class PublicCatalogTest {
         })
         try { assertNull(client.homePosters()) } finally { client.close() }
     }
+    @Test fun catalogRejectsOversizedMetadataBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine { respond(" ".repeat(512001)) })
+        try { assertIs<CatalogResult.Unavailable>(client.tests()) } finally { client.close() }
+    }
+
+    @Test fun examNoticeFeedRejectsOversizedMetadataBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine { respond(" ".repeat(512001)) })
+        try { assertNull(client.examNotices("htet")) } finally { client.close() }
+    }
+
+    @Test fun homepagePostersRejectOversizedConfigurationBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine { respond(" ".repeat(2200001)) })
+        try { assertNull(client.homePosters()) } finally { client.close() }
+    }
+
 }
