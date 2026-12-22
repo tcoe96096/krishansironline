@@ -1,6 +1,8 @@
 package online.krishansir.shared
 
 import io.ktor.client.engine.mock.*
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import online.krishansir.shared.auth.MobileAuthConfig
 import online.krishansir.shared.auth.StudentRefreshVault
 import kotlinx.coroutines.test.runTest
@@ -57,7 +59,7 @@ class MobileRuntimeTest {
         val runtime = MobileRuntime(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
             { MockEngine { error("Unexpected network request") } }, studentVault = vault)
         try {
-            List(8) { kotlinx.coroutines.async { runtime.initializeStudentSession() } }.let { it.awaitAll() }
+            List(8) { async { runtime.initializeStudentSession() } }.awaitAll()
             assertEquals(1, reads)
             assertFalse(runtime.students.hasUnexpiredSession())
         } finally { runtime.close() }
