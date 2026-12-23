@@ -158,6 +158,318 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2353703",
+    "date": "2026-12-23",
+    "category": "Government Schemes",
+    "title": {
+      "en": "PRADHAN MANTRI VIKSIT GRAM SWARAJ YOJANA",
+      "hi": "PRADHAN MANTRI VIKSIT GRAM SWARAJ YOJANA"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353703",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353703"
+    }
+  },
+  {
+    "id": "pib-2353701",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "लोक सभा अध्यक्ष ने पूर्व प्रधानमंत्री चौधरी चरण सिंह को पुष्पांजलि अर्पित की",
+      "hi": "लोक सभा अध्यक्ष ने पूर्व प्रधानमंत्री चौधरी चरण सिंह को पुष्पांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353701",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353701"
+    }
+  },
+  {
+    "id": "pib-2353699",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister condoles loss of lives in a mishap in Kandhamal district, Odisha",
+      "hi": "Prime Minister condoles loss of lives in a mishap in Kandhamal district, Odisha"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353699",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353699"
+    }
+  },
+  {
+    "id": "pib-2353698",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister meets Secretary-General of the Muslim World League, Dr. Mohammed bin Abdulkarim Al-Issa",
+      "hi": "Prime Minister meets Secretary-General of the Muslim World League, Dr. Mohammed bin Abdulkarim Al-Issa"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353698",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353698"
+    }
+  },
+  {
+    "id": "pib-2353696",
+    "date": "2026-12-23",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Under Mission Saksham Anganwadi and Poshan 2.0, two lakh Anganwadi Centres have been approved for upgradation into Saksham Anganwadi.",
+      "hi": "Under Mission Saksham Anganwadi and Poshan 2.0, two lakh Anganwadi Centres have been approved for upgradation into Saksham Anganwadi."
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353696",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353696"
+    }
+  },
+  {
+    "id": "pib-2353695",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Women and Child Development is the nodal Ministry for the administration of Juvenile Justice (Care and Protection of Children) Act, 2015",
+      "hi": "Ministry of Women and Child Development is the nodal Ministry for the administration of Juvenile Justice (Care and Protection of Children) Act, 2015"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353695",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353695"
+    }
+  },
+  {
+    "id": "pib-2353694",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "LOK SABHA SPEAKER PAYS FLORAL TRIBUTES TO FORMER PRIME MINISTER CHAUDHARY CHARAN SINGH",
+      "hi": "LOK SABHA SPEAKER PAYS FLORAL TRIBUTES TO FORMER PRIME MINISTER CHAUDHARY CHARAN SINGH"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353694",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353694"
+    }
+  },
+  {
+    "id": "pib-2353693",
+    "date": "2026-12-23",
+    "category": "Government Schemes",
+    "title": {
+      "en": "50,322 complaint calls and 6,70,051 assistance calls have been received on the multilingual Pradhan Mantri Matru Vandana Yojana helpline 1515 since inception",
+      "hi": "50,322 complaint calls and 6,70,051 assistance calls have been received on the multilingual Pradhan Mantri Matru Vandana Yojana helpline 1515 since inception"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353693",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353693"
+    }
+  },
+  {
+    "id": "pib-2353692",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Women and Child Development (MoWCD) introduced ‘Poshan Tracker’ application as an important governance tool for monitoring and tracking",
+      "hi": "Ministry of Women and Child Development (MoWCD) introduced ‘Poshan Tracker’ application as an important governance tool for monitoring and tracking"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353692",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353692"
+    }
+  },
+  {
+    "id": "pib-2353691",
+    "date": "2026-12-23",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Under Mission Saksham Anganwadi and Poshan 2.0, two lakh Anganwadi Centres (AWCs) located in Government buildings have been sanctioned for upgradation as Saksham Anganwadis",
+      "hi": "Under Mission Saksham Anganwadi and Poshan 2.0, two lakh Anganwadi Centres (AWCs) located in Government buildings have been sanctioned for upgradation as Saksham Anganwadis"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353691",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353691"
+    }
+  },
+  {
+    "id": "pib-2353690",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Juvenile Justice (Care and Protection of Children) Act, 2015 (JJ Act, 2015) is the primary legislation for ensuring safety, security, dignity and well-being of children",
+      "hi": "Juvenile Justice (Care and Protection of Children) Act, 2015 (JJ Act, 2015) is the primary legislation for ensuring safety, security, dignity and well-being of children"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353690",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353690"
+    }
+  },
+  {
+    "id": "pib-2353688",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Year-End Review 2026 of the Ministry of Commerce and Industry, the Department of Commerce",
+      "hi": "Year-End Review 2026 of the Ministry of Commerce and Industry, the Department of Commerce"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353688",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353688"
+    }
+  },
+  {
     "id": "pib-2353685",
     "date": "2026-12-23",
     "category": "Government Schemes",
@@ -776,6 +1088,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-a3d63cb825e4bb35deb66fe4",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister meets with Secretary-General of Muslim World League in New Delhi",
+      "hi": "Prime Minister meets with Secretary-General of Muslim World League in New Delhi"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi today met with the Secretary-General of the Muslim World League, Dr Mohammed bin Abdulkarim Al-Issa, in New Delhi.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/prime-minister-meets-with-secretary-general-of-muslim-world-league-in-new-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/prime-minister-meets-with-secretary-general-of-muslim-world-league-in-new-delhi/"
+    }
+  },
+  {
+    "id": "air-en-a2e9d00f2ebd2c5681fb71a2",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Shaurya Stambh will serve as lasting reminder to future generations of history of Shri Ram Janmabhoomi movement: Amit Shah",
+      "hi": "Shaurya Stambh will serve as lasting reminder to future generations of history of Shri Ram Janmabhoomi movement: Amit Shah"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Home Minister Amit Shah said that the Shaurya Stambh will serve as a lasting reminder to future generations of the history of the Shri…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/shaurya-stambh-will-serve-as-lasting-reminder-to-future-generations-of-history-of-shri-ram-janmabhoomi-movement-amit-shah/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/shaurya-stambh-will-serve-as-lasting-reminder-to-future-generations-of-history-of-shri-ram-janmabhoomi-movement-amit-shah/"
+    }
+  },
+  {
     "id": "air-en-8cac7592daa49cc8708aa146",
     "date": "2026-12-23",
     "category": "Constitution & Polity",
@@ -981,6 +1345,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/japan-keisei-electric-railway-commuter-train-derails-in-tokyo-5-passengers-injured/"
+    }
+  },
+  {
+    "id": "air-en-3818ec9f39fa377f46606c3f",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "PM expresses grief over loss of lives due to mishap in Kandhamal district of Odisha",
+      "hi": "PM expresses grief over loss of lives due to mishap in Kandhamal district of Odisha"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has expressed grief over the loss of lives due to a mishap in Kandhamal district of Odisha.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-expresses-grief-over-loss-of-lives-due-to-mishap-in-kandhamal-district-of-odisha/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-expresses-grief-over-loss-of-lives-due-to-mishap-in-kandhamal-district-of-odisha/"
+    }
+  },
+  {
+    "id": "air-en-208bf1b694bfa106a2eda1ca",
+    "date": "2026-12-23",
+    "category": "International",
+    "title": {
+      "en": "India to take on Sri Lanka in 2nd T20 International in Cuttack tomorrow",
+      "hi": "India to take on Sri Lanka in 2nd T20 International in Cuttack tomorrow"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Men’s Cricket, hosts India are set to take on Sri Lanka in the second T20 International at the Barabati Stadium in Cuttack tomorrow evening…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-to-take-on-sri-lanka-in-2nd-t20-international-in-cuttack-tomorrow/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-to-take-on-sri-lanka-in-2nd-t20-international-in-cuttack-tomorrow/"
     }
   },
   {
