@@ -80,6 +80,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-bf39ef35da4a429429142da1",
+    "date": "2026-12-23",
+    "category": "Economy",
+    "title": {
+      "en": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off",
+      "hi": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off"
+    },
+    "summary": {
+      "en": "Official source excerpt: Total Face Value Notified ₹8,000 Crore ₹8,000 Crore ₹7,000 Crore II.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64245",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64245"
+    }
+  },
+  {
     "id": "rbi-en-6329413a128e8e4434c9d868",
     "date": "2026-12-23",
     "category": "Economy",
@@ -129,6 +155,136 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64243"
+    }
+  },
+  {
+    "id": "pib-2353685",
+    "date": "2026-12-23",
+    "category": "Government Schemes",
+    "title": {
+      "en": "भारी उद्योग मंत्रालय (एमएचआई) ने ‘भारत में इलेक्ट्रिक पैसेंजर कारों के निर्माण को प्रोत्साहन देने की योजना’ (एसपीएमईपीसीआई) को अधिसूचित किया",
+      "hi": "भारी उद्योग मंत्रालय (एमएचआई) ने ‘भारत में इलेक्ट्रिक पैसेंजर कारों के निर्माण को प्रोत्साहन देने की योजना’ (एसपीएमईपीसीआई) को अधिसूचित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353685",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353685"
+    }
+  },
+  {
+    "id": "pib-2353679",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "उत्तर प्रदेश के गाजियाबाद में 22 दिसंबर को श्रम संहिताओं पर श्रम संवाद के अंतर्गत “जिला स्तरीय क्षमता निर्माण एवं जागरूकता कार्यक्रम” आयोजित किया गया",
+      "hi": "उत्तर प्रदेश के गाजियाबाद में 22 दिसंबर को श्रम संहिताओं पर श्रम संवाद के अंतर्गत “जिला स्तरीय क्षमता निर्माण एवं जागरूकता कार्यक्रम” आयोजित किया गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353679",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353679"
+    }
+  },
+  {
+    "id": "pib-2353678",
+    "date": "2026-12-23",
+    "category": "Culture",
+    "title": {
+      "en": "Heritage, Arts and Tourism in 2026",
+      "hi": "Heritage, Arts and Tourism in 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353678",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353678"
+    }
+  },
+  {
+    "id": "pib-2353671",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Vice President Addresses Intelligence Bureau Centenary Endowment Lecture on ‘Atmanirbhar Bharat: Strength, Security and Justice’ in New Delhi",
+      "hi": "Vice President Addresses Intelligence Bureau Centenary Endowment Lecture on ‘Atmanirbhar Bharat: Strength, Security and Justice’ in New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353671",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353671"
+    }
+  },
+  {
+    "id": "pib-2353668",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Kochi Forum Highlights Investment Opportunities and Implementation Pathways under PLI-MD 2.0",
+      "hi": "Kochi Forum Highlights Investment Opportunities and Implementation Pathways under PLI-MD 2.0"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353668",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353668"
     }
   },
   {
@@ -672,6 +828,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-6fb8a1846e83c98fcfe5c059",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Israeli military says it killed Hamas commander Muhammad Salah Ali Aidi",
+      "hi": "Israeli military says it killed Hamas commander Muhammad Salah Ali Aidi"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Israeli military has said in a statement that it killed Hamas commander Muhammad Salah Ali Aidi in an airstrike in central Gaza’s Deir al-Balah…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/israeli-military-says-it-killed-hamas-commander-muhammad-salah-ali-aidi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/israeli-military-says-it-killed-hamas-commander-muhammad-salah-ali-aidi/"
+    }
+  },
+  {
     "id": "air-en-622b3ec3eae11264c04efb16",
     "date": "2026-12-23",
     "category": "National",
@@ -747,6 +929,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/oscar-winning-hollywood-actor-and-filmmaker-clint-eastwood-dies-at-96/"
+    }
+  },
+  {
+    "id": "air-en-4302d3581c72879283a8582d",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "IMD issues orange alert for dense to very dense fog conditions over UP and Bihar till tomorrow",
+      "hi": "IMD issues orange alert for dense to very dense fog conditions over UP and Bihar till tomorrow"
+    },
+    "summary": {
+      "en": "Official source excerpt: The India Meteorological Department (IMD) has issued an orange colour warning for dense to very dense fog conditions over Uttar Pradesh and Bihar till tomorrow.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-issues-orange-alert-for-dense-to-very-dense-fog-conditions-over-up-and-bihar-till-tomorrow/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-issues-orange-alert-for-dense-to-very-dense-fog-conditions-over-up-and-bihar-till-tomorrow/"
+    }
+  },
+  {
+    "id": "air-en-410440825d4b4024980711c7",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Japan: Keisei Electric Railway commuter train derails in Tokyo, 5 passengers injured",
+      "hi": "Japan: Keisei Electric Railway commuter train derails in Tokyo, 5 passengers injured"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Japan, five passengers were injured when a Keisei Electric Railway commuter train went off the tracks during the morning rush hour in eastern Tokyo…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/japan-keisei-electric-railway-commuter-train-derails-in-tokyo-5-passengers-injured/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/japan-keisei-electric-railway-commuter-train-derails-in-tokyo-5-passengers-injured/"
     }
   },
   {
