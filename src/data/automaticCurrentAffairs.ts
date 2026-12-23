@@ -2,6 +2,734 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-e99d6aec2eb424b56d9ccb47",
+    "date": "2026-12-23",
+    "category": "Economy",
+    "title": {
+      "en": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 23, 2026",
+      "hi": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 23, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Tenor 1-day Notified Amount (in ₹ crore) 50,000 Total amount of bids received (in ₹ crore) 14,615 Amount allotted (in ₹ crore) 14,615 Cut off…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64244",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64244"
+    }
+  },
+  {
+    "id": "rbi-en-e550e7bce1a2e57378618773",
+    "date": "2026-12-23",
+    "category": "Economy",
+    "title": {
+      "en": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 23, 2026",
+      "hi": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 23, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Tenor 14-day Notified Amount (in ₹ crore) 50,000 Total amount of bids received (in ₹ crore) 45,590 Amount allotted (in ₹ crore) 45,590 Cut off…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64241",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64241"
+    }
+  },
+  {
+    "id": "rbi-en-dfec23ad681494a7b852928f",
+    "date": "2026-12-23",
+    "category": "Economy",
+    "title": {
+      "en": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 23, 2026",
+      "hi": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 23, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: On a review of current and evolving liquidity conditions, it has been decided to conduct a second Variable Rate Repo (VRR) auction on Wednesday, December…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64242",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64242"
+    }
+  },
+  {
+    "id": "rbi-en-6329413a128e8e4434c9d868",
+    "date": "2026-12-23",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 22, 2026",
+      "hi": "Money Market Operations as on December 22, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64240",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64240"
+    }
+  },
+  {
+    "id": "rbi-en-37250859aa11772dbfa7e7e1",
+    "date": "2026-12-23",
+    "category": "Economy",
+    "title": {
+      "en": "Underwriting Auction for sale of Government Securities for ₹33,000 crore on December 24, 2026",
+      "hi": "Underwriting Auction for sale of Government Securities for ₹33,000 crore on December 24, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Government of India has announced the sale (re-issue) of Government Securities, as detailed below, through auction to be held on December 24, 2026 (Thursday) .",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64243",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64243"
+    }
+  },
+  {
+    "id": "pib-2353642",
+    "date": "2026-12-23",
+    "category": "Government Schemes",
+    "title": {
+      "en": "केंद्रीय मंत्री श्री मनोहर लाल ने ‘ऊर्जा से उत्कर्ष तक’ उत्सव में घरेलू विद्युतीकरण योजनाओं के लाभार्थियों की मेजबानी की",
+      "hi": "केंद्रीय मंत्री श्री मनोहर लाल ने ‘ऊर्जा से उत्कर्ष तक’ उत्सव में घरेलू विद्युतीकरण योजनाओं के लाभार्थियों की मेजबानी की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353642",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353642"
+    }
+  },
+  {
+    "id": "pib-2353640",
+    "date": "2026-12-23",
+    "category": "Economy",
+    "title": {
+      "en": "सरकार ने उन्नत ऑटोमोटिव उत्पादों (एएटी) के क्षेत्र में भारत की मैन्यूफैक्चरिंग क्षमताओं को बढ़ाने हेतु 25,938 करोड़ रुपये के बजटीय परिव्यय के साथ पीएलआई-ऑटो को मंजूरी दी",
+      "hi": "सरकार ने उन्नत ऑटोमोटिव उत्पादों (एएटी) के क्षेत्र में भारत की मैन्यूफैक्चरिंग क्षमताओं को बढ़ाने हेतु 25,938 करोड़ रुपये के बजटीय परिव्यय के साथ पीएलआई-ऑटो को मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353640",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353640"
+    }
+  },
+  {
+    "id": "pib-2353622",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "ईपीएफओ ने राष्ट्रीय सामाजिक सुरक्षा कोष (एनएसएसएफ) यूगांडा के प्रतिनिधिमंडल के लिए बेंचमार्किंग और ज्ञान आदान-प्रदान कार्यक्रम की मेजबानी की",
+      "hi": "ईपीएफओ ने राष्ट्रीय सामाजिक सुरक्षा कोष (एनएसएसएफ) यूगांडा के प्रतिनिधिमंडल के लिए बेंचमार्किंग और ज्ञान आदान-प्रदान कार्यक्रम की मेजबानी की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353622",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353622"
+    }
+  },
+  {
+    "id": "pib-2353614",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने किसान दिवस पर नागरिकों को शुभकामनाएं दीं, कृषि और जीवन के आधार माता पृथ्वी के प्रति श्रद्धा व्यक्त करते हुए संस्कृत सुभाषित साझा किया",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने किसान दिवस पर नागरिकों को शुभकामनाएं दीं, कृषि और जीवन के आधार माता पृथ्वी के प्रति श्रद्धा व्यक्त करते हुए संस्कृत सुभाषित साझा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353614",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353614"
+    }
+  },
+  {
+    "id": "pib-2353613",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "मुख्य श्रम आयुक्त (केन्द्रीय) ने श्रम संहिताओं के प्रभावी कार्यान्वयन और अनुपालन को मजबूत करने के लिए केन्द्रीय लोक निर्माण विभाग के साथ चर्चा की",
+      "hi": "मुख्य श्रम आयुक्त (केन्द्रीय) ने श्रम संहिताओं के प्रभावी कार्यान्वयन और अनुपालन को मजबूत करने के लिए केन्द्रीय लोक निर्माण विभाग के साथ चर्चा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353613",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353613"
+    }
+  },
+  {
+    "id": "pib-2353605",
+    "date": "2026-12-23",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Ministry of Heavy Industries (MHI) notified the Scheme to Promote Manufacturing of Electric Passenger Cars in India (SPMEPCI)",
+      "hi": "Ministry of Heavy Industries (MHI) notified the Scheme to Promote Manufacturing of Electric Passenger Cars in India (SPMEPCI)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353605",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353605"
+    }
+  },
+  {
+    "id": "pib-2353604",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "PLI-Auto was approved by the Government with a budgetary outlay of Rs.25,938 crore for enhancing India’s manufacturing capabilities for Advanced Automotive Products (AAT)",
+      "hi": "PLI-Auto was approved by the Government with a budgetary outlay of Rs.25,938 crore for enhancing India’s manufacturing capabilities for Advanced Automotive Products (AAT)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353604",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353604"
+    }
+  },
+  {
+    "id": "pib-2353602",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Shri Manohar Lal hosts beneficiaries of household electrification schemes at ‘Urja Se Utkarsh Tak’ Utsav",
+      "hi": "Union Minister Shri Manohar Lal hosts beneficiaries of household electrification schemes at ‘Urja Se Utkarsh Tak’ Utsav"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353602",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353602"
+    }
+  },
+  {
+    "id": "pib-2353598",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Shram Samvad “District Level Capacity Building and Awareness Programme” on Labour Codes held at Ghaziabad, Uttar Pradesh, on 22 December",
+      "hi": "Shram Samvad “District Level Capacity Building and Awareness Programme” on Labour Codes held at Ghaziabad, Uttar Pradesh, on 22 December"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353598",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353598"
+    }
+  },
+  {
+    "id": "pib-2353596",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "EPFO Hosts Benchmarking and Knowledge Exchange Programme for National Social Security Fund (NSSF) Uganda Delegation",
+      "hi": "EPFO Hosts Benchmarking and Knowledge Exchange Programme for National Social Security Fund (NSSF) Uganda Delegation"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353596",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353596"
+    }
+  },
+  {
+    "id": "pib-2353595",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Chief Labour Commissioner (Central) engages with Central Public Works Department to strengthen implementation of Labour Codes and enhance labour compliance",
+      "hi": "Chief Labour Commissioner (Central) engages with Central Public Works Department to strengthen implementation of Labour Codes and enhance labour compliance"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353595",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353595"
+    }
+  },
+  {
+    "id": "pib-2353594",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister extends Kisan Diwas greetings to citizens; shares a Sanskrit Subhashitam paying reverence to Mother Earth, the sustainer of agriculture and life",
+      "hi": "Prime Minister extends Kisan Diwas greetings to citizens; shares a Sanskrit Subhashitam paying reverence to Mother Earth, the sustainer of agriculture and life"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353594",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353594"
+    }
+  },
+  {
+    "id": "gallery-9ee91c58d0a5e4d333f5fdfd",
+    "date": "2026-12-23",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "The Speaker of Lok Sabha, Shri Om Birla paid floral tributes to the former Prime Minister, Shri Chaudhary Charan Singh on his birth anniversary at Parliament House, in New Delhi on December 23, 2026.",
+      "hi": "The Speaker of Lok Sabha, Shri Om Birla paid floral tributes to the former Prime Minister, Shri Chaudhary Charan Singh on his birth anniversary at Parliament House, in New Delhi on December 23, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261223223847.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261223223847.JPG"
+    }
+  },
+  {
+    "id": "air-en-f83d46693db05f20c1e45949",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Women’s Cricket: India beat South Africa by 154 runs to sweep ODI series 3-Nill",
+      "hi": "Women’s Cricket: India beat South Africa by 154 runs to sweep ODI series 3-Nill"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Women’s Cricket, India swept the three-match ODI series against South Africa 3-0, winning the third and final One-Day International in Bloemfontein last night.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-wins-3-match-odi-series-against-south-africa-3-0/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-wins-3-match-odi-series-against-south-africa-3-0/"
+    }
+  },
+  {
+    "id": "air-en-ef4baeac7653d4876f53da0c",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Govt placed special emphasis on modernisation of Railways, its expansion over last decade: Ashwini Vaishnaw",
+      "hi": "Govt placed special emphasis on modernisation of Railways, its expansion over last decade: Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Official source excerpt: Railways Minister Ashwini Vaishnaw said that the government has placed special emphasis on modernisation of Railways, its expansion and increasing the availability of locomotives and…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-placed-special-emphasis-on-modernisation-of-railways-its-expansion-over-last-decade-ashwini-vaishnaw/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-placed-special-emphasis-on-modernisation-of-railways-its-expansion-over-last-decade-ashwini-vaishnaw/"
+    }
+  },
+  {
+    "id": "air-en-d8e06f8e45a6fb099ec6fbc4",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Several trains affected due to dense fog across northern India",
+      "hi": "Several trains affected due to dense fog across northern India"
+    },
+    "summary": {
+      "en": "Official source excerpt: The movement of several trains has been affected due to dense fog across northern India.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/several-trains-affected-due-to-dense-fog-across-northern-india/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/several-trains-affected-due-to-dense-fog-across-northern-india/"
+    }
+  },
+  {
+    "id": "air-en-abf7eae6ac5e9b022bce797e",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Multiple violence incidents reported across Bangladesh",
+      "hi": "Multiple violence incidents reported across Bangladesh"
+    },
+    "summary": {
+      "en": "Official source excerpt: A series of security incidents, including attacks on security personnel, crude bomb explosions and arson, was reported in Bangladesh on the night of Dec 22…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/multiple-violence-incidents-reported-across-bangladesh/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/multiple-violence-incidents-reported-across-bangladesh/"
+    }
+  },
+  {
+    "id": "air-en-aa20904e73ba13d11e8bba62",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Afghanistan: 12 civilians killed and around 20 others injured in Pakistani airstrike",
+      "hi": "Afghanistan: 12 civilians killed and around 20 others injured in Pakistani airstrike"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Afghanistan, 12 civilians, mostly women and children, were killed and around twenty others were injured in a Pakistani airstrike in Paktika province today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/afghanistan-12-civilians-killed-and-around-20-others-injured-in-pakistani-airstrike-in-paktika-province/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/afghanistan-12-civilians-killed-and-around-20-others-injured-in-pakistani-airstrike-in-paktika-province/"
+    }
+  },
+  {
+    "id": "air-en-8cac7592daa49cc8708aa146",
+    "date": "2026-12-23",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Govt agrees to discuss issues related to Tribals in Parliament on Dec 28: Kiren Rijiju",
+      "hi": "Govt agrees to discuss issues related to Tribals in Parliament on Dec 28: Kiren Rijiju"
+    },
+    "summary": {
+      "en": "Official source excerpt: Parliamentary Affairs Minister Kiren Rijiju today said that the government has agreed to discuss issues related to Tribals in both Lok Sabha and also in…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-agrees-to-discuss-issues-related-to-tribals-in-parliament-on-dec-28-kiren-rijiju/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-agrees-to-discuss-issues-related-to-tribals-in-parliament-on-dec-28-kiren-rijiju/"
+    }
+  },
+  {
+    "id": "air-en-86bb8f33465dda99b361a359",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "75 lakh rooftop solar installations completed in just 2.5 years: Pralhad Joshi",
+      "hi": "75 lakh rooftop solar installations completed in just 2.5 years: Pralhad Joshi"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union New and Renewable Energy Minister Pralhad Joshi today said that 75 lakh rooftop solar installations have been completed in just two and a half…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/75-lakh-rooftop-solar-installations-completed-in-just-2-5-years-pralhad-joshi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/75-lakh-rooftop-solar-installations-completed-in-just-2-5-years-pralhad-joshi/"
+    }
+  },
+  {
+    "id": "air-en-622b3ec3eae11264c04efb16",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "US, Brazil agree to resolve dispute over visas for ambassadors",
+      "hi": "US, Brazil agree to resolve dispute over visas for ambassadors"
+    },
+    "summary": {
+      "en": "Official source excerpt: US Secretary of State Marco Rubio and Brazilian Foreign Minister Mauro Vieira agreed during a phone call to resolve a months-long dispute over the visas…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-brazil-agree-to-resolve-dispute-over-visas-for-ambassadors/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-brazil-agree-to-resolve-dispute-over-visas-for-ambassadors/"
+    }
+  },
+  {
+    "id": "air-en-562d8c89dc0c52863adb139c",
+    "date": "2026-12-23",
+    "category": "Sports",
+    "title": {
+      "en": "Jammu and Kashmir bags 10 medals at 8th Khelo India Youth Games 2026",
+      "hi": "Jammu and Kashmir bags 10 medals at 8th Khelo India Youth Games 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Athletes from Jammu and Kashmir have wrapped up their campaign at the eighth Khelo India Youth Games 2026 in Telangana with an impressive tally of…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/jammu-and-kashmir-bags-10-medals-at-8th-khelo-india-youth-games-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/jammu-and-kashmir-bags-10-medals-at-8th-khelo-india-youth-games-2026/"
+    }
+  },
+  {
+    "id": "air-en-430a1c0946184a37e6444f40",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "Oscar-winning Hollywood actor and filmmaker Clint Eastwood dies at 96",
+      "hi": "Oscar-winning Hollywood actor and filmmaker Clint Eastwood dies at 96"
+    },
+    "summary": {
+      "en": "Official source excerpt: Oscar-winning Hollywood actor and filmmaker Clint Eastwood died today of natural causes at 96.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/oscar-winning-hollywood-actor-and-filmmaker-clint-eastwood-dies-at-96/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/oscar-winning-hollywood-actor-and-filmmaker-clint-eastwood-dies-at-96/"
+    }
+  },
+  {
     "id": "rbi-en-d4a4b0b4b6e44955b534c5b8",
     "date": "2026-12-22",
     "category": "Economy",
@@ -155,6 +883,214 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64239"
+    }
+  },
+  {
+    "id": "pib-2353612",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "सीसीआई ने महिंद्रा लास्ट माइल मोबिलिटी लिमिटेड में लाइटरॉक केमैन होल्डिंग्स लिमिटेड द्वारा कुछ इक्विटी शेयरधारिता के अधिग्रहण को मंजूरी दी",
+      "hi": "सीसीआई ने महिंद्रा लास्ट माइल मोबिलिटी लिमिटेड में लाइटरॉक केमैन होल्डिंग्स लिमिटेड द्वारा कुछ इक्विटी शेयरधारिता के अधिग्रहण को मंजूरी दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353612",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353612"
+    }
+  },
+  {
+    "id": "pib-2353593",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "कोयला कंपनियों के लिए सुरक्षा सर्वोपरि है; फंड की उपलब्धता कोई बाधा नहीं है",
+      "hi": "कोयला कंपनियों के लिए सुरक्षा सर्वोपरि है; फंड की उपलब्धता कोई बाधा नहीं है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353593",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353593"
+    }
+  },
+  {
+    "id": "pib-2353592",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "पीएलआई-एमडी 2.0 के अंतर्गत भारत की चिकित्सा उपकरण विनिर्माण क्षमता की संभावनाओं पर चर्चा के लिए सात शहरों में सीईओ गोलमेज सम्मेलन",
+      "hi": "पीएलआई-एमडी 2.0 के अंतर्गत भारत की चिकित्सा उपकरण विनिर्माण क्षमता की संभावनाओं पर चर्चा के लिए सात शहरों में सीईओ गोलमेज सम्मेलन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353592",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353592"
+    }
+  },
+  {
+    "id": "pib-2353591",
+    "date": "2026-12-22",
+    "category": "Government Schemes",
+    "title": {
+      "en": "एमओएसजेई ने पोस्ट-मैट्रिक छात्रवृत्ति योजना के माध्यम से अनुसूचित जाति के विद्यार्थियों के शैक्षिक सशक्तिकरण को बढ़ावा दिया",
+      "hi": "एमओएसजेई ने पोस्ट-मैट्रिक छात्रवृत्ति योजना के माध्यम से अनुसूचित जाति के विद्यार्थियों के शैक्षिक सशक्तिकरण को बढ़ावा दिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353591",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353591"
+    }
+  },
+  {
+    "id": "pib-2353590",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "पीएम- प्रणाम से रासायनिक उर्वरकों के उपयोग में उल्लेखनीय कमी आई है: श्री जगत प्रकाश नड्डा",
+      "hi": "पीएम- प्रणाम से रासायनिक उर्वरकों के उपयोग में उल्लेखनीय कमी आई है: श्री जगत प्रकाश नड्डा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353590",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353590"
+    }
+  },
+  {
+    "id": "pib-2353589",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "पीएलआई-एमडी 2.0 के तहत निवेश के अवसरों और क्रियान्वयन की रूपरेखा पर कोच्चि फोरम का जोर",
+      "hi": "पीएलआई-एमडी 2.0 के तहत निवेश के अवसरों और क्रियान्वयन की रूपरेखा पर कोच्चि फोरम का जोर"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353589",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353589"
+    }
+  },
+  {
+    "id": "pib-2353588",
+    "date": "2026-12-22",
+    "category": "National",
+    "title": {
+      "en": "पंजाब में सब्सिडी वाले यूरिया के अन्यत्र उपयोग के खिलाफ सख्त कार्रवाई: श्रीमती अनुप्रिया पटेल",
+      "hi": "पंजाब में सब्सिडी वाले यूरिया के अन्यत्र उपयोग के खिलाफ सख्त कार्रवाई: श्रीमती अनुप्रिया पटेल"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353588",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353588"
+    }
+  },
+  {
+    "id": "pib-2353587",
+    "date": "2026-12-22",
+    "category": "Sports",
+    "title": {
+      "en": "खेलो इंडिया यूथ गेम्स 2026 के समापन समारोह में राष्ट्रपति द्रौपदी मुर्मु ने कहा कि बेटी की जीत परिवार और समाज का नजरिया बदल देती है",
+      "hi": "खेलो इंडिया यूथ गेम्स 2026 के समापन समारोह में राष्ट्रपति द्रौपदी मुर्मु ने कहा कि बेटी की जीत परिवार और समाज का नजरिया बदल देती है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353587",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2353587"
     }
   },
   {
