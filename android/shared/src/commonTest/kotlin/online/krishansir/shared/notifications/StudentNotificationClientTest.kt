@@ -50,6 +50,27 @@ class StudentNotificationClientTest {
         try { assertTrue(assertIs<NoticeResponse.Loaded>(api.load()).items.single().read) }
         finally { api.close() }
     }
+    @Test fun duplicateOrForeignReceiptsRejectEntireInbox() = runTest {
+        val item = """{"id":"$notice","title":{"en":"Test"},"body":{"hi":"सूचना"},"source_type":"test","priority":"normal","published_at":"2026-12-07T12:00:00Z"}"""
+        val own = """{"notification_id":"$notice","student_id":"$student"}"""
+        val foreign = """{"notification_id":"$notice","student_id":"$notice"}"""
+        var receipts = "[$own,$own]"
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { request ->
+                when(request.url.encodedPath.substringAfterLast('/')) {
+                    "student_notifications" -> respond("[$item]")
+                    "student_notification_reads" -> respond(receipts)
+                    else -> error("Unexpected path")
+                }
+            }, VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try {
+            assertIs<NoticeResponse.Unavailable>(api.load())
+            receipts = "[$foreign]"
+            assertIs<NoticeResponse.Unavailable>(api.load())
+            receipts = "[]"
+            assertFalse(assertIs<NoticeResponse.Loaded>(api.load()).items.single().read)
+        } finally { api.close() }
+    }
     @Test fun invisibleNoticeCannotBeMarkedRead() = runTest {
         var calls = 0
         val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
