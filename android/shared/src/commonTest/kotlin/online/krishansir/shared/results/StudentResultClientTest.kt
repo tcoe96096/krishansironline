@@ -238,4 +238,26 @@ class StudentResultClientTest {
         finally { api.close() }
     }
 
+    @Test fun pdfRejectsInvalidOrInconsistentContentLength() = runTest {
+        for (length in listOf("invalid", "7", "11", "10485761")) {
+            var downloads = 0
+            val api = client(MockEngine { req ->
+                when (req.url.encodedPath.substringAfterLast('/')) {
+                    "ksol_my_released_result_version" -> respond("1")
+                    "ksol-result-pdf-download" -> {
+                        downloads++
+                        respond("%PDF-data", headers = headersOf(
+                            HttpHeaders.ContentType, "application/pdf",
+                            HttpHeaders.ContentLength, length))
+                    }
+                    else -> error("Unexpected endpoint")
+                }
+            })
+            try {
+                assertIs<ResultResponse.Unavailable>(api.pdf(attempt))
+                assertEquals(1, downloads)
+            } finally { api.close() }
+        }
+    }
+
 }
