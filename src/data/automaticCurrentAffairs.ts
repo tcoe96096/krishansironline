@@ -6280,6 +6280,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-e0dddfd350faef076d88e646",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "Good Governance Day commemorates birth anniversary of former PM Atal Bihari Vajpayee",
+      "hi": "Good Governance Day commemorates birth anniversary of former PM Atal Bihari Vajpayee"
+    },
+    "summary": {
+      "en": "Official source excerpt: Good Governance Day will be observed across the country tomorrow.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/good-governance-day-commemorates-birth-anniversary-of-former-pm-atal-bihari-vajpayee/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/good-governance-day-commemorates-birth-anniversary-of-former-pm-atal-bihari-vajpayee/"
+    }
+  },
+  {
     "id": "air-en-db897341ba4c6e62962f6717",
     "date": "2026-12-24",
     "category": "National",
@@ -6355,6 +6381,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/us-extends-trade-truce-with-china-by-six-months-until-july-10-next-year/"
+    }
+  },
+  {
+    "id": "air-en-d18de25d51b3578938fec61e",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "New species of scorpion ‘Isometrus nigropatellatus’ discovered in Sri Lanka",
+      "hi": "New species of scorpion ‘Isometrus nigropatellatus’ discovered in Sri Lanka"
+    },
+    "summary": {
+      "en": "Official source excerpt: Scientists in Sri Lanka have discovered and described a new species of scorpion in the island’s lowland rainforests.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/new-species-of-scorpion-isometrus-nigropatellatus-discovered-in-sri-lanka/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/new-species-of-scorpion-isometrus-nigropatellatus-discovered-in-sri-lanka/"
     }
   },
   {
@@ -6436,6 +6488,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-a1dc6365b6b5943ae52341a5",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "2nd T20I: Sri Lanka put India to bat after winning toss",
+      "hi": "2nd T20I: Sri Lanka put India to bat after winning toss"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Men’s Cricket, the second T20 International match of the three-match series between India and Sri Lanka underway in Cuttack.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/2nd-t20i-sri-lanka-put-india-to-bat-after-winning-toss/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/2nd-t20i-sri-lanka-put-india-to-bat-after-winning-toss/"
+    }
+  },
+  {
     "id": "air-en-9758d0a3dcc430e1e70f9e4f",
     "date": "2026-12-24",
     "category": "National",
@@ -6488,6 +6566,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-7cd58ebb253b210c5760cf1f",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "Pakistan: 27 killed, 52 injured in suicide blast during funeral prayers",
+      "hi": "Pakistan: 27 killed, 52 injured in suicide blast during funeral prayers"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Pakistan, 27 people were killed and 52 others injured in a suicide blast during funeral prayers in Bara tehsil of Khyber district in Khyber…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pakistan-27-killed-52-injured-in-suicide-blast-during-funeral-prayers/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pakistan-27-killed-52-injured-in-suicide-blast-during-funeral-prayers/"
+    }
+  },
+  {
     "id": "air-en-6943af6bac806094dded8f47",
     "date": "2026-12-24",
     "category": "National",
@@ -6511,6 +6615,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/centre-defers-implementation-of-proposed-mdr-framework-for-upi-transactions/"
+    }
+  },
+  {
+    "id": "air-en-653fe818e1eaf6269f65d05f",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "35 injured in clashes between police and protesters in Bangladesh",
+      "hi": "35 injured in clashes between police and protesters in Bangladesh"
+    },
+    "summary": {
+      "en": "Official source excerpt: At least 35 people, including police personnel, were reportedly injured in clashes involving activists of the banned Awami League, BNP supporters and police in Barguna…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/35-injured-in-clashes-between-police-and-protesters-in-bangladesh/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/35-injured-in-clashes-between-police-and-protesters-in-bangladesh/"
     }
   },
   {
@@ -6626,7 +6756,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "2 hours ago | Regional News 557 IMD warns of dense fog conditions over East Uttar Pradesh tomorrow"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: India Meteorological Department (IMD) has issued an orange colour warning for very dense fog conditions over East Uttar Pradesh for tomorrow.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
