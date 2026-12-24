@@ -115,6 +115,30 @@ class StudentResultClientTest {
         try { assertIs<ResultResponse.Ok<*>>(api.history(includeTestDetails=false)) }
         finally { api.close() }
     }
+    @Test fun historySendsVerifiedStudentBearerAndRejectsDuplicateAttempts() = runTest {
+        val row = """{"id":"$attempt","student_id":"$student","test_id":"test","status":"submitted","started_at":"2026-12-07","score":2,"total_marks":4}"""
+        val api = client(MockEngine { req ->
+            assertEquals(HttpMethod.Get, req.method)
+            assertEquals("Bearer fixture", req.headers[HttpHeaders.Authorization])
+            assertEquals("sb_publishable_fixture", req.headers["apikey"])
+            assertEquals("eq.$student", req.url.parameters["student_id"])
+            assertEquals("50", req.url.parameters["limit"])
+            respond("[$row,$row]")
+        })
+        try { assertIs<ResultResponse.Unavailable>(api.history()) }
+        finally { api.close() }
+    }
+    @Test fun expiredSessionCannotRequestHistoryOrReleasedVersion() = runTest {
+        var calls = 0
+        val api = StudentResultClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { calls++; error("Unexpected network request") },
+            VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()-1.seconds))
+        try {
+            assertIs<ResultResponse.Unavailable>(api.history())
+            assertIs<ResultResponse.Unavailable>(api.releasedVersion(attempt))
+            assertEquals(0,calls)
+        } finally { api.close() }
+    }
     @Test fun rejectsForeignHistory() = runTest {
         val api = client(MockEngine { req ->
             assertEquals("eq."+student,req.url.parameters["student_id"])
