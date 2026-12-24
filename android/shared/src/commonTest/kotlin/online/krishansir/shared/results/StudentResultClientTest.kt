@@ -115,6 +115,30 @@ class StudentResultClientTest {
         try { assertIs<ResultResponse.Ok<*>>(api.history(includeTestDetails=false)) }
         finally { api.close() }
     }
+    @Test fun historySendsVerifiedStudentBearerAndRejectsDuplicateAttempts() = runTest {
+        val row = """{"id":"$attempt","student_id":"$student","test_id":"test","status":"submitted","started_at":"2026-12-07","score":2,"total_marks":4}"""
+        val api = client(MockEngine { req ->
+            assertEquals(HttpMethod.Get, req.method)
+            assertEquals("Bearer fixture", req.headers[HttpHeaders.Authorization])
+            assertEquals("sb_publishable_fixture", req.headers["apikey"])
+            assertEquals("eq.$student", req.url.parameters["student_id"])
+            assertEquals("50", req.url.parameters["limit"])
+            respond("[$row,$row]")
+        })
+        try { assertIs<ResultResponse.Unavailable>(api.history()) }
+        finally { api.close() }
+    }
+    @Test fun expiredSessionCannotRequestHistoryOrReleasedVersion() = runTest {
+        var calls = 0
+        val api = StudentResultClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { calls++; error("Unexpected network request") },
+            VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()-1.seconds))
+        try {
+            assertIs<ResultResponse.Unavailable>(api.history())
+            assertIs<ResultResponse.Unavailable>(api.releasedVersion(attempt))
+            assertEquals(0,calls)
+        } finally { api.close() }
+    }
     @Test fun rejectsForeignHistory() = runTest {
         val api = client(MockEngine { req ->
             assertEquals("eq."+student,req.url.parameters["student_id"])
@@ -207,4 +231,33 @@ class StudentResultClientTest {
             } finally { api.close() }
         }
     }
+
+    @Test fun oversizedHistoryIsRejectedBeforeUnboundedTextAllocation() = runTest {
+        val api = client(MockEngine { respond(" ".repeat(512001)) })
+        try { assertIs<ResultResponse.Unavailable>(api.history()) }
+        finally { api.close() }
+    }
+
+    @Test fun pdfRejectsInvalidOrInconsistentContentLength() = runTest {
+        for (length in listOf("invalid", "7", "11", "10485761")) {
+            var downloads = 0
+            val api = client(MockEngine { req ->
+                when (req.url.encodedPath.substringAfterLast('/')) {
+                    "ksol_my_released_result_version" -> respond("1")
+                    "ksol-result-pdf-download" -> {
+                        downloads++
+                        respond("%PDF-data", headers = headersOf(
+                            HttpHeaders.ContentType, "application/pdf",
+                            HttpHeaders.ContentLength, length))
+                    }
+                    else -> error("Unexpected endpoint")
+                }
+            })
+            try {
+                assertIs<ResultResponse.Unavailable>(api.pdf(attempt))
+                assertEquals(1, downloads)
+            } finally { api.close() }
+        }
+    }
+
 }

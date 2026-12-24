@@ -4,7 +4,10 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.*
-import io.ktor.client.statement.bodyAsText
+import io.ktor.client.statement.bodyAsChannel
+import io.ktor.client.statement.HttpResponse
+import io.ktor.utils.io.readRemaining
+import kotlinx.io.readByteArray
 import io.ktor.http.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.*
@@ -29,6 +32,11 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
         followRedirects = false
         install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
     }
+    private suspend fun boundedText(response: HttpResponse, limit: Long): String {
+        val bytes = response.bodyAsChannel().readRemaining(limit + 1L).readByteArray()
+        check(bytes.size <= limit)
+        return bytes.decodeToString(throwOnInvalidSequence = true)
+    }
     private fun HttpRequestBuilder.auth() {
         check(!session.isExpired())
         header("apikey",config.publishableKey)
@@ -52,8 +60,7 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
             parameter("limit",50)
         }
         check(response.status.isSuccess())
-        val raw = response.bodyAsText()
-        check(raw.length <= 1500000)
+        val raw = boundedText(response, 1500000L)
         val rows = Json.parseToJsonElement(raw).jsonArray
         check(rows.size <= 50)
         val notices = rows.map { element ->
@@ -78,7 +85,7 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
                 parameter("limit",50)
             }
             check(receipts.status.isSuccess())
-            val reads = Json.parseToJsonElement(receipts.bodyAsText()).jsonArray
+            val reads = Json.parseToJsonElement(boundedText(receipts, 16000L)).jsonArray
             check(reads.size <= notices.size)
             reads.map { element ->
                 val row = element.jsonObject
@@ -86,7 +93,7 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
                 val id = row.text("notification_id",36)
                 check(notices.any { it.id == id })
                 id
-            }.toSet()
+            }.toSet().also { check(it.size == reads.size) }
         }
         check(!session.isExpired())
         NoticeResponse.Loaded(notices.map { it.copy(read = it.id in readIds) })
@@ -101,8 +108,7 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
             parameter("limit", 50)
         }
         check(response.status.isSuccess())
-        val raw = response.bodyAsText()
-        check(raw.length <= 16000)
+        val raw = boundedText(response, 16000L)
         val rows = Json.parseToJsonElement(raw).jsonArray
         check(rows.size <= 50)
         val ids = rows.map { it.jsonObject.text("id", 36) }
@@ -116,8 +122,7 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
                 parameter("limit", 50)
             }
             check(receipts.status.isSuccess())
-            val receiptBody = receipts.bodyAsText()
-            check(receiptBody.length <= 16000)
+            val receiptBody = boundedText(receipts, 16000L)
             val records = Json.parseToJsonElement(receiptBody).jsonArray
             check(records.size <= ids.size)
             records.map { record ->
@@ -149,7 +154,7 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
                 parameter("limit",2)
             }
             if(!visible.status.isSuccess()) return false
-            val row = Json.parseToJsonElement(visible.bodyAsText()).jsonArray.singleOrNull()?.jsonObject
+            val row = Json.parseToJsonElement(boundedText(visible, 4096L)).jsonArray.singleOrNull()?.jsonObject
                 ?: return false
             if(row.text("id",36) != noticeId || session.isExpired()) return false
             val saved = client.post(config.projectUrl+"/rest/v1/student_notification_reads") {
@@ -168,7 +173,7 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
                 parameter("limit",2)
             }
             if(!confirmed.status.isSuccess() || session.isExpired()) return false
-            val receipt = Json.parseToJsonElement(confirmed.bodyAsText()).jsonArray.singleOrNull()?.jsonObject
+            val receipt = Json.parseToJsonElement(boundedText(confirmed, 4096L)).jsonArray.singleOrNull()?.jsonObject
                 ?: return false
             receipt.text("notification_id",36) == noticeId && receipt.text("student_id",36) == session.userId
         } catch(e: CancellationException) { throw e }
@@ -187,7 +192,7 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
                 auth();parameter("select","id,source_type,source_id")
                 parameter("id","eq."+notice.id);parameter("limit",2)
             }
-            val row=if(response.status.isSuccess()) Json.parseToJsonElement(response.bodyAsText()).jsonArray.singleOrNull()?.jsonObject else null
+            val row=if(response.status.isSuccess()) Json.parseToJsonElement(boundedText(response, 4096L)).jsonArray.singleOrNull()?.jsonObject else null
             if(row?.get("id")==JsonPrimitive(notice.id) && row["source_type"]==JsonPrimitive(source) &&
                 row["source_id"]==JsonPrimitive(target) && !session.isExpired()) target else null
         }
