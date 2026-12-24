@@ -180,9 +180,19 @@ internal class StudentResultClient(private val config: MobileAuthConfig, engine:
         }.execute { response ->
             check(response.status.isSuccess())
             check(response.contentType()?.withoutParameters() == ContentType.Application.Pdf)
-            check((response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) in 0L..10485760L)
-            // Stop at the actual byte limit even if the server omitted Content-Length.
-            response.bodyAsChannel().readRemaining(10485761L).readByteArray()
+            val lengthHeader = response.headers[HttpHeaders.ContentLength]
+            val declaredLength = lengthHeader?.toLongOrNull()
+            check(lengthHeader == null || (declaredLength != null && declaredLength in 8L..10485760L))
+            // Bound the actual body and reject a truncated or inconsistent transfer.
+            val data = response.bodyAsChannel().readRemaining(10485761L).readByteArray()
+            try {
+                check(data.size in 8..10485760)
+                check(declaredLength == null || declaredLength == data.size.toLong())
+                data
+            } catch (failure: Exception) {
+                data.fill(0)
+                throw failure
+            }
         }
         var accepted = false
         try {
