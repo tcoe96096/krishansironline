@@ -32,6 +32,25 @@ class MobileRuntimeTest {
         } finally { runtime.close() }
     }
 
+    @Test fun retryBeforeInitializationOrAfterCleanStartupDoesNotReadVaultAgain() = runTest {
+        var reads = 0
+        val vault = object : StudentRefreshVault {
+            override fun readEncoded(): String { reads++; return "" }
+            override fun writeEncoded(value: String): Boolean = error("Unexpected write")
+            override fun clearEncoded(): Boolean = error("Unexpected clear")
+        }
+        val runtime = MobileRuntime(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            { MockEngine { error("Unexpected network request") } }, studentVault = vault)
+        try {
+            assertFalse(runtime.retryStudentSessionRestore())
+            assertEquals(0, reads)
+            runtime.initializeStudentSession()
+            assertFalse(runtime.retryStudentSessionRestore())
+            assertEquals(1, reads)
+            assertNull(runtime.students.verifiedSession())
+        } finally { runtime.close() }
+    }
+
     @Test fun configuredStartupReadsVaultOnlyOnce() = runTest {
         var reads = 0
         val vault = object : StudentRefreshVault {
@@ -82,7 +101,7 @@ class MobileRuntimeTest {
             assertEquals(1, reads)
             assertEquals(online.krishansir.shared.auth.StudentSessionState.Unavailable, runtime.students.state.value)
             assertNull(runtime.students.verifiedSession())
-            assertFalse(runtime.students.restoreStoredSession())
+            assertFalse(runtime.retryStudentSessionRestore())
             assertEquals(2, reads)
             assertEquals(online.krishansir.shared.auth.StudentSessionState.SignedOut, runtime.students.state.value)
             assertNull(runtime.students.verifiedSession())
