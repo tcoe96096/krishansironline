@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T07:49:48+00:00",
+  "checkedAt": "2026-12-24T07:51:33+00:00",
   "sources": {
     "ctet": "success",
     "ugc-net": "success",
@@ -185,6 +185,24 @@
       "hi": null,
       "date": null,
       "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "banking",
+      "authority": "IBPS",
+      "url": "https://www.ibps.in/wp-content/uploads/Corrigendum-CRP-CSA_XVI_23.12.2026.pdf",
+      "title": "23 Dec 26 Corrigendum dated 23.12.2026 in connection with CRP-CSA-XVI",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-24"
+    },
+    {
+      "exam": "banking",
+      "authority": "IBPS",
+      "url": "https://www.ibps.in/wp-content/uploads/Annexure_Corrigendum_23.12.2026.pdf",
+      "title": "23 Dec 26 Updated Vacancies as on 23.12.2026 for Common Recruitment Process for CRP-CSA-XVI",
+      "hi": null,
+      "date": null,
+      "discoveredAt": "2026-12-24"
     },
     {
       "exam": "banking",
