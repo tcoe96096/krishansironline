@@ -54,6 +54,318 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2354518",
+    "date": "2026-12-24",
+    "category": "Government Schemes",
+    "title": {
+      "en": "कम ब्याज दर पर ऋण योजना की स्थापना",
+      "hi": "कम ब्याज दर पर ऋण योजना की स्थापना"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354518",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354518"
+    }
+  },
+  {
+    "id": "pib-2354510",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "CSIR-HRDC, Ghaziabad organises training program on ISO/IEC 17025:2017 and Evaluation of Uncertainty in Measurements",
+      "hi": "CSIR-HRDC, Ghaziabad organises training program on ISO/IEC 17025:2017 and Evaluation of Uncertainty in Measurements"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354510",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354510"
+    }
+  },
+  {
+    "id": "pib-2354505",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "DEVELOPMENT OF TOURISM INFRASTRUCTURE",
+      "hi": "DEVELOPMENT OF TOURISM INFRASTRUCTURE"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354505",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354505"
+    }
+  },
+  {
+    "id": "pib-2354503",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "Vice President C. P. Radhakrishnan to Visit Karnataka, Keralam, Tamil Nadu and Andaman & Nicobar Islands from December 25 to 27",
+      "hi": "Vice President C. P. Radhakrishnan to Visit Karnataka, Keralam, Tamil Nadu and Andaman & Nicobar Islands from December 25 to 27"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354503",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354503"
+    }
+  },
+  {
+    "id": "pib-2354501",
+    "date": "2026-12-24",
+    "category": "Government Schemes",
+    "title": {
+      "en": "प्रधानमंत्री ग्राम सड़क योजना (पीएमजीएसवाई)",
+      "hi": "प्रधानमंत्री ग्राम सड़क योजना (पीएमजीएसवाई)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354501",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354501"
+    }
+  },
+  {
+    "id": "pib-2354500",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "MAROON BERET CEREMONIAL PARADE MARKS PASSING OUT OF GARUD SPECIAL FORCES OPERATORS",
+      "hi": "MAROON BERET CEREMONIAL PARADE MARKS PASSING OUT OF GARUD SPECIAL FORCES OPERATORS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354500",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354500"
+    }
+  },
+  {
+    "id": "pib-2354495",
+    "date": "2026-12-24",
+    "category": "Education & Science",
+    "title": {
+      "en": "Year-End Review 2026 - Department of Higher Education, Union Ministry of Education",
+      "hi": "Year-End Review 2026 - Department of Higher Education, Union Ministry of Education"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354495",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354495"
+    }
+  },
+  {
+    "id": "pib-2354490",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "भारत और त्रिनिदाद एवं टोबैगो ने भू-स्थानिक प्रौद्योगिकियों और भूमि प्रशासन के क्षेत्र में तकनीकी सहयोग की संभावनाओं पर विचार-विमर्श किया",
+      "hi": "भारत और त्रिनिदाद एवं टोबैगो ने भू-स्थानिक प्रौद्योगिकियों और भूमि प्रशासन के क्षेत्र में तकनीकी सहयोग की संभावनाओं पर विचार-विमर्श किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354490",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354490"
+    }
+  },
+  {
+    "id": "pib-2354486",
+    "date": "2026-12-24",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Pradhan Mantri Gram Sadak Yojana (PMGSY)",
+      "hi": "Pradhan Mantri Gram Sadak Yojana (PMGSY)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354486",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354486"
+    }
+  },
+  {
+    "id": "pib-2354484",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares an article highlighting India's digital governance journey and citizen-centric reforms",
+      "hi": "Prime Minister shares an article highlighting India's digital governance journey and citizen-centric reforms"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354484",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354484"
+    }
+  },
+  {
+    "id": "pib-2354480",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares an article highlighting how India's growing integration with global markets is opening new opportunities for manufacturers, exporters and businesses",
+      "hi": "Prime Minister shares an article highlighting how India's growing integration with global markets is opening new opportunities for manufacturers, exporters and businesses"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354480",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354480"
+    }
+  },
+  {
+    "id": "pib-2354474",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री श्री शिवराज सिंह चौहान 25 दिसंबर को तेलंगाना प्रवास पर रहेंगे",
+      "hi": "केंद्रीय मंत्री श्री शिवराज सिंह चौहान 25 दिसंबर को तेलंगाना प्रवास पर रहेंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354474",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354474"
+    }
+  },
+  {
     "id": "pib-2354451",
     "date": "2026-12-24",
     "category": "Government Schemes",
@@ -578,6 +890,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f718d7998bcce0c43877887e",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "ED moves Delhi High Court challenging Congress MP Karti Chidambaram’s discharge in Chinese visa money laundering case",
+      "hi": "ED moves Delhi High Court challenging Congress MP Karti Chidambaram’s discharge in Chinese visa money laundering case"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Enforcement Directorate has moved the Delhi High Court challenging the discharge of Congress MP Karti P Chidambaram and others in a money laundering case…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/ed-moves-delhi-high-court-challenging-congress-mp-karti-chidambarams-discharge-in-chinese-visa-money-laundering-case/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/ed-moves-delhi-high-court-challenging-congress-mp-karti-chidambarams-discharge-in-chinese-visa-money-laundering-case/"
+    }
+  },
+  {
     "id": "air-en-f6438f7d7e41352b7e1aba4a",
     "date": "2026-12-24",
     "category": "National",
@@ -656,6 +994,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-d7182bf29be785d825a6d7de",
+    "date": "2026-12-24",
+    "category": "International",
+    "title": {
+      "en": "In Men’s Cricket, second T20 International of three match series between India and Sri Lanka to be played in Cuttack this evening",
+      "hi": "In Men’s Cricket, second T20 International of three match series between India and Sri Lanka to be played in Cuttack this evening"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Men’s cricket, India will look to clinch the three-match T20 International series when they take on Sri Lanka in the second match in Cuttack…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/in-mens-cricket-second-t20-international-of-three-match-series-between-india-and-sri-lanka-to-be-played-in-cuttack-this-evening/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/in-mens-cricket-second-t20-international-of-three-match-series-between-india-and-sri-lanka-to-be-played-in-cuttack-this-evening/"
+    }
+  },
+  {
     "id": "air-en-d6b01c3b277154b348c98c82",
     "date": "2026-12-24",
     "category": "Economy",
@@ -679,6 +1043,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/us-extends-trade-truce-with-china-by-six-months-until-july-10-next-year/"
+    }
+  },
+  {
+    "id": "air-en-aa501e5c61271ad54591c5a1",
+    "date": "2026-12-24",
+    "category": "International",
+    "title": {
+      "en": "Canada extends work permits for eligible foreign workers in Quebec by one year",
+      "hi": "Canada extends work permits for eligible foreign workers in Quebec by one year"
+    },
+    "summary": {
+      "en": "Official source excerpt: Canada has extended a temporary immigration measure by one year, allowing eligible foreign workers, including Indians, in Quebec to continue working for their existing employers…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/canada-extends-work-permits-for-eligible-foreign-workers-in-quebec-by-one-year/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/canada-extends-work-permits-for-eligible-foreign-workers-in-quebec-by-one-year/"
+    }
+  },
+  {
+    "id": "air-en-8c18c6d178c843623a904da3",
+    "date": "2026-12-24",
+    "category": "Sports",
+    "title": {
+      "en": "PM urges NDA MPs to strengthen engagement with youth, women and business communities; Calls for promoting sports and vision of a drug-free India.",
+      "hi": "PM urges NDA MPs to strengthen engagement with youth, women and business communities; Calls for promoting sports and vision of a drug-free India."
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has advised NDA MPs to strengthen their engagement with youth, women, business communities and MSMEs.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-urges-nda-mps-to-strengthen-engagement-with-youth-women-and-business-communities-calls-for-promoting-sports-and-vision-of-a-drug-free-india/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-urges-nda-mps-to-strengthen-engagement-with-youth-women-and-business-communities-calls-for-promoting-sports-and-vision-of-a-drug-free-india/"
     }
   },
   {
@@ -835,6 +1251,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/sam-altman-calls-for-dedicated-us-federal-agency-to-regulate-advanced-ai-systems/"
+    }
+  },
+  {
+    "id": "air-en-10c8c3343ae4e9e6a14dd8e6",
+    "date": "2026-12-24",
+    "category": "Economy",
+    "title": {
+      "en": "Banking Corporate Governance Reform Bill sent to the Parliamentary Standing Committee for further scrutiny",
+      "hi": "Banking Corporate Governance Reform Bill sent to the Parliamentary Standing Committee for further scrutiny"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Banking Corporate Governance Reform Bill has been sent to the Parliamentary Standing Committee for further scrutiny.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/banking-corporate-governance-reform-bill-sent-to-the-parliamentary-standing-committee-for-further-scrutiny/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/banking-corporate-governance-reform-bill-sent-to-the-parliamentary-standing-committee-for-further-scrutiny/"
     }
   },
   {
@@ -1043,6 +1485,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64243"
+    }
+  },
+  {
+    "id": "pib-2354509",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "गरीबी में कमी और अनुसूचित जनजातियों के कल्याण की दिशा में प्रगति",
+      "hi": "गरीबी में कमी और अनुसूचित जनजातियों के कल्याण की दिशा में प्रगति"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354509",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354509"
     }
   },
   {
