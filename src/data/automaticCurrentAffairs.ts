@@ -656,6 +656,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-d6b01c3b277154b348c98c82",
+    "date": "2026-12-24",
+    "category": "Economy",
+    "title": {
+      "en": "US extends trade truce with China by six months until July 10 next year",
+      "hi": "US extends trade truce with China by six months until July 10 next year"
+    },
+    "summary": {
+      "en": "Official source excerpt: The United States and China have extended their trade truce by another six months, until 10th July of next year.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-extends-trade-truce-with-china-by-six-months-until-july-10-next-year/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-extends-trade-truce-with-china-by-six-months-until-july-10-next-year/"
+    }
+  },
+  {
     "id": "air-en-6943af6bac806094dded8f47",
     "date": "2026-12-24",
     "category": "National",
@@ -682,6 +708,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-5d387b20d5afe2a0af9866ad",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "Afghan forces target facility in Pakistan following airstrikes on Afghanistan",
+      "hi": "Afghan forces target facility in Pakistan following airstrikes on Afghanistan"
+    },
+    "summary": {
+      "en": "Official source excerpt: Afghan forces carried out airstrikes on a facility in northwestern Pakistan in retaliation ​for Pakistani strikes on Afghanistan.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/afghan-forces-target-facility-in-pakistan-following-airstrikes-on-afghanistan/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/afghan-forces-target-facility-in-pakistan-following-airstrikes-on-afghanistan/"
+    }
+  },
+  {
     "id": "air-en-4190ecce76191af0a0e3903f",
     "date": "2026-12-24",
     "category": "Sports",
@@ -705,6 +757,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-win-19-medals-including-10-gold-to-top-medals-tally-at-asian-youth-archery-championships-in-sharjah/"
+    }
+  },
+  {
+    "id": "air-en-34a6ff5d3ff90b3c43b470af",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "India terms UN Security Council’s failure to agree on successor to Guterres unfortunate",
+      "hi": "India terms UN Security Council’s failure to agree on successor to Guterres unfortunate"
+    },
+    "summary": {
+      "en": "Official source excerpt: India has termed the UN Security Council’s failure to agree on a permanent successor to outgoing Secretary-General António Guterres very unfortunate.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-terms-un-security-councils-failure-to-agree-on-successor-to-guterres-unfortunate/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-terms-un-security-councils-failure-to-agree-on-successor-to-guterres-unfortunate/"
     }
   },
   {
