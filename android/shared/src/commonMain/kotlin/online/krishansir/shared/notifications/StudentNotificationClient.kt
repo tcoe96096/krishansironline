@@ -93,7 +93,7 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
                 val id = row.text("notification_id",36)
                 check(notices.any { it.id == id })
                 id
-            }.toSet()
+            }.toSet().also { check(it.size == reads.size) }
         }
         check(!session.isExpired())
         NoticeResponse.Loaded(notices.map { it.copy(read = it.id in readIds) })
