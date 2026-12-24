@@ -47,6 +47,14 @@ internal class MobileRuntime(
         }
     }
 
+    /** Retry only a failed restore; never re-read a healthy or signed-out session.
+     * The same lock serializes retries with startup. Server verification remains mandatory.
+     */
+    suspend fun retryStudentSessionRestore(): Boolean = initializationLock.withLock {
+        if (!initialStudentCheckDone || students.state.value != StudentSessionState.Unavailable) return@withLock false
+        students.restoreStoredSession()
+    }
+
     private val teacherExchange = GoogleCodeExchangeClient(config,engine())
     private val teacherAccess = TeacherAccessClient(config,engine())
     val teachers = TeacherSessionController(GooglePkceFlow(config),teacherExchange,teacherAccess)
