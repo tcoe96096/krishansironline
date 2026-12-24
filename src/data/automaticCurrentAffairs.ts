@@ -28,6 +28,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-640cd07471ace52c8c4e8928",
+    "date": "2026-12-24",
+    "category": "Economy",
+    "title": {
+      "en": "Government Stock - Auction Results: Cut-off",
+      "hi": "Government Stock - Auction Results: Cut-off"
+    },
+    "summary": {
+      "en": "Official source excerpt: 6.20% GS 2029* 6.57% GS 2033 7.63% GS 2056 7.50% GOI SGrB 2056 I.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64249",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64249"
+    }
+  },
+  {
     "id": "rbi-en-4985089d30eef48339153caa",
     "date": "2026-12-24",
     "category": "Economy",
@@ -51,6 +77,448 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64248"
+    }
+  },
+  {
+    "id": "pib-2354549",
+    "date": "2026-12-24",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: BHARAT SMALL REACTORS FOR CAPTIVE INDUSTRIAL POWER",
+      "hi": "PARLIAMENT QUESTION: BHARAT SMALL REACTORS FOR CAPTIVE INDUSTRIAL POWER"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354549",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354549"
+    }
+  },
+  {
+    "id": "pib-2354548",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "एमएसएमई के लिए ऋण सुविधा और वित्तीय सहायता",
+      "hi": "एमएसएमई के लिए ऋण सुविधा और वित्तीय सहायता"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354548",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354548"
+    }
+  },
+  {
+    "id": "pib-2354547",
+    "date": "2026-12-24",
+    "category": "Education & Science",
+    "title": {
+      "en": "PARLIAMENT QUESTION: EXPANSION OF ATOMIC RESEARCH AND NUCLEAR TECHNOLOGY INFRASTRUCTURE IN HYDERABAD",
+      "hi": "PARLIAMENT QUESTION: EXPANSION OF ATOMIC RESEARCH AND NUCLEAR TECHNOLOGY INFRASTRUCTURE IN HYDERABAD"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354547",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354547"
+    }
+  },
+  {
+    "id": "pib-2354545",
+    "date": "2026-12-24",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: EXPANSION OF NUCLEAR POWER GENERATION CAPACITY IN MAHARASHTRA",
+      "hi": "PARLIAMENT QUESTION: EXPANSION OF NUCLEAR POWER GENERATION CAPACITY IN MAHARASHTRA"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354545",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354545"
+    }
+  },
+  {
+    "id": "pib-2354543",
+    "date": "2026-12-24",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: PRIVATE PARTICIPATION IN THE NUCLEAR ENERGY SECTOR",
+      "hi": "PARLIAMENT QUESTION: PRIVATE PARTICIPATION IN THE NUCLEAR ENERGY SECTOR"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354543",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354543"
+    }
+  },
+  {
+    "id": "pib-2354541",
+    "date": "2026-12-24",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: PUBLIC-PRIVATE PARTNERSHIP IN NATIONAL SPACE ECOSYSTEM",
+      "hi": "PARLIAMENT QUESTION: PUBLIC-PRIVATE PARTNERSHIP IN NATIONAL SPACE ECOSYSTEM"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354541",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354541"
+    }
+  },
+  {
+    "id": "pib-2354540",
+    "date": "2026-12-24",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: PARTICIPATION OF PRIVATE COMPANIES IN SPACE SECTOR",
+      "hi": "PARLIAMENT QUESTION: PARTICIPATION OF PRIVATE COMPANIES IN SPACE SECTOR"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354540",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354540"
+    }
+  },
+  {
+    "id": "pib-2354538",
+    "date": "2026-12-24",
+    "category": "Government Schemes",
+    "title": {
+      "en": "MoSJE Highlights Compensation to Families of Deceased Sanitation Workers and Safety Measures under NAMASTE Scheme",
+      "hi": "MoSJE Highlights Compensation to Families of Deceased Sanitation Workers and Safety Measures under NAMASTE Scheme"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354538",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354538"
+    }
+  },
+  {
+    "id": "pib-2354537",
+    "date": "2026-12-24",
+    "category": "Government Schemes",
+    "title": {
+      "en": "PARLIAMENT QUESTION: STATUS OF DEEP OCEAN MISSION",
+      "hi": "PARLIAMENT QUESTION: STATUS OF DEEP OCEAN MISSION"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354537",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354537"
+    }
+  },
+  {
+    "id": "pib-2354536",
+    "date": "2026-12-24",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: Installation and expansion of weather monitoring infrastructure in cities",
+      "hi": "PARLIAMENT QUESTION: Installation and expansion of weather monitoring infrastructure in cities"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354536",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354536"
+    }
+  },
+  {
+    "id": "pib-2354535",
+    "date": "2026-12-24",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: Global partnerships in the field of Earth Sciences",
+      "hi": "PARLIAMENT QUESTION: Global partnerships in the field of Earth Sciences"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354535",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354535"
+    }
+  },
+  {
+    "id": "pib-2354534",
+    "date": "2026-12-24",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: LATERAL ENTRY IN IMD",
+      "hi": "PARLIAMENT QUESTION: LATERAL ENTRY IN IMD"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354534",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354534"
+    }
+  },
+  {
+    "id": "pib-2354532",
+    "date": "2026-12-24",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: CYCLONE WARNING AND MARINE WEATHER SERVICES",
+      "hi": "PARLIAMENT QUESTION: CYCLONE WARNING AND MARINE WEATHER SERVICES"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354532",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354532"
+    }
+  },
+  {
+    "id": "pib-2354525",
+    "date": "2026-12-24",
+    "category": "Economy",
+    "title": {
+      "en": "व्यापार प्राप्य राशि बट्टाकरण प्रणाली (टीआरईडीएस)",
+      "hi": "व्यापार प्राप्य राशि बट्टाकरण प्रणाली (टीआरईडीएस)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354525",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354525"
+    }
+  },
+  {
+    "id": "pib-2354524",
+    "date": "2026-12-24",
+    "category": "Education & Science",
+    "title": {
+      "en": "PARLIAMENT QUESTION: STRENGTHENING INDIGENOUS ONCOLOGY RESEARCH",
+      "hi": "PARLIAMENT QUESTION: STRENGTHENING INDIGENOUS ONCOLOGY RESEARCH"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354524",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354524"
+    }
+  },
+  {
+    "id": "pib-2354523",
+    "date": "2026-12-24",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: BIOE3 POLICY AND STATUS OF BIOECONOMY IN THE COUNTRY",
+      "hi": "PARLIAMENT QUESTION: BIOE3 POLICY AND STATUS OF BIOECONOMY IN THE COUNTRY"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354523",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354523"
+    }
+  },
+  {
+    "id": "pib-2354522",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "संकेतक सुधार, पटरियों के नवीनीकरण और निवारक रखरखाव जैसे तकनीकी सुधारों से रेल यात्राएं अधिक सुरक्षित हुईं",
+      "hi": "संकेतक सुधार, पटरियों के नवीनीकरण और निवारक रखरखाव जैसे तकनीकी सुधारों से रेल यात्राएं अधिक सुरक्षित हुईं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354522",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354522"
     }
   },
   {
@@ -968,6 +1436,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-e201f81a7dd65ee996cc27f2",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "PM Modi says country’s growing integration with global markets is opening new opportunities for domestic manufacturers, exporters and businesses",
+      "hi": "PM Modi says country’s growing integration with global markets is opening new opportunities for domestic manufacturers, exporters and businesses"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has said that the country’s growing integration with global markets is opening new opportunities for domestic manufacturers, exporters and businesses.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-says-countrys-growing-integration-with-global-markets-is-opening-new-opportunities-for-domestic-manufacturers-exporters-and-businesses/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-says-countrys-growing-integration-with-global-markets-is-opening-new-opportunities-for-domestic-manufacturers-exporters-and-businesses/"
+    }
+  },
+  {
     "id": "air-en-db897341ba4c6e62962f6717",
     "date": "2026-12-24",
     "category": "National",
@@ -1485,6 +1979,136 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64243"
+    }
+  },
+  {
+    "id": "pib-2354550",
+    "date": "2026-12-23",
+    "category": "Reports & Indices",
+    "title": {
+      "en": "संसद प्रश्न: भारत के राष्ट्रीय भू-स्थानिक प्लेटफॉर्म का सर्वेक्षण",
+      "hi": "संसद प्रश्न: भारत के राष्ट्रीय भू-स्थानिक प्लेटफॉर्म का सर्वेक्षण"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354550",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354550"
+    }
+  },
+  {
+    "id": "pib-2354530",
+    "date": "2026-12-23",
+    "category": "National",
+    "title": {
+      "en": "वाणिज्य और उद्योग मंत्रालय के वाणिज्य विभाग की वर्षांत समीक्षा 2026",
+      "hi": "वाणिज्य और उद्योग मंत्रालय के वाणिज्य विभाग की वर्षांत समीक्षा 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354530",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354530"
+    }
+  },
+  {
+    "id": "pib-2354528",
+    "date": "2026-12-23",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "संसदीय प्रश्न: भारत में विदेशी विश्वविद्यालयों के परिसरों (कैंपस) का संचालन",
+      "hi": "संसदीय प्रश्न: भारत में विदेशी विश्वविद्यालयों के परिसरों (कैंपस) का संचालन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354528",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354528"
+    }
+  },
+  {
+    "id": "pib-2354527",
+    "date": "2026-12-23",
+    "category": "Government Schemes",
+    "title": {
+      "en": "आईटीआई क्लस्टरों के लिए रणनीतिक निवेश योजनाएं",
+      "hi": "आईटीआई क्लस्टरों के लिए रणनीतिक निवेश योजनाएं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354527",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354527"
+    }
+  },
+  {
+    "id": "pib-2354520",
+    "date": "2026-12-23",
+    "category": "Education & Science",
+    "title": {
+      "en": "संसदीय प्रश्न: आर्टिफिशियल इंटेलिजेंस और भविष्य के लिए तैयार शिक्षा",
+      "hi": "संसदीय प्रश्न: आर्टिफिशियल इंटेलिजेंस और भविष्य के लिए तैयार शिक्षा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354520",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354520"
     }
   },
   {
