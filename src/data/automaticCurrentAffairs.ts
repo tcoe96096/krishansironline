@@ -2,6 +2,682 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-9d53c16cd5f293a20f95d9aa",
+    "date": "2026-12-25",
+    "category": "Economy",
+    "title": {
+      "en": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
+      "hi": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract"
+    },
+    "summary": {
+      "en": "Official source excerpt: Reserve Bank of India - Liabilities and Assets* (₹ Crore) Item 2025 2026 Variation Dec.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256"
+    }
+  },
+  {
+    "id": "pib-2355395",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "नया अध्ययन ‘गुजरात से भारत तक: डिजिटल शासन और दुनिया के लिए सबक’ सार्वजनिक सेवाओं की आपूर्ति में बदलाव और डिजिटल सुधारों के जरिए वित्तीय समावेशन के विस्तार को रेखांकित करता है",
+      "hi": "नया अध्ययन ‘गुजरात से भारत तक: डिजिटल शासन और दुनिया के लिए सबक’ सार्वजनिक सेवाओं की आपूर्ति में बदलाव और डिजिटल सुधारों के जरिए वित्तीय समावेशन के विस्तार को रेखांकित करता है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355395",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355395"
+    }
+  },
+  {
+    "id": "pib-2355394",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "बीआईएस ने बच्चों के बच्चों के उपयोग के लिए प्लास्टिक के खाने-पीने के बर्तन उत्पादों के लिए भारतीय मानक आईएस 20326:2026 पेश किया",
+      "hi": "बीआईएस ने बच्चों के बच्चों के उपयोग के लिए प्लास्टिक के खाने-पीने के बर्तन उत्पादों के लिए भारतीय मानक आईएस 20326:2026 पेश किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355394",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355394"
+    }
+  },
+  {
+    "id": "pib-2355349",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "BIS Introduces Indian Standard IS 20326:2026 for Children’s Plastic Feeding and Drinking Products",
+      "hi": "BIS Introduces Indian Standard IS 20326:2026 for Children’s Plastic Feeding and Drinking Products"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355349",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355349"
+    }
+  },
+  {
+    "id": "pib-2355347",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "भारत ने पेंशन सुधारों में बड़ी छलांग लगाई; 'एक पेंशनर, एक पोर्टल' से कई पेंशन सेवाएं एक डिजिटल प्लेटफॉर्म के अंतर्गत आएंगी: केंद्रीय मंत्री डॉ. जितेंद्र सिंह",
+      "hi": "भारत ने पेंशन सुधारों में बड़ी छलांग लगाई; 'एक पेंशनर, एक पोर्टल' से कई पेंशन सेवाएं एक डिजिटल प्लेटफॉर्म के अंतर्गत आएंगी: केंद्रीय मंत्री डॉ. जितेंद्र सिंह"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355347",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355347"
+    }
+  },
+  {
+    "id": "pib-2355331",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "उपराष्ट्रपति ने बेंगलुरु में पिंछी परिवर्तन समारोह में भाग लिया; विश्व शांति के मार्ग के रूप में जैन धर्म के अहिंसा और अनेकांतवाद के सिद्धांतों को रेखांकित किया",
+      "hi": "उपराष्ट्रपति ने बेंगलुरु में पिंछी परिवर्तन समारोह में भाग लिया; विश्व शांति के मार्ग के रूप में जैन धर्म के अहिंसा और अनेकांतवाद के सिद्धांतों को रेखांकित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355331",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355331"
+    }
+  },
+  {
+    "id": "pib-2355330",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने पूर्व प्रधानमंत्री भारत रत्न अटल बिहारी वाजपेयी जी की जयंती पर उन्हें श्रद्धांजलि अर्पित की",
+      "hi": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने पूर्व प्रधानमंत्री भारत रत्न अटल बिहारी वाजपेयी जी की जयंती पर उन्हें श्रद्धांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355330",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355330"
+    }
+  },
+  {
+    "id": "pib-2355328",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Union Home Minister and Minister of Cooperation, Shri Amit Shah, pays tribute to former Prime Minister and Bharat Ratna recipient Atal Bihari Vajpayee, on his birth anniversary",
+      "hi": "Union Home Minister and Minister of Cooperation, Shri Amit Shah, pays tribute to former Prime Minister and Bharat Ratna recipient Atal Bihari Vajpayee, on his birth anniversary"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355328",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355328"
+    }
+  },
+  {
+    "id": "pib-2355311",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "India Takes Major Leap in Pension Reforms; ‘One Pensioner, One Portal’ to Bring Multiple Pension Services Under One Digital Platform: Dr. Jitendra Singh",
+      "hi": "India Takes Major Leap in Pension Reforms; ‘One Pensioner, One Portal’ to Bring Multiple Pension Services Under One Digital Platform: Dr. Jitendra Singh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355311",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355311"
+    }
+  },
+  {
+    "id": "pib-2355309",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "अटल जी की जयंती पर तेलंगाना को बड़ी सौगात: केंद्रीय मंत्री श्री शिवराज सिंह चौहान ने सौंपी 401 करोड़ रुपए की ग्रामीण सड़कें और 43 पुलों की स्वीकृति",
+      "hi": "अटल जी की जयंती पर तेलंगाना को बड़ी सौगात: केंद्रीय मंत्री श्री शिवराज सिंह चौहान ने सौंपी 401 करोड़ रुपए की ग्रामीण सड़कें और 43 पुलों की स्वीकृति"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355309",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355309"
+    }
+  },
+  {
+    "id": "pib-2355307",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Atal Ji’s Birth Anniversary: Shivraj Singh Chouhan Announces ₹401 Crore for Rural Roads and 43 Bridges in Telangana",
+      "hi": "Atal Ji’s Birth Anniversary: Shivraj Singh Chouhan Announces ₹401 Crore for Rural Roads and 43 Bridges in Telangana"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355307",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355307"
+    }
+  },
+  {
+    "id": "pib-2355304",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah unveils the statue of Assam’s valiant Ahom General Lachit Borphukan in Neemuch, Madhya Pradesh",
+      "hi": "Union Home Minister and Minister of Cooperation Shri Amit Shah unveils the statue of Assam’s valiant Ahom General Lachit Borphukan in Neemuch, Madhya Pradesh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355304",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355304"
+    }
+  },
+  {
+    "id": "pib-2355300",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने आज मध्य प्रदेश के नीमच में असम के वीर अहोम सेनापति लाचित बरफुकन की प्रतिमा का अनावरण किया",
+      "hi": "केंद्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने आज मध्य प्रदेश के नीमच में असम के वीर अहोम सेनापति लाचित बरफुकन की प्रतिमा का अनावरण किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355300",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355300"
+    }
+  },
+  {
+    "id": "pib-2355299",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Vice-President participates in Pinchi Parivartan Samaroha in Bengaluru; highlights Jain principles of Ahimsa and Anekantavada as pathways to world peace",
+      "hi": "Vice-President participates in Pinchi Parivartan Samaroha in Bengaluru; highlights Jain principles of Ahimsa and Anekantavada as pathways to world peace"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355299",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355299"
+    }
+  },
+  {
+    "id": "pib-2355298",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "उपराष्ट्रपति ने बेंगलुरु में 'ग्लोबल एक्सेलेरेटर्स एंड विज़न समिट' (जीएवीएस) में युवाओं से सफल उद्यमों के निर्माता बनने का आह्वान किया",
+      "hi": "उपराष्ट्रपति ने बेंगलुरु में 'ग्लोबल एक्सेलेरेटर्स एंड विज़न समिट' (जीएवीएस) में युवाओं से सफल उद्यमों के निर्माता बनने का आह्वान किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355298",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355298"
+    }
+  },
+  {
+    "id": "pib-2355289",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "लोक सभा अध्यक्ष ने महामना पंडित मदन मोहन मालवीय और श्री अटल बिहारी वाजपेयी को पुष्पांजलि अर्पित की",
+      "hi": "लोक सभा अध्यक्ष ने महामना पंडित मदन मोहन मालवीय और श्री अटल बिहारी वाजपेयी को पुष्पांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355289",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355289"
+    }
+  },
+  {
+    "id": "pib-2355288",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "LOK SABHA SPEAKER PAYS FLORAL TRIBUTES TO MAHAMANA PANDIT MADAN MOHAN MALAVIYA AND SHRI ATAL BIHARI VAJPAYEE",
+      "hi": "LOK SABHA SPEAKER PAYS FLORAL TRIBUTES TO MAHAMANA PANDIT MADAN MOHAN MALAVIYA AND SHRI ATAL BIHARI VAJPAYEE"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355288",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355288"
+    }
+  },
+  {
+    "id": "pib-2355280",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026 - आयुष मंत्रालय",
+      "hi": "वर्षांत समीक्षा 2026 - आयुष मंत्रालय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355280",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355280"
+    }
+  },
+  {
+    "id": "pib-2355277",
+    "date": "2026-12-25",
+    "category": "Economy",
+    "title": {
+      "en": "व्यापार और निवेश कानून केन्द्र तथा चाणक्य राष्ट्रीय विधि विश्वविदयालय ने जेंडर और अंतरराष्ट्रीय व्यापार पर पहली 'भारत-पेरू संयुक्त डब्ल्यूटीओ चेयर प्रोग्राम एकेडमिक रिसर्च कॉन्फ्रेंस' का आयोजन किया",
+      "hi": "व्यापार और निवेश कानून केन्द्र तथा चाणक्य राष्ट्रीय विधि विश्वविदयालय ने जेंडर और अंतरराष्ट्रीय व्यापार पर पहली 'भारत-पेरू संयुक्त डब्ल्यूटीओ चेयर प्रोग्राम एकेडमिक रिसर्च कॉन्फ्रेंस' का आयोजन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355277",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355277"
+    }
+  },
+  {
+    "id": "pib-2355275",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Vice-President calls upon youth to become creators of successful enterprises at Global Accelerators & Vision Summit (GAVS) in Bengaluru",
+      "hi": "Vice-President calls upon youth to become creators of successful enterprises at Global Accelerators & Vision Summit (GAVS) in Bengaluru"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355275",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355275"
+    }
+  },
+  {
+    "id": "pib-2355258",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "A new case study “From Gujarat to India: Digital Governance and Lessons for the World” highlights transformation of public service delivery, expansion of of financial inclusion through digital reforms",
+      "hi": "A new case study “From Gujarat to India: Digital Governance and Lessons for the World” highlights transformation of public service delivery, expansion of of financial inclusion through digital reforms"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355258",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355258"
+    }
+  },
+  {
+    "id": "pib-2355246",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने एक केस स्टडी साझा कर बताया कि कैसे भारत ने दुनिया की सबसे व्यापक डिजिटल गवर्नेंस प्रणालियों में से एक का निर्माण किया",
+      "hi": "प्रधानमंत्री ने एक केस स्टडी साझा कर बताया कि कैसे भारत ने दुनिया की सबसे व्यापक डिजिटल गवर्नेंस प्रणालियों में से एक का निर्माण किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355246",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355246"
+    }
+  },
+  {
+    "id": "pib-2355241",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah attends 63rd Raising Day celebrations of Sashastra Seema Bal as Chief Guest in Bhopal, Madhya Pradesh",
+      "hi": "Union Home Minister and Minister of Cooperation Shri Amit Shah attends 63rd Raising Day celebrations of Sashastra Seema Bal as Chief Guest in Bhopal, Madhya Pradesh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355241",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355241"
+    }
+  },
+  {
+    "id": "pib-2355239",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026: नवीन और नवीकरणीय ऊर्जा मंत्रालय",
+      "hi": "वर्षांत समीक्षा 2026: नवीन और नवीकरणीय ऊर्जा मंत्रालय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355239",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355239"
+    }
+  },
+  {
+    "id": "pib-2355238",
+    "date": "2026-12-25",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "महिला एवं बाल विकास मंत्रालय राष्ट्रीय स्तर पर ‘वीर बाल दिवस’ मनाएगा; कल ‘प्रधानमंत्री राष्ट्रीय बाल पुरस्कार’ प्रदान किए जाएंगे",
+      "hi": "महिला एवं बाल विकास मंत्रालय राष्ट्रीय स्तर पर ‘वीर बाल दिवस’ मनाएगा; कल ‘प्रधानमंत्री राष्ट्रीय बाल पुरस्कार’ प्रदान किए जाएंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355238",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355238"
+    }
+  },
+  {
+    "id": "pib-2355236",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह आज मध्य प्रदेश के भोपाल में सशस्त्र सीमा बल (SSB) के 63वें स्थापना दिवस समारोह में मुख्य अतिथि के रूप में शामिल हुए",
+      "hi": "केंद्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह आज मध्य प्रदेश के भोपाल में सशस्त्र सीमा बल (SSB) के 63वें स्थापना दिवस समारोह में मुख्य अतिथि के रूप में शामिल हुए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355236",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355236"
+    }
+  },
+  {
     "id": "pib-2355222",
     "date": "2026-12-25",
     "category": "National",
@@ -676,6 +1352,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-b90f7da00c6c7b34985a7b9c",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister for Home Affairs and Cooperation, Shri Amit Shah unveils the statue of Assam’s valiant Ahom General Lachit Borphukan at Neemuch, in Madhya Pradesh on December 25, 2026.",
+      "hi": "The Union Minister for Home Affairs and Cooperation, Shri Amit Shah unveils the statue of Assam’s valiant Ahom General Lachit Borphukan at Neemuch, in Madhya Pradesh on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223976.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223976.JPG"
+    }
+  },
+  {
     "id": "gallery-aec4b924841514c9cc0d001a",
     "date": "2026-12-25",
     "category": "Constitution & Polity",
@@ -1092,6 +1794,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-c8a7a0263322d63870203e71",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Seva Doot Abhiyan focuses on outreach programme for eligible citizens deprived of govt schemes, says PM Modi",
+      "hi": "Seva Doot Abhiyan focuses on outreach programme for eligible citizens deprived of govt schemes, says PM Modi"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi today said serving people selflessly has always been a core value for every BJP party worker.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/seva-doot-abhiyan-focuses-on-outreach-programme-for-eligible-citizens-deprived-of-govt-schemes-says-pm-modi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/seva-doot-abhiyan-focuses-on-outreach-programme-for-eligible-citizens-deprived-of-govt-schemes-says-pm-modi/"
+    }
+  },
+  {
     "id": "air-en-c1a17657d90c83e929124a4f",
     "date": "2026-12-25",
     "category": "National",
@@ -1141,6 +1869,136 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/govt-closely-monitoring-situation-of-nicaragua-flagged-oil-tanker-mt-al-tarf-sarbananda-sonowal/"
+    }
+  },
+  {
+    "id": "air-en-93daa449d9b560737e0abde5",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Avalanche warning for high-altitude areas in Kargil; advisory issued to avoid unnecessary movement",
+      "hi": "Avalanche warning for high-altitude areas in Kargil; advisory issued to avoid unnecessary movement"
+    },
+    "summary": {
+      "en": "Official source excerpt: The National Disaster Management Authority (NDMA) has issued a high-danger-level avalanche warning for areas above 2,800 metres in Kargil district for the next 24 hours.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/avalanche-warning-for-high-altitude-areas-in-kargil-advisory-issued-to-avoid-unnecessary-movement/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/avalanche-warning-for-high-altitude-areas-in-kargil-advisory-issued-to-avoid-unnecessary-movement/"
+    }
+  },
+  {
+    "id": "air-en-938ac7f299f51bd99d194a32",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Kyiv and Moscow accuse each other of violating two-day Christmas ceasefire",
+      "hi": "Kyiv and Moscow accuse each other of violating two-day Christmas ceasefire"
+    },
+    "summary": {
+      "en": "Official source excerpt: Russian and Ukrainian attacks killed and wounded civilians along the Ukraine front line, officials on both sides said today, as Kyiv and Moscow accused each…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/kyiv-and-moscow-accuse-each-other-of-violating-two-day-christmas-ceasefire/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/kyiv-and-moscow-accuse-each-other-of-violating-two-day-christmas-ceasefire/"
+    }
+  },
+  {
+    "id": "air-en-8d47bf43462d8b8f86aa5881",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "‘One Pensioner, One Portal’ integrates pension-related services on unified digital platform, says Union Minister Jitendra Singh",
+      "hi": "‘One Pensioner, One Portal’ integrates pension-related services on unified digital platform, says Union Minister Jitendra Singh"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Minister Dr Jitendra Singh today announced the One Pensioner, One Portal initiative to integrate pension-related services across Central Civil Ministries and Departments, including Railways…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/one-pensioner-one-portal-integrates-pension-related-services-on-unified-digital-platform-says-union-minister-jitendra-singh/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/one-pensioner-one-portal-integrates-pension-related-services-on-unified-digital-platform-says-union-minister-jitendra-singh/"
+    }
+  },
+  {
+    "id": "air-en-52d11f6e77e97a31ef9a20be",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Cricket: Indian women’s team to take on SA in first T20I tomorrow",
+      "hi": "Cricket: Indian women’s team to take on SA in first T20I tomorrow"
+    },
+    "summary": {
+      "en": "Official source excerpt: In cricket, the Indian women’s team is all set to take on South Africa in a three-match T20 International series, beginning tomorrow.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/cricket-indian-womens-team-to-take-on-sa-in-first-t20i-tomorrow/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/cricket-indian-womens-team-to-take-on-sa-in-first-t20i-tomorrow/"
+    }
+  },
+  {
+    "id": "air-en-4f9b0a679efe917c33380d11",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Christmas celebrations in Dubai reflect city’s multicultural character",
+      "hi": "Christmas celebrations in Dubai reflect city’s multicultural character"
+    },
+    "summary": {
+      "en": "Official source excerpt: Christmas is being celebrated across Dubai with churches, public spaces and popular attractions embracing the festive spirit with decorations and community activities.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/christmas-celebrations-in-dubai-reflect-citys-multicultural-character/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/christmas-celebrations-in-dubai-reflect-citys-multicultural-character/"
     }
   },
   {
@@ -1245,6 +2103,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/26-workers-rescue-trapped-for-more-than-40-hours-in-gold-mine-in-bolivia/"
+    }
+  },
+  {
+    "id": "air-en-22b1512377cd7a561655713e",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Nation observes Good Governance Day commemorating birth anniversary of former PM Atal Bihari Vajpayee",
+      "hi": "Nation observes Good Governance Day commemorating birth anniversary of former PM Atal Bihari Vajpayee"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Nation paid homage to former Prime Minister and Bharat Ratna Atal Bihari Vajpayee on his 102nd birth anniversary today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nation-observes-good-governance-day-commemorating-birth-anniversary-of-former-pm-atal-bihari-vajpayee/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nation-observes-good-governance-day-commemorating-birth-anniversary-of-former-pm-atal-bihari-vajpayee/"
     }
   },
   {
@@ -1505,6 +2389,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64253"
+    }
+  },
+  {
+    "id": "pib-2355285",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "लोक सभा अध्यक्ष ने क्रिसमस की पूर्व संध्या पर देशवासियों को शुभकामनाएं दीं",
+      "hi": "लोक सभा अध्यक्ष ने क्रिसमस की पूर्व संध्या पर देशवासियों को शुभकामनाएं दीं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355285",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355285"
+    }
+  },
+  {
+    "id": "pib-2355284",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "LOK SABHA SPEAKER EXTENDS GREETINGS ON THE EVE OF CHRISTMAS",
+      "hi": "LOK SABHA SPEAKER EXTENDS GREETINGS ON THE EVE OF CHRISTMAS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355284",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355284"
     }
   },
   {
