@@ -2,6 +2,422 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355176",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "शहरी अवसंरचना के वित्तपोषण के लिए कार्बन क्रेडिट का लाभ उठाने हेतु आवासन और शहरी कार्य मंत्रालय ने शहरी स्थानीय निकायों की क्षमता को मजबूत किया",
+      "hi": "शहरी अवसंरचना के वित्तपोषण के लिए कार्बन क्रेडिट का लाभ उठाने हेतु आवासन और शहरी कार्य मंत्रालय ने शहरी स्थानीय निकायों की क्षमता को मजबूत किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355176",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355176"
+    }
+  },
+  {
+    "id": "pib-2355173",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने क्रिसमस के अवसर पर शुभकामनाएँ दीं",
+      "hi": "प्रधानमंत्री ने क्रिसमस के अवसर पर शुभकामनाएँ दीं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355173",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355173"
+    }
+  },
+  {
+    "id": "pib-2355171",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने भौतिक संपदा से परे अमूल्य निधियों को रेखांकित करते हुए एक संस्कृत सुभाषितम् साझा किया",
+      "hi": "प्रधानमंत्री ने भौतिक संपदा से परे अमूल्य निधियों को रेखांकित करते हुए एक संस्कृत सुभाषितम् साझा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355171",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355171"
+    }
+  },
+  {
+    "id": "pib-2355168",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने पूर्व प्रधानमंत्री और भारत रत्न श्री अटल बिहारी वाजपेयी को उनकी जयंती पर श्रद्धांजलि दी",
+      "hi": "प्रधानमंत्री ने पूर्व प्रधानमंत्री और भारत रत्न श्री अटल बिहारी वाजपेयी को उनकी जयंती पर श्रद्धांजलि दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355168",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355168"
+    }
+  },
+  {
+    "id": "pib-2355167",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने भारत रत्न महामना पंडित मदन मोहन मालवीय को उनकी जयंती पर श्रद्धांजलि अर्पित की",
+      "hi": "प्रधानमंत्री ने भारत रत्न महामना पंडित मदन मोहन मालवीय को उनकी जयंती पर श्रद्धांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355167",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355167"
+    }
+  },
+  {
+    "id": "pib-2355165",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Year-End Review 2026: Ministry of New and Renewable Energy",
+      "hi": "Year-End Review 2026: Ministry of New and Renewable Energy"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355165",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355165"
+    }
+  },
+  {
+    "id": "pib-2355157",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Year End Review 2026- Ministry of Ayush",
+      "hi": "Year End Review 2026- Ministry of Ayush"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355157",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355157"
+    }
+  },
+  {
+    "id": "pib-2355155",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "MoHUA Strengthens ULB Capacity to Leverage Carbon Credits for Urban Infrastructure Financing",
+      "hi": "MoHUA Strengthens ULB Capacity to Leverage Carbon Credits for Urban Infrastructure Financing"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355155",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355155"
+    }
+  },
+  {
+    "id": "pib-2355143",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "उनकी प्रगति, भारत की प्रगति",
+      "hi": "उनकी प्रगति, भारत की प्रगति"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355143",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355143"
+    }
+  },
+  {
+    "id": "pib-2355141",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Her Progress, India’s Progress",
+      "hi": "Her Progress, India’s Progress"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355141",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355141"
+    }
+  },
+  {
+    "id": "pib-2355140",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister extends greetings on the occasion of Christmas",
+      "hi": "Prime Minister extends greetings on the occasion of Christmas"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355140",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355140"
+    }
+  },
+  {
+    "id": "pib-2355138",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares a Sanskrit Subhashitam highlighting invaluable treasures that transcend material wealth",
+      "hi": "Prime Minister shares a Sanskrit Subhashitam highlighting invaluable treasures that transcend material wealth"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355138",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355138"
+    }
+  },
+  {
+    "id": "pib-2355137",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister pays tribute to Bharat Ratna Mahamana Pandit Madan Mohan Malaviya on his birth anniversary",
+      "hi": "Prime Minister pays tribute to Bharat Ratna Mahamana Pandit Madan Mohan Malaviya on his birth anniversary"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355137",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355137"
+    }
+  },
+  {
+    "id": "pib-2355134",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister pays tribute to former Prime Minister Bharat Ratna Shri Atal Bihari Vajpayee on his birth anniversary",
+      "hi": "Prime Minister pays tribute to former Prime Minister Bharat Ratna Shri Atal Bihari Vajpayee on his birth anniversary"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355134",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355134"
+    }
+  },
+  {
+    "id": "air-en-46b658412b355eb91fdfc42c",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "President, Vice President and Prime Minister pays tribute to former PM Atal Bihari Vajpayee at his samadhi, Sadaiv Atal",
+      "hi": "President, Vice President and Prime Minister pays tribute to former PM Atal Bihari Vajpayee at his samadhi, Sadaiv Atal"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-vice-president-and-prime-minister-pays-tribute-to-former-pm-atal-bihari-vajpayee-at-his-samadhi-sadaiv-atal/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-vice-president-and-prime-minister-pays-tribute-to-former-pm-atal-bihari-vajpayee-at-his-samadhi-sadaiv-atal/"
+    }
+  },
+  {
+    "id": "air-en-179eeb628277b17adcbe3fd6",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Christmas being celebrated across the world today",
+      "hi": "Christmas being celebrated across the world today"
+    },
+    "summary": {
+      "en": "Official source excerpt: Christmas is being celebrated across the world today, with people coming together to mark the occasion with joy, prayers and festive celebrations.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/christmas-being-celebrated-across-the-world-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/christmas-being-celebrated-across-the-world-today/"
+    }
+  },
+  {
     "id": "rbi-en-fea939987689ddd48407311d",
     "date": "2026-12-24",
     "category": "Economy",
@@ -236,6 +652,396 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2355175",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "ट्राई ने नवंबर 2026 में OD LSA के अंतर्गत भुवनेश्वर शहर और खुर्दा जिले में किए गए इंडिपेंडेंट ड्राइव टेस्ट (आईडीटी) के नतीजे जारी किए",
+      "hi": "ट्राई ने नवंबर 2026 में OD LSA के अंतर्गत भुवनेश्वर शहर और खुर्दा जिले में किए गए इंडिपेंडेंट ड्राइव टेस्ट (आईडीटी) के नतीजे जारी किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355175",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355175"
+    }
+  },
+  {
+    "id": "pib-2355170",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "आयुष सेवा क्षेत्र",
+      "hi": "आयुष सेवा क्षेत्र"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355170",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355170"
+    }
+  },
+  {
+    "id": "pib-2355164",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "गरुड़ स्पेशल फोर्सेज के कमांडोज के पासिंग आउट के अवसर पर मरून बेरेट सेरेमोनियल परेड आयोजित की गई",
+      "hi": "गरुड़ स्पेशल फोर्सेज के कमांडोज के पासिंग आउट के अवसर पर मरून बेरेट सेरेमोनियल परेड आयोजित की गई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355164",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355164"
+    }
+  },
+  {
+    "id": "pib-2355144",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "डीआरआई ने 615 किलोग्राम से अधिक स्यूडोएफेड्रिन/ एफेड्रिन, 2 किलोग्राम एम्फेटामाइन और 41 किलोग्राम से अधिक ब्यूटालबिटल फॉर्मूलेशन जब्त किए; एक शख्स को गिरफ्तार किया गया",
+      "hi": "डीआरआई ने 615 किलोग्राम से अधिक स्यूडोएफेड्रिन/ एफेड्रिन, 2 किलोग्राम एम्फेटामाइन और 41 किलोग्राम से अधिक ब्यूटालबिटल फॉर्मूलेशन जब्त किए; एक शख्स को गिरफ्तार किया गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355144",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355144"
+    }
+  },
+  {
+    "id": "pib-2355142",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "नवंबर 2026 के अंत में दूरसंचार ग्राहक डेटा की मुख्य बातें",
+      "hi": "नवंबर 2026 के अंत में दूरसंचार ग्राहक डेटा की मुख्य बातें"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355142",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355142"
+    }
+  },
+  {
+    "id": "pib-2355139",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "डीआरआई ने असम में 18 किलोग्राम मेथंफेटामाइन की गोलियां जब्त कीं; तीन शख्स गिरफ्तार",
+      "hi": "डीआरआई ने असम में 18 किलोग्राम मेथंफेटामाइन की गोलियां जब्त कीं; तीन शख्स गिरफ्तार"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355139",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355139"
+    }
+  },
+  {
+    "id": "pib-2355122",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "औषधीय पौधों की खेती और विपणन तथा किसानों की आय में वृद्धि",
+      "hi": "औषधीय पौधों की खेती और विपणन तथा किसानों की आय में वृद्धि"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355122",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355122"
+    }
+  },
+  {
+    "id": "pib-2355121",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "पेट्रोलियम एवं प्राकृतिक गैस राज्य मंत्री श्री सुरेश गोपी ने डीपीएनजी कनेक्शन की प्रगति को लेकर बिना विधायिका वाले केन्द्र शासित प्रदेशों के साथ पहली निगरानी और समीक्षा बैठक की अध्यक्षता की",
+      "hi": "पेट्रोलियम एवं प्राकृतिक गैस राज्य मंत्री श्री सुरेश गोपी ने डीपीएनजी कनेक्शन की प्रगति को लेकर बिना विधायिका वाले केन्द्र शासित प्रदेशों के साथ पहली निगरानी और समीक्षा बैठक की अध्यक्षता की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355121",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355121"
+    }
+  },
+  {
+    "id": "pib-2355119",
+    "date": "2026-12-24",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "राष्ट्रीय मानव अधिकार आयोग, भारत की पूर्ण आयोग जूरी ने वैध पाई गई 328 प्रविष्टियों में से छह पुरस्कार-विजेता फिल्मों का चयन किया",
+      "hi": "राष्ट्रीय मानव अधिकार आयोग, भारत की पूर्ण आयोग जूरी ने वैध पाई गई 328 प्रविष्टियों में से छह पुरस्कार-विजेता फिल्मों का चयन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355119",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355119"
+    }
+  },
+  {
+    "id": "pib-2355118",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "सामाजिक न्याय और अधिकारिता मंत्रालय नशामुक्त भारत अभियान के तहत आध्यात्मिक संगठनों के साथ साझेदारी का विस्तार करेगा",
+      "hi": "सामाजिक न्याय और अधिकारिता मंत्रालय नशामुक्त भारत अभियान के तहत आध्यात्मिक संगठनों के साथ साझेदारी का विस्तार करेगा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355118",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355118"
+    }
+  },
+  {
+    "id": "pib-2355116",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "सीएक्यूएम की संरक्षण एवं प्रवर्तन संबंधी उप-समिति ने दिल्ली-एनसीआर और आसपास के क्षेत्रों में वायु प्रदूषण के विरुद्ध की गई कार्रवाई की व्यापक समीक्षा की",
+      "hi": "सीएक्यूएम की संरक्षण एवं प्रवर्तन संबंधी उप-समिति ने दिल्ली-एनसीआर और आसपास के क्षेत्रों में वायु प्रदूषण के विरुद्ध की गई कार्रवाई की व्यापक समीक्षा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355116",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355116"
+    }
+  },
+  {
+    "id": "pib-2355115",
+    "date": "2026-12-24",
+    "category": "Government Schemes",
+    "title": {
+      "en": "संसद प्रश्न: डीप ओशन मिशन की स्थिति",
+      "hi": "संसद प्रश्न: डीप ओशन मिशन की स्थिति"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355115",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355115"
+    }
+  },
+  {
+    "id": "pib-2355114",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "पूर्वोत्तर क्षेत्र विकास मंत्रालय (एमडीओएनईआर) की वर्षांत समीक्षा",
+      "hi": "पूर्वोत्तर क्षेत्र विकास मंत्रालय (एमडीओएनईआर) की वर्षांत समीक्षा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355114",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355114"
+    }
+  },
+  {
+    "id": "pib-2355113",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "वित्त वर्ष 2025-26 में भारत का समुद्री खाद्य निर्यात अब तक के उच्चतम स्तर 73,890 करोड़ रुपये पर पहुंचा; मछली उत्पादन बढ़कर 215.56 लाख टन हुआ, वैश्विक मत्स्य क्षेत्र में भारत की स्थिति मजबूत हुई",
+      "hi": "वित्त वर्ष 2025-26 में भारत का समुद्री खाद्य निर्यात अब तक के उच्चतम स्तर 73,890 करोड़ रुपये पर पहुंचा; मछली उत्पादन बढ़कर 215.56 लाख टन हुआ, वैश्विक मत्स्य क्षेत्र में भारत की स्थिति मजबूत हुई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355113",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355113"
+    }
+  },
+  {
+    "id": "pib-2355112",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "राजमार्गों पर बहु-लेन अवरोध-मुक्‍त यातायात (एमएलएफएफ) प्रणाली",
+      "hi": "राजमार्गों पर बहु-लेन अवरोध-मुक्‍त यातायात (एमएलएफएफ) प्रणाली"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355112",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355112"
+    }
+  },
+  {
     "id": "pib-2355101",
     "date": "2026-12-24",
     "category": "National",
@@ -311,6 +1117,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355098"
+    }
+  },
+  {
+    "id": "pib-2355047",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "भारत ने सांस्कृतिक सहयोग को मजबूत करने के लिए ब्रिक्स कलाकार पंजीकरण की पायलट पहल की शुरुआत की",
+      "hi": "भारत ने सांस्कृतिक सहयोग को मजबूत करने के लिए ब्रिक्स कलाकार पंजीकरण की पायलट पहल की शुरुआत की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355047",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355047"
     }
   },
   {
