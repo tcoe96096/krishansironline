@@ -2,6 +2,58 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355222",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "रक्षा अनुसंधान एवं विकास संगठन ने हाई एंड्योरेंस ऑटोनॉमस अंडरवाटर व्हीकल के गहरे समुद्र में सफल परीक्षण किए",
+      "hi": "रक्षा अनुसंधान एवं विकास संगठन ने हाई एंड्योरेंस ऑटोनॉमस अंडरवाटर व्हीकल के गहरे समुद्र में सफल परीक्षण किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355222",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355222"
+    }
+  },
+  {
+    "id": "pib-2355221",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री 26-27 दिसंबर को दिल्ली में मुख्य सचिवों के छठे राष्ट्रीय सम्मेलन की अध्यक्षता करेंगे",
+      "hi": "प्रधानमंत्री 26-27 दिसंबर को दिल्ली में मुख्य सचिवों के छठे राष्ट्रीय सम्मेलन की अध्यक्षता करेंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355221",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355221"
+    }
+  },
+  {
     "id": "pib-2355213",
     "date": "2026-12-25",
     "category": "Economy",
@@ -546,6 +598,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-ea983d2f3db7ce218980dd61",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Devotees offer prayers on the occasion of Christmas the Cathedral Church of the Redemption in church road north avenue, in New Delhi on December 25, 2026.",
+      "hi": "Devotees offer prayers on the occasion of Christmas the Cathedral Church of the Redemption in church road north avenue, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223969.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223969.JPG"
+    }
+  },
+  {
     "id": "gallery-cc223f143db06f16452c1fb8",
     "date": "2026-12-25",
     "category": "National",
@@ -569,6 +647,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223945.JPG",
     "sourceLinks": {
       "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223945.JPG"
+    }
+  },
+  {
+    "id": "gallery-c0104c2024a60337828c12b4",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "The Chief Economic Adviser to the Government of India, Dr. V. Anantha Nageswaran, releases the case study titled “From Gujarat to India: Digital Governance and Lessons for the World” on the occasion of Good Governance Day, in New Delhi on December 25, 2026.",
+      "hi": "The Chief Economic Adviser to the Government of India, Dr. V. Anantha Nageswaran, releases the case study titled “From Gujarat to India: Digital Governance and Lessons for the World” on the occasion of Good Governance Day, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223972.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223972.JPG"
     }
   },
   {
@@ -702,6 +806,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-74bf29597f2bdda9c12826fe",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "The Chief Economic Adviser to the Government of India, Dr. V. Anantha Nageswaran, addressing during releases the case study titled “From Gujarat to India: Digital Governance and Lessons for the World” on the occasion of Good Governance Day, in New Delhi on December 25, 2026.",
+      "hi": "The Chief Economic Adviser to the Government of India, Dr. V. Anantha Nageswaran, addressing during releases the case study titled “From Gujarat to India: Digital Governance and Lessons for the World” on the occasion of Good Governance Day, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223974.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223974.JPG"
+    }
+  },
+  {
     "id": "gallery-67a12c3f1bd670015b59d11f",
     "date": "2026-12-25",
     "category": "Constitution & Polity",
@@ -751,6 +881,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223950.JPG",
     "sourceLinks": {
       "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223950.JPG"
+    }
+  },
+  {
+    "id": "gallery-4c25007bb4bef5624b811484",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Devotees offer prayers on the occasion of Christmas at the Sacred Heart Cathedral Church near Gol Dak Khana, in New Delhi on December 25, 2026.",
+      "hi": "Devotees offer prayers on the occasion of Christmas at the Sacred Heart Cathedral Church near Gol Dak Khana, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223964.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223964.JPG"
     }
   },
   {
