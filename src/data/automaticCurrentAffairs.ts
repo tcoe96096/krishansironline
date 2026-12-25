@@ -988,6 +988,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f44ab94a80c0d36bdeb1436a",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "CEA V Anantha Nageswaran says digital governance helped transform public service delivery in India",
+      "hi": "CEA V Anantha Nageswaran says digital governance helped transform public service delivery in India"
+    },
+    "summary": {
+      "en": "Official source excerpt: Anantha Nageswaran today said that digital governance has helped transform public service delivery in India by reducing dependence on personal networks and making government services…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/cea-v-anantha-nageswaran-says-digital-governance-helped-transform-public-service-delivery-in-india/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/cea-v-anantha-nageswaran-says-digital-governance-helped-transform-public-service-delivery-in-india/"
+    }
+  },
+  {
     "id": "air-en-d6e28d98a7c8cae9563b52de",
     "date": "2026-12-25",
     "category": "National",
@@ -1037,6 +1063,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/nation-pays-homage-to-former-pm-atal-bihari-vajpayee-on-his-102nd-birth-anniversary-today/"
+    }
+  },
+  {
+    "id": "air-en-cb7f4d6d8733644dbab4c327",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister Narendra Modi highlights India’s Digital Governance Journey",
+      "hi": "Prime Minister Narendra Modi highlights India’s Digital Governance Journey"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi today shared a case study on digital governance in India released by Drexel University’s LeBow College of Business.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/prime-minister-narendra-modi-highlights-indias-digital-governance-journey/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/prime-minister-narendra-modi-highlights-indias-digital-governance-journey/"
     }
   },
   {
@@ -1118,6 +1170,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-3adafc1f01e8a65e62bc773c",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "DRDO successfully completes deep-dive trials of High Endurance Autonomous Underwater Vehicle in Arabian Sea",
+      "hi": "DRDO successfully completes deep-dive trials of High Endurance Autonomous Underwater Vehicle in Arabian Sea"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/drdo-successfully-completes-deep-dive-trials-of-high-endurance-autonomous-underwater-vehicle-in-arabian-sea/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/drdo-successfully-completes-deep-dive-trials-of-high-endurance-autonomous-underwater-vehicle-in-arabian-sea/"
+    }
+  },
+  {
     "id": "air-en-328e8ad6fac0b5db71948db9",
     "date": "2026-12-25",
     "category": "National",
@@ -1141,6 +1219,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/canadian-government-updates-travel-advisory-for-india/"
+    }
+  },
+  {
+    "id": "air-en-2786645b27fcef03a9373f00",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "26 workers rescue after being trapped for over 40 hours in gold mine in Bolivia",
+      "hi": "26 workers rescue after being trapped for over 40 hours in gold mine in Bolivia"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/26-workers-rescue-trapped-for-more-than-40-hours-in-gold-mine-in-bolivia/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/26-workers-rescue-trapped-for-more-than-40-hours-in-gold-mine-in-bolivia/"
     }
   },
   {
