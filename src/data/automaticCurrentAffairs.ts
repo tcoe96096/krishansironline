@@ -2,6 +2,110 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355212",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares a case study highlighting how India built one of the world’s most extensive digital governance systems",
+      "hi": "Prime Minister shares a case study highlighting how India built one of the world’s most extensive digital governance systems"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355212",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355212"
+    }
+  },
+  {
+    "id": "pib-2355199",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "DRDO conducts successful deep dive trials of High Endurance Autonomous Underwater Vehicle",
+      "hi": "DRDO conducts successful deep dive trials of High Endurance Autonomous Underwater Vehicle"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355199",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355199"
+    }
+  },
+  {
+    "id": "pib-2355190",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Women and Child Development to observe 'Veer Baal Diwas' at the national level; 'Pradhan Mantri Rashtriya Bal Puraskar' to be conferred tomorrow",
+      "hi": "Ministry of Women and Child Development to observe 'Veer Baal Diwas' at the national level; 'Pradhan Mantri Rashtriya Bal Puraskar' to be conferred tomorrow"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355190",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355190"
+    }
+  },
+  {
+    "id": "pib-2355187",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "PM to chair sixth National Conference of Chief Secretaries in Delhi on 26-27 December",
+      "hi": "PM to chair sixth National Conference of Chief Secretaries in Delhi on 26-27 December"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355187",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355187"
+    }
+  },
+  {
     "id": "pib-2355176",
     "date": "2026-12-25",
     "category": "National",
@@ -390,6 +494,396 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-f400433f7b6507e006f96307",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "PM pays floral tribute to former Prime Minister and Bharat Ratna Shri Atal Bihari Vajpayee on his 102nd birth anniversary, at Sadaiv Atal’, in New Delhi on December 25, 2026.",
+      "hi": "PM pays floral tribute to former Prime Minister and Bharat Ratna Shri Atal Bihari Vajpayee on his 102nd birth anniversary, at Sadaiv Atal’, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PM India.",
+      "hi": "PM India का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PM India — official photo gallery",
+    "sourceUrl": "https://www.pmindia.gov.in/wp-content/uploads/2026/12/H20261225223931.jpg",
+    "sourceLinks": {
+      "en": "https://www.pmindia.gov.in/wp-content/uploads/2026/12/H20261225223931.jpg"
+    }
+  },
+  {
+    "id": "gallery-cc223f143db06f16452c1fb8",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "The President of India, Smt. Droupadi Murmu performing parikrama at the Samadhi of the former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Sadaiv Atal, in New Delhi on December 25, 2026.",
+      "hi": "The President of India, Smt. Droupadi Murmu performing parikrama at the Samadhi of the former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Sadaiv Atal, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223945.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223945.JPG"
+    }
+  },
+  {
+    "id": "gallery-aec4b924841514c9cc0d001a",
+    "date": "2026-12-25",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "The Deputy Chairman of Rajya Sabha, Shri Harivansh paying floral tribute to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Central Hall of Samvidhan Sadan at Parliament House, in New Delhi on December 25, 2026.",
+      "hi": "The Deputy Chairman of Rajya Sabha, Shri Harivansh paying floral tribute to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Central Hall of Samvidhan Sadan at Parliament House, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223948.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223948.JPG"
+    }
+  },
+  {
+    "id": "gallery-9f76a464bddd7fb1ca50154b",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "The Speaker of Lok Sabha, Shri Om Birla paying floral tribute to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Sadaiv Atal, in New Delhi on December 25, 2026.",
+      "hi": "The Speaker of Lok Sabha, Shri Om Birla paying floral tribute to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Sadaiv Atal, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223947.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223947.JPG"
+    }
+  },
+  {
+    "id": "gallery-9c9794bad9862c2023b86e75",
+    "date": "2026-12-25",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "The Minister of State (Independent Charge) for Law & Justice and Parliamentary Affairs, Shri Arjun Ram Meghwal pays floral tribute to Shri Pandit Madan Mohan Malaviya’s birth anniversary at Central Hall of Samvidhan Sadan, at Parliament House, in New Delhi on December 25, 2026.",
+      "hi": "The Minister of State (Independent Charge) for Law & Justice and Parliamentary Affairs, Shri Arjun Ram Meghwal pays floral tribute to Shri Pandit Madan Mohan Malaviya’s birth anniversary at Central Hall of Samvidhan Sadan, at Parliament House, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223942.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223942.JPG"
+    }
+  },
+  {
+    "id": "gallery-802925c01f952c061ea86051",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister of Health & Family Welfare and Chemicals & Fertilizers, Shri Jagat Prakash Nadda paying floral tribute to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Sadaiv Atal, in New Delhi on December 25, 2026.",
+      "hi": "The Union Minister of Health & Family Welfare and Chemicals & Fertilizers, Shri Jagat Prakash Nadda paying floral tribute to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Sadaiv Atal, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223946.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223946.JPG"
+    }
+  },
+  {
+    "id": "gallery-7fdd5bbbe710fe43b01c24ba",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "The Deputy Chairman of Rajya Sabha, Shri Harivansh paying floral tribute to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Sadaiv Atal, in New Delhi on December 25, 2026.",
+      "hi": "The Deputy Chairman of Rajya Sabha, Shri Harivansh paying floral tribute to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Sadaiv Atal, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223951.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223951.JPG"
+    }
+  },
+  {
+    "id": "gallery-67a12c3f1bd670015b59d11f",
+    "date": "2026-12-25",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "The Deputy Chairman of Rajya Sabha, Shri Harivansh and other dignitaries paid homage to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Central Hall of Samvidhan Sadan at Parliament House, in New Delhi on December 25, 2026.",
+      "hi": "The Deputy Chairman of Rajya Sabha, Shri Harivansh and other dignitaries paid homage to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Central Hall of Samvidhan Sadan at Parliament House, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223949.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223949.JPG"
+    }
+  },
+  {
+    "id": "gallery-5dd984ea97e07aab1eaadfab",
+    "date": "2026-12-25",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "The Deputy Chairman of Rajya Sabha, Shri Harivansh pays tribute to Shri Pandit Madan Mohan Malaviya’s birth anniversary at Central Hall of Samvidhan Sadan at Parliament House, in New Delhi on December 25, 2026.",
+      "hi": "The Deputy Chairman of Rajya Sabha, Shri Harivansh pays tribute to Shri Pandit Madan Mohan Malaviya’s birth anniversary at Central Hall of Samvidhan Sadan at Parliament House, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223950.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223950.JPG"
+    }
+  },
+  {
+    "id": "gallery-324931173eade98d74cbc1d6",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "The President of India, Smt. Droupadi Murmu paying floral tribute to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Sadaiv Atal, in New Delhi on December 25, 2026.",
+      "hi": "The President of India, Smt. Droupadi Murmu paying floral tribute to former Prime Minister of India, Shri Atal Bihari Vajpayee on his 102nd birth anniversary at Sadaiv Atal, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223944.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223944.JPG"
+    }
+  },
+  {
+    "id": "gallery-2f29f82ca53b0166a44d1c80",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "The Minister of State for Road Transport & Highways and Corporate Affairs, Shri Harsh Malhotra pays floral tribute to former Prime Minister and Bharat Ratna Shri Atal Bihari Vajpayee on his 102nd birth anniversary, at ‘Sadaiv Atal’, in New Delhi on December 25, 2026.",
+      "hi": "The Minister of State for Road Transport & Highways and Corporate Affairs, Shri Harsh Malhotra pays floral tribute to former Prime Minister and Bharat Ratna Shri Atal Bihari Vajpayee on his 102nd birth anniversary, at ‘Sadaiv Atal’, in New Delhi on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223941.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223941.JPG"
+    }
+  },
+  {
+    "id": "gallery-2117e1caf5643f36ae4fdc15",
+    "date": "2026-12-25",
+    "category": "Education & Science",
+    "title": {
+      "en": "The Deep Dive of High Endurance Autonomous Underwater Vehicle (HEAUV) was successfully completed by the Naval Science & Technological Laboratory (NSTL), DRDO in the Arabian Sea during three days of trials on December 25, 2026.",
+      "hi": "The Deep Dive of High Endurance Autonomous Underwater Vehicle (HEAUV) was successfully completed by the Naval Science & Technological Laboratory (NSTL), DRDO in the Arabian Sea during three days of trials on December 25, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223952.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261225223952.JPG"
+    }
+  },
+  {
+    "id": "air-en-d1c37bf3fd5851dbd78f6649",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Nation pays homage to former PM Atal Bihari Vajpayee on his 102nd birth anniversary today",
+      "hi": "Nation pays homage to former PM Atal Bihari Vajpayee on his 102nd birth anniversary today"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Nation pays homage to former Prime Minister and Bharat Ratna Atal Bihari Vajpayee on his 102nd birth anniversary today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nation-pays-homage-to-former-pm-atal-bihari-vajpayee-on-his-102nd-birth-anniversary-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nation-pays-homage-to-former-pm-atal-bihari-vajpayee-on-his-102nd-birth-anniversary-today/"
+    }
+  },
+  {
+    "id": "air-en-c1a17657d90c83e929124a4f",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Good Governance Day observes commemorating birth anniversary of former PM Atal Bihari Vajpayee",
+      "hi": "Good Governance Day observes commemorating birth anniversary of former PM Atal Bihari Vajpayee"
+    },
+    "summary": {
+      "en": "Official source excerpt: Good Governance Day is being observed across the country today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/good-governance-day-observes-today-to-commemorate-the-birth-anniversary-of-former-pm-atal-bihari-vajpayee/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/good-governance-day-observes-today-to-commemorate-the-birth-anniversary-of-former-pm-atal-bihari-vajpayee/"
+    }
+  },
+  {
+    "id": "air-en-aa9566e697d89881e6b826ce",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Govt closely monitoring situation of Nicaragua-flagged oil tanker MT AL TARF: Sarbananda Sonowal",
+      "hi": "Govt closely monitoring situation of Nicaragua-flagged oil tanker MT AL TARF: Sarbananda Sonowal"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Minister for Ports, Shipping and Waterways Sarbananda Sonowal has expressed concern over the incident involving Nicaragua-flagged oil tanker MT AL TARF, which was struck…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-closely-monitoring-situation-of-nicaragua-flagged-oil-tanker-mt-al-tarf-sarbananda-sonowal/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-closely-monitoring-situation-of-nicaragua-flagged-oil-tanker-mt-al-tarf-sarbananda-sonowal/"
+    }
+  },
+  {
     "id": "air-en-46b658412b355eb91fdfc42c",
     "date": "2026-12-25",
     "category": "National",
@@ -398,7 +892,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "President, Vice President and Prime Minister pays tribute to former PM Atal Bihari Vajpayee at his samadhi, Sadaiv Atal"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: President Droupadi Murmu, Vice President C P Radhakrishnan, and Prime Minister Narendra Modi today paid floral tributes to former Prime Minister Atal Bihari Vajpayee at…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -413,6 +907,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/president-vice-president-and-prime-minister-pays-tribute-to-former-pm-atal-bihari-vajpayee-at-his-samadhi-sadaiv-atal/"
+    }
+  },
+  {
+    "id": "air-en-328e8ad6fac0b5db71948db9",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "Canadian government updates travel advisory for India",
+      "hi": "Canadian government updates travel advisory for India"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Canadian government updated its travel advisory for India, warning its citizens, including Overseas Citizens of India (OCI) cardholders, that participating in demonstrations against the…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/canadian-government-updates-travel-advisory-for-india/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/canadian-government-updates-travel-advisory-for-india/"
     }
   },
   {
@@ -673,6 +1193,110 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64253"
+    }
+  },
+  {
+    "id": "pib-2355206",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "सैन्य और क्षेत्रीय अस्पतालों में आयुष के बाह्य रोगी विभाग",
+      "hi": "सैन्य और क्षेत्रीय अस्पतालों में आयुष के बाह्य रोगी विभाग"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355206",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355206"
+    }
+  },
+  {
+    "id": "pib-2355205",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "आयुर्वेद और पारंपरिक चिकित्सा में कृत्रिम मेधा का उपयोग",
+      "hi": "आयुर्वेद और पारंपरिक चिकित्सा में कृत्रिम मेधा का उपयोग"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355205",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355205"
+    }
+  },
+  {
+    "id": "pib-2355204",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "रजोनिवृत्ति के दौरान महिलाओं के स्वास्थ्य के लिए समग्र दृष्टिकोण",
+      "hi": "रजोनिवृत्ति के दौरान महिलाओं के स्वास्थ्य के लिए समग्र दृष्टिकोण"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355204",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355204"
+    }
+  },
+  {
+    "id": "pib-2355183",
+    "date": "2026-12-24",
+    "category": "National",
+    "title": {
+      "en": "2026 में युवा शक्ति",
+      "hi": "2026 में युवा शक्ति"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355183",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355183"
     }
   },
   {
