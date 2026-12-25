@@ -2020,6 +2020,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-5920a4b0e0861eee86c21d07",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "19 people killed in stampede in Nigeria",
+      "hi": "19 people killed in stampede in Nigeria"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Southern Nigeria, at least 19 people were killed and 12 others injured in a stampede in Cross River State on Christmas Day after a…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/19-people-killed-in-stampede-in-nigeria/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/19-people-killed-in-stampede-in-nigeria/"
+    }
+  },
+  {
     "id": "air-en-52d11f6e77e97a31ef9a20be",
     "date": "2026-12-25",
     "category": "National",
