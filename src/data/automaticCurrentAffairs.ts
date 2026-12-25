@@ -2512,6 +2512,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2355424",
+    "date": "2026-12-24",
+    "category": "Environment",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026 – पर्यावरण, वन एवं जलवायु परिवर्तन मंत्रालय",
+      "hi": "वर्षांत समीक्षा 2026 – पर्यावरण, वन एवं जलवायु परिवर्तन मंत्रालय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355424",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355424"
+    }
+  },
+  {
     "id": "pib-2355285",
     "date": "2026-12-24",
     "category": "National",
