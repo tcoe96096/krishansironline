@@ -28,6 +28,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2355405",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "MDoNER Convenes Brainstorming Session with Chief Secretaries of North Eastern States",
+      "hi": "MDoNER Convenes Brainstorming Session with Chief Secretaries of North Eastern States"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355405",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355405"
+    }
+  },
+  {
     "id": "pib-2355395",
     "date": "2026-12-25",
     "category": "National",
