@@ -296,6 +296,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f19b2b2f0590d8c6b5dbdb60",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "India’s capital goods output surges 22.5% in October 2026",
+      "hi": "India’s capital goods output surges 22.5% in October 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: India’s capital goods index rose 22.5 per cent year-on-year in October this year, recording the strongest growth among all use-based industrial categories, supported by increased…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indias-capital-goods-output-surges-22-5-in-october-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indias-capital-goods-output-surges-22-5-in-october-2026/"
+    }
+  },
+  {
     "id": "air-en-e29e73a2777cc289e093de9e",
     "date": "2026-12-26",
     "category": "National",
@@ -2751,6 +2777,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/19-people-killed-in-stampede-in-nigeria/"
+    }
+  },
+  {
+    "id": "air-en-538683a4b3475c7c6d4b8517",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "India’s FOREX reserves decline by $1.1bn last week",
+      "hi": "India’s FOREX reserves decline by $1.1bn last week"
+    },
+    "summary": {
+      "en": "Official source excerpt: India’s foreign exchange reserves declined by 1.1 billion US dollars to 700.8 billion US dollars during the week ended on 18th of this month.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indias-forex-reserves-decline-by-1-1bn-last-week/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indias-forex-reserves-decline-by-1-1bn-last-week/"
     }
   },
   {
