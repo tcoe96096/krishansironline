@@ -1394,6 +1394,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-c92ad34396755708eb2cf8c3",
+    "date": "2026-12-26",
+    "category": "Economy",
+    "title": {
+      "en": "Amit Shah says recent trade agreements open new opportunities for farmers and MSMEs",
+      "hi": "Amit Shah says recent trade agreements open new opportunities for farmers and MSMEs"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Home and Cooperation Minister Amit Shah has stated that the recently concluded trade agreements with Canada, the United States and the European Union have…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/amit-shah-says-recent-trade-agreements-open-new-opportunities-for-farmers-and-msmes/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/amit-shah-says-recent-trade-agreements-open-new-opportunities-for-farmers-and-msmes/"
+    }
+  },
+  {
     "id": "air-en-c213b013d850473667eeebc8",
     "date": "2026-12-26",
     "category": "National",
@@ -1495,6 +1521,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/16th-hockey-india-sr-women-national-championship-punjab-odisha-will-play-final-in-kolkata-tomorrow/"
+    }
+  },
+  {
+    "id": "air-en-902648a21daaea958fe3bb1d",
+    "date": "2026-12-26",
+    "category": "Haryana State",
+    "title": {
+      "en": "BJP-Akali alliance secures majority in Chandigarh MC elections winning 18 seats",
+      "hi": "BJP-Akali alliance secures majority in Chandigarh MC elections winning 18 seats"
+    },
+    "summary": {
+      "en": "Official source excerpt: The BJP has won 17 wards in the Chandigarh Municipal Corporation elections, while it’s alliance partner Shiromani Akali Dal got one seat.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bjp-akali-dal-alliance-secures-majority-in-chandigarh-municipal-corporation-elections/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bjp-akali-dal-alliance-secures-majority-in-chandigarh-municipal-corporation-elections/"
     }
   },
   {
