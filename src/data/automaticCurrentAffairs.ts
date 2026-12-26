@@ -2,6 +2,162 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355442",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "List of Pradhan Mantri Rashtriya Bal Puraskar 2026 Awardees",
+      "hi": "List of Pradhan Mantri Rashtriya Bal Puraskar 2026 Awardees"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355442",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355442"
+    }
+  },
+  {
+    "id": "pib-2355441",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "India Strengthens Energy Security, Expands Domestic Exploration and Accelerates Clean Energy Transition: Year-End Review 2026 of Ministry of Petroleum and Natural Gas",
+      "hi": "India Strengthens Energy Security, Expands Domestic Exploration and Accelerates Clean Energy Transition: Year-End Review 2026 of Ministry of Petroleum and Natural Gas"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355441",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355441"
+    }
+  },
+  {
+    "id": "pib-2355440",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "30 Years of PESA",
+      "hi": "30 Years of PESA"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355440",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355440"
+    }
+  },
+  {
+    "id": "pib-2355438",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Inauguration of Dynamic Hydrostatic Pressure Testing Facility for Valves and Taps, NTH Chennai",
+      "hi": "Inauguration of Dynamic Hydrostatic Pressure Testing Facility for Valves and Taps, NTH Chennai"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355438",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355438"
+    }
+  },
+  {
+    "id": "pib-2355437",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Department of Chemicals and Petrochemicals (DCPC) Strengthens Industrial Safety Awareness Through Two-Day Training Programme in Nagpur",
+      "hi": "Department of Chemicals and Petrochemicals (DCPC) Strengthens Industrial Safety Awareness Through Two-Day Training Programme in Nagpur"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355437",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355437"
+    }
+  },
+  {
+    "id": "pib-2355434",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने वीर बाल दिवस पर वीर साहिबजादों और माता गुजरी जी को श्रद्धांजलि अर्पित की",
+      "hi": "प्रधानमंत्री ने वीर बाल दिवस पर वीर साहिबजादों और माता गुजरी जी को श्रद्धांजलि अर्पित की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355434",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355434"
+    }
+  },
+  {
     "id": "pib-2355431",
     "date": "2026-12-26",
     "category": "National",
@@ -214,6 +370,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-af80d76d1f115d6785f375e6",
+    "date": "2026-12-26",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "President Droupadi Murmu, PM Modi congratulate all award winners of Pradhan Mantri Rashtriya Bal Puraskar 2026",
+      "hi": "President Droupadi Murmu, PM Modi congratulate all award winners of Pradhan Mantri Rashtriya Bal Puraskar 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu and Prime Minister Narendra Modi have congratulated all the award winners of the Pradhan Mantri Rashtriya Bal Puraskar 2026.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-droupadi-murmu-pm-modi-congratulate-all-award-winners-of-pradhan-mantri-rashtriya-bal-puraskar-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-droupadi-murmu-pm-modi-congratulate-all-award-winners-of-pradhan-mantri-rashtriya-bal-puraskar-2026/"
+    }
+  },
+  {
     "id": "air-en-9efdd85268eaa3381675804e",
     "date": "2026-12-26",
     "category": "Sports",
@@ -263,6 +445,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-pays-tribute-to-brave-sahibzades-and-mata-gujri-ji-on-the-occasion-of-veer-baal-diwas/"
+    }
+  },
+  {
+    "id": "air-en-531bed4b3e4653fdb464b261",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Bangladesh: BNP worker killed in Shariatpur blast, crude bombs explode outside Pirojpur jail",
+      "hi": "Bangladesh: BNP worker killed in Shariatpur blast, crude bombs explode outside Pirojpur jail"
+    },
+    "summary": {
+      "en": "Official source excerpt: Violent incidents were reported in Bangladesh, leaving a Bangladesh Nationalist Party (BNP) worker dead in Shariatpur and triggering explosions outside a district jail in Pirojpur.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bangladesh-bnp-worker-killed-in-shariatpur-blast-crude-bombs-explode-outside-pirojpur-jail/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bangladesh-bnp-worker-killed-in-shariatpur-blast-crude-bombs-explode-outside-pirojpur-jail/"
+    }
+  },
+  {
+    "id": "air-en-1d1db85e54fffdd2b5f184be",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Pope Leo XIV calls for an awakening of the world’s conscience in his traditional Christmas Day message",
+      "hi": "Pope Leo XIV calls for an awakening of the world’s conscience in his traditional Christmas Day message"
+    },
+    "summary": {
+      "en": "Official source excerpt: Pope Leo XIV has called for an awakening of the world’s conscience in his traditional Christmas Day message.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pope-leo-xiv-calls-for-an-awakening-of-worlds-conscience-in-his-traditional-christmas-day-message/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pope-leo-xiv-calls-for-an-awakening-of-worlds-conscience-in-his-traditional-christmas-day-message/"
     }
   },
   {
@@ -341,6 +575,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256"
+    }
+  },
+  {
+    "id": "pib-2355435",
+    "date": "2026-12-25",
+    "category": "National",
+    "title": {
+      "en": "पूर्वोत्तर क्षेत्र विकास मंत्रालय ने पूर्वोत्तर राज्यों के मुख्य सचिवों के साथ विचार-मंथन सत्र आयोजित किया",
+      "hi": "पूर्वोत्तर क्षेत्र विकास मंत्रालय ने पूर्वोत्तर राज्यों के मुख्य सचिवों के साथ विचार-मंथन सत्र आयोजित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355435",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355435"
     }
   },
   {
