@@ -2,6 +2,84 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355575",
+    "date": "2026-12-26",
+    "category": "Sports",
+    "title": {
+      "en": "युवा कार्यक्रम और खेल मंत्रालय ने देहरादून में उत्तराखंड माय भारत युवा स्वयंसेवक सम्मेलन का आयोजन किया",
+      "hi": "युवा कार्यक्रम और खेल मंत्रालय ने देहरादून में उत्तराखंड माय भारत युवा स्वयंसेवक सम्मेलन का आयोजन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355575",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355575"
+    }
+  },
+  {
+    "id": "pib-2355573",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "National Programme for Veer Baal Diwas 2026 Held at Bharat Mandapam, New Delhi",
+      "hi": "National Programme for Veer Baal Diwas 2026 Held at Bharat Mandapam, New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355573",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355573"
+    }
+  },
+  {
+    "id": "pib-2355568",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री श्री राजीव रंजन सिंह ने लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की ऐतिहासिक उपलब्धि के लिए आयोजित समारोह की मेजबानी की",
+      "hi": "केंद्रीय मंत्री श्री राजीव रंजन सिंह ने लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकालने की ऐतिहासिक उपलब्धि के लिए आयोजित समारोह की मेजबानी की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355568",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355568"
+    }
+  },
+  {
     "id": "pib-2355563",
     "date": "2026-12-26",
     "category": "Awards & Honours",
@@ -1134,6 +1212,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-ff68cbf5594a8852e2f378ec",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Indian women to face hosts South Africa in 1st T20I of 3-match series",
+      "hi": "Indian women to face hosts South Africa in 1st T20I of 3-match series"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Indian women’s team will take on hosts South Africa in the first T20 International of a three-match series at Willowmore Park, Benoni, tonight.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-women-to-face-hosts-south-africa-in-1st-t20i-of-3-match-series/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-women-to-face-hosts-south-africa-in-1st-t20i-of-3-match-series/"
+    }
+  },
+  {
     "id": "air-en-fc62acc3989befa27cc5fda9",
     "date": "2026-12-26",
     "category": "National",
@@ -1524,6 +1628,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-3b28518df876b3b5435f756e",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "VP, PM and other leaders pay tribute to brave Sahibzades on Veer Baal Diwas",
+      "hi": "VP, PM and other leaders pay tribute to brave Sahibzades on Veer Baal Diwas"
+    },
+    "summary": {
+      "en": "Official source excerpt: Vice President C P Radhakrishnan, Prime Minister Narendra Modi, Defence Minister Rajnath Singh and Union Home Minister Amit Shah paid tribute to the brave Sahibzades…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/vp-pm-and-other-leaders-pay-tribute-to-brave-sahibzades-on-veer-baal-diwas/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/vp-pm-and-other-leaders-pay-tribute-to-brave-sahibzades-on-veer-baal-diwas/"
+    }
+  },
+  {
     "id": "air-en-2ee674c2a6948e683c4bc9cb",
     "date": "2026-12-26",
     "category": "National",
@@ -1532,7 +1662,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "India rises nine places to lead South Asia in 2026 global tourism rankings"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: India’s tourism sector has scaled new heights, jumping nine places to lead South Asia in the 2026 global rankings.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
