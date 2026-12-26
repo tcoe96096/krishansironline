@@ -2,6 +2,318 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355431",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "पूंजीगत वस्तुएं: भारत की औद्योगिक प्रगति की शक्ति",
+      "hi": "पूंजीगत वस्तुएं: भारत की औद्योगिक प्रगति की शक्ति"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355431",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355431"
+    }
+  },
+  {
+    "id": "pib-2355426",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister pays tribute to the brave Sahibzades and Mata Gujri Ji on Veer Baal Diwas",
+      "hi": "Prime Minister pays tribute to the brave Sahibzades and Mata Gujri Ji on Veer Baal Diwas"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355426",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355426"
+    }
+  },
+  {
+    "id": "pib-2355425",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Capital Goods: Powering India’s Industrial Growth",
+      "hi": "Capital Goods: Powering India’s Industrial Growth"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355425",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355425"
+    }
+  },
+  {
+    "id": "air-en-e29e73a2777cc289e093de9e",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "President Droupadi Murmu to confer Pradhan Mantri Rashtriya Bal Puraskar on 22 children today",
+      "hi": "President Droupadi Murmu to confer Pradhan Mantri Rashtriya Bal Puraskar on 22 children today"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu will confer the Pradhan Mantri Rashtriya Bal Puraskar on 22 children today for their outstanding achievements in diverse fields.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-droupadi-murmu-to-confer-pradhan-mantri-rashtriya-bal-puraskar-on-22-children-today-for-outstanding-achievements-in-diverse-fields/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-droupadi-murmu-to-confer-pradhan-mantri-rashtriya-bal-puraskar-on-22-children-today-for-outstanding-achievements-in-diverse-fields/"
+    }
+  },
+  {
+    "id": "air-en-d4f45ec372069aee6a7fdd73",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Russian President Vladimir Putin signs decree to conscript 286,000 Russians for military service in 2027",
+      "hi": "Russian President Vladimir Putin signs decree to conscript 286,000 Russians for military service in 2027"
+    },
+    "summary": {
+      "en": "Official source excerpt: Russian President Vladimir Putin signed a decree to conscript 2 lakh and 86 thousand people for military service in 2027, effective as of yesterday.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/russian-president-vladimir-putin-signs-decree-to-conscript-286000-russians-for-military-service-in-2027/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/russian-president-vladimir-putin-signs-decree-to-conscript-286000-russians-for-military-service-in-2027/"
+    }
+  },
+  {
+    "id": "air-en-d280e1b2b457e1fcfaba5889",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Indian women’s team to take on hosts South Africa in first T20I in Benoni today",
+      "hi": "Indian women’s team to take on hosts South Africa in first T20I in Benoni today"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Cricket, the Indian women’s team will take on hosts South Africa in the first of a three-match T20 International series at Willowmore Park, Benoni…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-womens-team-to-take-on-hosts-south-africa-in-first-t20i-in-benoni-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-womens-team-to-take-on-hosts-south-africa-in-first-t20i-in-benoni-today/"
+    }
+  },
+  {
+    "id": "air-en-c213b013d850473667eeebc8",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "19 killed, 12 injured in stampede at Cross River state on Christmas Day in Nigeria",
+      "hi": "19 killed, 12 injured in stampede at Cross River state on Christmas Day in Nigeria"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Southern Nigeria, at least 19 people were killed and 12 others injured in a stampede in Cross River State on Christmas Day after a…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/19-killed-12-injured-in-stampede-at-cross-river-state-on-christmas-day-in-nigeria/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/19-killed-12-injured-in-stampede-at-cross-river-state-on-christmas-day-in-nigeria/"
+    }
+  },
+  {
+    "id": "air-en-b1615293796cf72ed77afd9b",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Former PM Sheikh Hasina to return to Bangladesh on December 28, announces Awami League Party",
+      "hi": "Former PM Sheikh Hasina to return to Bangladesh on December 28, announces Awami League Party"
+    },
+    "summary": {
+      "en": "Official source excerpt: Ousted Bangladesh prime minister Sheikh Hasina will return to her country on December 28.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/former-pm-sheikh-hasina-to-return-to-bangladesh-on-december-28-announces-awami-league-party/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/former-pm-sheikh-hasina-to-return-to-bangladesh-on-december-28-announces-awami-league-party/"
+    }
+  },
+  {
+    "id": "air-en-9efdd85268eaa3381675804e",
+    "date": "2026-12-26",
+    "category": "Sports",
+    "title": {
+      "en": "16th Hockey India Sr Women National Championship: Punjab & Odisha will play final in Kolkata tomorrow",
+      "hi": "16th Hockey India Sr Women National Championship: Punjab & Odisha will play final in Kolkata tomorrow"
+    },
+    "summary": {
+      "en": "Official source excerpt: Punjab and Odisha will play final of the 16th Hockey India Senior Women National Championship at the Vivekananda Yuba Bharati Hockey Stadium in Kolkata tomorrow.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/16th-hockey-india-sr-women-national-championship-punjab-odisha-will-play-final-in-kolkata-tomorrow/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/16th-hockey-india-sr-women-national-championship-punjab-odisha-will-play-final-in-kolkata-tomorrow/"
+    }
+  },
+  {
+    "id": "air-en-61885cbb85213aaa14d15032",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "PM Modi, HM Amit Shah & Defence Minister pay tribute to brave Sahibzades and Mata Gujri Ji on the occasion of Veer Baal Diwas",
+      "hi": "PM Modi, HM Amit Shah & Defence Minister pay tribute to brave Sahibzades and Mata Gujri Ji on the occasion of Veer Baal Diwas"
+    },
+    "summary": {
+      "en": "Official source excerpt: Veer Bal Diwas is being celebrated across the country today with special events.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-pays-tribute-to-brave-sahibzades-and-mata-gujri-ji-on-the-occasion-of-veer-baal-diwas/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-pays-tribute-to-brave-sahibzades-and-mata-gujri-ji-on-the-occasion-of-veer-baal-diwas/"
+    }
+  },
+  {
+    "id": "air-en-1b3001170dbfc5afceda0b6c",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Hundreds of flights cancelled due to ongoing storm conditions across both coasts of America",
+      "hi": "Hundreds of flights cancelled due to ongoing storm conditions across both coasts of America"
+    },
+    "summary": {
+      "en": "Official source excerpt: At least hundreds of flights cancelled due to ongoing storm conditions across both coasts of America, disrupting people new year’s vacation plan of a long…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/hundreds-of-flights-cancelled-due-to-ongoing-storm-conditions-across-both-coasts-of-america/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/hundreds-of-flights-cancelled-due-to-ongoing-storm-conditions-across-both-coasts-of-america/"
+    }
+  },
+  {
+    "id": "air-en-09745ec16a472e0311698cfb",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "PM Modi to chair the sixth National Conference of Chief Secretaries in New Delhi today",
+      "hi": "PM Modi to chair the sixth National Conference of Chief Secretaries in New Delhi today"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi will chair the sixth National Conference of Chief Secretaries in Delhi beginning today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-chair-the-sixth-national-conference-of-chief-secretaries-in-new-delhi-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-chair-the-sixth-national-conference-of-chief-secretaries-in-new-delhi-today/"
+    }
+  },
+  {
     "id": "rbi-en-9d53c16cd5f293a20f95d9aa",
     "date": "2026-12-25",
     "category": "Economy",
