@@ -2,6 +2,58 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355451",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "रसायन एवं पेट्रो-रसायन विभाग (डीसीपीसी) ने नागपुर में दो दिवसीय प्रशिक्षण कार्यक्रम के माध्यम से औद्योगिक सुरक्षा जागरूकता को मजबूत किया",
+      "hi": "रसायन एवं पेट्रो-रसायन विभाग (डीसीपीसी) ने नागपुर में दो दिवसीय प्रशिक्षण कार्यक्रम के माध्यम से औद्योगिक सुरक्षा जागरूकता को मजबूत किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355451",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355451"
+    }
+  },
+  {
+    "id": "pib-2355450",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "वाल्वों और नलों के लिए डायनामिक हाइड्रोस्टैटिक दबाव परीक्षण सुविधा का एनटीएच, चेन्नई में उद्घाटन",
+      "hi": "वाल्वों और नलों के लिए डायनामिक हाइड्रोस्टैटिक दबाव परीक्षण सुविधा का एनटीएच, चेन्नई में उद्घाटन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355450",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355450"
+    }
+  },
+  {
     "id": "pib-2355442",
     "date": "2026-12-26",
     "category": "National",
@@ -527,6 +579,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/hundreds-of-flights-cancelled-due-to-ongoing-storm-conditions-across-both-coasts-of-america/"
+    }
+  },
+  {
+    "id": "air-en-18826a0cb0efcf14d246050e",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Railways Minister Ashwini Vaishnaw says Vande Bharat Sleeper trains will be manufactured in large numbers in country",
+      "hi": "Railways Minister Ashwini Vaishnaw says Vande Bharat Sleeper trains will be manufactured in large numbers in country"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Railways Minister Ashwini Vaishnaw today said that Vande Bharat Sleeper trains will be manufactured in large numbers in the country.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/railways-minister-ashwini-vaishnaw-says-vande-bharat-sleeper-trains-will-be-manufactured-in-large-numbers-in-country/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/railways-minister-ashwini-vaishnaw-says-vande-bharat-sleeper-trains-will-be-manufactured-in-large-numbers-in-country/"
+    }
+  },
+  {
+    "id": "air-en-179b053b4b0f6dfbd39be943",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Earthquake of magnitude 5.5 strikes Indonesia’s Sulawesi Island",
+      "hi": "Earthquake of magnitude 5.5 strikes Indonesia’s Sulawesi Island"
+    },
+    "summary": {
+      "en": "Official source excerpt: An earthquake of magnitude 5.5 on richter scale struck the Makassar Strait near Indonesia’s Sulawesi island in the early hours today, as per India’s National…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/earthquake-of-magnitude-5-5-strikes-indonesias-sulawesi-island/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/earthquake-of-magnitude-5-5-strikes-indonesias-sulawesi-island/"
     }
   },
   {
