@@ -10,7 +10,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "List of Pradhan Mantri Rashtriya Bal Puraskar 2026 Awardees"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: 22 children from various States and Union Territories have been selected for the Pradhan Mantri Rashtriya Bal Puraskar.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -36,7 +36,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "India Strengthens Energy Security, Expands Domestic Exploration and Accelerates Clean Energy Transition: Year-End Review 2026 of Ministry of Petroleum and Natural Gas"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The initial target to release 8 crore connections under PMUY was achieved in September 2019.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -62,7 +62,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "30 Years of PESA"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The milestone reaffirms the commitment of the Centre and States to strengthening Gram Sabhas.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -88,7 +88,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Inauguration of Dynamic Hydrostatic Pressure Testing Facility for Valves and Taps, NTH Chennai"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The facility will undertake testing in accordance with IS 8931:2021 , covering the quality, watertightness and hydraulic characteristics of sanitary tapware.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -114,7 +114,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Department of Chemicals and Petrochemicals (DCPC) Strengthens Industrial Safety Awareness Through Two-Day Training Programme in Nagpur"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Under the aegis of the Department of Chemicals and Petrochemicals (DCPC), Ministry of Chemicals and Fertilizers, Central Institute of Petrochemicals Engineering and Technology (CIPET) Chandrapur…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -136,12 +136,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-12-26",
     "category": "National",
     "title": {
-      "en": "प्रधानमंत्री ने वीर बाल दिवस पर वीर साहिबजादों और माता गुजरी जी को श्रद्धांजलि अर्पित की",
+      "en": "Prime Minister pays tribute to the brave Sahibzades and Mata Gujri Ji on Veer Baal Diwas",
       "hi": "प्रधानमंत्री ने वीर बाल दिवस पर वीर साहिबजादों और माता गुजरी जी को श्रद्धांजलि अर्पित की"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: He further noted that their extraordinary courage and supreme sacrifice will continue to inspire generations to uphold truth, righteousness, and human dignity.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: उन्होंने कहा कि किसी भी प्रकार की ताकत या धमकी उनके विश्वास और संकल्प को डिगा नहीं सकी।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -151,10 +151,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355434",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355434"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355434",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355426"
     }
   },
   {
@@ -191,11 +193,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister pays tribute to the brave Sahibzades and Mata Gujri Ji on Veer Baal Diwas",
-      "hi": "Prime Minister pays tribute to the brave Sahibzades and Mata Gujri Ji on Veer Baal Diwas"
+      "hi": "प्रधानमंत्री ने वीर बाल दिवस पर वीर साहिबजादों और माता गुजरी जी को श्रद्धांजलि अर्पित की"
     },
     "summary": {
       "en": "Official source excerpt: He further noted that their extraordinary courage and supreme sacrifice will continue to inspire generations to uphold truth, righteousness, and human dignity.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: उन्होंने कहा कि किसी भी प्रकार की ताकत या धमकी उनके विश्वास और संकल्प को डिगा नहीं सकी।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -205,10 +207,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355426",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355426"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355426",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355434"
     }
   },
   {
@@ -587,7 +591,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: पूर्वोत्तर क्षेत्र विकास मंत्रालय (एमडीओएनईआर) ने आज नई दिल्ली में पूर्वोत्तर राज्यों के मुख्य सचिवों के साथ एक विचार-मंथन सत्र आयोजित किया।"
     },
     "relevance": {
       "en": "Automatically collected official headline; topic classification is rule-based.",
@@ -6060,7 +6064,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "OPERATIONALISATION OF EMRSs IN LADAKH"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The delay in the projects is mainly due to delay in identification of suitable land by State/UT and high-cost issues.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6086,7 +6090,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Indian Steel Industry’s Performance Soars in November 2026"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Seven Large Producers includes SAIL, RINL, NSL, TSL Group, AM/NS, JSL(JSPL), JSW Group…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6112,7 +6116,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "ESTABLISHMENT OF EMRSs IN WEST BENGAL"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: EMRSs are established in tribal dominated blocks having more than 50% ST population and at least 20,000 tribal persons, as per Census 2011.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6138,7 +6142,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Functioning of Ashram Schools"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Thus, a total of 12,796 students are enrolled in 39 Government and aided Ashram Schools.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6164,7 +6168,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Van Dhan Vikas Kendras"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Union Minister of State for Tribal Affairs, Shri Durgadas Uikey, informed the Lok Sabha today that the Ministry of Tribal Affairs, under the scheme of…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6216,7 +6220,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "FUNCTIONING OF EMRSs"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: EMRS are established in tribal dominated blocks having more than 50% ST population and at least 20,000 tribal persons, as per Census 2011.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6242,7 +6246,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Inclusion of Kalanga community in STs List"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Union Minister of State for Tribal Affairs, Shri Durgadas Uikey, informed the Lok Sabha today that the proposal of the Government of Odisha for inclusion…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6294,7 +6298,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Progress of Ongoing Tribal Development Schemes"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Union Minister of State for Tribal Affairs, Shri Durgadas Uikey, informed the Lok Sabha today that the Government is implementing DAJGUA, PM-JANMAN and Grants under…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6346,7 +6350,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Tribal Development Schemes"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Union Minister of State for Tribal Affairs, Shri Durgadas Uikey, informed the Lok Sabha today that under the Integrated Tribal Development Project (ITDP), Akola, various…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6424,7 +6428,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Protection of Tribal Land Rights in Andhra Pradesh"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Land acquisition is undertaken by the Central and State Governments under various Central and State Acts.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6476,7 +6480,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Dues under ST Scholarship Schemes"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Union Minister of State for Tribal Affairs, Shri Durgadas Uikey, informed the Lok Sabha today that Ministry of Tribal Aﬀairs implementing the following two Scholarship…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6502,7 +6506,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Settlement of Claims under FRA, 2006"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Union Minister of State for Tribal Affairs, Shri Durgadas Uikey, informed the Lok Sabha today that, as per the Scheduled Tribes and Other Traditional Forest…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -6528,7 +6532,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Improvement in social Indicators for Tribals"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The details of Literacy, GER, Infant and U5 Mortality rate, prevailing of anaemia and Rural Health Infrastructure etc.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -8512,7 +8516,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "PARLIAMENT QUESTION: Installation and expansion of weather monitoring infrastructure in cities"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: During 2025–26, a total of 45 Automatic Weather Stations (AWS) were installed in Delhi, 21 in Chennai, 4 in Pune and 1 in Mumbai.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -8538,7 +8542,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "PARLIAMENT QUESTION: Global partnerships in the field of Earth Sciences"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Ministry of Earth Sciences (MoES), through its constituent institutions, actively collaborates with foreign Governments and international scientific institutions in oceanography, meteorology and climate research.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -13628,7 +13632,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Secretary-General of Muslim World League meets Vice-President of India"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Mohammad Bin Abdulkarim Al-Issa, Secretary-General of the Muslim World League, today met the Vice-President of India, Shri C.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -20160,7 +20164,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "राष्ट्रीय वयोश्री योजना और दीनदयाल दिव्यांगजन पुनर्वास योजना"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Third-Party evaluation of the Rashtriya Vayoshri Yojana (RVY) has been conducted by the Development Monitoring and Evaluation Office (DMEO), NITI Aayog and the Third-Party…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: राष्ट्रीय वयोश्री योजना का तृतीय-पक्ष मूल्यांकन नीति आयोग के विकास निगरानी एवं मूल्यांकन कार्यालय तथा दीनदयाल दिव्यांगजन पुनर्वास योजना का तृतीय-क्ष मूल्यांकन ट्रांस रूरल कंसल्टिंग…"
     },
     "relevance": {
@@ -23472,7 +23476,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "राष्ट्रीय वयोश्री योजना और दीनदयाल दिव्यांगजन पुनर्वास योजना"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Third-Party evaluation of the Rashtriya Vayoshri Yojana (RVY) has been conducted by the Development Monitoring and Evaluation Office (DMEO), NITI Aayog and the Third-Party…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: राष्ट्रीय वयोश्री योजना का तृतीय-पक्ष मूल्यांकन नीति आयोग के विकास निगरानी एवं मूल्यांकन कार्यालय तथा दीनदयाल दिव्यांगजन पुनर्वास योजना का तृतीय-क्ष मूल्यांकन ट्रांस रूरल कंसल्टिंग…"
     },
     "relevance": {
@@ -26800,7 +26804,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री विश्वकर्मा योजना के तहत पारंपरिक कारीगरों को सहायता"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Number of artisans and craftspeople registered under the PM Vishwakarma Scheme till date, State-wise and trade-wise including Rajasthan is at Annexure-I .",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री विश्वकर्मा (पीएमवी ) योजना 17.09.2023 को शुरू की गई थी।"
     },
     "relevance": {
@@ -29682,7 +29686,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री विश्वकर्मा योजना के तहत पारंपरिक कारीगरों को सहायता"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Number of artisans and craftspeople registered under the PM Vishwakarma Scheme till date, State-wise and trade-wise including Rajasthan is at Annexure-I .",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री विश्वकर्मा (पीएमवी ) योजना 17.09.2023 को शुरू की गई थी।"
     },
     "relevance": {
@@ -94093,7 +94097,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: NLMC has monetised over ₹9,000 crore in assets during the current financial year.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इसने 1,162 करोड़ रुपये से अधिक मूल्य की परिसंपत्तियों के मुद्रीकरण संबंधी प्रस्तावों को स्वीकृति प्रदान की है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -94201,7 +94205,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: NLMC has monetised over ₹9,000 crore in assets during the current financial year.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इसने 1,162 करोड़ रुपये से अधिक मूल्य की परिसंपत्तियों के मुद्रीकरण संबंधी प्रस्तावों को स्वीकृति प्रदान की है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -94229,7 +94233,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Chief Minister of Meghalaya, Shri Conrad K Sangma met the Prime Minister, Shri Narendra Modi today in New Delhi.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: मेघालय के मुख्यमंत्री श्री कॉनराड के संगमा ने आज नई दिल्ली में प्रधानमंत्री श्री नरेन्द्र मोदी से मुलाकात की।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -94425,7 +94429,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Chief Minister of Meghalaya, Shri Conrad K Sangma met the Prime Minister, Shri Narendra Modi today in New Delhi.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: मेघालय के मुख्यमंत्री श्री कॉनराड के संगमा ने आज नई दिल्ली में प्रधानमंत्री श्री नरेन्द्र मोदी से मुलाकात की।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -95236,7 +95240,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "वाणिज्य सचिव श्री राजेश अग्रवाल ने नई दिल्ली में किम्बरली प्रोसेस प्लेनरी 2026 का उद्घाटन किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The five-day Plenary of the Kimberley Process (KP), hosted by India in its capacity as Chair for 2026, was inaugurated by Commerce Secretary Shri Rajesh…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -95736,7 +95740,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "वाणिज्य सचिव श्री राजेश अग्रवाल ने नई दिल्ली में किम्बरली प्रोसेस प्लेनरी 2026 का उद्घाटन किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The five-day Plenary of the Kimberley Process (KP), hosted by India in its capacity as Chair for 2026, was inaugurated by Commerce Secretary Shri Rajesh…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -112243,7 +112247,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने 17 नवंबर 2026 को मनीला में आयोजित 23वें भारत-आसियान शिखर सम्मेलन और 21वें पूर्वी एशिया शिखर सम्मेलन के अवसर पर…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -112467,7 +112471,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने 17 नवंबर 2026 को मनीला में आयोजित 23वें भारत-आसियान शिखर सम्मेलन और 21वें पूर्वी एशिया शिखर सम्मेलन के अवसर पर…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -131712,7 +131716,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "AIIA-iCAINE के छठे स्थापना दिवस पर राष्ट्रीय आयुर्वेद AI चैलेंज का शुभारंभ"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The All India Institute of Ayurveda (AIIA), New Delhi, celebrated the sixth Foundation Day of its incubation centre, AIIA-iCAINE, with the launch of a national…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -131740,7 +131744,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "AIIA-iCAINE के छठे स्थापना दिवस पर राष्ट्रीय आयुर्वेद AI चैलेंज का शुभारंभ"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The All India Institute of Ayurveda (AIIA), New Delhi, celebrated the sixth Foundation Day of its incubation centre, AIIA-iCAINE, with the launch of a national…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -142794,7 +142798,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री ने एशियन पैरा गेम्स 2026 में महिलाओं की 1500 मीटर टी12/13 स्पर्धा में स्वर्ण पदक जीतने पर सौम्या को बधाई दी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi, congratulated Soumya on winning Gold in the Women’s 1500m T12/13 event at the Asian Para Games 2026 with a…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने एशियन पैरा खेल 2026 में महिलाओं की 1500 मीटर टी12/13 स्पर्धा में अपने व्यक्तिगत सर्वश्रेष्ठ प्रदर्शन के साथ स्वर्ण पदक…"
     },
     "relevance": {
@@ -142878,7 +142882,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री ने एशियन पैरा गेम्स 2026 में महिलाओं की 1500 मीटर टी12/13 स्पर्धा में स्वर्ण पदक जीतने पर सौम्या को बधाई दी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi, congratulated Soumya on winning Gold in the Women’s 1500m T12/13 event at the Asian Para Games 2026 with a…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने एशियन पैरा खेल 2026 में महिलाओं की 1500 मीटर टी12/13 स्पर्धा में अपने व्यक्तिगत सर्वश्रेष्ठ प्रदर्शन के साथ स्वर्ण पदक…"
     },
     "relevance": {
@@ -160741,7 +160745,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: मध्य प्रदेश के मुख्यमंत्री ने आज नई दिल्ली में प्रधानमंत्री श्री नरेन्द्र मोदी से मुलाकात की।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -161903,7 +161907,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: मध्य प्रदेश के मुख्यमंत्री ने आज नई दिल्ली में प्रधानमंत्री श्री नरेन्द्र मोदी से मुलाकात की।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -170156,7 +170160,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "छह देशों के दूतों ने भारत की राष्ट्रपति को अपने परिचय-पत्र प्रस्तुत किए"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The President of India, Smt Droupadi Murmu accepted credentials from the envoys of Finland, Vietnam, Mexico, Estonia, the European Union and Belgium at a ceremony…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत की राष्ट्रपति, श्रीमती द्रौपदी मुर्मु ने आज, 25 सितंबर 2026 को राष्ट्रपति भवन में आयोजित समारोह में फिनलैंड, वियतनाम, मैक्सिको, एस्टोनिया, यूरोपीय संघ और…"
     },
     "relevance": {
@@ -170184,7 +170188,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "छह देशों के दूतों ने भारत की राष्ट्रपति को अपने परिचय-पत्र प्रस्तुत किए"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The President of India, Smt Droupadi Murmu accepted credentials from the envoys of Finland, Vietnam, Mexico, Estonia, the European Union and Belgium at a ceremony…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत की राष्ट्रपति, श्रीमती द्रौपदी मुर्मु ने आज, 25 सितंबर 2026 को राष्ट्रपति भवन में आयोजित समारोह में फिनलैंड, वियतनाम, मैक्सिको, एस्टोनिया, यूरोपीय संघ और…"
     },
     "relevance": {
@@ -191761,7 +191765,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Both sides discussed India’s participation in the Paris Summit and France’s participation in the Bengaluru Space Expo, along with the forthcoming visit of Prof.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: जितेंद्र सिंह ने फ्रांस के उच्च शिक्षा , अनुसंधान और अंतरिक्ष मंत्री प्रो."
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -192097,7 +192101,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Both sides discussed India’s participation in the Paris Summit and France’s participation in the Bengaluru Space Expo, along with the forthcoming visit of Prof.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: जितेंद्र सिंह ने फ्रांस के उच्च शिक्षा , अनुसंधान और अंतरिक्ष मंत्री प्रो."
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -208757,7 +208761,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: General Dhiraj Seth, Chief of the Army Staff (COAS), departed on an official visit to Nepal from 17 to 19 August 2026 .",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: थल सेना प्रमुख (सीओएएस) जनरल धीरज सेठ 17 से 19 अगस्त 2026 तक नेपाल की आधिकारिक यात्रा पर रहेंगे।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -208813,7 +208817,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: 16 अगस्त 2026 को लगभग 0930 बजे, श्री कमलेश केदारनाथ राय नामक एक यात्री जो एयर इंडिया एक्सप्रेस की उड़ान IX 1810 से वाराणसी से…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -208869,7 +208873,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: General Dhiraj Seth, Chief of the Army Staff (COAS), departed on an official visit to Nepal from 17 to 19 August 2026 .",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: थल सेना प्रमुख (सीओएएस) जनरल धीरज सेठ 17 से 19 अगस्त 2026 तक नेपाल की आधिकारिक यात्रा पर रहेंगे।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -208953,7 +208957,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: 16 अगस्त 2026 को लगभग 0930 बजे, श्री कमलेश केदारनाथ राय नामक एक यात्री जो एयर इंडिया एक्सप्रेस की उड़ान IX 1810 से वाराणसी से…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -218636,7 +218640,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री श्री नरेन्‍द्र मोदी को अमेरिकी उपराष्ट्रपति का टेलीफोन आया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Shri Narendra Modi received a telephone call today from the Vice President of the United States, Mr.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी को आज संयुक्त राज्य अमेरिका के उपराष्ट्रपति श्री जे."
     },
     "relevance": {
@@ -218664,7 +218668,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री श्री नरेन्‍द्र मोदी को अमेरिकी उपराष्ट्रपति का टेलीफोन आया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Shri Narendra Modi received a telephone call today from the Vice President of the United States, Mr.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी को आज संयुक्त राज्य अमेरिका के उपराष्ट्रपति श्री जे."
     },
     "relevance": {
@@ -218748,7 +218752,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "उत्तर प्रदेश के मुख्यमंत्री ने प्रधानमंत्री से मुलाकात की"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Chief Minister of Uttar Pradesh, Shri Yogi Adityanath met the Prime Minister, Shri Narendra Modi, today.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -218804,7 +218808,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "उत्तर प्रदेश के मुख्यमंत्री ने प्रधानमंत्री से मुलाकात की"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Chief Minister of Uttar Pradesh, Shri Yogi Adityanath met the Prime Minister, Shri Narendra Modi, today.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -233824,11 +233828,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Important Days",
     "title": {
-      "en": "नई दिल्ली के राष्ट्रीय प्राणी उद्यान में विश्व प्रकृति संरक्षण दिवस मनाया गया",
+      "en": "World Nature Conservation Day Celebrated at National Zoological Park, New Delhi",
       "hi": "नई दिल्ली के राष्ट्रीय प्राणी उद्यान में विश्व प्रकृति संरक्षण दिवस मनाया गया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: As part of the celebrations, around 35 sanitation workers of the National Zoological Park participated in a plastic removal drive across the zoo premises.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: उत्सव के हिस्से के रूप में, राष्ट्रीय प्राणी उद्यान के लगभग 35-स्वच्छता कर्मचारियों ने पूरे चिड़ियाघर परिसर में प्लास्टिक हटाओ अभियान में भाग लिया।"
     },
     "relevance": {
@@ -233839,10 +233843,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290880",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290880"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290880",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290799"
     }
   },
   {
@@ -233850,11 +233856,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "National",
     "title": {
-      "en": "राष्ट्रपति द्रौपदी मुर्मु ने अपने कार्यकाल के चार वर्ष पूरे होने के उपलक्ष्य में राष्ट्रपति भवन में कई पहल शुरू कीं",
+      "en": "PRESIDENT DROUPADI MURMU LAUNCHES VARIOUS INITIATIVES AT RASHTRAPATI BHAVAN TO MARK THE COMPLETION OF FOUR YEARS OF HER PRESIDENCY",
       "hi": "राष्ट्रपति द्रौपदी मुर्मु ने अपने कार्यकाल के चार वर्ष पूरे होने के उपलक्ष्य में राष्ट्रपति भवन में कई पहल शुरू कीं"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The President of India, Smt Droupadi Murmu completed four years in the Office on July 25, 2026.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत की राष्ट्रपति, श्रीमती द्रौपदी मुर्मु ने 25 जुलाई, 2026 को अपने कार्यकाल के चार वर्ष पूरे किए।"
     },
     "relevance": {
@@ -233865,10 +233871,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290844",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290844"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290844",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290835"
     }
   },
   {
@@ -233877,11 +233885,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "PRESIDENT DROUPADI MURMU LAUNCHES VARIOUS INITIATIVES AT RASHTRAPATI BHAVAN TO MARK THE COMPLETION OF FOUR YEARS OF HER PRESIDENCY",
-      "hi": "PRESIDENT DROUPADI MURMU LAUNCHES VARIOUS INITIATIVES AT RASHTRAPATI BHAVAN TO MARK THE COMPLETION OF FOUR YEARS OF HER PRESIDENCY"
+      "hi": "राष्ट्रपति द्रौपदी मुर्मु ने अपने कार्यकाल के चार वर्ष पूरे होने के उपलक्ष्य में राष्ट्रपति भवन में कई पहल शुरू कीं"
     },
     "summary": {
       "en": "Official source excerpt: The President of India, Smt Droupadi Murmu completed four years in the Office on July 25, 2026.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत की राष्ट्रपति, श्रीमती द्रौपदी मुर्मु ने 25 जुलाई, 2026 को अपने कार्यकाल के चार वर्ष पूरे किए।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -233891,10 +233899,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290835",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290835"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290835",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290844"
     }
   },
   {
@@ -233902,11 +233912,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "National",
     "title": {
-      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने केन्द्र सरकार के सचिवों के साथ दूसरी उच्च-स्तरीय बैठक की अध्यक्षता की",
+      "en": "PM Chairs Second High-Level Meeting with Secretaries of Government of India",
       "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने केन्द्र सरकार के सचिवों के साथ दूसरी उच्च-स्तरीय बैठक की अध्यक्षता की"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: He reviewed the future action agenda of Ministries and Departments dealing with Finance and Economy, Commerce and Industry, and Technology sectors.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: उन्होंने वित्त एवं अर्थव्यवस्था , वाणिज्य एवं उद्योग , तथा प्रौद्योगिकी क्षेत्रों से जुड़े मंत्रालयों और विभागों के भावी कार्य योजना की समीक्षा की।"
     },
     "relevance": {
@@ -233917,10 +233927,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290829",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290829"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290829",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290772"
     }
   },
   {
@@ -233928,11 +233940,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Awards & Honours",
     "title": {
-      "en": "केंद्रीय संचार मंत्री श्री ज्योतिरादित्य एम. सिंधिया ने 'भारत 6जी एलायंस' की प्रगति की समीक्षा की और '5जी प्रयोगशाला उत्कृष्टता पुरस्कार' प्रदान किए",
+      "en": "Union Minister for Communications Shri Jyotiraditya M. Scindia reviews progress of Bharat 6G Alliance, presents 5G Lab Excellence Awards",
       "hi": "केंद्रीय संचार मंत्री श्री ज्योतिरादित्य एम. सिंधिया ने 'भारत 6जी एलायंस' की प्रगति की समीक्षा की और '5जी प्रयोगशाला उत्कृष्टता पुरस्कार' प्रदान किए"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Union Minister of Communications and Development of North Eastern Region, Shri Jyotiraditya M.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय संचार और पूर्वोत्तर क्षेत्र विकास मंत्री श्री ज्योतिरादित्य एम."
     },
     "relevance": {
@@ -233943,10 +233955,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290825",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290825"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290825",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290730"
     }
   },
   {
@@ -233955,11 +233969,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Economy",
     "title": {
       "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah virtually inaugurates the newly constructed ‘Sahakar Bhavan’ of Jamnagar District Cooperative Bank",
-      "hi": "Union Home Minister and Minister of Cooperation Shri Amit Shah virtually inaugurates the newly constructed ‘Sahakar Bhavan’ of Jamnagar District Cooperative Bank"
+      "hi": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने जामनगर डिस्ट्रिक्ट को-ऑपरेटिव बैंक के नवनिर्मित ‘सहकार भवन’ का वर्चुअल लोकार्पण किया"
     },
     "summary": {
       "en": "Official source excerpt: Poonamben Maadam, Minister of State and MLA from Jamnagar North Smt.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी के ‘ सहकार से समृद्धि ’ के विजन को आगे बढ़ाते हुए और केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -233969,10 +233983,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290815",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290815"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290815",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290781"
     }
   },
   {
@@ -233981,11 +233997,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Important Days",
     "title": {
       "en": "World Nature Conservation Day Celebrated at National Zoological Park, New Delhi",
-      "hi": "World Nature Conservation Day Celebrated at National Zoological Park, New Delhi"
+      "hi": "नई दिल्ली के राष्ट्रीय प्राणी उद्यान में विश्व प्रकृति संरक्षण दिवस मनाया गया"
     },
     "summary": {
       "en": "Official source excerpt: As part of the celebrations, around 35 sanitation workers of the National Zoological Park participated in a plastic removal drive across the zoo premises.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: उत्सव के हिस्से के रूप में, राष्ट्रीय प्राणी उद्यान के लगभग 35-स्वच्छता कर्मचारियों ने पूरे चिड़ियाघर परिसर में प्लास्टिक हटाओ अभियान में भाग लिया।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -233995,10 +234011,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290799",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290799"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290799",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290880"
     }
   },
   {
@@ -234006,11 +234024,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Economy",
     "title": {
-      "en": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने जामनगर डिस्ट्रिक्ट को-ऑपरेटिव बैंक के नवनिर्मित ‘सहकार भवन’ का वर्चुअल लोकार्पण किया",
+      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah virtually inaugurates the newly constructed ‘Sahakar Bhavan’ of Jamnagar District Cooperative Bank",
       "hi": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने जामनगर डिस्ट्रिक्ट को-ऑपरेटिव बैंक के नवनिर्मित ‘सहकार भवन’ का वर्चुअल लोकार्पण किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Poonamben Maadam, Minister of State and MLA from Jamnagar North Smt.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी के ‘ सहकार से समृद्धि ’ के विजन को आगे बढ़ाते हुए और केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह…"
     },
     "relevance": {
@@ -234021,10 +234039,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290781",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290781"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290781",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290815"
     }
   },
   {
@@ -234033,11 +234053,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "PM Chairs Second High-Level Meeting with Secretaries of Government of India",
-      "hi": "PM Chairs Second High-Level Meeting with Secretaries of Government of India"
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने केन्द्र सरकार के सचिवों के साथ दूसरी उच्च-स्तरीय बैठक की अध्यक्षता की"
     },
     "summary": {
       "en": "Official source excerpt: He reviewed the future action agenda of Ministries and Departments dealing with Finance and Economy, Commerce and Industry, and Technology sectors.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: उन्होंने वित्त एवं अर्थव्यवस्था , वाणिज्य एवं उद्योग , तथा प्रौद्योगिकी क्षेत्रों से जुड़े मंत्रालयों और विभागों के भावी कार्य योजना की समीक्षा की।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234047,10 +234067,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290772",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290772"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290772",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290829"
     }
   },
   {
@@ -234084,11 +234106,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Government Schemes",
     "title": {
-      "en": "पीएम ई-ड्राइव योजना और इलेक्ट्रिक मोबिलिटी को बढ़ावा",
+      "en": "PM E-DRIVE SCHEME AND PROMOTION OF ELECTRIC MOBILITY",
       "hi": "पीएम ई-ड्राइव योजना और इलेक्ट्रिक मोबिलिटी को बढ़ावा"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: i. The primary objective of the PM E-DRIVE scheme is for faster adoption of electric vehicles (EVs), setting up of charging infrastructure and development of…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: इलेक्ट्रिक वाहन सार्वजनिक चार्जिंग स्टेशनों ( ईवीपीसीएस ) की तैनाती के लिए योजना के तहत ₹2,000 करोड़ की राशि आवंटित की गई है।"
     },
     "relevance": {
@@ -234099,10 +234121,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290759",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290759"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290759",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290696"
     }
   },
   {
@@ -234110,7 +234134,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Sports",
     "title": {
-      "en": "प्रधानमंत्री ने कॉमनवेल्थ गेम्स 2026 में महिलाओं के शॉट पुट F57 इवेंट में कांस्य पदक जीतने पर शिल्पा कंचुगाराकोप्पलु शाइला को बधाई दी",
+      "en": "Prime Minister congratulates Shilpa Kanchugarakoppalu Shyla on winning Bronze in Women’s Shot Put F57 at Commonwealth Games 2026",
       "hi": "प्रधानमंत्री ने कॉमनवेल्थ गेम्स 2026 में महिलाओं के शॉट पुट F57 इवेंट में कांस्य पदक जीतने पर शिल्पा कंचुगाराकोप्पलु शाइला को बधाई दी"
     },
     "summary": {
@@ -234125,10 +234149,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290743",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290743"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290743",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290318"
     }
   },
   {
@@ -234163,11 +234189,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Awards & Honours",
     "title": {
       "en": "Union Minister for Communications Shri Jyotiraditya M. Scindia reviews progress of Bharat 6G Alliance, presents 5G Lab Excellence Awards",
-      "hi": "Union Minister for Communications Shri Jyotiraditya M. Scindia reviews progress of Bharat 6G Alliance, presents 5G Lab Excellence Awards"
+      "hi": "केंद्रीय संचार मंत्री श्री ज्योतिरादित्य एम. सिंधिया ने 'भारत 6जी एलायंस' की प्रगति की समीक्षा की और '5जी प्रयोगशाला उत्कृष्टता पुरस्कार' प्रदान किए"
     },
     "summary": {
       "en": "Official source excerpt: The Union Minister of Communications and Development of North Eastern Region, Shri Jyotiraditya M.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय संचार और पूर्वोत्तर क्षेत्र विकास मंत्री श्री ज्योतिरादित्य एम."
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234177,10 +234203,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290730",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290730"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290730",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290825"
     }
   },
   {
@@ -234215,11 +234243,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Government Schemes",
     "title": {
       "en": "PM E-DRIVE SCHEME AND PROMOTION OF ELECTRIC MOBILITY",
-      "hi": "PM E-DRIVE SCHEME AND PROMOTION OF ELECTRIC MOBILITY"
+      "hi": "पीएम ई-ड्राइव योजना और इलेक्ट्रिक मोबिलिटी को बढ़ावा"
     },
     "summary": {
       "en": "Official source excerpt: i. The primary objective of the PM E-DRIVE scheme is for faster adoption of electric vehicles (EVs), setting up of charging infrastructure and development of…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इलेक्ट्रिक वाहन सार्वजनिक चार्जिंग स्टेशनों ( ईवीपीसीएस ) की तैनाती के लिए योजना के तहत ₹2,000 करोड़ की राशि आवंटित की गई है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234229,10 +234257,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290696",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290696"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290696",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290759"
     }
   },
   {
@@ -234370,11 +234400,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Reports & Indices",
     "title": {
-      "en": "150 करोड़ रुपये और उससे अधिक मूल्य की केंद्रीय क्षेत्र की अवसंरचना परियोजनाओं पर त्वरित रिपोर्ट",
+      "en": "Flash Report on Central Sector Infrastructure Projects worth ₹150 crore and above",
       "hi": "150 करोड़ रुपये और उससे अधिक मूल्य की केंद्रीय क्षेत्र की अवसंरचना परियोजनाओं पर त्वरित रिपोर्ट"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The portal tracks 1,847 Infrastructure Projects worth of ₹40.54 lakh crore as of June 2026.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: इससे मंत्रालयों के बीच बेहतर ट्रैकिंग, समय पर समीक्षा और डेटा-आधारित निर्णय लेने में सहायता मिल रही है।"
     },
     "relevance": {
@@ -234385,10 +234415,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290676",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290676"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290676",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290413"
     }
   },
   {
@@ -234448,11 +234480,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Reports & Indices",
     "title": {
-      "en": "जून 2026 में भारत के औद्योगिक उत्पादन सूचकांक में 7.3% की वृद्धि दर्ज की गई",
+      "en": "India's Index of industrial production records growth of 7.3% in June 2026",
       "hi": "जून 2026 में भारत के औद्योगिक उत्पादन सूचकांक में 7.3% की वृद्धि दर्ज की गई"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The index is compiled with data received from source agencies, which in turn receive the data from the producing factories/ establishments.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: यह सूचकांक स्रोत एजेंसियों से प्राप्त आंकड़ों के आधार पर संकलित किया जाता है , जो बदले में उत्पादक कारखानों/प्रतिष्ठानों से आंकड़े प्राप्त करती हैं।"
     },
     "relevance": {
@@ -234463,10 +234495,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290649",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290649"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290649",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290419"
     }
   },
   {
@@ -234474,11 +234508,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Government Schemes",
     "title": {
-      "en": "आंध्र प्रदेश में नीली अर्थव्यवस्था परियोजनाएँ",
+      "en": "BLUE ECONOMY PROJECTS IN ANDHRA PRADESH",
       "hi": "आंध्र प्रदेश में नीली अर्थव्यवस्था परियोजनाएँ"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: An amount of Rs 445.05 Crore has been released to the State based on the State's utilization.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -234489,10 +234523,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290617",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290617"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290617",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290424"
     }
   },
   {
@@ -234500,11 +234536,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Economy",
     "title": {
-      "en": "संयुक्त अरब अमीरात, ब्रिटेन और ऑस्ट्रेलिया के साथ मजबूत व्यापार से वित्त वर्ष 2025-26 में भारत का निर्यात रिकॉर्ड 863.1 बिलियन डॉलर तक पहुंचा",
+      "en": "India's Exports Scale Record US$ 863.1 Billion in FY 2025–26, Driven by Strong Trade with UAE, UK and Australia",
       "hi": "संयुक्त अरब अमीरात, ब्रिटेन और ऑस्ट्रेलिया के साथ मजबूत व्यापार से वित्त वर्ष 2025-26 में भारत का निर्यात रिकॉर्ड 863.1 बिलियन डॉलर तक पहुंचा"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Destination-wise data is available for merchandise exports and FTA wise India’s merchandise exports during FY 2025-26 is given below in Table 1.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: वित्त वर्ष 2025-26 में भारत का निर्यात अब तक के उच्चतम स्तर पर पहुंच गया , जो रिकॉर्ड 863.1 बिलियन डॉलर तक रहा।"
     },
     "relevance": {
@@ -234515,10 +234551,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290588",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290588"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290588",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290437"
     }
   },
   {
@@ -234526,11 +234564,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Economy",
     "title": {
-      "en": "भारत की पहली सीधी वाणिज्यिक कंटेनर मालगाड़ी नेपाल पहुंची, सीमा पार व्यापार और संपर्क के क्षेत्र में एक नए अध्याय की शुरूआत",
+      "en": "India's First Direct Commercial Container Freight Train Reaches Nepal, Opening a New Chapter in Cross-border Trade and Connectivity",
       "hi": "भारत की पहली सीधी वाणिज्यिक कंटेनर मालगाड़ी नेपाल पहुंची, सीमा पार व्यापार और संपर्क के क्षेत्र में एक नए अध्याय की शुरूआत"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Indian Railways has achieved a major milestone in strengthening India-Nepal freight connectivity with the successful operation of the first-ever direct commercial container freight train from…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: भारतीय रेल ने कोलकाता बंदरगाह से नेपाल के बिराटनगर सीमा शुल्क यार्ड तक पहली सीधी वाणिज्यिक कंटेनर मालगाड़ी के सफल परिचालन के साथ भारत-नेपाल माल…"
     },
     "relevance": {
@@ -234541,10 +234579,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290574",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290574"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290574",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290444"
     }
   },
   {
@@ -234552,11 +234592,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Important Days",
     "title": {
-      "en": "केंद्रीय स्वास्थ्य मंत्रालय ने विश्व हेपेटाइटिस दिवस 2026 मनाया; राष्ट्रीय वायरल हेपेटाइटिस नियंत्रण कार्यक्रम (एनवीएचसीपी) के आठ वर्ष पूरे होने का जश्न मनाया",
+      "en": "Union Health Ministry observes World Hepatitis Day 2026; marks eight years of National Viral Hepatitis Control Programme (NVHCP)",
       "hi": "केंद्रीय स्वास्थ्य मंत्रालय ने विश्व हेपेटाइटिस दिवस 2026 मनाया; राष्ट्रीय वायरल हेपेटाइटिस नियंत्रण कार्यक्रम (एनवीएचसीपी) के आठ वर्ष पूरे होने का जश्न मनाया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Union Minister of State for Health and Family Welfare & Chemicals and Fertilizers, Smt.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: श्रीमती पटेल ने कहा कि कार्यक्रम का विस्तार चरणबद्ध तरीके से किया गया है।"
     },
     "relevance": {
@@ -234567,10 +234607,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290562",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290562"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290562",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290400"
     }
   },
   {
@@ -234605,11 +234647,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Economy",
     "title": {
       "en": "India's First Direct Commercial Container Freight Train Reaches Nepal, Opening a New Chapter in Cross-border Trade and Connectivity",
-      "hi": "India's First Direct Commercial Container Freight Train Reaches Nepal, Opening a New Chapter in Cross-border Trade and Connectivity"
+      "hi": "भारत की पहली सीधी वाणिज्यिक कंटेनर मालगाड़ी नेपाल पहुंची, सीमा पार व्यापार और संपर्क के क्षेत्र में एक नए अध्याय की शुरूआत"
     },
     "summary": {
       "en": "Official source excerpt: Indian Railways has achieved a major milestone in strengthening India-Nepal freight connectivity with the successful operation of the first-ever direct commercial container freight train from…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: भारतीय रेल ने कोलकाता बंदरगाह से नेपाल के बिराटनगर सीमा शुल्क यार्ड तक पहली सीधी वाणिज्यिक कंटेनर मालगाड़ी के सफल परिचालन के साथ भारत-नेपाल माल…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234619,10 +234661,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290444",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290444"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290444",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290574"
     }
   },
   {
@@ -234631,11 +234675,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Economy",
     "title": {
       "en": "India's Exports Scale Record US$ 863.1 Billion in FY 2025–26, Driven by Strong Trade with UAE, UK and Australia",
-      "hi": "India's Exports Scale Record US$ 863.1 Billion in FY 2025–26, Driven by Strong Trade with UAE, UK and Australia"
+      "hi": "संयुक्त अरब अमीरात, ब्रिटेन और ऑस्ट्रेलिया के साथ मजबूत व्यापार से वित्त वर्ष 2025-26 में भारत का निर्यात रिकॉर्ड 863.1 बिलियन डॉलर तक पहुंचा"
     },
     "summary": {
       "en": "Official source excerpt: Destination-wise data is available for merchandise exports and FTA wise India’s merchandise exports during FY 2025-26 is given below in Table 1.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: वित्त वर्ष 2025-26 में भारत का निर्यात अब तक के उच्चतम स्तर पर पहुंच गया , जो रिकॉर्ड 863.1 बिलियन डॉलर तक रहा।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234645,10 +234689,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290437",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290437"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290437",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290588"
     }
   },
   {
@@ -234657,7 +234703,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Economy",
     "title": {
       "en": "BLUE ECONOMY PROJECTS IN ANDHRA PRADESH",
-      "hi": "BLUE ECONOMY PROJECTS IN ANDHRA PRADESH"
+      "hi": "आंध्र प्रदेश में नीली अर्थव्यवस्था परियोजनाएँ"
     },
     "summary": {
       "en": "Official source excerpt: An amount of Rs 445.05 Crore has been released to the State based on the State's utilization.",
@@ -234671,10 +234717,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290424",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290424"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290424",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290617"
     }
   },
   {
@@ -234683,11 +234731,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Reports & Indices",
     "title": {
       "en": "India's Index of industrial production records growth of 7.3% in June 2026",
-      "hi": "India's Index of industrial production records growth of 7.3% in June 2026"
+      "hi": "जून 2026 में भारत के औद्योगिक उत्पादन सूचकांक में 7.3% की वृद्धि दर्ज की गई"
     },
     "summary": {
       "en": "Official source excerpt: The index is compiled with data received from source agencies, which in turn receive the data from the producing factories/ establishments.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: यह सूचकांक स्रोत एजेंसियों से प्राप्त आंकड़ों के आधार पर संकलित किया जाता है , जो बदले में उत्पादक कारखानों/प्रतिष्ठानों से आंकड़े प्राप्त करती हैं।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234697,10 +234745,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290419",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290419"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290419",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290649"
     }
   },
   {
@@ -234709,11 +234759,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Reports & Indices",
     "title": {
       "en": "Flash Report on Central Sector Infrastructure Projects worth ₹150 crore and above",
-      "hi": "Flash Report on Central Sector Infrastructure Projects worth ₹150 crore and above"
+      "hi": "150 करोड़ रुपये और उससे अधिक मूल्य की केंद्रीय क्षेत्र की अवसंरचना परियोजनाओं पर त्वरित रिपोर्ट"
     },
     "summary": {
       "en": "Official source excerpt: The portal tracks 1,847 Infrastructure Projects worth of ₹40.54 lakh crore as of June 2026.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इससे मंत्रालयों के बीच बेहतर ट्रैकिंग, समय पर समीक्षा और डेटा-आधारित निर्णय लेने में सहायता मिल रही है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234723,10 +234773,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290413",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290413"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290413",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290676"
     }
   },
   {
@@ -234735,11 +234787,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Important Days",
     "title": {
       "en": "Union Health Ministry observes World Hepatitis Day 2026; marks eight years of National Viral Hepatitis Control Programme (NVHCP)",
-      "hi": "Union Health Ministry observes World Hepatitis Day 2026; marks eight years of National Viral Hepatitis Control Programme (NVHCP)"
+      "hi": "केंद्रीय स्वास्थ्य मंत्रालय ने विश्व हेपेटाइटिस दिवस 2026 मनाया; राष्ट्रीय वायरल हेपेटाइटिस नियंत्रण कार्यक्रम (एनवीएचसीपी) के आठ वर्ष पूरे होने का जश्न मनाया"
     },
     "summary": {
       "en": "Official source excerpt: Union Minister of State for Health and Family Welfare & Chemicals and Fertilizers, Smt.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: श्रीमती पटेल ने कहा कि कार्यक्रम का विस्तार चरणबद्ध तरीके से किया गया है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234749,10 +234801,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290400",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290400"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290400",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290562"
     }
   },
   {
@@ -234760,11 +234814,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Sports",
     "title": {
-      "en": "प्रधानमंत्री ने राष्ट्रमंडल खेल 2026 में पुरुषों की ऊंची कूद स्‍पर्धा में रजत पदक जीतने पर सर्वेश कुशारे को बधाई दी",
+      "en": "Prime Minister congratulates Sarvesh Kushare on winning Silver in Men’s High Jump at Commonwealth Games 2026",
       "hi": "प्रधानमंत्री ने राष्ट्रमंडल खेल 2026 में पुरुषों की ऊंची कूद स्‍पर्धा में रजत पदक जीतने पर सर्वेश कुशारे को बधाई दी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi, has congratulated Sarvesh Kushare on winning the Silver medal in the Men’s High Jump event at the Glasgow Commonwealth…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी ने ग्लासगो राष्ट्रमंडल खेल 2026 में पुरुषों की ऊंची कूद स्पर्धा में रजत पदक जीतने पर सर्वेश कुशारे को बधाई दी…"
     },
     "relevance": {
@@ -234775,10 +234829,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290360",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290360"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290360",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290314"
     }
   },
   {
@@ -234786,7 +234842,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Sports",
     "title": {
-      "en": "प्रधानमंत्री ने राष्ट्रमंडल खेल 2026 में रजत पदक जीतने पर वल्लूरी अजय बाबू को बधाई दी",
+      "en": "Prime Minister congratulates Valluri Ajaya Babu on winning Silver at Commonwealth Games 2026",
       "hi": "प्रधानमंत्री ने राष्ट्रमंडल खेल 2026 में रजत पदक जीतने पर वल्लूरी अजय बाबू को बधाई दी"
     },
     "summary": {
@@ -234801,10 +234857,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290352",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290352"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290352",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290312"
     }
   },
   {
@@ -234812,11 +234870,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "Sports",
     "title": {
-      "en": "प्रधानमंत्री ने राष्ट्रमंडल खेल 2026 में महिला शॉट पुट एफ57 स्पर्धा में स्वर्ण पदक जीतने पर शर्मिला को बधाई दी",
+      "en": "Prime Minister congratulates Sharmila on winning Gold in Women’s Shot Put F57 at Commonwealth Games 2026",
       "hi": "प्रधानमंत्री ने राष्ट्रमंडल खेल 2026 में महिला शॉट पुट एफ57 स्पर्धा में स्वर्ण पदक जीतने पर शर्मिला को बधाई दी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi, has congratulated Sharmila on winning the Gold medal in the Women’s Shot Put F57 event at the Glasgow Commonwealth…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री ने कहा कि सीजन का उनका सर्वश्रेष्ठ थ्रो एक उल्लेखनीय उपलब्धि है।"
     },
     "relevance": {
@@ -234827,10 +234885,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290338",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290338"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290338",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290309"
     }
   },
   {
@@ -234838,11 +234898,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-28",
     "category": "National",
     "title": {
-      "en": "प्रधानमंत्री ने असम के सांसदों के साथ बाढ़ की स्थिति की समीक्षा की",
+      "en": "Prime Minister reviews flood situation in Assam with MPs from the state",
       "hi": "प्रधानमंत्री ने असम के सांसदों के साथ बाढ़ की स्थिति की समीक्षा की"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi, met Members of Parliament from Assam and discussed the prevailing flood situation in various parts of the state.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने असम के सांसदों से मुलाकात की और राज्य के अलग-अलग भागों में बाढ़ की वर्तमान स्थिति पर चर्चा की।"
     },
     "relevance": {
@@ -234853,10 +234913,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290337",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290337"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290337",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290315"
     }
   },
   {
@@ -234865,11 +234927,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister congratulates Shilpa Kanchugarakoppalu Shyla on winning Bronze in Women’s Shot Put F57 at Commonwealth Games 2026",
-      "hi": "Prime Minister congratulates Shilpa Kanchugarakoppalu Shyla on winning Bronze in Women’s Shot Put F57 at Commonwealth Games 2026"
+      "hi": "प्रधानमंत्री ने कॉमनवेल्थ गेम्स 2026 में महिलाओं के शॉट पुट F57 इवेंट में कांस्य पदक जीतने पर शिल्पा कंचुगाराकोप्पलु शाइला को बधाई दी"
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री ने कहा कि शिल्पा के अब तक के इस सर्वश्रेष्ठ प्रदर्शन ने इस उपलब्धि को और भी खास बना दिया है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234879,10 +234941,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290318",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290318"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290318",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290743"
     }
   },
   {
@@ -234917,11 +234981,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister reviews flood situation in Assam with MPs from the state",
-      "hi": "Prime Minister reviews flood situation in Assam with MPs from the state"
+      "hi": "प्रधानमंत्री ने असम के सांसदों के साथ बाढ़ की स्थिति की समीक्षा की"
     },
     "summary": {
       "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi, met Members of Parliament from Assam and discussed the prevailing flood situation in various parts of the state.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने असम के सांसदों से मुलाकात की और राज्य के अलग-अलग भागों में बाढ़ की वर्तमान स्थिति पर चर्चा की।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234931,10 +234995,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290315",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290315"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290315",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290337"
     }
   },
   {
@@ -234943,11 +235009,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister congratulates Sarvesh Kushare on winning Silver in Men’s High Jump at Commonwealth Games 2026",
-      "hi": "Prime Minister congratulates Sarvesh Kushare on winning Silver in Men’s High Jump at Commonwealth Games 2026"
+      "hi": "प्रधानमंत्री ने राष्ट्रमंडल खेल 2026 में पुरुषों की ऊंची कूद स्‍पर्धा में रजत पदक जीतने पर सर्वेश कुशारे को बधाई दी"
     },
     "summary": {
       "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi, has congratulated Sarvesh Kushare on winning the Silver medal in the Men’s High Jump event at the Glasgow Commonwealth…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी ने ग्लासगो राष्ट्रमंडल खेल 2026 में पुरुषों की ऊंची कूद स्पर्धा में रजत पदक जीतने पर सर्वेश कुशारे को बधाई दी…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234957,10 +235023,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290314",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290314"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290314",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290360"
     }
   },
   {
@@ -234969,11 +235037,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister congratulates Valluri Ajaya Babu on winning Silver at Commonwealth Games 2026",
-      "hi": "Prime Minister congratulates Valluri Ajaya Babu on winning Silver at Commonwealth Games 2026"
+      "hi": "प्रधानमंत्री ने राष्ट्रमंडल खेल 2026 में रजत पदक जीतने पर वल्लूरी अजय बाबू को बधाई दी"
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: श्री मोदी ने भविष्य के उनके प्रयासों के लिए उन्हें शुभकामनाएं दीं।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -234983,10 +235051,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290312",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290312"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290312",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290352"
     }
   },
   {
@@ -234995,11 +235065,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister congratulates Sharmila on winning Gold in Women’s Shot Put F57 at Commonwealth Games 2026",
-      "hi": "Prime Minister congratulates Sharmila on winning Gold in Women’s Shot Put F57 at Commonwealth Games 2026"
+      "hi": "प्रधानमंत्री ने राष्ट्रमंडल खेल 2026 में महिला शॉट पुट एफ57 स्पर्धा में स्वर्ण पदक जीतने पर शर्मिला को बधाई दी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi, has congratulated Sharmila on winning the Gold medal in the Women’s Shot Put F57 event at the Glasgow Commonwealth…",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री ने कहा कि सीजन का उनका सर्वश्रेष्ठ थ्रो एक उल्लेखनीय उपलब्धि है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -235009,10 +235079,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290309",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290309"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290309",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290338"
     }
   },
   {
@@ -235150,11 +235222,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Government Schemes",
     "title": {
-      "en": "\"संग्रहालय अनुदान योजना और सांस्कृतिक विरासत का संरक्षण\"",
+      "en": "“MUSEUM GRANT SCHEME AND PRESERVATION OF CULTURAL HERITAGE”",
       "hi": "\"संग्रहालय अनुदान योजना और सांस्कृतिक विरासत का संरक्षण\""
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Ministry of Culture operates Museum Grant Scheme under which financial assistance is provided for setting up of New Museums/development of the existing museums/digitization of museum…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: संस्कृति मंत्रालय संग्रहालय अनुदान योजना का संचालन करता है। इसके तहत नए संग्रहालयों की स्थापना/मौजूदा संग्रहालयों के विकास/संग्रहालय के कलेक्शन का डिजिटलीकरण/वर्चुअल संग्रहालयों की स्थापना…"
     },
     "relevance": {
@@ -235165,10 +235237,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290238",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290238"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290238",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289928"
     }
   },
   {
@@ -235202,7 +235276,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "National",
     "title": {
-      "en": "24.07.2026 तक खरीफ फ़सलों के तहत क्षेत्र कवरेज की प्रगति",
+      "en": "Progress of area coverage under Kharif crops as on 24.07.2026",
       "hi": "24.07.2026 तक खरीफ फ़सलों के तहत क्षेत्र कवरेज की प्रगति"
     },
     "summary": {
@@ -235217,10 +235291,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290227",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290227"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290227",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290176"
     }
   },
   {
@@ -235254,11 +235330,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "National",
     "title": {
-      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने स्काईरूट एयरोस्पेस के पवन चंदाना और नागा भरत डाका से बातचीत की",
+      "en": "Prime Minister interacts with Pawan Chandana and Naga Bharath Daka of Skyroot Aerospace",
       "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने स्काईरूट एयरोस्पेस के पवन चंदाना और नागा भरत डाका से बातचीत की"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Shri Narendra Modi today shared that he had a great interaction with Pawan Chandana and Naga Bharath Daka of Skyroot Aerospace.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -235269,10 +235345,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290224",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290224"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290224",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290210"
     }
   },
   {
@@ -235281,7 +235359,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister interacts with Pawan Chandana and Naga Bharath Daka of Skyroot Aerospace",
-      "hi": "Prime Minister interacts with Pawan Chandana and Naga Bharath Daka of Skyroot Aerospace"
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने स्काईरूट एयरोस्पेस के पवन चंदाना और नागा भरत डाका से बातचीत की"
     },
     "summary": {
       "en": "Official source excerpt: Prime Minister Shri Narendra Modi today shared that he had a great interaction with Pawan Chandana and Naga Bharath Daka of Skyroot Aerospace.",
@@ -235295,10 +235373,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290210",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290210"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290210",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290224"
     }
   },
   {
@@ -235306,11 +235386,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Education & Science",
     "title": {
-      "en": "डिजिटल माध्यम से शिक्षा, अनुसंधान और रचनात्मक तकनीकी पहलों का विस्तार",
+      "en": "Expansion of Digital Learning, Research and Creative Technology Initiatives",
       "hi": "डिजिटल माध्यम से शिक्षा, अनुसंधान और रचनात्मक तकनीकी पहलों का विस्तार"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: experience from 5 to 10 years required) and Research Chairs (post Ph.D.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: इसका उद्देश्य छात्रों को एनिमेशन , विज़ुअल इफेक्ट्स , गेमिंग और कॉमिक्स के क्षेत्र में उद्योग के अनुरूप आवश्यक कौशल सिखाना है।"
     },
     "relevance": {
@@ -235321,10 +235401,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290202",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290202"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290202",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290085"
     }
   },
   {
@@ -235333,7 +235415,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Progress of area coverage under Kharif crops as on 24.07.2026",
-      "hi": "Progress of area coverage under Kharif crops as on 24.07.2026"
+      "hi": "24.07.2026 तक खरीफ फ़सलों के तहत क्षेत्र कवरेज की प्रगति"
     },
     "summary": {
       "en": "Read the original official release for details.",
@@ -235347,10 +235429,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290176",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290176"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290176",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290227"
     }
   },
   {
@@ -235358,11 +235442,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Education & Science",
     "title": {
-      "en": "विद्यालयों में प्रदान की जाने वाली शिक्षा की गुणवत्ता का मूल्यांकन",
+      "en": "Assessment of Quality of Education Imparted in Schools",
       "hi": "विद्यालयों में प्रदान की जाने वाली शिक्षा की गुणवत्ता का मूल्यांकन"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Education falls under the Concurrent List of the Constitution, with the majority of the Schools and Higher Education Institutions (HEIs) coming under the purview of…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: यह पद्धति सीखने, आलोचनात्मक चिंतन, वैचारिक समझ तथा शिक्षण-अधिगम प्रक्रियाओं में निरंतर सुधार को प्रोत्साहित करती है।"
     },
     "relevance": {
@@ -235373,10 +235457,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290166",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290166"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290166",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290099"
     }
   },
   {
@@ -235384,11 +235470,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Sports",
     "title": {
-      "en": "प्रधानमंत्री ने ग्लासगो 2026 कॉमनवेल्थ गेम्स में वेटलिफ्टिंग में रजत पदक जीतने पर ज्ञानेश्वरी यादव को बधाई दी",
+      "en": "Prime Minister congratulates Gyaneshwari Yadav on winning Silver Medal in Weightlifting at the Commonwealth Games Glasgow 2026",
       "hi": "प्रधानमंत्री ने ग्लासगो 2026 कॉमनवेल्थ गेम्स में वेटलिफ्टिंग में रजत पदक जीतने पर ज्ञानेश्वरी यादव को बधाई दी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Shri Narendra Modi today congratulated Gyaneshwari Yadav on winning the Silver Medal in Weightlifting at the Commonwealth Games Glasgow 2026.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी ने आज ग्लासगो 2026 कॉमनवेल्थ गेम्स में वेटलिफ्टिंग में रजत पदक जीतने पर ज्ञानेश्वरी यादव को बधाई दी है।"
     },
     "relevance": {
@@ -235399,10 +235485,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290161",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290161"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290161",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290138"
     }
   },
   {
@@ -235410,11 +235498,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Government Schemes",
     "title": {
-      "en": "पीएम-ओएनओएस योजना का कार्यान्वयन",
+      "en": "IMPLEMENTATION OF PM-ONOS SCHEME",
       "hi": "पीएम-ओएनओएस योजना का कार्यान्वयन"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The One Nation One Subscription (ONOS) Scheme provides access to over 13,000 journals from 32 publishers to all eligible institutions.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -235425,10 +235513,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290160",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290160"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290160",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290088"
     }
   },
   {
@@ -235436,11 +235526,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Education & Science",
     "title": {
-      "en": "उच्च शिक्षा ऋण के लिए पीएम-विद्यालक्ष्मी पोर्टल",
+      "en": "PM-Vidyalaxmi Portal for Higher Education Loans",
       "hi": "उच्च शिक्षा ऋण के लिए पीएम-विद्यालक्ष्मी पोर्टल"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Government of India launched the PM-Vidyalaxmi, as a new central sector scheme in November 2024.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत सरकार ने नवंबर 2024 में पीएम-विद्यालक्ष्मी नामक नई केंद्रीय क्षेत्र की योजना शुरू की।"
     },
     "relevance": {
@@ -235451,10 +235541,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290152",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290152"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290152",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290079"
     }
   },
   {
@@ -235463,11 +235555,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Sports",
     "title": {
       "en": "Prime Minister congratulates Gyaneshwari Yadav on winning Silver Medal in Weightlifting at the Commonwealth Games Glasgow 2026",
-      "hi": "Prime Minister congratulates Gyaneshwari Yadav on winning Silver Medal in Weightlifting at the Commonwealth Games Glasgow 2026"
+      "hi": "प्रधानमंत्री ने ग्लासगो 2026 कॉमनवेल्थ गेम्स में वेटलिफ्टिंग में रजत पदक जीतने पर ज्ञानेश्वरी यादव को बधाई दी"
     },
     "summary": {
       "en": "Official source excerpt: Prime Minister Shri Narendra Modi today congratulated Gyaneshwari Yadav on winning the Silver Medal in Weightlifting at the Commonwealth Games Glasgow 2026.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी ने आज ग्लासगो 2026 कॉमनवेल्थ गेम्स में वेटलिफ्टिंग में रजत पदक जीतने पर ज्ञानेश्वरी यादव को बधाई दी है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -235477,10 +235569,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290138",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290138"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290138",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290161"
     }
   },
   {
@@ -235488,11 +235582,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Education & Science",
     "title": {
-      "en": "विश्वविद्यालय टाउनशिप एवं शिक्षा-से-रोजगार पहलों का कार्यान्वयन",
+      "en": "Implementation of University Townships and Education-to-Employment Initiatives",
       "hi": "विश्वविद्यालय टाउनशिप एवं शिक्षा-से-रोजगार पहलों का कार्यान्वयन"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: It accords high priority to enhancing access, equity, and quality of education for everyone.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: यह सभी के लिए शिक्षा की पहुँच, समता और गुणवत्ता बढ़ाने को उच्च प्राथमिकता देती है।"
     },
     "relevance": {
@@ -235503,10 +235597,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290126",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290126"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290126",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290073"
     }
   },
   {
@@ -235514,11 +235610,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Haryana State",
     "title": {
-      "en": "भाषा-प्रधान विधायी शासन को बढ़ावा देने के लिए डिजिटल इंडिया भाषिनी डिवीजन ने हरियाणा विधानसभा के लिए बहुभाषी ए आई कार्यशाला का आयोजन किया",
+      "en": "Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance",
       "hi": "भाषा-प्रधान विधायी शासन को बढ़ावा देने के लिए डिजिटल इंडिया भाषिनी डिवीजन ने हरियाणा विधानसभा के लिए बहुभाषी ए आई कार्यशाला का आयोजन किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The session highlighted BHASHINI's vision of building Language-First Digital Public Infrastructure (DPI), where language is no longer a barrier to governance and public participation.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: कार्यशाला में भाषा ए आई का उपयोग करके विधायी प्रक्रियाओं को सुदृढ़ बनाने के अवसरों पर भी चर्चा की गई।"
     },
     "relevance": {
@@ -235529,10 +235625,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290125",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290125"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290125",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290076"
     }
   },
   {
@@ -235540,11 +235638,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Government Schemes",
     "title": {
-      "en": "पीएम पोषण योजना के अंतर्गत पोषण संबंधी मानक",
+      "en": "Nutritional Standards under the PM POSHAN Scheme",
       "hi": "पीएम पोषण योजना के अंतर्गत पोषण संबंधी मानक"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: PM POSHAN Scheme is implemented in partnership with the State Governments and UT Administrations.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: पीएम पोषण योजना का क्रियान्वयन राज्य सरकारों और केन्द्र शासित प्रदेश प्रशासन के सहयोग से किया जाता है।"
     },
     "relevance": {
@@ -235555,10 +235653,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290108",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290108"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290108",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290055"
     }
   },
   {
@@ -235567,11 +235667,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Education & Science",
     "title": {
       "en": "Assessment of Quality of Education Imparted in Schools",
-      "hi": "Assessment of Quality of Education Imparted in Schools"
+      "hi": "विद्यालयों में प्रदान की जाने वाली शिक्षा की गुणवत्ता का मूल्यांकन"
     },
     "summary": {
       "en": "Official source excerpt: Education falls under the Concurrent List of the Constitution, with the majority of the Schools and Higher Education Institutions (HEIs) coming under the purview of…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: यह पद्धति सीखने, आलोचनात्मक चिंतन, वैचारिक समझ तथा शिक्षण-अधिगम प्रक्रियाओं में निरंतर सुधार को प्रोत्साहित करती है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -235581,10 +235681,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290099",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290099"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290099",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290166"
     }
   },
   {
@@ -235592,11 +235694,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Government Schemes",
     "title": {
-      "en": "पीएम श्री योजना के अंतर्गत विद्यालय",
+      "en": "Schools Covered under PM SHRI Scheme",
       "hi": "पीएम श्री योजना के अंतर्गत विद्यालय"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The State/UT-wise number of schools covered under the Pradhan Mantri Schools for Rising India (PM SHRI) scheme, and the details of teachers appointed in these…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री स्कूल फॉर राइजिंग इंडिया (पीएम श्री) योजना के अंतर्गत विद्यालयों की राज्य/केंद्र शासित प्रदेशवार संख्या और इन विद्यालयों में गैर-हिंदी स्थानीय भाषाओं के लिए…"
     },
     "relevance": {
@@ -235607,10 +235709,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290092",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290092"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290092",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290004"
     }
   },
   {
@@ -235618,7 +235722,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "National",
     "title": {
-      "en": "महाराष्ट्र आरकेवीवाई की दूसरी किस्त के लिए पात्र बनने वाला पहला राज्य बना; समय पर निधि के उपयोग के लिए केंद्रीय कृषि मंत्री ने दी बधाई",
+      "en": "Maharashtra becomes the first State to qualify for the Second RKVY Installment; Union Agriculture Minister congratulates the State for timely fund utilisation",
       "hi": "महाराष्ट्र आरकेवीवाई की दूसरी किस्त के लिए पात्र बनने वाला पहला राज्य बना; समय पर निधि के उपयोग के लिए केंद्रीय कृषि मंत्री ने दी बधाई"
     },
     "summary": {
@@ -235633,10 +235737,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290089",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290089"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290089",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289845"
     }
   },
   {
@@ -235645,7 +235751,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Government Schemes",
     "title": {
       "en": "IMPLEMENTATION OF PM-ONOS SCHEME",
-      "hi": "IMPLEMENTATION OF PM-ONOS SCHEME"
+      "hi": "पीएम-ओएनओएस योजना का कार्यान्वयन"
     },
     "summary": {
       "en": "Official source excerpt: The One Nation One Subscription (ONOS) Scheme provides access to over 13,000 journals from 32 publishers to all eligible institutions.",
@@ -235659,10 +235765,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290088",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290088"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290088",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290160"
     }
   },
   {
@@ -235671,11 +235779,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Education & Science",
     "title": {
       "en": "Expansion of Digital Learning, Research and Creative Technology Initiatives",
-      "hi": "Expansion of Digital Learning, Research and Creative Technology Initiatives"
+      "hi": "डिजिटल माध्यम से शिक्षा, अनुसंधान और रचनात्मक तकनीकी पहलों का विस्तार"
     },
     "summary": {
       "en": "Official source excerpt: experience from 5 to 10 years required) and Research Chairs (post Ph.D.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इसका उद्देश्य छात्रों को एनिमेशन , विज़ुअल इफेक्ट्स , गेमिंग और कॉमिक्स के क्षेत्र में उद्योग के अनुरूप आवश्यक कौशल सिखाना है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -235685,10 +235793,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290085",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290085"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290085",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290202"
     }
   },
   {
@@ -235697,11 +235807,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Education & Science",
     "title": {
       "en": "PM-Vidyalaxmi Portal for Higher Education Loans",
-      "hi": "PM-Vidyalaxmi Portal for Higher Education Loans"
+      "hi": "उच्च शिक्षा ऋण के लिए पीएम-विद्यालक्ष्मी पोर्टल"
     },
     "summary": {
       "en": "Official source excerpt: The Government of India launched the PM-Vidyalaxmi, as a new central sector scheme in November 2024.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत सरकार ने नवंबर 2024 में पीएम-विद्यालक्ष्मी नामक नई केंद्रीय क्षेत्र की योजना शुरू की।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -235711,10 +235821,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290079",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290079"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290079",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290152"
     }
   },
   {
@@ -235723,11 +235835,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Haryana State",
     "title": {
       "en": "Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance",
-      "hi": "Digital India BHASHINI Division Conducts Multilingual AI Workshop for Haryana Vidhan Sabha to Advance Language-First Legislative Governance"
+      "hi": "भाषा-प्रधान विधायी शासन को बढ़ावा देने के लिए डिजिटल इंडिया भाषिनी डिवीजन ने हरियाणा विधानसभा के लिए बहुभाषी ए आई कार्यशाला का आयोजन किया"
     },
     "summary": {
       "en": "Official source excerpt: The session highlighted BHASHINI's vision of building Language-First Digital Public Infrastructure (DPI), where language is no longer a barrier to governance and public participation.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: कार्यशाला में भाषा ए आई का उपयोग करके विधायी प्रक्रियाओं को सुदृढ़ बनाने के अवसरों पर भी चर्चा की गई।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -235737,10 +235849,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290076",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290076"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290076",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290125"
     }
   },
   {
@@ -235749,11 +235863,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Education & Science",
     "title": {
       "en": "Implementation of University Townships and Education-to-Employment Initiatives",
-      "hi": "Implementation of University Townships and Education-to-Employment Initiatives"
+      "hi": "विश्वविद्यालय टाउनशिप एवं शिक्षा-से-रोजगार पहलों का कार्यान्वयन"
     },
     "summary": {
       "en": "Official source excerpt: It accords high priority to enhancing access, equity, and quality of education for everyone.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: यह सभी के लिए शिक्षा की पहुँच, समता और गुणवत्ता बढ़ाने को उच्च प्राथमिकता देती है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -235763,10 +235877,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290073",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290073"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290073",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290126"
     }
   },
   {
@@ -235774,11 +235890,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Economy",
     "title": {
-      "en": "बजट, राष्ट्रीय शिक्षा नीति, डेटा संरक्षण और आधार सुधारों पर सार्वजनिक परामर्श से नागरिकों की नीति-निर्माण में बढ़ी भागीदारी",
+      "en": "Public Consultations on Budget, NEP, Data Protection and Aadhaar Reforms Bring Citizens Closer to Policy Making",
       "hi": "बजट, राष्ट्रीय शिक्षा नीति, डेटा संरक्षण और आधार सुधारों पर सार्वजनिक परामर्श से नागरिकों की नीति-निर्माण में बढ़ी भागीदारी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: MyGov platform was launched by the Government of India as a citizen engagement platform.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्र सरकार ने माईगॉव (एमवाईजीओवी) प्लेटफॉर्म की शुरुआत नागरिक सहभागिता प्लेटफॉर्म के रूप में की थी।"
     },
     "relevance": {
@@ -235789,10 +235905,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290064",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290064"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290064",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289947"
     }
   },
   {
@@ -235801,11 +235919,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Government Schemes",
     "title": {
       "en": "Nutritional Standards under the PM POSHAN Scheme",
-      "hi": "Nutritional Standards under the PM POSHAN Scheme"
+      "hi": "पीएम पोषण योजना के अंतर्गत पोषण संबंधी मानक"
     },
     "summary": {
       "en": "Official source excerpt: PM POSHAN Scheme is implemented in partnership with the State Governments and UT Administrations.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: पीएम पोषण योजना का क्रियान्वयन राज्य सरकारों और केन्द्र शासित प्रदेश प्रशासन के सहयोग से किया जाता है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -235815,10 +235933,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290055",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290055"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290055",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290108"
     }
   },
   {
@@ -235852,11 +235972,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Awards & Honours",
     "title": {
-      "en": "डॉ मनसुख मांडविया ने राष्ट्रमंडल खेल-2026 के कांस्य पदक विजेता पावरलिफ्टर झंडू कुमार को सम्मानित किया",
+      "en": "Dr Mansukh Mandaviya felicitates CWG 2026 bronze medal-winner powerlifter Jhandu Kumar",
       "hi": "डॉ मनसुख मांडविया ने राष्ट्रमंडल खेल-2026 के कांस्य पदक विजेता पावरलिफ्टर झंडू कुमार को सम्मानित किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Jhandu won bronze in the men’s heavyweight category with a best lift of 190kg.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: मांडविया ने बिहार के नालंदा जिले के एक साधारण परिवार से आने वाले झंडू को 10 लाख रुपये का नकद पुरस्कार प्रदान किया।"
     },
     "relevance": {
@@ -235867,10 +235987,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290021",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290021"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290021",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289907"
     }
   },
   {
@@ -235878,11 +236000,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Government Schemes",
     "title": {
-      "en": "ज्ञान भारतम मिशन और पांडुलिपि डिजिटलीकरण",
+      "en": "Gyan Bharatam Mission and Manuscript Digitisation",
       "hi": "ज्ञान भारतम मिशन और पांडुलिपि डिजिटलीकरण"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: However, any district-wise target was not set for the survey and physical registration of manuscripts under the Mission.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -235893,10 +236015,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290013",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290013"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290013",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289921"
     }
   },
   {
@@ -235905,11 +236029,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Government Schemes",
     "title": {
       "en": "Schools Covered under PM SHRI Scheme",
-      "hi": "Schools Covered under PM SHRI Scheme"
+      "hi": "पीएम श्री योजना के अंतर्गत विद्यालय"
     },
     "summary": {
       "en": "Official source excerpt: The State/UT-wise number of schools covered under the Pradhan Mantri Schools for Rising India (PM SHRI) scheme, and the details of teachers appointed in these…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री स्कूल फॉर राइजिंग इंडिया (पीएम श्री) योजना के अंतर्गत विद्यालयों की राज्य/केंद्र शासित प्रदेशवार संख्या और इन विद्यालयों में गैर-हिंदी स्थानीय भाषाओं के लिए…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -235919,10 +236043,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290004",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290004"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290004",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290092"
     }
   },
   {
@@ -236034,11 +236160,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "National",
     "title": {
-      "en": "राष्ट्रीय सोवा-रिग्पा संस्थान और मोरारजी देसाई राष्ट्रीय योग संस्थान ने लेह में योग कल्याण प्रशिक्षक प्रमाण-पत्र पाठ्यक्रम शुरू किया",
+      "en": "National Institute of Sowa-Rigpa and MDNIY Launch Yoga Wellness Instructor Certificate Course in Leh",
       "hi": "राष्ट्रीय सोवा-रिग्पा संस्थान और मोरारजी देसाई राष्ट्रीय योग संस्थान ने लेह में योग कल्याण प्रशिक्षक प्रमाण-पत्र पाठ्यक्रम शुरू किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: A three-month (400-hour) Yoga Wellness Instructor Certificate Course has been launched at the National Institute of Sowa-Rigpa (NISR), Leh.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: लेह स्थित राष्ट्रीय सोवा-रिग्पा संस्थान (एनआईएसआर) में 3 माह (400 घंटे) का योग कल्याण प्रशिक्षक प्रमाण-पत्र पाठ्यक्रम शुरू किया गया है।"
     },
     "relevance": {
@@ -236049,10 +236175,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289960",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289960"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289960",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289858"
     }
   },
   {
@@ -236061,11 +236189,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Economy",
     "title": {
       "en": "Public Consultations on Budget, NEP, Data Protection and Aadhaar Reforms Bring Citizens Closer to Policy Making",
-      "hi": "Public Consultations on Budget, NEP, Data Protection and Aadhaar Reforms Bring Citizens Closer to Policy Making"
+      "hi": "बजट, राष्ट्रीय शिक्षा नीति, डेटा संरक्षण और आधार सुधारों पर सार्वजनिक परामर्श से नागरिकों की नीति-निर्माण में बढ़ी भागीदारी"
     },
     "summary": {
       "en": "Official source excerpt: MyGov platform was launched by the Government of India as a citizen engagement platform.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्र सरकार ने माईगॉव (एमवाईजीओवी) प्लेटफॉर्म की शुरुआत नागरिक सहभागिता प्लेटफॉर्म के रूप में की थी।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236075,10 +236203,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289947",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289947"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289947",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290064"
     }
   },
   {
@@ -236113,11 +236243,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Government Schemes",
     "title": {
       "en": "“MUSEUM GRANT SCHEME AND PRESERVATION OF CULTURAL HERITAGE”",
-      "hi": "“MUSEUM GRANT SCHEME AND PRESERVATION OF CULTURAL HERITAGE”"
+      "hi": "\"संग्रहालय अनुदान योजना और सांस्कृतिक विरासत का संरक्षण\""
     },
     "summary": {
       "en": "Official source excerpt: Ministry of Culture operates Museum Grant Scheme under which financial assistance is provided for setting up of New Museums/development of the existing museums/digitization of museum…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: संस्कृति मंत्रालय संग्रहालय अनुदान योजना का संचालन करता है। इसके तहत नए संग्रहालयों की स्थापना/मौजूदा संग्रहालयों के विकास/संग्रहालय के कलेक्शन का डिजिटलीकरण/वर्चुअल संग्रहालयों की स्थापना…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236127,10 +236257,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289928",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289928"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289928",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290238"
     }
   },
   {
@@ -236139,7 +236271,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Government Schemes",
     "title": {
       "en": "Gyan Bharatam Mission and Manuscript Digitisation",
-      "hi": "Gyan Bharatam Mission and Manuscript Digitisation"
+      "hi": "ज्ञान भारतम मिशन और पांडुलिपि डिजिटलीकरण"
     },
     "summary": {
       "en": "Official source excerpt: However, any district-wise target was not set for the survey and physical registration of manuscripts under the Mission.",
@@ -236153,10 +236285,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289921",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289921"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289921",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290013"
     }
   },
   {
@@ -236165,11 +236299,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Sports",
     "title": {
       "en": "Dr Mansukh Mandaviya felicitates CWG 2026 bronze medal-winner powerlifter Jhandu Kumar",
-      "hi": "Dr Mansukh Mandaviya felicitates CWG 2026 bronze medal-winner powerlifter Jhandu Kumar"
+      "hi": "डॉ मनसुख मांडविया ने राष्ट्रमंडल खेल-2026 के कांस्य पदक विजेता पावरलिफ्टर झंडू कुमार को सम्मानित किया"
     },
     "summary": {
       "en": "Official source excerpt: Jhandu won bronze in the men’s heavyweight category with a best lift of 190kg.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: मांडविया ने बिहार के नालंदा जिले के एक साधारण परिवार से आने वाले झंडू को 10 लाख रुपये का नकद पुरस्कार प्रदान किया।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236179,10 +236313,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289907",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289907"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289907",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290021"
     }
   },
   {
@@ -236190,11 +236326,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Reports & Indices",
     "title": {
-      "en": "सांख्यिकी एवं कार्यक्रम कार्यान्वयन मंत्रालय ने अर्थव्यवस्था के गैर-निगमित क्षेत्र का आकलन करने के लिए गैर-निगमित क्षेत्र के उद्यमों का वार्षिक सर्वेक्षण किया और त्रैमासिक तथा वार्षिक परिणाम प्रकाशित किए",
+      "en": "For measuring unincorporated sector of the economy, Ministry undertakes Annual Survey of Unincorporated Sector Enterprises and publishes quarterly and annual results",
       "hi": "सांख्यिकी एवं कार्यक्रम कार्यान्वयन मंत्रालय ने अर्थव्यवस्था के गैर-निगमित क्षेत्र का आकलन करने के लिए गैर-निगमित क्षेत्र के उद्यमों का वार्षिक सर्वेक्षण किया और त्रैमासिक तथा वार्षिक परिणाम प्रकाशित किए"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Ministry of Statistics & Programme Implementation (MoSPI) has released the trial Index of Services Production (ISP) on 14.07.2026.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: सांख्यिकी एवं कार्यक्रम कार्यान्वयन मंत्रालय ने 14.07.2026 को सेवा उत्पादन सूचकांक (आईएसपी) का प्रायोगिक सूचकांक जारी किया है।"
     },
     "relevance": {
@@ -236205,10 +236341,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289904",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289904"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289904",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289847"
     }
   },
   {
@@ -236216,7 +236354,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "National",
     "title": {
-      "en": "प्रधानमंत्री ने सीआरपीएफ के स्थापना दिवस पर सभी कर्मियों को शुभकामनाएं दी",
+      "en": "Prime Minister greets all CRPF personnel on their Raising Day",
       "hi": "प्रधानमंत्री ने सीआरपीएफ के स्थापना दिवस पर सभी कर्मियों को शुभकामनाएं दी"
     },
     "summary": {
@@ -236231,10 +236369,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289859",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289859"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289859",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289828"
     }
   },
   {
@@ -236243,11 +236383,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "National Institute of Sowa-Rigpa and MDNIY Launch Yoga Wellness Instructor Certificate Course in Leh",
-      "hi": "National Institute of Sowa-Rigpa and MDNIY Launch Yoga Wellness Instructor Certificate Course in Leh"
+      "hi": "राष्ट्रीय सोवा-रिग्पा संस्थान और मोरारजी देसाई राष्ट्रीय योग संस्थान ने लेह में योग कल्याण प्रशिक्षक प्रमाण-पत्र पाठ्यक्रम शुरू किया"
     },
     "summary": {
       "en": "Official source excerpt: A three-month (400-hour) Yoga Wellness Instructor Certificate Course has been launched at the National Institute of Sowa-Rigpa (NISR), Leh.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: लेह स्थित राष्ट्रीय सोवा-रिग्पा संस्थान (एनआईएसआर) में 3 माह (400 घंटे) का योग कल्याण प्रशिक्षक प्रमाण-पत्र पाठ्यक्रम शुरू किया गया है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236257,10 +236397,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289858",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289858"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289858",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289960"
     }
   },
   {
@@ -236269,11 +236411,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Reports & Indices",
     "title": {
       "en": "For measuring unincorporated sector of the economy, Ministry undertakes Annual Survey of Unincorporated Sector Enterprises and publishes quarterly and annual results",
-      "hi": "For measuring unincorporated sector of the economy, Ministry undertakes Annual Survey of Unincorporated Sector Enterprises and publishes quarterly and annual results"
+      "hi": "सांख्यिकी एवं कार्यक्रम कार्यान्वयन मंत्रालय ने अर्थव्यवस्था के गैर-निगमित क्षेत्र का आकलन करने के लिए गैर-निगमित क्षेत्र के उद्यमों का वार्षिक सर्वेक्षण किया और त्रैमासिक तथा वार्षिक परिणाम प्रकाशित किए"
     },
     "summary": {
       "en": "Official source excerpt: The Ministry of Statistics & Programme Implementation (MoSPI) has released the trial Index of Services Production (ISP) on 14.07.2026.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: सांख्यिकी एवं कार्यक्रम कार्यान्वयन मंत्रालय ने 14.07.2026 को सेवा उत्पादन सूचकांक (आईएसपी) का प्रायोगिक सूचकांक जारी किया है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236283,10 +236425,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289847",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289847"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289847",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289904"
     }
   },
   {
@@ -236295,11 +236439,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Maharashtra becomes the first State to qualify for the Second RKVY Installment; Union Agriculture Minister congratulates the State for timely fund utilisation",
-      "hi": "Maharashtra becomes the first State to qualify for the Second RKVY Installment; Union Agriculture Minister congratulates the State for timely fund utilisation"
+      "hi": "महाराष्ट्र आरकेवीवाई की दूसरी किस्त के लिए पात्र बनने वाला पहला राज्य बना; समय पर निधि के उपयोग के लिए केंद्रीय कृषि मंत्री ने दी बधाई"
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय कृषि एवं किसान कल्याण मंत्री श्री शिवराज सिंह चौहान ने आज राष्ट्रीय कृषि विकास योजना (आरकेवीवाई) के तहत जारी निधि के उपयोग का आकलन…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236309,10 +236453,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289845",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289845"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289845",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290089"
     }
   },
   {
@@ -236320,11 +236466,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Sports",
     "title": {
-      "en": "प्रधानमंत्री ने ग्लासगो राष्‍ट्रमंडल खेलों में भारोत्तोलन में रजत पदक जीतने पर राजा मुथुपंडी को बधाई दी",
+      "en": "Prime Minister Congratulates Raja Muthupandi on winning Silver in Weightlifting at the Glasgow Commonwealth Games",
       "hi": "प्रधानमंत्री ने ग्लासगो राष्‍ट्रमंडल खेलों में भारोत्तोलन में रजत पदक जीतने पर राजा मुथुपंडी को बधाई दी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Shri Narendra Modi today highlighted another medal for India in Weightlifting.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी ने आज भारोत्तोलन में भारत के लिए एक और पदक जीतने पर प्रसन्‍नता व्‍यक्‍त की।"
     },
     "relevance": {
@@ -236335,10 +236481,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289841",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289841"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289841",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289826"
     }
   },
   {
@@ -236347,11 +236495,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister greets all CRPF personnel on their Raising Day",
-      "hi": "Prime Minister greets all CRPF personnel on their Raising Day"
+      "hi": "प्रधानमंत्री ने सीआरपीएफ के स्थापना दिवस पर सभी कर्मियों को शुभकामनाएं दी"
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी ने आज सीआरपीएफ के स्थापना दिवस पर इसके सभी कर्मियों को शुभकामनाएं दीं।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236361,10 +236509,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289828",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289828"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289828",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289859"
     }
   },
   {
@@ -236373,11 +236523,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister Congratulates Raja Muthupandi on winning Silver in Weightlifting at the Glasgow Commonwealth Games",
-      "hi": "Prime Minister Congratulates Raja Muthupandi on winning Silver in Weightlifting at the Glasgow Commonwealth Games"
+      "hi": "प्रधानमंत्री ने ग्लासगो राष्‍ट्रमंडल खेलों में भारोत्तोलन में रजत पदक जीतने पर राजा मुथुपंडी को बधाई दी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "en": "Official source excerpt: Prime Minister Shri Narendra Modi today highlighted another medal for India in Weightlifting.",
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी ने आज भारोत्तोलन में भारत के लिए एक और पदक जीतने पर प्रसन्‍नता व्‍यक्‍त की।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236387,10 +236537,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289826",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289826"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289826",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289841"
     }
   },
   {
@@ -236398,11 +236550,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-27",
     "category": "Awards & Honours",
     "title": {
-      "en": "प्रधानमंत्री ने उत्तम चरित्र को सम्मान, विश्वास और प्रभावी नेतृत्व का आधार बताने वाला संस्कृत सुभाषितम् साझा किया",
+      "en": "Prime Minister shares a Sanskrit Subhashitam, highlights noble character as the foundation of respect, trust, and effective leadership",
       "hi": "प्रधानमंत्री ने उत्तम चरित्र को सम्मान, विश्वास और प्रभावी नेतृत्व का आधार बताने वाला संस्कृत सुभाषितम् साझा किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Shri Narendra Modi shared a Sanskrit Subhashitam today, highlighting how a person of noble character earns respect in society and is regarded as…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: उत्तम चरित्र से युक्त व्यक्ति समाज में प्रतिष्ठा और सज्जनों का आदर प्राप्त करता है।"
     },
     "relevance": {
@@ -236413,10 +236565,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289776",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289776"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289776",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289745"
     }
   },
   {
@@ -236425,11 +236579,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister shares a Sanskrit Subhashitam, highlights noble character as the foundation of respect, trust, and effective leadership",
-      "hi": "Prime Minister shares a Sanskrit Subhashitam, highlights noble character as the foundation of respect, trust, and effective leadership"
+      "hi": "प्रधानमंत्री ने उत्तम चरित्र को सम्मान, विश्वास और प्रभावी नेतृत्व का आधार बताने वाला संस्कृत सुभाषितम् साझा किया"
     },
     "summary": {
       "en": "Official source excerpt: Prime Minister Shri Narendra Modi shared a Sanskrit Subhashitam today, highlighting how a person of noble character earns respect in society and is regarded as…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: उत्तम चरित्र से युक्त व्यक्ति समाज में प्रतिष्ठा और सज्जनों का आदर प्राप्त करता है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236439,10 +236593,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289745",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289745"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289745",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289776"
     }
   },
   {
@@ -236450,11 +236606,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-26",
     "category": "National",
     "title": {
-      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने 'विकसित वाइब्रेंट विलेज प्रोग्राम 2026' के प्रतिभागियों के सराहनीय कार्यों की प्रशंसा की",
+      "en": "Prime Minister Shri Narendra Modi lauds the commendable work of the Participants of the Viksit Vibrant Village Programme 2026",
       "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने 'विकसित वाइब्रेंट विलेज प्रोग्राम 2026' के प्रतिभागियों के सराहनीय कार्यों की प्रशंसा की"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: More than 5,000 MYBharat Volunteers from 245 districts across the country joined the programme virtually.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज ' विकसित वाइब्रेंट विलेज प्रोग्राम 2026 ' के प्रतिभागियों के साथ वर्चुअल तरीके से बातचीत की।"
     },
     "relevance": {
@@ -236465,10 +236621,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289765",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289765"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289765",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289726"
     }
   },
   {
@@ -236476,11 +236634,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-26",
     "category": "Government Schemes",
     "title": {
-      "en": "आईआईसीए-शिलॉन्ग ने अरुणाचल प्रदेश के युवाओं और उद्यमों के लिए कारपोरेट कार्य मंत्रालय की 'कारपोरेट मित्र योजना' पर जागरूकता वेबिनार का सफलतापूर्वक आयोजन किया",
+      "en": "Ministry of Corporate Affairs’ ‘Corporate Mitra Scheme’ Awareness Webinar Successfully Organized by IICA Shillong for the youth and enterprises of Arunachal Pradesh",
       "hi": "आईआईसीए-शिलॉन्ग ने अरुणाचल प्रदेश के युवाओं और उद्यमों के लिए कारपोरेट कार्य मंत्रालय की 'कारपोरेट मित्र योजना' पर जागरूकता वेबिनार का सफलतापूर्वक आयोजन किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Indian Institute of Corporate Affairs (IICA), Shillong, under the Ministry of Corporate Affairs, successfully organised a webinar on recently, for awareness and sensitization of…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -236491,10 +236649,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289758",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289758"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289758",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289729"
     }
   },
   {
@@ -236502,11 +236662,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-26",
     "category": "National",
     "title": {
-      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने ‘मन की बात’ की 136वीं कड़ी के संबोधन की मुख्य बातें साझा कीं",
+      "en": "Prime Minister shares highlights of his address in the 136th Episode of ‘Mann Ki Baat’",
       "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने ‘मन की बात’ की 136वीं कड़ी के संबोधन की मुख्य बातें साझा कीं"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Salute to all those who protect our nation and make it even stronger!",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने ‘मन की बात’ कार्यक्रम के 136वीं कड़ी के अपने संबोधन की मुख्य बातें साझा की हैं।"
     },
     "relevance": {
@@ -236517,10 +236677,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289752",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289752"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289752",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289709"
     }
   },
   {
@@ -236528,7 +236690,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-26",
     "category": "Sports",
     "title": {
-      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने राष्ट्रमंडल खेल 2026 में स्वर्ण पदक जीतने पर भारोत्तोलक मीराबाई चानू को बधाई दी",
+      "en": "Prime Minister congratulates weightlifter Mirabai Chanu on winning Gold at Commonwealth Games 2026",
       "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने राष्ट्रमंडल खेल 2026 में स्वर्ण पदक जीतने पर भारोत्तोलक मीराबाई चानू को बधाई दी"
     },
     "summary": {
@@ -236543,10 +236705,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289751",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289751"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289751",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289707"
     }
   },
   {
@@ -236554,11 +236718,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-26",
     "category": "Sports",
     "title": {
-      "en": "भारतीय भारोत्तोलक ऋषिकांता सिंह चानंबम के रजत पदक जीतने पर प्रधानमंत्री ने गर्व व्यक्त किया",
+      "en": "Prime Minister expresses pride in Indian lifter Rishikanta Singh Chanambam for winning Silver Medal",
       "hi": "भारतीय भारोत्तोलक ऋषिकांता सिंह चानंबम के रजत पदक जीतने पर प्रधानमंत्री ने गर्व व्यक्त किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: PM Modi stated that his determination and outstanding performance have brought immense joy to the nation.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज भारतीय भारोत्तोलक ऋषिकांता सिंह चानंबम के रजत पदक जीतने और अपना सर्वश्रेष्ठ व्यक्तिगत प्रदर्शन करने पर गर्व व्यक्त किया।"
     },
     "relevance": {
@@ -236569,10 +236733,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289732",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289732"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289732",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289698"
     }
   },
   {
@@ -236581,7 +236747,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Government Schemes",
     "title": {
       "en": "Ministry of Corporate Affairs’ ‘Corporate Mitra Scheme’ Awareness Webinar Successfully Organized by IICA Shillong for the youth and enterprises of Arunachal Pradesh",
-      "hi": "Ministry of Corporate Affairs’ ‘Corporate Mitra Scheme’ Awareness Webinar Successfully Organized by IICA Shillong for the youth and enterprises of Arunachal Pradesh"
+      "hi": "आईआईसीए-शिलॉन्ग ने अरुणाचल प्रदेश के युवाओं और उद्यमों के लिए कारपोरेट कार्य मंत्रालय की 'कारपोरेट मित्र योजना' पर जागरूकता वेबिनार का सफलतापूर्वक आयोजन किया"
     },
     "summary": {
       "en": "Official source excerpt: The Indian Institute of Corporate Affairs (IICA), Shillong, under the Ministry of Corporate Affairs, successfully organised a webinar on recently, for awareness and sensitization of…",
@@ -236595,10 +236761,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289729",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289729"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289729",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289758"
     }
   },
   {
@@ -236607,11 +236775,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister Shri Narendra Modi lauds the commendable work of the Participants of the Viksit Vibrant Village Programme 2026",
-      "hi": "Prime Minister Shri Narendra Modi lauds the commendable work of the Participants of the Viksit Vibrant Village Programme 2026"
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने 'विकसित वाइब्रेंट विलेज प्रोग्राम 2026' के प्रतिभागियों के सराहनीय कार्यों की प्रशंसा की"
     },
     "summary": {
       "en": "Official source excerpt: More than 5,000 MYBharat Volunteers from 245 districts across the country joined the programme virtually.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज ' विकसित वाइब्रेंट विलेज प्रोग्राम 2026 ' के प्रतिभागियों के साथ वर्चुअल तरीके से बातचीत की।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236621,10 +236789,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289726",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289726"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289726",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289765"
     }
   },
   {
@@ -236633,11 +236803,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister shares highlights of his address in the 136th Episode of ‘Mann Ki Baat’",
-      "hi": "Prime Minister shares highlights of his address in the 136th Episode of ‘Mann Ki Baat’"
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने ‘मन की बात’ की 136वीं कड़ी के संबोधन की मुख्य बातें साझा कीं"
     },
     "summary": {
       "en": "Official source excerpt: Salute to all those who protect our nation and make it even stronger!",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने ‘मन की बात’ कार्यक्रम के 136वीं कड़ी के अपने संबोधन की मुख्य बातें साझा की हैं।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236647,10 +236817,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289709",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289709"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289709",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289752"
     }
   },
   {
@@ -236659,11 +236831,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister congratulates weightlifter Mirabai Chanu on winning Gold at Commonwealth Games 2026",
-      "hi": "Prime Minister congratulates weightlifter Mirabai Chanu on winning Gold at Commonwealth Games 2026"
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने राष्ट्रमंडल खेल 2026 में स्वर्ण पदक जीतने पर भारोत्तोलक मीराबाई चानू को बधाई दी"
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने राष्ट्रमंडल खेल 2026 में भारोत्तोलक मीराबाई चानू को 48-किलोग्राम वर्ग में स्वर्ण पदक जीतने पर बधाई दी है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236673,10 +236845,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289707",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289707"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289707",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289751"
     }
   },
   {
@@ -236684,7 +236858,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-26",
     "category": "National",
     "title": {
-      "en": "प्रधानमंत्री श्री नरेंद्र मोदी ने विकसित वाइब्रेंट विलेज प्रोग्राम 2026 के प्रतिभागियों से बातचीत की",
+      "en": "Prime Minister Shri Narendra Modi Interacts with Participants of Viksit Vibrant Village Programme 2026",
       "hi": "प्रधानमंत्री श्री नरेंद्र मोदी ने विकसित वाइब्रेंट विलेज प्रोग्राम 2026 के प्रतिभागियों से बातचीत की"
     },
     "summary": {
@@ -236699,10 +236873,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289706",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289706"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289706",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289664"
     }
   },
   {
@@ -236711,11 +236887,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "Sports",
     "title": {
       "en": "Prime Minister expresses pride in Indian lifter Rishikanta Singh Chanambam for winning Silver Medal",
-      "hi": "Prime Minister expresses pride in Indian lifter Rishikanta Singh Chanambam for winning Silver Medal"
+      "hi": "भारतीय भारोत्तोलक ऋषिकांता सिंह चानंबम के रजत पदक जीतने पर प्रधानमंत्री ने गर्व व्यक्त किया"
     },
     "summary": {
       "en": "Official source excerpt: PM Modi stated that his determination and outstanding performance have brought immense joy to the nation.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज भारतीय भारोत्तोलक ऋषिकांता सिंह चानंबम के रजत पदक जीतने और अपना सर्वश्रेष्ठ व्यक्तिगत प्रदर्शन करने पर गर्व व्यक्त किया।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -236725,10 +236901,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289698",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289698"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289698",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289732"
     }
   },
   {
@@ -236736,11 +236914,11 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "date": "2026-07-26",
     "category": "National",
     "title": {
-      "en": "विकसित वाइब्रेंट विलेज प्रोग्राम 2026 के दौरान प्रधानमंत्री के संबोधन का मूल पाठ",
+      "en": "English rendering of PM’s address during Viksit Vibrant Village Programme 2026",
       "hi": "विकसित वाइब्रेंट विलेज प्रोग्राम 2026 के दौरान प्रधानमंत्री के संबोधन का मूल पाठ"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Union Cabinet colleague Mansukh Mandaviya ji, Minister Raksha Khadse ji, and youth companions from across the nation have joined us.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -236751,10 +236929,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289673",
     "automatic": true,
     "languages": [
+      "en",
       "hi"
     ],
     "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289673"
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289673",
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289672"
     }
   },
   {
@@ -236763,7 +236943,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "English rendering of PM’s address during Viksit Vibrant Village Programme 2026",
-      "hi": "English rendering of PM’s address during Viksit Vibrant Village Programme 2026"
+      "hi": "विकसित वाइब्रेंट विलेज प्रोग्राम 2026 के दौरान प्रधानमंत्री के संबोधन का मूल पाठ"
     },
     "summary": {
       "en": "Official source excerpt: Union Cabinet colleague Mansukh Mandaviya ji, Minister Raksha Khadse ji, and youth companions from across the nation have joined us.",
@@ -236777,10 +236957,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289672",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289672"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289672",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289673"
     }
   },
   {
@@ -236817,7 +236999,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "category": "National",
     "title": {
       "en": "Prime Minister Shri Narendra Modi Interacts with Participants of Viksit Vibrant Village Programme 2026",
-      "hi": "Prime Minister Shri Narendra Modi Interacts with Participants of Viksit Vibrant Village Programme 2026"
+      "hi": "प्रधानमंत्री श्री नरेंद्र मोदी ने विकसित वाइब्रेंट विलेज प्रोग्राम 2026 के प्रतिभागियों से बातचीत की"
     },
     "summary": {
       "en": "Read the original official release for details.",
@@ -236831,10 +237013,12 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289664",
     "automatic": true,
     "languages": [
-      "en"
+      "en",
+      "hi"
     ],
     "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289664"
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289664",
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2289706"
     }
   },
   {
@@ -238559,7 +238743,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: भारतीय रेलवे ( आईआर ) एसी क्लास में यात्रा करने वाले यात्रियों को हर यात्रा में स्वच्छ और स्वास्थ्यकर बिस्तर उपलब्ध कराता है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -238613,7 +238797,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: The Scheme was announced in the Union Budget of FY 2026–27.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इस योजना की घोषणा वित्त वर्ष 2026-27 के केंद्रीय बजट में की गई थी।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -238751,7 +238935,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: The Scheme was announced in the Union Budget of FY 2026–27.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इस योजना की घोषणा वित्त वर्ष 2026-27 के केंद्रीय बजट में की गई थी।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -239051,7 +239235,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Prime Minister Shri Narendra Modi today urged Sonam Ji to maintain his daily routine according to the advice of doctors and to regain his previous…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज सोनम जी से आग्रह किया कि वे डॉक्टरों की सलाह के अनुसार अपनी दिनचर्या का पालन करें और जल्द-से-जल्द…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -239079,7 +239263,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने कल रात वीडियो संदेश जारी कर कहा कि प्रश्नपत्र लीक रोकने के लिए कल की कैबिनेट बैठक में और कड़े…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -239135,7 +239319,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Prime Minister Shri Narendra Modi today urged Sonam Ji to maintain his daily routine according to the advice of doctors and to regain his previous…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज सोनम जी से आग्रह किया कि वे डॉक्टरों की सलाह के अनुसार अपनी दिनचर्या का पालन करें और जल्द-से-जल्द…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -239163,7 +239347,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने कल रात वीडियो संदेश जारी कर कहा कि प्रश्नपत्र लीक रोकने के लिए कल की कैबिनेट बैठक में और कड़े…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -247506,7 +247690,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "विकसित भारत 2047 के लिए विकसित कृषि और समृद्ध किसान का संकल्प, ICAR के 98वें स्थापना दिवस पर केंद्रीय कृषि मंत्री श्री शिवराज सिंह चौहान का स्पष्ट विज़न"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The 98 th Foundation Day of the Indian Council of Agricultural Research was celebrated today at the Bharat Ratna C.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: भारतीय कृषि अनुसंधान परिषद (ICAR) का 98वां स्थापना दिवस आज नई दिल्ली के भारत रत्न सी."
     },
     "relevance": {
@@ -247642,7 +247826,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री ने कच्छी नववर्ष के अवसर पर शुभकामनाएँ दीं"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi, today, extended greetings to all Kutchi brothers and sisters living across the nation and the world on the occasion…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: श्री मोदी ने कहा कि जैसे विशाल समुद्र में मछलियाँ फलती-फूलती हैं, वैसे ही कच्छ पूरी दुनिया में बसा हुआ है।"
     },
     "relevance": {
@@ -247696,7 +247880,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री ने कच्छी नववर्ष के अवसर पर शुभकामनाएँ दीं"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi, today, extended greetings to all Kutchi brothers and sisters living across the nation and the world on the occasion…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: श्री मोदी ने कहा कि जैसे विशाल समुद्र में मछलियाँ फलती-फूलती हैं, वैसे ही कच्छ पूरी दुनिया में बसा हुआ है।"
     },
     "relevance": {
@@ -247972,7 +248156,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "विकसित भारत 2047 के लिए विकसित कृषि और समृद्ध किसान का संकल्प, ICAR के 98वें स्थापना दिवस पर केंद्रीय कृषि मंत्री श्री शिवराज सिंह चौहान का स्पष्ट विज़न"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The 98 th Foundation Day of the Indian Council of Agricultural Research was celebrated today at the Bharat Ratna C.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: भारतीय कृषि अनुसंधान परिषद (ICAR) का 98वां स्थापना दिवस आज नई दिल्ली के भारत रत्न सी."
     },
     "relevance": {
@@ -270378,7 +270562,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "नई दिल्ली में रिपब्लिक समिट 2026 में प्रधानमंत्री के संबोधन का मूल पाठ"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Swar Sadhana, Manokamana, Aradhana - after such an auspicious beginning, it would have been wonderful if your program had continued.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -270406,7 +270590,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "नई दिल्ली में रिपब्लिक समिट 2026 में प्रधानमंत्री के संबोधन का मूल पाठ"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Swar Sadhana, Manokamana, Aradhana - after such an auspicious beginning, it would have been wonderful if your program had continued.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -270490,7 +270674,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "7TH EDITION OF THE MARSHAL OF THE AIR FORCE ARJAN SINGH MEMORIAL HOCKEY TOURNAMENT-2026"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Air Force Sports Control Board (AFSCB) has been organizing the tournament since 2018.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -288461,7 +288645,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय जल शक्ति मंत्री श्री सी.आर. पाटिल, जल शक्ति राज्य मंत्री डॉ. राज भूषण चौधरी और जल शक्ति मंत्रालय में जल संसाधन, नदी विकास और…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -288573,7 +288757,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय जल शक्ति मंत्री श्री सी.आर. पाटिल, जल शक्ति राज्य मंत्री डॉ. राज भूषण चौधरी और जल शक्ति मंत्रालय में जल संसाधन, नदी विकास और…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -288601,7 +288785,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी ने आज धरती आबा भगवान बिरसा मुंडा जी को उनकी शहादत के दिन श्रद्धांजलि अर्पित की।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -288739,7 +288923,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्‍द्र मोदी ने आज धरती आबा भगवान बिरसा मुंडा जी को उनकी शहादत के दिन श्रद्धांजलि अर्पित की।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -295057,7 +295241,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इससे पहले , उन्होंने नौसेना मुख्यालय , नई दिल्ली में नौसेना स्टाफ के उप प्रमुख के रूप में कार्य किया।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -295083,7 +295267,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने देशवासियों को 31 मई को सुबह 11 बजे प्रसारित होने वाले 'मन की बात' के आगामी एपिसोड को सुनने के…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -299037,7 +299221,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: जबलपुर आउटर रिंग रोड परियोजना, जिसकी लागत 3,540 करोड़ रुपये है, का उद्देश्य शहर से बाहर यातायात को डायवर्ट करके भीड़भाड़ को कम करना है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -299751,7 +299935,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Union Minister for Environment, Forest and Climate Change, Shri Bhupender Yadav, today held a comprehensive review meeting with the Chief Minister of NCT Delhi, Smt.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: राष्ट्रीय राजधानी में वायु गुणवत्ता सुधार के उद्देश्य से चल रहे उपायों की प्रगति का बैठक में आकलन किया गया।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -299999,7 +300183,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Union Minister for Environment, Forest and Climate Change, Shri Bhupender Yadav, today held a comprehensive review meeting with the Chief Minister of NCT Delhi, Smt.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: राष्ट्रीय राजधानी में वायु गुणवत्ता सुधार के उद्देश्य से चल रहे उपायों की प्रगति का बैठक में आकलन किया गया।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -310568,7 +310752,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "गाजियाबाद स्थित राष्ट्रीय परीक्षण गृह (एनआर) अत्याधुनिक जूता परीक्षण प्रयोगशाला का शुभारंभ किया जिससे भारत के विनिर्माण और गुणवत्ता अवसंरचना को मजबूती मिलेगी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The National Test House (NTH), Northern Region, Ghaziabad, under the Department of Consumer Affairs, Government of India, has established a state-of-the-art Shoe Testing Laboratory, significantly…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत सरकार के उपभोक्ता मामलों के विभाग के अंतर्गत गाजियाबाद स्थित राष्ट्रीय परीक्षण केंद्र (एनटीएच), उत्तरी क्षेत्र ने एक अत्याधुनिक जूता परीक्षण प्रयोगशाला स्थापित की…"
     },
     "relevance": {
@@ -310624,7 +310808,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "गाजियाबाद स्थित राष्ट्रीय परीक्षण गृह (एनआर) अत्याधुनिक जूता परीक्षण प्रयोगशाला का शुभारंभ किया जिससे भारत के विनिर्माण और गुणवत्ता अवसंरचना को मजबूती मिलेगी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The National Test House (NTH), Northern Region, Ghaziabad, under the Department of Consumer Affairs, Government of India, has established a state-of-the-art Shoe Testing Laboratory, significantly…",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: भारत सरकार के उपभोक्ता मामलों के विभाग के अंतर्गत गाजियाबाद स्थित राष्ट्रीय परीक्षण केंद्र (एनटीएच), उत्तरी क्षेत्र ने एक अत्याधुनिक जूता परीक्षण प्रयोगशाला स्थापित की…"
     },
     "relevance": {
@@ -310652,7 +310836,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "भारत के प्रधानमंत्री की नीदरलैंड यात्रा पर भारत-नीदरलैंड संयुक्त वक्तव्य"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: At the invitation of the Prime Minister of the Netherlands, Mr.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: नीदरलैंड के प्रधानमंत्री श्री रॉब जेटेन के निमंत्रण पर , प्रधानमंत्री श्री नरेन्द्र मोदी ने 16-17 मई 2026 को नीदरलैंड की आधिकारिक यात्रा की।"
     },
     "relevance": {
@@ -310764,7 +310948,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "भारत के प्रधानमंत्री की नीदरलैंड यात्रा पर भारत-नीदरलैंड संयुक्त वक्तव्य"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: At the invitation of the Prime Minister of the Netherlands, Mr.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: नीदरलैंड के प्रधानमंत्री श्री रॉब जेटेन के निमंत्रण पर , प्रधानमंत्री श्री नरेन्द्र मोदी ने 16-17 मई 2026 को नीदरलैंड की आधिकारिक यात्रा की।"
     },
     "relevance": {
@@ -329028,7 +329212,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "LOK SABHA SPEAKER CALLS FOR COLLECTIVE ACTION FOR SUSTAINABLE CONSERVATION; EMPHASISES COMMUNITY PARTICIPATION AND INDIGENOUS KNOWLEDGE SYSTEMS"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: He emphasized that empowering local communities and respecting traditional knowledge systems are essential for long-term environmental sustainability and national progress.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -329138,7 +329322,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री ने जूते उद्योग में तकनीकी वस्त्रों के एकीकरण पर प्रकाश डालने वाला एक लेख साझा किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Shri Narendra Modi today shared an article by Union Minister Shri Giriraj Singh, highlighting the role and integration of technical textiles within the…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -329278,7 +329462,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री ने जूते उद्योग में तकनीकी वस्त्रों के एकीकरण पर प्रकाश डालने वाला एक लेख साझा किया"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Prime Minister Shri Narendra Modi today shared an article by Union Minister Shri Giriraj Singh, highlighting the role and integration of technical textiles within the…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -338347,7 +338531,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने संस्कृत में सुभाषितम् साझा करते हुए इस बात पर बल दिया कि राष्ट्र की सेवा ही 'विकसित भारत' का आधार…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -338431,7 +338615,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने संस्कृत में सुभाषितम् साझा करते हुए इस बात पर बल दिया कि राष्ट्र की सेवा ही 'विकसित भारत' का आधार…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -356587,7 +356771,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Hon’ble Union Minister of Communications and Development of North Eastern Region, Shri Jyotiraditya M.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: माननीय केंद्रीय संचार और पूर्वोत्तर क्षेत्र विकास मंत्री श्री ज्योतिरादित्य एम ."
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -356917,7 +357101,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Hon’ble Union Minister of Communications and Development of North Eastern Region, Shri Jyotiraditya M.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: माननीय केंद्रीय संचार और पूर्वोत्तर क्षेत्र विकास मंत्री श्री ज्योतिरादित्य एम ."
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -358353,7 +358537,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: The scheme operates through multiple components across different educational stages.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: यह योजना विभिन्न शैक्षिक चरणों में कई घटकों के माध्यम से संचालित होती है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -359731,7 +359915,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: The scheme operates through multiple components across different educational stages.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: यह योजना विभिन्न शैक्षिक चरणों में कई घटकों के माध्यम से संचालित होती है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -367414,7 +367598,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Governor of Maharashtra meets Prime Minister"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Governor of Maharashtra, Shri Jishnu Dev Varma met Prime Minister, Shri Narendra Modi in New Delhi today.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -376578,7 +376762,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "दीर्घावधि कृषक पूंजी सहकार योजना"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: National Cooperative Development Corporation a statutory organization working under administrative control of Ministry of Cooperation launched ‘ Dirghavadhi Krishak Punji Sahakar Yojana’ to ensure increased…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -376632,7 +376816,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "दीर्घावधि कृषक पूंजी सहकार योजना"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: National Cooperative Development Corporation a statutory organization working under administrative control of Ministry of Cooperation launched ‘ Dirghavadhi Krishak Punji Sahakar Yojana’ to ensure increased…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -376826,7 +377010,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Pradhan Mantri Matsya Sampada Yojana"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The State-wise details of fish production during the FY 2023-24 are furnished at Annexure-I.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -382933,7 +383117,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: सभी श्रेणियों के यात्रियों की सेवाओं के किराए से संबंधित जानकारी सार्वजनिक क्षेत्र में व्यापक रूप से प्रकाशित उपलब्ध है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -383377,7 +383561,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: इस कार्यक्रम का औपचारिक उद्घाटन भारत की माननीय राष्ट्रपति, श्रीमती द्रौपदी मुर्मू करेंगी।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -384035,7 +384219,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: A Tripartite Memorandum of Understanding (MoU) was signed on 6 March 2026 at Jawaharlal Nehru University (JNU), New Delhi, among the Central Council for Research…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय आयुर्वेद विज्ञान अनुसंधान परिषद (सीसीआरएएस) - केंद्रीय आयुर्वेद अनुसंधान संस्थान (सीएआरआई), नई दिल्ली, जवाहरलाल नेहरू विश्वविद्यालय (जेएनयू) और ए एंड यू तिब्बिया कॉलेज एंड…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -384119,7 +384303,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: A Tripartite Memorandum of Understanding (MoU) was signed on 6 March 2026 at Jawaharlal Nehru University (JNU), New Delhi, among the Central Council for Research…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय आयुर्वेद विज्ञान अनुसंधान परिषद (सीसीआरएएस) - केंद्रीय आयुर्वेद अनुसंधान संस्थान (सीएआरआई), नई दिल्ली, जवाहरलाल नेहरू विश्वविद्यालय (जेएनयू) और ए एंड यू तिब्बिया कॉलेज एंड…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -387453,7 +387637,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Delhi Chief Minister Rekha Gupta ji, Delhi’s Lieutenant Governor Vinay Saxena ji, my colleagues in the Union Cabinet Manohar Lal ji, Harsh Malhotra ji, Tokhan…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: दिल्ली मुख्यमंत्री रेखा गुप्ता जी, दिल्ली के लेफ्टिनेंट गर्वनर विनय सक्सेना जी, केंद्रीय मंत्रिमंडल में मेरे सहयोगी मनोहर लाल जी, हर्ष मल्होत्रा जी, तोखन साहू…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -387481,7 +387665,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Delhi Chief Minister Rekha Gupta ji, Delhi’s Lieutenant Governor Vinay Saxena ji, my colleagues in the Union Cabinet Manohar Lal ji, Harsh Malhotra ji, Tokhan…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: दिल्ली मुख्यमंत्री रेखा गुप्ता जी, दिल्ली के लेफ्टिनेंट गर्वनर विनय सक्सेना जी, केंद्रीय मंत्रिमंडल में मेरे सहयोगी मनोहर लाल जी, हर्ष मल्होत्रा जी, तोखन साहू…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -388123,7 +388307,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: हाल के वर्षों में , भारत ने स्वास्थ्य सेवा की सामर्थ्य और पहुंच बढ़ाने के लिए निरंतर नीतिगत उपाय किए हैं।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -390409,7 +390593,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: The MY Bharat Budget Quest 2026 Organised by Mera Yuva Bharat, Ministry Of Youth Affairs and Sports , has witnessed an overwhelming response from youth…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: युवा कार्यक्रम एवं खेल मंत्रालय के तहत मेरा युवा भारत द्वारा आयोजित ' एमवाई भारत बजट क्वेस्ट 2026' को देश भर के युवाओं से जबरदस्त…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -390493,7 +390677,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: The MY Bharat Budget Quest 2026 Organised by Mera Yuva Bharat, Ministry Of Youth Affairs and Sports , has witnessed an overwhelming response from youth…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: युवा कार्यक्रम एवं खेल मंत्रालय के तहत मेरा युवा भारत द्वारा आयोजित ' एमवाई भारत बजट क्वेस्ट 2026' को देश भर के युवाओं से जबरदस्त…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -395708,7 +395892,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "The Chief Minister of Manipur, along with Deputy Chief Ministers meets the Prime Minister"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Chief Minister of Manipur, Shri Yumnam Khemchand Singh, along with Deputy Chief Ministers Smt.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -395734,7 +395918,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Vice-President of India Shri C. P. Radhakrishnan to Visit Jammu & Kashmir on 25-26 February, 2026"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Radhakrishnan, will undertake his maiden visit to Jammu & Kashmir on 25-26 February, 2026.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -401064,7 +401248,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "NITI Aayog launches sixth edition of “Trade Watch Quarterly”"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: It was released in the distinguished presence of the Member, NITI Aayog, Shri Arvind Virmani and other senior officials.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -402702,7 +402886,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Release of the new series of GDP, CPI and IIP is scheduled for 27th February 2026, 12th February 2026 and May 2026"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The proposed new base year for the GDP and IIP is 2022-23, and for CPI the proposed base year is 2024.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -405718,7 +405902,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "INSPECTION OF SCHEMES UNDER JAL JEEVAN MISSION"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The CNOs inspected 163 schemes in 155 districts across the country.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -406264,7 +406448,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "e-Courts Mission Mode Project is being implemented in three phases for strengthening use of Information and Communication Technology (ICT) in judicial system"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Phase I (2011 – 2015) was primarily focused on basic computerization and internal connectivity in courts.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -417402,7 +417586,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री ने राष्ट्रीय मतदाता दिवस पर नागरिकों को बधाई दी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Prime Minister, Narendra Modi, today extended greetings to citizens on the occasion of National Voters’ Day.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -417458,7 +417642,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री ने हिमाचल प्रदेश के लोगों को उनके राज्य स्थापना दिवस पर शुभकामनाएं दीं"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Prime Minister, Narendra Modi today conveyed warm greetings to the people of Himachal Pradesh on the their Statehood Day.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज हिमाचल प्रदेश के लोगों को उनके राज्य स्थापना दिवस पर हार्दिक शुभकामनाएँ दीं।"
     },
     "relevance": {
@@ -417486,7 +417670,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री ने राष्ट्रीय मतदाता दिवस पर नागरिकों को बधाई दी"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Prime Minister, Narendra Modi, today extended greetings to citizens on the occasion of National Voters’ Day.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -417514,7 +417698,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "प्रधानमंत्री ने हिमाचल प्रदेश के लोगों को उनके राज्य स्थापना दिवस पर शुभकामनाएं दीं"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The Prime Minister, Narendra Modi today conveyed warm greetings to the people of Himachal Pradesh on the their Statehood Day.",
       "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज हिमाचल प्रदेश के लोगों को उनके राज्य स्थापना दिवस पर हार्दिक शुभकामनाएँ दीं।"
     },
     "relevance": {
@@ -422669,7 +422853,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: कॉरिडोर में ऊपरी विद्युतीकरण मस्तूल (ओएचई) के स्थापना कार्य के साथ मुंबई–अहमदाबाद बुलेट ट्रेन परियोजना में लगातार प्रगति देखी जा रही है।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -423635,7 +423819,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Governor of West Bengal Shri CV Ananda Bose ji, my colleague in the Union Cabinet Shri Sarbananda Sonowal ji, Sukanta Majumdar ji, Shantanu Thakur ji…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: पश्चिम बंगाल के राज्यपाल सीवी आनंद बोस जी, केंद्रीय मंत्रिमंडल के मेरे सहयोगी सर्बानंद सोनोवाल जी, सुकांता मजूमदार जी, शांतनु ठाकुर जी, संसद में मेरे…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -423663,7 +423847,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Governor of West Bengal Shri CV Ananda Bose ji, my colleague in the Union Cabinet Shri Sarbananda Sonowal ji, Sukanta Majumdar ji, Shantanu Thakur ji…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: पश्चिम बंगाल के राज्यपाल सीवी आनंद बोस जी, केंद्रीय मंत्रिमंडल के मेरे सहयोगी सर्बानंद सोनोवाल जी, सुकांता मजूमदार जी, शांतनु ठाकुर जी, संसद में मेरे…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -433515,7 +433699,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: उन्होंने इसे ऊर्जा सुरक्षा और आत्मनिर्भरता की दिशा में एक निर्णायक कदम बताया।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -433571,7 +433755,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: उन्होंने इसे ऊर्जा सुरक्षा और आत्मनिर्भरता की दिशा में एक निर्णायक कदम बताया।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -433679,7 +433863,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय कृषि और किसान कल्याण व ग्रामीण विकास मंत्री श्री शिवराज सिंह चौहान ने सोमवार को तमिलनाडु के इरोड में कहा कि ‘ विकसित भारत…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -433761,7 +433945,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: केंद्रीय कृषि और किसान कल्याण व ग्रामीण विकास मंत्री श्री शिवराज सिंह चौहान ने सोमवार को तमिलनाडु के इरोड में कहा कि ‘ विकसित भारत…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -437227,7 +437411,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Over the past decade, NLDSL has been engaged in the development and operation of digital public infrastructure platforms aimed at facilitating data exchange across logistics…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: राष्ट्रीय औद्योगिक गलियारा विकास निगम (एनआईसीडीसी) के अध्यक्ष और मुख्य कार्यकारी अधिकारी एवं प्रबंध निदेशक , श्री रजत कुमार सैनी ने एनएलडीएसएल के स्थापना दिवस…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -437337,7 +437521,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: विभिन्न दूरसंचार सेवा प्रदाताओं के लिए पीक वीएलआर की तिथियां अलग-अलग सेवा क्षेत्रों में अलग-अलग हैं।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -437391,7 +437575,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: विभिन्न दूरसंचार सेवा प्रदाताओं के लिए पीक वीएलआर की तिथियां अलग-अलग सेवा क्षेत्रों में अलग-अलग हैं।"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -437551,7 +437735,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     },
     "summary": {
       "en": "Official source excerpt: Over the past decade, NLDSL has been engaged in the development and operation of digital public infrastructure platforms aimed at facilitating data exchange across logistics…",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+      "hi": "मूल सरकारी विज्ञप्ति का अंश: राष्ट्रीय औद्योगिक गलियारा विकास निगम (एनआईसीडीसी) के अध्यक्ष और मुख्य कार्यकारी अधिकारी एवं प्रबंध निदेशक , श्री रजत कुमार सैनी ने एनएलडीएसएल के स्थापना दिवस…"
     },
     "relevance": {
       "en": "Official historical headline; rule-based topic classification.",
@@ -441044,7 +441228,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "The National Frequency Allocation Plan 2025 (NFAP-2025) released by DoT to take effect from 30 December 2025, aligning India with global spectrum standards"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: NFAP-2025 will come into effect from 30 December 2025 .",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -441070,7 +441254,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "NCC Republic Day Camp 2026 Commences with Sarv Dharm Pooja"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: The National Cadet Corps (NCC) Republic Day Camp (RDC) 2026 commenced on December 30, 2025, at the Cariappa Parade Ground, Delhi Cantt, with the “Sarv…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
