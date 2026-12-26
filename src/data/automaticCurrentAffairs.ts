@@ -2,6 +2,708 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355563",
+    "date": "2026-12-26",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "भारत की राष्ट्रपति ने आज विज्ञान भवन में प्रधानमंत्री राष्ट्रीय बाल पुरस्कार (पीएमआरबीपी) 2026 प्रदान किए",
+      "hi": "भारत की राष्ट्रपति ने आज विज्ञान भवन में प्रधानमंत्री राष्ट्रीय बाल पुरस्कार (पीएमआरबीपी) 2026 प्रदान किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355563",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355563"
+    }
+  },
+  {
+    "id": "pib-2355560",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "वीर बाल दिवस 2026: चारों साहिबजादों का बलिदान पीढ़ियों तक प्रेरणा देता रहेगा – रक्षा मंत्री श्री राजनाथ सिंह का वक्तव्य",
+      "hi": "वीर बाल दिवस 2026: चारों साहिबजादों का बलिदान पीढ़ियों तक प्रेरणा देता रहेगा – रक्षा मंत्री श्री राजनाथ सिंह का वक्तव्य"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355560",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355560"
+    }
+  },
+  {
+    "id": "pib-2355559",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "पंचायती राज मंत्रालय और मत्स्य पालन विभाग ने मिलकर भारत की उस सफलता का उत्सव मनाया, जिसके तहत लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकाला गया है",
+      "hi": "पंचायती राज मंत्रालय और मत्स्य पालन विभाग ने मिलकर भारत की उस सफलता का उत्सव मनाया, जिसके तहत लगभग 50 करोड़ नागरिकों को गरीबी से बाहर निकाला गया है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355559",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355559"
+    }
+  },
+  {
+    "id": "pib-2355557",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "उपराष्ट्रपति ने कर्नाटक में नेहरू मेमोरियल कॉलेज के स्वर्ण जयंती समारोह में शिक्षण संस्थानों से विद्यार्थियों को एआई एवं तकनीक के क्षेत्र में उभरते अवसरों के लिए तैयार करने का आह्वान किया",
+      "hi": "उपराष्ट्रपति ने कर्नाटक में नेहरू मेमोरियल कॉलेज के स्वर्ण जयंती समारोह में शिक्षण संस्थानों से विद्यार्थियों को एआई एवं तकनीक के क्षेत्र में उभरते अवसरों के लिए तैयार करने का आह्वान किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355557",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355557"
+    }
+  },
+  {
+    "id": "pib-2355556",
+    "date": "2026-12-26",
+    "category": "Government Schemes",
+    "title": {
+      "en": "सामाजिक न्याय एवं अधिकारिता मंत्रालय ने एनएसएफडीसी शिक्षा ऋण योजना से अनुसूचित जाति के विद्यार्थियों का शैक्षिक सशक्तिकरण किया",
+      "hi": "सामाजिक न्याय एवं अधिकारिता मंत्रालय ने एनएसएफडीसी शिक्षा ऋण योजना से अनुसूचित जाति के विद्यार्थियों का शैक्षिक सशक्तिकरण किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355556",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355556"
+    }
+  },
+  {
+    "id": "pib-2355539",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "पेसा (PESA) के 30 वर्ष",
+      "hi": "पेसा (PESA) के 30 वर्ष"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355539",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355539"
+    }
+  },
+  {
+    "id": "pib-2355537",
+    "date": "2026-12-26",
+    "category": "Sports",
+    "title": {
+      "en": "Ministry of Youth Affairs & Sports organises Uttarakhand MY Bharat Youth Volunteers Convention in Dehradun",
+      "hi": "Ministry of Youth Affairs & Sports organises Uttarakhand MY Bharat Youth Volunteers Convention in Dehradun"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355537",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355537"
+    }
+  },
+  {
+    "id": "pib-2355532",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "गुजरात की गांधीनगर तहसील देश की पहली ऐसी तहसील बनी, जिसके शत-प्रतिशत गाँव पाइप्ड नेचुरल गैस (PNG) नेटवर्क से जुड़ गए हैं",
+      "hi": "गुजरात की गांधीनगर तहसील देश की पहली ऐसी तहसील बनी, जिसके शत-प्रतिशत गाँव पाइप्ड नेचुरल गैस (PNG) नेटवर्क से जुड़ गए हैं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355532",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355532"
+    }
+  },
+  {
+    "id": "pib-2355531",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Gandhinagar Tehsil in Gujarat becomes the first tehsil in the country to have 100% of its villages connected to a Piped Natural Gas (PNG) network",
+      "hi": "Gandhinagar Tehsil in Gujarat becomes the first tehsil in the country to have 100% of its villages connected to a Piped Natural Gas (PNG) network"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355531",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355531"
+    }
+  },
+  {
+    "id": "pib-2355530",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "MoSJE Strengthens Partnership with Spiritual Organisations under Nasha Mukt Bharat Abhiyaan",
+      "hi": "MoSJE Strengthens Partnership with Spiritual Organisations under Nasha Mukt Bharat Abhiyaan"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355530",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355530"
+    }
+  },
+  {
+    "id": "pib-2355529",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "केन्द्रीय मंत्री डॉ. जितेन्द्र सिंह ने कहा, एसपीओ के मानदेय में बढ़ोतरी जम्मू-कश्मीर के प्रति प्रधानमंत्री श्री नरेन्द्र मोदी की निरंतर संवेदनशीलता को दर्शाती है",
+      "hi": "केन्द्रीय मंत्री डॉ. जितेन्द्र सिंह ने कहा, एसपीओ के मानदेय में बढ़ोतरी जम्मू-कश्मीर के प्रति प्रधानमंत्री श्री नरेन्द्र मोदी की निरंतर संवेदनशीलता को दर्शाती है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355529",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355529"
+    }
+  },
+  {
+    "id": "pib-2355527",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Panchayati Raj & Department of Fisheries Jointly Celebrate India’s success in lifting nearly 50 Crore Citizens out of Poverty",
+      "hi": "Ministry of Panchayati Raj & Department of Fisheries Jointly Celebrate India’s success in lifting nearly 50 Crore Citizens out of Poverty"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355527",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355527"
+    }
+  },
+  {
+    "id": "pib-2355522",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "भारत के सभ्यतागत मूलभावना और धर्म को कभी मिटाया नहीं जा सकता : उपराष्ट्रपति",
+      "hi": "भारत के सभ्यतागत मूलभावना और धर्म को कभी मिटाया नहीं जा सकता : उपराष्ट्रपति"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355522",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355522"
+    }
+  },
+  {
+    "id": "pib-2355519",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Year End Review 2026",
+      "hi": "Year End Review 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355519",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355519"
+    }
+  },
+  {
+    "id": "pib-2355505",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "भारत ने ऊर्जा सुरक्षा को मजबूत किया, घरेलू खोज का विस्तार किया और स्वच्छ ऊर्जा की ओर बदलाव में तेजी लाया: पेट्रोलियम और प्राकृतिक गैस मंत्रालय की वर्षांत समीक्षा 2026",
+      "hi": "भारत ने ऊर्जा सुरक्षा को मजबूत किया, घरेलू खोज का विस्तार किया और स्वच्छ ऊर्जा की ओर बदलाव में तेजी लाया: पेट्रोलियम और प्राकृतिक गैस मंत्रालय की वर्षांत समीक्षा 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355505",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355505"
+    }
+  },
+  {
+    "id": "pib-2355502",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "VEER BAL DIWAS 2026: Sacrifice of The Four Sahibzadas Will Continue to Inspire Generations, Says Raksha Mantri Shri Rajnath Singh",
+      "hi": "VEER BAL DIWAS 2026: Sacrifice of The Four Sahibzadas Will Continue to Inspire Generations, Says Raksha Mantri Shri Rajnath Singh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355502",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355502"
+    }
+  },
+  {
+    "id": "pib-2355498",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Dr. Jitendra Singh says Honorarium Hike for SPOs Reflects PM Modi’s Continued Sensitivity Towards Jammu & Kashmir",
+      "hi": "Union Minister Dr. Jitendra Singh says Honorarium Hike for SPOs Reflects PM Modi’s Continued Sensitivity Towards Jammu & Kashmir"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355498",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355498"
+    }
+  },
+  {
+    "id": "pib-2355497",
+    "date": "2026-12-26",
+    "category": "Government Schemes",
+    "title": {
+      "en": "MoSJE Strengthens Educational Empowerment Of Scheduled Caste Students Through NSFDC Educational Loan Scheme",
+      "hi": "MoSJE Strengthens Educational Empowerment Of Scheduled Caste Students Through NSFDC Educational Loan Scheme"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355497",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355497"
+    }
+  },
+  {
+    "id": "pib-2355485",
+    "date": "2026-12-26",
+    "category": "Education & Science",
+    "title": {
+      "en": "Vice-President calls upon educational institutions to prepare students for emerging opportunities in AI and technology at Nehru Memorial College Golden Jubilee celebrations in Karnataka",
+      "hi": "Vice-President calls upon educational institutions to prepare students for emerging opportunities in AI and technology at Nehru Memorial College Golden Jubilee celebrations in Karnataka"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355485",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355485"
+    }
+  },
+  {
+    "id": "pib-2355484",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "भारत की राष्‍ट्रपति ने प्रधानमंत्री राष्‍ट्रीय बाल पुरस्‍कार प्रदान किए",
+      "hi": "भारत की राष्‍ट्रपति ने प्रधानमंत्री राष्‍ट्रीय बाल पुरस्‍कार प्रदान किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355484",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355484"
+    }
+  },
+  {
+    "id": "pib-2355482",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "PRESIDENT OF INDIA PRESENTS PRADHAN MANTRI RASHTRIYA BAL PURASKAR",
+      "hi": "PRESIDENT OF INDIA PRESENTS PRADHAN MANTRI RASHTRIYA BAL PURASKAR"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355482",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355482"
+    }
+  },
+  {
+    "id": "pib-2355479",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Shri Rajiv Ranjan Singh hosts celebration of Historic Achievement of Uplifting Nearly 50 Crore Citizens Out of Poverty",
+      "hi": "Union Minister Shri Rajiv Ranjan Singh hosts celebration of Historic Achievement of Uplifting Nearly 50 Crore Citizens Out of Poverty"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355479",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355479"
+    }
+  },
+  {
+    "id": "pib-2355472",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "President of India Presents Pradhan Mantri Rashtriya Bal Puraskar (PMRBP) 2026 Today at Vigyan Bhawan",
+      "hi": "President of India Presents Pradhan Mantri Rashtriya Bal Puraskar (PMRBP) 2026 Today at Vigyan Bhawan"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355472",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355472"
+    }
+  },
+  {
+    "id": "pib-2355470",
+    "date": "2026-12-26",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "प्रधानमंत्री राष्ट्रीय बाल पुरस्कार 2026 के पुरस्कार विजेताओं की सूची",
+      "hi": "प्रधानमंत्री राष्ट्रीय बाल पुरस्कार 2026 के पुरस्कार विजेताओं की सूची"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355470",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355470"
+    }
+  },
+  {
+    "id": "pib-2355468",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah addresses Chaturved Yuva Sammelan and ceremony for release of Chaturved scriptures in Gandhinagar, Gujarat",
+      "hi": "Union Home Minister and Minister of Cooperation Shri Amit Shah addresses Chaturved Yuva Sammelan and ceremony for release of Chaturved scriptures in Gandhinagar, Gujarat"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355468",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355468"
+    }
+  },
+  {
+    "id": "pib-2355464",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने आज गुजरात के गांधीनगर में चतुर्वेद युवा सम्मेलन एवं चतुर्वेद ग्रंथों के विमोचन समारोह को संबोधित किया",
+      "hi": "केंद्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने आज गुजरात के गांधीनगर में चतुर्वेद युवा सम्मेलन एवं चतुर्वेद ग्रंथों के विमोचन समारोह को संबोधित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355464",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355464"
+    }
+  },
+  {
+    "id": "pib-2355463",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Vice-President says Bharat’s civilisational ethos and Dharma can never be erased, at 5th Global Tamil Diaspora Conference in Kanniyakumari",
+      "hi": "Vice-President says Bharat’s civilisational ethos and Dharma can never be erased, at 5th Global Tamil Diaspora Conference in Kanniyakumari"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355463",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355463"
+    }
+  },
+  {
     "id": "pib-2355451",
     "date": "2026-12-26",
     "category": "National",
@@ -296,6 +998,162 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-e26317b086a2bdf709a3097f",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister of Women and Child Development, Smt. Annapurna Devi addressing at the national programme on the occasion of Veer Baal Diwas, at Bharat Mandapam, in New Delhi on December 26, 2026.",
+      "hi": "The Union Minister of Women and Child Development, Smt. Annapurna Devi addressing at the national programme on the occasion of Veer Baal Diwas, at Bharat Mandapam, in New Delhi on December 26, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261226224030.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261226224030.JPG"
+    }
+  },
+  {
+    "id": "gallery-a5912596f6f27b4b254c29c5",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister of Petroleum and Natural Gas, Shri Hardeep Singh Puri addressing at the national programme on the occasion of Veer Baal Diwas, at Bharat Mandapam, in New Delhi on December 26, 2026.",
+      "hi": "The Union Minister of Petroleum and Natural Gas, Shri Hardeep Singh Puri addressing at the national programme on the occasion of Veer Baal Diwas, at Bharat Mandapam, in New Delhi on December 26, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261226224027.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261226224027.JPG"
+    }
+  },
+  {
+    "id": "gallery-a18e68bf56b732269e9d6dc1",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister of Defence, Shri Rajnath Singh, addressing at the national programme on the occasion of Veer Baal Diwas, at Bharat Mandapam, in New Delhi on December 26, 2026.",
+      "hi": "The Union Minister of Defence, Shri Rajnath Singh, addressing at the national programme on the occasion of Veer Baal Diwas, at Bharat Mandapam, in New Delhi on December 26, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261226224023.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261226224023.JPG"
+    }
+  },
+  {
+    "id": "gallery-781963c4f6f1face5e56c1dc",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister of Defence, Shri Rajnath Singh; the Union Minister of Petroleum and Natural Gas, Shri Hardeep Singh Puri; and the Union Minister of Women and Child Development, Smt. Annapurna Devi, along with other dignitaries, in a group photograph during the national programme on the occasion of Veer Baal Diwas, at Bharat Mandapam, in New Delhi on December 26, 2026.",
+      "hi": "The Union Minister of Defence, Shri Rajnath Singh; the Union Minister of Petroleum and Natural Gas, Shri Hardeep Singh Puri; and the Union Minister of Women and Child Development, Smt. Annapurna Devi, along with other dignitaries, in a group photograph during the national programme on the occasion of Veer Baal Diwas, at Bharat Mandapam, in New Delhi on December 26, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261226224031.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261226224031.JPG"
+    }
+  },
+  {
+    "id": "air-en-fc62acc3989befa27cc5fda9",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "South Sudan military helicopter crash kills all 15 on board",
+      "hi": "South Sudan military helicopter crash kills all 15 on board"
+    },
+    "summary": {
+      "en": "Official source excerpt: All 15 people on board a South Sudanese military helicopter were killed after it crashed on Christmas Day in the northwest of the country.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/south-sudan-military-helicopter-crash-kills-all-15-on-board/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/south-sudan-military-helicopter-crash-kills-all-15-on-board/"
+    }
+  },
+  {
+    "id": "air-en-fc471e0829eec655a51adccb",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Landslides triggered by heavy rains kill 17 in northern Ecuador",
+      "hi": "Landslides triggered by heavy rains kill 17 in northern Ecuador"
+    },
+    "summary": {
+      "en": "Official source excerpt: At least 17 people have been killed in landslides triggered by heavy rains in northern Ecuador.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/landslides-triggered-by-heavy-rains-kill-17-in-northern-ecuador/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/landslides-triggered-by-heavy-rains-kill-17-in-northern-ecuador/"
+    }
+  },
+  {
     "id": "air-en-f19b2b2f0590d8c6b5dbdb60",
     "date": "2026-12-26",
     "category": "National",
@@ -504,6 +1362,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-8f296e3e4832d17ccb4570b3",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Vice President C.P Radhakrishnan highlights role of educational institutions in achieving Viksit Bharat by 2047",
+      "hi": "Vice President C.P Radhakrishnan highlights role of educational institutions in achieving Viksit Bharat by 2047"
+    },
+    "summary": {
+      "en": "Official source excerpt: Radhakrishnan has emphasised that educational institutions are playing a pivotal role in India’s stride towards Viksit Bharat by 2047.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/vice-president-c-p-radhakrishnan-highlights-role-of-educational-institutions-in-achieving-viksit-bharat-by-2047/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/vice-president-c-p-radhakrishnan-highlights-role-of-educational-institutions-in-achieving-viksit-bharat-by-2047/"
+    }
+  },
+  {
     "id": "air-en-61885cbb85213aaa14d15032",
     "date": "2026-12-26",
     "category": "National",
@@ -553,6 +1437,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/bangladesh-bnp-worker-killed-in-shariatpur-blast-crude-bombs-explode-outside-pirojpur-jail/"
+    }
+  },
+  {
+    "id": "air-en-519f76522b7da8635f39f274",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "PM Modi chairs 6th National Conference of Chief Secretaries in New Delhi",
+      "hi": "PM Modi chairs 6th National Conference of Chief Secretaries in New Delhi"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi is chairing the sixth National Conference of Chief Secretaries in New Delhi.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-chairs-6th-national-conference-of-chief-secretaries-in-new-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-chairs-6th-national-conference-of-chief-secretaries-in-new-delhi/"
+    }
+  },
+  {
+    "id": "air-en-4e96276a150a2d5d7739b94e",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "Crowd crush at Nigeria Christmas event kills 20",
+      "hi": "Crowd crush at Nigeria Christmas event kills 20"
+    },
+    "summary": {
+      "en": "Official source excerpt: At least 20 people were killed and several others injured in a crowd crush at a Christmas charity event in Nigeria’s northern Bauchi state today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/crowd-crush-at-nigeria-christmas-event-kills-20/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/crowd-crush-at-nigeria-christmas-event-kills-20/"
+    }
+  },
+  {
+    "id": "air-en-2ee674c2a6948e683c4bc9cb",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "India rises nine places to lead South Asia in 2026 global tourism rankings",
+      "hi": "India rises nine places to lead South Asia in 2026 global tourism rankings"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-rises-nine-places-to-lead-south-asia-in-2026-global-tourism-rankings/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-rises-nine-places-to-lead-south-asia-in-2026-global-tourism-rankings/"
     }
   },
   {
