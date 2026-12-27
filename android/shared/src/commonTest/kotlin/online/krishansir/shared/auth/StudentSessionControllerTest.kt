@@ -73,6 +73,44 @@ class StudentSessionControllerTest {
         } finally { client.close() }
     }
 
+    @Test fun staleRefreshCannotRevalidateOrLogoutReplacementAccount() = runTest {
+        val other = "22222222-2222-4222-8222-222222222222"
+        var loginCount = 0
+        var userChecks = 0
+        var logoutCount = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> {
+                    loginCount++
+                    val who = if (loginCount == 1) id else other
+                    respond("""{"access_token":"access-$loginCount","expires_in":3600,"user":{"id":"$who"}}""")
+                }
+                "/auth/v1/user" -> { userChecks++; respond("""{"id":"$other"}""") }
+                "/rest/v1/student_profiles" -> {
+                    val who = if (loginCount == 1) id else other
+                    respond("""[{"user_id":"$who","approval_status":"approved","account_status":"active","deleted_at":null}]""")
+                }
+                "/auth/v1/logout" -> { logoutCount++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client)
+            controller.signIn("9876543210", "fixture")
+            val old = assertNotNull(controller.verifiedSession())
+            controller.signIn("9876543211", "fixture")
+            val replacement = assertNotNull(controller.verifiedSession())
+            assertFalse(controller.refreshIfCurrent(old))
+            assertEquals(0, userChecks)
+            assertEquals(1, logoutCount)
+            assertTrue(replacement === controller.verifiedSession())
+            assertEquals(other, replacement.userId)
+            assertTrue(controller.refreshIfCurrent(replacement))
+            assertEquals(1, userChecks)
+            assertEquals(1, logoutCount)
+        } finally { client.close() }
+    }
+
     @Test fun refreshRejectsSuspendedStudentAndInvalidatesHandle() = runTest {
         var active = true
         var logouts = 0
