@@ -74,4 +74,50 @@ class StudyPageClientSafetyTest {
         }
     }
 
+
+    @Test fun malformedSlideLengthsNeverEnterCacheOrReachOriginalStorage() = runTest {
+        val id = "11111111-1111-4111-8111-111111111111"
+        val version = "2026-12-21T00:00:00Z"
+        val metadata = """[{"id":"$id","published":true,"status":"ready","slide_count":1,"allow_download":false,"updated_at":"$version","source_format":"pdf"}]"""
+        var lengths = listOf("1")
+        var metadataReads = 0
+        var slideReads = 0
+        val engine = MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/rest/v1/ksol_presentations" -> {
+                    metadataReads++
+                    respond(metadata, status = HttpStatusCode.OK)
+                }
+                "/storage/v1/object/ksol-ppt-slides/$id/slide-1.png" -> {
+                    slideReads++
+                    respond("not a PNG", status = HttpStatusCode.OK,
+                        headers = io.ktor.http.headersOf("Content-Length" to lengths))
+                }
+                else -> error("Unexpected storage request: ${request.url.encodedPath}")
+            }
+        }
+        val client = StudyPageClient(
+            MobileAuthConfig("https://fixture.supabase.co", "sb_publishable_fixture"), engine
+        )
+        val item = StudyItem(
+            id = id, classLevel = "10", subject = "Social Science", title = "Fixture",
+            chapter = "Resources", slideCount = 1, format = "pdf",
+            downloadAllowed = false, updatedAt = version
+        )
+        try {
+            for (invalid in listOf(listOf("1"), listOf("-1"), listOf("invalid"),
+                listOf("8000001"), listOf("9", "9"), listOf("9"), emptyList())) {
+                lengths = invalid
+                assertNull(client.page(item, 1))
+                assertEquals(0, client.cacheUsage.value.pages)
+                assertEquals(0, client.cacheUsage.value.bytes)
+            }
+            assertNull(client.original(item))
+            assertEquals(7, slideReads)
+            assertEquals(8, metadataReads)
+        } finally {
+            client.close()
+        }
+    }
+
 }
