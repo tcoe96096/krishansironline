@@ -154,6 +154,24 @@ class StudentNotificationClientTest {
         } finally { api.close() }
     }
 
+    @Test fun invalidOrInconsistentDeclaredResponseSizeRejectsInbox() = runTest {
+        var lengths = listOf("1500001")
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { respond("[]",headers=io.ktor.http.headersOf("Content-Length" to lengths)) },
+            VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try {
+            for (invalid in listOf(listOf("1500001"),listOf("-1"),listOf("invalid"),
+                listOf("1"),listOf("2","2"))) {
+                lengths = invalid
+                assertIs<NoticeResponse.Unavailable>(api.load())
+            }
+            lengths = listOf("2")
+            assertTrue(assertIs<NoticeResponse.Loaded>(api.load()).items.isEmpty())
+            lengths = emptyList()
+            assertTrue(assertIs<NoticeResponse.Loaded>(api.load()).items.isEmpty())
+        } finally { api.close() }
+    }
+
     @Test fun oversizedInboxIsRejectedAtTheResponseByteLimit() = runTest {
         val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
             MockEngine { respond(" ".repeat(1500001)) },
