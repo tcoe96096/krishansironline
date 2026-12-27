@@ -247,8 +247,8 @@ class StudentResultClientTest {
                     "ksol-result-pdf-download" -> {
                         downloads++
                         respond("%PDF-data", headers = headersOf(
-                            HttpHeaders.ContentType, "application/pdf",
-                            HttpHeaders.ContentLength, length))
+                            HttpHeaders.ContentType to listOf("application/pdf"),
+                            HttpHeaders.ContentLength to listOf(length)))
                     }
                     else -> error("Unexpected endpoint")
                 }
