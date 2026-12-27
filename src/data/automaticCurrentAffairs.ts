@@ -1068,6 +1068,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-82f83282a673bc5d7d6c3117",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Northern Railway operates five special trains to ease passenger rush in Kashmir",
+      "hi": "Northern Railway operates five special trains to ease passenger rush in Kashmir"
+    },
+    "summary": {
+      "en": "Official source excerpt: Northern Railway has today operated five special trains to clear the extra rush of passengers in Kashmir Valley.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/northern-railway-operates-five-special-trains-to-ease-passenger-rush-in-kashmir/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/northern-railway-operates-five-special-trains-to-ease-passenger-rush-in-kashmir/"
+    }
+  },
+  {
     "id": "air-en-7ae7294265ecd577c60e10cc",
     "date": "2026-12-27",
     "category": "National",
