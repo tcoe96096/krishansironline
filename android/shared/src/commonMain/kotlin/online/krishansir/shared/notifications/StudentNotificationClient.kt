@@ -37,8 +37,12 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
         val declared = lengths?.singleOrNull()?.toLongOrNull()
         check(lengths == null || (declared != null && declared in 0..limit))
         val bytes = response.bodyAsChannel().readRemaining(limit + 1L).readByteArray()
-        check(bytes.size.toLong() <= limit && (declared == null || declared == bytes.size.toLong()))
-        return bytes.decodeToString(throwOnInvalidSequence = true)
+        return try {
+            check(bytes.size.toLong() <= limit && (declared == null || declared == bytes.size.toLong()))
+            bytes.decodeToString(throwOnInvalidSequence = true)
+        } finally {
+            bytes.fill(0)
+        }
     }
     private fun HttpRequestBuilder.auth() {
         check(!session.isExpired())
