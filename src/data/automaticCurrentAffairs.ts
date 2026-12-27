@@ -2,6 +2,84 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355646",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "\"Child Safety is the Highest Priority\": Shri Ashwini Vaishnaw Calls for Safeguards for Children Online",
+      "hi": "\"Child Safety is the Highest Priority\": Shri Ashwini Vaishnaw Calls for Safeguards for Children Online"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355646",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355646"
+    }
+  },
+  {
+    "id": "pib-2355644",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "No Agency Arrests Anyone on a Video Call: Citizens Urged to Stay Alert to Digital Arrest, Cyber Fraud and Deepfakes",
+      "hi": "No Agency Arrests Anyone on a Video Call: Citizens Urged to Stay Alert to Digital Arrest, Cyber Fraud and Deepfakes"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355644",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355644"
+    }
+  },
+  {
+    "id": "pib-2355643",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "“If a User is Unhappy, There Must be an Escalation Mechanism”: Shri Ashwini Vaishnaw on Online Safety of Citizens",
+      "hi": "“If a User is Unhappy, There Must be an Escalation Mechanism”: Shri Ashwini Vaishnaw on Online Safety of Citizens"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355643",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355643"
+    }
+  },
+  {
     "id": "pib-2355638",
     "date": "2026-12-27",
     "category": "Culture",
@@ -326,6 +404,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-fafbf2cdba9968a3b2079348",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "PM condoles loss of lives in a mishap in Bengaluru South district, Karnataka",
+      "hi": "PM condoles loss of lives in a mishap in Bengaluru South district, Karnataka"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has expressed grief over the loss of lives in an accident in Bengaluru South district of Karnataka.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-condoles-loss-of-lives-in-a-mishap-in-bengaluru-south-district-karnataka/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-condoles-loss-of-lives-in-a-mishap-in-bengaluru-south-district-karnataka/"
+    }
+  },
+  {
+    "id": "air-en-eb03a1a4177e2f73a2005c17",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Helicopter crash in Nepal’s Dolakha district claims 4 lives",
+      "hi": "Helicopter crash in Nepal’s Dolakha district claims 4 lives"
+    },
+    "summary": {
+      "en": "Official source excerpt: A helicopter crash in Nepal’s Dolakha district has claimed four lives, including that of the pilot.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/helicopter-crash-in-nepals-dolakha-district-claims-4-lives/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/helicopter-crash-in-nepals-dolakha-district-claims-4-lives/"
+    }
+  },
+  {
+    "id": "air-en-e9425ca052d9bbcf6923558b",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "US: 8,000 flights delayed, Over 400 cancelled as fresh winter storm approaches Northeast",
+      "hi": "US: 8,000 flights delayed, Over 400 cancelled as fresh winter storm approaches Northeast"
+    },
+    "summary": {
+      "en": "Official source excerpt: In the United States, nearly eight thousand flights were delayed and over four hundred were cancelled yesterday as a fresh winter storm approached the Northeast…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-8000-flights-delayed-over-400-cancelled-as-fresh-winter-storm-approaches-northeast/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-8000-flights-delayed-over-400-cancelled-as-fresh-winter-storm-approaches-northeast/"
+    }
+  },
+  {
     "id": "air-en-c20352cb732d13391f0e99ed",
     "date": "2026-12-27",
     "category": "National",
@@ -464,7 +620,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "5 hours ago | National 145 President gives assent to law extending protection to unauthorised structures in Delhi till 2030"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: President Droupadi Murmu has given her assent to the National Capital Territory of Delhi Laws (Special Provisions) Second (Amendment) Act, 2026, which extends protection to…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
