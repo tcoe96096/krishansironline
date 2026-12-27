@@ -118,6 +118,42 @@ class StudentNotificationClientTest {
         finally { api.close() }
     }
 
+    @Test fun invalidNoticeIdNeverSendsAuthenticatedRequest() = runTest {
+        var calls = 0
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine {
+                calls++
+                error("Invalid ID must not reach the network")
+            }, VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try {
+            assertFalse(api.markRead("not-a-uuid"))
+            assertEquals(0,calls)
+        } finally { api.close() }
+    }
+
+    @Test fun foreignOrDuplicateConfirmationNeverMarksNoticeRead() = runTest {
+        val own = """{"notification_id":"$notice","student_id":"$student"}"""
+        val foreign = """{"notification_id":"$notice","student_id":"$notice"}"""
+        var confirmation = "[$foreign]"
+        var calls = 0
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { request ->
+                calls++
+                when(request.method.value) {
+                    "POST" -> respond("",status=io.ktor.http.HttpStatusCode.Created)
+                    else -> if(request.url.encodedPath.endsWith("student_notifications"))
+                        respond("""[{"id":"$notice"}]""")
+                    else respond(confirmation)
+                }
+            }, VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try {
+            assertFalse(api.markRead(notice))
+            confirmation = "[$own,$own]"
+            assertFalse(api.markRead(notice))
+            assertEquals(6,calls)
+        } finally { api.close() }
+    }
+
     @Test fun oversizedInboxIsRejectedAtTheResponseByteLimit() = runTest {
         val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
             MockEngine { respond(" ".repeat(1500001)) },
