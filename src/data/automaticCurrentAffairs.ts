@@ -2,6 +2,214 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355638",
+    "date": "2026-12-27",
+    "category": "Culture",
+    "title": {
+      "en": "Vice-President inaugurates Island Tourism Festival-Dweepotsav 2026 in Sri Vijaya Puram; highlights Andaman and Nicobar Islands’ tourism potential",
+      "hi": "Vice-President inaugurates Island Tourism Festival-Dweepotsav 2026 in Sri Vijaya Puram; highlights Andaman and Nicobar Islands’ tourism potential"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355638",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355638"
+    }
+  },
+  {
+    "id": "pib-2355636",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Legal Metrology Reforms Strengthen Consumer Protection and Ease of Doing Business",
+      "hi": "Legal Metrology Reforms Strengthen Consumer Protection and Ease of Doing Business"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355636",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355636"
+    }
+  },
+  {
+    "id": "pib-2355635",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने कर्नाटक के बेंगलुरु दक्षिण जिले में हुई दुर्घटना में लोगों की मौत पर शोक व्यक्त किया",
+      "hi": "प्रधानमंत्री ने कर्नाटक के बेंगलुरु दक्षिण जिले में हुई दुर्घटना में लोगों की मौत पर शोक व्यक्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355635",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355635"
+    }
+  },
+  {
+    "id": "pib-2355634",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Year End Review 2026",
+      "hi": "Year End Review 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355634",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355634"
+    }
+  },
+  {
+    "id": "pib-2355621",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "English rendering of PM’s address in the 141st Episode of Mann Ki Baat on 27.12.2026",
+      "hi": "English rendering of PM’s address in the 141st Episode of Mann Ki Baat on 27.12.2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355621",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355621"
+    }
+  },
+  {
+    "id": "pib-2355617",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "मन की बात की 141वीं कड़ी में प्रधानमंत्री के सम्बोधन का मूल पाठ (27.12.2026)",
+      "hi": "मन की बात की 141वीं कड़ी में प्रधानमंत्री के सम्बोधन का मूल पाठ (27.12.2026)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355617",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355617"
+    }
+  },
+  {
+    "id": "pib-2355616",
+    "date": "2026-12-27",
+    "category": "Education & Science",
+    "title": {
+      "en": "Year-End Review 2026: Indian Council of Agricultural Research (ICAR), Department of Agricultural Research and Education (DARE)",
+      "hi": "Year-End Review 2026: Indian Council of Agricultural Research (ICAR), Department of Agricultural Research and Education (DARE)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355616",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355616"
+    }
+  },
+  {
+    "id": "pib-2355611",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister condoles loss of lives in a mishap in Bengaluru South district, Karnataka",
+      "hi": "Prime Minister condoles loss of lives in a mishap in Bengaluru South district, Karnataka"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355611",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355611"
+    }
+  },
+  {
     "id": "pib-2355607",
     "date": "2026-12-27",
     "category": "National",
@@ -81,6 +289,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceLinks": {
       "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355605",
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355607"
+    }
+  },
+  {
+    "id": "air-en-fcaef5951e8919e35e214a1a",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Bangladesh on High Alert: Krishak Dal leader killed, 50 Arrested, border vigilance intensified ahead of Hasina’s return",
+      "hi": "Bangladesh on High Alert: Krishak Dal leader killed, 50 Arrested, border vigilance intensified ahead of Hasina’s return"
+    },
+    "summary": {
+      "en": "Official source excerpt: Bangladesh is witnessing heightened political tensions, incidents of violence and a series of arrests as security is tightened ahead of former PM Sheikh Hasina’s proposed…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bangladesh-on-high-alert-krishak-dal-leader-killed-50-arrested-border-vigilance-intensified-ahead-of-hasinas-return/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bangladesh-on-high-alert-krishak-dal-leader-killed-50-arrested-border-vigilance-intensified-ahead-of-hasinas-return/"
+    }
+  },
+  {
+    "id": "air-en-c20352cb732d13391f0e99ed",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Dominican Republic authorities seize 70,000 gallons of diesel from ship bound for Cuba",
+      "hi": "Dominican Republic authorities seize 70,000 gallons of diesel from ship bound for Cuba"
+    },
+    "summary": {
+      "en": "Official source excerpt: Authorities in the Dominican Republic have seized 70 thousand gallons of diesel from a ship bound for Cuba.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/dominican-republic-authorities-seize-70000-gallons-of-diesel-from-ship-bound-for-cuba/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/dominican-republic-authorities-seize-70000-gallons-of-diesel-from-ship-bound-for-cuba/"
     }
   },
   {
@@ -188,6 +448,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-3927f7d58a734c2abc1c7aeb",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "5 hours ago | National 145 President gives assent to law extending protection to unauthorised structures in Delhi till 2030",
+      "hi": "5 hours ago | National 145 President gives assent to law extending protection to unauthorised structures in Delhi till 2030"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-gives-assent-to-national-capital-territory-of-delhi-laws-special-provisions-second-amendment-act-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-gives-assent-to-national-capital-territory-of-delhi-laws-special-provisions-second-amendment-act-2026/"
+    }
+  },
+  {
     "id": "air-en-31fdae6819dcb98dea1c3e12",
     "date": "2026-12-27",
     "category": "National",
@@ -237,6 +523,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/hezbollahs-top-military-commander-bilal-abu-issa-killed-in-israeli-airstrike-south-of-beirut/"
+    }
+  },
+  {
+    "id": "pib-2355618",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026",
+      "hi": "वर्षांत समीक्षा 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355618",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355618"
     }
   },
   {
