@@ -197,6 +197,26 @@ class StudentSessionControllerTest {
         } finally { client.close() }
     }
 
+    @Test fun restoreVerificationOutageIsUnavailableAndNeverPublishesSession() = runTest {
+        for (failedPath in listOf("/auth/v1/user", "/rest/v1/student_profiles")) {
+            var revoked = 0
+            val client = StudentAuthClient(config, MockEngine { request ->
+                when (request.url.encodedPath) {
+                    "/auth/v1/token" -> respond("""{"access_token":"fresh","refresh_token":"rotated","expires_in":3600,"user":{"id":"$id"}}""")
+                    "/auth/v1/user" -> if (failedPath == request.url.encodedPath) respond("", HttpStatusCode.ServiceUnavailable) else respond("""{"id":"$id"}""")
+                    "/rest/v1/student_profiles" -> respond("", HttpStatusCode.ServiceUnavailable)
+                    "/auth/v1/logout" -> { revoked++; respond("", HttpStatusCode.NoContent) }
+                    else -> error("Unexpected request")
+                }
+            })
+            try {
+                val result = client.restore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+                assertEquals(StudentSignInResult.Unavailable, result)
+                assertEquals(1, revoked)
+            } finally { client.close() }
+        }
+    }
+
     @Test fun restoreRejectsForeignEnvironmentWithoutNetwork() = runTest {
         val client = StudentAuthClient(config, MockEngine { error("No request allowed") })
         try {
