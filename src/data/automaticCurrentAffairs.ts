@@ -2,6 +2,32 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355655",
+    "date": "2026-12-27",
+    "category": "Culture",
+    "title": {
+      "en": "उप राष्ट्रपति ने श्री विजयापुरम में द्वीप पर्यटन महोत्सव-द्वीपोत्सव 2026 का उद्घाटन किया; अंडमान और निकोबार द्वीपसमूह की पर्यटन संभावनाओं पर प्रकाश डाला",
+      "hi": "उप राष्ट्रपति ने श्री विजयापुरम में द्वीप पर्यटन महोत्सव-द्वीपोत्सव 2026 का उद्घाटन किया; अंडमान और निकोबार द्वीपसमूह की पर्यटन संभावनाओं पर प्रकाश डाला"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355655",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355655"
+    }
+  },
+  {
     "id": "pib-2355646",
     "date": "2026-12-27",
     "category": "National",
@@ -609,6 +635,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/andhra-pradesh-chilli-farmers-exporters-express-happiness-over-pm-modis-mention-of-gunturs-famous-sannam-chillies-in-mann-ki-baat/"
+    }
+  },
+  {
+    "id": "air-en-4fc1232d03ffcc161a881cf6",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Amit Shah to attend various inauguration & foundation stone-laying ceremonies across Gujarat",
+      "hi": "Union Minister Amit Shah to attend various inauguration & foundation stone-laying ceremonies across Gujarat"
+    },
+    "summary": {
+      "en": "Official source excerpt: On the third day of his Gujarat visit, Union Home and Cooperation Minister Amit Shah will attend various inauguration and foundation stone-laying ceremonies across Ahmedabad…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-amit-shah-to-attend-various-inauguration-foundation-stone-laying-ceremonies-across-gujarat/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-amit-shah-to-attend-various-inauguration-foundation-stone-laying-ceremonies-across-gujarat/"
+    }
+  },
+  {
+    "id": "air-en-40f67e0d382210a792869327",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Karnataka: 9 pilgrims killed after car crashes into road divider on Bengaluru-Mysuru Highway",
+      "hi": "Karnataka: 9 pilgrims killed after car crashes into road divider on Bengaluru-Mysuru Highway"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Karnataka, nine pilgrims, including two children, were killed after their SUV crashed into the road divider near Kattigenahalli on the Bengaluru-Mysuru highway in the…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/karnataka-9-pilgrims-killed-after-car-crashes-into-road-divider-on-bengaluru-mysuru-highway/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/karnataka-9-pilgrims-killed-after-car-crashes-into-road-divider-on-bengaluru-mysuru-highway/"
     }
   },
   {
