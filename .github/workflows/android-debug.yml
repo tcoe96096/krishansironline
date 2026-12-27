@@ -108,7 +108,7 @@ jobs:
         with:
           gradle-version: '8.11.1'
           # Persist successful dependency caches on the trusted mobile development branch.
-          cache-read-only: ${{ github.ref != 'refs/heads/feature/ksol-global-mobile-design' }}
+          cache-read-only: ${{ github.ref != 'refs/heads/feature/ksol-global-mobile-design' && github.ref != 'refs/heads/feature/ksol-app-integration-current-main' }}
       - name: Set up Android SDK command-line tools
         uses: android-actions/setup-android@v3
         with:
@@ -233,7 +233,7 @@ jobs:
         with:
           gradle-version: '8.11.1'
           # Persist successful dependency caches on the trusted mobile development branch.
-          cache-read-only: ${{ github.ref != 'refs/heads/feature/ksol-global-mobile-design' }}
+          cache-read-only: ${{ github.ref != 'refs/heads/feature/ksol-global-mobile-design' && github.ref != 'refs/heads/feature/ksol-app-integration-current-main' }}
       - name: Select compatible Xcode
         run: |
           sudo xcode-select -s /Applications/Xcode_26.0.1.app/Contents/Developer
