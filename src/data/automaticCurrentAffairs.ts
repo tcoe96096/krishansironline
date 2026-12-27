@@ -586,6 +586,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-5326c8b7c65668d2552e683b",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Andhra Pradesh: Chilli farmers & exporters express happiness over PM Modi’s mention of Guntur’s Sannam chillies in ‘Mann Ki Baat’",
+      "hi": "Andhra Pradesh: Chilli farmers & exporters express happiness over PM Modi’s mention of Guntur’s Sannam chillies in ‘Mann Ki Baat’"
+    },
+    "summary": {
+      "en": "Official source excerpt: People across Andhra Pradesh, especially chilli farmers and exporters, were happy to hear Prime Minister Narendra Modi mention Guntur’s famous Sannam chillies in ‘Mann Ki…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/andhra-pradesh-chilli-farmers-exporters-express-happiness-over-pm-modis-mention-of-gunturs-famous-sannam-chillies-in-mann-ki-baat/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/andhra-pradesh-chilli-farmers-exporters-express-happiness-over-pm-modis-mention-of-gunturs-famous-sannam-chillies-in-mann-ki-baat/"
+    }
+  },
+  {
     "id": "air-en-4062cdd26ce56466337bc842",
     "date": "2026-12-27",
     "category": "National",
@@ -609,6 +635,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/nia-recovers-large-cache-of-explosive-materials-in-2021-lanji-ied-blast-case-of-jharkhand/"
+    }
+  },
+  {
+    "id": "air-en-3eef66de911183c7810b667c",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Year End Review 2026 : Department of Chemicals and Petrochemicals",
+      "hi": "Year End Review 2026 : Department of Chemicals and Petrochemicals"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Department of Chemicals and Petrochemicals under the Ministry of Chemicals and Fertilizers has taken several initiatives during 2026 to strengthen India’s chemical and petrochemical…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/year-end-review-2026-department-of-chemicals-and-petrochemicals/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/year-end-review-2026-department-of-chemicals-and-petrochemicals/"
     }
   },
   {
