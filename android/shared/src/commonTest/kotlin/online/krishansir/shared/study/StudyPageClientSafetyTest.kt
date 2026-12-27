@@ -120,4 +120,43 @@ class StudyPageClientSafetyTest {
         }
     }
 
+
+    @Test fun unpublishedDuringSlideFetchIsNeverReturnedOrCached() = runTest {
+        val id = "11111111-1111-4111-8111-111111111111"
+        val version = "2026-12-21T00:00:00Z"
+        fun metadata(published: Boolean) = """[{"id":"$id","published":$published,"status":"ready","slide_count":1,"allow_download":false,"updated_at":"$version","source_format":"pdf"}]"""
+        val png = ByteArray(33)
+        byteArrayOf(-119,80,78,71,13,10,26,10).copyInto(png)
+        png[11] = 13
+        "IHDR".encodeToByteArray().copyInto(png, 12)
+        png[19] = 1
+        png[23] = 1
+        var metadataReads = 0
+        var slideReads = 0
+        val engine = MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/rest/v1/ksol_presentations" -> {
+                    metadataReads++
+                    respond(metadata(metadataReads == 1), status = HttpStatusCode.OK)
+                }
+                "/storage/v1/object/ksol-ppt-slides/$id/slide-1.png" -> {
+                    slideReads++
+                    respond(png.copyOf(), status = HttpStatusCode.OK)
+                }
+                else -> error("Unexpected request")
+            }
+        }
+        val client = StudyPageClient(MobileAuthConfig("https://fixture.supabase.co", "sb_publishable_fixture"), engine)
+        val item = StudyItem(id = id, classLevel = "10", subject = "Social Science",
+            title = "Fixture", chapter = "Resources", slideCount = 1, format = "pdf",
+            downloadAllowed = false, updatedAt = version)
+        try {
+            assertNull(client.page(item, 1))
+            assertEquals(2, metadataReads)
+            assertEquals(1, slideReads)
+            assertEquals(0, client.cacheUsage.value.pages)
+            assertEquals(0, client.cacheUsage.value.bytes)
+        } finally { client.close() }
+    }
+
 }

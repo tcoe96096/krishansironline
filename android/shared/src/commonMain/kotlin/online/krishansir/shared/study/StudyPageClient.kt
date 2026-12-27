@@ -146,13 +146,32 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
                     if (PageImagePolicy.accepts(bytes)) bytes else { bytes.fill(0); null }
                 }
             }
-            if (cacheKey != null && bytes != null) cacheLock.withLock {
-                if (generation == cacheGeneration) {
-                    pageCache.put(cacheKey, bytes)
-                    mutableCacheUsage.value = pageCache.usage()
+            if (bytes == null) return null
+            var accepted = false
+            try {
+                // Publication may change while the image is in flight. Never return or cache
+                // the downloaded page until a fresh metadata check confirms it is still public.
+                val after = current(item)
+                accepted = cacheLock.withLock {
+                    if (after == null) {
+                        cacheGeneration++
+                        pageCache.invalidateItem(item.id)
+                        mutableCacheUsage.value = pageCache.usage()
+                        false
+                    } else if (generation != cacheGeneration) {
+                        false
+                    } else {
+                        if (cacheKey != null) {
+                            pageCache.put(cacheKey, bytes)
+                            mutableCacheUsage.value = pageCache.usage()
+                        }
+                        true
+                    }
                 }
+                if (accepted) bytes else null
+            } finally {
+                if (!accepted) bytes.fill(0)
             }
-            bytes
         }
     } catch (e: CancellationException) { throw e }
       catch (_: Exception) { null }
