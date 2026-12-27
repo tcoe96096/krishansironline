@@ -37,6 +37,42 @@ class StudentSessionControllerTest {
         } finally { client.close() }
     }
 
+    @Test fun successfulAccountSwitchInvalidatesOldHandleAndStoresOnlyNewCredential() = runTest {
+        val other = "22222222-2222-4222-8222-222222222222"
+        val store = FixtureStore()
+        var loginCount = 0
+        var logoutCount = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> {
+                    loginCount++
+                    val who = if (loginCount == 1) id else other
+                    respond("""{"access_token":"access-$loginCount","refresh_token":"refresh-$loginCount","expires_in":3600,"user":{"id":"$who"}}""")
+                }
+                "/rest/v1/student_profiles" -> {
+                    val who = if (loginCount == 1) id else other
+                    respond("""[{"user_id":"$who","approval_status":"approved","account_status":"active","deleted_at":null}]""")
+                }
+                "/auth/v1/logout" -> { logoutCount++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client, refreshStore = store)
+            controller.signIn("9876543210", "fixture")
+            val old = assertNotNull(controller.verifiedSession())
+            assertEquals(id, old.userId)
+            controller.signIn("9876543211", "fixture")
+            val current = assertNotNull(controller.verifiedSession())
+            assertEquals(StudentSessionState.SignedIn, controller.state.value)
+            assertTrue(old.isExpired())
+            assertFalse(current.isExpired())
+            assertEquals(other, current.userId)
+            assertEquals("refresh-2", store.credential?.token)
+            assertEquals(1, logoutCount)
+        } finally { client.close() }
+    }
+
     @Test fun refreshRejectsSuspendedStudentAndInvalidatesHandle() = runTest {
         var active = true
         var logouts = 0
