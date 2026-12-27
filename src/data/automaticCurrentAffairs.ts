@@ -1120,6 +1120,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-5b048941f345dc173950588b",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "PM Modi chairs National Conference of Chief Secretaries in New Delhi",
+      "hi": "PM Modi chairs National Conference of Chief Secretaries in New Delhi"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi chaired the sixth National Conference of Chief Secretaries in New Delhi.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-chairs-national-conference-of-chief-secretaries-in-new-delhi/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-chairs-national-conference-of-chief-secretaries-in-new-delhi/"
+    }
+  },
+  {
     "id": "air-en-5326c8b7c65668d2552e683b",
     "date": "2026-12-27",
     "category": "National",
@@ -1169,6 +1195,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/union-minister-amit-shah-to-attend-various-inauguration-foundation-stone-laying-ceremonies-across-gujarat/"
+    }
+  },
+  {
+    "id": "air-en-4b8e9869ad9b8f061ad41272",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Gujarat: Amit Shah inaugurates, lays foundation stones for various development projects in Ahmedabad",
+      "hi": "Gujarat: Amit Shah inaugurates, lays foundation stones for various development projects in Ahmedabad"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Home and Cooperation Minister Amit Shah inaugurated and laid the foundation stones for various development projects of the Gujarat government in Ahmedabad today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/gujarat-amit-shah-inaugurates-lays-foundation-stones-for-various-development-projects-in-ahmedabad/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/gujarat-amit-shah-inaugurates-lays-foundation-stones-for-various-development-projects-in-ahmedabad/"
     }
   },
   {
@@ -1299,6 +1351,136 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/gujarats-gandhinagar-taluka-becomes-first-in-country-to-have-100-of-its-villages-connected-to-png-network/"
+    }
+  },
+  {
+    "id": "air-en-3094f50925c530e454b0746e",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "IMD issues red alert for extremely heavy rainfall, snowfall in J&K, Ladakh for next two days",
+      "hi": "IMD issues red alert for extremely heavy rainfall, snowfall in J&K, Ladakh for next two days"
+    },
+    "summary": {
+      "en": "Official source excerpt: The India Meteorological Department (IMD) has issued a red colour warning for heavy to extremely heavy rainfall and snowfall over Jammu and Kashmir and Ladakh…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-issues-red-alert-for-extremely-heavy-rainfall-snowfall-in-jk-ladakh-for-next-two-days/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-issues-red-alert-for-extremely-heavy-rainfall-snowfall-in-jk-ladakh-for-next-two-days/"
+    }
+  },
+  {
+    "id": "air-en-2b6ada8e3ba937096050cc74",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Russia-Ukraine strikes kill 10 in Ukraine, injure several in Russia",
+      "hi": "Russia-Ukraine strikes kill 10 in Ukraine, injure several in Russia"
+    },
+    "summary": {
+      "en": "Official source excerpt: Russian attacks across Ukraine killed 10 people, while Ukrainian strikes injured several others in Russia.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/russia-ukraine-strikes-kill-10-in-ukraine-injure-several-in-russia/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/russia-ukraine-strikes-kill-10-in-ukraine-injure-several-in-russia/"
+    }
+  },
+  {
+    "id": "air-en-20ffe6fd168892e50016fbd3",
+    "date": "2026-12-27",
+    "category": "International",
+    "title": {
+      "en": "Throwball International Cup 2026 begins in Itanagar; India defeat Bangladesh in men’s and women’s categories",
+      "hi": "Throwball International Cup 2026 begins in Itanagar; India defeat Bangladesh in men’s and women’s categories"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Throwball International Cup 2026 began today at the Dorjee Khandu Badminton Academy in Chimpu, Itanagar.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/throwball-international-cup-2026-begins-in-itanagar-india-defeat-bangladesh-in-mens-and-womens-categories/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/throwball-international-cup-2026-begins-in-itanagar-india-defeat-bangladesh-in-mens-and-womens-categories/"
+    }
+  },
+  {
+    "id": "air-en-20e58a0dac45703b1de18b81",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Violence escalates in Bangladesh ahead of Sheikh Hasina’s proposed return",
+      "hi": "Violence escalates in Bangladesh ahead of Sheikh Hasina’s proposed return"
+    },
+    "summary": {
+      "en": "Official source excerpt: Bangladesh witnessed widespread violence today, with bomb explosions, attacks on police stations and road blockades reported amid heightened security ahead of former Prime Minister Sheikh…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/violence-escalates-in-bangladesh-ahead-of-sheikh-hasinas-proposed-return/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/violence-escalates-in-bangladesh-ahead-of-sheikh-hasinas-proposed-return/"
+    }
+  },
+  {
+    "id": "air-en-19ebb87d0856e101cffc1d68",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Several killed in stampede ahead of Tiakola concert in Cameroon",
+      "hi": "Several killed in stampede ahead of Tiakola concert in Cameroon"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Cameroon, several people were killed in a stampede in capital, Yaoundé, ahead of French rapper Tiakola’s concert.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/several-killed-in-stampede-ahead-of-tiakola-concert-in-cameroon/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/several-killed-in-stampede-ahead-of-tiakola-concert-in-cameroon/"
     }
   },
   {
