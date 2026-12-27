@@ -71,6 +71,20 @@ class StudentNotificationClientTest {
             assertFalse(assertIs<NoticeResponse.Loaded>(api.load()).items.single().read)
         } finally { api.close() }
     }
+    @Test fun duplicateInboxRowsAreRejectedBeforeReceiptLookup() = runTest {
+        val item = """{"id":"$notice","title":{"en":"Test"},"body":{"hi":"सूचना"},"source_type":"test","priority":"normal","published_at":"2026-12-07T12:00:00Z"}"""
+        var calls = 0
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { request ->
+                calls++
+                assertTrue(request.url.encodedPath.endsWith("student_notifications"))
+                respond("[$item,$item]")
+            }, VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try {
+            assertIs<NoticeResponse.Unavailable>(api.load())
+            assertEquals(1,calls)
+        } finally { api.close() }
+    }
     @Test fun invisibleNoticeCannotBeMarkedRead() = runTest {
         var calls = 0
         val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
