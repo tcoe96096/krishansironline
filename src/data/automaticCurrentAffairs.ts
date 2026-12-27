@@ -2,6 +2,292 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2355607",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "India’s Export Journey 2026",
+      "hi": "India’s Export Journey 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355607",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355607"
+    }
+  },
+  {
+    "id": "pib-2355606",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Year End Review 2026 : Department of Chemicals and Petrochemicals (DCPC)",
+      "hi": "Year End Review 2026 : Department of Chemicals and Petrochemicals (DCPC)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355606",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355606"
+    }
+  },
+  {
+    "id": "pib-2355605",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "2026 में भारत का निर्यात",
+      "hi": "2026 में भारत का निर्यात"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355605",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355605"
+    }
+  },
+  {
+    "id": "air-en-96e9a7539428aa0eb52abb5a",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Women’s Cricket: India beat South Africa by 5 wickets in first T20I of 3-match series in Benoni",
+      "hi": "Women’s Cricket: India beat South Africa by 5 wickets in first T20I of 3-match series in Benoni"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Cricket, India defeated South Africa by 5 wickets in the opening match of the three-match series of the Women’s T20 International at Willowmoore Park…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-defeat-south-africa-by-5-wickets-in-opening-match-of-womens-t20i-3-match-series/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-defeat-south-africa-by-5-wickets-in-opening-match-of-womens-t20i-3-match-series/"
+    }
+  },
+  {
+    "id": "air-en-7ae7294265ecd577c60e10cc",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "IMD issues Red Alert for heavy to very heavy rainfall & snowfall in J&K today",
+      "hi": "IMD issues Red Alert for heavy to very heavy rainfall & snowfall in J&K today"
+    },
+    "summary": {
+      "en": "Official source excerpt: India Meteorological Department (IMD) has issued a red colour warning for heavy to very heavy rainfall and snowfall in Jammu and Kashmir today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-issues-red-alert-for-heavy-to-very-heavy-rainfall-snowfall-in-jk-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-issues-red-alert-for-heavy-to-very-heavy-rainfall-snowfall-in-jk-today/"
+    }
+  },
+  {
+    "id": "air-en-71b37fdc70f0aa3d8f90cfcb",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "India’s Sourav Kothari beat Min Sithu Tun of Myanmar 4-2 to clinch Asian billiards title in Bangkok",
+      "hi": "India’s Sourav Kothari beat Min Sithu Tun of Myanmar 4-2 to clinch Asian billiards title in Bangkok"
+    },
+    "summary": {
+      "en": "Official source excerpt: India’s Sourav Kothari defeated Myanmar’s Min Sithu Tun 4-2 in the final to clinch the Asian billiards title, completing a rare Grand Slam in Bangkok…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indias-sourav-kothari-beat-min-sithu-tun-of-myanmar-4-2-to-clinch-asian-billiards-title-in-bangkok/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indias-sourav-kothari-beat-min-sithu-tun-of-myanmar-4-2-to-clinch-asian-billiards-title-in-bangkok/"
+    }
+  },
+  {
+    "id": "air-en-4062cdd26ce56466337bc842",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "NIA recovers large cache of explosive materials in 2021 Lanji IED blast case of Jharkhand",
+      "hi": "NIA recovers large cache of explosive materials in 2021 Lanji IED blast case of Jharkhand"
+    },
+    "summary": {
+      "en": "Official source excerpt: The National Investigation Agency (NIA) has recovered 80 kg of potassium nitrate and 20 kg of sulphur from Jombro village in Seraikela-Kharsawan district of Jharkhand…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nia-recovers-large-cache-of-explosive-materials-in-2021-lanji-ied-blast-case-of-jharkhand/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nia-recovers-large-cache-of-explosive-materials-in-2021-lanji-ied-blast-case-of-jharkhand/"
+    }
+  },
+  {
+    "id": "air-en-31fdae6819dcb98dea1c3e12",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Gujarat’s Gandhinagar Taluka becomes first in country to have 100% of its villages connected to PNG network",
+      "hi": "Gujarat’s Gandhinagar Taluka becomes first in country to have 100% of its villages connected to PNG network"
+    },
+    "summary": {
+      "en": "Official source excerpt: Gandhinagar Taluka in Gujarat has become the first taluka in the country to have 100% of its villages connected to a Piped Natural Gas (PNG)…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/gujarats-gandhinagar-taluka-becomes-first-in-country-to-have-100-of-its-villages-connected-to-png-network/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/gujarats-gandhinagar-taluka-becomes-first-in-country-to-have-100-of-its-villages-connected-to-png-network/"
+    }
+  },
+  {
+    "id": "air-en-0d4ca51bcff3c420404cb7cb",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Hezbollah’s top military commander Bilal Abu Issa targeted in airstrike, says Israeli military",
+      "hi": "Hezbollah’s top military commander Bilal Abu Issa targeted in airstrike, says Israeli military"
+    },
+    "summary": {
+      "en": "Official source excerpt: Israeli military says it has targeted Hezbollah’s top military commander in an air strike south of Beirut.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/hezbollahs-top-military-commander-bilal-abu-issa-killed-in-israeli-airstrike-south-of-beirut/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/hezbollahs-top-military-commander-bilal-abu-issa-killed-in-israeli-airstrike-south-of-beirut/"
+    }
+  },
+  {
+    "id": "pib-2355609",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "एमओएसजेई ने नशा मुक्त भारत अभियान के तहत आध्यत्मिक संगठनों के साथ साझेदारी को मजबूत किया",
+      "hi": "एमओएसजेई ने नशा मुक्त भारत अभियान के तहत आध्यत्मिक संगठनों के साथ साझेदारी को मजबूत किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355609",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355609"
+    }
+  },
+  {
+    "id": "pib-2355608",
+    "date": "2026-12-26",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय नारकोटिक्स ब्यूरो (सीबीएन) की मध्य प्रदेश इकाई ने जब्त किए गए 16.8 मीट्रिक टन से अधिक नशीले पदार्थों और साइकोट्रोपिक पदार्थों को नष्ट किया",
+      "hi": "केंद्रीय नारकोटिक्स ब्यूरो (सीबीएन) की मध्य प्रदेश इकाई ने जब्त किए गए 16.8 मीट्रिक टन से अधिक नशीले पदार्थों और साइकोट्रोपिक पदार्थों को नष्ट किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355608",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355608"
+    }
+  },
+  {
     "id": "pib-2355598",
     "date": "2026-12-26",
     "category": "National",
@@ -12095,6 +12381,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64243"
+    }
+  },
+  {
+    "id": "pib-2355610",
+    "date": "2026-12-23",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "संसदीय प्रश्न: 'एग्जाम प्रेप (परीक्षा तैयारी) करो' पोर्टल",
+      "hi": "संसदीय प्रश्न: 'एग्जाम प्रेप (परीक्षा तैयारी) करो' पोर्टल"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355610",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355610"
     }
   },
   {
