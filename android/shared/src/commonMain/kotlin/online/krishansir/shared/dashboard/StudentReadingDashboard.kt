@@ -49,6 +49,16 @@ private fun ReadingDashboardForOwner(service: ReadingProgressService, owner: Str
                 historyCount = history.size
             }
         }
+        // A late response must never reveal another owner's reading history.
+        // The owner poll changes the keyed screen; this additional check closes the
+        // window before the next poll and discards all stale dashboard state.
+        if (service.owner() != owner) {
+            entries = null
+            historyCount = 0
+            active = null
+            busy = false
+            return@LaunchedEffect
+        }
         busy = false
     }
     Text(ksolText("My learning progress","मेरी अध्ययन प्रगति"),style=MaterialTheme.typography.titleLarge)
