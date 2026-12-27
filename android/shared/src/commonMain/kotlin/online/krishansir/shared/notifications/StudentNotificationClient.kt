@@ -33,7 +33,7 @@ internal class StudentNotificationClient(private val config: MobileAuthConfig,en
         install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
     }
     private suspend fun boundedText(response: HttpResponse, limit: Long): String {
-        val lengths = response.headers.getAll(HttpHeaders.ContentLength)
+        val lengths = response.headers.getAll(HttpHeaders.ContentLength)?.takeIf { it.isNotEmpty() }
         val declared = lengths?.singleOrNull()?.toLongOrNull()
         check(lengths == null || (declared != null && declared in 0..limit))
         val bytes = response.bodyAsChannel().readRemaining(limit + 1L).readByteArray()
