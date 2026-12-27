@@ -56,6 +56,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2355740",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "Union Home Minister and Minister of Cooperation Shri Amit Shah performs Bhoomi Pujan ceremony for Sindhi Cultural Centre and inaugurates and lays foundation stones for various development projects of Ahmedabad Municipal ...",
+      "hi": "Union Home Minister and Minister of Cooperation Shri Amit Shah performs Bhoomi Pujan ceremony for Sindhi Cultural Centre and inaugurates and lays foundation stones for various development projects of Ahmedabad Municipal ..."
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2355740&lang=1&reg=48",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2355740&lang=1&reg=48"
+    }
+  },
+  {
     "id": "pib-2355739",
     "date": "2026-12-27",
     "category": "National",
@@ -273,6 +299,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceLinks": {
       "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355704",
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355669"
+    }
+  },
+  {
+    "id": "pib-2355702",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "India's Historic Achievement of Lifting Nearly 50 Crore People Out of Poverty is a Result of the Visionary Leadership of Hon'ble Prime Minister Shri Narendra Modi - Shri Rajiv Ranjan Singh, Union Minister of Fisheries, A...",
+      "hi": "India's Historic Achievement of Lifting Nearly 50 Crore People Out of Poverty is a Result of the Visionary Leadership of Hon'ble Prime Minister Shri Narendra Modi - Shri Rajiv Ranjan Singh, Union Minister of Fisheries, A..."
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2355702&lang=1&reg=48",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2355702&lang=1&reg=48"
     }
   },
   {
@@ -448187,506 +448239,6 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209152"
-    }
-  },
-  {
-    "id": "pib-2209147",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Prime Minister chairs the National Conference of Chief Secretaries",
-      "hi": "प्रधानमंत्री ने मुख्य सचिवों के राष्ट्रीय सम्मेलन की अध्यक्षता की"
-    },
-    "summary": {
-      "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi attended the National Conference of Chief Secretaries at New Delhi, today.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज नई दिल्ली में मुख्य सचिवों के राष्ट्रीय सम्मेलन में भाग लिया।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209147",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209147",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209145"
-    }
-  },
-  {
-    "id": "pib-2209146",
-    "date": "2025-12-27",
-    "category": "Government Schemes",
-    "title": {
-      "en": "Govt Notifies Guidelines for Shipbuilding Assistance, Development Schemes; ₹44,700 Crs Outlay to Boost India’s Shipbuilding Capacity",
-      "hi": "सरकार ने जहाज़ निर्माण सहायता, विकास योजनाओं के लिए दिशा-निर्देश जारी किए; भारत की जहाज़ निर्माण क्षमता को बढ़ावा देने के लिए ₹44,700 करोड़ का बजट"
-    },
-    "summary": {
-      "en": "Official source excerpt: The approved guidelines lay down a transparent and accountable framework for implementation.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: स्वीकृत दिशानिर्देश कार्यान्वयन के लिए एक पारदर्शी और जवाबदेह ढांचा प्रदान करते हैं।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209146",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209146",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209139"
-    }
-  },
-  {
-    "id": "pib-2209145",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Prime Minister chairs the National Conference of Chief Secretaries",
-      "hi": "प्रधानमंत्री ने मुख्य सचिवों के राष्ट्रीय सम्मेलन की अध्यक्षता की"
-    },
-    "summary": {
-      "en": "Official source excerpt: The Prime Minister, Shri Narendra Modi attended the National Conference of Chief Secretaries at New Delhi, today.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: प्रधानमंत्री श्री नरेन्द्र मोदी ने आज नई दिल्ली में मुख्य सचिवों के राष्ट्रीय सम्मेलन में भाग लिया।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209145",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209145",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209147"
-    }
-  },
-  {
-    "id": "pib-2209139",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Govt Notifies Guidelines for Shipbuilding Assistance, Development Schemes; ₹44,700 Crs Outlay to Boost India’s Shipbuilding Capacity",
-      "hi": "सरकार ने जहाज़ निर्माण सहायता, विकास योजनाओं के लिए दिशा-निर्देश जारी किए; भारत की जहाज़ निर्माण क्षमता को बढ़ावा देने के लिए ₹44,700 करोड़ का बजट"
-    },
-    "summary": {
-      "en": "Official source excerpt: The approved guidelines lay down a transparent and accountable framework for implementation.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: स्वीकृत दिशानिर्देश कार्यान्वयन के लिए एक पारदर्शी और जवाबदेह ढांचा प्रदान करते हैं।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209139",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209139",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209146"
-    }
-  },
-  {
-    "id": "pib-2209135",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "CAQM conducts extensive inspection of MCG-maintained 125 road stretches in Gurugram on 26.12.2025",
-      "hi": "सीएक्यूएम ने 26.12.2025 को गुरुग्राम में एमसीजी के रखरखाव वाले 125 सड़क खंडों का व्यापक निरीक्षण किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: दिल्ली राष्ट्रीय राजधानी क्षेत्र (एनसीआर) और आसपास के क्षेत्रों में वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) ने गुरुग्राम में 26.12.2025 को सड़क सफाई और झाड़ू लगाने…"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209135",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209135",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209128"
-    }
-  },
-  {
-    "id": "pib-2209128",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "CAQM conducts extensive inspection of MCG-maintained 125 road stretches in Gurugram on 26.12.2025",
-      "hi": "सीएक्यूएम ने 26.12.2025 को गुरुग्राम में एमसीजी के रखरखाव वाले 125 सड़क खंडों का व्यापक निरीक्षण किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: दिल्ली राष्ट्रीय राजधानी क्षेत्र (एनसीआर) और आसपास के क्षेत्रों में वायु गुणवत्ता प्रबंधन आयोग (सीएक्यूएम) ने गुरुग्राम में 26.12.2025 को सड़क सफाई और झाड़ू लगाने…"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209128",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209128",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209135"
-    }
-  },
-  {
-    "id": "pib-2209096",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "15th Pension Adalat conducted at Indian Institute of Public Administration, New Delhi on 24.12.2025 under the Chairpersonship of Ms Rachana Shah, Secretary DoPT, DARPG & DOPPW",
-      "hi": "15th Pension Adalat conducted at Indian Institute of Public Administration, New Delhi on 24.12.2025 under the Chairpersonship of Ms Rachana Shah, Secretary DoPT, DARPG & DOPPW"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209096",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209096"
-    }
-  },
-  {
-    "id": "pib-2209082",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Empowering Consumers: National Consumer Helpline Facilitates ₹45 Crore Refunds Across 31 Sectors in 8 Months",
-      "hi": "उपभोक्ताओं को सशक्त बनाना: राष्ट्रीय उपभोक्ता हेल्पलाइन ने 8 महीनों में 31 क्षेत्रों में 45 करोड़ रुपये की राशि वापस दिलवाई"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209082",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209082",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209070"
-    }
-  },
-  {
-    "id": "pib-2209081",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Customs Clearance Facilitation Committee meet reinforces stakeholder confidence",
-      "hi": "सीमा शुल्क मंजूरी सुविधा समिति की बैठक ने हितधारकों के विश्वास को मजबूत किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209081",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209081",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209066"
-    }
-  },
-  {
-    "id": "pib-2209070",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Empowering Consumers: National Consumer Helpline Facilitates ₹45 Crore Refunds Across 31 Sectors in 8 Months",
-      "hi": "उपभोक्ताओं को सशक्त बनाना: राष्ट्रीय उपभोक्ता हेल्पलाइन ने 8 महीनों में 31 क्षेत्रों में 45 करोड़ रुपये की राशि वापस दिलवाई"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209070",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209070",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209082"
-    }
-  },
-  {
-    "id": "pib-2209067",
-    "date": "2025-12-27",
-    "category": "Education & Science",
-    "title": {
-      "en": "Powering India’s Next Tech Leap",
-      "hi": "प्रौद्योगिकी में भारत की छलांग को नई ऊर्जा"
-    },
-    "summary": {
-      "en": "Official source excerpt: The Government has approved the ‘Scheme to Promote Manufacturing of Sintered Rare Earth Permanent Magnet’ with a financial outlay of ₹7,280 crore .",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: सरकार ने 7,280 करोड़ रुपये के वित्तीय परिव्यय के साथ 'धातुमल दुर्लभ मृदा स्थायी चुम्बक' के निर्माण को बढ़ावा देने की योजना' को मंजूरी दे…"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209067",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209067",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209065"
-    }
-  },
-  {
-    "id": "pib-2209066",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Customs Clearance Facilitation Committee meet reinforces stakeholder confidence",
-      "hi": "सीमा शुल्क मंजूरी सुविधा समिति की बैठक ने हितधारकों के विश्वास को मजबूत किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209066",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209066",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209081"
-    }
-  },
-  {
-    "id": "pib-2209065",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Powering India’s Next Tech Leap",
-      "hi": "प्रौद्योगिकी में भारत की छलांग को नई ऊर्जा"
-    },
-    "summary": {
-      "en": "Official source excerpt: The Government has approved the ‘Scheme to Promote Manufacturing of Sintered Rare Earth Permanent Magnet’ with a financial outlay of ₹7,280 crore .",
-      "hi": "मूल सरकारी विज्ञप्ति का अंश: सरकार ने 7,280 करोड़ रुपये के वित्तीय परिव्यय के साथ 'धातुमल दुर्लभ मृदा स्थायी चुम्बक' के निर्माण को बढ़ावा देने की योजना' को मंजूरी दे…"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209065",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209065",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209067"
-    }
-  },
-  {
-    "id": "pib-2209060",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "DR. JITENDRA SINGH, MOS, PMO, PPG&P TO INAUGURATE 58TH PRE-RETIREMENT COUNSELING WORKSHOP FOR CENTRAL GOVERNMENT EMPLOYEES and BANKERS’ / PENSIONERS’ AWARENESS PROGRAMS ON 29th DECEMBER, 2025 AT PUNE",
-      "hi": "DR. JITENDRA SINGH, MOS, PMO, PPG&P TO INAUGURATE 58TH PRE-RETIREMENT COUNSELING WORKSHOP FOR CENTRAL GOVERNMENT EMPLOYEES and BANKERS’ / PENSIONERS’ AWARENESS PROGRAMS ON 29th DECEMBER, 2025 AT PUNE"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209060",
-    "automatic": true,
-    "languages": [
-      "en"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209060"
-    }
-  },
-  {
-    "id": "pib-2209054",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Shri Alok Mehta meets the Prime Minister",
-      "hi": "प्रधानमंत्री से श्री आलोक मेहता ने भेंट की"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209054",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209054",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209038"
-    }
-  },
-  {
-    "id": "pib-2209049",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Prime Minister pays homage to Sri Guru Gobind Singh Ji on sacred Parkash Utsav",
-      "hi": "प्रधानमंत्री ने पवित्र प्रकाश उत्सव पर श्री गुरु गोबिंद सिंह जी को नमन किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209049",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209049",
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209040"
-    }
-  },
-  {
-    "id": "pib-2209040",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Prime Minister pays homage to Sri Guru Gobind Singh Ji on sacred Parkash Utsav",
-      "hi": "प्रधानमंत्री ने पवित्र प्रकाश उत्सव पर श्री गुरु गोबिंद सिंह जी को नमन किया"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209040",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209040",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209049"
-    }
-  },
-  {
-    "id": "pib-2209038",
-    "date": "2025-12-27",
-    "category": "National",
-    "title": {
-      "en": "Shri Alok Mehta meets the Prime Minister",
-      "hi": "प्रधानमंत्री से श्री आलोक मेहता ने भेंट की"
-    },
-    "summary": {
-      "en": "Read the original official release for details.",
-      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
-    },
-    "relevance": {
-      "en": "Official historical headline; rule-based topic classification.",
-      "hi": "मूल सरकारी ऐतिहासिक शीर्षक; नियम आधारित विषय वर्गीकरण।"
-    },
-    "source": "PIB — official archive",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209038",
-    "automatic": true,
-    "languages": [
-      "en",
-      "hi"
-    ],
-    "sourceLinks": {
-      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209038",
-      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2209054"
     }
   }
 ];
