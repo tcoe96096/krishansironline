@@ -70,9 +70,9 @@ function GooglePasswordSetup({en,owner,email,onDone,required,initiallyOpen}:{en:
     }catch{setMessage(en?'Password could not be saved. Sign in again with Google or use email OTP recovery.':'पासवर्ड सेव नहीं हुआ। फिर Google से लॉगिन करें या ईमेल OTP रिकवरी का उपयोग करें।');}
     finally{setBusy(false);}
   }
-  const field='mt-1 block w-full rounded-lg border border-slate-300 bg-white p-2.5 text-base';
+  const field='mt-1.5 block min-h-[52px] w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-600/20 disabled:bg-slate-50';
   return <section className="space-y-3 rounded-2xl border border-violet-200 bg-white p-4" aria-label={en?'Website password':'वेबसाइट पासवर्ड'}>
-    <h3 className="font-extrabold text-slate-900">{en?'Create your website password':'अपना वेबसाइट पासवर्ड बनाएँ'}</h3>
+    <div className="flex items-center gap-3"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-800"><ShieldCheck className="h-6 w-6" aria-hidden="true"/></span><h3 className="text-lg font-extrabold text-violet-950">{en?'Create your website password':'अपना वेबसाइट पासवर्ड बनाएँ'}</h3></div>
     <p className="text-sm text-slate-600">{en?'Use this email and your KSOL password on any device, without signing in to Google. This does not change your Google password.':'किसी भी डिवाइस पर इसी ईमेल और KSOL पासवर्ड से लॉगिन करें। इससे आपका Google पासवर्ड नहीं बदलेगा।'}</p>
     <p className="break-all rounded-lg bg-slate-50 p-2 text-sm font-semibold">{email}</p>
     {saved?<p role="status" className="text-sm font-semibold text-emerald-800">{en?'Password saved. Opening dashboard…':'पासवर्ड सेव हुआ। डैशबोर्ड खुल रहा है…'}</p>:
@@ -220,8 +220,16 @@ export function GoogleStudentRegistration({en,onDone,emailRegistration}:{en:bool
     return <GooglePasswordSetup key={user.id} en={en} owner={user.id} email={user.email!} required={onboardingRequired&&passwordStatus==='password_required'} initiallyOpen={true} onDone={finish}/>;
   }
   if(!emailMode&&eligible&&!isAdmin)return <div className="space-y-3"><p className="text-sm text-slate-600">{en?'Your linked Google address differs from your account login email. Keep using your existing sign-in method; contact support if you need to change it.':'आपके Google ईमेल और खाते के लॉगिन ईमेल में अंतर है। अपना मौजूदा लॉगिन उपयोग करें; बदलाव के लिए सहायता से संपर्क करें।'}</p><button type="button" onClick={finish} className="rounded-lg bg-violet-800 px-4 py-3 font-bold text-white">{en?'Open Student Dashboard':'विद्यार्थी डैशबोर्ड खोलें'}</button></div>;
+  // Explain existing lifecycle restrictions without changing authorization or offering re-registration.
+  if(!emailMode&&profile&&!isAdmin&&!adminLoading&&(profile.approval_status==='rejected'||profile.account_status==='suspended'||profile.account_status==='deleted'||profile.deleted_at)){
+    const suspended=profile.account_status==='suspended';
+    const deleted=profile.account_status==='deleted'||!!profile.deleted_at;
+    const heading=suspended?(en?'Account suspended':'खाता निलंबित है'):deleted?(en?'Account unavailable':'खाता उपलब्ध नहीं है'):(en?'Registration not approved':'पंजीकरण स्वीकृत नहीं हुआ');
+    const detail=suspended?(en?'Access is restricted. Contact support for assistance.':'खाते की पहुँच सीमित है। सहायता के लिए संपर्क करें।'):deleted?(en?'This account is no longer available. Contact support if you need help.':'यह खाता अब उपलब्ध नहीं है। सहायता के लिए संपर्क करें।'):(en?'This registration was not approved. Contact support for clarification.':'यह पंजीकरण स्वीकृत नहीं हुआ। जानकारी के लिए सहायता से संपर्क करें।');
+    return <section role="alert" className="space-y-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-950 sm:p-5"><div className="flex items-center gap-3"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white"><ShieldCheck className="h-6 w-6" aria-hidden="true"/></span><h3 className="text-lg font-extrabold">{heading}</h3></div><p className="text-sm leading-relaxed">{detail}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="min-h-[48px] w-full rounded-xl border border-amber-800 bg-white px-4 font-bold text-amber-950">{en?'Sign out':'लॉगआउट'}</button></section>;
+  }
   if(!emailMode&&(profile||isAdmin||!verifiedGoogle))return <div className="space-y-3"><p role="alert">{en?'This account is not eligible for new student registration. Use the appropriate portal or contact support.':'यह खाता नए विद्यार्थी पंजीकरण के लिए पात्र नहीं है। संबंधित पोर्टल या सहायता से संपर्क करें।'}</p><button type="button" onClick={()=>{clearStudentGoogleCallback();void signOut();}} className="rounded-lg border px-4 py-2">{en?'Sign out':'लॉगआउट'}</button></div>;
-  if(universalEnabled&&categoryLoading)return <p role="status" className="sr-only">{en?'Loading registration categories…':'पंजीकरण श्रेणियाँ लोड हो रही हैं…'}</p>;
+  if(universalEnabled&&categoryLoading)return <p role="status" className="rounded-xl bg-violet-50 p-4 text-sm text-violet-900">{en?'Loading registration categories…':'पंजीकरण श्रेणियाँ लोड हो रही हैं…'}</p>;
   if(universalEnabled&&categoryError)return <div role="alert" className="space-y-2"><p>{en?'Registration settings could not be loaded.':'पंजीकरण सेटिंग लोड नहीं हो सकी।'}</p><button type="button" className="rounded-lg border px-4 py-2" onClick={()=>setCategoryRefresh(x=>x+1)}>{en?'Retry':'दोबारा प्रयास करें'}</button></div>;
   const categories=[
     {id:'school',icon:School,title:en?'School Student':'स्कूली विद्यार्थी',description:en?'Classes 6–12':'कक्षा 6–12'},
