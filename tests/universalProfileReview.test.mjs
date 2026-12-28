@@ -35,10 +35,7 @@ test('invalid schema and category-specific field leakage are rejected',()=>{
  assert.equal(validate({...base,learner_type:'higher',course:'BA',learning_interest:'history'},policy).ok,false);
 });
 test('untrusted optional types are not silently accepted',()=>{
- for(const p of [{...base,target_exams:'CTET'},{...base,course:42},{...base,interest:{x:1}}]) {
-  if(p.interest) continue;
-  assert.equal(validate(p,policy).ok,false);
- }
+ for(const p of [{...base,target_exams:'CTET'},{...base,course:42},{...base,learning_interest:{x:1}},{...school,school_name:123},{...base,education_board:false}]) assert.equal(validate(p,policy).ok,false);
 });
 test('normalized output strips unknown fields and preserves optional consent',()=>{
  const result=validate({...base,full_name:' Test Learner ',unknown:'ignored'},policy);
