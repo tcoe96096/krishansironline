@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -676,31 +677,31 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?, openLearningLink: (
                 }
             }
             Column(Modifier.fillMaxWidth().padding(horizontal = KsolSpace.sm, vertical = KsolSpace.xs)) {
-                if (currentItem.title.isNotBlank()) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = KsolSpace.xs),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm)
+                ) {
                     Text(
                         currentItem.title,
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = KsolSpace.xs)
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text(
+                        "${currentIndex + 1}/${items.size}",
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
-                Row(
-                    Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    if (items.size > 1) {
-                        TextButton(
-                            onClick = { scope.launch { pager.animateScrollToPage((pager.currentPage + items.size - 1) % items.size) } },
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-                        ) { Text(ksolText("Prev", "पिछला")) }
-                        Row(
-                            Modifier.weight(1f),
-                            horizontalArrangement = Arrangement.Center,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+                    val separateDots = maxWidth < 264.dp * fontScale + (18 * items.size).dp
+                    val dots: @Composable (Modifier) -> Unit = { modifier ->
+                        Row(modifier, horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                             items.indices.forEach { idx ->
                                 val active = idx == currentIndex
                                 val dotLabel = ksolText("Poster slide ${idx + 1}", "पोस्टर स्लाइड ${idx + 1}")
@@ -717,24 +718,36 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?, openLearningLink: (
                                     )
                                 }
                             }
-                            Spacer(Modifier.width(4.dp))
-                            Text("${currentIndex + 1}/${items.size}", style = MaterialTheme.typography.labelSmall)
                         }
-                        TextButton(
-                            onClick = { playing = !playing },
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-                        ) { Text(if (playing) ksolText("Pause", "रोकें") else ksolText("Play", "चलाएँ")) }
-                        TextButton(
-                            onClick = { scope.launch { pager.animateScrollToPage((pager.currentPage + 1) % items.size) } },
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-                        ) { Text(ksolText("Next", "अगला")) }
-                    } else {
-                        Text("1/1", Modifier.weight(1f).padding(horizontal = KsolSpace.xs), style = MaterialTheme.typography.labelSmall)
                     }
-                    TextButton(
-                        onClick = { expanded = true },
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-                    ) { Text(ksolText("Full", "पूरा")) }
+                    Column {
+                        if (items.size > 1 && separateDots) dots(Modifier.fillMaxWidth())
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            if (items.size > 1) {
+                                TextButton(
+                                    onClick = { scope.launch { pager.animateScrollToPage((pager.currentPage + items.size - 1) % items.size) } },
+                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                                ) { Text(ksolText("Prev", "पिछला")) }
+                                if (!separateDots) dots(Modifier.weight(1f))
+                                TextButton(
+                                    onClick = { playing = !playing },
+                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                                ) { Text(if (playing) ksolText("Pause", "रोकें") else ksolText("Play", "चलाएँ")) }
+                                TextButton(
+                                    onClick = { scope.launch { pager.animateScrollToPage((pager.currentPage + 1) % items.size) } },
+                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                                ) { Text(ksolText("Next", "अगला")) }
+                            } else Spacer(Modifier.weight(1f))
+                            TextButton(
+                                onClick = { expanded = true },
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                            ) { Text(ksolText("Full", "पूरा")) }
+                        }
+                    }
                 }
                 if (stale) {
                     Row(

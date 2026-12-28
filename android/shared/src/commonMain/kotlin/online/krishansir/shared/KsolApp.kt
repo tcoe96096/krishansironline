@@ -672,7 +672,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             ApprovedHeaderLogo()
                             Column(Modifier.weight(1f)) {
                                 Text("KSOL", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1)
-                                Text("Krishan Sir Online Learning", style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text("Krishan Sir Online Learning", style = MaterialTheme.typography.labelSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     },
@@ -787,7 +787,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     KsolSearchField(
                                         value = headerSearchQuery,
                                         onValueChange = { headerSearchQuery = it },
-                                        placeholder = ksolText("Search tests, notes, videos…", "टेस्ट, नोट्स, वीडियो खोजें…"),
+                                        placeholder = ksolText("Search KSOL", "KSOL में खोजें"),
                                         modifier = Modifier.weight(1f)
                                     )
                                     TextButton(onClick = { closeSearch() }) {
@@ -1288,7 +1288,7 @@ private fun SignatureHome(
     KsolSearchField(
         value = search,
         onValueChange = { search = it },
-        placeholder = ksolText("Search tests, subjects and chapters", "टेस्ट, विषय और अध्याय खोजें")
+        placeholder = ksolText("Search tests, notes, videos", "टेस्ट, नोट्स, वीडियो खोजें")
     )
     if (search.isNotBlank()) {
         NativeLearningSearch(search, catalog, studyPages, openTest)

@@ -92,21 +92,37 @@ def main():
     shell("input", "keyevent", "KEYCODE_BACK")
     expect("Quick access")
 
-    # A background trim must not crash or replace this process.
-    shell("input", "keyevent", "KEYCODE_HOME")
-    time.sleep(2)
-    response = shell("am", "send-trim-memory", APP, "COMPLETE")
+    # Use a foreground pressure signal while the app is visibly resumed.
+    # Android may still classify the process as foreground just after Home.
+    response = shell("am", "send-trim-memory", APP, "RUNNING_CRITICAL")
     assert "Error" not in response, response
+    expect("Quick access")
+    assert shell("pidof", APP) == pid, "App restarted under memory pressure"
+    print("Foreground memory pressure passed.")
+    shell("input", "keyevent", "KEYCODE_HOME")
+    time.sleep(3)
     shell("am", "start", "-W", "-a", "android.intent.action.MAIN",
           "-c", "android.intent.category.LAUNCHER", "-f", "0x10200000",
           "-n", APP + "/.MainActivity")
-    expect(search)
-    assert shell("pidof", APP) == pid, "App restarted after memory trim"
+    home = expect(search)
+    assert shell("pidof", APP) == pid, "App restarted on resume"
     screenshot("05-after-trim")
+    if find(home, "Full") is not None:
+        tap(home, "Full")
+        full = expect("Close")
+        screenshot("06-fullscreen-poster")
+        tap(full, "Close")
+        home = expect("Quick access")
+    tap(home, "Updates")
+    expect("Current affairs and general awareness")
+    time.sleep(3)
+    screenshot("07-updates")
+    tap(expect("Home"), "Home")
+    expect("Quick access")
     shell("cmd", "uimode", "night", "yes")
     time.sleep(3)
     expect("Quick access")
-    screenshot("06-home-dark")
+    screenshot("08-home-dark")
     print("Startup, single search, Back, language, guest profile, memory trim and dark home passed.")
 
 
