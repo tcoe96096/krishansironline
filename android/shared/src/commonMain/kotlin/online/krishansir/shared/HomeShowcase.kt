@@ -474,46 +474,40 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?, openLearningLink: (
                 if (!pager.isScrollInProgress) pager.animateScrollToPage((pager.currentPage + 1) % items.size)
             }
         }
-        Box(Modifier.fillMaxWidth().aspectRatio(1920f / 900f)
-            .background(MaterialTheme.colorScheme.surfaceVariant)) {
-            HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { i ->
+        OutlinedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+            HorizontalPager(state = pager, modifier = Modifier.fillMaxWidth().aspectRatio(1920f / 900f)
+                .background(MaterialTheme.colorScheme.surfaceVariant)) { i ->
                 val item = items[i]
                 val decoded by produceState<ImageBitmap?>(null, item.image) {
-                    value = null
                     value = withContext(Dispatchers.Default) { decodePoster(item) }
                 }
-                val image = decoded
-                if (image != null) {
-                    Image(image, item.title, Modifier.fillMaxSize().clickable(
-                        enabled = items.size > 1, role = Role.Button,
-                        onClickLabel = if (playing) "Pause slideshow" else "Play slideshow"
-                    ) { playing = !playing }, contentScale = ContentScale.Fit)
-                } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Poster preview unavailable")
+                Box(Modifier.fillMaxSize().clickable(role = Role.Button,
+                    onClickLabel = ksolText("Full view", "पूरा पोस्टर")) {
+                    scope.launch { pager.scrollToPage(i); linkFailed = false; expanded = true }
+                }, contentAlignment = Alignment.Center) {
+                    val image = decoded
+                    if (image != null) Image(image, item.title, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                    else Text(item.title, modifier = Modifier.padding(12.dp))
                 }
             }
-            Row(Modifier.align(Alignment.TopEnd).padding(4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Surface(color = Color(0xCC29233B), contentColor = Color.White, shape = MaterialTheme.shapes.small) {
-                    Text("${pager.currentPage + 1}/${items.size}", modifier = Modifier.padding(8.dp),
-                        style = MaterialTheme.typography.labelSmall)
+            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Text("${pager.currentPage + 1}/${items.size}", Modifier.weight(1f),
+                    style = MaterialTheme.typography.labelMedium)
+                if (items.size > 1) TextButton(onClick = { playing = !playing }) {
+                    Text(if (playing) ksolText("Pause", "रोकें") else ksolText("Play", "चलाएँ"))
                 }
-                Button(onClick = { expanded = true }, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xCC29233B), contentColor = Color.White)) { Text("Full view") }
+                TextButton(onClick = { linkFailed = false; expanded = true }) {
+                    Text(ksolText("Full view", "पूरा पोस्टर"))
+                }
             }
-            if (items.size > 1) Row(Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                listOf("Prev", if (playing) "Pause" else "Play", "Next").forEachIndexed { index, label ->
-                    Button(onClick = {
-                        when(index) {
-                            0 -> scope.launch { pager.animateScrollToPage((pager.currentPage + items.size - 1) % items.size) }
-                            1 -> playing = !playing
-                            else -> scope.launch { pager.animateScrollToPage((pager.currentPage + 1) % items.size) }
-                        }
-                    }, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xCC29233B), contentColor = Color.White)) {
-                        Text(label, style = MaterialTheme.typography.labelSmall)
-                    }
+            if (items.size > 1) Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { scope.launch { pager.animateScrollToPage((pager.currentPage + items.size - 1) % items.size) } }) {
+                    Text(ksolText("Prev", "पिछला"))
+                }
+                TextButton(onClick = { scope.launch { pager.animateScrollToPage((pager.currentPage + 1) % items.size) } }) {
+                    Text(ksolText("Next", "अगला"))
                 }
             }
         }
@@ -521,7 +515,7 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?, openLearningLink: (
             val item = items[pager.currentPage.coerceIn(0, items.lastIndex)]
             Dialog(onDismissRequest = { expanded = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-                    Column(Modifier.fillMaxSize().padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+                    Column(Modifier.fillMaxSize().safeDrawingPadding().padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                             Text(item.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                             TextButton(onClick = { expanded = false }) { Text("Close") }
