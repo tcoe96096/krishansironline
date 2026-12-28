@@ -507,9 +507,18 @@ const VALID_PAGES: PageId[] = [
 type StoreRelease = { version:string; url:string };
 // Resolve only a published, complete official APK. Never use a cached button URL on click.
 async function readLatestAndroidRelease(signal:AbortSignal):Promise<StoreRelease|null>{
-  const response=await fetch('https://api.github.com/repos/tcoe96096/krishansironline/releases?per_page=30',{signal,credentials:'omit',cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
-  if(!response.ok)throw Error('Android release metadata unavailable');
-  const data:unknown=await response.json();
+  const data:unknown[]=[];
+  // Scan all public releases, including pages dominated by non-Android tags.
+  // Fail closed if the safety bound is reached; never silently choose an older APK.
+  for(let page=1;page<=10;page++){
+    const response=await fetch('https://api.github.com/repos/tcoe96096/krishansironline/releases?per_page=100&page='+page,{signal,credentials:'omit',cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
+    if(!response.ok)throw Error('Android release metadata unavailable');
+    const rows:unknown=await response.json();
+    if(!Array.isArray(rows))throw Error('Invalid Android release metadata');
+    data.push(...rows);
+    if(rows.length<100)break;
+    if(page===10)throw Error('Android release history exceeds verification limit');
+  }
   // The signed-release workflow publishes one actual APK, never an Actions ZIP.
   // Only exact versioned assets from our official repository may be linked.
   const officialAndroid=(data:unknown):StoreRelease|null=>{
