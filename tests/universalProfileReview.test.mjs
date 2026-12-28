@@ -44,3 +44,10 @@ test('normalized output strips unknown fields and preserves optional consent',()
  assert.equal(result.profile.unknown,undefined);
  assert.equal(result.profile.whatsapp_consent,false);
 });
+
+test('mobile must be an actual string, not a coercible object',()=>{
+ const value={toString:()=>'+919876543210'};
+ const result=validate({...base,mobile_number:value},policy);
+ assert.equal(result.ok,false);
+ assert.ok(result.errors.includes('invalid_mobile'));
+});
