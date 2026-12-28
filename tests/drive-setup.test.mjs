@@ -4,6 +4,7 @@ import {randomBytes} from 'node:crypto';
 import {checkIdentity,challenge} from '../scripts/drive/connect-files.mjs';
 import {accountPin} from '../supabase/functions/ksol-drive-files/drive-files.mjs';
 import {canCopyDrivePart,DRIVE_PART_BYTES,driveBatchCapacity} from '../src/lib/universalStorageBudget.ts';
+import {assessManualEgress} from '../src/lib/manualEgressReading.ts';
 import {planMediaRoute} from '../src/lib/universalStoragePolicy.ts';
 
 test('setup checks the actual Google identity before folder creation',()=>{
@@ -24,9 +25,9 @@ test('file routes cannot switch to the backup login',()=>{
 });
 test('web panel cannot start a batch without all gates',()=>{
  const status={configured:true,enabled:true,budget:true,inventory:{remainingBytes:2}};
- assert.equal(canCopyDrivePart(status,true),true);
- assert.equal(canCopyDrivePart(status,false),false);
- for(const flag of ['configured','enabled','budget'])assert.equal(canCopyDrivePart({...status,[flag]:false},true),false);
+ assert.equal(canCopyDrivePart(status,true,'review'),true);
+ assert.equal(canCopyDrivePart(status,false,'review'),false);
+ for(const flag of ['configured','enabled','budget'])assert.equal(canCopyDrivePart({...status,[flag]:false},true,'review'),false);
 });
 
 test('capacity limits the selected batch to full encrypted parts, capped at eight',()=>{
@@ -41,4 +42,16 @@ test('capacity limits the selected batch to full encrypted parts, capped at eigh
  for(const flag of Object.keys(verified))
    assert.equal(driveBatchCapacity({...verified,[flag]:false,usableBytes:9*envelope}),0);
  assert.equal(driveBatchCapacity(null),0);
+});
+
+test('an otherwise enabled Drive copy pauses on overage, expired or missing readings',()=>{
+  const now=Date.parse('2026-12-29T03:00:00Z');
+  const status={configured:true,enabled:true,budget:true,inventory:{remainingBytes:4194304}};
+  const reading={cycleStart:'2026-12-04',cycleEnd:'2027-01-04',observedAt:'2026-12-29T02:50:00Z',uncached:'9.976',cached:'3.239'};
+  const ready=(patch={})=>canCopyDrivePart(status,true,assessManualEgress({...reading,...patch},now).status);
+  assert.equal(ready(),false);
+  assert.equal(ready({uncached:'2',cached:'4.1'}),false);
+  assert.equal(ready({uncached:'2',observedAt:''}),false);
+  assert.equal(ready({uncached:'2',observedAt:'2026-12-28T02:00:00Z'}),false);
+  assert.equal(ready({uncached:'2'}),true);
 });

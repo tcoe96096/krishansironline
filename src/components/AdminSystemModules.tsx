@@ -190,7 +190,7 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
   <p className="mt-1 text-slate-600">Initial limits: 10 MB per PDF, 100 MB total, up to 100 files. These limits are not bandwidth guarantees. No automatic storage transfer, paid upgrade or upload route is enabled here.</p>
   {!demoMode&&<External href="https://github.com/tcoe96096/krishansironline/blob/main/docs/KSOL-UNIVERSAL-STORAGE-V1.md">Publication procedure and safety rules</External>}
  </section>
- {!demoMode&&<DriveFilesPanel/>}
+ {!demoMode&&<DriveFilesPanel reading={{uncached,cached,cycleStart,cycleEnd,observedAt}}/>}
  <section aria-labelledby="storage-connection-title" className="rounded border border-indigo-200 bg-indigo-50/60 p-3">
   <div className="flex flex-wrap items-center justify-between gap-2"><h4 id="storage-connection-title" className="font-bold text-indigo-950">Storage Connection Manager</h4><button type="button" disabled={providerLoading||demoMode} onClick={()=>setProviderRefresh(v=>v+1)} className="rounded border border-indigo-300 bg-white px-2 py-1 font-bold text-indigo-900 disabled:opacity-50">{providerLoading?'Checking…':'Refresh status'}</button></div>
   <p className="mt-1 text-slate-700">File storage is managed above. YouTube and GitHub Pages remain separate publication options.</p>

@@ -8,7 +8,7 @@ export function driveBatchCapacity(check:{separateAccount?:unknown;privateFolder
   if(typeof check.usableBytes!=='number'||!Number.isSafeInteger(check.usableBytes)||check.usableBytes<0)return 0;
   return Math.min(8,Math.floor(check.usableBytes/(DRIVE_PART_BYTES+28)));
 }
-export function canCopyDrivePart(status:{configured:boolean;enabled:boolean;budget:boolean;inventory:{remainingBytes:number}}|null,verified:boolean){
-  return !!status && verified && status.configured===true && status.enabled===true && status.budget===true &&
+export function canCopyDrivePart(status:{configured:boolean;enabled:boolean;budget:boolean;inventory:{remainingBytes:number}}|null,verified:boolean,egressStatus:'hold'|'review'|'unconfirmed'){
+  return egressStatus==='review' && !!status && verified && status.configured===true && status.enabled===true && status.budget===true &&
     Number.isSafeInteger(status.inventory.remainingBytes) && status.inventory.remainingBytes>0;
 }

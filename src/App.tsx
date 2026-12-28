@@ -741,18 +741,20 @@ const MainApp: React.FC = () => {
   );
   const isFacultyPage=['teacher','teacherRegistration','teacherLogin','teacherDashboard'].includes(activePage);
   const isLiveAdminPage=activePage==='admin';
+  const needsHero=activePage==='home'||activePage==='exams';
   useEffect(() => {
     if(isLiveAdminPage)return;
+    if(!needsHero)setPublishedConfigReady(false);
     let active = true,lastStarted=0,inFlight=false,pending=false,appliedKey:string|undefined;
     const refreshPublishedSections = () => {
       if(!active)return;
       if(inFlight){pending=true;return;}
       inFlight=true;lastStarted=Date.now();
-      void getPublishedWebsiteConfig().then((config) => {
+      void getPublishedWebsiteConfig(needsHero?'full':'layout').then((config) => {
         if (!active) return;
         const key=JSON.stringify(config);
         if(key!==appliedKey){appliedKey=key;setPublishedConfig(config);setSiteLogo(rememberPublishedSiteLogo(config));setHomeSections(config?.sections??{});}
-        setPublishedConfigReady(true);
+        setPublishedConfigReady(needsHero);
       }).catch((error) => console.warn('Published homepage section settings unavailable:', error)).finally(()=>{
         inFlight=false;
         if(active&&pending){pending=false;refreshPublishedSections();}
@@ -772,7 +774,7 @@ const MainApp: React.FC = () => {
       window.removeEventListener('focus',refreshWhenVisible);
       document.removeEventListener('visibilitychange',refreshWhenVisible);
     };
-  }, [isLiveAdminPage]);
+  }, [isLiveAdminPage,needsHero]);
   // Shareable custom-page route that works with static GitHub Pages hosting.
   // A custom page appears ONLY when included in the published configuration.
   const customSlug = new URLSearchParams(window.location.search).get('studio-page') || '';

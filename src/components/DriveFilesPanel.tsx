@@ -1,4 +1,5 @@
 import {canCopyDrivePart,driveBatchCapacity,DRIVE_PART_BYTES} from '../lib/universalStorageBudget';
+import {assessManualEgress,type EgressReading} from '../lib/manualEgressReading';
 import React, {useRef,useState,useEffect} from 'react';
 import {requireSupabase} from '../lib/supabase';
 
@@ -25,7 +26,10 @@ async function control(action:'status'|'preflight'|'copy-next') {
   }
   return data;
 }
-export function DriveFilesPanel(){
+export function DriveFilesPanel({reading}:{reading:EgressReading}){
+ const currentReading=useRef(reading);
+ currentReading.current=reading;
+ const egress=assessManualEgress(reading);
  const [summary,setSummary]=useState<Overview|null>(null);
  const [message,setMessage]=useState(''),[busy,setBusy]=useState(false),[capacity,setCapacity]=useState(0);
  const [copying,setCopying]=useState(false);
@@ -33,7 +37,7 @@ export function DriveFilesPanel(){
  useEffect(()=>()=>{stop.current=true;},[]);
  const run=async(action:'status'|'preflight'|'copy-next',parts=1)=>{
    if(lock.current)return;
-   if(action==='copy-next'&&(!canCopyDrivePart(summary,capacity>0)||parts<1||parts>capacity||!Number.isInteger(parts)))return;
+   if(action==='copy-next'&&(!canCopyDrivePart(summary,capacity>0,assessManualEgress(currentReading.current).status)||parts<1||parts>capacity||!Number.isInteger(parts)))return;
    lock.current=true;stop.current=false;setBusy(true);setMessage('');setCapacity(0);
    setCopying(action==='copy-next');
    try{
@@ -48,12 +52,16 @@ export function DriveFilesPanel(){
      } else if(action==='copy-next'){
        let count=0;
        for(;count<parts&&!stop.current;count++){
+         // A reading may expire or be cleared while the current part is being verified.
+         if(assessManualEgress(currentReading.current).status!=='review')break;
          setMessage('Copying and verifying part '+(count+1)+' of '+parts+'…');
          const result=await control('copy-next');
          if(result.copied===false)break;
          if(result.copied!==true)throw Error('Unconfirmed copy. Check the inventory before retrying.');
        }
-       setMessage(count+(count===1?' part':' parts')+' verified. Originals retained. Verify the account again before continuing.');
+       const next=assessManualEgress(currentReading.current).status==='review'?
+         'Verify the account again before continuing.':'Transfer paused. Check the current Supabase usage reading.';
+       setMessage(count+(count===1?' part':' parts')+' verified. Originals retained. '+next);
      }
      const result=await control('status');
      if(!result.inventory)throw Error('Inventory unavailable.');
@@ -62,7 +70,7 @@ export function DriveFilesPanel(){
    finally{lock.current=false;setBusy(false);setCopying(false);}
  };
  const inv=summary?.inventory;
- const canCopy=!busy&&canCopyDrivePart(summary,capacity>0);
+ const canCopy=!busy&&canCopyDrivePart(summary,capacity>0,egress.status);
  const btn='rounded border border-indigo-200 bg-white px-3 py-2 font-semibold text-indigo-950 disabled:opacity-50';
  return <section className="rounded border border-indigo-200 p-3" aria-label="Google Drive file storage">
    <h4 className="font-bold text-indigo-950">Google Drive · Working files</h4>
@@ -84,6 +92,7 @@ export function DriveFilesPanel(){
     {copying&&<button className={btn} type="button" onClick={()=>{stop.current=true;}}>Stop after current part</button>}
    </div>
    {summary?.configured===false&&<p className="mt-2">A Super Admin must complete the separate Google sign-in and store the connection in server settings.</p>}
+   {egress.status!=='review'&&<p className="mt-2 text-amber-900">{egress.status==='hold'?'Copying paused. The current Supabase usage leaves too little free transfer capacity.':'Copying paused. Save a current Supabase usage reading above to check the transfer allowance.'}</p>}
    {canCopy&&<p className="mt-2">Each part copies up to {DRIVE_PART_BYTES/1048576} MiB of real files. Confirm the remaining free Supabase transfer allowance before copying. The server checks the configured budget for each part.</p>}
    <p aria-live="polite" className="mt-1 font-medium text-indigo-900">{message}</p>
  </section>;
