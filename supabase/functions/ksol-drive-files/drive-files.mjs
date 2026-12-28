@@ -73,7 +73,10 @@ export function createFileStore({filesPin, backupPin, folderId, filesToken, key,
     check(conn.folder.capabilities?.canAddChildren === true, 'FOLDER_READ_ONLY');
     const {limit,usage} = conn.quota || {};
     check([limit,usage].every(v => typeof v === 'string' && /^\d{1,24}$/.test(v)), 'QUOTA_UNKNOWN');
-    check(BigInt(limit) - BigInt(usage) >= BigInt(n + 28) + BigInt(reserveBytes), 'LOW_DRIVE_SPACE');
+    const available = BigInt(limit) - BigInt(usage) - BigInt(reserveBytes);
+    check(available >= BigInt(n + 28), 'LOW_DRIVE_SPACE');
+    // Only send the usable balance, never the account identity or provider metadata.
+    return Number(available > BigInt(Number.MAX_SAFE_INTEGER) ? BigInt(Number.MAX_SAFE_INTEGER) : available);
   }
 
   async function access(actor, ref, action) {
@@ -107,8 +110,8 @@ export function createFileStore({filesPin, backupPin, folderId, filesToken, key,
     // Administrator-only server call. No Drive write.
     async preflight(bytes) {
       const conn = await connect();
-      capacity(conn,bytes);
-      return {separateAccount:true, privateFolder:true, fits:true, writesEnabled:writesEnabled === true};
+      const usableBytes = capacity(conn,bytes);
+      return {separateAccount:true, privateFolder:true, fits:true, usableBytes, writesEnabled:writesEnabled === true};
     },
 
     async put(actor, ref, bytes) {

@@ -1,4 +1,4 @@
-import {canCopyDrivePart} from '../lib/universalStorageBudget';
+import {canCopyDrivePart,driveBatchCapacity,DRIVE_PART_BYTES} from '../lib/universalStorageBudget';
 import React, {useRef,useState,useEffect} from 'react';
 import {requireSupabase} from '../lib/supabase';
 
@@ -9,6 +9,8 @@ const labels:Record<string,string>={
   TWO_DISTINCT_ACCOUNTS_REQUIRED:'Files and backups must use different Google accounts.',
   PRIVATE_ITEM_REQUIRED:'Choose a private folder owned by the files account.',
   LOW_DRIVE_SPACE:'Insufficient Drive capacity.', DRIVE_BUSY:'A transfer is already in progress.',
+  QUOTA_UNKNOWN:'Drive did not confirm the available space. Check the files account.',
+  QUOTA_SETUP_REQUIRED:'Confirm the free Drive API tier in the private server configuration.',
   DRIVE_BUDGET:'Transfer paused. Verify the current free allowance.', FILES_LOGIN_REQUIRED:'Renew the files account authorization.',
   DRIVE_BINDING_CHANGED:'Storage configuration changed. Review the existing copies before continuing.',
   SOURCE_RANGE:'Source range could not be verified. Review the held part.'
@@ -25,33 +27,42 @@ async function control(action:'status'|'preflight'|'copy-next') {
 }
 export function DriveFilesPanel(){
  const [summary,setSummary]=useState<Overview|null>(null);
- const [message,setMessage]=useState(''),[busy,setBusy]=useState(false),[ready,setReady]=useState(false);
+ const [message,setMessage]=useState(''),[busy,setBusy]=useState(false),[capacity,setCapacity]=useState(0);
+ const [copying,setCopying]=useState(false);
  const stop=useRef(false),lock=useRef(false);
  useEffect(()=>()=>{stop.current=true;},[]);
- const run=async(action:'status'|'preflight'|'copy-next')=>{
+ const run=async(action:'status'|'preflight'|'copy-next',parts=1)=>{
    if(lock.current)return;
-   lock.current=true;stop.current=false;setBusy(true);setMessage('');setReady(false);
+   if(action==='copy-next'&&(!canCopyDrivePart(summary,capacity>0)||parts<1||parts>capacity||!Number.isInteger(parts)))return;
+   lock.current=true;stop.current=false;setBusy(true);setMessage('');setCapacity(0);
+   setCopying(action==='copy-next');
    try{
      if(action==='preflight'){
        const response=await control('preflight');
-       if(response.separateAccount!==true||response.privateFolder!==true||response.fits!==true)throw Error('Account verification failed.');
-       setReady(true);setMessage('Separate account and private folder verified. The next part fits.');
+       const max=driveBatchCapacity(response);
+       if(!max)throw Error('Could not verify the account, private folder and space for a full part.');
+       const space=response.usableBytes===undefined?'One part checked.':
+         (response.usableBytes/1048576).toFixed(2)+' MiB available after the 1 GiB reserve.';
+       setCapacity(response.writesEnabled===true?max:0);
+       setMessage('Separate account and private folder verified. '+space);
      } else if(action==='copy-next'){
        let count=0;
-       for(;count<8&&!stop.current;count++){
-         setMessage('Copying and verifying part '+(count+1)+' of up to 8…');
+       for(;count<parts&&!stop.current;count++){
+         setMessage('Copying and verifying part '+(count+1)+' of '+parts+'…');
          const result=await control('copy-next');
-         if(result.copied!==true)break;
+         if(result.copied===false)break;
+         if(result.copied!==true)throw Error('Unconfirmed copy. Check the inventory before retrying.');
        }
-       setMessage(count+' parts verified. Source files retained. Run the account check again for the next batch.');
+       setMessage(count+(count===1?' part':' parts')+' verified. Originals retained. Verify the account again before continuing.');
      }
      const result=await control('status');
      if(!result.inventory)throw Error('Inventory unavailable.');
      setSummary(result);
-   }catch(e){setMessage(e instanceof Error?e.message:'Drive unavailable.');setReady(false);setSummary(null);}
-   finally{lock.current=false;setBusy(false);}
+   }catch(e){setMessage(e instanceof Error?e.message:'Drive unavailable.');setCapacity(0);setSummary(null);}
+   finally{lock.current=false;setBusy(false);setCopying(false);}
  };
  const inv=summary?.inventory;
+ const canCopy=!busy&&canCopyDrivePart(summary,capacity>0);
  const btn='rounded border border-indigo-200 bg-white px-3 py-2 font-semibold text-indigo-950 disabled:opacity-50';
  return <section className="rounded border border-indigo-200 p-3" aria-label="Google Drive file storage">
    <h4 className="font-bold text-indigo-950">Google Drive · Working files</h4>
@@ -61,16 +72,19 @@ export function DriveFilesPanel(){
      <span>{inv.verified} / {inv.total} files verified</span>
      <span>{(inv.remainingBytes/1048576).toFixed(2)} MiB pending</span>
      <span>{inv.review} for review</span>
-     <span>Transfers {summary.enabled&&summary.budget?'enabled':'paused'}</span>
-     <span>Drive reads {summary.serving?'enabled':'off'}</span>
+     <span>Transfer switch {summary.enabled?'on':'off'}</span>
+     <span>Source budget {summary.budget?'configured':'missing or expired'}</span>
+     <span>Drive reads {summary.configured&&summary.serving?'enabled':'off'}</span>
    </div>}
    <div className="mt-2 flex flex-wrap gap-2">
     <button className={btn} type="button" disabled={busy} onClick={()=>run('status')}>Check file status</button>
     <button className={btn} type="button" disabled={busy||!summary?.configured} onClick={()=>run('preflight')}>Verify account</button>
-    <button className={btn} type="button" disabled={busy||!canCopyDrivePart(summary,ready)} onClick={()=>run('copy-next')}>Copy up to 8 parts</button>
-    {busy&&<button className={btn} type="button" onClick={()=>{stop.current=true;}}>Stop after current part</button>}
+    <button className={btn} type="button" disabled={!canCopy} onClick={()=>run('copy-next')}>Copy 1 part</button>
+    {capacity>1&&<button className={btn} type="button" disabled={!canCopy} onClick={()=>run('copy-next',capacity)}>Copy up to {capacity} parts</button>}
+    {copying&&<button className={btn} type="button" onClick={()=>{stop.current=true;}}>Stop after current part</button>}
    </div>
    {summary?.configured===false&&<p className="mt-2">A Super Admin must complete the separate Google sign-in and store the connection in server settings.</p>}
+   {canCopy&&<p className="mt-2">Each part copies up to {DRIVE_PART_BYTES/1048576} MiB of real files. Confirm the remaining free Supabase transfer allowance before copying. The server checks the configured budget for each part.</p>}
    <p aria-live="polite" className="mt-1 font-medium text-indigo-900">{message}</p>
  </section>;
 }

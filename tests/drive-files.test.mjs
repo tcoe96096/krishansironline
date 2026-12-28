@@ -113,3 +113,14 @@ test('sharing, moving and tampering all block delivery',async t=>{
   s.corrupt=true;
   await assert.rejects(s.store.get('owner',ref,receipt),/DECRYPTION_FAILED/);
 });
+
+test('account preflight deducts the reserve and includes the encrypted envelope',async t=>{
+  const reserve=1024**3, size=4*1024*1024, bytes=size+28;
+  const s=fake(t,{quota:{limit:String(reserve+bytes+200),usage:'200'}});
+  assert.deepEqual(await s.store.preflight(size),{
+    separateAccount:true,privateFolder:true,fits:true,writesEnabled:true,usableBytes:bytes
+  });
+  s.quota.usage='201';
+  await assert.rejects(s.store.preflight(size),/LOW_DRIVE_SPACE/);
+  assert.ok(s.calls.every(c=>c.startsWith('GET ')));
+});

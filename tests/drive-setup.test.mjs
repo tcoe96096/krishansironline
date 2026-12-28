@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {checkIdentity,challenge} from '../scripts/drive/connect-files.mjs';
 import {accountPin} from '../supabase/functions/ksol-drive-files/drive-files.mjs';
-import {canCopyDrivePart} from '../src/lib/universalStorageBudget.ts';
+import {canCopyDrivePart,DRIVE_PART_BYTES,driveBatchCapacity} from '../src/lib/universalStorageBudget.ts';
 import {planMediaRoute} from '../src/lib/universalStoragePolicy.ts';
 
 test('setup checks the actual Google identity before folder creation',()=>{
@@ -27,4 +27,18 @@ test('web panel cannot start a batch without all gates',()=>{
  assert.equal(canCopyDrivePart(status,true),true);
  assert.equal(canCopyDrivePart(status,false),false);
  for(const flag of ['configured','enabled','budget'])assert.equal(canCopyDrivePart({...status,[flag]:false},true),false);
+});
+
+test('capacity limits the selected batch to full encrypted parts, capped at eight',()=>{
+ const verified={separateAccount:true,privateFolder:true,fits:true};
+ const envelope=DRIVE_PART_BYTES+28;
+ assert.equal(driveBatchCapacity(verified),1,'older worker only verifies one part');
+ for(const [usableBytes,expected] of [[envelope-1,0],[envelope,1],[8*envelope-1,7],[8*envelope,8],[100*envelope,8]]) {
+   assert.equal(driveBatchCapacity({...verified,usableBytes}),expected);
+ }
+ for(const usableBytes of [null,'50000000',NaN,Infinity,-1,Number.MAX_SAFE_INTEGER+1])
+   assert.equal(driveBatchCapacity({...verified,usableBytes}),0);
+ for(const flag of Object.keys(verified))
+   assert.equal(driveBatchCapacity({...verified,[flag]:false,usableBytes:9*envelope}),0);
+ assert.equal(driveBatchCapacity(null),0);
 });
