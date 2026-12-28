@@ -32,6 +32,9 @@ export function validateUniversalProfile(input, policy) {
   if (!Array.isArray(exams) || exams.length>11 || new Set(exams).size!==exams.length || exams.some(x=>typeof x!=='string'||!allowedExams.includes(x))) errors.push('invalid_exams');
   if (Array.isArray(exams)&&exams.length>0&&!enabled.includes('competitive')) errors.push('exam_category_unavailable');
   if (category==='competitive'&&Array.isArray(exams)&&exams.length===0) errors.push('exam_required');
+  for (const key of ['student_class','roll_no','school_name','education_board','course','institution_name','learning_interest']) {
+    if (p[key]!=null && typeof p[key]!=='string') errors.push('invalid_'+key+'_type');
+  }
   const schoolClass=typeof p.student_class==='string'?p.student_class:'';
   const schoolRoll=typeof p.roll_no==='string'?p.roll_no.trim():'';
   const schoolName=typeof p.school_name==='string'?p.school_name.trim():'';
