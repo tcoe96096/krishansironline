@@ -1,8 +1,8 @@
 /**
  * Universal signup orchestration candidate. Not wired to any deployed Edge function.
  * Dependencies are injected so the security boundaries can be tested independently.
- * The OTP verifier must atomically consume a purpose-bound proof and return its owner.
- * The account finalizer must be transactional and idempotent on the auth UID.
+ * A single trusted adapter must own the transaction and idempotent retry.
+ * This module does not implement that adapter and must not be deployed as an endpoint.
  */
 import { validateUniversalProfile } from './universal-profile-review.mjs';
 
@@ -14,10 +14,10 @@ const encoder = new TextEncoder();
 
 export async function completeUniversalSignup(input, deps) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return genericFailure();
+  // Fail closed until the caller provides one transaction-backed signup adapter.
+  // The old three-step proof/account/profile interface is intentionally rejected.
   if (!deps || typeof deps.loadPolicy !== 'function' ||
-      typeof deps.consumeSignupProof !== 'function' ||
-      typeof deps.createAccount !== 'function' ||
-      typeof deps.finalizeProfile !== 'function') return genericFailure();
+      typeof deps.commitSignup !== 'function') return genericFailure();
   const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
   if (!validEmail(email) || typeof input.password !== 'string' ||
       input.password.length < 8 || encoder.encode(input.password).length > 72 ||
@@ -27,17 +27,17 @@ export async function completeUniversalSignup(input, deps) {
     const policy = await deps.loadPolicy();
     const checked = validateUniversalProfile(input.profile, policy);
     if (!checked.ok) return {ok:false, code:'invalid_profile', fields:checked.errors};
-    // The proof verifier, not the client, selects the verified address.
-    // Never reuse the legacy signup or recovery OTP purpose.
-    const proof = await deps.consumeSignupProof({email, code:input.code, purpose:'universal_signup_v2'});
-    if (!proof || proof.verified !== true || proof.purpose !== 'universal_signup_v2' ||
-        proof.email !== email || typeof proof.proofId !== 'string' || !proof.proofId) return genericFailure();
-    const account = await deps.createAccount({email, password:input.password, proofId:proof.proofId});
-    if (!account || typeof account.id !== 'string' || !account.id || account.email !== email) return genericFailure();
-    // No automatic deletion of auth users on a transient finalization failure.\n    // Durable retry and pending-account reconciliation are NOT implemented here.\n    // A production adapter must satisfy the transaction contract before this can be wired.
-    const result = await deps.finalizeProfile({studentId:account.id, email, proofId:proof.proofId, profile:checked.profile});
-    if (!result || result.ok !== true || result.studentId !== account.id) return genericFailure();
-    return {ok:true, approved:result.approved===true};
+    // This is an internal server adapter only. It must atomically verify the OTP,
+    // reserve its proof, create the new account, finalize its profile and record
+    // the result; a retry may return the same UID, never an email-matched account.
+    const result = await deps.commitSignup({
+      email, password:input.password, code:input.code,
+      purpose:'universal_signup_v2', profile:checked.profile
+    });
+    if (!result || result.ok !== true || result.purpose !== 'universal_signup_v2' ||
+        result.email !== email || typeof result.studentId !== 'string' ||
+        !result.studentId || typeof result.approved !== 'boolean') return genericFailure();
+    return {ok:true, approved:result.approved};
   } catch {
     return genericFailure();
   }
