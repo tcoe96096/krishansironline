@@ -508,12 +508,21 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
             }
         }
     }
-    LaunchedEffect(page, drawer.currentValue) { onExternalBack?.invoke(page != Destination.HOME || drawer.isOpen) }
+    var headerSearchOpen by rememberSaveable { mutableStateOf(false) }
+    var headerSearchQuery by rememberSaveable { mutableStateOf("") }
+    fun closeSearch() {
+        headerSearchOpen = false
+        headerSearchQuery = ""
+    }
+    LaunchedEffect(page, drawer.currentValue, headerSearchOpen) {
+        onExternalBack?.invoke(page != Destination.HOME || drawer.isOpen || headerSearchOpen)
+    }
     var handledBackRequest by remember { mutableStateOf(backRequest) }
     LaunchedEffect(backRequest) {
         if (backRequest != handledBackRequest) {
             handledBackRequest = backRequest
             if (drawer.isOpen) drawer.close()
+            else if (headerSearchOpen) closeSearch()
             else goBack()
         }
     }
@@ -521,9 +530,10 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     val lessonScope = rememberCoroutineScope()
     val lessonPositions = remember(studentSession, noticeAuth, lessonStorage) { LessonPositions() }
     var lessonReadAttempt by remember(lessonPositions) { mutableStateOf(0) }
-    LaunchedEffect(lessonPositions, page == Destination.VIDEOS, lessonReadAttempt) {
-        if (page == Destination.VIDEOS && noticeAuth == StudentSessionState.SignedIn &&
-            studentSession != null && lessonStorage != null) {
+    // Restore opted-in progress on the first signed-in home screen, before opening Videos.
+    val needsLessons = page == Destination.HOME || page == Destination.VIDEOS
+    LaunchedEffect(lessonPositions, needsLessons, lessonReadAttempt) {
+        if (needsLessons && noticeAuth == StudentSessionState.SignedIn && lessonStorage != null) {
             val owner = studentSession.verifiedSession()?.userId ?: return@LaunchedEffect
             lessonPositions.connect(lessonStorage, owner, lessonScope)
         }
@@ -648,12 +658,10 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                     })
             }
         ) {
-        var headerSearchOpen by rememberSaveable { mutableStateOf(false) }
-        var headerSearchQuery by rememberSaveable { mutableStateOf("") }
         val chromeBg = KsolBrand.chromeContainer(dark)
         val navSelectedIcon = KsolBrand.navSelectedIcon(dark)
         LaunchedEffect(page) {
-            if (page != Destination.HOME) headerSearchOpen = false
+            if (page != Destination.HOME) closeSearch()
         }
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
@@ -677,7 +685,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                     actions = {
                         val searchLabel = ksolText("Search learning content", "अध्ययन सामग्री खोजें")
                         IconButton(
-                            onClick = { headerSearchOpen = !headerSearchOpen },
+                            onClick = { if (headerSearchOpen) closeSearch() else headerSearchOpen = true },
                             modifier = Modifier.semantics { contentDescription = searchLabel }
                         ) {
                             KsolSearchIcon(color = Color.White, size = 20.dp)
@@ -763,8 +771,10 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
             }
         ) { insets ->
             key(page, if (page == Destination.STUDENT) studentPanel else "") {
+                val pageScroll = rememberScrollState()
+                LaunchedEffect(headerSearchOpen) { if (headerSearchOpen) pageScroll.scrollTo(0) }
                 Column(
-                    Modifier.fillMaxSize().padding(insets).consumeWindowInsets(insets).verticalScroll(rememberScrollState()),
+                    Modifier.fillMaxSize().padding(insets).consumeWindowInsets(insets).verticalScroll(pageScroll),
                     verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)
                 ) {
                     if (headerSearchOpen) {
@@ -780,7 +790,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         placeholder = ksolText("Search tests, notes, videos…", "टेस्ट, नोट्स, वीडियो खोजें…"),
                                         modifier = Modifier.weight(1f)
                                     )
-                                    TextButton(onClick = { headerSearchOpen = false; headerSearchQuery = "" }) {
+                                    TextButton(onClick = { closeSearch() }) {
                                         Text(ksolText("Close", "बंद"))
                                     }
                                 }
@@ -790,8 +800,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         catalog = catalog,
                                         pages = studyPages,
                                         openTest = { id ->
-                                            headerSearchOpen = false
-                                            headerSearchQuery = ""
+                                            closeSearch()
                                             focusedTestId = id
                                             testFilter = "all"
                                             navigate(Destination.TESTS)
@@ -845,7 +854,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                     if (page == Destination.HOME && !headerSearchOpen) {
                         WebsiteTopPoster(publicHome ?: catalog, openLearningLink)
                     }
-                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    if (page != Destination.HOME || !headerSearchOpen) BoxWithConstraints(Modifier.fillMaxWidth()) {
                         val horizontalPadding = if (maxWidth < 360.dp) KsolSpace.sm else KsolSpace.md
                         val availableWidth = minOf(maxWidth - horizontalPadding * 2, KsolSpace.contentMax)
                         Column(
@@ -862,7 +871,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     studyPages = studyPages,
                                     signedIn = noticeAuth == StudentSessionState.SignedIn,
                                     lastLessonMs = lessonPositions.lastWatched()?.third,
-                                    savedLessonCount = lessonPositions.savedCount(),
+                                    savedLessonCount = if (lessonPositions.enabled) lessonPositions.savedCount().coerceAtMost(10) else 0,
                                     openTest = { id -> focusedTestId = id; testFilter = "all"; navigate(Destination.TESTS) }
                                 )
                                 HomeAnnouncements(publicHome ?: catalog, openLearningLink)
@@ -1383,7 +1392,9 @@ private fun SignatureHome(
                 Text(
                     if (lastLessonMs != null && lastLessonMs > 0) {
                         val t = lessonTime(lastLessonMs)
-                        ksolText("Resume saved lesson at $t ($savedLessonCount saved)", "$t से जारी रखें ($savedLessonCount सहेजे गए)")
+                        if (savedLessonCount > 0) {
+                            ksolText("Resume saved lesson at $t ($savedLessonCount saved)", "$t से जारी रखें ($savedLessonCount सहेजे गए)")
+                        } else ksolText("Continue at $t in this session", "इस सत्र में $t से जारी रखें")
                     } else {
                         ksolText("Browse lessons, thumbnails and saved progress", "वीडियो पाठ, थंबनेल और सहेजी गई प्रगति देखें")
                     },

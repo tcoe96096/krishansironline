@@ -10,20 +10,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import online.krishansir.shared.catalog.CatalogResult
 import online.krishansir.shared.catalog.PublicCatalogClient
 import online.krishansir.shared.catalog.PublishedYouTubeLesson
-import org.jetbrains.compose.resources.decodeToImageBitmap
 
 /** The original in-app MP4 player is retained; YouTube plays only by explicit external action. */
 @Composable
@@ -51,8 +49,7 @@ private fun PublishedYouTubeLibrary(catalog: PublicCatalogClient?) {
     var opening by remember { mutableStateOf(false) }
     var openError by remember { mutableStateOf(false) }
     var classMenu by remember { mutableStateOf(false) }
-    val memoryRevision by AppMemoryPressure.revision.collectAsState()
-    val thumbBitmaps = remember(catalog, memoryRevision) { mutableStateMapOf<String, ImageBitmap>() }
+    val thumbBitmaps = rememberPreviewCache(24, catalog)
     LaunchedEffect(catalog, level, offset, reload) {
         loading = true; failure = false; openError = false; rows = emptyList(); more = false
         when (val result = catalog?.youtubeLessons(level, offset)) {
@@ -119,28 +116,15 @@ private fun PublishedYouTubeLibrary(catalog: PublicCatalogClient?) {
                     }
                 }
             }
-            val thumb by produceState<ImageBitmap?>(thumbBitmaps[lesson.youtubeId], lesson.youtubeId, catalog, thumbBitmaps) {
-                if (thumbBitmaps[lesson.youtubeId] == null && catalog != null) {
-                    val bytes = catalog.youtubeThumbnail(lesson.youtubeId)
-                    if (bytes != null) {
-                        val bmp = withContext(Dispatchers.Default) {
-                            runCatching { bytes.decodeToImageBitmap() }.getOrNull()
-                        }
-                        if (bmp != null) {
-                            while (thumbBitmaps.size >= 24) {
-                                val oldest = thumbBitmaps.keys.firstOrNull() ?: break
-                                thumbBitmaps.remove(oldest)
-                            }
-                            thumbBitmaps[lesson.youtubeId] = bmp
-                            value = bmp
-                        }
-                    }
-                }
+            var visible by remember { mutableStateOf(false) }
+            val thumb = previewBitmap(thumbBitmaps, lesson.youtubeId.takeIf { visible }) {
+                decodePreview(catalog?.youtubeThumbnail(lesson.youtubeId))
             }
             OutlinedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
                 Column {
                     Box(
                         Modifier.fillMaxWidth().aspectRatio(16f / 9f)
+                            .onGloballyPositioned { visible = !it.boundsInWindow().isEmpty }
                             .background(MaterialTheme.colorScheme.surfaceVariant)
                             .clickable(enabled = !opening, role = Role.Button, onClickLabel = watchLabel, onClick = openLesson),
                         contentAlignment = Alignment.Center

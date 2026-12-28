@@ -7,6 +7,28 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
 class LessonCheckpointTest {
+    @Test fun homeRestoresOnlyTheOptedInOwnerAndOpeningVideosDoesNotReadTwice() = runTest {
+        val url = "https://krishansir.online/intro.mp4"
+        val reads = mutableListOf<String>()
+        val store = object : LessonStorage {
+            override fun readLessons(owner: String): String {
+                reads.add(owner)
+                return if (owner == "one") {
+                    """{"version":1,"items":[{"id":"intro","url":"$url","ms":26000}]}"""
+                } else ""
+            }
+            override fun writeLessons(owner: String, value: String): Boolean = error("Unexpected write")
+        }
+        val home = LessonPositions()
+        home.connect(store, "one", this)
+        assertEquals(Triple("intro", url, 26000), home.lastWatched())
+        home.connect(store, "one", this)
+        val nextOwner = LessonPositions()
+        nextOwner.connect(store, "two", this)
+        assertNull(nextOwner.lastWatched())
+        assertEquals(listOf("one", "two"), reads)
+    }
+
     @Test fun retryAfterLockedStorageKeepsNewerSessionProgress() = runTest {
         var saved: String? = null
         val store = object : LessonStorage {

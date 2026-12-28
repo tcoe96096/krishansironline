@@ -11,6 +11,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -30,7 +32,6 @@ import kotlinx.serialization.json.*
 import online.krishansir.shared.catalog.BoundedMediaCache
 import online.krishansir.shared.catalog.TimedCacheEntry
 import online.krishansir.shared.study.PageImagePolicy
-import org.jetbrains.compose.resources.decodeToImageBitmap
 
 private data class VideoLesson(
     val id: String,
@@ -281,30 +282,17 @@ private fun VideoPreviewHeader(
     lesson: VideoLesson,
     title: String,
     resumeMs: Int,
-    bitmapCache: MutableMap<String, ImageBitmap>,
+    bitmapCache: PreviewCache<ImageBitmap>,
     hindi: Boolean
 ) {
     val thumbUrl = lesson.thumbnailUrl
-    val thumb by produceState<ImageBitmap?>(thumbUrl?.let { bitmapCache[it] }, thumbUrl, bitmapCache) {
-        if (thumbUrl != null && bitmapCache[thumbUrl] == null) {
-            val bytes = loadVideoThumbnail(thumbUrl)
-            if (bytes != null) {
-                val bmp = withContext(Dispatchers.Default) {
-                    runCatching { bytes.decodeToImageBitmap() }.getOrNull()
-                }
-                if (bmp != null) {
-                    while (bitmapCache.size >= 20) {
-                        val oldest = bitmapCache.keys.firstOrNull() ?: break
-                        bitmapCache.remove(oldest)
-                    }
-                    bitmapCache[thumbUrl] = bmp
-                    value = bmp
-                }
-            }
-        }
+    var visible by remember { mutableStateOf(false) }
+    val thumb = previewBitmap(bitmapCache, thumbUrl?.takeIf { visible }) {
+        decodePreview(thumbUrl?.let { loadVideoThumbnail(it) })
     }
     Box(
         Modifier.fillMaxWidth().aspectRatio(16f / 9f)
+            .onGloballyPositioned { visible = !it.boundsInWindow().isEmpty }
             .background(Brush.linearGradient(listOf(KsolBrand.scrimBrandMid, KsolBrand.scrimBrandEnd))),
         contentAlignment = Alignment.Center
     ) {
@@ -354,8 +342,7 @@ internal fun NativeVideoLibrary(positions: LessonPositions, retryRead: () -> Uni
     var menu by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var active by remember { mutableStateOf<VideoLesson?>(null) }
-    val memoryRevision by AppMemoryPressure.revision.collectAsState()
-    val thumbBitmaps = remember(memoryRevision) { mutableStateMapOf<String, ImageBitmap>() }
+    val thumbBitmaps = rememberPreviewCache(20)
     LaunchedEffect(refresh) {
         loading = true
         items = publishedVideoLessons(forceRefresh = refresh > 0)
@@ -416,9 +403,9 @@ internal fun NativeVideoLibrary(positions: LessonPositions, retryRead: () -> Uni
         }
     }
     val allItems = items.orEmpty()
-    val resumeCandidate = remember(allItems, active, positions.savedCount()) {
-        if (active != null) null
-        else positions.lastWatched()?.let { (id, url, ms) ->
+    val checkpoint = if (active == null) positions.lastWatched() else null
+    val resumeCandidate = remember(allItems, checkpoint) {
+        checkpoint?.let { (id, url, ms) ->
             allItems.firstOrNull { it.id == id && it.url == url }?.let { it to ms }
         }
     }

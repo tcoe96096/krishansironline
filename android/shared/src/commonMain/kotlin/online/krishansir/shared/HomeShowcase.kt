@@ -371,8 +371,7 @@ private fun HomeNewsPager(
     val pager = rememberPagerState(pageCount = { news.size })
     val scope = rememberCoroutineScope()
     var playing by remember { mutableStateOf(true) }
-    val memoryRevision by AppMemoryPressure.revision.collectAsState()
-    val decodedPhotos = remember(catalog, memoryRevision, stale) { mutableStateMapOf<String, ImageBitmap>() }
+    val decodedPhotos = rememberPreviewCache(10, catalog)
     LaunchedEffect(playing, news.size, stale, reading) {
         while (playing && !stale && !reading && news.size > 1) {
             delay(7000L)
@@ -401,24 +400,8 @@ private fun HomeNewsPager(
         Box(Modifier.fillMaxWidth().aspectRatio(5f / 4f).background(MaterialTheme.colorScheme.surfaceVariant)) {
             HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { index ->
                 val item = news[index]
-                val cacheKey = "${item.id}|${item.imageUrl.orEmpty()}"
-                val image by produceState<ImageBitmap?>(decodedPhotos[cacheKey], cacheKey, catalog, stale, decodedPhotos) {
-                    if (!stale && decodedPhotos[cacheKey] == null) {
-                        val bytes = catalog.headlinePhoto(item)
-                        if (bytes != null) {
-                            val bmp = withContext(Dispatchers.Default) {
-                                runCatching { bytes.decodeToImageBitmap() }.getOrNull()
-                            }
-                            if (bmp != null) {
-                                while (decodedPhotos.size >= 10) {
-                                    val oldest = decodedPhotos.keys.firstOrNull() ?: break
-                                    decodedPhotos.remove(oldest)
-                                }
-                                decodedPhotos[cacheKey] = bmp
-                                value = bmp
-                            }
-                        }
-                    }
+                val image = previewBitmap(decodedPhotos, item.imageUrl?.takeUnless { stale }) {
+                    decodePreview(catalog.headlinePhoto(item))
                 }
                 val readHeadlineLabel = ksolText("Read this headline", "यह खबर पढ़ें")
                 Box(
@@ -630,8 +613,7 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?, openLearningLink: (
     var loaded by remember(catalog) { mutableStateOf(false) }
     var stale by remember(catalog) { mutableStateOf(false) }
     var retry by remember { mutableStateOf(0) }
-    val memoryRevision by AppMemoryPressure.revision.collectAsState()
-    val bitmapCache = remember(catalog, memoryRevision) { mutableStateMapOf<String, ImageBitmap>() }
+    val bitmapCache = rememberPreviewCache(9, catalog)
     LaunchedEffect(catalog, retry) {
         while (true) {
             val latest = catalog.homePosters()
@@ -679,19 +661,8 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?, openLearningLink: (
                     .background(MaterialTheme.colorScheme.surfaceVariant)
             ) { i ->
                 val item = items[i]
-                val cacheKey = "${item.id}:${item.image.length}:${item.image.hashCode()}"
-                val decoded by produceState<ImageBitmap?>(bitmapCache[cacheKey], cacheKey, bitmapCache) {
-                    if (bitmapCache[cacheKey] == null) {
-                        val bmp = withContext(Dispatchers.Default) { decodePoster(item) }
-                        if (bmp != null) {
-                            while (bitmapCache.size >= 9) {
-                                val oldest = bitmapCache.keys.firstOrNull() ?: break
-                                bitmapCache.remove(oldest)
-                            }
-                            bitmapCache[cacheKey] = bmp
-                            value = bmp
-                        }
-                    }
+                val image = previewBitmap(bitmapCache, item.image) {
+                    withContext(Dispatchers.Default) { decodePoster(item) }
                 }
                 val enlargeLabel = ksolText("Full view", "पूरा पोस्टर")
                 Box(
@@ -700,7 +671,6 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?, openLearningLink: (
                     },
                     contentAlignment = Alignment.Center
                 ) {
-                    val image = decoded
                     if (image != null) Image(image, item.title, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
                     else Text(item.title, modifier = Modifier.padding(KsolSpace.md), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
@@ -801,7 +771,7 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?, openLearningLink: (
 private fun PosterFullscreenDialog(
     items: List<HomePoster>,
     initialPage: Int,
-    bitmapCache: MutableMap<String, ImageBitmap>,
+    bitmapCache: PreviewCache<ImageBitmap>,
     openLearningLink: (String) -> Boolean,
     onDismiss: () -> Unit
 ) {
@@ -862,21 +832,9 @@ private fun PosterFullscreenDialog(
                         .onSizeChanged { viewport = it }
                 ) { pageIndex ->
                     val item = items[pageIndex]
-                    val cacheKey = "${item.id}:${item.image.length}:${item.image.hashCode()}"
-                    val decoded by produceState<ImageBitmap?>(bitmapCache[cacheKey], cacheKey, bitmapCache) {
-                        if (bitmapCache[cacheKey] == null) {
-                            val bmp = withContext(Dispatchers.Default) { decodePoster(item) }
-                            if (bmp != null) {
-                                while (bitmapCache.size >= 9) {
-                                    val oldest = bitmapCache.keys.firstOrNull() ?: break
-                                    bitmapCache.remove(oldest)
-                                }
-                                bitmapCache[cacheKey] = bmp
-                                value = bmp
-                            }
-                        }
+                    val image = previewBitmap(bitmapCache, item.image) {
+                        withContext(Dispatchers.Default) { decodePoster(item) }
                     }
-                    val image = decoded
                     val dragModifier = if (zoom > 1.01f) {
                         Modifier.pointerInput(zoom) {
                             detectDragGestures { change, drag ->
