@@ -217,6 +217,27 @@ class StudentSessionControllerTest {
         }
     }
 
+    @Test fun controllerKeepsExistingCredentialWhenRestoreVerificationIsUnavailable() = runTest {
+        val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+        var revoked = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> respond("""{"access_token":"fresh","refresh_token":"rotated","expires_in":3600,"user":{"id":"$id"}}""")
+                "/auth/v1/user" -> respond("", HttpStatusCode.ServiceUnavailable)
+                "/auth/v1/logout" -> { revoked++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client, refreshStore = store)
+            assertFalse(controller.restoreStoredSession())
+            assertEquals(StudentSessionState.Unavailable, controller.state.value)
+            assertNull(controller.verifiedSession())
+            assertEquals("old-refresh", store.credential?.token)
+            assertEquals(1, revoked)
+        } finally { client.close() }
+    }
+
     @Test fun restoreRejectsForeignEnvironmentWithoutNetwork() = runTest {
         val client = StudentAuthClient(config, MockEngine { error("No request allowed") })
         try {
