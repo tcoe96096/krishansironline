@@ -238,6 +238,33 @@ class StudentSessionControllerTest {
         } finally { client.close() }
     }
 
+    @Test fun controllerClearsStoredCredentialOnDefinitiveRestoreDenial() = runTest {
+        for (failedPath in listOf("/auth/v1/token", "/auth/v1/user", "/rest/v1/student_profiles")) {
+            val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+            var revoked = 0
+            val client = StudentAuthClient(config, MockEngine { request ->
+                when (request.url.encodedPath) {
+                    "/auth/v1/token" -> if (failedPath == request.url.encodedPath)
+                        respond("", HttpStatusCode.Unauthorized)
+                    else respond("""{"access_token":"fresh","refresh_token":"rotated","expires_in":3600,"user":{"id":"$id"}}""")
+                    "/auth/v1/user" -> if (failedPath == request.url.encodedPath)
+                        respond("", HttpStatusCode.Forbidden) else respond("""{"id":"$id"}""")
+                    "/rest/v1/student_profiles" -> respond("""[{"user_id":"$id","approval_status":"approved","account_status":"suspended","deleted_at":null}]""")
+                    "/auth/v1/logout" -> { revoked++; respond("", HttpStatusCode.NoContent) }
+                    else -> error("Unexpected request")
+                }
+            })
+            try {
+                val controller = StudentSessionController(client, refreshStore = store)
+                assertFalse(controller.restoreStoredSession())
+                assertEquals(StudentSessionState.Rejected, controller.state.value)
+                assertNull(controller.verifiedSession())
+                assertNull(store.credential)
+                assertEquals(if (failedPath == "/auth/v1/token") 0 else 1, revoked)
+            } finally { client.close() }
+        }
+    }
+
     @Test fun restoreRejectsForeignEnvironmentWithoutNetwork() = runTest {
         val client = StudentAuthClient(config, MockEngine { error("No request allowed") })
         try {
