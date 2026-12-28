@@ -322,9 +322,33 @@ function StudentAchievements({en,attempts,progress,progressAvailable}:{en:boolea
  </section>;
 }
 export const StudentDashboard: React.FC = () => {
-  const {user,profile,profileLoading}=useAuth();
-  if(!user)return <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Please sign in to open your student dashboard.</p>;
-  if(profileLoading||(profile&&profile.user_id!==user.id))return <p role="status" className="sr-only">विद्यार्थी प्रोफाइल लोड हो रही है…</p>;
+  const {user,profile,profileLoading,refreshProfile,signOut}=useAuth();
+  const {language}=useLanguage();
+  const en=language==='en';
+  const [action,setAction]=useState<'idle'|'retry'|'signout'>('idle');
+  const [actionError,setActionError]=useState(false);
+  const tr=(english:string,hindi:string)=>en?english:hindi;
+  const retry=async()=>{
+    if(action!=='idle')return;
+    setAction('retry');setActionError(false);
+    try{await refreshProfile();}catch{setActionError(true);}finally{setAction('idle');}
+  };
+  const leave=async()=>{
+    if(action!=='idle')return;
+    setAction('signout');setActionError(false);
+    try{await signOut();}catch{setActionError(true);}finally{setAction('idle');}
+  };
+  const shell='mx-auto max-w-lg space-y-4 rounded-2xl border border-violet-200 bg-white p-4 text-slate-900 shadow-sm sm:p-6';
+  const button='min-h-[48px] w-full rounded-xl bg-violet-800 px-4 py-3 text-sm font-bold text-white hover:bg-violet-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-300 disabled:opacity-60';
+  const secondary='min-h-[48px] w-full rounded-xl border border-violet-300 px-4 py-3 text-sm font-bold text-violet-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-300 disabled:opacity-60';
+  if(!user)return <p className={shell}>{tr('Please sign in to open your student dashboard.','विद्यार्थी डैशबोर्ड खोलने के लिए लॉगिन करें।')}</p>;
+  if(profileLoading||(profile&&profile.user_id!==user.id))return <section role="status" className={shell}><div className="flex items-center gap-3"><RefreshCw className="h-6 w-6 animate-spin text-violet-700 motion-reduce:animate-none" aria-hidden="true"/><p className="font-semibold">{tr('Loading your student profile…','आपकी विद्यार्थी प्रोफाइल लोड हो रही है…')}</p></div></section>;
+  if(!profile||profile.approval_status!=='approved'||profile.account_status!=='active'||profile.deleted_at){
+    const pending=profile?.approval_status==='pending'&&profile.account_status==='active'&&!profile.deleted_at;
+    const title=pending?tr('Approval pending','स्वीकृति बाकी है'):tr('Dashboard unavailable','डैशबोर्ड उपलब्ध नहीं है');
+    const detail=pending?tr('Your registration is awaiting approval. The dashboard will be available once your account is approved and active.','आपका पंजीकरण स्वीकृति की प्रतीक्षा में है। खाता स्वीकृत और सक्रिय होने पर डैशबोर्ड उपलब्ध होगा।'):tr('We could not confirm access to your student dashboard. Check your account status or contact support.','विद्यार्थी डैशबोर्ड की पहुँच की पुष्टि नहीं हुई। खाते की स्थिति जाँचें या सहायता से संपर्क करें।');
+    return <section className={shell} aria-label={title}><span className="grid h-12 w-12 place-items-center rounded-xl bg-violet-100"><GraduationCap className="h-7 w-7 text-violet-800" aria-hidden="true"/></span><h2 className="text-xl font-extrabold text-violet-950">{title}</h2><p role="status" className="text-sm leading-relaxed text-slate-700">{detail}</p>{actionError&&<p role="alert" className="text-sm text-rose-700">{tr('Action failed. Please try again.','कार्य पूरा नहीं हुआ। कृपया दोबारा प्रयास करें।')}</p>}<button type="button" className={button} onClick={()=>void retry()} disabled={action!=='idle'}>{action==='retry'?tr('Checking…','जाँच जारी है…'):tr('Check status again','स्थिति फिर जाँचें')}</button><button type="button" className={secondary} onClick={()=>void leave()} disabled={action!=='idle'}>{tr('Sign out','लॉगआउट')}</button></section>;
+  }
   return <StudentDashboardAccount key={user.id} ownerId={user.id}/>;
 };
 const StudentDashboardAccount: React.FC<{ownerId:string}> = ({ownerId}) => {
