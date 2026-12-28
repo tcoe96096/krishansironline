@@ -106,4 +106,65 @@ class PublicCatalogTest {
             assertEquals(40, item.totalMarks)
         } finally { client.close() }
     }
+
+    @Test fun youtubeThumbnailUrlValidatesStrictElevenCharId() {
+        assertEquals("https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg", youtubeThumbnailUrl("dQw4w9WgXcQ"))
+        assertNull(youtubeThumbnailUrl("short"))
+        assertNull(youtubeThumbnailUrl("dQw4w9WgXcQ/../../x"))
+        assertNull(youtubeThumbnailUrl("dQw4w9WgXc?"))
+    }
+
+    @Test fun youtubeThumbnailCachesVerifiedJpegWithoutAuthHeaders() = runTest {
+        var calls = 0
+        // Minimal valid JPEG header containing SOF0 (0xFFC0) with 1x1 dimensions
+        val tinyJpeg = byteArrayOf(
+            0xFF.toByte(), 0xD8.toByte(),
+            0xFF.toByte(), 0xC0.toByte(), 0x00, 0x0B, 0x08, 0x00, 0x01, 0x00, 0x01, 0x01, 0x01, 0x11, 0x00
+        )
+        val client = PublicCatalogClient(config, MockEngine { request ->
+            calls++
+            assertEquals("i.ytimg.com", request.url.host)
+            assertNull(request.headers[HttpHeaders.Authorization])
+            assertNull(request.headers["apikey"])
+            respond(
+                content = tinyJpeg,
+                status = HttpStatusCode.OK,
+                headers = headersOf(HttpHeaders.ContentType, "image/jpeg")
+            )
+        })
+        try {
+            assertNotNull(client.youtubeThumbnail("dQw4w9WgXcQ"))
+            assertNotNull(client.youtubeThumbnail("dQw4w9WgXcQ"))
+            assertEquals(1, calls)
+            client.clearMediaCache()
+            assertNotNull(client.youtubeThumbnail("dQw4w9WgXcQ"))
+            assertEquals(2, calls)
+        } finally { client.close() }
+    }
+
+    @Test fun approvedVideoThumbnailAllowsOnlySameOriginHttpsImages() {
+        assertTrue(online.krishansir.shared.approvedVideoThumbnail("https://krishansir.online/mobile-data/videos/thumb1.jpg"))
+        assertTrue(online.krishansir.shared.approvedVideoThumbnail("https://krishansir.online/assets/cover.PNG"))
+        assertFalse(online.krishansir.shared.approvedVideoThumbnail(null))
+        assertFalse(online.krishansir.shared.approvedVideoThumbnail("http://krishansir.online/thumb.jpg"))
+        assertFalse(online.krishansir.shared.approvedVideoThumbnail("https://other.example/thumb.jpg"))
+        assertFalse(online.krishansir.shared.approvedVideoThumbnail("https://krishansir.online/thumb.jpg?token=1"))
+        assertFalse(online.krishansir.shared.approvedVideoThumbnail("https://krishansir.online/video.mp4"))
+    }
+
+    @Test fun homePostersUsesTtlCacheUntilInvalidated() = runTest {
+        var calls = 0
+        val client = PublicCatalogClient(config, MockEngine {
+            calls++
+            respond("""[{"sliderConfig":{"autoPlay":true,"seconds":6,"slides":[]}}]""")
+        })
+        try {
+            assertNotNull(client.homePosters())
+            assertNotNull(client.homePosters())
+            assertEquals(1, calls)
+            client.invalidateCache()
+            assertNotNull(client.homePosters())
+            assertEquals(2, calls)
+        } finally { client.close() }
+    }
 }

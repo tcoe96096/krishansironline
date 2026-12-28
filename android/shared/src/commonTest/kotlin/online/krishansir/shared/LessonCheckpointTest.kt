@@ -113,4 +113,19 @@ class LessonCheckpointTest {
         assertNull(lessonCheckpoint(0L, 0L))
         assertNull(lessonCheckpoint(5000L, Long.MAX_VALUE))
     }
+
+    @Test fun lastWatchedAndSavedCountTrackMostRecentCheckpoint() {
+        val positions = LessonPositions()
+        assertEquals(0, positions.savedCount())
+        assertNull(positions.lastWatched())
+        positions.record("a", "https://krishansir.online/a.mp4", 15000)
+        positions.record("b", "https://krishansir.online/b.mp4", 32000)
+        assertEquals(2, positions.savedCount())
+        assertEquals(Triple("b", "https://krishansir.online/b.mp4", 32000), positions.lastWatched())
+        positions.record("a", "https://krishansir.online/a.mp4", 20000)
+        assertEquals(Triple("a", "https://krishansir.online/a.mp4", 20000), positions.lastWatched())
+        positions.record("a", "https://krishansir.online/a.mp4", 0)
+        assertEquals(1, positions.savedCount())
+        assertEquals(Triple("b", "https://krishansir.online/b.mp4", 32000), positions.lastWatched())
+    }
 }
