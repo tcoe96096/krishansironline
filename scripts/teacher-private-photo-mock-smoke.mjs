@@ -11,6 +11,8 @@ const context=await browser.newContext({viewport:{width:390,height:844}});
 const page=await context.newPage();
 const errors=[],writes=[],unhandled=[],storageRequests=[];
 let denyUpload=true,photo=null;
+let driveMode='denied', driveReads=0;
+const sourceReads=()=>storageRequests.filter(r=>r.method==='GET').length;
 let profile={
  user_id:uuid,employee_id:null,display_name:'Synthetic Teacher',
  contact_email:'teacher@example.test',phone:null,experience_years:0,
@@ -49,6 +51,23 @@ await context.route('https://teacher-test.supabase.test/**',async route=>{
   return send(profile);
  }
  if(path.includes('/rest/v1/'))return send([]);
+ if(path==='/functions/v1/ksol-drive-files'&&method==='POST'){
+  const body=req.postDataJSON();
+  assert.deepEqual(body,{action:'read',bucket,path:objectPath,index:0});
+  assert.match(req.headers().authorization||'',/^Bearer \S+$/);
+  assert.ok(req.headers().apikey);
+  driveReads++;
+  if(driveMode==='denied')return send({error:'DENIED'},403);
+  if(driveMode==='missing')return send({error:'NO_COPY'},409);
+  assert.equal(driveMode,'verified');
+  assert.ok(photo);
+  return route.fulfill({status:200,body:photo,contentType:'application/octet-stream',headers:{
+   'Access-Control-Allow-Origin':'*',
+   'Access-Control-Expose-Headers':'X-KSOL-Version, X-KSOL-Size',
+   'X-KSOL-Version':'synthetic-v1','X-KSOL-Size':String(photo.length),
+   'Cache-Control':'private, no-store'
+  }});
+ }
  if(path.includes('/storage/v1/object/')){
   const isGet=path.endsWith('/object/'+bucket+'/'+objectPath); // Authenticated SDK download uses bearer token on this route.
   const isPut=path.endsWith('/object/'+bucket+'/'+objectPath);
@@ -90,6 +109,10 @@ try{
  await registration.getByRole('heading',{name:'Teacher Registration',exact:true}).waitFor();
  const editor=page.getByRole('region',{name:'Teacher Management v2'});
  await editor.getByRole('region',{name:'Private teacher profile photo'}).waitFor();
+ await editor.getByText('Private profile photo is unavailable.',{exact:true}).waitFor();
+ assert.ok(driveReads>0,'An authenticated photo check was expected');
+ assert.equal(sourceReads(),0,'An explicit denial cannot fall through to Storage');
+ driveMode='missing';
  const input=editor.getByLabel('Upload registered teacher photo',{exact:true});
  assert.equal(await input.isDisabled(),false,'An authenticated teacher with an unsent draft can upload');
  await input.setInputFiles({name:'private-teacher.png',mimeType:'image/png',buffer:png});
@@ -108,6 +131,7 @@ try{
   throw new Error('Photo persisted but UI did not show image: '+JSON.stringify({statuses,storageRequests,photoBytes:photo?.length??0,writes:writes.map(w=>({method:w.method,path:w.path,bytes:w.bytes?.length??0})),errors,unhandled})+'; '+String(e));
  }
  assert.ok(photo&&photo.toString('ascii',8,12)==='WEBP','Successful storage object is normalized WebP');
+ assert.ok(sourceReads()>0,'Missing copy must use authenticated Storage');
  assert.equal(writes.length,2,'A denied attempt followed by a permitted upload');
  assert.ok(writes.every(w=>w.path.endsWith('/'+bucket+'/'+objectPath)));
  await page.getByRole('button',{name:'Login',exact:true}).click();
@@ -117,8 +141,12 @@ try{
  await page.getByRole('region',{name:'Teacher verified profile'}).getByRole('img',{name:'My registered teacher photo',exact:true}).waitFor();
  assert.equal(await page.getByRole('button',{name:'Upload private photo'}).count(),0,
   'Approved/dashboards only display, never overwrite');
+ const previousReads=driveReads,previousSourceReads=sourceReads();
+ driveMode='verified';
  await page.reload();
  await page.getByRole('region',{name:'Teacher verified profile'}).getByRole('img',{name:'My registered teacher photo',exact:true}).waitFor();
+ assert.ok(driveReads>previousReads,'Reload must request the verified private copy');
+ assert.equal(sourceReads(),previousSourceReads,'A verified copy needs no source download');
  assert.equal(await page.evaluate(()=>Object.keys(localStorage).filter(k=>/photo|resume/i.test(k)).length),0,
   'No private media is persisted in localStorage');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
