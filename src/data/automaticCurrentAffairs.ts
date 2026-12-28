@@ -132,6 +132,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2355863",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "PROMOTION OF MSMEs AND EMPLOYMENT GENERATION IN RURAL AREAS",
+      "hi": "PROMOTION OF MSMEs AND EMPLOYMENT GENERATION IN RURAL AREAS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355863",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355863"
+    }
+  },
+  {
     "id": "pib-2355862",
     "date": "2026-12-28",
     "category": "National",
@@ -739,6 +765,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/punjab-win-16th-hockey-india-senior-women-national-championship-2026/"
+    }
+  },
+  {
+    "id": "air-en-b8dae8c22069fa57264ce8b5",
+    "date": "2026-12-28",
+    "category": "Government Schemes",
+    "title": {
+      "en": "25 lakh applications approved for assistance under PM Vishwakarma Scheme since its launch",
+      "hi": "25 lakh applications approved for assistance under PM Vishwakarma Scheme since its launch"
+    },
+    "summary": {
+      "en": "Official source excerpt: The government today said that 25 lakh applications have been approved for assistance under the PM Vishwakarma Scheme since its launch in September 2023.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/25-lakh-applications-approved-for-assistance-under-pm-vishwakarma-scheme-since-its-launch/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/25-lakh-applications-approved-for-assistance-under-pm-vishwakarma-scheme-since-its-launch/"
     }
   },
   {
