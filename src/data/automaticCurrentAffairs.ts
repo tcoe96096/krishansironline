@@ -132,6 +132,188 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2355877",
+    "date": "2026-12-28",
+    "category": "Government Schemes",
+    "title": {
+      "en": "PARLIAMENT QUESTION: Nagar Vans Sanctioned and Developed under the Nagar Van Yojana",
+      "hi": "PARLIAMENT QUESTION: Nagar Vans Sanctioned and Developed under the Nagar Van Yojana"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355877",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355877"
+    }
+  },
+  {
+    "id": "pib-2355876",
+    "date": "2026-12-28",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: Critically Polluted Industrial Clusters",
+      "hi": "PARLIAMENT QUESTION: Critically Polluted Industrial Clusters"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355876",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355876"
+    }
+  },
+  {
+    "id": "pib-2355874",
+    "date": "2026-12-28",
+    "category": "Environment",
+    "title": {
+      "en": "PARLIAMENT QUESTION: Prevention of Wild Animal Escapes from Zoos and Wildlife Parks",
+      "hi": "PARLIAMENT QUESTION: Prevention of Wild Animal Escapes from Zoos and Wildlife Parks"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355874",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355874"
+    }
+  },
+  {
+    "id": "pib-2355873",
+    "date": "2026-12-28",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: Project Cheetah",
+      "hi": "PARLIAMENT QUESTION: Project Cheetah"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355873",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355873"
+    }
+  },
+  {
+    "id": "pib-2355871",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Citizens’ Safety Must Take Precedence Over Platform Profits and Revenues: Shri Ashwini Vaishnaw",
+      "hi": "Citizens’ Safety Must Take Precedence Over Platform Profits and Revenues: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355871",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355871"
+    }
+  },
+  {
+    "id": "pib-2355870",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "AI Companies Must Take Responsibility for the Safety of Their Products: Shri Ashwini Vaishnaw",
+      "hi": "AI Companies Must Take Responsibility for the Safety of Their Products: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355870",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355870"
+    }
+  },
+  {
+    "id": "pib-2355869",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Social Media Platforms Must Make Their Algorithms Transparent: Shri Ashwini Vaishnaw",
+      "hi": "Social Media Platforms Must Make Their Algorithms Transparent: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355869",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355869"
+    }
+  },
+  {
     "id": "pib-2355863",
     "date": "2026-12-28",
     "category": "National",
@@ -664,6 +846,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-ffc8bb72cc6cf86d56a47712",
+    "date": "2026-12-28",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "The President of India, Smt. Droupadi Murmu confers awards to the winners of the 7th National Water Awards 2025 at Vigyan Bhawan, in New Delhi on December 28, 2026.",
+      "hi": "The President of India, Smt. Droupadi Murmu confers awards to the winners of the 7th National Water Awards 2025 at Vigyan Bhawan, in New Delhi on December 28, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261228224058.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261228224058.JPG"
+    }
+  },
+  {
+    "id": "gallery-eae6a91c47e120d210cfad9b",
+    "date": "2026-12-28",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "The Union Minister of Jal Shakti, Shri C. R. Patil addressing at the 7th National Water Awards 2025 ceremony at Vigyan Bhawan, in New Delhi on December 28, 2026.",
+      "hi": "The Union Minister of Jal Shakti, Shri C. R. Patil addressing at the 7th National Water Awards 2025 ceremony at Vigyan Bhawan, in New Delhi on December 28, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261228224061.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261228224061.JPG"
+    }
+  },
+  {
+    "id": "gallery-8178efc9120c226bd1dda7bb",
+    "date": "2026-12-28",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "The President of India, Smt. Droupadi Murmu addressing at the 7th National Water Awards 2025 ceremony at Vigyan Bhawan, in New Delhi on December 28, 2026.",
+      "hi": "The President of India, Smt. Droupadi Murmu addressing at the 7th National Water Awards 2025 ceremony at Vigyan Bhawan, in New Delhi on December 28, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261228224060.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261228224060.JPG"
+    }
+  },
+  {
     "id": "air-en-e3b65505e8e72c89c4081657",
     "date": "2026-12-28",
     "category": "National",
@@ -713,6 +973,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/lok-sabha-to-take-up-discussion-on-ensuring-dignity-opportunities-and-inclusive-development-of-tribals-today/"
+    }
+  },
+  {
+    "id": "air-en-db5edaf033077d876cae4b19",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Govt Sources say former Bangladesh Prime Minister Sheikh Hasina decided to go back to her country of her own free will",
+      "hi": "Govt Sources say former Bangladesh Prime Minister Sheikh Hasina decided to go back to her country of her own free will"
+    },
+    "summary": {
+      "en": "Official source excerpt: Government Sources today said former Bangladesh Prime Minister Sheikh Hasina decided to go back to her country of her own free will.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-sources-say-former-bangladesh-prime-minister-sheikh-hasina-decided-to-go-back-to-her-country-of-her-own-free-will/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-sources-say-former-bangladesh-prime-minister-sheikh-hasina-decided-to-go-back-to-her-country-of-her-own-free-will/"
     }
   },
   {
