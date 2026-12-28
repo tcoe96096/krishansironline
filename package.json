@@ -10,7 +10,9 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:email-otp": "node --import tsx --test tests/emailOtpInstantApproval.test.ts tests/emailOtpRegistrationUx.test.ts",
-    "test:universal-profile": "node --test tests/universalProfileReview.test.mjs"
+    "test:universal-profile": "node --test tests/universalProfileReview.test.mjs",
+    "test:universal-signup": "node --test tests/universalSignupReview.test.mjs",
+    "test:universal-auth": "node --test tests/universalProfileReview.test.mjs tests/universalSignupReview.test.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
