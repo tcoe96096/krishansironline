@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 const ui=readFileSync('src/components/GoogleStudentRegistration.tsx','utf8');
 const pkg=JSON.parse(readFileSync('package.json','utf8'));
 test('OTP signup guidance distinguishes eligible activation from generic failure',()=>{
-  assert.match(ui,/Eligible accounts are activated after email OTP verification/);
+  assert.match(ui,/legacy school-only email registration path/);
+  assert.doesNotMatch(ui,/Eligible accounts are activated after email OTP verification/);
   assert.match(ui,/Check your OTP and details, then try again/);
 });
 test('local OTP and password validation provides actionable feedback',()=>{
