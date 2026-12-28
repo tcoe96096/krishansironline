@@ -48,38 +48,6 @@ type StorageProviderStatus = {
 };
 type MediaInventory={observedAt:string;databaseBytes:number;storageBytes:number;objects:number;unknownSizes:number;buckets:{bucket:string;bytes:number;objects:number;public_access:boolean;unknown_sizes:number}[]};
 
-function DrivePreflightPanel({demoMode}:{demoMode:boolean}){
- const [busy,setBusy]=useState(false);
- const [message,setMessage]=useState('');
- const [failed,setFailed]=useState(false);
- const [inventory,setInventory]=useState<{total:number;verified:number;remainingBytes:number;review:number}|null>(null);
- const run=async(actionName:'status'|'preflight')=>{
-  if(busy||demoMode)return;
-  setBusy(true);setMessage('');setFailed(false);setInventory(null);
-  try{
-   const {data,error}=await requireSupabase().functions.invoke('ksol-drive-files',{body:{action:actionName}});
-   const v=data?.inventory;
-   if(error||!v||![v.total,v.verified,v.remainingBytes,v.review].every(n=>Number.isSafeInteger(n)&&n>=0)||v.verified>v.total)throw new Error('Unavailable');
-   setInventory(v);
-   if(actionName==='preflight'){
-    if(data.separateAccount!==true||data.privateFolder!==true||data.fits!==true)throw new Error('Unverified');
-    setMessage('Read-only preflight passed: separate account, private folder and capacity for the next part verified. No file copied.');
-   }else{
-    setMessage('Configuration: '+(data.configured===true?'present':'not verified')+'; transfer: '+(data.enabled===true?'enabled':'off or unknown')+'; read: '+(data.serving===true?'enabled':'off or unknown')+'; budget: '+(data.budget===true?'current':'not verified')+'. Live Drive access not tested.');
-   }
-  }catch{setFailed(true);setMessage('Check failed or access unavailable. Verify Super Admin authorization and server configuration. No transfer requested.');}
-  finally{setBusy(false);}
- };
- return <section className="rounded border border-purple-200 bg-white p-3 space-y-2 text-xs">
-  <h4 className="font-bold text-purple-950">Hybrid Storage · Google Drive</h4>
-  <p>Super Admin only. Read-only checks; no migration, deletion or billing changes.</p>
-  <div className="flex flex-wrap gap-2"><button type="button" disabled={busy||demoMode} onClick={()=>void run('status')} className="rounded border border-purple-300 px-2 py-1 disabled:opacity-50">Read migration status</button><button type="button" disabled={busy||demoMode} onClick={()=>void run('preflight')} className="rounded border border-purple-300 px-2 py-1 disabled:opacity-50">Run Drive preflight</button></div>
-  {busy&&<p role="status">Checking…</p>}
-  {inventory&&<p>Verified files: {inventory.verified} / {inventory.total} · Remaining: {(inventory.remainingBytes/1000000).toFixed(2)} MB · Review: {inventory.review}</p>}
-  {message&&<p role={failed?'alert':'status'} className={failed?'text-red-700':'text-slate-700'}>{message}</p>}
- </section>;
-}
-
 function StorageInventory({demoMode}:{demoMode:boolean}){
  const [data,setData]=useState<MediaInventory|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const load=async()=>{
@@ -215,7 +183,6 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
   <p className="mt-2 text-slate-600">Only numerical readings and dates are stored locally after your explicit save. No credentials, billing API polling, automatic upload or service shutdown.</p>
  </section>}
  <StorageInventory demoMode={demoMode}/>
- <DrivePreflightPanel demoMode={demoMode}/>
  <PublicBrandReadiness demoMode={demoMode}/>
  <section className="rounded border border-purple-200 bg-white p-3">
   <h4 className="font-bold text-purple-950">Public PDF delivery · strict zero-cost</h4>
