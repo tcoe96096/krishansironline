@@ -752,13 +752,13 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             .widthIn(max = KsolSpace.contentMax).fillMaxWidth().align(Alignment.TopCenter),
                             verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                             if (page == Destination.HOME) {
+                                SignatureHome(availableWidth, navigate, connected = catalog != null, catalog = catalog, studyPages = studyPages,
+                                    openTest = { id -> focusedTestId = id; testFilter = "all"; navigate(Destination.TESTS) })
                                 HomeAnnouncements(publicHome ?: catalog, openLearningLink)
                                 HomeLatestTests(publicHome ?: catalog,
                                     openTests = { focusedTestId = null; testFilter = "all"; navigate(Destination.TESTS) },
                                     openTest = { id -> focusedTestId = id; testFilter = "all"; navigate(Destination.TESTS) })
                                 HomeShowcase(catalog, studyPages, openStudy = { navigate(Destination.STUDY) }, openNews = { navigate(Destination.CURRENT) }, newsArchive = currentAffairs)
-                                SignatureHome(availableWidth, navigate, connected = catalog != null, catalog = catalog, studyPages = studyPages,
-                                    openTest = { id -> focusedTestId = id; testFilter = "all"; navigate(Destination.TESTS) })
                             } else {
                                 if (page !in tabs) TextButton(onClick = goBack) { Text(ksolText("‹ Back","‹ वापस")) }
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -1158,9 +1158,9 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
         }
     }
     Text(ksolText("Quick access", "त्वरित पहुँच"), style = MaterialTheme.typography.titleLarge)
-    val modules = listOf(Destination.CLASSES, Destination.TESTS, Destination.BOOKS, Destination.RESULTS)
+    val modules = listOf(Destination.CLASSES, Destination.TESTS, Destination.STUDY, Destination.BOOKS, Destination.VIDEOS, Destination.CURRENT, Destination.COMPETITIVE, Destination.RESULTS)
     val matches = modules.filter { it.label.contains(search.trim(), ignoreCase = true) || it.description.contains(search.trim(), ignoreCase = true) }
-    val columns = if (availableWidth >= 660.dp) 3 else if (availableWidth >= 320.dp) 2 else 1
+    val columns = if (availableWidth >= 660.dp) 4 else if (availableWidth >= 320.dp) 2 else 1
     if (matches.isEmpty()) Text("No matching learning modules. Try another search.", color = scheme.onSurfaceVariant)
     matches.chunked(columns).forEach { group ->
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
