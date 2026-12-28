@@ -265,6 +265,26 @@ class StudentSessionControllerTest {
         }
     }
 
+    @Test fun controllerNeverPublishesOrStoresCredentialForForeignRestoredIdentity() = runTest {
+        val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+        var revoked = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> respond("""{"access_token":"foreign-access","refresh_token":"foreign-refresh","expires_in":3600,"user":{"id":"22222222-2222-4222-8222-222222222222"}}""")
+                "/auth/v1/logout" -> { revoked++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Foreign identity must not reach profile verification")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client, refreshStore = store)
+            assertFalse(controller.restoreStoredSession())
+            assertEquals(StudentSessionState.Rejected, controller.state.value)
+            assertNull(controller.verifiedSession())
+            assertNull(store.credential)
+            assertEquals(1, revoked)
+        } finally { client.close() }
+    }
+
     @Test fun restoreRejectsForeignEnvironmentWithoutNetwork() = runTest {
         val client = StudentAuthClient(config, MockEngine { error("No request allowed") })
         try {
