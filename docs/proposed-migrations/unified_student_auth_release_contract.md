@@ -28,4 +28,24 @@ Status: REVIEW ONLY / NO PRODUCTION AUTH RELEASE. This document supersedes earli
 7. Verify RLS, server-side access, database and Edge compatibility, web/Android/iOS, and rollback preserving all accounts.
 8. Remove obsolete student-only UX paths only after production verification of their replacement; retain existing backend security controls until independently approved equivalents exist.
 
-## Explicit OTP matrix (owner clarification, 2026-12-28)\n| Flow | Method | OTP behavior |\n|---|---|---|\n| New email registration | Email + password | One-time signup verification |\n| New Google registration | Existing Google flow | No email OTP if Google verification succeeds |\n| Existing unverified student | Existing account + email OTP or Google | One-time verification, same UID |\n| Routine password login | Mobile/email + password | Never send or require OTP |\n| Routine Google login | Existing Google sign-in | No separate email OTP |\n| Forgot password | Separate recovery flow | Recovery OTP required |\n| Normal dashboard/test navigation | Existing authenticated session | No OTP |\n\nDo not conflate registration verification with routine authentication. A verified Google identity must be confirmed server-side under existing ownership rules. Never remove the current Google flow or its backend guards without an independently reviewed equivalent. Do not merge accounts based on email. A valid existing password is retained.\n\nNo production activation or execution instructions are contained here.
+## Explicit OTP matrix (owner clarification, 2026-12-28)
+| Flow | Method | OTP behavior |
+|---|---|---|
+| New email registration | Email + password | One-time signup verification |
+| New Google registration | Existing Google flow | No email OTP if Google verification succeeds |
+| Existing unverified student | Existing account + email OTP or Google | One-time verification, same UID |
+| Routine password login | Mobile/email + password | Never send or require OTP |
+| Routine Google login | Existing Google sign-in | No separate email OTP |
+| Forgot password | Separate recovery flow | Recovery OTP required |
+| Normal dashboard/test navigation | Existing authenticated session | No OTP |
+
+Do not conflate registration verification with routine authentication. A verified Google identity must be confirmed server-side under existing ownership rules. Never remove the current Google flow or its backend guards without an independently reviewed equivalent. Do not merge accounts based on email. A valid existing password is retained.
+
+No production activation or execution instructions are contained here.
+
+## Preview implementation checkpoint (2026-12-28)
+- AuthModal routine password sign-in calls existing signInWithMobile and closes successfully without triggering legacy verification. Existing explicit Google linking remains available through the existing linking component.
+- Existing email candidate short-circuits only on trusted, durable KSOL email verification, never on Auth confirmation alone. Repeated begin/complete returns alreadyVerified without delivery or mutation.
+- Preview commits: afc9b3e (routine login), cf0561c (one-time email candidate), d253fd9 (regression tests).
+- Universal email signup and existing email verification candidates remain review-only, not wired or deployed. Existing production Google and password/recovery services are unchanged.
+- Runtime test and release verification remain required; do not remove legacy backend until replacements pass preview and production approval.
