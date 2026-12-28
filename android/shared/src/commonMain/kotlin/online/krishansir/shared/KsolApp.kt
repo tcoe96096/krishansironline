@@ -1209,6 +1209,18 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
             Text("›", style = MaterialTheme.typography.titleLarge)
         }
     }
+    OutlinedCard(onClick = { navigate(Destination.VIDEOS) }, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(KsolSpace.md), horizontalArrangement = Arrangement.spacedBy(KsolSpace.md), verticalAlignment = Alignment.CenterVertically) {
+            Surface(color = scheme.secondaryContainer, contentColor = scheme.onSecondaryContainer, shape = MaterialTheme.shapes.small) {
+                Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { NavIcon(Destination.VIDEOS) }
+            }
+            Column(Modifier.weight(1f)) {
+                Text(ksolText("Video learning", "वीडियो अध्ययन"), style = MaterialTheme.typography.titleMedium)
+                Text(ksolText("Browse lessons and resume available saved progress", "वीडियो पाठ देखें और उपलब्ध सहेजी गई प्रगति से जारी रखें"), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+            }
+            Text("›", style = MaterialTheme.typography.titleLarge)
+        }
+    }
     Text(ksolText("Learning updates", "अध्ययन अपडेट"), style = MaterialTheme.typography.titleLarge)
     OutlinedCard(onClick = { navigate(Destination.CURRENT) }, modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.outlinedCardColors(containerColor = scheme.surface)) {
@@ -1223,7 +1235,7 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
             Text("›", style = MaterialTheme.typography.titleLarge)
         }
     }
-    if (!connected) Text("Development build • Public catalogue unavailable", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+    if (!connected) Text(ksolText("Public catalogue unavailable in this build", "इस बिल्ड में सार्वजनिक कैटलॉग उपलब्ध नहीं है"), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
 }
 
 
