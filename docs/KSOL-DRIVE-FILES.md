@@ -25,3 +25,12 @@ Set KSOL_FILES_TRANSFER to enabled only to allow owner-initiated batches. Set KS
 ## Verification
 
 Use Node 22.18+ or 24 and run `node --test tests/drive*.mjs`. Tests use synthetic fixtures. Live setup requires a new files login. No source file transfer or restored-backup claim is implied by deployment.
+
+## Owner setup on a trusted desktop
+
+Use a dedicated [Google OAuth desktop client](https://developers.google.com/identity/protocols/oauth2/native-app) with Drive API enabled. Keep the downloaded installed-client JSON and the output file in a private folder outside the repository. The helper starts a temporary loopback callback, requests only [drive.file](https://developers.google.com/workspace/drive/api/guides/api-specific-auth), compares the separate login before creating a private folder, verifies refreshed access and saves the settings without printing tokens. The helper never signs into the backup account. Do not run it to replace an already active key.
+
+1. Supply the previously verified backup identity hash as KSOL_BACKUP_ACCOUNT_PIN in the local environment. Use the SHA-256 hex digest of the UTF-8 prefix `ksol-drive-v1/` followed by the backup Drive user's permissionId, calculated in its isolated context. Never use a made-up identifier or the new account's ID.
+2. Confirm the free Standard tier and set KSOL_FILES_STANDARD_TIER to `confirmed`. From this checkout run `node scripts/drive/connect-files.mjs <absolute-desktop-client-json> <absolute-private-output-env> --create-private-files-folder`. Follow the local URL using only the new files account.
+3. Keep the resulting parameters in secure recovery custody. Set the single secret KSOL_FILES_DRIVE_JSON using [Supabase Edge Function secrets](https://supabase.com/docs/guides/functions/secrets). If using the dashboard, paste only the JSON value after the first equals sign. Never put this file in chat, a website or GitHub. Leave both switches off for the initial account check.
+4. A transfer budget has this shape, with real values supplied privately. `{"window":"YYYY-MM-DD","ends":"ISO-UTC-TIMESTAMP","checkedAt":"ISO-UTC-TIMESTAMP","limitBytes":0}` blocks all transfers until a valid, measured positive budget is configured. Use an initial small allowance for a pilot. Reconcile the actual bytes and permissions before any wider rollout.

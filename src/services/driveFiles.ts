@@ -5,15 +5,17 @@ let disabledUntil=0;
 export async function downloadPrivateFile(bucket:string,path:string,type:string) {
   const client=requireSupabase();
   const source=()=>client.storage.from(bucket).download(path);
-  if(Date.now()<disabledUntil)return source();
+  const endpoint=import.meta.env.VITE_SUPABASE_URL;
+  const apikey=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  if(!apikey || !endpoint || Date.now()<disabledUntil)return source();
   const session=(await client.auth.getSession()).data.session;
   if(!session)return source();
   const blobs:Blob[]=[];
   const limit=4*1024*1024;
   let version='',size=0;
   for(let index=0;index<16;index++){
-    const r=await fetch(import.meta.env.VITE_SUPABASE_URL+'/functions/v1/ksol-drive-files',{
-      method:'POST',headers:{apikey:import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+    const r=await fetch(endpoint+'/functions/v1/ksol-drive-files',{
+      method:'POST',headers:{apikey,
         Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
       cache:'no-store',redirect:'error',body:JSON.stringify({action:'read',bucket,path,index})
     }).catch(()=>null);
