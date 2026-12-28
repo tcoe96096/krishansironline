@@ -28,6 +28,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-5aec49382df95d31f8f4cd56",
+    "date": "2026-12-28",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 25, 2026",
+      "hi": "Money Market Operations as on December 25, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64259",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64259"
+    }
+  },
+  {
+    "id": "rbi-en-59f795e1fffe4ead2a879894",
+    "date": "2026-12-28",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 27, 2026",
+      "hi": "Money Market Operations as on December 27, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64261",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64261"
+    }
+  },
+  {
+    "id": "rbi-en-0eae0340a46e290686c45a8c",
+    "date": "2026-12-28",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 26, 2026",
+      "hi": "Money Market Operations as on December 26, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64260",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64260"
+    }
+  },
+  {
     "id": "rbi-en-0a693c6446e7627de2ed4c1d",
     "date": "2026-12-28",
     "category": "Economy",
@@ -51,6 +129,396 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64258"
+    }
+  },
+  {
+    "id": "pib-2355862",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "R&D FACILITIES FOR INNOVATORS WORKING IN INCUBATORS",
+      "hi": "R&D FACILITIES FOR INNOVATORS WORKING IN INCUBATORS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355862",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355862"
+    }
+  },
+  {
+    "id": "pib-2355860",
+    "date": "2026-12-28",
+    "category": "Government Schemes",
+    "title": {
+      "en": "KHADI GRAMODYOG VIKAS YOJANA",
+      "hi": "KHADI GRAMODYOG VIKAS YOJANA"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355860",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355860"
+    }
+  },
+  {
+    "id": "pib-2355859",
+    "date": "2026-12-28",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "राष्ट्रीय बाल पुरस्कार विजेताओं के साथ प्रधानमंत्री की बातचीत का मूल पाठ",
+      "hi": "राष्ट्रीय बाल पुरस्कार विजेताओं के साथ प्रधानमंत्री की बातचीत का मूल पाठ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355859",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355859"
+    }
+  },
+  {
+    "id": "pib-2355858",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Text of PM's interaction with the Rashtriya Bal Puraskar awardees",
+      "hi": "Text of PM's interaction with the Rashtriya Bal Puraskar awardees"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355858",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355858"
+    }
+  },
+  {
+    "id": "pib-2355857",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "PROJECTS UNDER SWADESH DARSHAN 2.0",
+      "hi": "PROJECTS UNDER SWADESH DARSHAN 2.0"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355857",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355857"
+    }
+  },
+  {
+    "id": "pib-2355856",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "GROWTH AND R&D PARTICIPATION OF WOMEN-OWNED MSME",
+      "hi": "GROWTH AND R&D PARTICIPATION OF WOMEN-OWNED MSME"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355856",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355856"
+    }
+  },
+  {
+    "id": "pib-2355855",
+    "date": "2026-12-28",
+    "category": "Government Schemes",
+    "title": {
+      "en": "ALLOCATION OF FUNDS UNDER PRASHAD SCHEME",
+      "hi": "ALLOCATION OF FUNDS UNDER PRASHAD SCHEME"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355855",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355855"
+    }
+  },
+  {
+    "id": "pib-2355854",
+    "date": "2026-12-28",
+    "category": "Economy",
+    "title": {
+      "en": "GREEN FINANCING AND CIRCULAR ECONOMY SUPPORT FOR MICRO AND SMALL ENTERPRISES",
+      "hi": "GREEN FINANCING AND CIRCULAR ECONOMY SUPPORT FOR MICRO AND SMALL ENTERPRISES"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355854",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355854"
+    }
+  },
+  {
+    "id": "pib-2355853",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "TRIBAL HOME STAY INITIATIVE",
+      "hi": "TRIBAL HOME STAY INITIATIVE"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355853",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355853"
+    }
+  },
+  {
+    "id": "pib-2355852",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "PROMOTION OF TOURISM IN KONKAN REGION",
+      "hi": "PROMOTION OF TOURISM IN KONKAN REGION"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355852",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355852"
+    }
+  },
+  {
+    "id": "pib-2355851",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "IMPLEMENTATION AND IMPACT OF THE NIDHI+ DIGITAL PLATFORM",
+      "hi": "IMPLEMENTATION AND IMPACT OF THE NIDHI+ DIGITAL PLATFORM"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355851",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355851"
+    }
+  },
+  {
+    "id": "pib-2355844",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "श्रम बल में बढ़ती भागीदारी",
+      "hi": "श्रम बल में बढ़ती भागीदारी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355844",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355844"
+    }
+  },
+  {
+    "id": "pib-2355838",
+    "date": "2026-12-28",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने राष्ट्रीय बाल पुरस्कार विजेताओं के साथ संवाद किया",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने राष्ट्रीय बाल पुरस्कार विजेताओं के साथ संवाद किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355838",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355838"
+    }
+  },
+  {
+    "id": "pib-2355816",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Labour Force Participation Gains Momentum",
+      "hi": "Labour Force Participation Gains Momentum"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355816",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355816"
+    }
+  },
+  {
+    "id": "pib-2355808",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister Shri Narendra Modi interacts with Rashtriya Bal Puraskar awardees",
+      "hi": "Prime Minister Shri Narendra Modi interacts with Rashtriya Bal Puraskar awardees"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355808",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355808"
     }
   },
   {
@@ -166,6 +634,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-e3b65505e8e72c89c4081657",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Govt and RBI are working together to address emerging cyber threats: FM Sitharaman",
+      "hi": "Govt and RBI are working together to address emerging cyber threats: FM Sitharaman"
+    },
+    "summary": {
+      "en": "Official source excerpt: Finance Minister Nirmala Sitharaman today said that the Government and the Reserve Bank of India (RBI) are working together to address emerging cyber threats involving…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-and-rbi-are-working-together-to-address-emerging-cyber-threats-fm-sitharaman/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-and-rbi-are-working-together-to-address-emerging-cyber-threats-fm-sitharaman/"
+    }
+  },
+  {
+    "id": "air-en-e22f24fe6e7175b9cfa6bfff",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Lok Sabha takes up discussion on ensuring dignity, opportunities and inclusive development of tribals",
+      "hi": "Lok Sabha takes up discussion on ensuring dignity, opportunities and inclusive development of tribals"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Lok Sabha today took up the discussion on “Ensuring Dignity, Opportunities and Inclusive Development of Tribals – Journey towards Viksit Bharat” under the Rule…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/lok-sabha-to-take-up-discussion-on-ensuring-dignity-opportunities-and-inclusive-development-of-tribals-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/lok-sabha-to-take-up-discussion-on-ensuring-dignity-opportunities-and-inclusive-development-of-tribals-today/"
+    }
+  },
+  {
     "id": "air-en-c126c929832cacb45df643d6",
     "date": "2026-12-28",
     "category": "National",
@@ -244,6 +764,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-632221f7918a0737d00d252f",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Former Bangladesh Prime Minister Sheikh Hasina fails to enter Bangladesh",
+      "hi": "Former Bangladesh Prime Minister Sheikh Hasina fails to enter Bangladesh"
+    },
+    "summary": {
+      "en": "Official source excerpt: Former Bangladesh Prime Minister Sheikh Hasina fails to enter Bangladesh through the Petrapole border checkpost in West Bengal.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/former-bangladesh-prime-minister-sheikh-hasina-fails-to-enter-bangladesh/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/former-bangladesh-prime-minister-sheikh-hasina-fails-to-enter-bangladesh/"
+    }
+  },
+  {
+    "id": "air-en-5210341d22536787927938ae",
+    "date": "2026-12-28",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "President Droupadi Murmu confers 7th National Water Awards for 2025 in New Delhi",
+      "hi": "President Droupadi Murmu confers 7th National Water Awards for 2025 in New Delhi"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu today conferred the 7th National Water Awards for 2025 at Vigyan Bhawan in New Delhi.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-to-confer-7th-national-water-awards-for-2025-in-new-delhi-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-to-confer-7th-national-water-awards-for-2025-in-new-delhi-today/"
+    }
+  },
+  {
     "id": "air-en-5208257928f53f28c0ef3ab8",
     "date": "2026-12-28",
     "category": "National",
@@ -293,6 +865,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/powerful-winter-storm-disrupts-air-travel-and-electricity-supply-across-us/"
+    }
+  },
+  {
+    "id": "air-en-49b2de786aa3033e6271dbb0",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "India urges its nationals in Bangladesh to exercise utmost caution and avoid protesting areas",
+      "hi": "India urges its nationals in Bangladesh to exercise utmost caution and avoid protesting areas"
+    },
+    "summary": {
+      "en": "Official source excerpt: India has urged all its nationals in Bangladesh, including students, to exercise utmost caution, restrict their movements and avoid areas where protests are taking place.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-urges-its-nationals-in-bangladesh-to-exercise-utmost-caution-and-avoid-protesting-areas/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-urges-its-nationals-in-bangladesh-to-exercise-utmost-caution-and-avoid-protesting-areas/"
+    }
+  },
+  {
+    "id": "air-en-384daf4b37a1391f196dd753",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Rajya Sabha: J P Nadda accuses opposition of resorting to unparliamentary means to disturb proceedings of House",
+      "hi": "Rajya Sabha: J P Nadda accuses opposition of resorting to unparliamentary means to disturb proceedings of House"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Minister and Leader of the House in the Rajya Sabha J P Nadda today accused the opposition of resorting to unparliamentary means to disturb…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/rajya-sabha-j-p-nadda-accuses-opposition-of-resorting-to-unparliamentary-means-to-disturb-proceedings-of-house/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/rajya-sabha-j-p-nadda-accuses-opposition-of-resorting-to-unparliamentary-means-to-disturb-proceedings-of-house/"
+    }
+  },
+  {
+    "id": "air-en-20569b7d988b525c288a97a8",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "US launches strike on Cuba to eliminate its offensive drone and missile programme",
+      "hi": "US launches strike on Cuba to eliminate its offensive drone and missile programme"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Donald Trump said that the US military has carried out a precision strike against Cuba, targeting what he described as the country’s offensive drone…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-launches-strike-on-cuba-to-eliminate-its-offensive-drone-and-missile-programme/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-launches-strike-on-cuba-to-eliminate-its-offensive-drone-and-missile-programme/"
     }
   },
   {
