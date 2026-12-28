@@ -155,6 +155,13 @@ function clearPublishedCaches(){
 function samePublication(a:Omit<PublishedConfigCache,'config'>,b:PublishedConfigCache){
   return a.id===b.id&&a.version_number===b.version_number&&a.published_at===b.published_at;
 }
+function layoutObject(value:unknown):value is Record<string,unknown>{
+  return value!==null&&typeof value==='object'&&!Array.isArray(value);
+}
+function layoutFields<T extends string|boolean>(value:unknown,accept:(field:unknown)=>field is T):Record<string,T>{
+  if(!layoutObject(value))return {};
+  return Object.fromEntries(Object.entries(value).filter((entry):entry is [string,T]=>accept(entry[1])));
+}
 async function loadPublishedLayout():Promise<WebsiteConfig|null>{
   const client=requireSupabase();
   const cached=publishedConfigCache??readPublicConfigCache();
@@ -179,7 +186,13 @@ async function loadPublishedLayout():Promise<WebsiteConfig|null>{
   if(error)throw error;
   if(!data){clearPublishedCaches();return null;}
   const {id,version_number,published_at,header,sections,palette,visualEditor}=data;
-  const config:WebsiteConfig={hero:{},header:header??{},sections:sections??{},palette:palette??'',visualEditor:visualEditor??undefined};
+  const config:WebsiteConfig={
+    hero:{},
+    header:layoutFields(header,(field):field is string=>typeof field==='string'),
+    sections:layoutFields(sections,(field):field is boolean=>typeof field==='boolean'),
+    palette:typeof palette==='string'?palette:'',
+    visualEditor:layoutObject(visualEditor)?visualEditor:undefined,
+  };
   layoutCache={id,version_number,published_at,config};
   layoutCheckedAt=Date.now();
   return config;
