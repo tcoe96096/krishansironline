@@ -2,6 +2,422 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-b887e36d6a4099f03b6af28d",
+    "date": "2026-12-28",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 24, 2026",
+      "hi": "Money Market Operations as on December 24, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64257",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64257"
+    }
+  },
+  {
+    "id": "rbi-en-0a693c6446e7627de2ed4c1d",
+    "date": "2026-12-28",
+    "category": "Economy",
+    "title": {
+      "en": "Overseas Direct Investment for October 2026",
+      "hi": "Overseas Direct Investment for October 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Reserve Bank of India has today released the data on Overseas Direct Investment , both under Automatic Route and the Approval Route, for the…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64258",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64258"
+    }
+  },
+  {
+    "id": "pib-2355803",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने एक संस्कृत सुभाषितम् साझा किया, जिसमें बताया गया है कि शासन और नीति-निर्माण में व्यक्तिगत हितों के बजाय सदैव जनकल्याण को प्राथमिकता दी जानी चाहिए",
+      "hi": "प्रधानमंत्री ने एक संस्कृत सुभाषितम् साझा किया, जिसमें बताया गया है कि शासन और नीति-निर्माण में व्यक्तिगत हितों के बजाय सदैव जनकल्याण को प्राथमिकता दी जानी चाहिए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355803",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355803"
+    }
+  },
+  {
+    "id": "pib-2355802",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने आंध्र प्रदेश के कुर्नूल जिले में हुई दुर्घटना में लोगों की मृत्यु पर शोक व्यक्त किया",
+      "hi": "प्रधानमंत्री ने आंध्र प्रदेश के कुर्नूल जिले में हुई दुर्घटना में लोगों की मृत्यु पर शोक व्यक्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355802",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355802"
+    }
+  },
+  {
+    "id": "pib-2355782",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister condoles loss of lives in a mishap in Kurnool district, Andhra Pradesh",
+      "hi": "Prime Minister condoles loss of lives in a mishap in Kurnool district, Andhra Pradesh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355782",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355782"
+    }
+  },
+  {
+    "id": "pib-2355777",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares a Sanskrit Subhashitam underscoring that governance and policy-making should always prioritise public good over personal interest",
+      "hi": "Prime Minister shares a Sanskrit Subhashitam underscoring that governance and policy-making should always prioritise public good over personal interest"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355777",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355777"
+    }
+  },
+  {
+    "id": "air-en-c126c929832cacb45df643d6",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Home Minister Amit Shah pays tribute to Former Union Minister Arun Jaitley on his birth anniversary",
+      "hi": "Home Minister Amit Shah pays tribute to Former Union Minister Arun Jaitley on his birth anniversary"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Home Minister Amit Shah has paid tribute to Former Union Minister Arun Jaitley on his birth anniversary today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/home-minister-amit-shah-pays-tribute-to-former-union-minister-arun-jaitley-on-his-birth-anniversary/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/home-minister-amit-shah-pays-tribute-to-former-union-minister-arun-jaitley-on-his-birth-anniversary/"
+    }
+  },
+  {
+    "id": "air-en-be1411aeaf46571861dbbdf4",
+    "date": "2026-12-28",
+    "category": "Sports",
+    "title": {
+      "en": "Punjab win 16th Hockey India Senior Women National Championship 2026",
+      "hi": "Punjab win 16th Hockey India Senior Women National Championship 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Hockey Punjab were crowned champions of the 16th Hockey India Senior Women National Championship 2026 after a 1-0 win over Hockey Association of Odisha in…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/punjab-win-16th-hockey-india-senior-women-national-championship-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/punjab-win-16th-hockey-india-senior-women-national-championship-2026/"
+    }
+  },
+  {
+    "id": "air-en-7a8d282a11c5466f78e01791",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "2 killed in firing near Kalna Bridge in Gopalganj; 588 arrested in Dhaka police operations",
+      "hi": "2 killed in firing near Kalna Bridge in Gopalganj; 588 arrested in Dhaka police operations"
+    },
+    "summary": {
+      "en": "Official source excerpt: At least two people were killed in a shooting incident near Kalna Bridge, which connects Gopalganj and Narail districts in Bangladesh, amid heightened political tensions.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/2-killed-10-injured-in-clashes-near-chittagong-university-amid-political-tensions-in-bangladesh/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/2-killed-10-injured-in-clashes-near-chittagong-university-amid-political-tensions-in-bangladesh/"
+    }
+  },
+  {
+    "id": "air-en-5208257928f53f28c0ef3ab8",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister expresses grief over loss of lives in mishap in Kurnool",
+      "hi": "Prime Minister expresses grief over loss of lives in mishap in Kurnool"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has expressed grief over the loss of lives in a mishap in Kurnool district of Andhra Pradesh.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/prime-minister-expresses-grief-over-loss-of-lives-in-mishap-in-kurnool/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/prime-minister-expresses-grief-over-loss-of-lives-in-mishap-in-kurnool/"
+    }
+  },
+  {
+    "id": "air-en-4f36b9cad311f6e932304586",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Powerful winter storm disrupts air travel and electricity supply across US",
+      "hi": "Powerful winter storm disrupts air travel and electricity supply across US"
+    },
+    "summary": {
+      "en": "Official source excerpt: A powerful winter storm has disrupted air travel and electricity supply across the United States, particularly in the northeastern region.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/powerful-winter-storm-disrupts-air-travel-and-electricity-supply-across-us/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/powerful-winter-storm-disrupts-air-travel-and-electricity-supply-across-us/"
+    }
+  },
+  {
+    "id": "air-en-19bd72575671104ceccebe80",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "US President Trump refuses to sign legislation tightening restrictions on advanced semiconductor exports to China",
+      "hi": "US President Trump refuses to sign legislation tightening restrictions on advanced semiconductor exports to China"
+    },
+    "summary": {
+      "en": "Official source excerpt: US President Donald Trump has refused to sign a legislation tightening restrictions on advanced semiconductor exports to China, citing concerns over bilateral relations and its…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-president-trump-refuses-to-sign-legislation-tightening-restrictions-on-advanced-semiconductor-exports-to-china/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-president-trump-refuses-to-sign-legislation-tightening-restrictions-on-advanced-semiconductor-exports-to-china/"
+    }
+  },
+  {
+    "id": "air-en-120c7d25cbecfd77055cbcb8",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Record snowfall and rain in Kashmir disrupt normal life",
+      "hi": "Record snowfall and rain in Kashmir disrupt normal life"
+    },
+    "summary": {
+      "en": "Official source excerpt: Record snowfall and rain in Kashmir have disrupted normal life.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/record-snowfall-and-rain-in-kashmir-disrupt-normal-life/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/record-snowfall-and-rain-in-kashmir-disrupt-normal-life/"
+    }
+  },
+  {
+    "id": "air-en-0f5486a49e4cd3deb58d1419",
+    "date": "2026-12-28",
+    "category": "International",
+    "title": {
+      "en": "India beat Sri Lanka in 3rd and final T20 International to complete 3-0 series sweep",
+      "hi": "India beat Sri Lanka in 3rd and final T20 International to complete 3-0 series sweep"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Men’s Cricket, India defeated Sri Lanka by 17 runs in a high-scoring third and final T20 International in Pune last night to complete a…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-defeat-sri-lanka-in-3rd-and-final-t20-international-in-pune/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-defeat-sri-lanka-in-3rd-and-final-t20-international-in-pune/"
+    }
+  },
+  {
+    "id": "air-en-009a1b3bf8da565687999097",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "Heavy rains and floods in Ecuador force people to opt for sea travel; 6 died after boat capsized",
+      "hi": "Heavy rains and floods in Ecuador force people to opt for sea travel; 6 died after boat capsized"
+    },
+    "summary": {
+      "en": "Official source excerpt: At least six people have died, and three others are missing after a boat capsized off the coast of Ecuador amid heavy rains and floods…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/heavy-rains-and-floods-in-ecuador-force-people-to-opt-for-sea-travel-6-died-after-boat-capsized/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/heavy-rains-and-floods-in-ecuador-force-people-to-opt-for-sea-travel-6-died-after-boat-capsized/"
+    }
+  },
+  {
+    "id": "pib-2355776",
+    "date": "2026-12-27",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने नई दिल्ली में आयोजित मुख्य सचिवों के छठे राष्ट्रीय सम्मेलन की अध्यक्षता की",
+      "hi": "प्रधानमंत्री ने नई दिल्ली में आयोजित मुख्य सचिवों के छठे राष्ट्रीय सम्मेलन की अध्यक्षता की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355776",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355776"
+    }
+  },
+  {
     "id": "pib-2355749",
     "date": "2026-12-27",
     "category": "National",
