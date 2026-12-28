@@ -46,7 +46,7 @@ private val videoIdPattern = Regex("^[A-Za-z0-9_-]+$")
 private val validVideoLevels = (6..12).map { it.toString() }.toSet()
 private val videoThumbExtensions = listOf(".jpg", ".jpeg", ".png")
 private val videoCatalogCacheTtlMillis = 120000L
-private var videoCatalogCache: TimedCacheEntry<List<VideoLesson>>? = null
+@kotlin.concurrent.Volatile private var videoCatalogCache: TimedCacheEntry<List<VideoLesson>>? = null
 private val videoThumbnailCache = BoundedMediaCache(maxBytes = 3 * 1024 * 1024, maxEntries = 20)
 
 private fun approvedVideo(value: String): Boolean = runCatching {
@@ -285,7 +285,7 @@ private fun VideoPreviewHeader(
     hindi: Boolean
 ) {
     val thumbUrl = lesson.thumbnailUrl
-    val thumb by produceState<ImageBitmap?>(thumbUrl?.let { bitmapCache[it] }, thumbUrl) {
+    val thumb by produceState<ImageBitmap?>(thumbUrl?.let { bitmapCache[it] }, thumbUrl, bitmapCache) {
         if (thumbUrl != null && bitmapCache[thumbUrl] == null) {
             val bytes = loadVideoThumbnail(thumbUrl)
             if (bytes != null) {
@@ -293,7 +293,10 @@ private fun VideoPreviewHeader(
                     runCatching { bytes.decodeToImageBitmap() }.getOrNull()
                 }
                 if (bmp != null) {
-                    if (bitmapCache.size >= 20) bitmapCache.clear()
+                    while (bitmapCache.size >= 20) {
+                        val oldest = bitmapCache.keys.firstOrNull() ?: break
+                        bitmapCache.remove(oldest)
+                    }
                     bitmapCache[thumbUrl] = bmp
                     value = bmp
                 }

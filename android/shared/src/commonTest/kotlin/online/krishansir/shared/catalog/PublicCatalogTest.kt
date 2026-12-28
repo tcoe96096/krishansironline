@@ -167,4 +167,61 @@ class PublicCatalogTest {
             assertEquals(2, calls)
         } finally { client.close() }
     }
+
+    @Test fun headlinePhotoEnforcesAllowlistCachesJpegAndClearsOnMemoryTrim() = runTest {
+        var calls = 0
+        val tinyJpeg = byteArrayOf(
+            0xFF.toByte(), 0xD8.toByte(),
+            0xFF.toByte(), 0xC0.toByte(), 0x00, 0x0B, 0x08, 0x00, 0x01, 0x00, 0x01, 0x01, 0x01, 0x11, 0x00
+        )
+        val client = PublicCatalogClient(config, MockEngine { request ->
+            calls++
+            assertEquals("pib.gov.in", request.url.host)
+            assertNull(request.headers[HttpHeaders.Authorization])
+            assertNull(request.headers["apikey"])
+            respond(tinyJpeg, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "image/jpeg"))
+        })
+        try {
+            val allowed = HomeHeadline("1", "Title", "2026-12-13", "PIB", "https://pib.gov.in/photo.jpg")
+            val blocked = HomeHeadline("2", "Title", "2026-12-13", "Other", "https://untrusted.example/photo.jpg")
+            assertNull(client.headlinePhoto(blocked))
+            assertEquals(0, calls)
+            assertNotNull(client.headlinePhoto(allowed))
+            assertNotNull(client.headlinePhoto(allowed))
+            assertEquals(1, calls)
+            client.clearMediaCache()
+            assertNotNull(client.headlinePhoto(allowed))
+            assertEquals(2, calls)
+        } finally { client.close() }
+    }
+
+    @Test fun youtubeThumbnailRejectsInvalidIdAndNonJpegWithoutCachingFailure() = runTest {
+        var calls = 0
+        val client = PublicCatalogClient(config, MockEngine {
+            calls++
+            respond("not-a-jpeg", HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "image/png"))
+        })
+        try {
+            assertNull(client.youtubeThumbnail("invalid"))
+            assertEquals(0, calls)
+            assertNull(client.youtubeThumbnail("dQw4w9WgXcQ"))
+            assertNull(client.youtubeThumbnail("dQw4w9WgXcQ"))
+            assertEquals(2, calls)
+        } finally { client.close() }
+    }
+
+    @Test fun homeNoticesClearsCacheOnFailedRefresh() = runTest {
+        var fail = false
+        val client = PublicCatalogClient(config, MockEngine {
+            if (fail) respondError(HttpStatusCode.ServiceUnavailable)
+            else respond("""[{"id":"$id","title":{"en":"Notice","hi":"सूचना"},"details":"Details","category":"General","is_pinned":false,"is_published":true,"show_on_homepage":true}]""")
+        })
+        try {
+            assertIs<CatalogResult.Loaded<HomeNotice>>(client.homeNotices())
+            client.invalidateCache()
+            fail = true
+            assertIs<CatalogResult.Unavailable>(client.homeNotices())
+            assertIs<CatalogResult.Unavailable>(client.homeNotices())
+        } finally { client.close() }
+    }
 }

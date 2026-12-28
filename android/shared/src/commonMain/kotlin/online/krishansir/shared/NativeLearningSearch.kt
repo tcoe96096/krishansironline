@@ -1,6 +1,8 @@
 package online.krishansir.shared
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -127,7 +129,10 @@ internal fun NativeLearningSearch(
             matchesLearningSearch(term, item.title, item.subject, item.chapter, item.level)
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
         listOf(
             "all" to ksolText("All", "सभी"),
             "tests" to ksolText("Tests", "टेस्ट"),

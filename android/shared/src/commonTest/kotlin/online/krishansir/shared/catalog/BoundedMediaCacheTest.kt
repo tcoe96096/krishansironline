@@ -45,6 +45,26 @@ class BoundedMediaCacheTest {
         assertContentEquals(byteArrayOf(9, 8, 7), cache.get("item"))
     }
 
+    @Test fun overwritingExistingKeyUpdatesBytesUsedAndPromotesEntry() = runTest {
+        val cache = BoundedMediaCache(maxBytes = 10, maxEntries = 2)
+        cache.put("a", ByteArray(4) { 1 })
+        cache.put("b", ByteArray(4) { 2 })
+        cache.put("a", ByteArray(6) { 3 })
+        assertEquals(10, cache.bytesUsed())
+        assertEquals(2, cache.size())
+        cache.put("c", ByteArray(4) { 4 })
+        assertNull(cache.get("b"))
+        assertContentEquals(ByteArray(6) { 3 }, cache.get("a"))
+        assertContentEquals(ByteArray(4) { 4 }, cache.get("c"))
+        assertEquals(10, cache.bytesUsed())
+    }
+
+    @Test fun timedCacheEntryRespectsPositiveAndZeroTtl() {
+        val entry = TimedCacheEntry.of("fresh")
+        kotlin.test.assertTrue(entry.isFresh(60_000L))
+        kotlin.test.assertFalse(entry.isFresh(0L))
+    }
+
     private fun assertNotNullBytes(value: ByteArray?): ByteArray =
         checkNotNull(value) { "Expected cached bytes" }
 }

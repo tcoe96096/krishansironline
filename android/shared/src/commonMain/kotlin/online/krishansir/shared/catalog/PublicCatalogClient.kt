@@ -99,9 +99,9 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
         install(HttpTimeout) { requestTimeoutMillis = 15000; connectTimeoutMillis = 10000 }
     }
     private val feedCacheTtlMillis = 45000L
-    private var posterCache: TimedCacheEntry<HomePosterFeed>? = null
-    private var noticeCache: TimedCacheEntry<List<HomeNotice>>? = null
-    private var headlineCache: TimedCacheEntry<List<HomeHeadline>>? = null
+    @kotlin.concurrent.Volatile private var posterCache: TimedCacheEntry<HomePosterFeed>? = null
+    @kotlin.concurrent.Volatile private var noticeCache: TimedCacheEntry<List<HomeNotice>>? = null
+    @kotlin.concurrent.Volatile private var headlineCache: TimedCacheEntry<List<HomeHeadline>>? = null
     private val headlinePhotos = BoundedMediaCache(maxBytes = 4 * 1024 * 1024, maxEntries = 12)
     private val youtubeThumbs = BoundedMediaCache(maxBytes = 3 * 1024 * 1024, maxEntries = 24)
 
@@ -377,41 +377,45 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
     }
 
     /** Public editorial images only. No redirects, credentials, disk storage or unbounded download. */
-    suspend fun headlinePhoto(item: HomeHeadline): ByteArray? = try {
-        val url = safeHeadlinePhoto(item.imageUrl) ?: return null
-        headlinePhotos.get(url)?.let { return it }
-        val loaded = client.prepareGet(url).execute { response ->
-            if (!response.status.isSuccess()) return@execute null
-            if ((response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) > 786432L) return@execute null
-            val mime = response.contentType()?.withoutParameters()?.toString()
-            if (mime != "image/jpeg" && mime != "image/png") return@execute null
-            val bytes = response.bodyAsChannel().readRemaining(786433L).readByteArray()
-            if (bytes.size > 786432) null
-            else if (mime == "image/jpeg" && boundedPosterJpeg(bytes, 786432)) bytes
-            else if (mime == "image/png" && PageImagePolicy.accepts(bytes)) bytes
-            else null
-        }
-        if (loaded != null) headlinePhotos.put(url, loaded)
-        loaded
-    } catch (e: CancellationException) { throw e }
-      catch (_: Exception) { null }
+    suspend fun headlinePhoto(item: HomeHeadline): ByteArray? {
+        return try {
+            val url = safeHeadlinePhoto(item.imageUrl) ?: return null
+            headlinePhotos.get(url)?.let { return it }
+            val loaded = client.prepareGet(url).execute { response ->
+                if (!response.status.isSuccess()) return@execute null
+                if ((response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) > 786432L) return@execute null
+                val mime = response.contentType()?.withoutParameters()?.toString()
+                if (mime != "image/jpeg" && mime != "image/png") return@execute null
+                val bytes = response.bodyAsChannel().readRemaining(786433L).readByteArray()
+                if (bytes.size > 786432) null
+                else if (mime == "image/jpeg" && boundedPosterJpeg(bytes, 786432)) bytes
+                else if (mime == "image/png" && PageImagePolicy.accepts(bytes)) bytes
+                else null
+            }
+            if (loaded != null) headlinePhotos.put(url, loaded)
+            loaded
+        } catch (e: CancellationException) { throw e }
+          catch (_: Exception) { null }
+    }
 
     /** Verified public YouTube thumbnail only; no credentials, redirects, or disk persistence. */
-    suspend fun youtubeThumbnail(youtubeId: String): ByteArray? = try {
-        val url = youtubeThumbnailUrl(youtubeId) ?: return null
-        youtubeThumbs.get(url)?.let { return it }
-        val loaded = client.prepareGet(url).execute { response ->
-            if (!response.status.isSuccess()) return@execute null
-            if ((response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) > 262144L) return@execute null
-            val mime = response.contentType()?.withoutParameters()?.toString()
-            if (mime != "image/jpeg") return@execute null
-            val bytes = response.bodyAsChannel().readRemaining(262145L).readByteArray()
-            if (bytes.size > 262144 || !boundedPosterJpeg(bytes, 262144)) null else bytes
-        }
-        if (loaded != null) youtubeThumbs.put(url, loaded)
-        loaded
-    } catch (e: CancellationException) { throw e }
-      catch (_: Exception) { null }
+    suspend fun youtubeThumbnail(youtubeId: String): ByteArray? {
+        return try {
+            val url = youtubeThumbnailUrl(youtubeId) ?: return null
+            youtubeThumbs.get(url)?.let { return it }
+            val loaded = client.prepareGet(url).execute { response ->
+                if (!response.status.isSuccess()) return@execute null
+                if ((response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) > 262144L) return@execute null
+                val mime = response.contentType()?.withoutParameters()?.toString()
+                if (mime != "image/jpeg") return@execute null
+                val bytes = response.bodyAsChannel().readRemaining(262145L).readByteArray()
+                if (bytes.size > 262144 || !boundedPosterJpeg(bytes, 262144)) null else bytes
+            }
+            if (loaded != null) youtubeThumbs.put(url, loaded)
+            loaded
+        } catch (e: CancellationException) { throw e }
+          catch (_: Exception) { null }
+    }
 
     fun close() = client.close()
 }

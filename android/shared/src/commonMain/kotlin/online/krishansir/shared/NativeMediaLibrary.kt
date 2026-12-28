@@ -119,7 +119,7 @@ private fun PublishedYouTubeLibrary(catalog: PublicCatalogClient?) {
                     }
                 }
             }
-            val thumb by produceState<ImageBitmap?>(thumbBitmaps[lesson.youtubeId], lesson.youtubeId, catalog) {
+            val thumb by produceState<ImageBitmap?>(thumbBitmaps[lesson.youtubeId], lesson.youtubeId, catalog, thumbBitmaps) {
                 if (thumbBitmaps[lesson.youtubeId] == null && catalog != null) {
                     val bytes = catalog.youtubeThumbnail(lesson.youtubeId)
                     if (bytes != null) {
@@ -127,7 +127,10 @@ private fun PublishedYouTubeLibrary(catalog: PublicCatalogClient?) {
                             runCatching { bytes.decodeToImageBitmap() }.getOrNull()
                         }
                         if (bmp != null) {
-                            if (thumbBitmaps.size >= 24) thumbBitmaps.clear()
+                            while (thumbBitmaps.size >= 24) {
+                                val oldest = thumbBitmaps.keys.firstOrNull() ?: break
+                                thumbBitmaps.remove(oldest)
+                            }
                             thumbBitmaps[lesson.youtubeId] = bmp
                             value = bmp
                         }

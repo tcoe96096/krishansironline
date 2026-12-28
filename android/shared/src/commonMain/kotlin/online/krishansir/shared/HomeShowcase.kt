@@ -402,7 +402,7 @@ private fun HomeNewsPager(
             HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { index ->
                 val item = news[index]
                 val cacheKey = "${item.id}|${item.imageUrl.orEmpty()}"
-                val image by produceState<ImageBitmap?>(decodedPhotos[cacheKey], cacheKey, catalog, stale) {
+                val image by produceState<ImageBitmap?>(decodedPhotos[cacheKey], cacheKey, catalog, stale, decodedPhotos) {
                     if (!stale && decodedPhotos[cacheKey] == null) {
                         val bytes = catalog.headlinePhoto(item)
                         if (bytes != null) {
@@ -410,7 +410,10 @@ private fun HomeNewsPager(
                                 runCatching { bytes.decodeToImageBitmap() }.getOrNull()
                             }
                             if (bmp != null) {
-                                if (decodedPhotos.size >= 10) decodedPhotos.clear()
+                                while (decodedPhotos.size >= 10) {
+                                    val oldest = decodedPhotos.keys.firstOrNull() ?: break
+                                    decodedPhotos.remove(oldest)
+                                }
                                 decodedPhotos[cacheKey] = bmp
                                 value = bmp
                             }
@@ -677,11 +680,14 @@ internal fun WebsiteTopPoster(catalog: PublicCatalogClient?, openLearningLink: (
             ) { i ->
                 val item = items[i]
                 val cacheKey = "${item.id}:${item.image.length}:${item.image.hashCode()}"
-                val decoded by produceState<ImageBitmap?>(bitmapCache[cacheKey], cacheKey) {
+                val decoded by produceState<ImageBitmap?>(bitmapCache[cacheKey], cacheKey, bitmapCache) {
                     if (bitmapCache[cacheKey] == null) {
                         val bmp = withContext(Dispatchers.Default) { decodePoster(item) }
                         if (bmp != null) {
-                            if (bitmapCache.size >= 9) bitmapCache.clear()
+                            while (bitmapCache.size >= 9) {
+                                val oldest = bitmapCache.keys.firstOrNull() ?: break
+                                bitmapCache.remove(oldest)
+                            }
                             bitmapCache[cacheKey] = bmp
                             value = bmp
                         }
@@ -857,11 +863,14 @@ private fun PosterFullscreenDialog(
                 ) { pageIndex ->
                     val item = items[pageIndex]
                     val cacheKey = "${item.id}:${item.image.length}:${item.image.hashCode()}"
-                    val decoded by produceState<ImageBitmap?>(bitmapCache[cacheKey], cacheKey) {
+                    val decoded by produceState<ImageBitmap?>(bitmapCache[cacheKey], cacheKey, bitmapCache) {
                         if (bitmapCache[cacheKey] == null) {
                             val bmp = withContext(Dispatchers.Default) { decodePoster(item) }
                             if (bmp != null) {
-                                if (bitmapCache.size >= 9) bitmapCache.clear()
+                                while (bitmapCache.size >= 9) {
+                                    val oldest = bitmapCache.keys.firstOrNull() ?: break
+                                    bitmapCache.remove(oldest)
+                                }
                                 bitmapCache[cacheKey] = bmp
                                 value = bmp
                             }
