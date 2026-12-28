@@ -1,3 +1,4 @@
+import {DriveFilesPanel} from './DriveFilesPanel';
 import { SupportTickets } from './SupportTickets';
 import { AdminCloudWorkflowStatus } from './AdminCloudWorkflowStatus';
 import React, { useEffect, useState } from 'react';
@@ -129,7 +130,7 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
    try{
     const {data,error}=await requireSupabase().functions.invoke('ksol-storage-control',{body:{action:'status'}});
     if(error||!Array.isArray(data?.providers))throw new Error('Connection status unavailable');
-    if(active)setProviderRows(data.providers as StorageProviderStatus[]);
+    if(active)setProviderRows((data.providers as StorageProviderStatus[]).filter(row=>row.provider!=='r2'));
    }catch{
     if(active)setProviderError('Storage connection status could not be loaded.');
    }finally{
@@ -138,7 +139,7 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
   })();
   return()=>{active=false};
  },[demoMode,providerRefresh]);
- const providerName:Record<string,string>={r2:'Cloudflare R2',youtube:'YouTube', 'github-pages':'GitHub Pages'};
+ const providerName:Record<string,string>={youtube:'YouTube', 'github-pages':'GitHub Pages'};
  const connectionName:Record<string,string>={not_configured:'Not configured',pending:'Setup pending',verified:'Verified',error:'Needs attention'};
  const usageName:Record<string,string>={provider_api:'Provider API',manual:'Manual dashboard reading'};
  const displayCount=(value:number|string|null, digits=0)=>{
@@ -188,9 +189,10 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
   <p className="mt-1 text-slate-600">Initial limits: 10 MB per PDF, 100 MB total, up to 100 files. These limits are not bandwidth guarantees. No automatic storage transfer, paid upgrade or upload route is enabled here.</p>
   {!demoMode&&<External href="https://github.com/tcoe96096/krishansironline/blob/main/docs/KSOL-UNIVERSAL-STORAGE-V1.md">Publication procedure and safety rules</External>}
  </section>
+ {!demoMode&&<DriveFilesPanel/>}
  <section aria-labelledby="storage-connection-title" className="rounded border border-indigo-200 bg-indigo-50/60 p-3">
   <div className="flex flex-wrap items-center justify-between gap-2"><h4 id="storage-connection-title" className="font-bold text-indigo-950">Storage Connection Manager</h4><button type="button" disabled={providerLoading||demoMode} onClick={()=>setProviderRefresh(v=>v+1)} className="rounded border border-indigo-300 bg-white px-2 py-1 font-bold text-indigo-900 disabled:opacity-50">{providerLoading?'Checking…':'Refresh status'}</button></div>
-  <p className="mt-1 text-slate-700">Strict ₹0 mode: R2 stays disabled because internal quotas are not a provider billing cap. External routes remain off unless zero cost can be enforced by the provider. Credentials stay server-side; this panel shows status and usage only.</p>
+  <p className="mt-1 text-slate-700">File storage is managed above. YouTube and GitHub Pages remain separate publication options.</p>
   {providerError&&<p role="alert" className="mt-2 rounded bg-red-50 p-2 text-red-800">{providerError}</p>}
   {demoMode?<p className="mt-2 rounded bg-white p-2 text-slate-600">Live provider status is hidden in demo mode.</p>:providerRows.length===0?<p role="status" className="mt-2 rounded bg-white p-2 text-slate-600">{providerLoading?'Loading provider status…':'No provider status returned.'}</p>:<div className="mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">{providerRows.map(row=>{
    const label=providerName[row.provider]||row.provider;
@@ -200,7 +202,7 @@ function AdminResourceUsage({demoMode}:{demoMode:boolean}){
    const badge=row.connectionState==='verified'?'bg-emerald-100 text-emerald-900':row.connectionState==='error'?'bg-red-100 text-red-900':'bg-slate-100 text-slate-700';
    return <article key={row.provider} className="rounded border border-indigo-100 bg-white p-3">
     <div className="flex items-start justify-between gap-2"><h5 className="font-bold text-slate-900">{label}</h5><span className={'rounded px-2 py-1 text-[10px] font-bold '+badge}>{connection}</span></div>
-    <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-slate-600"><dt>Routing</dt><dd className="text-right font-semibold">{row.routeEnabled?'On':'Off'}</dd><dt>Usage source</dt><dd className="text-right font-semibold">{usage}</dd><dt>Last observed</dt><dd className="text-right font-semibold">{observed}</dd><dt>Observed storage</dt><dd className="text-right font-semibold">{displayGB(row.storageBytes)}</dd><dt>Class A / B</dt><dd className="text-right font-semibold">{displayCount(row.classAOps)} / {displayCount(row.classBOps)}</dd><dt>Registry objects</dt><dd className="text-right font-semibold">{displayCount(row.registeredObjects)}</dd><dt>Active reservation</dt><dd className="text-right font-semibold">{displayCount(row.activeReservations)} · {displayGB(row.reservedBytes)}</dd>
+    <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-slate-600"><dt>Routing</dt><dd className="text-right font-semibold">{row.routeEnabled?'On':'Off'}</dd><dt>Usage source</dt><dd className="text-right font-semibold">{usage}</dd><dt>Last observed</dt><dd className="text-right font-semibold">{observed}</dd><dt>Observed storage</dt><dd className="text-right font-semibold">{displayGB(row.storageBytes)}</dd><dt>Registry objects</dt><dd className="text-right font-semibold">{displayCount(row.registeredObjects)}</dd><dt>Active reservation</dt><dd className="text-right font-semibold">{displayCount(row.activeReservations)} · {displayGB(row.reservedBytes)}</dd>
     </dl>
    </article>;
   })}</div>}

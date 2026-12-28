@@ -1,0 +1,27 @@
+# KSOL working files in Google Drive
+
+The files login and encrypted backup login are separate. Keep the existing backup credentials isolated. The service stores encrypted, opaque parts in a private folder in the files account. OAuth credentials and encryption keys belong only in protected server settings. The public app receives neither Drive identifiers nor Drive tokens.
+
+## Current rollout
+
+- The ledger covers presentation originals, rendered slides and covers, result cards, teacher resumes and photos, studio media and support screenshots. Existing uploads, conversion, scoring, the resume scanner and backup jobs keep their current source.
+- Super Admin can use Website Health → Resource & Usage → Google Drive. Check status, verify the account and copy up to eight 4 MiB parts per batch. The source inventory includes new files on each batch. There is no deletion or automated background transfer.
+- The worker binds each receipt to one object version, the dedicated account, folder, encryption key and part ID. A changed source cannot be served from that receipt. Incomplete or uncertain writes are held for review. The opaque name is the part UUID followed by -1.bin. Reconcile held objects against the private ledger before retrying. Never clear a held record blindly.
+- Authorized website reads can use verified copies for signed-in study materials, teacher photos, clean resumes and support attachments. The server checks the original Storage policies before and after each part. Guest delivery, studio editing, native clients and the special result release workflow retain their existing access paths. Keep original bytes available. Backup recovery still uses the original source.
+- The migration leaves prior R2 schema and controls locked. Never enable another login as a fallback.
+
+## Controls
+
+The Edge Function ksol-drive-files requires JWT verification. Only the existing Super Admin can inspect progress or request transfers. The source database and Storage client use server-side credentials. No browser can submit a source path for a copy job.
+
+Configure KSOL_FILES_DRIVE_JSON only in Edge Function secrets. Required fields are clientId, clientSecret, refreshToken, filesPin, backupPin, folderId, key and standardTierConfirmed. Use a dedicated Drive OAuth client with drive.file scope, a private app-created My Drive folder, and a separate random 32-byte base64 key. Confirm free API configuration independently. Preserve the key in secure recovery custody. Each pin is the accountPin result for a verified Google Drive user permission ID. Obtain the backup identifier in the existing isolated backup environment. Do not transfer its OAuth credentials. Never put the connection JSON in source, chat, web build settings or logs.
+
+Leave KSOL_FILES_TRANSFER and KSOL_FILES_READ unset during setup. Check the folder ownership, actual separate login and space with preflight. The one-part preflight checks a 1 GiB reserve and available space for one part. Also check space for the complete planned batch and source egress before copying.
+
+Set KSOL_FILES_BUDGET only after reviewing current official usage. Its window is the actual billing-cycle start date YYYY-MM-DD, ends is its exclusive ending timestamp, checkedAt is an ISO UTC observation under 24 hours old and limitBytes is the cumulative permitted source payload in that window. Allow for retries and other traffic. Preserve the same window start for the cycle. This is a conservative operator budget for the copy job, independent of provider billing. Do not proceed with zero remaining allowance.
+
+Set KSOL_FILES_TRANSFER to enabled only to allow owner-initiated batches. Set KSOL_FILES_READ to enabled only after testing an authorized read, revoked access, key recovery and transfer costs. Unset each switch to pause. No automatic switch occurs. If credentials change, verify all bindings before continuing. Never delete the original data as part of this process.
+
+## Verification
+
+Use Node 22.18+ or 24 and run `node --test tests/drive*.mjs`. Tests use synthetic fixtures. Live setup requires a new files login. No source file transfer or restored-backup claim is implied by deployment.

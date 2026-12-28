@@ -1,5 +1,5 @@
+import {downloadPrivateFile} from '../services/driveFiles';
 import React,{useEffect,useState} from 'react';
-import {requireSupabase} from '../lib/supabase';
 import {TEACHER_PHOTO_BUCKET,TEACHER_PHOTO_MAX_BYTES} from '../lib/teacherPhotoStoragePolicy';
 import {teacherPhotoUiEnabled} from '../lib/teacherBetaFlags';
 
@@ -14,8 +14,7 @@ export function TeacherReviewPrivatePhoto({teacherUserId}:{teacherUserId:string}
   if(!teacherPhotoUiEnabled)return;
   let active=true;let objectUrl:string|null=null;
   setUrl(null);setState('Loading verified teacher photo…');
-  void requireSupabase().storage.from(TEACHER_PHOTO_BUCKET)
-   .download(teacherUserId+'/profile.webp')
+  void downloadPrivateFile(TEACHER_PHOTO_BUCKET,teacherUserId+'/profile.webp','image/webp')
    .then(({data,error})=>{
     if(!active)return;
     if(error||!data){setState('Private photo not available for this teacher.');return;}

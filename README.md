@@ -17,7 +17,7 @@ Development is self-led, with AI-assisted coding and engineering support. This d
 - **Code, version control and deployment workflow:** GitHub
 - **Website hosting:** GitHub Pages
 - **Domain and DNS management:** Cloudflare
-- **Study-material file storage:** Google Drive
+- **File storage:** Supabase currently serves originals. [Private Google Drive](docs/KSOL-DRIVE-FILES.md) uses a dedicated files login for verified copies. Encrypted backups keep their own login.
 
 ## Local development
 

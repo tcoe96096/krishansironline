@@ -1,3 +1,4 @@
+import {downloadPrivateFile} from '../services/driveFiles';
 import { requireSupabase } from '../lib/supabase';
 
 export const PPT_MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
@@ -87,13 +88,13 @@ export async function archivePresentation(p: Presentation) {
   if(error)throw error;
 }
 export async function fetchSlide(id:string, index:number) {
-  const {data,error}=await requireSupabase().storage.from(slides).download(id+'/slide-'+index+'.png');
+  const {data,error}=await downloadPrivateFile(slides,id+'/slide-'+index+'.png','image/png');
   if(error||!data)throw error||new Error('Slide unavailable.');
   return data;
 }
 // Both cover and legacy slide remain inside the same private, RLS-protected bucket.
 export async function fetchSlideCover(id:string):Promise<Blob>{
-  const {data,error}=await requireSupabase().storage.from(slides).download(id+'/slide-1-cover.png');
+  const {data,error}=await downloadPrivateFile(slides,id+'/slide-1-cover.png','image/png');
   if(!error&&data)return data;
   return fetchSlide(id,1);
 }
@@ -104,7 +105,7 @@ export async function downloadPresentation(p:Presentation, admin=false) {
     if(permissionError||permission?.allow_download!==true)throw new Error('Download is disabled by the administrator. You can view this material online.');
   }
   // Storage RLS remains the final authority even if permission changes after the check.
-  const {data,error}=await client.storage.from(originals).download(p.id+'/source.'+materialFormat(p));
+  const {data,error}=await downloadPrivateFile(originals,p.id+'/source.'+materialFormat(p),MIME[materialFormat(p)]);
   if(error||!data)throw error||new Error('Download unavailable.');
   const url=URL.createObjectURL(data), a=document.createElement('a');
   a.href=url;a.download=p.title.replace(/[\\/:*?"<>|]/g,'_')+'.'+materialFormat(p);document.body.append(a);a.click();a.remove();
