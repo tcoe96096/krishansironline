@@ -3,6 +3,7 @@ import React, { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } f
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
 import { CompetitiveExamPage, usePublicExamCatalog, DEFAULT_EXAM } from './components/CompetitiveExamPage';
+import { HtetDecemberResources } from './components/HtetDecemberResources';
 import { FloatingStudentLogin } from './components/FloatingStudentLogin';
 import { FloatingAdvertisement } from './components/AdvertisementSystem';
 import { AuthModal } from './components/AuthModal';
@@ -1138,7 +1139,7 @@ const MainApp: React.FC = () => {
         )}
 
         {/* ==================== PAGE 3: ONLINE TESTS (ऑनलाइन टेस्ट) ==================== */}
-        {activePage === 'exams' && <>{String(selectedExam).toLowerCase()==='htet'&&<HtetMissionCard en={language==='en'} posterImage={publishedConfig?.hero?.htetMissionPoster} configReady={publishedConfigReady} showTests />}<CompetitiveExamPage key={selectedExam+':'+selectedExamTab} initialTab={selectedExamTab} examId={selectedExam} language={language} onNavigate={navigateTo} catalog={publicExams.catalog} loading={publicExams.loading} error={publicExams.error} /></>}
+        {activePage === 'exams' && <>{String(selectedExam).toLowerCase()==='htet'&&<HtetMissionCard en={language==='en'} posterImage={publishedConfig?.hero?.htetMissionPoster} configReady={publishedConfigReady} showTests />}{String(selectedExam).toLowerCase()==='htet'&&<HtetDecemberResources en={language==='en'} />}<CompetitiveExamPage key={selectedExam+':'+selectedExamTab} initialTab={selectedExamTab} examId={selectedExam} language={language} onNavigate={navigateTo} catalog={publicExams.catalog} loading={publicExams.loading} error={publicExams.error} /></>}
 
         {activePage === 'tests' && (
           <div>
