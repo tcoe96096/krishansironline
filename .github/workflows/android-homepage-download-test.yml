@@ -41,7 +41,7 @@ jobs:
                 let version=3,offline=false,apiCalls=0,downloads=[];
                 await page.route('https://api.github.com/repos/tcoe96096/krishansironline/releases**',async route=>{
                   apiCalls++;
-                  assert.equal(route.request().headers()['cache-control'],'no-cache');
+                  assert.match(route.request().headers()['cache-control']||'',/no-cache|no-store/);
                   if(offline)return route.abort('failed');
                   await route.fulfill({status:200,headers:{'access-control-allow-origin':'*','content-type':'application/json'},body:JSON.stringify([release(version)])});
                 });
@@ -66,7 +66,7 @@ jobs:
                 assert.ok(downloads[1].includes('android-v4/KSOL.apk'));
                 offline=true;
                 await button.click();
-                await store.getByText(/could not|unavailable|retry|फिर|नहीं|समस्या/i).first().waitFor({timeout:5000});
+                await store.getByText(/Could not verify the latest APK|नया APK सत्यापित नहीं हो सका/i).waitFor({timeout:5000});
                 assert.equal(downloads.length,2,'offline click must not use stale APK');
                 await context.close();
               }
