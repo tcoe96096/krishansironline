@@ -40,3 +40,15 @@ test('malformed code never reaches adapter',async()=>{const {calls,deps}=setup()
 test('idempotent completion does not require a second code',async()=>{const {deps}=setup({consumeProofAndMarkVerified:async()=>({ok:true,ownerUid:'u',purpose:'existing_student_email_v1',alreadyVerified:true})});assert.equal((await complete(input,deps)).alreadyVerified,true);});
 test('delivery failure is generic',async()=>{const {deps}=setup({sendEmail:async()=>{throw Error('private transport detail');}});assert.deepEqual(await begin(input,deps),{ok:false,code:'verification_unavailable'});});
 test('invalid request ID rejected',async()=>{const {calls,deps}=setup();assert.equal((await begin({...input,requestId:'bad'},deps)).ok,false);assert.equal(calls.length,0);});
+
+test('durably verified owner never receives another OTP',async()=>{
+ const {calls,deps}=setup({loadStudent:async uid=>({uid,kind:'student',accountStatus:'active',approvalStatus:'approved',email:'owner@example.com',emailVerifiedByAuth:true,ksolEmailVerified:true})});
+ assert.deepEqual(await begin(input,deps),{ok:true,alreadyVerified:true});
+ assert.deepEqual(await complete(input,deps),{ok:true,alreadyVerified:true});
+ assert.equal(calls.length,0);
+});
+test('auth confirmation alone still requires purpose-specific verification',async()=>{
+ const {calls,deps}=setup();
+ assert.equal((await begin(input,deps)).ok,true);
+ assert.deepEqual(calls.map(x=>x[0]),['issue','send']);
+});
