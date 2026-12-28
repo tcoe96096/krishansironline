@@ -1197,6 +1197,18 @@ private fun SignatureHome(availableWidth: androidx.compose.ui.unit.Dp, navigate:
             repeat(columns - group.size) { Spacer(Modifier.weight(1f)) }
         }
     }
+    OutlinedCard(onClick = { navigate(Destination.STUDENT) }, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(KsolSpace.md), horizontalArrangement = Arrangement.spacedBy(KsolSpace.md), verticalAlignment = Alignment.CenterVertically) {
+            Surface(color = scheme.primaryContainer, contentColor = scheme.onPrimaryContainer, shape = MaterialTheme.shapes.small) {
+                Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { NavIcon(Destination.STUDENT) }
+            }
+            Column(Modifier.weight(1f)) {
+                Text(ksolText("My learning", "मेरा अध्ययन"), style = MaterialTheme.typography.titleMedium)
+                Text(ksolText("Open your dashboard and learning progress", "अपना डैशबोर्ड और अध्ययन प्रगति देखें"), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+            }
+            Text("›", style = MaterialTheme.typography.titleLarge)
+        }
+    }
     Text(ksolText("Learning updates", "अध्ययन अपडेट"), style = MaterialTheme.typography.titleLarge)
     OutlinedCard(onClick = { navigate(Destination.CURRENT) }, modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.outlinedCardColors(containerColor = scheme.surface)) {
