@@ -132,6 +132,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2355885",
+    "date": "2026-12-28",
+    "category": "Education & Science",
+    "title": {
+      "en": "LIGHT HOUSE PROJECTS UNDER GLOBAL HOUSING TECHNOLOGY CHALLENGE",
+      "hi": "LIGHT HOUSE PROJECTS UNDER GLOBAL HOUSING TECHNOLOGY CHALLENGE"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355885",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355885"
+    }
+  },
+  {
+    "id": "pib-2355883",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "METRO RAIL NETWORK ACROSS THE COUNTRY",
+      "hi": "METRO RAIL NETWORK ACROSS THE COUNTRY"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355883",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2355883"
+    }
+  },
+  {
     "id": "pib-2355877",
     "date": "2026-12-28",
     "category": "Government Schemes",
