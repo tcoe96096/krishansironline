@@ -189,7 +189,7 @@ private fun Destination.localizedDescription(): String = ksolText(description, w
     Destination.SUPPORT -> "सहायता एवं प्रतिक्रिया"
 })
 
-private val tabs = listOf(Destination.HOME, Destination.STUDY, Destination.TESTS, Destination.PROFILE)
+private val tabs = listOf(Destination.HOME, Destination.STUDY, Destination.TESTS, Destination.CURRENT, Destination.PROFILE)
 
 private fun parentDestination(page: Destination): Destination = when (page) {
     Destination.STUDENT, Destination.TEACHER, Destination.RESULTS, Destination.NOTIFICATIONS,
@@ -235,6 +235,19 @@ private fun NavIcon(destination: Destination) {
                 drawArc(color,180f,180f,false,Offset(.23f*w,.12f*h),Size(.54f*w,.68f*h),style=Stroke(stroke))
                 line(.23f,.46f,.23f,.72f); line(.77f,.46f,.77f,.72f)
                 line(.12f,.72f,.88f,.72f); line(.4f,.88f,.6f,.88f)
+            }
+            Destination.VIDEOS -> {
+                drawRect(color, Offset(.08f*w,.18f*h), Size(.84f*w,.64f*h), style=Stroke(stroke))
+                line(.42f,.34f,.68f,.5f); line(.68f,.5f,.42f,.66f); line(.42f,.66f,.42f,.34f)
+            }
+            Destination.BOOKS, Destination.CLASSES -> {
+                drawRect(color, Offset(.12f*w,.12f*h), Size(.76f*w,.76f*h), style=Stroke(stroke))
+                line(.5f,.12f,.5f,.88f)
+            }
+            Destination.COMPETITIVE -> {
+                drawCircle(color,.4f*w,style=Stroke(stroke))
+                drawCircle(color,.23f*w,style=Stroke(stroke))
+                drawCircle(color,.06f*w)
             }
             Destination.CURRENT -> {
                 drawCircle(color,.4f*w,style=Stroke(stroke))
@@ -690,7 +703,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             }
                         },
                             icon = { NavIcon(item) },
-                            label = { Text(item.localizedLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            label = { Text(if (item == Destination.CURRENT) ksolText("Updates", "अपडेट") else item.localizedLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = KsolBrand.purple,
                                 selectedTextColor = Color.White,
