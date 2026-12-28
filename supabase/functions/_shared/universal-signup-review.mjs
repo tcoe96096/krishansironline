@@ -34,8 +34,7 @@ export async function completeUniversalSignup(input, deps) {
         proof.email !== email || typeof proof.proofId !== 'string' || !proof.proofId) return genericFailure();
     const account = await deps.createAccount({email, password:input.password, proofId:proof.proofId});
     if (!account || typeof account.id !== 'string' || !account.id || account.email !== email) return genericFailure();
-    // No automatic deletion of auth users on a transient finalization failure.
-    // Retry with the same proof/account identity; reconcile pending accounts safely.
+    // No automatic deletion of auth users on a transient finalization failure.\n    // Durable retry and pending-account reconciliation are NOT implemented here.\n    // A production adapter must satisfy the transaction contract before this can be wired.
     const result = await deps.finalizeProfile({studentId:account.id, email, proofId:proof.proofId, profile:checked.profile});
     if (!result || result.ok !== true || result.studentId !== account.id) return genericFailure();
     return {ok:true, approved:result.approved===true};
