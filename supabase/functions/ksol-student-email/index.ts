@@ -97,7 +97,9 @@ Deno.serve(async req => {
 
       return reply({
         ...data,
-        ready: ready && !error
+        ready: ready && !error,
+        signup: false,
+        unified_signup: false
       })
     }
 
@@ -112,6 +114,10 @@ Deno.serve(async req => {
     ) {
       return fail()
     }
+
+    // Fail closed: legacy signup only accepts school classes 6–12.
+    // Recovery remains available; universal signup requires a reviewed backend.
+    if (kind === 'signup') return fail();
 
     if (!['send', 'check'].includes(body.op)) {
       return fail()
