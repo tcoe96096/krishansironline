@@ -16,7 +16,7 @@ async function owner(deps,session) {
   if (!auth || auth.authenticated!==true || !uidOk(auth.uid) || auth.recentAuth!==true) return null;
   const s=await deps.loadStudent(auth.uid);
   if (!eligible(s) || s.uid!==auth.uid || !emailOk(s.email) || s.emailVerifiedByAuth!==true) return null;
-  return {uid:auth.uid,email:s.email.trim().toLowerCase()};
+  return {uid:auth.uid,email:s.email.trim().toLowerCase(),verified:s.ksolEmailVerified===true};
 }
 function dependencies(d,names) {return d && names.every(n=>typeof d[n]==='function');}
 export async function beginExistingEmailVerification(input,deps) {
@@ -24,6 +24,8 @@ export async function beginExistingEmailVerification(input,deps) {
   try {
     const current=await owner(deps,input.session);
     if (!current) return fail();
+    // Durable KSOL verification, not merely Auth email confirmation, ends the flow.
+    if (current.verified) return {ok:true,alreadyVerified:true};
     const proof=await deps.issueProof({ownerUid:current.uid,email:current.email,purpose:PURPOSE,requestId:input.requestId});
     if (!proof || proof.ok!==true || proof.ownerUid!==current.uid || proof.email!==current.email || proof.purpose!==PURPOSE || proof.requestId!==input.requestId) return fail();
     // Delivery is idempotent per request ID; adapter must not expose code in response.
@@ -38,6 +40,7 @@ export async function completeExistingEmailVerification(input,deps) {
   try {
     const current=await owner(deps,input.session);
     if (!current) return fail();
+    if (current.verified) return {ok:true,alreadyVerified:true};
     // Single database transaction must verify MAC, expiry, purpose, owner,
     // destination and request, consume proof, and record verification on same UID.
     const result=await deps.consumeProofAndMarkVerified({ownerUid:current.uid,email:current.email,purpose:PURPOSE,requestId:input.requestId,code:input.code});
