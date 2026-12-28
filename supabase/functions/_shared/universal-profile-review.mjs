@@ -21,7 +21,7 @@ export function validateUniversalProfile(input, policy) {
   if (!categories.has(category) || !enabled.includes(category)) errors.push('category_unavailable');
   if (!safeText(p.full_name,160)) errors.push('invalid_name');
   if (p.terms_accepted !== true) errors.push('terms_required');
-  if (!mobilePattern.test(p.mobile_number)) errors.push('invalid_mobile');
+  if (typeof p.mobile_number !== 'string' || !mobilePattern.test(p.mobile_number)) errors.push('invalid_mobile');
   if (!['guardian','adult_self'].includes(p.contact_kind)) errors.push('invalid_contact_kind');
   if (p.contact_kind==='guardian' && p.guardian_authorized!==true) errors.push('guardian_authorization_required');
   if (p.contact_kind==='adult_self' && p.guardian_authorized!==false) errors.push('invalid_guardian_flag');
