@@ -8,6 +8,8 @@ permissions:
   contents: read
 jobs:
   android:
+    outputs:
+      package: ${{ steps.android_package.outputs.name }}
     concurrency:
       group: ksol-android-${{ github.ref }}
       cancel-in-progress: false
@@ -129,6 +131,18 @@ jobs:
           echo "::warning::Dependency cache incomplete; one delayed online retry."
           sleep 90
           gradle "${args[@]}"
+      - name: Summarize shared unit tests
+        if: always()
+        run: |
+          python3 - <<'PYTEST'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          reports = Path("android/shared/build/test-results/testDebugUnitTest").glob("TEST-*.xml")
+          suites = [ET.parse(path).getroot() for path in reports]
+          if suites:
+              for field in ("tests", "failures", "errors", "skipped"):
+                  print(field, sum(int(s.get(field, "0")) for s in suites))
+          PYTEST
       - name: Verify packaged logo assets and APK identity
         run: |
           set -euo pipefail
@@ -156,6 +170,44 @@ jobs:
           name: ${{ steps.android_package.outputs.name }}
           path: android/build/identified-download/
           if-no-files-found: error
+          retention-days: 7
+  android-ui:
+    if: github.ref == 'refs/heads/feature/ksol-ui-v3-review'
+    needs: android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.android.outputs.package }}
+          path: smoke-package
+      - name: Verify this run's debug package
+        working-directory: smoke-package
+        run: |
+          set -euo pipefail
+          grep -Fx "commit=$GITHUB_SHA" KSOL-build.txt
+          grep -Fx "run=$GITHUB_RUN_ID" KSOL-build.txt
+          sha256sum --check *.apk.sha256
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          accept-android-sdk-licenses: true
+      - name: Exercise the guest UI on an Android 14 emulator
+        run: |
+          set -euo pipefail
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          bash android/qa/launch_emulator.sh smoke-package/*.apk
+      - name: Keep guest UI screenshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ksol-android-ui-${{ github.run_attempt }}
+          path: android-launch/*.png
+          if-no-files-found: ignore
           retention-days: 7
   ios:
     concurrency:
