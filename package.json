@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test:email-otp": "node --import tsx --test tests/emailOtpInstantApproval.test.ts"
+    "test:email-otp": "node --import tsx --test tests/emailOtpInstantApproval.test.ts tests/emailOtpRegistrationUx.test.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
