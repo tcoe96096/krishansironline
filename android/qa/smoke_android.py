@@ -87,8 +87,16 @@ def main():
     tap(hindi, "Switch language to English")
     home = expect(search)
     tap(home, "Profile")
-    expect("Student portal")
+    profile = expect("Student portal")
     screenshot("04-profile")
+    tap(profile, "Student portal")
+    login = expect("Email or mobile number")
+    assert find(login, "Password") is not None, "Native password field missing"
+    assert find(login, "Sign in") is not None, "Native sign-in button missing"
+    assert find(login, "Sign in on KSOL website ↗") is None, "Unexpected website redirect on native login"
+    screenshot("04b-native-student-login")
+    shell("input", "keyevent", "KEYCODE_BACK")
+    expect("Student portal")
     shell("input", "keyevent", "KEYCODE_BACK")
     expect("Quick access")
 
