@@ -1,6 +1,6 @@
 import {downloadPrivateFile} from '../services/driveFiles';
 import React,{useEffect,useState} from 'react';
-import {TEACHER_PHOTO_BUCKET,TEACHER_PHOTO_MAX_BYTES} from '../lib/teacherPhotoStoragePolicy';
+import {TEACHER_PHOTO_BUCKET,TEACHER_PHOTO_MAX_BYTES,TEACHER_PHOTO_MIME,privateTeacherPhotoPath} from '../lib/teacherPhotoStoragePolicy';
 import {teacherPhotoUiEnabled} from '../lib/teacherBetaFlags';
 
 /** Read a private photo only during explicit Super Admin teacher review.
@@ -14,11 +14,13 @@ export function TeacherReviewPrivatePhoto({teacherUserId}:{teacherUserId:string}
   if(!teacherPhotoUiEnabled)return;
   let active=true;let objectUrl:string|null=null;
   setUrl(null);setState('Loading verified teacher photo…');
-  void downloadPrivateFile(TEACHER_PHOTO_BUCKET,teacherUserId+'/profile.webp','image/webp')
+  // Validate the selected teacher UUID before either private provider is contacted.
+  const loadPhoto=async()=>downloadPrivateFile(TEACHER_PHOTO_BUCKET,privateTeacherPhotoPath(teacherUserId),TEACHER_PHOTO_MIME);
+  void loadPhoto()
    .then(({data,error})=>{
     if(!active)return;
     if(error||!data){setState('Private photo not available for this teacher.');return;}
-    if(!['image/webp','application/octet-stream'].includes(data.type)||data.size<1||data.size>TEACHER_PHOTO_MAX_BYTES){
+    if(![TEACHER_PHOTO_MIME,'application/octet-stream'].includes(data.type)||data.size<1||data.size>TEACHER_PHOTO_MAX_BYTES){
      setState('Invalid private teacher photograph.');return;
     }
     objectUrl=URL.createObjectURL(data);
