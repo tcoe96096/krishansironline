@@ -19,6 +19,9 @@ jobs:
       - run: npm install --no-save --legacy-peer-deps playwright
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://ksol-test.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: test-publishable-key
       - name: Serve isolated preview
         run: |
           npm run preview -- --host 127.0.0.1 > /tmp/ksol-download-preview.log 2>&1 &
@@ -38,6 +41,12 @@ jobs:
               for(const device of [{width:390,height:844},{width:1365,height:768}]){
                 const context=await browser.newContext({viewport:device,acceptDownloads:true});
                 const page=await context.newPage();
+                page.on('pageerror',e=>console.error('PAGE ERROR:',e.message));
+                await page.route('https://ksol-test.supabase.co/**',async route=>{
+                  const url=route.request().url();
+                  const body=url.includes('/auth/v1/') ? {user:null,session:null} : [];
+                  await route.fulfill({status:200,headers:{'access-control-allow-origin':'*','content-type':'application/json'},body:JSON.stringify(body)});
+                });
                 let version=3,offline=false,apiCalls=0,downloads=[];
                 await page.route('https://api.github.com/repos/tcoe96096/krishansironline/releases**',async route=>{
                   apiCalls++;
@@ -51,6 +60,7 @@ jobs:
                 });
                 await page.goto('http://127.0.0.1:4173/');
                 const store=page.locator('#ksol-app-store');
+                try { await store.waitFor({state:'attached',timeout:30000}); } catch(e) { console.error('URL:',page.url(),'TITLE:',await page.title(),'BODY:',(await page.locator('body').innerText()).slice(0,2000)); throw e; }
                 await store.scrollIntoViewIfNeeded();
                 await store.getByText(/Build 3|बिल्ड 3/).waitFor();
                 const button=store.getByRole('button',{name:/Download APK|APK डाउनलोड करें/});
