@@ -5374,6 +5374,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f194a16221ebd8dfa1f7f1e3",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "LWE-free country and anti-narcotics seizures historic achievements of Home Ministry in 2026",
+      "hi": "LWE-free country and anti-narcotics seizures historic achievements of Home Ministry in 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Ministry of Home Affairs recorded historic milestones in 2026, marked by the elimination of Left-Wing Extremism across the country and a decisive push toward…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/lwe-free-country-and-anti-narcotics-seizures-historic-achievements-of-home-ministry-in-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/lwe-free-country-and-anti-narcotics-seizures-historic-achievements-of-home-ministry-in-2026/"
+    }
+  },
+  {
     "id": "air-en-d88c85201ce187f6846087bc",
     "date": "2026-12-29",
     "category": "National",
@@ -5426,6 +5452,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-b8975dca60a40f16b23db6d5",
+    "date": "2026-12-29",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Parliament passes National Anti-Doping Bill with more stringent penalties to curb the menace",
+      "hi": "Parliament passes National Anti-Doping Bill with more stringent penalties to curb the menace"
+    },
+    "summary": {
+      "en": "Official source excerpt: Parliament has passed the National Anti-Doping (Amendment) Bill, 2026, with the Lok Sabha approving it today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/parliament-passes-national-anti-doping-bill-with-more-stringent-penalties-to-curb-the-menace/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/parliament-passes-national-anti-doping-bill-with-more-stringent-penalties-to-curb-the-menace/"
+    }
+  },
+  {
     "id": "air-en-b611e2a0c267a90a41272bd0",
     "date": "2026-12-29",
     "category": "Sports",
@@ -5449,6 +5501,162 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/indias-grandmaster-v-pranav-wins-world-rapid-chess-championship-open-title-in-istanbul/"
+    }
+  },
+  {
+    "id": "air-en-b4a05e43b3b44be4426ba280",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Fresh violence, vandalism in several parts of Bangladesh",
+      "hi": "Fresh violence, vandalism in several parts of Bangladesh"
+    },
+    "summary": {
+      "en": "Official source excerpt: Fresh violence, arson and vandalism have been reported in several parts of Bangladesh, while police arrested 40 alleged Awami League and Chhatra League activists.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/fresh-violence-vandalism-in-several-parts-of-bangladesh/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/fresh-violence-vandalism-in-several-parts-of-bangladesh/"
+    }
+  },
+  {
+    "id": "air-en-a0618dfed42d6ff6b8ab3a34",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Grand Duke and Grand Duchess of Luxembourg on state visit to India next month: MEA",
+      "hi": "Grand Duke and Grand Duchess of Luxembourg on state visit to India next month: MEA"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Grand Duke and Grand Duchess of Luxembourg will undertake a state visit to India from 6th to 11th of January at the invitation of…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/grand-duke-and-grand-duchess-of-luxembourg-on-state-visit-to-india-next-month-mea/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/grand-duke-and-grand-duchess-of-luxembourg-on-state-visit-to-india-next-month-mea/"
+    }
+  },
+  {
+    "id": "air-en-9af9235862a4ed9ba251209c",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "New Delhi expects Dhaka to ensure safety and security of all Indians living in Bangladesh",
+      "hi": "New Delhi expects Dhaka to ensure safety and security of all Indians living in Bangladesh"
+    },
+    "summary": {
+      "en": "Official source excerpt: External Affairs Ministry today said the safety and security of diplomatic premises and diplomats and their families in Bangladesh is of paramount importance and are…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/new-delhi-expects-dhaka-to-ensure-safety-and-security-of-all-indians-living-in-bangladesh/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/new-delhi-expects-dhaka-to-ensure-safety-and-security-of-all-indians-living-in-bangladesh/"
+    }
+  },
+  {
+    "id": "air-en-755f3219a839bccaf0524b44",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "CEC assures peaceful, free and fair assembly elections in Punjab",
+      "hi": "CEC assures peaceful, free and fair assembly elections in Punjab"
+    },
+    "summary": {
+      "en": "Official source excerpt: Chief Election Commissioner (CEC), Gyanesh Kumar and Election Commissioners Dr.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/cec-assures-peaceful-free-and-fair-assembly-elections-in-punjab/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/cec-assures-peaceful-free-and-fair-assembly-elections-in-punjab/"
+    }
+  },
+  {
+    "id": "air-en-6ebf4e7bacad35352e7c9e66",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "UN Security Council holds emergency meeting on US military strikes on Cuba",
+      "hi": "UN Security Council holds emergency meeting on US military strikes on Cuba"
+    },
+    "summary": {
+      "en": "Official source excerpt: UN Security Council is holding an emergency meeting in New York to discuss the situation in Cuba following US military strikes, amid growing international criticism.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/un-security-council-to-hold-emergency-meeting-on-us-military-strikes-on-cuba-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/un-security-council-to-hold-emergency-meeting-on-us-military-strikes-on-cuba-today/"
+    }
+  },
+  {
+    "id": "air-en-35e0f91a934cf83f164c8c86",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "LS and RS conclude discussion on Tribal rights; 250% increase in budgetary allocation highlighted",
+      "hi": "LS and RS conclude discussion on Tribal rights; 250% increase in budgetary allocation highlighted"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Parliament has concluded the discussion on Ensuring dignity, Opportunities and Inclusive development for tribal communities on the journey towards Viksit Bharat.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/ls-and-rs-conclude-discussion-on-tribal-rights-250-increase-in-budgetary-allocation-highlighted/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/ls-and-rs-conclude-discussion-on-tribal-rights-250-increase-in-budgetary-allocation-highlighted/"
     }
   },
   {
