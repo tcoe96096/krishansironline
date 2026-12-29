@@ -28,6 +28,136 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-d239258fcdcb4fe015f22028",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "State Government Securities - Full Auction Result",
+      "hi": "State Government Securities - Full Auction Result"
+    },
+    "summary": {
+      "en": "Official source excerpt: The result of the auction of State Government Securities held on December 29, 2026 is as under: (Amount in ₹ Crore) DELHI SGS 2035 DELHI…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64277",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64277"
+    }
+  },
+  {
+    "id": "rbi-en-d1c8b21d9bbd45cf11bc9477",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "RBI invites public comments on the Reserve Bank of India (Non-Banking Financial Companies – Branch Authorisation) Second Amendment Directions",
+      "hi": "RBI invites public comments on the Reserve Bank of India (Non-Banking Financial Companies – Branch Authorisation) Second Amendment Directions"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Reserve Bank had issued the Reserve Bank of India (Non-Banking Financial Companies – Branch Authorisation) Directions, 2025 (hereafter referred as the ‘Master Directions’), on…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64278",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64278"
+    }
+  },
+  {
+    "id": "rbi-en-86e6c048953195a86d7e1066",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "RBI issues Amendment Directions for entity-wise Digital Banking Channels Authorisation, Directions, 2025",
+      "hi": "RBI issues Amendment Directions for entity-wise Digital Banking Channels Authorisation, Directions, 2025"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Reserve Bank has issued the entity-wise Digital Banking Channels Authorisation, Directions, 2025 by consolidating and updating the existing instructions on use of digital channels…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64276",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64276"
+    }
+  },
+  {
+    "id": "rbi-en-7b49573115f1dccacb81bd31",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "RBI issues Amendment Directions for Reserve Bank of India (Undertaking of Financial Services) Directions, 2026",
+      "hi": "RBI issues Amendment Directions for Reserve Bank of India (Undertaking of Financial Services) Directions, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Under Section O.3, Chapter IV of the Reserve Bank of India (Commercial Banks – Undertaking of Financial Services) Directions, 2025 , Nominated banks are authorized…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64274",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64274"
+    }
+  },
+  {
+    "id": "rbi-en-37ff8ea6bf2aff2c480ff7f2",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "Government Sponsored Schemes – Implementation",
+      "hi": "Government Sponsored Schemes – Implementation"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Reserve Bank of India has, from time to time, issued guidelines/instructions to banks on the implementation of various Government Sponsored Schemes.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64275",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64275"
+    }
+  },
+  {
     "id": "rbi-en-0ead4c1a3d589bea1ae7a772",
     "date": "2026-12-29",
     "category": "Economy",
@@ -51,6 +181,1540 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64272"
+    }
+  },
+  {
+    "id": "pib-2356584",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Department of Food and Public Distribution Announces Extension of Sugar Stockholding Limits for Bulk Consumers with Relaxations for Imported Sugar",
+      "hi": "Department of Food and Public Distribution Announces Extension of Sugar Stockholding Limits for Bulk Consumers with Relaxations for Imported Sugar"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356584",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356584"
+    }
+  },
+  {
+    "id": "pib-2356582",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "MoSPI Celebrates India’s Achievement in Lifting Nearly 50 Crore People Out of Poverty",
+      "hi": "MoSPI Celebrates India’s Achievement in Lifting Nearly 50 Crore People Out of Poverty"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356582",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356582"
+    }
+  },
+  {
+    "id": "pib-2356579",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "COTTON TEXTILE EXPORT COUNCIL",
+      "hi": "COTTON TEXTILE EXPORT COUNCIL"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356579",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356579"
+    }
+  },
+  {
+    "id": "pib-2356577",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "STATUS OF HANDLOOM WEAVERS",
+      "hi": "STATUS OF HANDLOOM WEAVERS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356577",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356577"
+    }
+  },
+  {
+    "id": "pib-2356575",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "राजस्थान में प्राथमिक कृषि ऋण समितियों की उपलब्धि",
+      "hi": "राजस्थान में प्राथमिक कृषि ऋण समितियों की उपलब्धि"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356575",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356575"
+    }
+  },
+  {
+    "id": "pib-2356574",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Achievement of PACS in Rajasthan",
+      "hi": "Achievement of PACS in Rajasthan"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356574",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356574"
+    }
+  },
+  {
+    "id": "pib-2356573",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "सहकारी बैंकों में आधार सक्षम भुगतान प्रणाली",
+      "hi": "सहकारी बैंकों में आधार सक्षम भुगतान प्रणाली"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356573",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356573"
+    }
+  },
+  {
+    "id": "pib-2356571",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Aadhaar Enabled Payment System in Cooperative Banks",
+      "hi": "Aadhaar Enabled Payment System in Cooperative Banks"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356571",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356571"
+    }
+  },
+  {
+    "id": "pib-2356570",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "PLI ACC Scheme Strengthens India's Domestic Battery Manufacturing Ecosystem; 40 GWh Capacity Awarded to Four Beneficiaries, with Focus on Indigenous Component Manufacturing and Reducing Import Dependence",
+      "hi": "PLI ACC Scheme Strengthens India's Domestic Battery Manufacturing Ecosystem; 40 GWh Capacity Awarded to Four Beneficiaries, with Focus on Indigenous Component Manufacturing and Reducing Import Dependence"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356570",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356570"
+    }
+  },
+  {
+    "id": "pib-2356567",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "असम में सहकारी समितियों को सहायता",
+      "hi": "असम में सहकारी समितियों को सहायता"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356567",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356567"
+    }
+  },
+  {
+    "id": "pib-2356566",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Assistance to Cooperative Societies in Assam",
+      "hi": "Assistance to Cooperative Societies in Assam"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356566",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356566"
+    }
+  },
+  {
+    "id": "pib-2356565",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "PLI-Auto and PM E-DRIVE Schemes Boost Tamil Nadu's Electric Mobility and Advanced Automotive Manufacturing Ecosystem; 2.71 Lakh EVs Incentivised and 498 Public Charging Stations Approved",
+      "hi": "PLI-Auto and PM E-DRIVE Schemes Boost Tamil Nadu's Electric Mobility and Advanced Automotive Manufacturing Ecosystem; 2.71 Lakh EVs Incentivised and 498 Public Charging Stations Approved"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356565",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356565"
+    }
+  },
+  {
+    "id": "pib-2356564",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "सहकारी संस्थाओं में दीर्घकालिक ऋण संरचना का सुदृढ़ीकरण",
+      "hi": "सहकारी संस्थाओं में दीर्घकालिक ऋण संरचना का सुदृढ़ीकरण"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356564",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356564"
+    }
+  },
+  {
+    "id": "pib-2356562",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Strengthening of Long Term Credit Structure in the Cooperatives",
+      "hi": "Strengthening of Long Term Credit Structure in the Cooperatives"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356562",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356562"
+    }
+  },
+  {
+    "id": "pib-2356561",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Government Strengthens Domestic Manufacturing of Rare Earth Permanent Magnets (REPMs), with 5 Beneficiaries Selected for 5,400 MTPA Capacity under ₹7,280 Crore Scheme",
+      "hi": "Government Strengthens Domestic Manufacturing of Rare Earth Permanent Magnets (REPMs), with 5 Beneficiaries Selected for 5,400 MTPA Capacity under ₹7,280 Crore Scheme"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356561",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356561"
+    }
+  },
+  {
+    "id": "pib-2356559",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "खादर क्षेत्र में सहकारी बैंक की शाखाएँ",
+      "hi": "खादर क्षेत्र में सहकारी बैंक की शाखाएँ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356559",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356559"
+    }
+  },
+  {
+    "id": "pib-2356557",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Government's ₹18,100 Crore PLI Scheme for ACC Battery Storage Strengthens India's Domestic Battery Manufacturing Ecosystem, Generates 1,371 Direct Jobs and Attracts ₹5,491 Crore Investment",
+      "hi": "Government's ₹18,100 Crore PLI Scheme for ACC Battery Storage Strengthens India's Domestic Battery Manufacturing Ecosystem, Generates 1,371 Direct Jobs and Attracts ₹5,491 Crore Investment"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356557",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356557"
+    }
+  },
+  {
+    "id": "pib-2356556",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "Cooperative Bank Branches in Khadar Region",
+      "hi": "Cooperative Bank Branches in Khadar Region"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356556",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356556"
+    }
+  },
+  {
+    "id": "pib-2356555",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "कार्बी आंगलोंग और दीमा हसाओ में सहकारी समितियों का सुदृढ़ीकरण",
+      "hi": "कार्बी आंगलोंग और दीमा हसाओ में सहकारी समितियों का सुदृढ़ीकरण"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356555",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356555"
+    }
+  },
+  {
+    "id": "pib-2356554",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "देशभर में 21,960 जन औषधि केंद्र स्थापित, लोगों को 9,000 करोड़ रुपये की बचत",
+      "hi": "देशभर में 21,960 जन औषधि केंद्र स्थापित, लोगों को 9,000 करोड़ रुपये की बचत"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356554",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356554"
+    }
+  },
+  {
+    "id": "pib-2356553",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Over Rs 450 Crore Reported under National Fellowship for OBC Students Scheme during the Last Five Financial Years",
+      "hi": "Over Rs 450 Crore Reported under National Fellowship for OBC Students Scheme during the Last Five Financial Years"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356553",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356553"
+    }
+  },
+  {
+    "id": "pib-2356552",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "STRENGTHENING COOPERATIVE SOCIETIES IN KARBI ANGLONG AND DIMA HASAO",
+      "hi": "STRENGTHENING COOPERATIVE SOCIETIES IN KARBI ANGLONG AND DIMA HASAO"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356552",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356552"
+    }
+  },
+  {
+    "id": "pib-2356551",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "मराठवाड़ा में प्राथमिक कृषि ऋण समितियों की कार्यप्रणाली",
+      "hi": "मराठवाड़ा में प्राथमिक कृषि ऋण समितियों की कार्यप्रणाली"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356551",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356551"
+    }
+  },
+  {
+    "id": "pib-2356550",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Functioning of Primary Agricultural Credit Societies in Marathwada",
+      "hi": "Functioning of Primary Agricultural Credit Societies in Marathwada"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356550",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356550"
+    }
+  },
+  {
+    "id": "pib-2356549",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "सहकारी आवास समितियां",
+      "hi": "सहकारी आवास समितियां"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356549",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356549"
+    }
+  },
+  {
+    "id": "pib-2356547",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "‘Cooperative Housing Societies’",
+      "hi": "‘Cooperative Housing Societies’"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356547",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356547"
+    }
+  },
+  {
+    "id": "pib-2356545",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "राष्ट्रीय स्वास्थ्य मिशन के तहत एम्बुलेंस में जीपीएस ट्रैकिंग सुविधा के विस्तार के लिए उठाए गए कदम",
+      "hi": "राष्ट्रीय स्वास्थ्य मिशन के तहत एम्बुलेंस में जीपीएस ट्रैकिंग सुविधा के विस्तार के लिए उठाए गए कदम"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356545",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356545"
+    }
+  },
+  {
+    "id": "pib-2356543",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Union Minister of State for Heavy Industries and Steel Reviews Implementation of PM E-DRIVE Scheme in Union Territories",
+      "hi": "Union Minister of State for Heavy Industries and Steel Reviews Implementation of PM E-DRIVE Scheme in Union Territories"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356543",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356543"
+    }
+  },
+  {
+    "id": "pib-2356531",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "पीएमबीजेपी के अंतर्गत जन औषधि केंद्रों पर मिर्गी और मानसिक स्वास्थ्य संबंधी दवाओं की निरंतर आपूर्ति एवं गुणवत्ता सुनिश्चित करना",
+      "hi": "पीएमबीजेपी के अंतर्गत जन औषधि केंद्रों पर मिर्गी और मानसिक स्वास्थ्य संबंधी दवाओं की निरंतर आपूर्ति एवं गुणवत्ता सुनिश्चित करना"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356531",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356531"
+    }
+  },
+  {
+    "id": "pib-2356529",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "एनपीपीए ने व्यापार मार्जिन के युक्तिकरण सहित दवाओं और चिकित्सा उपकरणों की कीमतों का विनियमन किया",
+      "hi": "एनपीपीए ने व्यापार मार्जिन के युक्तिकरण सहित दवाओं और चिकित्सा उपकरणों की कीमतों का विनियमन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356529",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356529"
+    }
+  },
+  {
+    "id": "pib-2356526",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "दवा क्षेत्र में कीमतों पर नियंत्रण और निष्पक्ष प्रतिस्पर्धा संबंधी नियामक उपाय",
+      "hi": "दवा क्षेत्र में कीमतों पर नियंत्रण और निष्पक्ष प्रतिस्पर्धा संबंधी नियामक उपाय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356526",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356526"
+    }
+  },
+  {
+    "id": "pib-2356519",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "NCC Republic Day Camp 2027 Commences with Traditional ‘Sarv Dharm Pooja’",
+      "hi": "NCC Republic Day Camp 2027 Commences with Traditional ‘Sarv Dharm Pooja’"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356519",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356519"
+    }
+  },
+  {
+    "id": "pib-2356517",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "पीसी एवं पीएनडीटी अधिनियम, 1992 को सुदृढ़ करने के लिए उठाए गए कदम",
+      "hi": "पीसी एवं पीएनडीटी अधिनियम, 1992 को सुदृढ़ करने के लिए उठाए गए कदम"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356517",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356517"
+    }
+  },
+  {
+    "id": "pib-2356514",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "वैश्विक साझेदारियों, नियामक सुधारों, विनिर्माण और अनुसंधान पहलों के माध्यम से देश के औषधि क्षेत्र को सुदृढ़ बनाना",
+      "hi": "वैश्विक साझेदारियों, नियामक सुधारों, विनिर्माण और अनुसंधान पहलों के माध्यम से देश के औषधि क्षेत्र को सुदृढ़ बनाना"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356514",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356514"
+    }
+  },
+  {
+    "id": "pib-2356512",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "JALVAHAK SCHEME AND INLAND WATERWAYS CARGO PROMOTION",
+      "hi": "JALVAHAK SCHEME AND INLAND WATERWAYS CARGO PROMOTION"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356512",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356512"
+    }
+  },
+  {
+    "id": "pib-2356511",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "स्वामित्व योजना",
+      "hi": "स्वामित्व योजना"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356511",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356511"
+    }
+  },
+  {
+    "id": "pib-2356508",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "SVAMITVA SCHEME",
+      "hi": "SVAMITVA SCHEME"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356508",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356508"
+    }
+  },
+  {
+    "id": "pib-2356505",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "चिकित्सा उपकरणों के मूल्‍यों का विनियमन और किफायती जीवनरक्षक स्वास्थ्य सेवाओं के लिए वित्तीय सहायता",
+      "hi": "चिकित्सा उपकरणों के मूल्‍यों का विनियमन और किफायती जीवनरक्षक स्वास्थ्य सेवाओं के लिए वित्तीय सहायता"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356505",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356505"
+    }
+  },
+  {
+    "id": "pib-2356503",
+    "date": "2026-12-29",
+    "category": "Education & Science",
+    "title": {
+      "en": "चिकित्सा शिक्षा और चिकित्सा अवसंरचना को सुदृढ़ करने के लिए उठाए गए कदम",
+      "hi": "चिकित्सा शिक्षा और चिकित्सा अवसंरचना को सुदृढ़ करने के लिए उठाए गए कदम"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356503",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356503"
+    }
+  },
+  {
+    "id": "pib-2356497",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "IMPLEMENTATION OF 'ONE NATION, ONE PORT' PROCESS REFORMS",
+      "hi": "IMPLEMENTATION OF 'ONE NATION, ONE PORT' PROCESS REFORMS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356497",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356497"
+    }
+  },
+  {
+    "id": "pib-2356495",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "CRUISE TOURISM INFRASTRUCTURE AND COASTAL PASSENGER FERRY SERVICES",
+      "hi": "CRUISE TOURISM INFRASTRUCTURE AND COASTAL PASSENGER FERRY SERVICES"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356495",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356495"
+    }
+  },
+  {
+    "id": "pib-2356494",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "OBJECTIVES OF CONTAINER MANUFACTURING PROMOTION SCHEME",
+      "hi": "OBJECTIVES OF CONTAINER MANUFACTURING PROMOTION SCHEME"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356494",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356494"
+    }
+  },
+  {
+    "id": "pib-2356492",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "MODERNISATION OF MINOR AND NON-MAJOR PORTS",
+      "hi": "MODERNISATION OF MINOR AND NON-MAJOR PORTS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356492",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356492"
+    }
+  },
+  {
+    "id": "pib-2356479",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "टेली-मानस पर नवीनतम विवरण",
+      "hi": "टेली-मानस पर नवीनतम विवरण"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356479",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356479"
+    }
+  },
+  {
+    "id": "pib-2356478",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "समग्र शिशु बाल स्वास्थ्य कार्यक्रम (एसएसबीएसके) पर नवीनतम विवरण",
+      "hi": "समग्र शिशु बाल स्वास्थ्य कार्यक्रम (एसएसबीएसके) पर नवीनतम विवरण"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356478",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356478"
+    }
+  },
+  {
+    "id": "pib-2356477",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "आयुष्मान वय वंदना योजना का नवीनतम विवरण",
+      "hi": "आयुष्मान वय वंदना योजना का नवीनतम विवरण"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356477",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356477"
+    }
+  },
+  {
+    "id": "pib-2356475",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय कुष्ठ उन्मूलन कार्यक्रम पर नवीनतम विवरण",
+      "hi": "राष्ट्रीय कुष्ठ उन्मूलन कार्यक्रम पर नवीनतम विवरण"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356475",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356475"
+    }
+  },
+  {
+    "id": "pib-2356474",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "तमिलनाडु में पिछले तीन वर्षों में पीएम-अजय और पीएम-यशस्वी योजनाओं के तहत 1,305 करोड़ रुपये से अधिक राशि जारी/आवंटित",
+      "hi": "तमिलनाडु में पिछले तीन वर्षों में पीएम-अजय और पीएम-यशस्वी योजनाओं के तहत 1,305 करोड़ रुपये से अधिक राशि जारी/आवंटित"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356474",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356474"
+    }
+  },
+  {
+    "id": "pib-2356472",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "टीडीबी-डीएसटी ने नोएडा की मेसर्स इन्क्रेडिबल डिवाइसेज़ प्राइवेट लिमिटेड को उन्नत स्वास्थ्य सेवा उपकरण पुनर्संसाधन हेतु स्वदेशी मेगासोनिक वॉशर के व्यावसायीकरण के लिए टीडीबी की कोर निधि के जरिए सहायता प्रदान की",
+      "hi": "टीडीबी-डीएसटी ने नोएडा की मेसर्स इन्क्रेडिबल डिवाइसेज़ प्राइवेट लिमिटेड को उन्नत स्वास्थ्य सेवा उपकरण पुनर्संसाधन हेतु स्वदेशी मेगासोनिक वॉशर के व्यावसायीकरण के लिए टीडीबी की कोर निधि के जरिए सहायता प्रदान की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356472",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356472"
+    }
+  },
+  {
+    "id": "pib-2356459",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "पंचायतों के राजस्व में वृद्धि",
+      "hi": "पंचायतों के राजस्व में वृद्धि"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356459",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356459"
+    }
+  },
+  {
+    "id": "pib-2356458",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "INCREASE IN REVENUE OF PANCHAYATS",
+      "hi": "INCREASE IN REVENUE OF PANCHAYATS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356458",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356458"
+    }
+  },
+  {
+    "id": "pib-2356454",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "टीआरईडीएस प्राप्यों के प्रतिभूतिकरण संबंधी केंद्रीय बजट 2026–27 की घोषणा पहली एसेट-बैक्ड सिक्योरिटीज (एबीएस) लेनदेन के साथ लागू",
+      "hi": "टीआरईडीएस प्राप्यों के प्रतिभूतिकरण संबंधी केंद्रीय बजट 2026–27 की घोषणा पहली एसेट-बैक्ड सिक्योरिटीज (एबीएस) लेनदेन के साथ लागू"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356454",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356454"
+    }
+  },
+  {
+    "id": "pib-2356447",
+    "date": "2026-12-29",
+    "category": "Reports & Indices",
+    "title": {
+      "en": "Release of Trial Overall Index of Services Production (ISP) along with sub-sectoral indices for October 2026 (Base Year 2024–25)",
+      "hi": "Release of Trial Overall Index of Services Production (ISP) along with sub-sectoral indices for October 2026 (Base Year 2024–25)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356447",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356447"
+    }
+  },
+  {
+    "id": "pib-2356442",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "CIVIL DEFENCE MASTER TRAINERS",
+      "hi": "CIVIL DEFENCE MASTER TRAINERS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356442",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356442"
+    }
+  },
+  {
+    "id": "pib-2356441",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "FENCING IN MEGHALAYA BORDER",
+      "hi": "FENCING IN MEGHALAYA BORDER"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356441",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356441"
+    }
+  },
+  {
+    "id": "pib-2356440",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "ILLEGAL MANUFACTURING OF MEPHEDRONE",
+      "hi": "ILLEGAL MANUFACTURING OF MEPHEDRONE"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356440",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356440"
+    }
+  },
+  {
+    "id": "pib-2356439",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "DISASTER MANAGEMENT CELLS",
+      "hi": "DISASTER MANAGEMENT CELLS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356439",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356439"
+    }
+  },
+  {
+    "id": "pib-2356438",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने प्रणव वी. को फिडे विश्व रैपिड शतरंज खिताब जीतने पर बधाई दी",
+      "hi": "प्रधानमंत्री ने प्रणव वी. को फिडे विश्व रैपिड शतरंज खिताब जीतने पर बधाई दी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356438",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356438"
+    }
+  },
+  {
+    "id": "pib-2356437",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "STATUS OF CENSUS",
+      "hi": "STATUS OF CENSUS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356437",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356437"
     }
   },
   {
@@ -1106,6 +2770,214 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-845511973763c09293e518b2",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "The Secretary, Ministry of Textiles, Smt. Neelam Shami Rao, addressing at the celebration marking the upliftment of 50 crore citizens out of poverty through the collective efforts of the Government, at Vigyan Bhawan, in New Delhi on December 29, 2026.",
+      "hi": "The Secretary, Ministry of Textiles, Smt. Neelam Shami Rao, addressing at the celebration marking the upliftment of 50 crore citizens out of poverty through the collective efforts of the Government, at Vigyan Bhawan, in New Delhi on December 29, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224151.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224151.JPG"
+    }
+  },
+  {
+    "id": "gallery-40ff107fad884e46c95e575f",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister of Textiles, Shri Giriraj Singh, chairs the celebration marking the upliftment of 50 crore citizens out of poverty through the collective efforts of the Government, in the presence of the Secretary, Ministry of Textiles, Smt. Neelam Shami Rao, at Vigyan Bhawan, in New Delhi on December 29, 2026.",
+      "hi": "The Union Minister of Textiles, Shri Giriraj Singh, chairs the celebration marking the upliftment of 50 crore citizens out of poverty through the collective efforts of the Government, in the presence of the Secretary, Ministry of Textiles, Smt. Neelam Shami Rao, at Vigyan Bhawan, in New Delhi on December 29, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224148.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224148.JPG"
+    }
+  },
+  {
+    "id": "gallery-1dfb7b546c735babd08fc150",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister of Textiles, Shri Giriraj Singh, addressing at the celebration marking the upliftment of 50 crore citizens out of poverty through the collective efforts of the Government, at Vigyan Bhawan, in New Delhi on December 29, 2026.",
+      "hi": "The Union Minister of Textiles, Shri Giriraj Singh, addressing at the celebration marking the upliftment of 50 crore citizens out of poverty through the collective efforts of the Government, at Vigyan Bhawan, in New Delhi on December 29, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224150.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224150.JPG"
+    }
+  },
+  {
+    "id": "gallery-112edf316b6a0e3c92ad938d",
+    "date": "2026-12-29",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "The Speaker of Lok Sabha, Shri Om Birla at the release of commemorative postage stamp in honour of Shri K. R. Malkani at Parliament House, in New Delhi on December 29, 2026.",
+      "hi": "The Speaker of Lok Sabha, Shri Om Birla at the release of commemorative postage stamp in honour of Shri K. R. Malkani at Parliament House, in New Delhi on December 29, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224159.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224159.JPG"
+    }
+  },
+  {
+    "id": "gallery-0aaa9c3089e86b8b4c822892",
+    "date": "2026-12-29",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "The Speaker of Lok Sabha, Shri Om Birla releases a commemorative postage stamp in honour of Shri K. R. Malkani at Parliament House, in New Delhi on December 29, 2026.",
+      "hi": "The Speaker of Lok Sabha, Shri Om Birla releases a commemorative postage stamp in honour of Shri K. R. Malkani at Parliament House, in New Delhi on December 29, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224154.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224154.JPG"
+    }
+  },
+  {
+    "id": "gallery-02a3e8b7987f865144c929d9",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "The National Cadet Corps (NCC) Republic Day Camp (RDC)-2027 commenced with the traditional ‘Sarv Dharm Pooja’, symbolising unity, harmony and mutual respect, at Cariappa Parade Ground, Delhi Cantt on December 29, 2026.",
+      "hi": "The National Cadet Corps (NCC) Republic Day Camp (RDC)-2027 commenced with the traditional ‘Sarv Dharm Pooja’, symbolising unity, harmony and mutual respect, at Cariappa Parade Ground, Delhi Cantt on December 29, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224153.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261229224153.JPG"
+    }
+  },
+  {
+    "id": "air-en-d88c85201ce187f6846087bc",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Sarbananda Sonowal expresses grief over death of Indian seafarer in drone attack on vessel",
+      "hi": "Union Minister Sarbananda Sonowal expresses grief over death of Indian seafarer in drone attack on vessel"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Minister for Ports, Shipping and Waterways, Sarbananda Sonowal, has expressed grief over the death of Indian seafarer Tudar Bellarmine Fernando following a drone attack…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-sarbananda-sonowal-expresses-grief-over-death-of-indian-seafarer-in-drone-attack-on-vessel/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-sarbananda-sonowal-expresses-grief-over-death-of-indian-seafarer-in-drone-attack-on-vessel/"
+    }
+  },
+  {
+    "id": "air-en-d1857e6319523a1c2780c26f",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Logo design competition announced to mark 55 years of India-UAE diplomatic ties",
+      "hi": "Logo design competition announced to mark 55 years of India-UAE diplomatic ties"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Embassy of India in Abu Dhabi, in collaboration with the Government of India’s MyGov platform, has announced a logo design competition to mark 55…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/logo-design-competition-announced-to-mark-55-years-of-india-uae-diplomatic-ties/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/logo-design-competition-announced-to-mark-55-years-of-india-uae-diplomatic-ties/"
+    }
+  },
+  {
     "id": "air-en-b611e2a0c267a90a41272bd0",
     "date": "2026-12-29",
     "category": "Sports",
@@ -1129,6 +3001,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/indias-grandmaster-v-pranav-wins-world-rapid-chess-championship-open-title-in-istanbul/"
+    }
+  },
+  {
+    "id": "air-en-2ae0cc7c77df6fecd2445862",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Rupee depreciates by 7 paise against US dollar 14 mins ago 526",
+      "hi": "Rupee depreciates by 7 paise against US dollar 14 mins ago 526"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/rupee-depreciates-by-7-paise-against-us-dollar/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/rupee-depreciates-by-7-paise-against-us-dollar/"
     }
   },
   {
