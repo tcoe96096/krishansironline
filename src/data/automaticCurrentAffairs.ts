@@ -28,6 +28,136 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2356394",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "कृषि पृष्ठभूमि से वित्तीय आत्मनिर्भरता तक",
+      "hi": "कृषि पृष्ठभूमि से वित्तीय आत्मनिर्भरता तक"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356394",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356394"
+    }
+  },
+  {
+    "id": "pib-2356391",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "India’s Electronics Exports Surge to ₹4.24 Lakh Crore in 2025-26",
+      "hi": "India’s Electronics Exports Surge to ₹4.24 Lakh Crore in 2025-26"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356391",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356391"
+    }
+  },
+  {
+    "id": "pib-2356388",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Over Rs 1,305 Crore Released/Allocated under PM-AJAY and PM-YASASVI Schemes in Tamil Nadu during the Last Three Years",
+      "hi": "Over Rs 1,305 Crore Released/Allocated under PM-AJAY and PM-YASASVI Schemes in Tamil Nadu during the Last Three Years"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356388",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356388"
+    }
+  },
+  {
+    "id": "pib-2356386",
+    "date": "2026-12-29",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "सांख्यिकी और कार्यक्रम कार्यान्वयन मंत्रालय ने एनएचआईएस व्लॉग/रील मेकिंग प्रतियोगिता के विजेताओं की घोषणा की, 30 प्रतिभागियों को नकद पुरस्कार मिलेंगे",
+      "hi": "सांख्यिकी और कार्यक्रम कार्यान्वयन मंत्रालय ने एनएचआईएस व्लॉग/रील मेकिंग प्रतियोगिता के विजेताओं की घोषणा की, 30 प्रतिभागियों को नकद पुरस्कार मिलेंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356386",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356386"
+    }
+  },
+  {
+    "id": "pib-2356385",
+    "date": "2026-12-29",
+    "category": "Sports",
+    "title": {
+      "en": "Prime Minister congratulates Pranav V on winning the FIDE World Rapid Championship",
+      "hi": "Prime Minister congratulates Pranav V on winning the FIDE World Rapid Championship"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356385",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356385"
+    }
+  },
+  {
     "id": "pib-2356382",
     "date": "2026-12-29",
     "category": "National",
@@ -134,6 +264,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2356370",
+    "date": "2026-12-29",
+    "category": "Education & Science",
+    "title": {
+      "en": "Expansion, Research and Global Recognition of Ayush Systems of Medicine",
+      "hi": "Expansion, Research and Global Recognition of Ayush Systems of Medicine"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356370",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356370"
+    }
+  },
+  {
     "id": "pib-2356369",
     "date": "2026-12-29",
     "category": "Awards & Honours",
@@ -157,6 +313,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356369"
+    }
+  },
+  {
+    "id": "pib-2356368",
+    "date": "2026-12-29",
+    "category": "International",
+    "title": {
+      "en": "INTERNATIONAL PROMOTION OF AYUSH",
+      "hi": "INTERNATIONAL PROMOTION OF AYUSH"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356368",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356368"
     }
   },
   {
