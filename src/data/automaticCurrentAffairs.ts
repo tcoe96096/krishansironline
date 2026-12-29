@@ -2,6 +2,32 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "air-en-b611e2a0c267a90a41272bd0",
+    "date": "2026-12-29",
+    "category": "Sports",
+    "title": {
+      "en": "India’s Grandmaster V Pranav wins World Rapid Chess Championship Open title in Istanbul",
+      "hi": "India’s Grandmaster V Pranav wins World Rapid Chess Championship Open title in Istanbul"
+    },
+    "summary": {
+      "en": "Official source excerpt: India’s young Grandmaster V Pranav clinched the World Rapid Chess Championship Open title in Istanbul yesterday.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indias-grandmaster-v-pranav-wins-world-rapid-chess-championship-open-title-in-istanbul/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indias-grandmaster-v-pranav-wins-world-rapid-chess-championship-open-title-in-istanbul/"
+    }
+  },
+  {
     "id": "rbi-en-cb817a09c3915a40a769fd15",
     "date": "2026-12-28",
     "category": "Economy",
@@ -389,6 +415,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64258"
+    }
+  },
+  {
+    "id": "pib-2356301",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी की अध्यक्षता में प्रधानमंत्री की आर्थिक सलाहकार परिषद (ईएसी-पीएम) की बैठक",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी की अध्यक्षता में प्रधानमंत्री की आर्थिक सलाहकार परिषद (ईएसी-पीएम) की बैठक"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356301",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356301"
     }
   },
   {
