@@ -43,7 +43,8 @@ jobs:
           const browser = await chromium.launch();
           const base = 'http://127.0.0.1:4173';
           const fixtures = Array.from({length: 14}, (_, i) => ({
-            id: 'fixture-' + i,
+            id: 'fixture-' + i, audience_type:'school', target_exam:null,
+            updated_at:new Date(Date.UTC(2026,0,14-i)).toISOString(),
             title: {en: 'Fixture test ' + i, hi: 'परीक्षण ' + i},
             class_level: i === 13 ? '10' : '9',
             subject: i === 13 ? 'Geography' : 'History',
@@ -51,6 +52,13 @@ jobs:
             duration_minutes: 30, total_marks: 1, attempt_limit: 2,
             questions: [{id:'q1', question:{en:'Fixture question',hi:'प्रश्न'}, options:{en:['A','B','C','D'],hi:['क','ख','ग','घ']}, chapter:'Fixture',marks:1,type:'mcq'}]
           }));
+          const summaries=fixtures.map(({questions,...row})=>({...row,question_count:questions.length}));
+          const summaryPath='/rest/v1/ksol_published_test_summary';
+          const readSummary=url=>{
+            const fields=url.searchParams.get('select')?.split(',')||[];
+            assert.ok(fields.includes('question_count')&&!fields.includes('questions')&&!fields.includes('*'));
+            return summaries;
+          };
           try {
             const legalContext = await browser.newContext({viewport:{width:390,height:900},serviceWorkers:'block'});
             await legalContext.addInitScript(()=>localStorage.setItem('krishan_portal_lang','en'));
@@ -80,8 +88,9 @@ jobs:
                 const headers = {'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS','content-type':'application/json'};
                 if (route.request().method() === 'OPTIONS') return route.fulfill({status:204,headers});
                 if ((url.pathname.endsWith('/rpc/start_test_attempt') || url.pathname.endsWith('/rpc/start_test_attempt_with_draft'))) { starts++; return route.fulfill({status:403,headers,body:'{}'}); }
-                const catalogue = url.pathname === '/rest/v1/tests';
-                return route.fulfill({status:catalogue && failCatalogue ? 503 : 200,headers,body:JSON.stringify(catalogue ? (failCatalogue ? {message:'Fixture unavailable'} : fixtures) : [])});
+                const catalogue = url.pathname === summaryPath;
+                if(url.pathname==='/rest/v1/tests')assert.ok(!url.searchParams.get('select')?.split(',').includes('questions'),'Guests must not download test questions');
+                return route.fulfill({status:catalogue && failCatalogue ? 503 : 200,headers,body:JSON.stringify(catalogue ? (failCatalogue ? {message:'Fixture unavailable'} : readSummary(url)) : [])});
               });
               const page = await context.newPage();
               await page.goto(base + '/online-tests/');
@@ -112,7 +121,7 @@ jobs:
               assert.equal(await scope.getByText('ONLINE CBT EXAMINATION',{exact:true}).count(),0,'Redundant overview must be absent');
               assert.equal(await scope.getByRole('group',{name:'Select test language'}).count(),0,'Language control is exam-only');
               assert.equal(await scope.getByRole('button',{name:'CBT Mode',exact:true}).count(),0,'CBT controls are exam-only');
-              await scope.getByText('14 tests',{exact:true}).waitFor();
+              await scope.locator('span[aria-live="polite"]').and(scope.getByText('14 tests',{exact:true})).waitFor();
               const search = scope.getByRole('textbox',{name:'Search tests',exact:true});
               const classFilter = scope.getByRole('combobox',{name:'Filter by class or exam',exact:true});
               assert.equal(await classFilter.inputValue(),'all');
@@ -120,26 +129,26 @@ jobs:
               await scope.getByRole('button',{name:'Next',exact:true}).click();
               await scope.getByRole('heading',{name:'Fixture test 13',exact:true}).waitFor();
               await classFilter.selectOption('10');
-              await scope.getByText('1 tests',{exact:true}).waitFor();
+              await scope.locator('span[aria-live="polite"]').and(scope.getByText('1 tests',{exact:true})).waitFor();
               await scope.getByRole('combobox',{name:'Filter by subject'}).selectOption('Geography');
               await scope.getByRole('combobox',{name:'Filter by chapter'}).selectOption('Resources');
               await scope.getByRole('heading',{name:'Fixture test 13',exact:true}).waitFor();
               await search.fill('NO_MATCH_FIXTURE');
               await scope.getByRole('heading',{name:'No matching tests'}).waitFor();
               await scope.getByRole('button',{name:'Clear filters',exact:true}).first().click();
-              await scope.getByText('14 tests',{exact:true}).waitFor();
+              await scope.locator('span[aria-live="polite"]').and(scope.getByText('14 tests',{exact:true})).waitFor();
               failCatalogue = true;
               await scope.getByRole('button',{name:'Refresh',exact:true}).click();
               await scope.getByRole('button',{name:'Retry',exact:true}).waitFor();
               failCatalogue = false;
               await scope.getByRole('button',{name:'Retry',exact:true}).click();
-              await scope.getByText('14 tests',{exact:true}).waitFor();
+              await scope.locator('span[aria-live="polite"]').and(scope.getByText('14 tests',{exact:true})).waitFor();
               await page.goto(base + '/online-tests/?class=10');
-              await scope.getByText('1 tests',{exact:true}).waitFor();
+              await scope.locator('span[aria-live="polite"]').and(scope.getByText('1 tests',{exact:true})).waitFor();
               assert.equal(await classFilter.inputValue(),'10');
               await scope.getByText('Test instructions',{exact:true}).click();
               await scope.getByText('Read each question carefully.',{exact:true}).waitFor();
-              const card = scope.getByRole('button',{name:'Fixture test 13 — Start test',exact:true});
+              const card = scope.getByRole('button',{name:'Fixture test 13 — Start Test',exact:true});
               assert.equal(await card.count(),1,'Exactly one start action per card');
               assert.equal(await scope.getByRole('button',{name:'Login to start',exact:true}).count(),0);
               await card.getByRole('heading',{name:'Fixture test 13',exact:true}).click();
@@ -186,7 +195,14 @@ jobs:
                 if (url.pathname === '/auth/v1/user') return send(session.user);
                 if (url.pathname === '/rest/v1/student_profiles') return send(profile);
                 if (url.pathname === '/rest/v1/user_roles') return send(null);
-                if (url.pathname === '/rest/v1/tests') return send(fixtures);
+                if (url.pathname === summaryPath) return send(readSummary(url));
+                if (url.pathname === '/rest/v1/tests') {
+                  const fields=url.searchParams.get('select')?.split(',')||[];
+                  if(!fields.includes('questions'))return send(summaries);
+                  assert.equal(url.searchParams.get('id'),'eq.fixture-13');
+                  assert.equal(url.searchParams.get('is_published'),'eq.true');
+                  return send(fixtures[13]);
+                }
                 if (url.pathname === '/rest/v1/test_attempts') return send(history);
                 if (url.pathname.endsWith('/rpc/read_test_attempt_draft')) return send({answers:draftAnswers,revision:draftRevision,saved_at:null,expires_at:expiry,server_now:new Date().toISOString()});
                 if (url.pathname.endsWith('/rpc/save_test_attempt_draft')) {
@@ -229,7 +245,8 @@ jobs:
                 await context.close();
                 continue;
               }
-              const card = page.getByRole('button',{name:flow==='retry-available'?'Fixture test 13 — Retry test':'Fixture test 13 — Start test',exact:true});
+              const label=flow==='guest-login'?'Start Test':flow==='retry-available'?'Retry test':'Start test';
+              const card = page.getByRole('button',{name:'Fixture test 13 — '+label,exact:true});
               await card.waitFor();
               if (flow !== 'guest-login') {
                 await page.getByRole('button',{name:/My Class/}).waitFor();
@@ -238,9 +255,10 @@ jobs:
               if (flow === 'guest-login') {
                 const login = page.getByRole('dialog',{name:'Student account'});
                 await login.waitFor();
+                await login.getByRole('button',{name:/^(Student Login|Sign in)$/}).first().click();
                 await login.getByPlaceholder('Enter mobile number or email').fill('fixture@example.invalid');
                 await login.getByPlaceholder('Enter your password').fill('Fixture123');
-                await login.locator('form').evaluate(form=>form.requestSubmit());
+                await login.locator('#ksol-password-login').evaluate(form=>form.requestSubmit());
                 await login.waitFor({state:'hidden'});
               }
               if(flow==='server-error') {
