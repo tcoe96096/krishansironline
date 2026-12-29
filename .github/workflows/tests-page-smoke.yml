@@ -239,11 +239,15 @@ jobs:
                 await article.getByRole('link',{name:flow==='completed-limit'?'View result':'Attempt history',exact:true}).click();
                 await page.getByRole('heading',{name:'Test Result & Attempt History',exact:true}).waitFor();
                 const result = page.locator('#results');
-                await result.getByRole('heading',{name:'Fixture test 13',exact:true}).first().waitFor();
-                assert.equal(await result.getByRole('heading',{name:'Fixture test 13',exact:true}).count(),2);
-                assert.equal(await result.getByRole('heading',{name:'Fixture test 12',exact:true}).count(),0);
-                assert.equal(await result.getByText('Expired',{exact:true}).count(),flow==='completed-limit'?1:2);
+                const rows = result.getByRole('region',{name:'Result history',exact:true});
+                const entries = rows.getByText(/^Fixture test 13(?:\s+LATEST)?$/);
+                await entries.first().waitFor();
+                assert.equal(await entries.count(),2,'Only the two own attempts for the chosen test');
+                assert.equal(await result.getByText(/Fixture test 12/).count(),0);
+                assert.equal(await rows.getByText(/· Expired$/).count(),flow==='completed-limit'?1:2);
+                assert.equal(await rows.getByRole('button',{pressed:true}).count(),flow==='completed-limit'?1:0);
                 assert.deepEqual(starts,[]);
+                console.log('PASS private history: '+flow);
                 await context.close();
                 continue;
               }
