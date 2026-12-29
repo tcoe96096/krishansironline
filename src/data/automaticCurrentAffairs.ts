@@ -2,6 +2,370 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-0ead4c1a3d589bea1ae7a772",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 28, 2026",
+      "hi": "Money Market Operations as on December 28, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64272",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64272"
+    }
+  },
+  {
+    "id": "pib-2356372",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "डिजिटल गिरफ्तारी की ठगी से वरिष्ठ नागरिकों की सुरक्षा के लिए ऑनलाइन प्लेटफॉर्म सुरक्षा उपायों को मजबूत करना जरूरी : श्री अश्विनी वैष्णव",
+      "hi": "डिजिटल गिरफ्तारी की ठगी से वरिष्ठ नागरिकों की सुरक्षा के लिए ऑनलाइन प्लेटफॉर्म सुरक्षा उपायों को मजबूत करना जरूरी : श्री अश्विनी वैष्णव"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356372",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356372"
+    }
+  },
+  {
+    "id": "pib-2356369",
+    "date": "2026-12-29",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "MoSPI Announces Winners of NHIS Vlog/Reel Making Competition; 30 Participants to Receive Cash Awards",
+      "hi": "MoSPI Announces Winners of NHIS Vlog/Reel Making Competition; 30 Participants to Receive Cash Awards"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356369",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356369"
+    }
+  },
+  {
+    "id": "pib-2356366",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Home Affairs: Year End Review 2026",
+      "hi": "Ministry of Home Affairs: Year End Review 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356366",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356366"
+    }
+  },
+  {
+    "id": "pib-2356365",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने संस्कृत सुभाषितम् साझा किया जिसमें सत्य को सबसे बड़ी शक्ति और समाज का आधार बताया गया है",
+      "hi": "प्रधानमंत्री ने संस्कृत सुभाषितम् साझा किया जिसमें सत्य को सबसे बड़ी शक्ति और समाज का आधार बताया गया है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356365",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356365"
+    }
+  },
+  {
+    "id": "pib-2356363",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "एनटीएच जयपुर में नई पेंट परीक्षण प्रयोगशाला स्थापित, पश्चिमी और उत्तरी भारत में एमएसएमई निर्माताओं को गुणवत्ता संबंधी आश्वासन में वृद्धि और सहायता प्रदान करेगी",
+      "hi": "एनटीएच जयपुर में नई पेंट परीक्षण प्रयोगशाला स्थापित, पश्चिमी और उत्तरी भारत में एमएसएमई निर्माताओं को गुणवत्ता संबंधी आश्वासन में वृद्धि और सहायता प्रदान करेगी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356363",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356363"
+    }
+  },
+  {
+    "id": "pib-2356358",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Rs 1,334.60 Crore Released and Utilised under National Fellowship Schemes for SC and OBC Students during the Last Five Financial Years",
+      "hi": "Rs 1,334.60 Crore Released and Utilised under National Fellowship Schemes for SC and OBC Students during the Last Five Financial Years"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356358",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356358"
+    }
+  },
+  {
+    "id": "pib-2356356",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "From Agricultural Background to Financial Self-Reliance",
+      "hi": "From Agricultural Background to Financial Self-Reliance"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356356",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356356"
+    }
+  },
+  {
+    "id": "pib-2356340",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Strengthening India’s Energy Security through Infrastructure and Innovation",
+      "hi": "Strengthening India’s Energy Security through Infrastructure and Innovation"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356340",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356340"
+    }
+  },
+  {
+    "id": "pib-2356335",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares Sanskrit Subhashitam emphasising truth as the greatest strength and foundation of society",
+      "hi": "Prime Minister shares Sanskrit Subhashitam emphasising truth as the greatest strength and foundation of society"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356335",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356335"
+    }
+  },
+  {
+    "id": "pib-2356332",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Online Platform Obligations Must Be Proportionate to Their Impact on Society: Shri Ashwini Vaishnaw",
+      "hi": "Online Platform Obligations Must Be Proportionate to Their Impact on Society: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356332",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356332"
+    }
+  },
+  {
+    "id": "pib-2356331",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "A Safe Digital Space Must Also Respect Citizens’ Privacy and Freedom: Shri Ashwini Vaishnaw",
+      "hi": "A Safe Digital Space Must Also Respect Citizens’ Privacy and Freedom: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356331",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356331"
+    }
+  },
+  {
+    "id": "pib-2356329",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Online Platforms Must Strengthen Safeguards to Protect Elderly Citizens from Digital Arrest Scams: Shri Ashwini Vaishnaw",
+      "hi": "Online Platforms Must Strengthen Safeguards to Protect Elderly Citizens from Digital Arrest Scams: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356329",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356329"
+    }
+  },
+  {
+    "id": "pib-2356319",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "New Paint Testing Laboratory at NTH Jaipur to Strengthen Quality Assurance and Support MSME Manufacturers Across Western and Northern India",
+      "hi": "New Paint Testing Laboratory at NTH Jaipur to Strengthen Quality Assurance and Support MSME Manufacturers Across Western and Northern India"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356319",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356319"
+    }
+  },
+  {
     "id": "air-en-b611e2a0c267a90a41272bd0",
     "date": "2026-12-29",
     "category": "Sports",
@@ -25,6 +389,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/indias-grandmaster-v-pranav-wins-world-rapid-chess-championship-open-title-in-istanbul/"
+    }
+  },
+  {
+    "id": "air-en-21c15c569b0496e759c5b740",
+    "date": "2026-12-29",
+    "category": "International",
+    "title": {
+      "en": "6 hours ago | International 132 Bangladesh government refuses to allow former PM Sheikh Hasina to enter the country",
+      "hi": "6 hours ago | International 132 Bangladesh government refuses to allow former PM Sheikh Hasina to enter the country"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bangladesh-government-refuses-to-allow-former-pm-sheikh-hasina-to-enter-the-country/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bangladesh-government-refuses-to-allow-former-pm-sheikh-hasina-to-enter-the-country/"
     }
   },
   {
@@ -415,6 +805,240 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64258"
+    }
+  },
+  {
+    "id": "pib-2356367",
+    "date": "2026-12-28",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "संसद प्रश्न: प्रोजेक्ट चीता",
+      "hi": "संसद प्रश्न: प्रोजेक्ट चीता"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356367",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356367"
+    }
+  },
+  {
+    "id": "pib-2356327",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "भारत में ब्रांड संरक्षण के परिवेश को सुदृढ़ बनाने के लिए सरकार ने ट्रेड मार्क्स (संशोधन) विधेयक 2026 पेश किया",
+      "hi": "भारत में ब्रांड संरक्षण के परिवेश को सुदृढ़ बनाने के लिए सरकार ने ट्रेड मार्क्स (संशोधन) विधेयक 2026 पेश किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356327",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356327"
+    }
+  },
+  {
+    "id": "pib-2356325",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "सरकार ने भारत के पारंपरिक उत्पादों के संरक्षण को सुदृढ़ करने के लिए 'वस्तुओं के भौगोलिक संकेतक (पंजीकरण और संरक्षण) (संशोधन) विधेयक, 2026' पेश किया",
+      "hi": "सरकार ने भारत के पारंपरिक उत्पादों के संरक्षण को सुदृढ़ करने के लिए 'वस्तुओं के भौगोलिक संकेतक (पंजीकरण और संरक्षण) (संशोधन) विधेयक, 2026' पेश किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356325",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356325"
+    }
+  },
+  {
+    "id": "pib-2356318",
+    "date": "2026-12-28",
+    "category": "Education & Science",
+    "title": {
+      "en": "सीएलसी (सी) के फील्ड अधिकारियों ने दिसंबर 2026 में जामनगर, मंगलुरु, भोपाल और कोयंबटूर में 'इंडस्ट्रियल टेक्नोलॉजी एक्सपोजर प्रोग्राम' (औद्योगिक प्रौद्योगिकी अनुभव कार्यक्रम) में हिस्सा लिया",
+      "hi": "सीएलसी (सी) के फील्ड अधिकारियों ने दिसंबर 2026 में जामनगर, मंगलुरु, भोपाल और कोयंबटूर में 'इंडस्ट्रियल टेक्नोलॉजी एक्सपोजर प्रोग्राम' (औद्योगिक प्रौद्योगिकी अनुभव कार्यक्रम) में हिस्सा लिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356318",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356318"
+    }
+  },
+  {
+    "id": "pib-2356317",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "विकसित भारत युवा संवाद - नारी शक्ति संस्करण उत्तर प्रदेश के सभी 75 जिलों में संपन्न हुआ",
+      "hi": "विकसित भारत युवा संवाद - नारी शक्ति संस्करण उत्तर प्रदेश के सभी 75 जिलों में संपन्न हुआ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356317",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356317"
+    }
+  },
+  {
+    "id": "pib-2356315",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "सरकार ने धोखाधड़ी वाले डिजिटल लेंडिंग ऐप्स पर लगाम लगाने और कर्ज लेने वालों को शोषण से बचाने के लिए बड़े कदम अपनाए",
+      "hi": "सरकार ने धोखाधड़ी वाले डिजिटल लेंडिंग ऐप्स पर लगाम लगाने और कर्ज लेने वालों को शोषण से बचाने के लिए बड़े कदम अपनाए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356315",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356315"
+    }
+  },
+  {
+    "id": "pib-2356312",
+    "date": "2026-12-28",
+    "category": "Economy",
+    "title": {
+      "en": "डीएफएस सचिव ने सार्वजनिक क्षेत्र के बैंकों के प्रदर्शन और तैयारियों की समीक्षा की",
+      "hi": "डीएफएस सचिव ने सार्वजनिक क्षेत्र के बैंकों के प्रदर्शन और तैयारियों की समीक्षा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356312",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356312"
+    }
+  },
+  {
+    "id": "pib-2356310",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "27 दिसंबर 2026 को ताप ऊर्जा संयंत्रों में कोयले की रिकॉर्ड प्राप्ति",
+      "hi": "27 दिसंबर 2026 को ताप ऊर्जा संयंत्रों में कोयले की रिकॉर्ड प्राप्ति"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356310",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356310"
+    }
+  },
+  {
+    "id": "pib-2356309",
+    "date": "2026-12-28",
+    "category": "National",
+    "title": {
+      "en": "वर्ष 2026 के अंत के लिए इनपुट",
+      "hi": "वर्ष 2026 के अंत के लिए इनपुट"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356309",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356309"
     }
   },
   {
