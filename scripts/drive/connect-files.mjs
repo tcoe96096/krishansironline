@@ -1,18 +1,20 @@
 // Run on the owner's trusted desktop, outside CI. This process never loads backup tokens.
 import {createServer} from 'node:http';
 import {createHash,randomBytes} from 'node:crypto';
-import {readFile,writeFile,stat} from 'node:fs/promises';
-import {resolve,dirname} from 'node:path';
+import {readFile,writeFile,stat,lstat,realpath} from 'node:fs/promises';
+import {resolve,dirname,relative,isAbsolute,sep,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {accountPin} from '../../supabase/functions/ksol-drive-files/drive-files.mjs';
 import {service} from '../../supabase/functions/ksol-drive-files/worker.mjs';
 
 function ensure(condition,message) { if(!condition)throw new Error(message); }
-export function checkIdentity(user,backupPin) {
+export function checkIdentity(user,backupPin,expectedEmail) {
   ensure(/^[0-9a-f]{64}$/.test(backupPin),'BACKUP_PIN_REQUIRED');
   ensure(user?.me===true,'LOGIN_REQUIRED');
   const filesPin=accountPin(user.permissionId);
   ensure(filesPin!==backupPin,'BACKUP_ACCOUNT_REJECTED');
+  if(expectedEmail!==undefined)ensure(typeof user.emailAddress==='string'&&
+    user.emailAddress.toLowerCase()===expectedEmail.trim().toLowerCase(),'WRONG_GOOGLE_ACCOUNT');
   return filesPin;
 }
 export function challenge(verifier) {
@@ -59,22 +61,37 @@ async function signIn(app) {
         redirect_uri:redirect,grant_type:'authorization_code',code_verifier:verifier})});
   }finally{clearTimeout(timeout);server.close();}
 }
-async function setup() {
-  const [credentials,output,confirm]=process.argv.slice(2);
-  const backupPin=process.env.KSOL_BACKUP_ACCOUNT_PIN;
-  ensure(credentials&&output&&confirm==='--create-private-files-folder'&&
-    process.env.KSOL_FILES_STANDARD_TIER==='confirmed'&&/^[0-9a-f]{64}$/.test(backupPin||''),'SETUP_INPUTS_REQUIRED');
+function outside(root,path){
+  const part=relative(root,path);
+  return isAbsolute(part)||part==='..'||part.startsWith('..'+sep);
+}
+export function requireFirstFolder(listing) {
+  ensure(Array.isArray(listing?.files)&&!listing.files.length&&!listing.nextPageToken&&
+    (listing.incompleteSearch===undefined||listing.incompleteSearch===false),'CHECK_EXISTING_FOLDER');
+}
+export async function connectFiles({credentials,output,confirm,backupPin,standardTier,expectedEmail}) {
+  ensure(credentials&&output&&isAbsolute(credentials)&&isAbsolute(output)&&confirm==='--create-private-files-folder'&&
+    standardTier==='confirmed'&&/^[0-9a-f]{64}$/.test(backupPin||''),'SETUP_INPUTS_REQUIRED');
   ensure(!process.env.CI,'DESKTOP_ONLY');
-  const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
-  ensure(!resolve(output).startsWith(root)&&!resolve(credentials).startsWith(root),'KEEP_SECRETS_OUTSIDE_REPO');
-  ensure(!await stat(output).catch(()=>null),'OUTPUT_EXISTS');
-  const app=JSON.parse(await readFile(credentials,'utf8')).installed;
-  ensure(app?.client_id&&app?.client_secret,'DESKTOP_CLIENT_REQUIRED');
+  const root=await realpath(resolve(dirname(fileURLToPath(import.meta.url)),'../..'));
+  const source=await realpath(credentials);
+  const target=resolve(await realpath(dirname(output)),basename(output));
+  ensure([resolve(credentials),resolve(output),source,target].every(path=>outside(root,path)),'KEEP_SECRETS_OUTSIDE_REPO');
+  ensure(!await lstat(target).catch(e=>{if(e.code==='ENOENT')return null;throw e;}),'OUTPUT_EXISTS');
+  const meta=await stat(source);
+  ensure(meta.isFile()&&meta.size<=65536,'DESKTOP_CLIENT_REQUIRED');
+  const app=JSON.parse(await readFile(source,'utf8')).installed;
+  ensure(typeof app?.client_id==='string'&&app.client_id.endsWith('.apps.googleusercontent.com')&&app.client_secret,'DESKTOP_CLIENT_REQUIRED');
   const tokens=await signIn(app);
   ensure(tokens.refresh_token&&tokens.access_token,'OFFLINE_AUTH_REQUIRED');
   const headers={Authorization:'Bearer '+tokens.access_token};
-  const about=await json('https://www.googleapis.com/drive/v3/about?fields=user(me,permissionId)',{headers});
-  const filesPin=checkIdentity(about.user,backupPin);
+  const about=await json('https://www.googleapis.com/drive/v3/about?fields=user(me,permissionId,emailAddress)',{headers});
+  const filesPin=checkIdentity(about.user,backupPin,expectedEmail);
+  // Only app-visible folders can be listed under drive.file. Never silently rebind an existing key.
+  const params=new URLSearchParams({q:"name='KSOL Working Files' and trashed=false and mimeType='application/vnd.google-apps.folder'",
+    fields:'nextPageToken,incompleteSearch,files(id)',spaces:'drive',pageSize:'1'});
+  const earlier=await json('https://www.googleapis.com/drive/v3/files?'+params,{headers});
+  requireFirstFolder(earlier);
   const folder=await json('https://www.googleapis.com/drive/v3/files?fields=id,ownedByMe,shared,driveId,trashed',
     {method:'POST',headers:{...headers,'Content-Type':'application/json'},
       body:JSON.stringify({name:'KSOL Working Files',mimeType:'application/vnd.google-apps.folder'})});
@@ -82,11 +99,13 @@ async function setup() {
   const config=JSON.stringify({filesPin,backupPin,folderId:folder.id,clientId:app.client_id,clientSecret:app.client_secret,
     refreshToken:tokens.refresh_token,key:randomBytes(32).toString('base64'),standardTierConfirmed:true});
   await service(config,false).preflight(4194304);
-  await writeFile(output,'KSOL_FILES_DRIVE_JSON='+config+'\n',{flag:'wx',mode:0o600});
+  await writeFile(target,'KSOL_FILES_DRIVE_JSON='+config+'\n',{flag:'wx',mode:0o600});
   console.log('Files account verified. Protect the new settings file. No source data copied.');
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  setup().catch(e=>{
+  const [credentials,output,confirm]=process.argv.slice(2);
+  connectFiles({credentials,output,confirm,backupPin:process.env.KSOL_BACKUP_ACCOUNT_PIN,
+    standardTier:process.env.KSOL_FILES_STANDARD_TIER}).catch(e=>{
     const reason=String(e.message);
     console.error(/^[A-Z_]{3,60}$/.test(reason)?reason:'SETUP_FAILED');
     process.exitCode=1;

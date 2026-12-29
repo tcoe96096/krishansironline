@@ -1,5 +1,21 @@
 # KSOL working files in Google Drive
 
+## Windows पर पहली बार नया Gmail जोड़ें
+
+1. अपने भरोसेमंद Windows कंप्यूटर पर नए Gmail की अलग ब्राउज़र प्रोफ़ाइल खोलें। [Google Drive API चालू करें](https://console.cloud.google.com/flows/enableapi?apiid=drive.googleapis.com) और इसके लिए अलग प्रोजेक्ट चुनें या बनाएँ। [Standard Tier](https://developers.google.com/workspace/drive/api/guides/quotas) पर रहें। बिलिंग या Scaled Tier चालू न करें।
+2. Google Auth Platform में [Branding और Audience](https://developers.google.com/workspace/guides/configure-oauth-consent) सेट करें। व्यक्तिगत Gmail के लिए **External** चुनें। **Test users** में केवल नया Gmail जोड़ें। Data Access में इस काम के लिए सिर्फ़ `https://www.googleapis.com/auth/drive.file` चुनें। **Clients → Create Client → Desktop app** से [OAuth JSON डाउनलोड करें](https://developers.google.com/workspace/drive/api/quickstart/nodejs#authorize_credentials_for_a_desktop_application)। इसे प्रोजेक्ट, साझा फ़ोल्डर और क्लाउड सिंक से बाहर निजी जगह रखें।
+3. पुराने बैकअप खाते की पहले से सत्यापित 64 अक्षरों की पहचान (SHA-256) तैयार रखें। अगर वह उपलब्ध नहीं है, तो नीचे उसके लिए अलग प्रक्रिया है। यहाँ बैकअप खाते का पासवर्ड, टोकन या उसकी OAuth फ़ाइल कभी इस्तेमाल न करें।
+4. [Node.js 24 LTS](https://nodejs.org/) का इस्तेमाल करें। प्रोजेक्ट का ZIP पूरा निकालें। `scripts\drive\KSOL-Drive-Setup.cmd` पर डबल-क्लिक करें। अलग से npm पैकेज इंस्टॉल करने की ज़रूरत नहीं है।
+5. पहले नई OAuth JSON फ़ाइल का पूरा पथ दें, फिर नया Gmail और फिर पुरानी सत्यापित पहचान या `backup-about.json` का पूरा पथ दें। पहली बार निजी फ़ोल्डर बनाने के लिए जानकारी जाँचकर `CREATE` लिखें। दिखाई गई लिंक इसी कंप्यूटर पर खोलें। केवल नया Gmail चुनें। खाते और अनुमतियों की जाँच के बाद ही सहमति दें।
+6. सफल होने पर ड्राइव पर निजी **KSOL Working Files** फ़ोल्डर और कंप्यूटर पर `%LOCALAPPDATA%\.ksol-working-files\connection.env` बनेंगे। इस फ़ाइल में एन्क्रिप्शन कुंजी और लॉगिन की गोपनीय जानकारी है। इसे सुरक्षित रखें और इसकी एक सुरक्षित रिकवरी कॉपी बनाएं। इसे चैट, GitHub या स्क्रीनशॉट में न भेजें।
+7. वही CMD दोबारा चलाने पर पुरानी सेटिंग की जाँच होगी। **Verified** मिलने पर रुकें। इससे वेबसाइट पर Drive से फ़ाइलें पढ़ना या Supabase से उन्हें कॉपी करना चालू नहीं होता। अगर फ़ोल्डर पहले से है और सेटिंग नहीं मिलती, तो पहले सुरक्षित कॉपी ढूँढें। पुराना फ़ोल्डर या कुंजी न हटाएँ।
+
+### पुरानी बैकअप पहचान कैसे प्राप्त करें
+
+बैकअप वाले खाते की अलग, विश्वसनीय प्रोफ़ाइल में ही [Google Drive About → Try it](https://developers.google.com/workspace/drive/api/reference/rest/v3/about/get) खोलें। `fields` में `user(me,permissionId)` भरें। खाता जाँचें और केवल `drive.file` की अनुमति से अनुरोध करें। अगर अधिक अनुमति ज़रूरी लगे या खाते पर संदेह हो तो रुकें। केवल उत्तर का JSON भाग `backup-about.json` में निजी रूप से सहेजें। उसमें सिर्फ़ `user` और उसके अंदर `me` (true) और `permissionId` होने चाहिए। अनुरोध, हेडर या लॉगिन की जानकारी कॉपी न करें। सेटअप इसी पहचान से दोनों खाते अलग होने की जाँच करता है।
+
+Google के **External / Testing** मोड में इस अनुमति का [refresh token सात दिनों में समाप्त होता है](https://developers.google.com/identity/protocols/oauth2#expiration)। नियमित इस्तेमाल से पहले दीर्घकालीन अनुमति और कुंजी की रिकवरी जाँचें। मौजूदा कनेक्शन को बदलने के लिए नया फ़ोल्डर या नई कुंजी न बनाएँ।
+
 The files login and encrypted backup login are separate. Keep the existing backup credentials isolated. The service stores encrypted, opaque parts in a private folder in the files account. OAuth credentials and encryption keys belong only in protected server settings. The public app receives neither Drive identifiers nor Drive tokens.
 
 ## Current rollout
