@@ -2,6 +2,32 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-d71456446559f8a4c30cd5cd",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "Result of Yield/Price Based Auction of State Government Securities",
+      "hi": "Result of Yield/Price Based Auction of State Government Securities"
+    },
+    "summary": {
+      "en": "Official source excerpt: No State/UT Amount to be raised (₹ Crore) Amount Accepted (₹ Crore) Cut off Price (₹)/ Yield (%) Tenor (Year) 1.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64273",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64273"
+    }
+  },
+  {
     "id": "rbi-en-0ead4c1a3d589bea1ae7a772",
     "date": "2026-12-29",
     "category": "Economy",
@@ -25,6 +51,448 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64272"
+    }
+  },
+  {
+    "id": "pib-2356436",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "वर्ष 2025-26 में भारत का इलेक्ट्रॉनिक्स निर्यात बढ़कर 4.24 लाख करोड़ रुपये हुआ",
+      "hi": "वर्ष 2025-26 में भारत का इलेक्ट्रॉनिक्स निर्यात बढ़कर 4.24 लाख करोड़ रुपये हुआ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356436",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356436"
+    }
+  },
+  {
+    "id": "pib-2356434",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "TDB-DST Supports M/s Incredible Devices Pvt. Ltd., Noida under TDB’s Core Fund for Commercialisation of Indigenous Megasonic Washer for Advanced Healthcare Instrument Reprocessing",
+      "hi": "TDB-DST Supports M/s Incredible Devices Pvt. Ltd., Noida under TDB’s Core Fund for Commercialisation of Indigenous Megasonic Washer for Advanced Healthcare Instrument Reprocessing"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356434",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356434"
+    }
+  },
+  {
+    "id": "pib-2356430",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Expansion of Jan Aushadhi Kendras and Ensuring Availability and Quality of Medicines under PMBJP",
+      "hi": "Expansion of Jan Aushadhi Kendras and Ensuring Availability and Quality of Medicines under PMBJP"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356430",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356430"
+    }
+  },
+  {
+    "id": "pib-2356428",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Supply continuity and quality of epilepsy and mental health medicines at Jan Aushadhi Kendras under PMBJP",
+      "hi": "Supply continuity and quality of epilepsy and mental health medicines at Jan Aushadhi Kendras under PMBJP"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356428",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356428"
+    }
+  },
+  {
+    "id": "pib-2356427",
+    "date": "2026-12-29",
+    "category": "Education & Science",
+    "title": {
+      "en": "Strengthening India’s Pharmaceutical Ecosystem through Global Partnerships, Regulatory Reforms, Manufacturing and Research Initiatives",
+      "hi": "Strengthening India’s Pharmaceutical Ecosystem through Global Partnerships, Regulatory Reforms, Manufacturing and Research Initiatives"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356427",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356427"
+    }
+  },
+  {
+    "id": "pib-2356424",
+    "date": "2026-12-29",
+    "category": "Economy",
+    "title": {
+      "en": "Regulation of Drug and Medical Device Prices, Including Trade Margin Rationalisation, by NPPA",
+      "hi": "Regulation of Drug and Medical Device Prices, Including Trade Margin Rationalisation, by NPPA"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356424",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356424"
+    }
+  },
+  {
+    "id": "pib-2356423",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "21,960 Jan Aushadhi Kendras Established Nationwide, Enabling Savings of ₹9,000 Crore for Citizens",
+      "hi": "21,960 Jan Aushadhi Kendras Established Nationwide, Enabling Savings of ₹9,000 Crore for Citizens"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356423",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356423"
+    }
+  },
+  {
+    "id": "pib-2356422",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Regulatory Measures to Prevent Arbitrary Pricing and Ensure Fair Competition in the Pharmaceutical Sector",
+      "hi": "Regulatory Measures to Prevent Arbitrary Pricing and Ensure Fair Competition in the Pharmaceutical Sector"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356422",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356422"
+    }
+  },
+  {
+    "id": "pib-2356421",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Regulation of Medical Device Prices and Financial Support for Affordable Access to Life-Saving Healthcare",
+      "hi": "Regulation of Medical Device Prices and Financial Support for Affordable Access to Life-Saving Healthcare"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356421",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356421"
+    }
+  },
+  {
+    "id": "pib-2356416",
+    "date": "2026-12-29",
+    "category": "Education & Science",
+    "title": {
+      "en": "Steps taken to Strengthen Medical Education and Medical Infrastructure",
+      "hi": "Steps taken to Strengthen Medical Education and Medical Infrastructure"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356416",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356416"
+    }
+  },
+  {
+    "id": "pib-2356414",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Steps taken to Strengthen PC&PNDT Act, 1992",
+      "hi": "Steps taken to Strengthen PC&PNDT Act, 1992"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356414",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356414"
+    }
+  },
+  {
+    "id": "pib-2356412",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Update on Ayushman Vay Vandana Yojana",
+      "hi": "Update on Ayushman Vay Vandana Yojana"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356412",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356412"
+    }
+  },
+  {
+    "id": "pib-2356410",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Update on National Leprosy Eradication Programme",
+      "hi": "Update on National Leprosy Eradication Programme"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356410",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356410"
+    }
+  },
+  {
+    "id": "pib-2356409",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Measures undertaken to Strengthen AMR",
+      "hi": "Measures undertaken to Strengthen AMR"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356409",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356409"
+    }
+  },
+  {
+    "id": "pib-2356408",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Update on Samagra Shishu Bal Swasthya Karyakram (SSBSK)",
+      "hi": "Update on Samagra Shishu Bal Swasthya Karyakram (SSBSK)"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356408",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356408"
+    }
+  },
+  {
+    "id": "pib-2356407",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Update on Tele-MANAS",
+      "hi": "Update on Tele-MANAS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356407",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356407"
+    }
+  },
+  {
+    "id": "pib-2356405",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "Steps taken to expand GPS Tracking Facility in Ambulance under NHM",
+      "hi": "Steps taken to expand GPS Tracking Facility in Ambulance under NHM"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356405",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356405"
     }
   },
   {
