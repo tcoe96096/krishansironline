@@ -80,6 +80,396 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2356957",
+    "date": "2026-12-30",
+    "category": "Reports & Indices",
+    "title": {
+      "en": "HOUSEHOLD CONSUMPTION EXPENDITURE SURVEY 2023–24",
+      "hi": "HOUSEHOLD CONSUMPTION EXPENDITURE SURVEY 2023–24"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356957",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356957"
+    }
+  },
+  {
+    "id": "pib-2356955",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Union Health Minister Shri Jagat Prakash Nadda Reaffirms Government’s Commitment to Patient-Centric Healthcare at Dedication Ceremony of Heeraba Bhavan at BHU Trauma Centre",
+      "hi": "Union Health Minister Shri Jagat Prakash Nadda Reaffirms Government’s Commitment to Patient-Centric Healthcare at Dedication Ceremony of Heeraba Bhavan at BHU Trauma Centre"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356955",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356955"
+    }
+  },
+  {
+    "id": "pib-2356954",
+    "date": "2026-12-30",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: WEATHER FORECAST SYSTEMS IN TAMIL NADU",
+      "hi": "PARLIAMENT QUESTION: WEATHER FORECAST SYSTEMS IN TAMIL NADU"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356954",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356954"
+    }
+  },
+  {
+    "id": "pib-2356953",
+    "date": "2026-12-30",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: WEATHER FORECASTS TO FARMERS",
+      "hi": "PARLIAMENT QUESTION: WEATHER FORECASTS TO FARMERS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356953",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356953"
+    }
+  },
+  {
+    "id": "pib-2356951",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "PARLIAMENT QUESTION: MISSION MAUSAM",
+      "hi": "PARLIAMENT QUESTION: MISSION MAUSAM"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356951",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356951"
+    }
+  },
+  {
+    "id": "pib-2356950",
+    "date": "2026-12-30",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: STRENGTHENING INDIA'S MONSOON FORECASTING AND WEATHER PREDICTION CAPABILITIES",
+      "hi": "PARLIAMENT QUESTION: STRENGTHENING INDIA'S MONSOON FORECASTING AND WEATHER PREDICTION CAPABILITIES"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356950",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356950"
+    }
+  },
+  {
+    "id": "pib-2356949",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "There is a Quantum Leap in the Performance of the Space Sector, particularly after the Space Reforms were Rolled out by PM Shri Narendra Modi: Dr Jitendra Singh",
+      "hi": "There is a Quantum Leap in the Performance of the Space Sector, particularly after the Space Reforms were Rolled out by PM Shri Narendra Modi: Dr Jitendra Singh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356949",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356949"
+    }
+  },
+  {
+    "id": "pib-2356948",
+    "date": "2026-12-30",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PARLIAMENT QUESTION: IMPACT OF EL NINO",
+      "hi": "PARLIAMENT QUESTION: IMPACT OF EL NINO"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356948",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356948"
+    }
+  },
+  {
+    "id": "pib-2356945",
+    "date": "2026-12-30",
+    "category": "Education & Science",
+    "title": {
+      "en": "राष्ट्रीय चिकित्सा आयोग ने चिकित्सा शिक्षा के विस्तार और गुणवत्ता को बढ़ावा देने के लिए मेडिकल फैकल्टी की आयु सीमा बढ़ाकर 75 वर्ष करने का प्रस्ताव रखा",
+      "hi": "राष्ट्रीय चिकित्सा आयोग ने चिकित्सा शिक्षा के विस्तार और गुणवत्ता को बढ़ावा देने के लिए मेडिकल फैकल्टी की आयु सीमा बढ़ाकर 75 वर्ष करने का प्रस्ताव रखा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356945",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356945"
+    }
+  },
+  {
+    "id": "pib-2356944",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "“If a Service Is Provided in India, Then Indian Laws Have to Be Obeyed”: Shri Ashwini Vaishnaw",
+      "hi": "“If a Service Is Provided in India, Then Indian Laws Have to Be Obeyed”: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356944",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356944"
+    }
+  },
+  {
+    "id": "pib-2356943",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने एकता और सामूहिक प्रयास की शक्ति को रेखांकित करने वाले संस्कृत सुभाषितम् को साझा किया",
+      "hi": "प्रधानमंत्री ने एकता और सामूहिक प्रयास की शक्ति को रेखांकित करने वाले संस्कृत सुभाषितम् को साझा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356943",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356943"
+    }
+  },
+  {
+    "id": "pib-2356942",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "“Human Beings Must Remain More Important Than Bots”: Shri Ashwini Vaishnaw",
+      "hi": "“Human Beings Must Remain More Important Than Bots”: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356942",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356942"
+    }
+  },
+  {
+    "id": "pib-2356941",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "PM VIKAS enrolls 94,724 beneficiaries across 64 Projects in different states and UTs; ₹179.68 crore utilised",
+      "hi": "PM VIKAS enrolls 94,724 beneficiaries across 64 Projects in different states and UTs; ₹179.68 crore utilised"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356941",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356941"
+    }
+  },
+  {
+    "id": "pib-2356940",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Minority Affairs highlights PM-VIKAS progress in Assam",
+      "hi": "Ministry of Minority Affairs highlights PM-VIKAS progress in Assam"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356940",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356940"
+    }
+  },
+  {
+    "id": "pib-2356939",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Ministry of Minority Affairs supports infrastructure projects in KASGANJ and JAUNPUR in Uttar Pradesh under its flagship PMJVK Scheme",
+      "hi": "Ministry of Minority Affairs supports infrastructure projects in KASGANJ and JAUNPUR in Uttar Pradesh under its flagship PMJVK Scheme"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356939",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356939"
+    }
+  },
+  {
     "id": "pib-2356936",
     "date": "2026-12-30",
     "category": "National",
@@ -994,6 +1384,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-9ec1c5529633f250eb8ff7f5",
+    "date": "2026-12-30",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PM Modi praises tribal MPs for highlighting welfare initiatives in Parliament",
+      "hi": "PM Modi praises tribal MPs for highlighting welfare initiatives in Parliament"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi said that both Houses of Parliament have witnessed extensive and vibrant discussions over the past few days on ensuring dignity, opportunities…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-praises-tribal-mps-for-highlighting-welfare-initiatives-in-parliament/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-praises-tribal-mps-for-highlighting-welfare-initiatives-in-parliament/"
+    }
+  },
+  {
     "id": "air-en-809e8383ee680785c331f8e2",
     "date": "2026-12-30",
     "category": "National",
@@ -1069,6 +1485,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/rajasthan-assembly-speaker-meets-sri-lankan-deputy-speaker-in-colombo-discusses-stronger-parliamentary-ties/"
+    }
+  },
+  {
+    "id": "air-en-611e6b03df54af3b9fa1daf1",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "India records highest-ever foodgrain production of 3,785 lakh tonnes in 2025-26",
+      "hi": "India records highest-ever foodgrain production of 3,785 lakh tonnes in 2025-26"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Agriculture and Farmers’ Welfare Minister Shivraj Singh Chouhan said that India recorded its highest-ever foodgrain production of over 3,785 lakh tonnes in 2025-26, marking…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-records-highest-ever-foodgrain-production-of-3785-lakh-tonnes-in-2025-26/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-records-highest-ever-foodgrain-production-of-3785-lakh-tonnes-in-2025-26/"
+    }
+  },
+  {
+    "id": "air-en-5cb6e6cc86761d1fad4b0966",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Parliamentary Affairs Minister describes Winter Session as productive and beneficial",
+      "hi": "Parliamentary Affairs Minister describes Winter Session as productive and beneficial"
+    },
+    "summary": {
+      "en": "Official source excerpt: Parliamentary Affairs Minister Kiren Rijiju has described the Winter Session of Parliament as highly productive and beneficial for the country.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/parliamentary-affairs-minister-describes-winter-session-as-productive-and-beneficial/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/parliamentary-affairs-minister-describes-winter-session-as-productive-and-beneficial/"
     }
   },
   {
