@@ -54,6 +54,578 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2356931",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "02 से 30 जनवरी, 2027 तक राष्ट्रपति भवन में गार्ड परिवर्तन समारोह आयोजित नहीं होगा",
+      "hi": "02 से 30 जनवरी, 2027 तक राष्ट्रपति भवन में गार्ड परिवर्तन समारोह आयोजित नहीं होगा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356931",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356931"
+    }
+  },
+  {
+    "id": "pib-2356929",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "NO CHANGE OF GUARD CEREMONY at Rashtrapati Bhavan FROM JANUARY 2 TO 30, 2027",
+      "hi": "NO CHANGE OF GUARD CEREMONY at Rashtrapati Bhavan FROM JANUARY 2 TO 30, 2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356929",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356929"
+    }
+  },
+  {
+    "id": "pib-2356928",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Government Reinforces Statutory and Regulatory Safeguards to Protect Children in the Digital Landscape, Including Family Vlogging and Online Content Creation",
+      "hi": "Government Reinforces Statutory and Regulatory Safeguards to Protect Children in the Digital Landscape, Including Family Vlogging and Online Content Creation"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356928",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356928"
+    }
+  },
+  {
+    "id": "pib-2356927",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Ministry of Women and Child Development Strengthens Protection and Rehabilitation Framework for Minor Victims under POCSO Act, 2012 and Nirbhaya Fund Scheme",
+      "hi": "Ministry of Women and Child Development Strengthens Protection and Rehabilitation Framework for Minor Victims under POCSO Act, 2012 and Nirbhaya Fund Scheme"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356927",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356927"
+    }
+  },
+  {
+    "id": "pib-2356926",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Over 4,189 Anganwadi-cum-Creches Operational Across 23 States/UTs under Palna Scheme, Benefitting 63,877 Children",
+      "hi": "Over 4,189 Anganwadi-cum-Creches Operational Across 23 States/UTs under Palna Scheme, Benefitting 63,877 Children"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356926",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356926"
+    }
+  },
+  {
+    "id": "pib-2356925",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares an article on tribal empowerment and development",
+      "hi": "Prime Minister shares an article on tribal empowerment and development"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356925",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356925"
+    }
+  },
+  {
+    "id": "pib-2356924",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Over 16.97 Lakh Women Assisted Through 1,002 Operational One Stop Centres across India Since 2015",
+      "hi": "Over 16.97 Lakh Women Assisted Through 1,002 Operational One Stop Centres across India Since 2015"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356924",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356924"
+    }
+  },
+  {
+    "id": "pib-2356923",
+    "date": "2026-12-30",
+    "category": "Reports & Indices",
+    "title": {
+      "en": "Global Gender Gap Index Flawed, Excludes Grassroots Representation in Panchayati Raj and Informal Work; PLFS 2025 Shows Female LFPR Rose from 33.9% to 40.0%",
+      "hi": "Global Gender Gap Index Flawed, Excludes Grassroots Representation in Panchayati Raj and Informal Work; PLFS 2025 Shows Female LFPR Rose from 33.9% to 40.0%"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356923",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356923"
+    }
+  },
+  {
+    "id": "pib-2356921",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Ministry of Women and Child Development Strengthens Legal Framework for Transparent and Safe Adoption under JJ Act, 2015",
+      "hi": "Ministry of Women and Child Development Strengthens Legal Framework for Transparent and Safe Adoption under JJ Act, 2015"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356921",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356921"
+    }
+  },
+  {
+    "id": "pib-2356920",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Four Sakhi Niwas Functional in Jammu & Kashmir under Mission Shakti; ₹12.00 Lakh Sanctioned for FY 2026-27",
+      "hi": "Four Sakhi Niwas Functional in Jammu & Kashmir under Mission Shakti; ₹12.00 Lakh Sanctioned for FY 2026-27"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356920",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356920"
+    }
+  },
+  {
+    "id": "pib-2356904",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Government extends deadline for submission of fresh applications under PLI Scheme for Textiles till 28th February, 2027",
+      "hi": "Government extends deadline for submission of fresh applications under PLI Scheme for Textiles till 28th February, 2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356904",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356904"
+    }
+  },
+  {
+    "id": "pib-2356903",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "अठारहवीं लोक सभा का नौवां सत्र संपन्न; सदन की कार्य उत्पादकता 141 प्रतिशत से अधिक रही : लोक सभा अध्यक्ष",
+      "hi": "अठारहवीं लोक सभा का नौवां सत्र संपन्न; सदन की कार्य उत्पादकता 141 प्रतिशत से अधिक रही : लोक सभा अध्यक्ष"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356903",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356903"
+    }
+  },
+  {
+    "id": "pib-2356900",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "NINTH SESSION OF EIGHTEENTH LOK SABHA CONCLUDES; PRODUCTIVITY EXCEEDS 141 PER CENT: LOK SABHA SPEAKER",
+      "hi": "NINTH SESSION OF EIGHTEENTH LOK SABHA CONCLUDES; PRODUCTIVITY EXCEEDS 141 PER CENT: LOK SABHA SPEAKER"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356900",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356900"
+    }
+  },
+  {
+    "id": "pib-2356895",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares sanskrit subhashitam highlighting the Power of Unity and Collective Effort",
+      "hi": "Prime Minister shares sanskrit subhashitam highlighting the Power of Unity and Collective Effort"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356895",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356895"
+    }
+  },
+  {
+    "id": "pib-2356888",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "श्रम संवाद-उत्तर प्रदेश के आगरा और प्रयागराज में श्रम संहिताओं पर जिला स्तरीय क्षमता निर्माण एवं जागरूकता कार्यक्रम 29 दिसंबर को आयोजित किया गया",
+      "hi": "श्रम संवाद-उत्तर प्रदेश के आगरा और प्रयागराज में श्रम संहिताओं पर जिला स्तरीय क्षमता निर्माण एवं जागरूकता कार्यक्रम 29 दिसंबर को आयोजित किया गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356888",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356888"
+    }
+  },
+  {
+    "id": "pib-2356884",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "जनजातीय समुदायों में गरीबी उन्मूलन को बढ़ावा",
+      "hi": "जनजातीय समुदायों में गरीबी उन्मूलन को बढ़ावा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356884",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356884"
+    }
+  },
+  {
+    "id": "pib-2356883",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Advancing Poverty Reduction among Tribal Communities",
+      "hi": "Advancing Poverty Reduction among Tribal Communities"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356883",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356883"
+    }
+  },
+  {
+    "id": "pib-2356881",
+    "date": "2026-12-30",
+    "category": "Education & Science",
+    "title": {
+      "en": "NMC Proposes Raising Medical Faculty Age Limit to 75 Years to Support Expansion and Quality of Medical Education",
+      "hi": "NMC Proposes Raising Medical Faculty Age Limit to 75 Years to Support Expansion and Quality of Medical Education"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356881",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356881"
+    }
+  },
+  {
+    "id": "pib-2356876",
+    "date": "2026-12-30",
+    "category": "Education & Science",
+    "title": {
+      "en": "कीटनाशक निर्माण प्रौद्योगिकी संस्थान ने कीटनाशकों के सुरक्षित और उचित उपयोग को बढ़ावा देने के लिए पलवल में किसान जागरूकता कार्यक्रम आयोजित किया",
+      "hi": "कीटनाशक निर्माण प्रौद्योगिकी संस्थान ने कीटनाशकों के सुरक्षित और उचित उपयोग को बढ़ावा देने के लिए पलवल में किसान जागरूकता कार्यक्रम आयोजित किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356876",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356876"
+    }
+  },
+  {
+    "id": "pib-2356866",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "KVIC records over ₹32,505 Crore in Khadi Sales between 2021-22 to 2025-26; Supports over 5 lakh artisans under Khadi Vikas Yojana",
+      "hi": "KVIC records over ₹32,505 Crore in Khadi Sales between 2021-22 to 2025-26; Supports over 5 lakh artisans under Khadi Vikas Yojana"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356866",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356866"
+    }
+  },
+  {
+    "id": "pib-2356864",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "MY Bharat mobilises over 60,000 participants across 30 States/UTs during Week 15 of 'Nasha Mukt Yuva for Viksit Bharat' campaign",
+      "hi": "MY Bharat mobilises over 60,000 participants across 30 States/UTs during Week 15 of 'Nasha Mukt Yuva for Viksit Bharat' campaign"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356864",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356864"
+    }
+  },
+  {
+    "id": "pib-2356863",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Shram Samvad – District-Level Capacity-Building and Awareness Programmes on Labour Codes Held at Agra and Prayagraj, Uttar Pradesh on 29 December",
+      "hi": "Shram Samvad – District-Level Capacity-Building and Awareness Programmes on Labour Codes Held at Agra and Prayagraj, Uttar Pradesh on 29 December"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356863",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356863"
+    }
+  },
+  {
     "id": "pib-2356855",
     "date": "2026-12-30",
     "category": "National",
@@ -106,6 +678,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-ede7ae37463475d9f8467174",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Bangladesh launches nationwide security operation amid widespread violence",
+      "hi": "Bangladesh launches nationwide security operation amid widespread violence"
+    },
+    "summary": {
+      "en": "Official source excerpt: Bangladesh has launched a nationwide joint security operation following protests and widespread violence triggered by former Prime Minister Sheikh Hasina’s unsuccessful attempt to return to…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bangladesh-launches-nationwide-security-operation-amid-widespread-violence/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bangladesh-launches-nationwide-security-operation-amid-widespread-violence/"
+    }
+  },
+  {
     "id": "air-en-e813ab18ff8f8bbd4af38425",
     "date": "2026-12-30",
     "category": "National",
@@ -132,6 +730,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-cee37fbfc12e276fd8c09f05",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "4G connectivity reaches 99% of villages across India: Communications Minister",
+      "hi": "4G connectivity reaches 99% of villages across India: Communications Minister"
+    },
+    "summary": {
+      "en": "Official source excerpt: Minister for Communications Jyotiraditya Scindia said that 4G connectivity has reached 99 per cent of villages across the country, while the number of 5G subscribers…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/4g-connectivity-reaches-99-of-villages-across-india-communications-minister/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/4g-connectivity-reaches-99-of-villages-across-india-communications-minister/"
+    }
+  },
+  {
+    "id": "air-en-caffa460f55e3426a80dbe78",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Khadi sales cross ₹32,000 crore in five years: KVIC",
+      "hi": "Khadi sales cross ₹32,000 crore in five years: KVIC"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/khadi-sales-cross-%e2%82%b932000-crore-in-five-years-kvic/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/khadi-sales-cross-%e2%82%b932000-crore-in-five-years-kvic/"
+    }
+  },
+  {
     "id": "air-en-b5e8685db0afaff0b27c97d9",
     "date": "2026-12-30",
     "category": "National",
@@ -155,6 +805,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/south-africa-defeat-india-by-29-runs-to-level-t20i-series-1-1-teams-to-clash-in-series-deciding-third-t20i-today/"
+    }
+  },
+  {
+    "id": "air-en-ae1a1e1f1e47636b8ccb1221",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Government sets 2029 target to make India drug-free: MoS Home",
+      "hi": "Government sets 2029 target to make India drug-free: MoS Home"
+    },
+    "summary": {
+      "en": "Official source excerpt: Minister of State for Home Nityanand Rai has said that the Modi Government is committed to creating a drug-free India and follows a zero-tolerance policy…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/government-sets-2029-target-to-make-india-drug-free-mos-home/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/government-sets-2029-target-to-make-india-drug-free-mos-home/"
     }
   },
   {
@@ -233,6 +909,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/indian-grandmaster-praggnanandhaa-defeats-world-no-1-carlsen-at-world-blitz-championship/"
+    }
+  },
+  {
+    "id": "air-en-7a6b7380599cf75f55c74ff3",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Rajasthan Assembly Speaker meets Sri Lankan Deputy Speaker in Colombo, discusses stronger parliamentary ties",
+      "hi": "Rajasthan Assembly Speaker meets Sri Lankan Deputy Speaker in Colombo, discusses stronger parliamentary ties"
+    },
+    "summary": {
+      "en": "Official source excerpt: India and Sri Lanka have discussed ways to strengthen parliamentary cooperation during a meeting between the Speaker of the Rajasthan Legislative Assembly and the Deputy…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/rajasthan-assembly-speaker-meets-sri-lankan-deputy-speaker-in-colombo-discusses-stronger-parliamentary-ties/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/rajasthan-assembly-speaker-meets-sri-lankan-deputy-speaker-in-colombo-discusses-stronger-parliamentary-ties/"
+    }
+  },
+  {
+    "id": "air-en-41d191827c10f4ae37955205",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Bangladesh: Two Awami League-supporting lawyers and a retired army officer arrested; party shutdown disrupts traffic for second day",
+      "hi": "Bangladesh: Two Awami League-supporting lawyers and a retired army officer arrested; party shutdown disrupts traffic for second day"
+    },
+    "summary": {
+      "en": "Official source excerpt: Security forces have intensified operations and legal action amid continuing political tensions following former Prime Minister Sheikh Hasina’s unsuccessful attempt to return to Bangladesh.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/two-awami-league-supporting-lawyers-and-a-retired-army-officer-arrested-party-shutdown-disrupts-traffic-for-second-day/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/two-awami-league-supporting-lawyers-and-a-retired-army-officer-arrested-party-shutdown-disrupts-traffic-for-second-day/"
     }
   },
   {
@@ -649,6 +1377,188 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64282"
+    }
+  },
+  {
+    "id": "pib-2356917",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "जलवाहक योजना और अंतर्देशीय जलमार्गों से माल ढुलाई को बढ़ावा देना",
+      "hi": "जलवाहक योजना और अंतर्देशीय जलमार्गों से माल ढुलाई को बढ़ावा देना"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356917",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356917"
+    }
+  },
+  {
+    "id": "pib-2356915",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "पिछले पाँच वित्त वर्षों के दौरान राष्ट्रीय फैलोशिप योजनाओं के अंतर्गत अनुसूचित जाति और अन्य पिछड़ा वर्ग के विद्यार्थियों के लिए 1,334.60 करोड़ रुपये जारी और उपयोग किए गए",
+      "hi": "पिछले पाँच वित्त वर्षों के दौरान राष्ट्रीय फैलोशिप योजनाओं के अंतर्गत अनुसूचित जाति और अन्य पिछड़ा वर्ग के विद्यार्थियों के लिए 1,334.60 करोड़ रुपये जारी और उपयोग किए गए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356915",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356915"
+    }
+  },
+  {
+    "id": "pib-2356912",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "एएमआर को मजबूत करने के लिए किए गए उपाय",
+      "hi": "एएमआर को मजबूत करने के लिए किए गए उपाय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356912",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356912"
+    }
+  },
+  {
+    "id": "pib-2356910",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "गरीब और मध्यम-वर्ग परिवारों के लिए किफायती और आधुनिक रेल यात्रा प्रदान करना भारतीय रेल की सर्वोच्च प्राथमिकता है: श्री अश्विनी वैष्णव",
+      "hi": "गरीब और मध्यम-वर्ग परिवारों के लिए किफायती और आधुनिक रेल यात्रा प्रदान करना भारतीय रेल की सर्वोच्च प्राथमिकता है: श्री अश्विनी वैष्णव"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356910",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356910"
+    }
+  },
+  {
+    "id": "pib-2356906",
+    "date": "2026-12-29",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Atal Innovation Mission celebrates Guinness World Records recognition",
+      "hi": "Atal Innovation Mission celebrates Guinness World Records recognition"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356906",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356906"
+    }
+  },
+  {
+    "id": "pib-2356870",
+    "date": "2026-12-29",
+    "category": "Education & Science",
+    "title": {
+      "en": "हमें ऐसा शिक्षण वातावरण तैयार करना चाहिए, जो जिज्ञासा और स्वतंत्र चिंतन को प्रोत्साहित करे : केंद्रीय शिक्षा मंत्री",
+      "hi": "हमें ऐसा शिक्षण वातावरण तैयार करना चाहिए, जो जिज्ञासा और स्वतंत्र चिंतन को प्रोत्साहित करे : केंद्रीय शिक्षा मंत्री"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356870",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356870"
+    }
+  },
+  {
+    "id": "pib-2356865",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "भारतीय तटरक्षक बल के पोत ‘पराक्रम’ एवं ‘प्रशस्त’ का मुंबई स्थित एमडीएल में जलावतरण किया गया, जिससे स्वदेशी समुद्री क्षमताओं को और मजबूती मिलेगी",
+      "hi": "भारतीय तटरक्षक बल के पोत ‘पराक्रम’ एवं ‘प्रशस्त’ का मुंबई स्थित एमडीएल में जलावतरण किया गया, जिससे स्वदेशी समुद्री क्षमताओं को और मजबूती मिलेगी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356865",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356865"
     }
   },
   {
