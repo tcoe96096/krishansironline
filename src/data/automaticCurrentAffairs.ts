@@ -80,6 +80,500 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-328584bbaf18cf0c08ca1d91",
+    "date": "2026-12-30",
+    "category": "Economy",
+    "title": {
+      "en": "Treasury Bills: Full Auction Result",
+      "hi": "Treasury Bills: Full Auction Result"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore) Auction Results 91-Day 182-Day 364-Day I.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64287",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64287"
+    }
+  },
+  {
+    "id": "pib-2356987",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "केवीआईसी ने वर्ष 2021-22 से 2025-26 के दौरान खादी की बिक्री से 32,505 करोड़ रुपये से अधिक का कारोबार किया; खादी विकास योजना के तहत 5 लाख से अधिक कारीगरों को मिला आजीविका संबंधी सहयोग",
+      "hi": "केवीआईसी ने वर्ष 2021-22 से 2025-26 के दौरान खादी की बिक्री से 32,505 करोड़ रुपये से अधिक का कारोबार किया; खादी विकास योजना के तहत 5 लाख से अधिक कारीगरों को मिला आजीविका संबंधी सहयोग"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356987",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356987"
+    }
+  },
+  {
+    "id": "pib-2356986",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "MoSPI invites Comments and Suggestions on concordance between ITC(HS) 2022 and NPCMS 2011",
+      "hi": "MoSPI invites Comments and Suggestions on concordance between ITC(HS) 2022 and NPCMS 2011"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356986",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356986"
+    }
+  },
+  {
+    "id": "pib-2356984",
+    "date": "2026-12-30",
+    "category": "Education & Science",
+    "title": {
+      "en": "Year-End Review for 2026 - Department of School Education & Literacy, Union Ministry of Education",
+      "hi": "Year-End Review for 2026 - Department of School Education & Literacy, Union Ministry of Education"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356984",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356984"
+    }
+  },
+  {
+    "id": "pib-2356983",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "TEXT OF THE VALEDICTORY REMARKS MADE BY THE HON’BLE CHAIRMAN, RAJYA SABHA AT THE CONCLUSION OF THE 272ND SESSION OF RAJYA SABHA",
+      "hi": "TEXT OF THE VALEDICTORY REMARKS MADE BY THE HON’BLE CHAIRMAN, RAJYA SABHA AT THE CONCLUSION OF THE 272ND SESSION OF RAJYA SABHA"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356983",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356983"
+    }
+  },
+  {
+    "id": "pib-2356980",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Pradhan Mantri Janjatiya Vikas Mission and value addition of minor forest produce",
+      "hi": "Pradhan Mantri Janjatiya Vikas Mission and value addition of minor forest produce"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356980",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356980"
+    }
+  },
+  {
+    "id": "pib-2356979",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Functioning of NCST",
+      "hi": "Functioning of NCST"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356979",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356979"
+    }
+  },
+  {
+    "id": "pib-2356978",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Progress of PM-JANMAN and DAJGUA in West Bengal",
+      "hi": "Progress of PM-JANMAN and DAJGUA in West Bengal"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356978",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356978"
+    }
+  },
+  {
+    "id": "pib-2356977",
+    "date": "2026-12-30",
+    "category": "Environment",
+    "title": {
+      "en": "Gram Sabha consent and forest diversion",
+      "hi": "Gram Sabha consent and forest diversion"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356977",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356977"
+    }
+  },
+  {
+    "id": "pib-2356976",
+    "date": "2026-12-30",
+    "category": "Environment",
+    "title": {
+      "en": "Operationalisation of National Forest Rights Act Digital Platform",
+      "hi": "Operationalisation of National Forest Rights Act Digital Platform"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356976",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356976"
+    }
+  },
+  {
+    "id": "pib-2356975",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "ISSUANCE OF CASTE CERTIFICATES TO THE GOND COMMUNITY IN UTTAR PRADESH",
+      "hi": "ISSUANCE OF CASTE CERTIFICATES TO THE GOND COMMUNITY IN UTTAR PRADESH"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356975",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356975"
+    }
+  },
+  {
+    "id": "pib-2356974",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "National FRA digital platform",
+      "hi": "National FRA digital platform"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356974",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356974"
+    }
+  },
+  {
+    "id": "pib-2356973",
+    "date": "2026-12-30",
+    "category": "Environment",
+    "title": {
+      "en": "Implementation of the Forest Rights Act and recognition of community forest resource rights",
+      "hi": "Implementation of the Forest Rights Act and recognition of community forest resource rights"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356973",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356973"
+    }
+  },
+  {
+    "id": "pib-2356970",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Progress under PM-JANMAN in Andhra Pradesh",
+      "hi": "Progress under PM-JANMAN in Andhra Pradesh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356970",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356970"
+    }
+  },
+  {
+    "id": "pib-2356968",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "BIS Introduces IS 20328:2026 to Strengthen Farm-to-Fork Traceability in Milk and Milk Products",
+      "hi": "BIS Introduces IS 20328:2026 to Strengthen Farm-to-Fork Traceability in Milk and Milk Products"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356968",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356968"
+    }
+  },
+  {
+    "id": "pib-2356967",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "EKLAVYA MODEL RESIDENTIAL SCHOOLS IN ANDHRA PRADESH",
+      "hi": "EKLAVYA MODEL RESIDENTIAL SCHOOLS IN ANDHRA PRADESH"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356967",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356967"
+    }
+  },
+  {
+    "id": "pib-2356965",
+    "date": "2026-12-30",
+    "category": "Education & Science",
+    "title": {
+      "en": "RESEARCH AND STATISTICS SECTION RECRUITMENT RESULTS",
+      "hi": "RESEARCH AND STATISTICS SECTION RECRUITMENT RESULTS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356965",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356965"
+    }
+  },
+  {
+    "id": "pib-2356963",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Development of Kachargadh tribal pilgrimage site in Gondia district",
+      "hi": "Development of Kachargadh tribal pilgrimage site in Gondia district"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356963",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356963"
+    }
+  },
+  {
+    "id": "pib-2356959",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister condoles the demise of eminent Gujarati writer and thinker Shri Gunvantbhai Shah",
+      "hi": "Prime Minister condoles the demise of eminent Gujarati writer and thinker Shri Gunvantbhai Shah"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356959",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356959"
+    }
+  },
+  {
     "id": "pib-2356957",
     "date": "2026-12-30",
     "category": "Reports & Indices",
@@ -1121,6 +1615,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356852"
+    }
+  },
+  {
+    "id": "gallery-95b8ccb01b97b716155e1c56",
+    "date": "2026-12-30",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "The Union Minister of Minority Affairs and Parliamentary Affairs, Shri Kiren Rijiju, along with the Minister of State (Independent Charge) for Law & Justice and Parliamentary Affairs, Shri Arjun Ram Meghwal, briefs the media after the conclusion of the Winter Session of Parliament, in New Delhi on December 30, 2026.",
+      "hi": "The Union Minister of Minority Affairs and Parliamentary Affairs, Shri Kiren Rijiju, along with the Minister of State (Independent Charge) for Law & Justice and Parliamentary Affairs, Shri Arjun Ram Meghwal, briefs the media after the conclusion of the Winter Session of Parliament, in New Delhi on December 30, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261230224169.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261230224169.JPG"
+    }
+  },
+  {
+    "id": "gallery-64f912d3ae0ec44d7996d16a",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister for Agriculture & Farmers Welfare and Rural Development, Shri Shivraj Singh Chouhan addressing the media on the achievements of the Ministry of Agriculture & Farmers’ Welfare, in New Delhi on December 30, 2026.",
+      "hi": "The Union Minister for Agriculture & Farmers Welfare and Rural Development, Shri Shivraj Singh Chouhan addressing the media on the achievements of the Ministry of Agriculture & Farmers’ Welfare, in New Delhi on December 30, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261230224163.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261230224163.JPG"
     }
   },
   {
