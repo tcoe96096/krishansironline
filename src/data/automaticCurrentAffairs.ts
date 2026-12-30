@@ -132,6 +132,188 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2357497",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "CCI approves the acquisition of a certain interest in SageOne Investment Managers LLP by ASK Investment Managers Limited and acquisition of a certain interest by Mr. Samit Vartak in ASK IM",
+      "hi": "CCI approves the acquisition of a certain interest in SageOne Investment Managers LLP by ASK Investment Managers Limited and acquisition of a certain interest by Mr. Samit Vartak in ASK IM"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357497",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357497"
+    }
+  },
+  {
+    "id": "pib-2357496",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "CCI approves the proposed acquisition of shareholding held by Lightrock Growth Fund I S.A., SICAV-RAIF in Akna Medical Pvt. Ltd. by API Holdings Ltd. and related transactions",
+      "hi": "CCI approves the proposed acquisition of shareholding held by Lightrock Growth Fund I S.A., SICAV-RAIF in Akna Medical Pvt. Ltd. by API Holdings Ltd. and related transactions"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357496",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357496"
+    }
+  },
+  {
+    "id": "pib-2357494",
+    "date": "2026-12-30",
+    "category": "Economy",
+    "title": {
+      "en": "CCI approves the proposed amalgamation of STPL Trading and Services Pvt. Ltd., Home Credit India Finance Pvt. Ltd., TVS Housing Finance Pvt. Ltd. and TVS Credit Services Ltd.",
+      "hi": "CCI approves the proposed amalgamation of STPL Trading and Services Pvt. Ltd., Home Credit India Finance Pvt. Ltd., TVS Housing Finance Pvt. Ltd. and TVS Credit Services Ltd."
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357494",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357494"
+    }
+  },
+  {
+    "id": "pib-2357475",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "संसदीय प्रश्न: पीएम विद्यालक्ष्मी योजना के तहत शैक्षिक ऋण का वितरण",
+      "hi": "संसदीय प्रश्न: पीएम विद्यालक्ष्मी योजना के तहत शैक्षिक ऋण का वितरण"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357475",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357475"
+    }
+  },
+  {
+    "id": "pib-2357472",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "राज्य सभा के 272वें सत्र के समापन पर माननीय सभापति, राज्य सभा द्वारा दिए गए समापन वक्तव्य का पाठ",
+      "hi": "राज्य सभा के 272वें सत्र के समापन पर माननीय सभापति, राज्य सभा द्वारा दिए गए समापन वक्तव्य का पाठ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357472",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357472"
+    }
+  },
+  {
+    "id": "pib-2357471",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "पुडुचेरी में भीख मांगने वाले लोगों के पुनर्वास के लिए स्माइल-भिक्षावृत्ति उप-योजना के तहत 90.65 लाख रुपए मंजूर और जारी किए गए",
+      "hi": "पुडुचेरी में भीख मांगने वाले लोगों के पुनर्वास के लिए स्माइल-भिक्षावृत्ति उप-योजना के तहत 90.65 लाख रुपए मंजूर और जारी किए गए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357471",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357471"
+    }
+  },
+  {
+    "id": "pib-2357464",
+    "date": "2026-12-30",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "संसदीय प्रश्न : राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति के अंतर्गत निधियों का उपयोग",
+      "hi": "संसदीय प्रश्न : राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति के अंतर्गत निधियों का उपयोग"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357464",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357464"
+    }
+  },
+  {
     "id": "pib-2357461",
     "date": "2026-12-30",
     "category": "National",
@@ -6562,6 +6744,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-a22cfa28447937fa4c893a83",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Rajasthan Cabinet approves Social Security Code, other measures",
+      "hi": "Rajasthan Cabinet approves Social Security Code, other measures"
+    },
+    "summary": {
+      "en": "Official source excerpt: Rajasthan state cabinet today approved the Social Security Code, along with several other important decisions.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/rajasthan-cabinet-approves-social-security-code-other-measures/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/rajasthan-cabinet-approves-social-security-code-other-measures/"
+    }
+  },
+  {
     "id": "air-en-9ec1c5529633f250eb8ff7f5",
     "date": "2026-12-30",
     "category": "Constitution & Polity",
@@ -6611,6 +6819,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/government-introduces-new-standard-to-strengthen-traceability-of-milk-and-milk-products-from-farm-to-consumer/"
+    }
+  },
+  {
+    "id": "air-en-895f4faf6a6f9d8198d3ce07",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Five killed, 14 injured as oil tanker crashes into factory quarters in Pakistan",
+      "hi": "Five killed, 14 injured as oil tanker crashes into factory quarters in Pakistan"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Pakistan, at least five workers were killed and 14 others injured after an oil tanker crashed into residential quarters at a factory in Sheikhupura…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/five-killed-14-injured-as-oil-tanker-crashes-into-factory-quarters-in-pakistan/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/five-killed-14-injured-as-oil-tanker-crashes-into-factory-quarters-in-pakistan/"
     }
   },
   {
