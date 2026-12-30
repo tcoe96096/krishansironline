@@ -28,6 +28,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-881a168f1d6528ed490cda0c",
+    "date": "2026-12-30",
+    "category": "Economy",
+    "title": {
+      "en": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off",
+      "hi": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off"
+    },
+    "summary": {
+      "en": "Official source excerpt: Total Face Value Notified ₹8,000 Crore ₹8,000 Crore ₹7,000 Crore II.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64286",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64286"
+    }
+  },
+  {
     "id": "rbi-en-74da06fc1b2945fdcc01890f",
     "date": "2026-12-30",
     "category": "Economy",
@@ -51,6 +77,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285"
+    }
+  },
+  {
+    "id": "pib-2356936",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister highlights extensive Parliamentary discussion on tribal welfare and inclusive development towards Viksit Bharat",
+      "hi": "Prime Minister highlights extensive Parliamentary discussion on tribal welfare and inclusive development towards Viksit Bharat"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356936",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356936"
     }
   },
   {
@@ -734,6 +786,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-e301fd7257c9c5736d2d2ee7",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "India, South Africa face off in third women’s T20I series decider this evening",
+      "hi": "India, South Africa face off in third women’s T20I series decider this evening"
+    },
+    "summary": {
+      "en": "Official source excerpt: In women’s cricket, the second T20 International between India and South Africa will be played in Potchefstroom today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-south-africa-face-off-in-third-womens-t20i-series-decider-this-evening/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-south-africa-face-off-in-third-womens-t20i-series-decider-this-evening/"
+    }
+  },
+  {
+    "id": "air-en-d7ea7341a14943c8e56b26c0",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "4G connectivity reaches 99% of villages; 5G subscribers touch 50 crore: Communications Minister",
+      "hi": "4G connectivity reaches 99% of villages; 5G subscribers touch 50 crore: Communications Minister"
+    },
+    "summary": {
+      "en": "Official source excerpt: Minister for Communications Jyotiraditya Scindia said that 4G connectivity has reached 99 per cent of villages across the country, while the number of 5G subscribers…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/4g-connectivity-reaches-99-of-villages-5g-subscribers-touch-50-crore-communications-minister/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/4g-connectivity-reaches-99-of-villages-5g-subscribers-touch-50-crore-communications-minister/"
+    }
+  },
+  {
     "id": "air-en-cee37fbfc12e276fd8c09f05",
     "date": "2026-12-30",
     "category": "National",
@@ -861,6 +965,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-hails-parliaments-discussions-on-tribal-welfare-and-development/"
+    }
+  },
+  {
+    "id": "air-en-a5e262df73c326e99319bb94",
+    "date": "2026-12-30",
+    "category": "Haryana State",
+    "title": {
+      "en": "IMD issues orange alert for very dense fog over Delhi, Haryana, Punjab and adjoining areas",
+      "hi": "IMD issues orange alert for very dense fog over Delhi, Haryana, Punjab and adjoining areas"
+    },
+    "summary": {
+      "en": "Official source excerpt: The India Meteorological Department (IMD) has issued an orange alert for very dense fog over Bihar, East Uttar Pradesh, Haryana, Chandigarh, Delhi and Punjab today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-issues-orange-alert-for-very-dense-fog-over-delhi-haryana-punjab-and-adjoining-areas/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-issues-orange-alert-for-very-dense-fog-over-delhi-haryana-punjab-and-adjoining-areas/"
     }
   },
   {
@@ -1017,6 +1147,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/climate-risks-weaken-financial-efficiency-of-microfinance-institutions-study/"
+    }
+  },
+  {
+    "id": "air-en-33838a354997c60adb6f57ef",
+    "date": "2026-12-30",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Both Houses of Parliament adjourned sine die, Winter Session concludes",
+      "hi": "Both Houses of Parliament adjourned sine die, Winter Session concludes"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Lok Sabha has been adjourned sine die, bringing the Winter Session of Parliament, which began on the 21st of this month, to a close.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/both-houses-of-parliament-adjourned-sine-die-winter-session-concludes/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/both-houses-of-parliament-adjourned-sine-die-winter-session-concludes/"
     }
   },
   {
