@@ -2,6 +2,344 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-b2cf473362e14ebdbc4fef14",
+    "date": "2026-12-30",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 29, 2026",
+      "hi": "Money Market Operations as on December 29, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64284",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64284"
+    }
+  },
+  {
+    "id": "rbi-en-74da06fc1b2945fdcc01890f",
+    "date": "2026-12-30",
+    "category": "Economy",
+    "title": {
+      "en": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
+      "hi": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Tenor 14-day Notified Amount (in ₹ crore) 1,50,000 Total amount of bids received (in ₹ crore) 84,625 Amount allotted (in ₹ crore) 84,625 Cut off…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285"
+    }
+  },
+  {
+    "id": "pib-2356855",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "IPFT Organises Farmer Awareness Programme in Palwal to Promote Safe and Judicious Use of Pesticides",
+      "hi": "IPFT Organises Farmer Awareness Programme in Palwal to Promote Safe and Judicious Use of Pesticides"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356855",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356855"
+    }
+  },
+  {
+    "id": "pib-2356852",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "The Railways (Amendment) Bill, 2026: Enabling Rail Infrastructure and Strengthening Passenger Security",
+      "hi": "The Railways (Amendment) Bill, 2026: Enabling Rail Infrastructure and Strengthening Passenger Security"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356852",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356852"
+    }
+  },
+  {
+    "id": "air-en-e813ab18ff8f8bbd4af38425",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Former Bangladesh PM Sheikh Hasina wanted to return home but was not allowed: MEA",
+      "hi": "Former Bangladesh PM Sheikh Hasina wanted to return home but was not allowed: MEA"
+    },
+    "summary": {
+      "en": "Official source excerpt: India has said that former Bangladesh Prime Minister Sheikh Hasina wanted to return home voluntarily, but her attempt was stalled.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/former-bangladesh-pm-sheikh-hasina-wanted-to-return-home-but-was-not-allowed-mea/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/former-bangladesh-pm-sheikh-hasina-wanted-to-return-home-but-was-not-allowed-mea/"
+    }
+  },
+  {
+    "id": "air-en-b5e8685db0afaff0b27c97d9",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "South Africa defeat India by 29 runs to level T20I series 1-1; teams to clash in series-deciding third T20I today",
+      "hi": "South Africa defeat India by 29 runs to level T20I series 1-1; teams to clash in series-deciding third T20I today"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Women’s Cricket, hosts South Africa defeated India by 29 runs in the second T20 International at Senwes Park, Potchefstroom, last night, to level the…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/south-africa-defeat-india-by-29-runs-to-level-t20i-series-1-1-teams-to-clash-in-series-deciding-third-t20i-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/south-africa-defeat-india-by-29-runs-to-level-t20i-series-1-1-teams-to-clash-in-series-deciding-third-t20i-today/"
+    }
+  },
+  {
+    "id": "air-en-ad10ffbca54e20a73affa445",
+    "date": "2026-12-30",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "PM Modi hails Parliament’s discussions on tribal welfare and development",
+      "hi": "PM Modi hails Parliament’s discussions on tribal welfare and development"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi said that both Houses of Parliament have witnessed extensive and vibrant discussions over the past few days on ensuring dignity, opportunities…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-hails-parliaments-discussions-on-tribal-welfare-and-development/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-hails-parliaments-discussions-on-tribal-welfare-and-development/"
+    }
+  },
+  {
+    "id": "air-en-809e8383ee680785c331f8e2",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "DRDO successfully tests advanced Pinaka long-range guided rocket",
+      "hi": "DRDO successfully tests advanced Pinaka long-range guided rocket"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Defence Research and Development Organisation (DRDO) has successfully flight-tested an advanced version of the Pinaka Long Range Guided Rocket (LRGR) for its maximum intended…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/drdo-successfully-tests-advanced-pinaka-long-range-guided-rocket/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/drdo-successfully-tests-advanced-pinaka-long-range-guided-rocket/"
+    }
+  },
+  {
+    "id": "air-en-7f398a92a268204e4ee4ebde",
+    "date": "2026-12-30",
+    "category": "Sports",
+    "title": {
+      "en": "Indian Grandmaster Praggnanandhaa defeats world No. 1 Carlsen at World Blitz Championship",
+      "hi": "Indian Grandmaster Praggnanandhaa defeats world No. 1 Carlsen at World Blitz Championship"
+    },
+    "summary": {
+      "en": "Official source excerpt: 1 Magnus Carlsen in the seventh round of the World Blitz Championship 2026 in Istanbul yesterday, registering a significant victory in the 19-round tournament.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-grandmaster-praggnanandhaa-defeats-world-no-1-carlsen-at-world-blitz-championship/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-grandmaster-praggnanandhaa-defeats-world-no-1-carlsen-at-world-blitz-championship/"
+    }
+  },
+  {
+    "id": "air-en-3e8244f6023cccdbb0fdda76",
+    "date": "2026-12-30",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "Parliament passes Railways (Amendment) Bill, 2026",
+      "hi": "Parliament passes Railways (Amendment) Bill, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Parliament has passed the Railways (Amendment) Bill, 2026, with the Lok Sabha approving it last night.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/parliament-passes-railways-amendment-bill-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/parliament-passes-railways-amendment-bill-2026/"
+    }
+  },
+  {
+    "id": "air-en-33a77ef107221f39ad42c54d",
+    "date": "2026-12-30",
+    "category": "Environment",
+    "title": {
+      "en": "Climate risks weaken financial efficiency of microfinance institutions: Study",
+      "hi": "Climate risks weaken financial efficiency of microfinance institutions: Study"
+    },
+    "summary": {
+      "en": "Official source excerpt: Climate change is putting increasing pressure on microfinance institutions in developing countries, affecting their ability to support vulnerable communities facing extreme weather events.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/climate-risks-weaken-financial-efficiency-of-microfinance-institutions-study/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/climate-risks-weaken-financial-efficiency-of-microfinance-institutions-study/"
+    }
+  },
+  {
+    "id": "air-en-0804fdd424c9da645649b709",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Top tech executives to testify before US House panel on AI regulations",
+      "hi": "Top tech executives to testify before US House panel on AI regulations"
+    },
+    "summary": {
+      "en": "Official source excerpt: Five leading technology executives, including Google Chief Executive Sundar Pichai, Elon Musk and OpenAI Chief Executive Sam Altman, will appear before a US House panel…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/top-tech-executives-to-testify-before-us-house-panel-on-ai-regulations/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/top-tech-executives-to-testify-before-us-house-panel-on-ai-regulations/"
+    }
+  },
+  {
+    "id": "air-en-06278905ed59cf49b0717f87",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "Fresh Western Disturbance to bring rain and snowfall over Himalayan region from January 2-4",
+      "hi": "Fresh Western Disturbance to bring rain and snowfall over Himalayan region from January 2-4"
+    },
+    "summary": {
+      "en": "Official source excerpt: A fresh Western Disturbance is likely to affect the Western Himalayan Region and adjoining plains between 2nd and 4th January 2027, bringing another spell of…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/fresh-western-disturbance-to-bring-rain-and-snowfall-over-himalayan-region-from-january-2-4/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/fresh-western-disturbance-to-bring-rain-and-snowfall-over-himalayan-region-from-january-2-4/"
+    }
+  },
+  {
     "id": "rbi-en-d71456446559f8a4c30cd5cd",
     "date": "2026-12-29",
     "category": "Economy",
@@ -311,6 +649,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64282"
+    }
+  },
+  {
+    "id": "pib-2356860",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "रक्षा अनुसंधान एवं विकास संगठन ने पिनाका लॉन्ग रेंज गाइडेड रॉकेट के उन्नत संस्करण का सफलतापूर्वक उड़ान परीक्षण किया",
+      "hi": "रक्षा अनुसंधान एवं विकास संगठन ने पिनाका लॉन्ग रेंज गाइडेड रॉकेट के उन्नत संस्करण का सफलतापूर्वक उड़ान परीक्षण किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356860",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356860"
+    }
+  },
+  {
+    "id": "pib-2356859",
+    "date": "2026-12-29",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "विधानसभाओं के आम चुनाव 2027: भारत निर्वाचन आयोग (ईसीआई) ने पंजाब में आगामी विधानसभा चुनावों की तैयारियों की समीक्षा की",
+      "hi": "विधानसभाओं के आम चुनाव 2027: भारत निर्वाचन आयोग (ईसीआई) ने पंजाब में आगामी विधानसभा चुनावों की तैयारियों की समीक्षा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356859",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356859"
+    }
+  },
+  {
+    "id": "pib-2356845",
+    "date": "2026-12-29",
+    "category": "National",
+    "title": {
+      "en": "During Question Hour in the Lok Sabha, Union Minister Shri Shivraj Singh Chouhan strongly defended the farmer-friendly policies of the Modi Government",
+      "hi": "During Question Hour in the Lok Sabha, Union Minister Shri Shivraj Singh Chouhan strongly defended the farmer-friendly policies of the Modi Government"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356845",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2356845"
     }
   },
   {
