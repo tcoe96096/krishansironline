@@ -158,6 +158,188 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "rbi-en-4f20ca05ed99d0f3b0e1173d",
+    "date": "2026-12-31",
+    "category": "Economy",
+    "title": {
+      "en": "Foreign Direct Investment – Digitisation and Retrieval of Old Records",
+      "hi": "Foreign Direct Investment – Digitisation and Retrieval of Old Records"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64295",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64295"
+    }
+  },
+  {
+    "id": "pib-2357621",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय वित्त एवं कॉर्पोरेट कार्य मंत्री श्रीमती निर्मला सीतारमण ने आज नई दिल्ली में भारतीय सिविल लेखा सेवा (आईसीएएस) के पांच दशक पूरे होने के उपलक्ष्य में ‘माय स्टैम्प’जारी किया",
+      "hi": "केंद्रीय वित्त एवं कॉर्पोरेट कार्य मंत्री श्रीमती निर्मला सीतारमण ने आज नई दिल्ली में भारतीय सिविल लेखा सेवा (आईसीएएस) के पांच दशक पूरे होने के उपलक्ष्य में ‘माय स्टैम्प’जारी किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357621",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357621"
+    }
+  },
+  {
+    "id": "pib-2357620",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "PRESS COMMUNIQUE",
+      "hi": "PRESS COMMUNIQUE"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357620",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357620"
+    }
+  },
+  {
+    "id": "pib-2357619",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Union Health Minister Shri Jagat Prakash Nadda virtually inaugurates OPD services at PGIMER Satellite Centre, Ferozepur",
+      "hi": "Union Health Minister Shri Jagat Prakash Nadda virtually inaugurates OPD services at PGIMER Satellite Centre, Ferozepur"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357619",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357619"
+    }
+  },
+  {
+    "id": "pib-2357617",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "YEAR END REVIEW 2026: Ministry of Corporate Affairs",
+      "hi": "YEAR END REVIEW 2026: Ministry of Corporate Affairs"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357617",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357617"
+    }
+  },
+  {
+    "id": "pib-2357612",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "न्यायालयों को अंतिम विकल्प रखते हुए तीन-स्तरीय शिकायत निवारण प्रणाली का प्रस्ताव",
+      "hi": "न्यायालयों को अंतिम विकल्प रखते हुए तीन-स्तरीय शिकायत निवारण प्रणाली का प्रस्ताव"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357612",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357612"
+    }
+  },
+  {
+    "id": "pib-2357611",
+    "date": "2026-12-31",
+    "category": "Reports & Indices",
+    "title": {
+      "en": "सीएसआईआर-सीआरआरआई द्वारा उन्नत नेटवर्क सर्वेक्षण वाहन के माध्यम से दिल्ली में सड़कों की विस्तृत सूची तैयार करने और फुटपाथ की स्थिति का सर्वेक्षण जारी",
+      "hi": "सीएसआईआर-सीआरआरआई द्वारा उन्नत नेटवर्क सर्वेक्षण वाहन के माध्यम से दिल्ली में सड़कों की विस्तृत सूची तैयार करने और फुटपाथ की स्थिति का सर्वेक्षण जारी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357611",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357611"
+    }
+  },
+  {
     "id": "pib-2357602",
     "date": "2026-12-31",
     "category": "Government Schemes",
@@ -600,6 +782,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-b192a22ff5cc3b87d8fb73a3",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister for Defence, Shri Rajnath Singh addressing an event to celebrate the uplifting of 50 crore Indians from the vicious cycle of poverty in the recent years at Manekshaw Centre, in Delhi Cantt. on December 31, 2026.",
+      "hi": "The Union Minister for Defence, Shri Rajnath Singh addressing an event to celebrate the uplifting of 50 crore Indians from the vicious cycle of poverty in the recent years at Manekshaw Centre, in Delhi Cantt. on December 31, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261231224179.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261231224179.JPG"
+    }
+  },
+  {
+    "id": "gallery-4bddea4979af8be7e05dec03",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister for Defence, Shri Rajnath Singh attended an event to celebrate the uplifting of 50 crore Indians from the vicious cycle of poverty in the recent years at Manekshaw Centre, in Delhi Cantt. on December 31, 2026.",
+      "hi": "The Union Minister for Defence, Shri Rajnath Singh attended an event to celebrate the uplifting of 50 crore Indians from the vicious cycle of poverty in the recent years at Manekshaw Centre, in Delhi Cantt. on December 31, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261231224177.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261231224177.JPG"
+    }
+  },
+  {
     "id": "air-en-f47e903ae0fbec09f292c67e",
     "date": "2026-12-31",
     "category": "National",
@@ -912,6 +1146,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-841d4ae57e80ddcaf005d8c1",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Gajendra Singh Shekhawat inaugurates 2nd day conference of Sivagiri Pilgrimage in Keralam",
+      "hi": "Union Minister Gajendra Singh Shekhawat inaugurates 2nd day conference of Sivagiri Pilgrimage in Keralam"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Minister Gajendra Singh Shekhawat has said that true awareness, as envisioned by Sree Narayana Guru, should pave the way for comprehensive transformation of society.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-gajendra-singh-shekhawat-inaugurates-2nd-day-conference-of-sivagiri-pilgrimage-in-keralam/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-gajendra-singh-shekhawat-inaugurates-2nd-day-conference-of-sivagiri-pilgrimage-in-keralam/"
+    }
+  },
+  {
     "id": "air-en-82b804659a3f15b0a32c7bd4",
     "date": "2026-12-31",
     "category": "National",
@@ -935,6 +1195,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/former-sc-judge-satish-chandra-sharma-takes-charge-as-chairperson-of-delimitation-commission/"
+    }
+  },
+  {
+    "id": "air-en-7e6b50af1d79fdd866eadc7e",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Folk Tales exhibition in Dubai showcases India’s diverse traditional art forms",
+      "hi": "Folk Tales exhibition in Dubai showcases India’s diverse traditional art forms"
+    },
+    "summary": {
+      "en": "Official source excerpt: India’s rich and diverse artistic heritage is on display in Dubai at ‘FolkTales – Stories in Every Stroke of Bharat & UAE’, a unique exhibition…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/folk-tales-exhibition-in-dubai-showcases-indias-diverse-traditional-art-forms/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/folk-tales-exhibition-in-dubai-showcases-indias-diverse-traditional-art-forms/"
     }
   },
   {
@@ -1094,6 +1380,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-1e0818dbea4c0d2808156ce2",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Ashwini Vaishnaw says India is rapidly progressing towards the goal of becoming a developed nation by 2047",
+      "hi": "Union Minister Ashwini Vaishnaw says India is rapidly progressing towards the goal of becoming a developed nation by 2047"
+    },
+    "summary": {
+      "en": "Official source excerpt: Information and Broadcasting Minister Ashwini Vaishnaw today said that India is rapidly progressing towards the goal of becoming a developed nation by 2047.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-ashwini-vaishnaw-says-india-is-rapidly-progressing-towards-the-goal-of-becoming-a-developed-nation-by-2047/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-ashwini-vaishnaw-says-india-is-rapidly-progressing-towards-the-goal-of-becoming-a-developed-nation-by-2047/"
+    }
+  },
+  {
+    "id": "air-en-0342613a98c2e95b90b7c1ae",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Shivraj Singh Chouhan says 4 crore 19 lakh women have become Lakhpati Didis under the initiative",
+      "hi": "Union Minister Shivraj Singh Chouhan says 4 crore 19 lakh women have become Lakhpati Didis under the initiative"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Rural Development Minister Shivraj Singh Chouhan today said that 4 crore 19 lakh women have become Lakhpati Didis under the initiative.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-shivraj-singh-chouhan-says-4-crore-19-lakh-women-have-become-lakhpati-didis-under-the-initiative/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-shivraj-singh-chouhan-says-4-crore-19-lakh-women-have-become-lakhpati-didis-under-the-initiative/"
+    }
+  },
+  {
     "id": "rbi-en-b2cf473362e14ebdbc4fef14",
     "date": "2026-12-30",
     "category": "Economy",
@@ -1221,6 +1559,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64288"
+    }
+  },
+  {
+    "id": "pib-2357618",
+    "date": "2026-12-30",
+    "category": "Education & Science",
+    "title": {
+      "en": "संसद प्रश्न: शिक्षा का अधिकार अधिनियम, 2009 के अंतर्गत निजी विद्यालयों को प्रतिपूर्ति",
+      "hi": "संसद प्रश्न: शिक्षा का अधिकार अधिनियम, 2009 के अंतर्गत निजी विद्यालयों को प्रतिपूर्ति"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357618",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357618"
     }
   },
   {
