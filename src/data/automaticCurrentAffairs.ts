@@ -2,6 +2,448 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-bf0ea6e554b5bb632770aac9",
+    "date": "2026-12-31",
+    "category": "Economy",
+    "title": {
+      "en": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 31, 2026",
+      "hi": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 31, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: Tenor 1-day Notified Amount (in ₹ crore) 50,000 Total amount of bids received (in ₹ crore) 42,060 Amount allotted (in ₹ crore) 42,060 Cut off…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64293",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64293"
+    }
+  },
+  {
+    "id": "rbi-en-bba691bd540c163305f3d92f",
+    "date": "2026-12-31",
+    "category": "Economy",
+    "title": {
+      "en": "Scheduled Banks’ Statement of Position in India as on December 15, 2026",
+      "hi": "Scheduled Banks’ Statement of Position in India as on December 15, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore) SCHEDULED COMMERCIAL BANKS (Including RRBs, SFBs, PBs and LABs) ALL SCHEDULED BANKS 15-Dec-2025 30-Nov-2026 15-Dec-2026 15-Dec-2025 30-Nov-2026 15-Dec-2026 I LIABILITIES TO…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64291",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64291"
+    }
+  },
+  {
+    "id": "rbi-en-b3ea2274a264f04624fd55b5",
+    "date": "2026-12-31",
+    "category": "Economy",
+    "title": {
+      "en": "Underwriting Auction for sale of Government Securities for ₹36,000 crore on January 01, 2027",
+      "hi": "Underwriting Auction for sale of Government Securities for ₹36,000 crore on January 01, 2027"
+    },
+    "summary": {
+      "en": "Official source excerpt: Government of India has announced the sale (re-issue) of Government Securities, as detailed below, through auction to be held on January 01, 2027 (Friday).",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64292",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64292"
+    }
+  },
+  {
+    "id": "rbi-en-92f17c187d123d8a0bcc2d31",
+    "date": "2026-12-31",
+    "category": "Economy",
+    "title": {
+      "en": "Money Market Operations as on December 30, 2026",
+      "hi": "Money Market Operations as on December 30, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: (Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64289",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64289"
+    }
+  },
+  {
+    "id": "rbi-en-90c003a1bf6f68c535880299",
+    "date": "2026-12-31",
+    "category": "Economy",
+    "title": {
+      "en": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 31, 2026",
+      "hi": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 31, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Thursday, December 31…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64290",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64290"
+    }
+  },
+  {
+    "id": "pib-2357535",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Union Health Minister Shri J.P. Nadda's Sustained Push for Nasha Mukt Bharat by 2029: Health Ministry Directs States/UTs to Strengthen Drug Regulatory Enforcement",
+      "hi": "Union Health Minister Shri J.P. Nadda's Sustained Push for Nasha Mukt Bharat by 2029: Health Ministry Directs States/UTs to Strengthen Drug Regulatory Enforcement"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357535",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357535"
+    }
+  },
+  {
+    "id": "air-en-f47e903ae0fbec09f292c67e",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "New round of trilateral Ukraine peace talks to be held in Abu Dhabi in January 2027: Russian Presidential Aide Yury Ushakov",
+      "hi": "New round of trilateral Ukraine peace talks to be held in Abu Dhabi in January 2027: Russian Presidential Aide Yury Ushakov"
+    },
+    "summary": {
+      "en": "Official source excerpt: Russian Presidential Aide Yury Ushakov said a new round of trilateral negotiations aimed at settling the situation in Ukraine will be held in Abu Dhabi…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/new-round-of-trilateral-ukraine-peace-talks-to-be-held-in-abu-dhabi-in-january-2027-russian-presidential-aide-yury-ushakov/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/new-round-of-trilateral-ukraine-peace-talks-to-be-held-in-abu-dhabi-in-january-2027-russian-presidential-aide-yury-ushakov/"
+    }
+  },
+  {
+    "id": "air-en-f0c2f768f3b76a3f15b9abba",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "India and Egypt sign MoU to strengthen judicial cooperation between two countries",
+      "hi": "India and Egypt sign MoU to strengthen judicial cooperation between two countries"
+    },
+    "summary": {
+      "en": "Official source excerpt: India and Egypt have signed a Memorandum of Understanding (MoU) to strengthen judicial cooperation between the two countries.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-and-egypt-sign-mou-to-strengthen-judicial-cooperation-between-two-countries/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-and-egypt-sign-mou-to-strengthen-judicial-cooperation-between-two-countries/"
+    }
+  },
+  {
+    "id": "air-en-c54e09a1a9e9747dac1b398e",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "India, Oman agree to expand scope of joint military exercise, Al Najah, incorporating lessons from recent global conflicts",
+      "hi": "India, Oman agree to expand scope of joint military exercise, Al Najah, incorporating lessons from recent global conflicts"
+    },
+    "summary": {
+      "en": "Official source excerpt: India and Oman have agreed to expand the scope of their joint military exercise, Al Najah, incorporating lessons from recent global conflicts.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-oman-agree-to-expand-scope-of-joint-military-exercise-al-najah-incorporating-lessons-from-recent-global-conflicts/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-oman-agree-to-expand-scope-of-joint-military-exercise-al-najah-incorporating-lessons-from-recent-global-conflicts/"
+    }
+  },
+  {
+    "id": "air-en-c363455b30a04afcedb489b9",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Army intensifies rescue and relief operations in avalanche-hit Minamarg near Dras in Ladakh",
+      "hi": "Army intensifies rescue and relief operations in avalanche-hit Minamarg near Dras in Ladakh"
+    },
+    "summary": {
+      "en": "Official source excerpt: Indian Army has intensified rescue and relief operations in avalanche-hit Minamarg near Dras in Ladakh.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/indian-army-intensifies-rescue-and-relief-operations-in-avalanche-hit-minamarg-near-dras-in-ladakh/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/indian-army-intensifies-rescue-and-relief-operations-in-avalanche-hit-minamarg-near-dras-in-ladakh/"
+    }
+  },
+  {
+    "id": "air-en-b2cc612b184671bc19f13a70",
+    "date": "2026-12-31",
+    "category": "Education & Science",
+    "title": {
+      "en": "ISRO plans 14 launches in 2027 with focus on national missions",
+      "hi": "ISRO plans 14 launches in 2027 with focus on national missions"
+    },
+    "summary": {
+      "en": "Official source excerpt: Minister of State for the Department of Space, Dr Jitendra Singh, said that the proposed launch schedule for 2027 includes 14 launches by the Indian…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/isro-plans-14-launches-in-2027-with-focus-on-national-missions/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/isro-plans-14-launches-in-2027-with-focus-on-national-missions/"
+    }
+  },
+  {
+    "id": "air-en-ac7ee11f5d855409635dff8a",
+    "date": "2026-12-31",
+    "category": "Sports",
+    "title": {
+      "en": "World Number One Magnus Carlsen of Norway wins FIDE World Blitz Championship in Istanbul",
+      "hi": "World Number One Magnus Carlsen of Norway wins FIDE World Blitz Championship in Istanbul"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Chess, World Number One Magnus Carlsen of Norway has won the FIDE World Blitz Championship title for a record-extending 10th time, defeating Türkiye’s Ediz…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/world-number-one-magnus-carlsen-of-norway-wins-fide-world-blitz-championship-in-istanbul/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/world-number-one-magnus-carlsen-of-norway-wins-fide-world-blitz-championship-in-istanbul/"
+    }
+  },
+  {
+    "id": "air-en-a05f2c3ee97309f709d17803",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "48-hour ceasefire between Russia and Ukraine comes into effect",
+      "hi": "48-hour ceasefire between Russia and Ukraine comes into effect"
+    },
+    "summary": {
+      "en": "Official source excerpt: A ceasefire between Russia and Ukraine has come into effect.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/48-hour-ceasefire-between-russia-and-ukraine-comes-into-effect/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/48-hour-ceasefire-between-russia-and-ukraine-comes-into-effect/"
+    }
+  },
+  {
+    "id": "air-en-9dba1994f4828750dad0bb02",
+    "date": "2026-12-31",
+    "category": "Sports",
+    "title": {
+      "en": "President Droupadi Murmu to inaugurate 25th Janjati National Sports Competition in Bhubaneswar today",
+      "hi": "President Droupadi Murmu to inaugurate 25th Janjati National Sports Competition in Bhubaneswar today"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu will inaugurate the silver jubilee edition of the Janjati National Sports Competition at Kalinga Stadium in Bhubaneswar today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-droupadi-murmu-to-inaugurate-25th-janjati-national-sports-competition-in-bhubaneswar-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-droupadi-murmu-to-inaugurate-25th-janjati-national-sports-competition-in-bhubaneswar-today/"
+    }
+  },
+  {
+    "id": "air-en-84595ef0bb58b87a0b13c64f",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "3rd T20I: South Africa Women clinch T20I series 2-1 with 7-wicket victory over India",
+      "hi": "3rd T20I: South Africa Women clinch T20I series 2-1 with 7-wicket victory over India"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Women’s Cricket, India suffered a seven-wicket defeat against hosts South Africa in the third and final T20 International at Senwes Park in Potchefstroom, losing…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/3rd-t20i-south-africa-women-clinch-t20i-series-2-1-with-7-wicket-victory-over-india/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/3rd-t20i-south-africa-women-clinch-t20i-series-2-1-with-7-wicket-victory-over-india/"
+    }
+  },
+  {
+    "id": "air-en-58c954797044cefea4671cb3",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Centre constitutes Delimitation Commission to redraw boundaries of Lok Sabha and State Assembly constituencies",
+      "hi": "Centre constitutes Delimitation Commission to redraw boundaries of Lok Sabha and State Assembly constituencies"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Centre has constituted a Delimitation Commission to redraw the boundaries of Lok Sabha and State Assembly constituencies in view of changes in population.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/centre-constitutes-delimitation-commission-to-redraw-boundaries-of-lok-sabha-and-state-assembly-constituencies-in-view-of-changes-in-population/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/centre-constitutes-delimitation-commission-to-redraw-boundaries-of-lok-sabha-and-state-assembly-constituencies-in-view-of-changes-in-population/"
+    }
+  },
+  {
+    "id": "air-en-477a9d70e6a462c59c1e2db1",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "US President Trump informsUS’s military carried out airstrikes on a naval shipyard in Havana, Cuba",
+      "hi": "US President Trump informsUS’s military carried out airstrikes on a naval shipyard in Havana, Cuba"
+    },
+    "summary": {
+      "en": "Official source excerpt: US President Donald Trump officially informed Congress that the American military carried out airstrikes on a naval shipyard in Havana, Cuba.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-president-trump-informsuss-military-carried-out-airstrikes-on-a-naval-shipyard-in-havana-cuba/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-president-trump-informsuss-military-carried-out-airstrikes-on-a-naval-shipyard-in-havana-cuba/"
+    }
+  },
+  {
     "id": "rbi-en-b2cf473362e14ebdbc4fef14",
     "date": "2026-12-30",
     "category": "Economy",
@@ -129,6 +571,240 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64288"
+    }
+  },
+  {
+    "id": "pib-2357526",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026: पंचायती राज मंत्रालय",
+      "hi": "वर्षांत समीक्षा 2026: पंचायती राज मंत्रालय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357526",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357526"
+    }
+  },
+  {
+    "id": "pib-2357525",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "सीसीआई ने एएसके इन्वेस्टमेंट मैनेजर्स लिमिटेड द्वारा सेजवन इन्वेस्टमेंट मैनेजर्स एलएलपी में कुछ हिस्सेदारी के अधिग्रहण और श्री समित वर्तक द्वारा एएसके आईएम में कुछ हिस्सेदारी के अधिग्रहण को मंजूरी दे दी है",
+      "hi": "सीसीआई ने एएसके इन्वेस्टमेंट मैनेजर्स लिमिटेड द्वारा सेजवन इन्वेस्टमेंट मैनेजर्स एलएलपी में कुछ हिस्सेदारी के अधिग्रहण और श्री समित वर्तक द्वारा एएसके आईएम में कुछ हिस्सेदारी के अधिग्रहण को मंजूरी दे दी है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357525",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357525"
+    }
+  },
+  {
+    "id": "pib-2357524",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "वैज्ञानिक अनुसंधान का विकेंद्रीकरण और अनुसंधान अवसंरचना तक समान पहुंच",
+      "hi": "वैज्ञानिक अनुसंधान का विकेंद्रीकरण और अनुसंधान अवसंरचना तक समान पहुंच"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357524",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357524"
+    }
+  },
+  {
+    "id": "pib-2357523",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "सीसीआई ने एपीआई होल्डिंग्स लिमिटेड द्वारा अकना मेडिकल प्राइवेट लिमिटेड में लाइटरॉक ग्रोथ फंड I एसए, एसआईसीएवी-आरएआईएफ की हिस्सेदारी के प्रस्तावित अधिग्रहण और इससे जुड़े लेन-देन को मंजूरी दे दी है",
+      "hi": "सीसीआई ने एपीआई होल्डिंग्स लिमिटेड द्वारा अकना मेडिकल प्राइवेट लिमिटेड में लाइटरॉक ग्रोथ फंड I एसए, एसआईसीएवी-आरएआईएफ की हिस्सेदारी के प्रस्तावित अधिग्रहण और इससे जुड़े लेन-देन को मंजूरी दे दी है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357523",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357523"
+    }
+  },
+  {
+    "id": "pib-2357522",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "भारतीय सेना ने द्रास के मीनामार्ग में हिमस्खलन बचाव और राहत अभियान तेज किए",
+      "hi": "भारतीय सेना ने द्रास के मीनामार्ग में हिमस्खलन बचाव और राहत अभियान तेज किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357522",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357522"
+    }
+  },
+  {
+    "id": "pib-2357521",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "भारतीय वायुसेना ने कश्मीर और लद्दाख में मानवीय सहायता एवं आपदा राहत अभियान तेज किए, 195 नागरिकों को बचाया",
+      "hi": "भारतीय वायुसेना ने कश्मीर और लद्दाख में मानवीय सहायता एवं आपदा राहत अभियान तेज किए, 195 नागरिकों को बचाया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357521",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357521"
+    }
+  },
+  {
+    "id": "pib-2357520",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "सीसीआई ने एसटीपीएल ट्रेडिंग एंड सर्विसेज प्राइवेट लिमिटेड, होम क्रेडिट इंडिया फाइनेंस प्राइवेट लिमिटेड, टीवीएस हाउसिंग फाइनेंस प्राइवेट लिमिटेड और टीवीएस क्रेडिट सर्विसेज लिमिटेड के प्रस्तावित विलय को मंजूरी दे दी है",
+      "hi": "सीसीआई ने एसटीपीएल ट्रेडिंग एंड सर्विसेज प्राइवेट लिमिटेड, होम क्रेडिट इंडिया फाइनेंस प्राइवेट लिमिटेड, टीवीएस हाउसिंग फाइनेंस प्राइवेट लिमिटेड और टीवीएस क्रेडिट सर्विसेज लिमिटेड के प्रस्तावित विलय को मंजूरी दे दी है"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357520",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357520"
+    }
+  },
+  {
+    "id": "pib-2357519",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "केन्द्रीय मंत्री डॉ. वीरेंद्र कुमार 1 जनवरी, 2027 को पंजाब के लुधियाना में नमस्ते (NAMASTE) योजना के तहत पीपीई किट, आयुष्मान कार्ड और व्यावसायिक सुरक्षा प्रशिक्षण प्रमाणपत्र वितरित करेंगे",
+      "hi": "केन्द्रीय मंत्री डॉ. वीरेंद्र कुमार 1 जनवरी, 2027 को पंजाब के लुधियाना में नमस्ते (NAMASTE) योजना के तहत पीपीई किट, आयुष्मान कार्ड और व्यावसायिक सुरक्षा प्रशिक्षण प्रमाणपत्र वितरित करेंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357519",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357519"
+    }
+  },
+  {
+    "id": "pib-2357518",
+    "date": "2026-12-30",
+    "category": "Government Schemes",
+    "title": {
+      "en": "पिछले तीन वित्त वर्षों के दौरान एससी छात्रों और अन्य छात्रों के लिए मैट्रिक-पूर्व और मैट्रिक-बाद छात्रवृत्ति योजनाओं के तहत 18,694 करोड़ रुपये से अधिक की राशि जारी की गई",
+      "hi": "पिछले तीन वित्त वर्षों के दौरान एससी छात्रों और अन्य छात्रों के लिए मैट्रिक-पूर्व और मैट्रिक-बाद छात्रवृत्ति योजनाओं के तहत 18,694 करोड़ रुपये से अधिक की राशि जारी की गई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357518",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357518"
     }
   },
   {
