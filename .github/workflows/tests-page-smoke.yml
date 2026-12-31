@@ -80,8 +80,9 @@ jobs:
                 const headers = {'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS','content-type':'application/json'};
                 if (route.request().method() === 'OPTIONS') return route.fulfill({status:204,headers});
                 if ((url.pathname.endsWith('/rpc/start_test_attempt') || url.pathname.endsWith('/rpc/start_test_attempt_with_draft'))) { starts++; return route.fulfill({status:403,headers,body:'{}'}); }
-                const catalogue = url.pathname === '/rest/v1/tests';
-                return route.fulfill({status:catalogue && failCatalogue ? 503 : 200,headers,body:JSON.stringify(catalogue ? (failCatalogue ? {message:'Fixture unavailable'} : fixtures) : [])});
+                const catalogue = url.pathname === '/rest/v1/ksol_published_test_summary';
+                const summaryRows = fixtures.map(test => ({id:test.id,title:test.title,class_level:test.class_level,audience_type:'school',target_exam:null,subject:test.subject,chapter:test.chapter,duration_minutes:test.duration_minutes,total_marks:test.total_marks,attempt_limit:test.attempt_limit,updated_at:new Date().toISOString(),question_count:test.questions.length}));
+                return route.fulfill({status:catalogue && failCatalogue ? 503 : 200,headers,body:JSON.stringify(catalogue ? (failCatalogue ? {message:'Fixture unavailable'} : summaryRows) : [])});
               });
               const page = await context.newPage();
               await page.goto(base + '/online-tests/');
