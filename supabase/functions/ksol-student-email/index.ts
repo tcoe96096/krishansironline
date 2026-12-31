@@ -281,6 +281,10 @@ Deno.serve(async req => {
         !['village','town','city'].includes(p.area_type) ||
         typeof p.locality_name !== 'string' || !p.locality_name.trim() ||
         p.locality_name.trim().length > 160 || /[@/\u0000-\u001f\u007f]/.test(p.locality_name) ||
+        typeof p.state !== 'string' || !p.state.trim() ||
+        p.state.trim().length > 80 || /[@/\\\u0000-\u001f\u007f]/.test(p.state) ||
+        typeof p.district !== 'string' || !p.district.trim() ||
+        p.district.trim().length > 80 || /[@/\\\u0000-\u001f\u007f]/.test(p.district) ||
 
         !['6', '7', '8', '9', '10', '11', '12']
           .includes(p.student_class) ||
@@ -298,6 +302,20 @@ Deno.serve(async req => {
       )
     ) {
       return fail()
+    }
+
+    // Preflight learner category open check before consuming OTP or creating an Auth user.
+    // The database finalizer also re-verifies category status atomically.
+    if (kind === 'signup') {
+      const cat = await db.rpc('ksol_registration_categories')
+      if (!cat.error && Array.isArray(cat.data)) {
+        const schoolRow = cat.data.find(
+          (row: { category?: string; enabled?: boolean }) => row?.category === 'school'
+        )
+        if (!schoolRow || schoolRow.enabled !== true) {
+          return reply({ ok: false, reason: 'category_closed' })
+        }
+      }
     }
 
     // Verify OTP
@@ -338,7 +356,7 @@ Deno.serve(async req => {
       })
     }
 
-    // Student registration
+    // Student registration (never trust client-supplied approval/role/app_metadata fields)
 
     const metadata: Record<string, string> = {
       account_type: 'student',
@@ -385,23 +403,36 @@ Deno.serve(async req => {
     }
 
     const finalized = await db.rpc(
-      'ksol_finalize_verified_email_student',
+      'ksol_finalize_verified_email_student_v2',
       {
         p_student_id: created.user.id,
         p_email: addr,
         p_mobile: p.mobile_number,
-        p_guardian_authorized: true
+        p_guardian_authorized: true,
+        p_mail_event_seq: typeof check.event_seq === 'number' ? check.event_seq : null
       }
     )
 
-    if (finalized.error || finalized.data !== true) {
-      await db.auth.admin.deleteUser(created.user.id)
+    if (finalized.error || finalized.data?.ok !== true) {
+      try {
+        await db.rpc('ksol_cleanup_failed_email_signup', { p_student_id: created.user.id })
+      } catch {
+        // Best-effort cleanup of unapproved orphan profile.
+      }
+      try {
+        await db.auth.admin.deleteUser(created.user.id)
+      } catch {
+        // Best-effort cleanup of unfinalized Auth user.
+      }
       return reply({ ok: false })
     }
 
+    const isApproved = finalized.data.approved === true
+
     return reply({
       ok: true,
-      approved: true
+      approved: isApproved,
+      approval_status: isApproved ? 'approved' : 'pending'
     })
 
   } catch {
