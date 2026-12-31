@@ -166,7 +166,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Foreign Direct Investment – Digitisation and Retrieval of Old Records"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Indian Companies receiving Foreign Direct Investment (FDI) are required to report the same on the FIRMS (Foreign Investment Reporting and Management System) Portal of the…",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -181,6 +181,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64295"
+    }
+  },
+  {
+    "id": "pib-2357631",
+    "date": "2026-12-31",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "सांख्यिकी एवं कार्यक्रम कार्यान्वयन मंत्रालय ने सी. आर. राव राष्ट्रीय सांख्यिकी पुरस्कार–2027 के लिए नामांकन आमंत्रित किए",
+      "hi": "सांख्यिकी एवं कार्यक्रम कार्यान्वयन मंत्रालय ने सी. आर. राव राष्ट्रीय सांख्यिकी पुरस्कार–2027 के लिए नामांकन आमंत्रित किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357631",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357631"
+    }
+  },
+  {
+    "id": "pib-2357622",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "सहायता प्राप्त करने से दूसरों को सशक्त बनाने तक: गरिमा और आत्मनिर्भरता का सफर",
+      "hi": "सहायता प्राप्त करने से दूसरों को सशक्त बनाने तक: गरिमा और आत्मनिर्भरता का सफर"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357622",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357622"
     }
   },
   {
@@ -753,6 +805,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357535"
+    }
+  },
+  {
+    "id": "gallery-ffe4bc6a38b4230d8d5022e0",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister for Agriculture & Farmers Welfare and Rural Development, Shri Shivraj Singh Chouhan addresses a press conference on the achievements of the Ministry of Rural Development, in New Delhi on December 31, 2026.",
+      "hi": "The Union Minister for Agriculture & Farmers Welfare and Rural Development, Shri Shivraj Singh Chouhan addresses a press conference on the achievements of the Ministry of Rural Development, in New Delhi on December 31, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261231224186.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261231224186.JPG"
     }
   },
   {
@@ -1406,6 +1484,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-12fd1386253b3b66e2f9f7ce",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Massive avalanche hits village in Gurez in Jammu and Kashmir; Many feared dead",
+      "hi": "Massive avalanche hits village in Gurez in Jammu and Kashmir; Many feared dead"
+    },
+    "summary": {
+      "en": "Official source excerpt: In the Gurez area of Bandipora district in Jammu and Kashmir, more than 60 people are feared dead after a massive avalanche swept through a…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/massive-avalanche-hits-village-in-gurez-in-jammu-and-kashmir-many-feared-dead/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/massive-avalanche-hits-village-in-gurez-in-jammu-and-kashmir-many-feared-dead/"
+    }
+  },
+  {
     "id": "air-en-0342613a98c2e95b90b7c1ae",
     "date": "2026-12-31",
     "category": "National",
@@ -1559,6 +1663,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64288"
+    }
+  },
+  {
+    "id": "pib-2357639",
+    "date": "2026-12-30",
+    "category": "Constitution & Polity",
+    "title": {
+      "en": "संसद प्रश्न : रोजगारपरकता और कौशल के बीच खाई",
+      "hi": "संसद प्रश्न : रोजगारपरकता और कौशल के बीच खाई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357639",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357639"
+    }
+  },
+  {
+    "id": "pib-2357624",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "‘नशा मुक्त युवा–विकसित भारत’ अभियान के 15वें सप्ताह के दौरान एमवाई भारत ने 30 राज्यों/केंद्रशासित प्रदेशों में 60,000 से अधिक प्रतिभागियों को जोड़ा",
+      "hi": "‘नशा मुक्त युवा–विकसित भारत’ अभियान के 15वें सप्ताह के दौरान एमवाई भारत ने 30 राज्यों/केंद्रशासित प्रदेशों में 60,000 से अधिक प्रतिभागियों को जोड़ा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357624",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357624"
     }
   },
   {
