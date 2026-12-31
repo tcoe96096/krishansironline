@@ -505,11 +505,50 @@ const VALID_PAGES: PageId[] = [
 
 
 type StoreRelease = { version:string; url:string };
+// Resolve only a published, complete official APK. Never use a cached button URL on click.
+async function readLatestAndroidRelease(signal:AbortSignal):Promise<StoreRelease|null>{
+  const data:unknown[]=[];
+  // Scan all public releases, including pages dominated by non-Android tags.
+  // Fail closed if the safety bound is reached; never silently choose an older APK.
+  for(let page=1;page<=10;page++){
+    const response=await fetch('https://api.github.com/repos/tcoe96096/krishansironline/releases?per_page=100&page='+page,{signal,credentials:'omit',cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
+    if(!response.ok)throw Error('Android release metadata unavailable');
+    const rows:unknown=await response.json();
+    if(!Array.isArray(rows))throw Error('Invalid Android release metadata');
+    data.push(...rows);
+    if(rows.length<100)break;
+    if(page===10)throw Error('Android release history exceeds verification limit');
+  }
+  // The signed-release workflow publishes one actual APK, never an Actions ZIP.
+  // Only exact versioned assets from our official repository may be linked.
+  const officialAndroid=(data:unknown):StoreRelease|null=>{
+    if(!Array.isArray(data))return null;
+    let latest:{code:number;release:StoreRelease}|null=null;
+    for(const row of data){
+      if(!row||row.draft!==false||typeof row.tag_name!=='string')continue;
+      const match=/^android-v([1-9][0-9]{0,8})$/.exec(row.tag_name);
+      if(!match||!Array.isArray(row.assets))continue;
+      const code=Number(match[1]);
+      if(code<3)continue;
+      const url='https://github.com/tcoe96096/krishansironline/releases/download/'+row.tag_name+'/KSOL.apk';
+      const complete=(name:string,downloadUrl:string)=>row.assets.filter((asset:any)=>asset?.name===name&&asset?.state==='uploaded'&&asset?.browser_download_url===downloadUrl&&Number(asset.size)>0).length===1;
+      if(!complete('KSOL.apk',url)||!complete('KSOL.apk.sha256',url+'.sha256'))continue;
+      if(!latest||code>latest.code)latest={code,release:{version:match[1],url}};
+    }
+    return latest?.release??null;
+  };
+  if(!Array.isArray(data))throw Error('Invalid Android release metadata');
+  return officialAndroid(data);
+}
+
 function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
   const [releases,setReleases]=useState<{android:StoreRelease|null;ios:StoreRelease|null}>({android:null,ios:null});
   const [status,setStatus]=useState<'loading'|'ready'|'error'>('loading');
   const [guide,setGuide]=useState<'auto'|'android'|'ios'|null>('auto');
   const [refresh,setRefresh]=useState(0);
+  const [downloadBusy,setDownloadBusy]=useState(false);
+  const [downloadMessage,setDownloadMessage]=useState<'checking'|'missing'|'error'|null>(null);
+  const downloadBusyRef=useRef(false);
   const storeRef=useRef<HTMLElement>(null);
   const [storeNear,setStoreNear]=useState(false);
   useEffect(()=>{
@@ -542,31 +581,13 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
       if(!response.ok)throw Error('Release metadata unavailable');
       return response.json();
     };
-    // The signed-release workflow publishes one actual APK, never an Actions ZIP.
-    // Only exact versioned assets from our official repository may be linked.
-    const officialAndroid=(data:unknown):StoreRelease|null=>{
-      if(!Array.isArray(data))return null;
-      let latest:{code:number;release:StoreRelease}|null=null;
-      for(const row of data){
-        if(!row||row.draft!==false||typeof row.tag_name!=='string')continue;
-        const match=/^android-v([1-9][0-9]{0,8})$/.exec(row.tag_name);
-        if(!match||!Array.isArray(row.assets))continue;
-        const code=Number(match[1]);
-        if(code<3)continue;
-        const url='https://github.com/tcoe96096/krishansironline/releases/download/'+row.tag_name+'/KSOL.apk';
-        const complete=(name:string,downloadUrl:string)=>row.assets.filter((asset:any)=>asset?.name===name&&asset?.state==='uploaded'&&asset?.browser_download_url===downloadUrl&&Number(asset.size)>0).length===1;
-        if(!complete('KSOL.apk',url)||!complete('KSOL.apk.sha256',url+'.sha256'))continue;
-        if(!latest||code>latest.code)latest={code,release:{version:match[1],url}};
-      }
-      return latest?.release??null;
-    };
     Promise.allSettled([
-      readJson('https://api.github.com/repos/tcoe96096/krishansironline/releases?per_page=30'),
+      readLatestAndroidRelease(controller.signal),
       readJson(import.meta.env.BASE_URL+'ksol-app-release.json')
     ]).then(([github,metadata])=>{
       if(controller.signal.aborted)return;
       // Never promote a missing/unpublished Android APK or an Actions artifact.
-      const android=github.status==='fulfilled'?officialAndroid(github.value):null;
+      const android=github.status==='fulfilled'?github.value:null;
       const ios=metadata.status==='fulfilled'?validate(metadata.value?.ios,'ios'):null;
       setReleases({android,ios});
       if(android)setGuide(current=>current==='android'?null:current);
@@ -575,6 +596,23 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
     }).finally(()=>window.clearTimeout(timeout));
     return ()=>{window.clearTimeout(timeout);controller.abort();};
   },[refresh,storeNear]);
+  // Re-resolve on every tap so a page left open never downloads yesterday's APK.
+  const downloadLatestAndroid=async()=>{
+    if(downloadBusyRef.current)return;
+    downloadBusyRef.current=true;setDownloadBusy(true);setDownloadMessage('checking');
+    const controller=new AbortController();
+    const timeout=window.setTimeout(()=>controller.abort(),15000);
+    try{
+      const latest=await readLatestAndroidRelease(controller.signal);
+      if(!latest){setReleases(current=>({...current,android:null}));setStatus('ready');setDownloadMessage('missing');return;}
+      setReleases(current=>({...current,android:latest}));setStatus('ready');
+      setDownloadMessage(null);setGuide(null);
+      // Same-tab navigation works on mobile and keeps Android's download prompt intact.
+      window.location.assign(latest.url);
+    }catch{
+      setDownloadMessage('error');setStatus('error');
+    }finally{window.clearTimeout(timeout);downloadBusyRef.current=false;setDownloadBusy(false);}
+  };
   // Use exactly the same published logo as Header; never an AI rendition or a different fallback image.
   const [logoFailed,setLogoFailed]=useState(false);
   useEffect(()=>setLogoFailed(false),[logo]);
@@ -639,7 +677,7 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
       <div className={'mb-2 grid h-[65px] w-[76px] place-items-center rounded-[50%] sm:h-[78px] sm:w-[94px] '+(ios?'bg-[#f1e9fc]':'bg-[#e7f9ed]')}>{platformLogo(ios)}</div>
       <h3 className="text-xl font-black tracking-tight sm:text-2xl">{ios?'Apple iOS':'Android'}</h3>
       <p className="mb-4 mt-1 min-h-[2.3em] text-[11px] leading-tight text-[#4e455b] sm:text-xs">{release?(ios?'v'+release.version:tr('Build ','बिल्ड ')+release.version):ios?tr('Safari web app available','Safari वेब ऐप उपलब्ध'):status==='loading'?tr('Checking…','जांच जारी…'):status==='error'?tr('Status unavailable — retry','स्थिति उपलब्ध नहीं — फिर जाँचें'):tr('Signed APK pending','Signed APK लंबित')}</p>
-      {release?<a href={release.url} className={buttonClass} onClick={()=>setGuide(null)}>{buttonText}</a>:<button type="button" aria-expanded={activeGuide===key} onClick={()=>setGuide(activeGuide===key?null:key)} className={buttonClass}>{buttonText}</button>}
+      {!ios?<button type="button" disabled={downloadBusy} aria-busy={downloadBusy} onClick={()=>void downloadLatestAndroid()} className={buttonClass+' disabled:opacity-60'}>{downloadBusy?tr('Checking latest…','नया वर्जन जांच रहे हैं…'):buttonText}</button>:release?<a href={release.url} className={buttonClass} onClick={()=>setGuide(null)}>{buttonText}</a>:<button type="button" aria-expanded={activeGuide===key} onClick={()=>setGuide(activeGuide===key?null:key)} className={buttonClass}>{buttonText}</button>}
     </div>;
   };
   return <section ref={storeRef} id="ksol-app-store" aria-labelledby="ksol-app-store-title" className="relative isolate overflow-hidden border-y border-[#dfd0f0] bg-[#f5effc] py-7 sm:py-10 xl:py-12" style={{background:'radial-gradient(ellipse at 49% 34%,#ffffff 0%,transparent 50%),radial-gradient(ellipse at 100% 0%,#d8c0f9 0%,transparent 58%),linear-gradient(130deg,#fcf9ff 0%,#f0e6fc 55%,#fbf7ff 100%)'}}>
@@ -678,7 +716,7 @@ function KSOLAppStore({en,logo}:{en:boolean;logo:string|null}) {
           <button type="button" aria-expanded={activeGuide==='ios'} onClick={()=>setGuide(activeGuide==='ios'?null:'ios')} className="flex items-center gap-1 rounded px-1 py-1 focus-visible:ring-2 focus-visible:ring-purple-700">{glyph('book')}{tr('iOS guide','iOS गाइड')}</button>
         </div>
         <div className="flex items-center justify-center gap-3"><span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-[#bba0d8]"/><button type="button" disabled={status==='loading'} onClick={()=>setRefresh(n=>n+1)} className="flex items-center gap-2 rounded px-2 py-1 text-base font-extrabold text-[#532181] disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-purple-700">{glyph('refresh','h-5 w-5')}{tr('Check updates','अपडेट जांचें')}</button><span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l from-transparent to-[#bba0d8]"/></div>
-        <p role="status" className="text-center text-xs text-[#594b69]">{status==='loading'?tr('Checking release status…','रिलीज स्थिति जांच रहे हैं…'):status==='error'?tr('Release status unavailable. Try again.','रिलीज स्थिति उपलब्ध नहीं। पुनः जांचें।'):tr('Official release status checked.','आधिकारिक रिलीज स्थिति जांची गई।')}</p>
+        <p role="status" aria-live="polite" className="text-center text-xs text-[#594b69]">{downloadMessage==='checking'?tr('Checking the newest official Android APK…','सबसे नया आधिकारिक Android APK जांच रहे हैं…'):downloadMessage==='missing'?tr('No official signed APK is published yet.','अभी कोई आधिकारिक Signed APK प्रकाशित नहीं है।'):downloadMessage==='error'?tr('Could not verify the latest APK. Tap Download to retry.','नया APK सत्यापित नहीं हो सका। दोबारा डाउनलोड दबाएं।'):status==='loading'?tr('Checking release status…','रिलीज स्थिति जांच रहे हैं…'):status==='error'?tr('Release status unavailable. Try again.','रिलीज स्थिति उपलब्ध नहीं। पुनः जांचें।'):tr('Official release status checked.','आधिकारिक रिलीज स्थिति जांची गई।')}</p>
         {activeGuide&&<div className="flex items-center gap-3 rounded-[20px] border border-white bg-white/75 p-3 text-xs leading-relaxed text-[#30243e] shadow-[0_6px_18px_#42255e10]"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#eee1fc] text-[#6a269b]">{glyph('download','h-6 w-6')}</span><p>{activeGuide==='ios'?releases.ios?tr('Select Install App to open the official iOS distribution link.','आधिकारिक iOS लिंक खोलने के लिए Install App चुनें।'):tr('Open krishansir.online in Safari → Share → Add to Home Screen → Add (enable Open as Web App if shown). This is a web app, not a native iOS release.','Safari में krishansir.online खोलें → Share → Add to Home Screen → Add (Open as Web App विकल्प दिखे तो चालू रखें)। यह वेब ऐप है, नेटिव iOS ऐप नहीं।'):releases.android?tr('Select Download APK to download the official KSOL.apk file, open it, and follow Android’s installation prompts.','Download APK चुनें, डाउनलोड हुई KSOL.apk फाइल खोलें और Android के इंस्टॉल निर्देशों का पालन करें।'):tr('The official signed Android APK is not published yet. A browser Add to Home Screen shortcut is the website, not the native Android app, and does not receive native logo or interface updates. Until publication, use the website.','आधिकारिक signed Android APK अभी प्रकाशित नहीं हुई है। ब्राउज़र का Add to Home Screen शॉर्टकट वेबसाइट है, नेटिव Android ऐप नहीं; उसमें नेटिव लोगो या इंटरफेस के अपडेट नहीं आते। तब तक वेबसाइट का उपयोग करें।')}</p></div>}
       </div>
     </div>
