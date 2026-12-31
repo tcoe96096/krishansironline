@@ -158,6 +158,136 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2357602",
+    "date": "2026-12-31",
+    "category": "Government Schemes",
+    "title": {
+      "en": "Ten Years of Pradhan Mantri Matru Vandana Yojana",
+      "hi": "Ten Years of Pradhan Mantri Matru Vandana Yojana"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357602",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357602"
+    }
+  },
+  {
+    "id": "pib-2357599",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Raksha Mantri highlights Ministry of Defence’s contribution to poverty alleviation, employment generation and socio-economic development",
+      "hi": "Raksha Mantri highlights Ministry of Defence’s contribution to poverty alleviation, employment generation and socio-economic development"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357599",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357599"
+    }
+  },
+  {
+    "id": "pib-2357598",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "India’s Services Sector",
+      "hi": "India’s Services Sector"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357598",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357598"
+    }
+  },
+  {
+    "id": "pib-2357597",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री श्री अश्विनी वैष्णव ने साइबर स्टॉकिंग और ऑनलाइन उत्पीड़न के विरुद्ध सुरक्षा उपायों को सुदृढ़ करने का आह्वान किया",
+      "hi": "केंद्रीय मंत्री श्री अश्विनी वैष्णव ने साइबर स्टॉकिंग और ऑनलाइन उत्पीड़न के विरुद्ध सुरक्षा उपायों को सुदृढ़ करने का आह्वान किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357597",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357597"
+    }
+  },
+  {
+    "id": "pib-2357596",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "ऑनलाइन सुरक्षा के मूलभूत सिद्धांतों में से एक है स्व-नियमन: श्री अश्विनी वैष्णव",
+      "hi": "ऑनलाइन सुरक्षा के मूलभूत सिद्धांतों में से एक है स्व-नियमन: श्री अश्विनी वैष्णव"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357596",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357596"
+    }
+  },
+  {
     "id": "pib-2357594",
     "date": "2026-12-31",
     "category": "National",
@@ -444,6 +574,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-f8465be6cf3da92dcd6acd5c",
+    "date": "2026-12-31",
+    "category": "Economy",
+    "title": {
+      "en": "The Union Minister of Finance and Corporate Affairs, Smt Nirmala Sitharaman releases My Stamp to mark five decades of Indian Civil Accounts Service (ICAS), in New Delhi on December 31, 2026.",
+      "hi": "The Union Minister of Finance and Corporate Affairs, Smt Nirmala Sitharaman releases My Stamp to mark five decades of Indian Civil Accounts Service (ICAS), in New Delhi on December 31, 2026."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261231224176.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2026/Dec/T20261231224176.JPG"
+    }
+  },
+  {
     "id": "air-en-f47e903ae0fbec09f292c67e",
     "date": "2026-12-31",
     "category": "National",
@@ -470,6 +626,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-f195df366de96cb6f3c3fcbb",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Govt debunks fake letter purportedly issued by Ministry of Road Transport and Highways",
+      "hi": "Govt debunks fake letter purportedly issued by Ministry of Road Transport and Highways"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Government has debunked a fake letter purportedly issued by the Ministry of Road Transport and Highways, claiming that a technical issue with the VAHAN…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/govt-debunks-fake-letter-purportedly-issued-by-ministry-of-road-transport-and-highways/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/govt-debunks-fake-letter-purportedly-issued-by-ministry-of-road-transport-and-highways/"
+    }
+  },
+  {
     "id": "air-en-f0c2f768f3b76a3f15b9abba",
     "date": "2026-12-31",
     "category": "National",
@@ -493,6 +675,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-and-egypt-sign-mou-to-strengthen-judicial-cooperation-between-two-countries/"
+    }
+  },
+  {
+    "id": "air-en-ce0ed356812c730ca4ecd13e",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "US President Trump signs legislation to ban vehicles from Chinese Russia, Iran & North Korea until 2042",
+      "hi": "US President Trump signs legislation to ban vehicles from Chinese Russia, Iran & North Korea until 2042"
+    },
+    "summary": {
+      "en": "Official source excerpt: US President Donald Trump has signed legislation banning the import, manufacture and sale of vehicles linked to China, Russia, Iran and North Korea in the…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-president-trump-signs-legislation-to-ban-vehicles-from-chinese-russia-iran-north-korea-until-2042/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-president-trump-signs-legislation-to-ban-vehicles-from-chinese-russia-iran-north-korea-until-2042/"
     }
   },
   {
@@ -701,6 +909,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/3rd-t20i-south-africa-women-clinch-t20i-series-2-1-with-7-wicket-victory-over-india/"
+    }
+  },
+  {
+    "id": "air-en-82b804659a3f15b0a32c7bd4",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Former SC judge Satish Chandra Sharma takes charge as Chairperson of Delimitation Commission",
+      "hi": "Former SC judge Satish Chandra Sharma takes charge as Chairperson of Delimitation Commission"
+    },
+    "summary": {
+      "en": "Official source excerpt: Retired judge of the Supreme Court, Satish Chandra Sharma assumed charge as the Chairperson of the Delimitation Commission in New Delhi today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/former-sc-judge-satish-chandra-sharma-takes-charge-as-chairperson-of-delimitation-commission/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/former-sc-judge-satish-chandra-sharma-takes-charge-as-chairperson-of-delimitation-commission/"
     }
   },
   {
