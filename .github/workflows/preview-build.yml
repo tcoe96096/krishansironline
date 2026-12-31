@@ -36,6 +36,32 @@ jobs:
         with:
           node-version: 22
 
+      - name: Run isolated Drive and private access tests
+        if: github.event_name == 'pull_request' && github.head_ref == 'integration/ksol-drive-files'
+        run: |
+          node --test tests/drive*.mjs tests/teacherPrivatePhotoReview.test.ts scripts/test_public_brand_reader.mjs scripts/test_manual_egress_reading.mjs
+          # Only tracked helper modules and instructions. Never include local settings or site builds.
+          kit="$RUNNER_TEMP/ksol-drive-desktop"
+          mkdir "$kit"
+          git archive HEAD -- \
+            scripts/drive/KSOL-Drive-Setup.cmd scripts/drive/setup-desktop.mjs \
+            scripts/drive/connect-files.mjs scripts/drive/verify-files.mjs \
+            supabase/functions/ksol-drive-files/worker.mjs supabase/functions/ksol-drive-files/drive-files.mjs \
+            docs/KSOL-DRIVE-FILES.md | tar -x -C "$kit"
+          cd "$kit"
+          test "$(find . -type f | wc -l)" -eq 7
+          sed -i 's/\r$//;s/$/\r/' scripts/drive/KSOL-Drive-Setup.cmd
+          node --input-type=module -e "await import('./scripts/drive/setup-desktop.mjs')"
+
+      - name: Upload the standalone Drive setup for owner review
+        if: github.event_name == 'pull_request' && github.head_ref == 'integration/ksol-drive-files'
+        uses: actions/upload-artifact@v4
+        with:
+          name: KSOL-Drive-Setup-Windows
+          path: ${{ runner.temp }}/ksol-drive-desktop/
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 

@@ -1,3 +1,4 @@
+import {downloadPrivateFile} from '../services/driveFiles';
 import {requireSupabase} from '../lib/supabase';
 import {teacherCall,type TeacherSnapshot} from './teacherManagement';
 import {isTeacherSnapshot} from '../lib/teacherSnapshotValidation';
@@ -50,8 +51,8 @@ export async function uploadOwnTeacherPhoto(file:File){
  if(error)throw new Error('Private photo upload was denied or unavailable.');
 }
 export async function readOwnTeacherPhoto():Promise<Blob|null>{
- const {supabase,path}=await currentTeacher(false);
- const {data,error}=await supabase.storage.from(TEACHER_PHOTO_BUCKET).download(path);
+ const {path}=await currentTeacher(false);
+ const {data,error}=await downloadPrivateFile(TEACHER_PHOTO_BUCKET,path,TEACHER_PHOTO_MIME);
  if(error){
   // Only a documented missing-object status is treated as an empty profile.
   const code=String((error as {statusCode?:string|number;status?:number}).statusCode??(error as {status?:number}).status??'');

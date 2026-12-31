@@ -1,5 +1,5 @@
+import {downloadPrivateFile} from '../services/driveFiles';
 import React,{useEffect,useState} from 'react';
-import {requireSupabase} from '../lib/supabase';
 import {teacherCall} from '../services/teacherManagement';
 type CleanDocument={id:string;path:string;filename:string;size:number;sha256:string;status:'pending'|'verified'|'rejected'};
 function validDocument(d:unknown):d is CleanDocument{
@@ -13,7 +13,7 @@ export function TeacherCleanResumeReview({teacherUserId}:{teacherUserId:string})
  const download=async(d:CleanDocument)=>{
   if(busy)return;setBusy(true);setError('');setNotice('');setSelected(null);setReason('');
   try{
-   const {data,error}=await requireSupabase().storage.from('teacher-resumes-private').download(d.path);if(error||!data||data.size!==d.size)throw Error('Private document download denied or size changed.');
+   const {data,error}=await downloadPrivateFile('teacher-resumes-private',d.path,d.path.endsWith('.pdf')?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document');if(error||!data||data.size!==d.size)throw Error('Private document download denied or size changed.');
    const bytes=await data.arrayBuffer(),digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
    if(digest!==d.sha256)throw Error('Document hash does not match clean scan. Do not review.');
    const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));const a=document.createElement('a');a.href=url;a.download='teacher-resume-'+d.id+'.'+d.path.split('.').pop();a.rel='noopener';document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),60000);

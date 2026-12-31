@@ -1,7 +1,13 @@
 # KSOL Universal Storage & Resource Management System V1
 Owner-approved consolidated plan • 2026-12-14
 
-## Objective
+## Current decision · 28 December 2026
+
+[Separate Google Drive for all working files](KSOL-DRIVE-FILES.md) supersedes the earlier R2 target below. Keep the original Drive account for encrypted recovery only. Preserve Supabase identities, permissions, metadata and the original delivery route until each file has been verified. Keep R2 locked off. A deployed worker alone does not confirm a connected account or a completed migration.
+
+## Historical plan and evidence
+
+### Original objective
 Keep krishansir.online, Android and iOS on the same existing database and admin panel, preserve existing security boundaries, and keep incremental spend at ₹0. Do not activate a provider when zero charges cannot be enforced; do not claim unlimited free service.
 
 ## Non-negotiable constraints

@@ -143,10 +143,71 @@ function storePublicConfigCache(value:PublishedConfigCache|null){
   }catch{/* optional storage; normal network flow remains available */}
 }
 
-export function getPublishedWebsiteConfig(): Promise<WebsiteConfig | null> {
+// Pages outside Home and Exams use the header, theme and Studio layout only.
+// A projected result must never replace the complete, image-bearing cache.
+let layoutRequest:Promise<WebsiteConfig|null>|null=null;
+let layoutCache:PublishedConfigCache|null=null;
+let layoutCheckedAt=0;
+function clearPublishedCaches(){
+  publishedConfigCache=null;publishedConfigCheckedAt=0;storePublicConfigCache(null);
+  layoutCache=null;layoutCheckedAt=0;
+}
+function samePublication(a:Omit<PublishedConfigCache,'config'>,b:PublishedConfigCache){
+  return a.id===b.id&&a.version_number===b.version_number&&a.published_at===b.published_at;
+}
+function layoutObject(value:unknown):value is Record<string,unknown>{
+  return value!==null&&typeof value==='object'&&!Array.isArray(value);
+}
+function layoutFields<T extends string|boolean>(value:unknown,accept:(field:unknown)=>field is T):Record<string,T>{
+  if(!layoutObject(value))return {};
+  return Object.fromEntries(Object.entries(value).filter((entry):entry is [string,T]=>accept(entry[1])));
+}
+async function loadPublishedLayout():Promise<WebsiteConfig|null>{
+  const client=requireSupabase();
+  const cached=publishedConfigCache??readPublicConfigCache();
+  if(cached||layoutCache){
+    const {data:marker,error}=await client.from('site_config_versions')
+      .select('id,version_number,published_at').eq('status','published').maybeSingle();
+    if(error)throw error;
+    if(!marker){clearPublishedCaches();return null;}
+    if(cached&&samePublication(marker,cached)){
+      publishedConfigCache=cached;
+      publishedConfigCheckedAt=Date.now();
+      return cached.config;
+    }
+    if(layoutCache&&samePublication(marker,layoutCache)){
+      layoutCheckedAt=Date.now();
+      return layoutCache.config;
+    }
+  }
+  const {data,error}=await client.from('site_config_versions')
+    .select('id,version_number,published_at,header:config->header,sections:config->sections,palette:config->palette,visualEditor:config->visualEditor')
+    .eq('status','published').maybeSingle();
+  if(error)throw error;
+  if(!data){clearPublishedCaches();return null;}
+  const {id,version_number,published_at,header,sections,palette,visualEditor}=data;
+  const config:WebsiteConfig={
+    hero:{},
+    header:layoutFields(header,(field):field is string=>typeof field==='string'),
+    sections:layoutFields(sections,(field):field is boolean=>typeof field==='boolean'),
+    palette:typeof palette==='string'?palette:'',
+    visualEditor:layoutObject(visualEditor)?visualEditor:undefined,
+  };
+  layoutCache={id,version_number,published_at,config};
+  layoutCheckedAt=Date.now();
+  return config;
+}
+
+export function getPublishedWebsiteConfig(scope:'full'|'layout'='full'): Promise<WebsiteConfig | null> {
   if(publishedConfigRequest)return publishedConfigRequest;
   if(publishedConfigCache&&Date.now()-publishedConfigCheckedAt<PUBLIC_CONFIG_CHECK_TTL)
     return Promise.resolve(publishedConfigCache.config);
+  if(scope==='layout'){
+    if(layoutRequest)return layoutRequest;
+    if(layoutCache&&Date.now()-layoutCheckedAt<PUBLIC_CONFIG_CHECK_TTL)return Promise.resolve(layoutCache.config);
+    layoutRequest=loadPublishedLayout().finally(()=>{layoutRequest=null;});
+    return layoutRequest;
+  }
   publishedConfigRequest=(async()=>{
     const client=requireSupabase();
     publishedConfigCache=publishedConfigCache??readPublicConfigCache();
@@ -154,8 +215,8 @@ export function getPublishedWebsiteConfig(): Promise<WebsiteConfig | null> {
       const {data:marker,error:markerError}=await client.from('site_config_versions')
         .select('id,version_number,published_at').eq('status','published').maybeSingle();
       if(markerError)throw markerError;
-      if(!marker){publishedConfigCache=null;publishedConfigCheckedAt=0;storePublicConfigCache(null);return null;}
-      if(publishedConfigCache&&marker.id===publishedConfigCache.id&&marker.version_number===publishedConfigCache.version_number&&marker.published_at===publishedConfigCache.published_at){
+      if(!marker){clearPublishedCaches();return null;}
+      if(publishedConfigCache&&samePublication(marker,publishedConfigCache)){
         publishedConfigCheckedAt=Date.now();
         return publishedConfigCache.config;
       }
@@ -179,7 +240,9 @@ export function getPublishedWebsiteConfig(): Promise<WebsiteConfig | null> {
       .eq('status', 'published')
       .maybeSingle();
     if (error) throw error;
-    publishedConfigCache=data?{id:data.id,version_number:data.version_number,published_at:data.published_at,config:(data.config??null) as WebsiteConfig|null}:null;
+    if(!data){clearPublishedCaches();return null;}
+    publishedConfigCache={id:data.id,version_number:data.version_number,published_at:data.published_at,config:(data.config??null) as WebsiteConfig|null};
+    layoutCache=null;layoutCheckedAt=0;
     publishedConfigCheckedAt=Date.now();
     storePublicConfigCache(publishedConfigCache);
     return publishedConfigCache?.config??null;
@@ -191,7 +254,7 @@ export function subscribeToWebsiteConfigChanges(onChange: () => void): () => voi
   const client = requireSupabase();
   const channel = client
     .channel('published-website-config-live')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_config_versions' }, () => { publishedConfigCheckedAt=0; publishedConfigCache=null; storePublicConfigCache(null); onChange(); })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'site_config_versions' }, () => { clearPublishedCaches(); onChange(); })
     .subscribe();
   return () => {
     void client.removeChannel(channel);
@@ -247,7 +310,7 @@ export async function publishWebsiteConfig(versionId: string): Promise<number> {
   versionId=await refreshDraftLogo(versionId);
   const { data, error } = await requireSupabase().rpc('admin_publish_site_config', { p_version_id: versionId });
   if (error) throw error;
-  publishedConfigCache=null;publishedConfigCheckedAt=0;storePublicConfigCache(null);
+  clearPublishedCaches();
   return Number(data);
 }
 
