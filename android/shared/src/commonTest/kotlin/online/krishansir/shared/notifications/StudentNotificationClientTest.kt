@@ -50,6 +50,41 @@ class StudentNotificationClientTest {
         try { assertTrue(assertIs<NoticeResponse.Loaded>(api.load()).items.single().read) }
         finally { api.close() }
     }
+    @Test fun duplicateOrForeignReceiptsRejectEntireInbox() = runTest {
+        val item = """{"id":"$notice","title":{"en":"Test"},"body":{"hi":"सूचना"},"source_type":"test","priority":"normal","published_at":"2026-12-07T12:00:00Z"}"""
+        val own = """{"notification_id":"$notice","student_id":"$student"}"""
+        val foreign = """{"notification_id":"$notice","student_id":"$notice"}"""
+        var receipts = "[$own,$own]"
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { request ->
+                when(request.url.encodedPath.substringAfterLast('/')) {
+                    "student_notifications" -> respond("[$item]")
+                    "student_notification_reads" -> respond(receipts)
+                    else -> error("Unexpected path")
+                }
+            }, VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try {
+            assertIs<NoticeResponse.Unavailable>(api.load())
+            receipts = "[$foreign]"
+            assertIs<NoticeResponse.Unavailable>(api.load())
+            receipts = "[]"
+            assertFalse(assertIs<NoticeResponse.Loaded>(api.load()).items.single().read)
+        } finally { api.close() }
+    }
+    @Test fun duplicateInboxRowsAreRejectedBeforeReceiptLookup() = runTest {
+        val item = """{"id":"$notice","title":{"en":"Test"},"body":{"hi":"सूचना"},"source_type":"test","priority":"normal","published_at":"2026-12-07T12:00:00Z"}"""
+        var calls = 0
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { request ->
+                calls++
+                assertTrue(request.url.encodedPath.endsWith("student_notifications"))
+                respond("[$item,$item]")
+            }, VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try {
+            assertIs<NoticeResponse.Unavailable>(api.load())
+            assertEquals(1,calls)
+        } finally { api.close() }
+    }
     @Test fun invisibleNoticeCannotBeMarkedRead() = runTest {
         var calls = 0
         val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
@@ -82,4 +117,67 @@ class StudentNotificationClientTest {
         try { assertTrue(api.markRead(notice)); assertEquals(3,calls) }
         finally { api.close() }
     }
+
+    @Test fun invalidNoticeIdNeverSendsAuthenticatedRequest() = runTest {
+        var calls = 0
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine {
+                calls++
+                error("Invalid ID must not reach the network")
+            }, VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try {
+            assertFalse(api.markRead("not-a-uuid"))
+            assertEquals(0,calls)
+        } finally { api.close() }
+    }
+
+    @Test fun foreignOrDuplicateConfirmationNeverMarksNoticeRead() = runTest {
+        val own = """{"notification_id":"$notice","student_id":"$student"}"""
+        val foreign = """{"notification_id":"$notice","student_id":"$notice"}"""
+        var confirmation = "[$foreign]"
+        var calls = 0
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { request ->
+                calls++
+                when(request.method.value) {
+                    "POST" -> respond("",status=io.ktor.http.HttpStatusCode.Created)
+                    else -> if(request.url.encodedPath.endsWith("student_notifications"))
+                        respond("""[{"id":"$notice"}]""")
+                    else respond(confirmation)
+                }
+            }, VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try {
+            assertFalse(api.markRead(notice))
+            confirmation = "[$own,$own]"
+            assertFalse(api.markRead(notice))
+            assertEquals(6,calls)
+        } finally { api.close() }
+    }
+
+    @Test fun invalidOrInconsistentDeclaredResponseSizeRejectsInbox() = runTest {
+        var lengths = listOf("1500001")
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { respond("[]",headers=io.ktor.http.headersOf("Content-Length" to lengths)) },
+            VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try {
+            for (invalid in listOf(listOf("1500001"),listOf("-1"),listOf("invalid"),
+                listOf("1"),listOf("2","2"))) {
+                lengths = invalid
+                assertIs<NoticeResponse.Unavailable>(api.load())
+            }
+            lengths = listOf("2")
+            assertTrue(assertIs<NoticeResponse.Loaded>(api.load()).items.isEmpty())
+            lengths = emptyList()
+            assertTrue(assertIs<NoticeResponse.Loaded>(api.load()).items.isEmpty())
+        } finally { api.close() }
+    }
+
+    @Test fun oversizedInboxIsRejectedAtTheResponseByteLimit() = runTest {
+        val api = StudentNotificationClient(MobileAuthConfig("https://fixture.supabase.co","sb_publishable_fixture"),
+            MockEngine { respond(" ".repeat(1500001)) },
+            VerifiedStudentSession(student,"fixture",TimeSource.Monotonic.markNow()+60.seconds))
+        try { assertIs<NoticeResponse.Unavailable>(api.load()) }
+        finally { api.close() }
+    }
+
 }

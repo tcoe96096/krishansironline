@@ -106,4 +106,58 @@ class PublicCatalogTest {
             assertEquals(40, item.totalMarks)
         } finally { client.close() }
     }
+
+    @Test fun catalogRejectsOversizedResponseBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine {
+            respond(" ".repeat(512001), HttpStatusCode.OK)
+        })
+        try { assertIs<CatalogResult.Unavailable>(client.tests()) } finally { client.close() }
+    }
+
+    @Test fun examNoticesRejectsOversizedResponseBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine {
+            respond(" ".repeat(512001), HttpStatusCode.OK)
+        })
+        try { assertNull(client.examNotices("ctet")) } finally { client.close() }
+    }
+
+    @Test fun homepagePostersRejectsOversizedResponseBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine {
+            respond(" ".repeat(2200001), HttpStatusCode.OK)
+        })
+        try { assertNull(client.homePosters()) } finally { client.close() }
+    }
+    @Test fun catalogRejectsOversizedMetadataBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine { respond(" ".repeat(512001)) })
+        try { assertIs<CatalogResult.Unavailable>(client.tests()) } finally { client.close() }
+    }
+
+    @Test fun examNoticeFeedRejectsOversizedMetadataBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine { respond(" ".repeat(512001)) })
+        try { assertNull(client.examNotices("htet")) } finally { client.close() }
+    }
+
+    @Test fun homepagePostersRejectOversizedConfigurationBeforeDecoding() = runTest {
+        val client = PublicCatalogClient(config, MockEngine { respond(" ".repeat(2200001)) })
+        try { assertNull(client.homePosters()) } finally { client.close() }
+    }
+
+
+    @Test fun invalidStudyClassNeverBroadensToUnfilteredCatalog() = runTest {
+        var requests = 0
+        val client = PublicCatalogClient(config, MockEngine { request ->
+            requests++
+            assertEquals("eq.10", request.url.parameters["class_level"])
+            respond("""[{"id":"$id","class_level":"11","subject":"English","chapter":"1","title":"Fixture","status":"ready","slide_count":3,"published":true,"source_format":"pdf"}]""")
+        })
+        try {
+            for (level in listOf("", "5", "13", " 10", "10,11")) {
+                assertIs<CatalogResult.Unavailable>(client.study(classLevel = level))
+            }
+            assertEquals(0, requests)
+            assertIs<CatalogResult.Unavailable>(client.study(classLevel = "10"))
+            assertEquals(1, requests)
+        } finally { client.close() }
+    }
+
 }

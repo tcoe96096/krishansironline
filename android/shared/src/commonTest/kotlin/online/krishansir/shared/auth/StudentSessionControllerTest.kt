@@ -37,6 +37,80 @@ class StudentSessionControllerTest {
         } finally { client.close() }
     }
 
+    @Test fun successfulAccountSwitchInvalidatesOldHandleAndStoresOnlyNewCredential() = runTest {
+        val other = "22222222-2222-4222-8222-222222222222"
+        val store = FixtureStore()
+        var loginCount = 0
+        var logoutCount = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> {
+                    loginCount++
+                    val who = if (loginCount == 1) id else other
+                    respond("""{"access_token":"access-$loginCount","refresh_token":"refresh-$loginCount","expires_in":3600,"user":{"id":"$who"}}""")
+                }
+                "/rest/v1/student_profiles" -> {
+                    val who = if (loginCount == 1) id else other
+                    respond("""[{"user_id":"$who","approval_status":"approved","account_status":"active","deleted_at":null}]""")
+                }
+                "/auth/v1/logout" -> { logoutCount++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client, refreshStore = store)
+            controller.signIn("9876543210", "fixture")
+            val old = assertNotNull(controller.verifiedSession())
+            assertEquals(id, old.userId)
+            controller.signIn("9876543211", "fixture")
+            val current = assertNotNull(controller.verifiedSession())
+            assertEquals(StudentSessionState.SignedIn, controller.state.value)
+            assertTrue(old.isExpired())
+            assertFalse(current.isExpired())
+            assertEquals(other, current.userId)
+            assertEquals("refresh-2", store.credential?.token)
+            assertEquals(1, logoutCount)
+        } finally { client.close() }
+    }
+
+    @Test fun staleRefreshCannotRevalidateOrLogoutReplacementAccount() = runTest {
+        val other = "22222222-2222-4222-8222-222222222222"
+        var loginCount = 0
+        var userChecks = 0
+        var logoutCount = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> {
+                    loginCount++
+                    val who = if (loginCount == 1) id else other
+                    respond("""{"access_token":"access-$loginCount","expires_in":3600,"user":{"id":"$who"}}""")
+                }
+                "/auth/v1/user" -> { userChecks++; respond("""{"id":"$other"}""") }
+                "/rest/v1/student_profiles" -> {
+                    val who = if (loginCount == 1) id else other
+                    respond("""[{"user_id":"$who","approval_status":"approved","account_status":"active","deleted_at":null}]""")
+                }
+                "/auth/v1/logout" -> { logoutCount++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client)
+            controller.signIn("9876543210", "fixture")
+            val old = assertNotNull(controller.verifiedSession())
+            controller.signIn("9876543211", "fixture")
+            val replacement = assertNotNull(controller.verifiedSession())
+            assertFalse(controller.refreshIfCurrent(old))
+            assertEquals(0, userChecks)
+            assertEquals(1, logoutCount)
+            assertTrue(replacement === controller.verifiedSession())
+            assertEquals(other, replacement.userId)
+            assertTrue(controller.refreshIfCurrent(replacement))
+            assertEquals(1, userChecks)
+            assertEquals(1, logoutCount)
+        } finally { client.close() }
+    }
+
     @Test fun refreshRejectsSuspendedStudentAndInvalidatesHandle() = runTest {
         var active = true
         var logouts = 0
@@ -121,6 +195,117 @@ class StudentSessionControllerTest {
                 client.restore(StudentRefreshCredential(config.projectUrl, id, "old-refresh")))
             assertEquals(1, logouts)
         } finally { client.close() }
+    }
+
+    @Test fun restoreVerificationOutageIsUnavailableAndNeverPublishesSession() = runTest {
+        for (failedPath in listOf("/auth/v1/user", "/rest/v1/student_profiles")) {
+            var revoked = 0
+            val client = StudentAuthClient(config, MockEngine { request ->
+                when (request.url.encodedPath) {
+                    "/auth/v1/token" -> respond("""{"access_token":"fresh","refresh_token":"rotated","expires_in":3600,"user":{"id":"$id"}}""")
+                    "/auth/v1/user" -> if (failedPath == request.url.encodedPath) respond("", HttpStatusCode.ServiceUnavailable) else respond("""{"id":"$id"}""")
+                    "/rest/v1/student_profiles" -> respond("", HttpStatusCode.ServiceUnavailable)
+                    "/auth/v1/logout" -> { revoked++; respond("", HttpStatusCode.NoContent) }
+                    else -> error("Unexpected request")
+                }
+            })
+            try {
+                val result = client.restore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+                assertEquals(StudentSignInResult.Unavailable, result)
+                assertEquals(1, revoked)
+            } finally { client.close() }
+        }
+    }
+
+    @Test fun controllerKeepsExistingCredentialWhenRestoreVerificationIsUnavailable() = runTest {
+        val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+        var revoked = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> respond("""{"access_token":"fresh","refresh_token":"rotated","expires_in":3600,"user":{"id":"$id"}}""")
+                "/auth/v1/user" -> respond("", HttpStatusCode.ServiceUnavailable)
+                "/auth/v1/logout" -> { revoked++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client, refreshStore = store)
+            assertFalse(controller.restoreStoredSession())
+            assertEquals(StudentSessionState.Unavailable, controller.state.value)
+            assertNull(controller.verifiedSession())
+            assertEquals("old-refresh", store.credential?.token)
+            assertEquals(1, revoked)
+        } finally { client.close() }
+    }
+
+    @Test fun controllerClearsStoredCredentialOnDefinitiveRestoreDenial() = runTest {
+        for (failedPath in listOf("/auth/v1/token", "/auth/v1/user", "/rest/v1/student_profiles")) {
+            val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+            var revoked = 0
+            val client = StudentAuthClient(config, MockEngine { request ->
+                when (request.url.encodedPath) {
+                    "/auth/v1/token" -> if (failedPath == request.url.encodedPath)
+                        respond("", HttpStatusCode.Unauthorized)
+                    else respond("""{"access_token":"fresh","refresh_token":"rotated","expires_in":3600,"user":{"id":"$id"}}""")
+                    "/auth/v1/user" -> if (failedPath == request.url.encodedPath)
+                        respond("", HttpStatusCode.Forbidden) else respond("""{"id":"$id"}""")
+                    "/rest/v1/student_profiles" -> respond("""[{"user_id":"$id","approval_status":"approved","account_status":"suspended","deleted_at":null}]""")
+                    "/auth/v1/logout" -> { revoked++; respond("", HttpStatusCode.NoContent) }
+                    else -> error("Unexpected request")
+                }
+            })
+            try {
+                val controller = StudentSessionController(client, refreshStore = store)
+                assertFalse(controller.restoreStoredSession())
+                assertEquals(StudentSessionState.Rejected, controller.state.value)
+                assertNull(controller.verifiedSession())
+                assertNull(store.credential)
+                assertEquals(if (failedPath == "/auth/v1/token") 0 else 1, revoked)
+            } finally { client.close() }
+        }
+    }
+
+    @Test fun controllerNeverPublishesOrStoresCredentialForForeignRestoredIdentity() = runTest {
+        val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+        var revoked = 0
+        val client = StudentAuthClient(config, MockEngine { request ->
+            when (request.url.encodedPath) {
+                "/auth/v1/token" -> respond("""{"access_token":"foreign-access","refresh_token":"foreign-refresh","expires_in":3600,"user":{"id":"22222222-2222-4222-8222-222222222222"}}""")
+                "/auth/v1/logout" -> { revoked++; respond("", HttpStatusCode.NoContent) }
+                else -> error("Foreign identity must not reach profile verification")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client, refreshStore = store)
+            assertFalse(controller.restoreStoredSession())
+            assertEquals(StudentSessionState.Rejected, controller.state.value)
+            assertNull(controller.verifiedSession())
+            assertNull(store.credential)
+            assertEquals(1, revoked)
+        } finally { client.close() }
+    }
+
+    @Test fun failedRevocationDoesNotConvertVerificationOutageIntoAccessOrRejection() = runTest {
+        for (logoutStatus in listOf(HttpStatusCode.ServiceUnavailable, HttpStatusCode.Unauthorized)) {
+            val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "old-refresh"))
+            var logoutCalls = 0
+            val client = StudentAuthClient(config, MockEngine { request ->
+                when (request.url.encodedPath) {
+                    "/auth/v1/token" -> respond("""{"access_token":"fresh","refresh_token":"rotated","expires_in":3600,"user":{"id":"$id"}}""")
+                    "/auth/v1/user" -> respond("", HttpStatusCode.ServiceUnavailable)
+                    "/auth/v1/logout" -> { logoutCalls++; respond("", logoutStatus) }
+                    else -> error("Unexpected request")
+                }
+            })
+            try {
+                val controller = StudentSessionController(client, refreshStore = store)
+                assertFalse(controller.restoreStoredSession())
+                assertEquals(StudentSessionState.Unavailable, controller.state.value)
+                assertNull(controller.verifiedSession())
+                assertEquals("old-refresh", store.credential?.token)
+                assertEquals(1, logoutCalls)
+            } finally { client.close() }
+        }
     }
 
     @Test fun restoreRejectsForeignEnvironmentWithoutNetwork() = runTest {

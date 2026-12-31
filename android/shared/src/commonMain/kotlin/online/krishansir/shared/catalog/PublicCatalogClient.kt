@@ -110,10 +110,16 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
             level, row.text("subject") ?: return null, row.num("duration_minutes")?.takeIf { it in 1..1440 } ?: return null,
             (row["total_marks"] as? JsonPrimitive)?.doubleOrNull?.takeIf { it in 1.0..100000.0 && it == it.toInt().toDouble() }?.toInt() ?: return null, audience, target)
     }
-    suspend fun study(offset: Int = 0, classLevel: String? = null, limit: Int = 50): CatalogResult<StudyItem> = fetch("ksol_presentations",
-        "id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format,updated_at",
-        mapOf("published" to "eq.true", "status" to "eq.ready", "order" to "created_at.desc,id.asc") +
-            (classLevel?.takeIf { it in (6..12).map(Int::toString) }?.let { mapOf("class_level" to "eq.$it") } ?: emptyMap()), offset, limit, ::material)
+    suspend fun study(offset: Int = 0, classLevel: String? = null, limit: Int = 50): CatalogResult<StudyItem> {
+        // Invalid selected classes must fail closed, not silently broaden to all classes.
+        if (classLevel != null && classLevel !in (6..12).map(Int::toString)) return CatalogResult.Unavailable
+        return fetch("ksol_presentations",
+            "id,class_level,subject,chapter,title,status,slide_count,published,allow_download,source_format,updated_at",
+            mapOf("published" to "eq.true", "status" to "eq.ready", "order" to "created_at.desc,id.asc") +
+                (classLevel?.let { mapOf("class_level" to "eq.$it") } ?: emptyMap()), offset, limit) { row ->
+            material(row)?.takeIf { classLevel == null || it.classLevel == classLevel }
+        }
+    }
     suspend fun publishedStudyItems(ids: List<String>): CatalogResult<StudyItem> {
         if(ids.isEmpty()) return CatalogResult.Loaded(emptyList())
         if(ids.size > 50 || ids.distinct().size != ids.size || ids.any { !idPattern.matches(it) }) return CatalogResult.Unavailable
@@ -167,8 +173,9 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
             // Public feed only. Do not send Supabase headers or credentials to website resources.
             val response = client.get("https://krishansir.online/data/exam-notices.json")
             if (!response.status.isSuccess()) return null
-            val body = response.bodyAsText()
-            if (body.length > 512000) return null
+            val bytes = response.bodyAsChannel().readRemaining(512001L).readByteArray()
+            if (bytes.size > 512000) return null
+            val body = bytes.decodeToString(throwOnInvalidSequence = true)
             val root = Json.parseToJsonElement(body) as? JsonObject ?: return null
             val rows = root["items"] as? JsonArray ?: return null
             val items = rows.mapNotNull { element ->
@@ -244,8 +251,9 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
                 filters.forEach { (key,value) -> parameter(key,value) }
             }
             if (!response.status.isSuccess()) return CatalogResult.Unavailable
-            val body = response.bodyAsText()
-            if (body.length > 512000) return CatalogResult.Unavailable
+            val bytes = response.bodyAsChannel().readRemaining(512001L).readByteArray()
+            if (bytes.size > 512000) return CatalogResult.Unavailable
+            val body = bytes.decodeToString(throwOnInvalidSequence = true)
             val rows = Json.parseToJsonElement(body) as? JsonArray ?: return CatalogResult.Unavailable
             if (rows.size > limit) return CatalogResult.Unavailable
             val parsed = rows.map { parse(it as? JsonObject ?: return CatalogResult.Unavailable)
@@ -296,8 +304,9 @@ internal class PublicCatalogClient(private val config: MobileAuthConfig, engine:
             parameter("limit", 2)
         }
         check(response.status.isSuccess())
-        val raw = response.bodyAsText()
-        check(raw.length <= 2200000)
+        val bytes = response.bodyAsChannel().readRemaining(2200001L).readByteArray()
+        check(bytes.size <= 2200000)
+        val raw = bytes.decodeToString(throwOnInvalidSequence = true)
         val rows = Json.parseToJsonElement(raw).jsonArray
         check(rows.size <= 1)
         val value = rows.singleOrNull()?.jsonObject?.get("sliderConfig")

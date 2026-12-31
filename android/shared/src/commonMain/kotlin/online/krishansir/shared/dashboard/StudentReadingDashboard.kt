@@ -39,16 +39,30 @@ private fun ReadingDashboardForOwner(service: ReadingProgressService, owner: Str
     var active by remember { mutableStateOf<StudyItem?>(null) }
     LaunchedEffect(refresh,active?.id) {
         if(active != null) return@LaunchedEffect
-        busy = true; entries = null
+        busy = true; entries = null; historyCount = 0
         val history = service.recent(owner)
+        var verifiedEntries: List<ReadingCard>? = null
+        var verifiedCount = 0
         if(history != null) {
             val published = catalog.publishedStudyItems(history.map { it.id })
-            if(published is CatalogResult.Loaded && service.owner() == owner) {
+            if(published is CatalogResult.Loaded) {
                 val byId = published.items.associateBy { it.id }
-                entries = history.mapNotNull { row -> byId[row.id]?.let { ReadingCard(it,row) } }
-                historyCount = history.size
+                verifiedEntries = history.mapNotNull { row -> byId[row.id]?.let { ReadingCard(it,row) } }
+                verifiedCount = history.size
             }
         }
+        // A late response must never reveal another owner's reading history.
+        // The owner poll changes the keyed screen; this additional check closes the
+        // window before the next poll and discards all stale dashboard state.
+        if (service.owner() != owner) {
+            entries = null
+            historyCount = 0
+            active = null
+            busy = false
+            return@LaunchedEffect
+        }
+        entries = verifiedEntries
+        historyCount = verifiedCount
         busy = false
     }
     Text(ksolText("My learning progress","मेरी अध्ययन प्रगति"),style=MaterialTheme.typography.titleLarge)

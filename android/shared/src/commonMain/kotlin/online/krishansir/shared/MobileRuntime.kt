@@ -1,11 +1,11 @@
 package online.krishansir.shared
 
 import androidx.compose.runtime.*
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import io.ktor.client.engine.HttpClientEngine
@@ -45,6 +45,14 @@ internal class MobileRuntime(
             students.restoreStoredSession()
             initialStudentCheckDone = true
         }
+    }
+
+    /** Retry only a failed restore; never re-read a healthy or signed-out session.
+     * The same lock serializes retries with startup. Server verification remains mandatory.
+     */
+    suspend fun retryStudentSessionRestore(): Boolean = initializationLock.withLock {
+        if (!initialStudentCheckDone || students.state.value != StudentSessionState.Unavailable) return@withLock false
+        students.restoreStoredSession()
     }
 
     private val teacherExchange = GoogleCodeExchangeClient(config,engine())
@@ -102,6 +110,9 @@ internal fun ConfiguredKsolApp(
     teacherBrowser: GoogleBrowserHandoff? = null,
     studentBrowser: GoogleBrowserHandoff? = null
 ) {
+    val scope = rememberCoroutineScope()
+    val studentState by runtime.students.state.collectAsState()
+    var retrying by remember(runtime) { mutableStateOf(false) }
     val renderer = remember(rasterizer) { rasterizer?.let { RasterizedPdfRenderer(it) } }
     key(runtime) {
         var ready by remember { mutableStateOf(false) }
@@ -113,7 +124,22 @@ internal fun ConfiguredKsolApp(
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
-        } else KsolContent(onExternalBack,backRequest,
+        } else Column(Modifier.fillMaxSize()) {
+            if (studentState == StudentSessionState.Unavailable) {
+                Button(onClick = {
+                    if (!retrying) {
+                        retrying = true
+                        scope.launch {
+                            try { runtime.retryStudentSessionRestore() }
+                            finally { retrying = false }
+                        }
+                    }
+                }, enabled = !retrying, modifier = Modifier.fillMaxWidth()) {
+                    Text(ksolText("Retry saved student login", "सहेजा हुआ विद्यार्थी लॉगिन पुनः प्रयास करें"))
+                }
+            }
+            Box(Modifier.weight(1f)) {
+                KsolContent(onExternalBack,backRequest,
             studentSession = runtime.students,
             teacherSession = runtime.teachers,
             teacherBrowser = teacherBrowser,
@@ -132,5 +158,7 @@ internal fun ConfiguredKsolApp(
             supportReceiptsEnabled = PublicHomeConfig.supportReceiptsEnabled,
             pushStore = pushStore,
             currentAffairs = runtime.news)
+            }
+        }
     }
 }

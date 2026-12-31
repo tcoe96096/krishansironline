@@ -87,6 +87,17 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
         pageCache.clear()
         mutableCacheUsage.value = pageCache.usage()
     }
+    private suspend fun boundedBytes(response: io.ktor.client.statement.HttpResponse, limit: Long): ByteArray? {
+        val lengths = response.headers.getAll(HttpHeaders.ContentLength)?.takeIf { it.isNotEmpty() }
+        val declared = if (lengths == null) null else lengths.singleOrNull()?.toLongOrNull()
+        if (lengths != null && (declared == null || declared !in 0..limit)) return null
+        val bytes = response.bodyAsChannel().readRemaining(limit + 1L).readByteArray()
+        if (bytes.size.toLong() > limit || (declared != null && declared != bytes.size.toLong())) {
+            bytes.fill(0)
+            return null
+        }
+        return bytes
+    }
     private val uuid = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
     private suspend fun current(item: StudyItem): JsonObject? {
         if (!uuid.matches(item.id)) return null
@@ -99,7 +110,11 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
             parameter("limit",2)
         }
         if (!response.status.isSuccess()) return null
-        val row = Json.parseToJsonElement(response.bodyAsText()).jsonArray.singleOrNull()?.jsonObject ?: return null
+        // Publication metadata is expected to be a compact single row. Bound bytes before
+        // decoding/parsing so an untrusted response cannot allocate an unbounded String.
+        val body = boundedBytes(response, 65536L) ?: return null
+        val row = try { Json.parseToJsonElement(body.decodeToString(throwOnInvalidSequence = true)).jsonArray.singleOrNull()?.jsonObject ?: return null }
+            finally { body.fill(0) }
         return row.takeIf { it["id"]?.jsonPrimitive?.contentOrNull == item.id &&
             it["published"] == JsonPrimitive(true) && it["status"] == JsonPrimitive("ready") &&
             it["slide_count"]?.jsonPrimitive?.intOrNull == item.slideCount &&
@@ -126,17 +141,37 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
             val bytes = client.prepareGet(config.projectUrl + "/storage/v1/object/ksol-ppt-slides/" + item.id + "/slide-" + index + ".png") {
                 header("apikey", config.publishableKey)
             }.execute { response ->
-                if (!response.status.isSuccess() ||
-                    (response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) !in 0L..8000000L) null
-                else response.bodyAsChannel().readRemaining(8000001L).readByteArray().takeIf(PageImagePolicy::accepts)
-            }
-            if (cacheKey != null && bytes != null) cacheLock.withLock {
-                if (generation == cacheGeneration) {
-                    pageCache.put(cacheKey, bytes)
-                    mutableCacheUsage.value = pageCache.usage()
+                if (!response.status.isSuccess()) null
+                else boundedBytes(response, 8000000L)?.let { bytes ->
+                    if (PageImagePolicy.accepts(bytes)) bytes else { bytes.fill(0); null }
                 }
             }
-            bytes
+            if (bytes == null) return null
+            var accepted = false
+            try {
+                // Publication may change while the image is in flight. Never return or cache
+                // the downloaded page until a fresh metadata check confirms it is still public.
+                val after = current(item)
+                accepted = cacheLock.withLock {
+                    if (after == null) {
+                        cacheGeneration++
+                        pageCache.invalidateItem(item.id)
+                        mutableCacheUsage.value = pageCache.usage()
+                        false
+                    } else if (generation != cacheGeneration) {
+                        false
+                    } else {
+                        if (cacheKey != null) {
+                            pageCache.put(cacheKey, bytes)
+                            mutableCacheUsage.value = pageCache.usage()
+                        }
+                        true
+                    }
+                }
+                if (accepted) bytes else null
+            } finally {
+                if (!accepted) bytes.fill(0)
+            }
         }
     } catch (e: CancellationException) { throw e }
       catch (_: Exception) { null }
@@ -157,9 +192,8 @@ internal class StudyPageClient(private val config: MobileAuthConfig, engine: Htt
                 val bytes=client.prepareGet(config.projectUrl+"/storage/v1/object/ksol-ppt-originals/"+item.id+"/source."+item.format) {
                     header("apikey",config.publishableKey)
                 }.execute { response ->
-                    if(!response.status.isSuccess() ||
-                        (response.headers[HttpHeaders.ContentLength]?.toLongOrNull() ?: 0L) !in 0L..20971520L) null
-                    else response.bodyAsChannel().readRemaining(20971521L).readByteArray()
+                    if(!response.status.isSuccess()) null
+                    else boundedBytes(response, 20971520L)
                 }
                 if(bytes==null) null else {
                     var accepted=false

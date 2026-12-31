@@ -182,9 +182,16 @@ internal class StudentAuthClient(
             val rotated = studentRefreshCredential(config, credential.userId, payload)
                 ?: return StudentSignInResult.Rejected
             val session = VerifiedStudentSession(credential.userId, access, deadline, rotated)
-            if (!revalidate(session)) {
-                session.invalidate()
-                return StudentSignInResult.Rejected
+            when (revalidateStatus(session)) {
+                StudentRevalidation.Verified -> Unit
+                StudentRevalidation.Denied -> {
+                    session.invalidate()
+                    return StudentSignInResult.Rejected
+                }
+                StudentRevalidation.Unavailable -> {
+                    session.invalidate()
+                    return StudentSignInResult.Unavailable
+                }
             }
             accepted = true
             StudentSignInResult.Verified(session)
