@@ -8,7 +8,7 @@ test('existing KSOL website owns Teacher Registration, Login and Dashboard route
  for(const fragment of ["'/teacher': 'teacher'","'/teacher-registration': 'teacherRegistration'","'/teacher-login': 'teacherLogin'","'/teacher-dashboard': 'teacherDashboard'","<TeacherSiteWorkspace section={activePage"]){
   assert.ok(app.includes(fragment),'Missing integrated website route '+fragment);
  }
- assert.match(app,/showTeacherPreview=\{false\}/);
+ assert.doesNotMatch(app,/showTeacherPreview|teacher-v2-preview\/|Teacher Demo/);
 });
 
 test('header navigates within the same site without old broken Teacher Demo links',()=>{

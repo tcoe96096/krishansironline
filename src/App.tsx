@@ -960,7 +960,7 @@ const MainApp: React.FC = () => {
         onOpenAuth={() => setIsAuthOpen(true)}
       />}
 
-      {activePage !== 'admin' && activePage !== 'adminPreview' && activePage !== 'tests' && !publicInfoPages.some(p=>p.id===activePage) && <FloatingStudentLogin onClick={() => setIsAuthOpen(true)} showTeacherPreview={false} />}
+      {activePage !== 'admin' && activePage !== 'adminPreview' && activePage !== 'tests' && !publicInfoPages.some(p=>p.id===activePage) && <FloatingStudentLogin onClick={() => setIsAuthOpen(true)} />}
 
       {activePage === 'home' && !publishedCustomPage && !isAuthOpen && !isSearchOpen && !requiresStudentGoogleVerification && <FloatingSocialRail en={language==='en'} />}
 
