@@ -2,6 +2,32 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "rbi-en-f0329a9d0573bc57f396ab57",
+    "date": "2026-12-31",
+    "category": "Economy",
+    "title": {
+      "en": "Cross-border and FX services – Structured Customer Service interface mechanism with the Reserve Bank of India (RBI)",
+      "hi": "Cross-border and FX services – Structured Customer Service interface mechanism with the Reserve Bank of India (RBI)"
+    },
+    "summary": {
+      "en": "Official source excerpt: As announced in the Statement on Developmental and Regulatory Policies released along with the Monetary Policy Statement on December 04, 2026 , the Reserve Bank…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "RBI — official press releases",
+    "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64294",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64294"
+    }
+  },
+  {
     "id": "rbi-en-bf0ea6e554b5bb632770aac9",
     "date": "2026-12-31",
     "category": "Economy",
@@ -132,6 +158,266 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "pib-2357594",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "YEAR-END REVIEW 2026: KEY INITIATIVES AND ENGAGEMENTS OF LOK SABHA SPEAKER",
+      "hi": "YEAR-END REVIEW 2026: KEY INITIATIVES AND ENGAGEMENTS OF LOK SABHA SPEAKER"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357594",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357594"
+    }
+  },
+  {
+    "id": "pib-2357583",
+    "date": "2026-12-31",
+    "category": "Reports & Indices",
+    "title": {
+      "en": "CSIR-CRRI undertaking detailed road inventory and pavement condition surveys in Delhi with advanced Network Survey Vehicle",
+      "hi": "CSIR-CRRI undertaking detailed road inventory and pavement condition surveys in Delhi with advanced Network Survey Vehicle"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357583",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357583"
+    }
+  },
+  {
+    "id": "pib-2357581",
+    "date": "2026-12-31",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "MoSPI invites Nominations for the C. R. Rao National Award in Statistics – 2027",
+      "hi": "MoSPI invites Nominations for the C. R. Rao National Award in Statistics – 2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357581",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357581"
+    }
+  },
+  {
+    "id": "pib-2357580",
+    "date": "2026-12-31",
+    "category": "Economy",
+    "title": {
+      "en": "Union Minister for Finance and Corporate Affairs Smt. Nirmala Sitharaman releases My Stamp to mark five decades of Indian Civil Accounts Service (ICAS) today, New Delhi",
+      "hi": "Union Minister for Finance and Corporate Affairs Smt. Nirmala Sitharaman releases My Stamp to mark five decades of Indian Civil Accounts Service (ICAS) today, New Delhi"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357580",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357580"
+    }
+  },
+  {
+    "id": "pib-2357579",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "From Seeking Support to Empowering Others: A Journey of Dignity and Independence",
+      "hi": "From Seeking Support to Empowering Others: A Journey of Dignity and Independence"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357579",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357579"
+    }
+  },
+  {
+    "id": "pib-2357576",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "वर्ष 2029 तक नशा मुक्त भारत के लक्ष्य को लेकर केंद्रीय स्वास्थ्य मंत्री श्री जे.पी. नड्डा के निरंतर प्रयास : स्वास्थ्य मंत्रालय ने राज्यों/केंद्र शासित प्रदेशों को औषधि नियामक प्रवर्तन तंत्र मजबूत करने का निर्देश दिया",
+      "hi": "वर्ष 2029 तक नशा मुक्त भारत के लक्ष्य को लेकर केंद्रीय स्वास्थ्य मंत्री श्री जे.पी. नड्डा के निरंतर प्रयास : स्वास्थ्य मंत्रालय ने राज्यों/केंद्र शासित प्रदेशों को औषधि नियामक प्रवर्तन तंत्र मजबूत करने का निर्देश दिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357576",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357576"
+    }
+  },
+  {
+    "id": "pib-2357575",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Material for Year End Review of Ministry of Steel",
+      "hi": "Material for Year End Review of Ministry of Steel"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357575",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357575"
+    }
+  },
+  {
+    "id": "pib-2357556",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Shri Ashwini Vaishnaw Calls for Stronger Safeguards Against Cyberstalking and Online Harassment",
+      "hi": "Union Minister Shri Ashwini Vaishnaw Calls for Stronger Safeguards Against Cyberstalking and Online Harassment"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357556",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357556"
+    }
+  },
+  {
+    "id": "pib-2357553",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Three-Tier Grievance Redressal System Proposed, with Courts as the Last Resort",
+      "hi": "Three-Tier Grievance Redressal System Proposed, with Courts as the Last Resort"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357553",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357553"
+    }
+  },
+  {
+    "id": "pib-2357552",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Self-Regulation is One of the Foundational Principles of Online Safety: Shri Ashwini Vaishnaw",
+      "hi": "Self-Regulation is One of the Foundational Principles of Online Safety: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357552",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2357552"
+    }
+  },
+  {
     "id": "pib-2357535",
     "date": "2026-12-31",
     "category": "National",
@@ -207,6 +493,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-and-egypt-sign-mou-to-strengthen-judicial-cooperation-between-two-countries/"
+    }
+  },
+  {
+    "id": "air-en-c5ef260f7b4ea8cdb5d3a840",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Chinese Premier Li Qiang signs new regulations to implement China’s Counter-Espionage Law",
+      "hi": "Chinese Premier Li Qiang signs new regulations to implement China’s Counter-Espionage Law"
+    },
+    "summary": {
+      "en": "Official source excerpt: Chinese Premier Li Qiang has signed a decree introducing new regulations for implementing the country’s Counter-Espionage Law.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/chinese-premier-li-qiang-signs-new-regulations-to-implement-chinas-counter-espionage-law/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/chinese-premier-li-qiang-signs-new-regulations-to-implement-chinas-counter-espionage-law/"
     }
   },
   {
@@ -392,6 +704,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-5dbf19181ade187b71965b65",
+    "date": "2026-12-31",
+    "category": "International",
+    "title": {
+      "en": "India wins both men’s and women’s categories at International Throwball Cup 2026",
+      "hi": "India wins both men’s and women’s categories at International Throwball Cup 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: India emerged champions in both the men’s and women’s categories at the Throwball International Cup 2026, held at the Dorjee Khandu Badminton Academy in Chimpu…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-wins-both-mens-and-womens-categories-at-international-throwball-cup-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-wins-both-mens-and-womens-categories-at-international-throwball-cup-2026/"
+    }
+  },
+  {
     "id": "air-en-58c954797044cefea4671cb3",
     "date": "2026-12-31",
     "category": "National",
@@ -418,6 +756,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-57a3e459d6458b99fe67e71a",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "US President Donald Trump signs 103 bills into law, vetoes 3 others",
+      "hi": "US President Donald Trump signs 103 bills into law, vetoes 3 others"
+    },
+    "summary": {
+      "en": "Official source excerpt: US President Donald Trump has signed 103 bills into law and vetoed three others ahead of the New Year.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-president-donald-trump-signs-103-bills-into-law-vetoes-3-others/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-president-donald-trump-signs-103-bills-into-law-vetoes-3-others/"
+    }
+  },
+  {
     "id": "air-en-477a9d70e6a462c59c1e2db1",
     "date": "2026-12-31",
     "category": "National",
@@ -441,6 +805,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/us-president-trump-informsuss-military-carried-out-airstrikes-on-a-naval-shipyard-in-havana-cuba/"
+    }
+  },
+  {
+    "id": "air-en-2977e9875937a97772e67e03",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Kiren Rijiju extends greetings on auspicious occasion of Donyi Polo Day",
+      "hi": "Union Minister Kiren Rijiju extends greetings on auspicious occasion of Donyi Polo Day"
+    },
+    "summary": {
+      "en": "Official source excerpt: Minority Affairs Minister Kiren Rijiju extended his greetings to everyone on the auspicious occasion of Donyi Polo Day.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-kiren-rijiju-extends-greetings-on-auspicious-occasion-of-donyi-polo-day/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-kiren-rijiju-extends-greetings-on-auspicious-occasion-of-donyi-polo-day/"
+    }
+  },
+  {
+    "id": "air-en-21b893b8c551ae16b638d764",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "Defence Minister Rajnath Singh says secure nation provides strong foundation for sustainable development & economic growth",
+      "hi": "Defence Minister Rajnath Singh says secure nation provides strong foundation for sustainable development & economic growth"
+    },
+    "summary": {
+      "en": "Official source excerpt: Defence Minister Rajnath Singh has said that a secure nation provides a strong foundation for sustainable development.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/defence-minister-rajnath-singh-says-secure-nation-provides-strong-foundation-for-sustainable-development-economic-growth/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/defence-minister-rajnath-singh-says-secure-nation-provides-strong-foundation-for-sustainable-development-economic-growth/"
     }
   },
   {
