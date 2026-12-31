@@ -17,6 +17,12 @@ export const isResultCardBackendEnabled = (): boolean =>
 export const isResultAdminPreparationEnabled = (): boolean =>
   isResultCardBackendEnabled() || import.meta.env.VITE_RESULT_PREPARATION_ENABLED === 'true';
 
+export const isResultManualApprovalEnabled = (): boolean =>
+  isResultCardBackendEnabled() && import.meta.env.VITE_RESULT_MANUAL_APPROVAL_ENABLED === 'true';
+
+export const isResultManualReleaseEnabled = (): boolean =>
+  isResultCardBackendEnabled() && import.meta.env.VITE_RESULT_MANUAL_RELEASE_ENABLED === 'true';
+
 function requireAdminPreparation() {
   if (!isResultAdminPreparationEnabled()) throw new Error('Admin report preparation is disabled.');
 }
