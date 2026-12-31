@@ -197,9 +197,12 @@ private fun StudyReaderContent(item: StudyItem, client: StudyPageClient, close: 
     var input by remember { mutableStateOf("") }
     var zoom by remember(item.id) { mutableStateOf(1f) }
     LaunchedEffect(pager.currentPage) { zoom = 1f }
-    LaunchedEffect(item.id, pager.settledPage, resumeReady, exporting) {
-        downloadAllowed = false
-        if (resumeReady && !exporting && exporter != null) downloadAllowed = client.downloadAllowed(item)
+    LaunchedEffect(item.id, resumeReady, exporter) {
+        if (resumeReady && exporter != null) {
+            downloadAllowed = client.downloadAllowed(item)
+        } else {
+            downloadAllowed = false
+        }
     }
     LaunchedEffect(exportMessage) {
         if (exportMessage.isNotEmpty()) {

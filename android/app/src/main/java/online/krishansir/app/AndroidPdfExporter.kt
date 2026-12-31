@@ -34,7 +34,7 @@ class AndroidPdfExporter(private val activity: ComponentActivity) : NativePdfExp
                 writing = true
                 Thread {
                     val saved = try {
-                        activity.contentResolver.openOutputStream(uri,"w")?.use { it.write(request.bytes); it.flush() } != null
+                        activity.contentResolver.openOutputStream(uri)?.use { it.write(request.bytes); it.flush(); true } ?: false
                     } catch(_: Exception) { false }
                     finally { request.bytes.fill(0) }
                     activity.runOnUiThread {
@@ -174,15 +174,16 @@ class AndroidPdfExporter(private val activity: ComponentActivity) : NativePdfExp
 
     init { activity.lifecycle.addObserver(this) }
     override fun exportStudy(bytes:ByteArray,format:String,completion:NativePdfExportCompletion) {
-        val target=when(format){"pdf"->launcher;"pptx"->pptx;"docx"->docx;else->null}
-        val valid=bytes.size in 8..20971520 && when(format){
+        val normalized = format.trim().lowercase()
+        val target=when(normalized){"pdf"->launcher;"pptx"->pptx;"docx"->docx;else->null}
+        val valid=bytes.size in 8..20971520 && when(normalized){
             "pdf"->bytes.copyOfRange(0,5).contentEquals("%PDF-".encodeToByteArray())
             "pptx","docx"->bytes.copyOfRange(0,4).contentEquals(byteArrayOf(80,75,3,4))
             else->false
         }
         if(rendering!=null||pickerOpen||writing||pending!=null||target==null||!valid){completion.finished(false);return}
         pending=Pending(bytes.copyOf(),completion);pickerOpen=true
-        try{target.launch("KSOL-Study-Material."+format)}catch(_:Exception){pickerOpen=false;cancel()}
+        try{target.launch("KSOL-Study-Material."+normalized)}catch(_:Exception){pickerOpen=false;cancel()}
     }
     override fun export(pdf: ByteArray, completion: NativePdfExportCompletion) {
         if(rendering != null || pickerOpen || writing || pending != null || pdf.size !in 8..10485760 ||
@@ -195,6 +196,7 @@ class AndroidPdfExporter(private val activity: ComponentActivity) : NativePdfExp
         catch(_: Exception) { pickerOpen = false; cancel() }
     }
     override fun cancel() {
+        pickerOpen = false
         val job = rendering
         rendering = null
         job?.completion?.finished(false)
