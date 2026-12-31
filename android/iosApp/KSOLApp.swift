@@ -10,13 +10,24 @@ struct KSOLApp: App {
         IOSPushPreferenceStore.shared.registerRefresh()
         _ = IOSMemoryObserver.shared
     }
+    private static func forwardAuthCallback(_ url: URL?) {
+        guard let url = url,
+              url.scheme == "https",
+              url.host == "krishansir.online",
+              url.path == "/mobile-auth/callback",
+              url.fragment == nil else { return }
+        StudentBrowserReturn.shared.receive(address: url.absoluteString)
+    }
+
     var body: some Scene {
         WindowGroup {
-            ClassroomRoot().onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
-                if let address = activity.webpageURL?.absoluteString {
-                    StudentBrowserReturn.shared.receive(address: address)
+            ClassroomRoot()
+                .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                    Self.forwardAuthCallback(activity.webpageURL)
                 }
-            }
+                .onOpenURL { url in
+                    Self.forwardAuthCallback(url)
+                }
         }
     }
 }

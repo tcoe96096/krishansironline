@@ -14,12 +14,21 @@ object StudentBrowserReturn {
     internal const val verifiedLinksEnabled = false
     private class Request(val nonce: String, val answer: CompletableDeferred<String?>)
     private val pending = MutableStateFlow<Request?>(null)
+    private val codePattern = Regex("^[A-Za-z0-9._~-]{1,512}$")
 
     fun receive(address: String) {
         val request = pending.value ?: return
-        if (address.length > 2048 || !address.startsWith(GooglePkceFlow.CALLBACK + "?")) return
-        val params = runCatching { io.ktor.http.Url(address).parameters }.getOrNull() ?: return
+        if (address.length > 2048 || !address.startsWith(GooglePkceFlow.CALLBACK + "?") ||
+            '#' in address || address.any { it.isWhitespace() || it.isISOControl() }) return
+        val url = runCatching { io.ktor.http.Url(address) }.getOrNull() ?: return
+        if (url.protocol != io.ktor.http.URLProtocol.HTTPS ||
+            url.host != "krishansir.online" ||
+            url.encodedPath != "/mobile-auth/callback") return
+        val params = url.parameters
+        if (params.names() != setOf("ksol_nonce", "code")) return
         if (params.getAll("ksol_nonce")?.singleOrNull() != request.nonce) return
+        val code = params.getAll("code")?.singleOrNull() ?: return
+        if (!codePattern.matches(code)) return
         // GooglePkceFlow.accept still validates the complete callback before exchange.
         if (pending.compareAndSet(request, null)) request.answer.complete(address)
     }

@@ -48,6 +48,8 @@ import online.krishansir.shared.auth.GoogleCodeExchangeClient
 import online.krishansir.shared.auth.GoogleLearnerRegistrationClient
 import online.krishansir.shared.auth.GooglePkceFlow
 import online.krishansir.shared.auth.NativeLearnerRegistration
+import online.krishansir.shared.auth.NativeStudentRegistrationClient
+import online.krishansir.shared.auth.NativeStudentRegistrationDialog
 import online.krishansir.shared.auth.StudentRefreshVault
 import online.krishansir.shared.auth.VaultStudentRefreshStore
 import online.krishansir.shared.auth.StudentSessionController
@@ -280,7 +282,8 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
     val pilotConfig = remember { createStudentPilotConfig() }
     val pilotAuth = remember(pilotConfig) { pilotConfig?.let { StudentAuthClient(it) } }
     val browser = remember(browserHost, pilotConfig) {
-        if (StudentBrowserReturn.verifiedLinksEnabled && browserHost != null && pilotConfig != null)
+        if ((StudentBrowserReturn.verifiedLinksEnabled || PublicHomeConfig.googleOAuthPilot) &&
+            browserHost != null && pilotConfig != null)
             StudentBrowser(browserHost) else null
     }
     val exchange = remember(browser, pilotConfig) {
@@ -292,6 +295,9 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
             StudentSessionController(auth, googleFlow = if (exchange == null) null else pilotConfig?.let(::GooglePkceFlow),
                 googleExchange = exchange, refreshStore = studentVault?.let(::VaultStudentRefreshStore))
         }
+    }
+    val pilotRegistrationFactory: (() -> NativeStudentRegistrationClient)? = remember(pilotConfig) {
+        pilotConfig?.let { config -> { NativeStudentRegistrationClient(config) } }
     }
     var pilotReady by remember(pilotStudent) { mutableStateOf(pilotStudent == null) }
     LaunchedEffect(pilotStudent) {
@@ -359,7 +365,7 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
         }
     }
     Box(Modifier.fillMaxSize().onGloballyPositioned { firstLayout = true }) {
-        KsolContent(onExternalBack, backRequest, studyExportStore = studyExportStore, appearanceStore = appearanceStore, lessonStorage = lessonStorage, studentSession = pilotStudent, studentBrowser = browser, activity = activity, flashcards = flashcards, mistakes = mistakes, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
+        KsolContent(onExternalBack, backRequest, studyExportStore = studyExportStore, appearanceStore = appearanceStore, lessonStorage = lessonStorage, studentSession = pilotStudent, studentBrowser = browser, registrationFactory = pilotRegistrationFactory, activity = activity, flashcards = flashcards, mistakes = mistakes, bookmarks = bookmarks, readingProgress = readingProgress, supportFactory = supportFactory, profileFactory = pilotProfileFactory, resultsFactory = pilotResultsFactory, notificationsFactory = pilotNotificationsFactory, examFactory = pilotExamFactory, allowOfficialStart = PublicHomeConfig.officialExamResume && PublicHomeConfig.officialExamStart, catalog = publicHome, studyPages = publicPages, currentAffairs = publicNews, pdfRenderer = renderer, pdfExporter = exporter, pushStore = pushStore, publicHome = publicHome, androidVersionCode = androidVersionCode, androidApkTransfer = androidApkTransfer, androidUpdateForeground = androidUpdateForeground)
     }
 }
 
@@ -375,7 +381,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     profileFactory: ((VerifiedStudentSession)->StudentProfileClient)? = null,
     examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null,
     allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, androidUpdateForeground: Boolean = true,
-    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null, mistakes: MistakeNotebookService? = null, flashcards: FlashcardService? = null, activity: StudyActivityService? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null, studyExportStore: StudyExportHistoryStore? = null) {
+    supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null, mistakes: MistakeNotebookService? = null, flashcards: FlashcardService? = null, activity: StudyActivityService? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null, studyExportStore: StudyExportHistoryStore? = null,
+    registrationFactory: (() -> NativeStudentRegistrationClient)? = null) {
     val exportHistory = remember(studyExportStore) { StudyExportHistory(studyExportStore) }
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     val initialAppearance = remember(appearanceStore) {
@@ -943,12 +950,14 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                             Text(ksolText("Configured native services","कॉन्फ़िगर की गई ऐप सेवाएँ"),style=MaterialTheme.typography.titleSmall)
                                             NativeCapabilityLine(ksolText("Public learning catalogue","सार्वजनिक अध्ययन सामग्री"),catalog!=null&&studyPages!=null)
                                             NativeCapabilityLine(ksolText("Student sign-in","विद्यार्थी लॉगिन"),studentSession!=null)
+                                            NativeCapabilityLine(ksolText("Student registration (in-app)","ऐप में विद्यार्थी पंजीकरण"),registrationFactory!=null)
+                                            NativeCapabilityLine(ksolText("Password reset (Email OTP)","पासवर्ड रीसेट (ईमेल OTP)"),studentSession!=null)
                                             NativeCapabilityLine(ksolText("Native examination start","ऐप में परीक्षा प्रारंभ"),examFactory!=null&&allowOfficialStart)
                                             NativeCapabilityLine(ksolText("Result and scorecard access","परिणाम एवं स्कोरकार्ड"),resultsFactory!=null)
                                             NativeCapabilityLine(ksolText("Notification inbox","सूचना इनबॉक्स"),notificationsFactory!=null)
                                             NativeCapabilityLine(ksolText("Native file export","फ़ाइल एक्सपोर्ट"),pdfExporter is NativeStudyExporter)
                                             NativeCapabilityLine(ksolText("Google sign-in handoff","Google लॉगिन"),studentBrowser!=null)
-                                            Text(ksolText("Public alerts depend on device settings. Google registration still requires a verified callback.","सार्वजनिक अलर्ट डिवाइस सेटिंग पर निर्भर हैं। Google पंजीकरण के लिए सत्यापित कॉलबैक आवश्यक है।"),style=MaterialTheme.typography.labelSmall)
+                                            Text(ksolText("Public alerts depend on device settings. Google OAuth requires verified App Links / Universal Links and an approved redirect allowlist.","सार्वजनिक अलर्ट डिवाइस सेटिंग पर निर्भर हैं। Google OAuth के लिए सत्यापित ऐप लिंक और अनुमत रीडायरेक्ट आवश्यक हैं।"),style=MaterialTheme.typography.labelSmall)
                                         }
                                     }
                                     Text(ksolText("Appearance", "डिजाइन"), style = MaterialTheme.typography.titleMedium)
@@ -984,21 +993,70 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     val studentState = studentSession?.state?.collectAsState()?.value
                                     val verifiedStudent = studentState == StudentSessionState.SignedIn
                                     if(!verifiedStudent) {
-                                        LoginScreen(student=true,controller=studentSession,browser=studentBrowser,openSupport={navigate(Destination.SUPPORT)})
-                                        if (studentBrowser == null || studentSession == null) RegistrationEntry(true)
-                                        else {
-                                            var registering by remember { mutableStateOf(false) }
-                                            OutlinedButton(enabled = studentState != StudentSessionState.Busy,
-                                                onClick = { registering = true }, modifier = Modifier.fillMaxWidth()) {
-                                                Text(ksolText("Register as a student", "विद्यार्थी पंजीकरण"))
+                                        var registeringNative by remember { mutableStateOf(false) }
+                                        var registeringGoogle by remember { mutableStateOf(false) }
+                                        val canRegisterNative = studentSession != null && registrationFactory != null
+                                        LoginScreen(
+                                            student = true,
+                                            controller = studentSession,
+                                            browser = studentBrowser,
+                                            openSupport = { navigate(Destination.SUPPORT) },
+                                            onRegister = if (canRegisterNative) { { registeringNative = true } } else null
+                                        )
+                                        if (canRegisterNative) {
+                                            OutlinedCard(Modifier.fillMaxWidth()) {
+                                                Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.xs)) {
+                                                    Text(ksolText("New student?", "नए विद्यार्थी?"), style = MaterialTheme.typography.titleMedium)
+                                                    Text(
+                                                        ksolText(
+                                                            "Create your KSOL student account directly inside the app using your email or Indian mobile number.",
+                                                            "अपने ईमेल या भारतीय मोबाइल नंबर से सीधे ऐप में ही अपना KSOL विद्यार्थी खाता बनाएँ।"
+                                                        ),
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                    OutlinedButton(
+                                                        enabled = studentState != StudentSessionState.Busy,
+                                                        onClick = { registeringNative = true },
+                                                        modifier = Modifier.fillMaxWidth()
+                                                    ) {
+                                                        Text(ksolText("Register as a student", "विद्यार्थी पंजीकरण"))
+                                                    }
+                                                    if (studentBrowser != null) {
+                                                        TextButton(
+                                                            enabled = studentState != StudentSessionState.Busy,
+                                                            onClick = { registeringGoogle = true },
+                                                            modifier = Modifier.fillMaxWidth()
+                                                        ) {
+                                                            Text(ksolText("Register with Google", "Google से पंजीकरण करें"))
+                                                        }
+                                                    }
+                                                }
                                             }
-                                            if (registering) {
+                                            if (registeringNative) {
+                                                val registrationClient = remember(registrationFactory) { registrationFactory() }
+                                                DisposableEffect(registrationClient) { onDispose { registrationClient.close() } }
+                                                NativeStudentRegistrationDialog(
+                                                    client = registrationClient,
+                                                    close = { registeringNative = false },
+                                                    onSwitchToLogin = { registeringNative = false },
+                                                    onStartGoogleRegistration = if (studentBrowser != null) {
+                                                        {
+                                                            registeringNative = false
+                                                            registeringGoogle = true
+                                                        }
+                                                    } else null
+                                                )
+                                            }
+                                            if (registeringGoogle && studentBrowser != null) {
                                                 val registration = remember { createStudentPilotConfig()?.let { GoogleLearnerRegistrationClient(it) } }
                                                 if (registration != null) {
                                                     DisposableEffect(registration) { onDispose { registration.close() } }
-                                                    NativeLearnerRegistration(registration, studentBrowser) { registering = false }
+                                                    NativeLearnerRegistration(registration, studentBrowser) { registeringGoogle = false }
                                                 } else Text(ksolText("Registration unavailable", "पंजीकरण उपलब्ध नहीं है"))
                                             }
+                                        } else {
+                                            RegistrationEntry(true)
                                         }
                                         Text(ksolText("Sign in to access your personal learning dashboard.","व्यक्तिगत अध्ययन डैशबोर्ड के लिए लॉगिन करें।"),style=MaterialTheme.typography.bodyMedium)
                                         OutlinedButton(onClick={navigate(Destination.STUDY)},modifier=Modifier.fillMaxWidth()) {

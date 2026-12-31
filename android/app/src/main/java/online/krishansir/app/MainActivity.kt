@@ -43,9 +43,13 @@ class MainActivity : ComponentActivity(), online.krishansir.shared.auth.StudentB
 
     private fun handleUpdate(source: android.content.Intent) {
         if (source.action == android.content.Intent.ACTION_VIEW) {
+            val uri = source.data ?: return
             val callback = source.dataString ?: return
             source.data = null
-            online.krishansir.shared.auth.StudentBrowserReturn.receive(callback)
+            if (uri.scheme == "https" && uri.host == "krishansir.online" &&
+                uri.path == "/mobile-auth/callback" && uri.fragment == null) {
+                online.krishansir.shared.auth.StudentBrowserReturn.receive(callback)
+            }
             return
         }
         val topic = source.getStringExtra("ksol_public_topic") ?: return

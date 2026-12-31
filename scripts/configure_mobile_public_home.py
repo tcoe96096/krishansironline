@@ -20,6 +20,10 @@ if os.environ.get("KSOL_STUDENT_PILOT", "") == "GO":
     assert "const val studentPilot = false" in source
     source = source.replace("const val studentPilot = false", "const val studentPilot = true")
     print("Student password sign-in pilot enabled; use authorized test accounts only.")
+if os.environ.get("KSOL_STUDENT_PILOT", "") == "GO" and os.environ.get("KSOL_GOOGLE_OAUTH_PILOT", "") == "GO":
+    assert "const val googleOAuthPilot = false" in source
+    source = source.replace("const val googleOAuthPilot = false", "const val googleOAuthPilot = true")
+    print("Google OAuth PKCE pilot enabled; verified App Links/AASA and redirect allowlist required.")
 if os.environ.get("KSOL_STUDENT_PILOT", "") == "GO" and os.environ.get("KSOL_RESULT_PILOT", "") == "GO":
     assert "const val resultPilot = false" in source
     source = source.replace("const val resultPilot = false", "const val resultPilot = true")

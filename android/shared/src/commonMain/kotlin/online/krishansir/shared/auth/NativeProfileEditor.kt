@@ -52,7 +52,16 @@ internal fun NativeProfileEditor(mode: String, profile: OwnStudentProfile, api: 
                                 }
                             }
                         }
-                        OutlinedTextField(district,{district=it.take(80)},label={Text(ksolText("District name","जिले का नाम"))},enabled=!busy&&state.isNotEmpty(),singleLine=true,modifier=Modifier.fillMaxWidth())
+                        OutlinedTextField(
+                            value = district,
+                            onValueChange = { district = it.take(80); if (status != ProfileEditResult.Saved) status = null },
+                            label = { Text(ksolText("District name","जिले का नाम")) },
+                            enabled = !busy && state.isNotEmpty(),
+                            isError = district.any { it.isDigit() || it.isISOControl() || it in "@/\\" },
+                            supportingText = { Text(ksolText("Letters only, without numbers or full address.", "केवल अक्षर लिखें, नंबर या पूरा पता नहीं।")) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
                     } else {
                         if(loading) CircularProgressIndicator()
                         else if(targets==null) Text(ksolText("Active examination list unavailable. Reopen to retry.","सक्रिय परीक्षा सूची उपलब्ध नहीं है। फिर खोलें।"))
@@ -61,6 +70,7 @@ internal fun NativeProfileEditor(mode: String, profile: OwnStudentProfile, api: 
                             (targets.orEmpty()+profile.exams).sorted().forEach { option ->
                                 Row {
                                     Checkbox(option in choices,{ checked ->
+                                        if (status != ProfileEditResult.Saved) status = null
                                         choices=if(checked && choices.size<11) choices+option else if(!checked) choices-option else choices
                                     },enabled=!busy)
                                     Text(option)
@@ -69,9 +79,19 @@ internal fun NativeProfileEditor(mode: String, profile: OwnStudentProfile, api: 
                             Text(ksolText("Primary: ","मुख्य परीक्षा: ")+choices.firstOrNull().orEmpty())
                         }
                     }
-                    Text(ksolText("Verified Google account and current profile version required. Server eligibility rules apply.","सत्यापित Google खाता और वर्तमान प्रोफ़ाइल संस्करण आवश्यक हैं। सर्वर के पात्रता नियम लागू हैं।"),style=MaterialTheme.typography.bodySmall)
+                    Text(
+                        if (mode == "region") ksolText(
+                            "Verified Google account and current profile version required. Server eligibility rules apply.",
+                            "सत्यापित Google खाता और वर्तमान प्रोफ़ाइल संस्करण आवश्यक हैं। सर्वर के पात्रता नियम लागू हैं।"
+                        ) else ksolText(
+                            "Current profile version required. Previous attempts and results are retained.",
+                            "वर्तमान प्रोफ़ाइल संस्करण आवश्यक है। पुराने प्रयास और परिणाम सुरक्षित रहते हैं।"
+                        ),
+                        style = MaterialTheme.typography.bodySmall
+                    )
                 }
                 status?.let { value ->
+                    val isError = value != ProfileEditResult.Saved
                     Text(when(value) {
                         ProfileEditResult.Saved -> ksolText("Saved. Close to refresh profile.","सुरक्षित। प्रोफ़ाइल अपडेट करने के लिए बंद करें।")
                         ProfileEditResult.Conflict -> ksolText("Profile changed. Close and refresh before retrying.","प्रोफ़ाइल बदल गई है। बंद करके रिफ्रेश करें।")
@@ -79,19 +99,21 @@ internal fun NativeProfileEditor(mode: String, profile: OwnStudentProfile, api: 
                         ProfileEditResult.Denied -> ksolText("Account not eligible for this change.","खाता इस बदलाव के लिए पात्र नहीं है।")
                         ProfileEditResult.Invalid -> ksolText("Check the entered details.","दर्ज विवरण जाँचें।")
                         ProfileEditResult.Unavailable -> ksolText("Save not confirmed. Close and refresh before retrying.","बदलाव की पुष्टि नहीं हुई। पुनः प्रयास से पहले बंद करके रिफ्रेश करें।")
-                    })
+                    }, color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
                 }
                 if(busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-                Button(enabled=!busy&&status==null&&if(mode=="region") (state.isNotEmpty()||district.isBlank()) else targets!=null&&choices.size in 1..11,
+                val districtOk = district.none { it.isDigit() || it.isISOControl() || it in "@/\\" }
+                Button(enabled=!busy && status != ProfileEditResult.Saved && status != ProfileEditResult.Conflict && if(mode=="region") ((state.isNotEmpty()||district.isBlank()) && districtOk) else targets!=null&&choices.size in 1..11,
                     modifier=Modifier.fillMaxWidth(),onClick={
                         busy=true
+                        status=null
                         scope.launch {
                             try {
                                 if(controller.verifiedSession()?.userId!=owner) status=ProfileEditResult.Denied
                                 else status=if(mode=="region") api.saveRegion(profile,state,district) else api.saveExams(profile,choices)
                             } finally { busy=false }
                         }
-                    }) { Text(ksolText("Save changes","बदलाव सुरक्षित करें")) }
+                    }) { Text(if (busy) ksolText("Saving…","सुरक्षित हो रहा है…") else ksolText("Save changes","बदलाव सुरक्षित करें")) }
             }
         }
     }

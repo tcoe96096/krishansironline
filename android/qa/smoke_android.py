@@ -93,8 +93,26 @@ def main():
     login = expect("Email or mobile number")
     assert find(login, "Password") is not None, "Native password field missing"
     assert find(login, "Sign in") is not None, "Native sign-in button missing"
+    assert find(login, "Forgot password?") is not None, "Native Forgot password? button missing"
+    assert find(login, "Create account") is not None, "Native Create account button missing"
     assert find(login, "Sign in on KSOL website ↗") is None, "Unexpected website redirect on native login"
+    assert find(login, "Open student registration") is None, "Unexpected website registration redirect on native student portal"
     screenshot("04b-native-student-login")
+    # Verify Forgot password? opens native in-app Email OTP recovery dialog
+    tap(login, "Forgot password?")
+    recovery = expect("Registered email")
+    assert find(recovery, "Send email OTP") is not None, "Native email OTP button missing"
+    screenshot("04c-native-forgot-password")
+    tap(recovery, "Close")
+    login = expect("Email or mobile number")
+    # Verify Create account opens native 3-step registration dialog
+    tap(login, "Create account")
+    reg = expect("Create student account")
+    assert find(reg, "Student full name *") is not None, "Native registration name field missing"
+    assert find(reg, "Continue") is not None, "Native registration Continue button missing"
+    screenshot("04d-native-student-registration")
+    tap(reg, "Close")
+    expect("Email or mobile number")
     shell("input", "keyevent", "KEYCODE_BACK")
     expect("Student portal")
     shell("input", "keyevent", "KEYCODE_BACK")

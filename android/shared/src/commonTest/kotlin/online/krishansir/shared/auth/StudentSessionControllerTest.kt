@@ -316,4 +316,24 @@ class StudentSessionControllerTest {
             assertEquals(1,logouts)
         }finally{client.close()}
     }
+
+    @Test fun rateLimitedSignInAndRestorePreserveCredential() = runTest {
+        val store = FixtureStore(StudentRefreshCredential(config.projectUrl, id, "keep-me"))
+        val client = StudentAuthClient(config, MockEngine { req ->
+            when (req.url.encodedPath) {
+                "/auth/v1/token" -> respond("", HttpStatusCode.TooManyRequests)
+                else -> error("Unexpected request")
+            }
+        })
+        try {
+            val controller = StudentSessionController(client, refreshStore = store)
+            assertFalse(controller.restoreStoredSession())
+            assertEquals(StudentSessionState.RateLimited, controller.state.value)
+            assertEquals("keep-me", store.credential?.token)
+            assertFalse(controller.hasUnexpiredSession())
+            controller.signIn("9876543210", "fixture")
+            assertEquals(StudentSessionState.RateLimited, controller.state.value)
+            assertFalse(controller.hasUnexpiredSession())
+        } finally { client.close() }
+    }
 }

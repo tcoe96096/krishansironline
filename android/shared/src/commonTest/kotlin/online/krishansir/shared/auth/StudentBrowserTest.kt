@@ -18,6 +18,11 @@ class StudentBrowserTest {
         val fresh = async(start = CoroutineStart.UNDISPATCHED) { StudentBrowserReturn.open(host, "second", "new") }
         StudentBrowserReturn.receive("$root?ksol_nonce=old&code=stale")
         StudentBrowserReturn.receive("https://example.org/mobile-auth/callback?ksol_nonce=new&code=foreign")
+        StudentBrowserReturn.receive("http://krishansir.online/mobile-auth/callback?ksol_nonce=new&code=insecure")
+        StudentBrowserReturn.receive("$root?ksol_nonce=new&code=frag#access_token=bad")
+        StudentBrowserReturn.receive("$root?ksol_nonce=new&code=dup&code=two")
+        StudentBrowserReturn.receive("$root?ksol_nonce=new&code=extra&evil=1")
+        StudentBrowserReturn.receive("$root?ksol_nonce=new&code=bad\nline")
         assertTrue(fresh.isActive)
         val valid = "$root?ksol_nonce=new&code=one"
         StudentBrowserReturn.receive(valid)

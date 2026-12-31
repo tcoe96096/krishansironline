@@ -13,6 +13,7 @@ internal sealed interface StudentSessionState {
     data object Busy : StudentSessionState
     data object InvalidInput : StudentSessionState
     data object Rejected : StudentSessionState
+    data object RateLimited : StudentSessionState
     data object Unavailable : StudentSessionState
     data object SignedIn : StudentSessionState
 }
@@ -53,6 +54,7 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
             mutableState.value = when (val result = auth.signIn(identifier, password)) {
                 StudentSignInResult.InvalidInput -> StudentSessionState.InvalidInput
                 StudentSignInResult.Rejected -> StudentSessionState.Rejected
+                StudentSignInResult.RateLimited -> StudentSessionState.RateLimited
                 StudentSignInResult.Unavailable -> StudentSessionState.Unavailable
                 is StudentSignInResult.Verified -> publish(result.session)
             }
@@ -124,6 +126,7 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
             val result = auth.restore(credential)
             mutableState.value = when (result) {
                 is StudentSignInResult.Verified -> publish(result.session)
+                StudentSignInResult.RateLimited -> StudentSessionState.RateLimited
                 StudentSignInResult.Unavailable -> {
                     // A temporary outage must not erase the saved login. No protected
                     // access is granted until a new server exchange succeeds.
@@ -144,6 +147,20 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
             mutableState.value = StudentSessionState.Unavailable
             false
         }
+    }
+
+    suspend fun accountSummary(): StudentAuthClient.AccountSummary? = lock.withLock {
+        val current = session ?: return@withLock null
+        if (current.isExpired()) { clearSession(); return@withLock null }
+        auth.accountSummary(current)
+    }
+
+    suspend fun changePassword(currentPassword: String, newPassword: String): ChangePasswordResult = lock.withLock {
+        val current = session ?: return@withLock ChangePasswordResult.SessionExpired
+        if (current.isExpired()) { clearSession(); return@withLock ChangePasswordResult.SessionExpired }
+        val result = auth.changePassword(current, currentPassword, newPassword)
+        if (result == ChangePasswordResult.SessionExpired) clearSession()
+        result
     }
 
     private suspend fun publish(verified: VerifiedStudentSession): StudentSessionState {
@@ -214,7 +231,7 @@ internal class StudentSessionController(private val auth: StudentAuthClient,
                         } finally { next.invalidate() }
                         StudentRevalidation.Verified
                     }
-                    StudentSignInResult.Unavailable -> StudentRevalidation.Unavailable
+                    StudentSignInResult.RateLimited, StudentSignInResult.Unavailable -> StudentRevalidation.Unavailable
                     else -> StudentRevalidation.Denied
                 }
             } else auth.revalidateStatus(current)

@@ -33,6 +33,7 @@ internal fun StudentProfilePanel(controller: StudentSessionController?,
         var result by remember { mutableStateOf<ProfileResponse?>(null) }
         var refresh by remember { mutableStateOf(0) }
         var editMode by remember { mutableStateOf<String?>(null) }
+        var changingPassword by remember { mutableStateOf(false) }
         LaunchedEffect(api,refresh,editMode) {
             if(editMode != null) return@LaunchedEffect
             result = null
@@ -52,6 +53,12 @@ internal fun StudentProfilePanel(controller: StudentSessionController?,
                     ProfileResponse.Unavailable -> Text(ksolText("Profile unavailable. Refresh to retry.","प्रोफ़ाइल उपलब्ध नहीं है। पुनः प्रयास करें।"))
                     is ProfileResponse.Verified -> {
                         val p=response.profile
+                        val categoryLabel = when(p.category) {
+                            "school" -> ksolText("School student", "स्कूली विद्यार्थी")
+                            "competitive" -> ksolText("Competitive learner", "प्रतियोगी परीक्षार्थी")
+                            "higher" -> ksolText("College / University", "कॉलेज / विश्वविद्यालय")
+                            else -> ksolText("General learner", "सामान्य शिक्षार्थी")
+                        }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(KsolSpace.md)) {
                             Surface(color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer, shape = MaterialTheme.shapes.medium) {
                                 Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
@@ -60,31 +67,39 @@ internal fun StudentProfilePanel(controller: StudentSessionController?,
                             }
                             Column(Modifier.weight(1f)) {
                                 Text(p.name,style=MaterialTheme.typography.titleMedium)
-                                Text(if (p.category == "school") "School student" else if (p.category == "competitive") "Competitive learner" else "Student", style = MaterialTheme.typography.bodySmall)
+                                Text(categoryLabel, style = MaterialTheme.typography.bodySmall)
                             }
                         }
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         if(p.category=="school") {
                             p.classLevel?.let { level ->
-                                Text("Class: "+level)
+                                Text(ksolText("Class: $level", "कक्षा: $level"))
                                 if(openClass != null) Button(onClick={openClass(level)},modifier=Modifier.fillMaxWidth()) { Text(ksolText("Open my class study materials","मेरी कक्षा की अध्ययन सामग्री खोलें")) }
                             }
-                            p.school?.let { Text("School: "+it) }
-                            p.board?.let { Text("Board: "+it) }
+                            p.school?.let { Text(ksolText("School: $it", "विद्यालय: $it")) }
+                            p.board?.let { Text(ksolText("Board: $it", "बोर्ड: $it")) }
                         }
-                        if(p.category=="competitive" && p.exams.isNotEmpty()) Text("Exams: "+p.exams.joinToString(", "))
-                        p.state?.let { Text("State: "+it) }
-                        p.district?.let { Text("District: "+it) }
+                        if(p.category=="competitive" && p.exams.isNotEmpty()) Text(ksolText("Exams: ", "परीक्षाएँ: ")+p.exams.joinToString(", "))
+                        p.state?.let { Text(ksolText("State: $it", "राज्य: $it")) }
+                        p.district?.let { Text(ksolText("District: $it", "जिला: $it")) }
                         OutlinedButton(onClick={editMode="region"},enabled=p.updatedAt!=null,modifier=Modifier.fillMaxWidth()) {
                             Text(ksolText("Edit state and district","राज्य एवं जिला बदलें"))
                         }
                         if(p.category=="competitive") OutlinedButton(onClick={editMode="exams"},enabled=p.updatedAt!=null,modifier=Modifier.fillMaxWidth()) {
                             Text(ksolText("Edit target exams","लक्षित परीक्षाएँ बदलें"))
                         }
+                        OutlinedButton(onClick={changingPassword=true},modifier=Modifier.fillMaxWidth()) {
+                            Text(ksolText("Change password","पासवर्ड बदलें"))
+                        }
                         editMode?.let { mode ->
                             key(mode,p.updatedAt) { NativeProfileEditor(mode,p,api,controller,current.userId) {
                                 editMode=null; refresh++
                             } }
+                        }
+                        if(changingPassword) {
+                            NativeChangePasswordDialog(controller, current.userId) {
+                                changingPassword = false
+                            }
                         }
                         if(openSupport!=null) TextButton(onClick=openSupport,modifier=Modifier.fillMaxWidth()) {
                             Text(ksolText("Request correction of other account details","अन्य खाता विवरण में सुधार का अनुरोध"))
