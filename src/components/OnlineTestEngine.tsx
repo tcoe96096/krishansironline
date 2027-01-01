@@ -1,4 +1,4 @@
-import { TgtSstPractice } from './TgtSstPractice';
+import { TgtSstPractice, SstQuestionSign } from './TgtSstPractice';
 import { requireSupabase } from '../lib/supabase';
 import {examTargetLabel} from '../lib/teacherManagementValidation';
 import {testSubjectLanguage,testContentDirection} from '../lib/testSubjectLanguage';
@@ -1181,7 +1181,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
         <div className={"mb-4 min-w-0 bg-white p-2 sm:rounded-2xl sm:border sm:border-sky-200 sm:p-3 sm:shadow-sm " + (isTestActive ? "hidden" : "")}>
           {!focusedTestId && !initialClassFilter && !myClassScope && !testSearch.trim() &&
             effectiveClassFilter === 'all' && testSubjectFilter === 'all' && testChapterFilter === 'all' &&
-            mobileCatalogue === 'competitive' && competitiveGroup === 'all' && <TgtSstPractice en={catalogueEn} />}
+            mobileCatalogue === 'competitive' && competitiveGroup === 'all' && databaseTests.some(t=>t.id==='hssc-tgt-sst-2023-set-c') && <TgtSstPractice en={catalogueEn} />}
           {focusedTestId && <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-sky-200 bg-sky-50 p-3"><p className="text-sm font-bold text-sky-900">{catalogueEn ? 'Selected test' : 'चयनित टेस्ट'}</p><button type="button" onClick={()=>{setDismissedLink(initialTestId);resetCatalogueFilters();setCatalogueScope('all');}} className="rounded-lg border border-sky-200 bg-white px-3 py-2 text-xs font-bold text-sky-900">{catalogueEn?'Browse all tests':'सभी टेस्ट देखें'}</button></div>}
           <div className={'mb-3 flex flex-wrap items-center justify-between gap-2 '+(focusedTestId?'hidden':'')}>
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={catalogueEn ? 'Test library scope' : 'टेस्ट सूची'}>
@@ -1553,6 +1553,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                     <h3 className="exam-question-text break-words text-lg sm:text-xl font-bold text-slate-900 leading-relaxed tracking-normal">
                       {currentQuestionIndex + 1}. {questionLang === 'hi' ? activeQuestionText?.hi : activeQuestionText?.en}
                     </h3>
+                    <SstQuestionSign id={currentQ.id} />
                     {questionLang === 'hi' && activeQuestionText?.en && (
                       <p className="mt-1 text-xs text-slate-500 italic">
                         {activeQuestionText?.en}
@@ -1679,6 +1680,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                         <h4 className="exam-question-text text-base sm:text-lg font-bold text-slate-900 mb-3 leading-relaxed">
                           {i + 1}. {questionLang === 'hi' ? q.question.hi : q.question.en}
                         </h4>
+                        <SstQuestionSign id={q.id} />
 
                         <div className="space-y-2">
                           {(questionLang === 'hi' ? q.options.hi : q.options.en).map((opt, optIdx) => {
@@ -2118,6 +2120,7 @@ export const OnlineTestEngine: React.FC<OnlineTestEngineProps> = ({ initialClass
                       <h4 className="text-sm sm:text-base font-bold text-slate-900 mb-3 leading-snug">
                         {questionLang === 'hi' ? q.question.hi : q.question.en}
                       </h4>
+                        <SstQuestionSign id={q.id} />
 
                       {/* Options breakdown */}
                       <div className="grid grid-cols-1 gap-2 mb-3">
