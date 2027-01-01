@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-31T08:34:53+00:00",
+  "checkedAt": "2027-01-01T08:53:59+00:00",
   "sources": {
-    "ctet": "success",
-    "ugc-net": "success",
+    "ctet": "unavailable",
+    "ugc-net": "unavailable",
     "htet": "unavailable",
     "ssc": "unavailable",
     "railways": "unavailable",
@@ -13,8 +13,8 @@
     "banking": "unavailable"
   },
   "sourceDetails": {
-    "ctet:CBSE": "success",
-    "ugc-net:NTA": "success",
+    "ctet:CBSE": "unavailable",
+    "ugc-net:NTA": "unavailable",
     "htet:BSEH": "unavailable",
     "ssc:SSC": "unavailable",
     "railways:RRB Chandigarh": "unavailable",
