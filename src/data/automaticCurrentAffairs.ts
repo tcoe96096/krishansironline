@@ -2,6 +2,474 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2358103",
+    "date": "2027-01-01",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "Under 21st Rozgar Mela, PM to distribute over 71,000 appointment letters to the newly appointed youth on 2nd January",
+      "hi": "Under 21st Rozgar Mela, PM to distribute over 71,000 appointment letters to the newly appointed youth on 2nd January"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358103",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358103"
+    }
+  },
+  {
+    "id": "pib-2358097",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "मोढेरा सूर्य मंदिर के एक हजार वर्ष पर आस्था और स्वाभिमान का उत्सव बना ‘स्वाभिमान सूर्योत्सव’",
+      "hi": "मोढेरा सूर्य मंदिर के एक हजार वर्ष पर आस्था और स्वाभिमान का उत्सव बना ‘स्वाभिमान सूर्योत्सव’"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358097",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358097"
+    }
+  },
+  {
+    "id": "pib-2358094",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Registrations open for the tenth edition of Pariksha Pe Charcha 2027",
+      "hi": "Registrations open for the tenth edition of Pariksha Pe Charcha 2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358094",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358094"
+    }
+  },
+  {
+    "id": "pib-2358087",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "सरकार ने दूरसंचार (टेलीविजन, रेडियो और संबंधित सेवाएं) नियम, 2026 अधिसूचित किए",
+      "hi": "सरकार ने दूरसंचार (टेलीविजन, रेडियो और संबंधित सेवाएं) नियम, 2026 अधिसूचित किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358087",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358087"
+    }
+  },
+  {
+    "id": "pib-2358081",
+    "date": "2027-01-01",
+    "category": "Culture",
+    "title": {
+      "en": "‘Swabhiman Suryotsav’ Celebrates 1,000 Years of Modhera Sun Temple, Bringing Together Faith, Heritage and Cultural Pride",
+      "hi": "‘Swabhiman Suryotsav’ Celebrates 1,000 Years of Modhera Sun Temple, Bringing Together Faith, Heritage and Cultural Pride"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358081",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358081"
+    }
+  },
+  {
+    "id": "pib-2358063",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "सरकार ने भारत के औद्योगिक विकास का अपने शुद्ध शून्य मार्ग के साथ संतुलन आगे बढ़ाते हुए लोहा और इस्पात क्षेत्र के लिए ग्रीनहाउस गैस उत्सर्जन तीव्रता लक्ष्य अधिसूचित किए",
+      "hi": "सरकार ने भारत के औद्योगिक विकास का अपने शुद्ध शून्य मार्ग के साथ संतुलन आगे बढ़ाते हुए लोहा और इस्पात क्षेत्र के लिए ग्रीनहाउस गैस उत्सर्जन तीव्रता लक्ष्य अधिसूचित किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358063",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358063"
+    }
+  },
+  {
+    "id": "pib-2358054",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Government Notifies the Telecommunications (Television, Radio and Associated Services) Rules 2026",
+      "hi": "Government Notifies the Telecommunications (Television, Radio and Associated Services) Rules 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358054",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358054"
+    }
+  },
+  {
+    "id": "pib-2358050",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Health for All in 2026",
+      "hi": "Health for All in 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358050",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358050"
+    }
+  },
+  {
+    "id": "pib-2358034",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Railways (Amendment) Act, 2026",
+      "hi": "Railways (Amendment) Act, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358034",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358034"
+    }
+  },
+  {
+    "id": "pib-2358019",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Government notifies Greenhouse Gas Emission Intensity Targets for Iron and Steel Sector, further aligning India's Industrial Growth with its Net-zero Pathway",
+      "hi": "Government notifies Greenhouse Gas Emission Intensity Targets for Iron and Steel Sector, further aligning India's Industrial Growth with its Net-zero Pathway"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358019",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358019"
+    }
+  },
+  {
+    "id": "air-en-c909b8c5f971c88fead2b618",
+    "date": "2027-01-01",
+    "category": "Government Schemes",
+    "title": {
+      "en": "India brings Iron and Steel Sector under Carbon Credit Trading Scheme to accelerate decarbonisation of most emission intensive Industries",
+      "hi": "India brings Iron and Steel Sector under Carbon Credit Trading Scheme to accelerate decarbonisation of most emission intensive Industries"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Government has notified Greenhouse Gas Emission Intensity targets for Iron and Steel under the Carbon Credit Trading Scheme.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-brings-iron-and-steel-sector-under-carbon-credit-trading-scheme-to-accelerate-decarbonisation-of-most-emission-intensive-industries/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-brings-iron-and-steel-sector-under-carbon-credit-trading-scheme-to-accelerate-decarbonisation-of-most-emission-intensive-industries/"
+    }
+  },
+  {
+    "id": "air-en-7d79ec82132add7b2eb9ca6f",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "World welcomes 2027 with dazzling fireworks and grand celebrations across globe",
+      "hi": "World welcomes 2027 with dazzling fireworks and grand celebrations across globe"
+    },
+    "summary": {
+      "en": "Official source excerpt: Revelers across the globe joined the fanfare to say goodbye to the passing year of 2026 and welcome the New Year of 2027.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/world-welcomes-2027-with-dazzling-fireworks-and-grand-celebrations-across-globe/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/world-welcomes-2027-with-dazzling-fireworks-and-grand-celebrations-across-globe/"
+    }
+  },
+  {
+    "id": "air-en-4dac58dc3777864c3532fc41",
+    "date": "2027-01-01",
+    "category": "Sports",
+    "title": {
+      "en": "President Murmu gives assent to National Anti-Doping (Amendment) Bill, 2026, aiming to reinforce clean & transparent sports",
+      "hi": "President Murmu gives assent to National Anti-Doping (Amendment) Bill, 2026, aiming to reinforce clean & transparent sports"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu has given her assent to the National Anti-Doping (Amendment) Bill, 2026, which is aimed at strengthening India’s anti-doping framework and reinforcing the…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-murmu-gives-assent-to-national-anti-doping-amendment-bill-2026-aiming-to-reinforce-clean-transparent-sports/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-murmu-gives-assent-to-national-anti-doping-amendment-bill-2026-aiming-to-reinforce-clean-transparent-sports/"
+    }
+  },
+  {
+    "id": "air-en-497d1c026cb17b2fa1e17e88",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "US President Trump signs declaration to raise tariffs on Canadian vehicles to 35%",
+      "hi": "US President Trump signs declaration to raise tariffs on Canadian vehicles to 35%"
+    },
+    "summary": {
+      "en": "Official source excerpt: US President Donald Trump has signed a declaration to increase tariffs to 35 per cent from 25 per cent on Canadian vehicles, auto parts and…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-president-trump-signs-declaration-to-raise-tariffs-on-canadian-vehicles-to-35/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-president-trump-signs-declaration-to-raise-tariffs-on-canadian-vehicles-to-35/"
+    }
+  },
+  {
+    "id": "air-en-494bdc8968b7ec16781c9668",
+    "date": "2027-01-01",
+    "category": "Sports",
+    "title": {
+      "en": "Amee Kamani wins women’s title at National Billiards Championship in Bengaluru",
+      "hi": "Amee Kamani wins women’s title at National Billiards Championship in Bengaluru"
+    },
+    "summary": {
+      "en": "Official source excerpt: In National Billiards Championship, Amee Kamani won the women’s title in Bengaluru yesterday.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/amee-kamani-wins-womens-title-at-national-billiards-championship-in-bengaluru/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/amee-kamani-wins-womens-title-at-national-billiards-championship-in-bengaluru/"
+    }
+  },
+  {
+    "id": "air-en-392713b1f80033c79deedd01",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Central Motor Vehicles (18th Amendment) Rules, 2026 comes into effect to strengthen safeguards for vehicle owners and prospective buyers",
+      "hi": "Central Motor Vehicles (18th Amendment) Rules, 2026 comes into effect to strengthen safeguards for vehicle owners and prospective buyers"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Central Motor Vehicles (Eighteenth Amendment) Rules, 2026 have come into effect today.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/central-motor-vehicles-18th-amendment-rules-2026-comes-into-effect-to-strengthen-safeguards-for-vehicle-owners-and-prospective-buyers/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/central-motor-vehicles-18th-amendment-rules-2026-comes-into-effect-to-strengthen-safeguards-for-vehicle-owners-and-prospective-buyers/"
+    }
+  },
+  {
+    "id": "air-en-3565167895b47fe7aeb4680a",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Nepal Announces 17-Point Plan to Strengthen Disaster Preparedness and Reconstruction",
+      "hi": "Nepal Announces 17-Point Plan to Strengthen Disaster Preparedness and Reconstruction"
+    },
+    "summary": {
+      "en": "Official source excerpt: Nepal has announced a comprehensive 17-point plan to strengthen disaster preparedness, improve early-warning systems and accelerate the rehabilitation of communities affected by floods and earthquakes.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/nepal-announces-17-point-plan-to-strengthen-disaster-preparedness-and-reconstruction/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/nepal-announces-17-point-plan-to-strengthen-disaster-preparedness-and-reconstruction/"
+    }
+  },
+  {
+    "id": "air-en-22d2f458ff0ff4f2bf0964f6",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "PM Modi extends New Year 2027 greetings to people",
+      "hi": "PM Modi extends New Year 2027 greetings to people"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has extended greetings and best wishes to everyone on the occasion of New Year 2027.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-extends-new-year-2027-greetings-to-people/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-extends-new-year-2027-greetings-to-people/"
+    }
+  },
+  {
     "id": "rbi-en-f0329a9d0573bc57f396ab57",
     "date": "2026-12-31",
     "category": "Economy",
@@ -441,6 +909,292 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64301"
+    }
+  },
+  {
+    "id": "pib-2358105",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "खाद्य एवं सार्वजनिक वितरण विभाग : वर्ष 2026 की गतिविधियां और हासिल की गईं उपलब्धियों की समीक्षा",
+      "hi": "खाद्य एवं सार्वजनिक वितरण विभाग : वर्ष 2026 की गतिविधियां और हासिल की गईं उपलब्धियों की समीक्षा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358105",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358105"
+    }
+  },
+  {
+    "id": "pib-2358086",
+    "date": "2026-12-31",
+    "category": "Government Schemes",
+    "title": {
+      "en": "दिल्ली रेलवे नेटवर्क के व्यापक विस्तार की तैयारी; अगले चार वर्षों में 200 अतिरिक्त ट्रेनें चलाने की योजना",
+      "hi": "दिल्ली रेलवे नेटवर्क के व्यापक विस्तार की तैयारी; अगले चार वर्षों में 200 अतिरिक्त ट्रेनें चलाने की योजना"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358086",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358086"
+    }
+  },
+  {
+    "id": "pib-2358064",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026 - कौशल विकास एवं उद्यमिता मंत्रालय",
+      "hi": "वर्षांत समीक्षा 2026 - कौशल विकास एवं उद्यमिता मंत्रालय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358064",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358064"
+    }
+  },
+  {
+    "id": "pib-2358057",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "महामहिम राष्ट्रपति बादामपहाड़-पुरी एक्सप्रेस को हरी झंडी दिखाएंगी और पुनर्विकसित बादामपहाड़ तथा राइरंगपुर रेलवे स्टेशनों का उद्घाटन करेंगी",
+      "hi": "महामहिम राष्ट्रपति बादामपहाड़-पुरी एक्सप्रेस को हरी झंडी दिखाएंगी और पुनर्विकसित बादामपहाड़ तथा राइरंगपुर रेलवे स्टेशनों का उद्घाटन करेंगी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358057",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358057"
+    }
+  },
+  {
+    "id": "pib-2358041",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "एनटीएच कोलकाता में घरेलू विद्युत उपकरण परीक्षण सुविधा का उद्घाटन",
+      "hi": "एनटीएच कोलकाता में घरेलू विद्युत उपकरण परीक्षण सुविधा का उद्घाटन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358041",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358041"
+    }
+  },
+  {
+    "id": "pib-2358020",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "एनएचआरसी, भारत ने बठिंडा जेल, पंजाब में 32 किसानों को 11 दिनों तक अदालत में पेश किए बिना निवारक हिरासत में रखे जाने की कथित घटना का स्वतः संज्ञान लिया",
+      "hi": "एनएचआरसी, भारत ने बठिंडा जेल, पंजाब में 32 किसानों को 11 दिनों तक अदालत में पेश किए बिना निवारक हिरासत में रखे जाने की कथित घटना का स्वतः संज्ञान लिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358020",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358020"
+    }
+  },
+  {
+    "id": "pib-2358017",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026: लोक सभा अध्यक्ष की प्रमुख पहलें और कार्यक्रम",
+      "hi": "वर्षांत समीक्षा 2026: लोक सभा अध्यक्ष की प्रमुख पहलें और कार्यक्रम"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358017",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358017"
+    }
+  },
+  {
+    "id": "pib-2358016",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026: कॉर्पोरेट कार्य मंत्रालय",
+      "hi": "वर्षांत समीक्षा 2026: कॉर्पोरेट कार्य मंत्रालय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358016",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358016"
+    }
+  },
+  {
+    "id": "pib-2358015",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "वर्षांत समीक्षा – 2026",
+      "hi": "वर्षांत समीक्षा – 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358015",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358015"
+    }
+  },
+  {
+    "id": "pib-2358014",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "आधार वर्ष 2022–23 के लिए राष्ट्रीय लेखा अनुमानों की पिछली श्रृंखला",
+      "hi": "आधार वर्ष 2022–23 के लिए राष्ट्रीय लेखा अनुमानों की पिछली श्रृंखला"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358014",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358014"
+    }
+  },
+  {
+    "id": "pib-2358012",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "वर्षांत समीक्षा 2026 : इस्पात मंत्रालय",
+      "hi": "वर्षांत समीक्षा 2026 : इस्पात मंत्रालय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358012",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358012"
     }
   },
   {
@@ -4107,6 +4861,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64288"
+    }
+  },
+  {
+    "id": "pib-2358013",
+    "date": "2026-12-30",
+    "category": "National",
+    "title": {
+      "en": "सिंथेटिक मादक पदार्थों की तस्करी पर अंकुश लगाने के उपाय",
+      "hi": "सिंथेटिक मादक पदार्थों की तस्करी पर अंकुश लगाने के उपाय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358013",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358013"
     }
   },
   {
