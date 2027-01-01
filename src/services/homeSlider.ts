@@ -13,6 +13,7 @@ export const MAX_HOME_IMAGE_PIXELS=64_000_000;
 export const isSlideImage=(v:unknown):v is string=>typeof v==='string'&&v.length<=180000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(v);
 export function safeSlideHref(v:unknown):string{
   if(typeof v!=='string'||v.length>1000)return '';
+  if(v==='/practice/tgt-sst-2023/index.html')return v;
   try{const u=new URL(v,'https://krishansir.online');return u.origin==='https://krishansir.online'&&/^\/(classes|online-tests|study-materials|all-exams|current-affairs|about|support|contact|results)(\/|$)/.test(u.pathname)?u.pathname+u.search+u.hash:'';}catch{return '';}
 }
 export function readHomeSlider(raw:unknown):HomeSliderSettings{
