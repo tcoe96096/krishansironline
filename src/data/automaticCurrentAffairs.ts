@@ -2,6 +2,58 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2358133",
+    "date": "2027-01-01",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "21वें रोजगार मेले के अंतर्गत प्रधानमंत्री 2 जनवरी को नवनियुक्त युवाओं को 71,000 से अधिक नियुक्ति पत्र वितरित करेंगे",
+      "hi": "21वें रोजगार मेले के अंतर्गत प्रधानमंत्री 2 जनवरी को नवनियुक्त युवाओं को 71,000 से अधिक नियुक्ति पत्र वितरित करेंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358133",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358133"
+    }
+  },
+  {
+    "id": "pib-2358126",
+    "date": "2027-01-01",
+    "category": "Economy",
+    "title": {
+      "en": "Shri Sunil Kumar Singh takes charge as Chairman, Central Board of Direct Taxes, Department of Revenue, Ministry of Finance",
+      "hi": "Shri Sunil Kumar Singh takes charge as Chairman, Central Board of Direct Taxes, Department of Revenue, Ministry of Finance"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358126",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358126"
+    }
+  },
+  {
     "id": "pib-2358114",
     "date": "2027-01-01",
     "category": "National",
@@ -534,6 +586,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-04e1fc78d9182ed66c5219a5",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "India, Pakistan exchange lists of civil prisoners and fishermen",
+      "hi": "India, Pakistan exchange lists of civil prisoners and fishermen"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-pakistan-exchange-lists-of-civil-prisoners-and-fishermen/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-pakistan-exchange-lists-of-civil-prisoners-and-fishermen/"
+    }
+  },
+  {
     "id": "air-en-03f0fd78166ab9aa58048ddc",
     "date": "2027-01-01",
     "category": "National",
@@ -557,6 +635,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-and-pakistan-exchange-nuclear-installations-lists-through-diplomatic-channels/"
+    }
+  },
+  {
+    "id": "air-en-0084cb813f6593eb1650877a",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Government notifies Telecommunications (Television, Radio and Associated Services) Rules, 2026",
+      "hi": "Government notifies Telecommunications (Television, Radio and Associated Services) Rules, 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Government has notified the Telecommunications (Television, Radio and Associated Services) Rules, 2026, introducing a unified and simplified regulatory framework for the Television and Radio…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/government-notifies-telecommunications-television-radio-and-associated-services-rules-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/government-notifies-telecommunications-television-radio-and-associated-services-rules-2026/"
     }
   },
   {
@@ -999,6 +1103,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64301"
+    }
+  },
+  {
+    "id": "pib-2358119",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय भूमि मुद्रीकरण निगम लिमिटेड ने नई दिल्ली और मुंबई के प्रमुख आवासीय क्षेत्रों में स्थित 17 संपत्तियों की ई-नीलामी के लिए आरएफपी जारी किया",
+      "hi": "राष्ट्रीय भूमि मुद्रीकरण निगम लिमिटेड ने नई दिल्ली और मुंबई के प्रमुख आवासीय क्षेत्रों में स्थित 17 संपत्तियों की ई-नीलामी के लिए आरएफपी जारी किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358119",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358119"
+    }
+  },
+  {
+    "id": "pib-2358118",
+    "date": "2026-12-31",
+    "category": "Government Schemes",
+    "title": {
+      "en": "प्रधानमंत्री मातृ वंदना योजना के दस वर्ष",
+      "hi": "प्रधानमंत्री मातृ वंदना योजना के दस वर्ष"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358118",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358118"
     }
   },
   {
