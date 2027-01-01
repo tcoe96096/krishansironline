@@ -2,6 +2,84 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2358144",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "'परीक्षा पे चर्चा 2027' के दसवें संस्करण के लिए पंजीकरण शुरू",
+      "hi": "'परीक्षा पे चर्चा 2027' के दसवें संस्करण के लिए पंजीकरण शुरू"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358144",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358144"
+    }
+  },
+  {
+    "id": "pib-2358138",
+    "date": "2027-01-01",
+    "category": "Government Schemes",
+    "title": {
+      "en": "केन्द्रीय गृह मंत्री श्री अमित शाह ने आज नई दिल्ली में गृह मंत्रालय की विभिन्न योजनाओं, परियोजनाओं, नागरिक-केंद्रित पहलों (Citizen-Centric Initiatives) तथा सेवा वितरण (Service Deliveries) की रियल टाइम मॉनिटरिंग के लिए वि...",
+      "hi": "केन्द्रीय गृह मंत्री श्री अमित शाह ने आज नई दिल्ली में गृह मंत्रालय की विभिन्न योजनाओं, परियोजनाओं, नागरिक-केंद्रित पहलों (Citizen-Centric Initiatives) तथा सेवा वितरण (Service Deliveries) की रियल टाइम मॉनिटरिंग के लिए वि..."
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2358138&lang=2&reg=48",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2358138&lang=2&reg=48"
+    }
+  },
+  {
+    "id": "pib-2358136",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Union Home Minister Shri Amit Shah reviews MHA Dashboard developed for real-time monitoring of various schemes, projects, Citizen-Centric Initiatives, and Service Deliveries of the Ministry of Home Affairs",
+      "hi": "Union Home Minister Shri Amit Shah reviews MHA Dashboard developed for real-time monitoring of various schemes, projects, Citizen-Centric Initiatives, and Service Deliveries of the Ministry of Home Affairs"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358136",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358136"
+    }
+  },
+  {
     "id": "pib-2358133",
     "date": "2027-01-01",
     "category": "Appointments & Obituaries",
@@ -404,6 +482,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-6b431807dd637df116e82862",
+    "date": "2027-01-01",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "PM Modi to distribute over 71,000 appointment letters under 21st Rozgar Mela tomorrow",
+      "hi": "PM Modi to distribute over 71,000 appointment letters under 21st Rozgar Mela tomorrow"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi will distribute more than 71,000 appointment letters tomorrow to newly appointed youth in various Government Departments and Organisations under the 21st…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-distribute-over-71000-appointment-letters-under-21st-rozgar-mela-tomorrow/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-distribute-over-71000-appointment-letters-under-21st-rozgar-mela-tomorrow/"
+    }
+  },
+  {
     "id": "air-en-656e75720024108930f698d7",
     "date": "2027-01-01",
     "category": "National",
@@ -594,7 +698,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "India, Pakistan exchange lists of civil prisoners and fishermen"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: India and Pakistan today exchanged lists of civil prisoners and fishermen in each other’s custody through diplomatic channels simultaneously in New Delhi and Islamabad.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
