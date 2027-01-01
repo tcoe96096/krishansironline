@@ -2,6 +2,656 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2358284",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने अभिनेता अनुपम खेर की माता जी को हार्दिक शुभकामनाएँ दीं और उनका आशीर्वाद प्राप्त होने पर आभार व्यक्त किया",
+      "hi": "प्रधानमंत्री ने अभिनेता अनुपम खेर की माता जी को हार्दिक शुभकामनाएँ दीं और उनका आशीर्वाद प्राप्त होने पर आभार व्यक्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358284",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358284"
+    }
+  },
+  {
+    "id": "pib-2358282",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "2026 में सभी के लिए स्वास्थ्य",
+      "hi": "2026 में सभी के लिए स्वास्थ्य"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358282",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358282"
+    }
+  },
+  {
+    "id": "pib-2358279",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री अश्विनी वैष्णव ने बच्चों के डिजिटल अनुभव को आकार देने में विशेषज्ञ मार्गदर्शन की आवश्यकता पर बल दिया",
+      "hi": "केंद्रीय मंत्री अश्विनी वैष्णव ने बच्चों के डिजिटल अनुभव को आकार देने में विशेषज्ञ मार्गदर्शन की आवश्यकता पर बल दिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358279",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358279"
+    }
+  },
+  {
+    "id": "pib-2358276",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने वर्ष 2027 में सुख और कल्याण की कामना व्यक्त करने वाला संस्कृत सुभाषित साझा किया",
+      "hi": "प्रधानमंत्री ने वर्ष 2027 में सुख और कल्याण की कामना व्यक्त करने वाला संस्कृत सुभाषित साझा किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358276",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358276"
+    }
+  },
+  {
+    "id": "pib-2358275",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "उपराष्ट्रपति श्री सी.पी.राधाकृष्णन 2 जनवरी, 2027 को मध्य प्रदेश जाएंगे",
+      "hi": "उपराष्ट्रपति श्री सी.पी.राधाकृष्णन 2 जनवरी, 2027 को मध्य प्रदेश जाएंगे"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358275",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358275"
+    }
+  },
+  {
+    "id": "pib-2358273",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Five Cheetah Cubs Born at Kuno National Park on New Year’s Day; India’s Cheetah Population Rises to 68",
+      "hi": "Five Cheetah Cubs Born at Kuno National Park on New Year’s Day; India’s Cheetah Population Rises to 68"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358273",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358273"
+    }
+  },
+  {
+    "id": "pib-2358272",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Chairperson Justice Satish Chandra Sharma (Retd.) writes to Speakers of Lok Sabha, State/UT Legislative Assemblies for nomination of Associate Members",
+      "hi": "Chairperson Justice Satish Chandra Sharma (Retd.) writes to Speakers of Lok Sabha, State/UT Legislative Assemblies for nomination of Associate Members"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358272",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358272"
+    }
+  },
+  {
+    "id": "pib-2358247",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय राज्य मंत्री श्रीमती रक्षा खडसे ने RGNIYD में समीक्षा बैठक की अध्यक्षता की; युवा नेतृत्व, अनुसंधान और जमीनी स्तर पर क्षमता निर्माण को मजबूत करने का आह्वान किया",
+      "hi": "केंद्रीय राज्य मंत्री श्रीमती रक्षा खडसे ने RGNIYD में समीक्षा बैठक की अध्यक्षता की; युवा नेतृत्व, अनुसंधान और जमीनी स्तर पर क्षमता निर्माण को मजबूत करने का आह्वान किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358247",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358247"
+    }
+  },
+  {
+    "id": "pib-2358241",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "रेल (संशोधन) अधिनियम, 2026",
+      "hi": "रेल (संशोधन) अधिनियम, 2026"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358241",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358241"
+    }
+  },
+  {
+    "id": "pib-2358223",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Coal Dispatch Registers Robust Growth of 16.46% in December 2026, Reaching 104.95 MT",
+      "hi": "Coal Dispatch Registers Robust Growth of 16.46% in December 2026, Reaching 104.95 MT"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358223",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358223"
+    }
+  },
+  {
+    "id": "pib-2358220",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Vice-President to visit Madhya Pradesh on January 2, 2027",
+      "hi": "Vice-President to visit Madhya Pradesh on January 2, 2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358220",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358220"
+    }
+  },
+  {
+    "id": "pib-2358211",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "गुणवत्ता और वित्तीय व्यवहार्यता सुनिश्चित करने के लिए एनएचएआई ने बार–बिलाड़ा–जोधपुर राजमार्ग रखरखाव अनुबंध की असामान्य रूप से कम बोली खारिज की",
+      "hi": "गुणवत्ता और वित्तीय व्यवहार्यता सुनिश्चित करने के लिए एनएचएआई ने बार–बिलाड़ा–जोधपुर राजमार्ग रखरखाव अनुबंध की असामान्य रूप से कम बोली खारिज की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358211",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358211"
+    }
+  },
+  {
+    "id": "pib-2358205",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister conveys heartfelt wishes to actor Anupam Kher’s mother and expresses gratitude for her blessings",
+      "hi": "Prime Minister conveys heartfelt wishes to actor Anupam Kher’s mother and expresses gratitude for her blessings"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358205",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358205"
+    }
+  },
+  {
+    "id": "pib-2358200",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister shares Sanskrit Subhashitam conveying wishes for happiness and well-being in 2027",
+      "hi": "Prime Minister shares Sanskrit Subhashitam conveying wishes for happiness and well-being in 2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358200",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358200"
+    }
+  },
+  {
+    "id": "pib-2358195",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "श्री सुनील कुमार सिंह ने वित्त मंत्रालय में राजस्व विभाग के अंतर्गत केंद्रीय प्रत्यक्ष कर बोर्ड (सीबीडीटी) अध्यक्ष के तौर पर कार्यभार संभाला",
+      "hi": "श्री सुनील कुमार सिंह ने वित्त मंत्रालय में राजस्व विभाग के अंतर्गत केंद्रीय प्रत्यक्ष कर बोर्ड (सीबीडीटी) अध्यक्ष के तौर पर कार्यभार संभाला"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358195",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358195"
+    }
+  },
+  {
+    "id": "pib-2358193",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "भारत सरकार और एडीबी ने बिहार में सड़क कनेक्टिविटी को बेहतर बनाने के लिए 200 मिलियन डॉलर के लोन समझौते पर हस्ताक्षर किए",
+      "hi": "भारत सरकार और एडीबी ने बिहार में सड़क कनेक्टिविटी को बेहतर बनाने के लिए 200 मिलियन डॉलर के लोन समझौते पर हस्ताक्षर किए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358193",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358193"
+    }
+  },
+  {
+    "id": "pib-2358188",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Ashwini Vaishnaw Emphasises the Need to Restore Trust in the Digital Ecosystem",
+      "hi": "Union Minister Ashwini Vaishnaw Emphasises the Need to Restore Trust in the Digital Ecosystem"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358188",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358188"
+    }
+  },
+  {
+    "id": "pib-2358187",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Ashwini Vaishnaw Stresses Need for Expert Guidance in Shaping Children's Digital Experiences",
+      "hi": "Union Minister Ashwini Vaishnaw Stresses Need for Expert Guidance in Shaping Children's Digital Experiences"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358187",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358187"
+    }
+  },
+  {
+    "id": "pib-2358186",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Giving Citizens a Voice in Digital Space: Shri Ashwini Vaishnaw Calls for a Stronger Legal Framework",
+      "hi": "Giving Citizens a Voice in Digital Space: Shri Ashwini Vaishnaw Calls for a Stronger Legal Framework"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358186",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358186"
+    }
+  },
+  {
+    "id": "pib-2358184",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "सरकार ने कपास के आयात पर सीमा शुल्क में छूट 30 जून 2027 तक बढ़ाई",
+      "hi": "सरकार ने कपास के आयात पर सीमा शुल्क में छूट 30 जून 2027 तक बढ़ाई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358184",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358184"
+    }
+  },
+  {
+    "id": "pib-2358182",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय उपभोक्ता हेल्पलाइन के जरिए शिकायतों की निगरानी और विश्लेषण को बेहतर बनाने के लिए 'सजग डैशबोर्ड' की शुरुआत",
+      "hi": "राष्ट्रीय उपभोक्ता हेल्पलाइन के जरिए शिकायतों की निगरानी और विश्लेषण को बेहतर बनाने के लिए 'सजग डैशबोर्ड' की शुरुआत"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358182",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358182"
+    }
+  },
+  {
+    "id": "pib-2358167",
+    "date": "2027-01-01",
+    "category": "Education & Science",
+    "title": {
+      "en": "Union Minister of State Smt. Raksha Khadse Chairs Review Meeting at RGNIYD; Calls for Strengthening Youth Leadership, Research and Grassroots Capacity Building",
+      "hi": "Union Minister of State Smt. Raksha Khadse Chairs Review Meeting at RGNIYD; Calls for Strengthening Youth Leadership, Research and Grassroots Capacity Building"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358167",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358167"
+    }
+  },
+  {
+    "id": "pib-2358166",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Government of India extends Customs Duty Exemption on Cotton imports up to 30th June 2027",
+      "hi": "Government of India extends Customs Duty Exemption on Cotton imports up to 30th June 2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358166",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358166"
+    }
+  },
+  {
+    "id": "pib-2358158",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "NHAI Rejects Abnormally Low Bid for Bar–Bilara–Jodhpur Highway Maintenance Contract to Ensure Quality and Financial Viability",
+      "hi": "NHAI Rejects Abnormally Low Bid for Bar–Bilara–Jodhpur Highway Maintenance Contract to Ensure Quality and Financial Viability"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358158",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358158"
+    }
+  },
+  {
+    "id": "pib-2358155",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "SAJAG Dashboard launched to strengthen monitoring and analysis of consumer grievances through National Consumer Helpline",
+      "hi": "SAJAG Dashboard launched to strengthen monitoring and analysis of consumer grievances through National Consumer Helpline"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358155",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358155"
+    }
+  },
+  {
     "id": "pib-2358144",
     "date": "2027-01-01",
     "category": "National",
@@ -430,6 +1080,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-884c074cf7d84170410e9830",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "The Union Minister for Home Affairs and Cooperation, Shri Amit Shah reviews the MHA Dashboard developed for real-time monitoring of various schemes, projects, Citizen-Centric Initiatives, and Service Deliveries of the Ministry of Home Affairs, in New Delhi on January 01, 2027.",
+      "hi": "The Union Minister for Home Affairs and Cooperation, Shri Amit Shah reviews the MHA Dashboard developed for real-time monitoring of various schemes, projects, Citizen-Centric Initiatives, and Service Deliveries of the Ministry of Home Affairs, in New Delhi on January 01, 2027."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270101224189.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270101224189.JPG"
+    }
+  },
+  {
     "id": "air-en-c909b8c5f971c88fead2b618",
     "date": "2027-01-01",
     "category": "Government Schemes",
@@ -456,6 +1132,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-a2779f5e40c933d1c8f58c51",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "PM Modi to inaugurate 19th Pravasi Bharatiya Divas in Kolkata",
+      "hi": "PM Modi to inaugurate 19th Pravasi Bharatiya Divas in Kolkata"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi will inaugurate the 19th Pravasi Bharatiya Divas Convention in Kolkata on the 8th of this month.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-inaugurate-19th-pravasi-bharatiya-divas-in-kolkata/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-inaugurate-19th-pravasi-bharatiya-divas-in-kolkata/"
+    }
+  },
+  {
     "id": "air-en-7d79ec82132add7b2eb9ca6f",
     "date": "2027-01-01",
     "category": "National",
@@ -479,6 +1181,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/world-welcomes-2027-with-dazzling-fireworks-and-grand-celebrations-across-globe/"
+    }
+  },
+  {
+    "id": "air-en-70962a41606128df2d29de03",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "HM Amit Shah reviews MHA dashboard for real-time monitoring of schemes",
+      "hi": "HM Amit Shah reviews MHA dashboard for real-time monitoring of schemes"
+    },
+    "summary": {
+      "en": "Official source excerpt: Union Home Minister Shri Amit Shah today reviewed the Ministry of Home Affairs (MHA) dashboard developed for real-time monitoring of various schemes, projects, Citizen-Centric Initiatives…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/hm-amit-shah-reviews-mha-dashboard-for-real-time-monitoring-of-schemes/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/hm-amit-shah-reviews-mha-dashboard-for-real-time-monitoring-of-schemes/"
     }
   },
   {
@@ -661,6 +1389,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/nepal-announces-17-point-plan-to-strengthen-disaster-preparedness-and-reconstruction/"
+    }
+  },
+  {
+    "id": "air-en-31b8b6124b0b474ae6f321e1",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Delhi government sets up expert committee on Uniform Civil Code",
+      "hi": "Delhi government sets up expert committee on Uniform Civil Code"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Delhi Government has announced the constitution of a High-Level Expert Committee on the Uniform Civil Code (UCC) in the national capital.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/delhi-government-sets-up-expert-committee-on-uniform-civil-code/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/delhi-government-sets-up-expert-committee-on-uniform-civil-code/"
     }
   },
   {
