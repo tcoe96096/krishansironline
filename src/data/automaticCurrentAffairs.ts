@@ -2,6 +2,630 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2358388",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister condoles the demise of noted Gujarat industrialist Shri Anilbhai Bakari",
+      "hi": "Prime Minister condoles the demise of noted Gujarat industrialist Shri Anilbhai Bakari"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358388",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358388"
+    }
+  },
+  {
+    "id": "pib-2358387",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "भारत की राष्ट्रपति नव वर्ष के अवसर पर राइरंगपुर, ओड़िशा में विभिन्न कार्यक्रमों में शामिल हुईं",
+      "hi": "भारत की राष्ट्रपति नव वर्ष के अवसर पर राइरंगपुर, ओड़िशा में विभिन्न कार्यक्रमों में शामिल हुईं"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358387",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358387"
+    }
+  },
+  {
+    "id": "pib-2358386",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "PRESIDENT OF INDIA GRACES VARIOUS PROGRAMMES AT RAIRANGPUR, ODISHA ON THE OCCASION OF NEW YEAR",
+      "hi": "PRESIDENT OF INDIA GRACES VARIOUS PROGRAMMES AT RAIRANGPUR, ODISHA ON THE OCCASION OF NEW YEAR"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358386",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358386"
+    }
+  },
+  {
+    "id": "pib-2358384",
+    "date": "2027-01-01",
+    "category": "Culture",
+    "title": {
+      "en": "DAE curtain raiser for India International Science Festival 2026 highlights contributions of atomic energy to nation-building",
+      "hi": "DAE curtain raiser for India International Science Festival 2026 highlights contributions of atomic energy to nation-building"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358384",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358384"
+    }
+  },
+  {
+    "id": "pib-2358376",
+    "date": "2027-01-01",
+    "category": "Sports",
+    "title": {
+      "en": "केंद्रीय खेल मंत्री डॉ. मनसुख मंडाविया और मेघालय के मुख्यमंत्री कोनराड के. संगमा ने आगामी राष्ट्रीय खेलों की तैयारियों की समीक्षा की",
+      "hi": "केंद्रीय खेल मंत्री डॉ. मनसुख मंडाविया और मेघालय के मुख्यमंत्री कोनराड के. संगमा ने आगामी राष्ट्रीय खेलों की तैयारियों की समीक्षा की"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358376",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358376"
+    }
+  },
+  {
+    "id": "pib-2358371",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "INDIAN AIR FORCE CONTINUES SUSTAINED HADR OPERATIONS IN GUREZ AND KARGIL SECTORS",
+      "hi": "INDIAN AIR FORCE CONTINUES SUSTAINED HADR OPERATIONS IN GUREZ AND KARGIL SECTORS"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358371",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358371"
+    }
+  },
+  {
+    "id": "pib-2358364",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Dr. Virendra Kumar Inaugurates ‘Samajik Adhikarita Shivir’ in Ludhiana",
+      "hi": "Union Minister Dr. Virendra Kumar Inaugurates ‘Samajik Adhikarita Shivir’ in Ludhiana"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358364",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358364"
+    }
+  },
+  {
+    "id": "pib-2358344",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "आईईपीएफए ने लाभांश भुगतान के लंबित मामलों का निपटारा किया; दो महीने में 188 करोड़ रुपये का वितरण",
+      "hi": "आईईपीएफए ने लाभांश भुगतान के लंबित मामलों का निपटारा किया; दो महीने में 188 करोड़ रुपये का वितरण"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358344",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358344"
+    }
+  },
+  {
+    "id": "pib-2358342",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "डिजिटल क्षेत्र में नागरिकों को अपना पक्ष रखने का अवसर होना चाहिए: श्री अश्विनी वैष्णव ने मजबूत कानूनी ढाँचे की आवश्यकता पर दिया जोर",
+      "hi": "डिजिटल क्षेत्र में नागरिकों को अपना पक्ष रखने का अवसर होना चाहिए: श्री अश्विनी वैष्णव ने मजबूत कानूनी ढाँचे की आवश्यकता पर दिया जोर"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358342",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358342"
+    }
+  },
+  {
+    "id": "pib-2358341",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "ज़िम्मेदार ड्राइविंग को पुरस्कृत करने और सड़क सुरक्षा को मज़बूत करने के लिए थर्ड-पार्टी मोटर बीमा में प्रस्तावित संशोधन",
+      "hi": "ज़िम्मेदार ड्राइविंग को पुरस्कृत करने और सड़क सुरक्षा को मज़बूत करने के लिए थर्ड-पार्टी मोटर बीमा में प्रस्तावित संशोधन"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358341",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358341"
+    }
+  },
+  {
+    "id": "pib-2358338",
+    "date": "2027-01-01",
+    "category": "Awards & Honours",
+    "title": {
+      "en": "केन्द्रीय मंत्री डॉ. वीरेंद्र कुमार ने पंजाब के लुधियाना में आयोजित ‘सफाई मित्र सुरक्षा एवं सम्मान कार्यक्रम’ में सफाई मित्रों की सुरक्षा, गरिमा और सशक्तिकरण पर जोर दिया",
+      "hi": "केन्द्रीय मंत्री डॉ. वीरेंद्र कुमार ने पंजाब के लुधियाना में आयोजित ‘सफाई मित्र सुरक्षा एवं सम्मान कार्यक्रम’ में सफाई मित्रों की सुरक्षा, गरिमा और सशक्तिकरण पर जोर दिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358338",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358338"
+    }
+  },
+  {
+    "id": "pib-2358334",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "पिछले पांच वित्तीय वर्षों के दौरान एनएसएफडीसी के माध्यम से केरल में 428 अनुसूचित जाति के युवा कौशल विकास प्रशिक्षण कार्यक्रमों में नामांकित हुए",
+      "hi": "पिछले पांच वित्तीय वर्षों के दौरान एनएसएफडीसी के माध्यम से केरल में 428 अनुसूचित जाति के युवा कौशल विकास प्रशिक्षण कार्यक्रमों में नामांकित हुए"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358334",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358334"
+    }
+  },
+  {
+    "id": "pib-2358332",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Year End Review: Department of Drinking Water and Sanitation, Ministry of Jal Shakti",
+      "hi": "Year End Review: Department of Drinking Water and Sanitation, Ministry of Jal Shakti"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358332",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358332"
+    }
+  },
+  {
+    "id": "pib-2358330",
+    "date": "2027-01-01",
+    "category": "Sports",
+    "title": {
+      "en": "Union Sports Minister Dr. Mansukh Mandaviya and Meghalaya Chief Minister Conrad K. Sangma Review Preparations for Upcoming National Games",
+      "hi": "Union Sports Minister Dr. Mansukh Mandaviya and Meghalaya Chief Minister Conrad K. Sangma Review Preparations for Upcoming National Games"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358330",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358330"
+    }
+  },
+  {
+    "id": "pib-2358323",
+    "date": "2027-01-01",
+    "category": "International",
+    "title": {
+      "en": "प्रधानमंत्री श्री नरेन्द्र मोदी ने बांग्लादेश के प्रधानमंत्री तारिक रहमान को नव वर्ष की शुभकामनाओं के लिए धन्यवाद दिया और द्विपक्षीय संबंधों को मजबूत करने की प्रतिबद्धता दोहराई",
+      "hi": "प्रधानमंत्री श्री नरेन्द्र मोदी ने बांग्लादेश के प्रधानमंत्री तारिक रहमान को नव वर्ष की शुभकामनाओं के लिए धन्यवाद दिया और द्विपक्षीय संबंधों को मजबूत करने की प्रतिबद्धता दोहराई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358323",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358323"
+    }
+  },
+  {
+    "id": "pib-2358315",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "अध्यक्ष न्यायमूर्ति सतीश चंद्र शर्मा (सेवानिवृत्त) ने लोकसभा अध्यक्षों तथा राज्यों और केंद्रशासित प्रदेशों की विधानसभाओं के अध्यक्षों को सहयोगी सदस्यों के नामांकन के लिए पत्र लिखा",
+      "hi": "अध्यक्ष न्यायमूर्ति सतीश चंद्र शर्मा (सेवानिवृत्त) ने लोकसभा अध्यक्षों तथा राज्यों और केंद्रशासित प्रदेशों की विधानसभाओं के अध्यक्षों को सहयोगी सदस्यों के नामांकन के लिए पत्र लिखा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358315",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358315"
+    }
+  },
+  {
+    "id": "pib-2358314",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "IEPFA Successfully Clears Dividend Payment Backlog, Disburses ₹188 Crore in Two Months",
+      "hi": "IEPFA Successfully Clears Dividend Payment Backlog, Disburses ₹188 Crore in Two Months"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358314",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358314"
+    }
+  },
+  {
+    "id": "pib-2358309",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "कुनो राष्ट्रीय उद्यान में नव वर्ष के पहले दिन पांच चीता शावकों का जन्म; भारत में चीतों की संख्या बढ़कर 68 हुई",
+      "hi": "कुनो राष्ट्रीय उद्यान में नव वर्ष के पहले दिन पांच चीता शावकों का जन्म; भारत में चीतों की संख्या बढ़कर 68 हुई"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358309",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358309"
+    }
+  },
+  {
+    "id": "pib-2358306",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "दिसंबर 2026 में कोयला प्रेषण में 16.46 प्रतिशत की उल्लेखनीय वृद्धि दर्ज, 104.95 मिलियन टन तक पहुंचा",
+      "hi": "दिसंबर 2026 में कोयला प्रेषण में 16.46 प्रतिशत की उल्लेखनीय वृद्धि दर्ज, 104.95 मिलियन टन तक पहुंचा"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358306",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358306"
+    }
+  },
+  {
+    "id": "pib-2358303",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "428 Scheduled Caste Youth Enrolled in Skill Development Training Programmes in Kerala through NSFDC during the Last Five Financial Years",
+      "hi": "428 Scheduled Caste Youth Enrolled in Skill Development Training Programmes in Kerala through NSFDC during the Last Five Financial Years"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358303",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358303"
+    }
+  },
+  {
+    "id": "pib-2358301",
+    "date": "2027-01-01",
+    "category": "International",
+    "title": {
+      "en": "Prime Minister thanks Bangladesh PM Tarique Rahman for New Year greetings, reiterates commitment to strengthening bilateral ties",
+      "hi": "Prime Minister thanks Bangladesh PM Tarique Rahman for New Year greetings, reiterates commitment to strengthening bilateral ties"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358301",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358301"
+    }
+  },
+  {
+    "id": "pib-2358292",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री अश्विनी वैष्णव ने डिजिटल इकोसिस्टम में भरोसा बहाल करने की आवश्यकता पर बल दिया",
+      "hi": "केंद्रीय मंत्री अश्विनी वैष्णव ने डिजिटल इकोसिस्टम में भरोसा बहाल करने की आवश्यकता पर बल दिया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358292",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358292"
+    }
+  },
+  {
+    "id": "pib-2358288",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Proposed revision of third-party motor insurance to reward responsible driving and strengthen road safety",
+      "hi": "Proposed revision of third-party motor insurance to reward responsible driving and strengthen road safety"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358288",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358288"
+    }
+  },
+  {
+    "id": "pib-2358285",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Dr. Virendra Kumar Emphasises Safety, Dignity and Empowerment of SafaiMitras at ‘SafaiMitra Suraksha Evam Samman Programme’ at Ludhiana in Punjab",
+      "hi": "Union Minister Dr. Virendra Kumar Emphasises Safety, Dignity and Empowerment of SafaiMitras at ‘SafaiMitra Suraksha Evam Samman Programme’ at Ludhiana in Punjab"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358285",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358285"
+    }
+  },
+  {
     "id": "pib-2358284",
     "date": "2027-01-01",
     "category": "National",
@@ -1134,6 +1758,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-e2763dd35dd913803d71958d",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "India accounts for one-fourth of Nepal’s record tourist arrivals in 2026",
+      "hi": "India accounts for one-fourth of Nepal’s record tourist arrivals in 2026"
+    },
+    "summary": {
+      "en": "Official source excerpt: India continues to be Nepal’s largest source of tourists, as the country recorded its highest-ever number of international tourist arrivals in 2026.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-accounts-for-one-fourth-of-nepals-record-tourist-arrivals-in-2026/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-accounts-for-one-fourth-of-nepals-record-tourist-arrivals-in-2026/"
+    }
+  },
+  {
+    "id": "air-en-df187af9186836d87bf0b996",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Bangladesh steps up security operations in Gopalganj; 39 arrested",
+      "hi": "Bangladesh steps up security operations in Gopalganj; 39 arrested"
+    },
+    "summary": {
+      "en": "Official source excerpt: In Bangladesh, violence and security operations continued in Gopalganj, with one person reportedly killed and several injured in firing, while joint forces have arrested 28…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/bangladesh-steps-up-security-operations-in-gopalganj-39-arrested/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/bangladesh-steps-up-security-operations-in-gopalganj-39-arrested/"
+    }
+  },
+  {
     "id": "air-en-c909b8c5f971c88fead2b618",
     "date": "2027-01-01",
     "category": "Government Schemes",
@@ -1157,6 +1833,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/india-brings-iron-and-steel-sector-under-carbon-credit-trading-scheme-to-accelerate-decarbonisation-of-most-emission-intensive-industries/"
+    }
+  },
+  {
+    "id": "air-en-abc61b7e888c3e4db6ceda99",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "New RBI rules on cyber fraud, loan recovery and customer protection take effect",
+      "hi": "New RBI rules on cyber fraud, loan recovery and customer protection take effect"
+    },
+    "summary": {
+      "en": "Official source excerpt: Beginning today, a broad set of updated Reserve Bank of India (RBI) rules designed to shield banking consumers have come into force, introducing partial payouts…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/new-rbi-rules-on-cyber-fraud-loan-recovery-and-customer-protection-take-effect/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/new-rbi-rules-on-cyber-fraud-loan-recovery-and-customer-protection-take-effect/"
     }
   },
   {
@@ -1186,6 +1888,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-9d11a214b8cf230e52f85979",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Delimitation Commission seeks nomination of Associate Members",
+      "hi": "Delimitation Commission seeks nomination of Associate Members"
+    },
+    "summary": {
+      "en": "Official source excerpt: Chairperson of the Delimitation Commission, Justice ( Retired) Satish Chandra Sharma, has written to the Speaker of Lok Sabha and the Speakers of the State…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/delimitation-commission-seeks-nomination-of-associate-members/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/delimitation-commission-seeks-nomination-of-associate-members/"
+    }
+  },
+  {
     "id": "air-en-7d79ec82132add7b2eb9ca6f",
     "date": "2027-01-01",
     "category": "National",
@@ -1209,6 +1937,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/world-welcomes-2027-with-dazzling-fireworks-and-grand-celebrations-across-globe/"
+    }
+  },
+  {
+    "id": "air-en-769526758e09c4b94fe0da19",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Rescue and relief operations intensify in avalanche hit Kashmir’s Gurez Valley",
+      "hi": "Rescue and relief operations intensify in avalanche hit Kashmir’s Gurez Valley"
+    },
+    "summary": {
+      "en": "Official source excerpt: Rescue and relief operations have been intensified in Gurez Valley of north Kashmir’s Bandipora district following a series of avalanches, with the Indian Army, Indian…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/death-toll-rises-to-30-in-deadly-avalanche-incident-in-gurez-area-of-bandipora-district-in-j-26-still-missing-rescue-relief-operations-underway-on-war-footing/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/death-toll-rises-to-30-in-deadly-avalanche-incident-in-gurez-area-of-bandipora-district-in-j-26-still-missing-rescue-relief-operations-underway-on-war-footing/"
     }
   },
   {
@@ -1287,6 +2041,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/president-murmu-vp-pm-modi-extend-greetings-on-occasion-of-new-year-2027/"
+    }
+  },
+  {
+    "id": "air-en-5ba1ad512ad9405dd7aaf3ab",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Union Minister Dr Mansukh Mandaviya reviews preparations for National Games in Meghalaya",
+      "hi": "Union Minister Dr Mansukh Mandaviya reviews preparations for National Games in Meghalaya"
+    },
+    "summary": {
+      "en": "Official source excerpt: Mansukh Mandaviya today reviewed the preparations for the upcoming National Games in Meghalaya.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-dr-mansukh-mandaviya-reviews-preparations-for-national-games-in-meghalaya/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-dr-mansukh-mandaviya-reviews-preparations-for-national-games-in-meghalaya/"
+    }
+  },
+  {
+    "id": "air-en-58d067abd59ebae68bb1a7c9",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "IMD forecasts dense fog over north India; cold day conditions to persist in Himachal, J&K",
+      "hi": "IMD forecasts dense fog over north India; cold day conditions to persist in Himachal, J&K"
+    },
+    "summary": {
+      "en": "Official source excerpt: The India Meteorological Department (IMD) has forecast dense fog conditions over Delhi, Haryana, Chandigarh, Punjab, and Uttar Pradesh tomorrow.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/imd-forecasts-dense-fog-over-north-india-cold-day-conditions-to-persist-in-himachal-jk/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/imd-forecasts-dense-fog-over-north-india-cold-day-conditions-to-persist-in-himachal-jk/"
+    }
+  },
+  {
+    "id": "air-en-533914d24fbc711545297413",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "PM Modi thanks Bangladesh PM Tarique Rahman for New Year greetings",
+      "hi": "PM Modi thanks Bangladesh PM Tarique Rahman for New Year greetings"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi today thanked his Bangladeshi counterpart Tarique Rahman for his New Year greetings.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-thanks-bangladesh-pm-tarique-rahman-for-new-year-greetings/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-thanks-bangladesh-pm-tarique-rahman-for-new-year-greetings/"
     }
   },
   {
@@ -1989,6 +2821,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64301"
+    }
+  },
+  {
+    "id": "pib-2358305",
+    "date": "2026-12-31",
+    "category": "Education & Science",
+    "title": {
+      "en": "बालिकाओं के उच्च शिक्षा के सपनों को साकार करने में छात्रावास महत्वपूर्ण भूमिका निभाएंगे: केंद्रीय मंत्री डॉ. वीरेन्द्र कुमार",
+      "hi": "बालिकाओं के उच्च शिक्षा के सपनों को साकार करने में छात्रावास महत्वपूर्ण भूमिका निभाएंगे: केंद्रीय मंत्री डॉ. वीरेन्द्र कुमार"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358305",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358305"
+    }
+  },
+  {
+    "id": "pib-2358295",
+    "date": "2026-12-31",
+    "category": "Government Schemes",
+    "title": {
+      "en": "शैक्षणिक वर्ष 2025–26 में अनुसूचित जाति के विद्यार्थियों के लिए मैट्रिकोत्तर छात्रवृत्ति योजना के अंतर्गत 6,186.96 करोड़ रुपये की केंद्रीय सहायता जारी",
+      "hi": "शैक्षणिक वर्ष 2025–26 में अनुसूचित जाति के विद्यार्थियों के लिए मैट्रिकोत्तर छात्रवृत्ति योजना के अंतर्गत 6,186.96 करोड़ रुपये की केंद्रीय सहायता जारी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358295",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358295"
     }
   },
   {
