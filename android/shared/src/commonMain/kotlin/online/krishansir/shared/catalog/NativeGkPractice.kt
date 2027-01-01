@@ -24,6 +24,23 @@ internal data class NativeGkQuestion(
     val source: String, val sourceUrl: String, val exams: List<String>
 )
 
+/** Decode only the validated public question snapshot; this is independent of Compose and auth. */
+internal fun decodeNativeGkSnapshot(raw: String): List<NativeGkQuestion> {
+    require(raw.length <= 1_000_000)
+    val entries = Json.decodeFromString<List<NativeGkQuestion>>(raw)
+    fun bilingual(value: Map<String, String>) =
+        !value["en"].isNullOrBlank() && !value["hi"].isNullOrBlank()
+    require(entries.isNotEmpty() && entries.map { it.id }.distinct().size == entries.size)
+    require(entries.all { entry ->
+        entry.id.isNotBlank() && entry.category.isNotBlank() &&
+            bilingual(entry.question) && bilingual(entry.explanation) &&
+            entry.options.size == 4 && entry.options.all(::bilingual) &&
+            entry.correct in entry.options.indices && entry.source.isNotBlank() &&
+            entry.sourceUrl.startsWith("https://") && entry.exams.isNotEmpty()
+    })
+    return entries
+}
+
 /** Bundled public website question bank. No login, profile, or network write is needed. */
 @OptIn(ExperimentalResourceApi::class)
 @Composable
@@ -39,10 +56,7 @@ internal fun NativeGkPractice(initialMode: String, openNews: () -> Unit) {
         try {
             val bytes = Res.readBytes("files/gk-practice.json")
             require(bytes.size <= 1_000_000)
-            val entries = Json.decodeFromString<List<NativeGkQuestion>>(bytes.decodeToString())
-            require(entries.isNotEmpty() && entries.map { it.id }.distinct().size == entries.size)
-            require(entries.all { it.options.size == 4 && it.correct in it.options.indices })
-            data = entries
+            data = decodeNativeGkSnapshot(bytes.decodeToString())
         } catch (e: CancellationException) { throw e }
         catch (_: Exception) { failure = true }
     }
