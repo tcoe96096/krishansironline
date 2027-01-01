@@ -856,7 +856,7 @@ const MainApp: React.FC = () => {
   const examIds: readonly string[] = publicExams.catalog.map(e=>e.id);
   const readExamFilter = () => { const raw = new URLSearchParams(window.location.search).get('exam'); const value=raw==='tgt-social-science'?'teacher-recruitment':raw; return value && /^[a-z0-9][a-z0-9-]{0,62}$/.test(value) ? value : DEFAULT_EXAM; };
   const [selectedExam, setSelectedExam] = useState(readExamFilter);
-  const readExamTab=(): 'materials'|'syllabus'=>new URLSearchParams(window.location.search).get('section')==='materials'?'materials':'syllabus';
+  const readExamTab=(): 'materials'|'syllabus'|'tests'=>new URLSearchParams(window.location.search).get('section')==='tests'?'tests':new URLSearchParams(window.location.search).get('section')==='materials'?'materials':'syllabus';
   const [selectedExamTab,setSelectedExamTab]=useState(readExamTab);
   const affairsSections=['daily','weekly','monthly','quarterly','halfyearly','yearly','gk','one','mcq','exam','notes'];
   const readAffairsSection=()=>{const value=new URLSearchParams(window.location.search).get('section');return value&&affairsSections.includes(value)?value:'daily';};
