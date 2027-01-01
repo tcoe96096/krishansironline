@@ -1,5 +1,6 @@
 """Guest-only smoke check on the disposable Android emulator used by mobile CI."""
 from pathlib import Path
+import json
 import re
 import subprocess
 import time
@@ -40,8 +41,19 @@ def find(tree, label):
     return None
 
 
-def expect(label, timeout=35):
+def swipe_content_up():
+    sizes = re.findall(r"(\d+)x(\d+)", shell("wm", "size"))
+    assert sizes, "Unable to read emulator display size"
+    width, height = map(int, sizes[-1])
+    x = str(width * 38 // 100)
+    # Keep the gesture within the scrollable page or drawer, away from fixed bars.
+    shell("input", "swipe", x, str(height * 76 // 100), x, str(height * 39 // 100), "450")
+
+
+def expect(label, timeout=35, scroll=False):
     until = time.monotonic() + timeout
+    misses = 0
+    swipes = 0
     while time.monotonic() < until:
         try:
             tree = screen()
@@ -51,6 +63,12 @@ def expect(label, timeout=35):
         if find(tree, label) is not None:
             print("Visible:", label, flush=True)
             return tree
+        misses += 1
+        # Scroll only where the test explicitly expects a vertically scrollable
+        # control. Never replace an assertion with an assumed successful action.
+        if scroll and misses >= 2 and swipes < 5:
+            swipe_content_up()
+            swipes += 1
         time.sleep(1)
     raise AssertionError(f"Missing app control: {label}")
 
@@ -72,14 +90,24 @@ def main():
     assert pid, "App exited during startup"
     search = "Search learning content"
     home = expect(search)
+    # The guest panel is optional, not an authentication form. Explicitly
+    # exercise its primary action before testing the underlying home content.
+    guest = expect("Continue as guest")
+    expect("Student login")
+    expect("New learner registration")
+    assert find(guest, "Email or mobile number") is None, "Guest home requested personal credentials"
     screenshot("01-home-en")
+    tap(guest, "Continue as guest")
+    home = expect("Quick access", scroll=True)
+    assert find(home, "Continue as guest") is None, "Guest prompt was not dismissed"
+    screenshot("01b-guest-home")
     tap(home, search)
     results = expect("Close")
     fields = [n for n in results.iter("node") if n.get("class") == "android.widget.EditText"]
     assert len(fields) == 1, "Header search should show exactly one search field"
     screenshot("02-search")
     shell("input", "keyevent", "KEYCODE_BACK")
-    home = expect("Quick access")
+    home = expect("Quick access", scroll=True)
     assert find(home, "Close") is None, "Back did not close search"
     tap(home, "भाषा हिंदी में बदलें")
     hindi = expect("अध्ययन सामग्री खोजें")
@@ -136,13 +164,13 @@ def main():
     shell("input", "keyevent", "KEYCODE_BACK")
     expect("Student portal")
     shell("input", "keyevent", "KEYCODE_BACK")
-    expect("Quick access")
+    expect("Quick access", scroll=True)
 
     # Use a foreground pressure signal while the app is visibly resumed.
     # Android may still classify the process as foreground just after Home.
     response = shell("am", "send-trim-memory", APP, "RUNNING_CRITICAL")
     assert "Error" not in response, response
-    expect("Quick access")
+    expect("Quick access", scroll=True)
     assert shell("pidof", APP) == pid, "App restarted under memory pressure"
     print("Foreground memory pressure passed.")
     shell("input", "keyevent", "KEYCODE_HOME")
@@ -158,18 +186,36 @@ def main():
         full = expect("Close")
         screenshot("06-fullscreen-poster")
         tap(full, "Close")
-        home = expect("Quick access")
+        home = expect("Quick access", scroll=True)
     tap(home, "Updates")
     expect("Current affairs and general awareness")
     time.sleep(3)
     screenshot("07-updates")
+
+    # Verify the new native GK module through the actual guest drawer, not a
+    # website handoff. Use the checked-out snapshot to keep this test valid
+    # when legitimate public questions are added in a later build.
+    tap(expect("Open navigation menu"), "Open navigation menu")
+    tap(expect("Current Affairs", scroll=True), "Current Affairs")
+    tap(expect("MCQ Practice", scroll=True), "MCQ Practice")
+    snapshot = json.loads(Path(
+        "android/shared/src/commonMain/composeResources/files/gk-practice.json"
+    ).read_text(encoding="utf-8"))
+    expect(f"Questions: {len(snapshot)}", scroll=True)
+    first = snapshot[0]
+    expect(first["question"]["en"], scroll=True)
+    correct = first["options"][first["correct"]]["en"]
+    tap(expect(correct, scroll=True), correct)
+    expect("Correct", scroll=True)
+    screenshot("07b-native-gk-practice")
+
     tap(expect("Home"), "Home")
-    expect("Quick access")
+    expect("Quick access", scroll=True)
     shell("cmd", "uimode", "night", "yes")
     time.sleep(3)
-    expect("Quick access")
+    expect("Quick access", scroll=True)
     screenshot("08-home-dark")
-    print("Startup, single search, Back, language, guest profile, memory trim and dark home passed.")
+    print("Startup, guest entry, single search, Back, language, guest profile, native GK practice, memory trim and dark home passed.")
 
 
 if __name__ == "__main__":

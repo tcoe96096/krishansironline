@@ -1412,13 +1412,15 @@ private fun KsolNavigationDrawer(page: Destination, signedIn: Boolean, canRegist
             HorizontalDivider()
             @Composable fun section(label: String, icon: Destination, content: @Composable () -> Unit) {
                 NavigationDrawerItem(label = { Text(localized(label), style = MaterialTheme.typography.titleSmall) },
+                    modifier = Modifier.semantics { contentDescription = localized(label) },
                     selected = expanded == label, icon = { NavIcon(icon) },
                     badge = { Text(if (expanded == label) "−" else "+") },
                     onClick = { expanded = if (expanded == label) "" else label })
                 if (expanded == label) Column(Modifier.padding(start = 26.dp, end = 4.dp)) { content() }
             }
             @Composable fun item(label: String, action: () -> Unit) {
-                TextButton(onClick = action, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                TextButton(onClick = action, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    .semantics { contentDescription = localized(label) }) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm),
                         verticalAlignment = Alignment.CenterVertically) {
                         Text("•", color = scheme.secondary)
@@ -1499,16 +1501,31 @@ private fun KsolNavigationDrawer(page: Destination, signedIn: Boolean, canRegist
 @Composable
 private fun GuestEntryPanel(canRegister: Boolean, openAccount: (Boolean) -> Unit, continueAsGuest: () -> Unit) {
     OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.xs)) {
+        Column(Modifier.padding(KsolSpace.sm), verticalArrangement = Arrangement.spacedBy(KsolSpace.xs)) {
             Text(ksolText("Explore as a guest", "अतिथि के रूप में पढ़ें"), style = MaterialTheme.typography.titleMedium)
-            Text(ksolText("Browse free learning resources without an account. Sign in when you need your own dashboard, saved progress or results.",
-                "बिना खाता बनाए निःशुल्क अध्ययन सामग्री देखें। व्यक्तिगत डैशबोर्ड, प्रगति या परिणाम के लिए लॉगिन करें।"),
+            Text(ksolText("Browse free content. Sign in for your dashboard, progress and results.",
+                "निःशुल्क सामग्री देखें। डैशबोर्ड, प्रगति और परिणाम के लिए लॉगिन करें।"),
                 style = MaterialTheme.typography.bodySmall)
-            Button(onClick = continueAsGuest, modifier = Modifier.fillMaxWidth()) {
-                Text(ksolText("Continue as guest", "अतिथि के रूप में जारी रखें"))
-            }
-            OutlinedButton(onClick = { openAccount(false) }, modifier = Modifier.fillMaxWidth()) {
-                Text(ksolText("Student login", "विद्यार्थी लॉगिन"))
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (maxWidth >= 320.dp) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
+                        Button(onClick = continueAsGuest, modifier = Modifier.weight(1f)) {
+                            Text(ksolText("Continue as guest", "अतिथि के रूप में जारी रखें"))
+                        }
+                        OutlinedButton(onClick = { openAccount(false) }, modifier = Modifier.weight(1f)) {
+                            Text(ksolText("Student login", "विद्यार्थी लॉगिन"))
+                        }
+                    }
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(KsolSpace.xs)) {
+                        Button(onClick = continueAsGuest, modifier = Modifier.fillMaxWidth()) {
+                            Text(ksolText("Continue as guest", "अतिथि के रूप में जारी रखें"))
+                        }
+                        OutlinedButton(onClick = { openAccount(false) }, modifier = Modifier.fillMaxWidth()) {
+                            Text(ksolText("Student login", "विद्यार्थी लॉगिन"))
+                        }
+                    }
+                }
             }
             if (canRegister) TextButton(onClick = { openAccount(true) }, modifier = Modifier.fillMaxWidth()) {
                 Text(ksolText("New learner registration", "नया विद्यार्थी पंजीकरण"))
