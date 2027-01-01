@@ -7,16 +7,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.decodeFromString
-import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.*
 import online.krishansir.shared.LocalKsolLanguage
 import online.krishansir.shared.ksolText
 import online.krishansir.shared.resources.Res
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 
 internal val gkStudyModes = setOf("gk", "one", "mcq", "exam", "notes")
-@Serializable
 internal data class NativeGkQuestion(
     val id: String, val category: String,
     val question: Map<String, String>, val options: List<Map<String, String>>,
@@ -24,20 +21,47 @@ internal data class NativeGkQuestion(
     val source: String, val sourceUrl: String, val exams: List<String>
 )
 
-/** Decode only the validated public question snapshot; this is independent of Compose and auth. */
+/** Decode the public snapshot using the same JSON-tree approach as the shared
+ * catalogue clients. No generated serializer or Gradle compiler plugin is required. */
 internal fun decodeNativeGkSnapshot(raw: String): List<NativeGkQuestion> {
-    require(raw.length <= 1_000_000)
-    val entries = Json.decodeFromString<List<NativeGkQuestion>>(raw)
-    fun bilingual(value: Map<String, String>) =
-        !value["en"].isNullOrBlank() && !value["hi"].isNullOrBlank()
-    require(entries.isNotEmpty() && entries.map { it.id }.distinct().size == entries.size)
-    require(entries.all { entry ->
-        entry.id.isNotBlank() && entry.category.isNotBlank() &&
-            bilingual(entry.question) && bilingual(entry.explanation) &&
-            entry.options.size == 4 && entry.options.all(::bilingual) &&
-            entry.correct in entry.options.indices && entry.source.isNotBlank() &&
-            entry.sourceUrl.startsWith("https://") && entry.exams.isNotEmpty()
-    })
+    require(raw.length <= 1_000_000) { "GK snapshot is too large" }
+    val array = requireNotNull(Json.parseToJsonElement(raw) as? JsonArray) { "GK snapshot must be an array" }
+    require(array.isNotEmpty()) { "GK snapshot is empty" }
+    fun text(value: JsonElement?, field: String): String {
+        val primitive = requireNotNull(value as? JsonPrimitive) { "Missing GK field: $field" }
+        require(primitive.isString && primitive.content.isNotBlank()) { "Invalid GK text: $field" }
+        return primitive.content
+    }
+    fun bilingual(value: JsonElement?, field: String): Map<String, String> {
+        val objectValue = requireNotNull(value as? JsonObject) { "Invalid GK object: $field" }
+        return mapOf("en" to text(objectValue["en"], "$field.en"), "hi" to text(objectValue["hi"], "$field.hi"))
+    }
+    val entries = array.map { element ->
+        val row = requireNotNull(element as? JsonObject) { "Invalid GK row" }
+        val options = requireNotNull(row["options"] as? JsonArray) { "Invalid GK options" }
+            .mapIndexed { index, value -> bilingual(value, "options[$index]") }
+        require(options.size == 4) { "GK question must have four options" }
+        val correctValue = requireNotNull(row["correct"] as? JsonPrimitive) { "Missing GK correct answer" }
+        val correct = requireNotNull(correctValue.takeUnless { it.isString }?.intOrNull) { "Invalid GK correct answer" }
+        require(correct in options.indices) { "GK correct answer is out of range" }
+        val sourceUrl = text(row["sourceUrl"], "sourceUrl")
+        require(sourceUrl.startsWith("https://")) { "GK source must use HTTPS" }
+        val exams = requireNotNull(row["exams"] as? JsonArray) { "Invalid GK exams" }
+            .map { text(it, "exams") }
+        require(exams.isNotEmpty()) { "GK exams are empty" }
+        NativeGkQuestion(
+            id = text(row["id"], "id"),
+            category = text(row["category"], "category"),
+            question = bilingual(row["question"], "question"),
+            options = options,
+            correct = correct,
+            explanation = bilingual(row["explanation"], "explanation"),
+            source = text(row["source"], "source"),
+            sourceUrl = sourceUrl,
+            exams = exams
+        )
+    }
+    require(entries.map { it.id }.distinct().size == entries.size) { "Duplicate GK IDs" }
     return entries
 }
 

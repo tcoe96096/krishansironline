@@ -45,6 +45,17 @@ class NativeGuestNavigationTest {
         }
     }
 
+    @Test fun validRowsDecodeIndependentlyAndMalformedTypesAreRejected() {
+        val second = row.replace("\"id\":\"fixture\"", "\"id\":\"fixture-two\"")
+        assertEquals(listOf("fixture", "fixture-two"),
+            decodeNativeGkSnapshot("[$row,$second]").map { it.id })
+        val wrongType = row.replace("\"correct\":1", "\"correct\":\"1\"")
+        val failure = assertFailsWith<IllegalArgumentException> { decodeNativeGkSnapshot("[$wrongType]") }
+        assertEquals("Invalid GK correct answer", failure.message)
+        val duplicate = assertFailsWith<IllegalArgumentException> { decodeNativeGkSnapshot("[$row,$row]") }
+        assertEquals("Duplicate GK IDs", duplicate.message)
+    }
+
     @Test fun websiteExamDirectoryExposesAllExactIds() {
         assertEquals(listOf(
             "htet","ctet","ugc-net-political-science","ugc-net-education","upsc-hpsc",
