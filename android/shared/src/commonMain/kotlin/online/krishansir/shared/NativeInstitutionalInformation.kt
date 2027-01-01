@@ -12,13 +12,15 @@ import kotlinx.coroutines.CancellationException
 
 @OptIn(ExperimentalResourceApi::class)
 @Composable
-internal fun NativeInstitutionalInformation(openSupport:()->Unit,initialPolicy:Boolean=false){
+internal fun NativeInstitutionalInformation(openSupport:()->Unit,initialPolicy:Boolean=false,
+    initialSection:String="about",initialPolicyId:String="privacy",
+    openFacility:((String)->Unit)?=null){
     val lang=LocalKsolLanguage.current.value
     var data by remember{mutableStateOf<JsonObject?>(null)}
     var failed by remember{mutableStateOf(false)}
-    var policyMode by remember(initialPolicy){mutableStateOf(initialPolicy)}
-    var selected by remember{mutableStateOf("about")}
-    var policy by remember{mutableStateOf("privacy")}
+    var policyMode by remember(initialPolicy,initialPolicyId){mutableStateOf(initialPolicy)}
+    var selected by remember(initialSection){mutableStateOf(initialSection)}
+    var policy by remember(initialPolicyId){mutableStateOf(initialPolicyId)}
     LaunchedEffect(Unit){
         try{
             val bytes=Res.readBytes("files/institutional-information.json")
@@ -40,19 +42,35 @@ internal fun NativeInstitutionalInformation(openSupport:()->Unit,initialPolicy:B
         return (obj[lang] as? JsonPrimitive)?.contentOrNull?: (obj[if(lang=="hi")"en" else "hi"] as? JsonPrimitive)?.contentOrNull.orEmpty()
     }
     if(!policyMode){
-        val sections=listOf("about" to ksolText("About","परिचय"),"vision" to ksolText("Vision","दृष्टि"),"mission" to ksolText("Mission","मिशन"),"values" to ksolText("Values","मूल्य"))
-        Row(horizontalArrangement=Arrangement.spacedBy(4.dp)){
-            sections.forEach{(id,label)->FilterChip(selected==id,{selected=id},label={Text(label)})}
+        val sections=listOf("about" to ksolText("About KSOL","KSOL परिचय"),
+            "educator" to ksolText("Educator","शिक्षक परिचय"),
+            "mission" to ksolText("Vision & Mission","दृष्टि एवं उद्देश्य"),
+            "facilities" to ksolText("Learning Facilities","शैक्षणिक सुविधाएँ"),
+            "achievements" to ksolText("Achievements","उपलब्धियाँ"),
+            "team" to ksolText("Academic Team","शैक्षणिक टीम"))
+        sections.chunked(2).forEach{group->
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp)){
+                group.forEach{(id,label)->FilterChip(selected==id,{selected=id},label={Text(label)},modifier=Modifier.weight(1f))}
+            }
         }
         val about=loaded["about"]?.jsonObject?:return
-        val keys=when(selected){"vision"->listOf("vision","dimensions");"mission"->listOf("missionIntro","missions");"values"->listOf("values","philosophy","commitment");else->listOf("about")}
+        val keys=when(selected){
+            "vision","mission"->listOf("vision","dimensions","missionIntro","missions")
+            "educator","facilities","achievements","team"->listOf(selected)
+            else->listOf("about","values","philosophy","commitment")
+        }
         keys.forEach{key->
-            about[key]?.jsonArray?.forEach{item->
+            about[key]?.jsonArray?.forEachIndexed{index,item->
                 val row=item.jsonObject
                 if(row["title"]!=null){
                     Text(localized(row["title"]),style=MaterialTheme.typography.titleMedium)
                     Text(localized(row["body"]))
                     (row["extra"] as? JsonArray)?.forEach{Text("• "+localized(it))}
+                    if(key=="facilities"&&openFacility!=null){
+                        val route=listOf("classes","exams","materials","tests","affairs","studentDashboard").getOrNull(index)
+                        if(route!=null) TextButton(onClick={openFacility(route)}){Text(ksolText("Explore","देखें"))}
+                    }
+                    if(key=="team") TextButton(onClick={selected="educator"}){Text(ksolText("View educator profile","शिक्षक परिचय देखें"))}
                 }else Text(localized(row))
             }
         }

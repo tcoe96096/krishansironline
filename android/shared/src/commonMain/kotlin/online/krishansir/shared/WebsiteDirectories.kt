@@ -12,8 +12,8 @@ import kotlinx.coroutines.delay
 import online.krishansir.shared.catalog.*
 import online.krishansir.shared.results.ResultPdfRenderer
 
-private data class ExamDirectoryEntry(val id:String,val title:String,val hindi:String,val topics:String,val topicsHindi:String)
-private val examDirectory = listOf(
+internal data class ExamDirectoryEntry(val id:String,val title:String,val hindi:String,val topics:String,val topicsHindi:String)
+internal val examDirectory = listOf(
     ExamDirectoryEntry("htet", "HTET – PRT / TGT / PGT", "HTET – PRT / TGT / PGT", "Child Development • Pedagogy • Hindi & English • Reasoning • Haryana GK • Subject Knowledge", "बाल विकास • शिक्षाशास्त्र • हिंदी एवं अंग्रेज़ी • तर्कशक्ति • हरियाणा सामान्य ज्ञान • विषय ज्ञान"),
     ExamDirectoryEntry("ctet", "CTET – Paper I & II", "CTET – पेपर I एवं II", "Child Development • Learning & Pedagogy • Language I & II • Mathematics • Environmental Studies • Social Studies", "बाल विकास • अधिगम एवं शिक्षाशास्त्र • भाषा I एवं II • गणित • पर्यावरण अध्ययन • सामाजिक अध्ययन"),
     ExamDirectoryEntry("ugc-net-political-science", "UGC NET – Political Science", "UGC NET – राजनीति विज्ञान", "Political Theory • Indian Government • Comparative Politics • International Relations • Public Administration • Political Thought", "राजनीतिक सिद्धांत • भारतीय शासन • तुलनात्मक राजनीति • अंतरराष्ट्रीय संबंध • लोक प्रशासन • राजनीतिक चिंतन"),
@@ -55,7 +55,7 @@ internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCata
     val languageState = LocalKsolLanguage.current
     val hindi = languageState.value == "hi"
     var query by remember(initialQuery) { mutableStateOf(initialQuery) }
-    var selected by remember { mutableStateOf<ExamDirectoryEntry?>(null) }
+    var selected by remember(initialQuery) { mutableStateOf(examDirectory.firstOrNull { it.id == initialQuery }) }
     var published by remember(catalog) { mutableStateOf<List<PublishedExam>?>(null) }
     var failed by remember(catalog) { mutableStateOf(false) }
     var retry by remember(catalog) { mutableStateOf(0) }
@@ -96,7 +96,7 @@ internal fun CompetitiveDirectory(initialQuery: String = "", catalog: PublicCata
     val detail = selected?.let { item -> available.firstOrNull { it.id == item.id } }
     if (detail != null) {
         var section by remember(detail.id) { mutableStateOf("syllabus") }
-        TextButton(onClick = { selected = null }) { Text(if (hindi) "‹ सभी परीक्षाएँ" else "‹ All exams") }
+        TextButton(onClick = { selected = null; query = "" }) { Text(if (hindi) "‹ सभी परीक्षाएँ" else "‹ All exams") }
         ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(if(hindi) detail.hindi else detail.title, style = MaterialTheme.typography.titleMedium)

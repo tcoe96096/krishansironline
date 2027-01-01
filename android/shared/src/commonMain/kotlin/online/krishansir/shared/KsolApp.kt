@@ -69,6 +69,8 @@ import online.krishansir.shared.study.StudyPageClient
 import online.krishansir.shared.catalog.PublicCatalogClient
 import online.krishansir.shared.catalog.CurrentAffairsClient
 import online.krishansir.shared.catalog.CurrentAffairsScreen
+import online.krishansir.shared.catalog.NativeGkPractice
+import online.krishansir.shared.catalog.gkStudyModes
 import online.krishansir.shared.exam.ExamDraftClient
 import online.krishansir.shared.exam.OfficialExamPanel
 import online.krishansir.shared.auth.VerifiedStudentSession
@@ -414,6 +416,10 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     var testFilter by rememberSaveable { mutableStateOf("all") }
     var focusedTestId by rememberSaveable { mutableStateOf<String?>(null) }
     var afterLogin by rememberSaveable { mutableStateOf<String?>(null) }
+    var registeringUniversal by rememberSaveable { mutableStateOf(false) }
+    var guestEntryDismissed by rememberSaveable { mutableStateOf(false) }
+    var aboutSection by rememberSaveable { mutableStateOf("about") }
+    var supportPolicy by rememberSaveable { mutableStateOf<String?>(null) }
     // Bounded, device-local route history: no account information or exam answers.
     var routeHistory by rememberSaveable { mutableStateOf("") }
     fun history(): List<String> = routeHistory.split(',').filter { name ->
@@ -449,11 +455,22 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val drawerScope = rememberCoroutineScope()
     val navigate: (Destination) -> Unit = {
+        registeringUniversal = false
+        if (it == Destination.ABOUT) aboutSection = "about"
+        if (it == Destination.SUPPORT) supportPolicy = null
         if (it != Destination.TESTS && it != Destination.STUDENT) focusedTestId = null
         if (it == Destination.CURRENT) newsPeriod = "daily"
         if (it == Destination.STUDY) studyClass = "All"
         if (it == Destination.COMPETITIVE) competitiveQuery = ""
         pushRoute(it)
+    }
+    val openStudentAuth: (Boolean) -> Unit = { register ->
+        afterLogin = null
+        navigate(Destination.STUDENT)
+        registeringUniversal = register && studentSession != null && registrationFactory != null
+    }
+    LaunchedEffect(page, examLoginState) {
+        if (page != Destination.STUDENT || examLoginState == StudentSessionState.SignedIn) registeringUniversal = false
     }
     val goBack: () -> Unit = {
         if (page == Destination.STUDENT && afterLogin != null) {
@@ -493,7 +510,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                 }
                 "all-exams", "competitive-exams" -> {
                     navigate(Destination.COMPETITIVE)
-                    competitiveQuery = examSlug?.replace('-', ' ').orEmpty()
+                    competitiveQuery = examSlug.orEmpty()
                     true
                 }
                 "classes" -> {
@@ -505,13 +522,27 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                 "study-materials" -> { navigate(Destination.STUDY); studyClass = schoolLevel ?: "All"; true }
                 "current-affairs" -> {
                     navigate(Destination.CURRENT)
-                    newsPeriod = target.parameters["section"]?.takeIf { it in setOf("daily", "weekly", "monthly", "quarterly", "halfyearly", "yearly") } ?: "daily"
+                    newsPeriod = target.parameters["section"]?.takeIf { it in setOf("daily", "weekly", "monthly", "quarterly", "halfyearly", "yearly") || it in gkStudyModes } ?: "daily"
                     true
                 }
                 "results" -> { navigate(Destination.RESULTS); true }
                 "student-dashboard" -> { navigate(Destination.STUDENT); true }
-                "about" -> { navigate(Destination.ABOUT); true }
+                "about" -> {
+                    navigate(Destination.ABOUT)
+                    aboutSection = target.parameters["section"]?.takeIf { it in setOf("educator","mission","facilities","achievements","team") } ?: "about"
+                    true
+                }
                 "support", "contact" -> { navigate(Destination.SUPPORT); true }
+                "help-centre", "exam-result-policy", "feedback", "grievance-redressal", "accessibility" -> {
+                    navigate(Destination.SUPPORT)
+                    supportPolicy = when(path) {
+                        "help-centre" -> "help"
+                        "exam-result-policy" -> "examPolicy"
+                        "grievance-redressal" -> "grievance"
+                        else -> path
+                    }
+                    true
+                }
                 else -> false
             }
         }
@@ -644,6 +675,27 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
             gesturesEnabled = drawer.isOpen,
             drawerContent = {
                 KsolNavigationDrawer(page,
+                    signedIn = noticeAuth == StudentSessionState.SignedIn,
+                    canRegister = studentSession != null && registrationFactory != null,
+                    openAccount = { register ->
+                        openStudentAuth(register)
+                        drawerScope.launch { drawer.close() }
+                    },
+                    openAccountPanel = { panel ->
+                        navigate(Destination.STUDENT)
+                        studentPanel = panel
+                        drawerScope.launch { drawer.close() }
+                    },
+                    openAbout = { section ->
+                        navigate(Destination.ABOUT)
+                        aboutSection = section
+                        drawerScope.launch { drawer.close() }
+                    },
+                    openSupportPolicy = { policy ->
+                        navigate(Destination.SUPPORT)
+                        supportPolicy = policy
+                        drawerScope.launch { drawer.close() }
+                    },
                     close = { drawerScope.launch { drawer.close() } },
                     navigate = { destination ->
                         navigate(destination)
@@ -871,6 +923,13 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                             verticalArrangement = Arrangement.spacedBy(KsolSpace.sm)
                         ) {
                             if (page == Destination.HOME) {
+                                if (!guestEntryDismissed && (noticeAuth == StudentSessionState.SignedOut || noticeAuth == null)) {
+                                    GuestEntryPanel(
+                                        canRegister = studentSession != null && registrationFactory != null,
+                                        openAccount = openStudentAuth,
+                                        continueAsGuest = { guestEntryDismissed = true }
+                                    )
+                                }
                                 SignatureHome(
                                     availableWidth = availableWidth,
                                     navigate = navigate,
@@ -994,7 +1053,6 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     val studentState = studentSession?.state?.collectAsState()?.value
                                     val verifiedStudent = studentState == StudentSessionState.SignedIn
                                     if(!verifiedStudent) {
-                                        var registeringUniversal by remember { mutableStateOf(false) }
                                         val canRegisterUniversal = studentSession != null && registrationFactory != null
                                         LoginScreen(
                                             student = true,
@@ -1132,8 +1190,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                                     openVideos = { navigate(Destination.VIDEOS) },
                                                     openBooks = { navigate(Destination.BOOKS) },
                                                     openCompetitive = {
-                                                        competitiveQuery = p?.exams?.firstOrNull().orEmpty()
                                                         navigate(Destination.COMPETITIVE)
+                                                        competitiveQuery = p?.exams?.firstOrNull().orEmpty()
                                                     },
                                                     learnerCategory = p?.category
                                                 )
@@ -1150,7 +1208,21 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                 } else if (page == Destination.BOOKS) {
                                     OfficialBookDirectory { level -> navigate(Destination.STUDY); studyClass = level }
                                 } else if (page == Destination.ABOUT || page == Destination.SUPPORT) {
-                                    if (page == Destination.ABOUT) NativeInstitutionalInformation(openSupport={navigate(Destination.SUPPORT)})
+                                    if (page == Destination.ABOUT) NativeInstitutionalInformation(
+                                        openSupport = { navigate(Destination.SUPPORT) }, initialSection = aboutSection,
+                                        openFacility = { route ->
+                                            when(route) {
+                                                "classes" -> navigate(Destination.CLASSES)
+                                                "exams" -> navigate(Destination.COMPETITIVE)
+                                                "materials" -> navigate(Destination.STUDY)
+                                                "tests" -> navigate(Destination.TESTS)
+                                                "affairs" -> navigate(Destination.CURRENT)
+                                                "studentDashboard" -> navigate(Destination.STUDENT)
+                                                else -> Unit
+                                            }
+                                        })
+                                    else if (supportPolicy != null) NativeInstitutionalInformation(
+                                        openSupport = { navigate(Destination.SUPPORT) }, initialPolicy = true, initialPolicyId = supportPolicy ?: "help")
                                     else NativeSupportCenter(studentSession, supportFactory) { requestStudentLogin() }
                                 } else if (page == Destination.STUDY) {
                                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
@@ -1193,7 +1265,8 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                         onLogin = { id -> focusedTestId = id; requestStudentLogin() },
                                         onResults = { navigate(Destination.RESULTS) })
                                 } else if (page == Destination.CURRENT) {
-                                    CurrentAffairsScreen(currentAffairs, newsPeriod)
+                                    if (newsPeriod in gkStudyModes) NativeGkPractice(newsPeriod) { newsPeriod = "daily" }
+                                    else CurrentAffairsScreen(currentAffairs, newsPeriod)
                                 } else if (page == Destination.RESULTS) {
                                     ResultDashboard(studentSession, resultsFactory, pdfRenderer, pdfExporter,
                                         resumeTest = if (examFactory == null) null else { id ->
@@ -1237,18 +1310,21 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate: (Destination) -> Unit,
+private fun KsolNavigationDrawer(page: Destination, signedIn: Boolean, canRegister: Boolean,
+    openAccount: (Boolean) -> Unit, openAccountPanel: (String) -> Unit,
+    openAbout: (String) -> Unit, openSupportPolicy: (String) -> Unit,
+    close: () -> Unit, navigate: (Destination) -> Unit,
     openClass: (String) -> Unit, openExam: (String) -> Unit, openNewsPeriod: (String) -> Unit) {
     var expanded by rememberSaveable { mutableStateOf("") }
     val scheme = MaterialTheme.colorScheme
     val hindi = LocalKsolLanguage.current.value == "hi"
     fun localized(label: String): String = if(!hindi) label else when(label) {
         "Home" -> "होम"
-        "School Education" -> "स्कूली शिक्षा"
+        "Classes" -> "कक्षाएँ"
         "All class resources" -> "सभी कक्षाओं की सामग्री"
         "Competitive Exams" -> "प्रतियोगी परीक्षाएँ"
         "All competitive exams" -> "सभी प्रतियोगी परीक्षाएँ"
-        "Study Material" -> "अध्ययन सामग्री"
+        "Study Materials" -> "अध्ययन सामग्री"
         "PPT, PDF & study library" -> "PPT, PDF एवं अध्ययन पुस्तकालय"
         "Digital Library" -> "डिजिटल पुस्तकालय"
         "Video classes" -> "वीडियो कक्षाएँ"
@@ -1263,14 +1339,36 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
         "Quarterly" -> "त्रैमासिक"
         "Half-yearly" -> "अर्धवार्षिक"
         "Yearly" -> "वार्षिक"
+        "Static GK" -> "स्थायी सामान्य ज्ञान"
+        "One Liner" -> "एक पंक्ति तथ्य"
+        "MCQ Practice" -> "MCQ अभ्यास"
+        "Exam-wise GK" -> "परीक्षावार सामान्य ज्ञान"
+        "Revision / PDF" -> "रिवीजन / PDF"
         "My Account" -> "मेरा खाता"
         "Student Portal" -> "विद्यार्थी पोर्टल"
         "My Results & Scorecards" -> "मेरे परिणाम एवं स्कोरकार्ड"
         "Settings" -> "सेटिंग्स"
         "Notifications" -> "सूचनाएँ"
         "Appearance & App Updates" -> "डिजाइन एवं ऐप अपडेट"
+        "About" -> "परिचय"
         "About KSOL" -> "KSOL परिचय"
-        "Help & Support" -> "सहायता"
+        "About Krishan Sir" -> "कृष्ण सर का परिचय"
+        "Vision & Mission" -> "दृष्टि एवं उद्देश्य"
+        "Learning Facilities" -> "शैक्षणिक सुविधाएँ"
+        "Qualifications & Achievements" -> "योग्यताएँ एवं उपलब्धियाँ"
+        "Academic Team" -> "शैक्षणिक टीम"
+        "Support" -> "सहायता"
+        "Contact & Student Doubts" -> "संपर्क एवं विद्यार्थी शंका"
+        "Technical Help & FAQ" -> "तकनीकी सहायता एवं प्रश्नोत्तर"
+        "Exam & Result Support" -> "परीक्षा एवं परिणाम सहायता"
+        "Feedback & Suggestions" -> "सुझाव एवं प्रतिक्रिया"
+        "Complaint / Grievance" -> "शिकायत निवारण"
+        "Accessibility Support" -> "सुगम्यता सहायता"
+        "Student Login" -> "विद्यार्थी लॉगिन"
+        "New Registration" -> "नया पंजीकरण"
+        "My Dashboard" -> "मेरा डैशबोर्ड"
+        "My Profile" -> "मेरी प्रोफाइल"
+        "Account Settings" -> "खाता सेटिंग्स"
         "Welcome to KSOL" -> "KSOL में स्वागत है"
         "Free online education" -> "निःशुल्क ऑनलाइन शिक्षा"
         "Explore KSOL" -> "KSOL की सुविधाएँ"
@@ -1301,7 +1399,7 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
                     horizontalArrangement = Arrangement.spacedBy(KsolSpace.sm)) {
                     Column(Modifier.weight(1f)) {
                         Text(ksolText("Welcome to KSOL", "KSOL में स्वागत है"), style = MaterialTheme.typography.titleMedium)
-                        Text(ksolText("Free online education", "निःशुल्क ऑनलाइन शिक्षा"), style = MaterialTheme.typography.bodySmall, color = KsolBrand.accentPeach)
+                        Text(if (signedIn) ksolText("Student account", "विद्यार्थी खाता") else ksolText("Guest mode", "अतिथि मोड"), style = MaterialTheme.typography.bodySmall, color = KsolBrand.accentPeach)
                     }
                     val closeLabel = ksolText("Close navigation menu", "नेविगेशन मेनू बंद करें")
                     IconButton(onClick = close, modifier = Modifier.semantics { contentDescription = closeLabel }) {
@@ -1329,17 +1427,11 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
                     }
                 }
             }
-            section("School Education", Destination.CLASSES) {
+            section("Classes", Destination.CLASSES) {
                 (6..12).forEach { level -> item("Class $level") { openClass(level.toString()) } }
                 item("All class resources") { navigate(Destination.CLASSES) }
             }
-            section("Competitive Exams", Destination.COMPETITIVE) {
-                listOf("Teacher Recruitment", "Railways", "SSC", "State PCS", "UGC NET").forEach { name ->
-                    item(name) { openExam(name) }
-                }
-                item("All competitive exams") { navigate(Destination.COMPETITIVE) }
-            }
-            section("Study Material", Destination.STUDY) {
+            section("Study Materials", Destination.STUDY) {
                 item("PPT, PDF & study library") { navigate(Destination.STUDY) }
                 item("Digital Library") { navigate(Destination.BOOKS) }
                 item("Video classes") { navigate(Destination.VIDEOS) }
@@ -1348,22 +1440,53 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
                 item("Published tests & attempts") { navigate(Destination.TESTS) }
                 item("Competitive preparation") { navigate(Destination.COMPETITIVE) }
             }
+            section("Competitive Exams", Destination.COMPETITIVE) {
+                examDirectory.forEach { exam ->
+                    item(if (hindi) exam.hindi else exam.title) { openExam(exam.id) }
+                }
+                item("All competitive exams") { navigate(Destination.COMPETITIVE) }
+            }
             section("Current Affairs", Destination.CURRENT) {
                 item("In-app news archive") { navigate(Destination.CURRENT) }
                 listOf("daily" to "Daily", "weekly" to "Weekly", "monthly" to "Monthly",
                     "quarterly" to "Quarterly", "halfyearly" to "Half-yearly", "yearly" to "Yearly").forEach { (sectionKey, title) ->
                     item(title) { openNewsPeriod(sectionKey) }
                 }
+                listOf("gk" to "Static GK", "one" to "One Liner", "mcq" to "MCQ Practice",
+                    "exam" to "Exam-wise GK", "notes" to "Revision / PDF").forEach { (key, title) ->
+                    item(title) { openNewsPeriod(key) }
+                }
+            }
+            section("About", Destination.ABOUT) {
+                item("About KSOL") { openAbout("about") }
+                item("About Krishan Sir") { openAbout("educator") }
+                item("Vision & Mission") { openAbout("mission") }
+                item("Learning Facilities") { openAbout("facilities") }
+                item("Qualifications & Achievements") { openAbout("achievements") }
+                item("Academic Team") { openAbout("team") }
+            }
+            section("Support", Destination.SUPPORT) {
+                item("Contact & Student Doubts") { navigate(Destination.SUPPORT) }
+                item("Technical Help & FAQ") { openSupportPolicy("help") }
+                item("Exam & Result Support") { openSupportPolicy("examPolicy") }
+                item("Feedback & Suggestions") { openSupportPolicy("feedback") }
+                item("Complaint / Grievance") { openSupportPolicy("grievance") }
+                item("Accessibility Support") { openSupportPolicy("accessibility") }
             }
             section("My Account", Destination.PROFILE) {
-                item("Student Portal") { navigate(Destination.STUDENT) }
-                item("My Results & Scorecards") { navigate(Destination.RESULTS) }
+                if (signedIn) {
+                    item("My Dashboard") { openAccountPanel("overview") }
+                    item("My Profile") { openAccountPanel("account") }
+                    item("My Results & Scorecards") { navigate(Destination.RESULTS) }
+                    item("Account Settings") { navigate(Destination.SETTINGS) }
+                } else {
+                    item("Student Login") { openAccount(false) }
+                    if (canRegister) item("New Registration") { openAccount(true) }
+                }
             }
             section("Settings", Destination.SETTINGS) {
                 item("Notifications") { navigate(Destination.NOTIFICATIONS) }
                 item("Appearance & App Updates") { navigate(Destination.SETTINGS) }
-                item("About KSOL") { navigate(Destination.ABOUT) }
-                item("Help & Support") { navigate(Destination.SUPPORT) }
             }
             HorizontalDivider()
             Text("KSOL · Free Learning", modifier = Modifier.padding(KsolSpace.md),
@@ -1372,6 +1495,27 @@ private fun KsolNavigationDrawer(page: Destination, close: () -> Unit, navigate:
     }
 }
 
+
+@Composable
+private fun GuestEntryPanel(canRegister: Boolean, openAccount: (Boolean) -> Unit, continueAsGuest: () -> Unit) {
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.xs)) {
+            Text(ksolText("Explore as a guest", "अतिथि के रूप में पढ़ें"), style = MaterialTheme.typography.titleMedium)
+            Text(ksolText("Browse free learning resources without an account. Sign in when you need your own dashboard, saved progress or results.",
+                "बिना खाता बनाए निःशुल्क अध्ययन सामग्री देखें। व्यक्तिगत डैशबोर्ड, प्रगति या परिणाम के लिए लॉगिन करें।"),
+                style = MaterialTheme.typography.bodySmall)
+            Button(onClick = continueAsGuest, modifier = Modifier.fillMaxWidth()) {
+                Text(ksolText("Continue as guest", "अतिथि के रूप में जारी रखें"))
+            }
+            OutlinedButton(onClick = { openAccount(false) }, modifier = Modifier.fillMaxWidth()) {
+                Text(ksolText("Student login", "विद्यार्थी लॉगिन"))
+            }
+            if (canRegister) TextButton(onClick = { openAccount(true) }, modifier = Modifier.fillMaxWidth()) {
+                Text(ksolText("New learner registration", "नया विद्यार्थी पंजीकरण"))
+            }
+        }
+    }
+}
 
 @Composable
 private fun SignatureHome(

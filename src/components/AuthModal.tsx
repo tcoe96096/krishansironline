@@ -9,9 +9,9 @@ import {LegacyStudentGoogleVerification,legacyGoogleVerificationEnabled,legacyLi
 import {GoogleMark} from './GoogleMark';
 import {GoogleStudentRegistration,googleStudentEnabled,startStudentGoogle,clearStudentGoogleCallback,studentGoogleCallbackPending} from './GoogleStudentRegistration';
 
-type AuthModalProps = { isOpen: boolean; onClose: (outcome?: 'success' | 'cancel') => void };
+type AuthModalProps = { isOpen: boolean; entryMode?: 'login' | 'register'; onClose: (outcome?: 'success' | 'cancel') => void };
 
-export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
+export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, entryMode = 'login', onClose }) => {
   const { language } = useLanguage();
   const { user, profile, profileLoading, configured, isAdmin, adminLoading, loading, signInWithMobile, registerStudent, signOut } = useAuth();
   const [legacyCheck,setLegacyCheck]=useState(false);
@@ -38,6 +38,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const en = language === 'en';
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+    setMode(entryMode);
+    setRegistrationStep(1);
+    setError('');
+    setMessage('');
+  }, [isOpen, entryMode]);
 
   if (!isOpen) return null;
   const completingRegistration=googleStudentEnabled&&!!user&&!profile&&!isAdmin&&!legacyCheck&&!legacyLinkPending();

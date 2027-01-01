@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { CompetitiveExamPage, EXAM_CATALOG, DEFAULT_EXAM } from './components/CompetitiveExamPage';
 import { FloatingStudentLogin } from './components/FloatingStudentLogin';
 import { AuthModal } from './components/AuthModal';
+import { GuestEntry } from './components/GuestEntry';
 import {studentGoogleCallbackPending} from './components/GoogleStudentRegistration';
 import {legacyLinkPending,legacyGoogleVerificationRequired,hasVerifiedGoogle} from './components/LegacyStudentGoogleVerification';
 
@@ -383,7 +384,7 @@ const VALID_PAGES: PageId[] = [
 
 const MainApp: React.FC = () => {
   const { language, t } = useLanguage();
-  const { user, profile, profileLoading, isAdmin, adminLoading } = useAuth();
+  const { user, profile, profileLoading, isAdmin, adminLoading, loading: authLoading } = useAuth();
   const [homeSections, setHomeSections] = useState<Record<string, boolean>>({});
   const [publishedConfig, setPublishedConfig] = useState<WebsiteConfig | null>(null);
   const [publishedConfigReady,setPublishedConfigReady]=useState(false);
@@ -474,6 +475,8 @@ const MainApp: React.FC = () => {
   const [showPolity,setShowPolity]=useState(readPolitySection);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(()=>activePage==='studentDashboard'&&(studentGoogleCallbackPending()||legacyLinkPending()));
+  const [authEntryMode,setAuthEntryMode]=useState<'login'|'register'>('login');
+  const openGuestAccount=(mode:'login'|'register')=>{setAuthEntryMode(mode);setIsAuthOpen(true);};
   // Presentation-layer gate only; server-side authorization remains independent.
   const requiresStudentGoogleVerification=legacyGoogleVerificationRequired&&!!user&&!profileLoading&&!adminLoading&&!isAdmin&&profile?.user_id===user.id&&profile.approval_status==='approved'&&profile.account_status==='active'&&!profile.deleted_at&&!hasVerifiedGoogle(user);
   const [testLoginOutcome, setTestLoginOutcome] = useState<{ sequence: number; outcome: 'success' | 'cancel' }>({ sequence: 0, outcome: 'cancel' });
@@ -618,6 +621,7 @@ const MainApp: React.FC = () => {
         {/* ==================== PAGE 1: HOME ==================== */}
         {activePage === 'home' && !publishedCustomPage && (
           <div className="space-y-0">
+            {!authLoading&&!user&&<GuestEntry en={language==='en'} onOpenAccount={openGuestAccount}/>}
             {/* Independent photo and poster carousel */}
             <Hero onNavigate={navigateTo} config={publishedConfig} configReady={publishedConfigReady} />
 
@@ -908,6 +912,9 @@ const MainApp: React.FC = () => {
               {aboutPanel==='team'&&<div className="rounded-xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-bold text-sky-900">{language==='en'?'Academic Team':'शैक्षणिक टीम'}</h2><p className="mt-2 text-sm text-slate-700">{(language==='en'?publishedConfig?.header?.aboutTeamEn:publishedConfig?.header?.aboutTeamHi)||TEACHER_INFO.name+' · '+TEACHER_INFO.designation}</p><button type="button" onClick={()=>navigateTo('about','educator')} className="mt-3 rounded-lg bg-sky-900 px-3 py-2 text-xs font-bold text-white">{language==='en'?'View educator profile':'शिक्षक परिचय देखें'}</button></div>}
             </section>}
             {aboutPanel==='educator'&&<AboutTeacher />}
+            {aboutPanel==='achievements'&&<section className="ksol-page-content ksol-page-stack" lang={language}>
+              <ul className="grid gap-2 sm:grid-cols-2">{TEACHER_INFO.qualifications.map(qualification=><li key={qualification.id} className="rounded-lg border border-[#dfd2ef] bg-white p-3"><p className="font-bold text-[#4c117e]">{language==='en'?qualification.title:qualification.hi}</p><p className="mt-1 text-xs text-slate-600">{qualification.institution}</p></li>)}</ul>
+            </section>}
           </div>
         )}
         {activePage === 'contact' && (
@@ -1000,7 +1007,7 @@ const MainApp: React.FC = () => {
         onClose={() => setIsSearchOpen(false)}
         onNavigate={navigateTo}
       />
-      <AuthModal isOpen={isAuthOpen||requiresStudentGoogleVerification} onClose={(outcome = 'cancel') => { if(requiresStudentGoogleVerification&&outcome==='cancel')return;setIsAuthOpen(false); setTestLoginOutcome(previous => ({ sequence: previous.sequence + 1, outcome })); }} />
+      <AuthModal isOpen={isAuthOpen||requiresStudentGoogleVerification} entryMode={authEntryMode} onClose={(outcome = 'cancel') => { if(requiresStudentGoogleVerification&&outcome==='cancel')return;setIsAuthOpen(false);setAuthEntryMode('login'); setTestLoginOutcome(previous => ({ sequence: previous.sequence + 1, outcome })); }} />
     </div>
   );
 };

@@ -1,0 +1,17 @@
+# KSOL native navigation and Guest-first entry (development branch)
+
+## Behavior
+- Website Home and mobile Home expose a non-blocking guest option, login and registration. Guest browsing is not a Supabase account, has no form or contact data, and cannot grant a student role or access to private results. The website stores a tab-local dismissal flag only; mobile uses saved UI state. Existing auth and backend verification rules remain unchanged.
+- Registration CTA goes to the existing web registration entry and to the existing NativeLearnerRegistration dialog only when the registration factory is configured. This does not activate Google OAuth, bypass feature gates, change teacher access, or grant authorization.
+- Native drawer follows the website's public catalogue. Its competitive examination entries use exact IDs shared with the native examination directory, rather than text searches. All 11 current website exams are listed; a direct selection still requires a published catalogue record.
+- Current Affairs includes all website menu entries. Static GK, One Liner, MCQ Practice, Exam-wise GK and revision previews read a bundled bilingual snapshot of the site's public reviewed and fixed-date observance questions. No private or account information is in the snapshot. Use `node scripts/generate_mobile_gk_snapshot.mjs` to refresh it and `node scripts/generate_mobile_gk_snapshot.mjs --check` to validate it. Mobile practice responses remain in memory; automatic daily MCQs, synchronized bookmarks/progress, and native current-affairs PDF generation are pending. The PDF limitation is explicitly shown in the revision UI.
+- About and Support menu routes display corresponding bundled public information; facilities navigate to the corresponding existing native destination. Teacher access remains deliberately excluded from the student app (as documented in the multiplatform roadmap); do not bypass that restriction. The website qualifications page now displays its existing public qualifications rather than an empty panel.
+- The app's published posters, branding, existing result gates, identity verification, exam integrity, and file controls are unchanged.
+
+## Acceptance checks before any release
+1. Signed-out first launch: Home is immediately usable; guest choice dismisses the entry, public navigation works, no email/mobile form appears unless requested. Login and user-initiated register return correctly; registered users see account navigation.
+2. Check every website menu item in English and Hindi on small/large Android and iOS screens. Each class/exam/affairs/about/support selection opens the relevant native view. Verify all 11 live exam IDs and the 169 snapshot questions, correctness, filters and pagination. Verify public source links open only on explicit tap.
+3. Guest attempts to read private dashboard/results must still require verified sign-in; test Google callback, OTP reset and universal categories with an approved synthetic account only. Test persistence, cancellation and sign-out.
+4. Complete pending automatic question synchronization, revision PDF export, offline downloads/Google Drive authorized delivery and full class-detail parity. Verify iOS and Android actual devices and backend gates; don't activate the teacher pilot or deploy before approval.
+
+No production data, auth policy, workflow, signing, deployment or database configuration is modified by this change. The development commit is intentionally marked skip CI pending approval for native builds.
