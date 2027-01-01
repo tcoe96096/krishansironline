@@ -2,6 +2,32 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2358114",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "Government of India and ADB sign $200 million loan to improve road connectivity in Bihar",
+      "hi": "Government of India and ADB sign $200 million loan to improve road connectivity in Bihar"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358114",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358114"
+    }
+  },
+  {
     "id": "pib-2358103",
     "date": "2027-01-01",
     "category": "Appointments & Obituaries",
@@ -326,6 +352,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-656e75720024108930f698d7",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "President Murmu, VP, PM Modi extend greetings on occasion of New Year 2027",
+      "hi": "President Murmu, VP, PM Modi extend greetings on occasion of New Year 2027"
+    },
+    "summary": {
+      "en": "Official source excerpt: Radhakrishnan, and Prime Minister Narendra Modi have extended greetings and best wishes to all Indians living in the country and abroad on the occasion of…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-murmu-vp-pm-modi-extend-greetings-on-occasion-of-new-year-2027/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-murmu-vp-pm-modi-extend-greetings-on-occasion-of-new-year-2027/"
+    }
+  },
+  {
     "id": "air-en-4dac58dc3777864c3532fc41",
     "date": "2027-01-01",
     "category": "Sports",
@@ -479,6 +531,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/pm-modi-extends-new-year-2027-greetings-to-people/"
+    }
+  },
+  {
+    "id": "air-en-03f0fd78166ab9aa58048ddc",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "India and Pakistan exchange nuclear installations lists through diplomatic channels",
+      "hi": "India and Pakistan exchange nuclear installations lists through diplomatic channels"
+    },
+    "summary": {
+      "en": "Official source excerpt: India and Pakistan today exchanged the list of nuclear installations and facilities through diplomatic channels simultaneously in New Delhi and Islamabad.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-and-pakistan-exchange-nuclear-installations-lists-through-diplomatic-channels/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-and-pakistan-exchange-nuclear-installations-lists-through-diplomatic-channels/"
     }
   },
   {
@@ -921,6 +999,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64301"
+    }
+  },
+  {
+    "id": "pib-2358110",
+    "date": "2026-12-31",
+    "category": "National",
+    "title": {
+      "en": "भारत का सेवा क्षेत्र",
+      "hi": "भारत का सेवा क्षेत्र"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358110",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358110"
     }
   },
   {
