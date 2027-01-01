@@ -9,8 +9,21 @@ import io.ktor.http.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.*
 
-internal data class OwnStudentProfile(val name: String,val category: String,val classLevel: String?,
-    val school: String?,val board: String?,val exams: List<String>,val state: String?,val district: String?,val updatedAt: String? = null)
+internal data class OwnStudentProfile(
+    val name: String,
+    val category: String,
+    val classLevel: String?,
+    val school: String?,
+    val board: String?,
+    val exams: List<String>,
+    val state: String?,
+    val district: String?,
+    val updatedAt: String? = null,
+    val rollNo: String? = null,
+    val course: String? = null,
+    val institution: String? = null,
+    val learningInterest: String? = null
+)
 internal data class WhatsAppPreference(val optedIn: Boolean, val maskedMobile: String? = null, val contactKind: String? = null)
 internal enum class ProfileEditResult { Saved, Conflict, ActiveTest, Denied, Invalid, Unavailable }
 internal sealed interface ProfileResponse {
@@ -40,8 +53,21 @@ internal object StudentProfileContract {
             }
             else -> return null
         }
-        return OwnStudentProfile(name,category,level,field("school_name"),field("education_board"),
-            (listOfNotNull(field("target_exam",120))+extras).distinct(),field("state",80),field("district",80),field("updated_at",80))
+        return OwnStudentProfile(
+            name = name,
+            category = category,
+            classLevel = if (category == "school") level else null,
+            school = if (category == "school") field("school_name", 160) else null,
+            board = if (category == "school") field("education_board", 40) else null,
+            exams = if (category == "competitive") (listOfNotNull(field("target_exam", 120)) + extras).distinct() else emptyList(),
+            state = field("state", 80),
+            district = field("district", 80),
+            updatedAt = field("updated_at", 80),
+            rollNo = if (category == "school") field("roll_no", 40) else null,
+            course = if (category == "higher") field("course", 120) else null,
+            institution = if (category == "higher") field("institution_name", 160) else null,
+            learningInterest = if (category == "general") field("learning_interest", 160) else null
+        )
     }
 }
 internal class StudentProfileClient(private val config: MobileAuthConfig,engine: HttpClientEngine?,
@@ -61,7 +87,7 @@ internal class StudentProfileClient(private val config: MobileAuthConfig,engine:
             val response=client.get(config.projectUrl+"/rest/v1/student_profiles") {
                 header("apikey",config.publishableKey)
                 bearerAuth(session.accessToken)
-                parameter("select","user_id,student_name,learner_type,class_level,school_name,education_board,target_exam,additional_target_exams,state,district,updated_at,approval_status,account_status,deleted_at")
+                parameter("select","user_id,student_name,learner_type,class_level,roll_no,school_name,education_board,target_exam,additional_target_exams,course,institution_name,learning_interest,state,district,updated_at,approval_status,account_status,deleted_at")
                 parameter("user_id","eq."+session.userId)
                 parameter("limit",2)
             }

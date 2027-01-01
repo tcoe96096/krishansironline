@@ -76,10 +76,21 @@ internal fun StudentProfilePanel(controller: StudentSessionController?,
                                 Text(ksolText("Class: $level", "कक्षा: $level"))
                                 if(openClass != null) Button(onClick={openClass(level)},modifier=Modifier.fillMaxWidth()) { Text(ksolText("Open my class study materials","मेरी कक्षा की अध्ययन सामग्री खोलें")) }
                             }
-                            p.school?.let { Text(ksolText("School: $it", "विद्यालय: $it")) }
                             p.board?.let { Text(ksolText("Board: $it", "बोर्ड: $it")) }
+                            p.school?.let { Text(ksolText("School: $it", "विद्यालय: $it")) }
+                            p.rollNo?.let { Text(ksolText("Roll number: $it", "रोल नंबर: $it")) }
                         }
-                        if(p.category=="competitive" && p.exams.isNotEmpty()) Text(ksolText("Exams: ", "परीक्षाएँ: ")+p.exams.joinToString(", "))
+                        if(p.category=="competitive" && p.exams.isNotEmpty()) {
+                            Text(ksolText("Primary exam: ${p.exams.first()}", "मुख्य परीक्षा: ${p.exams.first()}"))
+                            if(p.exams.size > 1) Text(ksolText("Additional exams: ", "अन्य परीक्षाएँ: ")+p.exams.drop(1).joinToString(", "))
+                        }
+                        if(p.category=="higher") {
+                            p.course?.let { Text(ksolText("Course: $it", "पाठ्यक्रम: $it")) }
+                            p.institution?.let { Text(ksolText("College / University: $it", "कॉलेज / विश्वविद्यालय: $it")) }
+                        }
+                        if(p.category=="general") {
+                            p.learningInterest?.let { Text(ksolText("Learning interest: $it", "अध्ययन रुचि: $it")) }
+                        }
                         p.state?.let { Text(ksolText("State: $it", "राज्य: $it")) }
                         p.district?.let { Text(ksolText("District: $it", "जिला: $it")) }
                         OutlinedButton(onClick={editMode="region"},enabled=p.updatedAt!=null,modifier=Modifier.fillMaxWidth()) {

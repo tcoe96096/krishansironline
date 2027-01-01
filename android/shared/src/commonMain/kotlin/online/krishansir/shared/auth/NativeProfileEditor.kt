@@ -39,29 +39,54 @@ internal fun NativeProfileEditor(mode: String, profile: OwnStudentProfile, api: 
                 }
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                     if(mode=="region") {
+                        val stateDistricts = registrationDistricts[state].orEmpty()
+                        var districtMenu by remember { mutableStateOf(false) }
+                        var districtOther by remember(state) { mutableStateOf(district.isNotBlank() && district !in stateDistricts) }
                         Box {
                             OutlinedButton(onClick={menu=true},enabled=!busy,modifier=Modifier.fillMaxWidth()) {
                                 Text(state.ifBlank { ksolText("Select State / UT","राज्य / केंद्रशासित प्रदेश चुनें") })
                             }
-                            DropdownMenu(menu,{menu=false}) {
+                            DropdownMenu(menu,{menu=false},modifier=Modifier.heightIn(max=320.dp)) {
                                 (listOf("")+registrationStates).forEach { option ->
                                     DropdownMenuItem(text={Text(option.ifBlank { ksolText("Not specified","निर्दिष्ट नहीं") })},onClick={
-                                        if(state!=option) district=""
+                                        if(state!=option) { district=""; districtOther=false }
                                         state=option;menu=false
                                     })
                                 }
                             }
                         }
-                        OutlinedTextField(
-                            value = district,
-                            onValueChange = { district = it.take(80); if (status != ProfileEditResult.Saved) status = null },
-                            label = { Text(ksolText("District name","जिले का नाम")) },
-                            enabled = !busy && state.isNotEmpty(),
-                            isError = district.any { it.isDigit() || it.isISOControl() || it in "@/\\" },
-                            supportingText = { Text(ksolText("Letters only, without numbers or full address.", "केवल अक्षर लिखें, नंबर या पूरा पता नहीं।")) },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth()
-                        )
+                        Box {
+                            OutlinedButton(onClick={districtMenu=true},enabled=!busy&&state.isNotEmpty(),modifier=Modifier.fillMaxWidth()) {
+                                val shown = if (districtOther) ksolText("Other / not listed","अन्य / सूची में नहीं")
+                                else district.ifBlank { ksolText("Select district","जिला चुनें") }
+                                Text(shown)
+                            }
+                            DropdownMenu(districtMenu,{districtMenu=false},modifier=Modifier.heightIn(max=320.dp)) {
+                                (stateDistricts+listOf("__other")).forEach { option ->
+                                    DropdownMenuItem(
+                                        text={Text(if(option=="__other") ksolText("Other / not listed","अन्य / सूची में नहीं") else option)},
+                                        onClick={
+                                            if(status!=ProfileEditResult.Saved) status=null
+                                            if(option=="__other") { districtOther=true; district="" }
+                                            else { districtOther=false; district=option }
+                                            districtMenu=false
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                        if(districtOther) {
+                            OutlinedTextField(
+                                value = district,
+                                onValueChange = { district = it.take(80); if (status != ProfileEditResult.Saved) status = null },
+                                label = { Text(ksolText("District name","जिले का नाम")) },
+                                enabled = !busy && state.isNotEmpty(),
+                                isError = district.any { it.isDigit() || it.isISOControl() || it in "@/\\" },
+                                supportingText = { Text(ksolText("Letters only, without numbers or full address.", "केवल अक्षर लिखें, नंबर या पूरा पता नहीं।")) },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
                     } else {
                         if(loading) CircularProgressIndicator()
                         else if(targets==null) Text(ksolText("Active examination list unavailable. Reopen to retry.","सक्रिय परीक्षा सूची उपलब्ध नहीं है। फिर खोलें।"))

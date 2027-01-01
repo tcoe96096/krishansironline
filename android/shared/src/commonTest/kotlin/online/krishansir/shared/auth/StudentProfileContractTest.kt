@@ -14,6 +14,34 @@ class StudentProfileContractTest {
     private fun session() = VerifiedStudentSession(id, "token", TimeSource.Monotonic.markNow() + 1.hours)
     private fun row()=Json.parseToJsonElement("""{"user_id":"$id","student_name":"Fixture learner","learner_type":"school","class_level":"10","approval_status":"approved","account_status":"active","deleted_at":null}""").jsonObject
     @Test fun ownActiveProfile() { assertEquals("10",StudentProfileContract.parse(row(),id)?.classLevel) }
+    @Test fun allFourCategoryProfilesIsolateFields() {
+        val comp = StudentProfileContract.parse(
+            Json.parseToJsonElement("""{"user_id":"$id","student_name":"Aspirant","learner_type":"competitive","class_level":"10","school_name":"Legacy","target_exam":"HTET","additional_target_exams":["CTET"],"approval_status":"approved","account_status":"active","deleted_at":null}""").jsonObject,
+            id
+        )
+        assertNotNull(comp)
+        assertEquals("competitive", comp.category)
+        assertNull(comp.classLevel)
+        assertNull(comp.school)
+        assertEquals(listOf("HTET", "CTET"), comp.exams)
+
+        val higher = StudentProfileContract.parse(
+            Json.parseToJsonElement("""{"user_id":"$id","student_name":"Scholar","learner_type":"higher","course":"B.Ed.","institution_name":"MDU","approval_status":"approved","account_status":"active","deleted_at":null}""").jsonObject,
+            id
+        )
+        assertNotNull(higher)
+        assertEquals("B.Ed.", higher.course)
+        assertEquals("MDU", higher.institution)
+        assertNull(higher.classLevel)
+
+        val general = StudentProfileContract.parse(
+            Json.parseToJsonElement("""{"user_id":"$id","student_name":"Reader","learner_type":"general","learning_interest":"Indian Polity","approval_status":"approved","account_status":"active","deleted_at":null}""").jsonObject,
+            id
+        )
+        assertNotNull(general)
+        assertEquals("Indian Polity", general.learningInterest)
+        assertNull(general.classLevel)
+    }
     @Test fun rejectsForeignOrSuspendedProfile() {
         assertNull(StudentProfileContract.parse(row(),"22222222-2222-4222-8222-222222222222"))
         assertNull(StudentProfileContract.parse(JsonObject(row()+("account_status" to JsonPrimitive("suspended"))),id))

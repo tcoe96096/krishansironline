@@ -48,8 +48,8 @@ import online.krishansir.shared.auth.GoogleCodeExchangeClient
 import online.krishansir.shared.auth.GoogleLearnerRegistrationClient
 import online.krishansir.shared.auth.GooglePkceFlow
 import online.krishansir.shared.auth.NativeLearnerRegistration
-import online.krishansir.shared.auth.NativeStudentRegistrationClient
-import online.krishansir.shared.auth.NativeStudentRegistrationDialog
+import online.krishansir.shared.auth.OwnStudentProfile
+import online.krishansir.shared.auth.ProfileResponse
 import online.krishansir.shared.auth.StudentRefreshVault
 import online.krishansir.shared.auth.VaultStudentRefreshStore
 import online.krishansir.shared.auth.StudentSessionController
@@ -58,6 +58,7 @@ import online.krishansir.shared.auth.TeacherSessionController
 import online.krishansir.shared.auth.TeacherPortal
 import online.krishansir.shared.auth.TeacherWebsiteWorkspace
 import online.krishansir.shared.auth.GoogleBrowserHandoff
+import online.krishansir.shared.dashboard.StudentCategoryHeader
 import online.krishansir.shared.dashboard.StudentWorkspaceNavigation
 import online.krishansir.shared.dashboard.StudentWorkspaceQuickAccess
 import online.krishansir.shared.dashboard.StudentReadingDashboard
@@ -296,8 +297,8 @@ fun KsolApp(onExternalBack: ((Boolean) -> Unit)? = null, backRequest: Int = 0, r
                 googleExchange = exchange, refreshStore = studentVault?.let(::VaultStudentRefreshStore))
         }
     }
-    val pilotRegistrationFactory: (() -> NativeStudentRegistrationClient)? = remember(pilotConfig) {
-        pilotConfig?.let { config -> { NativeStudentRegistrationClient(config) } }
+    val pilotRegistrationFactory: (() -> GoogleLearnerRegistrationClient)? = remember(pilotConfig) {
+        pilotConfig?.let { config -> { GoogleLearnerRegistrationClient(config) } }
     }
     var pilotReady by remember(pilotStudent) { mutableStateOf(pilotStudent == null) }
     LaunchedEffect(pilotStudent) {
@@ -382,7 +383,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
     examFactory: ((VerifiedStudentSession)->ExamDraftClient)? = null,
     allowOfficialStart: Boolean = false, publicHome: PublicCatalogClient? = null, androidVersionCode: Int? = null, androidApkTransfer: AndroidApkTransfer? = null, androidUpdateForeground: Boolean = true,
     supportFactory: ((VerifiedStudentSession) -> StudentSupportClient)? = null, readingProgress: ReadingProgressService? = null, bookmarks: BookmarkService? = null, mistakes: MistakeNotebookService? = null, flashcards: FlashcardService? = null, activity: StudyActivityService? = null, lessonStorage: LessonStorage? = null, appearanceStore: AppAppearanceStore? = null, studyExportStore: StudyExportHistoryStore? = null,
-    registrationFactory: (() -> NativeStudentRegistrationClient)? = null) {
+    registrationFactory: (() -> GoogleLearnerRegistrationClient)? = null) {
     val exportHistory = remember(studyExportStore) { StudyExportHistory(studyExportStore) }
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
     val initialAppearance = remember(appearanceStore) {
@@ -950,7 +951,7 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                             Text(ksolText("Configured native services","कॉन्फ़िगर की गई ऐप सेवाएँ"),style=MaterialTheme.typography.titleSmall)
                                             NativeCapabilityLine(ksolText("Public learning catalogue","सार्वजनिक अध्ययन सामग्री"),catalog!=null&&studyPages!=null)
                                             NativeCapabilityLine(ksolText("Student sign-in","विद्यार्थी लॉगिन"),studentSession!=null)
-                                            NativeCapabilityLine(ksolText("Student registration (in-app)","ऐप में विद्यार्थी पंजीकरण"),registrationFactory!=null)
+                                            NativeCapabilityLine(ksolText("Universal learner registration","सार्वभौमिक विद्यार्थी पंजीकरण"),registrationFactory!=null)
                                             NativeCapabilityLine(ksolText("Password reset (Email OTP)","पासवर्ड रीसेट (ईमेल OTP)"),studentSession!=null)
                                             NativeCapabilityLine(ksolText("Native examination start","ऐप में परीक्षा प्रारंभ"),examFactory!=null&&allowOfficialStart)
                                             NativeCapabilityLine(ksolText("Result and scorecard access","परिणाम एवं स्कोरकार्ड"),resultsFactory!=null)
@@ -993,67 +994,45 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                     val studentState = studentSession?.state?.collectAsState()?.value
                                     val verifiedStudent = studentState == StudentSessionState.SignedIn
                                     if(!verifiedStudent) {
-                                        var registeringNative by remember { mutableStateOf(false) }
-                                        var registeringGoogle by remember { mutableStateOf(false) }
-                                        val canRegisterNative = studentSession != null && registrationFactory != null
+                                        var registeringUniversal by remember { mutableStateOf(false) }
+                                        val canRegisterUniversal = studentSession != null && registrationFactory != null
                                         LoginScreen(
                                             student = true,
                                             controller = studentSession,
                                             browser = studentBrowser,
                                             openSupport = { navigate(Destination.SUPPORT) },
-                                            onRegister = if (canRegisterNative) { { registeringNative = true } } else null
+                                            onRegister = if (canRegisterUniversal) { { registeringUniversal = true } } else null
                                         )
-                                        if (canRegisterNative) {
+                                        if (canRegisterUniversal) {
                                             OutlinedCard(Modifier.fillMaxWidth()) {
                                                 Column(Modifier.padding(KsolSpace.md), verticalArrangement = Arrangement.spacedBy(KsolSpace.xs)) {
-                                                    Text(ksolText("New student?", "नए विद्यार्थी?"), style = MaterialTheme.typography.titleMedium)
+                                                    Text(ksolText("New learner?", "नए शिक्षार्थी?"), style = MaterialTheme.typography.titleMedium)
                                                     Text(
                                                         ksolText(
-                                                            "Create your KSOL student account directly inside the app using your email or Indian mobile number.",
-                                                            "अपने ईमेल या भारतीय मोबाइल नंबर से सीधे ऐप में ही अपना KSOL विद्यार्थी खाता बनाएँ।"
+                                                            "Universal registration for School Students, Competitive & Teaching Exam Aspirants, College/University, and General Learners.",
+                                                            "स्कूली विद्यार्थी, प्रतियोगी एवं शिक्षण परीक्षा (HTET/CTET), कॉलेज/विश्वविद्यालय और सामान्य शिक्षार्थियों के लिए सार्वभौमिक पंजीकरण।"
                                                         ),
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
                                                     OutlinedButton(
                                                         enabled = studentState != StudentSessionState.Busy,
-                                                        onClick = { registeringNative = true },
+                                                        onClick = { registeringUniversal = true },
                                                         modifier = Modifier.fillMaxWidth()
                                                     ) {
-                                                        Text(ksolText("Register as a student", "विद्यार्थी पंजीकरण"))
-                                                    }
-                                                    if (studentBrowser != null) {
-                                                        TextButton(
-                                                            enabled = studentState != StudentSessionState.Busy,
-                                                            onClick = { registeringGoogle = true },
-                                                            modifier = Modifier.fillMaxWidth()
-                                                        ) {
-                                                            Text(ksolText("Register with Google", "Google से पंजीकरण करें"))
-                                                        }
+                                                        Text(ksolText("Register as a learner", "नया विद्यार्थी पंजीकरण"))
                                                     }
                                                 }
                                             }
-                                            if (registeringNative) {
+                                            if (registeringUniversal) {
                                                 val registrationClient = remember(registrationFactory) { registrationFactory() }
                                                 DisposableEffect(registrationClient) { onDispose { registrationClient.close() } }
-                                                NativeStudentRegistrationDialog(
+                                                NativeLearnerRegistration(
                                                     client = registrationClient,
-                                                    close = { registeringNative = false },
-                                                    onSwitchToLogin = { registeringNative = false },
-                                                    onStartGoogleRegistration = if (studentBrowser != null) {
-                                                        {
-                                                            registeringNative = false
-                                                            registeringGoogle = true
-                                                        }
-                                                    } else null
+                                                    browser = studentBrowser,
+                                                    close = { registeringUniversal = false },
+                                                    onSwitchToLogin = { registeringUniversal = false }
                                                 )
-                                            }
-                                            if (registeringGoogle && studentBrowser != null) {
-                                                val registration = remember { createStudentPilotConfig()?.let { GoogleLearnerRegistrationClient(it) } }
-                                                if (registration != null) {
-                                                    DisposableEffect(registration) { onDispose { registration.close() } }
-                                                    NativeLearnerRegistration(registration, studentBrowser) { registeringGoogle = false }
-                                                } else Text(ksolText("Registration unavailable", "पंजीकरण उपलब्ध नहीं है"))
                                             }
                                         } else {
                                             RegistrationEntry(true)
@@ -1063,6 +1042,23 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                             Text(ksolText("Browse public study material","सार्वजनिक अध्ययन सामग्री देखें"))
                                         }
                                     } else {
+                                        var activeProfile by remember(studentSession) { mutableStateOf<OwnStudentProfile?>(null) }
+                                        LaunchedEffect(studentSession, profileFactory, studentPanel) {
+                                            val current = studentSession?.verifiedSession()
+                                            if (current == null || profileFactory == null) {
+                                                activeProfile = null
+                                                return@LaunchedEffect
+                                            }
+                                            val api = profileFactory(current)
+                                            try {
+                                                val response = api.load()
+                                                if (studentSession.verifiedSession()?.userId == current.userId && response is ProfileResponse.Verified) {
+                                                    activeProfile = response.profile
+                                                }
+                                            } finally {
+                                                api.close()
+                                            }
+                                        }
                                         StudentWorkspaceNavigation(studentPanel){studentPanel=it}
                                         when(studentPanel) {
                                             "learning" -> StudentReadingDashboard(catalog,studyPages)
@@ -1082,16 +1078,64 @@ internal fun KsolContent(onExternalBack: ((Boolean) -> Unit)?, backRequest: Int,
                                                 LoginScreen(student=true,controller=studentSession,browser=studentBrowser,openSupport={navigate(Destination.SUPPORT)})
                                             }
                                             else -> {
+                                                val p = activeProfile
+                                                if (p != null) {
+                                                    val primaryLabel = when (p.category) {
+                                                        "school" -> ksolText("Class ${p.classLevel ?: ""}", "कक्षा ${p.classLevel ?: ""}")
+                                                        "competitive" -> ksolText("My exams", "मेरी परीक्षाएँ")
+                                                        "higher" -> ksolText("Study", "अध्ययन")
+                                                        else -> ksolText("Library", "पुस्तकालय")
+                                                    }
+                                                    StudentCategoryHeader(
+                                                        name = p.name,
+                                                        category = p.category,
+                                                        classLevel = p.classLevel,
+                                                        exams = p.exams,
+                                                        course = p.course,
+                                                        learningInterest = p.learningInterest,
+                                                        primaryActionLabel = primaryLabel,
+                                                        onPrimaryAction = {
+                                                            when (p.category) {
+                                                                "school" -> {
+                                                                    navigate(Destination.STUDY)
+                                                                    p.classLevel?.let { studyClass = it }
+                                                                }
+                                                                "competitive" -> {
+                                                                    focusedTestId = null
+                                                                    testFilter = p.exams.firstOrNull()?.lowercase()?.replace(Regex("[^a-z0-9]+"), "-")?.trim('-') ?: "competitive"
+                                                                    navigate(Destination.TESTS)
+                                                                }
+                                                                "higher" -> { navigate(Destination.STUDY); studyClass = "All" }
+                                                                else -> navigate(Destination.BOOKS)
+                                                            }
+                                                        }
+                                                    )
+                                                }
                                                 StudentWorkspaceQuickAccess(
-                                                    openStudy={navigate(Destination.STUDY)},
-                                                    openTests={focusedTestId=null;testFilter="all";navigate(Destination.TESTS)},
-                                                    openGk={navigate(Destination.CURRENT)},
-                                                    openResults={navigate(Destination.RESULTS)},
-                                                    openNotifications={navigate(Destination.NOTIFICATIONS)},
-                                                    openSettings={navigate(Destination.SETTINGS)},
-                                                    openVideos={navigate(Destination.VIDEOS)},
-                                                    openBooks={navigate(Destination.BOOKS)},
-                                                    openCompetitive={navigate(Destination.COMPETITIVE)}
+                                                    openStudy = {
+                                                        navigate(Destination.STUDY)
+                                                        studyClass = if (p?.category == "school" && p.classLevel != null) p.classLevel else "All"
+                                                    },
+                                                    openTests = {
+                                                        focusedTestId = null
+                                                        testFilter = when {
+                                                            p?.category == "school" && p.classLevel != null -> "class-${p.classLevel}"
+                                                            p?.category == "competitive" -> p.exams.firstOrNull()?.lowercase()?.replace(Regex("[^a-z0-9]+"), "-")?.trim('-') ?: "competitive"
+                                                            else -> "all"
+                                                        }
+                                                        navigate(Destination.TESTS)
+                                                    },
+                                                    openGk = { navigate(Destination.CURRENT) },
+                                                    openResults = { navigate(Destination.RESULTS) },
+                                                    openNotifications = { navigate(Destination.NOTIFICATIONS) },
+                                                    openSettings = { navigate(Destination.SETTINGS) },
+                                                    openVideos = { navigate(Destination.VIDEOS) },
+                                                    openBooks = { navigate(Destination.BOOKS) },
+                                                    openCompetitive = {
+                                                        competitiveQuery = p?.exams?.firstOrNull().orEmpty()
+                                                        navigate(Destination.COMPETITIVE)
+                                                    },
+                                                    learnerCategory = p?.category
                                                 )
                                                 DailyStudyActivity(activity,catalog,studyPages,{navigate(Destination.STUDY)},{focusedTestId=null;testFilter="all";navigate(Destination.TESTS)})
                                             }

@@ -612,3 +612,20 @@ internal fun NativeEmailRecoveryForm(
         }
     }
 }
+
+@Composable
+internal fun PasswordRequirementsSummary(password: String, confirmation: String) {
+    val rules = listOf(
+        StudentPasswordPolicy.hasMinLength(password) to ksolText("8+ characters", "8+ अक्षर"),
+        (StudentPasswordPolicy.hasLetter(password) && StudentPasswordPolicy.hasDigit(password)) to ksolText("Letter & digit", "अक्षर और अंक"),
+        StudentPasswordPolicy.withinByteLimit(password) to ksolText("Max 72 bytes", "अधिकतम 72 बाइट"),
+        (confirmation.isNotEmpty() && password == confirmation) to ksolText("Matches confirmation", "दोनों पासवर्ड समान")
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        rules.forEach { (ok, label) ->
+            val mark = if (ok) "✓" else "○"
+            val color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+            Text("$mark $label", style = MaterialTheme.typography.labelSmall, color = color)
+        }
+    }
+}

@@ -105,13 +105,33 @@ def main():
     screenshot("04c-native-forgot-password")
     tap(recovery, "Close")
     login = expect("Email or mobile number")
-    # Verify Create account opens native 3-step registration dialog
+    # Verify Create account opens Universal Registration (NOT school-only legacy form)
     tap(login, "Create account")
-    reg = expect("Create student account")
-    assert find(reg, "Student full name *") is not None, "Native registration name field missing"
-    assert find(reg, "Continue") is not None, "Native registration Continue button missing"
-    screenshot("04d-native-student-registration")
-    tap(reg, "Close")
+    reg = expect("Create Your Account")
+    assert find(reg, "Full name *") is not None, "Universal full name field missing"
+    assert find(reg, "School Student") is not None, "School Student category missing"
+    assert find(reg, "Competitive Exams") is not None, "Competitive Exams category missing"
+    assert find(reg, "College / University") is not None, "College / University category missing"
+    assert find(reg, "General Learner") is not None, "General Learner category missing"
+    screenshot("04d-universal-registration-school")
+    # Switch to Competitive Exams (includes teaching exams HTET/CTET) — must NOT show school fields
+    tap(reg, "Competitive Exams")
+    comp = expect("Target examinations *")
+    assert find(comp, "HTET") is not None, "Teaching exam HTET missing in competitive category"
+    assert find(comp, "CTET") is not None, "Teaching exam CTET missing in competitive category"
+    assert find(comp, "School (optional)") is None, "School field leaked into Competitive Exams category"
+    assert find(comp, "Roll number (optional)") is None, "Roll number leaked into Competitive Exams category"
+    screenshot("04e-universal-registration-competitive")
+    # Switch to College / University — must show Course * and NO school fields
+    tap(comp, "College / University")
+    higher = expect("Course *")
+    assert find(higher, "School (optional)") is None, "School field leaked into College / University category"
+    screenshot("04f-universal-registration-higher")
+    # Switch to General Learner — must show Learning interest (optional) and NO school fields
+    tap(higher, "General Learner")
+    general = expect("Learning interest (optional)")
+    assert find(general, "School (optional)") is None, "School field leaked into General Learner category"
+    tap(general, "Close")
     expect("Email or mobile number")
     shell("input", "keyevent", "KEYCODE_BACK")
     expect("Student portal")
