@@ -2,6 +2,58 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2358472",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "Vice-President launches ‘Arogya Vasundhara’ in Jabalpur, calls for strengthening women’s healthcare and early cancer detection.",
+      "hi": "Vice-President launches ‘Arogya Vasundhara’ in Jabalpur, calls for strengthening women’s healthcare and early cancer detection."
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358472",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358472"
+    }
+  },
+  {
+    "id": "pib-2358469",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "BIS Introduces First Indian Standard for School Shoes, Sets Quality and Safety Benchmarks for Children’s Footwear",
+      "hi": "BIS Introduces First Indian Standard for School Shoes, Sets Quality and Safety Benchmarks for Children’s Footwear"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358469",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358469"
+    }
+  },
+  {
     "id": "pib-2358458",
     "date": "2027-01-02",
     "category": "National",
@@ -460,6 +512,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "gallery-be5658082f925c8fa8ac4dab",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "The Minister of State for Micro, Small and Medium Enterprises and Labour & Employment, Sushri Shobha Karandlaje attends the 21st Tranche of the National Rozgar Mela at National Media Centre, in New Delhi on January 02, 2027.",
+      "hi": "The Minister of State for Micro, Small and Medium Enterprises and Labour & Employment, Sushri Shobha Karandlaje attends the 21st Tranche of the National Rozgar Mela at National Media Centre, in New Delhi on January 02, 2027."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224205.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224205.JPG"
+    }
+  },
+  {
     "id": "gallery-88e18933c7b64d0ebe8931ac",
     "date": "2027-01-02",
     "category": "National",
@@ -483,6 +561,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224203.JPG",
     "sourceLinks": {
       "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224203.JPG"
+    }
+  },
+  {
+    "id": "gallery-7021fb329c659d7f521d0840",
+    "date": "2027-01-02",
+    "category": "Sports",
+    "title": {
+      "en": "The Union Minister of Labour & Employment and Youth Affairs & Sports, Dr. Mansukh Mandaviya attends the 21st Tranche of the National Rozgar Mela at National Media Centre, in New Delhi on January 02, 2027.",
+      "hi": "The Union Minister of Labour & Employment and Youth Affairs & Sports, Dr. Mansukh Mandaviya attends the 21st Tranche of the National Rozgar Mela at National Media Centre, in New Delhi on January 02, 2027."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224204.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224204.JPG"
     }
   },
   {
@@ -694,6 +798,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     }
   },
   {
+    "id": "air-en-7f2da15ed03dae89841ef50e",
+    "date": "2027-01-02",
+    "category": "Education & Science",
+    "title": {
+      "en": "Union Minister Ashwini Vaishnaw says technology can help identify unusual online behaviour and prevent cyber fraud",
+      "hi": "Union Minister Ashwini Vaishnaw says technology can help identify unusual online behaviour and prevent cyber fraud"
+    },
+    "summary": {
+      "en": "Official source excerpt: Electronics and IT Minister Ashwini Vaishnaw has said that technology can help identify unusual online behaviour and prevent cyber fraud.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/union-minister-ashwini-vaishnaw-says-technology-can-help-identify-unusual-online-behaviour-and-prevent-cyber-fraud/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/union-minister-ashwini-vaishnaw-says-technology-can-help-identify-unusual-online-behaviour-and-prevent-cyber-fraud/"
+    }
+  },
+  {
     "id": "air-en-7556c912b17cfde95151d803",
     "date": "2027-01-02",
     "category": "National",
@@ -717,6 +847,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/us-israel-launch-renewed-strikes-at-multiple-cities-across-iran-including-tehran-today/"
+    }
+  },
+  {
+    "id": "air-en-6d919c7958b739706a52fe40",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "One Indian killed, 2 injured as air defence interception debris falls on Dubai building",
+      "hi": "One Indian killed, 2 injured as air defence interception debris falls on Dubai building"
+    },
+    "summary": {
+      "en": "Official source excerpt: An Indian national was killed and two others were injured after debris from an air defence interception fell on a building in Dubai’s Nad Al…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/one-indian-killed-2-injured-as-air-defence-interception-debris-falls-on-dubai-building/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/one-indian-killed-2-injured-as-air-defence-interception-debris-falls-on-dubai-building/"
     }
   },
   {
