@@ -2,6 +2,136 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2358443",
+    "date": "2027-01-02",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "वीडियो कॉन्फ्रेंसिंग के जरिए 21वें रोजगार मेले में नियुक्ति पत्र वितरण के दौरान प्रधानमंत्री के संबोधन का मूल पाठ",
+      "hi": "वीडियो कॉन्फ्रेंसिंग के जरिए 21वें रोजगार मेले में नियुक्ति पत्र वितरण के दौरान प्रधानमंत्री के संबोधन का मूल पाठ"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358443",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358443"
+    }
+  },
+  {
+    "id": "pib-2358442",
+    "date": "2027-01-02",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "Text of PM's speech during distribution of appointment letters under 21st Rozgar Mela via video conferencing",
+      "hi": "Text of PM's speech during distribution of appointment letters under 21st Rozgar Mela via video conferencing"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358442",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358442"
+    }
+  },
+  {
+    "id": "pib-2358438",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister expresses deep concern over recent developments in West Asia; urges restraint, dialogue and diplomacy",
+      "hi": "Prime Minister expresses deep concern over recent developments in West Asia; urges restraint, dialogue and diplomacy"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358438",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358438"
+    }
+  },
+  {
+    "id": "pib-2358435",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "DRDO Celebrates its 69th Foundation Day",
+      "hi": "DRDO Celebrates its 69th Foundation Day"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358435",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358435"
+    }
+  },
+  {
+    "id": "pib-2358425",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "India’s Expanding Financial Inclusion Landscape",
+      "hi": "India’s Expanding Financial Inclusion Landscape"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358425",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358425"
+    }
+  },
+  {
     "id": "pib-2358422",
     "date": "2027-01-02",
     "category": "National",
@@ -256,7 +386,7 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
       "hi": "Vice Prez, PM Modi pay tribute to social reformer Mannathu Padmanabhan on his birth anniversary today"
     },
     "summary": {
-      "en": "Read the original official release for details.",
+      "en": "Official source excerpt: Vice President CP Radhakrishnan paid tribute to social reformer Mannathu Padmanabhan on his birth anniversary today.",
       "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
     },
     "relevance": {
@@ -297,6 +427,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/iran-claims-it-destroyed-israels-defence-ministry/"
+    }
+  },
+  {
+    "id": "air-en-d8398d3cd3e63e3b8391f1c5",
+    "date": "2027-01-02",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "PM Modi distributes over 71,000 appointment letters to newly appointed youth under 21st Rozgar Mela",
+      "hi": "PM Modi distributes over 71,000 appointment letters to newly appointed youth under 21st Rozgar Mela"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra today distributed more than 71 thousand appointment letters to newly appointed youth in various Government Departments and Organisations under the 21st Rozgar…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-to-distribute-over-71000-appointment-letters-today-to-newly-appointed-youth-in-various-govt-depts-organisations/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-to-distribute-over-71000-appointment-letters-today-to-newly-appointed-youth-in-various-govt-depts-organisations/"
     }
   },
   {
@@ -479,6 +635,32 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     ],
     "sourceLinks": {
       "en": "https://newsonair.gov.in/air-india-issues-travel-advisory-amid-fresh-west-asia-tensions/"
+    }
+  },
+  {
+    "id": "pib-2358453",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "वर्षांत समीक्षा: पेयजल और स्वच्छता विभाग, जल शक्ति मंत्रालय",
+      "hi": "वर्षांत समीक्षा: पेयजल और स्वच्छता विभाग, जल शक्ति मंत्रालय"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358453",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358453"
     }
   },
   {
