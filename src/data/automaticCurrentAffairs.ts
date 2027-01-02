@@ -2,6 +2,84 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2358458",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने पश्चिम एशिया में हाल के घटनाक्रमों पर गहरी चिंता व्‍यक्‍त की; संयम, संवाद और कूटनीति का मार्ग अपनाने का आग्रह किया",
+      "hi": "प्रधानमंत्री ने पश्चिम एशिया में हाल के घटनाक्रमों पर गहरी चिंता व्‍यक्‍त की; संयम, संवाद और कूटनीति का मार्ग अपनाने का आग्रह किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358458",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358458"
+    }
+  },
+  {
+    "id": "pib-2358457",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "सुरक्षित डिजिटल इकोसिस्टम के लिए संसाधन जुटाने के लिए ऑनलाइन सुरक्षा कोष का प्रस्ताव: श्री अश्विनी वैष्णव",
+      "hi": "सुरक्षित डिजिटल इकोसिस्टम के लिए संसाधन जुटाने के लिए ऑनलाइन सुरक्षा कोष का प्रस्ताव: श्री अश्विनी वैष्णव"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358457",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358457"
+    }
+  },
+  {
+    "id": "pib-2358454",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "डिजिटल जीवन हमारी दिनचर्या का अभिन्न हिस्सा बन चुका है, जिससे ऑनलाइन नुकसान और जोखिमों की आशंका बढ़ गई है: श्री अश्विनी वैष्णव",
+      "hi": "डिजिटल जीवन हमारी दिनचर्या का अभिन्न हिस्सा बन चुका है, जिससे ऑनलाइन नुकसान और जोखिमों की आशंका बढ़ गई है: श्री अश्विनी वैष्णव"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358454",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358454"
+    }
+  },
+  {
     "id": "pib-2358443",
     "date": "2027-01-02",
     "category": "Appointments & Obituaries",
@@ -379,6 +457,84 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceLinks": {
       "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358392",
       "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358409"
+    }
+  },
+  {
+    "id": "gallery-88e18933c7b64d0ebe8931ac",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "PM addresses at the 21st Rozgar Mela via video conferencing on January 02, 2027.",
+      "hi": "PM addresses at the 21st Rozgar Mela via video conferencing on January 02, 2027."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224203.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224203.JPG"
+    }
+  },
+  {
+    "id": "gallery-3feb5d556b257fef968854f5",
+    "date": "2027-01-02",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "PM distributes appointment letters under 21st Rozgar Mela via video conferencing on January 02, 2027.",
+      "hi": "PM distributes appointment letters under 21st Rozgar Mela via video conferencing on January 02, 2027."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224199.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224199.JPG"
+    }
+  },
+  {
+    "id": "air-en-f6a52e6fa41d545fdd952808",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "PM Modi expresses deep concern over recent developments in West Asia; urges restraint, dialogue & diplomacy",
+      "hi": "PM Modi expresses deep concern over recent developments in West Asia; urges restraint, dialogue & diplomacy"
+    },
+    "summary": {
+      "en": "Official source excerpt: Prime Minister Narendra Modi has expressed deep concern over the recent developments in West Asia.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-expresses-deep-concern-over-recent-developments-in-west-asia-urges-restraint-dialogue-diplomacy/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-expresses-deep-concern-over-recent-developments-in-west-asia-urges-restraint-dialogue-diplomacy/"
     }
   },
   {
