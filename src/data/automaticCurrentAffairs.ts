@@ -2,6 +2,84 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2358477",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "Vice-President inaugurates ‘Nari Shakti Varsh 2027’ and State-wide Drug De-Addiction Campaign in Madhya Pradesh",
+      "hi": "Vice-President inaugurates ‘Nari Shakti Varsh 2027’ and State-wide Drug De-Addiction Campaign in Madhya Pradesh"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358477",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358477"
+    }
+  },
+  {
+    "id": "pib-2358474",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "असामान्य ऑनलाइन गतिविधियों की पहचान करने और साइबर धोखाधड़ी रोकने में तकनीक सहायक हो सकती है: श्री अश्विनी वैष्णव",
+      "hi": "असामान्य ऑनलाइन गतिविधियों की पहचान करने और साइबर धोखाधड़ी रोकने में तकनीक सहायक हो सकती है: श्री अश्विनी वैष्णव"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358474",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358474"
+    }
+  },
+  {
+    "id": "pib-2358473",
+    "date": "2027-01-02",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "Prime Minister distributes over 71,000 appointment letters to newly appointed youth at 21st Rozgar Mela",
+      "hi": "Prime Minister distributes over 71,000 appointment letters to newly appointed youth at 21st Rozgar Mela"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358473",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358473"
+    }
+  },
+  {
     "id": "pib-2358472",
     "date": "2027-01-02",
     "category": "National",
@@ -613,6 +691,58 @@ export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('e
     "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224199.JPG",
     "sourceLinks": {
       "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224199.JPG"
+    }
+  },
+  {
+    "id": "gallery-2901691bc35d99eb6c754fe5",
+    "date": "2027-01-02",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "The Minister of State for Micro, Small and Medium Enterprises and Labour & Employment, Sushri Shobha Karandlaje distributes appointment letters to the candidates under the 21st Tranche of the National Rozgar Mela at National Media Centre, in New Delhi on January 02, 2027.",
+      "hi": "The Minister of State for Micro, Small and Medium Enterprises and Labour & Employment, Sushri Shobha Karandlaje distributes appointment letters to the candidates under the 21st Tranche of the National Rozgar Mela at National Media Centre, in New Delhi on January 02, 2027."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224208.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224208.JPG"
+    }
+  },
+  {
+    "id": "gallery-07b6a313b283600e878de48c",
+    "date": "2027-01-02",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "The Union Minister of Labour & Employment and Youth Affairs & Sports, Dr. Mansukh Mandaviya distributes appointment letters to the candidates under the 21st Tranche of the National Rozgar Mela at National Media Centre, in New Delhi on January 02, 2027.",
+      "hi": "The Union Minister of Labour & Employment and Youth Affairs & Sports, Dr. Mansukh Mandaviya distributes appointment letters to the candidates under the 21st Tranche of the National Rozgar Mela at National Media Centre, in New Delhi on January 02, 2027."
+    },
+    "languages": [
+      "en"
+    ],
+    "automatic": true,
+    "summary": {
+      "en": "Official photograph from PIB.",
+      "hi": "PIB का आधिकारिक चित्र।"
+    },
+    "relevance": {
+      "en": "Dated official photo report.",
+      "hi": "दिनांक सहित आधिकारिक फोटो समाचार।"
+    },
+    "source": "PIB — official photo gallery",
+    "sourceUrl": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224207.JPG",
+    "sourceLinks": {
+      "en": "https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2027/Jan/T20270102224207.JPG"
     }
   },
   {
