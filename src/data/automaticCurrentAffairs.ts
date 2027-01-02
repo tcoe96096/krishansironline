@@ -2,6 +2,578 @@ import type { DailyAffair } from './dailyCurrentAffairs';
 
 export const AUTOMATIC_AFFAIRS: (DailyAffair & { automatic: true; languages: ('en' | 'hi')[]; sourceLinks: { en?: string; hi?: string } })[] = [
   {
+    "id": "pib-2358422",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "राष्ट्रीय शक्ति का नया आधार",
+      "hi": "राष्ट्रीय शक्ति का नया आधार"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358422",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358422"
+    }
+  },
+  {
+    "id": "pib-2358421",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "The New Currency of National Power",
+      "hi": "The New Currency of National Power"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358421",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358421"
+    }
+  },
+  {
+    "id": "pib-2358420",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "“Digital life is Practically Embedded in our day-to-day living Heightening the risk of Online Harms”: Shri Ashwini Vaishnaw",
+      "hi": "“Digital life is Practically Embedded in our day-to-day living Heightening the risk of Online Harms”: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358420",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358420"
+    }
+  },
+  {
+    "id": "pib-2358419",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "Online Safety Fund Proposed to Mobilise Resources for a Safer Digital Ecosystem: Shri Ashwini Vaishnaw",
+      "hi": "Online Safety Fund Proposed to Mobilise Resources for a Safer Digital Ecosystem: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358419",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358419"
+    }
+  },
+  {
+    "id": "pib-2358418",
+    "date": "2027-01-02",
+    "category": "Education & Science",
+    "title": {
+      "en": "Technology Can Help Identify Unusual Online Behaviour and Prevent Cyber Fraud: Shri Ashwini Vaishnaw",
+      "hi": "Technology Can Help Identify Unusual Online Behaviour and Prevent Cyber Fraud: Shri Ashwini Vaishnaw"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358418",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358418"
+    }
+  },
+  {
+    "id": "pib-2358415",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "विश्व गिरमिटिया गेम्स 2027",
+      "hi": "विश्व गिरमिटिया गेम्स 2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358415",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358415"
+    }
+  },
+  {
+    "id": "pib-2358410",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "World Girmitiya Games 2027",
+      "hi": "World Girmitiya Games 2027"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358410",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358410"
+    }
+  },
+  {
+    "id": "pib-2358409",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "प्रधानमंत्री ने मन्नथु पद्मनाभन जी की जयंती पर उनका स्मरण किया",
+      "hi": "प्रधानमंत्री ने मन्नथु पद्मनाभन जी की जयंती पर उनका स्मरण किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358409",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358409"
+    }
+  },
+  {
+    "id": "pib-2358392",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "Prime Minister remembers Mannathu Padmanabhan Ji on his birth anniversary",
+      "hi": "Prime Minister remembers Mannathu Padmanabhan Ji on his birth anniversary"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358392",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358392"
+    }
+  },
+  {
+    "id": "air-en-e395892ba8793c86778e14db",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "Vice Prez, PM Modi pay tribute to social reformer Mannathu Padmanabhan on his birth anniversary today",
+      "hi": "Vice Prez, PM Modi pay tribute to social reformer Mannathu Padmanabhan on his birth anniversary today"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/pm-modi-pays-tribute-to-social-reformer-mannathu-padmanabhan-on-his-birth-anniversary-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/pm-modi-pays-tribute-to-social-reformer-mannathu-padmanabhan-on-his-birth-anniversary-today/"
+    }
+  },
+  {
+    "id": "air-en-da61f7233c0f28359ebff213",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "Iran claims it destroyed Israel’s Defence Ministry",
+      "hi": "Iran claims it destroyed Israel’s Defence Ministry"
+    },
+    "summary": {
+      "en": "Official source excerpt: Iran’s Islamic Revolutionary Guard Corps, or IRGC, struck back after the latest US-Israeli strikes, claiming to have destroyed Israel’s Defence Ministry.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/iran-claims-it-destroyed-israels-defence-ministry/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/iran-claims-it-destroyed-israels-defence-ministry/"
+    }
+  },
+  {
+    "id": "air-en-cb47950d2d6f1d96ea84cbbb",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "Centre approves financial assistance of Rs 7,611 crore for drought-affected farmers in Maharashtra",
+      "hi": "Centre approves financial assistance of Rs 7,611 crore for drought-affected farmers in Maharashtra"
+    },
+    "summary": {
+      "en": "Official source excerpt: The Central Government has approved financial assistance of 7,611 crore rupees for drought-affected farmers in Maharashtra.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/centre-approves-financial-assistance-of-rs-7611-crore-for-drought-affected-farmers-in-maharashtra/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/centre-approves-financial-assistance-of-rs-7611-crore-for-drought-affected-farmers-in-maharashtra/"
+    }
+  },
+  {
+    "id": "air-en-b546b51fc9509da7baec96cb",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "President Droupadi Murmu to lay foundation stones for several development projects today in Odisha’s Mayurbhanj",
+      "hi": "President Droupadi Murmu to lay foundation stones for several development projects today in Odisha’s Mayurbhanj"
+    },
+    "summary": {
+      "en": "Official source excerpt: President Droupadi Murmu will undertake a series of engagements in her hometown, Rairangpur, in Mayurbhanj district today, on the final day of her Odisha visit.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/president-droupadi-murmu-to-lay-foundation-stones-for-several-development-projects-today-in-odishas-mayurbhanj/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/president-droupadi-murmu-to-lay-foundation-stones-for-several-development-projects-today-in-odishas-mayurbhanj/"
+    }
+  },
+  {
+    "id": "air-en-a7ce01129344dd08d35da824",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "World Girmitiya Games will be held in Kolkata from January 3",
+      "hi": "World Girmitiya Games will be held in Kolkata from January 3"
+    },
+    "summary": {
+      "en": "Official source excerpt: The inaugural edition of the World Girmitiya Games will be held in Kolkata from 3rd to 5th of January.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/world-girmitiya-games-will-be-held-in-kolkata-from-january-3/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/world-girmitiya-games-will-be-held-in-kolkata-from-january-3/"
+    }
+  },
+  {
+    "id": "air-en-7556c912b17cfde95151d803",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "US & Israel launch major military offensive against Iran, marking a renewed escalation in regional conflict",
+      "hi": "US & Israel launch major military offensive against Iran, marking a renewed escalation in regional conflict"
+    },
+    "summary": {
+      "en": "Official source excerpt: The United States and Israel have launched renewed strikes on multiple cities across Iran, including Tehran, as well as its second-most populous city, Mashhad, early…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/us-israel-launch-renewed-strikes-at-multiple-cities-across-iran-including-tehran-today/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/us-israel-launch-renewed-strikes-at-multiple-cities-across-iran-including-tehran-today/"
+    }
+  },
+  {
+    "id": "air-en-548f7e33e28fcc97faf603e2",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "India advises its citizens in Israel to avoid non-essential travel, exercise caution; shares helpline numbers",
+      "hi": "India advises its citizens in Israel to avoid non-essential travel, exercise caution; shares helpline numbers"
+    },
+    "summary": {
+      "en": "Official source excerpt: India has issued an advisory to its citizens in Israel to exercise utmost caution and follow the instructions of the Home Front Guard in view…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/india-advises-its-citizens-in-israel-to-avoid-non-essential-travel-exercise-caution-shares-helpline-numbers/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/india-advises-its-citizens-in-israel-to-avoid-non-essential-travel-exercise-caution-shares-helpline-numbers/"
+    }
+  },
+  {
+    "id": "air-en-3cf45b957a28a29c5d53a468",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "Section 144 imposes in Gopalganj after deadly clashes with security forces, 6 killed",
+      "hi": "Section 144 imposes in Gopalganj after deadly clashes with security forces, 6 killed"
+    },
+    "summary": {
+      "en": "Official source excerpt: Bangladesh authorities have imposed Section 144 across Gopalganj district following violent clashes between joint security forces and supporters of the Awami League in Tungipara, leaving…",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/section-144-imposes-in-gopalganj-after-deadly-clashes-with-security-forces-6-killed/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/section-144-imposes-in-gopalganj-after-deadly-clashes-with-security-forces-6-killed/"
+    }
+  },
+  {
+    "id": "air-en-0b640882dc966b5857495c53",
+    "date": "2027-01-02",
+    "category": "National",
+    "title": {
+      "en": "Air India issues travel advisory amid fresh West Asia tensions",
+      "hi": "Air India issues travel advisory amid fresh West Asia tensions"
+    },
+    "summary": {
+      "en": "Official source excerpt: Air India has issued a travel advisory in view of fresh escalations in West Asia and the resulting airspace restrictions.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "Akashvani — official news",
+    "sourceUrl": "https://newsonair.gov.in/air-india-issues-travel-advisory-amid-fresh-west-asia-tensions/",
+    "automatic": true,
+    "languages": [
+      "en"
+    ],
+    "sourceLinks": {
+      "en": "https://newsonair.gov.in/air-india-issues-travel-advisory-amid-fresh-west-asia-tensions/"
+    }
+  },
+  {
+    "id": "pib-2358416",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "केंद्रीय मंत्री डॉ. वीरेंद्र कुमार ने लुधियाना में 'सामाजिक अधिकारिता शिविर' का उद्घाटन किया",
+      "hi": "केंद्रीय मंत्री डॉ. वीरेंद्र कुमार ने लुधियाना में 'सामाजिक अधिकारिता शिविर' का उद्घाटन किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358416",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358416"
+    }
+  },
+  {
+    "id": "pib-2358414",
+    "date": "2027-01-01",
+    "category": "Culture",
+    "title": {
+      "en": "भारत अंतरराष्ट्रीय विज्ञान महोत्सव 2026 के लिए डीएई के कर्टेन रेज़र में राष्ट्र निर्माण में परमाणु ऊर्जा के योगदान को रेखांकित किया गया",
+      "hi": "भारत अंतरराष्ट्रीय विज्ञान महोत्सव 2026 के लिए डीएई के कर्टेन रेज़र में राष्ट्र निर्माण में परमाणु ऊर्जा के योगदान को रेखांकित किया गया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358414",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358414"
+    }
+  },
+  {
+    "id": "pib-2358412",
+    "date": "2027-01-01",
+    "category": "Appointments & Obituaries",
+    "title": {
+      "en": "प्रधानमंत्री ने गुजरात के प्रख्यात उद्योगपति श्री अनिलभाई बकेरी के निधन पर शोक व्यक्त किया",
+      "hi": "प्रधानमंत्री ने गुजरात के प्रख्यात उद्योगपति श्री अनिलभाई बकेरी के निधन पर शोक व्यक्त किया"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358412",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358412"
+    }
+  },
+  {
+    "id": "pib-2358411",
+    "date": "2027-01-01",
+    "category": "National",
+    "title": {
+      "en": "गुरेज़ और कारगिल सेक्टरों में भारतीय वायु सेना के मानवीय सहायता एवं आपदा राहत अभियान लगातार जारी",
+      "hi": "गुरेज़ और कारगिल सेक्टरों में भारतीय वायु सेना के मानवीय सहायता एवं आपदा राहत अभियान लगातार जारी"
+    },
+    "summary": {
+      "en": "Read the original official release for details.",
+      "hi": "विस्तार के लिए मूल सरकारी विज्ञप्ति पढ़ें।"
+    },
+    "relevance": {
+      "en": "Automatically collected official headline; topic classification is rule-based.",
+      "hi": "स्वतः संग्रहित सरकारी शीर्षक; विषय वर्गीकरण नियम आधारित है।"
+    },
+    "source": "PIB — official RSS",
+    "sourceUrl": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358411",
+    "automatic": true,
+    "languages": [
+      "hi"
+    ],
+    "sourceLinks": {
+      "hi": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2358411"
+    }
+  },
+  {
     "id": "pib-2358388",
     "date": "2027-01-01",
     "category": "National",
