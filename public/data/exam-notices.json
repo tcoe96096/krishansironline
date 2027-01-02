@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T08:53:59+00:00",
+  "checkedAt": "2027-01-02T08:28:53+00:00",
   "sources": {
     "ctet": "unavailable",
     "ugc-net": "unavailable",
@@ -27,14 +27,6 @@
     "banking:IBPS": "unavailable"
   },
   "items": [
-    {
-      "exam": "teacher-recruitment",
-      "title": "HSSC TGT 2027 • ROH & Mewat • Advt. 03/2027 (PDF) — Apply 11–23 Jan 2027, fee by 25 Jan, corrections 26–28 Jan. Deadlines 11:59 PM IST.",
-      "hi": "HSSC TGT भर्ती 2027 • ROH और मेवात • विज्ञापन 03/2027 (PDF) — आवेदन 11–23 जनवरी 2027, शुल्क 25 जनवरी तक, सुधार 26–28 जनवरी। अंतिम समय रात 11:59 बजे।",
-      "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-cdd132dc0045/advertisements",
-      "date": "2027-01-01",
-      "authority": "HSSC"
-    },
     {
       "exam": "ctet",
       "title": "CTET December 2026 — Admit Card",
@@ -202,6 +194,14 @@
       "hi": null,
       "date": null,
       "discoveredAt": "2026-12-11"
+    },
+    {
+      "exam": "teacher-recruitment",
+      "title": "HSSC TGT 2027 • ROH & Mewat • Advt. 03/2027 (PDF) — Apply 11–23 Jan 2027, fee by 25 Jan, corrections 26–28 Jan. Deadlines 11:59 PM IST.",
+      "hi": "HSSC TGT भर्ती 2027 • ROH और मेवात • विज्ञापन 03/2027 (PDF) — आवेदन 11–23 जनवरी 2027, शुल्क 25 जनवरी तक, सुधार 26–28 जनवरी। अंतिम समय रात 11:59 बजे।",
+      "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-cdd132dc0045/advertisements",
+      "date": "2027-01-01",
+      "authority": "HSSC"
     },
     {
       "exam": "banking",
